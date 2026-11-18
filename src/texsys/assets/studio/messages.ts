@@ -1706,12 +1706,21 @@ export const englishMessages: Record<string, string> = {
   请求批准: "Ask for approval",
   帮我批准: "Auto review",
   完全访问: "Full access",
-  "工作区内执行，必要时请求批准": "Work in the workspace and ask when approval is required",
-  "在完整访问下审查工具调用，必要时请求批准（实验性）":
-    "Review tool calls with full access and ask when required (experimental)",
-  容器内文件和网络访问不经智能体审批:
-    "Access files and the network in the container without agent approvals",
-  仅允许读取文件: "Only allow reading files",
+  完全访问权限: "Full access",
+  "自定义 (config.toml)": "Custom (config.toml)",
+  "在工作区内编辑，需提权时请求批准": "Edit in the workspace and ask before escalating privileges",
+  检测到风险操作时请求批准: "Ask for approval when a risky action is detected",
+  访问容器内的文件和网络时不请求批准:
+    "Access files and the network in the container without approval",
+  "使用 config.toml 中定义的权限": "Use permissions defined in config.toml",
+  了解更多: "Learn more",
+  "「帮我批准」使用内核的实验性自动审查。权限只作用于当前会话。":
+    "Auto review uses the agent’s experimental review. Permissions apply to this session.",
+  "在 Studio 运行环境中编辑 config.toml：": "Edit config.toml in the Studio environment:",
+  "请先在 config.toml 中配置自定义权限。": "Configure custom permissions in config.toml first.",
+  "无法读取 config.toml 的自定义权限。": "Could not read custom permissions from config.toml.",
+  "config.toml 的 [agent.permissions] 配置无效。":
+    "The [agent.permissions] section in config.toml is invalid.",
   模型未报告容量: "Model did not report capacity",
   "{percent}% 已用": "{percent}% used",
   "已用 {used} Token，共 {size} Token": "{used} Token used · {size} Token total",

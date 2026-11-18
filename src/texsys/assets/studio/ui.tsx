@@ -399,6 +399,21 @@ const paths: Record<string, React.ReactNode> = {
       <path d="m12 12 7-7" />
     </>
   ),
+  hand: (
+    <path d="M7 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-3l-3-5a1.5 1.5 0 0 1 2.5-1.5L9 15" />
+  ),
+  "shield-terminal": (
+    <>
+      <path d="M12 3 5 6v5.5C5 16.2 8 19.8 12 21c4-1.2 7-4.8 7-9.5V6l-7-3Z" />
+      <path d="m9 10 2 2-2 2m4 0h2" />
+    </>
+  ),
+  "shield-alert": (
+    <>
+      <path d="M12 3 5 6v5.5C5 16.2 8 19.8 12 21c4-1.2 7-4.8 7-9.5V6l-7-3Z" />
+      <path d="M12 8v5m0 3h.01" />
+    </>
+  ),
   shield: <path d="M12 3 5 6v5.5C5 16.2 8 19.8 12 21c4-1.2 7-4.8 7-9.5V6l-7-3Z" />,
   "sessions-pane": (
     <>

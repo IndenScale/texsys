@@ -218,7 +218,8 @@ def test_kernel_is_deepseek_harness_and_config_only_honours_its_entry(service, s
   assert kernel["id"] == "deepseek-harness" and kernel["name"] == "DeepSeek Harness"
   assert kernel["available"] is True and kernel["reason"] == ""
   assert kernel["command"].endswith("fake_agent.py")
-  assert set(state) == {"kernel", "catalog", "diagnostics", "sessions", "history", "root", "workspace"}
+  assert set(state) == {"kernel", "catalog", "diagnostics", "sessions", "history", "root", "workspace",
+                        "permissionConfigPath", "permissionConfigError"}
   assert "secret-value" not in json.dumps(state) and "agents" not in state
   assert state["diagnostics"] == [] and state["history"] == [] and state["sessions"] == []
   definition, diagnostics = load_kernel(setup["config"])
@@ -719,6 +720,21 @@ def test_plan_requires_read_only_and_keeps_local_attachments_out_of_studio_histo
   assert "不要实施" in blocks[0]["text"] and blocks[1]["type"] == "resource_link"
   assert "local notes" in blocks[2]["text"]
   session.cancel()
+  wait_for(session, lambda _items: session.state == "ready" and session.mode == "agent")
+
+
+def test_custom_permission_uses_toml_and_rejects_invalid_choices(tmp_path, monkeypatch):
+  from texsys.studio import agent
+
+  config = tmp_path / "config.toml"
+  monkeypatch.setattr(agent, "permissions_config_path", lambda: config)
+  with pytest.raises(agent.AgentError, match="请先"):
+    agent._custom_permission()
+  config.write_text('[agent.permissions]\nsandbox_mode = "workspace-write"\napproval_policy = "never"\n')
+  assert agent._custom_permission() == ("workspace-write", "never")
+  config.write_text('[agent.permissions]\nsandbox_mode = "unconfined"\napproval_policy = "never"\n')
+  with pytest.raises(agent.AgentError, match="无效"):
+    agent._custom_permission()
 
 
 def test_native_goal_stays_stoppable_outside_the_prompt(service):

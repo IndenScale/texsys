@@ -8,10 +8,10 @@ export type AgentKernel = {
   available: boolean;
   reason: string;
   goalTool?: boolean;
-  permissionModes?: ("auto" | "full")[];
+  permissionModes?: ("auto" | "full" | "custom")[];
 };
 
-export type AgentMode = "agent" | "ask" | "team" | "auto" | "full";
+export type AgentMode = "agent" | "ask" | "team" | "auto" | "full" | "custom";
 
 export type ModelMeta = {
   providerName?: string;
@@ -32,6 +32,7 @@ export type AgentSessionSummary = {
   workspace?: string;
   title: string;
   mode?: AgentMode;
+  permissionMode?: AgentMode;
   state: AgentSessionState;
   error: string;
   created_at: number;
@@ -58,6 +59,8 @@ export type AgentHistoryEntry = {
 
 export type AgentServiceState = {
   kernel: AgentKernel;
+  permissionConfigPath?: string;
+  permissionConfigError?: string;
   catalog?: AgentCatalogSnapshot;
   diagnostics: string[];
   sessions: AgentSessionSummary[];

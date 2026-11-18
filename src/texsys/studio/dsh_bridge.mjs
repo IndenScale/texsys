@@ -438,6 +438,25 @@ function buildPatches(providers, defaultRoute, patchDir, autoReview) {
     base.push({ id: "acp", config: defaultRoute });
   }
 
+  const customPresets = Object.fromEntries(
+    ["read-only", "workspace-write", "danger-full-access"].flatMap((sandbox) =>
+      ["ask", "never"].map((approval) => [
+        `texsys-custom-${sandbox}-${approval}`,
+        { sandbox, approval },
+      ]),
+    ),
+  );
+  base.push({
+    id: "permission",
+    config: {
+      presets: {
+        "read-only": { sandbox: "read-only", approval: "ask" },
+        "workspace-write": { sandbox: "workspace-write", approval: "ask" },
+        "danger-full-access": { sandbox: "danger-full-access", approval: "never" },
+        ...customPresets,
+      },
+    },
+  });
   base.push({
     insert: [
       ...(autoReview
@@ -511,6 +530,7 @@ function buildPatches(providers, defaultRoute, patchDir, autoReview) {
     ask: askPatch,
     team: teamPatch,
     full: agentPatch,
+    custom: agentPatch,
     // Direct effects in PTC run_code are outside the review pipeline.
     ...(autoReview ? { auto: [...agentPatch, { id: "tool-executor-ptc", disabled: true }] } : {}),
   };

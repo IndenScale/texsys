@@ -22,6 +22,7 @@ import signal
 import subprocess
 import threading
 import time
+import tomllib
 import uuid
 
 from texsys.formal import _atomic_write
@@ -46,7 +47,9 @@ MAX_HISTORY_BYTES = 16 * 1024 * 1024
 STDERR_LINES = 80
 PROTECTED_PARTS = {".git", ".hg", ".svn"}
 PERSISTED_EVENTS = {"configured", "mode", "user", "update", "fs", "terminal", "permission", "permission_resolved", "turn_end"}
-VALID_MODES = ("agent", "ask", "team", "auto", "full")
+VALID_MODES = ("agent", "ask", "team", "auto", "full", "custom")
+CUSTOM_SANDBOX_MODES = ("read-only", "workspace-write", "danger-full-access")
+CUSTOM_APPROVAL_POLICIES = ("ask", "never")
 NATIVE_PRESETS = {
   "agent": "workspace-write", "team": "workspace-write", "ask": "read-only",
   "auto": "auto", "full": "danger-full-access",
@@ -122,6 +125,27 @@ def config_path() -> Path:
   return _xdg("XDG_CONFIG_HOME", ".config") / "texsys" / CONFIG_FILENAME
 
 
+def permissions_config_path() -> Path:
+  return config_path().with_name("config.toml")
+
+
+def _custom_permission() -> tuple[str, str]:
+  try:
+    with permissions_config_path().open("rb") as file:
+      document = tomllib.load(file)
+  except FileNotFoundError as error:
+    raise AgentError("请先在 config.toml 中配置自定义权限。") from error
+  except (OSError, ValueError) as error:
+    raise AgentError("无法读取 config.toml 的自定义权限。") from error
+  agent = document.get("agent")
+  permissions = agent.get("permissions") if isinstance(agent, dict) else None
+  if isinstance(permissions, dict):
+    sandbox, approval = permissions.get("sandbox_mode"), permissions.get("approval_policy")
+    if sandbox in CUSTOM_SANDBOX_MODES and approval in CUSTOM_APPROVAL_POLICIES:
+      return sandbox, approval
+  raise AgentError("config.toml 的 [agent.permissions] 配置无效。")
+
+
 def scratch_path() -> Path:
   return _xdg("XDG_CACHE_HOME", ".cache") / "texsys" / "agent-scratch"
 
@@ -160,15 +184,16 @@ def _node_executable(env: dict) -> str | None:
 
 
 def is_agent_config_path(path: Path) -> bool:
-  if path.name.casefold() != CONFIG_FILENAME:
-    return False
-  config = config_path().resolve()
-  if path.resolve() == config:
-    return True
-  try:
-    return path.samefile(config)
-  except (FileNotFoundError, OSError):
-    return False
+  candidates = (config_path(), permissions_config_path())
+  for config in candidates:
+    if path.resolve() == config.resolve():
+      return True
+    try:
+      if path.samefile(config):
+        return True
+    except OSError:
+      pass
+  return False
 
 
 def _search_path(env: dict) -> str:
@@ -611,7 +636,7 @@ class AgentTerminal:
 
 class AgentSession:
   def __init__(self, service, definition: AgentDefinition, workspace: str = "project", record: dict | None = None,
-               mode: str | None = None, patches: dict | None = None):
+               mode: str | None = None, patches: dict | None = None, permission_mode=None):
     self.service = service
     self.definition = definition
     self.workspace = workspace
@@ -623,6 +648,11 @@ class AgentSession:
     self.updated_at = record.get("updated_at", self.created_at)
     self.title = record.get("title", "")
     self.mode = _validate_mode(mode if mode is not None else record.get("mode"))
+    self.permission_mode = self.mode if self.mode != "ask" else _validate_mode(
+      permission_mode or record.get("permissionMode")
+    )
+    if self.permission_mode == "ask":
+      self.permission_mode = "agent"
     self.patches = dict(patches or {})
     self.state = "starting"
     self.error = ""
@@ -648,13 +678,13 @@ class AgentSession:
 
   def _check_permission_available(self, mode):
     if (self.definition.is_dsh() and mode not in self.patches) or (
-        not self.definition.is_dsh() and mode in {"auto", "full"}):
+        not self.definition.is_dsh() and mode in {"auto", "full", "custom"}):
       raise AgentError("当前智能体不支持此权限。")
 
   def _confirm_permission(self):
     if not self.definition.is_dsh():
       return
-    expected = (self.acp_session, NATIVE_PRESETS[self.mode])
+    expected = (self.acp_session, self.connection.definition.env["TEXSYS_SESSION_PERMISSION"])
     self.connection.permission_attested.wait(3)
     with self.connection.lock:
       snapshot = self.connection.permission_facts.get(expected)
@@ -665,22 +695,28 @@ class AgentSession:
       if size > 0:
         self.emit("update", update={"sessionUpdate": "usage_update", "used": used, "size": size})
 
-  def _definition_for_mode(self) -> AgentDefinition:
+  def _definition_for_mode(self, mode):
     if not self.definition.is_dsh():
       return self.definition
-    patch = self.patches.get(self.mode)
-    process_default = NATIVE_PRESETS[self.mode]
-    if process_default == "auto":
-      process_default = "workspace-write"
+    patch = self.patches.get(mode)
+    if mode == "custom":
+      sandbox, approval = _custom_permission()
+      preset = f"texsys-custom-{sandbox}-{approval}"
+      # Apply the custom approval combination through the kernel after restoring the session.
+      process_default = sandbox
+    else:
+      preset = NATIVE_PRESETS[mode]
+      process_default = "workspace-write" if preset == "auto" else preset
     env = {
       **self.definition.env, "DSH_PERMISSION_MODE": process_default,
-      "TEXSYS_SESSION_PERMISSION": NATIVE_PRESETS[self.mode],
+      "TEXSYS_SESSION_PERMISSION": preset,
     }
     command = [*self.definition.command, "--patch", patch] if patch else list(self.definition.command)
     return AgentDefinition(id=self.definition.id, name=self.definition.name, command=command, env=env)
 
-  def _make_connection(self) -> AcpConnection:
-    return AcpConnection(self._definition_for_mode(), self.cwd, self._request, self._notification, self._exit)
+  def _make_connection(self, definition=None) -> AcpConnection:
+    return AcpConnection(definition or self._definition_for_mode(self.mode), self.cwd,
+                         self._request, self._notification, self._exit)
 
   # Event log -------------------------------------------------------------
 
@@ -729,7 +765,8 @@ class AgentSession:
 
   def _record(self):
     entry = {"id": self.id, "title": self.title, "mode": self.mode, "workspace": self.workspace, "cwd": str(self.cwd),
-             "created_at": self.created_at, "updated_at": self.updated_at, "acp_session": self.acp_session}
+             "created_at": self.created_at, "updated_at": self.updated_at, "acp_session": self.acp_session,
+             "permissionMode": self.permission_mode}
     history = self.service.history
     try:
       if not self.recorded:
@@ -780,6 +817,7 @@ class AgentSession:
       "kernel": {"name": self.agent_info.get("title") or self.definition.name,
                  "version": self.agent_info.get("version", "")},
       "resumed": self.resumed,
+      **({"permissionMode": self.permission_mode} if self.mode == "ask" else {}),
       "goalActive": self.goal_active,
     }
 
@@ -849,8 +887,7 @@ class AgentSession:
     self.connection.close()
 
   def prompt(self, text, context, *, instruction=None, attachments=None):
-    if self.state != "ready" or self.goal_active:
-      raise Conflict("智能体尚未就绪或正在处理上一条消息。")
+    planning = bool(instruction and re.match(r"\s*/(?:plan|grill-me)(?:\s|$)", text, re.I))
     blocks = [{"type": "text", "text": instruction or text}]
     for relative in context:
       file = self.service.resolve(relative, must_exist=True, root=self.cwd)
@@ -860,25 +897,34 @@ class AgentSession:
       supports_images=(self.capabilities.get("promptCapabilities") or {}).get("image") is True,
     )
     blocks.extend(attached_blocks)
-    if not self.title:
-      self.title = " ".join(text.split())[:80]
-    self.updated_at = time.time()
-    self._record()
-    self.emit("user", text=text, context=list(context), **({"attachments": names} if names else {}))
-    self.set_state("prompting")
+    with self.condition:
+      if self.closed or self.state != "ready" or self.goal_active:
+        raise Conflict("智能体尚未就绪或正在处理上一条消息。")
+      if planning and self.mode != "ask":
+        raise Conflict("计划模式尚未就绪，请稍后重试。")
+      if not self.title:
+        self.title = " ".join(text.split())[:80]
+      self.updated_at = time.time()
+      self._record()
+      self.emit("user", text=text, context=list(context), **({"attachments": names} if names else {}))
+      self.set_state("prompting")
 
     def run():
       try:
         result = self.connection.request("session/prompt", {"sessionId": self.acp_session, "prompt": blocks}) or {}
         self.emit("turn_end", stopReason=result.get("stopReason", "end_turn"))
-        self._touch()
-        if not self.closed:
-          self.set_state("ready")
       except AgentError as error:
         self.emit("turn_end", stopReason="error", error=str(error))
+      finally:
         self._touch()
-        if not self.connection.closed.is_set():
-          self.set_state("ready")
+        if not self.closed and not self.connection.closed.is_set():
+          if planning:
+            try:
+              self.set_mode(self.permission_mode, after_plan=True)
+            except ProjectError as error:
+              self._fail(error)
+          else:
+            self.set_state("ready")
     threading.Thread(target=run, daemon=True, name="acp-prompt").start()
 
   def cancel(self):
@@ -901,7 +947,7 @@ class AgentSession:
     if isinstance(result.get("configOptions"), list):
       self.emit("configured", configOptions=result["configOptions"])
 
-  def set_mode(self, mode) -> dict:
+  def set_mode(self, mode, *, after_plan=False) -> dict:
     mode = _validate_mode(mode)
     self._check_permission_available(mode)
     with self.condition:
@@ -910,28 +956,31 @@ class AgentSession:
         raise Conflict("智能体会话已关闭。")
       if self.state == "starting":
         raise Conflict("智能体正在启动，请稍后切换模式。")
-      if self.state == "prompting" or self.goal_active:
+      if (self.state == "prompting" and not after_plan) or self.goal_active:
         raise Conflict("智能体正在处理消息，请先等待完成或停止。")
       if mode == self.mode:
         return self.summary()
-      if (self.state == "ready" and self.definition.is_dsh()
+      if (self.state in {"ready", "prompting"} and self.definition.is_dsh()
           and "resume" not in (self.capabilities.get("sessionCapabilities") or {})):
         raise Conflict("当前 DeepSeek Harness 不支持保留会话并切换权限，请新建会话。")
+      definition = self._definition_for_mode(mode)
       self.mode = mode
-    if self.recorded and self.service.history is not None:
-      try:
-        self.service.history.update(self.id, mode=mode)
-      except Exception:  # noqa: BLE001
-        pass
-    self.emit("mode", mode=mode)
-    if (self.state == "ready" and self.acp_session and self.definition.is_dsh()
-        and isinstance(self.capabilities.get("sessionCapabilities"), dict)
-        and "resume" in self.capabilities["sessionCapabilities"]):
-      old_conn = self.connection
-      old_acp = self.acp_session
-      self.mode_switching = True
-      self.connection = self._make_connection()
-      self.set_state("starting")
+      if mode != "ask":
+        self.permission_mode = mode
+      restart = bool(self.state in {"ready", "prompting"} and self.acp_session and self.definition.is_dsh())
+      if restart:
+        old_conn = self.connection
+        old_acp = self.acp_session
+        self.mode_switching = True
+        self.connection = self._make_connection(definition)
+        self.set_state("starting")
+      if self.recorded and self.service.history is not None:
+        try:
+          self.service.history.update(self.id, mode=mode, permissionMode=self.permission_mode)
+        except Exception:  # noqa: BLE001
+          pass
+      self.emit("mode", mode=mode)
+    if restart:
 
       def switch():
         try:
@@ -950,6 +999,8 @@ class AgentSession:
           self._fail(AgentError(f"无法启动 DeepSeek Harness：{error.strerror or error}"))
 
       threading.Thread(target=switch, daemon=True, name="acp-mode-switch").start()
+    elif after_plan:
+      self.set_state("ready")
     return self.summary()
 
   def close(self):
@@ -1272,11 +1323,18 @@ class AgentService:
       ]
       history.sort(key=lambda item: item["updated_at"] or 0, reverse=True)
       diagnostics = [*diagnostics, *self.history.diagnostics]
+    custom_config_error = None
+    try:
+      _custom_permission()
+    except AgentError as error:
+      custom_config_error = str(error)
     return {
       "kernel": {
         **kernel.public(), "goalTool": bridge.get("goalTool") is True,
-        "permissionModes": [mode for mode in ("auto", "full") if mode in (bridge.get("patches") or {})],
+        "permissionModes": [mode for mode in ("auto", "full", "custom") if mode in (bridge.get("patches") or {})],
       },
+      "permissionConfigPath": str(permissions_config_path()),
+      "permissionConfigError": custom_config_error,
       "catalog": {
         "configOptions": bridge.get("configOptions") or [],
         "modelMeta": bridge.get("modelMeta") or {},
@@ -1293,7 +1351,7 @@ class AgentService:
     if len(live) >= MAX_SESSIONS:
       raise Conflict("智能体会话数量已达上限，请先关闭不用的会话。")
 
-  def create(self, workspace: str = "project", mode: str = "agent") -> dict:
+  def create(self, workspace: str = "project", mode: str = "agent", permission_mode=None) -> dict:
     mode = _validate_mode(mode)
     self.workspace_root(workspace)
     kernel, _ = load_kernel(self.config)
@@ -1302,7 +1360,8 @@ class AgentService:
     bridge = self._bridge_state(kernel)
     with self.lock:
       self._reserve()
-      session = AgentSession(self, kernel, workspace=workspace, mode=mode, patches=bridge.get("patches") or {})
+      session = AgentSession(self, kernel, workspace=workspace, mode=mode, patches=bridge.get("patches") or {},
+                             permission_mode=permission_mode)
       self.sessions[session.id] = session
     session.start()
     return session.summary()

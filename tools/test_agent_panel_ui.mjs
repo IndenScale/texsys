@@ -227,7 +227,7 @@ function backend({ available = true, history = [], goalTool = true } = {}) {
           command: "dsh --profile acp",
           available,
           goalTool,
-          permissionModes: ["auto", "full"],
+          permissionModes: ["auto", "full", "custom"],
           reason: available ? "" : "未找到命令 dsh。",
         },
         ...(available
@@ -443,15 +443,19 @@ test("the plus command applies Plan in read-only and permissions can be restored
   await flush(10);
   assert.equal(api.posts("/api/agent/sessions")[0].mode, "ask");
   assert.equal(api.posts("/api/agent/prompt")[0].text, "/plan 核对冷通道设计");
-  assert.equal($(".ag-permission-picker").textContent.trim(), "只读");
+  assert.equal($(".ag-permission-picker").textContent.trim(), "请求批准");
   await act(async () => api.reply("s1", "已给出方案。"));
   await flush();
 
   await click($(".ag-permission-picker"));
   assert.deepEqual(
-    $$(".ag-permission-menu [role=option]").map((item) => item.textContent),
-    ["请求批准", "帮我批准", "完全访问", "只读"],
+    $$(".ag-permission-menu .ag-menu-item-label").map((item) => item.textContent),
+    ["请求批准", "帮我批准", "完全访问权限", "自定义 (config.toml)"],
   );
+  assert.equal($$(".ag-permission-menu .ag-menu-item-detail").length, 4);
+  assert.match($(".ag-permission-head").textContent, /应如何批准智能体操作？了解更多/);
+  await click(button("了解更多"));
+  assert.match($(".ag-permission-help").textContent, /\[agent\.permissions\]/);
   await click($(".ag-permission-menu [data-permission=auto]"));
   await flush();
   assert.equal($(".ag-permission-picker").textContent.trim(), "帮我批准");
@@ -460,11 +464,16 @@ test("the plus command applies Plan in read-only and permissions can be restored
   await flush();
   assert.equal($(".ag-permission-picker").textContent.trim(), "完全访问");
   await click($(".ag-permission-picker"));
+  await click($(".ag-permission-menu [data-permission=custom]"));
+  await flush();
+  assert.equal($(".ag-permission-picker").textContent.trim(), "自定义");
+  await click($(".ag-permission-picker"));
   await click($(".ag-permission-menu [data-permission=agent]"));
   await flush();
   assert.deepEqual(api.posts("/api/agent/mode"), [
     { session: "s1", mode: "auto" },
     { session: "s1", mode: "full" },
+    { session: "s1", mode: "custom" },
     { session: "s1", mode: "agent" },
   ]);
   assert.equal($(".ag-permission-picker").textContent.trim(), "请求批准");

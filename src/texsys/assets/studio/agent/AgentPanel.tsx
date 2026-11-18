@@ -100,24 +100,24 @@ function parseCommand(text: string) {
 }
 
 const PERMISSION_MODES = [
-  { value: "agent", label: "请求批准", icon: "shield", detail: "工作区内执行，必要时请求批准" },
-  {
-    value: "auto",
-    label: "帮我批准",
-    icon: "shield",
-    detail: "在完整访问下审查工具调用，必要时请求批准（实验性）",
-  },
+  { value: "agent", label: "请求批准", icon: "hand", detail: "在工作区内编辑，需提权时请求批准" },
+  { value: "auto", label: "帮我批准", icon: "shield-terminal", detail: "检测到风险操作时请求批准" },
   {
     value: "full",
-    label: "完全访问",
-    icon: "shield",
-    detail: "容器内文件和网络访问不经智能体审批",
+    label: "完全访问权限",
+    icon: "shield-alert",
+    detail: "访问容器内的文件和网络时不请求批准",
   },
-  { value: "ask", label: "只读", icon: "lock", detail: "仅允许读取文件" },
+  {
+    value: "custom",
+    label: "自定义 (config.toml)",
+    icon: "settings",
+    detail: "使用 config.toml 中定义的权限",
+  },
 ] as const;
 
 const isValidMode = (value: unknown): value is AgentMode =>
-  value === "team" || PERMISSION_MODES.some((item) => item.value === value);
+  value === "ask" || value === "team" || PERMISSION_MODES.some((item) => item.value === value);
 
 function readStorage(key: string, storage: Storage | undefined = globalThis.localStorage) {
   try {
@@ -314,6 +314,7 @@ export function AgentPanel({
   const [historyFocus, setHistoryFocus] = useState(0);
   const [confirmDelete, setConfirmDelete] = useState<string>();
   const [permissionOpen, setPermissionOpen] = useState(false);
+  const [permissionHelp, setPermissionHelp] = useState(false);
   const [usageOpen, setUsageOpen] = useState(false);
   const [modelOpen, setModelOpen] = useState(false);
   const [modelSearch, setModelSearch] = useState("");
@@ -353,6 +354,10 @@ export function AgentPanel({
   const sessionId = activeTab?.sessionId;
   const activeMode: AgentMode =
     (summary?.id === sessionId ? summary?.mode : undefined) ?? activeTab?.mode ?? "agent";
+  const configuredMode =
+    activeMode === "ask"
+      ? ((summary?.id === sessionId ? summary?.permissionMode : undefined) ?? "agent")
+      : activeMode;
   const root = service?.root ?? "";
   const kernel = service?.kernel;
   const draft = drafts[active] ?? "";
@@ -747,6 +752,9 @@ export function AgentPanel({
       const created = await request<AgentSessionSummary>("/api/agent/sessions", {
         workspace,
         mode: modeOverride ?? activeMode,
+        ...(modeOverride === "ask" && configuredMode !== "agent"
+          ? { permissionMode: configuredMode }
+          : {}),
       });
       const tabKey = active;
       updateTabs((current) => ({
@@ -760,7 +768,7 @@ export function AgentPanel({
       void loadService();
       return created.id;
     },
-    [workspace, activeMode, active, updateTabs, loadService],
+    [workspace, activeMode, configuredMode, active, updateTabs, loadService],
   );
 
   const focusInput = () => requestAnimationFrame(() => input.current?.focus());
@@ -934,7 +942,7 @@ export function AgentPanel({
       setError(t("请在命令后写明要讨论的任务。"));
       return;
     }
-    if (goal && (!kernel?.goalTool || activeMode === "ask")) {
+    if (goal && !kernel?.goalTool) {
       setError(t("当前权限或智能体不支持持续目标。"));
       return;
     }
@@ -960,9 +968,11 @@ export function AgentPanel({
       let id = sessionId;
       if (!id || !state || !liveStates.has(state)) {
         if (id) void request("/api/agent/close", { session: id }).catch(() => undefined);
-        id = await startSession(localPlan ? "ask" : activeMode);
+        id = await startSession(localPlan ? "ask" : configuredMode);
       } else if (localPlan && activeMode !== "ask") {
         await selectMode("ask");
+      } else if (!localPlan && activeMode === "ask") {
+        await selectMode(configuredMode);
       }
       setDraft((current) => (current === draft ? "" : current));
       setExtraContext([]);
@@ -988,6 +998,7 @@ export function AgentPanel({
     state,
     startSession,
     activeMode,
+    configuredMode,
     selectMode,
     transcript.commands,
   ]);
@@ -1119,7 +1130,7 @@ export function AgentPanel({
             : command.detail,
         ),
         icon: command.icon,
-        disabled: command.key === "goal" && activeMode === "ask",
+        disabled: false,
       }));
       return [
         ...builtins,
@@ -1519,10 +1530,7 @@ export function AgentPanel({
       ? t("有什么想问的？@ 提及，/ 使用命令")
       : t("有什么想问的？/ 使用命令");
   const permissionMode =
-    PERMISSION_MODES.find((item) => item.value === activeMode) ?? PERMISSION_MODES[0];
-  const availablePermissions = PERMISSION_MODES.filter(
-    ({ value }) => value === "agent" || value === "ask" || kernel?.permissionModes?.includes(value),
-  );
+    PERMISSION_MODES.find((item) => item.value === configuredMode) ?? PERMISSION_MODES[0];
   const occupancy = transcript.usage;
   const capacity =
     occupancy?.size ??
@@ -1795,7 +1803,13 @@ export function AgentPanel({
               <PermissionPicker
                 buttonRef={permissionBtn}
                 icon={permissionMode.icon}
-                label={t(permissionMode.label)}
+                label={t(
+                  permissionMode.value === "full"
+                    ? "完全访问"
+                    : permissionMode.value === "custom"
+                      ? "自定义"
+                      : permissionMode.label,
+                )}
                 title={t("会话权限")}
                 data-permission={permissionMode.value}
                 expanded={permissionOpen}
@@ -1804,6 +1818,10 @@ export function AgentPanel({
                   setMenu(undefined);
                   setUsageOpen(false);
                   setModelOpen(false);
+                  if (!permissionOpen) {
+                    setPermissionHelp(false);
+                    void loadService();
+                  }
                   setPermissionOpen((value) => !value);
                 }}
               />
@@ -1964,18 +1982,34 @@ export function AgentPanel({
         label={t("应如何批准智能体操作？")}
         className="ag-permission-menu"
       >
+        <div className="ag-permission-head">
+          <MenuLabel>{t("应如何批准智能体操作？")}</MenuLabel>
+          <button
+            type="button"
+            aria-expanded={permissionHelp}
+            className="ag-permission-help-link"
+            onClick={() => setPermissionHelp((open) => !open)}
+          >
+            {t("了解更多")}
+          </button>
+        </div>
         <div role="listbox" aria-label={t("会话权限")}>
-          {availablePermissions.map((item) => (
+          {PERMISSION_MODES.map((item) => (
             <MenuItem
               key={item.value}
               icon={item.icon}
               label={t(item.label)}
-              title={t(item.detail)}
+              detail={t(item.detail)}
               data-permission={item.value}
               checked={item.value === permissionMode.value}
+              disabled={item.value !== "agent" && !kernel?.permissionModes?.includes(item.value)}
               onClick={() => {
+                if (item.value === "custom" && service?.permissionConfigError) {
+                  setPermissionHelp(true);
+                  return;
+                }
                 setPermissionOpen(false);
-                if (item.value !== permissionMode.value) {
+                if (item.value !== permissionMode.value || activeMode === "ask") {
                   void selectMode(item.value)
                     .then(() => setError(""))
                     .catch((cause) => setError(message(cause)));
@@ -1985,6 +2019,21 @@ export function AgentPanel({
             />
           ))}
         </div>
+        {permissionHelp && (
+          <div className="ag-permission-help">
+            <p>{t("「帮我批准」使用内核的实验性自动审查。权限只作用于当前会话。")}</p>
+            <p>{t("在 Studio 运行环境中编辑 config.toml：")}</p>
+            <code className="ag-permission-config-path">
+              {service?.permissionConfigPath ?? "~/.config/texsys/config.toml"}
+            </code>
+            <pre>
+              {'[agent.permissions]\nsandbox_mode = "workspace-write"\napproval_policy = "ask"'}
+            </pre>
+            {service?.permissionConfigError && (
+              <p>{localizeError(service.permissionConfigError)}</p>
+            )}
+          </div>
+        )}
       </Popover>
 
       <Popover
