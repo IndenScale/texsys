@@ -44,19 +44,9 @@ import { t } from "./i18n";
 import { closeDocumentCommand } from "./menus";
 import type { StudioLayout, WorkbenchProps } from "./sdk";
 import { Icon } from "./ui";
-import { compileExcludes, readWorkspaceExcludes } from "./file-excludes";
-import {
-  forgetLocalEntry,
-  listLocalFolder,
-  localPickers,
-  readLocalRecents,
-  readLocalText,
-  rememberLocalEntry,
-  requestFileAccess,
-  type LocalEntry,
-  type LocalFolder,
-  type RecentLocalEntry,
-} from "./welcome-files";
+import { compileExcludes } from "./file-excludes";
+import { getStudioHost } from "./studio-host";
+import type { LocalEntry, LocalFile, LocalFolder, RecentLocalEntry } from "./workspace-host";
 import type { TreeEntry } from "./workspace-model";
 import "./welcome-workspace.css";
 
@@ -72,7 +62,7 @@ type LocalDocument = {
   name: string;
   value: string;
   saved: string;
-  handle?: FileSystemFileHandle;
+  handle?: LocalFile;
 };
 const noAction = () => {};
 const welcomeId = "welcome";
@@ -111,6 +101,7 @@ export function WelcomeWorkspace({
   notify: (message: string, error?: boolean) => void;
   onEditorState: (state: WelcomeEditorState) => void;
 }) {
+  const { files } = getStudioHost().workspace;
   const { editorTabs, editorActions, editorPreviewTabs } = useUserPreferences();
   const [groups, setGroups] = useState(() =>
     openEditorView([emptyEditorGroup()], primaryEditorGroup, welcomeId),
@@ -177,7 +168,7 @@ export function WelcomeWorkspace({
 
   useEffect(() => {
     const ownedModels = models.current;
-    void readLocalRecents().then(setRecents, noAction);
+    void files.recents().then(setRecents, noAction);
     return () => ownedModels.forEach(({ model }) => model.dispose());
   }, []);
   useEffect(() => {
@@ -211,15 +202,15 @@ export function WelcomeWorkspace({
   }
   async function remember(handle: LocalEntry) {
     try {
-      setRecents(await rememberLocalEntry(handle));
+      setRecents(await files.remember(handle));
     } catch {
       // An unavailable history store should not prevent opening a file.
     }
   }
   async function openLocalFolder(folder: LocalFolder) {
-    const matcher = await readWorkspaceExcludes(folder);
+    const matcher = await files.readExcludes(folder);
     setExcluded(() => matcher);
-    const items = await listLocalFolder(folder, "", matcher);
+    const items = await files.listFolder(folder, "", matcher);
     setRoot(folder);
     setDirectories({ "": items });
     setExpanded(new Set());
@@ -227,9 +218,9 @@ export function WelcomeWorkspace({
     changeLayout({ sidebarOpen: true });
     await remember(folder);
   }
-  async function openLocalFile(handle: FileSystemFileHandle) {
+  async function openLocalFile(handle: LocalFile) {
     const existing = await Promise.all(
-      documents.map((doc) => doc.handle?.isSameEntry(handle).catch(() => false)),
+      documents.map((doc) => doc.handle && files.sameEntry(doc.handle, handle).catch(() => false)),
     );
     const index = existing.indexOf(true);
     if (index !== -1) {
@@ -238,7 +229,7 @@ export function WelcomeWorkspace({
       setActive(id, target);
       focusGroup(target);
     } else {
-      const value = await readLocalText(handle);
+      const value = await files.readText(handle);
       const id = crypto.randomUUID();
       setDocuments((previous) => [
         ...previous,
@@ -265,21 +256,21 @@ export function WelcomeWorkspace({
   }
   function openFolder() {
     void perform(async () => {
-      if (!localPickers.showDirectoryPicker) throw new Error("此浏览器不支持打开本地文件夹。");
-      await openLocalFolder(await localPickers.showDirectoryPicker({ mode: "read" }));
+      const folder = await files.pickFolder();
+      if (!folder) return;
+      await openLocalFolder(folder);
       dismissWelcome();
     });
   }
   function openFile() {
     void perform(async () => {
-      if (!localPickers.showOpenFilePicker) throw new Error("此浏览器不支持打开本地文件。");
-      const [handle] = await localPickers.showOpenFilePicker();
+      const handle = await files.pickFile();
       if (handle) await openLocalFile(handle);
     });
   }
   function openRecent(handle: LocalEntry) {
     void perform(async () => {
-      if (!(await requestFileAccess(handle, "read"))) return;
+      if (!(await files.requestAccess(handle, "read"))) return;
       if (handle.kind === "directory") {
         await openLocalFolder(handle);
         dismissWelcome();
@@ -348,35 +339,31 @@ export function WelcomeWorkspace({
     void perform(async () => {
       let handle = current.handle;
       if (!handle || as) {
-        if (!localPickers.showSaveFilePicker) throw new Error("此浏览器不支持保存本地文件。");
-        handle = await localPickers.showSaveFilePicker({ suggestedName: name });
-      } else if (!(await requestFileAccess(handle, "readwrite"))) return;
+        handle = await files.pickSave(name);
+        if (!handle) return;
+      } else if (!(await files.requestAccess(handle, "readwrite"))) return;
       if (
         current.handle &&
-        (await current.handle.isSameEntry(handle)) &&
-        (await readLocalText(handle)) !== saved
+        (await files.sameEntry(current.handle, handle)) &&
+        (await files.readText(handle)) !== saved
       ) {
         throw new Error("文件已在外部修改。请另存为其他文件。");
       }
+      const destination = handle;
       if (
         (
           await Promise.all(
             documents
               .filter((doc) => doc.id !== id)
-              .map((doc) => doc.handle?.isSameEntry(handle).catch(() => false)),
+              .map(
+                (doc) => doc.handle && files.sameEntry(doc.handle, destination).catch(() => false),
+              ),
           )
         ).includes(true)
       ) {
         throw new Error("另一个编辑器已打开此文件。请选择其他位置。");
       }
-      const writer = await handle.createWritable();
-      try {
-        await writer.write(value);
-        await writer.close();
-      } catch (error) {
-        await writer.abort().catch(noAction);
-        throw error;
-      }
+      await files.writeText(handle, value);
       setDocuments((previous) =>
         previous.map((item) =>
           item.id === id ? { ...item, handle, name: handle.name, saved: value } : item,
@@ -385,13 +372,13 @@ export function WelcomeWorkspace({
       await remember(handle);
       if (root && (!current.handle || as)) {
         // A newly saved file may belong to a directory already expanded in the Explorer.
-        const path = await root.resolve(handle).catch(() => null);
+        const path = await files.resolve(root, handle).catch(() => null);
         if (path) {
           const parent = path.slice(0, -1).join("/");
           if (Object.hasOwn(directories, parent)) {
             const folder = parent ? handles.get(parent) : root;
             if (folder?.kind === "directory") {
-              const items = await listLocalFolder(folder, parent, excluded).catch(() => undefined);
+              const items = await files.listFolder(folder, parent, excluded).catch(() => undefined);
               if (items) setDirectories((previous) => ({ ...previous, [parent]: items }));
             }
           }
@@ -465,7 +452,7 @@ export function WelcomeWorkspace({
     }
     void perform(async () => {
       if (!Object.hasOwn(directories, path)) {
-        const children = await listLocalFolder(handle, path, excluded);
+        const children = await files.listFolder(handle, path, excluded);
         setDirectories((previous) => ({ ...previous, [path]: children }));
       }
       setExpanded((previous) => new Set(previous).add(path));
@@ -526,7 +513,7 @@ export function WelcomeWorkspace({
     if (!root || !doc.handle) return;
     const handle = doc.handle;
     void perform(async () => {
-      const path = await root.resolve(handle);
+      const path = await files.resolve(root, handle);
       if (!path) {
         notify(t("此文件不在当前打开的文件夹中。"), true);
         return;
@@ -536,10 +523,10 @@ export function WelcomeWorkspace({
       let parent = "";
       let folder: LocalFolder = root;
       for (const segment of path.slice(0, -1)) {
-        folder = (await folder.getDirectoryHandle(segment)) as LocalFolder;
+        folder = await files.childFolder(folder, segment);
         parent = parent ? `${parent}/${segment}` : segment;
         open.add(parent);
-        listing[parent] = await listLocalFolder(folder, parent, excluded);
+        listing[parent] = await files.listFolder(folder, parent, excluded);
       }
       setDirectories((previous) => ({ ...previous, ...listing }));
       setExpanded((previous) => new Set([...previous, ...open]));
@@ -640,8 +627,8 @@ export function WelcomeWorkspace({
       copyRelativePath: doc?.handle
         ? () => {
             if (!root) return copyEditorPath(doc.name, notify);
-            void root
-              .resolve(doc.handle!)
+            void files
+              .resolve(root, doc.handle!)
               .then((path) => {
                 if (path) copyEditorPath(path.join("/"), notify);
                 else notify(t("此文件不在当前打开的文件夹中。"), true);
@@ -793,9 +780,7 @@ export function WelcomeWorkspace({
                         disabled={busy}
                         aria-label={t("从最近列表移除 {0}", { 0: handle.name })}
                         title={t("从最近列表移除 {0}", { 0: handle.name })}
-                        onClick={() =>
-                          void perform(async () => setRecents(await forgetLocalEntry(id)))
-                        }
+                        onClick={() => void perform(async () => setRecents(await files.forget(id)))}
                       >
                         <Icon name="close" size={14} />
                       </button>

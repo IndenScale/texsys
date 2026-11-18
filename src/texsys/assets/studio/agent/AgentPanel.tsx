@@ -1,4 +1,5 @@
 /** Right-side agent panel bound to the DeepSeek Harness kernel (DDR-0033, ADR-0035). */
+import { studioApi as request } from "../studio-host";
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../ui";
 import {
@@ -51,27 +52,6 @@ import {
 import { TranscriptView } from "./Transcript";
 import { FullAccessWarning } from "./FullAccessWarning";
 import "./agent-ds.css";
-
-const token =
-  document.querySelector<HTMLMetaElement>('meta[name="tex-studio-token"]')?.content ?? "";
-
-async function request<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(path, {
-    signal,
-    method: body === undefined ? "GET" : "POST",
-    headers: {
-      "X-Tex-Studio-Token": token,
-      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const data = await response.json();
-  if (!response.ok)
-    throw new Error(
-      data.error ? localizeError(data.error) : t("请求失败（HTTP {0}）。", { 0: response.status }),
-    );
-  return data as T;
-}
 
 const message = (cause: unknown) => String(cause instanceof Error ? cause.message : cause);
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { t } from "./i18n";
 import { Empty } from "./ui";
+import { getStudioHost } from "./studio-host";
 
 export function HtmlPreview({ content, path }: { content: string; path: string }) {
   const [snapshot, setSnapshot] = useState({ content, revision: 0 });
@@ -37,7 +38,7 @@ function HtmlPreviewFrame({ content, path }: { content: string; path: string }) 
       setFailed(true);
     }, 5000);
     window.addEventListener("message", onReady);
-    element.src = "/api/html-preview";
+    element.src = getStudioHost().streams.htmlPreviewUrl;
     return () => {
       window.removeEventListener("message", onReady);
       window.clearTimeout(timeout);

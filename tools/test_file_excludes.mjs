@@ -107,3 +107,41 @@ test("local text reading uses the server limit and reasons", async () => {
     /文件超过 1 MiB，暂不提供文本编辑。/,
   );
 });
+
+test("Web workspace transfers resolve only after the destination accepts this draft", async (t) => {
+  const { webWorkspaceHost } = load("src/texsys/assets/studio/workspace-host.ts");
+  const source = dom.window;
+  const child = new JSDOM("", { url: source.location.href }).window;
+  t.after(() => child.close());
+  const posted = t.mock.method(child, "postMessage", () => {});
+  const open = t.mock.method(source, "open", () => child);
+  const draft = { path: "model.json", saved: "before", text: "unsaved" };
+  let received = false;
+  const transfer = webWorkspaceHost.sendEditor("project", draft).then(() => (received = true));
+  const [target] = open.mock.calls[0].arguments;
+  assert.equal(target.searchParams.get("workspace"), "project");
+  const token = new URLSearchParams(target.hash.slice(1)).get("editor");
+  const reply = (type, sender = child, origin = source.location.origin) =>
+    source.dispatchEvent(
+      new source.MessageEvent("message", {
+        origin,
+        source: sender,
+        data: { token, type: "texsys:editor:" + type },
+      }),
+    );
+  reply("ready", child, "https://unrelated.example");
+  reply("ready", source);
+  reply("received");
+  await Promise.resolve();
+  assert.equal(posted.mock.callCount(), 0);
+  assert.equal(received, false);
+  reply("ready");
+  assert.deepEqual(posted.mock.calls[0].arguments, [
+    { type: "texsys:editor:data", token, value: draft },
+    source.location.origin,
+  ]);
+  assert.equal(received, false);
+  reply("received");
+  await transfer;
+  assert.equal(received, true);
+});

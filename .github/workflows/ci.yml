@@ -54,14 +54,11 @@ jobs:
           node node_modules/markdownlint-cli2/markdownlint-cli2.mjs "**/*.md"
           node --test tools/markdownlint-rules/no-python-pip-commands.test.cjs
 
-      - name: Review Tex Studio interface localization
-        run: node --test tools/test_studio_i18n.mjs
+      - name: Test Studio hosts, workbenches, localization and engineering geometry
+        run: node --test tools/test_*.mjs
 
-      - name: Check engineering geometry and TypeScript
+      - name: Check TypeScript
         run: |
-          node --test tools/test_graphics.mjs
-          node --test tools/test_studio_ui.mjs
-          node --test tools/test_studio_editor_groups.mjs tools/test_navigator_menu.mjs tools/test_explorer_tree.mjs tools/test_markdown_ui.mjs tools/test_markdown_editor.mjs tools/test_layout_editor.mjs tools/test_library_ui.mjs
           node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck packages/hvac-graphics/src/texsys_hvac_graphics/assets/*.ts packages/hvac-graphics/src/texsys_hvac_graphics/assets/*.tsx
           node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck src/texsys/assets/studio/*.ts src/texsys/assets/studio/*.tsx src/texsys/assets/studio/agent/*.tsx packages/studio-hvac/src/texsys_studio_hvac/assets/*.tsx
 

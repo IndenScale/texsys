@@ -2,13 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { localizeError, t } from "./i18n";
+import { getStudioHost } from "./studio-host";
+import type { TerminalConnection, TerminalInfo, TerminalProfile } from "./studio-streams";
 import "@xterm/xterm/css/xterm.css";
+
+export type { TerminalInfo, TerminalProfile } from "./studio-streams";
 
 Terminal.strings.promptLabel = t("终端输入");
 Terminal.strings.tooMuchOutput = t("终端输出过多，已暂停屏幕阅读器播报。");
 
-export type TerminalProfile = "default" | "zsh" | "bash";
-export type TerminalInfo = { pid: number; shell: string; commandLine: string };
 export type TerminalSession = {
   id: string;
   name?: string;
@@ -85,87 +87,61 @@ export function TerminalPane({
     controls.set(id, terminal);
     fit();
 
-    let socket: WebSocket | undefined;
     let ready = false;
     let completed = false;
-    let disposed = false;
-    const send = (data: unknown) => {
-      if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(data));
-    };
-    const write = (data: Uint8Array) => {
-      if (!ready || socket?.readyState !== WebSocket.OPEN) return;
-      if (socket.bufferedAmount + data.length > 128 * 1024) {
-        setStatus(t("终端输入过多，请分段粘贴。"));
-        return;
-      }
-      for (let offset = 0; offset < data.length; offset += 16 * 1024) {
-        socket.send(data.slice(offset, offset + 16 * 1024));
-      }
-      setStatus("");
+    const channel: TerminalConnection | undefined = getStudioHost().streams.openTerminal(
+      { shell: profile, command, cols: terminal.cols, rows: terminal.rows },
+      {
+        ready(info) {
+          ready = true;
+          terminal.options.disableStdin = false;
+          onReady(id, info);
+          setStatus("");
+          fit();
+          channel?.resize(terminal.cols, terminal.rows);
+        },
+        data(bytes, acknowledge) {
+          terminal.write(bytes, acknowledge);
+        },
+        exit(code) {
+          completed = true;
+          ready = false;
+          terminal.options.disableStdin = true;
+          setStatus(t("终端已退出（{code}）。", { code }));
+          window.dispatchEvent(new Event("texsys:terminal:completed"));
+        },
+        error(message) {
+          completed = true;
+          ready = false;
+          terminal.options.disableStdin = true;
+          setStatus(localizeError(message));
+        },
+        disconnected() {
+          ready = false;
+          terminal.options.disableStdin = true;
+          if (!completed) setStatus(t("终端连接已断开，请新建终端。"));
+        },
+      },
+    );
+    if (!channel) setStatus(t("终端服务不可用。"));
+    const write = (bytes: Uint8Array) => {
+      if (ready && channel) setStatus(channel.write(bytes) ? "" : t("终端输入过多，请分段粘贴。"));
     };
     const encoder = new TextEncoder();
     terminal.onData((data) => write(encoder.encode(data)));
     terminal.onBinary((data) => write(Uint8Array.from(data, (char) => char.charCodeAt(0))));
     terminal.onResize(({ cols, rows }) => {
-      if (ready) send({ type: "resize", cols, rows });
+      if (ready) channel?.resize(cols, rows);
     });
     terminal.parser.registerOscHandler(7777, (data) => {
       if (data !== "texsys-command-done") return false;
       window.dispatchEvent(new Event("texsys:terminal:completed"));
       return true;
     });
-    const token = document.querySelector<HTMLMetaElement>('meta[name="tex-studio-token"]')?.content;
-    if (token) {
-      const url = new URL("/api/terminal/ws", window.location.href);
-      url.protocol = url.protocol === "https:" ? "wss:" : "ws:";
-      socket = new WebSocket(url, ["texsys-terminal-v1", token]);
-      socket.binaryType = "arraybuffer";
-      socket.onopen = () => {
-        fit();
-        send({ type: "start", shell: profile, command, cols: terminal.cols, rows: terminal.rows });
-      };
-      socket.onmessage = (event) => {
-        if (event.data instanceof ArrayBuffer) {
-          const data = new Uint8Array(event.data);
-          terminal.write(data, () => {
-            if (!disposed) send({ type: "ack", bytes: data.length });
-          });
-          return;
-        }
-        const message = JSON.parse(event.data);
-        if (message.type === "ready") {
-          ready = true;
-          terminal.options.disableStdin = false;
-          onReady(id, { pid: message.pid, shell: message.shell, commandLine: message.commandLine });
-          setStatus("");
-          send({ type: "resize", cols: terminal.cols, rows: terminal.rows });
-        } else if (message.type === "exit") {
-          completed = true;
-          terminal.options.disableStdin = true;
-          setStatus(t("终端已退出（{code}）。", { code: message.code }));
-          window.dispatchEvent(new Event("texsys:terminal:completed"));
-        } else if (message.type === "error") {
-          completed = true;
-          setStatus(localizeError(message.message));
-        }
-      };
-      socket.onclose = () => {
-        ready = false;
-        terminal.options.disableStdin = true;
-        if (!completed) setStatus(t("终端连接已断开，请新建终端。"));
-      };
-    } else {
-      setStatus(t("终端服务不可用。"));
-    }
 
     return () => {
-      disposed = true;
       observer.disconnect();
-      if (socket) {
-        socket.onopen = socket.onmessage = socket.onclose = null;
-        send({ type: "close" });
-        socket.close();
-      }
+      channel?.close();
       controls.delete(id);
       view.current = null;
       terminal.dispose();

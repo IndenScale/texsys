@@ -529,14 +529,9 @@ function Workspace({
     [canRepeat, canRun, hasScenarios, lastOperation, openView, registerRunCommands, submit],
   );
   const exportArtifact = async (path: string, name: string) => {
-    const token =
-      document.querySelector<HTMLMetaElement>('meta[name="tex-studio-token"]')?.content ?? "";
     try {
-      const response = await fetch(`/api/artifact?path=${encodeURIComponent(path)}`, {
-        headers: { "X-Tex-Studio-Token": token },
-      });
-      if (!response.ok) throw new Error(t("无法读取导出文件"));
-      download(await response.blob(), name);
+      const blob = await api<Blob>(`/api/artifact?path=${encodeURIComponent(path)}&format=blob`);
+      download(blob, name, blob.type);
       notify(t("已导出 {0}", { "0": name }));
     } catch (error) {
       notify(String(error), true);

@@ -1,4 +1,5 @@
 import "./monaco-locale";
+import { getStudioHost, setStudioHost, studioApi as api, type StudioHost } from "./studio-host";
 import { EditorTitlebarActions } from "./EditorTabRow";
 import React, { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -64,26 +65,6 @@ import {
 import { t, useLocale, getLocale, localizeError } from "./i18n";
 import "./studio.css";
 
-const token =
-  document.querySelector<HTMLMetaElement>('meta[name="tex-studio-token"]')?.content ?? "";
-async function api<T>(path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
-  const response = await fetch(path, {
-    signal,
-    method: body === undefined ? "GET" : "POST",
-    headers: {
-      "X-Tex-Studio-Token": token,
-      ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  const data = await response.json();
-  if (!response.ok)
-    throw new Error(
-      data.error ? localizeError(data.error) : t("请求失败（HTTP {0}）。", { 0: response.status }),
-    );
-  return data as T;
-}
-
 class WorkbenchBoundary extends Component<
   { children: React.ReactNode; fallback?: React.ReactNode },
   { error: string }
@@ -126,20 +107,19 @@ function TaskPanel({
   }, [initialJob]);
   useEffect(() => {
     if (!job) return;
-    let valid = true;
-    fetch(`/api/artifact?path=${encodeURIComponent(job.log)}`, {
-      headers: { "X-Tex-Studio-Token": token },
-    })
-      .then((response) => response.text())
+    const controller = new AbortController();
+    api<string>(
+      `/api/artifact?path=${encodeURIComponent(job.log)}&format=text`,
+      undefined,
+      controller.signal,
+    )
       .then((value) => {
-        if (valid) setLog(value);
+        if (!controller.signal.aborted) setLog(value);
       })
       .catch(() => {
-        if (valid) setLog(t("日志暂时不可读。"));
+        if (!controller.signal.aborted) setLog(t("日志暂时不可读。"));
       });
-    return () => {
-      valid = false;
-    };
+    return () => controller.abort();
   }, [job?.id, job?.state, state.jobs]);
   return (
     <section className="task-panel" aria-label={t("后台任务")}>
@@ -752,10 +732,14 @@ function Studio({
         openCommands("recent");
         break;
       case "file.newWindow":
-        window.open("/?workspace=empty", "_blank", "noopener");
+        void getStudioHost()
+          .workspace.newWindow()
+          .catch((error) => notify(localizeError(String(error)), true));
         break;
       case "file.openProject":
-        window.location.assign("/?workspace=project");
+        void getStudioHost()
+          .workspace.openProject()
+          .catch((error) => notify(localizeError(String(error)), true));
         break;
       case "file.autoSave":
         updateUserPreferences({ autoSave: !autoSave });
@@ -1747,6 +1731,7 @@ function Studio({
 export function startStudio(
   plugins: WorkbenchPlugin[],
   chrome: StudioChrome = { nativeMenu: false, windowControls: "external" },
+  host?: StudioHost,
 ) {
   const seen = new Set<string>();
   for (const plugin of plugins) {
@@ -1754,11 +1739,8 @@ export function startStudio(
       throw new Error("Incompatible or duplicate Studio frontend contribution.");
     seen.add(plugin.manifest.id);
   }
-  const requested = new URLSearchParams(window.location.search).get("workspace");
-  const serverDefault = document.querySelector<HTMLMetaElement>(
-    'meta[name="tex-studio-workspace"]',
-  )?.content;
-  const emptyWorkspace = (requested ?? serverDefault) === "empty";
+  if (host) setStudioHost(host);
+  const emptyWorkspace = getStudioHost().workspace.initialKind() === "empty";
   createRoot(document.getElementById("root")!).render(
     <Studio plugins={plugins} chrome={chrome} emptyWorkspace={emptyWorkspace} />,
   );

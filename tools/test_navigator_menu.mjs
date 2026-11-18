@@ -703,14 +703,19 @@ test("local workspace view actions and closing all editors preserve the workspac
     "./SourceEditor": { SourceEditor: () => null, revealSourceOutline: () => {} },
     "./MarkdownEditor": { MarkdownEditor: () => null },
     "./MarkdownPreview": { MarkdownPreview: () => null },
-    "./welcome-files": {
-      readLocalRecents: async () => [],
-      rememberLocalEntry: async () => [],
-      forgetLocalEntry: async () => [],
-      listLocalFolder: async () => [{ kind: "directory", name: "examples" }],
-      readLocalText: async () => "",
-      requestFileAccess: async () => true,
-      localPickers: { showDirectoryPicker: async () => ({ kind: "directory", name: "fixture" }) },
+    "./studio-host": {
+      getStudioHost: () => ({
+        workspace: {
+          receiveEditor: () => undefined,
+          files: {
+            recents: async () => [],
+            remember: async () => [],
+            readExcludes: async () => () => false,
+            listFolder: async () => [{ kind: "directory", name: "examples" }],
+            pickFolder: async () => ({ kind: "directory", name: "fixture" }),
+          },
+        },
+      }),
     },
     "./file-excludes": {
       compileExcludes: () => () => false,

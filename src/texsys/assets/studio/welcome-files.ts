@@ -1,3 +1,6 @@
+import { readWorkspaceExcludes } from "./file-excludes";
+import type { WelcomeFiles } from "./workspace-host";
+
 // Browser-granted handles belong to the welcome workspace, outside the Studio project's API.
 export type LocalFolder = FileSystemDirectoryHandle & {
   values(): AsyncIterable<LocalEntry>;
@@ -7,7 +10,7 @@ type Access = {
   requestPermission(options: { mode: "read" | "readwrite" }): Promise<PermissionState>;
 };
 
-export const localPickers = window as Window & {
+type BrowserPickers = Window & {
   showDirectoryPicker?(options: { mode: "read" }): Promise<LocalFolder>;
   showOpenFilePicker?(): Promise<FileSystemFileHandle[]>;
   showSaveFilePicker?(options: { suggestedName: string }): Promise<FileSystemFileHandle>;
@@ -97,3 +100,58 @@ export async function forgetLocalEntry(id: string): Promise<RecentLocalEntry[]> 
   await recentStorage("readwrite", (store) => store.put(next, recentKey));
   return next;
 }
+
+export const webWelcomeFiles: WelcomeFiles = {
+  async pickFolder() {
+    const pickers = window as BrowserPickers;
+    if (!pickers.showDirectoryPicker) throw new Error("此浏览器不支持打开本地文件夹。");
+    return pickers.showDirectoryPicker({ mode: "read" });
+  },
+  async pickFile() {
+    const pickers = window as BrowserPickers;
+    if (!pickers.showOpenFilePicker) throw new Error("此浏览器不支持打开本地文件。");
+    const [file] = await pickers.showOpenFilePicker();
+    return file;
+  },
+  async pickSave(suggestedName) {
+    const pickers = window as BrowserPickers;
+    if (!pickers.showSaveFilePicker) throw new Error("此浏览器不支持保存本地文件。");
+    return pickers.showSaveFilePicker({ suggestedName });
+  },
+  requestAccess(entry, mode) {
+    return requestFileAccess(entry as LocalEntry, mode);
+  },
+  sameEntry(first, second) {
+    return (first as LocalEntry).isSameEntry(second as LocalEntry);
+  },
+  readText(file) {
+    return readLocalText(file as FileSystemFileHandle);
+  },
+  async writeText(file, value) {
+    const writer = await (file as FileSystemFileHandle).createWritable();
+    try {
+      await writer.write(value);
+      await writer.close();
+    } catch (error) {
+      await writer.abort().catch(() => {});
+      throw error;
+    }
+  },
+  readExcludes(folder) {
+    return readWorkspaceExcludes(folder as LocalFolder);
+  },
+  listFolder(folder, parent, excluded) {
+    return listLocalFolder(folder as LocalFolder, parent, excluded);
+  },
+  resolve(folder, entry) {
+    return (folder as LocalFolder).resolve(entry as LocalEntry);
+  },
+  childFolder(folder, name) {
+    return (folder as LocalFolder).getDirectoryHandle(name);
+  },
+  recents: readLocalRecents,
+  remember(entry) {
+    return rememberLocalEntry(entry as LocalEntry);
+  },
+  forget: forgetLocalEntry,
+};
