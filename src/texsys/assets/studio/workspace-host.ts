@@ -29,7 +29,21 @@ export interface WelcomeFiles {
   forget(id: string): Promise<RecentLocalEntry[]>;
 }
 
+export type NativeMenuGroup = {
+  label: string;
+  items: {
+    id: string;
+    label: string;
+    enabled: boolean;
+    checked?: boolean;
+    separator?: boolean;
+    keys?: string[];
+  }[];
+};
 export interface WorkspaceHost {
+  readonly native?: boolean;
+  setMenu?(menu: { groups: NativeMenuGroup[]; locale: string }): Promise<void>;
+  setDirty?(dirty: boolean): Promise<void>;
   initialKind(): WorkspaceKind;
   newWindow(): Promise<void>;
   openProject(): Promise<void>;

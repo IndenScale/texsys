@@ -1,6 +1,5 @@
 """Project-scoped file browsing, text editing and bounded literal search."""
 
-import hashlib
 import json
 import os
 import re
@@ -14,7 +13,9 @@ from .ai import is_ai_config_path
 from .jsonc import strip_jsonc
 from .preview import ProjectPreview
 
-PROTECTED_DIRECTORIES = {".git", ".hg", ".svn"}
+from .resources import (MAX_PREVIEW_BYTES, file_version, private_output as _private_build_path,
+                        resource_path, stat_version as _stat_version, version)
+
 # VS Code default files.exclude plus product performance skips. Workspace
 # .vscode/settings.json may override each pattern with true (hide) / false (show).
 DEFAULT_EXCLUDES = {
@@ -25,21 +26,12 @@ DEFAULT_EXCLUDES = {
     "**/.ruff_cache": True,
 }
 MAX_FILES = 5000
-MAX_PREVIEW_BYTES = 1024 * 1024
 MAX_SEARCH_MATCHES = 1000
 MAX_SEARCH_BYTES = 32 * 1024 * 1024
 
 
 def private_build_path(root: Path, file: Path, build: str) -> bool:
   return _private_build_path(file, (root / build).resolve())
-
-
-def _private_build_path(file: Path, output: Path) -> bool:
-  if not file.is_relative_to(output):
-    return False
-  parts = file.relative_to(output).parts
-  return bool(parts) and (parts[0].casefold() in {"runs", "dependencies", "studio"}
-                          or any(part.startswith(".") for part in parts))
 
 
 def load_excludes(root: Path) -> dict:
@@ -87,26 +79,8 @@ def exclude_matcher(root: Path):
 
 
 def workspace_path(root: Path, relative: str, build: str, *, missing=False) -> Path:
-  if not isinstance(relative, str) or not relative or "\0" in relative:
-    raise ProjectError("请输入项目内的相对路径。")
-  path = Path(relative)
-  if path.is_absolute() or ".." in path.parts or not path.parts or any(part in PROTECTED_DIRECTORIES for part in path.parts):
-    raise ProjectError("File must be inside the project source workspace.")
-  root = root.resolve()
-  candidate = root / path
-  # Reject aliases even when their target happens to stay inside the workspace.
-  if any((root.joinpath(*path.parts[:i])).is_symlink() for i in range(1, len(path.parts) + 1)):
-    raise ProjectError("不允许通过符号链接访问项目文件。")
-  candidate = candidate.resolve()
-  output = (root / build).resolve()
-  if (candidate == root or not candidate.is_relative_to(root)
-      or candidate == output
-      or _private_build_path(candidate, output)
-      or is_ai_config_path(candidate)
-      or is_agent_config_path(candidate)
-      or (not missing and not candidate.exists())):
-    raise ProjectError("Project file not found.")
-  return candidate
+  return resource_path(root, relative, build, missing=missing,
+                       denied=lambda file: is_ai_config_path(file) or is_agent_config_path(file))
 
 
 def _file_path(root: Path, relative: str, build: str) -> Path:
@@ -165,21 +139,6 @@ def project_files(root: Path, build: str, *, previews: ProjectPreview | None = N
       if len(entries) >= MAX_FILES:
         return {"files": entries, "directories": folders, "truncated": True}
   return {"files": entries, "directories": folders, "truncated": False}
-
-
-def version(content: bytes) -> str:
-  return "sha256:" + hashlib.sha256(content).hexdigest()
-
-
-def file_version(file: Path) -> str:
-  stat = file.stat()
-  if stat.st_size > MAX_PREVIEW_BYTES:
-    return _stat_version(stat)
-  return version(file.read_bytes())
-
-
-def _stat_version(stat) -> str:
-  return "stat:" + hashlib.sha256(repr((stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)).encode()).hexdigest()
 
 
 _UTF8_BOM = b"\xef\xbb\xbf"

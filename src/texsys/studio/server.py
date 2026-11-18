@@ -24,7 +24,7 @@ from .preview import ProjectPreview
 from .files import MAX_PREVIEW_BYTES, file_operation, project_file, project_files, search_project
 from .finder import host_project_path, reveal_project_file
 from .search import replacement
-from .source_control import (repository, source_branches, source_commit_diff, source_diff, source_history,
+from .source_control import (git_context, repository, source_branches, source_commit_diff, source_diff, source_history,
                              source_operation, source_status, staged_commit_diff, switch_source_branch,
                              verify_source_snapshot)
 from .terminal import TerminalService
@@ -158,7 +158,8 @@ def create_server(runtime: StudioRuntime, port=8710, frontend=None, token=None, 
   agents = AgentService(runtime.root, runtime.build)
 
   project_previews = ProjectPreview(runtime.root, runtime.build, persist_index=True)
-  scene_preview = ScenePreview(runtime.root, runtime.build, previews=project_previews)
+  scene_preview = ScenePreview(runtime.root, runtime.build, previews=project_previews,
+                               denied=lambda file: is_ai_config_path(file) or is_agent_config_path(file))
 
   def scm_root(scope):
     if scope not in {"project", "repository"}:
@@ -252,7 +253,7 @@ def create_server(runtime: StudioRuntime, port=8710, frontend=None, token=None, 
       try:
         if parsed.path == "/api/state":
           query = parse_qs(parsed.query)
-          self._send(200, runtime.state(summary=query.get("summary") == ["1"],
+          self._send(200, runtime.state(summary=query.get("summary") == ["1"], branch=git_context(runtime.root),
                                         plugin_id=query.get("plugin", [None])[0], known=query.get("revision", [""])[0]))
         elif parsed.path == "/api/extensions":
           self._send(200, extensions.state(runtime.root))

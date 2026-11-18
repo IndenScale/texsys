@@ -24,24 +24,6 @@ class Conflict(ProjectError):
   pass
 
 
-def git_context(root: Path) -> dict:
-  """Read project Git identity without changing checkout or treating input digests as branches."""
-  try:
-    branch = subprocess.run(["git", "-C", str(root), "symbolic-ref", "--quiet", "--short", "HEAD"],
-                            capture_output=True, text=True, timeout=2, check=False)
-    if branch.returncode == 0:
-      return {"kind": "branch", "name": branch.stdout.strip()}
-    if branch.returncode == 1:
-      commit = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
-                              capture_output=True, text=True, timeout=2, check=False)
-      if commit.returncode == 0:
-        return {"kind": "detached", "name": commit.stdout.strip()}
-      return {"kind": "unavailable"}
-    return {"kind": "unversioned"}
-  except (OSError, subprocess.TimeoutExpired):
-    return {"kind": "unavailable"}
-
-
 def input_records(root: Path) -> list[dict]:
   project = inspect_project(root)
   if project is None:
@@ -202,7 +184,7 @@ class StudioRuntime:
       write_json(self.directory / "jobs" / identity / "job.json", job)
       self.processes.pop(identity)
 
-  def state(self, *, summary=False, plugin_id=None, known=""):
+  def state(self, *, summary=False, plugin_id=None, known="", branch=None):
     with self.lock:
       self._refresh_jobs()
       jobs = sorted((dict(job) for job in self.jobs.values()), key=lambda item: item["created_at"], reverse=True)
@@ -213,7 +195,7 @@ class StudioRuntime:
       current = revision(self.root)
     state = {"api_version": 1, "project": {"name": self.project.name, "path": str(self.root), "revision": current,
                                          "build_revision": _build_revision(self.root, self.project.build),
-                                         "branch": git_context(self.root)},
+                                         **({"branch": branch} if branch is not None else {})},
              "plugins": [plugin.manifest for plugin in self.plugins.values()], "data": {},
              "jobs": [{**job, "current": job["revision"] == current} for job in jobs],
              "diagnostics": self.diagnostics}
@@ -263,7 +245,7 @@ class StudioRuntime:
                "log": (directory / "worker.log").relative_to(self.root).as_posix()}
         write_json(directory / "job.json", job)
         with (directory / "worker.log").open("w") as log:
-          process = subprocess.Popen([sys.executable, "-m", "texsys.studio.worker", str(directory)],
+          process = subprocess.Popen([sys.executable, "-I", "-m", "texsys.studio.worker", str(directory), str(os.getpid())],
                                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
       except Exception:
         shutil.rmtree(directory, ignore_errors=True)
@@ -292,6 +274,11 @@ class StudioRuntime:
       self.jobs[identity]["state"] = "cancelled"
       self._refresh_jobs()
       return self.jobs[identity]
+
+  def busy(self):
+    with self.lock:
+      self._refresh_jobs()
+      return bool(self.processes)
 
   def close(self):
     for identity in list(self.processes):

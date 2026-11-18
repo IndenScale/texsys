@@ -266,6 +266,7 @@ function Studio({
   emptyWorkspace: boolean;
 }) {
   const locale = useLocale();
+  const workspaceHost = getStudioHost().workspace;
   const welcome = useRef<{ run: (id: string) => void }>(null);
   const [welcomeEditor, setWelcomeEditor] = useState<WelcomeEditorState>();
   const { autoSave, confirmBeforeUnload, editorWordWrap, editorScreenReader } =
@@ -924,19 +925,25 @@ function Studio({
       label: t(group.label),
       items: (group.id === "run"
         ? [...(activeRunCommands ?? []), ...group.items]
-        : emptyWorkspace && group.id === "file"
+        : workspaceHost.native && group.id === "file"
           ? group.items.flatMap((item) =>
               item.id === "file.open"
-                ? [
-                    item,
-                    { id: "file.openFolder", label: "打开文件夹…", icon: "folder" },
-                    { id: "file.openProject", label: "打开已启动的项目", icon: "grid" },
-                  ]
+                ? [item, { id: "file.openProject", label: "打开文件夹…", icon: "folder" }]
                 : [item],
             )
-          : emptyWorkspace && group.id === "help"
-            ? [{ id: "help.welcome", label: "显示欢迎页", icon: "sparkles" }, ...group.items]
-            : group.items
+          : emptyWorkspace && group.id === "file"
+            ? group.items.flatMap((item) =>
+                item.id === "file.open"
+                  ? [
+                      item,
+                      { id: "file.openFolder", label: "打开文件夹…", icon: "folder" },
+                      { id: "file.openProject", label: "打开已启动的项目", icon: "grid" },
+                    ]
+                  : [item],
+              )
+            : emptyWorkspace && group.id === "help"
+              ? [{ id: "help.welcome", label: "显示欢迎页", icon: "sparkles" }, ...group.items]
+              : group.items
       ).map((item) => ({
         ...item,
         label: t(item.label),
@@ -1048,6 +1055,43 @@ function Studio({
                                 : undefined,
     })),
   );
+  const nativeMenu = chrome.nativeMenu
+    ? JSON.stringify({
+        locale,
+        groups: localizedMenus.map((group) => ({
+          label: group.label,
+          items: menuItems
+            .filter((item) => item.group === group.label && !item.searchOnly)
+            .map((item) => ({
+              id: item.id,
+              label: item.label,
+              enabled: !item.disabled,
+              checked: item.checked,
+              separator: item.separator,
+              keys: item.keys,
+            })),
+        })),
+      })
+    : "";
+  useEffect(() => {
+    if (nativeMenu)
+      void workspaceHost
+        .setMenu?.(JSON.parse(nativeMenu))
+        .catch((error) => notify(String(error), true));
+  }, [nativeMenu, workspaceHost, notify]);
+  const workspaceDirty = !!(emptyWorkspace ? welcomeEditor?.dirty : coreHistory.hasUnsavedFiles);
+  useEffect(() => {
+    void workspaceHost.setDirty?.(workspaceDirty);
+  }, [workspaceHost, workspaceDirty]);
+  useEffect(() => {
+    if (!workspaceHost.native) return;
+    const run = (event: Event) => {
+      const id = (event as CustomEvent<string>).detail;
+      if (menuItems.some((item) => item.id === id && !item.disabled)) invokeCommand(id);
+    };
+    window.addEventListener("texsys:desktop-command", run);
+    return () => window.removeEventListener("texsys:desktop-command", run);
+  });
   const showEditorPicker = (items: EditorPickerItem[]) => {
     setEditorPickerItems(items);
     openCommands("editors");

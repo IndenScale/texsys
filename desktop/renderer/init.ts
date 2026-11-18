@@ -1,0 +1,174 @@
+import { startStudio as startWorkbench } from "../../src/texsys/assets/studio/host";
+import { StudioRequestError, type StudioHost } from "../../src/texsys/assets/studio/studio-host";
+import { localizeError } from "../../src/texsys/assets/studio/i18n";
+import type { WorkbenchPlugin } from "../../src/texsys/assets/studio/sdk";
+import type {
+  LocalEntry,
+  RecentLocalEntry,
+  WorkspaceKind,
+} from "../../src/texsys/assets/studio/workspace-host";
+import type { TerminalEvents, TerminalStart } from "../../src/texsys/assets/studio/studio-streams";
+import type { StudioMethod } from "../../src/texsys/assets/studio/studio-routes";
+
+type Ref = LocalEntry & { id?: string };
+type Reply = { ok: true; value: unknown } | { ok: false; status: number; error: string };
+type Event =
+  | { type: "command"; id: string }
+  | { type: "transfer"; value: unknown; key: string }
+  | {
+      type: "terminal";
+      id: string;
+      event:
+        | { type: "data"; bytes: Uint8Array }
+        | { type: "ready"; pid: number; shell: string; commandLine: string }
+        | { type: "exit"; code: number }
+        | { type: "error"; message: string };
+    };
+type NativeBridge = {
+  info: { kind: WorkspaceKind; platform: string };
+  version: number;
+  operations: Record<StudioMethod, (params: unknown, id: string) => Promise<Reply>>;
+  workspace: Record<string, (params?: unknown) => Promise<Reply>>;
+  subscribe(fn: (event: Event) => void): () => void;
+  abort(id: string): void;
+};
+function value<T>(reply: Reply): T {
+  if (!reply.ok) throw new StudioRequestError(localizeError(reply.error), reply.status);
+  return reply.value as T;
+}
+export function startStudio(plugins: WorkbenchPlugin[]) {
+  const native = (window as Window & { studioHost?: NativeBridge }).studioHost;
+  if (native?.version !== 1) throw new Error("Incompatible Tex Studio desktop preload.");
+  const action = async <T = void>(name: string, params?: unknown) =>
+    value<T>(await native.workspace[name](params));
+  const terminalEvents = new Map<string, TerminalEvents>();
+  let receive: ((value: unknown) => void) | undefined;
+  native.subscribe((message) => {
+    if (message.type === "command")
+      window.dispatchEvent(new CustomEvent("texsys:desktop-command", { detail: message.id }));
+    if (message.type === "transfer" && receive) {
+      let accepted = false;
+      try {
+        receive(message.value);
+        accepted = true;
+      } finally {
+        void action("editorReceived", { key: message.key, accepted });
+      }
+    }
+    if (message.type !== "terminal") return;
+    const events = terminalEvents.get(message.id);
+    if (!events) return;
+    const event = message.event;
+    if (event.type === "ready") events.ready(event);
+    if (event.type === "data")
+      events.data(new Uint8Array(event.bytes), () => {
+        void action("terminalAck", { id: message.id, bytes: event.bytes.length }).catch(() => {});
+      });
+    if (event.type === "exit") {
+      events.exit(event.code);
+      terminalEvents.delete(message.id);
+    }
+    if (event.type === "error") events.error(event.message);
+  });
+  const workspace: StudioHost["workspace"] = {
+    initialKind: () => native.info.kind,
+    newWindow: () => action("newWindow"),
+    openProject: () => action("openFolder"),
+    native: true,
+    setMenu: (menu) => action("menu", menu),
+    setDirty: (dirty) => action("dirty", { dirty }),
+    sendEditor: (_workspace, draft) => action("sendEditor", { draft }),
+    receiveEditor(fn) {
+      receive = fn;
+      void action("receiveEditor");
+      return () => {
+        if (receive === fn) receive = undefined;
+      };
+    },
+    files: {
+      async pickFolder() {
+        await action("openFolder");
+        return undefined;
+      },
+      pickFile: () => action("pickFile"),
+      pickSave: (name) => action("pickSave", { name }),
+      async requestAccess(entry) {
+        if (entry.kind === "directory") {
+          await action("openRecent", { id: (entry as Ref).id });
+          return false;
+        }
+        return true;
+      },
+      async sameEntry(a, b) {
+        return (a as Ref).id === (b as Ref).id;
+      },
+      readText: (file) => action("readText", { id: (file as Ref).id }),
+      writeText: (file, content) => action("writeText", { id: (file as Ref).id, content }),
+      recents: () => action<RecentLocalEntry[]>("recents"),
+      remember: (entry) => action("remember", { id: (entry as Ref).id }),
+      forget: (id) => action("forget", { id }),
+      // Desktop directories become ordinary workspace bindings in Main, including recent folders.
+      async readExcludes() {
+        throw new Error("Expected a bound workspace directory.");
+      },
+      async listFolder() {
+        throw new Error("Expected a bound workspace directory.");
+      },
+      async resolve() {
+        return null;
+      },
+      async childFolder() {
+        throw new Error("Expected a bound workspace directory.");
+      },
+    },
+  };
+  const host: StudioHost = {
+    workspace,
+    streams: {
+      htmlPreviewUrl: "studio://preview/html",
+      openTerminal(options: TerminalStart, events: TerminalEvents) {
+        const id = crypto.randomUUID();
+        terminalEvents.set(id, events);
+        void action("terminalOpen", { id, options }).catch((e) => {
+          terminalEvents.delete(id);
+          events.error(e.message);
+          events.disconnected();
+        });
+        let pending = 0;
+        return {
+          write(bytes) {
+            if (!terminalEvents.has(id) || pending + bytes.length > 128 * 1024) return false;
+            pending += bytes.length;
+            void action("terminalWrite", { id, bytes })
+              .catch((e) => events.error(e.message))
+              .finally(() => {
+                pending -= bytes.length;
+              });
+            return true;
+          },
+          resize(cols, rows) {
+            void action("terminalResize", { id, cols, rows }).catch(() => {});
+          },
+          close() {
+            terminalEvents.delete(id);
+            void action("terminalClose", { id }).catch(() => {});
+          },
+        };
+      },
+    },
+    async request({ method, ...params }, signal) {
+      signal?.throwIfAborted();
+      const id = crypto.randomUUID(),
+        abort = () => native.abort(id);
+      signal?.addEventListener("abort", abort, { once: true });
+      try {
+        const reply = await native.operations[method](params, id);
+        signal?.throwIfAborted();
+        return value(reply);
+      } finally {
+        signal?.removeEventListener("abort", abort);
+      }
+    },
+  };
+  startWorkbench(plugins, { nativeMenu: true, windowControls: "external" }, host);
+}

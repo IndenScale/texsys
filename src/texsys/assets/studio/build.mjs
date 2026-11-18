@@ -13,6 +13,8 @@ const code = [
 ].join("\n");
 const shared = {
   bundle: true,
+  metafile: !!input.watchInputs,
+  absWorkingDir: input.root,
   platform: "browser",
   format: "iife",
   target: "es2022",
@@ -25,7 +27,7 @@ const workers = {
   "monaco-editor/editor/editor.worker.js": "studio-editor-worker",
   "monaco-editor/language/json/json.worker.js": "studio-json-worker",
 };
-await Promise.all([
+const builds = await Promise.all([
   esbuild.build({
     ...shared,
     entryPoints: Object.fromEntries(
@@ -57,3 +59,15 @@ await Promise.all([
     ],
   }),
 ]);
+
+if (input.watchInputs) {
+  const inputs = new Set();
+  for (const build of builds) {
+    for (const resolved of Object.keys(build.metafile.inputs)) {
+      if (resolved.startsWith("studio-editor-worker:") || resolved === "<stdin>") continue;
+      const file = path.resolve(input.root, resolved);
+      if (!file.split(path.sep).includes("node_modules")) inputs.add(file);
+    }
+  }
+  fs.writeFileSync(path.join(input.output, "watch-inputs.json"), JSON.stringify([...inputs]));
+}

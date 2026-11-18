@@ -98,7 +98,7 @@ const PERMISSION_MODES = [
     value: "full",
     label: "完全访问权限",
     icon: "shield-alert",
-    detail: "访问容器内的文件和网络时不请求批准",
+    detail: "访问运行账户可用的文件和网络时不请求批准",
   },
   {
     value: "custom",

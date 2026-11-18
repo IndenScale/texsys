@@ -17,6 +17,24 @@ MAX_CHANGES = 2000
 MAX_COMMIT_DRAFT_DIFF_BYTES = 48 * 1024
 
 
+def git_context(root: Path) -> dict:
+  """Read project Git identity without changing checkout or treating input digests as branches."""
+  try:
+    branch = subprocess.run(["git", "-C", str(root), "symbolic-ref", "--quiet", "--short", "HEAD"],
+                            capture_output=True, text=True, timeout=2, check=False)
+    if branch.returncode == 0:
+      return {"kind": "branch", "name": branch.stdout.strip()}
+    if branch.returncode == 1:
+      commit = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, timeout=2, check=False)
+      if commit.returncode == 0:
+        return {"kind": "detached", "name": commit.stdout.strip()}
+      return {"kind": "unavailable"}
+    return {"kind": "unversioned"}
+  except (OSError, subprocess.TimeoutExpired):
+    return {"kind": "unavailable"}
+
+
 def git(root: Path, *arguments: str, accepted=(0,), output_limit=8 * 1024 * 1024, truncate=False,
         index_file: Path | None = None) -> bytes:
   # Spool stdout to disk so a large binary/text diff cannot exhaust the API process.

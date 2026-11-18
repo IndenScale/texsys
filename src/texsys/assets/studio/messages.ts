@@ -810,6 +810,8 @@ export const englishMessages: Record<string, string> = {
   "未命名-{0}": "Untitled-{0}",
   新建窗口: "New Window",
   尚未打开文件夹: "No folder open",
+  "打开工程目录后可使用工程检查、模型和专业图纸。":
+    "Open a project folder to use engineering checks, models and discipline drawings.",
   打开已启动的项目: "Open Local Project",
   欢迎: "Welcome",
   显示欢迎页: "Show Welcome",
@@ -1833,10 +1835,10 @@ export const englishMessages: Record<string, string> = {
   文件和文件夹: "Files and folders",
   终端命令: "Terminal commands",
   互联网: "Internet",
-  "读取、创建、修改或删除容器可访问的文件，包括挂载目录。":
-    "Read, create, edit, or delete files accessible to the container, including mounted directories.",
-  "在容器内运行命令、安装软件或更改设置。":
-    "Run commands, install software, or change settings in the container.",
+  "读取、创建、修改或删除运行智能体的账户能访问的文件，包括工作区以外的文件。":
+    "Read, create, edit, or delete files accessible to the account running the agent, including files outside the workspace.",
+  "以运行智能体的账户执行终端命令、安装软件或更改设置。":
+    "Run commands, install software, or change settings as the account running the agent.",
   "访问网站，并通过网络发送和接收数据。":
     "Visit websites and send or receive data over the network.",
   "这可能导致数据丢失或泄露。你可以随时切回「请求批准」。":
@@ -1848,8 +1850,8 @@ export const englishMessages: Record<string, string> = {
   "自定义 (config.toml)": "Custom (config.toml)",
   "在工作区内编辑，需提权时请求批准": "Edit in the workspace and ask before escalating privileges",
   检测到风险操作时请求批准: "Ask for approval when a risky action is detected",
-  访问容器内的文件和网络时不请求批准:
-    "Access files and the network in the container without approval",
+  访问运行账户可用的文件和网络时不请求批准:
+    "Access files and the network available to the account running the agent without approval",
   "使用 config.toml 中定义的权限": "Use permissions defined in config.toml",
   了解更多: "Learn more",
   "「帮我批准」使用内核的实验性自动审查。权限只作用于当前会话。":

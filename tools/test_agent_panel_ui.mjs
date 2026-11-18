@@ -474,7 +474,7 @@ test("the plus command applies Plan in read-only and permissions can be restored
   const warning = $('dialog[role="alertdialog"]');
   assert.ok(warning?.open);
   assert.equal(document.activeElement, button("取消"));
-  assert.match(warning.textContent, /挂载目录/);
+  assert.match(warning.textContent, /运行智能体的账户能访问的文件，包括工作区以外的文件/);
   assert.equal(
     api.posts("/api/agent/mode").some(({ mode }) => mode === "full"),
     false,

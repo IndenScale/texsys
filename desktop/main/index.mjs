@@ -1,0 +1,625 @@
+import { app, BrowserWindow, dialog, ipcMain, protocol, session } from "electron";
+import { execFile } from "node:child_process";
+import { createHash, randomUUID } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { SidecarPool } from "./sidecar.mjs";
+import { handleFiles } from "./files.mjs";
+import { handleSearch } from "./search.mjs";
+import { handleGit } from "./git.mjs";
+import { handleTerminal, openPty } from "./terminal.mjs";
+import { createAgentService } from "./agent/index.mjs";
+import { handleAi } from "./ai.mjs";
+import { handleExtensions } from "./extensions.mjs";
+import { appUrl, previewUrl, serveAsset } from "./protocol.mjs";
+import { pythonExecutable, renderer } from "./paths.mjs";
+import { Recents, fileId } from "./recents.mjs";
+import { installMenu } from "./menus.mjs";
+import { serialize } from "node:v8";
+
+protocol.registerSchemesAsPrivileged([
+  {
+    scheme: "studio",
+    privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true },
+  },
+]);
+const windows = new Map(),
+  transfers = new Map(),
+  queues = new Map();
+let pool,
+  recents,
+  allowedMethods,
+  quitting = false;
+const fail = (message, status = 400) => Object.assign(new Error(message), { status });
+function byFrame(event) {
+  const r = windows.get(event.sender.id);
+  if (!r || event.senderFrame !== event.sender.mainFrame || event.senderFrame.url !== appUrl)
+    throw fail("Unauthorized Studio frame.", 403);
+  return r;
+}
+function send(r, event) {
+  if (r && !r.disposed && !r.window.isDestroyed())
+    r.window.webContents.send("studio:event", r.binding, event);
+}
+function inOrder(key, fn) {
+  const previous = queues.get(key) || Promise.resolve();
+  const run = previous.catch(() => {}).then(fn);
+  queues.set(key, run);
+  run
+    .finally(() => {
+      if (queues.get(key) === run) queues.delete(key);
+    })
+    .catch(() => {});
+  return run;
+}
+function external(url) {
+  let target;
+  try {
+    target = new URL(url);
+  } catch {
+    return;
+  }
+  if (!["https:", "http:"].includes(target.protocol) || target.username || target.password) return;
+  if (process.platform === "darwin")
+    execFile("/usr/bin/open", ["-a", "Google Chrome", target.href], () => {});
+  else
+    execFile(
+      process.platform === "win32" ? "chrome.exe" : "google-chrome",
+      [target.href],
+      () => {},
+    );
+}
+function lookupRoot(folder) {
+  if (typeof folder !== "string" || !path.isAbsolute(folder)) throw fail("Choose a local folder.");
+  const root = fs.realpathSync(folder);
+  if (!fs.statSync(root).isDirectory()) throw fail("Choose a directory.");
+  return root;
+}
+function newBinding(win, root) {
+  return {
+    window: win,
+    root,
+    binding: randomUUID(),
+    dirty: false,
+    menu: null,
+    ref: null,
+    info: null,
+    agents: null,
+    rights: new Map(),
+    terminals: new Map(),
+    requests: new Map(),
+    disposed: false,
+  };
+}
+async function dispose(r) {
+  if (r.disposed) return;
+  r.disposed = true;
+  for (const c of r.requests.values()) c.abort();
+  for (const transfer of transfers.values())
+    if (transfer.source === r || transfer.target === r) transfer.cancel("Editor window closed.");
+  const cleanup = [...r.terminals.values()].map((pty) =>
+    Promise.resolve(pty).then((p) => p.close()),
+  );
+  r.terminals.clear();
+  if (r.agents) cleanup.push(Promise.resolve(r.agents.close()));
+  if (r.ref) cleanup.push(r.ref.release());
+  await Promise.allSettled(cleanup);
+}
+function installActiveMenu(r) {
+  installMenu(
+    r,
+    recents,
+    (file) =>
+      void switchFolder(r, file).catch((error) => dialog.showErrorBox("Tex Studio", error.message)),
+    send,
+    () => openWindow(),
+  );
+}
+function canLeave(r) {
+  if (!r.dirty) return true;
+  const en = r.menu?.locale === "en";
+  const response = dialog.showMessageBoxSync(r.window, {
+    type: "warning",
+    message: en ? "The workspace has unsaved changes." : "工作区有未保存修改。",
+    buttons: en
+      ? ["Continue Editing", "Save", "Discard Changes"]
+      : ["继续编辑", "保存", "放弃修改"],
+    defaultId: 0,
+    cancelId: 0,
+  });
+  if (response === 1) send(r, { type: "command", id: r.root ? "file.saveAll" : "document.save" });
+  return response === 2;
+}
+async function switchFolder(r, folder) {
+  const root = lookupRoot(folder);
+  if (!r) return openWindow(root);
+  if (r.disposed || r.root === root || !canLeave(r)) return;
+  const win = r.window;
+  // Revoking the old binding precedes navigation; outstanding messages cannot acquire the new directory.
+  const next = newBinding(win, root);
+  windows.set(win.webContents.id, next);
+  await dispose(r);
+  if (win.isDestroyed()) return;
+  recents.remember(root, "directory");
+  await win.loadURL(appUrl);
+}
+function openWindow(folder = null) {
+  const root = folder ? lookupRoot(folder) : null;
+  const win = new BrowserWindow({
+    title: "Tex Studio",
+    width: 1360,
+    height: 860,
+    minWidth: 650,
+    minHeight: 420,
+    show: false,
+    webPreferences: {
+      preload: path.join(renderer, "preload.cjs"),
+      contextIsolation: true,
+      nodeIntegration: false,
+      sandbox: true,
+      webSecurity: true,
+      webviewTag: false,
+    },
+  });
+  const id = win.webContents.id;
+  const r = newBinding(win, root);
+  windows.set(id, r);
+  if (root) recents.remember(root, "directory");
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    external(url);
+    return { action: "deny" };
+  });
+  win.webContents.on("will-navigate", (event) => {
+    if (event.url !== appUrl) {
+      event.preventDefault();
+      external(event.url);
+    }
+  });
+  win.webContents.on("will-attach-webview", (e) => e.preventDefault());
+  win.webContents.on("will-frame-navigate", (event) => {
+    const url = event.url;
+    if (url !== appUrl && url !== previewUrl && url !== "about:blank") event.preventDefault();
+  });
+  win.webContents.on("will-prevent-unload", (event) => {
+    const current = windows.get(id);
+    if (quitting || !current?.dirty || canLeave(current)) event.preventDefault();
+  });
+  win.on("close", (event) => {
+    const current = windows.get(id);
+    if (!quitting && current?.dirty) {
+      if (!canLeave(current)) event.preventDefault();
+      else current.dirty = false;
+    }
+  });
+  win.on("closed", () => {
+    const current = windows.get(id);
+    windows.delete(id);
+    if (current) void dispose(current);
+    if (!windows.size && !quitting) installActiveMenu();
+  });
+  win.on("focus", () => installActiveMenu(windows.get(id)));
+  win.once("ready-to-show", () => win.show());
+  void win.loadURL(appUrl).catch((error) => {
+    if (!win.isDestroyed()) dialog.showErrorBox("Tex Studio", error.message);
+  });
+  return r;
+}
+async function context(r, signal) {
+  const domain = (method, params = {}) => {
+    if (!r.root || r.disposed || signal.aborted) throw fail("Workspace is not available.", 409);
+    r.ref ??= pool.acquire(r.root);
+    return r.ref.request(method, params, method === "workspace.info" ? undefined : signal);
+  };
+  let info = null,
+    problem = null;
+  if (r.root && fs.existsSync(path.join(r.root, "texsys.toml"))) {
+    try {
+      r.info ??= domain("workspace.info");
+      info = await r.info;
+    } catch (error) {
+      r.info = null;
+      problem = error.message;
+    }
+  }
+  return {
+    root: r.root,
+    build: info?.build ?? null,
+    info,
+    problem,
+    domain,
+    signal,
+    windowId: r.window.id,
+  };
+}
+async function dispatch(r, method, params, signal) {
+  if (r.disposed || signal.aborted) throw fail("Workspace changed.", 409);
+  if (method.startsWith("workspace.")) return windowAction(r, method.slice(10), params);
+  if (!allowedMethods.has(method)) throw fail("Unknown Studio operation.", 404);
+  const ctx = await context(r, signal);
+  const { query = {}, body, jobId } = params;
+  if (
+    !query ||
+    typeof query !== "object" ||
+    Array.isArray(query) ||
+    Object.values(query).some((v) => typeof v !== "string")
+  )
+    throw fail("Invalid query.");
+  if (body !== undefined && (!body || typeof body !== "object" || Array.isArray(body)))
+    throw fail("Invalid request body.");
+  if (r.disposed || signal.aborted) throw fail("Workspace changed.", 409);
+  if (method.startsWith("agent.")) {
+    r.agents ??= createAgentService({ root: r.root, build: ctx.build, windowId: r.window.id });
+    return r.agents.request(method, query, body, signal);
+  }
+  if (method.startsWith("ai.")) return handleAi(ctx, method, query, body);
+  if (method.startsWith("extensions.")) return handleExtensions(ctx, method, query, body);
+  if (!r.root) throw fail("Open a workspace folder first.");
+  if (method === "domain.state") {
+    const branch = await handleGit(ctx, "git.branchIdentity", {}, undefined);
+    if (ctx.info) return ctx.domain(method, { query, branch });
+    const state = {
+      api_version: 1,
+      project: { name: path.basename(r.root) || r.root, path: r.root, revision: "", branch },
+      plugins: [],
+      data: {},
+      jobs: [],
+      diagnostics: ctx.problem ? [{ message: ctx.problem }] : [],
+    };
+    if (query.summary !== "1") return state;
+    const tag = createHash("sha256").update(JSON.stringify(state)).digest("hex");
+    return tag === query.revision
+      ? { status: "unchanged", poll_revision: tag }
+      : { ...state, poll_revision: tag };
+  }
+  if (method.startsWith("domain.")) {
+    if (!ctx.info) throw fail(ctx.problem || "Open a texsys project for this operation.");
+    return ctx.domain(method, { query, body, jobId });
+  }
+  if (method.startsWith("files.") || method === "artifacts.read")
+    return handleFiles(ctx, method, query, body);
+  if (method.startsWith("search.")) return handleSearch(ctx, method, query, body);
+  if (method.startsWith("git.")) return handleGit(ctx, method, query, body);
+  if (method === "terminal.run") return handleTerminal(ctx, method, query, body);
+  throw fail("Unknown Studio operation.", 404);
+}
+function grant(r, file) {
+  const absolute = path.resolve(file);
+  const parent = fs.realpathSync(path.dirname(absolute));
+  const canonical = path.join(parent, path.basename(absolute));
+  if (
+    fs.existsSync(canonical) &&
+    (fs.lstatSync(canonical).isSymbolicLink() || !fs.statSync(canonical).isFile())
+  )
+    throw fail("Choose a regular text file.");
+  const id = fileId(canonical);
+  r.rights.set(id, { file: canonical, version: null });
+  return { id, kind: "file", name: path.basename(canonical) };
+}
+function fileGrant(r, id) {
+  let right = r.rights.get(id);
+  if (!right) {
+    const saved = recents.entries().find((entry) => entry.id === id && entry.kind === "file");
+    if (saved) {
+      grant(r, saved.path);
+      right = r.rights.get(id);
+    }
+  }
+  if (!right) throw fail("File access is no longer available.", 403);
+  const parent = fs.realpathSync(path.dirname(right.file));
+  if (
+    path.join(parent, path.basename(right.file)) !== right.file ||
+    fs.lstatSync(right.file, { throwIfNoEntry: false })?.isSymbolicLink()
+  )
+    throw fail("File path changed.", 409);
+  return right;
+}
+function readGranted(right) {
+  const fd = fs.openSync(right.file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
+  try {
+    const stat = fs.fstatSync(fd);
+    if (!stat.isFile() || stat.size > 1024 * 1024) throw fail("文件超过 1 MiB，暂不提供文本编辑。");
+    const buf = fs.readFileSync(fd);
+    if (buf.length > 1024 * 1024 || buf.includes(0)) throw fail("该文件不能以 UTF-8 文本编辑。");
+    const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(buf);
+    return { text, version: createHash("sha256").update(buf).digest("hex") };
+  } finally {
+    fs.closeSync(fd);
+  }
+}
+async function windowAction(r, key, p) {
+  switch (key) {
+    case "newWindow":
+      openWindow();
+      return;
+    case "openFolder": {
+      const selected = await dialog.showOpenDialog(r.window, { properties: ["openDirectory"] });
+      if (!selected.canceled && selected.filePaths[0]) await switchFolder(r, selected.filePaths[0]);
+      return;
+    }
+    case "recents":
+      return recents.view();
+    case "openRecent": {
+      const item = recents.entries().find((e) => e.kind === "directory" && e.id === p.id);
+      if (!item) throw fail("Recent project no longer exists.", 404);
+      return switchFolder(r, item.path);
+    }
+    case "forget":
+      return recents.forget(p.id);
+    case "remember":
+      return recents.remember(fileGrant(r, p.id).file, "file");
+    case "pickFile":
+    case "pickSave": {
+      const save = key === "pickSave";
+      const picked = save
+        ? await dialog.showSaveDialog(r.window, {
+            defaultPath: path.basename(String(p.name || "untitled.txt")),
+          })
+        : await dialog.showOpenDialog(r.window, { properties: ["openFile"] });
+      const file = save ? picked.filePath : picked.filePaths?.[0];
+      if (picked.canceled || !file || r.disposed) return;
+      const entry = grant(r, file);
+      if (save && fs.existsSync(file))
+        r.rights.get(entry.id).version = readGranted(r.rights.get(entry.id)).version;
+      return entry;
+    }
+    case "readText": {
+      const right = fileGrant(r, p.id),
+        read = readGranted(right);
+      right.version = read.version;
+      return read.text;
+    }
+    case "writeText": {
+      if (
+        typeof p.content !== "string" ||
+        Buffer.byteLength(p.content) > 1024 * 1024 ||
+        p.content.includes("\0")
+      )
+        throw fail("Invalid text content.");
+      const right = fileGrant(r, p.id);
+      return inOrder(right.file, async () => {
+        if (r.disposed) throw fail("Workspace changed.", 409);
+        if (right.version !== null) {
+          if (!fs.existsSync(right.file) || readGranted(right).version !== right.version)
+            throw fail("File changed on disk.", 409);
+          const tmp = path.join(path.dirname(right.file), ".tex-studio-" + randomUUID());
+          try {
+            fs.writeFileSync(tmp, p.content, { flag: "wx", mode: fs.statSync(right.file).mode });
+            fs.renameSync(tmp, right.file);
+          } finally {
+            fs.rmSync(tmp, { force: true });
+          }
+        } else fs.writeFileSync(right.file, p.content, { flag: "wx" });
+        right.version = createHash("sha256").update(p.content).digest("hex");
+      });
+    }
+    case "menu": {
+      if (
+        !Array.isArray(p.groups) ||
+        p.groups.length > 16 ||
+        p.groups.some(
+          (g) =>
+            typeof g.label !== "string" ||
+            !Array.isArray(g.items) ||
+            g.items.length > 512 ||
+            g.items.some(
+              (i) =>
+                typeof i.id !== "string" ||
+                typeof i.label !== "string" ||
+                typeof i.enabled !== "boolean",
+            ),
+        )
+      )
+        throw fail("Invalid menu.");
+      r.menu = p;
+      if (r.window.isFocused()) installActiveMenu(r);
+      return;
+    }
+    case "dirty":
+      r.dirty = p.dirty === true;
+      return;
+    case "sendEditor": {
+      const target = openWindow(r.root);
+      const handleId = p.draft?.document?.handle?.id;
+      if (r.rights.has(handleId)) target.rights.set(handleId, { ...r.rights.get(handleId) });
+      const key = randomUUID();
+      return new Promise((resolve, reject) => {
+        const finish = (accepted, message) => {
+          clearTimeout(timer);
+          transfers.delete(key);
+          if (accepted) resolve();
+          else reject(fail(message || "新窗口无法读取此编辑器。"));
+        };
+        const timer = setTimeout(() => finish(false, "新窗口未确认接收，原编辑器已保留。"), 30000);
+        transfers.set(key, {
+          source: r,
+          target,
+          key,
+          draft: p.draft,
+          finish,
+          cancel: (message) => finish(false, message),
+        });
+      });
+    }
+    case "receiveEditor": {
+      const t = [...transfers.values()].find((item) => item.target === r);
+      if (t) send(r, { type: "transfer", key: t.key, value: t.draft });
+      return;
+    }
+    case "editorReceived": {
+      const t = transfers.get(p.key);
+      if (t?.target !== r) throw fail("Unknown editor transfer.", 403);
+      t.finish(p.accepted === true);
+      return;
+    }
+    case "terminalOpen": {
+      if (!r.root || !validId(p.id) || r.terminals.has(p.id) || r.terminals.size >= 32)
+        throw fail("Terminal is unavailable.");
+      const handle = Promise.resolve().then(() =>
+        openPty({ root: r.root }, p.options, (event) => {
+          send(r, { type: "terminal", id: p.id, event });
+          if (event.type === "exit") r.terminals.delete(p.id);
+        }),
+      );
+      r.terminals.set(p.id, handle);
+      try {
+        await handle;
+      } catch (error) {
+        r.terminals.delete(p.id);
+        throw error;
+      }
+      return;
+    }
+    case "terminalWrite":
+    case "terminalAck":
+    case "terminalResize":
+    case "terminalClose": {
+      const op = r.terminals.get(p.id);
+      if (!op) {
+        if (key === "terminalClose" || key === "terminalAck") return;
+        throw fail("Unknown terminal.");
+      }
+      const pty = await op;
+      if (key === "terminalWrite") {
+        if (!(p.bytes instanceof Uint8Array) || p.bytes.length > 128 * 1024)
+          throw fail("Invalid terminal input.");
+        return pty.write(p.bytes);
+      }
+      if (key === "terminalAck") return pty.ack(p.bytes);
+      if (key === "terminalResize") return pty.resize(p.cols, p.rows);
+      r.terminals.delete(p.id);
+      return pty.close();
+    }
+    default:
+      throw fail("Unknown Studio operation.", 404);
+  }
+}
+function validId(id) {
+  return typeof id === "string" && /^[a-zA-Z0-9-]{1,80}$/.test(id);
+}
+const mutating = new Set([
+  "files.change",
+  "git.change",
+  "git.checkout",
+  "search.replace",
+  "domain.edit",
+  "domain.design",
+  "domain.library",
+  "domain.submitJob",
+  "extensions.recommend",
+]);
+function registerIpc() {
+  ipcMain.on("studio:bootstrap", (event) => {
+    try {
+      const r = byFrame(event);
+      event.returnValue = { binding: r.binding, kind: r.root ? "project" : "empty" };
+    } catch {
+      event.returnValue = null;
+    }
+  });
+  ipcMain.on("studio:abort", (event, binding, id) => {
+    try {
+      const r = byFrame(event);
+      if (r.binding === binding) r.requests.get(id)?.abort();
+    } catch {
+      // The old renderer may have already lost its binding.
+    }
+  });
+  ipcMain.handle("studio:request", async (event, binding, method, params = {}, id) => {
+    let r, controller, onAbort;
+    try {
+      r = byFrame(event);
+      if (r.binding !== binding || r.disposed) throw fail("Workspace changed.", 409);
+      if (
+        typeof method !== "string" ||
+        method.length > 64 ||
+        (id && (!validId(id) || r.requests.has(id))) ||
+        !params ||
+        typeof params !== "object" ||
+        Array.isArray(params) ||
+        serialize(params).length > 8 * 1024 * 1024
+      )
+        throw fail("Invalid Studio request.");
+      controller = new AbortController();
+      if (id) r.requests.set(id, controller);
+      const call = () => dispatch(r, method, params, controller.signal);
+      const work = mutating.has(method) ? inOrder(r.root, call) : call();
+      const aborted = new Promise((_, reject) => {
+        onAbort = () => reject(fail("Operation cancelled.", 499));
+        controller.signal.addEventListener("abort", onAbort, { once: true });
+      });
+      const result = await Promise.race([work, aborted]);
+      return { ok: true, value: result };
+    } catch (error) {
+      return {
+        ok: false,
+        status: error.status ?? (error.code === "CONFLICT" ? 409 : 400),
+        error: String(error.message),
+      };
+    } finally {
+      if (onAbort) controller.signal.removeEventListener("abort", onAbort);
+      if (id && controller && r?.requests.get(id) === controller) r.requests.delete(id);
+    }
+  });
+}
+function cliFolder(argv, workingDirectory = process.cwd()) {
+  const i = argv.indexOf("--workspace");
+  return i >= 0 && argv[i + 1] ? lookupRoot(path.resolve(workingDirectory, argv[i + 1])) : null;
+}
+export async function runDesktop({ initialFolder = cliFolder(process.argv), onReady } = {}) {
+  const startup = initialFolder;
+  if (!app.requestSingleInstanceLock({ folder: startup })) {
+    app.quit();
+    return;
+  }
+  app.setName("Tex Studio");
+  const pending = [];
+  const open = (file) => {
+    if (app.isReady() && recents) openWindow(file);
+    else pending.push(file);
+  };
+  app.on("second-instance", (_event, argv, cwd, data) => {
+    try {
+      open(data?.folder || cliFolder(argv, cwd));
+    } catch (error) {
+      dialog.showErrorBox("Tex Studio", error.message);
+    }
+  });
+  app.on("open-file", (event, file) => {
+    event.preventDefault();
+    try {
+      open(lookupRoot(file));
+    } catch (error) {
+      dialog.showErrorBox("Tex Studio", error.message);
+    }
+  });
+  await app.whenReady();
+  recents = new Recents(app.getPath("userData"));
+  pool = new SidecarPool({ python: pythonExecutable() });
+  protocol.handle("studio", serveAsset);
+  session.defaultSession.setPermissionRequestHandler((_wc, _permission, cb) => cb(false));
+  allowedMethods = new Set(JSON.parse(fs.readFileSync(path.join(renderer, "routes.json"), "utf8")));
+  registerIpc();
+  const record = openWindow(startup);
+  for (const file of pending) openWindow(file);
+  app.on("activate", () => {
+    if (!windows.size) openWindow();
+  });
+  app.on("window-all-closed", () => {
+    if (process.platform !== "darwin") app.quit();
+  });
+  let cleaned = false;
+  app.on("before-quit", (event) => {
+    if (cleaned) return;
+    event.preventDefault();
+    if (quitting) return;
+    for (const current of windows.values()) if (!canLeave(current)) return;
+    quitting = true;
+    void Promise.allSettled([...windows.values()].map(dispose))
+      .then(() => pool.close())
+      .finally(() => {
+        cleaned = true;
+        app.quit();
+      });
+  });
+  await onReady?.({ record, openWindow, switchFolder, windows, pool, send });
+}

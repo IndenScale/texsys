@@ -18,7 +18,8 @@ from texsys.evidence import write_json
 from texsys.project import ProjectError
 from texsys.registry import publish_package
 from texsys.studio import StudioPlugin, discover_plugins
-from texsys.studio.runtime import Conflict, StudioRuntime, git_context, revision
+from texsys.studio.runtime import Conflict, StudioRuntime, revision
+from texsys.studio.source_control import git_context
 from texsys.studio.server import create_server
 from texsys_studio_hvac import plugin
 

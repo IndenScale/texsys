@@ -49,7 +49,7 @@ texsys = "texsys.cli:run"
 where = ["src"]
 
 [tool.setuptools.package-data]
-texsys = ["assets/*.usda", "assets/studio/*", "assets/studio/agent/*", "assets/studio/atomstudio/*", "studio/*.mjs"]
+texsys = ["assets/distribution-policy.json", "assets/*.usda", "assets/studio/*", "assets/studio/agent/*", "assets/studio/atomstudio/*", "studio/*.mjs"]
 
 [tool.uv.workspace]
 members = ["packages/*"]

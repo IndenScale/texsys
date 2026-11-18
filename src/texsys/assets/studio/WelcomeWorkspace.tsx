@@ -51,6 +51,7 @@ import type { TreeEntry } from "./workspace-model";
 import "./welcome-workspace.css";
 
 export type WelcomeEditorState = {
+  dirty: boolean;
   canSave: boolean;
   canSaveAs: boolean;
   canClose: boolean;
@@ -101,7 +102,7 @@ export function WelcomeWorkspace({
   notify: (message: string, error?: boolean) => void;
   onEditorState: (state: WelcomeEditorState) => void;
 }) {
-  const { files } = getStudioHost().workspace;
+  const { files, native } = getStudioHost().workspace;
   const { editorTabs, editorActions, editorPreviewTabs } = useUserPreferences();
   const [groups, setGroups] = useState(() =>
     openEditorView([emptyEditorGroup()], primaryEditorGroup, welcomeId),
@@ -178,8 +179,8 @@ export function WelcomeWorkspace({
     return () => window.removeEventListener("beforeunload", preventUnload);
   }, [dirty]);
   useEffect(() => {
-    onEditorState({ canSave, canSaveAs, canClose, editorTitle, workspaceTitle: root?.name });
-  }, [canSave, canSaveAs, canClose, editorTitle, root?.name, onEditorState]);
+    onEditorState({ dirty, canSave, canSaveAs, canClose, editorTitle, workspaceTitle: root?.name });
+  }, [dirty, canSave, canSaveAs, canClose, editorTitle, root?.name, onEditorState]);
   useEffect(() => {
     if (!focusRecent) return;
     recentSection.current?.scrollIntoView({ block: "nearest" });
@@ -756,7 +757,7 @@ export function WelcomeWorkspace({
                 {action("new-file", "新建文本文件", newFile)}
                 {action("file", "打开文件…", openFile)}
                 {action("folder", "打开文件夹…", openFolder)}
-                {action("grid", "打开已启动的项目", openProject)}
+                {!native && action("grid", "打开已启动的项目", openProject)}
               </section>
               <section
                 className="welcome-recents"
@@ -796,8 +797,10 @@ export function WelcomeWorkspace({
               {guide(
                 "sparkles",
                 "开始使用 Tex Studio",
-                "打开已启动的工程，即可使用工程检查、模型和专业图纸。",
-                action("grid", "打开已启动的项目", openProject),
+                native
+                  ? "打开工程目录后可使用工程检查、模型和专业图纸。"
+                  : "打开已启动的工程，即可使用工程检查、模型和专业图纸。",
+                action("grid", native ? "打开文件夹…" : "打开已启动的项目", openProject),
               )}
               {guide(
                 "folder",
@@ -1001,7 +1004,7 @@ export function WelcomeWorkspace({
                 <Icon name={coreItems.find((item) => item.id === id)?.icon ?? "files"} size={26} />
                 <p>{t(activityEmptyHints[id])}</p>
                 <button className="core-primary" onClick={openProject}>
-                  {t("打开已启动的项目")}
+                  {native ? t("打开文件夹…") : t("打开已启动的项目")}
                 </button>
               </div>
             </NavigatorPage>

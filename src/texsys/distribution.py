@@ -1,24 +1,17 @@
 """File policy for Git and engineering package distribution."""
 
 import argparse
+import json
 import os
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 
 
-REFERENCE_EXTENSIONS = frozenset({
-  ".pdf", ".dwg", ".dxf", ".dgn", ".dwf", ".dwfx", ".rvt", ".rfa", ".ifc", ".ifczip", ".skp",
-  ".step", ".stp", ".iges", ".igs", ".zip", ".rar", ".7z", ".tar", ".gz", ".tgz",
-  ".doc", ".docx", ".xls", ".xlsx",
-})
-
-
-CREDENTIAL_NAMES = frozenset({
-  ".env", ".netrc", ".npmrc", ".pypirc", "studio-ai.json", "credentials.json", "service-account.json",
-  "id_rsa", "id_dsa", "id_ecdsa", "id_ed25519",
-})
-CREDENTIAL_EXTENSIONS = frozenset({".pem", ".key", ".p12", ".pfx", ".ppk"})
+_POLICY = json.loads((Path(__file__).parent / "assets/distribution-policy.json").read_text(encoding="utf-8"))
+REFERENCE_EXTENSIONS = frozenset(_POLICY["REFERENCE_EXTENSIONS"])
+CREDENTIAL_NAMES = frozenset(_POLICY["CREDENTIAL_NAMES"])
+CREDENTIAL_EXTENSIONS = frozenset(_POLICY["CREDENTIAL_EXTENSIONS"])
 
 
 def distribution_block_reason(path: str) -> str | None:

@@ -1,0 +1,27 @@
+{
+  "name": "tex-studio",
+  "productName": "Tex Studio",
+  "version": "0.1.1",
+  "private": true,
+  "type": "module",
+  "main": "entry.mjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "electron .",
+    "test": "node --test test/*.test.mjs",
+    "setup": "node setup.mjs",
+    "setup:agent": "node agent-runtime/setup.mjs",
+    "dev": "node dev.mjs",
+    "test:desktop": "electron test/app-smoke.mjs"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1",
+    "node-pty": "1.1.0",
+    "pcre2-wasm": "10.49.3",
+    "smol-toml": "1.9.1",
+    "yauzl": "3.2.0"
+  },
+  "devDependencies": {
+    "electron": "44.7.0"
+  }
+}

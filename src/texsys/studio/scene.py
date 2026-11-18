@@ -12,7 +12,7 @@ from texsys.evidence import canonical_digest, file_digest
 from texsys.project import ProjectError
 
 from .preview import ProjectPreview, _directory_stamp, _inside, file_stamp
-from .files import MAX_PREVIEW_BYTES, file_version, version as content_version, workspace_path
+from .resources import MAX_PREVIEW_BYTES, file_version, version as content_version, resource_path
 
 
 USD_SUFFIXES = {".usd", ".usda", ".usdc"}
@@ -189,9 +189,10 @@ def _geometry(stage, source_map):
 
 
 class ScenePreview:
-  def __init__(self, root: Path, build: str, *, previews: ProjectPreview | None = None):
+  def __init__(self, root: Path, build: str, *, previews: ProjectPreview | None = None, denied=None):
     self.root = root.resolve()
     self.build = self.root / build
+    self.denied = denied
     self.previews = previews if previews is not None else ProjectPreview(self.root, build)
     # OpenUSD's layer registry is shared. A miss can reload layers, so keep
     # composition serialized while allowing verified hits during extraction.
@@ -264,7 +265,7 @@ class ScenePreview:
     from .runtime import Conflict
 
     build = self.build.relative_to(self.root).as_posix()
-    path = workspace_path(self.root, relative, build)
+    path = resource_path(self.root, relative, build, denied=self.denied)
     if not path.is_file() or path.suffix.lower() not in USD_SUFFIXES:
       raise ProjectError("Scene preview requires a USD document.")
     if content is not None and (not isinstance(content, str) or "\0" in content or len(content.encode("utf-8")) > MAX_PREVIEW_BYTES):
@@ -311,7 +312,7 @@ class ScenePreview:
           local = file.resolve().relative_to(self.root).as_posix()
         except ValueError as error:
           raise ProjectError("USD dependencies must stay inside the project workspace.") from error
-        checked = workspace_path(self.root, local, build)
+        checked = resource_path(self.root, local, build, denied=self.denied)
         if not checked.is_file():
           raise ProjectError("Missing USD document dependency.")
         actual = file_digest(checked)
