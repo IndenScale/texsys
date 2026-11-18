@@ -135,8 +135,8 @@ try {
     if (fs.existsSync(previous)) fs.renameSync(previous, output);
     throw error;
   }
-  fs.rmSync(previous, { recursive: true, force: true });
+  fs.rmSync(previous, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
   console.log(path.join(output, executable));
 } finally {
-  fs.rmSync(staging, { recursive: true, force: true });
+  fs.rmSync(staging, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
 }

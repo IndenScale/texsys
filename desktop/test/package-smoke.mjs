@@ -111,5 +111,5 @@ try {
       clearTimeout(timer);
     }
   }
-  fs.rmSync(isolated, { recursive: true, force: true });
+  fs.rmSync(isolated, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
 }
