@@ -3,7 +3,8 @@
 from texsys.dependencies import (add_dependency, add_registry_dependency, apply_dependency_change, dependency_status,
                                  lock_project as lock_dependencies, plan_dependency_change, remove_dependency,
                                  sync_project as sync_dependencies)
-from texsys.editing import apply_edit, plan_edit, read_design
+from texsys.editing import apply_edit, apply_generation, plan_edit, plan_generation, read_design
+from texsys.layouts import load_project_layout, resolve_poses
 from texsys.engineering import inspect_engineering, run_engineering
 from texsys.execution import ExecutionResult, build_project as build, evaluate_project as evaluate
 from texsys.formal import check_project as check, lint_project as lint
@@ -18,5 +19,5 @@ __all__ = [
   "inspect_engineering", "run_engineering",
   "add_registry_dependency", "apply_dependency_change", "dependency_status", "plan_dependency_change",
   "pack_package", "package_details", "publish_package", "search_packages", "test_capability_package",
-  "run_project_operation",
+  "run_project_operation", "apply_generation", "plan_generation", "load_project_layout", "resolve_poses",
 ]

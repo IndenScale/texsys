@@ -24,7 +24,7 @@ name = "datacenter"
 version = "0.1.0"
 source = "path"
 path = "../../packages/datacenter"
-digest = "sha256:9e1eed543460aeea773dae38276b88337293f8c4c1ec02ab665bf175158680af"
+digest = "sha256:bf6b22c53ff52d20a24c72d9a9f69cdbc145dd15eb9c7b2ddb1ac80e986e3a43"
 direct = true
 dependencies = ["architecture", "controls", "electrical", "fire-protection", "hvac-dynamics", "hvac-equipment", "plumbing", "spatial", "structure"]
 
@@ -42,9 +42,9 @@ name = "fire-protection"
 version = "0.1.0"
 source = "path"
 path = "../../packages/fire-protection"
-digest = "sha256:f8deeeae6fba6c3517d20d8a0964c875886b6ae6ff39b29ffe5852e2acc5f3fd"
+digest = "sha256:1c9007dd7c1dfb140b5204064a3469eda7448c5b8befbcf87541321c061bf3c2"
 direct = false
-dependencies = []
+dependencies = ["spatial"]
 
 [[packages]]
 name = "hvac-dynamics"
@@ -78,7 +78,7 @@ name = "spatial"
 version = "0.1.0"
 source = "path"
 path = "../../packages/spatial"
-digest = "sha256:4e2f16cec10fdc1abd9119e5664a0d0d08f7a29433dc44c162374819f85c4090"
+digest = "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f"
 direct = false
 dependencies = []
 

@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from texsys.formal import _load_json, resolve_sdl_imports
+from texsys.layouts import load_project_layout
 from texsys.library import library_entries
 from texsys.sdl_catalog import read_sdl_catalog
 from texsys_electrical import evaluate_power
@@ -118,18 +119,28 @@ def _cdu_rating(identity, record: dict, models) -> CduRating:
                    _model_number(models, identity, "minimum_approach", record, "min_approach_c", "K"))
 
 
-def _equipment_layout(source, models):
-  path = source / "cooling-equipment.study.json"
+def _equipment_layout(root, source, models):
+  """Read cooling equipment origins from the explicit core layout source (ADR-0036)."""
+  path = source / "cooling-equipment.placement.json"
   if not path.is_file():
     return {}
-  config = _load_json(path.read_text(encoding="utf-8"))
-  if type(config["schema_version"]) is not int or config["schema_version"] != 1 or config["state"] != "assumed":
-    raise ValueError("Cooling equipment placement requires assumed schema version 1 input.")
-  if config["placements_m"].keys() != models.keys():
-    raise ValueError("Cooling equipment placements must match the installed module instances.")
+  layout = load_project_layout(root, source, path.name)
+  if layout["component"] != "system.sdl.json#HybridUnit" or layout["frame"]["reference"] != "unit-zone":
+    raise ValueError("Cooling equipment layout must place HybridUnit instances in the unit-zone frame.")
+  placed = layout["placements"]
+  missing = sorted(models.keys() - placed.keys())
+  if missing:
+    raise ValueError(f"Cooling equipment is not placed in cooling-equipment.placement.json: {', '.join(missing)}.")
+  extra = sorted(name for name in placed.keys() - models.keys())
+  if extra:
+    raise ValueError(f"Cooling equipment layout places non-module instances: {', '.join(extra)}.")
   result = {}
-  for identity, origin in config["placements_m"].items():
-    if len(origin) != 3 or any(type(value) not in (int, float) or not math.isfinite(value) or value < 0 for value in origin):
+  for identity in models:
+    pose = placed[identity]
+    origin = pose["position"]
+    if pose["state"] != "fixed" or pose["rotation_deg"] != 0:
+      raise ValueError(f"{identity} requires a fixed, unrotated placement in the concept layout.")
+    if any(value < 0 for value in origin):
       raise ValueError(f"Invalid installation origin for {identity}.")
     item = models[identity]
     spec = item["specification"]
@@ -207,7 +218,7 @@ def evaluate_unit(root: Path, source: Path, *, powered_by_case: dict[str, set[st
     if not _closed_path(nets, record["net"], "room-air", unit, set(racks), set()):
       raise ValueError(f"Air unit {unit} has an incomplete supply and return path.")
 
-  equipment = _equipment_layout(source, devices)
+  equipment = _equipment_layout(root, source, devices)
   tcs_model = prepare_tcs(source, cdus, ratings, models, equipment, net_edges)
   technology = tcs_solver(tcs_model) if tcs_model is not None else None
   liquid_demand = {name: load[0] for name, load in rack_heat.items()}

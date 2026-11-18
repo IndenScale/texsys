@@ -195,3 +195,130 @@ def test_library_api_requires_session_and_exposes_locked_reference(tmp_path, mon
     assert status == 200 and index["sources"][0]["locked"]
   finally:
     runtime.close()
+
+
+def test_design_index_layouts_envelope_and_design_api_edits(tmp_path, monkeypatch):
+  project = tmp_path / "project"
+  initialize_project(project)
+  module_dir = project / "src/library/modules/pump"
+  (module_dir / "assets").mkdir(parents=True)
+  (module_dir / "pump.sdl.json").write_text(json.dumps({
+    "schema_version": 1,
+    "root": "Pump",
+    "components": {"Pump": {"ports": {
+      "in": {"kind": "water", "direction": "in"},
+      "out": {"kind": "water", "direction": "out"},
+    }}},
+  }))
+  (module_dir / "assets/specification.json").write_text(json.dumps({"envelope_m": [1.2, 0.5, 0.8]}))
+  (module_dir / "module.toml").write_text(
+    'schema_version = 1\nname = "端吸泵"\nversion = "0.1.0"\nentry = "pump.sdl.json"\n\n'
+    '[assets.specification]\nkind = "specification"\npath = "assets/specification.json"\n'
+    'source = "fixture"\nfidelity = "envelope"\n',
+    encoding="utf-8",
+  )
+  (project / "src/system.sdl.json").write_text(json.dumps({
+    "schema_version": 2,
+    "root": "Plant",
+    "components": {"Plant": {}},
+  }))
+
+  runtime = StudioRuntime(project, plugins={})
+  monkeypatch.setattr(server, "StudioServer", lambda address, handler, terminals: handler)
+  handler_type = server.create_server(runtime, frontend=tmp_path, token="design-test")
+
+  def post_design(body):
+    handler = object.__new__(handler_type)
+    handler.server = SimpleNamespace(server_port=8710)
+    handler.headers = {"Host": "127.0.0.1:8710", "X-Tex-Studio-Token": "design-test"}
+    result = []
+    handler._send = lambda code, payload: result.extend([code, payload])
+    handler.path = "/api/design"
+    payload = json.dumps(body).encode()
+    handler.headers["Content-Length"] = str(len(payload))
+    handler.rfile = BytesIO(payload)
+    handler.do_POST()
+    return result
+
+  try:
+    index = design_index(project, "src")
+    pump = index["definitions"]["src/library/modules/pump/pump.sdl.json#Pump"]
+    assert pump["module_package"]["name"] == "端吸泵"
+    assert pump["envelope_m"] == [1.2, 0.5, 0.8]
+    assert index["layouts"] == []
+
+    status, inspected = post_design({"action": "inspect", "source": "system.sdl.json"})
+    assert status == 200
+    status, planned = post_design({
+      "action": "plan",
+      "request": {
+        "version": 1,
+        "source": "system.sdl.json",
+        "revision": inspected["revision"],
+        "operations": [
+          {"op": "import-component", "id": "Pump", "path": "library/modules/pump/pump.sdl.json"},
+          {"op": "add-instance", "id": "P1", "component": "Pump"},
+          {"op": "add-instance", "id": "P2", "component": "Pump"},
+          {"op": "add-connection", "id": "c1", "from": "P1.out", "to": "P2.in"},
+        ],
+      },
+    })
+    assert status == 200 and planned["status"] == "pass"
+    assert not (project / "src/system.sdl.json").read_text().count("P1")
+
+    status, applied = post_design({
+      "action": "edit",
+      "request": {
+        "version": 1,
+        "source": "system.sdl.json",
+        "revision": inspected["revision"],
+        "operations": [
+          {"op": "import-component", "id": "Pump", "path": "library/modules/pump/pump.sdl.json"},
+          {"op": "add-instance", "id": "P1", "component": "Pump"},
+          {"op": "add-instance", "id": "P2", "component": "Pump"},
+          {"op": "add-connection", "id": "c1", "from": "P1.out", "to": "P2.in"},
+        ],
+      },
+    })
+    assert status == 200 and applied["applied"] is True
+
+    status, layout_state = post_design({"action": "inspect", "source": "room.placement.json"})
+    assert status == 200 and layout_state["document"] is None
+    status, created = post_design({
+      "action": "edit",
+      "request": {
+        "version": 1,
+        "source": "room.placement.json",
+        "revision": layout_state["revision"],
+        "operations": [
+          {
+            "op": "create-layout",
+            "component": "system.sdl.json#Plant",
+            "frame": {"reference": "L01/Plant", "units": "m", "up_axis": "Z"},
+          },
+          {"op": "place", "id": "P1", "placement": {"state": "fixed", "position": [1, 2, 0]}},
+        ],
+      },
+    })
+    assert status == 200 and created["applied"] is True
+
+    status, bad = post_design({
+      "action": "edit",
+      "request": {
+        "version": 1,
+        "source": "room.placement.json",
+        "revision": created["revision"],
+        "operations": [{"op": "place", "id": "Unknown", "placement": {"state": "fixed", "position": [0, 0, 0]}}],
+      },
+    })
+    assert status == 200 and bad["status"] == "fail" and bad["diagnostics"][0]["rule"] == "L017"
+
+    refreshed = design_index(project, "src")
+    assert refreshed["layouts"] == [{
+      "file": "src/room.placement.json",
+      "component": "src/system.sdl.json#Plant",
+      "frame": {"reference": "L01/Plant", "units": "m", "up_axis": "Z"},
+      "placements": {"P1": "fixed"},
+    }]
+  finally:
+    runtime.close()

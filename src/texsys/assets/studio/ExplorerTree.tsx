@@ -26,6 +26,8 @@ export function ExplorerTree({
   open,
   contextMenu,
   dragAgentContext,
+  isDraggable,
+  onDragEntry,
   rename,
   remove,
   creation,
@@ -47,6 +49,8 @@ export function ExplorerTree({
   toggle: (path: string) => void;
   open: (path: string, keyboard: boolean) => void;
   dragAgentContext?: boolean;
+  isDraggable?: (path: string) => boolean;
+  onDragEntry?: (path: string, transfer: DataTransfer) => void;
   contextMenu?: (path: string, x: number, y: number) => void;
   rename?: () => void;
   remove?: () => void;
@@ -107,7 +111,8 @@ export function ExplorerTree({
     const split = entry.directory && entry.opensDocument;
     const entryExpanded = isExpanded(entry);
     const indent = { "--tree-depth": entry.depth + 1 } as CSSProperties;
-    const draggable = dragAgentContext && !entry.virtual;
+    const customDrag = Boolean(isDraggable?.(entry.path) && onDragEntry);
+    const draggable = (dragAgentContext && !entry.virtual) || customDrag;
     const row = (
       <button
         key={entry.path}
@@ -133,12 +138,16 @@ export function ExplorerTree({
           draggable
             ? (event) => {
                 select(entry.path);
-                writeAgentContextDrag(
-                  event.dataTransfer,
-                  entry.directory
-                    ? { kind: "directory", path: entry.path || ".", label: entry.name }
-                    : { kind: "file", path: entry.path },
-                );
+                if (customDrag) {
+                  onDragEntry!(entry.path, event.dataTransfer);
+                } else {
+                  writeAgentContextDrag(
+                    event.dataTransfer,
+                    entry.directory
+                      ? { kind: "directory", path: entry.path || ".", label: entry.name }
+                      : { kind: "file", path: entry.path },
+                  );
+                }
               }
             : undefined
         }

@@ -4,7 +4,7 @@
 
 - `src/system.sdl.json` 描述 A/B 两路配电，以及各自的设施水 FWS、技术冷却回路 TCS 和精密空调供回风。供电连接顺序明确了负荷的优先路径。精密空调和 CDU 从锁定的 `hvac-equipment` 专业库导入，设备额定点由 SDL 行为参数提供。
 - `src/unit.study.json` 记录机柜功率和重量、其他室内热量、水侧工况、房间环境条件及故障。断电会使相应冷却设备失效，液侧和空气侧分别检查可用容量。设计点的 CDU 能力受两侧流量温差、逼近温差和额定能力约束。多个 CDU 共用设施侧冷源时应用同一冷源容量上限。
-- `src/cooling-equipment.study.json` 声明四台单元设备的放置原点。模块规格定义包络和端口位姿，供设施水支管和设备布局共同使用。
+- `src/cooling-equipment.placement.json` 是核心布局源，在单元区坐标系（`unit-zone`）中逐台记录四台冷却设备的固定摆放，可直接编辑或在 Studio 布局编辑器中拖动。模块规格定义包络和端口位姿，供设施水支管和设备布局共同使用。布局源格式见 [布局源](../../spec/sdl/05-layout-source.md)。
 - `src/tcs.study.json` 声明两套技术冷却回路的泵曲线、分层管路和机房局部故障。机柜引用暖通库双回路模块，管路从 SDL 连接和已放置端口生成。
 - `src/controls.sdl.json` 从锁定的控制库导入传感器、执行器和切换控制器，分别连接命令与反馈。`src/controls.study.json` 将控制点绑定到实际 TCS 管段、备用 CDU 和三层代表机柜，并声明故障与动作时序。
 - `src/air-distribution.study.json` 声明精密空调 A/B 两路送风的截面、标高、管件阻力、回风格栅和机前检修空间。

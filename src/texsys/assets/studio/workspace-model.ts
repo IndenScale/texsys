@@ -239,7 +239,8 @@ export class FileReadRequests {
   }
 }
 
-export type FilePreviewKind = "markdown" | "svg" | "drawio" | "scene" | "diagram" | "html";
+export type FilePreviewKind =
+  "markdown" | "svg" | "drawio" | "scene" | "diagram" | "html" | "layout";
 
 export function formatDefaultPresentation(kind: FilePreviewKind | undefined) {
   return !kind || kind === "markdown" || kind === "html" ? "source" : "preview";
@@ -250,6 +251,7 @@ export function filePreviewKind(
 ): FilePreviewKind | undefined {
   if (!file) return;
   if (/\.(md|markdown)$/i.test(file.path)) return "markdown";
+  if (/\.placement\.json$/i.test(file.path)) return file.reason ? undefined : "layout";
   if (/\.svg$/i.test(file.path)) return "svg";
   if (/\.drawio$/i.test(file.path)) return file.reason ? undefined : "drawio";
   if (/\.html?$/i.test(file.path)) return file.reason ? undefined : "html";

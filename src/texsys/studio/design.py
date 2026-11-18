@@ -1,11 +1,14 @@
 """Read-only navigation index shared by Studio's file, library and instance views."""
 
 from hashlib import sha256
+import json
+import math
 from pathlib import Path
 
 from texsys.dependencies import _read_manifest
 from texsys.component_exports import component_exports, is_component_export
 from texsys.formal import resolve_sdl_imports
+from texsys.layouts import read_layout_sources
 from texsys.library import library_entries
 from texsys.project import ProjectError, inspect_project
 from texsys.sdl_catalog import read_sdl_catalog
@@ -34,6 +37,24 @@ def _catalog_tags(manifest: dict, field: str) -> tuple[dict[str, dict[str, list[
         entry[dimension] = list(dict.fromkeys(value.strip() for value in values))
     tags[identity] = entry
   return tags, errors
+
+
+def _module_envelope(entry: Path | None, manifest: dict) -> list[float] | None:
+  """Equipment envelope from the module's specification asset, used for plan footprints."""
+  if entry is None:
+    return None
+  for asset in manifest.get("assets", {}).values():
+    if asset.get("kind") != "specification":
+      continue
+    try:
+      data = json.loads((entry.parent / asset["path"]).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+      return None
+    envelope = data.get("envelope_m") if isinstance(data, dict) else None
+    if (isinstance(envelope, list) and len(envelope) == 3
+        and all(type(value) in (int, float) and math.isfinite(value) and value > 0 for value in envelope)):
+      return envelope
+  return None
 
 
 def design_index(root: Path, source: str) -> dict:
@@ -100,6 +121,9 @@ def design_index(root: Path, source: str) -> dict:
       }
       if path in modules and name == document["root"]:
         definitions[identity(path, name)]["module_package"] = modules[path]
+        envelope = _module_envelope(catalog.files.get(path), modules[path])
+        if envelope is not None:
+          definitions[identity(path, name)]["envelope_m"] = envelope
       if path.startswith("@"):
         package_name, relative = path[1:].split("/", 1)
         package = catalog.packages[package_name]
@@ -133,7 +157,18 @@ def design_index(root: Path, source: str) -> dict:
       del instance_tags[path]
       tag_errors.append(f"studio.instance_tags.{path}")
 
+  layouts, layout_issues, _ = read_layout_sources(root, source)
+  issues.extend(item.as_dict() for item in layout_issues)
+  layout_index = []
+  for name, layout in sorted(layouts.items()):
+    owner_path, owner_name = layout["component"].split("#")
+    layout_index.append({
+      "file": f"{source}/{name}", "component": identity(owner_path, owner_name), "frame": layout["frame"],
+      "placements": {key: value["state"] for key, value in layout["placements"].items()},
+    })
+
   return {"root": project_root, "definitions": definitions, "instance_tags": instance_tags,
+          "layouts": layout_index,
           "dependency_sources": [item for name, item in sources.items() if exports.get(name)],
           "library": [{"definition": key, "kind": entry.kind,
                        "owner": document_root(entry.owner) if entry.owner else None,

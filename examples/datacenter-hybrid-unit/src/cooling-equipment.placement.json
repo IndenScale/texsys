@@ -1,0 +1,43 @@
+{
+  "component": "system.sdl.json#HybridUnit",
+  "frame": {
+    "reference": "unit-zone",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "placements": {
+    "CDU-A": {
+      "position": [
+        0.2,
+        6,
+        0
+      ],
+      "state": "fixed"
+    },
+    "CDU-B": {
+      "position": [
+        1.2,
+        6,
+        0
+      ],
+      "state": "fixed"
+    },
+    "PrecisionAir-A": {
+      "position": [
+        1.93,
+        7.15,
+        0
+      ],
+      "state": "fixed"
+    },
+    "PrecisionAir-B": {
+      "position": [
+        2.8,
+        7.15,
+        0
+      ],
+      "state": "fixed"
+    }
+  },
+  "schema_version": 1
+}

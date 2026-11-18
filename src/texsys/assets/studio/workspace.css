@@ -1483,3 +1483,47 @@
 .core-editor-groups.is-split .core-editor-surface:not(.is-focused) .core-file-tab.active {
   color: var(--ui-text-muted);
 }
+.core-design-header-actions,
+.core-design-actions,
+.core-design-inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.core-design-section {
+  margin-top: 18px;
+}
+.core-design-inline-form {
+  margin-top: 8px;
+}
+.core-design-inline-form input,
+.core-design-inline-form select {
+  min-width: 140px;
+  height: var(--ui-control-height-compact);
+  padding: 0 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-control-radius);
+  background: transparent;
+  color: var(--ui-text);
+  font: inherit;
+}
+.core-design-link {
+  border: 0;
+  padding: 0 4px;
+  background: none;
+  color: var(--ui-proof);
+  font: inherit;
+}
+.core-design-link:hover {
+  text-decoration: underline;
+}
+.core-design-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 5px;
+  border: 1px solid var(--ui-border);
+  border-radius: 3px;
+  font-size: 11px;
+  color: var(--ui-text-muted);
+}

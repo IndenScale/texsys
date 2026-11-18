@@ -465,6 +465,23 @@ def create_server(runtime: StudioRuntime, port=8710, frontend=None, token=None, 
           result = {"ok": True}
         elif self.path == "/api/agent/close":
           result = agents.close_session(body.get("session"))
+        elif self.path == "/api/design":
+          from texsys.editing import apply_edit, plan_edit, read_design
+
+          action = body.get("action")
+          if action == "inspect":
+            result = read_design(runtime.root, body.get("source"))
+          elif action == "plan":
+            result = plan_edit(runtime.root, body.get("request"))
+          elif action == "edit":
+            # Direct manipulation: validate, then publish the same plan. The
+            # change is reviewed afterwards through the source file and Git diff.
+            with runtime.lock:
+              result = plan_edit(runtime.root, body.get("request"))
+              if result["status"] == "pass":
+                result = apply_edit(runtime.root, body.get("request"), result["plan"])
+          else:
+            raise ProjectError("Unknown design operation.")
         elif self.path == "/api/edit":
           result = runtime.edit(body)
         elif self.path == "/api/jobs":

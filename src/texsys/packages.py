@@ -24,6 +24,10 @@ class TexsysPackage:
     """Contribute explicit change inputs, impact explanations and engineering checks."""
     return ()
 
+  def layout_generators(self) -> tuple[Any, ...]:
+    """Contribute texsys.layouts.LayoutGenerator producers; results are written back as explicit records."""
+    return ()
+
   def build(self, root: Path) -> tuple[str, ...]:
     """Deprecated package-wide entry point; selected targets use targets()."""
     return ()

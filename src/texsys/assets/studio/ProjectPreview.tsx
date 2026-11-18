@@ -53,6 +53,7 @@ export function FilePreviewContent({
   sceneControls?: SceneViewControls;
   onViewportChange: (viewport: PreviewViewport) => void;
 }) {
+  if (kind === "layout") return <Empty title={t("布局编辑器需要打开项目")}>{path}</Empty>;
   if (kind === "markdown")
     return <MarkdownPreview content={content} path={path} onOpenFile={openFile} />;
   if (kind === "html") return <HtmlPreview content={content} path={path} />;

@@ -68,7 +68,7 @@ def evaluate_floor(source: Path, usd_path: Path, *, root=None, unit_report=None)
   if design.get("state") != "assumed" or design.get("deck_role") != "permanent-form":
     raise ValueError("The concept floor requires assumed parameters for a permanent-form deck.")
   unit = _load_json((source / "unit.study.json").read_text(encoding="utf-8"))
-  frame, corner_a, bounds, placements = rack_plan(design)
+  frame, corner_a, bounds, placements = rack_plan(design, source, root)
   width, length = bounds
   slab, deck_definition = _deck_definition(root, source, design, width, length)
   if not math.isclose(width, slab.width_m):

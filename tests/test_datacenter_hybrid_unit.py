@@ -6,7 +6,8 @@ import shutil
 from pxr import Gf, Usd, UsdGeom
 import pytest
 
-from project_process import build_project as build
+from cli_process import ProjectCliRunner
+from project_process import build_project as build, check_project
 from texsys.dependencies import lock_project
 from texsys.usd_brep import _prim_name
 from texsys_electrical.protection import Breaker, CircuitSection, FaultSource, Impedance, SourceCondition, check_radial_fault
@@ -1529,3 +1530,94 @@ def test_air_environment_rejects_reversed_rack_orientation(hybrid_unit):
   assert build(hybrid_unit, targets=("datacenter:air-environment",)).status == "fail"
   report = json.loads((hybrid_unit / OUTPUT / "air-environment.json").read_text())
   assert {"rack": "Rack-01", "check": "front-to-cold-aisle"} in report["plan_conflicts"]
+
+
+def test_cooling_equipment_layout_source_drives_unit_placements(hybrid_unit):
+  from texsys import api
+
+  def edit(operations):
+    state = api.read_design(hybrid_unit, "cooling-equipment.placement.json")
+    request = {"version": 1, "source": "cooling-equipment.placement.json", "revision": state["revision"],
+               "operations": operations}
+    planned = api.plan_edit(hybrid_unit, request)
+    assert planned["status"] == "pass", planned
+    return api.apply_edit(hybrid_unit, request, planned["plan"])
+
+  baseline = api.load_project_layout(hybrid_unit, hybrid_unit / "src", "cooling-equipment.placement.json")
+  assert baseline["placements"]["CDU-B"]["position"] == [1.2, 6, 0]
+  edit([{"op": "place", "id": "CDU-B", "placement": {"state": "fixed", "position": [1.4, 6, 0]}}])
+  assert build(hybrid_unit, targets=("datacenter:unit-study",)).status == "pass"
+  installed = json.loads((hybrid_unit / OUTPUT / "unit-study.json").read_text())["equipment_layout"]["CDU-B"]
+  assert installed["origin_m"] == [1.4, 6, 0]
+  port = installed["ports_m"]["facility_in"]
+  edit([{"op": "place", "id": "CDU-B", "placement": {"state": "fixed", "position": [1.5, 6, 0]}}])
+  assert build(hybrid_unit, targets=("datacenter:unit-study",)).status == "pass"
+  moved = json.loads((hybrid_unit / OUTPUT / "unit-study.json").read_text())["equipment_layout"]["CDU-B"]
+  assert moved["ports_m"]["facility_in"][0] == pytest.approx(port[0] + .1)
+
+  edit([{"op": "unplace", "id": "CDU-B"}])
+  result = build(hybrid_unit, targets=("datacenter:unit-study",))
+  assert result.status != "pass"
+  assert "not placed in cooling-equipment.placement.json: CDU-B" in result.diagnostics
+
+
+def test_rack_bay_generator_writes_layout_and_honors_detached_escape_hatch(hybrid_unit):
+  from texsys import api
+  from texsys.cli import app
+
+  cli = ProjectCliRunner()
+
+  def generate(plan=None):
+    args = ["design", "generate", "datacenter:rack-bay", "-p", str(hybrid_unit)]
+    if plan is not None:
+      args.extend(["--apply", plan])
+    completed = cli.invoke(app, args)
+    assert completed.exit_code == 0, completed.output
+    return json.loads(completed.stdout)
+
+  preview = generate()
+  assert preview["status"] == "pass", preview
+  applied = generate(preview["plan"])
+  assert applied["applied"] is True
+  placements = api.read_design(hybrid_unit, "racks.placement.json")["document"]["placements"]
+  assert set(placements) == {f"Rack-{i:02d}" for i in range(1, 5)}
+  assert all(record["origin"]["generator"] == "datacenter:rack-bay" for record in placements.values())
+  assert build(hybrid_unit, targets=("datacenter:floor-study", "datacenter:tcs-study")).status == "pass"
+
+  state = api.read_design(hybrid_unit, "racks.placement.json")
+  request = {
+    "version": 1,
+    "source": "racks.placement.json",
+    "revision": state["revision"],
+    "operations": [
+      {"op": "detach", "id": "Rack-01"},
+      {"op": "place", "id": "Rack-01", "placement": {"state": "fixed", "position": [2.4, 4.0, 0]}},
+    ],
+  }
+  planned = api.plan_edit(hybrid_unit, request)
+  assert planned["status"] == "pass", planned
+  assert api.apply_edit(hybrid_unit, request, planned["plan"])["applied"] is True
+
+  assert build(hybrid_unit, targets=("datacenter:floor-study",)).status == "fail"
+  floor = json.loads((hybrid_unit / OUTPUT / "floor-study.json").read_text())
+  assert ["Rack-01", "FWS-Penetration"] in floor["plan_clashes"]
+
+  floor_study = hybrid_unit / "src/floor.study.json"
+  study = json.loads(floor_study.read_text(encoding="utf-8"))
+  study["rack_placements"]["Rack-02"]["offset_m"] = [1.9, 1.3]
+  floor_study.write_text(json.dumps(study, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+  checked = check_project(hybrid_unit)
+  assert checked.status == "pass"
+  stale = [item for item in checked.diagnostics if item["rule"] == "L019"]
+  assert {item["status"] for item in stale} == {"warning"}
+  assert {item["object"] for item in stale} == {f"placements.Rack-{i:02d}.origin" for i in range(2, 5)}
+
+  again = generate()
+  assert again["status"] == "pass", again
+  assert generate(again["plan"])["applied"] is True
+  updated = api.read_design(hybrid_unit, "racks.placement.json")["document"]["placements"]
+  assert updated["Rack-02"]["position"] == [1.9, 1.3, 0]
+  assert updated["Rack-01"]["position"] == [2.4, 4.0, 0]
+  assert updated["Rack-01"]["detached_from"]["generator"] == "datacenter:rack-bay"
+  assert not [item for item in check_project(hybrid_unit).diagnostics if item["rule"] == "L019"]

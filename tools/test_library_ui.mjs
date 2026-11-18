@@ -201,3 +201,219 @@ test("Markdown uses the same preview content slot and renders the current edited
   assert.match(html, /<td[^>]*>3<\/td>/);
   assert.doesNotMatch(html, /目标判定|来源运行|只读|<header/);
 });
+
+test("DesignDocument shows module info, cross-links, parameter override badges, and no library reference on instances", () => {
+  const index = {
+    root: "src/system.sdl.json#Plant",
+    sources: [
+      {
+        id: "hvac",
+        name: "hvac-equipment",
+        path: "/pkg",
+        version: "0.1.0",
+        digest: "sha256:abc",
+        locked: true,
+      },
+    ],
+    references: [],
+    library: [
+      {
+        definition: "@hvac/pump.sdl.json#Pump",
+        kind: "modules",
+        owner: null,
+        source: "hvac",
+        tags: {},
+      },
+    ],
+    definitions: {
+      "@hvac/pump.sdl.json#Pump": {
+        name: "Pump",
+        file: "src/library/modules/pump/pump.sdl.json",
+        source: "hvac",
+        entry: "src/library/modules/pump/pump.sdl.json#Pump",
+        instances: [],
+        ports: { in: { kind: "chw", direction: "in" }, out: { kind: "chw", direction: "out" } },
+        behavior: {
+          reference: "assets/behavior.json",
+          parameters: {
+            flow: { value: 210, unit: "m3/h", state: "assumed", source: "default" },
+            head: { value: 25, unit: "m", state: "assumed", source: "default" },
+          },
+        },
+        connections: [],
+        module_package: {
+          name: "端吸循环泵",
+          version: "0.1.0",
+          assets: {
+            symbol: { kind: "symbol", path: "assets/symbol.svg", source: "spec", fidelity: "2D" },
+          },
+        },
+        envelope_m: [1.2, 0.5, 0.8],
+      },
+      "src/system.sdl.json#Plant": {
+        name: "Plant",
+        file: "src/system.sdl.json",
+        instances: [
+          {
+            name: "P1",
+            type: "Pump",
+            definition: "@hvac/pump.sdl.json#Pump",
+            parameters: {
+              flow: { value: 300, unit: "m3/h", state: "known", source: "override" },
+            },
+          },
+        ],
+        ports: {},
+        behavior: null,
+        connections: [],
+      },
+    },
+    instance_tags: {},
+    diagnostics: [],
+    tag_errors: [],
+  };
+
+  const defHtml = renderToStaticMarkup(
+    React.createElement(DesignDocument, {
+      index,
+      selection: { definition: "@hvac/pump.sdl.json#Pump" },
+      openFile() {},
+      referenceEntry() {},
+      openDesign() {},
+    }),
+  );
+  assert.match(defHtml, /端吸循环泵 · Pump/);
+  assert.match(defHtml, /设备包络 1\.2 × 0\.5 × 0\.8 m/);
+  assert.match(defHtml, /本项目使用位置/);
+  assert.match(defHtml, /Plant \/ P1/);
+  assert.match(defHtml, /引用到项目/);
+
+  const instHtml = renderToStaticMarkup(
+    React.createElement(DesignDocument, {
+      index,
+      selection: { occurrence: ["P1"] },
+      openFile() {},
+      referenceEntry() {},
+      openDesign() {},
+    }),
+  );
+  assert.match(instHtml, /查看母版/);
+  assert.match(instHtml, /查看声明源码/);
+  assert.match(instHtml, /项目覆盖/);
+  assert.match(instHtml, /默认/);
+  assert.doesNotMatch(instHtml, /引用到项目/);
+});
+
+test("DesignDocument submits manual instantiate and connect edits via editDesign", async (t) => {
+  const { JSDOM } = await import("jsdom");
+  const { act } = React;
+  const dom = new JSDOM("<!doctype html><body></body>", { url: "http://localhost/" });
+  for (const name of ["window", "document", "HTMLElement", "Node"])
+    globalThis[name] = dom.window[name];
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  const { createRoot } = await import("react-dom/client");
+
+  document.body.innerHTML = '<div id="app"></div>';
+  const root = createRoot(document.getElementById("app"));
+  const requests = [];
+  t.after(async () => {
+    await act(async () => {
+      root.unmount();
+    });
+  });
+
+  const index = {
+    root: "src/system.sdl.json#Plant",
+    sources: [],
+    references: [],
+    library: [
+      { definition: "src/library/pump.sdl.json#Pump", kind: "devices", owner: null, tags: {} },
+    ],
+    definitions: {
+      "src/library/pump.sdl.json#Pump": {
+        name: "Pump",
+        file: "src/library/pump.sdl.json",
+        instances: [],
+        ports: { in: { kind: "water", direction: "in" }, out: { kind: "water", direction: "out" } },
+        behavior: null,
+        connections: [],
+      },
+      "src/system.sdl.json#Plant": {
+        name: "Plant",
+        file: "src/system.sdl.json",
+        instances: [
+          {
+            name: "P1",
+            type: "Pump",
+            definition: "src/library/pump.sdl.json#Pump",
+            parameters: {},
+          },
+          {
+            name: "P2",
+            type: "Pump",
+            definition: "src/library/pump.sdl.json#Pump",
+            parameters: {},
+          },
+        ],
+        ports: {},
+        behavior: null,
+        connections: [],
+      },
+    },
+    instance_tags: {},
+    diagnostics: [],
+    tag_errors: [],
+    layouts: [],
+  };
+
+  await act(async () => {
+    root.render(
+      React.createElement(DesignDocument, {
+        index,
+        selection: { definition: "src/library/pump.sdl.json#Pump" },
+        openFile() {},
+        referenceEntry() {},
+        openDesign() {},
+        editDesign: async (req) => {
+          requests.push(req);
+        },
+      }),
+    );
+  });
+
+  const instantiateForm = document.querySelector(".core-design-inline-form");
+  await act(async () => {
+    instantiateForm.dispatchEvent(
+      new dom.window.Event("submit", { bubbles: true, cancelable: true }),
+    );
+  });
+  assert.equal(requests.length, 1);
+  assert.deepEqual(requests[0], {
+    source: "system.sdl.json",
+    operations: [],
+    importTarget: { alias: "Pump", path: "library/pump.sdl.json", instanceId: "Pump-1" },
+  });
+
+  await act(async () => {
+    root.render(
+      React.createElement(DesignDocument, {
+        index,
+        selection: { occurrence: [] },
+        openFile() {},
+        referenceEntry() {},
+        openDesign() {},
+        editDesign: async (req) => {
+          requests.push(req);
+        },
+      }),
+    );
+  });
+
+  const forms = document.querySelectorAll(".core-design-inline-form");
+  await act(async () => {
+    forms[0].dispatchEvent(new dom.window.Event("submit", { bubbles: true, cancelable: true }));
+  });
+  assert.equal(requests.length, 2);
+  assert.equal(requests[1].source, "system.sdl.json");
+  assert.equal(requests[1].operations[0].op, "add-connection");
+});

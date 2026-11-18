@@ -2247,3 +2247,14 @@ G14 模型设置将「关闭」并入思考档位列表。目录读取模型实�
 按 [ADR-0028](adr/0028-file-based-artifact-preview.md) 删除暖通工作台自动打开的根对象图纸视图及各处跳转。图纸按构建文件路径进入通用编辑器，设备和检查问题定位使用已有模型源数据视图。此调整推进 G10 的文件预览契约和 G04 的问题回查入口。
 
 前端回归覆盖初始空标签列表、旧视图命令失效、定位设备实例和关闭最后一个暖通标签。严格 TypeScript、ESLint 和生产前端构建通过。现有 Chrome 工作台标签页已绑定到另一会话，窗口操作超时，本次未完成浏览器验收。
+
+### 2026-11-18 手工优先的拓扑与布局源及生成器写回
+
+从基线 `9031f2e` 开始（已将既有工作整理提交）。按 [ADR-0036](adr/0036-manual-first-design-sources-and-generated-layouts.md) 建立手工优先的设计源与程序化生成器写回契约，允许手工增删实例、连接端口和摆放设备作为逃生窗口，推进 G04／G09／G14 的可编辑闭环。
+
+1. **核心布局源与校验**：新增 `texsys.layouts` 模块与 [布局源规范](../spec/sdl/05-layout-source.md)，以 `*.placement.json`（避开既有 `room.layout.json`）在项目源目录按 Component 的直接内部实例记录 `fixed`／`partial`／`unplaced` 位姿、相对参考系及归属标记（手工、生成 `origin`、已脱离 `detached_from`）；接入 `texsys check`（`S003`、`L016`–`L019`）、`texsys format` 与 `texsys lint`。
+2. **批量编辑与生成器写回**：扩展 `texsys.editing` 与 `texsys design` 命令，补充 `import-component`、`remove-instance`、`remove-connection` 及 `create-layout`、`place`、`unplace`、`remove-placement`、`detach`；在 `TexsysPackage` 增加 `layout_generators()` 与 `texsys design generate`，确保修改生成记录前必须显式脱离，生成器更新跳过手工与已脱离记录并报告输入摘要过期（`L019`）。
+3. **混合冷却示例迁移与领域验证**：将 `examples/datacenter-hybrid-unit` 的冷却设备摆放迁至 `src/cooling-equipment.placement.json` 并重新锁定依赖；在 `packages/datacenter` 实现 `datacenter:rack-bay` 机柜生成器，验证生成 `racks.placement.json`、脱离接管并移动 `Rack-01` 触发楼板开洞冲突（`floor-study` fail，`plan_clashes` 检出 `["Rack-01", "FWS-Penetration"]`）、修改 `floor.study.json` 触发其余机柜 `L019` 提示及重跑生成器保留已脱离记录。
+4. **Tex Studio 接线**：新增 `POST /api/design` 路由与 `design_index` 的 `layouts`／`envelope_m` 字段；通用文件组件为 `*.placement.json` 提供「布局编辑器」打开方式（平面查看、拖放摆放、方向键微调、拖动生成记录自动脱离及从项目组成拖入）；对象文档补齐模块中文名与包络／资产展示、参数「默认／项目覆盖」标注、母版与实例双向跳转、同名实例标签消歧，以及新建实例、连接／断开端口和创建布局源的内联写回表单。
+
+验证记录：Studio 105 个源文件 I18N 审查、排版字重检查、ESLint、严格 TypeScript、`compile_frontend` 生产前端构建冒烟、134 项前端单元与组件测试通过；`ruff` 对所有改动与新增 Python 文件检查通过；`minimal`、`hvac-cold-station`、`datacenter-hybrid-unit` 与 `hvac-air-cooled-room` 的 `texsys check` 与 `lock --check` 通过（`hvac-system-schematic` 与 `hvac-dynamic-station` 沿用既有前置提交未重锁状态）；`pytest` 回归套件（`test_layouts.py`、`test_design_editing.py`、`test_formal.py`、`test_cli.py`、`test_hvac_air_room.py`、`test_studio_catalog.py`、`test_studio.py`、`test_datacenter_hybrid_unit.py`）132 项全部通过。已重启常驻容器 `127.0.0.1:8710`，本机缺少 Chrome `DevToolsActivePort` 远程调试连接文件，本次未完成现有 Chrome 中英文界面实测。

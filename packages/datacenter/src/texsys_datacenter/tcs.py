@@ -17,7 +17,7 @@ def _read(source: Path, name):
 
 
 def _rack_layout(source, models):
-  _, _, _, plan = rack_plan(_read(source, "floor"))
+  _, _, _, plan = rack_plan(_read(source, "floor"), source)
   air = _read(source, "air-environment")["layout"]
   if plan.keys() != air["rack_fronts"].keys():
     raise ValueError("TCS requires the same rack identities in structural and air layouts.")

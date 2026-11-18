@@ -15,7 +15,7 @@ from texsys.dependencies import (
   remove_dependency,
   sync_project,
 )
-from texsys.editing import apply_edit, plan_edit, read_design
+from texsys.editing import apply_edit, apply_generation, plan_edit, plan_generation, read_design
 from texsys.execution import build_project, evaluate_project, simulate_project, test_project
 from texsys.formal import CheckResult, _load_json, check_project, format_project, lint_project
 from texsys.project import (
@@ -342,7 +342,7 @@ def _print_design_result(result: dict) -> None:
 
 @design_app.command("inspect")
 def inspect_design_command(path: PathOption = Path("."), source: str = "system.sdl.json") -> None:
-  """Return the current SDL document and input revision as JSON."""
+  """Return the current SDL or layout document and input revision as JSON."""
   try:
     result = read_design(path, source)
   except (OSError, ValueError, ProjectError) as error:
@@ -374,6 +374,20 @@ def apply_design_command(
 ) -> None:
   """Apply a previewed JSON request to the same input revision."""
   _run_design_edit(path, request, plan)
+
+
+@design_app.command("generate")
+def generate_design_command(
+  generator: Annotated[str, typer.Argument(help="Layout generator as <package>:<generator>.")],
+  apply: Annotated[str | None, typer.Option("--apply", help="Plan digest returned by a previous preview.")] = None,
+  path: PathOption = Path("."),
+) -> None:
+  """Write generator output into a layout source as explicit, owned records."""
+  try:
+    result = plan_generation(path, generator) if apply is None else apply_generation(path, generator, apply)
+  except (OSError, ValueError, ProjectError) as error:
+    result = {"status": "error", "message": str(error)}
+  _print_design_result(result)
 
 
 def _engineering_result(action, *args, **kwargs):

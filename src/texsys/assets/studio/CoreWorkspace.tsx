@@ -63,6 +63,7 @@ import {
   DesignExplorer,
   designDocumentKey,
   resolveDesign,
+  type DesignEditRequest,
   type DesignIndex,
   type DesignSelection,
   type DesignView,
@@ -107,6 +108,7 @@ import { isSourceEditCommand, type EditorMenuCommand, type CommandItem } from ".
 import { Settings, type TitlebarSettings } from "./Settings";
 import { Keycaps } from "./Keycaps";
 import { FilePreviewContent } from "./ProjectPreview";
+import { LayoutEditor } from "./LayoutEditor";
 import { MarkdownEditor } from "./MarkdownEditor";
 import { FileEditorActions, FileOpenWith, fileOpeners } from "./FileEditorActions";
 import {
@@ -225,15 +227,15 @@ function editorDocumentTitle(
   document: Document,
   definitionName?: string,
   openPaths: string[] = [],
+  openInstancePaths: string[] = [],
 ) {
   if (document.extension) return t("扩展: {0}", { 0: document.extension.entry.name });
   const selection = document.design?.selection;
-  if (selection)
-    return (
-      ("occurrence" in selection ? selection.occurrence.at(-1) : undefined) ??
-      definitionName ??
-      t("模型")
-    );
+  if (selection) {
+    if ("occurrence" in selection && selection.occurrence.length)
+      return fileDocumentTitle(selection.occurrence.join("/"), openInstancePaths);
+    return definitionName ?? t("模型");
+  }
   return document.untitled ?? fileDocumentTitle(document.path, openPaths);
 }
 
@@ -482,6 +484,61 @@ export function CoreWorkspaceProvider({
     setLibraryRevision((previous) => previous + 1);
     await refresh();
   }
+  async function editDesign({ source, operations, importTarget }: DesignEditRequest) {
+    const rootFile = designIndex?.root
+      ? designIndex.definitions[designIndex.root]?.file
+      : undefined;
+    const sourceDir = rootFile?.includes("/") ? rootFile.slice(0, rootFile.indexOf("/")) : "src";
+    const targetPath = `${sourceDir}/${source}`;
+    if (documents.some((item) => item.path === targetPath && isDocumentDirty(item))) {
+      throw new Error(t("请先保存 {0} 的修改。", { 0: targetPath }));
+    }
+    const inspected = await api<{
+      source: string;
+      file: string;
+      revision: string;
+      document: { imports?: Record<string, string> } | null;
+    }>("/api/design", { action: "inspect", source });
+    let nextOperations = operations;
+    if (importTarget) {
+      const imports = inspected.document?.imports ?? {};
+      const existingAlias = Object.entries(imports).find(
+        ([, importedPath]) => importedPath === importTarget.path,
+      )?.[0];
+      if (existingAlias) {
+        nextOperations = [
+          { op: "add-instance", id: importTarget.instanceId, component: existingAlias },
+        ];
+      } else {
+        let alias = importTarget.alias;
+        if (Object.hasOwn(imports, alias)) {
+          let suffix = 2;
+          while (Object.hasOwn(imports, `${importTarget.alias}_${suffix}`)) suffix += 1;
+          alias = `${importTarget.alias}_${suffix}`;
+        }
+        nextOperations = [
+          { op: "import-component", id: alias, path: importTarget.path },
+          { op: "add-instance", id: importTarget.instanceId, component: alias },
+        ];
+      }
+    }
+    const result = await api<{
+      status: string;
+      file: string;
+      diagnostics?: { message: string }[];
+    }>("/api/design", {
+      action: "edit",
+      request: { version: 1, source, revision: inspected.revision, operations: nextOperations },
+    });
+    if (result.status !== "pass") {
+      throw new Error(result.diagnostics?.[0]?.message ?? t("设计编辑未通过校验。"));
+    }
+    if (documents.some((item) => item.path === result.file && !isDocumentDirty(item))) {
+      await rereadFile(result.file);
+    }
+    setLibraryRevision((previous) => previous + 1);
+    await Promise.all([readFiles(), readGit(), refresh()]);
+  }
   useEffect(() => {
     let current = true;
     const request = libraryFolders.length
@@ -716,6 +773,14 @@ export function CoreWorkspaceProvider({
     activeTab === "source" && active?.design && designIndex
       ? resolveDesign(designIndex, active.design.selection)?.definition
       : undefined;
+  const openFilePaths = documents
+    .filter((item) => !item.design && !item.extension)
+    .map((item) => item.path);
+  const openInstancePaths = documents.flatMap((item) =>
+    item.design && "occurrence" in item.design.selection && item.design.selection.occurrence.length
+      ? [item.design.selection.occurrence.join("/")]
+      : [],
+  );
   const editorTitle =
     activeTab === "settings"
       ? t("设置")
@@ -724,7 +789,7 @@ export function CoreWorkspaceProvider({
         : activeTab === "diff"
           ? `${t("差异 ·")} ${diffFileName}`
           : activeTab === "source" && active
-            ? editorDocumentTitle(active, activeDefinition?.name)
+            ? editorDocumentTitle(active, activeDefinition?.name, openFilePaths, openInstancePaths)
             : undefined;
   const canBrowseScene =
     activeTab === "source" &&
@@ -2801,9 +2866,6 @@ export function CoreWorkspaceProvider({
     </>
   );
   const renderTabs = (group: EditorGroup) => {
-    const openFilePaths = documents
-      .filter((item) => !item.design && !item.extension)
-      .map((item) => item.path);
     const activePath = group.activePath;
     const activeTab =
       group.id === primaryEditorGroup
@@ -2852,7 +2914,16 @@ export function CoreWorkspaceProvider({
           const module = designIndex?.library.some(
             (item) => item.kind === "modules" && item.definition === scope?.key,
           );
-          const title = editorDocumentTitle(document, scope?.definition?.name, openFilePaths);
+          const title = editorDocumentTitle(
+            document,
+            scope?.definition?.name,
+            openFilePaths,
+            openInstancePaths,
+          );
+          const instanceTitle =
+            selection && "occurrence" in selection && selection.occurrence.length
+              ? selection.occurrence.join(" / ")
+              : undefined;
           const preview =
             resolvedEditorPresentation(
               filePreviewKind(document),
@@ -2868,7 +2939,10 @@ export function CoreWorkspaceProvider({
               extension={!!document.extension}
               selected={activeTab === "source" && activePath === document.path}
               tabStop={tabStop === "source" && activePath === document.path}
-              title={selection || document.untitled || document.extension ? title : document.path}
+              title={
+                instanceTitle ??
+                (selection || document.untitled || document.extension ? title : document.path)
+              }
               closeLabel={t("关闭 {0}", {
                 "0":
                   selection || document.extension
@@ -3045,17 +3119,12 @@ export function CoreWorkspaceProvider({
       if (!document) return [];
       const selection = document.design?.selection;
       const scope = selection && designIndex && resolveDesign(designIndex, selection);
-      const label =
-        (document.extension && t("扩展: {0}", { 0: document.extension.entry.name })) ??
-        (selection
-          ? (("occurrence" in selection ? selection.occurrence.at(-1) : undefined) ??
-            scope?.definition?.name ??
-            t("模型"))
-          : (document.untitled ??
-            fileDocumentTitle(
-              document.path,
-              documents.filter((item) => !item.design && !item.extension).map((item) => item.path),
-            )));
+      const label = editorDocumentTitle(
+        document,
+        scope?.definition?.name,
+        openFilePaths,
+        openInstancePaths,
+      );
       const preview =
         resolvedEditorPresentation(
           filePreviewKind(document),
@@ -3500,6 +3569,9 @@ export function CoreWorkspaceProvider({
           selection={active.design.selection}
           openFile={(path) => void openFile(path, { focus: true, groupId: group.id })}
           referenceEntry={referenceLibrary}
+          openDesign={(selection, view) => openDesign(selection, view)}
+          editDesign={editDesign}
+          addAgentContext={addAgentContext}
         />
       ) : (
         <Empty title={t("无法解析设计对象")}>{designError}</Empty>
@@ -3574,7 +3646,17 @@ export function CoreWorkspaceProvider({
             }}
           />
         </div>
-        {showingPreview && previewKind ? (
+        {showingPreview && previewKind === "layout" ? (
+          <LayoutEditor
+            path={active.path}
+            value={active.content}
+            onChange={(content) => changeDocumentContent(active.path, content)}
+            onFocus={() => focusGroup(group.id)}
+            index={designIndex}
+            openDesign={(selection) => openDesign(selection, "model")}
+            openSource={() => updateView(group.id, active.path, { presentation: "source" })}
+          />
+        ) : showingPreview && previewKind ? (
           <FilePreviewContent
             key={JSON.stringify([state.project.path, active.path])}
             api={api}

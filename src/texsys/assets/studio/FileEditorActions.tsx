@@ -15,6 +15,7 @@ const previewLabels: Record<FilePreviewKind, string> = {
   svg: "SVG 预览",
   drawio: "Draw.io 预览",
   html: "HTML 预览",
+  layout: "布局编辑器",
 };
 
 export function fileOpeners(kind?: FilePreviewKind) {

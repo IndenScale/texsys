@@ -103,6 +103,13 @@ def _source_files(root: Path, source: str) -> tuple[Path, ...]:
                       if path.is_file() and path == path.resolve()))
 
 
+def _formatted_files(root: Path, source: str) -> tuple[Path, ...]:
+  """SDL and layout sources share canonical JSON formatting."""
+  from texsys.layouts import layout_files
+
+  return tuple(sorted((*_source_files(root, source), *layout_files(root, source))))
+
+
 def _relative(root: Path, path: Path) -> str:
   return path.relative_to(root).as_posix()
 
@@ -533,6 +540,11 @@ def check_project(path: Path) -> CheckResult:
   diagnostics.extend(catalog.diagnostics)
   diagnostics.extend(check_sdl_sources(catalog.documents, project.source))
 
+  from texsys.layouts import check_layouts
+
+  layout_diagnostics, layout_count = check_layouts(root, project.source, catalog.documents)
+  diagnostics.extend(layout_diagnostics)
+
   from texsys.packages import project_packages
 
   try:
@@ -541,7 +553,7 @@ def check_project(path: Path) -> CheckResult:
   except (ImportError, OSError, TypeError, ValueError, ProjectError) as error:
     diagnostics.append(Diagnostic("P003", "error", "texsys.toml", str(error)))
 
-  return CheckResult(_diagnostic_status(diagnostics), catalog.local_count, tuple(diagnostics))
+  return CheckResult(_diagnostic_status(diagnostics), catalog.local_count + layout_count, tuple(diagnostics))
 
 
 def _diagnostic_status(diagnostics: list[Diagnostic]) -> str:
@@ -567,7 +579,7 @@ def lint_project(path: Path) -> CheckResult:
   if not (project.root / project.source).is_dir():
     raise ProjectError("Source layout is not a directory.")
 
-  files = _source_files(project.root, project.source)
+  files = _formatted_files(project.root, project.source)
   diagnostics: list[Diagnostic] = []
   for source in files:
     relative = _relative(project.root, source)
@@ -586,7 +598,7 @@ def lint_project(path: Path) -> CheckResult:
     if original != canonical:
       diagnostics.append(Diagnostic(
         "F001", "fail", relative,
-        "SDL JSON does not use canonical formatting. Run texsys format.",
+        "Source JSON does not use canonical formatting. Run texsys format.",
       ))
   return CheckResult(_diagnostic_status(diagnostics), len(files), tuple(diagnostics))
 
@@ -617,7 +629,7 @@ def format_project(path: Path, check: bool = False, diff: bool = False) -> Forma
   changed: list[str] = []
   diagnostics: list[Diagnostic] = []
   differences: list[str] = []
-  for source in _source_files(root, project.source):
+  for source in _formatted_files(root, project.source):
     relative = _relative(root, source)
     try:
       original = source.read_text(encoding="utf-8")

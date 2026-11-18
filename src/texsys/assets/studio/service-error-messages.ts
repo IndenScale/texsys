@@ -96,4 +96,5 @@ export const chineseServiceErrors = new Map([
   ["Terminal input queue exceeded.", "终端输入队列已满。"],
   ["Invalid terminal message.", "终端消息无效。"],
   ["Invalid terminal output acknowledgement.", "终端输出确认无效。"],
+  ["Unknown design operation.", "未知的设计编辑操作。"],
 ]);

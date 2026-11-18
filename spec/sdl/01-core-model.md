@@ -174,3 +174,5 @@ BOM 条目允许聚合多个实例；条目身份的强度随 profile 递进，�
 - 同一 Layout 中的实例默认至多有一个有效 Placement；
 - 同一实例可以在不同候选 Layout 中拥有不同 Placement；
 - 根实例没有父实例，也不被放置到自身 Layout 中。
+
+最小可执行交换格式与生成器写回归属见 [布局源](05-layout-source.md) 与 [ADR-0036](../../docs/adr/0036-manual-first-design-sources-and-generated-layouts.md)。

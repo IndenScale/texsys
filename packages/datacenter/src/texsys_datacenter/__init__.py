@@ -43,6 +43,10 @@ class DatacenterPackage(TexsysPackage):
     from .engineering import FwsChangeAdapter
     return (FwsChangeAdapter(),)
 
+  def layout_generators(self):
+    from .bay_layout import rack_bay_generator
+    return (rack_bay_generator(),)
+
   def targets(self):
     return (
       TargetDefinition("datacenter:unit-study", self.name, self.version, self.build_unit,
