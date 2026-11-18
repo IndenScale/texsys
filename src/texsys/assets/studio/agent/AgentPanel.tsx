@@ -210,9 +210,9 @@ function Hero({
   const suggestions =
     mode === "team"
       ? [
-          { icon: "team", label: t("多专业协同设计与参数核算") },
-          { icon: "search", label: t("工程技术方案对比调研") },
-          { icon: "settings", label: t("复杂检查失败联合诊断与修复") },
+          { icon: "team", label: t("全新功能开发") },
+          { icon: "search", label: t("技术方案调研") },
+          { icon: "settings", label: t("复杂问题诊断修复") },
         ]
       : [];
   return (
@@ -235,15 +235,7 @@ function Hero({
       <p className="ag-hero-text">
         {workspace === "project" ? (
           mode === "team" ? (
-            <>
-              <span>{t("让工程专家团为你并行推进设计与验证")}</span>
-              <span>{t("多专家协同拆解问题、核对模型与检查结果")}</span>
-            </>
-          ) : mode === "ask" ? (
-            <>
-              <span>{t("与你一起阅读工程、解答系统问题")}</span>
-              <span>{t("只读分析源文件与构建日志，不改动工程")}</span>
-            </>
+            <span>{t("让 Tex Studio 专家团为你高效交付高质量成果")}</span>
           ) : (
             <>
               <span>{t("与你一起阅读工程、修改源文件")}</span>

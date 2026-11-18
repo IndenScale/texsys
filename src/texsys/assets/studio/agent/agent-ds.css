@@ -651,15 +651,16 @@
   color: transparent;
 }
 .ag-hero-team-em {
-  color: var(--ag-text-2);
-  border-bottom: 1.5px dashed var(--ag-text-3);
+  color: inherit;
+  font-style: italic;
+  border-bottom: 1px dashed currentColor;
   padding-bottom: 2px;
 }
 .ag-hero-text {
   margin: 0;
   font-size: var(--ag-size-ui);
   line-height: 20px;
-  color: var(--ag-text-2);
+  color: var(--ag-text-3);
 }
 .ag-hero-text > span {
   display: block;
@@ -678,13 +679,15 @@
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  min-height: var(--ag-row-h);
+  min-height: 22px;
+  font-size: var(--ag-size-ui);
+  line-height: 20px;
   margin-inline-start: -6px;
   padding: 0 6px;
   border: 0;
   border-radius: var(--ag-radius);
   background: transparent;
-  color: var(--ag-text-2);
+  color: var(--ag-text-3);
   text-align: start;
   overflow: hidden;
   cursor: pointer;
@@ -697,10 +700,9 @@
 }
 .ag-suggestion:hover {
   color: var(--ag-text);
-  background: var(--ag-bg-subtle);
 }
 .ag-suggestion:hover > svg {
-  color: var(--ag-accent);
+  color: inherit;
 }
 .ag-suggestion > svg {
   flex: none;

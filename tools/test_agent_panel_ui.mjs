@@ -445,6 +445,11 @@ test("mode picker shows hover descriptions, switches hero and posts /api/agent/m
   await flush();
   assert.equal($(".ag-mode-picker").textContent.trim(), "专家团");
   assert.equal($(".ag-hero-team-em").textContent, "专家团");
+  assert.equal($$(".ag-hero-text > span").length, 1);
+  assert.deepEqual(
+    $$(".ag-suggestion").map((row) => row.textContent),
+    ["全新功能开发", "技术方案调研", "复杂问题诊断修复"],
+  );
   assert.match($(".ag-hero-title").textContent, /携手\s+专家团/);
   assert.equal($(".ag-input").placeholder, "交给专家团帮你完成，@ 添加上下文，/ 使用命令");
 
@@ -452,6 +457,11 @@ test("mode picker shows hover descriptions, switches hero and posts /api/agent/m
   await click($$(".ag-mode-menu .ag-menu-item").find((item) => /智能问答/.test(item.textContent)));
   await flush();
   assert.equal($(".ag-mode-picker").textContent.trim(), "智能问答");
+  assert.equal($(".ag-suggestions"), null);
+  assert.deepEqual(
+    $$(".ag-hero-text > span").map((row) => row.textContent),
+    ["与你一起阅读工程、修改源文件", "用构建与检查验证每一次结果"],
+  );
   assert.equal($(".ag-input").placeholder, "咨询与解答，@ 添加上下文，/ 使用命令");
 
   await type("只读核对冷通道定义");

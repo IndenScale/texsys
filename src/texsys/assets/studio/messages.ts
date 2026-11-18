@@ -1857,4 +1857,9 @@ export const englishMessages: Record<string, string> = {
   选择模式: "Select Mode",
   搜索模型: "Search models",
   其他模型: "Other models",
+  全新功能开发: "New feature development",
+  技术方案调研: "Technical research",
+  复杂问题诊断修复: "Diagnose and fix complex problems",
+  "让 Tex Studio 专家团为你高效交付高质量成果":
+    "Deliver high-quality results efficiently with the Tex Studio team",
 };
