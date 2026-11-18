@@ -3231,19 +3231,11 @@ export function CoreWorkspaceProvider({
     ) : !active ? (
       <div className="core-welcome">
         <div className="core-welcome-logo" aria-hidden="true">
-          <svg
-            viewBox="0 0 32 32"
-            width="136"
-            height="136"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="butt"
-            strokeLinejoin="round"
-          >
-            <rect x="3" y="3" width="8" height="8" rx="1.5" />
-            <rect x="21" y="21" width="8" height="8" rx="1.5" />
-            <path d="M11 7h12.5A1.5 1.5 0 0 1 25 8.5V21M7 11v12.5A1.5 1.5 0 0 0 8.5 25H21" />
+          <svg viewBox="0 0 64 64" width="136" height="136" fill="currentColor">
+            <path
+              fillRule="evenodd"
+              d="M5.5 4H22.5A1.5 1.5 0 0 1 24 5.5V12H50.5A1.5 1.5 0 0 1 52 13.5V40H58.5A1.5 1.5 0 0 1 60 41.5V58.5A1.5 1.5 0 0 1 58.5 60H41.5A1.5 1.5 0 0 1 40 58.5V52H13.5A1.5 1.5 0 0 1 12 50.5V24H5.5A1.5 1.5 0 0 1 4 22.5V5.5A1.5 1.5 0 0 1 5.5 4ZM24 16H48V40H41.5A1.5 1.5 0 0 0 40 41.5V48H16V24H22.5A1.5 1.5 0 0 0 24 22.5ZM8 8H20V20H8ZM44 44H56V56H44Z"
+            />
           </svg>
         </div>
         <div className="core-welcome-shortcuts">
