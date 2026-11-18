@@ -710,39 +710,36 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 28px;
+  gap: 28px;
+  padding: 28px 28px 48px;
   color: var(--ui-text-muted);
-  text-align: center;
+  user-select: none;
 }
-.core-welcome h2 {
-  margin: 6px 0 0;
-  font-size: 18px;
-  color: var(--ui-text);
-  font-weight: 500;
-}
-.core-welcome p {
-  font-size: 12px;
-  margin: 0 0 10px;
-  line-height: 1.7;
+.core-welcome-logo {
+  display: inline-flex;
+  color: color-mix(in srgb, var(--ui-text) 14%, transparent);
 }
 .core-welcome-shortcuts {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  margin: 4px 0 16px;
-  min-width: 250px;
+  gap: 10px;
+  width: 248px;
 }
 .core-welcome-shortcut {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  font-size: 12px;
-  color: var(--ui-text-muted);
+  gap: 24px;
+  font-size: 13px;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--ui-text-muted) 88%, transparent);
 }
 .core-welcome-shortcut span {
-  color: var(--ui-text-muted);
+  white-space: nowrap;
+}
+.core-editor-surface.no-tabs .core-welcome .keycaps kbd {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: #d6dde2;
 }
 .core-diff-document {
   height: 100%;

@@ -709,3 +709,23 @@ test("empty workspace explains isolation and a missing kernel disables the compo
   assert.equal($(".ag-chip"), null);
   assert.equal($(".ag-input").placeholder, "提问或讨论方案，/ 使用命令");
 });
+
+test("texsys:agent-new-session event opens a fresh draft session when current tab has messages", async (t) => {
+  const api = backend();
+  reset();
+  await mount(t);
+  await flush();
+  await type("检查冷站水力平衡");
+  await key("Enter");
+  await flush(10);
+  assert.deepEqual(tabs(), ["检查冷站水力平衡"]);
+
+  await act(async () => {
+    window.dispatchEvent(new window.CustomEvent("texsys:agent-new-session"));
+  });
+  await flush();
+  assert.deepEqual(tabs(), ["检查冷站水力平衡", "新会话"]);
+  assert.equal($$('[role="tab"]')[1].getAttribute("aria-selected"), "true");
+  assert.ok($(".ag-hero"));
+  assert.equal(api.posts("/api/agent/sessions").length, 1);
+});

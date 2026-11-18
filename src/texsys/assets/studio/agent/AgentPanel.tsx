@@ -750,6 +750,15 @@ export function AgentPanel({
     focusInput();
   }, [tabs, titleOf, pending, activate, activeMode, updateTabs]);
 
+  useEffect(() => {
+    const onNewSession = () => {
+      if (input.current?.closest("[hidden]")) return;
+      newSession();
+    };
+    window.addEventListener("texsys:agent-new-session", onNewSession);
+    return () => window.removeEventListener("texsys:agent-new-session", onNewSession);
+  }, [newSession]);
+
   const closeTab = useCallback(
     (key: string) => {
       const tab = tabs.find((item) => item.key === key);

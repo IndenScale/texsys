@@ -50,7 +50,9 @@ import {
   closeDocumentKeys,
   isCloseDocumentShortcut,
   isEditorMenuCommand,
+  isNewAgentSessionShortcut,
   isSourceEditCommand,
+  newAgentSessionKeys,
   sourceEditKeys,
   studioMenus,
   type EditorMenuCommand,
@@ -246,6 +248,7 @@ const emptyWorkspaceCommands = new Set([
   "view.bottom",
   "view.inspector",
   "view.agent",
+  "agent.newSession",
   "view.statusbar",
   "view.toggleMaximize",
   "view.panelPosition",
@@ -781,8 +784,15 @@ function Studio({
         updateLayout(active, { inspectorOpen: nextOpen });
         if (nextOpen)
           requestAnimationFrame(() =>
-            document.querySelector<HTMLTextAreaElement>(".ag-input")?.focus(),
+            document.querySelector<HTMLTextAreaElement>(":not([hidden]) .ag-input")?.focus(),
           );
+        break;
+      }
+      case "agent.newSession": {
+        updateLayout(active, { inspectorOpen: true });
+        requestAnimationFrame(() =>
+          window.dispatchEvent(new CustomEvent("texsys:agent-new-session")),
+        );
         break;
       }
       case "view.panelPosition":
@@ -990,7 +1000,9 @@ function Studio({
                                 ? macKeys
                                   ? ["⇧", "⌘", "M"]
                                   : ["Ctrl", "Shift", "M"]
-                                : item.keys,
+                                : item.id === "agent.newSession"
+                                  ? newAgentSessionKeys(macKeys)
+                                  : item.keys,
       disabled:
         (emptyWorkspace
           ? !emptyWorkspaceCommands.has(item.id)
@@ -1058,6 +1070,20 @@ function Studio({
     window.addEventListener("keydown", closeHandler, true);
     return () => window.removeEventListener("keydown", closeHandler, true);
   }, [emptyWorkspace, historyState.canClose, commandOpen]);
+  useEffect(() => {
+    const newAgentHandler = (event: KeyboardEvent) => {
+      if (!isNewAgentSessionShortcut(event, macKeys)) return;
+      if (event.repeat || event.isComposing || event.keyCode === 229) return;
+      if (event.target instanceof Element && event.target.closest('[aria-modal="true"]')) return;
+      if (!macKeys && event.target instanceof Element && event.target.closest(".xterm")) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setCommandOpen(false);
+      invokeCommand("agent.newSession");
+    };
+    window.addEventListener("keydown", newAgentHandler, true);
+    return () => window.removeEventListener("keydown", newAgentHandler, true);
+  }, [emptyWorkspace, active, layout.inspectorOpen]);
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;

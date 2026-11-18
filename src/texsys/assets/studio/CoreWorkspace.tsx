@@ -3230,21 +3230,38 @@ export function CoreWorkspaceProvider({
       </section>
     ) : !active ? (
       <div className="core-welcome">
-        <Icon name="system" size={44} />
-        <h2>{t("打开文件，开始编辑")}</h2>
-        <p>{t("从资源管理器选择文件，或使用 ⌘ / Ctrl + P 快速打开。")}</p>
+        <div className="core-welcome-logo" aria-hidden="true">
+          <svg
+            viewBox="0 0 32 32"
+            width="92"
+            height="92"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="3" y="3" width="8" height="8" rx="1.5" />
+            <rect x="21" y="21" width="8" height="8" rx="1.5" />
+            <path d="M11 7h14v14M7 11v14h14" />
+          </svg>
+        </div>
         <div className="core-welcome-shortcuts">
           <div className="core-welcome-shortcut">
-            <span>{t("命令面板…")}</span>
-            <Keycaps keys={macKeys ? ["⇧", "⌘", "P"] : ["Ctrl", "Shift", "P"]} />
+            <span>{t("新建智能体会话")}</span>
+            <Keycaps keys={macKeys ? ["⌘", "L"] : ["Ctrl", "L"]} />
           </div>
           <div className="core-welcome-shortcut">
-            <span>{t("搜索文件…")}</span>
+            <span>{t("搜索文件")}</span>
             <Keycaps keys={macKeys ? ["⌘", "P"] : ["Ctrl", "P"]} />
           </div>
           <div className="core-welcome-shortcut">
             <span>{t("搜索项目内容")}</span>
             <Keycaps keys={macKeys ? ["⇧", "⌘", "F"] : ["Ctrl", "Shift", "F"]} />
+          </div>
+          <div className="core-welcome-shortcut">
+            <span>{t("显示所有命令")}</span>
+            <Keycaps keys={macKeys ? ["⇧", "⌘", "P"] : ["Ctrl", "Shift", "P"]} />
           </div>
         </div>
       </div>

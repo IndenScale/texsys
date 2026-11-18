@@ -341,7 +341,9 @@ export const englishMessages: Record<string, string> = {
   打开搜索: "Open search",
   "搜索文件或运行命令…": "Search files or run commands…",
   搜索文件或命令: "Search files or commands",
+  搜索文件: "Search files",
   "搜索文件…": "Search files…",
+  显示所有命令: "Show all commands",
   "搜索或运行命令…": "Search or run a command…",
   "上下方向键选择，Enter 执行或打开文件，Esc 关闭。输入 > 查找命令，输入文件名:行号定位。":
     "Use Up and Down to select, Enter to run or open, and Esc to close. Type > to find commands, or filename:line to go to a line.",
@@ -1685,6 +1687,7 @@ export const englishMessages: Record<string, string> = {
     "Ask a question or describe what to discuss. Enter to send, Shift+Enter for a new line",
   新建: "New",
   新建会话: "New session",
+  新建智能体会话: "New agent session",
   智能体: "Agent",
   "智能体修改了 {count} 个文件": "The agent changed {count} files",
   智能体命令: "Agent commands",

@@ -30,6 +30,20 @@ export function isCloseDocumentShortcut(event: KeyboardEvent, mac: boolean): boo
   );
 }
 
+export function newAgentSessionKeys(mac: boolean): string[] {
+  return mac ? ["⌘", "L"] : ["Ctrl", "L"];
+}
+
+export function isNewAgentSessionShortcut(event: KeyboardEvent, mac: boolean): boolean {
+  return (
+    event.key.toLowerCase() === "l" &&
+    !event.altKey &&
+    !event.shiftKey &&
+    event.metaKey === mac &&
+    event.ctrlKey === !mac
+  );
+}
+
 const sourceEditCommands = [
   { id: "editor.undo", label: "撤销", keywords: "Undo" },
   { id: "editor.redo", label: "重做", keywords: "Redo 恢复" },
@@ -153,6 +167,13 @@ export const studioMenus: MenuGroup[] = [
         label: "智能体",
         icon: "sparkles",
         keywords: "Agent Chat AI ACP 聊天 对话 助手",
+      },
+      {
+        id: "agent.newSession",
+        label: "新建智能体会话",
+        icon: "plus",
+        searchOnly: true,
+        keywords: "New Agent Session 新建会话 智能体 对话 Chat",
       },
       {
         id: "view.sidebar",

@@ -323,9 +323,13 @@ test("closing document focuses right then left neighbor and permits an empty lis
     next: "source",
   });
 });
-const { studioMenus, filterCommands, isCloseDocumentShortcut } = load(
-  "src/texsys/assets/studio/menus.ts",
-);
+const {
+  studioMenus,
+  filterCommands,
+  isCloseDocumentShortcut,
+  isNewAgentSessionShortcut,
+  newAgentSessionKeys,
+} = load("src/texsys/assets/studio/menus.ts");
 test("close editor uses the VS Code key without an extra modifier", () => {
   const commandW = { key: "w", metaKey: true, ctrlKey: false, altKey: false, shiftKey: false };
   assert.equal(isCloseDocumentShortcut(commandW, true), true);
@@ -335,6 +339,15 @@ test("close editor uses the VS Code key without an extra modifier", () => {
     isCloseDocumentShortcut({ ...commandW, metaKey: false, ctrlKey: true }, false),
     true,
   );
+});
+test("new agent session shortcut matches Command+L on macOS and Ctrl+L elsewhere", () => {
+  const commandL = { key: "l", metaKey: true, ctrlKey: false, altKey: false, shiftKey: false };
+  assert.deepEqual(newAgentSessionKeys(true), ["⌘", "L"]);
+  assert.deepEqual(newAgentSessionKeys(false), ["Ctrl", "L"]);
+  assert.equal(isNewAgentSessionShortcut(commandL, true), true);
+  assert.equal(isNewAgentSessionShortcut({ ...commandL, shiftKey: true }, true), false);
+  assert.equal(isNewAgentSessionShortcut({ ...commandL, metaKey: false, ctrlKey: true }, true), false);
+  assert.equal(isNewAgentSessionShortcut({ ...commandL, metaKey: false, ctrlKey: true }, false), true);
 });
 const { visibleMenuCount } = load("src/texsys/assets/studio/menuLayout.ts");
 test("titlebar menu overflow reserves More and keeps an ordered visible prefix", () => {
@@ -402,7 +415,7 @@ test("menu and command search share group names and stable action identities", (
   );
   assert.deepEqual(
     filterCommands(commands, "智能体").map((item) => item.id),
-    ["view.agent", "view.inspector"],
+    ["view.agent", "agent.newSession", "view.inspector"],
   );
   assert.deepEqual(
     filterCommands(commands, "布局").map((item) => item.id),
