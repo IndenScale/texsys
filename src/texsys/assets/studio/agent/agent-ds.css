@@ -1611,12 +1611,14 @@ button.ag-tool-detail:hover {
   margin: -4px -4px 4px;
   padding: 0 12px;
   border: 0;
-  border-bottom: 1px solid var(--ag-line);
-  outline: 0;
+  border-radius: 0;
   background: transparent;
   color: var(--ag-text);
   font-size: var(--ag-size-ui);
   line-height: var(--ag-leading-ui);
+}
+.ag-model-search:focus-visible {
+  outline: none;
 }
 .ag-model-search::placeholder {
   color: var(--ag-text-3);
