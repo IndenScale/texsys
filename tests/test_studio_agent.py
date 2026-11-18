@@ -661,6 +661,21 @@ def test_dsh_bridge_merges_profiles_filters_credentials_and_writes_mode_patches(
   node = shutil.which("node")
   if node is None:
     pytest.skip("node not installed")
+  executable = tmp_path / "dsh.mjs"
+  executable.touch()
+  modules = tmp_path / "node_modules"
+  plugin = modules / "@deepseek-ai" / "dsh-llm-pi-ai"
+  plugin.mkdir(parents=True)
+  (plugin / "package.json").write_text("{}")
+  pi_ai = modules / "@earendil-works" / "pi-ai"
+  dist = pi_ai / "dist"
+  (dist / "providers").mkdir(parents=True)
+  (pi_ai / "package.json").write_text('{"type":"module"}')
+  (dist / "providers" / "all.js").write_text(
+    'export const getBuiltinModels = (provider) => provider === "kimi-coding" '
+    '? [{ id: "kimi-builtin", reasoning: true, levels: ["minimal", "low", "high"] }] : [];'
+  )
+  (dist / "models.js").write_text("export const getSupportedThinkingLevels = (model) => model.levels;")
   dsh_home = tmp_path / "dsh"
   (dsh_home / "profiles" / "desktop").mkdir(parents=True)
   (dsh_home / "profiles" / "acp").mkdir(parents=True)
@@ -677,7 +692,8 @@ def test_dsh_bridge_merges_profiles_filters_credentials_and_writes_mode_patches(
           "baseURL": "http://127.0.0.1:3425/v1",
           "models": [{"id": "deepseek/v4", "name": "DeepSeek V4", "contextWindow": 1000000,
                       "reasoningEfforts": {"off": None, "low": "low", "high": "high"}}],
-        }
+        },
+        "kimi-coding": {"displayName": "Kimi"},
       }
     }
   }))
@@ -705,16 +721,21 @@ def test_dsh_bridge_merges_profiles_filters_credentials_and_writes_mode_patches(
   bridge = Path(__file__).resolve().parents[1] / "src" / "texsys" / "studio" / "dsh_bridge.mjs"
   env = {**os.environ, "DSH_HOME": str(dsh_home), "DSH_BRIDGE_REWRITE_LOOPBACK": "1"}
   env.pop("DEEPSEEK_API_KEY", None)
-  res = subprocess.run([node, str(bridge), "", str(patch_dir)], env=env, capture_output=True, text=True, check=True)
+  res = subprocess.run(
+    [node, str(bridge), str(executable), str(patch_dir)],
+    env=env, capture_output=True, text=True, check=True,
+  )
   assert "super-secret-magpie-value" not in res.stdout and "super-secret-omlx" not in res.stdout
   data = json.loads(res.stdout)
   assert data["defaultRoute"] == {"provider": "omlx", "model": "qwen3.8"}
   groups = data["configOptions"][0]["options"]
-  assert [g["group"] for g in groups] == ["magpie", "omlx"]
+  assert [g["group"] for g in groups] == ["magpie", "kimi-coding", "omlx"]
   assert "missing-key-provider" not in [g["group"] for g in groups]
   meta = data["modelMeta"]['["magpie","deepseek/v4"]']
   assert meta["contextWindow"] == 1000000 and meta["efforts"] == ["", "off", "low", "high"]
   assert meta["defaultEffort"] == ""
+  kimi = data["modelMeta"]['["kimi-coding","kimi-builtin"]']
+  assert kimi["efforts"] == ["", "minimal", "low", "high"]
   ask_patch = json.loads(Path(data["patches"]["ask"]).read_text())
   assert any(item.get("id") == "tool-fs" and item["config"]["write"] is False for item in ask_patch)
   assert any(item.get("id") == "tool-bash" and item.get("disabled") is True for item in ask_patch)
