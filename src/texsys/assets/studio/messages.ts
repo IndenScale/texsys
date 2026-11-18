@@ -1826,4 +1826,35 @@ export const englishMessages: Record<string, string> = {
   "{n} 分钟前": "{n} min ago",
   "{time}": "{time}",
   "{month}月{day}日": "{month}/{day}",
+  专家团: "Team",
+  "为每个需求自动组建 AI 工程专家团，多专家并行协作，高效产出高质量的结果":
+    "Assemble an AI engineering team for each request so multiple specialists collaborate in parallel for high-quality results.",
+  "AI 代理会自主规划并执行复杂任务，自动调用工具完成目标。":
+    "An autonomous agent plans and executes complex engineering tasks using tools.",
+  智能问答: "Ask",
+  "快速问答模式，适合简单的代码咨询和问题解答。":
+    "Fast read-only Q&A mode for exploring code and answering questions.",
+  多专业协同设计与参数核算: "Co-design across disciplines and verify parameters",
+  工程技术方案对比调研: "Compare engineering options and trade-offs",
+  复杂检查失败联合诊断与修复: "Diagnose and fix complex check failures together",
+  梳理当前工程的系统架构与检查规则: "Summarize project architecture and check rules",
+  解读最近一次构建诊断结果: "Explain the latest build diagnostics",
+  携手: "Work with",
+  让工程专家团为你并行推进设计与验证:
+    "Advance design and verification in parallel with the specialist team",
+  "多专家协同拆解问题、核对模型与检查结果":
+    "Break down problems and cross-check models and diagnostics together",
+  "与你一起阅读工程、解答系统问题": "Read the project and answer system questions with you",
+  "只读分析源文件与构建日志，不改动工程":
+    "Inspect source files and build logs read-only without editing the project",
+  "当前未打开项目，可直接与专家团推演方案":
+    "No project is open; explore schemes directly with the team",
+  "交给专家团帮你完成，@ 添加上下文，/ 使用命令":
+    "Hand off to the team, @ to add context, / for commands",
+  "咨询与解答，@ 添加上下文，/ 使用命令": "Ask about the project, @ to add context, / for commands",
+  "交给专家团推演方案，/ 使用命令": "Explore schemes with the team, / for commands",
+  "提问与解答，/ 使用命令": "Ask a question, / for commands",
+  选择模式: "Select Mode",
+  搜索模型: "Search models",
+  其他模型: "Other models",
 };

@@ -9,10 +9,27 @@ export type AgentKernel = {
   reason: string;
 };
 
+export type AgentMode = "agent" | "ask" | "team";
+
+export type ModelMeta = {
+  providerName?: string;
+  contextWindow?: number;
+  maxTokens?: number;
+  vision?: boolean;
+  defaultEffort?: string;
+  efforts?: string[];
+};
+
+export type AgentCatalogSnapshot = {
+  configOptions: ConfigOption[];
+  modelMeta: Record<string, ModelMeta>;
+};
+
 export type AgentSessionSummary = {
   id: string;
   workspace?: string;
   title: string;
+  mode?: AgentMode;
   state: AgentSessionState;
   error: string;
   created_at: number;
@@ -30,6 +47,7 @@ export type AgentSessionState = "starting" | "ready" | "prompting" | "error" | "
 export type AgentHistoryEntry = {
   id: string;
   title: string;
+  mode?: AgentMode;
   created_at: number;
   updated_at: number;
   live: boolean;
@@ -37,6 +55,7 @@ export type AgentHistoryEntry = {
 
 export type AgentServiceState = {
   kernel: AgentKernel;
+  catalog?: AgentCatalogSnapshot;
   diagnostics: string[];
   sessions: AgentSessionSummary[];
   history: AgentHistoryEntry[];
@@ -835,6 +854,7 @@ export type NormalizedModelChoice = ConfigOptionValue & {
   group: string;
   groupKey: string;
   agentId?: string;
+  meta?: ModelMeta;
 };
 
 export type ModelGroup = {
@@ -863,22 +883,59 @@ function appendGroupedChoice(groups: Map<string, ModelGroup>, item: NormalizedMo
   }
 }
 
+function disambiguateGroupNames(groups: Iterable<ModelGroup>, rawLabels: Map<string, string>) {
+  for (const group of groups) {
+    const counts = new Map<string, number>();
+    for (const opt of group.options) {
+      const key = opt.name.trim().toLowerCase();
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    const seen = new Map<string, number>();
+    for (const opt of group.options) {
+      const key = opt.name.trim().toLowerCase();
+      if ((counts.get(key) ?? 0) < 2) continue;
+      const raw = (rawLabels.get(opt.value) ?? "")
+        .replace(/\s*(?:\(ACP\)|\[ACP\])\s*$/i, "")
+        .trim();
+      let candidate = raw && raw !== opt.name ? raw : opt.name;
+      const nextCount = (seen.get(candidate.toLowerCase()) ?? 0) + 1;
+      seen.set(candidate.toLowerCase(), nextCount);
+      if (nextCount > 1 || candidate === opt.name) {
+        let suffix = opt.value;
+        try {
+          const parsed = JSON.parse(opt.value) as unknown;
+          if (Array.isArray(parsed) && typeof parsed[1] === "string") suffix = parsed[1];
+        } catch {
+          // Use raw value.
+        }
+        candidate = `${opt.name} · ${suffix}`;
+      }
+      opt.name = candidate;
+    }
+  }
+}
+
 export function modelCatalog(
   transcript: Pick<Transcript, "configOptions" | "models">,
   fallbackProvider?: string,
   agentId?: string,
+  modelMeta?: Record<string, ModelMeta>,
 ): NormalizedModelCatalog | undefined {
   const defaultGroup = cleanProviderName(fallbackProvider ?? "Models");
   const option = transcript.configOptions.find(isModelOption);
   if (option) {
     const groups = new Map<string, ModelGroup>();
     const choices: NormalizedModelChoice[] = [];
+    const rawLabels = new Map<string, string>();
     for (const entry of option.options) {
       if ("options" in entry && Array.isArray(entry.options)) {
         const groupLabel = cleanProviderName(entry.name || entry.group || defaultGroup);
         const groupKey = (entry.group || groupLabel).trim().toLowerCase();
         for (const sub of entry.options) {
-          const cleaned = cleanModelName(sub.name || sub.value, sub.value);
+          const rawLabel = sub.name || sub.value;
+          rawLabels.set(sub.value, rawLabel);
+          const cleaned = cleanModelName(rawLabel, sub.value);
+          const meta = modelMeta?.[sub.value];
           const normalized: NormalizedModelChoice = {
             value: sub.value,
             name: cleaned.name,
@@ -886,15 +943,19 @@ export function modelCatalog(
             group: groupLabel,
             groupKey,
             ...(agentId ? { agentId } : {}),
+            ...(meta ? { meta } : {}),
           };
           choices.push(normalized);
           appendGroupedChoice(groups, normalized);
         }
       } else {
         const sub = entry as ConfigOptionValue;
-        const cleaned = cleanModelName(sub.name || sub.value, sub.value);
+        const rawLabel = sub.name || sub.value;
+        rawLabels.set(sub.value, rawLabel);
+        const cleaned = cleanModelName(rawLabel, sub.value);
         const groupLabel = cleaned.inferredProvider ?? defaultGroup;
         const groupKey = groupLabel.trim().toLowerCase();
+        const meta = modelMeta?.[sub.value];
         const normalized: NormalizedModelChoice = {
           value: sub.value,
           name: cleaned.name,
@@ -902,11 +963,13 @@ export function modelCatalog(
           group: groupLabel,
           groupKey,
           ...(agentId ? { agentId } : {}),
+          ...(meta ? { meta } : {}),
         };
         choices.push(normalized);
         appendGroupedChoice(groups, normalized);
       }
     }
+    disambiguateGroupNames(groups.values(), rawLabels);
     const current = choices.find((item) => item.value === option.currentValue);
     const currentLabel =
       current?.name ?? cleanModelName(option.currentValue, option.currentValue).name;
@@ -921,10 +984,14 @@ export function modelCatalog(
   }
   if (transcript.models && transcript.models.availableModels.length > 0) {
     const groups = new Map<string, ModelGroup>();
+    const rawLabels = new Map<string, string>();
     const choices: NormalizedModelChoice[] = transcript.models.availableModels.map((item) => {
-      const cleaned = cleanModelName(item.name || item.modelId, item.modelId);
+      const rawLabel = item.name || item.modelId;
+      rawLabels.set(item.modelId, rawLabel);
+      const cleaned = cleanModelName(rawLabel, item.modelId);
       const groupLabel = cleaned.inferredProvider ?? defaultGroup;
       const groupKey = groupLabel.trim().toLowerCase();
+      const meta = modelMeta?.[item.modelId];
       const normalized: NormalizedModelChoice = {
         value: item.modelId,
         name: cleaned.name,
@@ -932,10 +999,12 @@ export function modelCatalog(
         group: groupLabel,
         groupKey,
         ...(agentId ? { agentId } : {}),
+        ...(meta ? { meta } : {}),
       };
       appendGroupedChoice(groups, normalized);
       return normalized;
     });
+    disambiguateGroupNames(groups.values(), rawLabels);
     const current = choices.find((item) => item.value === transcript.models?.currentModelId);
     const currentLabel =
       current?.name ??

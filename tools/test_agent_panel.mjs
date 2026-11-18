@@ -577,3 +577,60 @@ test("history groups by local day and formats compact relative times", () => {
     values: { month: 10, day: 19 },
   });
 });
+
+test("modelCatalog attaches modelMeta and disambiguates duplicate names within a group only", () => {
+  const { modelCatalog } = load("src/texsys/assets/studio/agent-model.ts");
+  const routingId = JSON.stringify(["magpie-responses", "routing/deepseek-v4-pro"]);
+  const directId = JSON.stringify(["magpie-responses", "deepseek/deepseek-v4-pro"]);
+  const uniqueId = JSON.stringify(["magpie-responses", "glm-5"]);
+  const catalog = modelCatalog(
+    {
+      configOptions: [
+        {
+          id: "model",
+          name: "Model",
+          category: "model",
+          type: "select",
+          currentValue: uniqueId,
+          options: [
+            {
+              group: "magpie-responses",
+              name: "Magpie · Responses",
+              options: [
+                { value: routingId, name: "DeepSeek V4 Pro · routing group" },
+                { value: directId, name: "DeepSeek V4 Pro · DeepSeek" },
+                { value: uniqueId, name: "GLM-5 · Magpie · Responses" },
+              ],
+            },
+          ],
+        },
+      ],
+      models: undefined,
+    },
+    "DeepSeek Harness",
+    "dsh",
+    {
+      [routingId]: {
+        providerName: "Magpie · Responses",
+        contextWindow: 128000,
+        defaultEffort: "medium",
+        efforts: ["off", "low", "medium", "high"],
+      },
+      [uniqueId]: {
+        providerName: "Magpie · Responses",
+        contextWindow: 200000,
+        defaultEffort: "high",
+        efforts: ["high"],
+      },
+    },
+  );
+  assert.equal(catalog.currentLabel, "GLM-5");
+  assert.deepEqual(
+    catalog.groups[0].options.map((o) => [o.value, o.name, o.meta?.defaultEffort]),
+    [
+      [routingId, "DeepSeek V4 Pro · routing group", "medium"],
+      [directId, "DeepSeek V4 Pro · DeepSeek", undefined],
+      [uniqueId, "GLM-5", "high"],
+    ],
+  );
+});

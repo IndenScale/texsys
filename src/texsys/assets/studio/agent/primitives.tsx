@@ -17,6 +17,7 @@ export function IconButton({
   icon,
   size = 16,
   active,
+  noTooltip,
   buttonRef,
   className = "",
   ...props
@@ -25,6 +26,7 @@ export function IconButton({
   icon: string;
   size?: number;
   active?: boolean;
+  noTooltip?: boolean;
   buttonRef?: React.Ref<HTMLButtonElement>;
 }) {
   return (
@@ -34,7 +36,7 @@ export function IconButton({
       type="button"
       className={`ag-icon-button${active ? " is-active" : ""} ${className}`.trim()}
       aria-label={label}
-      title={props.title ?? label}
+      title={noTooltip ? undefined : (props.title ?? label)}
     >
       <Icon name={icon} size={size} />
     </button>
@@ -172,13 +174,25 @@ export function Flyout({
       const { width, height } = card.getBoundingClientRect();
       let x = popRect.left - GAP - width;
       if (x < EDGE) x = Math.min(popRect.right + GAP, window.innerWidth - width - EDGE);
-      const y = Math.max(EDGE, Math.min(rowRect.top - 4, window.innerHeight - height - EDGE));
+      const y =
+        height <= popRect.height
+          ? Math.max(
+              EDGE,
+              Math.max(popRect.top, Math.min(rowRect.top - 4, popRect.bottom - height)),
+            )
+          : Math.max(EDGE, Math.min(popRect.bottom - height, window.innerHeight - height - EDGE));
       card.style.left = `${Math.max(EDGE, x)}px`;
       card.style.top = `${y}px`;
     };
     place();
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(place) : undefined;
+    observer?.observe(card);
+    observer?.observe(pop);
     window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", place);
+    };
   });
   return (
     <div
@@ -240,7 +254,7 @@ export function MenuItem({
   if (!trailing) return row;
   // Trailing actions are siblings so buttons never nest inside the row button.
   return (
-    <div className="ag-menu-row">
+    <div className={`ag-menu-row${current || focused ? " is-active" : ""}`}>
       {row}
       <span className="ag-menu-item-trailing">{trailing}</span>
     </div>
@@ -317,6 +331,34 @@ export function Chip({
         </span>
       )}
     </span>
+  );
+}
+
+export function ModePicker({
+  icon,
+  label,
+  buttonRef,
+  expanded,
+  ...props
+}: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children"> & {
+  icon: string;
+  label: string;
+  expanded: boolean;
+  buttonRef?: React.Ref<HTMLButtonElement>;
+}) {
+  return (
+    <button
+      {...props}
+      ref={buttonRef}
+      type="button"
+      className="ag-mode-picker"
+      aria-haspopup="dialog"
+      aria-expanded={expanded}
+    >
+      <Icon name={icon} size={13} />
+      <span className="ag-picker-label">{label}</span>
+      <Icon name="chevron-down" size={12} />
+    </button>
   );
 }
 

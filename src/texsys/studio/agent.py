@@ -39,7 +39,8 @@ MAX_HISTORY_LIST = 200
 MAX_HISTORY_BYTES = 16 * 1024 * 1024
 STDERR_LINES = 80
 PROTECTED_PARTS = {".git", ".hg", ".svn"}
-PERSISTED_EVENTS = {"configured", "user", "update", "fs", "terminal", "permission", "permission_resolved", "turn_end"}
+PERSISTED_EVENTS = {"configured", "mode", "user", "update", "fs", "terminal", "permission", "permission_resolved", "turn_end"}
+VALID_MODES = ("agent", "ask", "team")
 SESSION_ID = re.compile(r"^[0-9a-f]{32}$")
 
 KERNEL_ID = "deepseek-harness"
@@ -71,6 +72,35 @@ def scratch_path() -> Path:
 
 def history_path() -> Path:
   return _xdg("XDG_STATE_HOME", ".local/state") / "texsys" / "agent-sessions"
+
+
+def patches_path() -> Path:
+  return _xdg("XDG_CACHE_HOME", ".cache") / "texsys" / "dsh-patches"
+
+
+def _validate_mode(value) -> str:
+  if value is None:
+    return "agent"
+  if not isinstance(value, str) or value not in VALID_MODES:
+    raise ProjectError("未知的智能体模式。")
+  return value
+
+
+def _dsh_home_dir() -> Path:
+  explicit = os.environ.get("DSH_HOME", "").strip()
+  if explicit:
+    return Path(explicit).expanduser()
+  primary = Path.home() / ".dsh"
+  if primary.exists():
+    return primary
+  fallback = Path("/run/host-dsh")
+  return fallback if fallback.exists() else primary
+
+
+def _node_executable(env: dict) -> str | None:
+  path = _search_path(env)
+  return (shutil.which("node", path=path) or shutil.which("node")
+          or next((p for p in ("/opt/homebrew/bin/node", "/usr/local/bin/node") if os.access(p, os.X_OK)), None))
 
 
 def is_agent_config_path(path: Path) -> bool:
@@ -129,6 +159,9 @@ class AgentDefinition:
       candidate = Path(program).expanduser()
       return str(candidate) if candidate.is_file() and os.access(candidate, os.X_OK) else None
     return shutil.which(program, path=self.environment()["PATH"])
+
+  def is_dsh(self) -> bool:
+    return bool(self.command and Path(self.command[0]).name == "dsh" and "--profile" in self.command)
 
   def public(self) -> dict:
     executable = self.executable()
@@ -354,7 +387,7 @@ class AcpConnection:
       for waiter in pending.values():
         waiter["error"] = AgentError("智能体进程已退出。")
         waiter["event"].set()
-      self.on_exit(self.process.returncode)
+      self.on_exit(self.process.returncode, self)
 
   def _dispatch(self, message):
     if "method" in message:
@@ -513,7 +546,8 @@ class AgentTerminal:
 
 
 class AgentSession:
-  def __init__(self, service, definition: AgentDefinition, workspace: str = "project", record: dict | None = None):
+  def __init__(self, service, definition: AgentDefinition, workspace: str = "project", record: dict | None = None,
+               mode: str | None = None, patches: dict | None = None):
     self.service = service
     self.definition = definition
     self.workspace = workspace
@@ -524,10 +558,13 @@ class AgentSession:
     self.created_at = record.get("created_at", now)
     self.updated_at = record.get("updated_at", self.created_at)
     self.title = record.get("title", "")
+    self.mode = _validate_mode(mode if mode is not None else record.get("mode"))
+    self.patches = dict(patches or {})
     self.state = "starting"
     self.error = ""
     self.acp_session = record.get("acp_session")
     self.resumed = bool(record)
+    self.mode_switching = False
     self.agent_info = {}
     self.capabilities = {}
     self.events = []
@@ -541,7 +578,17 @@ class AgentSession:
     # A session enters history with its first prompt; resumed sessions already have a record.
     self.recorded = bool(record)
     self.pending_history = []
-    self.connection = AcpConnection(definition, self.cwd, self._request, self._notification, self._exit)
+    self.connection = self._make_connection()
+
+  def _definition_for_mode(self) -> AgentDefinition:
+    patch = self.patches.get(self.mode) if self.definition.is_dsh() else None
+    if not patch:
+      return self.definition
+    return AgentDefinition(id=self.definition.id, name=self.definition.name,
+                           command=[*self.definition.command, "--patch", patch], env=dict(self.definition.env))
+
+  def _make_connection(self) -> AcpConnection:
+    return AcpConnection(self._definition_for_mode(), self.cwd, self._request, self._notification, self._exit)
 
   # Event log -------------------------------------------------------------
 
@@ -589,7 +636,7 @@ class AgentSession:
     self.emit("history", count=len(replay))
 
   def _record(self):
-    entry = {"id": self.id, "title": self.title, "workspace": self.workspace, "cwd": str(self.cwd),
+    entry = {"id": self.id, "title": self.title, "mode": self.mode, "workspace": self.workspace, "cwd": str(self.cwd),
              "created_at": self.created_at, "updated_at": self.updated_at, "acp_session": self.acp_session}
     history = self.service.history
     try:
@@ -630,6 +677,7 @@ class AgentSession:
       "id": self.id,
       "workspace": self.workspace,
       "title": self.title,
+      "mode": self.mode,
       "state": self.state,
       "error": self.error,
       "created_at": self.created_at,
@@ -647,23 +695,26 @@ class AgentSession:
   def start(self):
     threading.Thread(target=self._start, daemon=True, name="acp-start").start()
 
+  def _connect(self, *, resume: bool):
+    self.connection.start()
+    result = self.connection.request("initialize", {
+      "protocolVersion": PROTOCOL_VERSION,
+      "clientCapabilities": {"fs": {"readTextFile": True, "writeTextFile": True}, "terminal": True},
+      "clientInfo": {"name": "tex-studio", "title": "Tex Studio", "version": "0.1"},
+    }, timeout=90) or {}
+    if result.get("protocolVersion") != PROTOCOL_VERSION:
+      raise AgentError(f"DeepSeek Harness 使用不兼容的 ACP 协议版本 {result.get('protocolVersion')}。")
+    self.agent_info = result.get("agentInfo") or {}
+    self.capabilities = result.get("agentCapabilities") or {}
+    self.emit("initialized", agent=self.agent_info, capabilities=self.capabilities)
+    if resume:
+      self._resume_session()
+    else:
+      self._new_session()
+
   def _start(self):
     try:
-      self.connection.start()
-      result = self.connection.request("initialize", {
-        "protocolVersion": PROTOCOL_VERSION,
-        "clientCapabilities": {"fs": {"readTextFile": True, "writeTextFile": True}, "terminal": True},
-        "clientInfo": {"name": "tex-studio", "title": "Tex Studio", "version": "0.1"},
-      }, timeout=90) or {}
-      if result.get("protocolVersion") != PROTOCOL_VERSION:
-        raise AgentError(f"DeepSeek Harness 使用不兼容的 ACP 协议版本 {result.get('protocolVersion')}。")
-      self.agent_info = result.get("agentInfo") or {}
-      self.capabilities = result.get("agentCapabilities") or {}
-      self.emit("initialized", agent=self.agent_info, capabilities=self.capabilities)
-      if self.resumed:
-        self._resume_session()
-      else:
-        self._new_session()
+      self._connect(resume=self.resumed)
     except AgentError as error:
       self._fail(error)
     except OSError as error:
@@ -675,6 +726,7 @@ class AgentSession:
     if not isinstance(self.acp_session, str):
       raise AgentError("DeepSeek Harness 没有返回会话标识。")
     self.emit("configured", configOptions=result.get("configOptions") or [])
+    self.mode_switching = False
     self.set_state("ready")
 
   def _resume_session(self):
@@ -687,13 +739,15 @@ class AgentSession:
                                                         "mcpServers": []}, timeout=120) or {}
     if isinstance(result.get("configOptions"), list) and result["configOptions"]:
       self.emit("configured", configOptions=result["configOptions"])
+    self.mode_switching = False
     self.set_state("ready")
 
   def _fail(self, error):
     tail = self.connection.stderr_tail()
     message = str(error) + (f"\n{tail}" if tail and self.connection.closed.is_set() else "")
-    if self.resumed and self.state == "starting":
+    if self.resumed and not self.mode_switching and self.state == "starting":
       message = f"无法在 DeepSeek Harness 中恢复该会话：{message}"
+    self.mode_switching = False
     self.set_state("error", message)
     # The process cannot serve this session any more; the transcript stays readable.
     self.connection.close()
@@ -742,6 +796,53 @@ class AgentSession:
     if isinstance(result.get("configOptions"), list):
       self.emit("configured", configOptions=result["configOptions"])
 
+  def set_mode(self, mode) -> dict:
+    mode = _validate_mode(mode)
+    with self.condition:
+      self.condition.wait_for(lambda: self.state != "starting" or self.closed, timeout=10)
+      if self.closed:
+        raise Conflict("智能体会话已关闭。")
+      if self.state == "starting":
+        raise Conflict("智能体正在启动，请稍后切换模式。")
+      if self.state == "prompting":
+        raise Conflict("智能体正在处理消息，请先等待完成或停止。")
+      if mode == self.mode:
+        return self.summary()
+      self.mode = mode
+    if self.recorded and self.service.history is not None:
+      try:
+        self.service.history.update(self.id, mode=mode)
+      except Exception:  # noqa: BLE001
+        pass
+    self.emit("mode", mode=mode)
+    if (self.state == "ready" and self.acp_session and self.definition.is_dsh() and self.patches
+        and isinstance(self.capabilities.get("sessionCapabilities"), dict)
+        and "resume" in self.capabilities["sessionCapabilities"]):
+      old_conn = self.connection
+      old_acp = self.acp_session
+      self.mode_switching = True
+      self.connection = self._make_connection()
+      self.set_state("starting")
+
+      def switch():
+        try:
+          if not old_conn.closed.is_set():
+            try:
+              old_conn.request("session/close", {"sessionId": old_acp}, timeout=3)
+            except AgentError:
+              pass
+          old_conn.close()
+          if self.closed:
+            return
+          self._connect(resume=True)
+        except AgentError as error:
+          self._fail(error)
+        except OSError as error:
+          self._fail(AgentError(f"无法启动 DeepSeek Harness：{error.strerror or error}"))
+
+      threading.Thread(target=switch, daemon=True, name="acp-mode-switch").start()
+    return self.summary()
+
   def close(self):
     if self.closed:
       return
@@ -762,7 +863,9 @@ class AgentSession:
     with self.condition:
       self.condition.notify_all()
 
-  def _exit(self, code):
+  def _exit(self, code, conn=None):
+    if conn is not None and conn is not self.connection:
+      return
     for key in list(self.permissions):
       self.resolve_permission(key, None)
     if not self.closed and self.state != "error":
@@ -805,6 +908,8 @@ class AgentSession:
     return {"content": text}
 
   def _write_file(self, params):
+    if self.mode == "ask":
+      raise AgentError("智能问答模式为只读，不能修改文件或运行命令。", -32601)
     file = self.service.resolve_absolute(params.get("path"), root=self.cwd)
     content = params.get("content")
     if not isinstance(content, str):
@@ -840,6 +945,8 @@ class AgentSession:
     self.emit("permission_resolved", key=key, optionId=option)
 
   def _terminal_create(self, params):
+    if self.mode == "ask":
+      raise AgentError("智能问答模式为只读，不能修改文件或运行命令。", -32601)
     command = params.get("command")
     args = params.get("args") or []
     if not isinstance(command, str) or not command or not isinstance(args, list) \
@@ -892,6 +999,9 @@ class AgentService:
     self.scratch = scratch
     self.sessions: dict[str, AgentSession] = {}
     self.lock = threading.Lock()
+    self.bridge_lock = threading.Lock()
+    self.bridge_cache = None
+    self.bridge_diagnostics = []
     self.history_diagnostics = []
     directory = (history or history_path()).expanduser().resolve()
     if directory == self.root or directory.is_relative_to(self.root):
@@ -899,6 +1009,57 @@ class AgentService:
       self.history_diagnostics.append("会话历史目录不得位于项目目录内，本次不保存会话历史。")
     else:
       self.history = AgentHistory(directory)
+
+  def _bridge_state(self, kernel: AgentDefinition) -> dict:
+    if not kernel.is_dsh():
+      return {}
+    executable = kernel.executable()
+    if executable is None:
+      return {}
+    bridge = Path(__file__).resolve().with_name("dsh_bridge.mjs")
+    if not bridge.is_file():
+      return {}
+    dsh_home = _dsh_home_dir()
+    files = (".credentials.yaml", ".env", "settings.yaml",
+             "profiles/desktop/cordis.patch.yml", "profiles/acp/cordis.patch.yml")
+    mtimes = tuple(
+      ((dsh_home / rel).stat().st_mtime_ns if (dsh_home / rel).exists() else None)
+      for rel in files
+    )
+    patch_dir = patches_path()
+    signature = (executable, str(dsh_home), str(patch_dir), bridge.stat().st_mtime_ns, mtimes,
+                 tuple(sorted(kernel.env.items())))
+    with self.bridge_lock:
+      cached = self.bridge_cache
+      if cached and cached["signature"] == signature:
+        patches = cached["data"].get("patches") or {}
+        if patches and all(Path(path).is_file() for path in patches.values()):
+          return cached["data"]
+    env = kernel.environment()
+    node = _node_executable(env)
+    if node is None:
+      return {}
+    try:
+      result = subprocess.run(
+        [node, str(bridge), executable, str(patch_dir)],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=15,
+      )
+      if result.returncode != 0:
+        raise RuntimeError(result.stderr.strip() or f"exit {result.returncode}")
+      data = json.loads(result.stdout)
+      if not isinstance(data, dict):
+        raise ValueError("bridge output must be a JSON object")
+    except (OSError, subprocess.SubprocessError, ValueError, RuntimeError) as error:
+      with self.bridge_lock:
+        self.bridge_diagnostics = [f"读取 DeepSeek Harness 模型目录失败：{error}"]
+      return {}
+    with self.bridge_lock:
+      self.bridge_diagnostics = []
+      self.bridge_cache = {"signature": signature, "data": data}
+    return data
 
   def workspace_root(self, workspace: str = "project") -> Path:
     if workspace == "project":
@@ -950,14 +1111,15 @@ class AgentService:
   def state(self, workspace: str = "project") -> dict:
     boundary = self.workspace_root(workspace)
     kernel, diagnostics = load_kernel(self.config)
+    bridge = self._bridge_state(kernel)
     with self.lock:
       sessions = [session.summary() for session in self.sessions.values() if session.workspace == workspace]
       live = set(self.sessions)
     history = []
     if self.history is not None:
       history = [
-        {"id": entry["id"], "title": entry.get("title", ""), "created_at": entry.get("created_at", 0),
-         "updated_at": entry.get("updated_at", 0), "live": entry["id"] in live}
+        {"id": entry["id"], "title": entry.get("title", ""), "mode": entry.get("mode", "agent"),
+         "created_at": entry.get("created_at", 0), "updated_at": entry.get("updated_at", 0), "live": entry["id"] in live}
         for entry in self.history.entries()
         if entry.get("id") and entry.get("workspace") == workspace and entry.get("cwd") == str(boundary)
       ]
@@ -965,7 +1127,11 @@ class AgentService:
       diagnostics = [*diagnostics, *self.history.diagnostics]
     return {
       "kernel": kernel.public(),
-      "diagnostics": [*diagnostics, *self.history_diagnostics],
+      "catalog": {
+        "configOptions": bridge.get("configOptions") or [],
+        "modelMeta": bridge.get("modelMeta") or {},
+      },
+      "diagnostics": [*diagnostics, *self.bridge_diagnostics, *self.history_diagnostics],
       "sessions": sorted(sessions, key=lambda item: item["created_at"], reverse=True),
       "history": history[:MAX_HISTORY_LIST],
       "root": str(boundary),
@@ -977,38 +1143,44 @@ class AgentService:
     if len(live) >= MAX_SESSIONS:
       raise Conflict("智能体会话数量已达上限，请先关闭不用的会话。")
 
-  def create(self, workspace: str = "project") -> dict:
+  def create(self, workspace: str = "project", mode: str = "agent") -> dict:
+    mode = _validate_mode(mode)
     self.workspace_root(workspace)
     kernel, _ = load_kernel(self.config)
     if kernel.executable() is None:
       raise ProjectError(kernel.public()["reason"])
+    bridge = self._bridge_state(kernel)
     with self.lock:
       self._reserve()
-      session = AgentSession(self, kernel, workspace=workspace)
+      session = AgentSession(self, kernel, workspace=workspace, mode=mode, patches=bridge.get("patches") or {})
       self.sessions[session.id] = session
     session.start()
     return session.summary()
 
-  def resume(self, identifier, workspace: str = "project") -> dict:
+  def resume(self, identifier, workspace: str = "project", mode=None) -> dict:
     if not isinstance(identifier, str) or not SESSION_ID.match(identifier):
       raise ProjectError("会话标识无效。")
+    requested_mode = _validate_mode(mode) if mode is not None else None
     boundary = self.workspace_root(workspace)
     with self.lock:
       session = self.sessions.get(identifier)
-      if session is not None:
-        return session.summary()
+    if session is not None:
+      return session.set_mode(requested_mode) if requested_mode is not None else session.summary()
     entry = self.history.get(identifier) if self.history is not None else None
     if entry is None or entry.get("workspace") != workspace or entry.get("cwd") != str(boundary):
       raise ProjectError("历史会话不存在或不属于当前工作区。")
     entry["id"] = identifier
     events = self.history.events(identifier)
     kernel, _ = load_kernel(self.config)
+    bridge = self._bridge_state(kernel)
     with self.lock:
       session = self.sessions.get(identifier)
       if session is not None:
         return session.summary()
       self._reserve()
-      session = AgentSession(self, kernel, workspace=workspace, record=entry)
+      session = AgentSession(self, kernel, workspace=workspace, record=entry,
+                             mode=requested_mode or entry.get("mode", "agent"),
+                             patches=bridge.get("patches") or {})
       session.preload(events)
       self.sessions[session.id] = session
     session.start()

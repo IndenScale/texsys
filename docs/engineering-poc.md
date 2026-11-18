@@ -2157,3 +2157,11 @@ CLI 回放 0→0→1→1→1→0。净内径增至 0.84 m，使工作水量增�
 验证：`tests/test_studio_agent.py` 16 项（含历史持久化、重放、`session/resume`、恢复失败降级、删除与单一内核配置）；`tools/test_agent_panel.mjs` 13 项与 `tools/test_agent_panel_ui.mjs` 6 项覆盖历史分组与相对时间、空态、示例填充、首条消息启动内核、`@` 提及、模型菜单与思考档位记忆、标签／历史恢复／删除、内核缺失；全部 12 个前端套件 151 项、`tsc --noEmit --strict`、ESLint 通过。常驻容器重启后以真实 DSH 完成提问、关闭、从历史恢复并在恢复后的会话中正确回忆上一轮内容、删除记录的端到端流程。
 
 边界：本会话无法接入既有 Chrome（未开启远程调试），真实浏览器视觉走查未执行；DSH ACP 不提供计划、待办、模式与子智能体，「专家团」类能力待 DSH 提供稳定接口后复审；恢复后的模型上下文以 DSH 自身持久化为准，可能与 Studio 呈现日志不完全一致。
+
+### 2026-11-18 修正智能体面板布局细节、恢复三模式选择并同步本机多提供方模型目录
+
+基线 `42ffdb2`。根据实际截图走查反馈逐项收敛右侧智能体面板：顶部去掉多余 `⋯` 更多菜单及其中红框项（「在源代码管理中审查修改」「本会话自动批准工具授权」「关闭智能体面板」），直接保留「新建会话」「对话历史」「最大化／还原面板大小」三项（变更清单条的「审查修改」继续保留）；删除自绘 `logo.svg` 与 `.ag-hero-mark` 图标；将 `.ag-hero` 顶部留白改为固定 `56px` 并以 `.ag-hero-title > span` 固定两行标语排版，消除横向拖宽时的垂直位移与折行；恢复 Qoder 风格的「专家团（`team`）／智能体（`agent`）／智能问答（`ask`）」模式选择器与悬停说明浮层，新增 `dsh_bridge.mjs` 合并 `~/.dsh` 的 `settings.yaml`、`desktop` 与 `acp` 补丁生成各模式 `--patch`（容器内同步 `~/.dsh` 关键配置并以 `host.containers.internal` 访问宿主回环网关，`ask` 模式在补丁与宿主代办双侧只读隔离），并通过 `GET /api/agent` 预加载全部本机已配置凭据的模型目录与元数据；统一输入区 `16px` 边距，将模型菜单升级为 `268px` 内嵌搜索、`12px` 左对齐轴线、无 `title` 提示的悬停／当前行 `✎` 按钮、视口上下钳位与 `14px` 对齐的设置浮层（「默认」标签、通栏分隔线及仅在存在 `off` 档位时显示「思考模式」开关）。同步更新 [DDR-0033](ddr/0033-studio-agent-panel-qoder-redesign.md)、[ADR-0035](adr/0035-deepseek-harness-as-agent-kernel.md) 与工作台规范；这消除了入口视觉错位与模型缺失，仍不引入订阅计费与独立变更确认流程。
+
+验证：`tests/test_studio_agent.py` 与 `tests/test_studio_ai.py` 共 26 项通过；`tools/test_agent_panel.mjs` 14 项、`tools/test_agent_panel_ui.mjs` 7 项、`tools/test_studio_ui.mjs` 73 项及全部 12 个前端测试套件共 153 项通过；严格模式 `tsc --noEmit`、ESLint、`ruff`、`studio-no-bold`、Prettier、`markdownlint` 与 `uv build --wheel` 打包产物检查通过。常驻容器 `texsys-studio-dev` 重启同步后，`GET /api/agent?workspace=project` 预加载 6 个提供方（`DeepSeek` 2、`Magpie` 20、`Magpie · Responses` 23、`kimi-coding` 6、`omlx` 3、`Gemini Web (Argon)` 4）共 58 个模型，且 `ask`、`agent`、`team` 三种模式实机启动均进入 `ready`（各自返回 58 个实时模型）并验证 `POST /api/agent/mode` 在线切回 `agent`。
+
+边界：既有 Google Chrome 未启用远程调试端口（缺少 `DevToolsActivePort`），按仓库约束未另起浏览器进程，实机视觉截图走查仍待在开启远程调试的 Chrome 中复核。

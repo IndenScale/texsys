@@ -3577,7 +3577,6 @@ export function WorkbenchSurface({
           onToggleMaximize={() =>
             change({ inspectorMaximized: !layout.inspectorMaximized, inspectorOpen: true })
           }
-          onClose={() => change({ inspectorOpen: false, inspectorMaximized: false })}
         />
       }
       bottom={bottom}

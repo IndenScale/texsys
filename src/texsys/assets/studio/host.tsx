@@ -781,7 +781,7 @@ function Studio({
         updateLayout(active, { inspectorOpen: nextOpen });
         if (nextOpen)
           requestAnimationFrame(() =>
-            document.querySelector<HTMLTextAreaElement>(".agent-composer textarea")?.focus(),
+            document.querySelector<HTMLTextAreaElement>(".ag-input")?.focus(),
           );
         break;
       }

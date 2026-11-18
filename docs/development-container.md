@@ -6,11 +6,15 @@ Tex Studio 在 Podman 的 Linux 虚拟机内运行。macOS 登录当前用户后
 
 安装需要 macOS 的 Python 3、Podman CLI，以及已初始化的 `podman-machine-default`。本机使用现有的 Podman 虚拟机；安装过程不会重建它或修改其他容器。从仓库根目录执行：
 
+<!-- markdownlint-disable no-python-pip-commands -->
+
 ```bash
 /usr/bin/python3 tools/dev_container.py install
 /usr/bin/python3 tools/dev_container.py status
 /usr/bin/python3 tools/dev_container.py shell
 ```
+
+<!-- markdownlint-enable no-python-pip-commands -->
 
 首次启动需要下载镜像并从锁文件安装依赖，`install` 返回后可查容器日志确认 Vite 就绪。复用已有 Google Chrome 标签页访问 [Tex Studio](http://127.0.0.1:8710/)。宿主只在 IPv4 回环地址发布端口；Python API 仍监听容器内回环地址，由 Vite 转发。
 
@@ -37,6 +41,8 @@ npm install -g --prefix ~/.local @deepseek-ai/dsh
 ```json
 { "agents": { "deepseek-harness": { "env": { "DEEPSEEK_API_KEY": "…" } } } }
 ```
+
+此外，`tools/dev_container.py` 在 `create` 时会将宿主 `~/.dsh` 只读绑定到容器 `/run/host-dsh`，并在常驻守护及 `restart` 时调用 `sync_dsh` 以 `0600` 权限原子同步关键 DSH 配置与凭据文件（`.credentials.yaml`、`settings.yaml`、`profiles/` 等）到容器 `/home/texsys/.dsh`，由 `dsh_bridge.mjs` 自动将回环推理服务地址改写为 `http://host.containers.internal` 访问宿主本机模型网关。
 
 修改该文件后新建或恢复的会话即可生效，无需重启 Studio。会话历史保存在容器内的 `~/.local/state/texsys/agent-sessions`，位于用户主目录卷中，重建容器后仍保留。
 

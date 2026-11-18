@@ -149,12 +149,6 @@ const paths: Record<string, React.ReactNode> = {
     </>
   ),
   library: <path d="M4 4h4v16H4zm6 0h4v16h-4zm6 1 4-1 4 15-4 1z" />,
-  logo: (
-    <>
-      <path d="M3 3l4 4m0 0h7m-7 0v7" />
-      <path d="M13 13h8m-4 0v8" />
-    </>
-  ),
   system: (
     <>
       <rect x="3" y="3" width="6" height="6" rx="1" />
@@ -368,6 +362,18 @@ const paths: Record<string, React.ReactNode> = {
   chat: (
     <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z" />
   ),
+  infinity: (
+    <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8Z" />
+  ),
+  team: (
+    <>
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+    </>
+  ),
+  ask: <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />,
   "arrow-down": <path d="M12 5v14m-6-6 6 6 6-6" />,
   sliders: (
     <>

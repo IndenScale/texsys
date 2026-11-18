@@ -1,6 +1,7 @@
 """Install and manage the macOS login services for the Tex Studio development container."""
 
 import argparse
+import io
 import os
 from pathlib import Path
 import plistlib
@@ -8,6 +9,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import tarfile
 import time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -141,6 +143,55 @@ def wait_for_container(cli, stopping):
       waiter.wait()
 
 
+DSH_SYNC_FILES = (
+  ".credentials.yaml",
+  ".env",
+  "settings.yaml",
+  "profiles/desktop/cordis.patch.yml",
+  "profiles/acp/cordis.patch.yml",
+)
+
+
+def sync_dsh(cli):
+  """Mirror non-session DSH configuration and credentials from host ~/.dsh into the container."""
+  source = Path.home() / ".dsh"
+  if not source.is_dir() or not running(cli):
+    return
+  files = [rel for rel in DSH_SYNC_FILES if (source / rel).is_file()]
+  if not files:
+    return
+  buf = io.BytesIO()
+  uid, gid = os.getuid(), os.getgid()
+  with tarfile.open(fileobj=buf, mode="w") as archive:
+    for rel in files:
+      data = (source / rel).read_bytes()
+      info = tarfile.TarInfo(rel)
+      info.size = len(data)
+      info.mode = 0o600
+      info.uid = uid
+      info.gid = gid
+      archive.addfile(info, io.BytesIO(data))
+  # Unpack into a temporary directory and move each file into place atomically so
+  # dsh-credentials-local never observes partial writes or relaxed permissions.
+  script = (
+    "set -eu; dst=/home/texsys/.dsh; tmp=\"$dst/.sync.$$\"; "
+    "rm -rf \"$tmp\"; mkdir -p \"$tmp\"; trap 'rm -rf \"$tmp\"' EXIT; "
+    "tar -C \"$tmp\" -xf -; "
+    "for f in " + " ".join(files) + "; do "
+    "if [ -f \"$tmp/$f\" ]; then mkdir -p \"$(dirname \"$dst/$f\")\"; "
+    "chmod 0600 \"$tmp/$f\"; mv -f \"$tmp/$f\" \"$dst/$f\"; fi; "
+    "done"
+  )
+  subprocess.run(
+    [*cli, "exec", "-i", CONTAINER, "sh", "-c", script],
+    input=buf.getvalue(),
+    check=False,
+    stdout=subprocess.DEVNULL,
+    stderr=subprocess.DEVNULL,
+    timeout=15,
+  )
+
+
 def supervise(podman, cli):
   stopping = False
 
@@ -165,6 +216,8 @@ def supervise(podman, cli):
     if not stopping and not running(cli):
       check_port()
       run(*cli, "start", CONTAINER, timeout=30)
+    if not stopping and running(cli):
+      sync_dsh(cli)
     if not stopping:
       wait_for_container(cli, lambda: stopping)
   finally:
@@ -184,6 +237,8 @@ def provision(cli):
 
 
 def create(cli):
+  host_dsh = Path.home() / ".dsh"
+  extra = ["--volume", f"{host_dsh}:/run/host-dsh:ro"] if host_dsh.is_dir() else []
   run(
     *cli, "create", "--name", CONTAINER, "--init",
     "--label", f"local.texsys.checkout={ROOT}",
@@ -192,6 +247,7 @@ def create(cli):
     "--volume", "texsys-dev-python:/var/texsys",
     "--volume", f"texsys-dev-node:{WORKSPACE}/node_modules",
     "--volume", "texsys-dev-home:/home/texsys",
+    *extra,
     IMAGE,
   )
 
@@ -235,6 +291,11 @@ def main():
       raise RuntimeError("Studio login service is not loaded; run install first.")
     run(*cli, "stop", "--ignore", CONTAINER, timeout=20)
     run("launchctl", "kickstart", job(STUDIO))
+    for _ in range(20):
+      if running(cli):
+        sync_dsh(cli)
+        break
+      time.sleep(0.5)
   else:
     raise RuntimeError("Development container is missing; run install first.")
 

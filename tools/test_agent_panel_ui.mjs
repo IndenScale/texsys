@@ -61,12 +61,18 @@ function loadStudioModule(source) {
   return loaded.exports;
 }
 const { AgentPanel } = loadStudioModule("AgentPanel.tsx");
+const { Icon } = loadStudioModule("ui.tsx");
 
 const ROOT = "/workspace/project";
 const SCRATCH = "/tmp/agent-scratch";
 const NOW = Date.now() / 1000;
 
-const modelOption = (current = '["deepseek-official","deepseek-v4-flash"]') => ({
+const FLASH_ID = '["deepseek-official","deepseek-flash"]';
+const PRO_ID = '["deepseek-official","deepseek-v4-pro"]';
+const GLM_ID = '["magpie-responses","glm-5"]';
+const KIMI_ID = '["kimi-coding","kimi-k2.5"]';
+
+const modelOption = (current = FLASH_ID) => ({
   id: "model",
   name: "Model",
   category: "model",
@@ -77,16 +83,58 @@ const modelOption = (current = '["deepseek-official","deepseek-v4-flash"]') => (
       group: "deepseek-official",
       name: "DeepSeek",
       options: [
-        { value: '["deepseek-official","deepseek-v4-flash"]', name: "deepseek-v4-flash" },
+        { value: FLASH_ID, name: "DeepSeek-V4.1-Flash" },
         {
-          value: '["deepseek-official","deepseek-v4-pro"]',
-          name: "deepseek-v4-pro",
+          value: PRO_ID,
+          name: "DeepSeek-V4-Pro",
           description: "适合复杂工程推理。",
         },
       ],
     },
+    {
+      group: "magpie-responses",
+      name: "Magpie · Responses",
+      options: [
+        {
+          value: GLM_ID,
+          name: "GLM-5",
+          description: "快速中文通用模型。",
+        },
+      ],
+    },
+    {
+      group: "kimi-coding",
+      name: "kimi-coding",
+      options: [{ value: KIMI_ID, name: "Kimi K2.5" }],
+    },
   ],
 });
+
+const modelMeta = {
+  [FLASH_ID]: {
+    providerName: "DeepSeek",
+    contextWindow: 1048576,
+    defaultEffort: "high",
+    efforts: ["off", "low", "high", "max"],
+  },
+  [PRO_ID]: {
+    providerName: "DeepSeek",
+    contextWindow: 1048576,
+    defaultEffort: "high",
+    efforts: ["off", "low", "high", "max"],
+  },
+  [GLM_ID]: {
+    providerName: "Magpie · Responses",
+    contextWindow: 200000,
+    defaultEffort: "high",
+    efforts: ["medium", "high"],
+  },
+  [KIMI_ID]: {
+    providerName: "kimi-coding",
+    contextWindow: 262144,
+  },
+};
+
 const reasoningOption = (current = "high") => ({
   id: "reasoning_effort",
   name: "Reasoning effort",
@@ -99,13 +147,14 @@ const reasoningOption = (current = "high") => ({
   })),
 });
 
-/** In-memory Studio agent API (ADR-0035) with one long-poll event log per session. */
+/** In-memory Studio agent API (ADR-0035) with preloaded catalog, mode endpoint and session log. */
 function backend({ available = true, history = [] } = {}) {
   const state = { requests: [], sessions: new Map(), history: [...history], next: 1 };
   const summaryOf = (session) => ({
     id: session.id,
     workspace: session.workspace,
     title: session.title,
+    mode: session.mode,
     state: session.state,
     error: "",
     created_at: NOW,
@@ -125,10 +174,11 @@ function backend({ available = true, history = [] } = {}) {
     }
     for (const wake of session.waiters.splice(0)) wake();
   };
-  const create = (id, workspace, replay = []) => {
+  const create = (id, workspace, mode = "agent", replay = []) => {
     const session = {
       id,
       workspace,
+      mode,
       title: "",
       state: "starting",
       events: [],
@@ -164,10 +214,10 @@ function backend({ available = true, history = [] } = {}) {
     const body = options.body ? JSON.parse(options.body) : undefined;
     state.requests.push([url, body]);
     const parsed = new URL(url, "http://localhost");
-    const path = parsed.pathname;
-    if (path === "/api/files")
+    const route = parsed.pathname;
+    if (route === "/api/files")
       return json({ files: ["src/room.json", "src/cooling.json", "README.md"] });
-    if (path === "/api/agent") {
+    if (route === "/api/agent") {
       const workspace = parsed.searchParams.get("workspace") ?? "project";
       return json({
         kernel: {
@@ -177,6 +227,9 @@ function backend({ available = true, history = [] } = {}) {
           available,
           reason: available ? "" : "未找到命令 dsh。",
         },
+        ...(available
+          ? { catalog: { configOptions: [modelOption(), reasoningOption()], modelMeta } }
+          : {}),
         diagnostics: [],
         sessions: [...state.sessions.values()]
           .filter((item) => item.state !== "closed")
@@ -186,13 +239,18 @@ function backend({ available = true, history = [] } = {}) {
         workspace,
       });
     }
-    if (path === "/api/agent/sessions") {
+    if (route === "/api/agent/sessions") {
       const id = `s${state.next++}`;
-      return json(summaryOf(create(id, body.workspace)));
+      return json(summaryOf(create(id, body.workspace, body.mode ?? "agent")));
     }
-    if (path === "/api/agent/resume") {
+    if (route === "/api/agent/mode") {
+      const session = state.sessions.get(body.session);
+      session.mode = body.mode;
+      return json(summaryOf(session));
+    }
+    if (route === "/api/agent/resume") {
       const entry = state.history.find((item) => item.id === body.session);
-      const session = create(body.session, body.workspace, [
+      const session = create(body.session, body.workspace, entry.mode ?? "agent", [
         { type: "user", text: entry.title, context: [] },
         {
           type: "update",
@@ -207,7 +265,7 @@ function backend({ available = true, history = [] } = {}) {
       session.title = entry.title;
       return json(summaryOf(session));
     }
-    if (path === "/api/agent/events") {
+    if (route === "/api/agent/events") {
       const session = state.sessions.get(parsed.searchParams.get("session"));
       if (!session) return json({ error: "智能体会话不存在或已关闭。" }, 400);
       const after = Number(parsed.searchParams.get("after"));
@@ -223,7 +281,7 @@ function backend({ available = true, history = [] } = {}) {
         reset: false,
       });
     }
-    if (path === "/api/agent/prompt") {
+    if (route === "/api/agent/prompt") {
       const session = state.sessions.get(body.session);
       session.title ||= body.text;
       state.emit(
@@ -233,19 +291,19 @@ function backend({ available = true, history = [] } = {}) {
       );
       return json(summaryOf(session));
     }
-    if (path === "/api/agent/config") {
+    if (route === "/api/agent/config") {
       const session = state.sessions.get(body.session);
-      const options = session.config.map((option) =>
+      const optionsList = session.config.map((option) =>
         option.id === body.config ? { ...option, currentValue: body.value } : option,
       );
-      state.emit(body.session, { type: "configured", configOptions: options });
+      state.emit(body.session, { type: "configured", configOptions: optionsList });
       return json({ ok: true });
     }
-    if (path === "/api/agent/close") {
+    if (route === "/api/agent/close") {
       state.emit(body.session, { type: "state", state: "closed", error: "" });
       return json({ closed: body.session });
     }
-    if (path === "/api/agent/history/delete") {
+    if (route === "/api/agent/history/delete") {
       state.history = state.history.filter((item) => item.id !== body.session);
       return json({ deleted: body.session });
     }
@@ -271,12 +329,11 @@ async function mount(t, props = {}) {
       React.createElement(AgentPanel, {
         workspace,
         visible: true,
+        maximized: props.maximized ?? false,
         activeFile: workspace === "project" ? "src/room.json" : undefined,
         openFile: (file, line) => opened.push([file, line]),
         reviewChanges: () => opened.push(["scm"]),
-        openProject: () => opened.push(["project"]),
         onToggleMaximize: () => opened.push(["maximize"]),
-        onClose: () => opened.push(["close"]),
       }),
     ),
   );
@@ -297,12 +354,13 @@ async function click(element) {
     element.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   });
 }
-async function type(value) {
-  const area = $(".ag-input");
-  const setter = Object.getOwnPropertyDescriptor(
-    dom.window.HTMLTextAreaElement.prototype,
-    "value",
-  ).set;
+async function typeInto(selector, value) {
+  const area = $(selector);
+  const proto =
+    area instanceof dom.window.HTMLTextAreaElement
+      ? dom.window.HTMLTextAreaElement.prototype
+      : dom.window.HTMLInputElement.prototype;
+  const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
   await act(async () => {
     setter.call(area, value);
     area.selectionStart = area.selectionEnd = value.length;
@@ -310,6 +368,7 @@ async function type(value) {
   });
   return area;
 }
+const type = (value) => typeInto(".ag-input", value);
 async function key(name, init = {}) {
   await act(async () => {
     $(".ag-input").dispatchEvent(
@@ -322,32 +381,94 @@ function reset() {
   localStorage.clear();
 }
 
-test("panel opens on a quiet hero with session tabs and no harness, mode or billing chrome", async (t) => {
+test("header has 3 direct actions without ⋯ menu, hero omits invented logo, and preloaded model appears immediately", async (t) => {
   const api = backend();
   reset();
-  await mount(t);
+  const { opened } = await mount(t);
   await flush();
   assert.deepEqual(tabs(), ["新会话"]);
   assert.equal($('[role="tab"]').getAttribute("aria-selected"), "true");
-  for (const label of ["新建会话", "对话历史", "更多智能体操作"]) assert.ok(button(label), label);
-  assert.equal($$(".ag-tabbar-actions > button").length, 3);
+  assert.deepEqual(
+    $$(".ag-tabbar-actions > button").map((item) => item.getAttribute("aria-label")),
+    ["新建会话", "对话历史", "最大化面板大小"],
+  );
+  assert.equal(button("更多智能体操作"), undefined);
+  assert.equal(button("关闭智能体面板"), undefined);
+  assert.equal($(".ag-hero-mark"), null, "no invented logo mark in hero");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  assert.equal(
+    renderToStaticMarkup(React.createElement(Icon, { name: "logo" })),
+    renderToStaticMarkup(React.createElement(Icon, { name: "grid" })),
+    "logo icon removed from ui.tsx registry (falls back to grid)",
+  );
+
+  await click(button("最大化面板大小"));
+  assert.deepEqual(opened, [["maximize"]]);
+
   assert.match(text(), /看清系统/);
   assert.match($(".ag-hero-title").textContent, /验证每一次修改/);
   assert.equal($(".ag-hero-accent").textContent, "验证");
   assert.ok(button("解释 room.json 的作用与结构"));
   assert.equal($(".ag-input").placeholder, "规划与修改，@ 添加上下文，/ 使用命令");
-  assert.doesNotMatch(text(), /Harness|默认权限|智能问答|专家团|用量|Credit|倍/);
-  assert.equal($(".ag-picker-label").textContent, "DeepSeek");
+  assert.doesNotMatch(text(), /Harness|默认权限|本会话自动批准工具授权|用量|Credit|倍/);
+  assert.equal($(".ag-mode-picker .ag-picker-label").textContent.trim(), "智能体");
+  assert.equal($(".ag-picker .ag-picker-label").textContent, "DeepSeek-V4.1-Flash");
   assert.equal(button("发送").disabled, true);
-  assert.equal(
-    api.posts("/api/agent/sessions").length,
-    0,
-    "no kernel process before the first message",
-  );
+  assert.equal(api.posts("/api/agent/sessions").length, 0, "no kernel process before first send");
   assert.ok($(".ag-chip"), "current file attached as a chip");
 });
 
-test("suggestions only fill the composer; Enter starts the kernel and sends with context", async (t) => {
+test("mode picker shows hover descriptions, switches hero and posts /api/agent/mode on live sessions", async (t) => {
+  const api = backend();
+  reset();
+  await mount(t);
+  await flush();
+
+  await click($(".ag-mode-picker"));
+  const modeMenu = $(".ag-mode-menu");
+  assert.ok(modeMenu);
+  assert.deepEqual(
+    $$(".ag-mode-menu .ag-menu-item-label").map((item) => item.textContent),
+    ["专家团", "智能体", "智能问答"],
+  );
+
+  const askRow = $$(".ag-mode-menu .ag-menu-item").find((item) =>
+    /智能问答/.test(item.textContent),
+  );
+  await act(async () => {
+    askRow.dispatchEvent(new dom.window.MouseEvent("mouseover", { bubbles: true }));
+  });
+  assert.match($(".ag-flyout").textContent, /快速问答模式/);
+
+  const teamRow = $$(".ag-mode-menu .ag-menu-item").find((item) => /专家团/.test(item.textContent));
+  await click(teamRow);
+  await flush();
+  assert.equal($(".ag-mode-picker").textContent.trim(), "专家团");
+  assert.equal($(".ag-hero-team-em").textContent, "专家团");
+  assert.match($(".ag-hero-title").textContent, /携手\s+专家团/);
+  assert.equal($(".ag-input").placeholder, "交给专家团帮你完成，@ 添加上下文，/ 使用命令");
+
+  await click($(".ag-mode-picker"));
+  await click($$(".ag-mode-menu .ag-menu-item").find((item) => /智能问答/.test(item.textContent)));
+  await flush();
+  assert.equal($(".ag-mode-picker").textContent.trim(), "智能问答");
+  assert.equal($(".ag-input").placeholder, "咨询与解答，@ 添加上下文，/ 使用命令");
+
+  await type("只读核对冷通道定义");
+  await key("Enter");
+  await flush(10);
+  assert.equal(api.posts("/api/agent/sessions")[0].mode, "ask");
+  await act(async () => api.reply("s1", "已只读核对。"));
+  await flush();
+
+  await click($(".ag-mode-picker"));
+  await click($$(".ag-mode-menu .ag-menu-item").find((item) => /智能体/.test(item.textContent)));
+  await flush();
+  assert.deepEqual(api.posts("/api/agent/mode"), [{ session: "s1", mode: "agent" }]);
+  assert.equal($(".ag-mode-picker").textContent.trim(), "智能体");
+});
+
+test("suggestions fill composer and Enter starts kernel session with attached context", async (t) => {
   const api = backend();
   reset();
   await mount(t);
@@ -372,7 +493,7 @@ test("suggestions only fill the composer; Enter starts the kernel and sends with
   assert.equal($(".ag-hero"), null);
 });
 
-test("@ mentions add project files as chips and / lists kernel commands", async (t) => {
+test("@ mentions add project files as chips and attach them to prompts", async (t) => {
   const api = backend();
   reset();
   await mount(t);
@@ -398,53 +519,113 @@ test("@ mentions add project files as chips and / lists kernel commands", async 
   ]);
 });
 
-test("model menu lists names only, explains on hover and edits thinking in a side card", async (t) => {
+test("preloaded multi-provider catalog supports search, hover details, tooltip-free ✎ and conditional thinking switch", async (t) => {
   const api = backend();
   reset();
   await mount(t);
   await flush();
   await click($(".ag-picker"));
-  await flush(8);
-  assert.equal(api.posts("/api/agent/sessions").length, 1, "opening the menu warms the kernel");
-  assert.ok($(".ag-hero"), "warm-up keeps the hero");
-  assert.deepEqual(tabs(), ["新会话"]);
+  await flush();
+  assert.equal(
+    api.posts("/api/agent/sessions").length,
+    0,
+    "preloaded catalog avoids premature session start",
+  );
+
   const menu = $(".ag-model-menu");
+  assert.ok(menu);
+  assert.deepEqual(
+    $$(".ag-model-menu .ag-menu-label").map((item) => item.textContent),
+    ["DeepSeek", "Magpie · Responses", "kimi-coding"],
+  );
   assert.deepEqual(
     $$(".ag-model-menu .ag-menu-item-label").map((item) => item.textContent),
-    ["deepseek-v4-flash", "deepseek-v4-pro"],
+    ["DeepSeek-V4.1-Flash", "DeepSeek-V4-Pro", "GLM-5", "Kimi K2.5"],
   );
   assert.doesNotMatch(menu.textContent, /x$|倍|折扣|自定义/);
-  assert.equal($(".ag-model-menu .ag-menu-label"), null, "single provider has no group label");
 
-  const pro = $$(".ag-model-menu .ag-menu-item").find((item) => /v4-pro/.test(item.textContent));
+  const rows = $$(".ag-model-menu .ag-menu-row");
+  assert.equal(rows.length, 3, "only the 3 configurable models render trailing ✎ buttons");
+  for (const row of rows) {
+    const editBtn = row.querySelector('[aria-label="模型设置"]');
+    assert.ok(editBtn);
+    assert.equal(
+      editBtn.getAttribute("title"),
+      null,
+      "noTooltip removes browser native title tooltip",
+    );
+  }
+  const kimiItem = $$(".ag-model-menu .ag-menu-item").find((item) => /Kimi/.test(item.textContent));
+  assert.equal(kimiItem.closest(".ag-menu-row"), null, "Kimi K2.5 has no efforts so no ✎ button");
+
+  await typeInto(".ag-model-search", "glm");
+  assert.deepEqual(
+    $$(".ag-model-menu .ag-menu-item-label").map((item) => item.textContent),
+    ["GLM-5"],
+  );
+  await typeInto(".ag-model-search", "nomatch");
+  assert.match(menu.textContent, /没有匹配的模型/);
+  await typeInto(".ag-model-search", "");
+
+  const proRow = $$(".ag-model-menu .ag-menu-row").find((item) => /V4-Pro/.test(item.textContent));
   await act(async () =>
-    pro.dispatchEvent(new dom.window.MouseEvent("mouseover", { bubbles: true })),
+    proRow
+      .querySelector(".ag-menu-item")
+      .dispatchEvent(new dom.window.MouseEvent("mouseover", { bubbles: true })),
   );
   assert.match($(".ag-flyout").textContent, /适合复杂工程推理/);
   assert.match($(".ag-flyout").textContent, /提供方DeepSeek/);
 
-  await click(button("模型设置"));
+  await click(proRow.querySelector('[aria-label="模型设置"]'));
   const settings = $(".ag-flyout.is-settings");
+  assert.ok(settings);
+  assert.match(settings.textContent, /1M默认/);
   assert.match(settings.textContent, /思考模式/);
   assert.equal(settings.querySelector('[role="switch"]').getAttribute("aria-checked"), "true");
+  assert.match(
+    [...settings.querySelectorAll(".ag-menu-item")].find((item) => /高/.test(item.textContent))
+      .textContent,
+    /默认/,
+  );
+
   const low = [...settings.querySelectorAll(".ag-menu-item")].find((item) =>
     /低/.test(item.textContent),
   );
   await click(low);
   await flush();
-  assert.deepEqual(api.posts("/api/agent/config").at(-1), {
-    session: "s1",
-    config: "reasoning_effort",
-    value: "low",
+  assert.deepEqual(JSON.parse(localStorage.getItem("texsys.agent.modelPrefs")), {
+    model: PRO_ID,
+    reasoning: "low",
+    reasoningByModel: { [PRO_ID]: "low" },
   });
-  assert.equal(JSON.parse(localStorage.getItem("texsys.agent.modelPrefs")).reasoning, "low");
 
-  // A brand-new session adopts the remembered thinking level before its first prompt.
-  await click(button("新建会话"));
-  assert.deepEqual(tabs(), ["新会话"], "the blank warm tab is reused");
+  // GLM-5 lacks "off" in efforts so the thinking Switch is hidden.
+  const glmRow = $$(".ag-model-menu .ag-menu-row").find((item) => /GLM-5/.test(item.textContent));
+  await click(glmRow.querySelector('[aria-label="模型设置"]'));
+  const glmSettings = $(".ag-flyout.is-settings");
+  assert.ok(glmSettings);
+  assert.equal(glmSettings.querySelector('[role="switch"]'), null, "no switch without off effort");
   await act(async () =>
     document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape" })),
   );
+  await act(async () =>
+    document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape" })),
+  );
+
+  // Restore DeepSeek-V4-Pro preference and verify first prompt applies both model and remembered effort.
+  localStorage.setItem(
+    "texsys.agent.modelPrefs",
+    JSON.stringify({ model: PRO_ID, reasoning: "low", reasoningByModel: { [PRO_ID]: "low" } }),
+  );
+  await click($(".ag-picker"));
+  await click($$(".ag-model-menu .ag-menu-item").find((item) => /V4-Pro/.test(item.textContent)));
+  await type("分析冷通道气流");
+  await key("Enter");
+  await flush(10);
+  assert.deepEqual(api.posts("/api/agent/config"), [
+    { session: "s1", config: "model", value: PRO_ID },
+    { session: "s1", config: "reasoning_effort", value: "low" },
+  ]);
 });
 
 test("tabs, history resume and delete keep each conversation separate", async (t) => {
@@ -486,7 +667,6 @@ test("tabs, history resume and delete keep each conversation separate", async (t
   assert.match(text(), /旧回答/);
   assert.ok($(".ag-history-divider"));
 
-  // Delete needs confirmation.
   await click(button("对话历史"));
   await flush();
   const target = $$(".ag-history-row").find((item) => /旧的拓扑讨论/.test(item.textContent));
@@ -496,7 +676,6 @@ test("tabs, history resume and delete keep each conversation separate", async (t
   await flush();
   assert.deepEqual(api.posts("/api/agent/history/delete"), [{ session: "h2" }]);
 
-  // Closing a tab ends its kernel process.
   const first = $$('[role="tab"]')[0];
   await click(first.querySelector(".ag-tab-close"));
   await flush();

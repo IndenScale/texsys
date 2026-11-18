@@ -437,9 +437,11 @@ def create_server(runtime: StudioRuntime, port=8710, frontend=None, token=None, 
           ai_settings.verify(connection)
           result = {"message": message}
         elif self.path == "/api/agent/sessions":
-          result = agents.create(body.get("workspace", "project"))
+          result = agents.create(body.get("workspace", "project"), body.get("mode", "agent"))
         elif self.path == "/api/agent/resume":
-          result = agents.resume(body.get("session"), body.get("workspace", "project"))
+          result = agents.resume(body.get("session"), body.get("workspace", "project"), body.get("mode"))
+        elif self.path == "/api/agent/mode":
+          result = agents.get(body.get("session")).set_mode(body.get("mode"))
         elif self.path == "/api/agent/history/delete":
           result = agents.delete_history(body.get("session"))
         elif self.path == "/api/agent/prompt":

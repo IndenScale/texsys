@@ -1,7 +1,6 @@
 /** Right-side agent panel bound to the DeepSeek Harness kernel (DDR-0033, ADR-0035). */
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../ui";
-import { NavigatorMenu, type NavigatorMenuItem } from "../NavigatorMenu";
 import { t, localizeError, useLocale } from "../i18n";
 import {
   applyAgentEvents,
@@ -19,6 +18,7 @@ import {
   sessionLabel,
   type AgentEventBatch,
   type AgentHistoryEntry,
+  type AgentMode,
   type AgentServiceState,
   type AgentSessionSummary,
   type ConfigOption,
@@ -31,6 +31,7 @@ import {
   IconButton,
   MenuItem,
   MenuLabel,
+  ModePicker,
   PickerButton,
   Popover,
   SendButton,
@@ -64,9 +65,34 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const TABS_KEY = "texsys.agent.tabs";
 const CONTEXT_KEY = "texsys.agent.includeActiveFile";
 const PREFS_KEY = "texsys.agent.modelPrefs";
+const MODE_KEY = "texsys.agent.mode";
 const MODEL_LABEL_KEY = "texsys.agent.modelName";
 const MAX_TABS = 8;
 const liveStates = new Set(["starting", "ready", "prompting"]);
+
+const MODES: { id: AgentMode; label: string; icon: string; description: string }[] = [
+  {
+    id: "team",
+    label: "专家团",
+    icon: "team",
+    description: "为每个需求自动组建 AI 工程专家团，多专家并行协作，高效产出高质量的结果",
+  },
+  {
+    id: "agent",
+    label: "智能体",
+    icon: "infinity",
+    description: "AI 代理会自主规划并执行复杂任务，自动调用工具完成目标。",
+  },
+  {
+    id: "ask",
+    label: "智能问答",
+    icon: "ask",
+    description: "快速问答模式，适合简单的代码咨询和问题解答。",
+  },
+];
+
+const isValidMode = (value: unknown): value is AgentMode =>
+  value === "agent" || value === "ask" || value === "team";
 
 function readStorage(key: string, storage: Storage | undefined = globalThis.localStorage) {
   try {
@@ -89,14 +115,24 @@ function writeStorage(
   }
 }
 
-type Tab = { key: string; sessionId?: string };
+type Tab = { key: string; sessionId?: string; mode?: AgentMode };
 type TabsState = { tabs: Tab[]; active: string };
-type ModelPrefs = { model?: string; reasoning?: string };
+type ModelPrefs = {
+  model?: string;
+  reasoning?: string;
+  reasoningByModel?: Record<string, string>;
+};
 type Pending = { text: string; context: string[] };
 
-const newTab = (): Tab => ({
+const newTab = (mode?: AgentMode): Tab => ({
   key: `tab-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+  ...(mode ? { mode } : {}),
 });
+
+function readDefaultMode(): AgentMode {
+  const raw = readStorage(MODE_KEY);
+  return isValidMode(raw) ? raw : "agent";
+}
 
 function readTabs(workspace: string): TabsState {
   try {
@@ -107,6 +143,7 @@ function readTabs(workspace: string): TabsState {
       .map((tab) => ({
         key: tab.key,
         sessionId: typeof tab.sessionId === "string" ? tab.sessionId : undefined,
+        ...(isValidMode(tab.mode) ? { mode: tab.mode } : {}),
       }))
       .slice(0, MAX_TABS);
     if (tabs.length > 0)
@@ -117,14 +154,22 @@ function readTabs(workspace: string): TabsState {
   } catch {
     // Fall through to a fresh draft tab.
   }
-  const tab = newTab();
+  const tab = newTab(readDefaultMode());
   return { tabs: [tab], active: tab.key };
 }
 
 function readPrefs(): ModelPrefs {
   try {
     const raw = readStorage(PREFS_KEY);
-    return raw ? (JSON.parse(raw) as ModelPrefs) : {};
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as ModelPrefs;
+    return {
+      ...(typeof parsed.model === "string" ? { model: parsed.model } : {}),
+      ...(typeof parsed.reasoning === "string" ? { reasoning: parsed.reasoning } : {}),
+      ...(parsed.reasoningByModel && typeof parsed.reasoningByModel === "object"
+        ? { reasoningByModel: parsed.reasoningByModel }
+        : {}),
+    };
   } catch {
     return {};
   }
@@ -140,9 +185,7 @@ export type AgentPanelProps = {
   activeFile?: string;
   openFile?: (path: string, line?: number) => void;
   reviewChanges?: () => void;
-  openProject?: () => void;
   onToggleMaximize?: () => void;
-  onClose?: () => void;
 };
 
 type MenuState =
@@ -153,12 +196,14 @@ type MenuState =
 /** Hero empty state with brand slogan and task suggestions (DDR-0033 §4). */
 function Hero({
   workspace,
+  mode,
   activeFile,
   unavailable,
   diagnostics,
   suggest,
 }: {
   workspace: "project" | "empty";
+  mode: AgentMode;
   activeFile?: string;
   unavailable?: string;
   diagnostics: string[];
@@ -166,41 +211,84 @@ function Hero({
 }) {
   const suggestions =
     workspace === "project"
-      ? [
-          ...(activeFile
-            ? [
-                {
-                  icon: "file",
-                  label: t("解释 {name} 的作用与结构", {
-                    name: activeFile.split("/").at(-1) ?? activeFile,
-                  }),
-                },
-              ]
-            : []),
-          { icon: "play", label: t("运行构建，解读失败的检查") },
-          { icon: "branch", label: t("评估当前修改的影响范围") },
-        ]
+      ? mode === "team"
+        ? [
+            { icon: "team", label: t("多专业协同设计与参数核算") },
+            { icon: "search", label: t("工程技术方案对比调研") },
+            { icon: "settings", label: t("复杂检查失败联合诊断与修复") },
+          ]
+        : mode === "ask"
+          ? [
+              ...(activeFile
+                ? [
+                    {
+                      icon: "file",
+                      label: t("解释 {name} 的作用与结构", {
+                        name: activeFile.split("/").at(-1) ?? activeFile,
+                      }),
+                    },
+                  ]
+                : []),
+              { icon: "list", label: t("梳理当前工程的系统架构与检查规则") },
+              { icon: "info", label: t("解读最近一次构建诊断结果") },
+            ]
+          : [
+              ...(activeFile
+                ? [
+                    {
+                      icon: "file",
+                      label: t("解释 {name} 的作用与结构", {
+                        name: activeFile.split("/").at(-1) ?? activeFile,
+                      }),
+                    },
+                  ]
+                : []),
+              { icon: "play", label: t("运行构建，解读失败的检查") },
+              { icon: "branch", label: t("评估当前修改的影响范围") },
+            ]
       : [
           { icon: "sparkles", label: t("梳理一个数据中心暖通方案的设计步骤") },
           { icon: "code", label: t("解释一段工程计算脚本") },
         ];
   return (
     <div className="ag-hero">
-      <span className="ag-hero-mark" aria-hidden="true">
-        <Icon name="logo" size={28} strokeWidth={1.6} />
-      </span>
-      <h2 className="ag-hero-title">
-        <span>{t("看清系统")}</span>
-        <span>
-          <span className="ag-hero-accent">{t("验证")}</span>
-          {t("每一次修改")}
-        </span>
-      </h2>
+      {mode === "team" ? (
+        <h2 className="ag-hero-title">
+          <span>
+            {t("携手")} <span className="ag-hero-team-em">{t("专家团")}</span>
+          </span>
+        </h2>
+      ) : (
+        <h2 className="ag-hero-title">
+          <span>{t("看清系统")}</span>
+          <span>
+            <span className="ag-hero-accent">{t("验证")}</span>
+            {t("每一次修改")}
+          </span>
+        </h2>
+      )}
       <p className="ag-hero-text">
         {workspace === "project" ? (
+          mode === "team" ? (
+            <>
+              <span>{t("让工程专家团为你并行推进设计与验证")}</span>
+              <span>{t("多专家协同拆解问题、核对模型与检查结果")}</span>
+            </>
+          ) : mode === "ask" ? (
+            <>
+              <span>{t("与你一起阅读工程、解答系统问题")}</span>
+              <span>{t("只读分析源文件与构建日志，不改动工程")}</span>
+            </>
+          ) : (
+            <>
+              <span>{t("与你一起阅读工程、修改源文件")}</span>
+              <span>{t("用构建与检查验证每一次结果")}</span>
+            </>
+          )
+        ) : mode === "team" ? (
           <>
-            <span>{t("与你一起阅读工程、修改源文件")}</span>
-            <span>{t("用构建与检查验证每一次结果")}</span>
+            <span>{t("当前未打开项目，可直接与专家团推演方案")}</span>
+            <span>{t("智能体只在独立缓存目录中工作")}</span>
           </>
         ) : (
           <>
@@ -250,9 +338,7 @@ export function AgentPanel({
   activeFile,
   openFile,
   reviewChanges,
-  openProject,
   onToggleMaximize,
-  onClose,
 }: AgentPanelProps) {
   const locale = useLocale();
   const [service, setService] = useState<AgentServiceState>();
@@ -262,19 +348,23 @@ export function AgentPanel({
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [pending, setPending] = useState<Record<string, Pending>>({});
   const [prefsApplied, setPrefsApplied] = useState<Set<string>>(() => new Set());
+  const [prefsState, setPrefsState] = useState<ModelPrefs>(readPrefs);
   const [includeActive, setIncludeActive] = useState(() => readStorage(CONTEXT_KEY) !== "false");
   const [extraContext, setExtraContext] = useState<string[]>([]);
   const [projectFiles, setProjectFiles] = useState<string[]>();
-  const [autoApprove, setAutoApprove] = useState<Set<string>>(() => new Set());
   const [error, setError] = useState("");
   const [atBottom, setAtBottom] = useState(true);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [historyQuery, setHistoryQuery] = useState("");
   const [historyFocus, setHistoryFocus] = useState(0);
   const [confirmDelete, setConfirmDelete] = useState<string>();
+  const [modeOpen, setModeOpen] = useState(false);
+  const [modeHover, setModeHover] = useState<AgentMode>();
   const [modelOpen, setModelOpen] = useState(false);
+  const [modelSearch, setModelSearch] = useState("");
+  const [modelFocus, setModelFocus] = useState(0);
   const [modelHover, setModelHover] = useState<string>();
-  const [modelEdit, setModelEdit] = useState(false);
+  const [editingModel, setEditingModel] = useState<string>();
   const [menu, setMenu] = useState<MenuState>();
   const [menuIndex, setMenuIndex] = useState(0);
   const [modelName, setModelName] = useState(() => readStorage(MODEL_LABEL_KEY) ?? "");
@@ -283,7 +373,11 @@ export function AgentPanel({
   const stick = useRef(true);
   const input = useRef<HTMLTextAreaElement>(null);
   const historyBtn = useRef<HTMLButtonElement>(null);
+  const modeBtn = useRef<HTMLButtonElement>(null);
+  const modePopover = useRef<HTMLDivElement | null>(null);
+  const modeHoverRowRef = useRef<HTMLElement | null>(null);
   const modelBtn = useRef<HTMLButtonElement>(null);
+  const modelSearchInput = useRef<HTMLInputElement>(null);
   const modelPopover = useRef<HTMLDivElement | null>(null);
   const modelRows = useRef(new Map<string, HTMLButtonElement>());
   const hoverRowRef = useRef<HTMLElement | null>(null);
@@ -291,13 +385,13 @@ export function AgentPanel({
   const cache = useRef(
     new Map<string, { transcript: Transcript; summary?: AgentSessionSummary; after: number }>(),
   );
-  const autoApproved = useRef(new Set<string>());
   const lastThinking = useRef<string | undefined>(undefined);
   const validated = useRef(false);
 
   const { tabs, active } = tabsState;
   const activeTab = tabs.find((tab) => tab.key === active) ?? tabs[0];
   const sessionId = activeTab?.sessionId;
+  const activeMode: AgentMode = summary?.mode ?? activeTab?.mode ?? readDefaultMode();
   const root = service?.root ?? "";
   const kernel = service?.kernel;
   const draft = drafts[active] ?? "";
@@ -305,6 +399,14 @@ export function AgentPanel({
   const prompting = state === "prompting";
   const queued = sessionId ? pending[sessionId] : undefined;
   const busy = prompting || Boolean(queued);
+
+  const updatePrefs = useCallback((update: (current: ModelPrefs) => ModelPrefs) => {
+    setPrefsState((current) => {
+      const next = update(current);
+      writeStorage(PREFS_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
 
   const updateTabs = useCallback(
     (update: (current: TabsState) => TabsState) => {
@@ -351,7 +453,9 @@ export function AgentPanel({
     updateTabs((current) => ({
       ...current,
       tabs: current.tabs.map((tab) =>
-        tab.sessionId && !live.has(tab.sessionId) ? { key: tab.key } : tab,
+        tab.sessionId && !live.has(tab.sessionId)
+          ? { key: tab.key, ...(tab.mode ? { mode: tab.mode } : {}) }
+          : tab,
       ),
     }));
   }, [service, updateTabs]);
@@ -361,7 +465,9 @@ export function AgentPanel({
       cache.current.delete(id);
       updateTabs((current) => ({
         ...current,
-        tabs: current.tabs.map((tab) => (tab.sessionId === id ? { key: tab.key } : tab)),
+        tabs: current.tabs.map((tab) =>
+          tab.sessionId === id ? { key: tab.key, ...(tab.mode ? { mode: tab.mode } : {}) } : tab,
+        ),
       }));
     },
     [updateTabs],
@@ -421,10 +527,14 @@ export function AgentPanel({
     };
   }, [sessionId, root, loadService, detachSession]);
 
-  // Composer grows with content between two and eight lines.
+  // Empty composer keeps a fixed 40px height so horizontal resizes never shift hero layout.
   useLayoutEffect(() => {
     const element = input.current;
     if (!element) return;
+    if (!draft) {
+      element.style.height = "40px";
+      return;
+    }
     element.style.height = "auto";
     element.style.height = `${Math.min(160, Math.max(40, element.scrollHeight))}px`;
   }, [draft, visible, active]);
@@ -451,34 +561,84 @@ export function AgentPanel({
     return () => clearTimeout(timer);
   }, [workspace, transcript.fileChanges]);
 
-  const models = useMemo(() => modelCatalog(transcript), [transcript]);
-  const reasoning = useMemo(() => reasoningConfigOption(transcript), [transcript]);
-  const contextOption = useMemo(() => contextWindowConfigOption(transcript), [transcript]);
+  // Merge live session options with preloaded catalog so all local models appear immediately.
+  const hasLiveModels = transcript.configOptions.some(isModelOption);
+  const catalogSnapshot = service?.catalog;
+  const effectiveCatalogTranscript = useMemo(() => {
+    if (hasLiveModels) return transcript;
+    const rawOptions = catalogSnapshot?.configOptions ?? [];
+    if (rawOptions.length === 0) return transcript;
+    const baseModelOpt = rawOptions.find(isModelOption);
+    const chosenModel =
+      prefsState.model &&
+      baseModelOpt &&
+      configChoices(baseModelOpt).some((choice) => choice.value === prefsState.model)
+        ? prefsState.model
+        : baseModelOpt?.currentValue;
+    const options = rawOptions.map((option) => {
+      if (isModelOption(option) && chosenModel) return { ...option, currentValue: chosenModel };
+      if (isReasoningOption(option)) {
+        const wanted =
+          (chosenModel ? prefsState.reasoningByModel?.[chosenModel] : undefined) ??
+          prefsState.reasoning;
+        if (wanted && configChoices(option).some((choice) => choice.value === wanted)) {
+          return { ...option, currentValue: wanted };
+        }
+      }
+      return option;
+    });
+    return { ...transcript, configOptions: options };
+  }, [hasLiveModels, transcript, catalogSnapshot?.configOptions, prefsState]);
+
+  const models = useMemo(
+    () =>
+      modelCatalog(effectiveCatalogTranscript, undefined, undefined, catalogSnapshot?.modelMeta),
+    [effectiveCatalogTranscript, catalogSnapshot?.modelMeta],
+  );
+  const reasoning = useMemo(
+    () => reasoningConfigOption(effectiveCatalogTranscript),
+    [effectiveCatalogTranscript],
+  );
+  const contextOption = useMemo(
+    () => contextWindowConfigOption(effectiveCatalogTranscript),
+    [effectiveCatalogTranscript],
+  );
+
   useEffect(() => {
     if (!models?.currentLabel || models.currentLabel === modelName) return;
     setModelName(models.currentLabel);
     writeStorage(MODEL_LABEL_KEY, models.currentLabel);
   }, [models?.currentLabel, modelName]);
+
   useEffect(() => {
     if (reasoning && reasoning.currentValue !== "off")
       lastThinking.current = reasoning.currentValue;
   }, [reasoning]);
 
+  const liveModelOption = transcript.configOptions.find(isModelOption);
+  const liveReasoningOption = reasoningConfigOption(transcript);
+
   const setConfig = useCallback(
-    async (option: ConfigOption, value: string) => {
+    async (option: ConfigOption, value: string, targetModelValue?: string) => {
+      if (isModelOption(option)) {
+        updatePrefs((current) => ({ ...current, model: value }));
+      } else if (isReasoningOption(option)) {
+        const key = targetModelValue ?? models?.currentValue;
+        updatePrefs((current) => ({
+          ...current,
+          reasoning: value,
+          ...(key ? { reasoningByModel: { ...current.reasoningByModel, [key]: value } } : {}),
+        }));
+      }
       if (!sessionId) return;
       try {
         await request("/api/agent/config", { session: sessionId, config: option.id, value });
-        const prefs = readPrefs();
-        if (isModelOption(option)) prefs.model = value;
-        else if (isReasoningOption(option)) prefs.reasoning = value;
-        writeStorage(PREFS_KEY, JSON.stringify(prefs));
         setError("");
       } catch (cause) {
         setError(message(cause));
       }
     },
-    [sessionId],
+    [sessionId, models?.currentValue, updatePrefs],
   );
 
   // Fresh sessions adopt the user's last model and thinking level once the kernel is ready.
@@ -486,35 +646,65 @@ export function AgentPanel({
     if (!sessionId || state !== "ready" || prefsApplied.has(sessionId)) return;
     const fresh = !transcript.items.some((item) => item.kind === "user");
     const prefs = readPrefs();
-    const changes = fresh
-      ? transcript.configOptions.flatMap((option) => {
-          const wanted = isModelOption(option)
-            ? prefs.model
-            : isReasoningOption(option)
-              ? prefs.reasoning
-              : undefined;
-          return wanted &&
-            wanted !== option.currentValue &&
-            configChoices(option).some((choice) => choice.value === wanted)
-            ? [{ option, wanted }]
-            : [];
-        })
-      : [];
+    const modelOpt = transcript.configOptions.find(isModelOption);
+    const reasoningOpt = reasoningConfigOption(transcript);
+    const targetModel =
+      fresh &&
+      modelOpt &&
+      prefs.model &&
+      configChoices(modelOpt).some((choice) => choice.value === prefs.model)
+        ? prefs.model
+        : modelOpt?.currentValue;
+    const wantedReasoning =
+      (targetModel ? prefs.reasoningByModel?.[targetModel] : undefined) ?? prefs.reasoning;
     void (async () => {
-      for (const { option, wanted } of changes) {
+      if (fresh && modelOpt && targetModel && targetModel !== modelOpt.currentValue) {
         try {
           await request("/api/agent/config", {
             session: sessionId,
-            config: option.id,
-            value: wanted,
+            config: modelOpt.id,
+            value: targetModel,
           });
         } catch {
-          // The kernel default stays in effect.
+          // Keep kernel default model.
+        }
+      }
+      const allowedEfforts = targetModel
+        ? catalogSnapshot?.modelMeta?.[targetModel]?.efforts
+        : undefined;
+      const validForTarget = allowedEfforts
+        ? Boolean(wantedReasoning && allowedEfforts.includes(wantedReasoning))
+        : Boolean(
+            wantedReasoning &&
+            reasoningOpt &&
+            configChoices(reasoningOpt).some((choice) => choice.value === wantedReasoning),
+          );
+      if (
+        fresh &&
+        wantedReasoning &&
+        validForTarget &&
+        wantedReasoning !== reasoningOpt?.currentValue
+      ) {
+        try {
+          await request("/api/agent/config", {
+            session: sessionId,
+            config: reasoningOpt?.id ?? "reasoning_effort",
+            value: wantedReasoning,
+          });
+        } catch {
+          // Keep kernel default effort.
         }
       }
       setPrefsApplied((current) => new Set(current).add(sessionId));
     })();
-  }, [sessionId, state, transcript.items, transcript.configOptions, prefsApplied]);
+  }, [
+    sessionId,
+    state,
+    transcript.items,
+    transcript.configOptions,
+    prefsApplied,
+    catalogSnapshot?.modelMeta,
+  ]);
 
   // A queued first message waits for the kernel and the remembered model choice.
   useEffect(() => {
@@ -540,25 +730,6 @@ export function AgentPanel({
     }
   }, [sessionId, queued, state, prefsApplied, loadService, setDraft]);
 
-  // Session-scoped auto approval of tool permission requests.
-  useEffect(() => {
-    if (!sessionId || !autoApprove.has(sessionId)) return;
-    for (const item of transcript.items) {
-      if (item.kind !== "permission" || item.settled || autoApproved.current.has(item.requestKey))
-        continue;
-      const allow =
-        item.options.find((option) => option.kind === "allow_once") ??
-        item.options.find((option) => option.kind?.startsWith("allow"));
-      if (!allow) continue;
-      autoApproved.current.add(item.requestKey);
-      void request("/api/agent/permission", {
-        session: sessionId,
-        key: item.requestKey,
-        option: allow.optionId,
-      }).catch((cause) => setError(message(cause)));
-    }
-  }, [sessionId, autoApprove, transcript.items]);
-
   const titleOf = useCallback(
     (tab: Tab) => {
       if (!tab.sessionId) return "";
@@ -568,18 +739,26 @@ export function AgentPanel({
     [active, summary, queued, service?.sessions],
   );
 
-  const startSession = useCallback(async () => {
-    const created = await request<AgentSessionSummary>("/api/agent/sessions", { workspace });
-    const tabKey = active;
-    updateTabs((current) => ({
-      ...current,
-      tabs: current.tabs.map((tab) =>
-        tab.key === tabKey ? { ...tab, sessionId: created.id } : tab,
-      ),
-    }));
-    void loadService();
-    return created.id;
-  }, [workspace, active, updateTabs, loadService]);
+  const startSession = useCallback(
+    async (modeOverride?: AgentMode) => {
+      const created = await request<AgentSessionSummary>("/api/agent/sessions", {
+        workspace,
+        mode: modeOverride ?? activeMode,
+      });
+      const tabKey = active;
+      updateTabs((current) => ({
+        ...current,
+        tabs: current.tabs.map((tab) =>
+          tab.key === tabKey
+            ? { ...tab, sessionId: created.id, mode: created.mode ?? activeMode }
+            : tab,
+        ),
+      }));
+      void loadService();
+      return created.id;
+    },
+    [workspace, activeMode, active, updateTabs, loadService],
+  );
 
   const focusInput = () => requestAnimationFrame(() => input.current?.focus());
 
@@ -605,12 +784,12 @@ export function AgentPanel({
       setError(t("最多同时打开 {count} 个会话，请先关闭不用的会话。", { count: MAX_TABS }));
       return;
     }
-    const tab = newTab();
+    const tab = newTab(activeMode);
     updateTabs((current) => ({ tabs: [...current.tabs, tab], active: tab.key }));
     setExtraContext([]);
     setError("");
     focusInput();
-  }, [tabs, titleOf, pending, activate, updateTabs]);
+  }, [tabs, titleOf, pending, activate, activeMode, updateTabs]);
 
   const closeTab = useCallback(
     (key: string) => {
@@ -626,7 +805,7 @@ export function AgentPanel({
         const index = current.tabs.findIndex((item) => item.key === key);
         const rest = current.tabs.filter((item) => item.key !== key);
         if (rest.length === 0) {
-          const fresh = newTab();
+          const fresh = newTab(readDefaultMode());
           return { tabs: [fresh], active: fresh.key };
         }
         const nextActive =
@@ -651,17 +830,21 @@ export function AgentPanel({
         return;
       }
       try {
-        await request<AgentSessionSummary>("/api/agent/resume", { session: entry.id, workspace });
+        const resumed = await request<AgentSessionSummary>("/api/agent/resume", {
+          session: entry.id,
+          workspace,
+        });
         cache.current.delete(entry.id);
         setPrefsApplied((current) => new Set(current).add(entry.id));
         stick.current = true;
-        const created = { ...newTab(), sessionId: entry.id };
+        const mode = resumed.mode ?? entry.mode ?? "agent";
+        const created = { ...newTab(mode), sessionId: entry.id };
         updateTabs((current) =>
           reuse
             ? {
                 ...current,
                 tabs: current.tabs.map((tab) =>
-                  tab.key === reuse ? { ...tab, sessionId: entry.id } : tab,
+                  tab.key === reuse ? { ...tab, sessionId: entry.id, mode } : tab,
                 ),
                 active: reuse,
               }
@@ -685,7 +868,7 @@ export function AgentPanel({
         updateTabs((current) => {
           const rest = current.tabs.filter((tab) => tab.sessionId !== id);
           if (rest.length === 0) {
-            const fresh = newTab();
+            const fresh = newTab(readDefaultMode());
             return { tabs: [fresh], active: fresh.key };
           }
           return {
@@ -699,6 +882,34 @@ export function AgentPanel({
       }
     },
     [updateTabs, loadService],
+  );
+
+  const selectMode = useCallback(
+    async (nextMode: AgentMode) => {
+      setModeOpen(false);
+      setModeHover(undefined);
+      writeStorage(MODE_KEY, nextMode);
+      const tabKey = active;
+      updateTabs((current) => ({
+        ...current,
+        tabs: current.tabs.map((tab) => (tab.key === tabKey ? { ...tab, mode: nextMode } : tab)),
+      }));
+      if (sessionId) {
+        try {
+          const updated = await request<AgentSessionSummary>("/api/agent/mode", {
+            session: sessionId,
+            mode: nextMode,
+          });
+          setSummary(updated);
+          setError("");
+          void loadService();
+        } catch (cause) {
+          setError(message(cause));
+        }
+      }
+      focusInput();
+    },
+    [active, sessionId, updateTabs, loadService],
   );
 
   const attachedFiles = useMemo(() => {
@@ -722,7 +933,7 @@ export function AgentPanel({
       let id = sessionId;
       if (!id || !state || !liveStates.has(state)) {
         if (id) void request("/api/agent/close", { session: id }).catch(() => undefined);
-        id = await startSession();
+        id = await startSession(activeMode);
       }
       setPending((current) => ({ ...current, [id!]: { text, context } }));
       setError("");
@@ -730,7 +941,17 @@ export function AgentPanel({
       setDraft(text);
       setError(message(cause));
     }
-  }, [draft, busy, kernel?.available, attachedFiles, setDraft, sessionId, state, startSession]);
+  }, [
+    draft,
+    busy,
+    kernel?.available,
+    attachedFiles,
+    setDraft,
+    sessionId,
+    state,
+    startSession,
+    activeMode,
+  ]);
 
   const stop = useCallback(() => {
     if (!sessionId) return;
@@ -850,22 +1071,116 @@ export function AgentPanel({
       setModelOpen(false);
       return;
     }
+    setModelSearch("");
+    setModelFocus(0);
     setModelHover(undefined);
-    setModelEdit(false);
+    setEditingModel(undefined);
     setModelOpen(true);
-    if (!sessionId && kernel?.available)
-      void startSession().catch((cause) => setError(message(cause)));
+    if (!sessionId && kernel?.available && !catalogSnapshot?.configOptions?.length)
+      void startSession(activeMode).catch((cause) => setError(message(cause)));
   };
 
-  const modelOption = transcript.configOptions.find(isModelOption);
   const groups = models?.groups ?? [];
+  const filteredGroups = useMemo(() => {
+    const query = modelSearch.trim().toLowerCase();
+    if (!query) return groups;
+    return groups
+      .map((group) => ({
+        ...group,
+        options: group.options.filter(
+          (choice) =>
+            choice.name.toLowerCase().includes(query) ||
+            choice.group.toLowerCase().includes(query) ||
+            choice.value.toLowerCase().includes(query),
+        ),
+      }))
+      .filter((group) => group.options.length > 0);
+  }, [groups, modelSearch]);
+
+  const flatModelChoices = useMemo(
+    () => filteredGroups.flatMap((group) => group.options),
+    [filteredGroups],
+  );
+
+  const chooseModel = useCallback(
+    async (choice: NormalizedModelChoice) => {
+      setModelOpen(false);
+      setEditingModel(undefined);
+      updatePrefs((current) => ({ ...current, model: choice.value }));
+      if (!sessionId || !liveModelOption) return;
+      try {
+        if (choice.value !== liveModelOption.currentValue) {
+          await request("/api/agent/config", {
+            session: sessionId,
+            config: liveModelOption.id,
+            value: choice.value,
+          });
+        }
+        const rememberedEffort = prefsState.reasoningByModel?.[choice.value];
+        const allowed = choice.meta?.efforts;
+        if (rememberedEffort && (!allowed || allowed.includes(rememberedEffort))) {
+          await request("/api/agent/config", {
+            session: sessionId,
+            config: liveReasoningOption?.id ?? "reasoning_effort",
+            value: rememberedEffort,
+          });
+        }
+        setError("");
+      } catch (cause) {
+        setError(message(cause));
+      }
+    },
+    [sessionId, liveModelOption, liveReasoningOption, prefsState.reasoningByModel, updatePrefs],
+  );
+
+  const applyModelEffort = useCallback(
+    async (choice: NormalizedModelChoice, effort: string) => {
+      updatePrefs((current) => ({
+        ...current,
+        model: choice.value,
+        reasoning: effort,
+        reasoningByModel: { ...current.reasoningByModel, [choice.value]: effort },
+      }));
+      if (!sessionId || state !== "ready") return;
+      try {
+        if (liveModelOption && choice.value !== liveModelOption.currentValue) {
+          await request("/api/agent/config", {
+            session: sessionId,
+            config: liveModelOption.id,
+            value: choice.value,
+          });
+        }
+        await request("/api/agent/config", {
+          session: sessionId,
+          config: liveReasoningOption?.id ?? "reasoning_effort",
+          value: effort,
+        });
+        setError("");
+      } catch (cause) {
+        setError(message(cause));
+      }
+    },
+    [sessionId, state, liveModelOption, liveReasoningOption, updatePrefs],
+  );
+
   const hovered = modelHover
     ? models?.choices.find((choice) => choice.value === modelHover)
     : undefined;
-  const thinkingChoices = reasoning
-    ? configChoices(reasoning).filter((choice) => choice.value !== "off")
-    : [];
-  const thinkingOn = Boolean(reasoning && reasoning.currentValue !== "off");
+  const editingChoice = editingModel
+    ? models?.choices.find((choice) => choice.value === editingModel)
+    : undefined;
+
+  const effortsForChoice = (choice: NormalizedModelChoice): string[] => {
+    if (choice.value === models?.currentValue && reasoning) {
+      return configChoices(reasoning).map((item) => item.value);
+    }
+    return choice.meta?.efforts ?? [];
+  };
+
+  const isChoiceConfigurable = (choice: NormalizedModelChoice): boolean =>
+    effortsForChoice(choice).length > 0 ||
+    (choice.value === models?.currentValue && Boolean(contextOption));
+
   const contextLabel = transcript.usage?.size
     ? formatContextTokens(transcript.usage.size)
     : undefined;
@@ -873,10 +1188,20 @@ export function AgentPanel({
   const modelDetail = (choice: NormalizedModelChoice) => {
     const current = choice.value === models?.currentValue;
     const rows: [string, string][] = [];
-    if (choice.group) rows.push([t("提供方"), choice.group]);
-    if (current && reasoning)
-      rows.push([t("思考模式"), formatThinkingLabel(reasoning.currentValue, locale)]);
-    if (current && contextLabel) rows.push([t("上下文窗口"), contextLabel]);
+    const providerLabel = choice.meta?.providerName || choice.group;
+    if (providerLabel) rows.push([t("提供方"), providerLabel]);
+    const windowLabel =
+      (current && contextLabel) ||
+      (choice.meta?.contextWindow ? formatContextTokens(choice.meta.contextWindow) : "");
+    if (windowLabel) rows.push([t("上下文窗口"), windowLabel]);
+    const efforts = effortsForChoice(choice);
+    const effortValue =
+      current && reasoning
+        ? reasoning.currentValue
+        : (prefsState.reasoningByModel?.[choice.value] ?? choice.meta?.defaultEffort);
+    if (efforts.length > 0 && effortValue) {
+      rows.push([t("思考模式"), formatThinkingLabel(effortValue, locale)]);
+    }
     return (
       <>
         <strong className="ag-flyout-title">{choice.name}</strong>
@@ -892,6 +1217,105 @@ export function AgentPanel({
           </dl>
         )}
       </>
+    );
+  };
+
+  const renderSettingsFlyout = (choice: NormalizedModelChoice) => {
+    const isCurrent = choice.value === models?.currentValue;
+    const efforts = effortsForChoice(choice);
+    const hasOff = efforts.includes("off");
+    const nonOff = efforts.filter((item) => item !== "off");
+    const defaultEffort = choice.meta?.defaultEffort;
+    const activeEffort =
+      (isCurrent && reasoning ? reasoning.currentValue : undefined) ??
+      prefsState.reasoningByModel?.[choice.value] ??
+      defaultEffort ??
+      nonOff[0];
+    const thinkingOn = Boolean(activeEffort && activeEffort !== "off");
+    const showLiveContext = isCurrent && Boolean(contextOption);
+    const staticWindow = choice.meta?.contextWindow
+      ? formatContextTokens(choice.meta.contextWindow)
+      : "";
+    const showContext = showLiveContext || Boolean(staticWindow);
+    return (
+      <Flyout popoverRef={modelPopover} rowRef={editRowRef} label={t("模型设置")} settings>
+        <strong className="ag-flyout-title">{choice.name}</strong>
+        {showLiveContext && contextOption && (
+          <>
+            <div className="ag-flyout-section">{t("上下文窗口")}</div>
+            <div className="ag-flyout-items">
+              {configChoices(contextOption).map((item) => (
+                <MenuItem
+                  key={item.value}
+                  label={formatContextTokens(item.name) || item.name}
+                  checked={item.value === contextOption.currentValue}
+                  onClick={() => void setConfig(contextOption, item.value)}
+                />
+              ))}
+            </div>
+          </>
+        )}
+        {!showLiveContext && staticWindow && (
+          <>
+            <div className="ag-flyout-section">{t("上下文窗口")}</div>
+            <div className="ag-flyout-items">
+              <MenuItem
+                label={
+                  <>
+                    {staticWindow}
+                    <span className="ag-default-tag">{t("默认")}</span>
+                  </>
+                }
+                checked
+              />
+            </div>
+          </>
+        )}
+        {nonOff.length > 0 && (
+          <>
+            {showContext && <div className="ag-flyout-divider" />}
+            <div className="ag-flyout-section">
+              <span>{t("思考模式")}</span>
+              {hasOff && (
+                <Switch
+                  label={t("思考模式")}
+                  checked={thinkingOn}
+                  onChange={(on) => {
+                    const fallback =
+                      (lastThinking.current && nonOff.includes(lastThinking.current)
+                        ? lastThinking.current
+                        : undefined) ??
+                      (defaultEffort && nonOff.includes(defaultEffort)
+                        ? defaultEffort
+                        : undefined) ??
+                      nonOff[0];
+                    const nextValue = on ? fallback : "off";
+                    if (nextValue) void applyModelEffort(choice, nextValue);
+                  }}
+                />
+              )}
+            </div>
+            <div className="ag-flyout-items">
+              {nonOff.map((effort) => (
+                <MenuItem
+                  key={effort}
+                  label={
+                    <>
+                      {formatThinkingLabel(effort, locale)}
+                      {effort === defaultEffort && (
+                        <span className="ag-default-tag">{t("默认")}</span>
+                      )}
+                    </>
+                  }
+                  checked={effort === activeEffort}
+                  disabled={hasOff && !thinkingOn}
+                  onClick={() => void applyModelEffort(choice, effort)}
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </Flyout>
     );
   };
 
@@ -911,44 +1335,8 @@ export function AgentPanel({
     return t(value.key, value.values);
   };
 
-  // Header actions --------------------------------------------------------------------------------
-
-  const moreItems: NavigatorMenuItem[] = [
-    ...(workspace === "project" && reviewChanges
-      ? [{ label: t("在源代码管理中审查修改"), icon: "branch", run: reviewChanges }]
-      : []),
-    ...(workspace === "empty" && openProject
-      ? [{ label: t("打开已启动的项目"), icon: "grid", run: openProject }]
-      : []),
-    {
-      label: t("本会话自动批准工具授权"),
-      checkbox: true,
-      checked: Boolean(sessionId && autoApprove.has(sessionId)),
-      separator: true,
-      reason: sessionId ? undefined : t("发送消息后可设置。"),
-      run: sessionId
-        ? () =>
-            setAutoApprove((current) => {
-              const next = new Set(current);
-              if (next.has(sessionId)) next.delete(sessionId);
-              else next.add(sessionId);
-              return next;
-            })
-        : undefined,
-    },
-    ...(onToggleMaximize
-      ? [
-          {
-            label: t(maximized ? "还原面板大小" : "最大化面板大小"),
-            icon: maximized ? "panel-restore" : "panel-maximize",
-            separator: true,
-            run: onToggleMaximize,
-          },
-        ]
-      : []),
-    ...(onClose ? [{ label: t("关闭智能体面板"), icon: "close", run: onClose }] : []),
-  ];
-
+  const currentModeInfo = MODES.find((item) => item.id === activeMode) ?? MODES[1];
+  const hoveredModeInfo = modeHover ? MODES.find((item) => item.id === modeHover) : undefined;
   const hasConversation = transcript.items.length > 0 || Boolean(queued);
   const working = busy && (Boolean(queued) || transcript.items.at(-1)?.kind === "user");
   const canSend = Boolean(draft.trim()) && kernel?.available !== false;
@@ -957,11 +1345,19 @@ export function AgentPanel({
   const placeholder = busy
     ? t("智能体正在处理…")
     : workspace === "project"
-      ? t("规划与修改，@ 添加上下文，/ 使用命令")
-      : t("提问或讨论方案，/ 使用命令");
+      ? activeMode === "team"
+        ? t("交给专家团帮你完成，@ 添加上下文，/ 使用命令")
+        : activeMode === "ask"
+          ? t("咨询与解答，@ 添加上下文，/ 使用命令")
+          : t("规划与修改，@ 添加上下文，/ 使用命令")
+      : activeMode === "team"
+        ? t("交给专家团推演方案，/ 使用命令")
+        : activeMode === "ask"
+          ? t("提问与解答，/ 使用命令")
+          : t("提问或讨论方案，/ 使用命令");
 
   return (
-    <div className="agent-panel" data-workspace={workspace}>
+    <div className="agent-panel" data-workspace={workspace} data-mode={activeMode}>
       <div className="ag-tabbar" translate="no">
         <div
           className="ag-tabs"
@@ -1033,13 +1429,13 @@ export function AgentPanel({
               void loadService();
             }}
           />
-          <NavigatorMenu
-            label={t("更多智能体操作")}
-            title={t("更多操作…")}
-            items={moreItems}
-            placement="end"
-            direction="down"
-          />
+          {onToggleMaximize && (
+            <IconButton
+              label={t(maximized ? "还原面板大小" : "最大化面板大小")}
+              icon={maximized ? "panel-restore" : "panel-maximize"}
+              onClick={onToggleMaximize}
+            />
+          )}
         </div>
       </div>
 
@@ -1078,6 +1474,7 @@ export function AgentPanel({
           ) : (
             <Hero
               workspace={workspace}
+              mode={activeMode}
               activeFile={activeFile}
               unavailable={unavailable}
               diagnostics={service?.diagnostics ?? []}
@@ -1188,6 +1585,18 @@ export function AgentPanel({
           />
           <div className="ag-composer-toolbar" translate="no">
             <div className="ag-composer-toolbar-start">
+              <ModePicker
+                buttonRef={modeBtn}
+                icon={currentModeInfo.icon}
+                label={t(currentModeInfo.label)}
+                title={t("选择模式")}
+                expanded={modeOpen}
+                disabled={busy || kernel?.available === false}
+                onClick={() => {
+                  setModeHover(undefined);
+                  setModeOpen((value) => !value);
+                }}
+              />
               <PickerButton
                 buttonRef={modelBtn}
                 label={models?.currentLabel || modelName || "DeepSeek"}
@@ -1306,12 +1715,44 @@ export function AgentPanel({
       </Popover>
 
       <Popover
+        anchorRef={modeBtn}
+        open={modeOpen}
+        onClose={() => setModeOpen(false)}
+        side="above"
+        label={t("选择模式")}
+        className="ag-mode-menu"
+        popoverRef={modePopover}
+      >
+        <div role="listbox" aria-label={t("模式")} onMouseLeave={() => setModeHover(undefined)}>
+          {MODES.map((item) => (
+            <MenuItem
+              key={item.id}
+              icon={item.icon}
+              label={t(item.label)}
+              current={item.id === activeMode}
+              onMouseEnter={(event) => {
+                modeHoverRowRef.current = event.currentTarget;
+                setModeHover(item.id);
+              }}
+              onClick={() => void selectMode(item.id)}
+            />
+          ))}
+        </div>
+      </Popover>
+      {modeOpen && hoveredModeInfo && (
+        <Flyout popoverRef={modePopover} rowRef={modeHoverRowRef} label={t(hoveredModeInfo.label)}>
+          <p className="ag-flyout-text">{t(hoveredModeInfo.description)}</p>
+        </Flyout>
+      )}
+
+      <Popover
         anchorRef={modelBtn}
         open={modelOpen}
         onClose={() => setModelOpen(false)}
         onEscape={() => {
-          if (!modelEdit) return false;
-          setModelEdit(false);
+          if (!editingModel) return false;
+          setEditingModel(undefined);
+          modelSearchInput.current?.focus();
           return true;
         }}
         side="above"
@@ -1319,6 +1760,36 @@ export function AgentPanel({
         className="ag-model-menu"
         popoverRef={modelPopover}
       >
+        <input
+          ref={modelSearchInput}
+          className="ag-model-search"
+          autoFocus
+          value={modelSearch}
+          placeholder={t("搜索模型…")}
+          aria-label={t("搜索模型")}
+          onChange={(event) => {
+            setModelSearch(event.target.value);
+            setModelFocus(0);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              if (flatModelChoices.length === 0) return;
+              event.preventDefault();
+              const step = event.key === "ArrowDown" ? 1 : -1;
+              const nextIndex =
+                (modelFocus + step + flatModelChoices.length) % flatModelChoices.length;
+              setModelFocus(nextIndex);
+              const nextChoice = flatModelChoices[nextIndex];
+              if (nextChoice) {
+                const row = modelRows.current.get(nextChoice.value);
+                row?.scrollIntoView?.({ block: "nearest" });
+              }
+            } else if (event.key === "Enter" && flatModelChoices[modelFocus]) {
+              event.preventDefault();
+              void chooseModel(flatModelChoices[modelFocus]);
+            }
+          }}
+        />
         <div
           className="ag-popover-scroll"
           role="listbox"
@@ -1332,11 +1803,20 @@ export function AgentPanel({
                 : t("正在读取模型列表…")}
             </div>
           )}
-          {groups.map((group) => (
+          {models && filteredGroups.length === 0 && (
+            <div className="ag-menu-empty">{t("没有匹配的模型")}</div>
+          )}
+          {filteredGroups.map((group) => (
             <div key={group.key} role="group" aria-label={group.label}>
-              {groups.length > 1 && <MenuLabel>{group.label}</MenuLabel>}
+              {(groups.length > 1 || modelSearch.trim().length > 0) && (
+                <MenuLabel>{group.label}</MenuLabel>
+              )}
               {group.options.map((choice) => {
                 const current = choice.value === models?.currentValue;
+                const focused =
+                  Boolean(modelSearch.trim() || modelFocus > 0) &&
+                  flatModelChoices[modelFocus]?.value === choice.value;
+                const configurable = isChoiceConfigurable(choice);
                 return (
                   <MenuItem
                     key={choice.value}
@@ -1346,27 +1826,28 @@ export function AgentPanel({
                     }}
                     label={choice.name}
                     current={current}
+                    focused={focused}
                     onMouseEnter={(event) => {
-                      if (modelEdit) return;
+                      if (editingModel) return;
                       hoverRowRef.current = event.currentTarget;
                       setModelHover(choice.value);
                     }}
-                    onClick={() => {
-                      if (!current && modelOption) void setConfig(modelOption, choice.value);
-                      setModelOpen(false);
-                    }}
+                    onClick={() => void chooseModel(choice)}
                     trailing={
-                      current && (reasoning || contextOption) ? (
+                      configurable ? (
                         <IconButton
                           label={t("模型设置")}
                           icon="edit"
                           size={13}
-                          active={modelEdit}
+                          noTooltip
+                          active={editingModel === choice.value}
                           onClick={(event) => {
                             event.stopPropagation();
                             editRowRef.current = modelRows.current.get(choice.value) ?? null;
                             setModelHover(undefined);
-                            setModelEdit((value) => !value);
+                            setEditingModel((value) =>
+                              value === choice.value ? undefined : choice.value,
+                            );
                           }}
                         />
                       ) : undefined
@@ -1378,67 +1859,12 @@ export function AgentPanel({
           ))}
         </div>
       </Popover>
-      {modelOpen && hovered && !modelEdit && (
+      {modelOpen && hovered && !editingChoice && (
         <Flyout popoverRef={modelPopover} rowRef={hoverRowRef} label={t("模型说明")}>
           {modelDetail(hovered)}
         </Flyout>
       )}
-      {modelOpen && modelEdit && models && (
-        <Flyout popoverRef={modelPopover} rowRef={editRowRef} label={t("模型设置")} settings>
-          <strong className="ag-flyout-title">{models.currentLabel}</strong>
-          {contextOption && (
-            <>
-              <div className="ag-flyout-section">{t("上下文窗口")}</div>
-              {configChoices(contextOption).map((choice) => (
-                <MenuItem
-                  key={choice.value}
-                  label={formatContextTokens(choice.name) || choice.name}
-                  checked={choice.value === contextOption.currentValue}
-                  onClick={() => void setConfig(contextOption, choice.value)}
-                />
-              ))}
-            </>
-          )}
-          {reasoning && (
-            <>
-              {contextOption && <div className="ag-menu-separator" />}
-              <div className="ag-flyout-section">
-                <span>{t("思考模式")}</span>
-                {configChoices(reasoning).some((choice) => choice.value === "off") && (
-                  <Switch
-                    label={t("思考模式")}
-                    checked={thinkingOn}
-                    onChange={(on) => {
-                      const fallback =
-                        lastThinking.current &&
-                        thinkingChoices.some((choice) => choice.value === lastThinking.current)
-                          ? lastThinking.current
-                          : (
-                              thinkingChoices.find((choice) => choice.value === "high") ??
-                              thinkingChoices[0]
-                            )?.value;
-                      const value = on ? fallback : "off";
-                      if (value) void setConfig(reasoning, value);
-                    }}
-                  />
-                )}
-              </div>
-              {thinkingChoices.map((choice) => (
-                <MenuItem
-                  key={choice.value}
-                  label={formatThinkingLabel(choice.name || choice.value, locale)}
-                  title={choice.description}
-                  checked={choice.value === reasoning.currentValue}
-                  disabled={
-                    !thinkingOn && configChoices(reasoning).some((item) => item.value === "off")
-                  }
-                  onClick={() => void setConfig(reasoning, choice.value)}
-                />
-              ))}
-            </>
-          )}
-        </Flyout>
-      )}
+      {modelOpen && editingChoice && renderSettingsFlyout(editingChoice)}
 
       <Popover
         anchorRef={input}

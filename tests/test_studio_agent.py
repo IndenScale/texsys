@@ -59,21 +59,32 @@ FAKE_AGENT = textwrap.dedent(r'''
                       "options": [{"optionId": "allow", "name": "Allow", "kind": "allow_once"},
                                   {"optionId": "reject", "name": "Reject", "kind": "reject_once"}]})
     outcome = permission["result"]["outcome"]
+    write_error = ""
     if outcome.get("optionId") == "allow":
-      call("fs/write_text_file", {"sessionId": session, "path": os.path.join(cwd, "src", "new.txt"), "content": "created\n"})
+      written = call("fs/write_text_file", {"sessionId": session, "path": os.path.join(cwd, "src", "new.txt"), "content": "created\n"})
+      write_error = written.get("error", {}).get("message", "")
     terminal = call("terminal/create", {"sessionId": session, "command": "echo", "args": ["terminal-ok"]})
-    terminal_id = terminal["result"]["terminalId"]
-    exit_status = call("terminal/wait_for_exit", {"sessionId": session, "terminalId": terminal_id})
-    output = call("terminal/output", {"sessionId": session, "terminalId": terminal_id})
-    call("terminal/release", {"sessionId": session, "terminalId": terminal_id})
+    terminal_error = terminal.get("error", {}).get("message", "")
+    if "result" in terminal:
+      terminal_id = terminal["result"]["terminalId"]
+      exit_status = call("terminal/wait_for_exit", {"sessionId": session, "terminalId": terminal_id})
+      output = call("terminal/output", {"sessionId": session, "terminalId": terminal_id})
+      call("terminal/release", {"sessionId": session, "terminalId": terminal_id})
+      exit_payload = exit_status["result"]
+      output_text = output["result"]["output"]
+    else:
+      exit_payload = None
+      output_text = ""
     update(session, {"sessionUpdate": "tool_call_update", "toolCallId": "t1", "status": "completed"})
     report = {
       "read": read["result"]["content"],
       "outside": outside.get("error", {}).get("message", ""),
       "git": git.get("error", {}).get("message", ""),
       "permission": outcome,
-      "exit": exit_status["result"],
-      "output": output["result"]["output"],
+      "write_error": write_error,
+      "terminal_error": terminal_error,
+      "exit": exit_payload,
+      "output": output_text,
     }
     update(session, {"sessionUpdate": "agent_message_chunk", "content": {"type": "text", "text": json.dumps(report)}})
     send({"jsonrpc": "2.0", "id": identifier, "result": {"stopReason": "end_turn"}})
@@ -207,7 +218,7 @@ def test_kernel_is_deepseek_harness_and_config_only_honours_its_entry(service, s
   assert kernel["id"] == "deepseek-harness" and kernel["name"] == "DeepSeek Harness"
   assert kernel["available"] is True and kernel["reason"] == ""
   assert kernel["command"].endswith("fake_agent.py")
-  assert set(state) == {"kernel", "diagnostics", "sessions", "history", "root", "workspace"}
+  assert set(state) == {"kernel", "catalog", "diagnostics", "sessions", "history", "root", "workspace"}
   assert "secret-value" not in json.dumps(state) and "agents" not in state
   assert state["diagnostics"] == [] and state["history"] == [] and state["sessions"] == []
   definition, diagnostics = load_kernel(setup["config"])
@@ -242,9 +253,9 @@ def test_search_path_includes_user_bin_directories(monkeypatch, tmp_path):
 
 def test_full_turn_covers_files_permissions_terminals_and_boundaries(service):
   summary = service.create()
-  assert set(summary) == {"id", "workspace", "title", "state", "error", "created_at", "updated_at", "seq", "cwd",
+  assert set(summary) == {"id", "workspace", "title", "mode", "state", "error", "created_at", "updated_at", "seq", "cwd",
                           "stderr", "kernel", "resumed"}
-  assert summary["resumed"] is False and "agent" not in summary
+  assert summary["mode"] == "agent" and summary["resumed"] is False and "agent" not in summary
   session = service.get(summary["id"])
   events = ready(session)
   assert any(item["type"] == "configured" and item["configOptions"][0]["currentValue"] == "a" for item in events)
@@ -356,7 +367,7 @@ def test_history_starts_with_first_prompt_and_survives_restart(service, setup):
   terminals = [item for item in stored if item["type"] == "terminal"]
   assert len(terminals) == 2 and "command" in terminals[0] and "exitStatus" in terminals[-1]
   listed = service.state()["history"]
-  assert listed == [{"id": session.id, "title": "do it", "created_at": entry["created_at"],
+  assert listed == [{"id": session.id, "title": "do it", "mode": "agent", "created_at": entry["created_at"],
                      "updated_at": entry["updated_at"], "live": True}]
   assert service.close_session(session.id) == {"closed": session.id}
   assert service.state()["history"][0]["live"] is False
@@ -542,8 +553,11 @@ def test_http_routes_drive_a_session_and_keep_secrets_private(setup, tmp_path, m
     seen, batch = drain(identifier, lambda items: any(event.get("state") == "ready" for event in items))
     assert batch["session"]["state"] == "ready"
     assert created["cwd"] == str(project.resolve()) and "secret-value" not in json.dumps(created)
-    for route in ("/api/agent/model", "/api/agent/mode", "/api/agent/authenticate"):
+    for route in ("/api/agent/model", "/api/agent/authenticate"):
       assert request(route, {"session": identifier, "model": "b"})[0] == 404
+    assert request("/api/agent/mode", {"session": identifier, "mode": "team"})[0] == 200
+    assert request("/api/agent/mode", {"session": identifier, "mode": "agent"})[0] == 200
+    assert request("/api/agent/mode", {"session": identifier, "mode": "bad"})[0] == 400
     assert request("/api/agent/config", {"session": identifier, "config": "model", "value": "b"})[0] == 200
     assert request("/api/agent/prompt", {"session": identifier, "text": " "})[0] == 400
     assert request(f"/api/agent/events?session={identifier}&after=x")[0] == 400
@@ -569,3 +583,114 @@ def test_http_routes_drive_a_session_and_keep_secrets_private(setup, tmp_path, m
   finally:
     handler_class.agents.close()
     runtime.close()
+
+
+def test_ask_mode_blocks_writes_and_terminals_while_mode_persists(setup):
+  first = setup["make"]()
+  summary = first.create(mode="ask")
+  assert summary["mode"] == "ask"
+  session = first.get(summary["id"])
+  ready(session)
+  first.prompt({"session": session.id, "text": "read only"})
+  events = wait_for(session, lambda items: any(item["type"] == "permission" for item in items))
+  permission = next(item for item in events if item["type"] == "permission")
+  session.resolve_permission(permission["key"], "allow")
+  events = wait_for(session, lambda items: any(item["type"] == "turn_end" for item in items))
+  chunks = [item["update"]["content"]["text"] for item in events
+            if item["type"] == "update" and item["update"]["sessionUpdate"] == "agent_message_chunk"]
+  report = json.loads(chunks[-1])
+  assert "只读" in report["write_error"] and "只读" in report["terminal_error"]
+  wait_for(session, lambda items: session.state == "ready")
+  assert not (setup["project"] / "src" / "new.txt").exists()
+  first.close()
+
+  second = setup["make"]()
+  history = second.state()["history"]
+  assert history[0]["mode"] == "ask"
+  resumed = second.resume(summary["id"])
+  assert resumed["mode"] == "ask"
+  switched = second.get(summary["id"]).set_mode("team")
+  assert switched["mode"] == "team"
+  assert second.state()["history"][0]["mode"] == "team"
+
+
+def test_mode_switch_rejects_while_prompting(service):
+  session = service.get(service.create(mode="agent")["id"])
+  ready(session)
+  service.prompt({"session": session.id, "text": "wait"})
+  wait_for(session, lambda items: session.state == "prompting")
+  with pytest.raises(Exception, match="正在处理"):
+    session.set_mode("ask")
+  session.cancel()
+  wait_for(session, lambda items: session.state == "ready")
+  assert session.set_mode("team")["mode"] == "team"
+
+
+def test_dsh_bridge_merges_profiles_filters_credentials_and_writes_mode_patches(tmp_path, monkeypatch):
+  import shutil
+  import subprocess
+
+  node = shutil.which("node")
+  if node is None:
+    pytest.skip("node not installed")
+  dsh_home = tmp_path / "dsh"
+  (dsh_home / "profiles" / "desktop").mkdir(parents=True)
+  (dsh_home / "profiles" / "acp").mkdir(parents=True)
+  (dsh_home / ".credentials.yaml").write_text(
+    "version: 1\nrefs:\n  MAGPIE_GATEWAY_KEY: super-secret-magpie-value\n  OMLX_API_KEY: super-secret-omlx\n"
+  )
+  (dsh_home / "settings.yaml").write_text(json.dumps({
+    "llm-pi-ai": {
+      "providers": {
+        "magpie": {
+          "displayName": "Magpie",
+          "apiKeyEnv": "MAGPIE_GATEWAY_KEY",
+          "api": "openai-completions",
+          "baseURL": "http://127.0.0.1:3425/v1",
+          "models": [{"id": "deepseek/v4", "name": "DeepSeek V4", "contextWindow": 1000000,
+                      "reasoningEfforts": {"off": None, "low": "low", "high": "high"}}],
+        }
+      }
+    }
+  }))
+  (dsh_home / "profiles" / "desktop" / "cordis.patch.yml").write_text(json.dumps([
+    {
+      "id": "llm-pi-ai",
+      "config": {
+        "providers": {
+          "omlx": {
+            "apiKeyEnv": "OMLX_API_KEY",
+            "api": "anthropic-messages",
+            "baseURL": "http://127.0.0.1:8888",
+            "models": [{"id": "qwen3.8", "name": "qwen3.8"}],
+          },
+          "missing-key-provider": {
+            "apiKeyEnv": "UNCONFIGURED_KEY",
+            "models": [{"id": "hidden", "name": "hidden"}],
+          },
+        }
+      },
+    },
+    {"id": "agent-default-model", "config": {"provider": "omlx", "model": "qwen3.8"}},
+  ]))
+  patch_dir = tmp_path / "patches"
+  bridge = Path(__file__).resolve().parents[1] / "src" / "texsys" / "studio" / "dsh_bridge.mjs"
+  env = {**os.environ, "DSH_HOME": str(dsh_home), "DSH_BRIDGE_REWRITE_LOOPBACK": "1"}
+  env.pop("DEEPSEEK_API_KEY", None)
+  res = subprocess.run([node, str(bridge), "", str(patch_dir)], env=env, capture_output=True, text=True, check=True)
+  assert "super-secret-magpie-value" not in res.stdout and "super-secret-omlx" not in res.stdout
+  data = json.loads(res.stdout)
+  assert data["defaultRoute"] == {"provider": "omlx", "model": "qwen3.8"}
+  groups = data["configOptions"][0]["options"]
+  assert [g["group"] for g in groups] == ["magpie", "omlx"]
+  assert "missing-key-provider" not in [g["group"] for g in groups]
+  meta = data["modelMeta"]['["magpie","deepseek/v4"]']
+  assert meta["contextWindow"] == 1000000 and meta["efforts"] == ["off", "low", "high"]
+  ask_patch = json.loads(Path(data["patches"]["ask"]).read_text())
+  assert any(item.get("id") == "tool-fs" and item["config"]["write"] is False for item in ask_patch)
+  assert any(item.get("id") == "tool-bash" and item.get("disabled") is True for item in ask_patch)
+  pi_ai = next(item for item in ask_patch if item.get("id") == "llm-pi-ai")
+  assert pi_ai["config"]["providers"]["magpie"]["baseURL"] == "http://host.containers.internal:3425/v1"
+  assert "super-secret" not in Path(data["patches"]["ask"]).read_text()
+  team_patch = json.loads(Path(data["patches"]["team"]).read_text())
+  assert any("insert" in item and any(e["id"] == "agent-team" for e in item["insert"]) for item in team_patch)

@@ -25,9 +25,9 @@
 
 1. **产品层绑定 DSH，去掉多智能体抽象。** Studio 只启动 DeepSeek Harness，不再提供智能体清单、Harness 选择器、按智能体新建会话、登录方式、`session/set_mode` 与 `session/set_model` 兼容路径。界面、文案和测试都只针对 DSH 设计。
 2. **线协议继续使用 DSH 自带的 ACP profile，并把它降级为内部实现细节。** 后端以 `dsh --profile acp` 子进程和 ACP v1 通信，不再把 ACP 作为对外扩展点。理由：在三种接入面中，只有它同时具备取消、运行中配置、权限请求、会话恢复和版本握手，且是 DSH 官方测试覆盖的公开协议。SDK profile 能力更少；Web 网关能力最全，但属于私有内部接口。
-3. **启动配置收窄为单一内核。** 默认命令为 `dsh --profile acp`，在后端 `PATH`、`~/.local/bin` 与 `~/.bun/bin` 中查找。为不破坏现有凭据配置，`~/.config/texsys/studio-agents.json` 只读取 `agents.deepseek-harness` 一项的 `command` 与 `env`，其余条目忽略。模型路由、工具、插件和 persona 等定制统一交给 DSH 自己的 profile 与 patch（`dsh plugin --profile acp …`），Studio 不重复提供。
-4. **Studio 持有会话的呈现日志，DSH 持有智能体状态。** 每个会话的有序事件日志与索引（标题、工作区、创建与更新时间、DSH 会话标识）写入 `$XDG_STATE_HOME/texsys/agent-sessions`（默认 `~/.local/state/texsys/agent-sessions`），位于项目与仓库之外。重新打开历史会话时，后端启动新的 DSH 进程并调用 `session/resume`，再把已保存的事件按序重放给浏览器；DSH 无法恢复时仍可只读查看记录。删除历史只删除 Studio 侧记录，不改写 DSH 自身的持久化。
-5. **不随内核绑定放宽边界。** 工作区路径边界、版本库内部目录与本机 AI 设置保护、修改走源文件／Git diff／构建检查、权限选择不构成工程接受等约束保持不变。
+3. **启动配置收窄为单一内核，并以 `--patch` 桥接多提供方目录与三模式运行态。** 默认命令为 `dsh --profile acp`，在后端 `PATH`、`~/.local/bin` 与 `~/.bun/bin` 中查找。由于 `dsh --profile acp` 默认只读基本配置而忽略 `profiles/desktop/cordis.patch.yml` 中用户已接好的多提供方模型路由，Studio 后端通过 `dsh_bridge.mjs` 合并 `~/.dsh/settings.yaml`、`desktop` 补丁及 `acp` 补丁、按本机／容器内已配置的环境变量及 `.credentials.yaml` 引用筛选有效提供方与模型（并在容器环境下将 `127.0.0.1`／`localhost` 服务映射为 `host.containers.internal`），同时预生成完整模型目录快照 `catalog`（含模型元数据，绝不输出任何密钥明文）与三份模式 `--patch` 覆盖文件（`agent` 标准模式、`ask` 只读问答模式移除写入／Bash／子代理组工具、`team` 启用 `@deepseek-ai/dsh-experimental-agent-team` 专家团协同）。`~/.config/texsys/studio-agents.json` 仍只读取 `agents.deepseek-harness` 的 `command` 与 `env`。
+4. **Studio 持有会话的呈现日志，DSH 持有智能体状态。** 每个会话的有序事件日志与索引（标题、工作区、工作目录、模式、创建与更新时间、DSH 会话标识）写入 `$XDG_STATE_HOME/texsys/agent-sessions`（默认 `~/.local/state/texsys/agent-sessions`），位于项目与仓库之外。重新打开历史会话时，后端按会话记录的模式 `--patch` 启动新的 DSH 进程并调用 `session/resume`，再把已保存的事件按序重放给浏览器；`POST /api/agent/mode` 切换在线会话模式时按新 `--patch` 重启并经 `session/resume` 恢复对话，DSH 无法恢复时仍可只读查看记录。删除历史只删除 Studio 侧记录，不改写 DSH 自身的持久化。
+5. **不随内核绑定放宽边界。** 工作区路径边界、版本库内部目录与本机 AI 设置保护、`ask` 模式宿主代办写文件／终端双重拦截、修改走源文件／Git diff／构建检查、权限选择不构成工程接受等约束保持不变。
 
 ## 备选方案
 
@@ -45,9 +45,9 @@
 
 ## 后果
 
-- 面板去掉 Harness 选择器、登录卡片与多来源模型合并逻辑，前端与测试显著缩减；新的交互设计见 [DDR-0033](../ddr/0033-studio-agent-panel-qoder-redesign.md)。
+- 面板去掉 Harness 选择器、登录卡片与多来源模型合并逻辑，改为直接消费后端预加载的多提供方模型目录（含 `modelMeta`）与「专家团／智能体／智能问答」模式选择器；新的交互设计见 [DDR-0033](../ddr/0033-studio-agent-panel-qoder-redesign.md)。
 - 会话历史在后端重启后仍可浏览并继续；呈现日志可能与 DSH 内部记录不完全一致（例如 DSH 压缩上下文后），以 Studio 日志为准呈现，以 DSH 状态为准继续对话。
-- DSH ACP 不提供模式、计划、待办与历史回放，面板暂不提供“智能体／问答／专家团”模式切换；这些能力随 DSH 接入面演进再引入。
+- 三种模式以官方 `--patch` 机制绑定插件与工具边界：`team` 借助 `@deepseek-ai/dsh-experimental-agent-team` 启用多智能体协同，`ask` 在内核补丁与宿主代办双侧强制只读；DSH ACP 仍保留进程级边界，切换在线会话模式需要重连进程。
 - DSH 版本升级仍可能改变 ACP 行为。`tests/test_studio_agent.py` 用脚本化 ACP 进程覆盖 Studio 侧契约，真实 DSH 由容器内端到端验证覆盖。
 - 运行其他智能体的需求不再由 Studio 内置支持，可在集成终端中直接使用其 CLI。
 
