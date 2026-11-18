@@ -13,6 +13,8 @@ export type WorkspaceTab = {
   dirty?: boolean;
   dirtyLabel?: string;
   hasMenu?: boolean;
+  pinned?: boolean;
+  transient?: boolean;
   action?: {
     label: string;
     icon: IconName;
@@ -126,6 +128,8 @@ export function WorkspaceTabStrip(props: {
   onSelect: (id: string) => void;
   onAction: (id: string) => void;
   onContextMenu?: (event: React.MouseEvent<HTMLElement>, id: string) => void;
+  editorMenuId?: (id: string) => string;
+  onKeep?: (id: string) => void;
   editorGroupId?: string;
   onMoveTab?: (sourceGroupId: string, tabId: string) => void;
 }): JSX.Element {
@@ -159,6 +163,9 @@ export function WorkspaceTabStrip(props: {
           className={`page-tab${tab.focused ? " is-focused" : ""}`}
           role="presentation"
           key={tab.id}
+          data-editor-menu-tab={props.editorMenuId?.(tab.id)}
+          data-transient={tab.transient || undefined}
+          onDoubleClick={() => props.onKeep?.(tab.id)}
           draggable={Boolean(props.editorGroupId && props.onMoveTab)}
           onDragStart={(event) => {
             if (!props.editorGroupId || !props.onMoveTab) return;
@@ -178,10 +185,11 @@ export function WorkspaceTabStrip(props: {
             className="page-tab__select"
             role="tab"
             aria-selected={tab.focused}
-            aria-haspopup={tab.hasMenu ? "menu" : undefined}
+            aria-haspopup={tab.hasMenu || props.editorMenuId ? "menu" : undefined}
             tabIndex={tab.id === tabStopId ? 0 : -1}
             onClick={() => props.onSelect(tab.id)}
           >
+            {tab.pinned && <Icon name="pin" />}
             <Icon name={tab.icon} />
             <Text>{tab.label}</Text>
           </Button>

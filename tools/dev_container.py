@@ -2,9 +2,11 @@
 
 import argparse
 import io
+import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import shutil
 import signal
 import subprocess
@@ -24,6 +26,7 @@ AGENTS = Path.home() / "Library/LaunchAgents"
 LOGS = Path.home() / "Library/Logs/TexSys"
 LOCK = Path(f"/tmp/texsys-studio-{os.getuid()}.lock")
 OWNER = f"{STUDIO} {ROOT}\n"
+FINDER_BRIDGE = ROOT / "build/.studio-finder"
 
 
 def run(*args, capture=False, check=True, timeout=None):
@@ -125,13 +128,52 @@ def check_port():
     raise RuntimeError(f"Cannot claim port 8710: {result.stdout or result.stderr}")
 
 
+def service_finder():
+  bridge = FINDER_BRIDGE
+  if bridge.parent.is_symlink() or bridge.is_symlink():
+    return
+  bridge.mkdir(mode=0o700, parents=True, exist_ok=True)
+  state = bridge / "host.json"
+  if not state.exists() or state.is_symlink() or time.time() - state.stat().st_mtime > 2:
+    temp = bridge / "host.tmp"
+    temp.unlink(missing_ok=True)
+    temp.write_text(json.dumps(str(ROOT)))
+    temp.replace(state)
+  for request in bridge.glob("*.request"):
+    if request.is_symlink() or not request.is_file() or not re.fullmatch(r"[0-9a-f]{32}", request.stem):
+      continue
+    if time.time() - request.stat().st_mtime > 10:
+      request.unlink(missing_ok=True)
+      continue
+    success = False
+    try:
+      if request.stat().st_size <= 8192:
+        relative = Path(json.loads(request.read_text()))
+        if not relative.is_absolute() and ".." not in relative.parts:
+          file = (ROOT / relative).resolve()
+          if file.is_relative_to(ROOT) and file.is_file():
+            success = run("/usr/bin/open", "-R", str(file), check=False, timeout=3).returncode == 0
+    except (OSError, ValueError, TypeError, subprocess.TimeoutExpired):
+      pass
+    finally:
+      request.unlink(missing_ok=True)
+      temp = request.with_suffix(".reply")
+      temp.unlink(missing_ok=True)
+      temp.write_text("ok" if success else "error")
+      temp.replace(request.with_suffix(".response"))
+
+
 def wait_for_container(cli, stopping):
   # Hold a single API request instead of opening an SSH connection every poll.
   waiter = subprocess.Popen([*cli, "wait", CONTAINER], stdout=subprocess.DEVNULL)
   try:
     while not stopping():
       try:
-        code = waiter.wait(timeout=2)
+        service_finder()
+      except OSError as error:
+        print(f"Finder bridge: {error}", file=sys.stderr)
+      try:
+        code = waiter.wait(timeout=1)
       except subprocess.TimeoutExpired:
         continue
       if code and not stopping():

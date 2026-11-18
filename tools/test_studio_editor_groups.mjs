@@ -16,6 +16,8 @@ const loaded = new Module(filename);
 loaded._compile(result.outputFiles[0].text, filename);
 const {
   emptyEditorGroup,
+  editorGroupForOpen,
+  toggleEditorGroupLock,
   openEditorView,
   updateEditorView,
   closeEditorView,
@@ -210,4 +212,16 @@ test("closing one group retains a dirty document still viewed by another group",
   assert.equal(requestedSave, false);
   assert.equal(editorViewCount(groups, "README.md"), 1);
   assert.equal(documents.get("README.md").content, "unsaved");
+});
+
+test("implicit opens skip a locked group while existing files and empty groups remain available", () => {
+  let groups = openEditorView([emptyEditorGroup()], "primary", "README.md");
+  groups = toggleEditorGroupLock(groups, "primary");
+  assert.equal(editorGroupForOpen(groups, "primary", "README.md"), "primary");
+  assert.equal(editorGroupForOpen(groups, "primary", "notes.md"), undefined);
+  groups = openEditorView(groups, "secondary", null);
+  assert.equal(editorGroupForOpen(groups, "primary", "notes.md"), "secondary");
+  groups = removeEditorDocument(groups, "README.md");
+  assert.equal(groups[0].locked, true);
+  assert.equal(groups.length, 2);
 });

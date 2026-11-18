@@ -46,7 +46,17 @@ import { visitDocument, stepDocument, type DocumentHistory } from "./navigation"
 import { rememberRecentFile, type FileLocation, type EditorPickerItem } from "./search";
 import { useUserPreferences, fileEditorDefault, setFileEditorDefault } from "./user-preferences";
 import { useCodeSearch } from "./CodeSearch";
+import { EditorGroupSurface } from "./EditorGroupSurface";
+import { EditorGroupLayout, useEditorGroupLayout } from "./EditorGroupLayout";
+import {
+  copyEditorPath,
+  editorTabBarItems,
+  editorTabItems,
+  type SplitDirection,
+} from "./editor-tab-menu";
+import { openEditorWindow, useIncomingEditor } from "./editor-window";
 import { EmptyEditorArea } from "./EmptyEditorArea";
+import { editorGroupLockItem, editorGroupMenuItems } from "./editor-group-menu";
 import { ExplorerTree, type ExplorerCreation } from "./ExplorerTree";
 import {
   DesignDocument,
@@ -66,7 +76,6 @@ import {
 } from "./LibraryFolders";
 import { FileIcon } from "./FileIcon";
 import { EditorActionButton } from "./EditorActionButton";
-import { EditorControlTarget } from "./EditorControlSlot";
 import { ToolbarButton } from "./ToolbarButton";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
 import {
@@ -99,9 +108,11 @@ import { Settings, type TitlebarSettings } from "./Settings";
 import { Keycaps } from "./Keycaps";
 import { FilePreviewContent } from "./ProjectPreview";
 import { MarkdownEditor } from "./MarkdownEditor";
-import { FileEditorActions, FileOpenWith } from "./FileEditorActions";
+import { FileEditorActions, FileOpenWith, fileOpeners } from "./FileEditorActions";
 import {
   emptyEditorGroup,
+  editorGroupForOpen,
+  toggleEditorGroupLock,
   openEditorView,
   updateEditorView,
   closeEditorView,
@@ -112,10 +123,12 @@ import {
   editorViewCount,
   closeEditorsInOrder,
   primaryEditorGroup,
-  secondaryEditorGroup,
+  orderedEditorViews,
+  replaceablePreview,
   type EditorGroup,
   type EditorPresentation,
   type EditorGroupTab,
+  type EditorView,
   type SourceEditorStatus,
   type SourceStatusAction,
 } from "./editor-groups";
@@ -148,12 +161,6 @@ type FileRequest = {
   token: number;
   location?: FileLocation;
 };
-type EditorGroupContent = {
-  id: string;
-  tabs: ReactNode;
-  editorActions: ReactNode;
-  editor: ReactNode;
-};
 type SidebarHeading = "panel" | "workspace" | "editors" | "scm";
 type SidebarHeadingMenu = {
   heading: SidebarHeading;
@@ -165,10 +172,16 @@ type Core = {
   activity: Activity;
   select: (id: Activity) => void;
   sidebar: (domainTabs: EditorGroupTab[]) => ReactNode;
-  editor: ReactNode;
-  editorActions: (domainTabs?: EditorGroupTab[]) => ReactNode;
-  tabs: ReactNode;
-  secondary?: EditorGroupContent;
+  groups: EditorGroup[];
+  groupTree: ReturnType<typeof useEditorGroupLayout>["tree"];
+  renderTabs: (group: EditorGroup) => ReactNode;
+  renderActions: (group: EditorGroup, domainTabs?: EditorGroupTab[]) => ReactNode;
+  renderEditor: (group: EditorGroup) => ReactNode;
+  tabMenuItems: (
+    group: EditorGroup,
+    domainTabs: EditorGroupTab[],
+    tab?: string,
+  ) => NavigatorMenuItem[];
   focusedGroup: string;
   maximizedEditor?: string;
   focusGroup: (id: string) => void;
@@ -235,6 +248,10 @@ function DocumentTab({
   closeShortcut,
   onSelect,
   onClose,
+  menuId,
+  pinned,
+  transient,
+  onKeep,
 }: {
   selected: boolean;
   extension?: boolean;
@@ -246,11 +263,18 @@ function DocumentTab({
   closeShortcut?: string[];
   onSelect: () => void;
   onClose: () => void;
+  menuId: string;
+  pinned?: boolean;
+  transient?: boolean;
+  onKeep?: () => void;
 }) {
   return (
     <div
       className={`core-file-tab${selected ? " active" : ""}`}
       data-extension={extension || undefined}
+      data-editor-menu-tab={menuId}
+      data-transient={transient || undefined}
+      onDoubleClick={onKeep}
       onKeyDown={(event) => {
         if (
           (event.key !== "Delete" && !(macKeys && event.key === "Backspace")) ||
@@ -270,10 +294,12 @@ function DocumentTab({
         role="tab"
         tabIndex={tabStop ? 0 : -1}
         aria-selected={selected}
+        aria-haspopup="menu"
         aria-keyshortcuts={closeDisabled ? undefined : tabCloseKeys}
         title={title}
         onClick={onSelect}
       >
+        {pinned && <Icon name="pin" size={12} />}
         {children}
       </button>
       <ToolbarButton
@@ -407,7 +433,14 @@ export function CoreWorkspaceProvider({
   emptyEditorItems: NavigatorMenuItem[];
   children: ReactNode;
 }) {
-  const { autoSave, confirmBeforeUnload, fileAssociations } = useUserPreferences();
+  const {
+    autoSave,
+    confirmBeforeUnload,
+    fileAssociations,
+    editorTabs,
+    editorActions,
+    editorPreviewTabs,
+  } = useUserPreferences();
   const sidebarActivity = layout.sidebarActivity ?? "explorer";
   const activity = isCoreActivity(sidebarActivity) ? sidebarActivity : "explorer";
   const [contextRequests] = useState(() => new EventTarget());
@@ -494,7 +527,18 @@ export function CoreWorkspaceProvider({
   const [treeFocusRequest, setTreeFocusRequest] = useState<{ path: string; token: number }>();
   const explorerFocusSequence = useRef(0);
   const [documents, setDocuments] = useState<Document[]>([]);
+  const [hostProjectPath, setHostProjectPath] = useState<string | null>(null);
+  useEffect(() => {
+    const controller = new AbortController();
+    void api<{ path: string | null }>("/api/file/host", undefined, controller.signal)
+      .then(({ path }) => {
+        if (!controller.signal.aborted) setHostProjectPath(path);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [api, state.project.path]);
   const [editorGroups, setEditorGroups] = useState<EditorGroup[]>([emptyEditorGroup()]);
+  const groupLayout = useEditorGroupLayout(editorGroups.map(({ id }) => id));
   const [focusedGroup, setFocusedGroup] = useState(primaryEditorGroup);
   const [maximizedScene, setMaximizedScene] = useState<{ groupId: string; path: string }>();
   const [sceneFocusRequest, setSceneFocusRequest] = useState<{
@@ -514,6 +558,15 @@ export function CoreWorkspaceProvider({
     focusedGroupRef.current = id;
     setFocusedGroup(id);
   }, []);
+  const addGroup = (owner: string, direction: SplitDirection, view?: EditorView) => {
+    const id = groupLayout.add(owner, direction);
+    const next = openEditorView(groupsRef.current, id, view?.path ?? null, view);
+    groupsRef.current = next;
+    setEditorGroups(next);
+    return id;
+  };
+  const implicitGroup = (path?: string, preferred = focusedGroupRef.current) =>
+    editorGroupForOpen(groupsRef.current, preferred, path) ?? addGroup(preferred, "right");
   const activeGroup = editorGroups.find((group) => group.id === focusedGroup) ?? editorGroups[0];
   const activePath = activeGroup.activePath;
   const activeView = activeGroup.views.find((view) => view.path === activePath);
@@ -554,8 +607,9 @@ export function CoreWorkspaceProvider({
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsActive, setSettingsActive] = useState(false);
   const [settingsCategoryRequest, setSettingsCategoryRequest] = useState<{
-    category: "ai";
+    category: "ai" | "editor";
     token: number;
+    query?: string;
   }>();
   const [searchEditorActive, setSearchEditorActive] = useState(false);
   const [searchDocumentOpen, setSearchDocumentOpen] = useState(false);
@@ -830,18 +884,6 @@ export function CoreWorkspaceProvider({
   );
   const hasCoreTabs =
     editorGroups[0].views.length > 0 || searchDocumentOpen || diffActive || settingsOpen;
-  useEffect(() => {
-    if (
-      !closingGroup &&
-      !hasCoreTabs &&
-      !domainTabsOpen &&
-      focusedGroup === primaryEditorGroup &&
-      editorGroups.some((group) => group.id === secondaryEditorGroup)
-    ) {
-      focusGroup(secondaryEditorGroup);
-      setCloseFocusRequest((request) => request + 1);
-    }
-  }, [closingGroup, hasCoreTabs, domainTabsOpen, focusedGroup, editorGroups, focusGroup]);
   const activateCore = useCallback(() => {
     setDocumentActive(true);
   }, []);
@@ -926,13 +968,16 @@ export function CoreWorkspaceProvider({
     return () => window.removeEventListener("beforeunload", handler);
   }, [dirty, confirmBeforeUnload]);
   const openDesign = (selection: DesignSelection, view?: DesignView, recordHistory = true) => {
-    focusGroup(primaryEditorGroup);
     const path = designDocumentKey(selection);
-    setSettingsActive(false);
-    setSearchEditorActive(false);
-    setDiffActive(false);
-    setActivePath(path);
-    setDocumentActive(true);
+    const groupId = implicitGroup(path, primaryEditorGroup);
+    focusGroup(groupId);
+    if (groupId === primaryEditorGroup) {
+      setSettingsActive(false);
+      setSearchEditorActive(false);
+      setDiffActive(false);
+      setDocumentActive(true);
+    }
+    setActivePath(path, groupId);
     if (recordHistory) setHistory((previous) => visitDocument(previous, path));
     setDocuments((previous) =>
       previous.some((item) => item.path === path)
@@ -958,7 +1003,7 @@ export function CoreWorkspaceProvider({
       recordHistory = true,
       focus = false,
       fromDiskSearch = false,
-      groupId = focusedGroupRef.current,
+      groupId: requestedGroup,
       presentation,
     }: {
       location?: FileLocation & { end_column?: number };
@@ -969,6 +1014,16 @@ export function CoreWorkspaceProvider({
       presentation?: EditorPresentation;
     } = {},
   ) => {
+    if (path.startsWith("\0definition:")) {
+      openDesign({ definition: path.slice("\0definition:".length) }, undefined, recordHistory);
+      return;
+    }
+    if (path.startsWith("\0instance:")) {
+      const occurrence = path.slice("\0instance:".length);
+      openDesign({ occurrence: occurrence ? occurrence.split(".") : [] }, undefined, recordHistory);
+      return;
+    }
+    const groupId = requestedGroup ?? implicitGroup(path);
     focusGroup(groupId);
     if (path.startsWith("\0untitled:") || path === "\0extension-details") {
       if (!documentsRef.current.some((item) => item.path === path)) return;
@@ -982,15 +1037,6 @@ export function CoreWorkspaceProvider({
       if (recordHistory) setHistory((previous) => visitDocument(previous, path));
       return;
     }
-    if (path.startsWith("\0definition:")) {
-      openDesign({ definition: path.slice("\0definition:".length) }, undefined, recordHistory);
-      return;
-    }
-    if (path.startsWith("\0instance:")) {
-      const occurrence = path.slice("\0instance:".length);
-      openDesign({ occurrence: occurrence ? occurrence.split(".") : [] }, undefined, recordHistory);
-      return;
-    }
     setSourceFocus(focus ? { path, groupId, origin: document.activeElement } : undefined);
     requestSceneFocus(groupId, path);
     if (groupId === primaryEditorGroup) setSettingsActive(false);
@@ -999,7 +1045,26 @@ export function CoreWorkspaceProvider({
     setWorkspaceOpen(true);
     setRootOpen(true);
     setSelected(path);
+    const group = groupsRef.current.find(({ id }) => id === groupId);
+    const openingPreview = editorPreviewTabs && !group?.views.some((view) => view.path === path);
+    const previousPreview =
+      openingPreview &&
+      replaceablePreview(group, path, (candidate) => {
+        const existing = documentsRef.current.find((item) => item.path === candidate);
+        return !!existing && !isDocumentDirty(existing);
+      });
+    if (previousPreview) {
+      const next = closeEditorView(groupsRef.current, groupId, previousPreview.path, true);
+      const noOtherView = editorViewCount(next, previousPreview.path) === 0;
+      groupsRef.current = next;
+      setEditorGroups(next);
+      if (noOtherView) {
+        fileReads.current.invalidate(previousPreview.path);
+        setDocuments((previous) => previous.filter((item) => item.path !== previousPreview.path));
+      }
+    }
     setActivePath(path, groupId);
+    if (openingPreview) updateView(groupId, path, { transient: true });
     if (groupId === primaryEditorGroup) setDocumentActive(true);
     if (groupId === primaryEditorGroup) setDiffActive(false);
     const parents = path.split("/");
@@ -1418,8 +1483,8 @@ export function CoreWorkspaceProvider({
       !searchDocumentOpen &&
       !diffActive &&
       !domainTabsOpenRef.current;
-    if (primaryEmpty && groups.some((group) => group.id === secondaryEditorGroup))
-      focusGroup(secondaryEditorGroup);
+    const survivor = groups.find((group) => group.id !== primaryEditorGroup && group.views.length);
+    if (primaryEmpty && survivor) focusGroup(survivor.id);
     else if (!groups.some((group) => group.id === focusedGroupRef.current))
       focusGroup(primaryEditorGroup);
   };
@@ -1502,8 +1567,8 @@ export function CoreWorkspaceProvider({
         setDocumentActive(true);
       } else if (domainTabsOpenRef.current) {
         activateDomain();
-      } else if (groupsRef.current.some((group) => group.id === secondaryEditorGroup)) {
-        focusGroup(secondaryEditorGroup);
+      } else if (groupsRef.current[1]) {
+        focusGroup(groupsRef.current[1].id);
       }
     });
   const closeDiffTab = (restore = true) =>
@@ -1520,8 +1585,8 @@ export function CoreWorkspaceProvider({
         setDocumentActive(true);
       } else if (domainTabsOpenRef.current) {
         activateDomain();
-      } else if (groupsRef.current.some((group) => group.id === secondaryEditorGroup)) {
-        focusGroup(secondaryEditorGroup);
+      } else if (groupsRef.current[1]) {
+        focusGroup(groupsRef.current[1].id);
       }
     });
   const closeSettingsTab = (restore = true) =>
@@ -1539,8 +1604,8 @@ export function CoreWorkspaceProvider({
         setDocumentActive(true);
       } else if (domainTabsOpenRef.current) {
         activateDomain();
-      } else if (groupsRef.current.some((group) => group.id === secondaryEditorGroup)) {
-        focusGroup(secondaryEditorGroup);
+      } else if (groupsRef.current[1]) {
+        focusGroup(groupsRef.current[1].id);
       }
     });
   useEffect(() => {
@@ -1879,14 +1944,16 @@ export function CoreWorkspaceProvider({
       ...previous,
       { path, untitled: t("未命名-{0}", { 0: number }), saved: "", content: "", version: "" },
     ]);
-    setSourceFocus({ path, groupId: focusedGroupRef.current, origin: document.activeElement });
-    if (focusedGroupRef.current === primaryEditorGroup) {
+    const groupId = implicitGroup();
+    focusGroup(groupId);
+    setSourceFocus({ path, groupId, origin: document.activeElement });
+    if (groupId === primaryEditorGroup) {
       setSettingsActive(false);
       setSearchEditorActive(false);
       setDiffActive(false);
       setDocumentActive(true);
     }
-    setActivePath(path);
+    setActivePath(path, groupId);
     setHistory((previous) => visitDocument(previous, path));
   };
   useEffect(() => {
@@ -2777,74 +2844,79 @@ export function CoreWorkspaceProvider({
           nodes[next]?.click();
         }}
       >
-        {documents
-          .filter((document) => group.views.some((view) => view.path === document.path))
-          .map((document) => {
-            const selection = document.design?.selection;
-            const scope = selection && designIndex && resolveDesign(designIndex, selection);
-            const module = designIndex?.library.some(
-              (item) => item.kind === "modules" && item.definition === scope?.key,
-            );
-            const title = editorDocumentTitle(document, scope?.definition?.name, openFilePaths);
-            const preview =
-              resolvedEditorPresentation(
-                filePreviewKind(document),
-                group.views.find((view) => view.path === document.path)?.presentation,
-              ) === "preview";
-            return (
-              <DocumentTab
-                key={document.path}
-                extension={!!document.extension}
-                selected={activeTab === "source" && activePath === document.path}
-                tabStop={tabStop === "source" && activePath === document.path}
-                title={selection || document.untitled || document.extension ? title : document.path}
-                closeLabel={t("关闭 {0}", {
-                  "0":
-                    selection || document.extension
-                      ? (title ?? "")
-                      : (document.untitled ?? document.path),
-                })}
-                closeDisabled={closeDisabled}
-                closeShortcut={closeShortcut}
-                onClose={() => closeFileTab(document.path, group.id)}
-                onSelect={() => {
-                  focusGroup(group.id);
-                  if (preview && filePreviewKind(document) === "scene")
-                    requestSceneFocus(group.id, document.path);
-                  if (
-                    !document.untitled &&
-                    !document.design &&
-                    !document.extension &&
-                    !document.loading &&
-                    !document.error
-                  )
-                    rememberRecentFile(state.project.path, document.path);
-                  if (group.id === primaryEditorGroup) {
-                    setSettingsActive(false);
-                    setSearchEditorActive(false);
-                    setDocumentActive(true);
-                    setDiffActive(false);
-                  }
-                  setHistory((previous) => visitDocument(previous, document.path));
-                  setActivePath(document.path, group.id);
-                }}
-              >
-                {document.extension ? (
-                  <Icon name="extensions" size={14} />
-                ) : selection ? (
-                  <Icon name={module ? "module" : "system"} size={14} />
-                ) : preview ? (
-                  <Icon name="preview" size={14} />
-                ) : (
-                  <FileIcon path={document.path} />
-                )}
-                <span>{preview ? t("预览 {0}", { 0: title }) : title}</span>
-                {isDocumentDirty(document) && <span className="core-dirty" title={t("未保存")} />}
-              </DocumentTab>
-            );
-          })}
+        {orderedEditorViews(group.views).map((view) => {
+          const document = documents.find((item) => item.path === view.path);
+          if (!document) return null;
+          const selection = document.design?.selection;
+          const scope = selection && designIndex && resolveDesign(designIndex, selection);
+          const module = designIndex?.library.some(
+            (item) => item.kind === "modules" && item.definition === scope?.key,
+          );
+          const title = editorDocumentTitle(document, scope?.definition?.name, openFilePaths);
+          const preview =
+            resolvedEditorPresentation(
+              filePreviewKind(document),
+              group.views.find((view) => view.path === document.path)?.presentation,
+            ) === "preview";
+          return (
+            <DocumentTab
+              key={document.path}
+              menuId={`file:${document.path}`}
+              pinned={view.pinned}
+              transient={view.transient}
+              onKeep={() => updateView(group.id, document.path, { transient: false })}
+              extension={!!document.extension}
+              selected={activeTab === "source" && activePath === document.path}
+              tabStop={tabStop === "source" && activePath === document.path}
+              title={selection || document.untitled || document.extension ? title : document.path}
+              closeLabel={t("关闭 {0}", {
+                "0":
+                  selection || document.extension
+                    ? (title ?? "")
+                    : (document.untitled ?? document.path),
+              })}
+              closeDisabled={closeDisabled}
+              closeShortcut={closeShortcut}
+              onClose={() => closeFileTab(document.path, group.id)}
+              onSelect={() => {
+                focusGroup(group.id);
+                if (preview && filePreviewKind(document) === "scene")
+                  requestSceneFocus(group.id, document.path);
+                if (
+                  !document.untitled &&
+                  !document.design &&
+                  !document.extension &&
+                  !document.loading &&
+                  !document.error
+                )
+                  rememberRecentFile(state.project.path, document.path);
+                if (group.id === primaryEditorGroup) {
+                  setSettingsActive(false);
+                  setSearchEditorActive(false);
+                  setDocumentActive(true);
+                  setDiffActive(false);
+                }
+                setHistory((previous) => visitDocument(previous, document.path));
+                setActivePath(document.path, group.id);
+              }}
+            >
+              {document.extension ? (
+                <Icon name="extensions" size={14} />
+              ) : selection ? (
+                <Icon name={module ? "module" : "system"} size={14} />
+              ) : preview ? (
+                <Icon name="preview" size={14} />
+              ) : (
+                <FileIcon path={document.path} />
+              )}
+              <span>{preview ? t("预览 {0}", { 0: title }) : title}</span>
+              {isDocumentDirty(document) && <span className="core-dirty" title={t("未保存")} />}
+            </DocumentTab>
+          );
+        })}
         {group.id === primaryEditorGroup && searchDocumentOpen && (
           <DocumentTab
+            menuId="search"
             selected={activeTab === "search"}
             tabStop={tabStop === "search"}
             closeLabel={t("关闭搜索结果")}
@@ -2864,6 +2936,7 @@ export function CoreWorkspaceProvider({
         )}
         {group.id === primaryEditorGroup && diffActive && (
           <DocumentTab
+            menuId="diff"
             selected={activeTab === "diff"}
             closeLabel={t("关闭差异")}
             closeDisabled={closeDisabled}
@@ -2883,6 +2956,7 @@ export function CoreWorkspaceProvider({
         )}
         {group.id === primaryEditorGroup && settingsOpen && (
           <DocumentTab
+            menuId="settings"
             selected={activeTab === "settings"}
             tabStop={tabStop === "settings"}
             closeLabel={t("关闭设置")}
@@ -2908,7 +2982,9 @@ export function CoreWorkspaceProvider({
       groups.map((group) => ({
         ...group,
         views: group.views.map((view) =>
-          view.path === path && view.location ? { ...view, location: undefined } : view,
+          view.path === path && (view.location || view.transient)
+            ? { ...view, location: undefined, transient: false }
+            : view,
         ),
       })),
     );
@@ -2920,44 +2996,73 @@ export function CoreWorkspaceProvider({
       ),
     );
   };
-  const splitFile = (group: EditorGroup, presentation: EditorPresentation) => {
-    if (!group.activePath) return;
-    const target = group.id === primaryEditorGroup ? secondaryEditorGroup : primaryEditorGroup;
-    setEditorGroups((groups) => openEditorView(groups, target, group.activePath, { presentation }));
-    if (target === primaryEditorGroup) {
-      setSettingsActive(false);
-      setSearchEditorActive(false);
-      setDiffActive(false);
-      setDocumentActive(true);
-    }
+  const splitFile = (group: EditorGroup, direction: SplitDirection, view?: EditorView) => {
+    const first = view && { ...view, pinned: false, transient: false };
+    const target = addGroup(group.id, direction, first);
     focusGroup(target);
+    setCloseFocusRequest((request) => request + 1);
   };
+  type ProjectTransfer = { document: Document; view: EditorView; project: string };
+  useIncomingEditor<ProjectTransfer>((transfer) => {
+    if (transfer.project !== state.project.path)
+      throw new Error("Editor belongs to another project.");
+    const { document, view } = transfer;
+    if (document.untitled) {
+      const number = ++untitledSequence.current;
+      document.path = view.path = `\0untitled:${number}`;
+      document.untitled = t("未命名-{0}", { 0: number });
+    }
+    setDocuments((previous) => [
+      ...previous.filter((item) => item.path !== document.path),
+      document,
+    ]);
+    setEditorGroups((groups) => openEditorView(groups, primaryEditorGroup, view.path, view));
+    setDocumentActive(true);
+  });
+  const transferFile = (groupId: string, view: EditorView, file: Document, move: boolean) =>
+    openEditorWindow(
+      "project",
+      { document: file, view, project: state.project.path },
+      move
+        ? () => {
+            const current = documentsRef.current.find((item) => item.path === file.path);
+            if (
+              current?.content === file.content &&
+              current?.saved === file.saved &&
+              current?.formatChange === file.formatChange &&
+              !pendingClose.current
+            ) {
+              closeFileView(file.path, groupId);
+            } else notify(t("原编辑器在传输期间发生变化，已保留。"));
+          }
+        : undefined,
+      notify,
+    );
   const groupTabs = (group: EditorGroup, domainTabs: EditorGroupTab[] = []): EditorGroupTab[] => {
     const primary = group.id === primaryEditorGroup;
-    const tabs: EditorGroupTab[] = documents
-      .filter((document) => group.views.some((view) => view.path === document.path))
-      .map((document) => {
-        const selection = document.design?.selection;
-        const scope = selection && designIndex && resolveDesign(designIndex, selection);
-        const label =
-          (document.extension && t("扩展: {0}", { 0: document.extension.entry.name })) ??
-          (selection
-            ? (("occurrence" in selection ? selection.occurrence.at(-1) : undefined) ??
-              scope?.definition?.name ??
-              t("模型"))
-            : (document.untitled ??
-              fileDocumentTitle(
-                document.path,
-                documents
-                  .filter((item) => !item.design && !item.extension)
-                  .map((item) => item.path),
-              )));
-        const preview =
-          resolvedEditorPresentation(
-            filePreviewKind(document),
-            group.views.find((view) => view.path === document.path)?.presentation,
-          ) === "preview";
-        return {
+    const tabs: EditorGroupTab[] = orderedEditorViews(group.views).flatMap((view) => {
+      const document = documents.find((item) => item.path === view.path);
+      if (!document) return [];
+      const selection = document.design?.selection;
+      const scope = selection && designIndex && resolveDesign(designIndex, selection);
+      const label =
+        (document.extension && t("扩展: {0}", { 0: document.extension.entry.name })) ??
+        (selection
+          ? (("occurrence" in selection ? selection.occurrence.at(-1) : undefined) ??
+            scope?.definition?.name ??
+            t("模型"))
+          : (document.untitled ??
+            fileDocumentTitle(
+              document.path,
+              documents.filter((item) => !item.design && !item.extension).map((item) => item.path),
+            )));
+      const preview =
+        resolvedEditorPresentation(
+          filePreviewKind(document),
+          group.views.find((view) => view.path === document.path)?.presentation,
+        ) === "preview";
+      return [
+        {
           id: `file:${document.path}`,
           label: preview ? t("预览 {0}", { 0: label }) : label,
           description:
@@ -2986,8 +3091,9 @@ export function CoreWorkspaceProvider({
             setCloseFocusRequest((request) => request + 1);
           },
           close: () => closeFileTab(document.path, group.id),
-        };
-      });
+        },
+      ];
+    });
     if (!primary) return tabs;
     if (searchDocumentOpen)
       tabs.push({
@@ -3112,13 +3218,121 @@ export function CoreWorkspaceProvider({
           setCloseFocusRequest((request) => request + 1);
         } else if (!survivors.length) {
           setDocumentActive(true);
-          if (groupsRef.current.some((item) => item.id === secondaryEditorGroup)) {
-            focusGroup(secondaryEditorGroup);
+          if (groupsRef.current[1]) {
+            focusGroup(groupsRef.current[1].id);
             setCloseFocusRequest((request) => request + 1);
           }
         }
       }
     }
+  };
+  const toggleGroupLock = (id: string) => {
+    const next = toggleEditorGroupLock(groupsRef.current, id);
+    groupsRef.current = next;
+    setEditorGroups(next);
+  };
+  const tabMenuItems = (group: EditorGroup, domainTabs: EditorGroupTab[], id?: string) => {
+    const tabs = groupTabs(group, domainTabs);
+    const selected = id ? tabs.find((tab) => tab.id === id) : tabs.find((tab) => tab.selected);
+    const view = selected?.id.startsWith("file:")
+      ? group.views.find((candidate) => `file:${candidate.path}` === selected.id)
+      : undefined;
+    const file = view && documents.find((item) => item.path === view.path);
+    const onDisk = file && !file.untitled && !file.design && !file.extension;
+    const transferable = file && !file.design && !file.extension && !file.loading && !file.error;
+    const kind = filePreviewKind(file);
+    const groupActions = {
+      split:
+        !closeDisabled && (!id || view)
+          ? (direction: SplitDirection) => splitFile(group, direction, view)
+          : undefined,
+      move:
+        !closeDisabled && view && transferable
+          ? () => transferFile(group.id, view, file, true)
+          : undefined,
+      copy:
+        !closeDisabled && view && transferable
+          ? () => transferFile(group.id, view, file, false)
+          : undefined,
+    };
+    if (!id) {
+      const items = editorTabBarItems({
+        ...groupActions,
+        create: emptyEditorItems.find((item) => item.id === "file.untitled"),
+        open: emptyEditorItems.find((item) => item.id === "file.open"),
+        configure: () => {
+          focusGroup(primaryEditorGroup);
+          setSettingsOpen(true);
+          setSettingsActive(true);
+          setSettingsCategoryRequest((previous) => ({
+            category: "editor",
+            query: t("标签页"),
+            token: (previous?.token ?? 0) + 1,
+          }));
+        },
+        editorTabs,
+        editorActions,
+      });
+      return [
+        ...items,
+        { ...editorGroupLockItem(group.locked, () => toggleGroupLock(group.id)), separator: true },
+      ];
+    }
+    const close = (targets: EditorGroupTab[], savedOnly = false) =>
+      !closeDisabled && targets.some((tab) => !savedOnly || !tab.dirty)
+        ? () => void closeGroupTabs(group, targets, savedOnly)
+        : undefined;
+    return editorTabItems({
+      ...groupActions,
+      close: selected && close([selected]),
+      closeOthers: close(tabs.filter((tab) => tab.id !== id)),
+      closeRight: selected && close(tabs.slice(tabs.indexOf(selected) + 1)),
+      closeSaved: close(tabs, true),
+      closeAll: close(tabs),
+      copyPath: onDisk
+        ? () => copyEditorPath(`${hostProjectPath ?? state.project.path}/${file.path}`, notify)
+        : undefined,
+      copyRelativePath: onDisk ? () => copyEditorPath(file.path, notify) : undefined,
+      reopen:
+        kind && view
+          ? () =>
+              showEditorPicker(
+                fileOpeners(kind).map(({ label, mode }) => ({
+                  id: `studio.editor:reopen:${mode}`,
+                  group: t("打开方式"),
+                  label,
+                  checked: mode === resolvedEditorPresentation(kind, view.presentation),
+                  run: () => {
+                    updateView(group.id, view.path, { presentation: mode, transient: false });
+                    selected?.select();
+                  },
+                })),
+              )
+          : undefined,
+      revealNative:
+        onDisk && hostProjectPath
+          ? () => {
+              void api("/api/file/reveal", { path: file.path }).catch((error) =>
+                notify(String(error), true),
+              );
+            }
+          : undefined,
+      revealExplorer: onDisk
+        ? () => {
+            select("explorer");
+            changeLayout({ explorerFolders: true });
+            revealDirectory(file.path.slice(0, Math.max(0, file.path.lastIndexOf("/"))));
+            focusTreePath(file.path);
+          }
+        : undefined,
+      keep: view?.transient
+        ? () => updateView(group.id, view.path, { transient: false })
+        : undefined,
+      pin: view
+        ? () => updateView(group.id, view.path, { pinned: !view.pinned, transient: false })
+        : undefined,
+      pinned: view?.pinned,
+    });
   };
   const renderActions = (group: EditorGroup, domainTabs: EditorGroupTab[] = []) => {
     const tabs = groupTabs(group, domainTabs);
@@ -3195,13 +3409,31 @@ export function CoreWorkspaceProvider({
       <FileEditorActions
         kind={kind}
         presentation={presentation}
-        onPreviewBeside={() => splitFile(group, "preview")}
-        onSplit={() => splitFile(group, presentation)}
+        onPreviewBeside={() =>
+          splitFile(group, "right", { ...view, path: active.path, presentation: "preview" })
+        }
+        onSplit={() => splitFile(group, "right", { ...view, path: active.path, presentation })}
         items={items}
         disabled={closeDisabled}
       />
     );
   };
+  const emptyGroupMenu = (group: EditorGroup) =>
+    editorGroupMenuItems(emptyEditorItems, {
+      split: closeDisabled ? undefined : (direction) => splitFile(group, direction),
+      locked: group.locked,
+      toggleLock: () => toggleGroupLock(group.id),
+      closeGroup:
+        group.id === primaryEditorGroup || group.views.length
+          ? undefined
+          : () => {
+              const next = groupsRef.current.filter((item) => item.id !== group.id);
+              groupsRef.current = next;
+              setEditorGroups(next);
+              focusSurvivingGroup(next);
+              setCloseFocusRequest((request) => request + 1);
+            },
+    });
   const renderEditorContent = (group: EditorGroup) => {
     const active = documents.find((item) => item.path === group.activePath);
     const view = group.views.find((item) => item.path === group.activePath);
@@ -3250,7 +3482,7 @@ export function CoreWorkspaceProvider({
         )}
       </section>
     ) : !active ? (
-      <EmptyEditorArea items={emptyEditorItems} project />
+      <EmptyEditorArea items={emptyGroupMenu(group)} />
     ) : active.extension ? (
       extensions.renderDocument(active.extension, (version) =>
         setDocuments((previous) =>
@@ -3427,37 +3659,33 @@ export function CoreWorkspaceProvider({
       </section>
     );
   };
-  const primaryGroup = editorGroups[0];
-  const secondaryGroup = editorGroups.find((group) => group.id === secondaryEditorGroup);
   const value: Core = {
     activity,
     select,
     sidebar,
-    editor: (
-      <>
-        <div className="core-editor-page" hidden={settingsActive}>
-          {renderEditorContent(primaryGroup)}
-        </div>
-        {settingsOpen && (
-          <Settings
-            api={api}
-            titlebar={titlebarSettings}
-            hidden={!settingsActive}
-            categoryRequest={settingsCategoryRequest}
-          />
-        )}
-      </>
-    ),
-    editorActions: (domainTabs) => renderActions(primaryGroup, domainTabs),
-    tabs: renderTabs(primaryGroup),
-    secondary: secondaryGroup
-      ? {
-          id: secondaryGroup.id,
-          tabs: renderTabs(secondaryGroup),
-          editorActions: renderActions(secondaryGroup),
-          editor: renderEditorContent(secondaryGroup),
-        }
-      : undefined,
+    groups: editorGroups,
+    groupTree: groupLayout.tree,
+    renderTabs,
+    renderActions,
+    tabMenuItems,
+    renderEditor: (group) =>
+      group.id !== primaryEditorGroup ? (
+        renderEditorContent(group)
+      ) : (
+        <>
+          <div className="core-editor-page" hidden={settingsActive}>
+            {renderEditorContent(group)}
+          </div>
+          {settingsOpen && (
+            <Settings
+              api={api}
+              titlebar={titlebarSettings}
+              hidden={!settingsActive}
+              categoryRequest={settingsCategoryRequest}
+            />
+          )}
+        </>
+      ),
     focusedGroup,
     maximizedEditor,
     focusGroup,
@@ -3536,14 +3764,7 @@ export function WorkbenchSurface({
   children?: ReactNode;
 }) {
   const core = useCoreWorkspace();
-  const [splitRatio, setSplitRatio] = useState(50);
   if (!core) throw new Error("WorkbenchSurface requires the Studio host.");
-  const documentActions = (
-    <>
-      {!core.documentActive && tabActions}
-      {core.editorActions(editorTabs)}
-    </>
-  );
   const items = coreItems.map(({ id, label, icon, shortcutKey }) => ({
     id,
     label,
@@ -3557,7 +3778,14 @@ export function WorkbenchSurface({
       : undefined,
   }));
   const hasTabs = core.hasCoreTabs || Boolean(tabs);
-  const splitVisible = !!core.secondary && hasTabs;
+  const groups = core.groups.filter((group) =>
+    core.maximizedEditor
+      ? group.id === core.maximizedEditor
+      : group.id !== primaryEditorGroup ||
+        hasTabs ||
+        core.groups.length === 1 ||
+        core.focusedGroup === primaryEditorGroup,
+  );
   return (
     <WorkbenchLayout
       layout={layout}
@@ -3588,213 +3816,64 @@ export function WorkbenchSurface({
       }
       bottom={bottom}
     >
-      <div
-        className={`core-editor-groups${splitVisible ? " is-split" : ""}`}
-        data-maximized-editor={core.maximizedEditor}
-        style={
-          splitVisible && !core.maximizedEditor
-            ? {
-                gridTemplateColumns: `minmax(0, ${splitRatio}fr) 5px minmax(0, ${100 - splitRatio}fr)`,
-              }
-            : undefined
-        }
-      >
-        {(!core.secondary || hasTabs) && (
-          <EditorGroupSurface
-            id={primaryEditorGroup}
-            focused={core.focusedGroup === primaryEditorGroup}
-            focus={() => core.focusGroup(primaryEditorGroup)}
-            closeFocusRequest={core.closeFocusRequest}
-            hasTabs={hasTabs}
-            actions={hasTabs ? documentActions : undefined}
-            tabs={
-              <>
-                {core.tabs}
-                {tabs && (
-                  <div
-                    className={`core-domain-tabs ${core.documentActive ? "inactive" : ""}`}
-                    onClick={(event) => {
-                      if ((event.target as HTMLElement).closest('[role="tab"]'))
-                        core.activateDomain();
-                    }}
-                  >
-                    {tabs}
-                  </div>
-                )}
-              </>
-            }
-          >
-            <div className="core-document-content" hidden={!core.documentActive}>
-              {core.editor}
-            </div>
-            <div className="core-domain-content" hidden={core.documentActive}>
-              {children}
-            </div>
-          </EditorGroupSurface>
-        )}
-        {core.secondary && (
-          <>
-            {splitVisible && <EditorGroupDivider value={splitRatio} onChange={setSplitRatio} />}
+      <EditorGroupLayout
+        tree={core.groupTree}
+        ids={groups.map(({ id }) => id)}
+        maximized={core.maximizedEditor}
+        render={(id) => {
+          const group = groups.find((candidate) => candidate.id === id)!;
+          const primary = id === primaryEditorGroup;
+          const domainTabs = primary ? editorTabs : [];
+          const groupHasTabs = primary ? hasTabs || groups.length > 1 : true;
+          return (
             <EditorGroupSurface
-              id={secondaryEditorGroup}
-              focused={core.focusedGroup === secondaryEditorGroup}
-              focus={() => core.focusGroup(secondaryEditorGroup)}
+              key={id}
+              id={id}
+              focused={core.focusedGroup === id}
+              focus={() => core.focusGroup(id)}
               closeFocusRequest={core.closeFocusRequest}
-              hasTabs
-              tabs={core.secondary.tabs}
-              actions={core.secondary.editorActions}
+              hasTabs={groupHasTabs}
+              menuItems={(tab) => core.tabMenuItems(group, domainTabs, tab)}
+              actions={
+                groupHasTabs ? (
+                  <>
+                    {primary && !core.documentActive && tabActions}
+                    {core.renderActions(group, domainTabs)}
+                  </>
+                ) : undefined
+              }
+              tabs={
+                <>
+                  {core.renderTabs(group)}
+                  {primary && tabs && (
+                    <div
+                      className={`core-domain-tabs ${core.documentActive ? "inactive" : ""}`}
+                      onClick={(event) => {
+                        if ((event.target as HTMLElement).closest('[role="tab"]'))
+                          core.activateDomain();
+                      }}
+                    >
+                      {tabs}
+                    </div>
+                  )}
+                </>
+              }
             >
-              <div className="core-document-content">{core.secondary.editor}</div>
+              <div
+                className="core-document-content"
+                hidden={primary && !core.documentActive && !!tabs}
+              >
+                {core.renderEditor(group)}
+              </div>
+              {primary && (
+                <div className="core-domain-content" hidden={core.documentActive || !tabs}>
+                  {children}
+                </div>
+              )}
             </EditorGroupSurface>
-          </>
-        )}
-      </div>
+          );
+        }}
+      />
     </WorkbenchLayout>
-  );
-}
-
-function EditorGroupSurface({
-  id,
-  focused,
-  focus,
-  closeFocusRequest,
-  hasTabs,
-  tabs,
-  actions,
-  children,
-}: {
-  id: string;
-  focused: boolean;
-  focus: () => void;
-  closeFocusRequest: number;
-  hasTabs: boolean;
-  tabs: ReactNode;
-  actions: ReactNode;
-  children: ReactNode;
-}) {
-  const tabList = useRef<HTMLDivElement>(null);
-  const documentArea = useRef<HTMLDivElement>(null);
-  const [previewActions, setPreviewActions] = useState<HTMLDivElement | null>(null);
-  const lastCloseFocus = useRef(closeFocusRequest);
-  useLayoutEffect(() => {
-    const changed = lastCloseFocus.current !== closeFocusRequest;
-    lastCloseFocus.current = closeFocusRequest;
-    if (!changed || !focused) return;
-    const list = tabList.current;
-    if (!list || list.closest("[hidden]")) return;
-    const selected = Array.from(
-      list.querySelectorAll<HTMLButtonElement>('[role="tab"][aria-selected="true"]'),
-    ).find((tab) => !tab.closest(".inactive"));
-    const emptyEditor = documentArea.current?.querySelector<HTMLElement>(".studio-empty-editor");
-    (selected ?? emptyEditor ?? documentArea.current)?.focus();
-  }, [closeFocusRequest, focused]);
-  const lastSelectedTab = useRef<Element | null>(null);
-  useLayoutEffect(() => {
-    const list = tabList.current;
-    if (!list) return;
-    const selected = Array.from(list.querySelectorAll('[role="tab"][aria-selected="true"]')).find(
-      (tab) => !tab.closest(".inactive"),
-    );
-    if (selected === lastSelectedTab.current) return;
-    lastSelectedTab.current = selected ?? null;
-    if (!selected) return;
-    const tab = (selected.closest(".core-file-tab, .page-tab") ?? selected).getBoundingClientRect();
-    const visible = list.getBoundingClientRect();
-    if (tab.left < visible.left) list.scrollLeft += tab.left - visible.left;
-    else if (tab.right > visible.right) list.scrollLeft += tab.right - visible.right;
-  });
-  return (
-    <div
-      data-editor-group={id}
-      className={`core-editor-surface${hasTabs ? "" : " no-tabs"}${focused ? " is-focused" : ""}`}
-      onFocusCapture={focus}
-      onPointerDownCapture={focus}
-    >
-      <div className="core-document-tabs">
-        <div className="core-document-tab-list" ref={tabList}>
-          {tabs}
-        </div>
-        {actions && (
-          <div className="core-document-actions" role="group" aria-label={t("文档操作")}>
-            <div ref={setPreviewActions} className="core-preview-actions" />
-            {actions}
-          </div>
-        )}
-      </div>
-      <div
-        className="core-surface-content"
-        ref={documentArea}
-        role="group"
-        aria-label={t("文档区域")}
-        tabIndex={-1}
-      >
-        <EditorControlTarget.Provider value={previewActions}>
-          {children}
-        </EditorControlTarget.Provider>
-      </div>
-    </div>
-  );
-}
-
-function EditorGroupDivider({
-  value,
-  onChange,
-}: {
-  value: number;
-  onChange: (value: number) => void;
-}) {
-  const cleanup = useRef<(() => void) | null>(null);
-  useEffect(() => () => cleanup.current?.(), []);
-  const clamp = (value: number) => Math.max(20, Math.min(80, value));
-  return (
-    <div
-      className="core-editor-divider"
-      role="separator"
-      aria-label={t("调整编辑器分栏宽度")}
-      aria-orientation="vertical"
-      aria-valuemin={20}
-      aria-valuemax={80}
-      aria-valuenow={Math.round(value)}
-      tabIndex={0}
-      onDoubleClick={() => onChange(50)}
-      onKeyDown={(event) => {
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        event.preventDefault();
-        onChange(clamp(value + (event.key === "ArrowLeft" ? -5 : 5)));
-      }}
-      onPointerDown={(event) => {
-        if (event.button !== 0) return;
-        event.preventDefault();
-        cleanup.current?.();
-        const rect = event.currentTarget.parentElement!.getBoundingClientRect();
-        const start = value;
-        const move = (next: PointerEvent) => {
-          if (next.pointerId === event.pointerId)
-            onChange(clamp((100 * (next.clientX - rect.left)) / rect.width));
-        };
-        const end = () => {
-          window.removeEventListener("pointermove", move);
-          window.removeEventListener("pointerup", end);
-          window.removeEventListener("pointercancel", cancel);
-          window.removeEventListener("keydown", key);
-          cleanup.current = null;
-        };
-        const cancel = () => {
-          onChange(start);
-          end();
-        };
-        const key = (next: KeyboardEvent) => {
-          if (next.key === "Escape") {
-            next.preventDefault();
-            cancel();
-          }
-        };
-        window.addEventListener("pointermove", move);
-        window.addEventListener("pointerup", end);
-        window.addEventListener("pointercancel", cancel);
-        window.addEventListener("keydown", key);
-        cleanup.current = end;
-      }}
-    />
   );
 }

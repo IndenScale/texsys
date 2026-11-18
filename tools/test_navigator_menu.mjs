@@ -623,6 +623,55 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   assert.equal(Number(sash().getAttribute("aria-valuenow")), foldedHeight + 8);
 });
 
+test("editor tab rows route blank and tab context menus and return keyboard focus", async (t) => {
+  const { EditorTabRow } = loadStudioModule("EditorTabRow.tsx");
+  document.body.innerHTML = '<div id="app"></div>';
+  const root = createRoot(document.getElementById("app"));
+  const actions = [];
+  t.after(async () => {
+    await act(async () => root.unmount());
+    popovers.clear();
+  });
+  const tab = (id) =>
+    React.createElement(
+      "div",
+      { "data-editor-menu-tab": id },
+      React.createElement("button", { role: "tab" }, id),
+    );
+  await act(async () =>
+    root.render(
+      React.createElement(
+        EditorTabRow,
+        {
+          focused: true,
+          items: (id) => [{ label: id ? "Close" : "New", run: () => actions.push(id) }],
+        },
+        tab("first"),
+        tab("second"),
+      ),
+    ),
+  );
+  const row = document.querySelector(".core-document-tab-list");
+  const context = new dom.window.MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+  await act(async () => row.dispatchEvent(context));
+  assert.equal(context.defaultPrevented, true);
+  let menu = [...popovers].at(-1);
+  assert.equal(menu.getAttribute("aria-label"), "编辑器标签栏操作");
+  await click(menu.querySelector("button"));
+  assert.deepEqual(actions, [undefined]);
+  const second = row.querySelector('[data-editor-menu-tab="second"] button');
+  second.focus();
+  await key(second, "F10", { shiftKey: true });
+  menu = [...popovers].at(-1);
+  assert.equal(menu.getAttribute("aria-label"), "编辑器标签页操作");
+  await key(menu.querySelector("button"), "Escape");
+  assert.equal(document.activeElement, second);
+  const tabContext = new dom.window.MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+  await act(async () => second.dispatchEvent(tabContext));
+  await click([...popovers].at(-1).querySelector("button"));
+  assert.deepEqual(actions, [undefined, "second"]);
+});
+
 test("local workspace view actions and closing all editors preserve the workspace", async (t) => {
   const { WelcomeWorkspace } = loadStudioModule("WelcomeWorkspace.tsx", {
     "./atomstudio/Layout": {
@@ -652,6 +701,8 @@ test("local workspace view actions and closing all editors preserve the workspac
       isCoreActivity: (id) => id === "explorer",
     },
     "./SourceEditor": { SourceEditor: () => null, revealSourceOutline: () => {} },
+    "./MarkdownEditor": { MarkdownEditor: () => null },
+    "./MarkdownPreview": { MarkdownPreview: () => null },
     "./welcome-files": {
       readLocalRecents: async () => [],
       rememberLocalEntry: async () => [],
@@ -676,7 +727,6 @@ test("local workspace view actions and closing all editors preserve the workspac
     bottomHeight: 240,
   };
   const commands = React.createRef();
-  const opened = [];
   let editorState;
   const reportState = (state) => (editorState = state);
   function Fixture() {
@@ -686,11 +736,18 @@ test("local workspace view actions and closing all editors preserve the workspac
       layout,
       changeLayout: (patch) => setLayout((current) => ({ ...current, ...patch })),
       openProject: () => {},
+      api: async () => ({}),
+      titlebarSettings: { hidden: [], toggle: () => {}, reset: () => {} },
       notify: () => {},
       onEditorState: reportState,
       emptyEditorItems: [
-        { label: "新建文本文件", run: () => commands.current.run("file.untitled") },
-        { label: "新建终端", run: () => opened.push("terminal") },
+        {
+          id: "file.untitled",
+          label: "新建文本文件",
+          run: () => commands.current.run("file.untitled"),
+        },
+        { id: "file.open", label: "打开文件…", run: () => {} },
+        { id: "file.newWindow", label: "新建窗口", run: () => {} },
       ],
     });
   }
@@ -766,7 +823,7 @@ test("local workspace view actions and closing all editors preserve the workspac
     [...canvas.querySelectorAll(".core-welcome-shortcut > span:first-child")].map(
       (label) => label.textContent,
     ),
-    ["新建智能体会话", "显示所有命令"],
+    ["新建智能体会话", "搜索文件", "搜索项目内容", "显示所有命令"],
   );
   assert.equal(canvas.querySelector("button"), null);
   assert.equal(document.querySelector(".welcome-page"), null);
@@ -774,19 +831,85 @@ test("local workspace view actions and closing all editors preserve the workspac
   assert.equal(editorState.workspaceTitle, "fixture");
   assert.equal(editorState.canClose, false);
 
-  const context = new dom.window.MouseEvent("contextmenu", { bubbles: true, cancelable: true });
-  await act(async () => canvas.dispatchEvent(context));
-  assert.equal(context.defaultPrevented, true);
-  const areaMenu = [...popovers].find(
-    (element) => element.getAttribute("aria-label") === "编辑区操作",
+  async function areaMenu(target) {
+    const context = new dom.window.MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+    await act(async () => target.dispatchEvent(context));
+    assert.equal(context.defaultPrevented, true);
+    const menu = [...popovers].find(
+      (element) => element.isConnected && element.getAttribute("aria-label") === "编辑区操作",
+    );
+    assert.ok(menu);
+    return [...menu.querySelectorAll("button")];
+  }
+  const areaItems = await areaMenu(canvas);
+  assert.deepEqual(
+    areaItems.map((button) => button.textContent),
+    [
+      "新建文本文件",
+      "打开文件…",
+      "向上拆分",
+      "向下拆分",
+      "向左拆分",
+      "向右拆分",
+      "新建窗口",
+      "锁定组",
+    ],
   );
-  assert.ok(areaMenu);
-  await click([...areaMenu.querySelectorAll("button")].find((b) => b.textContent === "新建终端"));
-  assert.deepEqual(opened, ["terminal"]);
+  await click(areaItems.find((button) => button.textContent === "向上拆分"));
+  const layout = document.querySelector(".core-editor-split");
+  assert.equal(
+    layout.querySelector('[role="separator"]').getAttribute("aria-orientation"),
+    "horizontal",
+  );
+  const panes = [...layout.querySelectorAll("[data-editor-group]")];
+  assert.equal(panes.length, 2);
+  assert.equal(panes[1].dataset.editorGroup, "primary");
+  const lock = (await areaMenu(panes[1].querySelector(".welcome-no-editor"))).find(
+    (button) => button.textContent === "锁定组",
+  );
+  await click(lock);
+  assert.equal(lock.getAttribute("aria-checked"), "true");
+  await act(async () => commands.current.run("file.untitled"));
+  assert.equal(document.querySelector('[data-editor-group="primary"] .mock-tabs span'), null);
+  assert.match(
+    document.querySelector('[data-editor-group]:not([data-editor-group="primary"]) .mock-tabs span')
+      .textContent,
+    /未命名/,
+  );
 
   await act(async () => root.render(React.createElement(Fixture, { key: "without-folder" })));
   await act(async () => commands.current.run("document.close"));
   assert.ok(document.querySelector(".welcome-no-editor .core-welcome-logo svg"));
   assert.equal(document.querySelector(".welcome-page"), null);
   assert.equal(editorState.workspaceTitle, undefined);
+
+  for (const [label, orientation, primaryIndex] of [
+    ["向下拆分", "horizontal", 0],
+    ["向左拆分", "vertical", 1],
+    ["向右拆分", "vertical", 0],
+  ]) {
+    await act(async () => root.render(React.createElement(Fixture, { key: label })));
+    await act(async () => commands.current.run("document.close"));
+    await click(
+      (await areaMenu(document.querySelector(".welcome-no-editor"))).find(
+        (item) => item.textContent === label,
+      ),
+    );
+    const split = document.querySelector(".core-editor-split");
+    assert.equal(
+      split.querySelector('[role="separator"]').getAttribute("aria-orientation"),
+      orientation,
+    );
+    assert.equal(
+      split.querySelectorAll("[data-editor-group]")[primaryIndex].dataset.editorGroup,
+      "primary",
+    );
+    const secondary = split.querySelector('[data-editor-group]:not([data-editor-group="primary"])');
+    await click(
+      (await areaMenu(secondary.querySelector(".welcome-no-editor"))).find(
+        (item) => item.textContent === "关闭组",
+      ),
+    );
+    assert.equal(document.querySelectorAll("[data-editor-group]").length, 1);
+  }
 });

@@ -535,6 +535,28 @@
   min-width: 0;
   padding-inline-end: var(--tab-corner);
 }
+.core-document-tab-list[hidden] {
+  display: none;
+}
+.core-document-tabs[data-editor-tabs="single"]
+  :is(.core-file-tab, .page-tab):not(:has([aria-selected="true"])) {
+  display: none;
+}
+.core-editor-surface:has(
+  > .core-document-tabs[data-editor-tabs="hidden"]:not(:has(.core-document-actions))
+) {
+  grid-template-rows: 0 minmax(0, 1fr);
+}
+.core-document-tabs [data-transient] [role="tab"] {
+  font-style: italic;
+}
+.titlebar-editor-actions:empty {
+  display: none;
+}
+.titlebar-editor-actions .core-document-actions {
+  max-width: none;
+  padding: 0;
+}
 .core-document-actions {
   display: flex;
   flex: 0 1 auto;
@@ -1417,15 +1439,14 @@
   color: #cd5143;
 }
 
-.core-editor-groups {
+.core-editor-groups,
+.core-editor-split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   height: 100%;
   min-height: 0;
   min-width: 0;
 }
-.core-editor-groups[data-maximized-editor="primary"] > :not([data-editor-group="primary"]),
-.core-editor-groups[data-maximized-editor="secondary"] > :not([data-editor-group="secondary"]),
 .core-editor-groups[data-maximized-editor] .core-document-tab-list,
 .core-editor-groups[data-maximized-editor] .core-text-document > .core-document-header {
   display: none;
@@ -1442,6 +1463,9 @@
   cursor: col-resize;
   touch-action: none;
   outline: none;
+}
+.core-editor-divider[aria-orientation="horizontal"] {
+  cursor: row-resize;
 }
 .core-editor-divider:hover,
 .core-editor-divider:focus-visible {

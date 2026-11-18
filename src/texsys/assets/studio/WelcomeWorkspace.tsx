@@ -1,9 +1,39 @@
-import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
+import React, { useId, useEffect, useImperativeHandle, useRef, useState } from "react";
 import { ActivityBar, WorkbenchLayout } from "./atomstudio/Layout";
 import { WorkspaceTabStrip } from "./atomstudio/WorkspaceTabs";
 import { WorkbenchBottomPanel } from "./BottomPanel";
 import { coreItems, coreSidebarTitles, isCoreActivity, type Activity } from "./CoreWorkspace";
+import { EditorGroupSurface } from "./EditorGroupSurface";
+import { EditorGroupLayout, useEditorGroupLayout } from "./EditorGroupLayout";
+import {
+  closeEditorView,
+  editorViewCount,
+  emptyEditorGroup,
+  editorGroupForOpen,
+  toggleEditorGroupLock,
+  openEditorView,
+  orderedEditorViews,
+  primaryEditorGroup,
+  replaceablePreview,
+  updateEditorView,
+  type EditorGroup,
+  type EditorView,
+} from "./editor-groups";
+import {
+  editorTabBarItems,
+  editorTabItems,
+  copyEditorPath,
+  type SplitDirection,
+} from "./editor-tab-menu";
+import { openEditorWindow, useIncomingEditor } from "./editor-window";
+import { fileOpeners } from "./FileEditorActions";
+import { MarkdownEditor } from "./MarkdownEditor";
+import { MarkdownPreview } from "./MarkdownPreview";
+import type { EditorPickerItem } from "./search";
+import { Settings, type TitlebarSettings } from "./Settings";
+import { useUserPreferences } from "./user-preferences";
 import { EmptyEditorArea } from "./EmptyEditorArea";
+import { editorGroupLockItem, editorGroupMenuItems } from "./editor-group-menu";
 import { ExplorerTree } from "./ExplorerTree";
 import { ExplorerSideSections } from "./ExplorerSideSections";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
@@ -12,7 +42,7 @@ import { AgentPanel } from "./AgentPanel";
 import { SourceEditor, revealSourceOutline, type SourceModels } from "./SourceEditor";
 import { t } from "./i18n";
 import { closeDocumentCommand } from "./menus";
-import type { StudioLayout } from "./sdk";
+import type { StudioLayout, WorkbenchProps } from "./sdk";
 import { Icon } from "./ui";
 import { compileExcludes, readWorkspaceExcludes } from "./file-excludes";
 import {
@@ -46,6 +76,7 @@ type LocalDocument = {
 };
 const noAction = () => {};
 const welcomeId = "welcome";
+const settingsId = "settings";
 const macKeys = /Mac|iPhone|iPad/.test(navigator.platform);
 const activityEmptyHints: Record<Exclude<Activity, "explorer">, string> = {
   search: "全文搜索在打开项目后可用。",
@@ -60,6 +91,9 @@ export function WelcomeWorkspace({
   layout,
   changeLayout,
   openProject,
+  api,
+  titlebarSettings,
+  showEditorPicker,
   emptyEditorItems,
   activityRequest,
   notify,
@@ -69,26 +103,58 @@ export function WelcomeWorkspace({
   layout: StudioLayout;
   changeLayout: (patch: Partial<StudioLayout>) => void;
   openProject: () => void;
+  api: WorkbenchProps["api"];
+  titlebarSettings: TitlebarSettings;
+  showEditorPicker: (items: EditorPickerItem[]) => void;
   emptyEditorItems: NavigatorMenuItem[];
   activityRequest?: { id: "explorer" | "search" | "scm"; token: number; replace?: boolean };
   notify: (message: string, error?: boolean) => void;
   onEditorState: (state: WelcomeEditorState) => void;
 }) {
-  const [welcomeOpen, setWelcomeOpen] = useState(true);
-  const [active, setActive] = useState<string>(welcomeId);
+  const { editorTabs, editorActions, editorPreviewTabs } = useUserPreferences();
+  const [groups, setGroups] = useState(() =>
+    openEditorView([emptyEditorGroup()], primaryEditorGroup, welcomeId),
+  );
+  const groupLayout = useEditorGroupLayout(groups.map(({ id }) => id));
+  const [focused, focusGroup] = useState(primaryEditorGroup);
+  const [closeFocusRequest, setCloseFocusRequest] = useState(0);
+  const [settingsRequest, setSettingsRequest] = useState<{
+    category: "editor";
+    token: number;
+    query: string;
+  }>();
+  const group = groups.find(({ id }) => id === focused) ?? groups[0];
+  const active = group.activePath;
+  const setActive = (path: string, groupId = group.id) =>
+    setGroups((previous) => openEditorView(previous, groupId, path));
   const [documents, setDocuments] = useState<LocalDocument[]>([]);
+  const documentsRef = useRef(documents);
+  documentsRef.current = documents;
+  const groupsRef = useRef(groups);
+  groupsRef.current = groups;
+  const addGroup = (owner: string, direction: SplitDirection, path: string | null = null) => {
+    const id = groupLayout.add(owner, direction);
+    const next = openEditorView(groupsRef.current, id, path);
+    groupsRef.current = next;
+    setGroups(next);
+    return id;
+  };
+  const openGroup = (path?: string) =>
+    editorGroupForOpen(groupsRef.current, group.id, path) ?? addGroup(group.id, "right");
+  const sectionId = useId();
   const [root, setRoot] = useState<LocalFolder>();
   const [excluded, setExcluded] = useState<(relative: string) => boolean>(() => compileExcludes());
   const [directories, setDirectories] = useState<Record<string, LocalEntry[]>>({});
   const [expanded, setExpanded] = useState(() => new Set<string>());
   const [selected, setSelected] = useState("");
+  const [treeFocus, setTreeFocus] = useState<{ path: string; token: number }>();
+  const treeFocusSequence = useRef(0);
   const [cursor, setCursor] = useState<{ line: number; column: number }>();
   const [recents, setRecents] = useState<RecentLocalEntry[]>([]);
   const [focusRecent, setFocusRecent] = useState(0);
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
   const [rootOpen, setRootOpen] = useState(true);
   const recentSection = useRef<HTMLElement>(null);
-  const emptyEditor = useRef<HTMLDivElement>(null);
   const models = useRef<SourceModels>(new Map());
   const sequence = useRef(0);
   const busyRef = useRef(false);
@@ -97,9 +163,9 @@ export function WelcomeWorkspace({
   const dirty = documents.some((doc) => doc.value !== doc.saved);
   const canSave = !!current && (!current.handle || current.value !== current.saved) && !busy;
   const canSaveAs = !!current && !busy;
-  const welcomeVisible = welcomeOpen && active === welcomeId;
-  const canClose = (welcomeVisible || !!current) && !busy;
-  const editorTitle = welcomeVisible ? t("欢迎") : current?.name;
+  const canClose = !!active && !busy;
+  const editorTitle =
+    active === welcomeId ? t("欢迎") : active === settingsId ? t("设置") : current?.name;
   const sidebarActivity = layout.sidebarActivity ?? "explorer";
   const activity = isCoreActivity(sidebarActivity) ? sidebarActivity : "explorer";
   const lastActivityRequest = useRef(0);
@@ -123,9 +189,6 @@ export function WelcomeWorkspace({
   useEffect(() => {
     onEditorState({ canSave, canSaveAs, canClose, editorTitle, workspaceTitle: root?.name });
   }, [canSave, canSaveAs, canClose, editorTitle, root?.name, onEditorState]);
-  useEffect(() => {
-    if (!active) emptyEditor.current?.focus({ preventScroll: true });
-  }, [active]);
   useEffect(() => {
     if (!focusRecent) return;
     recentSection.current?.scrollIntoView({ block: "nearest" });
@@ -170,7 +233,10 @@ export function WelcomeWorkspace({
     );
     const index = existing.indexOf(true);
     if (index !== -1) {
-      setActive(documents[index].id);
+      const id = documents[index].id;
+      const target = openGroup(id);
+      setActive(id, target);
+      focusGroup(target);
     } else {
       const value = await readLocalText(handle);
       const id = crypto.randomUUID();
@@ -178,7 +244,22 @@ export function WelcomeWorkspace({
         ...previous,
         { id, name: handle.name, value, saved: value, handle },
       ]);
-      setActive(id);
+      const target = openGroup(id);
+      const preview =
+        editorPreviewTabs &&
+        replaceablePreview(
+          groupsRef.current.find(({ id }) => id === target),
+          id,
+          (path) => {
+            const previous = documents.find((doc) => doc.id === path);
+            return !!previous?.handle && previous.value === previous.saved;
+          },
+        );
+      if (preview) closeTabs([preview.path], target, true);
+      setGroups((previous) =>
+        openEditorView(previous, target, id, { transient: editorPreviewTabs }),
+      );
+      focusGroup(target);
     }
     await remember(handle);
   }
@@ -210,10 +291,11 @@ export function WelcomeWorkspace({
     const id = crypto.randomUUID();
     const name = t("未命名-{0}", { 0: ++sequence.current }) + ".txt";
     setDocuments((previous) => [...previous, { id, name, value: "", saved: "" }]);
-    setActive(id);
+    const target = openGroup();
+    setActive(id, target);
+    focusGroup(target);
   }
   function showWelcome() {
-    setWelcomeOpen(true);
     setActive(welcomeId);
   }
   function showRecents() {
@@ -221,8 +303,7 @@ export function WelcomeWorkspace({
     setFocusRecent((previous) => previous + 1);
   }
   function dismissWelcome() {
-    setWelcomeOpen(false);
-    setActive((current) => (current === welcomeId ? (documents.at(-1)?.id ?? "") : current));
+    closeTabs([welcomeId], group.id, true);
   }
   function refreshFolder() {
     if (root) void perform(() => openLocalFolder(root));
@@ -230,29 +311,36 @@ export function WelcomeWorkspace({
   function collapseExplorer() {
     setExpanded(new Set());
   }
-  function closeTabs(ids: string[]) {
-    if (busyRef.current) return;
+  function closeTabs(ids: string[], groupId: string, keepGroup = false, received?: LocalDocument) {
+    let next = groupsRef.current;
     const closing = new Set<string>();
     for (const id of ids) {
-      const doc = documents.find((item) => item.id === id);
-      if (doc && doc.value !== doc.saved && !window.confirm(t("放弃此文件的未保存修改？"))) break;
-      closing.add(id);
+      const doc = documentsRef.current.find((item) => item.id === id);
+      if (
+        doc &&
+        doc !== received &&
+        editorViewCount(next, id) === 1 &&
+        doc.value !== doc.saved &&
+        !window.confirm(t("放弃此文件的未保存修改？"))
+      )
+        break;
+      next = closeEditorView(next, groupId, id, keepGroup);
+      if (!editorViewCount(next, id)) closing.add(id);
     }
-    if (!closing.size) return;
-    if (closing.has(welcomeId)) setWelcomeOpen(false);
+    if (next === groupsRef.current) return;
+    groupsRef.current = next;
+    setGroups(next);
+    if (!next.some(({ id }) => id === groupId)) focusGroup(next[0].id);
+    setCloseFocusRequest((previous) => previous + 1);
     setDocuments((previous) => previous.filter((item) => !closing.has(item.id)));
     for (const [path, { model }] of models.current) {
       if (!closing.has(path.split("/")[0])) continue;
       models.current.delete(path);
       requestAnimationFrame(() => model.dispose());
     }
-    if (closing.has(active)) {
-      const remaining = documents.filter((doc) => !closing.has(doc.id)).at(-1);
-      setActive(remaining?.id ?? (welcomeOpen && !closing.has(welcomeId) ? welcomeId : ""));
-    }
   }
   function close(id: string) {
-    closeTabs([id]);
+    if (!busyRef.current) closeTabs([id], group.id);
   }
   function save(as: boolean) {
     if (!current || (!as && !canSave)) return;
@@ -334,10 +422,13 @@ export function WelcomeWorkspace({
           save(true);
           break;
         case closeDocumentCommand.id:
-          close(active);
+          if (active) close(active);
           break;
         case "help.welcome":
           showWelcome();
+          break;
+        case "settings.open":
+          setActive(settingsId);
           break;
       }
     },
@@ -400,38 +491,207 @@ export function WelcomeWorkspace({
       </div>
     </details>
   );
-  const tabs = [
-    ...(welcomeOpen
-      ? [{ id: welcomeId, label: t("欢迎"), icon: "sparkles", focused: active === welcomeId }]
-      : []),
-    ...documents.map((doc) => ({
-      id: doc.id,
-      label: doc.name,
-      icon: "file",
-      focused: active === doc.id,
-      dirty: doc.value !== doc.saved,
-    })),
-  ].map((tab) => ({ ...tab, action: { label: t("关闭") + ": " + tab.label, icon: "close" } }));
-  const moreItems: NavigatorMenuItem[] = [
-    { label: t("关闭"), run: canClose ? () => close(active) : undefined },
-    {
-      label: t("关闭其他"),
-      run:
-        tabs.length > 1
-          ? () => closeTabs(tabs.filter((tab) => tab.id !== active).map((tab) => tab.id))
+  type LocalTransfer = { document?: LocalDocument; view: EditorView; root?: LocalFolder };
+  useIncomingEditor<LocalTransfer>(({ document, view, root }) => {
+    if (document) {
+      setDocuments([document]);
+      if (!document.handle) sequence.current += 1;
+    }
+    setGroups(openEditorView([emptyEditorGroup()], primaryEditorGroup, view.path, view));
+    if (root) void perform(() => openLocalFolder(root));
+  });
+  function tabsFor(group: EditorGroup) {
+    return orderedEditorViews(group.views).flatMap((view) => {
+      const doc = documents.find((item) => item.id === view.path);
+      const special = view.path === welcomeId || view.path === settingsId;
+      if (!doc && !special) return [];
+      const label = doc?.name ?? t(view.path === welcomeId ? "欢迎" : "设置");
+      return [
+        {
+          id: view.path,
+          label,
+          view,
+          doc,
+          icon: doc ? "file" : view.path === welcomeId ? "sparkles" : "settings",
+          focused: group.activePath === view.path,
+          dirty: !!doc && doc.value !== doc.saved,
+          pinned: view.pinned,
+          transient: view.transient,
+          action: { label: t("关闭 {0}", { 0: label }), icon: "close" },
+        },
+      ];
+    });
+  }
+  function revealLocal(doc: LocalDocument) {
+    if (!root || !doc.handle) return;
+    const handle = doc.handle;
+    void perform(async () => {
+      const path = await root.resolve(handle);
+      if (!path) {
+        notify(t("此文件不在当前打开的文件夹中。"), true);
+        return;
+      }
+      const open = new Set<string>();
+      const listing: Record<string, LocalEntry[]> = {};
+      let parent = "";
+      let folder: LocalFolder = root;
+      for (const segment of path.slice(0, -1)) {
+        folder = (await folder.getDirectoryHandle(segment)) as LocalFolder;
+        parent = parent ? `${parent}/${segment}` : segment;
+        open.add(parent);
+        listing[parent] = await listLocalFolder(folder, parent, excluded);
+      }
+      setDirectories((previous) => ({ ...previous, ...listing }));
+      setExpanded((previous) => new Set([...previous, ...open]));
+      setWorkspaceOpen(true);
+      setRootOpen(true);
+      const relative = path.join("/");
+      setSelected(relative);
+      setTreeFocus({ path: relative, token: ++treeFocusSequence.current });
+      changeLayout({ explorerFolders: true, sidebarOpen: true, sidebarActivity: "explorer" });
+    });
+  }
+  function toggleGroupLock(id: string) {
+    const next = toggleEditorGroupLock(groupsRef.current, id);
+    groupsRef.current = next;
+    setGroups(next);
+  }
+  function tabMenuItems(group: EditorGroup, id?: string) {
+    const tabs = tabsFor(group);
+    const index = tabs.findIndex((tab) => tab.id === (id ?? group.activePath));
+    const tab = tabs[index];
+    const doc = tab?.doc;
+    const close = (targets: typeof tabs) =>
+      !busy && targets.length
+        ? () =>
+            closeTabs(
+              targets.map((entry) => entry.id),
+              group.id,
+            )
+        : undefined;
+    const transfer = (move: boolean) => {
+      if (!tab) return;
+      openEditorWindow<LocalTransfer>(
+        "empty",
+        { document: doc, view: tab.view, root },
+        move
+          ? () => {
+              const current = documentsRef.current.find((item) => item.id === tab.id);
+              if (current === doc && !busyRef.current) closeTabs([tab.id], group.id, false, doc);
+              else notify(t("原编辑器在传输期间发生变化，已保留。"));
+            }
           : undefined,
-    },
-    {
-      label: t("全部关闭"),
-      run: tabs.length ? () => closeTabs(tabs.map((tab) => tab.id)) : undefined,
-    },
-    {
-      label: t("关闭已保存"),
-      run: documents.some((doc) => doc.value === doc.saved)
-        ? () => closeTabs(documents.filter((doc) => doc.value === doc.saved).map((doc) => doc.id))
+        notify,
+      );
+    };
+    const groupActions = {
+      split: !busy
+        ? (direction: SplitDirection) => {
+            const target = addGroup(group.id, direction, tab?.id);
+            if (tab?.view.presentation)
+              setGroups((previous) =>
+                updateEditorView(previous, target, tab.id, {
+                  presentation: tab.view.presentation,
+                }),
+              );
+            focusGroup(target);
+            setCloseFocusRequest((previous) => previous + 1);
+          }
         : undefined,
-    },
-  ];
+      move: !busy && tab ? () => transfer(true) : undefined,
+      copy: !busy && tab ? () => transfer(false) : undefined,
+    };
+    if (!id) {
+      const items = editorTabBarItems({
+        ...groupActions,
+        create: {
+          label: "",
+          run: !busy ? newFile : undefined,
+          shortcut: emptyEditorItems.find((item) => item.id === "file.untitled")?.shortcut,
+        },
+        open: {
+          ...emptyEditorItems.find((item) => item.id === "file.open"),
+          label: "",
+          run: !busy ? openFile : undefined,
+        },
+        configure: () => {
+          setActive(settingsId, group.id);
+          setSettingsRequest((previous) => ({
+            category: "editor",
+            query: t("标签页"),
+            token: (previous?.token ?? 0) + 1,
+          }));
+        },
+        editorTabs,
+        editorActions,
+      });
+      return [
+        ...items,
+        { ...editorGroupLockItem(group.locked, () => toggleGroupLock(group.id)), separator: true },
+      ];
+    }
+    return editorTabItems({
+      ...groupActions,
+      close: tab && close([tab]),
+      closeOthers: close(tabs.filter((entry) => entry.id !== id)),
+      closeRight: tab && close(tabs.slice(index + 1)),
+      closeSaved: close(tabs.filter((entry) => !entry.dirty && (!entry.doc || entry.doc.handle))),
+      closeAll: close(tabs),
+      copyRelativePath: doc?.handle
+        ? () => {
+            if (!root) return copyEditorPath(doc.name, notify);
+            void root
+              .resolve(doc.handle!)
+              .then((path) => {
+                if (path) copyEditorPath(path.join("/"), notify);
+                else notify(t("此文件不在当前打开的文件夹中。"), true);
+              })
+              .catch((error) => notify(String(error), true));
+          }
+        : undefined,
+      reopen:
+        tab && doc && /\.(md|markdown)$/i.test(doc.name)
+          ? () => {
+              showEditorPicker(
+                fileOpeners("markdown").map(({ label, mode }) => ({
+                  id: `studio.editor:reopen:${mode}`,
+                  group: t("打开方式"),
+                  label,
+                  checked: mode === (tab.view.presentation ?? "source"),
+                  run: () => {
+                    setGroups((previous) =>
+                      openEditorView(previous, group.id, tab.id, {
+                        presentation: mode,
+                        transient: false,
+                      }),
+                    );
+                    focusGroup(group.id);
+                  },
+                })),
+              );
+            }
+          : undefined,
+      revealExplorer: doc?.handle && root ? () => revealLocal(doc) : undefined,
+      keep: tab?.view.transient
+        ? () =>
+            setGroups((previous) => updateEditorView(previous, group.id, id, { transient: false }))
+        : undefined,
+      pin: tab
+        ? () =>
+            setGroups((previous) =>
+              updateEditorView(previous, group.id, id, {
+                pinned: !tab.view.pinned,
+                transient: false,
+              }),
+            )
+        : undefined,
+      pinned: tab?.view.pinned,
+    });
+  }
+  function moreItems(group: EditorGroup): NavigatorMenuItem[] {
+    const menu = tabMenuItems(group, group.activePath ?? "none");
+    return [menu[0], menu[1], menu[4], menu[3]];
+  }
   const showFolders = layout.explorerFolders !== false;
   const showOutline = layout.explorerOutline !== false;
   const showTimeline = layout.explorerTimeline !== false;
@@ -466,6 +726,161 @@ export function WelcomeWorkspace({
         ]
       : undefined,
   }));
+  function emptyGroupMenu(group: EditorGroup) {
+    return editorGroupMenuItems(emptyEditorItems, {
+      split: busy
+        ? undefined
+        : (direction) => {
+            focusGroup(addGroup(group.id, direction));
+            setCloseFocusRequest((request) => request + 1);
+          },
+      locked: group.locked,
+      toggleLock: () => toggleGroupLock(group.id),
+      closeGroup:
+        group.id === primaryEditorGroup || group.views.length
+          ? undefined
+          : () => {
+              const next = groupsRef.current.filter((item) => item.id !== group.id);
+              groupsRef.current = next;
+              setGroups(next);
+              focusGroup(next[0].id);
+              setCloseFocusRequest((request) => request + 1);
+            },
+    });
+  }
+
+  function renderWelcome(group: EditorGroup) {
+    return (
+      <EmptyEditorArea
+        className="welcome-scroll"
+        label={t("欢迎")}
+        role="tabpanel"
+        items={emptyGroupMenu(group)}
+      >
+        <div className="welcome-page">
+          <header>
+            <h1>Tex Studio</h1>
+            <p>{t("从文件、文件夹或已有工程开始。")}</p>
+          </header>
+          <div className="welcome-columns">
+            <div>
+              <section aria-labelledby={sectionId + group.id + "-start"}>
+                <h2 id={sectionId + group.id + "-start"}>{t("启动")}</h2>
+                {action("new-file", "新建文本文件", newFile)}
+                {action("file", "打开文件…", openFile)}
+                {action("folder", "打开文件夹…", openFolder)}
+                {action("grid", "打开已启动的项目", openProject)}
+              </section>
+              <section
+                className="welcome-recents"
+                aria-labelledby={sectionId + group.id + "-recent"}
+                ref={group.id === focused ? recentSection : undefined}
+                tabIndex={-1}
+              >
+                <h2 id={sectionId + group.id + "-recent"}>{t("最近")}</h2>
+                {recents.length ? (
+                  recents.map(({ id, handle }) => (
+                    <div className="welcome-recent-row" key={id}>
+                      {action(
+                        handle.kind === "directory" ? "folder" : "file",
+                        handle.name,
+                        () => openRecent(handle),
+                        false,
+                      )}
+                      <button
+                        className="icon-button welcome-forget"
+                        type="button"
+                        disabled={busy}
+                        aria-label={t("从最近列表移除 {0}", { 0: handle.name })}
+                        title={t("从最近列表移除 {0}", { 0: handle.name })}
+                        onClick={() =>
+                          void perform(async () => setRecents(await forgetLocalEntry(id)))
+                        }
+                      >
+                        <Icon name="close" size={14} />
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <p>{t("最近打开的本地文件和文件夹会显示在这里。")}</p>
+                )}
+              </section>
+            </div>
+            <section aria-labelledby={sectionId + group.id + "-guides"}>
+              <h2 id={sectionId + group.id + "-guides"}>{t("演练")}</h2>
+              {guide(
+                "sparkles",
+                "开始使用 Tex Studio",
+                "打开已启动的工程，即可使用工程检查、模型和专业图纸。",
+                action("grid", "打开已启动的项目", openProject),
+              )}
+              {guide(
+                "folder",
+                "浏览本地文件夹",
+                "选择一个文件夹，在资源管理器中浏览，并打开其中的文本文件。",
+                action("folder", "打开文件夹…", openFolder),
+              )}
+              {guide(
+                "edit",
+                "编辑和保存文本",
+                "新建文本或打开现有文件，在文件菜单中选择保存。",
+                action("new-file", "新建文本文件", newFile),
+              )}
+            </section>
+          </div>
+        </div>
+      </EmptyEditorArea>
+    );
+  }
+
+  function renderContent(group: EditorGroup) {
+    if (group.activePath === welcomeId) return renderWelcome(group);
+    if (group.activePath === settingsId)
+      return <Settings api={api} titlebar={titlebarSettings} categoryRequest={settingsRequest} />;
+    const doc = documents.find((item) => item.id === group.activePath);
+    if (!doc)
+      return <EmptyEditorArea className="welcome-no-editor" items={emptyGroupMenu(group)} />;
+    const path = doc.id + "/" + doc.name;
+    const changeContent = (value: string) => {
+      setGroups((previous) =>
+        previous.map((item) => ({
+          ...item,
+          views: item.views.map((view) =>
+            view.path === doc.id && view.transient ? { ...view, transient: false } : view,
+          ),
+        })),
+      );
+      setDocuments((previous) =>
+        previous.map((item) =>
+          item.id === doc.id && item.value !== value ? { ...item, value } : item,
+        ),
+      );
+    };
+    const presentation = group.views.find((view) => view.path === doc.id)?.presentation;
+    return (
+      <div className="welcome-document" role="tabpanel" aria-label={doc.name}>
+        {presentation === "preview" ? (
+          <MarkdownPreview content={doc.value} />
+        ) : presentation === "markdown-editor" ? (
+          <MarkdownEditor path={path} value={doc.value} onChange={changeContent} />
+        ) : (
+          <SourceEditor
+            path={path}
+            viewId={group.id}
+            value={doc.value}
+            models={models.current}
+            visible
+            onChange={changeContent}
+            onFocusHandled={noAction}
+            onStatus={(status) => {
+              if (group.id === focused) setCursor({ line: status.line, column: status.column });
+            }}
+          />
+        )}
+      </div>
+    );
+  }
+
   return (
     <WorkbenchLayout
       layout={layout}
@@ -544,6 +959,7 @@ export function WelcomeWorkspace({
                           }}
                           expanded={expanded}
                           selected={selected}
+                          focusRequest={treeFocus}
                           select={setSelected}
                           toggle={toggle}
                           open={(path) => {
@@ -580,7 +996,12 @@ export function WelcomeWorkspace({
                 cursor={cursor}
                 onNavigate={(range) => {
                   if (current)
-                    revealSourceOutline(current.id + "/" + current.name, models.current, range);
+                    revealSourceOutline(
+                      current.id + "/" + current.name,
+                      models.current,
+                      range,
+                      group.id,
+                    );
                 }}
                 initialHeights={{ outline: layout.outlineHeight, timeline: layout.timelineHeight }}
                 onCommit={(heights) =>
@@ -622,129 +1043,50 @@ export function WelcomeWorkspace({
         />
       }
     >
-      <div className="editor-area editor-area--chrome-tabs-only">
-        <div className="core-document-tabs">
-          <div className="core-document-tab-list">
-            <WorkspaceTabStrip
-              className="welcome-tabs"
-              label={t("编辑器标签页")}
-              tabs={tabs}
-              onSelect={setActive}
-              onAction={close}
-            />
-          </div>
-          <div className="core-document-actions" role="group" aria-label={t("文档操作")}>
-            <NavigatorMenu
-              label={t("更多操作")}
-              items={moreItems}
-              triggerClassName="file-editor-more-action"
-            />
-          </div>
-        </div>
-        {welcomeVisible ? (
-          <EmptyEditorArea
-            className="welcome-scroll"
-            label={t("欢迎")}
-            role="tabpanel"
-            items={emptyEditorItems}
-          >
-            <div className="welcome-page">
-              <header>
-                <h1>Tex Studio</h1>
-                <p>{t("从文件、文件夹或已有工程开始。")}</p>
-              </header>
-              <div className="welcome-columns">
-                <div>
-                  <section aria-labelledby="welcome-start-title">
-                    <h2 id="welcome-start-title">{t("启动")}</h2>
-                    {action("new-file", "新建文本文件", newFile)}
-                    {action("file", "打开文件…", openFile)}
-                    {action("folder", "打开文件夹…", openFolder)}
-                    {action("grid", "打开已启动的项目", openProject)}
-                  </section>
-                  <section
-                    className="welcome-recents"
-                    aria-labelledby="welcome-recent-title"
-                    ref={recentSection}
-                    tabIndex={-1}
-                  >
-                    <h2 id="welcome-recent-title">{t("最近")}</h2>
-                    {recents.length ? (
-                      recents.map(({ id, handle }) => (
-                        <div className="welcome-recent-row" key={id}>
-                          {action(
-                            handle.kind === "directory" ? "folder" : "file",
-                            handle.name,
-                            () => openRecent(handle),
-                            false,
-                          )}
-                          <button
-                            className="icon-button welcome-forget"
-                            type="button"
-                            disabled={busy}
-                            aria-label={t("从最近列表移除 {0}", { 0: handle.name })}
-                            title={t("从最近列表移除 {0}", { 0: handle.name })}
-                            onClick={() =>
-                              void perform(async () => setRecents(await forgetLocalEntry(id)))
-                            }
-                          >
-                            <Icon name="close" size={14} />
-                          </button>
-                        </div>
-                      ))
-                    ) : (
-                      <p>{t("最近打开的本地文件和文件夹会显示在这里。")}</p>
-                    )}
-                  </section>
-                </div>
-                <section aria-labelledby="welcome-guides-title">
-                  <h2 id="welcome-guides-title">{t("演练")}</h2>
-                  {guide(
-                    "sparkles",
-                    "开始使用 Tex Studio",
-                    "打开已启动的工程，即可使用工程检查、模型和专业图纸。",
-                    action("grid", "打开已启动的项目", openProject),
-                  )}
-                  {guide(
-                    "folder",
-                    "浏览本地文件夹",
-                    "选择一个文件夹，在资源管理器中浏览，并打开其中的文本文件。",
-                    action("folder", "打开文件夹…", openFolder),
-                  )}
-                  {guide(
-                    "edit",
-                    "编辑和保存文本",
-                    "新建文本或打开现有文件，在文件菜单中选择保存。",
-                    action("new-file", "新建文本文件", newFile),
-                  )}
-                </section>
-              </div>
-            </div>
-          </EmptyEditorArea>
-        ) : current ? (
-          <div className="welcome-document" role="tabpanel" aria-label={current.name}>
-            <SourceEditor
-              path={current.id + "/" + current.name}
-              value={current.value}
-              models={models.current}
-              visible
-              onChange={(value) =>
-                setDocuments((previous) =>
-                  previous.map((doc) => (doc.id === current.id ? { ...doc, value } : doc)),
-                )
+      <EditorGroupLayout
+        tree={groupLayout.tree}
+        ids={groups.map(({ id }) => id)}
+        render={(id) => {
+          const group = groups.find((candidate) => candidate.id === id)!;
+          return (
+            <EditorGroupSurface
+              key={id}
+              id={id}
+              focused={focused === id}
+              focus={() => focusGroup(id)}
+              closeFocusRequest={closeFocusRequest}
+              hasTabs={group.views.length > 0 || groups.length > 1}
+              menuItems={(tab) => tabMenuItems(group, tab)}
+              tabs={
+                <WorkspaceTabStrip
+                  className="welcome-tabs"
+                  label={t("编辑器标签页")}
+                  tabs={tabsFor(group)}
+                  editorMenuId={(tab) => tab}
+                  onKeep={(path) =>
+                    setGroups((previous) =>
+                      updateEditorView(previous, id, path, { transient: false }),
+                    )
+                  }
+                  onSelect={(path) => setActive(path, id)}
+                  onAction={(path) => {
+                    if (!busyRef.current) closeTabs([path], id);
+                  }}
+                />
               }
-              onFocusHandled={noAction}
-              onStatus={(status) => setCursor({ line: status.line, column: status.column })}
-            />
-          </div>
-        ) : (
-          <EmptyEditorArea
-            className="welcome-no-editor"
-            items={emptyEditorItems}
-            ref={emptyEditor}
-          />
-        )}
-      </div>
+              actions={
+                <NavigatorMenu
+                  label={t("更多操作")}
+                  items={moreItems(group)}
+                  triggerClassName="file-editor-more-action"
+                />
+              }
+            >
+              {renderContent(group)}
+            </EditorGroupSurface>
+          );
+        }}
+      />
     </WorkbenchLayout>
   );
 }

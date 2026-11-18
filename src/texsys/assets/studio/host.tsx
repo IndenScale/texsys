@@ -1,3 +1,4 @@
+import { EditorTitlebarActions } from "./EditorTabRow";
 import React, { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Icon, Empty } from "./ui";
@@ -238,6 +239,7 @@ const welcomeEditorCommands = new Set([
   "file.saveAs",
   closeDocumentCommand.id,
   "help.welcome",
+  "settings.open",
 ]);
 const emptyWorkspaceCommands = new Set([
   ...welcomeEditorCommands,
@@ -310,6 +312,7 @@ function Studio({
   }>();
   const [state, setState] = useState<StudioState>();
   const titlebar = useRef<HTMLElement>(null);
+  const [editorTitlebar, setEditorTitlebar] = useState<HTMLDivElement | null>(null);
   const statusBar = useStatusBarPreferences();
   const [sourceStatus] = useState(createSourceStatusStore);
   const [sourceStatusRequest, setSourceStatusRequest] = useState<{ action: SourceStatusAction }>();
@@ -1054,21 +1057,20 @@ function Studio({
                                 : undefined,
     })),
   );
-  const emptyEditorItems = [
-    "file.untitled",
-    "file.open",
-    ...(emptyWorkspace ? ["file.openFolder", "file.openProject"] : []),
-    "terminal.new",
-    "file.newWindow",
-  ].flatMap((id) => {
+  const showEditorPicker = (items: EditorPickerItem[]) => {
+    setEditorPickerItems(items);
+    openCommands("editors");
+  };
+  const emptyEditorItems = ["file.untitled", "file.open", "file.newWindow"].flatMap((id) => {
     const command = menuItems.find((item) => item.id === id);
     if (!command) return [];
     return [
       {
+        id,
         label: command.label,
         icon: command.icon,
-        separator: id === "terminal.new" || id === "file.newWindow",
-        shortcut: command.keys,
+        separator: id === "file.newWindow",
+        shortcut: id === "file.open" ? [macKeys ? "⌘" : "Ctrl", "P"] : command.keys,
         run: command.disabled ? undefined : () => invokeCommand(id),
       },
     ];
@@ -1113,6 +1115,22 @@ function Studio({
         openCommands("commands");
         return;
       }
+      if ((event.metaKey || event.ctrlKey) && !event.shiftKey && event.key.toLowerCase() === "p") {
+        event.preventDefault();
+        if (emptyWorkspace) invokeCommand("file.open");
+        else openCommands("files");
+        return;
+      }
+      if (
+        emptyWorkspace &&
+        (event.metaKey || event.ctrlKey) &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "f"
+      ) {
+        event.preventDefault();
+        invokeCommand("workspace.search");
+        return;
+      }
       if (emptyWorkspace) {
         const shellShortcut =
           ((event.metaKey || event.ctrlKey) && event.key === "\\") ||
@@ -1131,11 +1149,6 @@ function Studio({
       ) {
         event.preventDefault();
         invokeCommand("view.agent");
-        return;
-      }
-      if ((event.metaKey || event.ctrlKey) && !event.shiftKey && event.key.toLowerCase() === "p") {
-        event.preventDefault();
-        openCommands("files");
         return;
       }
       if (
@@ -1444,14 +1457,15 @@ function Studio({
           onFile={openFile}
         />
         <div className="titlebar-trailing">
+          <div ref={setEditorTitlebar} className="titlebar-editor-actions" />
           <ToolbarButton
             className="settings-trigger"
             aria-label={t("设置")}
             tooltip={t("设置")}
-            disabled={!state}
+            disabled={!state && !emptyWorkspace}
             onClick={() => {
               closeCommands();
-              setSettingsRequest((request) => request + 1);
+              invokeCommand("settings.open");
             }}
           >
             <Icon name="settings" size={18} />
@@ -1478,152 +1492,160 @@ function Studio({
         />
       )}
       <main className="studio-workspace">
-        {error && (
-          <div className="connection-error" role="alert">
-            {t("项目连接异常：")}
-            {error}
-            <button onClick={() => void refresh()}>{t("重试")}</button>
-          </div>
-        )}
-        {emptyWorkspace ? (
-          <WelcomeWorkspace
-            ref={welcome}
-            layout={layout}
-            changeLayout={(patch) => updateLayout(active, patch)}
-            openProject={() => invokeCommand("file.openProject")}
-            emptyEditorItems={emptyEditorItems}
-            activityRequest={activityRequest}
-            notify={notify}
-            onEditorState={setWelcomeEditor}
-          />
-        ) : !state ? (
-          <Empty title={t("正在打开工作空间")}>{t("读取项目、专业和运行记录。")}</Empty>
-        ) : (
-          <CoreWorkspaceProvider
-            state={state}
-            api={api}
-            refresh={refresh}
-            notify={notify}
-            changeLayout={(patch) => updateLayout(active, patch)}
-            layout={layout}
-            fileRequest={fileRequest}
-            activityRequest={activityRequest}
-            settingsRequest={settingsRequest}
-            titlebarSettings={{
-              hidden: hiddenTitlebarGroups,
-              toggle: toggleTitlebarGroup,
-              reset: () => setHiddenTitlebarGroups([]),
-            }}
-            closeRequest={closeRequest}
-            saveRequest={saveRequest}
-            editorMenuRequest={editorMenuRequest}
-            shortcutCommands={menuItems.filter((item) => item.keys?.length)}
-            closeShortcut={closeShortcut}
-            navigationRequest={navigation[active]}
-            onNavigationState={reportCoreHistory}
-            onSourceStatus={sourceStatus.set}
-            sourceStatusRequest={sourceStatusRequest}
-            onSourceProblems={setEditorProblems}
-            openAiSettingsRequest={openAiSettingsRequest}
-            hasDomain={available.length > 0}
-            emptyEditorItems={emptyEditorItems}
-            showEditorPicker={(items) => {
-              setEditorPickerItems(items);
-              openCommands("editors");
-            }}
-          >
-            {available.length === 0 ? (
-              <WorkbenchSurface
-                layout={layout}
-                change={(patch) => updateLayout(active, patch)}
-                bottom={
-                  <WorkbenchBottomPanel
-                    layout={layout}
-                    changeLayout={(patch) => updateLayout(active, patch)}
-                    taskPanel={
-                      <TaskPanel
-                        state={state}
-                        refresh={refresh}
-                        notify={notify}
-                        openResult={() => {}}
-                      />
-                    }
-                    key={state.project.path}
-                    dirty={state.project.branch?.kind === "branch"}
-                    notify={notify}
-                  />
-                }
-              />
-            ) : (
-              available.map((plugin) => {
-                const Workbench = plugin.Workbench,
-                  id = plugin.manifest.id;
-                return (
-                  <div key={id} hidden={id !== active} className="professional-workbench">
-                    <WorkbenchBoundary
-                      fallback={
-                        <WorkbenchSurface
-                          layout={layouts[id] ?? defaultLayout}
-                          change={(patch) => updateLayout(id, patch)}
-                        >
-                          <Empty title={t("专业预览暂时无法显示")}>
-                            {t("请检查项目输入和插件诊断。")}
-                          </Empty>
-                        </WorkbenchSurface>
+        <EditorTitlebarActions.Provider value={editorTitlebar}>
+          {error && (
+            <div className="connection-error" role="alert">
+              {t("项目连接异常：")}
+              {error}
+              <button onClick={() => void refresh()}>{t("重试")}</button>
+            </div>
+          )}
+          {emptyWorkspace ? (
+            <WelcomeWorkspace
+              ref={welcome}
+              layout={layout}
+              changeLayout={(patch) => updateLayout(active, patch)}
+              openProject={() => invokeCommand("file.openProject")}
+              api={api}
+              titlebarSettings={{
+                hidden: hiddenTitlebarGroups,
+                toggle: toggleTitlebarGroup,
+                reset: () => setHiddenTitlebarGroups([]),
+              }}
+              emptyEditorItems={emptyEditorItems}
+              activityRequest={activityRequest}
+              notify={notify}
+              onEditorState={setWelcomeEditor}
+              showEditorPicker={showEditorPicker}
+            />
+          ) : !state ? (
+            <Empty title={t("正在打开工作空间")}>{t("读取项目、专业和运行记录。")}</Empty>
+          ) : (
+            <CoreWorkspaceProvider
+              state={state}
+              api={api}
+              refresh={refresh}
+              notify={notify}
+              changeLayout={(patch) => updateLayout(active, patch)}
+              layout={layout}
+              fileRequest={fileRequest}
+              activityRequest={activityRequest}
+              settingsRequest={settingsRequest}
+              titlebarSettings={{
+                hidden: hiddenTitlebarGroups,
+                toggle: toggleTitlebarGroup,
+                reset: () => setHiddenTitlebarGroups([]),
+              }}
+              closeRequest={closeRequest}
+              saveRequest={saveRequest}
+              editorMenuRequest={editorMenuRequest}
+              shortcutCommands={menuItems.filter((item) => item.keys?.length)}
+              closeShortcut={closeShortcut}
+              navigationRequest={navigation[active]}
+              onNavigationState={reportCoreHistory}
+              onSourceStatus={sourceStatus.set}
+              sourceStatusRequest={sourceStatusRequest}
+              onSourceProblems={setEditorProblems}
+              openAiSettingsRequest={openAiSettingsRequest}
+              hasDomain={available.length > 0}
+              emptyEditorItems={emptyEditorItems}
+              showEditorPicker={showEditorPicker}
+            >
+              {available.length === 0 ? (
+                <WorkbenchSurface
+                  layout={layout}
+                  change={(patch) => updateLayout(active, patch)}
+                  bottom={
+                    <WorkbenchBottomPanel
+                      layout={layout}
+                      changeLayout={(patch) => updateLayout(active, patch)}
+                      taskPanel={
+                        <TaskPanel
+                          state={state}
+                          refresh={refresh}
+                          notify={notify}
+                          openResult={() => {}}
+                        />
                       }
-                    >
-                      <Workbench
-                        state={state}
-                        data={state.data[id]}
-                        refresh={refresh}
-                        api={api}
-                        notify={notify}
-                        layout={layouts[id] ?? defaultLayout}
-                        changeLayout={(patch) => updateLayout(id, patch)}
-                        showTasks={(jobId) => {
-                          setTaskId(jobId);
-                          updateLayout(id, { bottomOpen: true, bottomTab: "tasks" });
-                        }}
-                        taskResult={taskResult}
-                        registerRunCommands={registerRunCommands}
-                        navigationRequest={navigation[id]}
-                        onNavigationState={(next) =>
-                          setHistoryStates((previous) =>
-                            previous[id]?.canBack === next.canBack &&
-                            previous[id]?.canForward === next.canForward &&
-                            previous[id]?.canClose === next.canClose &&
-                            previous[id]?.canNavigateProblems === next.canNavigateProblems &&
-                            previous[id]?.problemsCount === next.problemsCount &&
-                            previous[id]?.objectDefinition === next.objectDefinition &&
-                            previous[id]?.editorTitle === next.editorTitle
-                              ? previous
-                              : { ...previous, [id]: next },
-                          )
-                        }
-                        taskPanel={
-                          <TaskPanel
+                      key={state.project.path}
+                      dirty={state.project.branch?.kind === "branch"}
+                      notify={notify}
+                    />
+                  }
+                />
+              ) : (
+                available.map((plugin) => {
+                  const Workbench = plugin.Workbench,
+                    id = plugin.manifest.id;
+                  return (
+                    <div key={id} hidden={id !== active} className="professional-workbench">
+                      <EditorTitlebarActions.Provider value={id === active ? editorTitlebar : null}>
+                        <WorkbenchBoundary
+                          fallback={
+                            <WorkbenchSurface
+                              layout={layouts[id] ?? defaultLayout}
+                              change={(patch) => updateLayout(id, patch)}
+                            >
+                              <Empty title={t("专业预览暂时无法显示")}>
+                                {t("请检查项目输入和插件诊断。")}
+                              </Empty>
+                            </WorkbenchSurface>
+                          }
+                        >
+                          <Workbench
                             state={state}
+                            data={state.data[id]}
                             refresh={refresh}
+                            api={api}
                             notify={notify}
-                            initialJob={taskId}
-                            openResult={(job) => {
-                              setActive(job.plugin);
-                              setTaskResult((previous) => ({
-                                job,
-                                token: (previous?.token ?? 0) + 1,
-                              }));
-                              updateLayout(job.plugin, { bottomOpen: false });
+                            layout={layouts[id] ?? defaultLayout}
+                            changeLayout={(patch) => updateLayout(id, patch)}
+                            showTasks={(jobId) => {
+                              setTaskId(jobId);
+                              updateLayout(id, { bottomOpen: true, bottomTab: "tasks" });
                             }}
+                            taskResult={taskResult}
+                            registerRunCommands={registerRunCommands}
+                            navigationRequest={navigation[id]}
+                            onNavigationState={(next) =>
+                              setHistoryStates((previous) =>
+                                previous[id]?.canBack === next.canBack &&
+                                previous[id]?.canForward === next.canForward &&
+                                previous[id]?.canClose === next.canClose &&
+                                previous[id]?.canNavigateProblems === next.canNavigateProblems &&
+                                previous[id]?.problemsCount === next.problemsCount &&
+                                previous[id]?.objectDefinition === next.objectDefinition &&
+                                previous[id]?.editorTitle === next.editorTitle
+                                  ? previous
+                                  : { ...previous, [id]: next },
+                              )
+                            }
+                            taskPanel={
+                              <TaskPanel
+                                state={state}
+                                refresh={refresh}
+                                notify={notify}
+                                initialJob={taskId}
+                                openResult={(job) => {
+                                  setActive(job.plugin);
+                                  setTaskResult((previous) => ({
+                                    job,
+                                    token: (previous?.token ?? 0) + 1,
+                                  }));
+                                  updateLayout(job.plugin, { bottomOpen: false });
+                                }}
+                              />
+                            }
                           />
-                        }
-                      />
-                    </WorkbenchBoundary>
-                  </div>
-                );
-              })
-            )}
-          </CoreWorkspaceProvider>
-        )}
+                        </WorkbenchBoundary>
+                      </EditorTitlebarActions.Provider>
+                    </div>
+                  );
+                })
+              )}
+            </CoreWorkspaceProvider>
+          )}
+        </EditorTitlebarActions.Provider>
       </main>
       {showStatusBar && (
         <StatusBar

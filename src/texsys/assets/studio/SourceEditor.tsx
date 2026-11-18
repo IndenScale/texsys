@@ -128,8 +128,9 @@ export function revealSourceOutline(
   path: string,
   models: SourceModels,
   range: { startLine: number; startColumn: number; endLine: number; endColumn: number },
+  viewId?: string,
 ) {
-  const target = visibleSourceEditor(path, models);
+  const target = visibleSourceEditor(path, models, viewId);
   if (!target) return;
   const selection = {
     startLineNumber: range.startLine,

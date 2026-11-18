@@ -22,6 +22,7 @@ from .runtime import Conflict, StudioRuntime
 from .scene import ScenePreview
 from .preview import ProjectPreview
 from .files import MAX_PREVIEW_BYTES, file_operation, project_file, project_files, search_project
+from .finder import host_project_path, reveal_project_file
 from .search import replacement
 from .source_control import (repository, source_branches, source_commit_diff, source_diff, source_history,
                              source_operation, source_status, staged_commit_diff, switch_source_branch,
@@ -299,6 +300,8 @@ def create_server(runtime: StudioRuntime, port=8710, frontend=None, token=None, 
           except ValueError:
             raise ProjectError("事件序号无效。")
           self._send(200, agents.get(query.get("session", [""])[0]).read_events(after, wait))
+        elif parsed.path == "/api/file/host":
+          self._send(200, {"path": host_project_path(runtime.root)})
         elif parsed.path == "/api/files":
           query = parse_qs(parsed.query)
           listing = project_files(runtime.root, runtime.build, previews=project_previews, compact=query.get("compact") == ["1"])
@@ -396,6 +399,8 @@ def create_server(runtime: StudioRuntime, port=8710, frontend=None, token=None, 
           result = scene_preview.read_file(body.get("path"), version=body.get("version", ""), content=body["content"])
         elif self.path == "/api/scene/properties":
           result = scene_preview.read_properties(body.get("path"), body.get("version"), body.get("revision"), body.get("ids"))
+        elif self.path == "/api/file/reveal":
+          result = reveal_project_file(runtime.root, body.get("path"), runtime.build)
         elif self.path == "/api/file":
           with runtime.lock:
             result = file_operation(runtime.root, runtime.build, body)

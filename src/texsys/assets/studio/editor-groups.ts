@@ -42,13 +42,34 @@ export const sourceLanguages = {
 
 export type EditorView = {
   path: string;
+  pinned?: boolean;
+  transient?: boolean;
   presentation?: EditorPresentation;
   location?: SearchMatch;
   viewport?: PreviewViewport;
   sceneInspection?: SceneInspection;
   sceneControlsPosition?: SceneControlsPosition;
 };
-export type EditorGroup = { id: string; views: EditorView[]; activePath: string | null };
+export type EditorGroup = {
+  id: string;
+  views: EditorView[];
+  activePath: string | null;
+  locked?: boolean;
+};
+
+export function editorGroupForOpen(groups: EditorGroup[], focused: string, path?: string) {
+  const current = groups.find((group) => group.id === focused) ?? groups[0];
+  if (!current || !current.locked || current.views.some((view) => view.path === path))
+    return current?.id;
+  return (
+    groups.find((group) => group.views.some((view) => view.path === path))?.id ??
+    groups.find((group) => !group.locked)?.id
+  );
+}
+
+export function toggleEditorGroupLock(groups: EditorGroup[], id: string) {
+  return groups.map((group) => (group.id === id ? { ...group, locked: !group.locked } : group));
+}
 export type EditorGroupTab = {
   id: string;
   label: string;
@@ -116,7 +137,10 @@ export function closeEditorView(
   groups: EditorGroup[],
   groupId: string,
   path: string,
+  keepGroup = false,
 ): EditorGroup[] {
+  const target = groups.find((group) => group.id === groupId);
+  if (!target?.views.some((view) => view.path === path)) return groups;
   return groups
     .map((group) => {
       if (group.id !== groupId) return group;
@@ -131,7 +155,14 @@ export function closeEditorView(
             : group.activePath,
       };
     })
-    .filter((group) => group.id === primaryEditorGroup || group.views.length > 0);
+    .filter(
+      (group) =>
+        keepGroup ||
+        group.id !== groupId ||
+        group.id === primaryEditorGroup ||
+        group.locked ||
+        group.views.length > 0,
+    );
 }
 export function removeEditorDocument(groups: EditorGroup[], path: string): EditorGroup[] {
   return groups.reduce((next, group) => closeEditorView(next, group.id, path), groups);
@@ -182,4 +213,17 @@ export function initializeEditorView(
         }
       : group,
   );
+}
+
+export function orderedEditorViews(views: EditorView[]): EditorView[] {
+  return [...views.filter((view) => view.pinned), ...views.filter((view) => !view.pinned)];
+}
+
+export function replaceablePreview(
+  group: EditorGroup | undefined,
+  path: string,
+  isSaved: (path: string) => boolean,
+) {
+  if (!group || group.views.some((view) => view.path === path)) return undefined;
+  return group.views.find((view) => view.transient && view.path !== path && isSaved(view.path));
 }

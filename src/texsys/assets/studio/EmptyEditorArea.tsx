@@ -5,7 +5,7 @@ import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
 
 const macKeys = /Mac|iPhone|iPad/.test(navigator.platform);
 
-function EditorBackground({ project }: { project: boolean }) {
+function EditorBackground() {
   return (
     <div className="core-welcome">
       <div className="core-welcome-logo" aria-hidden="true">
@@ -21,18 +21,14 @@ function EditorBackground({ project }: { project: boolean }) {
           <span>{t("新建智能体会话")}</span>
           <Keycaps keys={macKeys ? ["⌘", "L"] : ["Ctrl", "L"]} />
         </div>
-        {project && (
-          <>
-            <div className="core-welcome-shortcut">
-              <span>{t("搜索文件")}</span>
-              <Keycaps keys={macKeys ? ["⌘", "P"] : ["Ctrl", "P"]} />
-            </div>
-            <div className="core-welcome-shortcut">
-              <span>{t("搜索项目内容")}</span>
-              <Keycaps keys={macKeys ? ["⇧", "⌘", "F"] : ["Ctrl", "Shift", "F"]} />
-            </div>
-          </>
-        )}
+        <div className="core-welcome-shortcut">
+          <span>{t("搜索文件")}</span>
+          <Keycaps keys={macKeys ? ["⌘", "P"] : ["Ctrl", "P"]} />
+        </div>
+        <div className="core-welcome-shortcut">
+          <span>{t("搜索项目内容")}</span>
+          <Keycaps keys={macKeys ? ["⇧", "⌘", "F"] : ["Ctrl", "Shift", "F"]} />
+        </div>
         <div className="core-welcome-shortcut">
           <span>{t("显示所有命令")}</span>
           <Keycaps keys={macKeys ? ["⇧", "⌘", "P"] : ["Ctrl", "Shift", "P"]} />
@@ -46,7 +42,6 @@ export function EmptyEditorArea({
   className = "",
   label = t("编辑区"),
   role = "region",
-  project = false,
   items,
   children,
   ref,
@@ -54,7 +49,6 @@ export function EmptyEditorArea({
   className?: string;
   label?: string;
   role?: "region" | "tabpanel";
-  project?: boolean;
   items: NavigatorMenuItem[];
   children?: ReactNode;
   ref?: Ref<HTMLDivElement>;
@@ -81,7 +75,7 @@ export function EmptyEditorArea({
           setPoint({ x: left + 12, y: top + 12 });
         }}
       >
-        {children ?? <EditorBackground project={project} />}
+        {children ?? <EditorBackground />}
       </div>
       {point && (
         <NavigatorMenu

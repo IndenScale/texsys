@@ -17,6 +17,15 @@ const previewLabels: Record<FilePreviewKind, string> = {
   html: "HTML 预览",
 };
 
+export function fileOpeners(kind?: FilePreviewKind) {
+  const openers: { mode: FilePresentation; label: string }[] = [
+    { mode: "source", label: t("文本编辑器") },
+  ];
+  if (kind) openers.push({ mode: "preview", label: t(previewLabels[kind]) });
+  if (kind === "markdown") openers.push({ mode: "markdown-editor", label: t("Markdown 编辑器") });
+  return openers;
+}
+
 export function FileOpenWith({
   path,
   kind,
@@ -33,11 +42,7 @@ export function FileOpenWith({
   onSetDefault: (mode: FilePresentation) => void;
 }) {
   useLocale();
-  const openers: { mode: FilePresentation; label: string }[] = [
-    { mode: "source", label: t("文本编辑器") },
-  ];
-  if (kind) openers.push({ mode: "preview", label: t(previewLabels[kind]) });
-  if (kind === "markdown") openers.push({ mode: "markdown-editor", label: t("Markdown 编辑器") });
+  const openers = fileOpeners(kind);
   if (openers.length === 1) return null;
   const selected = openers.find(({ mode }) => mode === presentation) ?? openers[0];
   const defaultOpener =

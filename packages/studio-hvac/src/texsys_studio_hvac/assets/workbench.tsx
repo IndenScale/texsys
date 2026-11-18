@@ -660,6 +660,7 @@ function Workspace({
   }));
   const tabs = documents.length ? (
     <WorkspaceTabStrip
+      editorMenuId={(id) => `domain:${id}`}
       label={t("打开的文档")}
       tabs={documents.map((id) => ({
         id,

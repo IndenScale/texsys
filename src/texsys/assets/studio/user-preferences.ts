@@ -11,6 +11,9 @@ export type UserPreferences = {
   editorLineNumbers: boolean;
   editorMinimap: boolean;
   editorScreenReader: boolean;
+  editorTabs: "multiple" | "single" | "hidden";
+  editorActions: "default" | "titleBar" | "hidden";
+  editorPreviewTabs: boolean;
   terminalFontSize: number;
   sceneMoveSpeed: number;
   sceneBoost: number;
@@ -27,6 +30,9 @@ export const defaultEditorPreferences = {
   editorLineNumbers: true,
   editorMinimap: true,
   editorScreenReader: false,
+  editorTabs: "multiple",
+  editorActions: "default",
+  editorPreviewTabs: false,
 } satisfies Partial<UserPreferences>;
 
 export const defaultTerminalPreferences = { terminalFontSize: 12 };
@@ -120,6 +126,15 @@ function readPreferences(raw: string | null): UserPreferences {
         editorMinimap:
           typeof editorMinimap === "boolean" ? editorMinimap : defaultUserPreferences.editorMinimap,
         editorScreenReader: saved.editorScreenReader === true,
+        editorTabs:
+          saved.editorTabs === "single" || saved.editorTabs === "hidden"
+            ? saved.editorTabs
+            : "multiple",
+        editorActions:
+          saved.editorActions === "titleBar" || saved.editorActions === "hidden"
+            ? saved.editorActions
+            : "default",
+        editorPreviewTabs: saved.editorPreviewTabs === true,
         terminalFontSize: fontSize(saved.terminalFontSize, defaultUserPreferences.terminalFontSize),
         sceneMoveSpeed: scenePreference("sceneMoveSpeed", saved.sceneMoveSpeed),
         sceneBoost: scenePreference("sceneBoost", saved.sceneBoost),

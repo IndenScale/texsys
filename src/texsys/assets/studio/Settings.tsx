@@ -1,3 +1,4 @@
+import { editorActionsOptions, tabBarOptions } from "./editor-tab-menu";
 import React, { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Select } from "./atomstudio/primitives";
 import { AiConnectionSettings } from "./AiConnectionSettings";
@@ -162,7 +163,7 @@ export function Settings({
   api: WorkbenchProps["api"];
   titlebar: TitlebarSettings;
   hidden?: boolean;
-  categoryRequest?: { category: Category; token: number };
+  categoryRequest?: { category: Category; token: number; query?: string };
 }) {
   const locale = useLocale();
   const headingId = useId();
@@ -174,7 +175,7 @@ export function Settings({
   useEffect(() => {
     if (!categoryRequest) return;
     setCategory(categoryRequest.category);
-    setQuery("");
+    setQuery(categoryRequest.query ?? "");
   }, [categoryRequest]);
 
   function preference<K extends keyof UserPreferences>(
@@ -225,6 +226,66 @@ export function Settings({
         description: "有未保存的更改时，关闭或离开页面前请求确认。",
         keywords: "files.confirmBeforeUnload unsaved changes close 保存提醒",
         common: true,
+      },
+      checkbox,
+    ),
+    preference(
+      "editorTabs",
+      {
+        category: "editor",
+        label: "标签栏",
+        description: "选择每个编辑器组显示的标签页。",
+        keywords: "editor tabs 标签页",
+      },
+      (value, change) => (props) => (
+        <select
+          {...props}
+          value={value}
+          onChange={(event) => {
+            const option = tabBarOptions.find(([key]) => key === event.target.value);
+            if (option) change(option[0]);
+          }}
+        >
+          {tabBarOptions.map(([key, label]) => (
+            <option key={key} value={key}>
+              {t(label)}
+            </option>
+          ))}
+        </select>
+      ),
+    ),
+    preference(
+      "editorActions",
+      {
+        category: "editor",
+        label: "编辑器操作位置",
+        description: "选择编辑器操作显示在标签栏、窗口标题栏或隐藏。",
+        keywords: "editor actions tabs 标签页",
+      },
+      (value, change) => (props) => (
+        <select
+          {...props}
+          value={value}
+          onChange={(event) => {
+            const option = editorActionsOptions.find(([key]) => key === event.target.value);
+            if (option) change(option[0]);
+          }}
+        >
+          {editorActionsOptions.map(([key, label]) => (
+            <option key={key} value={key}>
+              {t(label)}
+            </option>
+          ))}
+        </select>
+      ),
+    ),
+    preference(
+      "editorPreviewTabs",
+      {
+        category: "editor",
+        label: "启用预览标签页",
+        description: "新打开的文件可复用未修改的预览标签。编辑、双击或固定可保留标签。",
+        keywords: "editor enablePreview tabs 标签页",
       },
       checkbox,
     ),

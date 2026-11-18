@@ -70,6 +70,7 @@ export function NavigatorMenu({
   items,
   point,
   onDismiss,
+  returnFocus,
   onOpen,
   placement = "start",
   direction = "auto",
@@ -87,6 +88,7 @@ export function NavigatorMenu({
   items: NavigatorMenuItem[];
   point?: { x: number; y: number };
   onDismiss?: () => void;
+  returnFocus?: HTMLElement;
   onOpen?: () => void;
   placement?: "end" | "start" | "side";
   direction?: "down" | "up" | "auto";
@@ -100,6 +102,8 @@ export function NavigatorMenu({
   detail?: ReactNode;
 }) {
   const id = useId();
+  const restoreFocus = () =>
+    (returnFocus ?? document.getElementById(`${id}-trigger`))?.focus({ preventScroll: true });
   const menuRef = useRef<HTMLDivElement>(null);
   const submenuRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
@@ -138,6 +142,7 @@ export function NavigatorMenu({
   useLayoutEffect(() => {
     const menu = menuRef.current;
     if (!menu || !point) return;
+    setActiveSubmenuIndex(null);
     if (!menu.matches(":popover-open")) menu.showPopover();
     placeMenu(
       menu,
@@ -271,7 +276,7 @@ export function NavigatorMenu({
             event.preventDefault();
             event.stopPropagation();
             event.currentTarget.hidePopover();
-            document.getElementById(`${id}-trigger`)?.focus();
+            restoreFocus();
             return;
           }
           if (event.key === "Tab") {
@@ -369,7 +374,7 @@ export function NavigatorMenu({
                   }
                   if (!checkbox) {
                     menuRef.current?.hidePopover();
-                    document.getElementById(`${id}-trigger`)?.focus({ preventScroll: true });
+                    restoreFocus();
                   }
                   run?.();
                 }}
@@ -453,7 +458,7 @@ export function NavigatorMenu({
                   if (!subItem.checkbox) {
                     menuRef.current?.hidePopover();
                     closeSubmenu();
-                    document.getElementById(`${id}-trigger`)?.focus({ preventScroll: true });
+                    restoreFocus();
                   }
                   subItem.run?.();
                 }}

@@ -273,6 +273,9 @@ def test_common_apis_work_without_professional_plugins_and_require_authorization
                       headers=headers if headers is not None else {"X-Tex-Studio-Token": token})).read())
   try:
     assert request("/api/state")["plugins"] == []
+    with pytest.raises(HTTPError) as invalid_file:
+      request("/api/file/reveal", {"path": "../outside.txt"})
+    assert invalid_file.value.code == 400
     request("/api/file", {"action": "create", "path": "src/note.txt"})
     file = request("/api/file?path=src/note.txt")
     saved = request("/api/file", {"action": "save", "path": "src/note.txt", "version": file["version"], "content": "Pump"})
@@ -283,7 +286,8 @@ def test_common_apis_work_without_professional_plugins_and_require_authorization
     assert request("/api/scm")["available"]
     for path, body in [("/api/search?q=pump", None), ("/api/scm", None), ("/api/scm/diff?path=src/note.txt", None),
                        ("/api/file", {"action": "delete", "path": "src/note.txt", "version": saved["version"]}),
-                       ("/api/scm", {"action": "stage", "path": "src/note.txt"})]:
+                       ("/api/scm", {"action": "stage", "path": "src/note.txt"}),
+                       ("/api/file/host", None), ("/api/file/reveal", {"path": "src/note.txt"})]:
       with pytest.raises(HTTPError) as error:
         request(path, body, headers={})
       assert error.value.code == 403
