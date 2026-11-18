@@ -79,10 +79,16 @@ export async function createMarkdownEditor({
   await instance.create();
   return {
     editor: instance,
-    selectedText() {
+    selectedText(point?: { left: number; top: number }) {
       return instance.action((ctx) => {
-        const { doc, selection } = ctx.get(editorViewCtx).state;
-        return selection.empty ? "" : doc.textBetween(selection.from, selection.to, "\n");
+        const view = ctx.get(editorViewCtx);
+        const { doc, selection } = view.state;
+        if (selection.empty) return "";
+        if (point) {
+          const hit = view.posAtCoords(point);
+          if (!hit || hit.pos < selection.from || hit.pos > selection.to) return "";
+        }
+        return doc.textBetween(selection.from, selection.to, "\n");
       });
     },
     setValue(next: string) {

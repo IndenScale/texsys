@@ -1,6 +1,7 @@
 import React from "react";
 import { type AgentContextReference, writeAgentContextDrag } from "./agent-context";
 import { t } from "./i18n";
+import { agentSelectionKeys } from "./menus";
 import { Icon } from "./ui";
 
 export function ContextSelectionButton({
@@ -11,11 +12,12 @@ export function ContextSelectionButton({
   add: (reference: AgentContextReference) => void;
 }) {
   const label = t("将所选内容添加到对话");
+  const keys = agentSelectionKeys(/Mac|iPhone|iPad/.test(navigator.platform));
   return (
     <button
       type="button"
       className="core-context-selection-button"
-      title={label}
+      title={`${label} (${keys.join(" ")})`}
       aria-label={label}
       draggable
       onClick={() => {

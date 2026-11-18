@@ -1,5 +1,11 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
-import { editor, MarkerSeverity } from "monaco-editor/editor/editor.api.js";
+import {
+  editor,
+  KeyCode,
+  KeyMod,
+  MarkerSeverity,
+  type IPosition,
+} from "monaco-editor/editor/editor.api.js";
 import EditorWorker from "monaco-editor/editor/editor.worker.js?worker";
 import JsonWorker from "monaco-editor/language/json/json.worker.js?worker";
 import "monaco-editor/features/codicon/register.js";
@@ -26,7 +32,7 @@ import "monaco-editor/languages/definitions/shell/register.js";
 import "monaco-editor/languages/definitions/xml/register.js";
 import "monaco-editor/languages/definitions/yaml/register.js";
 import { t } from "./i18n";
-import type { AgentContextReference } from "./agent-context";
+import { type AgentContextReference, writeAgentContextDrag } from "./agent-context";
 import { ContextSelectionButton } from "./ContextSelectionButton";
 import type { SourceEditorStatus, SourceStatusAction } from "./editor-groups";
 import type { SourceEditCommand } from "./menus";
@@ -250,6 +256,87 @@ function reportSourceStatus(
   });
 }
 
+function bindSourceSelectionDrag(
+  code: editor.IStandaloneCodeEditor,
+  element: HTMLElement,
+  reference: () => AgentContextReference | undefined,
+) {
+  let press: { target: HTMLElement; position: IPosition; started: boolean } | undefined;
+  const clear = () => {
+    press?.target.removeAttribute("draggable");
+    press = undefined;
+  };
+  const startPress = (event: PointerEvent) => {
+    clear();
+    if (
+      event.button !== 0 ||
+      event.pointerType !== "mouse" ||
+      event.shiftKey ||
+      event.altKey ||
+      event.metaKey ||
+      event.ctrlKey ||
+      !(event.target instanceof HTMLElement)
+    )
+      return;
+    const hit = code.getTargetAtClientPoint(event.clientX, event.clientY);
+    const selection = code.getSelection();
+    if (
+      hit?.type !== editor.MouseTargetType.CONTENT_TEXT ||
+      !selection ||
+      selection.isEmpty() ||
+      !selection.containsPosition(hit.position)
+    )
+      return;
+
+    // Monaco paints its selection instead of selecting DOM text. Mark the hit element
+    // draggable before the browser processes mousedown.
+    press = { target: event.target, position: hit.position, started: false };
+    press.target.draggable = true;
+  };
+  const handleMouseDown = (event: MouseEvent) => {
+    if (!press) return;
+    if (event.detail > 1) {
+      clear();
+      return;
+    }
+    // Leave this press to the browser's drag gesture instead of Monaco's pointer capture.
+    event.stopPropagation();
+  };
+  const endPress = (event: MouseEvent) => {
+    if (!press || press.started) return;
+    const { position } = press;
+    clear();
+    if (event.target instanceof Node && element.contains(event.target)) {
+      code.setPosition(position);
+      code.focus();
+    }
+  };
+  const startDrag = (event: DragEvent) => {
+    if (!press || event.target !== press.target || !event.dataTransfer) return;
+    const item = reference();
+    if (!item) {
+      event.preventDefault();
+      clear();
+      return;
+    }
+    press.started = true;
+    writeAgentContextDrag(event.dataTransfer, item);
+  };
+  element.addEventListener("pointerdown", startPress, true);
+  element.addEventListener("mousedown", handleMouseDown, true);
+  window.addEventListener("mouseup", endPress, true);
+  element.addEventListener("dragstart", startDrag);
+  window.addEventListener("dragend", clear, true);
+  return () => {
+    clear();
+    element.removeEventListener("pointerdown", startPress, true);
+    element.removeEventListener("mousedown", handleMouseDown, true);
+    window.removeEventListener("mouseup", endPress, true);
+    element.removeEventListener("dragstart", startDrag);
+    window.removeEventListener("dragend", clear, true);
+  };
+}
+
 export function SourceEditor({
   viewId = "primary",
   path,
@@ -355,17 +442,26 @@ export function SourceEditor({
 
   useLayoutEffect(() => {
     if (!addAgentContext) return;
-    const action = instance.current?.addAction({
+    const code = instance.current!;
+    const action = code.addAction({
       id: "texsys.agent.add-selection",
       label: addSelectionLabel,
       precondition: "editorHasSelection",
+      keybindings: [KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.KeyY],
+      keybindingContext: "editorTextFocus",
       contextMenuGroupId: "1_modification",
       run: () => {
         const item = contextAction.current.selectedReference();
         if (item) contextAction.current.addAgentContext?.(item);
       },
     });
-    return () => action?.dispose();
+    const unbindDrag = bindSourceSelectionDrag(code, container.current!, () =>
+      contextAction.current.selectedReference(),
+    );
+    return () => {
+      action.dispose();
+      unbindDrag();
+    };
   }, [viewId, Boolean(addAgentContext), addSelectionLabel]);
 
   useLayoutEffect(() => {

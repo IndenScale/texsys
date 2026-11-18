@@ -44,6 +44,20 @@ export function isNewAgentSessionShortcut(event: KeyboardEvent, mac: boolean): b
   );
 }
 
+export function agentSelectionKeys(mac: boolean): string[] {
+  return mac ? ["⇧", "⌘", "Y"] : ["Ctrl", "Shift", "Y"];
+}
+
+export function isAgentSelectionShortcut(event: KeyboardEvent, mac: boolean): boolean {
+  return (
+    event.code === "KeyY" &&
+    event.shiftKey &&
+    !event.altKey &&
+    event.metaKey === mac &&
+    event.ctrlKey === !mac
+  );
+}
+
 const sourceEditCommands = [
   { id: "editor.undo", label: "撤销", keywords: "Undo" },
   { id: "editor.redo", label: "重做", keywords: "Redo 恢复" },
