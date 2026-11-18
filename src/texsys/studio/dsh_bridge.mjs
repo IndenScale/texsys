@@ -8,7 +8,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const EFFORT_LABELS = {
   off: "Off",
@@ -84,6 +84,17 @@ async function loadBuiltinPiAi(dshExecutable) {
     // Built-in catalog unavailable (for example, synthetic test executable).
   }
   return () => [];
+}
+
+function hasAutoReview(dshExecutable) {
+  try {
+    createRequire(fs.realpathSync(dshExecutable)).resolve(
+      "@deepseek-ai/dsh-experimental-auto-review",
+    );
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function hasGoalTool(dshExecutable) {
@@ -417,7 +428,7 @@ function writeAtomic(filePath, content) {
   fs.renameSync(tmp, filePath);
 }
 
-function buildPatches(providers, defaultRoute, patchDir) {
+function buildPatches(providers, defaultRoute, patchDir, autoReview) {
   const base = [];
   if (Object.keys(providers).length > 0) {
     base.push({ id: "llm-pi-ai", name: "@deepseek-ai/dsh-llm-pi-ai", config: { providers } });
@@ -427,6 +438,17 @@ function buildPatches(providers, defaultRoute, patchDir) {
     base.push({ id: "acp", config: defaultRoute });
   }
 
+  base.push({
+    insert: [
+      ...(autoReview
+        ? [{ id: "auto-review", name: "@deepseek-ai/dsh-experimental-auto-review" }]
+        : []),
+      {
+        id: "texsys-session-permission",
+        name: fileURLToPath(new URL("./dsh_permissions.mjs", import.meta.url)),
+      },
+    ],
+  });
   const agentPatch = [...base];
   const askPatch = [
     ...base,
@@ -453,6 +475,7 @@ function buildPatches(providers, defaultRoute, patchDir) {
       "tool-goal",
       "tool-plugin-manager",
       "tool-working-directory",
+      "tool-web",
     ].map((id) => ({ id, disabled: true })),
   ];
   const teamPatch = [
@@ -483,14 +506,21 @@ function buildPatches(providers, defaultRoute, patchDir) {
     },
   ];
 
-  const paths = {
-    agent: path.join(patchDir, "patch-agent.yml"),
-    ask: path.join(patchDir, "patch-ask.yml"),
-    team: path.join(patchDir, "patch-team.yml"),
+  const variants = {
+    agent: agentPatch,
+    ask: askPatch,
+    team: teamPatch,
+    full: agentPatch,
+    // Direct effects in PTC run_code are outside the review pipeline.
+    ...(autoReview ? { auto: [...agentPatch, { id: "tool-executor-ptc", disabled: true }] } : {}),
   };
-  writeAtomic(paths.agent, JSON.stringify(agentPatch, null, 2) + "\n");
-  writeAtomic(paths.ask, JSON.stringify(askPatch, null, 2) + "\n");
-  writeAtomic(paths.team, JSON.stringify(teamPatch, null, 2) + "\n");
+  const paths = Object.fromEntries(
+    Object.entries(variants).map(([mode, patch]) => {
+      const file = path.join(patchDir, `patch-${mode}.yml`);
+      writeAtomic(file, JSON.stringify(patch, null, 2) + "\n");
+      return [mode, file];
+    }),
+  );
   return paths;
 }
 
@@ -508,7 +538,7 @@ async function main() {
     getBuiltinModels,
     preferredRoute,
   );
-  const patches = buildPatches(providers, defaultRoute, patchDir);
+  const patches = buildPatches(providers, defaultRoute, patchDir, hasAutoReview(dshExecutable));
   process.stdout.write(
     JSON.stringify({
       defaultRoute,

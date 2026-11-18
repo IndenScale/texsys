@@ -8,9 +8,10 @@ export type AgentKernel = {
   available: boolean;
   reason: string;
   goalTool?: boolean;
+  permissionModes?: ("auto" | "full")[];
 };
 
-export type AgentMode = "agent" | "ask" | "team";
+export type AgentMode = "agent" | "ask" | "team" | "auto" | "full";
 
 export type ModelMeta = {
   providerName?: string;
@@ -349,7 +350,11 @@ function applyUpdate(next: Transcript, update: Record<string, unknown>, seq: num
   if (
     kind === "usage_update" &&
     typeof update.used === "number" &&
-    typeof update.size === "number"
+    Number.isFinite(update.used) &&
+    update.used >= 0 &&
+    typeof update.size === "number" &&
+    Number.isFinite(update.size) &&
+    update.size > 0
   ) {
     next.usage = { used: update.used, size: update.size };
   }

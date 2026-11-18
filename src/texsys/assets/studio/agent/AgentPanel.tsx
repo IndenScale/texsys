@@ -99,8 +99,25 @@ function parseCommand(text: string) {
   return match && { name: match[1].toLowerCase(), args: match[2]?.trim() ?? "" };
 }
 
+const PERMISSION_MODES = [
+  { value: "agent", label: "请求批准", icon: "shield", detail: "工作区内执行，必要时请求批准" },
+  {
+    value: "auto",
+    label: "帮我批准",
+    icon: "shield",
+    detail: "在完整访问下审查工具调用，必要时请求批准（实验性）",
+  },
+  {
+    value: "full",
+    label: "完全访问",
+    icon: "shield",
+    detail: "容器内文件和网络访问不经智能体审批",
+  },
+  { value: "ask", label: "只读", icon: "lock", detail: "仅允许读取文件" },
+] as const;
+
 const isValidMode = (value: unknown): value is AgentMode =>
-  value === "agent" || value === "ask" || value === "team";
+  value === "team" || PERMISSION_MODES.some((item) => item.value === value);
 
 function readStorage(key: string, storage: Storage | undefined = globalThis.localStorage) {
   try {
@@ -1491,7 +1508,6 @@ export function AgentPanel({
     return t(value.key, value.values);
   };
 
-  const readOnly = activeMode === "ask";
   const hasConversation = transcript.items.length > 0 || Boolean(queued);
   const working = busy && (Boolean(queued) || transcript.items.at(-1)?.kind === "user");
   const canSend = Boolean(draft.trim()) && kernel?.available !== false;
@@ -1502,11 +1518,28 @@ export function AgentPanel({
     : workspace === "project"
       ? t("有什么想问的？@ 提及，/ 使用命令")
       : t("有什么想问的？/ 使用命令");
+  const permissionMode =
+    PERMISSION_MODES.find((item) => item.value === activeMode) ?? PERMISSION_MODES[0];
+  const availablePermissions = PERMISSION_MODES.filter(
+    ({ value }) => value === "agent" || value === "ask" || kernel?.permissionModes?.includes(value),
+  );
   const occupancy = transcript.usage;
   const capacity =
     occupancy?.size ??
     models?.choices.find((choice) => choice.value === models?.currentValue)?.meta?.contextWindow;
+  // Before the first completed turn there is no conversation usage to report.
+  const hasCompletedTurn = transcript.items.some((item) => item.kind === "agent");
+  const usedTokens = occupancy?.used ?? (hasCompletedTurn ? undefined : 0);
+  const percent =
+    usedTokens !== undefined && capacity && capacity > 0
+      ? Math.min(100, Math.round((100 * usedTokens) / capacity))
+      : undefined;
   const usageLabel = t("上下文窗口");
+  const countLabel = (value: number) => {
+    const [divisor, suffix] =
+      value >= 1_000_000 ? [1_000_000, "m"] : value >= 1000 ? [1000, "k"] : [1, ""];
+    return (value / divisor).toLocaleString(locale, { maximumFractionDigits: 1 }) + suffix;
+  };
 
   return (
     <div className="agent-panel" data-workspace={workspace} data-mode={activeMode}>
@@ -1761,9 +1794,10 @@ export function AgentPanel({
               />
               <PermissionPicker
                 buttonRef={permissionBtn}
-                icon={readOnly ? "lock" : "shield"}
-                label={t(readOnly ? "只读" : "请求批准")}
+                icon={permissionMode.icon}
+                label={t(permissionMode.label)}
                 title={t("会话权限")}
+                data-permission={permissionMode.value}
                 expanded={permissionOpen}
                 disabled={busy || state === "starting" || kernel?.available === false}
                 onClick={() => {
@@ -1777,7 +1811,7 @@ export function AgentPanel({
             <div className="ag-composer-toolbar-end">
               <UsageRing
                 buttonRef={usageBtn}
-                used={occupancy?.used}
+                used={usedTokens}
                 size={capacity}
                 label={usageLabel}
                 expanded={usageOpen}
@@ -1930,20 +1964,22 @@ export function AgentPanel({
         label={t("应如何批准智能体操作？")}
         className="ag-permission-menu"
       >
-        <MenuLabel>{t("应如何批准智能体操作？")}</MenuLabel>
         <div role="listbox" aria-label={t("会话权限")}>
-          {(["agent", "ask"] as const).map((item) => (
+          {availablePermissions.map((item) => (
             <MenuItem
-              key={item}
-              icon={item === "ask" ? "lock" : "shield"}
-              label={t(item === "ask" ? "只读" : "请求批准")}
-              detail={t(item === "ask" ? "仅允许读取文件" : "需要批准时始终询问")}
-              checked={(item === "ask") === readOnly}
+              key={item.value}
+              icon={item.icon}
+              label={t(item.label)}
+              title={t(item.detail)}
+              data-permission={item.value}
+              checked={item.value === permissionMode.value}
               onClick={() => {
                 setPermissionOpen(false);
-                void selectMode(item)
-                  .then(() => setError(""))
-                  .catch((cause) => setError(message(cause)));
+                if (item.value !== permissionMode.value) {
+                  void selectMode(item.value)
+                    .then(() => setError(""))
+                    .catch((cause) => setError(message(cause)));
+                }
                 focusInput();
               }}
             />
@@ -1960,27 +1996,35 @@ export function AgentPanel({
         className="ag-usage-menu"
       >
         <MenuLabel>{usageLabel}</MenuLabel>
-        {occupancy && occupancy.size > 0 ? (
-          <>
-            <p>
-              {t("{percent}% 已用", {
-                percent: Math.round((100 * occupancy.used) / occupancy.size),
-              })}
-            </p>
-            <p>
-              {t("上下文已用 {used} / {size} tokens", {
-                used: occupancy.used.toLocaleString(locale),
-                size: occupancy.size.toLocaleString(locale),
-              })}
-            </p>
-          </>
-        ) : (
-          <p>
-            {capacity
-              ? t("窗口容量 {size} tokens，尚无用量数据", { size: capacity.toLocaleString(locale) })
-              : t("尚无上下文用量数据")}
-          </p>
-        )}
+        <p className="ag-usage-percent">
+          {percent !== undefined
+            ? t("{percent}% 已用", { percent })
+            : usedTokens === undefined
+              ? t("正在读取用量")
+              : t("模型未报告容量")}
+        </p>
+        <p
+          className="ag-usage-tokens"
+          title={
+            capacity && usedTokens !== undefined
+              ? t("已用 {used} Token，共 {size} Token", {
+                  used: usedTokens.toLocaleString(locale),
+                  size: capacity.toLocaleString(locale),
+                })
+              : undefined
+          }
+        >
+          {usedTokens !== undefined
+            ? capacity
+              ? t("已用 {used} Token，共 {size} Token", {
+                  used: countLabel(usedTokens),
+                  size: countLabel(capacity),
+                })
+              : t("已用 {used} Token", { used: countLabel(usedTokens) })
+            : capacity
+              ? t("共 {size} Token", { size: countLabel(capacity) })
+              : t("等待模型报告 Token")}
+        </p>
       </Popover>
 
       <Popover

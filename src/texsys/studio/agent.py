@@ -46,7 +46,12 @@ MAX_HISTORY_BYTES = 16 * 1024 * 1024
 STDERR_LINES = 80
 PROTECTED_PARTS = {".git", ".hg", ".svn"}
 PERSISTED_EVENTS = {"configured", "mode", "user", "update", "fs", "terminal", "permission", "permission_resolved", "turn_end"}
-VALID_MODES = ("agent", "ask", "team")
+VALID_MODES = ("agent", "ask", "team", "auto", "full")
+NATIVE_PRESETS = {
+  "agent": "workspace-write", "team": "workspace-write", "ask": "read-only",
+  "auto": "auto", "full": "danger-full-access",
+}
+PERMISSION_READY = "texsys-permission-ready "
 SESSION_ID = re.compile(r"^[0-9a-f]{32}$")
 
 KERNEL_ID = "deepseek-harness"
@@ -391,6 +396,8 @@ class AcpConnection:
     self.lock = threading.Lock()
     self.write_lock = threading.Lock()
     self.stderr = []
+    self.permission_attested = threading.Event()
+    self.permission_facts = {}
     self.closed = threading.Event()
 
   def start(self):
@@ -411,7 +418,13 @@ class AcpConnection:
   def _read_stderr(self):
     for raw in self.process.stderr:
       line = raw.decode("utf-8", "replace").rstrip()
-      if line:
+      if line.startswith(PERMISSION_READY):
+        facts = line[len(PERMISSION_READY):].split()
+        if len(facts) in {2, 4}:
+          with self.lock:
+            self.permission_facts[tuple(facts[:2])] = facts[2:]
+          self.permission_attested.set()
+      elif line:
         with self.lock:
           self.stderr.append(line[:2000])
           del self.stderr[:-STDERR_LINES]
@@ -633,12 +646,36 @@ class AgentSession:
     self.pending_history = []
     self.connection = self._make_connection()
 
+  def _check_permission_available(self, mode):
+    if (self.definition.is_dsh() and mode not in self.patches) or (
+        not self.definition.is_dsh() and mode in {"auto", "full"}):
+      raise AgentError("当前智能体不支持此权限。")
+
+  def _confirm_permission(self):
+    if not self.definition.is_dsh():
+      return
+    expected = (self.acp_session, NATIVE_PRESETS[self.mode])
+    self.connection.permission_attested.wait(3)
+    with self.connection.lock:
+      snapshot = self.connection.permission_facts.get(expected)
+    if snapshot is None:
+      raise AgentError("DeepSeek Harness 未确认会话权限。")
+    if len(snapshot) == 2 and all(value.isascii() and value.isdecimal() for value in snapshot):
+      used, size = map(int, snapshot)
+      if size > 0:
+        self.emit("update", update={"sessionUpdate": "usage_update", "used": used, "size": size})
+
   def _definition_for_mode(self) -> AgentDefinition:
-    patch = self.patches.get(self.mode) if self.definition.is_dsh() else None
     if not self.definition.is_dsh():
       return self.definition
-    # Pin the process preset to the policy shown in the composer.
-    env = {**self.definition.env, "DSH_PERMISSION_MODE": "read-only" if self.mode == "ask" else "workspace-write"}
+    patch = self.patches.get(self.mode)
+    process_default = NATIVE_PRESETS[self.mode]
+    if process_default == "auto":
+      process_default = "workspace-write"
+    env = {
+      **self.definition.env, "DSH_PERMISSION_MODE": process_default,
+      "TEXSYS_SESSION_PERMISSION": NATIVE_PRESETS[self.mode],
+    }
     command = [*self.definition.command, "--patch", patch] if patch else list(self.definition.command)
     return AgentDefinition(id=self.definition.id, name=self.definition.name, command=command, env=env)
 
@@ -752,6 +789,7 @@ class AgentSession:
     threading.Thread(target=self._start, daemon=True, name="acp-start").start()
 
   def _connect(self, *, resume: bool):
+    self._check_permission_available(self.mode)
     self.connection.start()
     result = self.connection.request("initialize", {
       "protocolVersion": PROTOCOL_VERSION,
@@ -781,6 +819,7 @@ class AgentSession:
     self.acp_session = result.get("sessionId")
     if not isinstance(self.acp_session, str):
       raise AgentError("DeepSeek Harness 没有返回会话标识。")
+    self._confirm_permission()
     self.emit("configured", configOptions=result.get("configOptions") or [])
     self.mode_switching = False
     self.set_state("ready")
@@ -793,6 +832,7 @@ class AgentSession:
       raise AgentError("历史记录缺少 DeepSeek Harness 会话标识。")
     result = self.connection.request("session/resume", {"sessionId": self.acp_session, "cwd": str(self.cwd),
                                                         "mcpServers": []}, timeout=120) or {}
+    self._confirm_permission()
     if isinstance(result.get("configOptions"), list) and result["configOptions"]:
       self.emit("configured", configOptions=result["configOptions"])
     self.mode_switching = False
@@ -863,6 +903,7 @@ class AgentSession:
 
   def set_mode(self, mode) -> dict:
     mode = _validate_mode(mode)
+    self._check_permission_available(mode)
     with self.condition:
       self.condition.wait_for(lambda: self.state != "starting" or self.closed, timeout=10)
       if self.closed:
@@ -1132,7 +1173,8 @@ class AgentService:
       for rel in files
     )
     patch_dir = patches_path()
-    signature = (executable, str(dsh_home), str(patch_dir), bridge.stat().st_mtime_ns, mtimes,
+    signature = (executable, str(dsh_home), str(patch_dir), bridge.stat().st_mtime_ns,
+                 bridge.with_name("dsh_permissions.mjs").stat().st_mtime_ns, mtimes,
                  tuple(sorted(kernel.env.items())))
     with self.bridge_lock:
       cached = self.bridge_cache
@@ -1231,7 +1273,10 @@ class AgentService:
       history.sort(key=lambda item: item["updated_at"] or 0, reverse=True)
       diagnostics = [*diagnostics, *self.history.diagnostics]
     return {
-      "kernel": {**kernel.public(), "goalTool": bridge.get("goalTool") is True},
+      "kernel": {
+        **kernel.public(), "goalTool": bridge.get("goalTool") is True,
+        "permissionModes": [mode for mode in ("auto", "full") if mode in (bridge.get("patches") or {})],
+      },
       "catalog": {
         "configOptions": bridge.get("configOptions") or [],
         "modelMeta": bridge.get("modelMeta") or {},

@@ -227,6 +227,7 @@ function backend({ available = true, history = [], goalTool = true } = {}) {
           command: "dsh --profile acp",
           available,
           goalTool,
+          permissionModes: ["auto", "full"],
           reason: available ? "" : "未找到命令 dsh。",
         },
         ...(available
@@ -447,11 +448,25 @@ test("the plus command applies Plan in read-only and permissions can be restored
   await flush();
 
   await click($(".ag-permission-picker"));
-  await click(
-    $$(".ag-permission-menu [role=option]").find((item) => item.textContent.startsWith("请求批准")),
+  assert.deepEqual(
+    $$(".ag-permission-menu [role=option]").map((item) => item.textContent),
+    ["请求批准", "帮我批准", "完全访问", "只读"],
   );
+  await click($(".ag-permission-menu [data-permission=auto]"));
   await flush();
-  assert.deepEqual(api.posts("/api/agent/mode"), [{ session: "s1", mode: "agent" }]);
+  assert.equal($(".ag-permission-picker").textContent.trim(), "帮我批准");
+  await click($(".ag-permission-picker"));
+  await click($(".ag-permission-menu [data-permission=full]"));
+  await flush();
+  assert.equal($(".ag-permission-picker").textContent.trim(), "完全访问");
+  await click($(".ag-permission-picker"));
+  await click($(".ag-permission-menu [data-permission=agent]"));
+  await flush();
+  assert.deepEqual(api.posts("/api/agent/mode"), [
+    { session: "s1", mode: "auto" },
+    { session: "s1", mode: "full" },
+    { session: "s1", mode: "agent" },
+  ]);
   assert.equal($(".ag-permission-picker").textContent.trim(), "请求批准");
 
   await type("/go");
@@ -469,7 +484,8 @@ test("the paperclip triggers the native file input, attaches only on send, and u
   await mount(t);
   await flush();
   await click(button("上下文窗口"));
-  assert.match($(".ag-usage-menu").textContent, /尚无用量数据/);
+  assert.equal($(".ag-usage-percent").textContent, "0% 已用");
+  assert.equal($(".ag-usage-tokens").textContent, "已用 0 Token，共 1m Token");
   await type("对比文件");
   const input = $(".ag-attachment-input");
   let pickerInvocations = 0;
@@ -501,7 +517,9 @@ test("the paperclip triggers the native file input, attaches only on send, and u
   );
   await flush();
   await click(button("上下文窗口"));
-  assert.match($(".ag-usage-menu").textContent, /25% 已用/);
+  assert.equal($(".ag-usage-percent").textContent, "25% 已用");
+  assert.equal($(".ag-usage-tokens").textContent, "已用 2.5k Token，共 10k Token");
+  assert.equal($(".ag-usage-tokens").title, "已用 2,500 Token，共 10,000 Token");
 });
 
 test("Enter starts kernel session with attached context", async (t) => {
