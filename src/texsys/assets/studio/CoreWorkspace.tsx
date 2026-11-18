@@ -3233,17 +3233,17 @@ export function CoreWorkspaceProvider({
         <div className="core-welcome-logo" aria-hidden="true">
           <svg
             viewBox="0 0 32 32"
-            width="92"
-            height="92"
+            width="136"
+            height="136"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+            strokeWidth="2.2"
+            strokeLinecap="butt"
             strokeLinejoin="round"
           >
             <rect x="3" y="3" width="8" height="8" rx="1.5" />
             <rect x="21" y="21" width="8" height="8" rx="1.5" />
-            <path d="M11 7h14v14M7 11v14h14" />
+            <path d="M11 7h12.5A1.5 1.5 0 0 1 25 8.5V21M7 11v12.5A1.5 1.5 0 0 0 8.5 25H21" />
           </svg>
         </div>
         <div className="core-welcome-shortcuts">

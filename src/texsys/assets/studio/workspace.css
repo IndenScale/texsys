@@ -710,14 +710,17 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 32px;
   padding: 28px 28px 48px;
-  color: var(--ui-text-muted);
+  color: #737373;
   user-select: none;
 }
 .core-welcome-logo {
   display: inline-flex;
-  color: color-mix(in srgb, var(--ui-text) 14%, transparent);
+  color: #dedede;
+}
+.core-editor-surface.no-tabs .core-welcome-logo {
+  color: #d2d5d8;
 }
 .core-welcome-shortcuts {
   display: flex;
@@ -732,14 +735,20 @@
   gap: 24px;
   font-size: 13px;
   line-height: 20px;
-  color: color-mix(in srgb, var(--ui-text-muted) 88%, transparent);
+  color: #737373;
 }
 .core-welcome-shortcut span {
+  color: #737373;
   white-space: nowrap;
 }
+.core-welcome .keycaps kbd {
+  background: #f2f2f2;
+  border-color: #e0e0e0;
+  color: #737373;
+}
 .core-editor-surface.no-tabs .core-welcome .keycaps kbd {
-  background: rgba(255, 255, 255, 0.65);
-  border-color: #d6dde2;
+  background: rgba(255, 255, 255, 0.7);
+  border-color: #dcdcdc;
 }
 .core-diff-document {
   height: 100%;

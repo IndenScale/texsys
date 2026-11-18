@@ -346,8 +346,14 @@ test("new agent session shortcut matches Command+L on macOS and Ctrl+L elsewhere
   assert.deepEqual(newAgentSessionKeys(false), ["Ctrl", "L"]);
   assert.equal(isNewAgentSessionShortcut(commandL, true), true);
   assert.equal(isNewAgentSessionShortcut({ ...commandL, shiftKey: true }, true), false);
-  assert.equal(isNewAgentSessionShortcut({ ...commandL, metaKey: false, ctrlKey: true }, true), false);
-  assert.equal(isNewAgentSessionShortcut({ ...commandL, metaKey: false, ctrlKey: true }, false), true);
+  assert.equal(
+    isNewAgentSessionShortcut({ ...commandL, metaKey: false, ctrlKey: true }, true),
+    false,
+  );
+  assert.equal(
+    isNewAgentSessionShortcut({ ...commandL, metaKey: false, ctrlKey: true }, false),
+    true,
+  );
 });
 const { visibleMenuCount } = load("src/texsys/assets/studio/menuLayout.ts");
 test("titlebar menu overflow reserves More and keeps an ordered visible prefix", () => {
