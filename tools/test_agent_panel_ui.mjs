@@ -408,7 +408,7 @@ test("header has 3 direct actions without ⋯ menu, hero omits invented logo, an
   assert.match(text(), /看清系统/);
   assert.match($(".ag-hero-title").textContent, /验证每一次修改/);
   assert.equal($(".ag-hero-accent").textContent, "验证");
-  assert.ok(button("解释 room.json 的作用与结构"));
+  assert.equal($(".ag-suggestion"), null, "standard mode has no task suggestions");
   assert.equal($(".ag-input").placeholder, "规划与修改，@ 添加上下文，/ 使用命令");
   assert.doesNotMatch(text(), /Harness|默认权限|本会话自动批准工具授权|用量|Credit|倍/);
   assert.equal($(".ag-mode-picker .ag-picker-label").textContent.trim(), "智能体");
@@ -468,13 +468,11 @@ test("mode picker shows hover descriptions, switches hero and posts /api/agent/m
   assert.equal($(".ag-mode-picker").textContent.trim(), "智能体");
 });
 
-test("suggestions fill composer and Enter starts kernel session with attached context", async (t) => {
+test("Enter starts kernel session with attached context", async (t) => {
   const api = backend();
   reset();
   await mount(t);
   await flush();
-  await click(button("运行构建，解读失败的检查"));
-  assert.equal($(".ag-input").value, "运行构建，解读失败的检查");
   assert.equal(api.posts("/api/agent/prompt").length, 0);
 
   await type("检查冷通道温度");

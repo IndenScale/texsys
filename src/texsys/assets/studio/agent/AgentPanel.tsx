@@ -197,59 +197,24 @@ type MenuState =
 function Hero({
   workspace,
   mode,
-  activeFile,
   unavailable,
   diagnostics,
   suggest,
 }: {
   workspace: "project" | "empty";
   mode: AgentMode;
-  activeFile?: string;
   unavailable?: string;
   diagnostics: string[];
   suggest: (text: string) => void;
 }) {
   const suggestions =
-    workspace === "project"
-      ? mode === "team"
-        ? [
-            { icon: "team", label: t("多专业协同设计与参数核算") },
-            { icon: "search", label: t("工程技术方案对比调研") },
-            { icon: "settings", label: t("复杂检查失败联合诊断与修复") },
-          ]
-        : mode === "ask"
-          ? [
-              ...(activeFile
-                ? [
-                    {
-                      icon: "file",
-                      label: t("解释 {name} 的作用与结构", {
-                        name: activeFile.split("/").at(-1) ?? activeFile,
-                      }),
-                    },
-                  ]
-                : []),
-              { icon: "list", label: t("梳理当前工程的系统架构与检查规则") },
-              { icon: "info", label: t("解读最近一次构建诊断结果") },
-            ]
-          : [
-              ...(activeFile
-                ? [
-                    {
-                      icon: "file",
-                      label: t("解释 {name} 的作用与结构", {
-                        name: activeFile.split("/").at(-1) ?? activeFile,
-                      }),
-                    },
-                  ]
-                : []),
-              { icon: "play", label: t("运行构建，解读失败的检查") },
-              { icon: "branch", label: t("评估当前修改的影响范围") },
-            ]
-      : [
-          { icon: "sparkles", label: t("梳理一个数据中心暖通方案的设计步骤") },
-          { icon: "code", label: t("解释一段工程计算脚本") },
-        ];
+    mode === "team"
+      ? [
+          { icon: "team", label: t("多专业协同设计与参数核算") },
+          { icon: "search", label: t("工程技术方案对比调研") },
+          { icon: "settings", label: t("复杂检查失败联合诊断与修复") },
+        ]
+      : [];
   return (
     <div className="ag-hero">
       {mode === "team" ? (
@@ -306,19 +271,21 @@ function Hero({
           <code>npm install -g @deepseek-ai/dsh</code>
         </div>
       ) : (
-        <div className="ag-suggestions">
-          {suggestions.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              className="ag-suggestion"
-              onClick={() => suggest(item.label)}
-            >
-              <Icon name={item.icon} size={14} />
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </div>
+        mode === "team" && (
+          <div className="ag-suggestions">
+            {suggestions.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                className="ag-suggestion"
+                onClick={() => suggest(item.label)}
+              >
+                <Icon name={item.icon} size={14} />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        )
       )}
       {diagnostics.length > 0 && (
         <div className="ag-hero-notice" role="status">
@@ -1475,7 +1442,6 @@ export function AgentPanel({
             <Hero
               workspace={workspace}
               mode={activeMode}
-              activeFile={activeFile}
               unavailable={unavailable}
               diagnostics={service?.diagnostics ?? []}
               suggest={(text) => {
