@@ -369,7 +369,7 @@ export function PermissionPicker({
       aria-haspopup="dialog"
       aria-expanded={expanded}
     >
-      <Icon name={icon} size={13} />
+      <Icon name={icon} size={icon === "hand" ? 18 : 13} strokeWidth={icon === "hand" ? 2 : 1.5} />
       <span className="ag-picker-label">{label}</span>
     </button>
   );
