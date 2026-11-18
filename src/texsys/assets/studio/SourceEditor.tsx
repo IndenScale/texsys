@@ -510,7 +510,7 @@ export function SourceEditor({
     const modelChange = code.onDidChangeModel(layoutWidget);
     const mouseDown = code.onMouseDown(({ event, target }) => {
       if (!event.leftButton || target.type === editor.MouseTargetType.CONTENT_WIDGET) return;
-      // The floating action must not intercept the next line during mouse selection.
+      // Keep pointer hit testing on the text until mouse selection ends.
       selectingWithMouse = true;
       layoutWidget();
     });
