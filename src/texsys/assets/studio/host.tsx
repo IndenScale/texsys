@@ -1,3 +1,4 @@
+import "./monaco-locale";
 import { EditorTitlebarActions } from "./EditorTabRow";
 import React, { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -77,7 +78,9 @@ async function api<T>(path: string, body?: unknown, signal?: AbortSignal): Promi
   });
   const data = await response.json();
   if (!response.ok)
-    throw new Error(localizeError(data.error ?? `Request failed: ${response.status}`));
+    throw new Error(
+      data.error ? localizeError(data.error) : t("请求失败（HTTP {0}）。", { 0: response.status }),
+    );
   return data as T;
 }
 
@@ -207,7 +210,9 @@ function TaskPanel({
               )}
             </div>
             {(job.message || job.result?.message) && (
-              <p className="error-text">{job.message ?? job.result?.message}</p>
+              <p className="error-text">
+                {localizeError(job.message ?? job.result?.message ?? "")}
+              </p>
             )}
             <pre>{log || t("正在准备执行日志…")}</pre>
           </div>

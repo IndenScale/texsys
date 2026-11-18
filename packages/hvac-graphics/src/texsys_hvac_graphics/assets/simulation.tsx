@@ -300,10 +300,11 @@ export function RunPanel({
       <details className="run-checks" open={onLocateAssertion ? true : undefined}>
         <summary>{t("守恒与性能检查")}</summary>
         <div>
-          {t("质量残差")}
-          {result.checks.mass_residual_kg_s.toExponential(2)}
-          {t("kg/s；能量残差")} {result.checks.energy_residual_w.toExponential(2)}
-          {t("W；积分能量误差")} {result.checks.integrated_energy_error_j.toExponential(2)} J。
+          {t("质量残差 {0} kg/s；能量残差 {1} W；积分能量误差 {2} J。", {
+            0: result.checks.mass_residual_kg_s.toExponential(2),
+            1: result.checks.energy_residual_w.toExponential(2),
+            2: result.checks.integrated_energy_error_j.toExponential(2),
+          })}
         </div>
         {result.assertions.map((assertion, i) => (
           <div

@@ -1,5 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { localizeJsonDiagnostic } from "./monaco-locale";
 import {
   editor,
   KeyCode,
@@ -32,7 +33,7 @@ import "monaco-editor/languages/definitions/python/register.js";
 import "monaco-editor/languages/definitions/shell/register.js";
 import "monaco-editor/languages/definitions/xml/register.js";
 import "monaco-editor/languages/definitions/yaml/register.js";
-import { t } from "./i18n";
+import { getLocale, t } from "./i18n";
 import {
   type AgentContextReference,
   registerAgentSelectionAction,
@@ -53,6 +54,27 @@ import {
 globalThis.MonacoEnvironment = {
   getWorker: (_id, label) => (label === "json" ? new JsonWorker() : new EditorWorker()),
 };
+
+if (getLocale() === "zh-CN") {
+  editor.onDidChangeMarkers((resources) => {
+    for (const resource of resources) {
+      const model = editor.getModel(resource);
+      if (model?.getLanguageId() !== "json") continue;
+      const markers = editor.getModelMarkers({ owner: "json", resource });
+      const localized = markers.map((marker) => localizeJsonDiagnostic(marker.message));
+      if (markers.some((marker, index) => marker.message !== localized[index])) {
+        editor.setModelMarkers(
+          model,
+          "json",
+          markers.map((marker, index) => ({
+            ...marker,
+            message: localized[index],
+          })),
+        );
+      }
+    }
+  });
+}
 
 const markdownPunctuation = Object.fromEntries(
   [..."，。！？；：、（）【】《》〈〉「」『』“”‘’…—"].map(

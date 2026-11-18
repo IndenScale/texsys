@@ -583,7 +583,7 @@ export function SourceControl({
                 title={t("{0}\n{1} · {2}\n{3}\n查看当前管理范围在此提交中的差异", {
                   "0": commit.subject,
                   "1": commit.author,
-                  "2": new Date(commit.date).toLocaleString(),
+                  "2": new Date(commit.date).toLocaleString(getLocale()),
                   "3": commit.id,
                 })}
                 onClick={() => void openCommit(commit.id)}

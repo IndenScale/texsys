@@ -2,7 +2,7 @@ import { editorActionsOptions, tabBarOptions } from "./editor-tab-menu";
 import React, { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Select } from "./atomstudio/primitives";
 import { AiConnectionSettings } from "./AiConnectionSettings";
-import { defaultLocale, setLocale, t, translate, useLocale } from "./i18n";
+import { defaultLocale, saveLocale, t, translate, useLocale } from "./i18n";
 import { titlebarGroups, type TitlebarGroup } from "./layout-preferences";
 import type { WorkbenchProps } from "./sdk";
 import {
@@ -101,7 +101,7 @@ const titlebarDescriptions: Record<TitlebarGroup, string> = {
 };
 
 const aiDescription = "配置模型或 Agent 网关。保存连接后可测试。";
-const browserScope = "改动立即生效，保存在此浏览器。";
+const browserScope = "改动保存在此浏览器。";
 const aiScope = "由本机保存，适用于所有项目。";
 
 function matchesSearch(query: string[], ...messages: string[]) {
@@ -166,6 +166,8 @@ export function Settings({
   categoryRequest?: { category: Category; token: number; query?: string };
 }) {
   const locale = useLocale();
+  const [requestedLocale, setRequestedLocale] = useState(locale);
+  const [localeSaveFailed, setLocaleSaveFailed] = useState(false);
   const headingId = useId();
   const searchInput = useRef<HTMLInputElement>(null);
   const [category, setCategory] = useState<Category>("common");
@@ -200,12 +202,35 @@ export function Settings({
       id: "locale",
       category: "general",
       label: "显示语言",
-      description: "选择 Tex Studio 的界面语言。",
+      description: "界面和源码编辑器在重新加载工作台后切换语言。",
       keywords: "locale language",
       common: true,
-      modified: locale !== defaultLocale,
-      reset: () => setLocale(defaultLocale),
-      control: displayLanguage(locale, setLocale),
+      modified: requestedLocale !== defaultLocale,
+      reset: () => {
+        setRequestedLocale(defaultLocale);
+        setLocaleSaveFailed(false);
+      },
+      control: (props) => (
+        <>
+          {displayLanguage(requestedLocale, (next) => {
+            setRequestedLocale(next);
+            setLocaleSaveFailed(false);
+          })(props)}
+          {requestedLocale !== locale && (
+            <button
+              className="settings-button"
+              type="button"
+              onClick={() => {
+                if (saveLocale(requestedLocale)) window.location.reload();
+                else setLocaleSaveFailed(true);
+              }}
+            >
+              {t("应用并重新加载")}
+            </button>
+          )}
+          {localeSaveFailed && <span role="alert">{t("无法在此浏览器中保存显示语言。")}</span>}
+        </>
+      ),
     },
     preference(
       "autoSave",

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { t } from "./i18n";
+import { getLocale, t } from "./i18n";
 import { Icon } from "./ui";
 import { Button } from "./atomstudio/primitives";
 import { MarkdownPreview } from "./MarkdownPreview";
@@ -88,11 +88,11 @@ const compatibility = {
   manifest: "Open VSX 未提供此版本的扩展清单",
   unavailable: "当前版本没有可下载的 VSIX",
 };
-const downloadsFormat = new Intl.NumberFormat(undefined, {
+const downloadsFormat = new Intl.NumberFormat(getLocale(), {
   notation: "compact",
   maximumFractionDigits: 0,
 });
-const ratingFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 });
+const ratingFormat = new Intl.NumberFormat(getLocale(), { maximumFractionDigits: 1 });
 const toolsKey = "texsys.studio.extensions.hiddenSearchTools";
 type SearchTool = "clear" | "filter";
 function readHiddenTools(): SearchTool[] {
@@ -1304,7 +1304,7 @@ function ExtensionDetails({
         <div>
           <h1>
             {entry.name}
-            {release && <span className="extension-release-tag">pre-release</span>}
+            {release && <span className="extension-release-tag">{t("预发行版")}</span>}
           </h1>
           <p className="extension-detail-meta">
             <span>
@@ -1323,7 +1323,7 @@ function ExtensionDetails({
             {!!entry.downloads && (
               <span>
                 <Icon name="download" size={15} />
-                {entry.downloads.toLocaleString()}
+                {entry.downloads.toLocaleString(getLocale())}
               </span>
             )}
             {rating != null && (
@@ -1335,7 +1335,7 @@ function ExtensionDetails({
                     </span>
                   ))}
                 </span>
-                {reviews != null && `(${reviews.toLocaleString()})`}
+                {reviews != null && `(${reviews.toLocaleString(getLocale())})`}
               </span>
             )}
           </p>
@@ -1549,7 +1549,7 @@ function ExtensionDetails({
                     {detail.publishedAt && (
                       <div>
                         <dt>{t("发布时间")}</dt>
-                        <dd>{new Date(detail.publishedAt).toLocaleDateString()}</dd>
+                        <dd>{new Date(detail.publishedAt).toLocaleDateString(getLocale())}</dd>
                       </div>
                     )}
                   </dl>

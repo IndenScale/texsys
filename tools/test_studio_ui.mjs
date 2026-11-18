@@ -735,9 +735,7 @@ test("search preview preserves whitespace that is itself a match", () => {
   );
 });
 
-const { parseLocale, translate, getLocale, setLocale, t, localizeError } = load(
-  "src/texsys/assets/studio/i18n.ts",
-);
+const { parseLocale, translate, t } = load("src/texsys/assets/studio/i18n.ts");
 const { englishMessages } = load("src/texsys/assets/studio/messages.ts");
 
 test("locale selection accepts supported values and defaults malformed preferences to Chinese", () => {
@@ -762,27 +760,6 @@ test("translations preserve identifiers, literal replacement text, and optional 
   }
   assert.equal(translate("en", "关闭 {0}"), "Close {0}");
   assert.equal(t(undefined), undefined);
-});
-
-test("language changes work without browser storage and error details keep their original paths", () => {
-  const previous = getLocale();
-  try {
-    setLocale("en");
-    assert.equal(getLocale(), "en");
-    assert.equal(t("设置"), "Settings");
-    assert.equal(
-      localizeError("正则表达式无效：unterminated group"),
-      "Invalid regular expression: unterminated group",
-    );
-    assert.equal(
-      localizeError("AI 服务返回 HTTP 429，请检查连接设置或服务状态。"),
-      "The AI service returned HTTP 429. Check the connection settings or service status.",
-    );
-    setLocale("zh-CN");
-    assert.equal(t("设置"), "设置");
-  } finally {
-    setLocale(previous);
-  }
 });
 
 test("English catalog retains all interpolation placeholders and contains no Chinese interface copy", () => {

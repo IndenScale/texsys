@@ -1014,7 +1014,7 @@ export function ScenePreview({
                               )}
                             </div>
                             <dl className="scene-properties">
-                              <dt>Prim</dt>
+                              <dt>{t("USD 图元")}</dt>
                               <dd>{inspected.prim_path}</dd>
                               {inspected.owner_path && inspected.owner_path !== inspected.id && (
                                 <>

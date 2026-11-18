@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { sourceLanguages, type SourceEditorStatus, type SourceStatusAction } from "./editor-groups";
 import type { StudioAiSettings } from "./ai-settings";
-import { t } from "./i18n";
+import { getLocale, t } from "./i18n";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
 import { Icon } from "./ui";
 import "./statusbar.css";
@@ -497,7 +497,7 @@ export function StatusBar({
                       <Icon name={notice.error ? "error-circle" : "info"} size={14} />
                       <span>
                         {notice.message}
-                        <small>{new Date(notice.time).toLocaleTimeString()}</small>
+                        <small>{new Date(notice.time).toLocaleTimeString(getLocale())}</small>
                       </span>
                     </li>
                   ))}

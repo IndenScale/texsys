@@ -54,6 +54,9 @@ jobs:
           node node_modules/markdownlint-cli2/markdownlint-cli2.mjs "**/*.md"
           node --test tools/markdownlint-rules/no-python-pip-commands.test.cjs
 
+      - name: Review Tex Studio interface localization
+        run: node --test tools/test_studio_i18n.mjs
+
       - name: Check engineering geometry and TypeScript
         run: |
           node --test tools/test_graphics.mjs

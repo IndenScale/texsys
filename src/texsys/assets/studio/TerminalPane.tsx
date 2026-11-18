@@ -1,8 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
-import { t } from "./i18n";
+import { localizeError, t } from "./i18n";
 import "@xterm/xterm/css/xterm.css";
+
+Terminal.strings.promptLabel = t("终端输入");
+Terminal.strings.tooMuchOutput = t("终端输出过多，已暂停屏幕阅读器播报。");
 
 export type TerminalProfile = "default" | "zsh" | "bash";
 export type TerminalInfo = { pid: number; shell: string; commandLine: string };
@@ -143,7 +146,7 @@ export function TerminalPane({
           window.dispatchEvent(new Event("texsys:terminal:completed"));
         } else if (message.type === "error") {
           completed = true;
-          setStatus(message.message);
+          setStatus(localizeError(message.message));
         }
       };
       socket.onclose = () => {

@@ -67,7 +67,9 @@ async function request<T>(path: string, body?: unknown, signal?: AbortSignal): P
   });
   const data = await response.json();
   if (!response.ok)
-    throw new Error(localizeError(data.error ?? `Request failed: ${response.status}`));
+    throw new Error(
+      data.error ? localizeError(data.error) : t("请求失败（HTTP {0}）。", { 0: response.status }),
+    );
   return data as T;
 }
 
