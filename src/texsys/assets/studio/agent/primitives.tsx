@@ -55,6 +55,7 @@ export function Popover({
   side = "above",
   align = "start",
   placement = "anchor",
+  matchAnchorWidth,
   label,
   role = "dialog",
   className = "",
@@ -69,6 +70,7 @@ export function Popover({
   side?: "above" | "below";
   align?: "start" | "end";
   placement?: "anchor" | "viewport-top";
+  matchAnchorWidth?: boolean;
   label: string;
   role?: string;
   className?: string;
@@ -90,6 +92,8 @@ export function Popover({
         return;
       }
       const rect = anchor.getBoundingClientRect();
+      if (matchAnchorWidth)
+        pop.style.width = `${Math.min(rect.width, window.innerWidth - EDGE * 2)}px`;
       pop.style.maxHeight = "";
       const measured = pop.getBoundingClientRect();
       const above = rect.top - GAP - EDGE;
@@ -109,12 +113,13 @@ export function Popover({
     place();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(place) : undefined;
     observer?.observe(pop);
+    if (matchAnchorWidth) observer?.observe(anchor);
     window.addEventListener("resize", place);
     return () => {
       observer?.disconnect();
       window.removeEventListener("resize", place);
     };
-  }, [open, anchorRef, side, align, placement]);
+  }, [open, anchorRef, side, align, placement, matchAnchorWidth]);
 
   useEffect(() => {
     if (!open) return;
@@ -343,7 +348,7 @@ export function Chip({
   );
 }
 
-export function ModePicker({
+export function PermissionPicker({
   icon,
   label,
   buttonRef,
@@ -360,13 +365,12 @@ export function ModePicker({
       {...props}
       ref={buttonRef}
       type="button"
-      className="ag-mode-picker"
+      className="ag-permission-picker"
       aria-haspopup="dialog"
       aria-expanded={expanded}
     >
       <Icon name={icon} size={13} />
       <span className="ag-picker-label">{label}</span>
-      <Icon name="chevron-down" size={12} />
     </button>
   );
 }
@@ -422,30 +426,50 @@ export function SendButton({
   );
 }
 
-export function UsageRing({ used, size }: { used: number; size: number }) {
-  const ratio = Math.min(1, Math.max(0, used / size));
-  const pct = Math.max(1, Math.round(ratio * 100));
-  const r = 5;
-  const circumference = 2 * Math.PI * r;
-  const tone = pct >= 90 ? " is-danger" : pct >= 75 ? " is-warning" : "";
-  const detail = t("上下文已用 {used} / {size} tokens", {
-    used: used.toLocaleString(),
-    size: size.toLocaleString(),
-  });
+export function UsageRing({
+  used,
+  size,
+  label,
+  expanded,
+  buttonRef,
+  onClick,
+}: {
+  used?: number;
+  size?: number;
+  label: string;
+  expanded: boolean;
+  buttonRef: React.Ref<HTMLButtonElement>;
+  onClick: () => void;
+}) {
+  const ratio =
+    used !== undefined && size && size > 0 ? Math.min(1, Math.max(0, used / size)) : undefined;
+  const pct = ratio === undefined ? undefined : Math.round(ratio * 100);
+  const circumference = 10 * Math.PI;
+  const tone = pct === undefined ? "" : pct >= 90 ? " is-danger" : pct >= 75 ? " is-warning" : "";
   return (
-    <span className={`ag-usage${tone}`} role="img" aria-label={detail} title={detail}>
+    <button
+      ref={buttonRef}
+      type="button"
+      className={`ag-usage${tone}`}
+      aria-label={label}
+      aria-haspopup="dialog"
+      aria-expanded={expanded}
+      title={pct === undefined ? label : `${label} · ${pct}%`}
+      onClick={onClick}
+    >
       <svg viewBox="0 0 14 14" width={14} height={14} aria-hidden="true">
-        <circle className="ag-usage-track" cx="7" cy="7" r={r} />
-        <circle
-          className="ag-usage-arc"
-          cx="7"
-          cy="7"
-          r={r}
-          strokeDasharray={circumference}
-          strokeDashoffset={circumference * (1 - Math.max(0.06, ratio))}
-        />
+        <circle className="ag-usage-track" cx="7" cy="7" r="5" />
+        {!!ratio && (
+          <circle
+            className="ag-usage-arc"
+            cx="7"
+            cy="7"
+            r="5"
+            strokeDasharray={circumference}
+            strokeDashoffset={circumference * (1 - ratio)}
+          />
+        )}
       </svg>
-      <span>{pct}%</span>
-    </span>
+    </button>
   );
 }

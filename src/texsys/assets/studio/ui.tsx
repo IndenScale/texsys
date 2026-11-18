@@ -388,6 +388,17 @@ const paths: Record<string, React.ReactNode> = {
       <path d="M8 20h8M12 16v4" />
     </>
   ),
+  lightbulb: <path d="M9 18h6m-5 3h4m-5-6a6 6 0 1 1 6 0v1H9Z" />,
+  paperclip: (
+    <path d="m20.3 11-8.8 8.8a4 4 0 0 1-5.7-5.7l9.7-9.7a2.7 2.7 0 0 1 3.8 3.8l-9.8 9.7a1.35 1.35 0 0 1-1.9-1.9l8-8" />
+  ),
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="m12 12 7-7" />
+    </>
+  ),
   shield: <path d="M12 3 5 6v5.5C5 16.2 8 19.8 12 21c4-1.2 7-4.8 7-9.5V6l-7-3Z" />,
   "sessions-pane": (
     <>

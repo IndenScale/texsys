@@ -3,7 +3,7 @@
 - 状态：已接受
 - 日期：2026-11-18
 - 取代：[DDR-0031](0031-studio-agent-panel-vscode-parity.md)、[DDR-0032](0032-studio-agent-panel-grid-and-model-sliders.md)；部分修订 [DDR-0030](0030-studio-agent-panel.md) 的标题栏、欢迎内容、会话列表与输入框（右侧专职面板、双工作区隔离、修改走源代码管理继续有效）
-- 被取代：无
+- 被取代：输入区和空态由 [DDR-0034](0034-studio-agent-composer.md) 修订
 
 ## 用户体验与交互背景
 

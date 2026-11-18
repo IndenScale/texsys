@@ -261,7 +261,7 @@ export function TranscriptView({
             return (
               <div key={item.key} className="ag-user">
                 <p>{item.text}</p>
-                {item.context.length > 0 && (
+                {(item.context.length > 0 || !!item.attachments?.length) && (
                   <div className="ag-chips">
                     {item.context.map((path) => (
                       <Chip
@@ -269,6 +269,14 @@ export function TranscriptView({
                         label={path.split("/").at(-1) ?? path}
                         title={path}
                         onClick={() => openFile?.(path)}
+                      />
+                    ))}
+                    {item.attachments?.map((name, fileIndex) => (
+                      <Chip
+                        key={`${fileIndex}:${name}`}
+                        icon="paperclip"
+                        label={name}
+                        title={name}
                       />
                     ))}
                   </div>

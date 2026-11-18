@@ -18,6 +18,7 @@ for (const name of [
   "HTMLButtonElement",
   "HTMLInputElement",
   "HTMLTextAreaElement",
+  "FileReader",
   "Node",
   "Event",
   "MouseEvent",
@@ -148,7 +149,7 @@ const reasoningOption = (current = "high") => ({
 });
 
 /** In-memory Studio agent API (ADR-0035) with preloaded catalog, mode endpoint and session log. */
-function backend({ available = true, history = [] } = {}) {
+function backend({ available = true, history = [], goalTool = true } = {}) {
   const state = { requests: [], sessions: new Map(), history: [...history], next: 1 };
   const summaryOf = (session) => ({
     id: session.id,
@@ -225,6 +226,7 @@ function backend({ available = true, history = [] } = {}) {
           name: "DeepSeek Harness",
           command: "dsh --profile acp",
           available,
+          goalTool,
           reason: available ? "" : "未找到命令 dsh。",
         },
         ...(available
@@ -409,73 +411,97 @@ test("header has 3 direct actions without ⋯ menu, hero omits invented logo, an
   assert.match($(".ag-hero-title").textContent, /验证每一次修改/);
   assert.equal($(".ag-hero-accent").textContent, "验证");
   assert.equal($(".ag-suggestion"), null, "standard mode has no task suggestions");
-  assert.equal($(".ag-input").placeholder, "规划与修改，@ 添加上下文，/ 使用命令");
+  assert.equal($(".ag-input").placeholder, "有什么想问的？@ 提及，/ 使用命令");
   assert.doesNotMatch(text(), /Harness|默认权限|本会话自动批准工具授权|用量|Credit|倍/);
-  assert.equal($(".ag-mode-picker .ag-picker-label").textContent.trim(), "智能体");
+  assert.equal($(".ag-mode-picker"), null);
+  assert.deepEqual(
+    $$(".ag-composer-toolbar button").map((item) => item.getAttribute("aria-label") || item.title),
+    ["添加", "会话权限", "上下文窗口", "选择模型", "添加附件", "发送"],
+  );
   assert.equal($(".ag-picker .ag-picker-label").textContent, "DeepSeek-V4.1-Flash");
   assert.equal(button("发送").disabled, true);
   assert.equal(api.posts("/api/agent/sessions").length, 0, "no kernel process before first send");
   assert.ok($(".ag-chip"), "current file attached as a chip");
 });
 
-test("mode picker shows hover descriptions, switches hero and posts /api/agent/mode on live sessions", async (t) => {
+test("the plus command applies Plan in read-only and permissions can be restored before implementation", async (t) => {
   const api = backend();
   reset();
   await mount(t);
   await flush();
 
-  await click($(".ag-mode-picker"));
-  const modeMenu = $(".ag-mode-menu");
-  assert.ok(modeMenu);
-  assert.deepEqual(
-    $$(".ag-mode-menu .ag-menu-item-label").map((item) => item.textContent),
-    ["专家团", "智能体", "智能问答"],
-  );
-
-  const askRow = $$(".ag-mode-menu .ag-menu-item").find((item) =>
-    /智能问答/.test(item.textContent),
-  );
-  await act(async () => {
-    askRow.dispatchEvent(new dom.window.MouseEvent("mouseover", { bubbles: true }));
-  });
-  assert.match($(".ag-flyout").textContent, /快速问答模式/);
-
-  const teamRow = $$(".ag-mode-menu .ag-menu-item").find((item) => /专家团/.test(item.textContent));
-  await click(teamRow);
-  await flush();
-  assert.equal($(".ag-mode-picker").textContent.trim(), "专家团");
-  assert.equal($(".ag-hero-team-em").textContent, "专家团");
-  assert.equal($$(".ag-hero-text > span").length, 1);
-  assert.deepEqual(
-    $$(".ag-suggestion").map((row) => row.textContent),
-    ["全新功能开发", "技术方案调研", "复杂问题诊断修复"],
-  );
-  assert.match($(".ag-hero-title").textContent, /携手\s+专家团/);
-  assert.equal($(".ag-input").placeholder, "交给专家团帮你完成，@ 添加上下文，/ 使用命令");
-
-  await click($(".ag-mode-picker"));
-  await click($$(".ag-mode-menu .ag-menu-item").find((item) => /智能问答/.test(item.textContent)));
-  await flush();
-  assert.equal($(".ag-mode-picker").textContent.trim(), "智能问答");
-  assert.equal($(".ag-suggestions"), null);
-  assert.deepEqual(
-    $$(".ag-hero-text > span").map((row) => row.textContent),
-    ["与你一起阅读工程、修改源文件", "用构建与检查验证每一次结果"],
-  );
-  assert.equal($(".ag-input").placeholder, "咨询与解答，@ 添加上下文，/ 使用命令");
-
-  await type("只读核对冷通道定义");
+  await type("核对冷通道设计");
+  await click(button("添加"));
+  const row = (name) =>
+    $$(".ag-command-menu [role=option]").find((item) => item.textContent.startsWith(name));
+  assert.equal(row("目标").disabled, false);
+  assert.equal(row("压缩上下文"), undefined);
+  await click(row("计划模式"));
+  assert.equal($(".ag-input").value, "/plan 核对冷通道设计");
   await key("Enter");
   await flush(10);
   assert.equal(api.posts("/api/agent/sessions")[0].mode, "ask");
-  await act(async () => api.reply("s1", "已只读核对。"));
+  assert.equal(api.posts("/api/agent/prompt")[0].text, "/plan 核对冷通道设计");
+  assert.equal($(".ag-permission-picker").textContent.trim(), "只读");
+  await act(async () => api.reply("s1", "已给出方案。"));
   await flush();
 
-  await click($(".ag-mode-picker"));
-  await click($$(".ag-mode-menu .ag-menu-item").find((item) => /智能体/.test(item.textContent)));
+  await click($(".ag-permission-picker"));
+  await click(
+    $$(".ag-permission-menu [role=option]").find((item) => item.textContent.startsWith("请求批准")),
+  );
   await flush();
   assert.deepEqual(api.posts("/api/agent/mode"), [{ session: "s1", mode: "agent" }]);
-  assert.equal($(".ag-mode-picker").textContent.trim(), "智能体");
+  assert.equal($(".ag-permission-picker").textContent.trim(), "请求批准");
+
+  await type("/go");
+  await key("Enter");
+  assert.equal($(".ag-input").value, "/goal ");
+  await type("/goal 完成约定的检查");
+  await key("Enter");
+  await flush(10);
+  assert.equal(api.posts("/api/agent/prompt")[1].text, "/goal 完成约定的检查");
+});
+
+test("the paperclip triggers the native file input, attaches only on send, and usage comes from the kernel", async (t) => {
+  const api = backend();
+  reset();
+  await mount(t);
+  await flush();
+  await click(button("上下文窗口"));
+  assert.match($(".ag-usage-menu").textContent, /尚无用量数据/);
+  await type("对比文件");
+  const input = $(".ag-attachment-input");
+  let pickerInvocations = 0;
+  input.addEventListener("click", () => pickerInvocations++);
+  await click(button("添加附件"));
+  assert.equal(pickerInvocations, 1);
+  assert.equal(input.type, "file");
+  assert.equal(input.multiple, true);
+  assert.equal($(".ag-mention-menu"), null);
+  const file = new dom.window.File(["local notes"], "local.txt", { type: "text/plain" });
+  Object.defineProperty(input, "files", { configurable: true, value: [file] });
+  await act(async () => input.dispatchEvent(new dom.window.Event("change", { bubbles: true })));
+  assert.match($(".ag-composer .ag-chips").textContent, /local\.txt/);
+  assert.equal($(".ag-input").value, "对比文件");
+  assert.equal(api.posts("/api/agent/prompt").length, 0);
+  await key("Enter");
+  await flush(20);
+  assert.deepEqual(api.posts("/api/agent/prompt")[0], {
+    session: "s1",
+    text: "对比文件",
+    context: ["src/room.json"],
+    attachments: [{ name: "local.txt", mimeType: "text/plain", data: "bG9jYWwgbm90ZXM=" }],
+  });
+  await act(async () =>
+    api.emit("s1", {
+      type: "update",
+      update: { sessionUpdate: "usage_update", used: 2500, size: 10000 },
+    }),
+  );
+  await flush();
+  await click(button("上下文窗口"));
+  assert.match($(".ag-usage-menu").textContent, /25% 已用/);
 });
 
 test("Enter starts kernel session with attached context", async (t) => {
@@ -707,7 +733,7 @@ test("empty workspace explains isolation and a missing kernel disables the compo
   assert.match(text(), /npm install -g @deepseek-ai\/dsh/);
   assert.equal($(".ag-input").disabled, true);
   assert.equal($(".ag-chip"), null);
-  assert.equal($(".ag-input").placeholder, "提问或讨论方案，/ 使用命令");
+  assert.equal($(".ag-input").placeholder, "有什么想问的？/ 使用命令");
 });
 
 test("texsys:agent-new-session event opens a fresh draft session when current tab has messages", async (t) => {

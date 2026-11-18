@@ -86,6 +86,17 @@ async function loadBuiltinPiAi(dshExecutable) {
   return () => [];
 }
 
+function hasGoalTool(dshExecutable) {
+  try {
+    const req = createRequire(fs.realpathSync(dshExecutable));
+    req.resolve("@deepseek-ai/dsh-tool-goal");
+    req.resolve("@deepseek-ai/dsh-goal-round-driver");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function readText(file) {
   try {
     return fs.readFileSync(file, "utf8");
@@ -440,6 +451,8 @@ function buildPatches(providers, defaultRoute, patchDir) {
       "tool-workflow",
       "tool-todo",
       "tool-goal",
+      "tool-plugin-manager",
+      "tool-working-directory",
     ].map((id) => ({ id, disabled: true })),
   ];
   const teamPatch = [
@@ -496,7 +509,15 @@ async function main() {
     preferredRoute,
   );
   const patches = buildPatches(providers, defaultRoute, patchDir);
-  process.stdout.write(JSON.stringify({ defaultRoute, configOptions, modelMeta, patches }) + "\n");
+  process.stdout.write(
+    JSON.stringify({
+      defaultRoute,
+      configOptions,
+      modelMeta,
+      patches,
+      goalTool: hasGoalTool(dshExecutable),
+    }) + "\n",
+  );
 }
 
 await main();

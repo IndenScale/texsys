@@ -31,7 +31,7 @@ import {
   IconButton,
   MenuItem,
   MenuLabel,
-  ModePicker,
+  PermissionPicker,
   PickerButton,
   Popover,
   SendButton,
@@ -65,31 +65,39 @@ const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const TABS_KEY = "texsys.agent.tabs";
 const CONTEXT_KEY = "texsys.agent.includeActiveFile";
 const PREFS_KEY = "texsys.agent.modelPrefs";
-const MODE_KEY = "texsys.agent.mode";
 const MODEL_LABEL_KEY = "texsys.agent.modelName";
 const MAX_TABS = 8;
 const liveStates = new Set(["starting", "ready", "prompting"]);
 
-const MODES: { id: AgentMode; label: string; icon: string; description: string }[] = [
+const COMMANDS = [
   {
-    id: "team",
-    label: "专家团",
-    icon: "team",
-    description: "为每个需求自动组建 AI 工程专家团，多专家并行协作，高效产出高质量的结果",
+    key: "goal",
+    label: "目标",
+    detail: "设置要持续追求的目标",
+    slashDetail: "持续运行，直到完成指定目标。",
+    icon: "target",
   },
   {
-    id: "agent",
-    label: "智能体",
-    icon: "infinity",
-    description: "AI 代理会自主规划并执行复杂任务，自动调用工具完成目标。",
+    key: "plan",
+    label: "计划模式",
+    detail: "开启计划模式",
+    slashDetail: "执行任务前先认真制定计划。",
+    icon: "lightbulb",
   },
   {
-    id: "ask",
-    label: "智能问答",
-    icon: "ask",
-    description: "快速问答模式，适合简单的代码咨询和问题解答。",
+    key: "compact",
+    label: "压缩上下文",
+    detail: "总结历史消息以释放上下文空间。",
+    icon: "collapse",
   },
-];
+  { key: "btw", label: "顺便问", detail: "快速提问，不打断主对话。", icon: "ask" },
+  { key: "grill-me", label: "澄清需求", detail: "通过提问与我达成一致。", icon: "ask" },
+] as const;
+
+function parseCommand(text: string) {
+  const match = /^\/([\w-]+)(?:\s+([\s\S]*))?$/.exec(text.trim());
+  return match && { name: match[1].toLowerCase(), args: match[2]?.trim() ?? "" };
+}
 
 const isValidMode = (value: unknown): value is AgentMode =>
   value === "agent" || value === "ask" || value === "team";
@@ -122,17 +130,31 @@ type ModelPrefs = {
   reasoning?: string;
   reasoningByModel?: Record<string, string>;
 };
-type Pending = { text: string; context: string[] };
+type Attachment = { id: string; file: File };
+type Pending = { text: string; context: string[]; attachments: Attachment[] };
+const MAX_ATTACHMENTS = 8;
+const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
+
+function encodeAttachment({ file }: Attachment) {
+  return new Promise<{ name: string; mimeType: string; data: string }>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result);
+      resolve({
+        name: file.name,
+        mimeType: file.type,
+        data: dataUrl.slice(dataUrl.indexOf(",") + 1),
+      });
+    };
+    reader.onerror = () => reject(new Error(t("无法读取附件：{name}", { name: file.name })));
+    reader.readAsDataURL(file);
+  });
+}
 
 const newTab = (mode?: AgentMode): Tab => ({
   key: `tab-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
   ...(mode ? { mode } : {}),
 });
-
-function readDefaultMode(): AgentMode {
-  const raw = readStorage(MODE_KEY);
-  return isValidMode(raw) ? raw : "agent";
-}
 
 function readTabs(workspace: string): TabsState {
   try {
@@ -154,7 +176,7 @@ function readTabs(workspace: string): TabsState {
   } catch {
     // Fall through to a fresh draft tab.
   }
-  const tab = newTab(readDefaultMode());
+  const tab = newTab("agent");
   return { tabs: [tab], active: tab.key };
 }
 
@@ -188,64 +210,36 @@ export type AgentPanelProps = {
   onToggleMaximize?: () => void;
 };
 
-type MenuState =
-  | { kind: "mention"; query: string; start: number }
-  | { kind: "command"; query: string }
-  | undefined;
+type MenuState = {
+  kind: "command" | "mention";
+  query: string;
+  source: "input" | "button";
+  start?: number;
+};
 
-/** Hero empty state with brand slogan and task suggestions (DDR-0033 §4). */
 function Hero({
   workspace,
-  mode,
   unavailable,
   diagnostics,
-  suggest,
 }: {
   workspace: "project" | "empty";
-  mode: AgentMode;
   unavailable?: string;
   diagnostics: string[];
-  suggest: (text: string) => void;
 }) {
-  const suggestions =
-    mode === "team"
-      ? [
-          { icon: "team", label: t("全新功能开发") },
-          { icon: "search", label: t("技术方案调研") },
-          { icon: "settings", label: t("复杂问题诊断修复") },
-        ]
-      : [];
   return (
     <div className="ag-hero">
-      {mode === "team" ? (
-        <h2 className="ag-hero-title">
-          <span>
-            {t("携手")} <span className="ag-hero-team-em">{t("专家团")}</span>
-          </span>
-        </h2>
-      ) : (
-        <h2 className="ag-hero-title">
-          <span>{t("看清系统")}</span>
-          <span>
-            <span className="ag-hero-accent">{t("验证")}</span>
-            {t("每一次修改")}
-          </span>
-        </h2>
-      )}
+      <h2 className="ag-hero-title">
+        <span>{t("看清系统")}</span>
+        <span>
+          <span className="ag-hero-accent">{t("验证")}</span>
+          {t("每一次修改")}
+        </span>
+      </h2>
       <p className="ag-hero-text">
         {workspace === "project" ? (
-          mode === "team" ? (
-            <span>{t("让 Tex Studio 专家团为你高效交付高质量成果")}</span>
-          ) : (
-            <>
-              <span>{t("与你一起阅读工程、修改源文件")}</span>
-              <span>{t("用构建与检查验证每一次结果")}</span>
-            </>
-          )
-        ) : mode === "team" ? (
           <>
-            <span>{t("当前未打开项目，可直接与专家团推演方案")}</span>
-            <span>{t("智能体只在独立缓存目录中工作")}</span>
+            <span>{t("与你一起阅读工程、修改源文件")}</span>
+            <span>{t("用构建与检查验证每一次结果")}</span>
           </>
         ) : (
           <>
@@ -254,7 +248,7 @@ function Hero({
           </>
         )}
       </p>
-      {unavailable ? (
+      {unavailable && (
         <div className="ag-hero-notice" role="alert">
           <strong>{t("DeepSeek Harness 不可用")}</strong>
           {unavailable}
@@ -262,22 +256,6 @@ function Hero({
           {t("安装后重新打开面板：")}
           <code>npm install -g @deepseek-ai/dsh</code>
         </div>
-      ) : (
-        mode === "team" && (
-          <div className="ag-suggestions">
-            {suggestions.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                className="ag-suggestion"
-                onClick={() => suggest(item.label)}
-              >
-                <Icon name={item.icon} size={14} />
-                <span>{item.label}</span>
-              </button>
-            ))}
-          </div>
-        )
       )}
       {diagnostics.length > 0 && (
         <div className="ag-hero-notice" role="status">
@@ -304,6 +282,7 @@ export function AgentPanel({
   const [tabsState, setTabsState] = useState<TabsState>(() => readTabs(workspace));
   const [transcript, setTranscript] = useState<Transcript>(emptyTranscript);
   const [summary, setSummary] = useState<AgentSessionSummary>();
+  const [attachmentsByTab, setAttachmentsByTab] = useState<Record<string, Attachment[]>>({});
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [pending, setPending] = useState<Record<string, Pending>>({});
   const [prefsApplied, setPrefsApplied] = useState<Set<string>>(() => new Set());
@@ -317,8 +296,8 @@ export function AgentPanel({
   const [historyQuery, setHistoryQuery] = useState("");
   const [historyFocus, setHistoryFocus] = useState(0);
   const [confirmDelete, setConfirmDelete] = useState<string>();
-  const [modeOpen, setModeOpen] = useState(false);
-  const [modeHover, setModeHover] = useState<AgentMode>();
+  const [permissionOpen, setPermissionOpen] = useState(false);
+  const [usageOpen, setUsageOpen] = useState(false);
   const [modelOpen, setModelOpen] = useState(false);
   const [modelSearch, setModelSearch] = useState("");
   const [modelFocus, setModelFocus] = useState(0);
@@ -332,9 +311,14 @@ export function AgentPanel({
   const stick = useRef(true);
   const input = useRef<HTMLTextAreaElement>(null);
   const historyBtn = useRef<HTMLButtonElement>(null);
-  const modeBtn = useRef<HTMLButtonElement>(null);
-  const modePopover = useRef<HTMLDivElement | null>(null);
-  const modeHoverRowRef = useRef<HTMLElement | null>(null);
+  const composer = useRef<HTMLDivElement>(null);
+  const commandList = useRef<HTMLDivElement>(null);
+  const permissionBtn = useRef<HTMLButtonElement>(null);
+  const usageBtn = useRef<HTMLButtonElement>(null);
+  const commandBtn = useRef<HTMLButtonElement>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const sending = useRef(false);
+  const dispatching = useRef(new Map<string, { cancelled: boolean; sent: boolean }>());
   const modelBtn = useRef<HTMLButtonElement>(null);
   const modelSearchInput = useRef<HTMLInputElement>(null);
   const modelPopover = useRef<HTMLDivElement | null>(null);
@@ -350,14 +334,19 @@ export function AgentPanel({
   const { tabs, active } = tabsState;
   const activeTab = tabs.find((tab) => tab.key === active) ?? tabs[0];
   const sessionId = activeTab?.sessionId;
-  const activeMode: AgentMode = summary?.mode ?? activeTab?.mode ?? readDefaultMode();
+  const activeMode: AgentMode =
+    (summary?.id === sessionId ? summary?.mode : undefined) ?? activeTab?.mode ?? "agent";
   const root = service?.root ?? "";
   const kernel = service?.kernel;
   const draft = drafts[active] ?? "";
-  const state = summary?.state ?? (sessionId ? "starting" : undefined);
+  const attachments = attachmentsByTab[active];
+  const state =
+    (summary?.id === sessionId ? summary?.state : undefined) ??
+    (sessionId ? "starting" : undefined);
   const prompting = state === "prompting";
   const queued = sessionId ? pending[sessionId] : undefined;
-  const busy = prompting || Boolean(queued);
+  const busy =
+    prompting || Boolean(queued) || (summary?.id === sessionId && summary?.goalActive === true);
 
   const updatePrefs = useCallback((update: (current: ModelPrefs) => ModelPrefs) => {
     setPrefsState((current) => {
@@ -384,6 +373,17 @@ export function AgentPanel({
         ...current,
         [active]: typeof value === "function" ? value(current[active] ?? "") : value,
       })),
+    [active],
+  );
+
+  const restoreAttachments = useCallback(
+    (files: Attachment[]) => {
+      if (files.length)
+        setAttachmentsByTab((current) => ({
+          ...current,
+          [active]: current[active]?.length ? current[active] : files,
+        }));
+    },
     [active],
   );
 
@@ -665,29 +665,56 @@ export function AgentPanel({
     catalogSnapshot?.modelMeta,
   ]);
 
-  // A queued first message waits for the kernel and the remembered model choice.
+  // A queued message waits for the kernel, remembered model choice and local file reads.
   useEffect(() => {
-    if (!sessionId || !queued) return;
+    if (!sessionId || !queued || dispatching.current.has(sessionId)) return;
+    const restore = () => {
+      setDraft((value) => value || queued.text);
+      restoreAttachments(queued.attachments);
+      setExtraContext((current) =>
+        current.length ? current : queued.context.filter((path) => path !== activeFile),
+      );
+    };
+    const remove = () => setPending(({ [sessionId]: _removed, ...rest }) => rest);
     if (state === "ready" && prefsApplied.has(sessionId)) {
-      setPending(({ [sessionId]: _sent, ...rest }) => rest);
-      void request("/api/agent/prompt", {
-        session: sessionId,
-        text: queued.text,
-        context: queued.context,
-      })
-        .then(() => {
+      const attempt = { cancelled: false, sent: false };
+      dispatching.current.set(sessionId, attempt);
+      void (async () => {
+        try {
+          const files = await Promise.all(queued.attachments.map(encodeAttachment));
+          if (attempt.cancelled) return;
+          attempt.sent = true;
+          await request("/api/agent/prompt", {
+            session: sessionId,
+            text: queued.text,
+            context: queued.context,
+            ...(files.length ? { attachments: files } : {}),
+          });
+          if (attempt.cancelled) await request("/api/agent/cancel", { session: sessionId });
           setError("");
           void loadService();
-        })
-        .catch((cause) => {
+        } catch (cause) {
           setError(message(cause));
-          setDraft((value) => value || queued.text);
-        });
+          if (!attempt.cancelled) restore();
+        } finally {
+          dispatching.current.delete(sessionId);
+          remove();
+        }
+      })();
     } else if (state && ["error", "exited", "closed"].includes(state)) {
-      setPending(({ [sessionId]: _failed, ...rest }) => rest);
-      setDraft((value) => value || queued.text);
+      remove();
+      restore();
     }
-  }, [sessionId, queued, state, prefsApplied, loadService, setDraft]);
+  }, [
+    sessionId,
+    queued,
+    state,
+    prefsApplied,
+    loadService,
+    setDraft,
+    activeFile,
+    restoreAttachments,
+  ]);
 
   const titleOf = useCallback(
     (tab: Tab) => {
@@ -709,7 +736,7 @@ export function AgentPanel({
         ...current,
         tabs: current.tabs.map((tab) =>
           tab.key === tabKey
-            ? { ...tab, sessionId: created.id, mode: created.mode ?? activeMode }
+            ? { ...tab, sessionId: created.id, mode: created.mode ?? modeOverride ?? activeMode }
             : tab,
         ),
       }));
@@ -727,6 +754,8 @@ export function AgentPanel({
       setExtraContext([]);
       setError("");
       setMenu(undefined);
+      setPermissionOpen(false);
+      setUsageOpen(false);
       stick.current = true;
       focusInput();
     },
@@ -743,12 +772,12 @@ export function AgentPanel({
       setError(t("最多同时打开 {count} 个会话，请先关闭不用的会话。", { count: MAX_TABS }));
       return;
     }
-    const tab = newTab(activeMode);
+    const tab = newTab("agent");
     updateTabs((current) => ({ tabs: [...current.tabs, tab], active: tab.key }));
     setExtraContext([]);
     setError("");
     focusInput();
-  }, [tabs, titleOf, pending, activate, activeMode, updateTabs]);
+  }, [tabs, titleOf, pending, activate, updateTabs]);
 
   useEffect(() => {
     const onNewSession = () => {
@@ -762,6 +791,7 @@ export function AgentPanel({
   const closeTab = useCallback(
     (key: string) => {
       const tab = tabs.find((item) => item.key === key);
+      setAttachmentsByTab(({ [key]: _removed, ...rest }) => rest);
       if (tab?.sessionId) {
         const id = tab.sessionId;
         cache.current.delete(id);
@@ -773,7 +803,7 @@ export function AgentPanel({
         const index = current.tabs.findIndex((item) => item.key === key);
         const rest = current.tabs.filter((item) => item.key !== key);
         if (rest.length === 0) {
-          const fresh = newTab(readDefaultMode());
+          const fresh = newTab("agent");
           return { tabs: [fresh], active: fresh.key };
         }
         const nextActive =
@@ -836,7 +866,7 @@ export function AgentPanel({
         updateTabs((current) => {
           const rest = current.tabs.filter((tab) => tab.sessionId !== id);
           if (rest.length === 0) {
-            const fresh = newTab(readDefaultMode());
+            const fresh = newTab("agent");
             return { tabs: [fresh], active: fresh.key };
           }
           return {
@@ -854,30 +884,19 @@ export function AgentPanel({
 
   const selectMode = useCallback(
     async (nextMode: AgentMode) => {
-      setModeOpen(false);
-      setModeHover(undefined);
-      writeStorage(MODE_KEY, nextMode);
-      const tabKey = active;
+      if (sessionId && state && liveStates.has(state)) {
+        const updated = await request<AgentSessionSummary>("/api/agent/mode", {
+          session: sessionId,
+          mode: nextMode,
+        });
+        if (input.current?.dataset.session === sessionId) setSummary(updated);
+      }
       updateTabs((current) => ({
         ...current,
-        tabs: current.tabs.map((tab) => (tab.key === tabKey ? { ...tab, mode: nextMode } : tab)),
+        tabs: current.tabs.map((tab) => (tab.key === active ? { ...tab, mode: nextMode } : tab)),
       }));
-      if (sessionId) {
-        try {
-          const updated = await request<AgentSessionSummary>("/api/agent/mode", {
-            session: sessionId,
-            mode: nextMode,
-          });
-          setSummary(updated);
-          setError("");
-          void loadService();
-        } catch (cause) {
-          setError(message(cause));
-        }
-      }
-      focusInput();
     },
-    [active, sessionId, updateTabs, loadService],
+    [active, sessionId, state, updateTabs],
   );
 
   const attachedFiles = useMemo(() => {
@@ -890,10 +909,33 @@ export function AgentPanel({
 
   const send = useCallback(async () => {
     const text = draft.trim();
-    if (!text || busy || kernel?.available === false) return;
+    if (!text || busy || sending.current || kernel?.available === false) return;
+    const parsed = parseCommand(text);
+    const localPlan = parsed?.name === "plan" || parsed?.name === "grill-me";
+    const goal = parsed?.name === "goal";
+    if ((localPlan || goal) && !parsed.args) {
+      setError(t("请在命令后写明要讨论的任务。"));
+      return;
+    }
+    if (goal && (!kernel?.goalTool || activeMode === "ask")) {
+      setError(t("当前权限或智能体不支持持续目标。"));
+      return;
+    }
+    if (
+      parsed &&
+      !localPlan &&
+      !goal &&
+      COMMANDS.some(({ key }) => key === parsed.name) &&
+      !transcript.commands.some(({ name }) => name === parsed.name)
+    ) {
+      setError(t("当前智能体未提供此命令。"));
+      return;
+    }
     const context = attachedFiles;
-    setDraft("");
-    setExtraContext([]);
+    setPermissionOpen(false);
+    setUsageOpen(false);
+    setModelOpen(false);
+    sending.current = true;
     setMenu(undefined);
     stick.current = true;
     setAtBottom(true);
@@ -901,37 +943,58 @@ export function AgentPanel({
       let id = sessionId;
       if (!id || !state || !liveStates.has(state)) {
         if (id) void request("/api/agent/close", { session: id }).catch(() => undefined);
-        id = await startSession(activeMode);
+        id = await startSession(localPlan ? "ask" : activeMode);
+      } else if (localPlan && activeMode !== "ask") {
+        await selectMode("ask");
       }
-      setPending((current) => ({ ...current, [id!]: { text, context } }));
+      setDraft((current) => (current === draft ? "" : current));
+      setExtraContext([]);
+      const files = attachments ?? [];
+      setAttachmentsByTab(({ [active]: _sent, ...rest }) => rest);
+      setPending((current) => ({ ...current, [id!]: { text, context, attachments: files } }));
       setError("");
     } catch (cause) {
-      setDraft(text);
       setError(message(cause));
+    } finally {
+      sending.current = false;
     }
   }, [
     draft,
     busy,
     kernel?.available,
+    kernel?.goalTool,
     attachedFiles,
+    attachments,
+    active,
     setDraft,
     sessionId,
     state,
     startSession,
     activeMode,
+    selectMode,
+    transcript.commands,
   ]);
 
   const stop = useCallback(() => {
     if (!sessionId) return;
     if (queued) {
+      const attempt = dispatching.current.get(sessionId);
+      if (attempt) {
+        attempt.cancelled = true;
+        if (attempt.sent) return; // Cancel after the server acknowledges the prompt.
+      }
       setPending(({ [sessionId]: _dropped, ...rest }) => rest);
       setDraft((value) => value || queued.text);
+      restoreAttachments(queued.attachments);
+      setExtraContext((current) =>
+        current.length ? current : queued.context.filter((path) => path !== activeFile),
+      );
       return;
     }
     void request("/api/agent/cancel", { session: sessionId }).catch((cause) =>
       setError(message(cause)),
     );
-  }, [sessionId, queued, setDraft]);
+  }, [sessionId, queued, setDraft, activeFile, restoreAttachments]);
 
   const respond = (key: string, option: string | null) =>
     sessionId &&
@@ -954,31 +1017,109 @@ export function AgentPanel({
       .catch(() => setProjectFiles([]));
   }, [workspace, projectFiles]);
 
+  const openCommands = () => {
+    if (menu?.kind === "command" && menu.source === "button") {
+      setMenu(undefined);
+      return;
+    }
+    setPermissionOpen(false);
+    setUsageOpen(false);
+    setModelOpen(false);
+    setMenu({ kind: "command", query: "", source: "button" });
+    setMenuIndex(0);
+    requestAnimationFrame(() =>
+      commandList.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus(),
+    );
+  };
+
+  const addAttachments = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.currentTarget.files ?? []);
+    event.currentTarget.value = "";
+    if (!files.length) return;
+    const added = (attachments ?? []).slice();
+    for (const file of files) {
+      if (
+        added.some(
+          (item) =>
+            item.file.name === file.name &&
+            item.file.size === file.size &&
+            item.file.lastModified === file.lastModified,
+        )
+      )
+        continue;
+      added.push({ id: crypto.randomUUID(), file });
+    }
+    if (
+      added.length > MAX_ATTACHMENTS ||
+      added.reduce((sum, item) => sum + item.file.size, 0) > MAX_ATTACHMENT_BYTES
+    ) {
+      setError(t("每条消息最多添加 8 个附件，总大小不超过 4 MiB。"));
+      return;
+    }
+    setAttachmentsByTab((current) => ({ ...current, [active]: added }));
+    setError("");
+    focusInput();
+  };
+
   const updateMenu = (value: string, caret: number) => {
     const before = value.slice(0, caret);
     const mention = workspace === "project" ? /(?:^|\s)@([^\s@]*)$/.exec(before) : null;
     if (mention) {
       loadProjectFiles();
-      setMenu({ kind: "mention", query: mention[1], start: caret - mention[1].length - 1 });
+      setMenu({
+        kind: "mention",
+        query: mention[1],
+        source: "input",
+        start: caret - mention[1].length - 1,
+      });
       setMenuIndex(0);
-    } else if (/^\/[^\s]*$/.test(before) && !value.includes("\n")) {
-      setMenu({ kind: "command", query: before.slice(1) });
+    } else if (
+      /^\/[^\s]*$/.test(before) &&
+      (caret === value.length || /^\s/.test(value.slice(caret)))
+    ) {
+      setMenu({ kind: "command", query: before.slice(1), source: "input" });
       setMenuIndex(0);
     } else setMenu(undefined);
   };
 
   const menuItems = useMemo(() => {
     if (!menu) return [];
-    const query = menu.query.toLowerCase();
-    if (menu.kind === "command")
-      return transcript.commands
-        .filter((command) => command.name.toLowerCase().startsWith(query))
-        .slice(0, 8)
-        .map((command) => ({
-          key: command.name,
-          label: `/${command.name}`,
-          detail: command.description ?? "",
-        }));
+    const query = menu.query.toLowerCase().replace(/^\//, "");
+    if (menu.kind === "command") {
+      const native = new Map(transcript.commands.map((command) => [command.name, command]));
+      const builtins = COMMANDS.filter(
+        ({ key }) =>
+          key === "plan" ||
+          key === "grill-me" ||
+          (key === "goal" && kernel?.goalTool) ||
+          native.has(key),
+      ).map((command) => ({
+        key: command.key,
+        label: menu.source === "button" ? t(command.label) : command.key,
+        detail: t(
+          menu.source === "input" && "slashDetail" in command
+            ? command.slashDetail
+            : command.detail,
+        ),
+        icon: command.icon,
+        disabled: command.key === "goal" && activeMode === "ask",
+      }));
+      return [
+        ...builtins,
+        ...[...native.values()]
+          .filter(({ name }) => !COMMANDS.some(({ key }) => name === key))
+          .map(({ name, description }) => ({
+            key: name,
+            label: name,
+            detail: description ?? "",
+            icon: "code",
+            disabled: false,
+          })),
+      ].filter(
+        (item) =>
+          item.label.toLowerCase().includes(query) || item.detail.toLowerCase().includes(query),
+      );
+    }
     return (projectFiles ?? [])
       .filter((path) => !attachedFiles.includes(path) && path.toLowerCase().includes(query))
       .sort((a, b) => {
@@ -987,43 +1128,90 @@ export function AgentPanel({
         return an - bn || a.length - b.length;
       })
       .slice(0, 30)
-      .map((path) => ({ key: path, label: path.split("/").at(-1) ?? path, detail: path }));
-  }, [menu, transcript.commands, projectFiles, attachedFiles]);
+      .map((path) => ({
+        key: path,
+        label: path.split("/").at(-1) ?? path,
+        detail: path,
+        icon: "file",
+        disabled: attachedFiles.length >= 16,
+      }));
+  }, [
+    menu,
+    transcript.commands,
+    projectFiles,
+    attachedFiles,
+    locale,
+    kernel?.goalTool,
+    activeMode,
+  ]);
 
   const chooseMenuItem = (key: string) => {
-    if (!menu) return;
-    if (menu.kind === "command") setDraft(`/${key} `);
-    else {
-      const caret = input.current?.selectionStart ?? draft.length;
-      setDraft(draft.slice(0, menu.start) + draft.slice(caret));
-      setExtraContext((current) =>
-        current.includes(key) ? current : [...current, key].slice(0, 16),
-      );
+    if (!menu || menuItems.find((item) => item.key === key)?.disabled) return;
+    let caret: number | undefined;
+    if (menu.kind === "command") {
+      const source =
+        menu.source === "input"
+          ? draft.slice(input.current?.selectionStart ?? draft.length)
+          : draft.replace(/^\/[\w-]+(?:\s+|$)/, "");
+      const prefix = `/${key} `;
+      setDraft(prefix + source.trimStart());
+      caret = prefix.length + source.trimStart().length;
+    } else {
+      if (menu.source === "input" && menu.start !== undefined) {
+        const end = input.current?.selectionStart ?? draft.length;
+        setDraft(draft.slice(0, menu.start) + draft.slice(end));
+        caret = menu.start;
+      }
+      if (key === activeFile) {
+        writeStorage(CONTEXT_KEY, "true");
+        setIncludeActive(true);
+      } else {
+        setExtraContext((current) => (current.includes(key) ? current : [...current, key]));
+      }
     }
     setMenu(undefined);
-    focusInput();
+    requestAnimationFrame(() => {
+      input.current?.focus();
+      if (caret !== undefined) input.current?.setSelectionRange(caret, caret);
+    });
+  };
+
+  const handlePickerKey = (event: React.KeyboardEvent) => {
+    if (!menu || event.nativeEvent.isComposing) return false;
+    const enabled = menuItems.flatMap((item, index) => (item.disabled ? [] : [index]));
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      const at = enabled.indexOf(menuIndex);
+      if (enabled.length) {
+        const from =
+          at < 0
+            ? step > 0
+              ? 0
+              : enabled.length - 1
+            : (at + step + enabled.length) % enabled.length;
+        const next = enabled[from];
+        setMenuIndex(next);
+        if (menu.source === "button" && menu.kind === "command")
+          commandList.current?.querySelectorAll<HTMLButtonElement>("button")[next]?.focus();
+      }
+      return true;
+    }
+    if (
+      (event.key === "Enter" && !event.shiftKey) ||
+      (event.key === "Tab" && enabled.length && menu.source === "input")
+    ) {
+      event.preventDefault();
+      const index = enabled.includes(menuIndex) ? menuIndex : enabled[0];
+      if (index !== undefined) chooseMenuItem(menuItems[index].key);
+      return true;
+    }
+    return false;
   };
 
   const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (menu && menuItems.length > 0) {
-      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-        event.preventDefault();
-        const step = event.key === "ArrowDown" ? 1 : -1;
-        setMenuIndex((index) => (index + step + menuItems.length) % menuItems.length);
-        return;
-      }
-      if ((event.key === "Enter" && !event.shiftKey) || event.key === "Tab") {
-        event.preventDefault();
-        chooseMenuItem(menuItems[Math.min(menuIndex, menuItems.length - 1)].key);
-        return;
-      }
-    }
-    if (menu && event.key === "Escape") {
-      event.preventDefault();
-      setMenu(undefined);
-      return;
-    }
-    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+    if (event.nativeEvent.isComposing || handlePickerKey(event)) return;
+    if (event.key === "Enter" && !event.shiftKey) {
       event.preventDefault();
       void send();
     } else if (event.key === "Escape" && busy) {
@@ -1303,8 +1491,7 @@ export function AgentPanel({
     return t(value.key, value.values);
   };
 
-  const currentModeInfo = MODES.find((item) => item.id === activeMode) ?? MODES[1];
-  const hoveredModeInfo = modeHover ? MODES.find((item) => item.id === modeHover) : undefined;
+  const readOnly = activeMode === "ask";
   const hasConversation = transcript.items.length > 0 || Boolean(queued);
   const working = busy && (Boolean(queued) || transcript.items.at(-1)?.kind === "user");
   const canSend = Boolean(draft.trim()) && kernel?.available !== false;
@@ -1313,16 +1500,13 @@ export function AgentPanel({
   const placeholder = busy
     ? t("智能体正在处理…")
     : workspace === "project"
-      ? activeMode === "team"
-        ? t("交给专家团帮你完成，@ 添加上下文，/ 使用命令")
-        : activeMode === "ask"
-          ? t("咨询与解答，@ 添加上下文，/ 使用命令")
-          : t("规划与修改，@ 添加上下文，/ 使用命令")
-      : activeMode === "team"
-        ? t("交给专家团推演方案，/ 使用命令")
-        : activeMode === "ask"
-          ? t("提问与解答，/ 使用命令")
-          : t("提问或讨论方案，/ 使用命令");
+      ? t("有什么想问的？@ 提及，/ 使用命令")
+      : t("有什么想问的？/ 使用命令");
+  const occupancy = transcript.usage;
+  const capacity =
+    occupancy?.size ??
+    models?.choices.find((choice) => choice.value === models?.currentValue)?.meta?.contextWindow;
+  const usageLabel = t("上下文窗口");
 
   return (
     <div className="agent-panel" data-workspace={workspace} data-mode={activeMode}>
@@ -1442,13 +1626,8 @@ export function AgentPanel({
           ) : (
             <Hero
               workspace={workspace}
-              mode={activeMode}
               unavailable={unavailable}
               diagnostics={service?.diagnostics ?? []}
-              suggest={(text) => {
-                setDraft(text);
-                focusInput();
-              }}
             />
           )}
         </div>
@@ -1499,10 +1678,11 @@ export function AgentPanel({
             </ul>
           </details>
         )}
-        <div className="ag-composer-main">
-          {workspace === "project" && (activeFile || extraContext.length > 0) && (
+        <div className="ag-composer-main" ref={composer}>
+          {((workspace === "project" && (activeFile || extraContext.length > 0)) ||
+            !!attachments?.length) && (
             <div className="ag-chips" translate="no">
-              {activeFile && (
+              {workspace === "project" && activeFile && (
                 <Chip
                   label={activeFile.split("/").at(-1) ?? activeFile}
                   title={t(
@@ -1530,16 +1710,34 @@ export function AgentPanel({
                     }
                   />
                 ))}
+              {attachments?.map(({ id, file }) => (
+                <Chip
+                  key={id}
+                  icon="paperclip"
+                  label={file.name}
+                  title={file.name}
+                  onRemove={() =>
+                    setAttachmentsByTab((current) => ({
+                      ...current,
+                      [active]: current[active]?.filter((item) => item.id !== id) ?? [],
+                    }))
+                  }
+                />
+              ))}
             </div>
           )}
           <textarea
             ref={input}
+            data-session={sessionId}
             className="ag-input"
             rows={2}
             value={draft}
             placeholder={placeholder}
             aria-label={t("向智能体发送消息")}
             disabled={kernel?.available === false}
+            onFocus={() => {
+              if (menu?.source === "button") setMenu(undefined);
+            }}
             onChange={(event) => {
               setDraft(event.target.value);
               updateMenu(
@@ -1548,20 +1746,46 @@ export function AgentPanel({
               );
             }}
             onKeyDown={onKeyDown}
-            onBlur={() => setTimeout(() => setMenu(undefined), 120)}
           />
           <div className="ag-composer-toolbar" translate="no">
             <div className="ag-composer-toolbar-start">
-              <ModePicker
-                buttonRef={modeBtn}
-                icon={currentModeInfo.icon}
-                label={t(currentModeInfo.label)}
-                title={t("选择模式")}
-                expanded={modeOpen}
-                disabled={busy || kernel?.available === false}
+              <IconButton
+                buttonRef={commandBtn}
+                icon="plus"
+                label={t("添加")}
+                title={t("添加")}
+                className="ag-add"
+                aria-haspopup="dialog"
+                aria-expanded={menu?.kind === "command" && menu.source === "button"}
+                onClick={openCommands}
+              />
+              <PermissionPicker
+                buttonRef={permissionBtn}
+                icon={readOnly ? "lock" : "shield"}
+                label={t(readOnly ? "只读" : "请求批准")}
+                title={t("会话权限")}
+                expanded={permissionOpen}
+                disabled={busy || state === "starting" || kernel?.available === false}
                 onClick={() => {
-                  setModeHover(undefined);
-                  setModeOpen((value) => !value);
+                  setMenu(undefined);
+                  setUsageOpen(false);
+                  setModelOpen(false);
+                  setPermissionOpen((value) => !value);
+                }}
+              />
+            </div>
+            <div className="ag-composer-toolbar-end">
+              <UsageRing
+                buttonRef={usageBtn}
+                used={occupancy?.used}
+                size={capacity}
+                label={usageLabel}
+                expanded={usageOpen}
+                onClick={() => {
+                  setMenu(undefined);
+                  setPermissionOpen(false);
+                  setModelOpen(false);
+                  setUsageOpen((value) => !value);
                 }}
               />
               <PickerButton
@@ -1570,13 +1794,32 @@ export function AgentPanel({
                 title={t("选择模型")}
                 expanded={modelOpen}
                 disabled={kernel?.available === false}
-                onClick={toggleModel}
+                onClick={() => {
+                  setMenu(undefined);
+                  setPermissionOpen(false);
+                  setUsageOpen(false);
+                  toggleModel();
+                }}
               />
-            </div>
-            <div className="ag-composer-toolbar-end">
-              {transcript.usage && transcript.usage.size > 0 && (
-                <UsageRing used={transcript.usage.used} size={transcript.usage.size} />
-              )}
+              <input
+                ref={fileInput}
+                type="file"
+                className="ag-attachment-input"
+                hidden
+                multiple
+                onChange={addAttachments}
+              />
+              <IconButton
+                icon="paperclip"
+                label={t("添加附件")}
+                onClick={() => {
+                  setMenu(undefined);
+                  setPermissionOpen(false);
+                  setUsageOpen(false);
+                  setModelOpen(false);
+                  fileInput.current?.click();
+                }}
+              />
               <SendButton
                 busy={busy}
                 disabled={!canSend}
@@ -1681,35 +1924,64 @@ export function AgentPanel({
       </Popover>
 
       <Popover
-        anchorRef={modeBtn}
-        open={modeOpen}
-        onClose={() => setModeOpen(false)}
-        side="above"
-        label={t("选择模式")}
-        className="ag-mode-menu"
-        popoverRef={modePopover}
+        anchorRef={permissionBtn}
+        open={permissionOpen}
+        onClose={() => setPermissionOpen(false)}
+        label={t("应如何批准智能体操作？")}
+        className="ag-permission-menu"
       >
-        <div role="listbox" aria-label={t("模式")} onMouseLeave={() => setModeHover(undefined)}>
-          {MODES.map((item) => (
+        <MenuLabel>{t("应如何批准智能体操作？")}</MenuLabel>
+        <div role="listbox" aria-label={t("会话权限")}>
+          {(["agent", "ask"] as const).map((item) => (
             <MenuItem
-              key={item.id}
-              icon={item.icon}
-              label={t(item.label)}
-              current={item.id === activeMode}
-              onMouseEnter={(event) => {
-                modeHoverRowRef.current = event.currentTarget;
-                setModeHover(item.id);
+              key={item}
+              icon={item === "ask" ? "lock" : "shield"}
+              label={t(item === "ask" ? "只读" : "请求批准")}
+              detail={t(item === "ask" ? "仅允许读取文件" : "需要批准时始终询问")}
+              checked={(item === "ask") === readOnly}
+              onClick={() => {
+                setPermissionOpen(false);
+                void selectMode(item)
+                  .then(() => setError(""))
+                  .catch((cause) => setError(message(cause)));
+                focusInput();
               }}
-              onClick={() => void selectMode(item.id)}
             />
           ))}
         </div>
       </Popover>
-      {modeOpen && hoveredModeInfo && (
-        <Flyout popoverRef={modePopover} rowRef={modeHoverRowRef} label={t(hoveredModeInfo.label)}>
-          <p className="ag-flyout-text">{t(hoveredModeInfo.description)}</p>
-        </Flyout>
-      )}
+
+      <Popover
+        anchorRef={usageBtn}
+        open={usageOpen}
+        onClose={() => setUsageOpen(false)}
+        align="end"
+        label={usageLabel}
+        className="ag-usage-menu"
+      >
+        <MenuLabel>{usageLabel}</MenuLabel>
+        {occupancy && occupancy.size > 0 ? (
+          <>
+            <p>
+              {t("{percent}% 已用", {
+                percent: Math.round((100 * occupancy.used) / occupancy.size),
+              })}
+            </p>
+            <p>
+              {t("上下文已用 {used} / {size} tokens", {
+                used: occupancy.used.toLocaleString(locale),
+                size: occupancy.size.toLocaleString(locale),
+              })}
+            </p>
+          </>
+        ) : (
+          <p>
+            {capacity
+              ? t("窗口容量 {size} tokens，尚无用量数据", { size: capacity.toLocaleString(locale) })
+              : t("尚无上下文用量数据")}
+          </p>
+        )}
+      </Popover>
 
       <Popover
         anchorRef={modelBtn}
@@ -1833,26 +2105,46 @@ export function AgentPanel({
       {modelOpen && editingChoice && renderSettingsFlyout(editingChoice)}
 
       <Popover
-        anchorRef={input}
-        open={Boolean(menu && menuItems.length > 0)}
+        anchorRef={menu?.kind === "command" ? composer : input}
+        open={Boolean(menu)}
         onClose={() => setMenu(undefined)}
+        onEscape={() => {
+          setMenu(undefined);
+          (menu?.source === "button" ? commandBtn : input).current?.focus();
+          return true;
+        }}
         side="above"
-        label={menu?.kind === "command" ? t("命令") : t("添加上下文")}
-        role="listbox"
-        className="ag-mention-menu"
+        matchAnchorWidth={menu?.kind === "command"}
+        label={
+          menu?.kind === "command" ? t(menu.source === "button" ? "添加" : "命令") : t("添加上下文")
+        }
+        className={menu?.kind === "command" ? "ag-command-menu" : "ag-mention-menu"}
       >
-        <div className="ag-popover-scroll">
-          <MenuLabel>{menu?.kind === "command" ? t("命令") : t("添加上下文")}</MenuLabel>
+        {menu?.kind === "command" && menu.source === "button" && <MenuLabel>{t("添加")}</MenuLabel>}
+        <div
+          className="ag-popover-scroll"
+          ref={menu?.kind === "command" ? commandList : undefined}
+          role="listbox"
+          onKeyDown={menu?.kind === "command" ? handlePickerKey : undefined}
+          aria-label={t(menu?.kind === "command" ? "命令" : "工程文件")}
+        >
+          {menuItems.length === 0 && (
+            <MenuLabel>
+              {t(menu?.kind === "mention" && !projectFiles ? "正在加载…" : "没有匹配项")}
+            </MenuLabel>
+          )}
           {menuItems.map((item, index) => (
             <MenuItem
               key={item.key}
-              icon={menu?.kind === "command" ? "code" : "file"}
+              icon={item.icon}
               label={item.label}
               detail={item.detail}
-              title={item.detail}
-              focused={index === menuIndex}
+              title={item.disabled ? t("切换到有写入权限的会话后可使用") : item.detail}
+              disabled={item.disabled}
+              focused={index === menuIndex && !item.disabled}
               onMouseDown={(event) => event.preventDefault()}
               onMouseEnter={() => setMenuIndex(index)}
+              onFocus={() => setMenuIndex(index)}
               onClick={() => chooseMenuItem(item.key)}
             />
           ))}

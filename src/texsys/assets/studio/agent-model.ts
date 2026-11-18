@@ -7,6 +7,7 @@ export type AgentKernel = {
   command: string;
   available: boolean;
   reason: string;
+  goalTool?: boolean;
 };
 
 export type AgentMode = "agent" | "ask" | "team";
@@ -39,6 +40,7 @@ export type AgentSessionSummary = {
   stderr?: string;
   kernel?: { name: string; version: string };
   resumed?: boolean;
+  goalActive?: boolean;
 };
 
 export type AgentSessionState = "starting" | "ready" | "prompting" | "error" | "exited" | "closed";
@@ -113,7 +115,7 @@ export type AvailableCommand = { name: string; description?: string; input?: unk
 export type AgentDebugEntry = { seq: number; kind: string; detail: string };
 
 export type TranscriptItem =
-  | { kind: "user"; key: string; text: string; context: string[] }
+  | { kind: "user"; key: string; text: string; context: string[]; attachments?: string[] }
   | { kind: "agent"; key: string; messageId?: string; text: string }
   | { kind: "thought"; key: string; messageId?: string; text: string }
   | {
@@ -442,6 +444,9 @@ export function applyAgentEvents(
           key: `u${seq}`,
           text: text(event.text),
           context: Array.isArray(event.context) ? (event.context as string[]) : [],
+          ...(Array.isArray(event.attachments) && {
+            attachments: event.attachments.filter((name) => typeof name === "string"),
+          }),
         });
         break;
       case "update":

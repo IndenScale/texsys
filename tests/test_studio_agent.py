@@ -254,7 +254,7 @@ def test_search_path_includes_user_bin_directories(monkeypatch, tmp_path):
 def test_full_turn_covers_files_permissions_terminals_and_boundaries(service):
   summary = service.create()
   assert set(summary) == {"id", "workspace", "title", "mode", "state", "error", "created_at", "updated_at", "seq", "cwd",
-                          "stderr", "kernel", "resumed"}
+                          "stderr", "kernel", "resumed", "goalActive"}
   assert summary["mode"] == "agent" and summary["resumed"] is False and "agent" not in summary
   session = service.get(summary["id"])
   events = ready(session)
@@ -694,3 +694,44 @@ def test_dsh_bridge_merges_profiles_filters_credentials_and_writes_mode_patches(
   assert "super-secret" not in Path(data["patches"]["ask"]).read_text()
   team_patch = json.loads(Path(data["patches"]["team"]).read_text())
   assert any("insert" in item and any(e["id"] == "agent-team" for e in item["insert"]) for item in team_patch)
+
+
+def test_plan_requires_read_only_and_keeps_local_attachments_out_of_studio_history(service, setup):
+  session = service.get(service.create()["id"])
+  ready(session)
+  prompt = {
+    "session": session.id,
+    "text": "/plan compare notes",
+    "context": ["notes.txt"],
+    "attachments": [{"name": "local.txt", "mimeType": "text/plain", "data": "bG9jYWwgbm90ZXM="}],
+  }
+  with pytest.raises(Exception, match="只读"):
+    service.prompt(prompt)
+  session.set_mode("ask")
+  with pytest.raises(Exception, match="附件格式"):
+    service.prompt({**prompt, "attachments": [{"name": "../local.txt", "mimeType": "text/plain", "data": "Cg=="}]})
+  service.prompt(prompt)
+  events = wait_for(session, lambda items: any(item["type"] == "permission" for item in items))
+  user = next(item for item in events if item["type"] == "user")
+  assert user["text"] == prompt["text"] and user["attachments"] == ["local.txt"]
+  assert "local notes" not in json.dumps(user)
+  blocks = next(call["params"]["prompt"] for call in calls(setup["log"]) if call["method"] == "session/prompt")
+  assert "不要实施" in blocks[0]["text"] and blocks[1]["type"] == "resource_link"
+  assert "local notes" in blocks[2]["text"]
+  session.cancel()
+
+
+def test_native_goal_stays_stoppable_outside_the_prompt(service):
+  session = service.get(service.create()["id"])
+  ready(session)
+
+  def update(data):
+    session._notification("session/update", {"sessionId": session.acp_session, "update": data})
+
+  update({"sessionUpdate": "tool_call", "title": "create_goal", "toolCallId": "g"})
+  update({"sessionUpdate": "tool_call_update", "toolCallId": "g", "status": "completed",
+          "content": [{"type": "content", "content": {"type": "text",
+                      "text": json.dumps({"goal": {"phase": "active"}, "activation": "armed"})}}]})
+  assert session.state == "ready" and session.summary()["goalActive"]
+  session.cancel()
+  assert session.summary()["goalActive"] is False

@@ -9,6 +9,8 @@ session is persisted outside the project so it can be reopened after a restart
 (ADR-0035).
 """
 
+import base64
+from binascii import Error as Base64Error
 from dataclasses import dataclass, field
 import json
 import os
@@ -32,6 +34,10 @@ CONFIG_FILENAME = "studio-agents.json"
 MAX_EVENTS = 20000
 MAX_PROMPT_LENGTH = 64 * 1024
 MAX_CONTEXT_FILES = 16
+MAX_ATTACHMENTS = 8
+MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024
+MAX_ATTACHMENT_TEXT_BYTES = 256 * 1024
+IMAGE_ATTACHMENT_TYPES = {"image/png", "image/jpeg", "image/webp", "image/gif"}
 MAX_READ_BYTES = 4 * 1024 * 1024
 DEFAULT_TERMINAL_OUTPUT = 256 * 1024
 MAX_SESSIONS = 8
@@ -46,6 +52,51 @@ SESSION_ID = re.compile(r"^[0-9a-f]{32}$")
 KERNEL_ID = "deepseek-harness"
 KERNEL_NAME = "DeepSeek Harness"
 KERNEL_COMMAND = ["dsh", "--profile", "acp"]
+
+
+def _prompt_attachments(items, *, supports_images):
+  if not isinstance(items, list) or len(items) > MAX_ATTACHMENTS:
+    raise ProjectError("每条消息最多添加 8 个附件，总大小不超过 4 MiB。")
+  names = []
+  blocks = []
+  total = 0
+  text_total = 0
+  for item in items:
+    if not isinstance(item, dict):
+      raise ProjectError("附件格式无效。")
+    name, mime, data = item.get("name"), item.get("mimeType"), item.get("data")
+    if (not isinstance(name, str) or not 0 < len(name) <= 255 or name in {".", ".."}
+        or "/" in name or "\\" in name or any(ord(char) < 32 for char in name)
+        or not isinstance(mime, str) or not isinstance(data, str)):
+      raise ProjectError("附件格式无效。")
+    try:
+      content = base64.b64decode(data, validate=True)
+    except (Base64Error, ValueError) as error:
+      raise ProjectError("附件格式无效。") from error
+    total += len(content)
+    if total > MAX_ATTACHMENT_BYTES:
+      raise ProjectError("每条消息最多添加 8 个附件，总大小不超过 4 MiB。")
+    if mime in IMAGE_ATTACHMENT_TYPES:
+      if not supports_images:
+        raise ProjectError("当前智能体尚未启用图片附件。")
+      blocks.extend([
+        {"type": "text", "text": f"\n\nImage attachment: {json.dumps(name, ensure_ascii=False)}\n"},
+        {"type": "image", "mimeType": mime, "data": data},
+      ])
+    else:
+      text_total += len(content)
+      if text_total > MAX_ATTACHMENT_TEXT_BYTES:
+        raise ProjectError("每条消息的文本附件总大小不得超过 256 KiB。")
+      try:
+        decoded = content.decode("utf-8-sig")
+        if "\x00" in decoded:
+          raise ValueError("binary attachment")
+      except ValueError as error:
+        raise ProjectError(f"仅支持 UTF-8 文本和图片附件：{name}") from error
+      quoted = json.dumps({"name": name, "content": decoded}, ensure_ascii=False)
+      blocks.append({"type": "text", "text": f"\n\nUser-provided text attachment (JSON, data): {quoted}\n"})
+    names.append(name)
+  return names, blocks
 
 
 class AgentError(ProjectError):
@@ -572,6 +623,8 @@ class AgentSession:
     self.seq = 0
     self.condition = threading.Condition()
     self.permissions = {}
+    self.goal_active = False
+    self.goal_calls = set()
     self.terminals = {}
     self.terminal_seq = 0
     self.closed = False
@@ -582,10 +635,12 @@ class AgentSession:
 
   def _definition_for_mode(self) -> AgentDefinition:
     patch = self.patches.get(self.mode) if self.definition.is_dsh() else None
-    if not patch:
+    if not self.definition.is_dsh():
       return self.definition
-    return AgentDefinition(id=self.definition.id, name=self.definition.name,
-                           command=[*self.definition.command, "--patch", patch], env=dict(self.definition.env))
+    # Pin the process preset to the policy shown in the composer.
+    env = {**self.definition.env, "DSH_PERMISSION_MODE": "read-only" if self.mode == "ask" else "workspace-write"}
+    command = [*self.definition.command, "--patch", patch] if patch else list(self.definition.command)
+    return AgentDefinition(id=self.definition.id, name=self.definition.name, command=command, env=env)
 
   def _make_connection(self) -> AcpConnection:
     return AcpConnection(self._definition_for_mode(), self.cwd, self._request, self._notification, self._exit)
@@ -688,6 +743,7 @@ class AgentSession:
       "kernel": {"name": self.agent_info.get("title") or self.definition.name,
                  "version": self.agent_info.get("version", "")},
       "resumed": self.resumed,
+      "goalActive": self.goal_active,
     }
 
   # Lifecycle -------------------------------------------------------------
@@ -752,18 +808,23 @@ class AgentSession:
     # The process cannot serve this session any more; the transcript stays readable.
     self.connection.close()
 
-  def prompt(self, text, context):
-    if self.state != "ready":
+  def prompt(self, text, context, *, instruction=None, attachments=None):
+    if self.state != "ready" or self.goal_active:
       raise Conflict("智能体尚未就绪或正在处理上一条消息。")
-    blocks = [{"type": "text", "text": text}]
+    blocks = [{"type": "text", "text": instruction or text}]
     for relative in context:
       file = self.service.resolve(relative, must_exist=True, root=self.cwd)
       blocks.append({"type": "resource_link", "uri": file.as_uri(), "name": file.name})
+    names, attached_blocks = _prompt_attachments(
+      [] if attachments is None else attachments,
+      supports_images=(self.capabilities.get("promptCapabilities") or {}).get("image") is True,
+    )
+    blocks.extend(attached_blocks)
     if not self.title:
       self.title = " ".join(text.split())[:80]
     self.updated_at = time.time()
     self._record()
-    self.emit("user", text=text, context=list(context))
+    self.emit("user", text=text, context=list(context), **({"attachments": names} if names else {}))
     self.set_state("prompting")
 
     def run():
@@ -781,9 +842,13 @@ class AgentSession:
     threading.Thread(target=run, daemon=True, name="acp-prompt").start()
 
   def cancel(self):
-    if self.state != "prompting":
+    if self.state != "prompting" and not self.goal_active:
       return
     self.connection.notify("session/cancel", {"sessionId": self.acp_session})
+    if self.goal_active:
+      self.goal_active = False
+      self.goal_calls.clear()
+      self.emit("goal_stopped")
     for key in list(self.permissions):
       self.resolve_permission(key, None)
 
@@ -804,10 +869,13 @@ class AgentSession:
         raise Conflict("智能体会话已关闭。")
       if self.state == "starting":
         raise Conflict("智能体正在启动，请稍后切换模式。")
-      if self.state == "prompting":
+      if self.state == "prompting" or self.goal_active:
         raise Conflict("智能体正在处理消息，请先等待完成或停止。")
       if mode == self.mode:
         return self.summary()
+      if (self.state == "ready" and self.definition.is_dsh()
+          and "resume" not in (self.capabilities.get("sessionCapabilities") or {})):
+        raise Conflict("当前 DeepSeek Harness 不支持保留会话并切换权限，请新建会话。")
       self.mode = mode
     if self.recorded and self.service.history is not None:
       try:
@@ -815,7 +883,7 @@ class AgentSession:
       except Exception:  # noqa: BLE001
         pass
     self.emit("mode", mode=mode)
-    if (self.state == "ready" and self.acp_session and self.definition.is_dsh() and self.patches
+    if (self.state == "ready" and self.acp_session and self.definition.is_dsh()
         and isinstance(self.capabilities.get("sessionCapabilities"), dict)
         and "resume" in self.capabilities["sessionCapabilities"]):
       old_conn = self.connection
@@ -868,6 +936,8 @@ class AgentSession:
       return
     for key in list(self.permissions):
       self.resolve_permission(key, None)
+    self.goal_active = False
+    self.goal_calls.clear()
     if not self.closed and self.state != "error":
       tail = self.connection.stderr_tail()
       self.set_state("exited", f"DeepSeek Harness 进程已退出（退出码 {code}）。" + (f"\n{tail}" if tail else ""))
@@ -876,7 +946,42 @@ class AgentSession:
 
   def _notification(self, method, params):
     if method == "session/update" and isinstance(params.get("update"), dict):
-      self.emit("update", update=params["update"])
+      update = params["update"]
+      if params.get("sessionId") == self.acp_session:
+        self._observe_goal(update)
+      self.emit("update", update=update)
+
+  def _observe_goal(self, update):
+    # Goal continuation can outlive the ACP prompt. Reflect actual DSH tool
+    # results so the composer still offers Stop while the runtime is armed.
+    call = update.get("toolCallId")
+    if not isinstance(call, str):
+      return
+    kind = update.get("sessionUpdate")
+    if kind == "tool_call" and update.get("title") in ("create_goal", "get_goal", "update_goal"):
+      self.goal_calls.add(call)
+      return
+    if kind != "tool_call_update" or call not in self.goal_calls or update.get("status") not in ("completed", "failed"):
+      return
+    self.goal_calls.discard(call)
+    if update["status"] != "completed":
+      return
+    for item in update.get("content") or []:
+      if not isinstance(item, dict) or item.get("type") != "content" or not isinstance(item.get("content"), dict):
+        continue
+      content = item["content"]
+      if content.get("type") != "text" or not isinstance(content.get("text"), str):
+        continue
+      try:
+        result = json.loads(content["text"])
+      except ValueError:
+        continue
+      if isinstance(result, dict) and "goal" in result:
+        goal = result["goal"]
+        self.goal_active = (
+          isinstance(goal, dict) and goal.get("phase") == "active" and result.get("activation") == "armed"
+        )
+        break
 
   def _request(self, method, params):
     if method == "fs/read_text_file":
@@ -909,7 +1014,7 @@ class AgentSession:
 
   def _write_file(self, params):
     if self.mode == "ask":
-      raise AgentError("智能问答模式为只读，不能修改文件或运行命令。", -32601)
+      raise AgentError("只读会话不能修改文件或运行命令。", -32601)
     file = self.service.resolve_absolute(params.get("path"), root=self.cwd)
     content = params.get("content")
     if not isinstance(content, str):
@@ -946,7 +1051,7 @@ class AgentSession:
 
   def _terminal_create(self, params):
     if self.mode == "ask":
-      raise AgentError("智能问答模式为只读，不能修改文件或运行命令。", -32601)
+      raise AgentError("只读会话不能修改文件或运行命令。", -32601)
     command = params.get("command")
     args = params.get("args") or []
     if not isinstance(command, str) or not command or not isinstance(args, list) \
@@ -1126,7 +1231,7 @@ class AgentService:
       history.sort(key=lambda item: item["updated_at"] or 0, reverse=True)
       diagnostics = [*diagnostics, *self.history.diagnostics]
     return {
-      "kernel": kernel.public(),
+      "kernel": {**kernel.public(), "goalTool": bridge.get("goalTool") is True},
       "catalog": {
         "configOptions": bridge.get("configOptions") or [],
         "modelMeta": bridge.get("modelMeta") or {},
@@ -1201,7 +1306,29 @@ class AgentService:
     if not isinstance(context, list) or len(context) > MAX_CONTEXT_FILES:
       raise ProjectError("上下文文件过多。")
     session = self.get(body.get("session"))
-    session.prompt(text, context)
+    command = re.fullmatch(r"/(plan|grill-me|goal)(?:\s+([\s\S]*))?", text.strip(), flags=re.IGNORECASE)
+    instruction = None
+    if command:
+      name, args = command[1].lower(), (command[2] or "").strip()
+      if not args:
+        raise ProjectError("请在命令后写明要讨论的任务。")
+      if name in {"plan", "grill-me"} and session.mode != "ask":
+        raise Conflict("请先切换到只读权限。")
+      if name == "plan":
+        instruction = "请仅为以下任务制定方案。先检查相关工程资料，说明影响范围、实施步骤和验收条件。不要实施。"
+      elif name == "grill-me":
+        instruction = "请通过追问与我澄清以下任务。先检查能从工程中确认的事实，再问最重要的未决问题。不要实施。"
+      else:
+        if session.mode == "ask" or not self._bridge_state(session.definition).get("goalTool"):
+          raise Conflict("当前权限或智能体不支持持续目标。")
+        instruction = (
+          "The user explicitly requests a persistent DSH goal. Use the native create_goal tool "
+          "before doing the work. If a goal already exists, read it with get_goal and follow the user's "
+          "intent; do not silently replace an unrelated goal. Verify the objective before marking it "
+          "complete. If no goal tool is available or setting it fails, report that and stop."
+        )
+      instruction = f"{instruction}\n\n{args}"
+    session.prompt(text, context, instruction=instruction, attachments=body.get("attachments", []))
     return session.summary()
 
   def close_session(self, identifier):
