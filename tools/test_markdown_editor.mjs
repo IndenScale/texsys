@@ -113,9 +113,14 @@ test("visual Markdown exposes selected visible text without serializing the docu
   try {
     view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4, 8)));
     assert.equal(controller.selectedText(), "选中文本");
+    view.coordsAtPos = (position, side) => ({ right: position, bottom: side });
+    assert.deepEqual(controller.selectionEndRect(), { right: 8, bottom: -1 });
+    view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 8, 3)));
+    assert.deepEqual(controller.selectionEndRect(), { right: 8, bottom: -1 });
     view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
     assert.equal(controller.selectedText(), "");
-    assert.deepEqual(selections, [true, false]);
+    assert.equal(controller.selectionEndRect(), undefined);
+    assert.deepEqual(selections, [true, true, false]);
     assert.deepEqual(changes, []);
   } finally {
     await controller.destroy();

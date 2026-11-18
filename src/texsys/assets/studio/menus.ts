@@ -44,11 +44,7 @@ export function isNewAgentSessionShortcut(event: KeyboardEvent, mac: boolean): b
   );
 }
 
-export function agentSelectionKeys(mac: boolean): string[] {
-  return mac ? ["⇧", "⌘", "Y"] : ["Ctrl", "Shift", "Y"];
-}
-
-export function isAgentSelectionShortcut(event: KeyboardEvent, mac: boolean): boolean {
+export function isAgentSelectionFallbackShortcut(event: KeyboardEvent, mac: boolean): boolean {
   return (
     event.code === "KeyY" &&
     event.shiftKey &&

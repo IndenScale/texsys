@@ -1,4 +1,5 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   editor,
   KeyCode,
@@ -32,7 +33,11 @@ import "monaco-editor/languages/definitions/shell/register.js";
 import "monaco-editor/languages/definitions/xml/register.js";
 import "monaco-editor/languages/definitions/yaml/register.js";
 import { t } from "./i18n";
-import { type AgentContextReference, writeAgentContextDrag } from "./agent-context";
+import {
+  type AgentContextReference,
+  registerAgentSelectionAction,
+  writeAgentContextDrag,
+} from "./agent-context";
 import { ContextSelectionButton } from "./ContextSelectionButton";
 import type { SourceEditorStatus, SourceStatusAction } from "./editor-groups";
 import type { SourceEditCommand } from "./menus";
@@ -369,7 +374,7 @@ export function SourceEditor({
   const attached = useRef<ModelState>(null);
   const callbacks = useRef({ onChange, onStatus, onFocus });
   callbacks.current = { onChange, onStatus, onFocus };
-  const [hasSelection, setHasSelection] = useState(false);
+  const [selectionWidget] = useState(() => document.createElement("div"));
   const selectedReference = (): AgentContextReference | undefined => {
     const code = instance.current;
     const model = code?.getModel();
@@ -417,11 +422,7 @@ export function SourceEditor({
       reportSourceStatus(code, callbacks.current.onStatus, attached.current?.languageOverride);
     sourceReports.set(code, report);
     const statusListeners = [
-      code.onDidChangeCursorSelection(({ selection }) => {
-        setHasSelection(!selection.isEmpty());
-        report();
-      }),
-      code.onDidChangeModel(() => setHasSelection(!(code.getSelection()?.isEmpty() ?? true))),
+      code.onDidChangeCursorSelection(report),
       code.onDidChangeModelOptions(report),
       code.onDidChangeModelLanguage(report),
     ];
@@ -443,26 +444,92 @@ export function SourceEditor({
   useLayoutEffect(() => {
     if (!addAgentContext) return;
     const code = instance.current!;
+    const addSelection = () => {
+      const { addAgentContext, selectedReference } = contextAction.current;
+      const item = selectedReference();
+      if (!item || !addAgentContext) return false;
+      addAgentContext(item);
+      return true;
+    };
     const action = code.addAction({
       id: "texsys.agent.add-selection",
       label: addSelectionLabel,
       precondition: "editorHasSelection",
-      keybindings: [KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.KeyY],
+      keybindings: [KeyMod.CtrlCmd | KeyCode.KeyL],
       keybindingContext: "editorTextFocus",
       contextMenuGroupId: "1_modification",
       run: () => {
-        const item = contextAction.current.selectedReference();
-        if (item) contextAction.current.addAgentContext?.(item);
+        addSelection();
       },
     });
+    const unregisterShortcut = registerAgentSelectionAction(
+      container.current!,
+      () => code.hasTextFocus() && addSelection(),
+    );
     const unbindDrag = bindSourceSelectionDrag(code, container.current!, () =>
       contextAction.current.selectedReference(),
     );
     return () => {
       action.dispose();
+      unregisterShortcut();
       unbindDrag();
     };
   }, [viewId, Boolean(addAgentContext), addSelectionLabel]);
+
+  useLayoutEffect(() => {
+    if (!visible || !addAgentContext) return;
+    const code = instance.current!;
+    let selectingWithMouse = false;
+    const widget: editor.IContentWidget = {
+      getId: () => "texsys.agent.selection-widget",
+      getDomNode: () => selectionWidget,
+      getPosition: () => {
+        const selection = code.getSelection();
+        if (selectingWithMouse || !selection || selection.isEmpty()) return null;
+        const { endLineNumber, endColumn } = selection;
+        const position =
+          endColumn === 1 && endLineNumber > selection.startLineNumber
+            ? {
+                lineNumber: endLineNumber - 1,
+                column: code.getModel()!.getLineMaxColumn(endLineNumber - 1),
+              }
+            : selection.getEndPosition();
+        return {
+          position,
+          positionAffinity: editor.PositionAffinity.Left,
+          preference: [
+            editor.ContentWidgetPositionPreference.BELOW,
+            editor.ContentWidgetPositionPreference.ABOVE,
+          ],
+        };
+      },
+    };
+    code.addContentWidget(widget);
+    const layoutWidget = () => code.layoutContentWidget(widget);
+    const selectionChange = code.onDidChangeCursorSelection(layoutWidget);
+    const modelChange = code.onDidChangeModel(layoutWidget);
+    const mouseDown = code.onMouseDown(({ event, target }) => {
+      if (!event.leftButton || target.type === editor.MouseTargetType.CONTENT_WIDGET) return;
+      // The floating action must not intercept the next line during mouse selection.
+      selectingWithMouse = true;
+      layoutWidget();
+    });
+    const endMouseSelection = () => {
+      if (!selectingWithMouse) return;
+      selectingWithMouse = false;
+      layoutWidget();
+    };
+    window.addEventListener("mouseup", endMouseSelection, true);
+    window.addEventListener("blur", endMouseSelection);
+    return () => {
+      window.removeEventListener("mouseup", endMouseSelection, true);
+      window.removeEventListener("blur", endMouseSelection);
+      mouseDown.dispose();
+      selectionChange.dispose();
+      modelChange.dispose();
+      code.removeContentWidget(widget);
+    };
+  }, [viewId, visible, Boolean(addAgentContext), selectionWidget]);
 
   useLayoutEffect(() => {
     instance.current?.updateOptions({
@@ -541,11 +608,14 @@ export function SourceEditor({
   }, [viewId, visible, focusRequest, onFocusHandled]);
 
   return (
-    <div className="core-code-editor core-context-selectable">
+    <div className="core-code-editor">
       <div className="core-code-editor-content" ref={container} />
-      {visible && hasSelection && addAgentContext && (
-        <ContextSelectionButton reference={selectedReference} add={addAgentContext} />
-      )}
+      {visible &&
+        addAgentContext &&
+        createPortal(
+          <ContextSelectionButton reference={selectedReference} add={addAgentContext} />,
+          selectionWidget,
+        )}
     </div>
   );
 }

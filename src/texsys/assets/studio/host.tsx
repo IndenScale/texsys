@@ -46,9 +46,11 @@ import {
   type EditorPickerItem,
 } from "./search";
 import { updateUserPreferences, useUserPreferences } from "./user-preferences";
+import { addAgentSelectionAt } from "./agent-context";
 import {
   closeDocumentCommand,
   closeDocumentKeys,
+  isAgentSelectionFallbackShortcut,
   isCloseDocumentShortcut,
   isEditorMenuCommand,
   isNewAgentSessionShortcut,
@@ -1094,10 +1096,17 @@ function Studio({
   }, [emptyWorkspace, historyState.canClose, commandOpen]);
   useEffect(() => {
     const newAgentHandler = (event: KeyboardEvent) => {
-      if (!isNewAgentSessionShortcut(event, macKeys)) return;
+      const primaryShortcut = isNewAgentSessionShortcut(event, macKeys);
+      if (!primaryShortcut && !isAgentSelectionFallbackShortcut(event, macKeys)) return;
       if (event.repeat || event.isComposing || event.keyCode === 229) return;
-      if (event.target instanceof Element && event.target.closest('[aria-modal="true"]')) return;
-      if (!macKeys && event.target instanceof Element && event.target.closest(".xterm")) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('[aria-modal="true"]') || (!macKeys && target?.closest(".xterm"))) return;
+      if (addAgentSelectionAt(target)) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
+      if (!primaryShortcut) return;
       event.preventDefault();
       event.stopPropagation();
       setCommandOpen(false);

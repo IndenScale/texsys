@@ -326,6 +326,7 @@ test("closing document focuses right then left neighbor and permits an empty lis
 const {
   studioMenus,
   filterCommands,
+  isAgentSelectionFallbackShortcut,
   isCloseDocumentShortcut,
   isNewAgentSessionShortcut,
   newAgentSessionKeys,
@@ -352,6 +353,33 @@ test("new agent session shortcut matches Command+L on macOS and Ctrl+L elsewhere
   );
   assert.equal(
     isNewAgentSessionShortcut({ ...commandL, metaKey: false, ctrlKey: true }, false),
+    true,
+  );
+});
+test("Agent shortcut uses only the selection in the editor that received the key", () => {
+  const { addAgentSelectionAt, registerAgentSelectionAction } = load(
+    "src/texsys/assets/studio/agent-context.ts",
+  );
+  const first = { parentElement: null };
+  const second = { parentElement: null };
+  const input = { parentElement: first };
+  const added = [];
+  const unregister = registerAgentSelectionAction(first, () => {
+    added.push("first");
+    return true;
+  });
+  registerAgentSelectionAction(second, () => false);
+  assert.equal(addAgentSelectionAt({ parentElement: second }), false);
+  assert.equal(addAgentSelectionAt(input), true);
+  unregister();
+  assert.equal(addAgentSelectionAt(input), false);
+  assert.deepEqual(added, ["first"]);
+
+  const fallback = { code: "KeyY", ctrlKey: false, metaKey: true, altKey: false, shiftKey: true };
+  assert.equal(isAgentSelectionFallbackShortcut(fallback, true), true);
+  assert.equal(isAgentSelectionFallbackShortcut({ ...fallback, shiftKey: false }, true), false);
+  assert.equal(
+    isAgentSelectionFallbackShortcut({ ...fallback, ctrlKey: true, metaKey: false }, false),
     true,
   );
 });

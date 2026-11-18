@@ -1,9 +1,13 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createMarkdownEditor, type MarkdownEditorController } from "./markdown-editor";
-import { type AgentContextReference, writeAgentContextDrag } from "./agent-context";
+import {
+  type AgentContextReference,
+  registerAgentSelectionAction,
+  writeAgentContextDrag,
+} from "./agent-context";
 import { ContextSelectionButton } from "./ContextSelectionButton";
 import { NavigatorMenu } from "./NavigatorMenu";
-import { agentSelectionKeys, isAgentSelectionShortcut } from "./menus";
+import { newAgentSessionKeys } from "./menus";
 import { t } from "./i18n";
 import "@milkdown/kit/prose/view/style/prosemirror.css";
 import "./markdown-preview.css";
@@ -22,12 +26,14 @@ export function MarkdownEditor({
   onFocus?: () => void;
   addAgentContext?: (reference: AgentContextReference) => void;
 }) {
+  const surface = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLDivElement>(null);
+  const selectionWidget = useRef<HTMLDivElement>(null);
   const instance = useRef<MarkdownEditorController | null>(null);
-  const latest = useRef({ value, onChange, onFocus });
-  latest.current = { value, onChange, onFocus };
+  const latest = useRef({ value, onChange, onFocus, addAgentContext, path });
+  latest.current = { value, onChange, onFocus, addAgentContext, path };
   const [error, setError] = useState("");
-  const [hasSelection, setHasSelection] = useState(false);
+  const [selectionVersion, setSelectionVersion] = useState(0);
   const [menu, setMenu] = useState<{
     point: { x: number; y: number };
     editor: HTMLElement;
@@ -45,7 +51,7 @@ export function MarkdownEditor({
   useEffect(() => {
     let cancelled = false;
     setError("");
-    setHasSelection(false);
+    setSelectionVersion(0);
     setMenu(undefined);
     const created = createMarkdownEditor({
       root: root.current!,
@@ -54,7 +60,7 @@ export function MarkdownEditor({
       onChange: (content) => latest.current.onChange(content),
       onFocus: () => latest.current.onFocus?.(),
       onSelectionChange: (selected) => {
-        if (!cancelled) setHasSelection(selected);
+        if (!cancelled) setSelectionVersion((previous) => (selected ? previous + 1 : 0));
       },
     });
     void created.then(
@@ -77,20 +83,58 @@ export function MarkdownEditor({
     };
   }, [path]);
   useEffect(() => instance.current?.setValue(value), [value]);
+  useLayoutEffect(
+    () =>
+      registerAgentSelectionAction(root.current!, () => {
+        const { addAgentContext, path } = latest.current;
+        const text = instance.current?.selectedText();
+        if (!text || !addAgentContext) return false;
+        addAgentContext({ kind: "selection", path, text });
+        return true;
+      }),
+    [],
+  );
+  useLayoutEffect(() => {
+    const viewport = surface.current;
+    const widget = selectionWidget.current;
+    if (!viewport || !widget) return;
+    const placeWidget = () => {
+      const bounds = viewport.getBoundingClientRect();
+      const anchor = instance.current?.selectionEndRect();
+      if (!anchor || anchor.bottom < bounds.top || anchor.top > bounds.bottom) {
+        widget.style.visibility = "hidden";
+        return;
+      }
+      const left = Math.max(
+        0,
+        Math.min(anchor.right - bounds.left, viewport.clientWidth - widget.offsetWidth),
+      );
+      const top =
+        anchor.bottom + widget.offsetHeight <= bounds.bottom
+          ? anchor.bottom
+          : Math.max(bounds.top, anchor.top - widget.offsetHeight);
+      widget.style.left = `${left + viewport.scrollLeft}px`;
+      widget.style.top = `${top - bounds.top + viewport.scrollTop}px`;
+      widget.style.visibility = "visible";
+    };
+    placeWidget();
+    const resize = new ResizeObserver(placeWidget);
+    resize.observe(viewport);
+    resize.observe(widget);
+    viewport.addEventListener("scroll", placeWidget, { passive: true });
+    return () => {
+      resize.disconnect();
+      viewport.removeEventListener("scroll", placeWidget);
+    };
+  }, [selectionVersion, Boolean(addAgentContext)]);
   return (
-    <div className="core-markdown-editor markdown-preview core-context-selectable">
+    <div className="core-markdown-editor markdown-preview" ref={surface}>
       {error && <p role="alert">{error}</p>}
       <div
         ref={root}
         onKeyDownCapture={(event) => {
           if (!addAgentContext || event.nativeEvent.isComposing || event.keyCode === 229) return;
-          if (isAgentSelectionShortcut(event.nativeEvent, macKeys)) {
-            const reference = selectedReference();
-            if (!reference) return;
-            event.preventDefault();
-            event.stopPropagation();
-            if (!event.repeat) addAgentContext(reference);
-          } else if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+          if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
             const reference = selectedReference();
             const editor = root.current?.querySelector<HTMLElement>(".ProseMirror");
             const selection = window.getSelection();
@@ -119,8 +163,10 @@ export function MarkdownEditor({
           event.dataTransfer.effectAllowed = effectAllowed;
         }}
       />
-      {hasSelection && addAgentContext && (
-        <ContextSelectionButton reference={selectedReference} add={addAgentContext} />
+      {selectionVersion > 0 && addAgentContext && (
+        <div className="core-markdown-selection-widget" ref={selectionWidget}>
+          <ContextSelectionButton reference={selectedReference} add={addAgentContext} />
+        </div>
       )}
       {menu && addAgentContext && (
         <NavigatorMenu
@@ -131,7 +177,7 @@ export function MarkdownEditor({
           items={[
             {
               label: addSelectionLabel,
-              shortcut: agentSelectionKeys(macKeys),
+              shortcut: newAgentSessionKeys(macKeys),
               run: () => addAgentContext(menu.reference),
             },
           ]}

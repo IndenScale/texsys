@@ -39,8 +39,12 @@ export async function createMarkdownEditor({
         view: () => ({
           update: (view, previous) => {
             if (destroyed) return;
-            if (view.state.selection.empty !== previous.selection.empty)
-              onSelectionChange?.(!view.state.selection.empty);
+            const { selection } = view.state;
+            if (
+              (!selection.empty || !previous.selection.empty) &&
+              !selection.eq(previous.selection)
+            )
+              onSelectionChange?.(!selection.empty);
             if (applying || view.state.doc.eq(previous.doc)) return;
             const markdown = ctx.get(serializerCtx)(view.state.doc);
             if (markdown !== currentValue) {
@@ -79,6 +83,13 @@ export async function createMarkdownEditor({
   await instance.create();
   return {
     editor: instance,
+    selectionEndRect() {
+      return instance.action((ctx) => {
+        const view = ctx.get(editorViewCtx);
+        const { selection } = view.state;
+        if (!selection.empty) return view.coordsAtPos(selection.to, -1);
+      });
+    },
     selectedText(point?: { left: number; top: number }) {
       return instance.action((ctx) => {
         const view = ctx.get(editorViewCtx);

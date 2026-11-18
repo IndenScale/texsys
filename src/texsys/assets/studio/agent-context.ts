@@ -15,6 +15,23 @@ export const MAX_AGENT_SELECTION_BYTES = 16 * 1024;
 export const AGENT_CONTEXT_DRAG_TYPE = "application/x-texsys-agent-context";
 export const AGENT_CONTEXT_ADD = "add-reference";
 
+const editorSelectionActions = new WeakMap<Element, () => boolean>();
+
+export function registerAgentSelectionAction(editor: Element, addSelection: () => boolean) {
+  editorSelectionActions.set(editor, addSelection);
+  return () => {
+    editorSelectionActions.delete(editor);
+  };
+}
+
+export function addAgentSelectionAt(target: Element | null) {
+  for (let element = target; element; element = element.parentElement) {
+    const addSelection = editorSelectionActions.get(element);
+    if (addSelection) return addSelection();
+  }
+  return false;
+}
+
 export function agentContextReference(value: unknown): AgentContextReference | undefined {
   // Historic messages and existing API callers represent files by path alone.
   if (typeof value === "string" && value) return { kind: "file", path: value };

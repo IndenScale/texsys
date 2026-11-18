@@ -1,8 +1,7 @@
 import React from "react";
 import { type AgentContextReference, writeAgentContextDrag } from "./agent-context";
 import { t } from "./i18n";
-import { agentSelectionKeys } from "./menus";
-import { Icon } from "./ui";
+import { newAgentSessionKeys } from "./menus";
 
 export function ContextSelectionButton({
   reference,
@@ -12,13 +11,16 @@ export function ContextSelectionButton({
   add: (reference: AgentContextReference) => void;
 }) {
   const label = t("将所选内容添加到对话");
-  const keys = agentSelectionKeys(/Mac|iPhone|iPad/.test(navigator.platform));
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+  const shortcut = newAgentSessionKeys(mac).join(mac ? "" : "+");
+  const fallback = mac ? "⌘⇧Y" : "Ctrl+Shift+Y";
   return (
     <button
       type="button"
       className="core-context-selection-button"
-      title={`${label} (${keys.join(" ")})`}
+      title={`${label} (${shortcut} / ${fallback})`}
       aria-label={label}
+      aria-keyshortcuts={mac ? "Meta+L Meta+Shift+Y" : "Control+L Control+Shift+Y"}
       draggable
       onClick={() => {
         const item = reference();
@@ -30,8 +32,8 @@ export function ContextSelectionButton({
         else event.preventDefault();
       }}
     >
-      <Icon name="plus" size={16} />
       {t("添加到对话")}
+      <kbd aria-hidden="true">{shortcut}</kbd>
     </button>
   );
 }
