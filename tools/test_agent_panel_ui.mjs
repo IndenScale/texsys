@@ -655,6 +655,12 @@ test("tabs, history resume and delete keep each conversation separate", async (t
   await flush();
   const picker = $(".ag-history");
   assert.match(picker.textContent, /对话历史/);
+  assert.equal(picker.style.top, "8px", "history opens at the viewport top");
+  assert.equal(
+    picker.style.left,
+    `${window.innerWidth / 2}px`,
+    "history centers in the viewport independently of the trigger (JSDOM has zero element width)",
+  );
   assert.deepEqual(
     $$(".ag-history .ag-menu-label").map((label) => label.textContent),
     ["今天", "更早"],

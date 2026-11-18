@@ -1630,8 +1630,7 @@ export function AgentPanel({
         anchorRef={historyBtn}
         open={historyOpen}
         onClose={() => setHistoryOpen(false)}
-        side="below"
-        align="end"
+        placement="viewport-top"
         label={t("对话历史")}
         className="ag-history"
       >

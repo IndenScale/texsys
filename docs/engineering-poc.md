@@ -2165,3 +2165,7 @@ CLI 回放 0→0→1→1→1→0。净内径增至 0.84 m，使工作水量增�
 验证：`tests/test_studio_agent.py` 与 `tests/test_studio_ai.py` 共 26 项通过；`tools/test_agent_panel.mjs` 14 项、`tools/test_agent_panel_ui.mjs` 7 项、`tools/test_studio_ui.mjs` 73 项及全部 12 个前端测试套件共 153 项通过；严格模式 `tsc --noEmit`、ESLint、`ruff`、`studio-no-bold`、Prettier、`markdownlint` 与 `uv build --wheel` 打包产物检查通过。常驻容器 `texsys-studio-dev` 重启同步后，`GET /api/agent?workspace=project` 预加载 6 个提供方（`DeepSeek` 2、`Magpie` 20、`Magpie · Responses` 23、`kimi-coding` 6、`omlx` 3、`Gemini Web (Argon)` 4）共 58 个模型，且 `ask`、`agent`、`team` 三种模式实机启动均进入 `ready`（各自返回 58 个实时模型）并验证 `POST /api/agent/mode` 在线切回 `agent`。
 
 边界：既有 Google Chrome 未启用远程调试端口（缺少 `DevToolsActivePort`），按仓库约束未另起浏览器进程，实机视觉截图走查仍待在开启远程调试的 Chrome 中复核。
+
+### 2026-11-18 对话历史选择器定位修正
+
+按 Qoder 对照截图，将 G14 智能体入口的对话历史由按钮下方卡片修正为工作台视口顶部居中的紧凑快速选择器，距顶部 8px、最大宽度 480px，标题与搜索框各 22px，保留搜索、恢复、删除和 Escape 关闭交互。更新 DDR-0033 与设计系统，并在现有面板交互回归中检查视口定位。现有 Chrome 缺少远程调试连接文件，实际截图与视觉复核未执行。

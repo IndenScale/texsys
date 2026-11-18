@@ -54,6 +54,7 @@ export function Popover({
   onEscape,
   side = "above",
   align = "start",
+  placement = "anchor",
   label,
   role = "dialog",
   className = "",
@@ -67,6 +68,7 @@ export function Popover({
   onEscape?: () => boolean;
   side?: "above" | "below";
   align?: "start" | "end";
+  placement?: "anchor" | "viewport-top";
   label: string;
   role?: string;
   className?: string;
@@ -80,6 +82,13 @@ export function Popover({
     const anchor = anchorRef.current;
     if (!open || !pop || !anchor) return;
     const place = () => {
+      if (placement === "viewport-top") {
+        pop.style.maxHeight = `${Math.max(0, window.innerHeight - EDGE * 2)}px`;
+        const { width } = pop.getBoundingClientRect();
+        pop.style.left = `${Math.max(EDGE, (window.innerWidth - width) / 2)}px`;
+        pop.style.top = `${EDGE}px`;
+        return;
+      }
       const rect = anchor.getBoundingClientRect();
       pop.style.maxHeight = "";
       const measured = pop.getBoundingClientRect();
@@ -105,7 +114,7 @@ export function Popover({
       observer?.disconnect();
       window.removeEventListener("resize", place);
     };
-  }, [open, anchorRef, side, align]);
+  }, [open, anchorRef, side, align, placement]);
 
   useEffect(() => {
     if (!open) return;
