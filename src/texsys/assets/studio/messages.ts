@@ -1022,8 +1022,7 @@ export const englishMessages: Record<string, string> = {
   "查看系统连接，选择设备编辑实例参数。":
     "View system connections and select equipment to edit instance parameters.",
   设备与参数: "Equipment and parameters",
-  "同一系统的设备表，与图面和实例属性关联。":
-    "Equipment table linked to the same system, drawings, and instance properties.",
+  "查看设备实例及其参数。": "View equipment instances and their parameters.",
   器件类型库: "Component library",
   "项目内的可复用类型定义；默认参数与实例覆盖分别查看。":
     "Reusable project type definitions, with defaults and instance overrides shown separately.",
@@ -1152,7 +1151,7 @@ export const englishMessages: Record<string, string> = {
   设备实例: "Equipment instance",
   主要参数: "Main parameters",
   未定义: "Undefined",
-  "图中定位 {0}": "Locate {0} in drawing",
+  "定位源码 {0}": "Go to source for {0}",
   "调整设备搜索条件。": "Adjust the equipment search.",
   类型只读: "Read-only type",
   "搜索类型名称或标识…": "Search type names or identifiers…",
@@ -1227,8 +1226,8 @@ export const englishMessages: Record<string, string> = {
     "Exports retain the file’s input version and engineering status. Formal delivery publishing is not available yet.",
   "HVAC 本地工作台 · 当前能力": "Local HVAC workbench · Current capabilities",
   系统与实例参数: "System and instance parameters",
-  "系统图、原理图、设备表、实例参数覆盖与恢复继承":
-    "System and schematic diagrams, equipment tables, instance overrides, and restoring inheritance",
+  "设备表、实例参数覆盖与恢复继承":
+    "Equipment tables, instance parameter overrides, and restoring inherited values",
   已接入: "Available",
   "查看项目内类型定义、默认参数、接口和使用实例；类型定义只读":
     "View project type definitions, defaults, ports, and instances. Type definitions are read-only.",

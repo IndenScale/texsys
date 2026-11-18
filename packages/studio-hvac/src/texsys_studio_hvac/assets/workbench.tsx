@@ -10,7 +10,6 @@ import { labels } from "../../../../../src/texsys/assets/studio/sdk";
 import { Empty, Icon } from "../../../../../src/texsys/assets/studio/ui";
 import { EditorActionButton } from "../../../../../src/texsys/assets/studio/EditorActionButton";
 import {
-  DiagramSvg,
   EngineeringSymbol,
   parameterTitles,
 } from "../../../../hvac-graphics/src/texsys_hvac_graphics/assets/graphics";
@@ -44,13 +43,11 @@ import {
 } from "../../../../../src/texsys/assets/studio/navigation";
 import { FileDocument } from "../../../../../src/texsys/assets/studio/FileDocument";
 import { WorkbenchBottomPanel } from "../../../../../src/texsys/assets/studio/BottomPanel";
-import { useDrawingViewport } from "./drawingViewport";
 import "./workbench.css";
 
 type View =
   | "file"
   | "overview"
-  | "design"
   | "equipment"
   | "components"
   | "simulation"
@@ -74,18 +71,11 @@ const views: { id: View; label: string; icon: string; group: string; description
     description: "从当前设计继续工作，查看模型、运行与成果状态。",
   },
   {
-    id: "design",
-    label: "系统图与原理图",
-    icon: "system",
-    group: "设计",
-    description: "查看系统连接，选择设备编辑实例参数。",
-  },
-  {
     id: "equipment",
     label: "设备与参数",
     icon: "table",
     group: "设计",
-    description: "同一系统的设备表，与图面和实例属性关联。",
+    description: "查看设备实例及其参数。",
   },
   {
     id: "components",
@@ -203,10 +193,10 @@ function Workspace({
   const source = data.source!;
   const instances = source.components[source.root]?.instances ?? {};
   const entries = Object.entries(instances);
-  const [view, setView] = useState<View>("design");
+  const [view, setView] = useState<View>("overview");
   const [filePath, setFilePath] = useState("");
-  const [history, setHistory] = useState<DocumentHistory<View>>({ entries: ["design"], index: 0 });
-  const [documents, setDocuments] = useState<View[]>(["design"]);
+  const [history, setHistory] = useState<DocumentHistory<View>>({ entries: [], index: -1 });
+  const [documents, setDocuments] = useState<View[]>([]);
   const documentsRef = useRef(documents);
   documentsRef.current = documents;
   const viewRef = useRef(view);
@@ -218,11 +208,6 @@ function Workspace({
   const objectIndex = useMemo(() => modelObjects(source), [source]);
   const currentObject = objectIndex.objects.find((item) => item.id === objectTarget);
   const [search, setSearch] = useState("");
-  const [drawingView, setDrawingView] = useState("schematic");
-  const [overlay, setOverlay] = useState(false);
-  const [debug, setDebug] = useState(false);
-  const [zoom, setZoom] = useState(1);
-  const [locateToken, setLocateToken] = useState(0);
   const [playback, setPlayback] = useState({
     path: "",
     frame: 0,
@@ -240,16 +225,13 @@ function Workspace({
   const [librarySearch, setLibrarySearch] = useState("");
   const [sourceSearch, setSourceSearch] = useState("");
   const [lastFocus, setLastFocus] = useState("");
-  const viewport = useRef<HTMLDivElement>(null);
   const sourceViewport = useRef<HTMLDivElement>(null);
   const contentViewport = useRef<HTMLDivElement>(null);
   const scrollPositions = useRef<Partial<Record<View, number>>>({});
   const requestPending = useRef(false);
 
   const selected = selection?.kind === "instance" ? selection.id : "";
-  const drawing = data.diagrams[drawingView];
-  const diagram = drawing?.document;
-  const node = diagram?.nodes.find((item) => item.semantic_ref === `${source.root}.${selected}`);
+  const schematicNodes = data.diagrams.schematic?.document.nodes;
   const foundIndex = data.runs.findIndex((item) => item.path === playback.path);
   const runs = data.runs,
     runIndex = Math.max(0, foundIndex),
@@ -302,7 +284,10 @@ function Workspace({
     setObjectTarget(undefined);
     if (next.id !== selection?.id || next.kind !== selection?.kind)
       setPlayback((previous) => ({ ...previous, variable: "", token: previous.token + 1 }));
-    return true;
+  };
+  const locateInstanceSource = (id: string) => {
+    choose({ kind: "instance", id });
+    openView("source");
   };
   const locateObject = (object: ModelObject) => {
     setSelection(
@@ -330,7 +315,7 @@ function Workspace({
     if (!target || !assertion) return;
     const variable = assertion.variable ? target.result.variables[assertion.variable] : undefined;
     const object = variable ? instanceFromRef(source, variable.semantic_ref) : undefined;
-    if (object && !choose({ kind: "instance", id: object })) return;
+    if (object) choose({ kind: "instance", id: object });
     const location = assertionLocation(target.result, assertion);
     setPlayback((previous) => ({
       path,
@@ -348,10 +333,7 @@ function Workspace({
     setIssueCursor(issue.id);
     if (issue.runPath && issue.assertion !== undefined)
       locateAssertion(issue.runPath, issue.assertion);
-    else if (issue.object && choose({ kind: "instance", id: issue.object })) {
-      openView("design");
-      setLocateToken((previous) => previous + 1);
-    }
+    else if (issue.object) locateInstanceSource(issue.object);
   };
   useEffect(() => {
     if (!playback.playing || !run) return;
@@ -367,34 +349,15 @@ function Workspace({
     return () => clearInterval(timer);
   }, [playback.playing, run?.path]);
   useEffect(() => {
-    setZoom(1);
-  }, [drawingView]);
-  useEffect(() => {
     if (contentViewport.current)
       contentViewport.current.scrollTop = scrollPositions.current[view] ?? 0;
   }, [view]);
-  const drawingCamera = useDrawingViewport(
-    viewport,
-    view === "design" && !!diagram && !core?.documentActive,
-    `${drawingView}:${diagram?.pages[0]?.width}:${diagram?.pages[0]?.height}`,
-    diagram?.pages[0]?.width ?? 1,
-    diagram?.pages[0]?.height ?? 1,
-    () => setZoom(1),
-  );
   useEffect(() => {
     if (view === "source" && objectLine >= 0)
       sourceViewport.current
         ?.querySelector(`[data-line="${objectLine}"]`)
         ?.scrollIntoView({ block: "center" });
   }, [view, selection?.id, objectLine, objectTarget]);
-  useEffect(() => {
-    if (view !== "design" || !locateToken) return;
-    drawingCamera.locate(
-      Array.from(viewport.current?.querySelectorAll("[data-semantic-ref]") ?? []).find(
-        (item) => item.getAttribute("data-semantic-ref") === `${source.root}.${selected}`,
-      ),
-    );
-  }, [view, locateToken]);
   useEffect(() => {
     if (!taskResult || taskResult.job.plugin !== "texsys:hvac") return;
     const requested = taskResult.job;
@@ -406,11 +369,7 @@ function Workspace({
     } else openView(requested.action === "check" ? "checks" : "outputs");
   }, [taskResult?.token]);
   const editorName = (id: View) =>
-    id === "file"
-      ? (filePath.split("/").pop() ?? t("文件预览"))
-      : id === "design"
-        ? source.root
-        : t(info(id).label);
+    id === "file" ? (filePath.split("/").pop() ?? t("文件预览")) : t(info(id).label);
   const editorTitle = documents.includes(view) ? editorName(view) : undefined;
   useEffect(() => {
     onNavigationState?.({
@@ -433,11 +392,6 @@ function Workspace({
   useEffect(() => {
     core?.setDomainTabsOpen?.(documents.length > 0);
   }, [core?.setDomainTabsOpen, documents.length]);
-  useEffect(() => {
-    if (core && !core.documentActive && documents.length === 0) {
-      openView("overview");
-    }
-  }, [core?.documentActive, documents.length, openView]);
   useEffect(() => {
     if (!navigationRequest) return;
     const command = navigationRequest.command;
@@ -483,17 +437,6 @@ function Workspace({
       setPlayback((previous) => ({ ...previous, playing: false }));
     } else if (views.some((item) => item.id === command)) openView(command as View);
   }, [navigationRequest?.token, openView]);
-  const colors = useMemo(() => {
-    const temperatures: Record<string, number> = {},
-      flows: Record<string, number> = {};
-    if (overlay && run?.current && drawing?.current)
-      for (const [key, item] of Object.entries(run.result.variables)) {
-        if (item.role === "fluid-temperature" && !key.includes("#cooling"))
-          temperatures[item.semantic_ref] = item.values[safeFrame];
-        if (item.role === "connection-flow") flows[item.semantic_ref] = item.values[safeFrame];
-      }
-    return { temperatures, flows };
-  }, [overlay, run, safeFrame, drawing?.current]);
   const save = async (operation: Record<string, unknown>, revision: string) => {
     setSaving(true);
     try {
@@ -678,77 +621,23 @@ function Workspace({
       <select
         className="editor-view-select"
         aria-label={t("当前编辑视图")}
-        value={["design", "equipment", "source"].includes(view) ? view : "other"}
+        value={["equipment", "source"].includes(view) ? view : "other"}
         onChange={(event) => openView(event.target.value as View)}
       >
-        <option value="design">
-          {source.root} {t("· 图纸")}
-        </option>
         <option value="equipment">
           {source.root} {t("· 设备表")}
         </option>
         <option value="source">
           {source.root} {t("· 源数据")}
         </option>
-        {!["design", "equipment", "source"].includes(view) && (
+        {!["equipment", "source"].includes(view) && (
           <option value="other">{t(info(view).label)}</option>
         )}
       </select>
-      {view === "design" && (
-        <>
-          <span className="context-separator">/</span>
-          <select
-            className="editor-view-select drawing-view-select"
-            aria-label={t("图纸类型")}
-            value={drawingView}
-            onChange={(event) => setDrawingView(event.target.value)}
-          >
-            <option value="schematic">{t("原理图")}</option>
-            <option value="system">{t("系统图")}</option>
-          </select>
-          <span className="context-separator">/</span>
-          <select
-            className="editor-view-select drawing-mode-select"
-            aria-label={t("画布显示模式")}
-            value={overlay ? "results" : "design"}
-            onChange={(event) => {
-              setOverlay(event.target.value === "results");
-              setPlayback((previous) => ({ ...previous, playing: false }));
-            }}
-          >
-            <option value="design">{t("设计参数")}</option>
-            <option value="results" disabled={!runs.length}>
-              {t("结果叠加")}
-            </option>
-          </select>
-          <output className="drawing-zoom">{Math.round(zoom * 100)}%</output>
-        </>
-      )}
     </>
   );
   const tabActions = (
     <>
-      {view === "design" && (
-        <div className="drawing-tab-actions">
-          <EditorActionButton
-            label={t("接口标记")}
-            icon="system"
-            aria-pressed={debug}
-            onClick={() => setDebug(!debug)}
-          />
-          <EditorActionButton
-            label={t("缩小图纸")}
-            icon="minus"
-            onClick={() => setZoom(Math.max(0.4, zoom - 0.2))}
-          />
-          <EditorActionButton
-            label={t("放大图纸")}
-            icon="plus"
-            onClick={() => setZoom(Math.min(4, zoom + 0.2))}
-          />
-          <EditorActionButton label={t("适合图面")} icon="fit" onClick={drawingCamera.fit} />
-        </div>
-      )}
       {undo && (
         <EditorActionButton
           label={t("撤销上次参数修改")}
@@ -759,7 +648,7 @@ function Workspace({
           }
         />
       )}
-      {["design", "equipment"].includes(view) && (
+      {view === "equipment" && (
         <>
           <EditorActionButton
             label={t("检查模型")}
@@ -827,9 +716,7 @@ function Workspace({
         tabs={tabs}
         editorTabs={editorTabs}
         tabActions={
-          undo || ["design", "equipment", "checks", "outputs", "source"].includes(view)
-            ? tabActions
-            : null
+          undo || ["equipment", "checks", "outputs", "source"].includes(view) ? tabActions : null
         }
         bottom={bottom}
       >
@@ -871,10 +758,10 @@ function Workspace({
                     </p>
                   </div>
                   <EditorActionButton
-                    label={t("打开系统图")}
+                    label={t(info("source").label)}
                     icon="arrow"
                     emphasis
-                    onClick={() => openView("design")}
+                    onClick={() => openView("source")}
                   />
                 </section>
                 <h3>{t("项目工作")}</h3>
@@ -931,144 +818,6 @@ function Workspace({
                   {!state.jobs.length && <p className="muted">{t("尚未运行检查、出图或仿真。")}</p>}
                 </div>
               </div>
-            )}
-            {view === "design" && (
-              <>
-                {drawing && !drawing.current && (
-                  <div className="stale-banner">
-                    <Icon name="clock" size={16} />
-                    <span>{t("当前显示历史图纸。源模型已变化，请重新生成。")}</span>
-                    <EditorActionButton
-                      label={t("更新图纸")}
-                      icon="layers"
-                      disabled={!canRun}
-                      onClick={() => void submit("build")}
-                    />
-                  </div>
-                )}
-                {overlay && run && (
-                  <div className="overlay-context">
-                    <Icon name="chart" size={16} />
-                    <strong>{t("结果叠加")}</strong>
-                    <select
-                      aria-label={t("叠加工况")}
-                      value={runIndex}
-                      onChange={(event) => chooseRun(Number(event.target.value))}
-                    >
-                      {runs.map((item, i) => (
-                        <option key={item.path} value={i}>
-                          {t(scenarioNames[item.result.scenario]) ?? item.result.scenario} /{" "}
-                          {backendName(item.result)}
-                        </option>
-                      ))}
-                    </select>
-                    <span>{run.result.time_s[safeFrame]} s</span>
-                    <span className={`tag ${run.current && drawing?.current ? "info" : "warning"}`}>
-                      {run.current && drawing?.current
-                        ? t("当前输入版本")
-                        : t("历史结果 · 不叠加到图面")}
-                    </span>
-                    <EditorActionButton
-                      label={t("完整分析")}
-                      icon="chart"
-                      onClick={() => openView("simulation")}
-                    />
-                    <EditorActionButton
-                      className="overlay-dismiss"
-                      label={t("退出结果叠加")}
-                      icon="close"
-                      onClick={() => {
-                        setOverlay(false);
-                        setPlayback((previous) => ({ ...previous, playing: false }));
-                      }}
-                    />
-                  </div>
-                )}
-                {diagram ? (
-                  <div
-                    className={`canvas-viewport ${drawingCamera.panning ? "panning" : ""}`}
-                    ref={viewport}
-                    {...drawingCamera.handlers}
-                  >
-                    <div
-                      className="drawing-world"
-                      style={{ width: `${drawingCamera.width * zoom}px` }}
-                    >
-                      <div className="engineering-sheet">
-                        <DiagramSvg
-                          document={diagram}
-                          selected={node?.id}
-                          onSelect={(id) => {
-                            const next = diagram.nodes.find((item) => item.id === id);
-                            const object = next && instanceFromRef(source, next.semantic_ref);
-                            if (object) choose({ kind: "instance", id: object });
-                          }}
-                          debug={debug}
-                          temperatures={
-                            overlay && run?.current && drawing.current
-                              ? colors.temperatures
-                              : undefined
-                          }
-                          flows={
-                            overlay && run?.current && drawing.current ? colors.flows : undefined
-                          }
-                        />
-                      </div>
-                      <div className="canvas-caption">
-                        <span>{t("连接视图 · 图面无物理比例")}</span>
-                        <span>
-                          {diagram.nodes.length}
-                          {t("个设备 /")}
-                          {diagram.edges.length}
-                          {t("条连接")}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                ) : (
-                  <Empty
-                    title={t("从系统模型生成图纸")}
-                    action={
-                      <EditorActionButton
-                        label={t("生成第一张图纸")}
-                        icon="layers"
-                        emphasis
-                        disabled={!canRun}
-                        onClick={() => void submit("build")}
-                      />
-                    }
-                  >
-                    {t("已读取")} {entries.length}
-                    {t("个设备。生成系统图和原理图后，可以选择设备查看参数。")}
-                  </Empty>
-                )}
-                {overlay && run && (
-                  <div className="overlay-playback">
-                    <EditorActionButton
-                      label={playback.playing ? t("暂停") : t("播放")}
-                      icon={playback.playing ? "pause" : "play"}
-                      onClick={() =>
-                        setPlayback((previous) => ({ ...previous, playing: !previous.playing }))
-                      }
-                    />
-                    <input
-                      type="range"
-                      aria-label={t("叠加时间")}
-                      min="0"
-                      max={run.result.time_s.length - 1}
-                      value={safeFrame}
-                      onChange={(event) =>
-                        setPlayback((previous) => ({
-                          ...previous,
-                          frame: Number(event.target.value),
-                          playing: false,
-                        }))
-                      }
-                    />
-                    <output>{run.result.time_s[safeFrame]} s</output>
-                  </div>
-                )}
-              </>
             )}
             {view === "equipment" && (
               <div className="data-view">
@@ -1157,14 +906,9 @@ function Workspace({
                             </td>
                             <td>
                               <EditorActionButton
-                                label={t("图中定位 {0}", { "0": id })}
+                                label={t("定位源码 {0}", { "0": id })}
                                 icon="locate"
-                                onClick={() => {
-                                  if (choose({ kind: "instance", id })) {
-                                    openView("design");
-                                    setLocateToken((previous) => previous + 1);
-                                  }
-                                }}
+                                onClick={() => locateInstanceSource(id)}
                               />
                             </td>
                           </tr>
@@ -1201,7 +945,7 @@ function Workspace({
                         .includes(librarySearch.toLowerCase()),
                     )
                     .map(([id, definition]) => {
-                      const representative = diagram?.nodes.find((node) => node.component === id),
+                      const representative = schematicNodes?.find((node) => node.component === id),
                         graphic = representative
                           ? resolveGraphic(representative, "system")
                           : undefined;
@@ -1329,16 +1073,6 @@ function Workspace({
                       <div className="analysis-focus" role="status">
                         <Icon name="fit" size={16} />
                         <strong>{lastFocus}</strong>
-                        <EditorActionButton
-                          className="analysis-locate"
-                          label={t("在图面查看")}
-                          icon="locate"
-                          onClick={() => {
-                            openView("design");
-                            setOverlay(true);
-                            setLocateToken((previous) => previous + 1);
-                          }}
-                        />
                         <EditorActionButton
                           label={t("关闭定位提示")}
                           icon="close"
@@ -1623,11 +1357,7 @@ function Workspace({
                 </div>
                 <div className="capability-list">
                   {[
-                    [
-                      t("系统与实例参数"),
-                      t("系统图、原理图、设备表、实例参数覆盖与恢复继承"),
-                      t("已接入"),
-                    ],
+                    [t("系统与实例参数"), t("设备表、实例参数覆盖与恢复继承"), t("已接入")],
                     [
                       t("器件类型"),
                       t("查看项目内类型定义、默认参数、接口和使用实例；类型定义只读"),

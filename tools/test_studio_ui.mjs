@@ -15,7 +15,9 @@ function load(source, dependencies = {}, fixture) {
     write: false,
     platform: "node",
     format: "cjs",
+    jsx: "automatic",
     packages: "external",
+    external: Object.keys(dependencies),
     loader: { ".css": "empty" },
   });
   const module = new Module(filename);
@@ -457,13 +459,83 @@ test("menu and command search share group names and stable action identities", (
   );
 });
 
-const { fitDrawingWidth } = load(
-  "packages/studio-hvac/src/texsys_studio_hvac/assets/drawingViewport.ts",
-);
-test("explicit drawing fit respects both aperture dimensions and a small-window floor", () => {
-  assert.equal(fitDrawingWidth(1000, 800, 1600, 800), 936);
-  assert.equal(fitDrawingWidth(1000, 300, 1600, 800), (228 * 1600) / 892);
-  assert.equal(fitDrawingWidth(100, 100, 1600, 800), 160);
+test("HVAC opens views on demand and closes the last tab without reopening the legacy drawing", async (t) => {
+  const { JSDOM } = await import("jsdom");
+  const { act, createElement, Fragment } = await import("react");
+  const { window } = new JSDOM("<main></main>", { url: "http://localhost/" });
+  const globals = {
+    window,
+    document: window.document,
+    IS_REACT_ACT_ENVIRONMENT: true,
+  };
+  for (const [name, value] of Object.entries(globals)) {
+    const original = Object.getOwnPropertyDescriptor(globalThis, name);
+    Object.defineProperty(globalThis, name, { configurable: true, value });
+    t.after(() => {
+      if (original) Object.defineProperty(globalThis, name, original);
+      else delete globalThis[name];
+    });
+  }
+  window.HTMLElement.prototype.scrollIntoView = () => {};
+  const { createRoot } = await import("react-dom/client");
+
+  const core = {
+    documentActive: false,
+    activateDomain() {},
+    activateCore: t.mock.fn(),
+    setDomainTabsOpen: t.mock.fn(),
+  };
+  const studio = "../../../../../src/texsys/assets/studio";
+  const { default: plugin } = load(
+    "packages/studio-hvac/src/texsys_studio_hvac/assets/workbench.tsx",
+    {
+      [`${studio}/CoreWorkspace`]: {
+        useCoreWorkspace: () => core,
+        WorkbenchSurface: ({ tabs, children }) =>
+          createElement(Fragment, null, tabs, tabs && children),
+      },
+      [`${studio}/BottomPanel`]: { WorkbenchBottomPanel: () => null },
+      [`${studio}/FileDocument`]: { FileDocument: () => null },
+    },
+  );
+  const container = document.querySelector("main");
+  const root = createRoot(container);
+  try {
+    const show = (command, token) =>
+      act(() =>
+        root.render(
+          createElement(plugin.Workbench, {
+            data: { source, diagrams: {}, runs: [], reports: [], scenarios: [], exports: [] },
+            state: { jobs: [], project: { path: "/station" } },
+            navigationRequest: command && { command, token },
+          }),
+        ),
+      );
+    const tabs = () =>
+      Array.from(container.querySelectorAll('[role="tab"]'), (tab) => tab.textContent);
+    assert.equal(
+      plugin.views.some(({ id }) => id === "design"),
+      false,
+    );
+    await show();
+    assert.deepEqual(tabs(), []);
+    await show("design", 1);
+    assert.deepEqual(tabs(), []);
+    await show("equipment", 2);
+    assert.deepEqual(tabs(), ["设备与参数"]);
+    await act(() => container.querySelector('[aria-label="定位源码 P10"]').click());
+    assert.deepEqual(tabs(), ["设备与参数", "模型源数据"]);
+    assert.match(container.querySelector(".source-selected").textContent, /"P10":/);
+    await show("document.close", 3);
+    assert.deepEqual(tabs(), ["设备与参数"]);
+    await show("document.close", 4);
+    assert.deepEqual(tabs(), []);
+    assert.equal(core.activateCore.mock.callCount(), 1);
+    assert.deepEqual(core.setDomainTabsOpen.mock.calls.at(-1).arguments, [false]);
+  } finally {
+    await act(() => root.unmount());
+    window.close();
+  }
 });
 
 const { filterFiles, parseFileQuery } = load("src/texsys/assets/studio/search.ts");
