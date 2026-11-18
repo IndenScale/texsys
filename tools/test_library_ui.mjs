@@ -33,7 +33,9 @@ async function load(source) {
   loaded._compile(output.outputFiles[0].text, filename);
   return loaded.exports;
 }
-const { DesignDocument } = await load("src/texsys/assets/studio/DesignNavigation.tsx");
+const { DesignDocument, DesignExplorer } = await load(
+  "src/texsys/assets/studio/DesignNavigation.tsx",
+);
 const { requestedLibrarySource } = await load("src/texsys/assets/studio/LibraryFolders.tsx");
 
 test("adding an external directory selects its validated mapping after installed sources", () => {
@@ -416,4 +418,113 @@ test("DesignDocument submits manual instantiate and connect edits via editDesign
   assert.equal(requests.length, 2);
   assert.equal(requests[1].source, "system.sdl.json");
   assert.equal(requests[1].operations[0].op, "add-connection");
+});
+
+test("template and instance search rows provide the same layout drag identities as the tree", async (t) => {
+  const { JSDOM } = await import("jsdom");
+  const { act } = React;
+  const dom = new JSDOM("<!doctype html><body><div id='app'></div></body>", {
+    url: "http://localhost/",
+  });
+  for (const name of ["window", "document", "HTMLElement", "Node"])
+    globalThis[name] = dom.window[name];
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  const { createRoot } = await import("react-dom/client");
+  const root = createRoot(document.getElementById("app"));
+  t.after(async () => {
+    await act(async () => root.unmount());
+    dom.window.close();
+  });
+
+  const template = "src/library/pump.sdl.json#Pump";
+  const plant = "src/system.sdl.json#Plant";
+  const empty = { instances: [], connections: [], ports: {}, behavior: null };
+  const index = {
+    root: plant,
+    library: [
+      { definition: template, kind: "devices", owner: null, tags: { discipline: ["暖通"] } },
+    ],
+    definitions: {
+      [plant]: {
+        ...empty,
+        file: "src/system.sdl.json",
+        name: "Plant",
+        instances: [{ name: "P1", type: "Pump", definition: template, parameters: {} }],
+      },
+      [template]: { ...empty, file: "src/library/pump.sdl.json", name: "Pump" },
+    },
+    sources: [],
+    references: [],
+    diagnostics: [],
+    tag_errors: [],
+    source_errors: [],
+    instance_tags: {},
+  };
+  for (const [mode, query, identity, format] of [
+    ["library", "Pump", template, "application/x-texsys-definition"],
+    ["instances", "P1", "P1", "application/x-texsys-occurrence"],
+  ]) {
+    await act(async () =>
+      root.render(React.createElement(DesignExplorer, { key: mode, mode, index, open() {} })),
+    );
+    const readDrag = async () => {
+      const item = document.querySelector('[role="treeitem"][draggable="true"]');
+      assert.ok(item);
+      const event = new dom.window.Event("dragstart", { bubbles: true });
+      const data = new Map();
+      event.dataTransfer = { setData: (key, value) => data.set(key, value) };
+      await act(async () => item.dispatchEvent(event));
+      assert.equal(data.get(format), identity);
+      assert.ok(data.has("application/x-texsys-agent-context"));
+    };
+    await readDrag();
+    const input = document.querySelector('input[type="search"]');
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value").set.call(
+        input,
+        query,
+      );
+      input.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    });
+    assert.ok(document.querySelector('[role="tree"][aria-label$="搜索结果"]'));
+    await readDrag();
+  }
+});
+
+test("instantiation uses the configured source directory and only imports visible entries", async () => {
+  const { canInstantiateTemplate, instantiateTemplateRequest } = await load(
+    "src/texsys/assets/studio/design-instantiation.ts",
+  );
+  for (const source of [".", "design/sources"]) {
+    const prefix = source === "." ? "" : source + "/";
+    const parent = prefix + "rooms/plant.sdl.json#Plant";
+    const pumpFile = prefix + "library/modules/pump/pump.sdl.json";
+    const pump = pumpFile + "#Pump";
+    const valve = prefix + "library/modules/pump/library/devices/valve.sdl.json#Valve";
+    const internal = pumpFile + "#PumpControls";
+    const index = {
+      source_directory: source,
+      root: parent,
+      definitions: {
+        [parent]: { name: "Plant", file: parent.split("#")[0] },
+        [pump]: { name: "Pump", file: pumpFile },
+        [valve]: { name: "Valve", file: valve.split("#")[0] },
+        [internal]: { name: "PumpControls", file: pumpFile },
+      },
+      sources: [],
+      library: [
+        { definition: pump, owner: null, folder: prefix + "library/modules/pump", kind: "modules" },
+        { definition: valve, owner: pump, kind: "devices" },
+      ],
+    };
+    assert.equal(canInstantiateTemplate(index, pump, parent), true);
+    assert.equal(canInstantiateTemplate(index, valve, parent), false);
+    assert.equal(canInstantiateTemplate(index, valve, pump), true);
+    assert.equal(canInstantiateTemplate(index, internal, parent), false);
+    assert.deepEqual(instantiateTemplateRequest(index, pump, parent, "P1"), {
+      source: "rooms/plant.sdl.json",
+      operations: [],
+      importTarget: { alias: "Pump", path: "library/modules/pump/pump.sdl.json", instanceId: "P1" },
+    });
+  }
 });

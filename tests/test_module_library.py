@@ -143,6 +143,11 @@ def test_module_manifest_validates_files_and_appears_in_library_index(tmp_path):
   assert package["version"] == "1.0.0"
   assert package["port_bindings"] == {"inlet": {"symbol": "inlet"}}
 
+  for unreadable in ("<html/>", "<svg", "x" * (16 * 1024 + 1)):
+    asset.write_text(unreadable)
+    definition = design_index(tmp_path, "src")["definitions"][f"src/{entry}#Valve"]
+    assert "module_package" in definition and "preview_asset" not in definition
+
   for invalid, message in (
     (contents.replace("assets/symbol.svg", "assets/../module.toml"), "canonical path"),
     (contents.replace("assets/symbol.svg", "assets/missing.svg"), "regular module file"),
@@ -154,4 +159,5 @@ def test_module_manifest_validates_files_and_appears_in_library_index(tmp_path):
     assert any(item.rule == "M001" and message in item.message for item in diagnostics)
     index = design_index(tmp_path, "src")
     assert "module_package" not in index["definitions"][f"src/{entry}#Valve"]
+    assert "preview_asset" not in index["definitions"][f"src/{entry}#Valve"]
     assert any(message in item["message"] for item in index["diagnostics"])

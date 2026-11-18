@@ -31,6 +31,7 @@ members = [
     "texsys-spatial",
     "texsys-structure",
     "texsys-studio-hvac",
+    "texsys-studio-rack-planner",
 ]
 
 [[package]]
@@ -1014,6 +1015,7 @@ dev = [
     { name = "texsys-hvac-linter" },
     { name = "texsys-sheet" },
     { name = "texsys-studio-hvac" },
+    { name = "texsys-studio-rack-planner" },
 ]
 docs-lint = [
     { name = "lingua-language-detector", version = "2.1.1", source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }, marker = "python_full_version < '3.12'" },
@@ -1050,6 +1052,7 @@ dev = [
     { name = "texsys-hvac-linter", editable = "packages/hvac-linter" },
     { name = "texsys-sheet", editable = "packages/sheet" },
     { name = "texsys-studio-hvac", editable = "packages/studio-hvac" },
+    { name = "texsys-studio-rack-planner", editable = "packages/studio-rack-planner" },
 ]
 docs-lint = [
     { name = "lingua-language-detector", specifier = ">=2.1,<3" },
@@ -1386,6 +1389,17 @@ requires-dist = [
     { name = "texsys", editable = "." },
     { name = "texsys-hvac-graphics", editable = "packages/hvac-graphics" },
 ]
+
+[[package]]
+name = "texsys-studio-rack-planner"
+version = "0.1.0"
+source = { editable = "packages/studio-rack-planner" }
+dependencies = [
+    { name = "texsys" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "texsys", editable = "." }]
 
 [[package]]
 name = "tomlkit"

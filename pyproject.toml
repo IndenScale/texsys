@@ -40,6 +40,7 @@ dev = [
   "texsys-hvac-linter",
   "texsys-hvac-checks",
   "texsys-studio-hvac",
+  "texsys-studio-rack-planner",
 ]
 
 [project.scripts]
@@ -70,6 +71,7 @@ texsys-hvac-formatter = { workspace = true }
 texsys-hvac-linter = { workspace = true }
 texsys-hvac-checks = { workspace = true }
 texsys-studio-hvac = { workspace = true }
+texsys-studio-rack-planner = { workspace = true }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

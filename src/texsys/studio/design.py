@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import math
 from pathlib import Path
+import xml.etree.ElementTree as ET
 
 from texsys.dependencies import _read_manifest
 from texsys.component_exports import component_exports, is_component_export
@@ -57,6 +58,28 @@ def _module_envelope(entry: Path | None, manifest: dict) -> list[float] | None:
   return None
 
 
+def _module_preview(entry: Path | None, manifest: dict) -> dict | None:
+  """Expose one small declared drawing as a passive image in the object document."""
+  if entry is None:
+    return None
+  assets = manifest.get("assets", {}).items()
+  for kind in ("plan", "symbol"):
+    for asset_id, asset in assets:
+      if asset.get("kind") != kind or Path(asset["path"]).suffix.lower() != ".svg":
+        continue
+      try:
+        with (entry.parent / asset["path"]).open("rb") as stream:
+          content = stream.read(16 * 1024 + 1)
+        if len(content) > 16 * 1024:
+          continue
+        svg = content.decode("utf-8")
+        if ET.fromstring(svg).tag == "{http://www.w3.org/2000/svg}svg":
+          return {"id": asset_id, "svg": svg}
+      except (OSError, ValueError, ET.ParseError):
+        continue
+  return None
+
+
 def design_index(root: Path, source: str) -> dict:
   catalog = read_sdl_catalog(root / source, root)
   documents = catalog.documents
@@ -95,7 +118,7 @@ def design_index(root: Path, source: str) -> dict:
     return {"source": sources[path[1:].split("/", 1)[0]]["id"]} if path.startswith("@") else {}
 
   def file_label(path: str) -> str:
-    return path if path.startswith("@") else f"{source}/{path}"
+    return path if path.startswith("@") else (Path(source) / path).as_posix()
 
   def identity(path: str, name: str) -> str:
     return f"{file_label(path)}#{name}"
@@ -121,6 +144,9 @@ def design_index(root: Path, source: str) -> dict:
       }
       if path in modules and name == document["root"]:
         definitions[identity(path, name)]["module_package"] = modules[path]
+        preview = _module_preview(catalog.files.get(path), modules[path])
+        if preview:
+          definitions[identity(path, name)]["preview_asset"] = preview
         envelope = _module_envelope(catalog.files.get(path), modules[path])
         if envelope is not None:
           definitions[identity(path, name)]["envelope_m"] = envelope
@@ -163,11 +189,11 @@ def design_index(root: Path, source: str) -> dict:
   for name, layout in sorted(layouts.items()):
     owner_path, owner_name = layout["component"].split("#")
     layout_index.append({
-      "file": f"{source}/{name}", "component": identity(owner_path, owner_name), "frame": layout["frame"],
+      "file": file_label(name), "component": identity(owner_path, owner_name), "frame": layout["frame"],
       "placements": {key: value["state"] for key, value in layout["placements"].items()},
     })
 
-  return {"root": project_root, "definitions": definitions, "instance_tags": instance_tags,
+  return {"root": project_root, "source_directory": source, "definitions": definitions, "instance_tags": instance_tags,
           "layouts": layout_index,
           "dependency_sources": [item for name, item in sources.items() if exports.get(name)],
           "library": [{"definition": key, "kind": entry.kind,

@@ -1,7 +1,18 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { resolveDesign, type DesignIndex, type DesignSelection } from "./DesignNavigation";
-import { t, useLocale } from "./i18n";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  resolveDesign,
+  type DesignEditRequest,
+  type DesignIndex,
+  type DesignSelection,
+} from "./DesignNavigation";
+import {
+  canInstantiateTemplate,
+  designSourcePrefix,
+  instantiateTemplateRequest,
+} from "./design-instantiation";
+import { localizeError, t, useLocale } from "./i18n";
+import {
+  LAYOUT_DEFINITION_DRAG,
   LAYOUT_OCCURRENCE_DRAG,
   detach,
   moveTo,
@@ -20,14 +31,18 @@ import {
   type Pose,
 } from "./layout-model";
 import { Empty, Icon } from "./ui";
+import {
+  CanvasButton,
+  GRID,
+  LAYOUT_ROW_DRAG,
+  LayoutCanvas,
+  type CanvasActions,
+} from "./LayoutCanvas";
 import "./layout-editor.css";
 
-const DEFAULT_SIZE = 0.6;
-const GRID = 0.05;
-type View = { scale: number; x: number; y: number };
-type Drag =
-  | { kind: "item"; name: string; start: [number, number]; pose: Pose; moved: boolean }
-  | { kind: "pan"; start: [number, number]; view: View; moved: boolean };
+type Point = [number, number];
+type NewInstance = { definition: string; name: string; point: Point };
+type History = { current: string; past: string[]; future: string[] };
 
 const stateLabels: Record<LayoutState, string> = {
   fixed: "固定",
@@ -68,7 +83,10 @@ function NumberField({
         onChange={(event) => setText(event.target.value)}
         onBlur={commit}
         onKeyDown={(event) => {
-          if (event.key === "Enter") commit();
+          if (event.key === "Enter") {
+            event.preventDefault();
+            event.currentTarget.blur();
+          }
           if (event.key === "Escape") setText(String(value));
         }}
       />
@@ -84,6 +102,9 @@ export function LayoutEditor({
   index,
   openDesign,
   openSource,
+  editDesign,
+  readBuffer,
+  notify,
 }: {
   path: string;
   value: string;
@@ -92,40 +113,72 @@ export function LayoutEditor({
   index?: DesignIndex;
   openDesign?: (selection: DesignSelection) => void;
   openSource?: () => void;
+  editDesign?: (request: DesignEditRequest) => Promise<void>;
+  readBuffer?: () => string | undefined;
+  notify?: (message: string, error?: boolean) => void;
 }) {
   useLocale();
   const parsed = useMemo(() => parseLayout(value), [value]);
   const document = parsed.document;
-  const surface = useRef<HTMLDivElement>(null);
-  const svg = useRef<SVGSVGElement>(null);
-  const [size, setSize] = useState({ width: 640, height: 420 });
-  const [view, setView] = useState<View>();
+  const canvas = useRef<CanvasActions>(null);
   const [selected, setSelected] = useState("");
-  const [drag, setDrag] = useState<Drag>();
-  const [preview, setPreview] = useState<{ name: string; x: number; y: number }>();
+  const [snapOn, setSnapOn] = useState(true);
+  const [showInspector, setShowInspector] = useState<boolean>();
   const [message, setMessage] = useState("");
+  const [proposal, setProposal] = useState<NewInstance>();
+  const [busy, setBusy] = useState(false);
+  const [pendingDefinitions, setPendingDefinitions] = useState<Record<string, string>>({});
+  const inspector = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (inspector.current) inspector.current.scrollTop = 0;
+  }, [selected, proposal?.definition]);
+  const running = useRef(false);
+  const mounted = useRef(true);
+  const buffer = useRef(value);
+  buffer.current = value;
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+  const heldArrow = useRef<{ key: string; name: string; content: string } | undefined>(undefined);
+  const history = useRef<History>({ current: value, past: [], future: [] });
+  const [, updateHistory] = useState(0);
+  const inspectorState = showInspector === undefined ? "auto" : showInspector ? "open" : "closed";
 
+  const sourcePrefix = index ? designSourcePrefix(index) : "";
   const componentKey = useMemo(() => {
     if (!document) return "";
-    const listed = index?.layouts?.find((item) => item.file === path)?.component;
-    if (listed) return listed;
-    const root = index?.root ?? "";
-    const prefix = root.includes("/")
-      ? root.slice(0, root.lastIndexOf("/", root.indexOf("#")))
-      : "";
-    return (prefix ? prefix + "/" : "") + document.component;
-  }, [document, index, path]);
+    const key = sourcePrefix + document.component;
+    if (index?.definitions[key]) return key;
+    if (index?.definitions["./" + key]) return "./" + key;
+    return key;
+  }, [document, index, sourcePrefix]);
   const owner = index?.definitions[componentKey];
-  const instanceNames = owner?.instances.map((item) => item.name) ?? [];
+  const instances = useMemo(
+    () => new Map(owner?.instances.map((item) => [item.name, item])),
+    [owner],
+  );
+  useEffect(() => {
+    if (Object.keys(pendingDefinitions).some((name) => instances.has(name))) {
+      setPendingDefinitions((previous) =>
+        Object.fromEntries(Object.entries(previous).filter(([name]) => !instances.has(name))),
+      );
+    }
+  }, [instances, pendingDefinitions]);
+  const instanceNames = [...instances.keys()];
   const names = [...new Set([...instanceNames, ...Object.keys(document?.placements ?? {})])].sort(
     (left, right) => left.localeCompare(right, undefined, { numeric: true }),
   );
   const info = (name: string) => {
-    const instance = owner?.instances.find((item) => item.name === name);
-    const definition = instance?.definition ? index?.definitions[instance.definition] : undefined;
+    const instance = instances.get(name);
+    const created = Object.hasOwn(pendingDefinitions, name) ? pendingDefinitions[name] : undefined;
+    const key = instance?.definition ?? created;
+    const definition = key ? index?.definitions[key] : undefined;
     const envelope = definition?.envelope_m;
     return {
-      known: !!instance || !owner,
+      known: !!instance || !!created || !owner,
       label: definition?.module_package?.name ?? definition?.name ?? instance?.type,
       footprint: envelope ? ([envelope[0], envelope[1]] as const) : undefined,
     };
@@ -134,85 +187,6 @@ export function LayoutEditor({
     () => (document ? resolvePoses(document) : new Map<string, Pose>()),
     [document],
   );
-  const poseOf = (name: string) => {
-    const pose = poses.get(name);
-    if (!pose || preview?.name !== name) return pose;
-    return { ...pose, x: preview.x, y: preview.y };
-  };
-
-  useLayoutEffect(() => {
-    const element = surface.current;
-    if (!element) return;
-    const measure = () => {
-      const width = element.clientWidth || 640;
-      const height = element.clientHeight || 420;
-      setSize((previous) =>
-        previous.width === width && previous.height === height ? previous : { width, height },
-      );
-    };
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [document !== undefined]);
-
-  const corners = (name: string, pose: Pose) => {
-    const [dx, dy] = info(name).footprint ?? [DEFAULT_SIZE, DEFAULT_SIZE];
-    const angle = (pose.rotation * Math.PI) / 180;
-    return [
-      [0, 0],
-      [dx, 0],
-      [dx, dy],
-      [0, dy],
-    ].map(([x, y]) => [
-      pose.x + x * Math.cos(angle) - y * Math.sin(angle),
-      pose.y + x * Math.sin(angle) + y * Math.cos(angle),
-    ]);
-  };
-  const fit = () => {
-    const points: number[][] = [[0, 0]];
-    for (const [name, pose] of poses) points.push(...corners(name, pose));
-    const xs = points.map(([x]) => x),
-      ys = points.map(([, y]) => y);
-    const minX = Math.min(...xs) - 1,
-      maxX = Math.max(...xs) + 1,
-      minY = Math.min(...ys) - 1,
-      maxY = Math.max(...ys) + 1;
-    const scale = Math.max(
-      4,
-      Math.min(400, Math.min(size.width / (maxX - minX), size.height / (maxY - minY))),
-    );
-    setView({
-      scale,
-      x: (minX + maxX) / 2 - size.width / scale / 2,
-      y: (minY + maxY) / 2 + size.height / scale / 2,
-    });
-  };
-  useEffect(() => {
-    if (!view && document) fit();
-  });
-
-  useEffect(() => {
-    const element = svg.current;
-    if (!element) return;
-    const wheel = (event: WheelEvent) => {
-      event.preventDefault();
-      setView((current) => {
-        if (!current) return current;
-        const rect = element.getBoundingClientRect();
-        const px = event.clientX - rect.left,
-          py = event.clientY - rect.top;
-        const worldX = current.x + px / current.scale,
-          worldY = current.y - py / current.scale;
-        const scale = Math.max(4, Math.min(800, current.scale * Math.exp(-event.deltaY * 0.0015)));
-        return { scale, x: worldX - px / scale, y: worldY + py / scale };
-      });
-    };
-    element.addEventListener("wheel", wheel, { passive: false });
-    return () => element.removeEventListener("wheel", wheel);
-  }, [document !== undefined]);
-
   if (!document)
     return (
       <Empty
@@ -229,84 +203,165 @@ export function LayoutEditor({
       </Empty>
     );
 
-  const current = view ?? { scale: 40, x: -1, y: size.height / 40 - 1 };
-  const toScreen = (x: number, y: number) =>
-    [(x - current.x) * current.scale, (current.y - y) * current.scale] as const;
-  const toWorld = (clientX: number, clientY: number) => {
-    const rect = svg.current?.getBoundingClientRect();
-    const px = clientX - (rect?.left ?? 0),
-      py = clientY - (rect?.top ?? 0);
-    return [current.x + px / current.scale, current.y - py / current.scale] as [number, number];
-  };
-  const commit = (next: LayoutDocument) => {
-    const text = serializeLayout(next);
-    if (text !== value) onChange(text);
-  };
+  const displayedDoc = document;
+  const availableHistory = history.current.current === value ? history.current : undefined;
+  function commit(next: LayoutDocument, previous = value, continueGesture = false) {
+    const content = serializeLayout(next);
+    if (content === previous) return content;
+    const past = history.current.current === previous ? history.current.past : [];
+    history.current = {
+      current: content,
+      past: continueGesture ? past : [...past.slice(-49), previous],
+      future: [],
+    };
+    updateHistory((n) => n + 1);
+    onChange(content);
+    return content;
+  }
+  function navigateHistory(redo: boolean) {
+    if (!availableHistory) return;
+    const { past, future } = availableHistory;
+    const next = redo ? future.at(-1) : past.at(-1);
+    if (next === undefined) return;
+    history.current = redo
+      ? { current: next, past: [...past, value], future: future.slice(0, -1) }
+      : { current: next, past: past.slice(0, -1), future: [...future, value] };
+    updateHistory((n) => n + 1);
+    onChange(next);
+    setMessage("");
+  }
   const record = selected ? document.placements[selected] : undefined;
-  const selectedPose = selected ? poseOf(selected) : undefined;
-  const nudge = (dx: number, dy: number) => {
-    if (!selected || !selectedPose) return;
-    commit(moveTo(document, selected, selectedPose.x + dx, selectedPose.y + dy));
-  };
-  const viewCenter = () =>
-    [
-      current.x + size.width / current.scale / 2,
-      current.y - size.height / current.scale / 2,
-    ] as const;
-  const placeName = (name: string, x: number, y: number) => {
-    commit(placeAt(document, name, x, y));
+  const center = (): Point => canvas.current?.center() ?? [0, 0];
+  const selectItem = (name: string) => {
     setSelected(name);
     setMessage("");
+    if (!running.current) setProposal(undefined);
   };
-
-  const gridStep = current.scale >= 60 ? 0.5 : current.scale >= 15 ? 1 : 5;
-  const visible = {
-    minX: current.x,
-    maxX: current.x + size.width / current.scale,
-    minY: current.y - size.height / current.scale,
-    maxY: current.y,
-  };
-  const lines: React.ReactNode[] = [];
-  for (
-    let x = Math.ceil(visible.minX / gridStep) * gridStep;
-    x <= visible.maxX && lines.length < 400;
-    x += gridStep
-  ) {
-    const [sx] = toScreen(x, 0);
-    lines.push(
-      <line
-        key={"x" + x.toFixed(3)}
-        x1={sx}
-        x2={sx}
-        y1={0}
-        y2={size.height}
-        className={Math.abs(x) < 1e-9 ? "axis" : undefined}
-      />,
-    );
-  }
-  for (
-    let y = Math.ceil(visible.minY / gridStep) * gridStep;
-    y <= visible.maxY && lines.length < 800;
-    y += gridStep
-  ) {
-    const [, sy] = toScreen(0, y);
-    lines.push(
-      <line
-        key={"y" + y.toFixed(3)}
-        x1={0}
-        x2={size.width}
-        y1={sy}
-        y2={sy}
-        className={Math.abs(y) < 1e-9 ? "axis" : undefined}
-      />,
-    );
-  }
-
   const placed = names.filter((name) => poses.has(name));
   const unplaced = names.filter((name) => !poses.has(name));
   const occurrenceOf = (name: string) =>
     index && componentKey === index.root ? { occurrence: [name] } : undefined;
+  const templates =
+    index?.library.filter((item) => canInstantiateTemplate(index, item.definition, componentKey)) ??
+    [];
+  // The structured SDL operation addresses the root component of one writable source file.
+  const canCreate = Boolean(
+    editDesign &&
+    owner &&
+    index &&
+    (index.root === componentKey ||
+      index.library.some(
+        (item) => item.definition === componentKey && !item.source && item.kind !== "models",
+      )),
+  );
 
+  function placeName(name: string, point: Point) {
+    selectItem(name);
+    if (poses.has(name)) {
+      canvas.current?.locate(name);
+      setMessage(t("{0} 已在此布局中。拖动图上的实例可调整位置。", { 0: name }));
+      return;
+    }
+    commit(placeAt(displayedDoc, name, ...point));
+  }
+  function startProposal(key: string, point: Point) {
+    if (running.current) return;
+    if (!canCreate || (key && !templates.some((item) => item.definition === key))) {
+      setMessage(t("请在项目根部件的布局中使用项目库或已锁定的母版。"));
+      return;
+    }
+    const stem = index?.definitions[key]?.name ?? "";
+    let suffix = 1;
+    while (names.includes(stem + "-" + suffix)) suffix++;
+    setSelected("");
+    setShowInspector(true);
+    setMessage("");
+    setProposal({ definition: key, name: stem ? stem + "-" + suffix : "", point });
+  }
+  async function instantiate() {
+    if (!proposal || !editDesign || !canCreate || running.current || !index) return;
+    const { definition: key, point } = proposal;
+    const name = proposal.name.trim(),
+      def = index.definitions[key];
+    if (!def || !templates.some((item) => item.definition === key)) return;
+    if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(name) || names.includes(name)) {
+      setMessage(t("请输入未使用的实例标识。以英文字母开头，可含数字、短横线和下划线。"));
+      return;
+    }
+    const request = instantiateTemplateRequest(index, key, componentKey, name);
+    running.current = true;
+    setBusy(true);
+    setMessage("");
+    try {
+      await editDesign(request);
+      // A split editor may have changed this buffer while the checked SDL edit was running.
+      const latest = readBuffer ? readBuffer() : buffer.current;
+      const doc = latest === undefined ? undefined : parseLayout(latest).document;
+      if (!doc || doc.component !== displayedDoc.component || doc.placements[name]) {
+        const msg = t("项目已创建 {0}。布局已关闭或发生变更，可从项目实例库将它放回布局。", {
+          0: name,
+        });
+        notify?.(msg);
+        if (mounted.current) setMessage(msg);
+      } else {
+        const next = placeAt(doc, name, ...point);
+        if (mounted.current) {
+          // The project index refresh may finish after this edit has been acknowledged.
+          setPendingDefinitions((previous) => ({ ...previous, [name]: key }));
+          commit(next, latest);
+          setSelected(name);
+        } else onChange(serializeLayout(next));
+      }
+      if (mounted.current) setProposal(undefined);
+    } catch (error) {
+      const msg = localizeError(error instanceof Error ? error.message : String(error));
+      if (mounted.current) setMessage(msg);
+      else notify?.(msg, true);
+    } finally {
+      running.current = false;
+      if (mounted.current) setBusy(false);
+    }
+  }
+  function drop(transfer: DataTransfer, point: Point) {
+    if (running.current) return;
+    const key = transfer.getData(LAYOUT_DEFINITION_DRAG);
+    if (key) {
+      startProposal(key, point);
+      return;
+    }
+    const local = transfer.getData(LAYOUT_ROW_DRAG);
+    if (local) {
+      try {
+        const row = JSON.parse(local);
+        if (row.path === path && row.component === componentKey && names.includes(row.name))
+          placeName(row.name, point);
+        else
+          setMessage(t("只能放置 {0} 的直接实例。", { 0: owner?.name ?? displayedDoc.component }));
+      } catch {
+        setMessage(t("无法读取拖入的实例。"));
+      }
+      return;
+    }
+    const occurrence = transfer.getData(LAYOUT_OCCURRENCE_DRAG);
+    if (!occurrence) return;
+    const parts = occurrence.split("."),
+      name = parts.at(-1) ?? "";
+    const parent =
+      parts.length === 1
+        ? index?.root
+        : index && resolveDesign(index, { occurrence: parts.slice(0, -1) })?.key;
+    if (parent !== componentKey || !instanceNames.includes(name)) {
+      setMessage(t("只能放置 {0} 的直接实例。", { 0: owner?.name ?? displayedDoc.component }));
+      return;
+    }
+    placeName(name, point);
+  }
+  function commitMove(name: string, x: number, y: number, continueGesture = false) {
+    const content = commit(moveTo(displayedDoc, name, x, y), value, continueGesture);
+    if (displayedDoc.placements[name]?.origin)
+      setMessage(t("{0} 已脱离生成器，此后由手工维护。", { 0: name }));
+    return content;
+  }
   const rows = (items: string[]) =>
     items.map((name) => {
       const placement = document.placements[name];
@@ -318,8 +373,24 @@ export function LayoutEditor({
             type="button"
             className={`layout-editor-row${selected === name ? " selected" : ""}`}
             aria-pressed={selected === name}
-            onClick={() => setSelected(name)}
+            title={[name, details.label].filter(Boolean).join(" · ")}
+            draggable={details.known}
+            onDragStart={(event) => {
+              event.dataTransfer.setData(
+                LAYOUT_ROW_DRAG,
+                JSON.stringify({ path, component: componentKey, name }),
+              );
+              event.dataTransfer.effectAllowed = "copy";
+            }}
+            onClick={() => {
+              selectItem(name);
+              if (poses.has(name)) canvas.current?.locate(name);
+            }}
           >
+            <span
+              className={"layout-row-mark" + (poses.has(name) ? " placed" : "")}
+              aria-hidden="true"
+            />
             <span className="layout-editor-row-name">{name}</span>
             {details.label && <span className="layout-editor-row-detail">{details.label}</span>}
             {!details.known && <span className="layout-editor-badge bad">{t("未知实例")}</span>}
@@ -332,7 +403,7 @@ export function LayoutEditor({
               type="button"
               className="layout-editor-row-action"
               title={t("放置到视图中心")}
-              onClick={() => placeName(name, ...viewCenter())}
+              onClick={() => placeName(name, center())}
             >
               {t("放置")}
             </button>
@@ -341,184 +412,241 @@ export function LayoutEditor({
       );
     });
 
+  const canUnplace = () => {
+    const children = Object.entries(document.placements)
+      .filter(([, item]) => item.relative_to === selected)
+      .map(([name]) => name);
+    if (!children.length) return true;
+    setMessage(t("请先调整相对于 {0} 定位的实例：{1}。", { 0: selected, 1: children.join(", ") }));
+    return false;
+  };
   const change = (update: Partial<Placement>) => {
-    if (!selected) return;
+    if (!selected || (update.state === "unplaced" && !canUnplace())) return;
     commit(updatePlacement(document, selected, update));
   };
 
+  const keyboard = (event: React.KeyboardEvent<SVGSVGElement>) => {
+    const step = event.shiftKey ? 1 : 0.1;
+    const moves: Record<string, Point> = {
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, step],
+      ArrowDown: [0, -step],
+    };
+    const delta = moves[event.key],
+      pose = poses.get(selected);
+    if (delta && pose) {
+      event.preventDefault();
+      const held = heldArrow.current;
+      const continuing =
+        event.repeat && held?.key === event.key && held.name === selected && held.content === value;
+      const content = commitMove(selected, pose.x + delta[0], pose.y + delta[1], continuing);
+      heldArrow.current = { key: event.key, name: selected, content };
+    } else if ((event.key === "Delete" || event.key === "Backspace") && record) {
+      event.preventDefault();
+      change({ state: "unplaced" });
+    } else if (event.key === "Escape") selectItem("");
+  };
   return (
-    <section className="layout-editor" aria-label={t("布局编辑器")} onFocus={onFocus}>
+    <section
+      className={`layout-editor inspector-${inspectorState}`}
+      aria-label={t("布局编辑器")}
+      onFocus={onFocus}
+      onBlur={() => {
+        heldArrow.current = undefined;
+      }}
+      onKeyUp={(event) => {
+        if (event.key === heldArrow.current?.key) heldArrow.current = undefined;
+      }}
+      onKeyDown={(event) => {
+        if (
+          (event.target as Element).closest("input,select,textarea") ||
+          !(event.ctrlKey || event.metaKey)
+        )
+          return;
+        const key = event.key.toLowerCase();
+        if (key === "z" || key === "y") {
+          event.preventDefault();
+          event.stopPropagation();
+          navigateHistory(key === "y" || event.shiftKey);
+        }
+      }}
+    >
       <div className="layout-editor-toolbar">
-        <span className="layout-editor-frame" title={document.component}>
-          {t("参考坐标系 {0} · {1}", { 0: document.frame.reference, 1: document.component })}
+        <span className="layout-view-icon">
+          <Icon name="layers" size={19} />
         </span>
-        <span className="layout-editor-hint">
-          {t("拖动摆放，方向键微调，按住 Alt 关闭 {0} m 吸附", { 0: GRID })}
-        </span>
-        <button type="button" className="core-design-source" onClick={fit}>
-          <Icon name="fit" size={14} /> {t("适合窗口")}
+        <div className="layout-editor-heading">
+          <strong>{t("平面布置")}</strong>
+          <span title={document.component}>{document.frame.reference}</span>
+        </div>
+        <div className="layout-editor-toolgroup">
+          <CanvasButton
+            label={t("撤销布局编辑")}
+            icon="undo"
+            disabled={!availableHistory?.past.length}
+            onClick={() => navigateHistory(false)}
+          />
+          <span className="layout-redo">
+            <CanvasButton
+              label={t("重做布局编辑")}
+              icon="undo"
+              disabled={!availableHistory?.future.length}
+              onClick={() => navigateHistory(true)}
+            />
+          </span>
+        </div>
+        <button
+          type="button"
+          className="layout-snap-button"
+          aria-pressed={snapOn}
+          title={t("拖动摆放，方向键微调，按住 Alt 关闭 {0} m 吸附", { 0: GRID })}
+          onClick={() => setSnapOn(!snapOn)}
+        >
+          <Icon name="grid" size={15} />
+          <span>{t("吸附 {0} m", { 0: GRID })}</span>
+        </button>
+        <button
+          type="button"
+          className="layout-editor-tool layout-inspector-toggle"
+          aria-label={t("切换布局实例面板")}
+          title={t("切换布局实例面板")}
+          onClick={(event) => {
+            const parent = event.currentTarget.closest(".layout-editor");
+            const visible = parent
+              ?.querySelector<HTMLElement>(".layout-editor-inspector")
+              ?.getClientRects().length;
+            setShowInspector(!visible);
+          }}
+        >
+          <Icon name="inspector" size={16} />
         </button>
       </div>
       <div className="layout-editor-body">
-        <div
-          className="layout-editor-canvas"
-          ref={surface}
-          onDragOver={(event) => {
-            if (!event.dataTransfer.types.includes(LAYOUT_OCCURRENCE_DRAG)) return;
-            event.preventDefault();
-            event.dataTransfer.dropEffect = "copy";
-          }}
-          onDrop={(event) => {
-            const occurrence = event.dataTransfer.getData(LAYOUT_OCCURRENCE_DRAG);
-            if (!occurrence) return;
-            event.preventDefault();
-            const parts = occurrence.split(".");
-            const parent =
-              parts.length === 1
-                ? index?.root
-                : index && resolveDesign(index, { occurrence: parts.slice(0, -1) })?.key;
-            const name = parts.at(-1) ?? "";
-            if (parent !== componentKey || !instanceNames.includes(name)) {
-              setMessage(t("只能放置 {0} 的直接实例。", { 0: owner?.name ?? document.component }));
-              return;
-            }
-            placeName(name, ...toWorld(event.clientX, event.clientY));
-          }}
-        >
-          <svg
-            ref={svg}
-            className="layout-editor-svg"
-            width={size.width}
-            height={size.height}
-            tabIndex={0}
-            role="application"
-            aria-label={t("布局平面")}
-            onPointerDown={(event) => {
-              if (event.button !== 0) return;
-              event.currentTarget.setPointerCapture?.(event.pointerId);
-              setDrag({
-                kind: "pan",
-                start: [event.clientX, event.clientY],
-                view: current,
-                moved: false,
-              });
-            }}
-            onPointerMove={(event) => {
-              if (!drag) return;
-              if (drag.kind === "pan") {
-                const dx = event.clientX - drag.start[0],
-                  dy = event.clientY - drag.start[1];
-                if (!drag.moved && Math.hypot(dx, dy) < 3) return;
-                setDrag({ ...drag, moved: true });
-                setView({
-                  ...drag.view,
-                  x: drag.view.x - dx / drag.view.scale,
-                  y: drag.view.y + dy / drag.view.scale,
-                });
-                return;
-              }
-              const [wx, wy] = toWorld(event.clientX, event.clientY);
-              const step = event.altKey ? 0.001 : GRID;
-              const x = snap(drag.pose.x + wx - drag.start[0], step);
-              const y = snap(drag.pose.y + wy - drag.start[1], step);
-              if (!drag.moved && x === drag.pose.x && y === drag.pose.y) return;
-              setDrag({ ...drag, moved: true });
-              setPreview({ name: drag.name, x, y });
-            }}
-            onPointerUp={() => {
-              if (drag?.kind === "item" && drag.moved && preview) {
-                commit(moveTo(document, drag.name, preview.x, preview.y));
-                if (document.placements[drag.name]?.origin)
-                  setMessage(t("{0} 已脱离生成器，此后由手工维护。", { 0: drag.name }));
-              }
-              if (drag?.kind === "pan" && !drag.moved) setSelected("");
-              setDrag(undefined);
-              setPreview(undefined);
-            }}
-            onKeyDown={(event) => {
-              const step = event.shiftKey ? 1 : 0.1;
-              const moves: Record<string, [number, number]> = {
-                ArrowLeft: [-step, 0],
-                ArrowRight: [step, 0],
-                ArrowUp: [0, step],
-                ArrowDown: [0, -step],
-              };
-              if (moves[event.key] && selected) {
+        <LayoutCanvas
+          actions={canvas}
+          document={document}
+          poses={poses}
+          info={info}
+          selected={selected}
+          select={selectItem}
+          commitMove={commitMove}
+          keyboard={keyboard}
+          drop={drop}
+          snapOn={snapOn}
+          target={proposal?.point}
+          emptyHint={
+            names.length
+              ? t("将待放置实例拖入平面，或在实例面板中选择「放置」。")
+              : t("从母版库拖入第一个设备，或在实例面板中选择「添加母版」。")
+          }
+        />
+        <aside ref={inspector} className="layout-editor-inspector" aria-label={t("布局实例")}>
+          <div className="layout-inspector-heading">
+            <strong>{t("布局实例")}</strong>
+            {canCreate && templates.length > 0 && (
+              <button
+                type="button"
+                className="layout-add-template"
+                onClick={() => startProposal(templates[0].definition, center())}
+                disabled={busy}
+              >
+                <Icon name="plus" size={13} />
+                {t("添加母版")}
+              </button>
+            )}
+          </div>
+          {proposal && (
+            <form
+              className="layout-proposal"
+              onSubmit={(event) => {
                 event.preventDefault();
-                nudge(...moves[event.key]);
-              } else if ((event.key === "Delete" || event.key === "Backspace") && record) {
-                event.preventDefault();
-                change({ state: "unplaced" });
-              } else if (event.key === "Escape") setSelected("");
-            }}
-          >
-            <g className="layout-editor-grid">{lines}</g>
-            {placed.map((name) => {
-              const pose = poseOf(name);
-              if (!pose) return null;
-              const placement = document.placements[name];
-              const [dx, dy] = info(name).footprint ?? [DEFAULT_SIZE, DEFAULT_SIZE];
-              const [sx, sy] = toScreen(pose.x, pose.y);
-              const width = dx * current.scale,
-                height = dy * current.scale;
-              const label = info(name).label;
-              return (
-                <g
-                  key={name}
-                  className={[
-                    "layout-editor-item",
-                    ownership(placement),
-                    placement.state,
-                    selected === name ? "selected" : "",
-                    info(name).footprint ? "" : "nominal",
-                  ].join(" ")}
-                  transform={`translate(${sx} ${sy}) rotate(${-pose.rotation})`}
-                  onPointerDown={(event) => {
-                    if (event.button !== 0) return;
-                    event.stopPropagation();
-                    svg.current?.setPointerCapture?.(event.pointerId);
-                    svg.current?.focus();
-                    setSelected(name);
-                    setDrag({
-                      kind: "item",
-                      name,
-                      start: toWorld(event.clientX, event.clientY),
-                      pose,
-                      moved: false,
-                    });
+                void instantiate();
+              }}
+            >
+              <label className="layout-editor-field">
+                <span>{t("母版")}</span>
+                <select
+                  value={proposal.definition}
+                  disabled={busy}
+                  onChange={(event) => startProposal(event.target.value, proposal.point)}
+                >
+                  {templates.map((item) => (
+                    <option key={item.definition} value={item.definition}>
+                      {index!.definitions[item.definition].module_package?.name ??
+                        index!.definitions[item.definition].name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="layout-editor-field">
+                <span>{t("新实例标识")}</span>
+                <input
+                  value={proposal.name}
+                  autoFocus
+                  disabled={busy}
+                  onChange={(event) => setProposal({ ...proposal, name: event.target.value })}
+                />
+              </label>
+              <div className="layout-editor-grid-fields">
+                {(["X", "Y"] as const).map((axis, i) => (
+                  <NumberField
+                    key={axis}
+                    disabled={busy}
+                    label={t("{0} 坐标 (m)", { 0: axis })}
+                    value={proposal.point[i]}
+                    step={GRID}
+                    onCommit={(next) =>
+                      setProposal(
+                        (prev) =>
+                          prev && {
+                            ...prev,
+                            point:
+                              i === 0 ? [snap(next), prev.point[1]] : [prev.point[0], snap(next)],
+                          },
+                      )
+                    }
+                  />
+                ))}
+              </div>
+              <p className="layout-editor-note">
+                {t("创建后实例立即写入项目，坐标随布局文件保存。")}
+              </p>
+              <div className="layout-editor-actions">
+                <button
+                  type="submit"
+                  className="layout-create"
+                  disabled={busy || !proposal.name.trim()}
+                >
+                  {busy ? t("正在创建实例…") : t("创建并放置")}
+                </button>
+                <button
+                  type="button"
+                  className="core-design-source"
+                  disabled={busy}
+                  onClick={() => {
+                    setProposal(undefined);
+                    setMessage("");
                   }}
                 >
-                  <title>{label ? `${name} · ${label}` : name}</title>
-                  <rect x={0} y={-height} width={width} height={height} />
-                  <circle r={2.5} />
-                  {width > 28 && (
-                    <text x={4} y={-height + 13}>
-                      {name}
-                    </text>
-                  )}
-                </g>
-              );
-            })}
-          </svg>
-          {message && (
-            <p className="layout-editor-message" role="status">
-              {message}
-            </p>
+                  {t("取消")}
+                </button>
+              </div>
+            </form>
           )}
-        </div>
-        <aside className="layout-editor-inspector" aria-label={t("布局实例")}>
-          <h3>{t("已放置 · {0}", { 0: placed.length })}</h3>
-          <ul>{rows(placed)}</ul>
-          <h3>{t("未放置 · {0}", { 0: unplaced.length })}</h3>
-          {unplaced.length ? (
-            <ul>{rows(unplaced)}</ul>
-          ) : (
-            <p className="layout-editor-note">{t("全部实例均已放置。")}</p>
-          )}
-          {selected && (
+          {selected && !proposal && (
             <div className="layout-editor-details">
-              <h3>{selected}</h3>
+              <h3>{t("对象属性")}</h3>
+              <strong className="layout-selected-id">{selected}</strong>
               {info(selected).label && <p className="layout-editor-note">{info(selected).label}</p>}
+              <p className="layout-editor-note">
+                {info(selected).footprint
+                  ? t("平面尺寸 {0} × {1} m", {
+                      0: info(selected).footprint![0],
+                      1: info(selected).footprint![1],
+                    })
+                  : t("尺寸待定，虚线仅标识位置。")}
+              </p>
               {record ? (
                 <>
                   <label className="layout-editor-field">
@@ -620,8 +748,9 @@ export function LayoutEditor({
                         type="button"
                         className="core-design-source"
                         onClick={() => {
+                          if (!canUnplace()) return;
                           commit(removePlacement(document, selected));
-                          if (!info(selected).known) setSelected("");
+                          if (!instanceNames.includes(selected)) setSelected("");
                         }}
                       >
                         {t("删除记录")}
@@ -643,7 +772,28 @@ export function LayoutEditor({
               )}
             </div>
           )}
+          <div className="layout-ledger">
+            <h3>{t("已放置 · {0}", { 0: placed.length })}</h3>
+            <ul>{rows(placed)}</ul>
+            <h3>{t("未放置 · {0}", { 0: unplaced.length })}</h3>
+            {unplaced.length ? (
+              <ul>{rows(unplaced)}</ul>
+            ) : (
+              <p className="layout-editor-note">{t("全部实例均已放置。")}</p>
+            )}
+          </div>
         </aside>
+      </div>
+      <div className="layout-editor-status" role="status">
+        <Icon name={message ? "info" : "hand"} size={13} />
+        <span title={message || undefined}>
+          {message || t("拖动设备调整位置，拖动空白处平移，滚轮缩放。")}
+        </span>
+        {message && (
+          <button type="button" aria-label={t("关闭提示")} onClick={() => setMessage("")}>
+            <Icon name="close" size={13} />
+          </button>
+        )}
       </div>
     </section>
   );

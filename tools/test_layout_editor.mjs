@@ -193,6 +193,21 @@ test("LayoutEditor places instances, nudges generated records with detach, and f
   await act(async () => {
     unplaceButton.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   });
+  assert.equal(JSON.parse(current).placements.P1.state, "fixed");
+  assert.match(document.querySelector(".layout-editor-status").textContent, /P2/);
+  const click = async (button) => act(() => button.click());
+  const selectRow = (name) =>
+    [...document.querySelectorAll(".layout-editor-row")].find(
+      (row) => row.querySelector(".layout-editor-row-name").textContent === name,
+    );
+  const unplaceSelected = () =>
+    [...document.querySelectorAll(".layout-editor-actions button")].find(
+      (button) => button.textContent === "设为未放置",
+    );
+  await click(selectRow("P2"));
+  await click(unplaceSelected());
+  await click(selectRow("P1"));
+  await click(unplaceSelected());
   doc = JSON.parse(current);
   assert.equal(doc.placements.P1.state, "unplaced");
   assert.deepEqual(doc.placements.P1.detached_from, ownership);
@@ -215,4 +230,186 @@ test("LayoutEditor places instances, nudges generated records with detach, and f
     fallbackButton.dispatchEvent(new dom.window.MouseEvent("click", { bubbles: true }));
   });
   assert.equal(openedSource, 1);
+});
+
+test("dropping a placed occurrence preserves relative and generated ownership, and a foreign instance is rejected", async (t) => {
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  t.after(async () => {
+    await act(() => root.unmount());
+    container.remove();
+  });
+  let changes = 0;
+  let text = layoutModel.serializeLayout(sampleLayout);
+  function Harness() {
+    const [value, setValue] = React.useState(text);
+    return React.createElement(LayoutEditor, {
+      path: "src/plant.placement.json",
+      value,
+      index: sampleIndex,
+      onChange: (next) => {
+        text = next;
+        changes++;
+        setValue(next);
+      },
+    });
+  }
+  await act(() => root.render(React.createElement(Harness)));
+  const canvas = container.querySelector(".layout-editor-canvas");
+  const drop = (occurrence) => dispatchDrop(canvas, layoutModel.LAYOUT_OCCURRENCE_DRAG, occurrence);
+  await drop("P2");
+  assert.equal(changes, 0);
+  assert.match(container.querySelector(".layout-editor-status").textContent, /P2 已在此布局中/);
+  await drop("P1");
+  assert.equal(changes, 0);
+  await drop("P2.P4");
+  assert.equal(changes, 0);
+  assert.match(container.querySelector(".layout-editor-status").textContent, /直接实例/);
+  await drop("P3");
+  assert.equal(changes, 1);
+  assert.equal(JSON.parse(text).placements.P3.state, "fixed");
+  await act(() => container.querySelector('button[aria-label="撤销布局编辑"]').click());
+  assert.equal(text, layoutModel.serializeLayout(sampleLayout));
+  await act(() => container.querySelector('button[aria-label="重做布局编辑"]').click());
+  assert.equal(JSON.parse(text).placements.P3.state, "fixed");
+});
+
+async function dispatchDrop(target, type, payload) {
+  const event = new dom.window.MouseEvent("drop", {
+    bubbles: true,
+    cancelable: true,
+    clientX: 130,
+    clientY: 170,
+  });
+  Object.defineProperty(event, "dataTransfer", {
+    value: { types: [type], getData: (key) => (key === type ? payload : "") },
+  });
+  await act(() => target.dispatchEvent(event));
+}
+
+test("template drops are staged, failures are retryable, and success merges into the latest valid layout buffer", async (t) => {
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  t.after(async () => {
+    await act(() => root.unmount());
+    container.remove();
+  });
+  const template = "src/library/pump.sdl.json#Pump";
+  const index = {
+    ...sampleIndex,
+    library: [{ definition: template, kind: "devices", owner: null, tags: {} }],
+  };
+  let text = layoutModel.serializeLayout(sampleLayout);
+  let request,
+    complete,
+    pendingText = text,
+    calls = 0;
+  function Harness() {
+    const [value, setValue] = React.useState(text);
+    return React.createElement(LayoutEditor, {
+      path: "src/plant.placement.json",
+      index,
+      value,
+      onChange: (next) => {
+        text = next;
+        setValue(next);
+      },
+      readBuffer: () => pendingText,
+      editDesign: async (edit) => {
+        calls++;
+        request = edit;
+        if (calls === 1) throw new Error("Invalid library reference");
+        return new Promise((resolve) => {
+          complete = resolve;
+        });
+      },
+    });
+  }
+  await act(() => root.render(React.createElement(Harness)));
+  const canvas = container.querySelector(".layout-editor-canvas");
+  const drop = () => dispatchDrop(canvas, layoutModel.LAYOUT_DEFINITION_DRAG, template);
+  await drop();
+  const formButton = (label) =>
+    [...container.querySelectorAll(".layout-proposal button")].find(
+      (node) => node.textContent === label,
+    );
+  await act(async () => formButton("取消").click());
+  assert.equal(calls, 0);
+  assert.equal(text, layoutModel.serializeLayout(sampleLayout));
+  await drop();
+  await act(async () => formButton("创建并放置").click());
+  assert.equal(calls, 1);
+  assert.match(
+    container.querySelector(".layout-editor-status").textContent,
+    /Invalid library reference/,
+  );
+  assert.equal(text, layoutModel.serializeLayout(sampleLayout));
+  await act(async () => formButton("创建并放置").click());
+  assert.deepEqual(request, {
+    source: "system.sdl.json",
+    operations: [],
+    importTarget: { alias: "Pump", path: "library/pump.sdl.json", instanceId: "Pump-1" },
+  });
+  const other = layoutModel.moveTo(sampleLayout, "P2", 3, 2);
+  pendingText = layoutModel.serializeLayout(other);
+  await act(async () => complete());
+  assert.deepEqual(JSON.parse(text).placements.P2, other.placements.P2);
+  assert.equal(JSON.parse(text).placements["Pump-1"].state, "fixed");
+});
+
+test("a held nudge key is one undo gesture and separate key presses stay independent", async (t) => {
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  t.after(async () => {
+    await act(() => root.unmount());
+    container.remove();
+  });
+  let text = layoutModel.serializeLayout(sampleLayout);
+  function Harness() {
+    const [value, setValue] = React.useState(text);
+    return React.createElement(LayoutEditor, {
+      path: "src/plant.placement.json",
+      index: sampleIndex,
+      value,
+      onChange: (next) => {
+        text = next;
+        setValue(next);
+      },
+    });
+  }
+  await act(() => root.render(React.createElement(Harness)));
+  const click = async (node) => act(() => node.click());
+  await click(container.querySelector(".layout-editor-row-action"));
+  const initial = text;
+  const svg = container.querySelector(".layout-editor-svg");
+  const press = (type, repeat = false) =>
+    act(() =>
+      svg.dispatchEvent(
+        new dom.window.KeyboardEvent(type, { key: "ArrowRight", bubbles: true, repeat }),
+      ),
+    );
+  await press("keydown");
+  for (let n = 0; n < 52; n++) await press("keydown", true);
+  await press("keyup");
+  const held = text;
+  assert.equal(
+    JSON.parse(held).placements.P3.position[0],
+    layoutModel.snap(JSON.parse(initial).placements.P3.position[0] + 5.3),
+  );
+  await press("keydown");
+  await press("keyup");
+  const undo = () => click(container.querySelector('button[aria-label="撤销布局编辑"]'));
+  await undo();
+  assert.equal(text, held);
+  await undo();
+  assert.equal(text, initial);
+  await undo();
+  assert.equal(text, layoutModel.serializeLayout(sampleLayout));
+  const redo = () => click(container.querySelector('button[aria-label="重做布局编辑"]'));
+  await redo();
+  await redo();
+  assert.equal(text, held);
 });

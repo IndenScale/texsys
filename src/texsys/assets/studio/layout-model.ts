@@ -20,6 +20,7 @@ export type LayoutDocument = {
 };
 export type Pose = { x: number; y: number; z: number; rotation: number };
 export type LayoutOwnership = "manual" | "generated" | "detached";
+export const LAYOUT_DEFINITION_DRAG = "application/x-texsys-definition";
 export const LAYOUT_OCCURRENCE_DRAG = "application/x-texsys-occurrence";
 
 export function isLayoutPath(path: string) {
@@ -44,6 +45,9 @@ export function parseLayout(content: string): { document?: LayoutDocument; error
     typeof document.component !== "string" ||
     !document.frame ||
     typeof document.frame !== "object" ||
+    typeof document.frame.reference !== "string" ||
+    document.frame.units !== "m" ||
+    document.frame.up_axis !== "Z" ||
     !document.placements ||
     typeof document.placements !== "object" ||
     Array.isArray(document.placements)
@@ -51,7 +55,13 @@ export function parseLayout(content: string): { document?: LayoutDocument; error
     return { error: "layout" };
   for (const placement of Object.values(document.placements)) {
     if (!placement || typeof placement !== "object") return { error: "layout" };
-    if (!["fixed", "partial", "unplaced"].includes(placement.state)) return { error: "layout" };
+    if (
+      !["fixed", "partial", "unplaced"].includes(placement.state) ||
+      (placement.rotation_deg !== undefined && !finite(placement.rotation_deg)) ||
+      (placement.free !== undefined && !Array.isArray(placement.free)) ||
+      (placement.relative_to !== undefined && typeof placement.relative_to !== "string")
+    )
+      return { error: "layout" };
     if (
       placement.state !== "unplaced" &&
       (!Array.isArray(placement.position) ||

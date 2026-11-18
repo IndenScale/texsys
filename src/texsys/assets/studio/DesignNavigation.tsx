@@ -1,4 +1,11 @@
-import React, { useEffect, useMemo, useState } from "react";
+import "./design-catalog.css";
+import {
+  canInstantiateTemplate,
+  designSourcePrefix,
+  instantiateTemplateRequest,
+} from "./design-instantiation";
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { NavigatorMenu } from "./NavigatorMenu";
 import { ExplorerTree } from "./ExplorerTree";
 import { writeAgentContextDrag, type AgentContextReference } from "./agent-context";
 import {
@@ -13,7 +20,7 @@ import {
   type CatalogTags,
 } from "./CatalogBrowser";
 import { localizeError, t } from "./i18n";
-import { LAYOUT_OCCURRENCE_DRAG } from "./layout-model";
+import { LAYOUT_DEFINITION_DRAG, LAYOUT_OCCURRENCE_DRAG } from "./layout-model";
 import { Empty, Icon } from "./ui";
 import type { TreeEntry } from "./workspace-model";
 
@@ -47,6 +54,7 @@ export type Definition = {
     reference?: string;
   };
   module_package?: { name: string; version: string; assets?: Record<string, ModuleAsset> };
+  preview_asset?: { id: string; svg: string };
   envelope_m?: [number, number, number];
 };
 export type LayoutIndexEntry = {
@@ -79,6 +87,7 @@ type SaveLibraryReference = (
   previousDigest?: string,
 ) => Promise<void>;
 export type DesignIndex = {
+  source_directory?: string;
   root: string | null;
   definitions: Record<string, Definition>;
   library: LibraryItem[];
@@ -91,7 +100,7 @@ export type DesignIndex = {
   references: { package: string; version: string; digest: string; entry: string }[];
   layouts?: LayoutIndexEntry[];
 };
-export type DesignView = "model";
+export type DesignView = "model" | "layout-source";
 export type DesignSelection = { definition: string } | { occurrence: string[] };
 export type DesignEditRequest = {
   source: string;
@@ -209,7 +218,10 @@ function libraryCatalog(index: DesignIndex, byTag: boolean): DesignCatalogRow[] 
         definition.file,
         scope,
         type,
+        item.definition.split("#").at(-1) ?? "",
+        definition.model?.model ?? "",
         definition.model?.manufacturer ?? "",
+        definition.model?.family ?? "",
       ],
     };
   });
@@ -273,15 +285,20 @@ export function DesignExplorer({
   index,
   open,
   editTags,
+  openLayout,
 }: {
   mode: "library" | "instances";
   index: DesignIndex;
   open: OpenDesign;
   editTags?: () => void;
+  openLayout?: (path: string) => void;
 }) {
-  const [expanded, setExpanded] = useState(
-    () => new Set(["library", "library/types", "library/types/modules", "root"]),
-  );
+  const [expanded, setExpanded] = useState(() => {
+    const firstSource = index.library.some((item) => !item.source && item.owner === null)
+      ? "library"
+      : "library-" + index.sources[0]?.id;
+    return new Set(["root", firstSource]);
+  });
   const [selected, select] = useState("");
   const [query, setQuery] = useState("");
   const [grouping, setGrouping] = useState("default");
@@ -313,7 +330,7 @@ export function DesignExplorer({
   );
   const entries: TreeEntry[] = [];
   const destinations = new Map<string, { selection: DesignSelection; view?: DesignView }>();
-  const dragPayloads = new Map<string, { occurrence?: string[]; file?: string }>();
+
   const append = (
     path: string,
     name: string,
@@ -335,60 +352,39 @@ export function DesignExplorer({
     if (destination) destinations.set(path, destination);
     if (expanded.has(path)) children?.();
   };
-  function appendLibrary(owner: string | null, path: string, source?: string, models = false) {
-    const kinds = models ? (["models"] as const) : (["cells", "devices", "modules"] as const);
-    for (const kind of kinds) {
-      const items = index.library.filter(
-        (item) => item.owner === owner && item.kind === kind && item.source === source,
+  function appendLibrary(owner: string | null, path: string, source?: string) {
+    for (const item of index.library.filter(
+      (row) => row.owner === owner && row.source === source,
+    )) {
+      const definition = index.definitions[item.definition];
+      const child = path + "/" + encodeURIComponent(item.definition);
+      const name = definition.module_package?.name ?? definition.name;
+      const hasChildren =
+        item.kind === "modules" && index.library.some((member) => member.owner === item.definition);
+      append(
+        child,
+        name,
+        item.kind === "modules" ? "module" : "cube",
+        hasChildren ? () => appendLibrary(item.definition, child, source) : undefined,
+        { selection: { definition: item.definition }, view: "model" },
+        name === definition.name ? t(libraryLabels[item.kind]) : definition.name,
       );
-      if (!items.length) continue;
-      append(path + "/" + kind, t(libraryLabels[kind]), "folder", () => {
-        for (const item of items) {
-          const definition = index.definitions[item.definition];
-          const child = path + "/" + kind + "/" + encodeURIComponent(item.definition);
-          const selection = { definition: item.definition };
-          const label = definition.module_package?.name ?? definition.name;
-          const detail = label !== definition.name ? definition.name : undefined;
-          if (isProjectFile(item.definition, definition.file)) {
-            dragPayloads.set(child, { file: definition.file });
-          }
-          if (kind === "modules") {
-            const hasPrivateLibrary = index.library.some(
-              (member) => member.owner === item.definition,
-            );
-            append(
-              child,
-              label,
-              "module",
-              hasPrivateLibrary
-                ? () => {
-                    append(child + "/library", t("模块部件库"), "folder", () =>
-                      appendLibrary(item.definition, child + "/library", source),
-                    );
-                  }
-                : undefined,
-              { selection, view: "model" },
-              detail,
-            );
-          } else {
-            append(child, label, "cube", undefined, { selection }, detail);
-          }
-        }
-      });
     }
   }
-  function appendSource(path: string, name: string, icon: string, source?: string) {
-    const items = index.library.filter((item) => item.owner === null && item.source === source);
-    append(path, name, icon, () => {
-      if (items.some((item) => item.kind !== "models")) {
-        append(path + "/types", t("类型"), "folder", () =>
-          appendLibrary(null, path + "/types", source),
-        );
-      }
-      if (items.some((item) => item.kind === "models")) {
-        appendLibrary(null, path, source, true);
-      }
-    });
+  function appendSource(path: string, name: string, source?: LibrarySource) {
+    const count = index.library.filter(
+      (item) => item.owner === null && item.source === source?.id,
+    ).length;
+    append(
+      path,
+      name,
+      "library",
+      () => appendLibrary(null, path, source?.id),
+      undefined,
+      source
+        ? source.version + " · " + t(source.locked ? "已锁定" : "未导入")
+        : t("{0} 项", { 0: count }),
+    );
   }
   function appendInstance(
     path: string,
@@ -397,17 +393,8 @@ export function DesignExplorer({
     key: string | null,
     ancestors: Set<string>,
     detail?: string,
-    parentKey?: string | null,
   ) {
     const selection = { occurrence };
-    if (occurrence.length > 0) {
-      const parentDef = parentKey ? index.definitions[parentKey] : undefined;
-      const parentFile =
-        parentKey && parentDef && isProjectFile(parentKey, parentDef.file)
-          ? parentDef.file
-          : undefined;
-      dragPayloads.set(path, { occurrence, file: parentFile });
-    }
     const children = key ? (index.definitions[key]?.instances ?? []) : [];
     if (!key || ancestors.has(key) || !children.length) {
       append(path, name, "cube", undefined, { selection }, detail);
@@ -429,7 +416,6 @@ export function DesignExplorer({
             child.definition,
             next,
             childDetail,
-            key,
           );
         }
       },
@@ -440,20 +426,57 @@ export function DesignExplorer({
 
   if (mode === "library" && !showResults) {
     if (index.library.some((item) => !item.source && item.owner === null)) {
-      appendSource("library", t("项目部件库"), "folder");
+      appendSource("library", t("项目部件库"));
     }
     for (const source of index.sources) {
       const path = "library-" + source.id;
-      appendSource(path, sourceLabel(source), "library", source.id);
+      appendSource(path, source.name, source);
     }
   }
   if (mode === "instances" && !showResults && index.root) {
     appendInstance("root", [], index.definitions[index.root].name, index.root, new Set());
   }
+  const layouts = index.layouts ?? [];
+  function canDrag(selection?: DesignSelection) {
+    if (!selection) return false;
+    if ("occurrence" in selection) return selection.occurrence.length > 0;
+    const definition = index.definitions[selection.definition];
+    if (!definition) return false;
+    return (
+      isProjectFile(selection.definition, definition.file) ||
+      Boolean(index.root && canInstantiateTemplate(index, selection.definition, index.root))
+    );
+  }
+  function drag(selection: DesignSelection | undefined, transfer: DataTransfer) {
+    if (!selection || !canDrag(selection)) return;
+    transfer.effectAllowed = "copy";
+    if ("definition" in selection) {
+      const definition = index.definitions[selection.definition];
+      if (index.root && canInstantiateTemplate(index, selection.definition, index.root))
+        transfer.setData(LAYOUT_DEFINITION_DRAG, selection.definition);
+      if (isProjectFile(selection.definition, definition.file))
+        writeAgentContextDrag(transfer, { kind: "file", path: definition.file });
+    } else {
+      const occurrence = selection.occurrence;
+      transfer.setData(LAYOUT_OCCURRENCE_DRAG, occurrence.join("."));
+      const parent = resolveDesign(index, { occurrence: occurrence.slice(0, -1) });
+      if (parent?.key && parent.definition && isProjectFile(parent.key, parent.definition.file))
+        writeAgentContextDrag(transfer, { kind: "file", path: parent.definition.file });
+    }
+  }
   return (
-    <>
+    <div className="core-object-browser">
       <CatalogControls
-        searchLabel={t(libraryMode ? "搜索部件库" : "搜索项目实例")}
+        searchLabel={t(libraryMode ? "搜索母版名称、型号或标签" : "搜索位号、母版或路径")}
+        countLabel={
+          showResults
+            ? t("{0} 个结果", {
+                0: new Set(groups.flatMap((group) => group.items.map((row) => row.id))).size,
+              })
+            : libraryMode
+              ? t("{0} 项", { 0: index.library.length })
+              : undefined
+        }
         query={query}
         setQuery={setQuery}
         grouping={activeGrouping}
@@ -461,78 +484,137 @@ export function DesignExplorer({
         setGrouping={setGrouping}
         onEditTags={editTags}
       />
-      {libraryMode &&
-        index.source_errors.map((error) => (
-          <p className="core-hint" key={error.path} title={error.message}>
-            {t("无法读取库目录")} · {error.path}
+      <div className="core-object-browser-tree">
+        {libraryMode &&
+          index.source_errors.map((error) => (
+            <p className="core-hint" key={error.path} title={error.message}>
+              {t("无法读取库目录")} · {error.path}
+            </p>
+          ))}
+        {tagErrors.length > 0 && (
+          <p className="core-hint" title={tagErrors.join("\n")}>
+            {t("部分标签配置无效。")}
           </p>
-        ))}
-      {tagErrors.length > 0 && (
-        <p className="core-hint" title={tagErrors.join("\n")}>
-          {t("部分标签配置无效。")}
-        </p>
-      )}
-      {index.diagnostics.length > 0 && (
-        <p
-          className="core-hint"
-          title={index.diagnostics.map((item) => item.file + " · " + item.message).join("\n")}
-        >
-          {t("部分 SDL 定义无法读取或引用。")}
-        </p>
-      )}
-      {showResults ? (
-        groups.length ? (
-          <CatalogGroups
-            key={activeGrouping + ":" + query.trim()}
-            label={t(libraryMode ? "部件库搜索结果" : "实例搜索结果")}
-            groups={groups}
-            open={(row) => open(row.selection, "model")}
+        )}
+        {index.diagnostics.length > 0 && (
+          <details className="core-catalog-diagnostics">
+            <summary>{t("索引诊断（{0}）", { 0: index.diagnostics.length })}</summary>
+            <ul>
+              {index.diagnostics.map((item, position) => (
+                <li key={position}>
+                  <code>{item.file}</code>
+                  {localizeError(item.message)}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {showResults ? (
+          groups.length ? (
+            <CatalogGroups
+              key={activeGrouping + ":" + query.trim()}
+              label={t(libraryMode ? "母版搜索结果" : "实例搜索结果")}
+              groups={groups}
+              canDrag={(row) => canDrag(row.selection)}
+              drag={(row, transfer) => drag(row.selection, transfer)}
+              open={(row) => open(row.selection, "model")}
+            />
+          ) : (
+            <div className="core-catalog-empty">
+              <Icon name="search" size={22} />
+              <p>{t(libraryMode ? "没有匹配的部件定义。" : "没有匹配的项目实例。")}</p>
+              {query && (
+                <button className="core-design-link" onClick={() => setQuery("")}>
+                  {t("清除搜索")}
+                </button>
+              )}
+            </div>
+          )
+        ) : entries.length ? (
+          <ExplorerTree
+            label={t(mode === "library" ? "母版库" : "项目组成")}
+            entries={entries}
+            expanded={expanded}
+            selected={selected}
+            select={select}
+            isDraggable={(path) => canDrag(destinations.get(path)?.selection)}
+            onDragEntry={(path, transfer) => drag(destinations.get(path)?.selection, transfer)}
+            toggle={(path) =>
+              setExpanded((previous) => {
+                const next = new Set(previous);
+                if (next.has(path)) next.delete(path);
+                else next.add(path);
+                return next;
+              })
+            }
+            open={(path) => {
+              const item = destinations.get(path);
+              if (item) open(item.selection, item.view);
+            }}
           />
         ) : (
           <p className="core-hint">
-            {t(libraryMode ? "没有匹配的部件定义。" : "没有匹配的项目实例。")}
+            {t(mode === "library" ? "项目部件库中尚无定义。" : "尚无可读取的项目设计入口。")}
           </p>
-        )
-      ) : entries.length ? (
-        <ExplorerTree
-          label={t(mode === "library" ? "部件库" : "项目实例")}
-          entries={entries}
-          expanded={expanded}
-          selected={selected}
-          select={select}
-          isDraggable={(path) => dragPayloads.has(path)}
-          onDragEntry={(path, transfer) => {
-            const payload = dragPayloads.get(path);
-            if (!payload) return;
-            if (payload.occurrence)
-              transfer.setData(LAYOUT_OCCURRENCE_DRAG, payload.occurrence.join("."));
-            if (payload.file) writeAgentContextDrag(transfer, { kind: "file", path: payload.file });
-          }}
-          toggle={(path) =>
-            setExpanded((previous) => {
-              const next = new Set(previous);
-              if (next.has(path)) next.delete(path);
-              else next.add(path);
-              return next;
-            })
-          }
-          open={(path) => {
-            const item = destinations.get(path);
-            if (item) open(item.selection, item.view);
-          }}
-        />
-      ) : (
-        <p className="core-hint">
-          {t(mode === "library" ? "项目部件库中尚无定义。" : "尚无可读取的项目设计入口。")}
-        </p>
+        )}
+      </div>
+      {(index.root || layouts.length > 0) && openLayout && (
+        <div className="core-catalog-layouts">
+          {layouts.length > 1 ? (
+            <NavigatorMenu
+              label={t("打开布局图")}
+              direction="auto"
+              triggerClassName="core-catalog-layout-trigger"
+              triggerIcon={
+                <>
+                  <Icon name="grid" size={16} />
+                  <span>{t("打开布局图")}</span>
+                  <Icon name="chevron" size={12} />
+                </>
+              }
+              items={layouts.map((layout) => ({
+                label: layout.file,
+                icon: "grid",
+                run: () => openLayout(layout.file),
+              }))}
+            />
+          ) : layouts.length === 1 ? (
+            <button
+              className="core-catalog-layout-trigger"
+              title={layouts[0].file}
+              onClick={() => openLayout(layouts[0].file)}
+            >
+              <Icon name="grid" size={16} />
+              <span>{t("打开布局图")}</span>
+              <Icon name="forward" size={13} />
+            </button>
+          ) : (
+            <button
+              className="core-catalog-layout-trigger"
+              onClick={() => open({ occurrence: [] }, "layout-source")}
+            >
+              <Icon name="grid" size={16} />
+              <span>{t("创建布局源")}</span>
+              <Icon name="plus" size={13} />
+            </button>
+          )}
+          <small>
+            {t(
+              libraryMode
+                ? "将母版拖入布局图，创建并放置实例。"
+                : "将已有实例拖入布局图，放置或定位设备。",
+            )}
+          </small>
+        </div>
       )}
-    </>
+    </div>
   );
 }
 
 export function DesignDocument({
   index,
   selection,
+  view,
   openFile,
   referenceEntry,
   openDesign,
@@ -541,6 +623,7 @@ export function DesignDocument({
 }: {
   index: DesignIndex;
   selection: DesignSelection;
+  view?: DesignView;
   openFile: (path: string) => void;
   referenceEntry: SaveLibraryReference;
   openDesign?: OpenDesign;
@@ -575,16 +658,13 @@ export function DesignDocument({
       ? title
       : `${displayName} · ${definition.name}`;
   const isModule = !occurrence && libraryItem?.kind === "modules";
-  const parentDef =
-    occurrence && occurrence.length > 0
-      ? occurrence.length === 1
-        ? index.root
-          ? index.definitions[index.root]
-          : undefined
-        : resolveDesign(index, { occurrence: occurrence.slice(0, -1) })?.definition
-      : undefined;
+  const parent = occurrence?.length
+    ? resolveDesign(index, { occurrence: occurrence.slice(0, -1) })
+    : undefined;
   const parentFile =
-    parentDef?.file && !parentDef.file.startsWith("@") ? parentDef.file : undefined;
+    parent?.key && parent.definition && isProjectFile(parent.key, parent.definition.file)
+      ? parent.definition.file
+      : undefined;
   const contextFile = occurrence
     ? occurrence.length === 0
       ? !source
@@ -600,7 +680,9 @@ export function DesignDocument({
       <section className="core-design-document" aria-label={heading}>
         <header className="core-design-header">
           <div className="core-design-identity">
-            <Icon name="cube" size={28} />
+            <span className="core-design-emblem">
+              <Icon name="cube" size={24} />
+            </span>
             <div>
               <div className="core-design-context">
                 {t("型号")} · {source ? sourceLabel(source) + " · " + t("只读") : t("项目部件库")}
@@ -622,27 +704,34 @@ export function DesignDocument({
           </div>
         </header>
         <div className="core-design-body">
-          <p>
-            {t("族")} · {model.family}
-          </p>
-          <p>
-            {t("厂家")} · {model.manufacturer}
-          </p>
-          {model.reference && (
-            <p>
-              {t("资料来源")} · {model.reference}
-            </p>
-          )}
-          {Object.entries(model.specifications ?? {}).map(([name, value]) => (
-            <p key={name}>
-              {name} · {String(value)}
-            </p>
-          ))}
+          <h3>{t("资料与规格")}</h3>
+          <dl className="core-object-specifications">
+            <div>
+              <dt>{t("族")}</dt>
+              <dd>{model.family}</dd>
+            </div>
+            <div>
+              <dt>{t("厂家")}</dt>
+              <dd>{model.manufacturer}</dd>
+            </div>
+            {model.reference && (
+              <div>
+                <dt>{t("资料来源")}</dt>
+                <dd>{model.reference}</dd>
+              </div>
+            )}
+            {Object.entries(model.specifications ?? {}).map(([name, value]) => (
+              <div key={name}>
+                <dt>{name}</dt>
+                <dd>{String(value)}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
     );
   }
-  const label = t(isModule ? "模块概览" : occurrence ? "实例概览" : "定义概览");
+  const label = t(occurrence ? (occurrence.length ? "项目实例" : "项目组成") : "母版");
   const ports = Object.entries(definition.ports);
   const bindings = Object.entries({
     ...definition.behavior?.parameters,
@@ -654,29 +743,68 @@ export function DesignDocument({
       ? definition.file.slice(0, definition.file.lastIndexOf("/"))
       : "";
   const usages = !occurrence && index.root ? definitionOccurrences(index, scope.key) : [];
+  const preview = definition.preview_asset;
+  const previewAsset = preview && definition.module_package?.assets?.[preview.id];
   const rootDef = index.root ? index.definitions[index.root] : undefined;
   const rootFile = rootDef && !rootDef.file.startsWith("@") ? rootDef.file : undefined;
-  const sourcePrefix =
-    rootFile && rootFile.includes("/") ? rootFile.slice(0, rootFile.indexOf("/") + 1) : "";
+  const sourcePrefix = designSourcePrefix(index);
   const rootSource =
-    rootFile && sourcePrefix && rootFile.startsWith(sourcePrefix)
+    rootFile &&
+    (sourcePrefix && rootFile.startsWith(sourcePrefix)
       ? rootFile.slice(sourcePrefix.length)
-      : rootFile;
+      : rootFile
+    ).replace(/^\.\//, "");
   const canEdit = Boolean(editDesign && rootDef && rootSource && !lockedOut);
+
+  const editSections = canEdit && editDesign && rootDef && rootFile && rootSource && (
+    <DesignEditSections
+      key={designDocumentKey(selection)}
+      index={index}
+      focusLayout={view === "layout-source"}
+      definitionKey={scope.key}
+      definition={definition}
+      occurrence={occurrence}
+      rootDef={rootDef}
+      rootSource={rootSource}
+      sourcePrefix={sourcePrefix}
+      openFile={openFile}
+      openDesign={openDesign}
+      editDesign={editDesign}
+    />
+  );
 
   return (
     <section className="core-design-document" aria-label={heading}>
       <header className="core-design-header">
         <div className="core-design-identity">
-          <Icon name={isModule ? "module" : "system"} size={28} />
+          <span className="core-design-emblem">
+            <Icon name={occurrence ? "system" : isModule ? "module" : "cube"} size={24} />
+          </span>
           <div>
             <div className="core-design-context">
               {label}
-              {definition.module_package?.version &&
-                " · " + t("模块版本 {0}", { 0: definition.module_package.version })}
-              {source && " · " + sourceLabel(source) + " · " + t("只读")}
+              {occurrence?.length
+                ? " / " + [rootName, ...occurrence.slice(0, -1)].join(" / ")
+                : source && " / " + source.name}
             </div>
-            <h1 title={heading}>{heading}</h1>
+            <h1 title={heading}>
+              {occurrence ? (occurrence.at(-1) ?? rootName) : (displayName ?? definition.name)}
+            </h1>
+            <div className="core-design-origin">
+              {occurrence || (displayName && displayName !== definition.name) ? (
+                <code>{definition.name}</code>
+              ) : (
+                <code>{definition.file}</code>
+              )}
+              {definition.module_package?.version && (
+                <span>{t("母版版本 {0}", { 0: definition.module_package.version })}</span>
+              )}
+              {source && (
+                <span>
+                  {t("库版本 {0}", { 0: source.version })} · {t(source.locked ? "已锁定" : "只读")}
+                </span>
+              )}
+            </div>
           </div>
         </div>
         <div className="core-design-header-actions">
@@ -722,11 +850,29 @@ export function DesignDocument({
         </div>
       </header>
       <div className="core-design-body">
-        {(definition.module_package || definition.envelope_m) && (
-          <>
+        {!occurrence && editSections}
+        {(previewAsset || definition.envelope_m || moduleAssets.length > 0) && (
+          <section className="core-object-assets">
             <h3>{t("工程资料")}</h3>
+            {preview && previewAsset && (
+              <figure className="core-object-figure">
+                <div className="core-object-paper">
+                  <img
+                    alt={t(previewAsset.kind === "plan" ? "{0}平面示意" : "{0}原理符号", {
+                      0: displayName ?? definition.name,
+                    })}
+                    src={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(preview.svg)}`}
+                  />
+                </div>
+                <figcaption>
+                  <strong>{previewAsset.fidelity}</strong>
+                  <span>{previewAsset.source}</span>
+                </figcaption>
+              </figure>
+            )}
             {definition.envelope_m && (
-              <p>
+              <p className="core-object-envelope">
+                <Icon name="cube" size={16} />
                 {t("设备包络 {0} × {1} × {2} m", {
                   0: definition.envelope_m[0],
                   1: definition.envelope_m[1],
@@ -735,80 +881,160 @@ export function DesignDocument({
               </p>
             )}
             {moduleAssets.length > 0 && (
-              <ul>
-                {moduleAssets.map(([assetId, asset]) => {
-                  const assetFile = localAssetRoot ? `${localAssetRoot}/${asset.path}` : asset.path;
-                  return (
+              <details className="core-object-files">
+                <summary>{t("资料清单（{0}）", { 0: moduleAssets.length })}</summary>
+                <ul>
+                  {moduleAssets.map(([assetId, asset]) => (
                     <li key={assetId}>
-                      <span>
-                        {assetId} · {asset.kind} · {asset.fidelity} · {asset.source}
-                      </span>
-                      {!lockedOut && localAssetRoot && (
-                        <>
-                          {" "}
-                          <button
-                            type="button"
-                            className="core-design-link"
-                            onClick={() => openFile(assetFile)}
-                          >
-                            {t("打开 {0}", { 0: asset.path })}
-                          </button>
-                        </>
+                      <div>
+                        <strong>{asset.fidelity}</strong>
+                        <small>{asset.source}</small>
+                      </div>
+                      {!lockedOut && localAssetRoot ? (
+                        <button
+                          type="button"
+                          className="core-design-link"
+                          onClick={() => openFile(`${localAssetRoot}/${asset.path}`)}
+                        >
+                          {t("打开 {0}", { 0: asset.path })}
+                        </button>
+                      ) : (
+                        <code>{asset.path}</code>
                       )}
                     </li>
-                  );
-                })}
-              </ul>
+                  ))}
+                </ul>
+              </details>
             )}
-          </>
+          </section>
         )}
-        <dl className="core-design-summary">
-          <div>
-            <dt>{t("子实例")}</dt>
-            <dd>{definition.instances.length}</dd>
-          </div>
-          <div>
-            <dt>{t("端口")}</dt>
-            <dd>{ports.length}</dd>
-          </div>
-          <div>
-            <dt>{t("连接")}</dt>
-            <dd>{definition.connections.length}</dd>
-          </div>
-        </dl>
-        <h3>{t("端口")}</h3>
-        {ports.length ? (
-          <ul>
-            {ports.map(([name, port]) => (
-              <li key={name}>
-                {name} · {port.kind} · {port.direction}
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>{t("未声明端口。")}</p>
+        {bindings.length > 0 && (
+          <section>
+            <h3>{t("工程参数")}</h3>
+            <div className="core-object-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t("参数")}</th>
+                    <th>{t("数值")}</th>
+                    <th>{t("参数依据")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {bindings.map(([name, binding]) => {
+                    const overridden = Boolean(
+                      occurrence &&
+                      scope.instance?.parameters &&
+                      Object.hasOwn(scope.instance.parameters, name),
+                    );
+                    return (
+                      <tr key={name}>
+                        <th scope="row">
+                          <code>{name}</code>
+                        </th>
+                        <td>
+                          {binding.value ?? t("待定")} {binding.unit}
+                        </td>
+                        <td>
+                          {t(
+                            (
+                              { known: "已知", assumed: "假设", unknown: "待定" } as Record<
+                                string,
+                                string
+                              >
+                            )[binding.state] ?? binding.state,
+                          )}
+                          {occurrence && (
+                            <span className="core-design-badge">
+                              {t(overridden ? "项目覆盖" : "默认")}
+                            </span>
+                          )}
+                          <small>{binding.source}</small>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
         )}
-        <h3>{t("参数")}</h3>
-        {bindings.length ? (
-          <ul>
-            {bindings.map(([name, binding]) => {
-              const overridden = Boolean(
-                occurrence &&
-                scope.instance?.parameters &&
-                Object.hasOwn(scope.instance.parameters, name),
-              );
-              return (
-                <li key={name} title={binding.source}>
-                  {name} · {binding.value ?? t("待定")} {binding.unit} · {t(binding.state)}
-                  {occurrence && (
-                    <span className="core-design-badge">{t(overridden ? "项目覆盖" : "默认")}</span>
-                  )}
+        {ports.length > 0 && (
+          <section>
+            <h3>{t("接口与介质")}</h3>
+            <ul className="core-object-ports">
+              {ports.map(([name, port]) => (
+                <li key={name}>
+                  <Icon
+                    name={
+                      port.direction === "in"
+                        ? "back"
+                        : port.direction === "out"
+                          ? "forward"
+                          : "system"
+                    }
+                    size={14}
+                  />
+                  <code>{name}</code>
+                  <span>{port.kind}</span>
+                  <small>
+                    {t(
+                      port.direction === "in" ? "流入" : port.direction === "out" ? "流出" : "双向",
+                    )}
+                  </small>
                 </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p>{t("未声明参数。")}</p>
+              ))}
+            </ul>
+          </section>
+        )}
+        {definition.instances.length > 0 && (
+          <details className="core-object-list" open={definition.instances.length <= 8}>
+            <summary>
+              {t("子实例")} <small>{definition.instances.length}</small>
+            </summary>
+            <ul className="core-object-children">
+              {definition.instances.map((item) => (
+                <li key={item.name}>
+                  <Icon name="cube" size={15} />
+                  {openDesign && (occurrence || item.definition) ? (
+                    <button
+                      type="button"
+                      className="core-design-link"
+                      onClick={() =>
+                        openDesign(
+                          occurrence
+                            ? { occurrence: [...occurrence, item.name] }
+                            : { definition: item.definition! },
+                          "model",
+                        )
+                      }
+                    >
+                      {item.name}
+                    </button>
+                  ) : (
+                    <code>{item.name}</code>
+                  )}
+                  <small>{item.type}</small>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+        {definition.connections.length > 0 && (occurrence?.length !== 0 || !canEdit) && (
+          <details className="core-object-list" open={definition.connections.length <= 4}>
+            <summary>
+              {t("内部连接")} <small>{definition.connections.length}</small>
+            </summary>
+            <ul className="core-object-children">
+              {definition.connections.map((item, ordinal) => (
+                <li key={item.id ?? ordinal}>
+                  <code>{item.from}</code>
+                  <Icon name="forward" size={14} />
+                  <code>{item.to}</code>
+                </li>
+              ))}
+            </ul>
+          </details>
         )}
         {!occurrence && index.root && openDesign && (
           <>
@@ -839,22 +1065,7 @@ export function DesignDocument({
             )}
           </>
         )}
-        {canEdit && editDesign && rootDef && rootFile && rootSource && (
-          <DesignEditSections
-            key={designDocumentKey(selection)}
-            index={index}
-            definitionKey={scope.key}
-            definition={definition}
-            occurrence={occurrence}
-            rootDef={rootDef}
-            rootFile={rootFile}
-            rootSource={rootSource}
-            sourcePrefix={sourcePrefix}
-            openFile={openFile}
-            openDesign={openDesign}
-            editDesign={editDesign}
-          />
-        )}
+        {occurrence && editSections}
       </div>
     </section>
   );
@@ -862,11 +1073,11 @@ export function DesignDocument({
 
 function DesignEditSections({
   index,
+  focusLayout,
   definitionKey,
   definition,
   occurrence,
   rootDef,
-  rootFile,
   rootSource,
   sourcePrefix,
   openFile,
@@ -874,11 +1085,11 @@ function DesignEditSections({
   editDesign,
 }: {
   index: DesignIndex;
+  focusLayout: boolean;
   definitionKey: string;
   definition: Definition;
   occurrence: string[] | undefined;
   rootDef: Definition;
-  rootFile: string;
   rootSource: string;
   sourcePrefix: string;
   openFile: (path: string) => void;
@@ -893,6 +1104,10 @@ function DesignEditSections({
       rootDef.instances.map((item) => item.name),
     ),
   );
+  const layoutName = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (focusLayout) layoutName.current?.focus();
+  }, [focusLayout]);
   const [layoutStem, setLayoutStem] = useState("room");
   const [frameRef, setFrameRef] = useState("L01/Room");
 
@@ -910,7 +1125,8 @@ function DesignEditSections({
     }
   };
 
-  const showInstantiate = !occurrence && definitionKey !== index.root && !definition.model;
+  const showInstantiate =
+    !occurrence && Boolean(index.root && canInstantiateTemplate(index, definitionKey, index.root));
   const topInstance = occurrence && occurrence.length === 1 ? occurrence[0] : undefined;
   const showTopology = Boolean(occurrence && (occurrence.length === 0 || occurrence.length === 1));
   const rootLayouts = (index.layouts ?? []).filter((item) => item.component === index.root);
@@ -985,7 +1201,7 @@ function DesignEditSections({
   return (
     <>
       {showInstantiate && (
-        <section className="core-design-section">
+        <section className="core-design-section core-object-instantiate">
           <h3>{t("在项目实例化")}</h3>
           <form
             className="core-design-inline-form"
@@ -993,30 +1209,10 @@ function DesignEditSections({
               event.preventDefault();
               const id = instanceId.trim();
               if (!id || busy) return;
-              const defFile = definitionKey.split("#")[0];
-              if (defFile === rootFile) {
-                void runEdit(
-                  {
-                    source: rootSource,
-                    operations: [{ op: "add-instance", id, component: definition.name }],
-                  },
-                  () => openDesign?.({ occurrence: [id] }, "model"),
+              if (index.root)
+                void runEdit(instantiateTemplateRequest(index, definitionKey, index.root, id), () =>
+                  openDesign?.({ occurrence: [id] }, "model"),
                 );
-              } else {
-                const importPath = defFile.startsWith("@")
-                  ? defFile
-                  : defFile.startsWith(sourcePrefix)
-                    ? defFile.slice(sourcePrefix.length)
-                    : defFile;
-                void runEdit(
-                  {
-                    source: rootSource,
-                    operations: [],
-                    importTarget: { alias: definition.name, path: importPath, instanceId: id },
-                  },
-                  () => openDesign?.({ occurrence: [id] }, "model"),
-                );
-              }
             }}
           >
             <input
@@ -1198,6 +1394,7 @@ function DesignEditSections({
               >
                 <input
                   type="text"
+                  ref={layoutName}
                   aria-label={t("布局文件名")}
                   placeholder={t("布局文件名")}
                   value={layoutStem}

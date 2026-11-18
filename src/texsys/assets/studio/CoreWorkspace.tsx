@@ -12,12 +12,15 @@ import React, {
   type ReactNode,
 } from "react";
 import { ActivityBar, WorkbenchLayout } from "./atomstudio/Layout";
+import { getStudioHost } from "./studio-host";
+import { WorkbenchBoundary } from "./WorkbenchBoundary";
 import { AgentPanel } from "./AgentPanel";
 import { ExplorerSideSections } from "./ExplorerSideSections";
 import { TimelineView } from "./TimelineView";
 import { Empty, Icon } from "./ui";
 import type {
   FilePreview,
+  RegisteredActivity,
   StudioLayout,
   StudioState,
   TextFormat,
@@ -153,11 +156,15 @@ type Document = {
   error?: string;
   location?: SearchMatch;
   extension?: ExtensionDocument;
+  activity?: RegisteredActivity;
   design?: { selection: DesignSelection; view: DesignView };
   untitled?: string;
   generated?: boolean;
   preview?: FilePreview["preview"];
 };
+function isObjectDocument(document: Document | undefined) {
+  return !!(document?.design || document?.extension || document?.activity);
+}
 type FileRequest = {
   path: string;
   token: number;
@@ -171,8 +178,9 @@ type SidebarHeadingMenu = {
   anchor: HTMLElement;
 };
 type Core = {
-  activity: Activity;
-  select: (id: Activity) => void;
+  activity: string;
+  activities: readonly RegisteredActivity[];
+  select: (id: string) => void;
   sidebar: (domainTabs: EditorGroupTab[]) => ReactNode;
   groups: EditorGroup[];
   groupTree: ReturnType<typeof useEditorGroupLayout>["tree"];
@@ -209,16 +217,16 @@ export const coreItems: { id: Activity; label: string; icon: string; shortcutKey
   { id: "search", label: "搜索", icon: "search", shortcutKey: "F" },
   { id: "scm", label: "源代码管理", icon: "branch", shortcutKey: "G" },
   { id: "extensions", label: "扩展", icon: "extensions", shortcutKey: "X" },
-  { id: "library", label: "部件库", icon: "library" },
-  { id: "instances", label: "项目实例", icon: "system" },
+  { id: "library", label: "母版库", icon: "library" },
+  { id: "instances", label: "项目组成", icon: "system" },
 ];
 export const coreSidebarTitles: Record<Activity, string> = {
   explorer: "资源管理器",
   search: "搜索",
   scm: "源代码管理",
   extensions: "扩展",
-  library: "部件库",
-  instances: "项目实例",
+  library: "母版库",
+  instances: "项目组成",
 };
 const macKeys = /Mac|iPhone|iPad/.test(navigator.platform);
 const tabCloseKeys = macKeys ? "Delete Backspace" : "Delete";
@@ -229,6 +237,7 @@ function editorDocumentTitle(
   openPaths: string[] = [],
   openInstancePaths: string[] = [],
 ) {
+  if (document.activity) return t(document.activity.label);
   if (document.extension) return t("扩展: {0}", { 0: document.extension.entry.name });
   const selection = document.design?.selection;
   if (selection) {
@@ -365,6 +374,8 @@ function DialogLayer({ children, cancel }: { children: ReactNode; cancel: () => 
 }
 
 export function CoreWorkspaceProvider({
+  activities = [],
+  pluginActivityRequest,
   state,
   api,
   refresh,
@@ -391,6 +402,8 @@ export function CoreWorkspaceProvider({
   emptyEditorItems,
   children,
 }: {
+  activities?: readonly RegisteredActivity[];
+  pluginActivityRequest?: { id: string; token: number };
   state: StudioState;
   api: WorkbenchProps["api"];
   refresh: WorkbenchProps["refresh"];
@@ -444,7 +457,9 @@ export function CoreWorkspaceProvider({
     editorPreviewTabs,
   } = useUserPreferences();
   const sidebarActivity = layout.sidebarActivity ?? "explorer";
-  const activity = isCoreActivity(sidebarActivity) ? sidebarActivity : "explorer";
+  const contributed = activities.find((entry) => entry.id === sidebarActivity);
+  const coreActivity = isCoreActivity(sidebarActivity) ? sidebarActivity : "explorer";
+  const activity = contributed?.id ?? coreActivity;
   const [contextRequests] = useState(() => new EventTarget());
   const addAgentContext = (reference: AgentContextReference) => {
     if (!layout.inspectorOpen) changeLayout({ inspectorOpen: true });
@@ -485,20 +500,17 @@ export function CoreWorkspaceProvider({
     await refresh();
   }
   async function editDesign({ source, operations, importTarget }: DesignEditRequest) {
-    const rootFile = designIndex?.root
-      ? designIndex.definitions[designIndex.root]?.file
-      : undefined;
-    const sourceDir = rootFile?.includes("/") ? rootFile.slice(0, rootFile.indexOf("/")) : "src";
-    const targetPath = `${sourceDir}/${source}`;
-    if (documents.some((item) => item.path === targetPath && isDocumentDirty(item))) {
-      throw new Error(t("请先保存 {0} 的修改。", { 0: targetPath }));
-    }
     const inspected = await api<{
       source: string;
       file: string;
       revision: string;
-      document: { imports?: Record<string, string> } | null;
+      document: { imports?: Record<string, string>; components?: Record<string, unknown> } | null;
     }>("/api/design", { action: "inspect", source });
+    if (
+      documentsRef.current.some((item) => item.path === inspected.file && isDocumentDirty(item))
+    ) {
+      throw new Error(t("请先保存 {0} 的修改。", { 0: inspected.file }));
+    }
     let nextOperations = operations;
     if (importTarget) {
       const imports = inspected.document?.imports ?? {};
@@ -511,9 +523,13 @@ export function CoreWorkspaceProvider({
         ];
       } else {
         let alias = importTarget.alias;
-        if (Object.hasOwn(imports, alias)) {
+        const aliases = new Set([
+          ...Object.keys(imports),
+          ...Object.keys(inspected.document?.components ?? {}),
+        ]);
+        if (aliases.has(alias)) {
           let suffix = 2;
-          while (Object.hasOwn(imports, `${importTarget.alias}_${suffix}`)) suffix += 1;
+          while (aliases.has(`${importTarget.alias}_${suffix}`)) suffix += 1;
           alias = `${importTarget.alias}_${suffix}`;
         }
         nextOperations = [
@@ -533,11 +549,13 @@ export function CoreWorkspaceProvider({
     if (result.status !== "pass") {
       throw new Error(result.diagnostics?.[0]?.message ?? t("设计编辑未通过校验。"));
     }
-    if (documents.some((item) => item.path === result.file && !isDocumentDirty(item))) {
-      await rereadFile(result.file);
-    }
     setLibraryRevision((previous) => previous + 1);
-    await Promise.all([readFiles(), readGit(), refresh()]);
+    const refreshes = [readFiles(), readGit(), refresh()];
+    if (documentsRef.current.some((item) => item.path === result.file && !isDocumentDirty(item))) {
+      refreshes.push(rereadFile(result.file));
+    }
+    const failed = (await Promise.allSettled(refreshes)).find((task) => task.status === "rejected");
+    if (failed) notify(t("设计已写入。刷新工作区失败：{0}", { 0: String(failed.reason) }), true);
   }
   useEffect(() => {
     let current = true;
@@ -750,6 +768,25 @@ export function CoreWorkspaceProvider({
   );
   const documentsRef = useRef(documents);
   documentsRef.current = documents;
+  const activityApi = useCallback<WorkbenchProps["api"]>(
+    async (route, body, signal) => {
+      if (route === "/api/file" && body && typeof body === "object" && "path" in body) {
+        const file = documentsRef.current.find((item) => item.path === body.path);
+        if (file && isDocumentDirty(file))
+          throw new Error(t("请先保存 {0} 的修改。", { 0: file.path }));
+      }
+      return api(route, body, signal);
+    },
+    [api],
+  );
+  const exportText = useCallback(async (name: string, content: string) => {
+    const files = getStudioHost().workspace.files;
+    const target = await files.pickSave(name);
+    if (!target) return false;
+    await files.writeText(target, content);
+    return true;
+  }, []);
+  const activityContext = { projectPath: state.project.path, api: activityApi, exportText };
   const active = documents.find((item) => item.path === activePath);
   const previewKind = useMemo(
     () => filePreviewKind(active),
@@ -774,7 +811,7 @@ export function CoreWorkspaceProvider({
       ? resolveDesign(designIndex, active.design.selection)?.definition
       : undefined;
   const openFilePaths = documents
-    .filter((item) => !item.design && !item.extension)
+    .filter((item) => !isObjectDocument(item))
     .map((item) => item.path);
   const openInstancePaths = documents.flatMap((item) =>
     item.design && "occurrence" in item.design.selection && item.design.selection.occurrence.length
@@ -812,8 +849,7 @@ export function CoreWorkspaceProvider({
   };
   const terminalFile =
     activeTab === "source" &&
-    !active?.design &&
-    !active?.extension &&
+    !isObjectDocument(active) &&
     !active?.untitled &&
     !active?.loading &&
     !active?.error
@@ -867,8 +903,7 @@ export function CoreWorkspaceProvider({
   const canReadSource =
     activeTab === "source" &&
     !!active &&
-    !active.design &&
-    !active.extension &&
+    !isObjectDocument(active) &&
     !active.loading &&
     !active.error &&
     !active.reason &&
@@ -876,8 +911,7 @@ export function CoreWorkspaceProvider({
     activePresentation === "source";
   const sourceStatusPath =
     activeTab === "source" &&
-    !active?.design &&
-    !active?.extension &&
+    !isObjectDocument(active) &&
     !active?.loading &&
     !active?.error &&
     !active?.reason &&
@@ -920,21 +954,21 @@ export function CoreWorkspaceProvider({
     );
   }, [sourceStatusRequest]);
   const canEditSource = canReadSource;
-  const canSave =
+  const canSaveFile =
     activeTab === "source" &&
     !!active &&
-    !active.design &&
-    !active.extension &&
+    !isObjectDocument(active) &&
     !active.loading &&
     !active.error &&
     !active.reason &&
     !closeDisabled &&
     (!!active.untitled || isDocumentDirty(active));
+  const canSave =
+    canSaveFile || (!!active?.activity?.save && activeTab === "source" && !closeDisabled);
   const canSaveAs =
     activeTab === "source" &&
     !!active &&
-    !active.design &&
-    !active.extension &&
+    !isObjectDocument(active) &&
     !active.loading &&
     !active.error &&
     !active.reason &&
@@ -943,10 +977,37 @@ export function CoreWorkspaceProvider({
   const canRevert = canSaveAs && !active.untitled;
   const dirty = documents.some((item) => isDocumentDirty(item));
   const canSaveAll = dirty && !closeDisabled;
-  const select = useCallback(
-    (id: Activity) => changeLayout({ sidebarOpen: true, sidebarActivity: id }),
-    [changeLayout],
-  );
+  function openActivity(entry: RegisteredActivity) {
+    const path = "\0activity:" + entry.id;
+    const groupId = implicitGroup(path);
+    setDocuments((previous) =>
+      previous.some((doc) => doc.path === path)
+        ? previous
+        : [...previous, { path, activity: entry, content: "", saved: "", version: "" }],
+    );
+    focusGroup(groupId);
+    if (groupId === primaryEditorGroup) {
+      setSettingsActive(false);
+      setSearchEditorActive(false);
+      setDiffActive(false);
+      setDocumentActive(true);
+    }
+    setActivePath(path, groupId);
+    setHistory((previous) => visitDocument(previous, path));
+  }
+  // A persisted plugin Activity opens its document on project entry. Closing that tab
+  // later is an explicit choice and leaves the sidebar available to reopen it.
+  useEffect(() => {
+    if (contributed && layout.sidebarOpen) openActivity(contributed);
+  }, [state.project.path]);
+  function select(id: string) {
+    changeLayout({ sidebarOpen: true, sidebarActivity: id });
+    const entry = activities.find((item) => item.id === id);
+    if (entry) openActivity(entry);
+  }
+  useEffect(() => {
+    if (pluginActivityRequest) select(pluginActivityRequest.id);
+  }, [pluginActivityRequest?.token]);
   const hasCoreTabs =
     editorGroups[0].views.length > 0 || searchDocumentOpen || diffActive || settingsOpen;
   const activateCore = useCallback(() => {
@@ -1090,7 +1151,11 @@ export function CoreWorkspaceProvider({
     }
     const groupId = requestedGroup ?? implicitGroup(path);
     focusGroup(groupId);
-    if (path.startsWith("\0untitled:") || path === "\0extension-details") {
+    if (
+      path.startsWith("\0untitled:") ||
+      path === "\0extension-details" ||
+      path.startsWith("\0activity:")
+    ) {
       if (!documentsRef.current.some((item) => item.path === path)) return;
       if (groupId === primaryEditorGroup) {
         setSettingsActive(false);
@@ -1370,6 +1435,15 @@ export function CoreWorkspaceProvider({
   const saveFile = (path = activePath) => {
     const document = documentsRef.current.find((item) => item.path === path);
     if (!document) return Promise.resolve(false);
+    if (document.activity?.save) {
+      return document.activity.save(activityContext).then(
+        () => true,
+        (error: unknown) => {
+          notify(String(error), true);
+          return false;
+        },
+      );
+    }
     if (document.untitled) {
       startSaveAs(document.path);
       return Promise.resolve(false);
@@ -1413,7 +1487,7 @@ export function CoreWorkspaceProvider({
   }, [autoSave, canSaveAll, documents]);
   const rereadFile = async (path: string) => {
     const original = documentsRef.current.find((item) => item.path === path);
-    if (!original || original.untitled || original.extension) return;
+    if (!original || original.untitled || isObjectDocument(original)) return;
     const read = fileReads.current.begin(path);
     try {
       const file = await api<FilePreview>(
@@ -1560,7 +1634,11 @@ export function CoreWorkspaceProvider({
     setEditorGroups(nextGroups);
     fileReads.current.invalidate(path);
     failedAutoSaves.current.delete(path);
-    if (path.startsWith("\0untitled:") || path === "\0extension-details") {
+    if (
+      path.startsWith("\0untitled:") ||
+      path === "\0extension-details" ||
+      path.startsWith("\0activity:")
+    ) {
       setHistory(({ entries, index }) => ({
         entries: entries.filter((entry) => entry !== path),
         index: entries.slice(0, index + 1).filter((entry) => entry !== path).length - 1,
@@ -2151,19 +2229,13 @@ export function CoreWorkspaceProvider({
   const showOutline = layout.explorerOutline !== false;
   const showTimeline = layout.explorerTimeline !== false;
   const outlineDocument =
-    active &&
-    !active.design &&
-    !active.extension &&
-    !active.loading &&
-    !active.error &&
-    !active.reason
+    active && !isObjectDocument(active) && !active.loading && !active.error && !active.reason
       ? { name: active.path.split("/").pop() ?? active.path, value: active.content }
       : undefined;
   const timelinePath =
     active &&
     !active.untitled &&
-    !active.design &&
-    !active.extension &&
+    !isObjectDocument(active) &&
     !active.loading &&
     !active.error &&
     !active.reason
@@ -2272,17 +2344,23 @@ export function CoreWorkspaceProvider({
       <>
         <Tool label={t("添加库目录…")} icon="new-folder" onClick={() => setLibraryDialog(true)} />
         <Tool
-          label={t("刷新部件库")}
+          label={t("刷新母版库")}
           icon="refresh"
           onClick={() => setLibraryRevision((value) => value + 1)}
         />
       </>
+    ) : contributed ? (
+      <Tool
+        label={t("打开 {0}", { 0: t(contributed.label) })}
+        icon="preview"
+        onClick={() => openActivity(contributed)}
+      />
     ) : null;
   const sidebar = (domainTabs: EditorGroupTab[]) => (
     <NavigatorPanel
       className="core-sidebar"
       data-activity={activity}
-      title={t(coreSidebarTitles[activity])}
+      title={t(contributed?.label ?? coreSidebarTitles[coreActivity])}
       actions={sidebarActions}
       headingProps={
         activity === "explorer"
@@ -2592,6 +2670,13 @@ export function CoreWorkspaceProvider({
           </>
         )}
       </NavigatorPage>
+      {contributed && (
+        <NavigatorPage key={contributed.id}>
+          <WorkbenchBoundary>
+            <contributed.Sidebar {...activityContext} />
+          </WorkbenchBoundary>
+        </NavigatorPage>
+      )}
       {extensions.page}
       {(["library", "instances"] as const).map((mode) => (
         <NavigatorPage key={mode} hidden={activity !== mode}>
@@ -2605,6 +2690,7 @@ export function CoreWorkspaceProvider({
               index={designIndex}
               open={openDesign}
               editTags={() => void openFile("texsys.toml")}
+              openLayout={(path) => void openFile(path, { focus: true, presentation: "preview" })}
             />
           ) : (
             <p className="core-hint">{t("读取中")}</p>
@@ -2924,11 +3010,9 @@ export function CoreWorkspaceProvider({
             selection && "occurrence" in selection && selection.occurrence.length
               ? selection.occurrence.join(" / ")
               : undefined;
-          const preview =
-            resolvedEditorPresentation(
-              filePreviewKind(document),
-              group.views.find((view) => view.path === document.path)?.presentation,
-            ) === "preview";
+          const kind = filePreviewKind(document);
+          const preview = resolvedEditorPresentation(kind, view.presentation) === "preview";
+          const visualLayout = preview && kind === "layout";
           return (
             <DocumentTab
               key={document.path}
@@ -2941,13 +3025,12 @@ export function CoreWorkspaceProvider({
               tabStop={tabStop === "source" && activePath === document.path}
               title={
                 instanceTitle ??
-                (selection || document.untitled || document.extension ? title : document.path)
+                (isObjectDocument(document) || document.untitled ? title : document.path)
               }
               closeLabel={t("关闭 {0}", {
-                "0":
-                  selection || document.extension
-                    ? (title ?? "")
-                    : (document.untitled ?? document.path),
+                "0": isObjectDocument(document)
+                  ? (title ?? "")
+                  : (document.untitled ?? document.path),
               })}
               closeDisabled={closeDisabled}
               closeShortcut={closeShortcut}
@@ -2958,8 +3041,7 @@ export function CoreWorkspaceProvider({
                   requestSceneFocus(group.id, document.path);
                 if (
                   !document.untitled &&
-                  !document.design &&
-                  !document.extension &&
+                  !isObjectDocument(document) &&
                   !document.loading &&
                   !document.error
                 )
@@ -2974,16 +3056,18 @@ export function CoreWorkspaceProvider({
                 setActivePath(document.path, group.id);
               }}
             >
-              {document.extension ? (
+              {document.activity ? (
+                <Icon name={document.activity.icon} size={14} />
+              ) : document.extension ? (
                 <Icon name="extensions" size={14} />
               ) : selection ? (
                 <Icon name={module ? "module" : "system"} size={14} />
               ) : preview ? (
-                <Icon name="preview" size={14} />
+                <Icon name={visualLayout ? "layers" : "preview"} size={14} />
               ) : (
                 <FileIcon path={document.path} />
               )}
-              <span>{preview ? t("预览 {0}", { 0: title }) : title}</span>
+              <span>{preview && !visualLayout ? t("预览 {0}", { 0: title }) : title}</span>
               {isDocumentDirty(document) && <span className="core-dirty" title={t("未保存")} />}
             </DocumentTab>
           );
@@ -3125,24 +3209,27 @@ export function CoreWorkspaceProvider({
         openFilePaths,
         openInstancePaths,
       );
-      const preview =
-        resolvedEditorPresentation(
-          filePreviewKind(document),
-          group.views.find((view) => view.path === document.path)?.presentation,
-        ) === "preview";
+      const kind = filePreviewKind(document);
+      const preview = resolvedEditorPresentation(kind, view.presentation) === "preview";
+      const visualLayout = preview && kind === "layout";
       return [
         {
           id: `file:${document.path}`,
-          label: preview ? t("预览 {0}", { 0: label }) : label,
+          label: preview && !visualLayout ? t("预览 {0}", { 0: label }) : label,
           description:
-            document.extension?.entry.id ?? document.untitled ?? (selection ? "" : document.path),
-          icon: document.extension
-            ? "extensions"
-            : selection
-              ? "system"
-              : preview
-                ? "preview"
-                : "file",
+            document.activity?.id ??
+            document.extension?.entry.id ??
+            document.untitled ??
+            (selection ? "" : document.path),
+          icon: document.activity
+            ? document.activity.icon
+            : document.extension
+              ? "extensions"
+              : selection
+                ? "system"
+                : preview
+                  ? "preview"
+                  : "file",
           dirty: !!document.untitled || isDocumentDirty(document),
           selected:
             group.activePath === document.path &&
@@ -3307,8 +3394,8 @@ export function CoreWorkspaceProvider({
       ? group.views.find((candidate) => `file:${candidate.path}` === selected.id)
       : undefined;
     const file = view && documents.find((item) => item.path === view.path);
-    const onDisk = file && !file.untitled && !file.design && !file.extension;
-    const transferable = file && !file.design && !file.extension && !file.loading && !file.error;
+    const onDisk = file && !file.untitled && !isObjectDocument(file);
+    const transferable = file && !isObjectDocument(file) && !file.loading && !file.error;
     const kind = filePreviewKind(file);
     const groupActions = {
       split:
@@ -3470,7 +3557,7 @@ export function CoreWorkspaceProvider({
         );
     }
     const active = documents.find((item) => item.path === group.activePath);
-    if (!active || active.design || active.extension || active.loading || active.error) return more;
+    if (!active || isObjectDocument(active) || active.loading || active.error) return more;
     const kind = filePreviewKind(active);
     const view = group.views.find((item) => item.path === active.path);
     const presentation = resolvedEditorPresentation(kind, view?.presentation);
@@ -3552,6 +3639,10 @@ export function CoreWorkspaceProvider({
       </section>
     ) : !active ? (
       <EmptyEditorArea items={emptyGroupMenu(group)} />
+    ) : active.activity ? (
+      <WorkbenchBoundary key={active.path}>
+        <active.activity.Editor {...activityContext} />
+      </WorkbenchBoundary>
     ) : active.extension ? (
       extensions.renderDocument(active.extension, (version) =>
         setDocuments((previous) =>
@@ -3567,6 +3658,7 @@ export function CoreWorkspaceProvider({
         <DesignDocument
           index={designIndex}
           selection={active.design.selection}
+          view={active.design.view}
           openFile={(path) => void openFile(path, { focus: true, groupId: group.id })}
           referenceEntry={referenceLibrary}
           openDesign={(selection, view) => openDesign(selection, view)}
@@ -3648,6 +3740,12 @@ export function CoreWorkspaceProvider({
         </div>
         {showingPreview && previewKind === "layout" ? (
           <LayoutEditor
+            key={JSON.stringify([state.project.path, active.path])}
+            editDesign={editDesign}
+            readBuffer={() =>
+              documentsRef.current.find((item) => item.path === active.path)?.content
+            }
+            notify={notify}
             path={active.path}
             value={active.content}
             onChange={(content) => changeDocumentContent(active.path, content)}
@@ -3743,6 +3841,7 @@ export function CoreWorkspaceProvider({
   };
   const value: Core = {
     activity,
+    activities,
     select,
     sidebar,
     groups: editorGroups,
@@ -3847,7 +3946,10 @@ export function WorkbenchSurface({
 }) {
   const core = useCoreWorkspace();
   if (!core) throw new Error("WorkbenchSurface requires the Studio host.");
-  const items = coreItems.map(({ id, label, icon, shortcutKey }) => ({
+  const items = [
+    ...coreItems,
+    ...core.activities.map(({ id, label, icon }) => ({ id, label, icon, shortcutKey: undefined })),
+  ].map(({ id, label, icon, shortcutKey }) => ({
     id,
     label,
     icon: <Icon name={icon} size={19} />,

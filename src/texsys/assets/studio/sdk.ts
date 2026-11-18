@@ -150,12 +150,29 @@ export type WorkbenchObject = MenuItem & {
 };
 export type WorkbenchObjectIndex = { objects: WorkbenchObject[]; truncated: boolean };
 
+/** A trusted IDE extension may contribute an Activity without replacing the workbench. */
+export type StudioActivityProps = Pick<WorkbenchProps, "api"> & {
+  projectPath: string;
+  /** Save an export using the native destination picker. Cancellation returns false. */
+  exportText: (name: string, content: string) => Promise<boolean>;
+};
+export type StudioActivity = {
+  label: string;
+  icon: string;
+  Sidebar: ComponentType<StudioActivityProps>;
+  Editor: ComponentType<StudioActivityProps>;
+  save?: (context: StudioActivityProps) => Promise<void>;
+};
+export type RegisteredActivity = StudioActivity & { id: string };
+
 export type WorkbenchPlugin = {
   manifest: PluginManifest;
-  Workbench: ComponentType<WorkbenchProps>;
   views?: readonly MenuItem[];
   objectIndex?: (data: unknown) => WorkbenchObjectIndex | undefined;
-};
+} & (
+  | { Workbench: ComponentType<WorkbenchProps>; activity?: StudioActivity }
+  | { Workbench?: undefined; activity: StudioActivity }
+);
 
 export const labels: Record<string, string> = {
   pass: "通过",

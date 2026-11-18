@@ -81,6 +81,7 @@ export function CatalogControls({
   grouping,
   setGrouping,
   onEditTags,
+  countLabel,
 }: {
   searchLabel: string;
   query: string;
@@ -89,6 +90,7 @@ export function CatalogControls({
   grouping: string;
   setGrouping: (grouping: string) => void;
   onEditTags?: () => void;
+  countLabel?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const label = groupings.find((item) => item.id === grouping)?.label ?? groupings[0].label;
@@ -136,6 +138,11 @@ export function CatalogControls({
             run: () => setGrouping(item.id),
           }))}
         />
+        {countLabel && (
+          <small className="core-catalog-count" role="status">
+            {countLabel}
+          </small>
+        )}
         {onEditTags && (
           <NavigatorButton label={t("编辑标签配置")} icon="edit" onClick={onEditTags} />
         )}
@@ -148,10 +155,14 @@ export function CatalogGroups<T extends CatalogRow>({
   label,
   groups,
   open,
+  canDrag,
+  drag,
 }: {
   label: string;
   groups: CatalogGroup<T>[];
   open: (row: T) => void;
+  canDrag: (row: T) => boolean;
+  drag: (row: T, transfer: DataTransfer) => void;
 }) {
   const [collapsed, setCollapsed] = useState(() => new Set<string>());
   const [selected, select] = useState("");
@@ -200,6 +211,14 @@ export function CatalogGroups<T extends CatalogRow>({
           return next;
         })
       }
+      isDraggable={(path) => {
+        const row = destinations.get(path);
+        return row ? canDrag(row) : false;
+      }}
+      onDragEntry={(path, transfer) => {
+        const row = destinations.get(path);
+        if (row) drag(row, transfer);
+      }}
       open={(path) => {
         const item = destinations.get(path);
         if (item) open(item);

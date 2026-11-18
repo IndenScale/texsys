@@ -585,7 +585,13 @@ function registerIpc() {
     } catch (error) {
       return {
         ok: false,
-        status: error.status ?? (error.code === "CONFLICT" ? 409 : 400),
+        status:
+          error.status ??
+          (error.code === "CONFLICT"
+            ? 409
+            : method === "files.read" && error.code === "ENOENT"
+              ? 404
+              : 400),
         error: String(error.message),
       };
     } finally {

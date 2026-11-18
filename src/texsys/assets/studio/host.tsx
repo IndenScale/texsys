@@ -1,7 +1,7 @@
 import "./monaco-locale";
 import { getStudioHost, setStudioHost, studioApi as api, type StudioHost } from "./studio-host";
 import { EditorTitlebarActions } from "./EditorTabRow";
-import React, { Component, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Icon, Empty } from "./ui";
 import {
@@ -15,6 +15,7 @@ import {
   type StudioChrome,
 } from "./sdk";
 import { CoreWorkspaceProvider, WorkbenchSurface } from "./CoreWorkspace";
+import { WorkbenchBoundary } from "./WorkbenchBoundary";
 import { WelcomeWorkspace, type WelcomeEditorState } from "./WelcomeWorkspace";
 import { DEFAULT_SIDEBAR_WIDTH } from "./atomstudio/layoutSizing";
 import {
@@ -64,26 +65,6 @@ import {
 } from "./menus";
 import { t, useLocale, getLocale, localizeError } from "./i18n";
 import "./studio.css";
-
-class WorkbenchBoundary extends Component<
-  { children: React.ReactNode; fallback?: React.ReactNode },
-  { error: string }
-> {
-  state = { error: "" };
-  static getDerivedStateFromError(error: Error) {
-    return { error: error.message };
-  }
-  render() {
-    return this.state.error
-      ? (this.props.fallback ?? (
-          <Empty title={t("工作台暂时无法显示")}>
-            {this.state.error}
-            {t("。请刷新项目，检查输入和插件诊断。")}
-          </Empty>
-        ))
-      : this.props.children;
-  }
-}
 
 function TaskPanel({
   state,
@@ -293,6 +274,10 @@ function Studio({
     return () => document.removeEventListener("fullscreenchange", syncFullscreen);
   }, []);
   const closeShortcut = fullscreen ? closeDocumentKeys(macKeys) : undefined;
+  const [pluginActivityRequest, setPluginActivityRequest] = useState<{
+    id: string;
+    token: number;
+  }>();
   const [activityRequest, setActivityRequest] = useState<{
     id: "explorer" | "search" | "scm";
     token: number;
@@ -461,6 +446,7 @@ function Studio({
     const notice = { id: ++noticeSequence.current, message, error: isError, time: Date.now() };
     setNotices((previous) => [notice, ...previous].slice(0, 25));
   }, []);
+  const disciplines = useMemo(() => plugins.filter((plugin) => plugin.Workbench), [plugins]);
   const pollState = useCallback(async () => {
     if (emptyWorkspace || refreshing.current) return;
     refreshing.current = true;
@@ -479,9 +465,12 @@ function Studio({
             previous.project === project
               ? previous
               : { project, ...readLayoutPreferences(project, defaultLayout) };
-          const discipline = next.plugins.some(({ id }) => id === preferences.discipline)
+          const enabled = disciplines.filter((plugin) =>
+            next.plugins.some(({ id }) => id === plugin.manifest.id),
+          );
+          const discipline = enabled.some(({ manifest }) => manifest.id === preferences.discipline)
             ? preferences.discipline
-            : (next.plugins[0]?.id ?? "");
+            : (enabled[0]?.manifest.id ?? "");
           return discipline === preferences.discipline
             ? preferences
             : { ...preferences, discipline };
@@ -492,7 +481,7 @@ function Studio({
     } finally {
       refreshing.current = false;
     }
-  }, [defaultLayout, emptyWorkspace]);
+  }, [defaultLayout, emptyWorkspace, disciplines]);
   const refresh = useCallback(async () => {
     await pollState();
     requestProfessionalRefresh((value) => value + 1);
@@ -606,8 +595,17 @@ function Studio({
     professionalRefresh,
     notify,
   ]);
-  const available = plugins.filter((plugin) =>
+  const available = disciplines.filter((plugin) =>
     state?.plugins.some((item) => item.id === plugin.manifest.id),
+  );
+  const activities = useMemo(
+    () =>
+      plugins.flatMap(({ activity, manifest }) =>
+        activity && state?.plugins.some(({ id }) => id === manifest.id)
+          ? [{ ...activity, id: manifest.id }]
+          : [],
+      ),
+    [plugins, state?.plugins],
   );
   const current = available.find((plugin) => plugin.manifest.id === active);
   const disciplineData = state?.data[active];
@@ -694,6 +692,14 @@ function Studio({
     }
     if (id.startsWith("studio.object:")) {
       requestNavigation("objects.open", id.slice("studio.object:".length));
+      return;
+    }
+    const contribution = activities.find((item) => "studio.activity:" + item.id === id);
+    if (contribution) {
+      setPluginActivityRequest((previous) => ({
+        id: contribution.id,
+        token: (previous?.token ?? 0) + 1,
+      }));
       return;
     }
     const view = current?.views?.find((item) => "studio.view:" + item.id === id);
@@ -1427,6 +1433,11 @@ function Studio({
                           searchOnly: false,
                           checked: undefined,
                         })),
+                      ...activities.map((item) => ({
+                        id: "studio.activity:" + item.id,
+                        label: t(item.label),
+                        group: t("视图"),
+                      })),
                       ...(current?.views ?? []).map((item) => ({
                         ...item,
                         id: "studio.view:" + item.id,
@@ -1554,6 +1565,8 @@ function Studio({
             <Empty title={t("正在打开工作空间")}>{t("读取项目、专业和运行记录。")}</Empty>
           ) : (
             <CoreWorkspaceProvider
+              activities={activities}
+              pluginActivityRequest={pluginActivityRequest}
               state={state}
               api={api}
               refresh={refresh}
@@ -1609,6 +1622,7 @@ function Studio({
                 available.map((plugin) => {
                   const Workbench = plugin.Workbench,
                     id = plugin.manifest.id;
+                  if (!Workbench) return null;
                   return (
                     <div key={id} hidden={id !== active} className="professional-workbench">
                       <EditorTitlebarActions.Provider value={id === active ? editorTitlebar : null}>

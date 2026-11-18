@@ -262,7 +262,7 @@ print(json.dumps({"before":[p.name for p in before],"after":[p.name for p in aft
                   "solver_imported":any(name.startswith("texsys_hvac_dynamics") for name in sys.modules)}))
 '''
   result = json.loads(_python(script, root).stdout)
-  assert result == {"before": [], "after": [], "plugins": ["texsys:hvac"], "errors": [], "solver_imported": False}
+  assert result == {"before": [], "after": [], "plugins": ["texsys:hvac", "texsys:rack-planner"], "errors": [], "solver_imported": False}
 
 
 def test_public_project_operation_isolated_from_host_modules_and_between_versions(tmp_path):

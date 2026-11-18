@@ -46,6 +46,8 @@ uv run --locked texsys studio -p examples/hvac-dynamic-station
 
 `uv run --locked texsys studio` 打开空白窗口。使用「文件 → 打开文件夹…」可在当前窗口切换工程或普通目录，「文件 → 新建窗口」可并排工作。「最近打开的工程」可重新打开本机目录。
 
+手动布置示例可用 `uv run --locked texsys studio -p examples/datacenter-hybrid-unit` 打开。从资源管理器打开 `src/cooling-equipment.placement.json` 并选择「布局编辑器」，可从母版库或项目组成拖入设备。在左侧「机柜规划」Activity 调整设备清单、供电和交换规则，可查看机柜立面、端口连接与容量检查。[机柜规划插件](packages/studio-rack-planner/README.md)
+
 使用智能体时，可运行 `npm --prefix desktop run setup:agent` 安装锁定的 DeepSeek Harness，再按自己的 DSH 配置连接模型。开发自动重载、可搬移桌面应用构建、测试和旧登录服务交接见[桌面开发与 Linux 容器](docs/development-container.md)。
 
 ## 重跑一项工程判断

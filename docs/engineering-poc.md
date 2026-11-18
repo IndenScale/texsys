@@ -2274,3 +2274,11 @@ G14 模型设置将「关闭」并入思考档位列表。目录读取模型实�
 4. **Tex Studio 接线**：新增 `POST /api/design` 路由与 `design_index` 的 `layouts`／`envelope_m` 字段；通用文件组件为 `*.placement.json` 提供「布局编辑器」打开方式（平面查看、拖放摆放、方向键微调、拖动生成记录自动脱离及从项目组成拖入）；对象文档补齐模块中文名与包络／资产展示、参数「默认／项目覆盖」标注、母版与实例双向跳转、同名实例标签消歧，以及新建实例、连接／断开端口和创建布局源的内联写回表单。
 
 验证记录：Studio 105 个源文件 I18N 审查、排版字重检查、ESLint、严格 TypeScript、`compile_frontend` 生产前端构建冒烟、134 项前端单元与组件测试通过；`ruff` 对所有改动与新增 Python 文件检查通过；`minimal`、`hvac-cold-station`、`datacenter-hybrid-unit` 与 `hvac-air-cooled-room` 的 `texsys check` 与 `lock --check` 通过（`hvac-system-schematic` 与 `hvac-dynamic-station` 沿用既有前置提交未重锁状态）；`pytest` 回归套件（`test_layouts.py`、`test_design_editing.py`、`test_formal.py`、`test_cli.py`、`test_hvac_air_room.py`、`test_studio_catalog.py`、`test_studio.py`、`test_datacenter_hybrid_unit.py`）132 项全部通过。已重启常驻容器 `127.0.0.1:8710`，本机缺少 Chrome `DevToolsActivePort` 远程调试连接文件，本次未完成现有 Chrome 中英文界面实测。
+
+### 2026-11-19 手动布置、母版库与机柜安装规划
+
+从干净基线 `f9e30e3` 开始。G04／G09／G14 的手动编辑闭环现可在实际工作台完成。母版库与项目组成分别支持按名称、模型标识、标签和层级查找，导航切换保留已开文档。母版拖入布局后可指定实例位号和落点。确认时写入 SDL，布局位置通过普通文件保存。重拖已放置实例会定位原对象。连续方向键微调按一次手势撤销，移动相对定位或生成的设备保留既有来源语义。
+
+独立「机柜规划」通过 `texsys.studio` 入口提供侧栏和编辑器，复用版本化文件写入及本机导出。两柜概念例上架 12 台服务器，建立 12 条业务光跳线、14 条管理网线和 32 条供电连接。仅将双路 PDU 改成单路，设备 A/B 冗余校核即报告不满足。另一组三柜列头方案关闭管理网，端口表可从接线端点定位到服务器。规则、CLI 退出码和复算命令见[机柜安装规划插件](../packages/studio-rack-planner/README.md)。
+
+Google Chrome 在工程副本中验证母版拖入、取消、创建、布局撤销与重做、保存及落盘复核。前端导出的默认安装记录与 CLI 输出逐字节相同。Agy 调用 Claude Opus 5.5 评审编辑与保存流程，按审查结果修复长按撤销粒度、暂时性读取失败下的草稿恢复和写入冲突后的导出／重读。自动回归保留这些场景。安装输入中的功率和余量为概念设计假设。

@@ -290,7 +290,7 @@ build = "build"
   for root, version in zip(projects, ("0.1.0", "0.1.1")):
     runtime = StudioRuntime(root)
     try:
-      assert [item["id"] for item in runtime.state()["plugins"]] == ["texsys:hvac"]
+      assert {item["id"] for item in runtime.state()["plugins"]} == {"texsys:hvac", "texsys:rack-planner"}
       # Editing validates through the project's checker in another process.
       runtime.edit(request_for(runtime, value=24))
       job = runtime.submit({"plugin": "texsys:hvac", "revision": revision(root), "action": "check", "options": {}})

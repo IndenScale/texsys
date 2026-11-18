@@ -185,10 +185,14 @@ def test_design_index_layouts_envelope_and_design_rpc_edits(tmp_path):
     }}},
   }))
   (module_dir / "assets/specification.json").write_text(json.dumps({"envelope_m": [1.2, 0.5, 0.8]}))
+  symbol = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><circle r="2"/></svg>'
+  (module_dir / "assets/symbol.svg").write_text(symbol)
   (module_dir / "module.toml").write_text(
     'schema_version = 1\nname = "端吸泵"\nversion = "0.1.0"\nentry = "pump.sdl.json"\n\n'
     '[assets.specification]\nkind = "specification"\npath = "assets/specification.json"\n'
-    'source = "fixture"\nfidelity = "envelope"\n',
+    'source = "fixture"\nfidelity = "envelope"\n'
+    '[assets.symbol]\nkind = "symbol"\npath = "assets/symbol.svg"\n'
+    'source = "fixture"\nfidelity = "symbol"\n',
     encoding="utf-8",
   )
   (project / "src/system.sdl.json").write_text(json.dumps({
@@ -205,6 +209,7 @@ def test_design_index_layouts_envelope_and_design_rpc_edits(tmp_path):
     pump = index["definitions"]["src/library/modules/pump/pump.sdl.json#Pump"]
     assert pump["module_package"]["name"] == "端吸泵"
     assert pump["envelope_m"] == [1.2, 0.5, 0.8]
+    assert pump["preview_asset"] == {"id": "symbol", "svg": symbol}
     assert index["layouts"] == []
 
     inspected = post_design({"action": "inspect", "source": "system.sdl.json"})

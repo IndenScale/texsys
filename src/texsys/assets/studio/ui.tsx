@@ -1,6 +1,13 @@
 import React from "react";
 
 const paths: Record<string, React.ReactNode> = {
+  server: (
+    <>
+      <rect x="3" y="3" width="18" height="7" rx="1.5" />
+      <rect x="3" y="14" width="18" height="7" rx="1.5" />
+      <path d="M6 6.5h1m3 0h7M6 17.5h1m3 0h7" />
+    </>
+  ),
   extensions: <path d="M3 3h7v7H3zm0 11h7v7H3zm11 0h7v7h-7zM16.5 2l5.5 5.5-5.5 5.5L11 7.5z" />,
   repository: <path d="M5 19V5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0 0 4h12M9 7h6M9 10h6" />,
   issue: (
