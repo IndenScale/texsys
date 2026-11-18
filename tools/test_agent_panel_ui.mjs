@@ -43,6 +43,9 @@ Object.defineProperty(globalThis, "navigator", { value: dom.window.navigator, co
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 dom.window.HTMLElement.prototype.showPopover = function () {};
 dom.window.HTMLElement.prototype.hidePopover = function () {};
+dom.window.HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
 const { createRoot } = await import("react-dom/client");
 
 function loadStudioModule(source) {
@@ -461,6 +464,21 @@ test("the plus command applies Plan in read-only and permissions can be restored
   assert.equal($(".ag-permission-picker").textContent.trim(), "帮我批准");
   await click($(".ag-permission-picker"));
   await click($(".ag-permission-menu [data-permission=full]"));
+  const warning = $('dialog[role="alertdialog"]');
+  assert.ok(warning?.open);
+  assert.equal(document.activeElement, button("取消"));
+  assert.match(warning.textContent, /挂载目录/);
+  assert.equal(
+    api.posts("/api/agent/mode").some(({ mode }) => mode === "full"),
+    false,
+  );
+  await click(button("取消"));
+  assert.equal($('dialog[role="alertdialog"]'), null);
+  assert.equal($(".ag-permission-picker").textContent.trim(), "帮我批准");
+
+  await click($(".ag-permission-picker"));
+  await click($(".ag-permission-menu [data-permission=full]"));
+  await click(button("确认开启"));
   await flush();
   assert.equal($(".ag-permission-picker").textContent.trim(), "完全访问");
   await click($(".ag-permission-picker"));

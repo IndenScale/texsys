@@ -1704,6 +1704,21 @@ export const englishMessages: Record<string, string> = {
   会话权限: "Session permissions",
   "应如何批准智能体操作？": "How should agent actions be approved?",
   请求批准: "Ask for approval",
+  "要开启完全访问权限吗？": "Enable full access?",
+  "开启后，智能体可以在不请求批准的情况下执行以下操作：":
+    "With full access, the agent can do the following without asking for approval:",
+  文件和文件夹: "Files and folders",
+  终端命令: "Terminal commands",
+  互联网: "Internet",
+  "读取、创建、修改或删除容器可访问的文件，包括挂载目录。":
+    "Read, create, edit, or delete files accessible to the container, including mounted directories.",
+  "在容器内运行命令、安装软件或更改设置。":
+    "Run commands, install software, or change settings in the container.",
+  "访问网站，并通过网络发送和接收数据。":
+    "Visit websites and send or receive data over the network.",
+  "这可能导致数据丢失或泄露。你可以随时切回「请求批准」。":
+    "This can lead to data loss or exposure. You can switch back to Ask for approval at any time.",
+  确认开启: "Enable full access",
   帮我批准: "Auto review",
   完全访问: "Full access",
   完全访问权限: "Full access",

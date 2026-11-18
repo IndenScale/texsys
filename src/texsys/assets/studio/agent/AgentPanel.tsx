@@ -39,6 +39,7 @@ import {
   UsageRing,
 } from "./primitives";
 import { TranscriptView } from "./Transcript";
+import { FullAccessWarning } from "./FullAccessWarning";
 import "./agent-ds.css";
 
 const token =
@@ -315,6 +316,7 @@ export function AgentPanel({
   const [confirmDelete, setConfirmDelete] = useState<string>();
   const [permissionOpen, setPermissionOpen] = useState(false);
   const [permissionHelp, setPermissionHelp] = useState(false);
+  const [fullAccessTab, setFullAccessTab] = useState<string>();
   const [usageOpen, setUsageOpen] = useState(false);
   const [modelOpen, setModelOpen] = useState(false);
   const [modelSearch, setModelSearch] = useState("");
@@ -508,16 +510,24 @@ export function AgentPanel({
     };
   }, [sessionId, root, loadService, detachSession]);
 
-  // Empty composer keeps a fixed 40px height so horizontal resizes never shift hero layout.
   useLayoutEffect(() => {
     const element = input.current;
+    const container = composer.current;
     if (!element) return;
-    if (!draft) {
-      element.style.height = "40px";
-      return;
-    }
-    element.style.height = "auto";
-    element.style.height = `${Math.min(160, Math.max(40, element.scrollHeight))}px`;
+    const resize = () => {
+      element.style.height = "";
+      if (draft) element.style.height = `${element.scrollHeight}px`;
+    };
+    resize();
+    if (!visible || !draft || !container || typeof ResizeObserver === "undefined") return;
+    let width = container.clientWidth;
+    const observer = new ResizeObserver(() => {
+      if (container.clientWidth === width) return;
+      width = container.clientWidth;
+      resize();
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
   }, [draft, visible, active]);
 
   useLayoutEffect(() => {
@@ -1771,7 +1781,7 @@ export function AgentPanel({
             ref={input}
             data-session={sessionId}
             className="ag-input"
-            rows={2}
+            rows={3}
             value={draft}
             placeholder={placeholder}
             aria-label={t("向智能体发送消息")}
@@ -2009,6 +2019,10 @@ export function AgentPanel({
                   return;
                 }
                 setPermissionOpen(false);
+                if (item.value === "full" && permissionMode.value !== "full") {
+                  setFullAccessTab(active);
+                  return;
+                }
                 if (item.value !== permissionMode.value || activeMode === "ask") {
                   void selectMode(item.value)
                     .then(() => setError(""))
@@ -2035,6 +2049,28 @@ export function AgentPanel({
           </div>
         )}
       </Popover>
+
+      {visible && fullAccessTab === active && (
+        <FullAccessWarning
+          onCancel={() => {
+            setFullAccessTab(undefined);
+            requestAnimationFrame(() => permissionBtn.current?.focus());
+          }}
+          onConfirm={() => {
+            setFullAccessTab(undefined);
+            void selectMode("full")
+              .then(() => setError(""))
+              .catch((cause) => setError(message(cause)));
+            focusInput();
+          }}
+          onLearnMore={() => {
+            setFullAccessTab(undefined);
+            setPermissionOpen(true);
+            setPermissionHelp(true);
+            requestAnimationFrame(() => permissionBtn.current?.focus());
+          }}
+        />
+      )}
 
       <Popover
         anchorRef={usageBtn}

@@ -1239,8 +1239,8 @@ button.ag-tool-detail:hover {
 .ag-input {
   display: block;
   width: 100%;
-  min-height: 40px;
-  max-height: 160px;
+  min-height: calc(3 * var(--ag-leading-body) + 4px);
+  max-height: calc(8 * var(--ag-leading-body) + 4px);
   margin: 0;
   padding: 2px 6px;
   border: 0;
@@ -1250,6 +1250,9 @@ button.ag-tool-detail:hover {
   font-size: var(--ag-size-body);
   line-height: var(--ag-leading-body);
   resize: none;
+}
+.ag-input:focus-visible {
+  outline: none;
 }
 .ag-input::placeholder {
   color: var(--ag-text-3);
@@ -1384,6 +1387,86 @@ button.ag-tool-detail:hover {
 }
 
 /* Composer menus */
+.ag-access-warning {
+  box-sizing: border-box;
+  width: min(464px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 16px;
+  border: 1px solid var(--ag-line);
+  border-radius: var(--ag-radius-lg);
+  background: var(--ag-bg);
+  color: var(--ag-text);
+  box-shadow: var(--ag-shadow);
+  font-size: var(--ag-size-body);
+  line-height: var(--ag-leading-body);
+}
+.ag-access-warning::backdrop {
+  background: #172d3c52;
+}
+.ag-access-warning h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.ag-access-warning > p {
+  margin: 0;
+  color: var(--ag-text-2);
+}
+.ag-access-warning ul {
+  margin: 12px 0;
+  padding: 4px 10px;
+  border-radius: var(--ag-radius);
+  background: var(--ag-bg-subtle);
+  list-style: none;
+}
+.ag-access-warning li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+}
+.ag-access-warning li + li {
+  border-top: 1px solid var(--ag-line);
+}
+.ag-access-warning li > svg {
+  flex: none;
+  color: var(--ag-text-2);
+}
+.ag-access-label,
+.ag-access-detail {
+  display: block;
+}
+.ag-access-detail {
+  color: var(--ag-text-2);
+  font-size: var(--ag-size-ui);
+  line-height: var(--ag-leading-ui);
+}
+.ag-access-risk .ag-permission-help-link {
+  margin-inline-start: 8px;
+}
+.ag-access-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.ag-access-actions .ag-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+}
+.ag-access-actions .ag-button.is-danger {
+  background: color-mix(in srgb, var(--ag-danger) 10%, transparent);
+  color: var(--ag-danger);
+}
+.ag-access-actions .ag-button.is-danger:hover {
+  background: color-mix(in srgb, var(--ag-danger) 17%, transparent);
+}
 .ag-permission-menu {
   width: min(306px, calc(100vw - 16px));
   border-radius: var(--ag-radius-lg);
