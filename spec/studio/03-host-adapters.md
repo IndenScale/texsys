@@ -27,3 +27,36 @@
 打开、新建工作区和跨窗移动编辑器通过宿主完成。目标窗口成功接收后，源窗口才可释放移动的草稿。文件列表和摘要的 `poll_revision` 用于重新读取，保存仍使用磁盘内容版本；`AbortSignal` 取消对应的读取，用户发起的工程作业通过独立的作业标识取消。
 
 专业发现使用受信 Studio 环境的 `texsys.studio` 入口。工程检查及求解继续使用工程自己的依赖闭包。工作区关联由宿主提供，各专业共用相同的项目身份、修订和任务记录。
+
+## 实现与迁移对照
+
+| 原位置                                                                                        | 桌面版位置与职责                                                                                                                                                          |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Python `studio/server.py` 的 HTTP、静态目录、Vite 启动和浏览器入口，Web 目录句柄与查询参数    | 原实现已删除。`desktop/main/index.mjs`、`menus.mjs`、`recents.mjs` 管理窗口与目录。`desktop/build.mjs` 和 `dev.mjs` 构建资源。`protocol.mjs` 提供应用内资源和独立预览页。 |
+| `studio/files.py`、`finder.py`                                                                | 已删除。`desktop/main/files.mjs` 处理目录列表、文本、版本检查、原子保存、系统定位及产物字节，`domain.fileMetadata` 提供专业预览关联。                                     |
+| `studio/search.py`、`search_worker.py`                                                        | 已删除。`desktop/main/search.mjs`、`search-worker.mjs` 搜索已保存文本，在独立 Worker 限时运行 PCRE2，对替换的目录及字节快照复核。                                         |
+| `studio/source_control.py`、`studio/ai.py`                                                    | 已删除。`desktop/main/git.mjs` 调用本地 Git，`ai.mjs` 管理本机连接设置和暂存差异的提交说明。                                                                              |
+| `studio/terminal.py`、`terminal_worker.py`                                                    | 已删除。`desktop/main/terminal.mjs` 持有每窗的 node-pty 会话和一次性命令，Preload 转发字节、尺寸、退出与消费确认。                                                        |
+| `studio/agent.py`、`dsh_bridge.mjs`                                                           | 已删除。`desktop/main/agent/` 在 Node 中运行 ACP 客户端、权限和历史，直接拉起 DSH。                                                                                       |
+| `studio/extensions.py`、`jsonc.py`                                                            | 已删除。`desktop/main/extensions.mjs` 管理 Open VSX、VSIX 声明式 snippets、全局启停和目录覆盖。                                                                           |
+| `studio/runtime.py`、`preview.py`、`scene.py`、`design.py`、`library_sources.py`、`worker.py` | 保留 Python 领域实现。`studio/sidecar.py` 将显式工程上下文交给这些服务，`resources.py` 为场景和产物校验范围与版本。                                                       |
+| `assets/studio/host.tsx`、专业插件的 `WorkbenchProps.api`                                     | 保留工作台和插件契约。`studio-host.ts`、`studio-routes.ts` 适配现有调用。`desktop/renderer/init.ts` 注入桌面宿主。                                                        |
+
+## 通信与进程生命周期
+
+```mermaid
+flowchart LR
+    W1["工程 A 的窗口"] --> P["隔离 Preload"]
+    W2["工程 B / 空窗口"] --> P
+    P -->|"具名 IPC + 窗口绑定"| M["Electron Main"]
+    M --> N["文件、搜索、Git、终端、扩展、DSH"]
+    M -->|"stdio JSON-RPC"| A["工程 A 的 Python 上下文"]
+    M -->|"按需创建"| B["工程 B 的 Python 上下文"]
+    A --> C["SDL、检查、求解与专业视图"]
+    B --> C
+```
+
+1. 顶层页面 `studio://app/` 预加载时取得当前窗口的绑定。Preload 暴露 `window.studioHost` v1 的公开操作和事件订阅。Main 验证发送方、绑定、操作名、负载类型和大小。请求响应为 `{ok:true,value}` 或 `{ok:false,status,error}`。PTY 使用独立的终端 ID 和输出确认。空窗和普通目录均可在没有工程 Sidecar 的情况下使用文件操作。
+2. Main 对规范化物理工程路径持有引用。首次领域请求启动 `python -I -u -m texsys.studio.sidecar`，逐行交换 UTF-8 JSON-RPC 2.0。双方通过 `initialize(protocolVersion=1)`、`health`、`workspace.attach(contextId,root,...)` 建立上下文。受信插件的构建时发现使用独立的 `--plugins` 调用。
+3. 工作区操作带有 `contextId`。例如 `domain.submitJob` 接收插件、动作、输入修订和选项，返回作业 ID。`domain.cancelJob` 显式取消工程作业。Renderer 的 AbortSignal 撤回等待与尚未发出的调用，已提交作业仍用作业 ID 管理。服务错误带 JSON-RPC 错误码和应用状态。单帧上限为 12 MiB，大型结果由 `rpc.chunk` 按请求 ID 分段，累计上限 256 MiB。
+4. 最后一个引用释放后，Main 通过 `workspace.busy` 检查进行中的工程作业，在空闲时发送 `workspace.release` 和 `shutdown`。窗口关闭、目录切换和应用退出分别清理其所有的终端、Agent、待传递草稿及 Sidecar 引用。崩溃后后续调用可重新连接，失败的写入保持显式错误，由调用者复核。

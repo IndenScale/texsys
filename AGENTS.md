@@ -56,13 +56,12 @@ Studio、CLI 和自动化代理共享同一套工程对象、操作接口与证�
 
 各级目录中的 README 和 `AGENTS.md` 正文统一使用中文。命令、路径、代码标识和专有名称保留原拼写。
 
-Tex Studio 使用简体中文作为界面文案源键。新增或修改菜单、空态、提示、错误文案及无障碍标签时，通过 `t()` 渲染，并为 `messages.ts` 补齐英文译文与插值参数。第三方组件接入工作台选定语言。提交前运行 `node tools/check_studio_i18n.mjs`，界面验收在现有 Chrome 中检查中文和英文两套文案。
+Tex Studio 使用简体中文作为界面文案源键。新增或修改菜单、空态、提示、错误文案及无障碍标签时，通过 `t()` 渲染，并为 `messages.ts` 补齐英文译文与插值参数。第三方组件接入工作台选定语言。提交前运行 `node tools/check_studio_i18n.mjs`，桌面界面验收在实际 Electron 窗口检查中文和英文两套文案。
 
 ## Tex Studio 开发与验证
 
-- **Tex Studio** 是本仓库实现的本地网页工作台，通过浏览器使用，无需另行安装 macOS 应用。仓库名和命令行工具名均为 `texsys`。
-- **每位用户最多运行一个 Tex Studio 实例。** 开发、审查和浏览器验证统一复用 `http://127.0.0.1:8710` 上的实例。启动前检查现有进程和端口监听状态。如果已有实例运行或端口已占用，即使为临时项目或生产构建冒烟测试，也不得换端口再起一个实例。
-- **macOS 上由常驻 Podman 开发容器运行标准暖通示例。** 使用 `/usr/bin/python3 tools/dev_container.py status` 检查服务，首次用 `install` 安装登录服务。日常复用同一个 Vite 热更新实例；代理会话结束不影响服务。
-- **启动前取得独占锁。** 管理脚本通过原子创建 `/tmp/texsys-studio-$(id -u).lock` 取得锁，并记录所属服务和工作树。无法取得锁或核实运行状态时不得另起实例。不得停止或重启来源不明的实例；如果遇到仍由其他会话持有的旧实例，先交接。
-- 前端源码修改走热更新；Python 服务或锁文件有变更时使用管理脚本的 `restart`，容器镜像定义有变更时使用 `rebuild`。使用 `shell` 进入同一容器执行 Git、构建和测试。操作与恢复见 [常驻开发容器](docs/development-container.md)。
-- 打开、审查和测试工作台时，使用现有的 Google Chrome 实例及 Tex Studio 标签页。自动化验证不得另起 Chrome 进程或使用隔离的浏览器配置。无法访问现有 Chrome 实例时，报告具体阻碍。命令行选项 `--open` 会调用系统默认浏览器，禁止使用。
+- Tex Studio 使用 Electron 主进程管理本机窗口和目录。每个桌面用户配置复用一个主进程；再次执行 `uv run --locked texsys studio` 打开新的空窗口，`-p DIR` 为该窗口选择目录。工程根目录和用户设置属于不同的生命周期。
+- 在实际 Electron 应用验收桌面操作。生产和开发渲染器共用 `StudioHost`、安全 Preload、原生菜单及私有 stdio Sidecar。桌面业务接口没有监听端口。浏览外部网页时只使用现有 Google Chrome。
+- 在源码树运行生产构建 `npm --prefix desktop run build`，开发自动重载使用 `npm --prefix desktop run dev -- --workspace examples/hvac-dynamic-station`。两个入口共享实例锁，切换开发模式前先保存窗口再退出应用。
+- 工程检查、构建和场景计算在 Python 中维护。验收专业插件时保留清单、修订、取消、作业和产物语义。Node 与 Python 的接口和资源归属见[宿主接口清单](spec/studio/03-host-adapters.md)。
+- 桌面集成测试使用临时用户配置和工程副本，包括多窗口、工程检查、HTML 预览与原生 PTY。源码安装、打包、DSH 与独立 Linux 环境见[桌面开发与 Linux 容器](docs/development-container.md)。

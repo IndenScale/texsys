@@ -2,7 +2,9 @@
 import { app } from "electron";
 import assert from "node:assert/strict";
 import { once } from "node:events";
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
+import { promisify } from "node:util";
+import { fileURLToPath } from "node:url";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -11,6 +13,10 @@ import { runDesktop } from "../main/index.mjs";
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "tex-studio-frame-"));
 app.setPath("userData", profile);
+process.env.XDG_CONFIG_HOME = path.join(profile, "config");
+process.env.XDG_STATE_HOME = path.join(profile, "state");
+process.env.XDG_CACHE_HOME = path.join(profile, "cache");
+process.env.DSH_HOME = path.join(profile, "dsh");
 app.once("quit", () => fs.rmSync(profile, { recursive: true, force: true }));
 const timer = setTimeout(() => {
   console.error("Native title bar test timed out");
@@ -57,6 +63,50 @@ async function verify({ record }) {
   }
   win.setSize(1150, 750);
   await delay(200);
+  if (process.platform === "darwin" && process.env.TEXSYS_FRAME_NATIVE_DRAG === "1") {
+    app.focus({ steal: true });
+    win.setAlwaysOnTop(true);
+    try {
+      win.setBounds({ x: 130, y: 105, width: 1000, height: 650 }, false);
+      await delay(600);
+      const before = win.getBounds();
+      const source = win.getMediaSourceId().split(":")[1];
+      const point = await evaluate(`(() => {
+        const y = 15;
+        for (let x=145;x<innerWidth-180;x+=3) {
+          const hit=document.elementFromPoint(x,y);
+          if (hit?.matches(".titlebar-leading,.studio-titlebar")) return {x,y};
+        }
+        throw new Error("No draggable part of the titlebar.");
+      })()`);
+      const dx = 64,
+        dy = 42;
+      // Run asynchronously to leave the AppKit mouse event loop available.
+      const native = fileURLToPath(new URL("./drag-titlebar.swift", import.meta.url));
+      await promisify(execFile)(
+        "/usr/bin/swift",
+        [
+          native,
+          String(process.pid),
+          source,
+          String(before.x + point.x),
+          String(before.y + point.y),
+          String(dx),
+          String(dy),
+        ],
+        { timeout: 12000 },
+      );
+      await delay(320);
+      const after = win.getBounds();
+      assert.ok(
+        Math.abs(after.x - before.x - dx) <= 2 && Math.abs(after.y - before.y - dy) <= 2,
+        `Native window did not follow the drag: ${JSON.stringify({ before, after, point })}`,
+      );
+      console.log("Native drag verified", JSON.stringify({ before, after }));
+    } finally {
+      win.setAlwaysOnTop(false);
+    }
+  }
   if (process.env.TEXSYS_FRAME_SCREENSHOT && process.platform === "darwin") {
     const source = win.getMediaSourceId().split(":")[1];
     execFileSync("/usr/sbin/screencapture", [

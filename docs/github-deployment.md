@@ -1,6 +1,6 @@
 # 从 GitHub 下载与部署 TexSys
 
-本指南使用 GitHub 上同一版本的源码、示例、工程能力包与锁文件。准备 uv、Python 3.12、Node.js 22 或 24（含 npm）、Git 和 Google Chrome。首次同步需要联网获取锁定的依赖。
+本指南使用 GitHub 上同一版本的源码、示例、工程能力包与锁文件。准备 uv、Python 3.12、Node.js 24.9 或更高的 24.x（含 npm）和 Git。首次同步需要联网获取锁定的依赖。
 
 ## 下载与安装
 
@@ -34,12 +34,15 @@ uv run --locked tools/verify_hvac_engineering_poc.py
 
 ## 启动 Tex Studio
 
-先检查 `127.0.0.1:8710`。如果已有 Tex Studio 在运行，复用现有服务和 Chrome 标签页。确认端口空闲后，在安装目录运行：
+含有 `desktop/package.json` 的源码版本使用 Electron 桌面入口。旧发布标签请使用对应标签的 README。完成仓库根目录的依赖安装后执行：
 
 ```bash
+npm --prefix desktop ci --ignore-scripts --no-audit --no-fund
+npm --prefix desktop run setup
+npm --prefix desktop run build
 uv run --locked texsys studio -p examples/hvac-dynamic-station
 ```
 
-在 Google Chrome 打开 [Tex Studio](http://127.0.0.1:8710/)，从文件资源管理器查看模型源文件和已生成的图页。终端按 `Ctrl+C` 停止本次启动的服务。Studio 运行在本机回环地址，交互终端支持 macOS 和 Linux。
+文件资源管理器可直接打开已生成的图页。每次启动可选择不同工程，省略工程路径打开空窗口。macOS 和 Linux 提供交互式 PTY。打包及独立安装的解释器选择见[桌面开发说明](development-container.md)。
 
 原始图纸和客户资料统一保存到本地 `refs/`。在 Git 或工程包中使用自有或已获分发授权的模型和派生资料。 [参考资料管理](references.md)

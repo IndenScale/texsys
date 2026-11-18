@@ -1,71 +1,45 @@
-# macOS 常驻开发容器
+# Tex Studio 桌面开发与 Linux 容器
 
-Tex Studio 在 Podman 的 Linux 虚拟机内运行。macOS 登录当前用户后，两个 `launchd` 服务分别启动 Podman 虚拟机和 Studio 容器。系统会在容器退出后重启它，并定期检查 Podman 虚拟机是否停止。退出终端、关闭 Codex 或结束代理会话都不会卸载服务。首次系统登录前不启动这套用户服务。
+## 启动与开发
 
-## 安装和日常使用
+在仓库根目录按 [README](../README.md#打开-tex-studio) 安装 Python、两份锁定的 Node 依赖和本机 Electron。使用 Node 24.9 或更高的 24.x 可同时运行受管 DSH。macOS 和 Linux 的交互终端需要本机 shell，Linux 安装原生模块需要 C/C++ 工具链，启动应用需要图形显示及 Electron 运行库。
 
-安装需要 macOS 的 Python 3、Podman CLI，以及已初始化的 `podman-machine-default`。本机使用现有的 Podman 虚拟机；安装过程不会重建它或修改其他容器。从仓库根目录执行：
+| 任务                             | 命令                                                                        |
+| -------------------------------- | --------------------------------------------------------------------------- |
+| 构建渲染器、Preload 和受信工作台 | `npm --prefix desktop run build`                                            |
+| 打开空窗口                       | `uv run --locked texsys studio`                                             |
+| 新窗口打开目录                   | `uv run --locked texsys studio -p examples/minimal`                         |
+| 开发时自动更新                   | `npm --prefix desktop run dev -- --workspace examples/hvac-dynamic-station` |
+| 安装锁定的 DSH 运行时            | `npm --prefix desktop run setup:agent`                                      |
+| 运行桌面验收                     | `npm --prefix desktop run test:desktop`                                     |
+| 测试宿主与前端                   | `node --test tools/test_*.mjs desktop/test/*.test.mjs`                      |
+| 测试 Python 与项目工具链         | `uv run --locked pytest`                                                    |
 
-<!-- markdownlint-disable no-python-pip-commands -->
+开发入口监视实际参与构建的渲染器、插件和 Preload 源文件，构建成功后用新资源替换上一版。CSS 原位更新。JavaScript 变更会在窗口允许时重载；未保存的文件、终端和正在编辑或执行的智能体对话会推迟重载。修改 Main 或已加载的 Python 模块后，保存工作并重新启动应用。Linux 无桌面会话的验收命令为 `xvfb-run -a npm --prefix desktop run test:desktop`。
 
-```bash
-/usr/bin/python3 tools/dev_container.py install
-/usr/bin/python3 tools/dev_container.py status
-/usr/bin/python3 tools/dev_container.py shell
-```
+应用将窗口绑定到所选目录。普通文件夹支持文件、搜索、Git 和终端。含有效 `texsys.toml` 的工程还可以使用工作台、运行任务并读取预览。CLI 将自身的 Python 解释器交给桌面主进程。直接使用 Node 入口时，源码开发默认选仓库的 `.venv`，也可以设置绝对路径 `TEXSYS_PYTHON`。同一用户配置下的后续窗口使用已运行主进程选定的受信解释器。工程求解依赖仍取自各自的锁定闭包。
 
-<!-- markdownlint-enable no-python-pip-commands -->
+## 本机应用包
 
-首次启动需要下载镜像并从锁文件安装依赖，`install` 返回后可查容器日志确认 Vite 就绪。复用已有 Google Chrome 标签页访问 [Tex Studio](http://127.0.0.1:8710/)。宿主只在 IPv4 回环地址发布端口；Python API 仍监听容器内回环地址，由 Vite 转发。
+在完成桌面构建后，运行 `npm --prefix desktop run package:app` 生成当前操作系统和架构的应用。需要随包携带独立 Node 与 DSH 时，先运行 `setup:agent`，再运行 `npm --prefix desktop run package:app -- --with-agent`。产物在 `desktop/build/<platform>-<arch>/`。macOS 使用本机 ad-hoc 签名，向其他用户分发时需另行处理发布签名和公证。
 
-容器以 `--empty-workspace` 启动：默认页面是空白工作区欢迎页，不自动打开工程。服务绑定 `examples/datacenter-reference-design`，在欢迎页选择「打开已启动的项目」后才加载该工程。绑定项目由 `tools/dev-container/entrypoint.sh` 的 `-p` 参数声明，修改后运行 `rebuild`。
+将应用移出源码树后，保留已安装 texsys 和所需专业插件的 Python 环境。将 `TEXSYS_STUDIO_DESKTOP` 设为打包后的可执行文件绝对路径，再执行该环境的 `texsys studio -p DIR`。macOS 的可执行文件位于 `Tex Studio.app/Contents/MacOS/Electron`。直接打开应用时可通过 `TEXSYS_PYTHON` 指定解释器，打包版也可从启动环境的 PATH 查找 Python。安装或更新提供前端的受信专业插件后，需在对应 Python 环境中重新构建渲染器和应用包。可以运行 `npm --prefix desktop run test:package`，它会将当前产物移至临时路径，使用独立用户配置启动并检查领域上下文。
 
-容器内的 `/workspace/texsys` 是同一份宿主工作树，包含 Git、设计源文件及构建结果；宿主修改前端文件后由 Vite 检测。Python 环境、Node 依赖和容器用户主目录分别保存在 Podman 卷中，容器重建会保留这些卷。本机 Git 全局配置、凭据和 Studio 服务端设置不会自动导入；如需在容器提交，可在容器中配置 Git 作者信息。进入 `shell` 后，可直接执行 `git diff`、`uv run --locked texsys build -p examples/hvac-dynamic-station` 或测试。
+## Agent 与本机数据
 
-本机只读包源 `127.0.0.1:8711` 由独立的 `texsys-package-manager` 登录服务管理。已有容器需要运行 `rebuild` 才能移除旧端口映射，迁移和发布方法见 [工程能力包](package-management.md#只读-http-包源)及 [ADR-0032](adr/0032-independent-local-tpm-registry.md)。
+Node 主进程为每个窗口运行 DSH ACP 会话。显式配置的 `command` 优先，随后选择已安装的受管 DSH，最后查找 PATH 中的 `dsh`。本机配置位于 `$XDG_CONFIG_HOME/texsys/studio-agents.json`，默认 `~/.config/texsys/studio-agents.json`。DSH 使用自身用户配置。凭据在本机由运行时读取，工作区间的会话和目录授权由 Main 校验。安装受管 DSH 后的桌面验收采用实际 DSH 及隔离的回环测试模型服务。
 
-- 前端源码修改通常由 Vite 热更新。修改 Python 服务、插件入口或锁文件后运行 `/usr/bin/python3 tools/dev_container.py restart`，启动时同步依赖。
-- 修改镜像或容器启动脚本后运行 `/usr/bin/python3 tools/dev_container.py rebuild`。脚本先构建镜像，再替换本工作树的容器。
-- 用 `podman logs --tail 100 texsys-studio-dev` 查看依赖同步及 Studio 输出。启动与恢复日志保存在 `~/Library/Logs/TexSys/`。
+最近项目保存在 Electron 用户数据目录的 `recent.json`。布局、语言和编辑器偏好保存在应用自己的用户配置。首次切换到桌面后，可从原生目录对话框重新打开本地工程。旧浏览器中的未保存内容须在旧工作区保存。
 
-## 智能体
+## CLI 与工程测试容器
 
-Studio 右侧的智能体以 DeepSeek Harness 为唯一内核，在容器内启动。智能体命令安装到容器用户主目录卷中，重建容器后仍保留。用上文的 `shell` 进入容器后安装 DeepSeek Harness：
-
-```bash
-npm install -g --prefix ~/.local @deepseek-ai/dsh
-```
-
-凭据写入容器内的 `~/.config/texsys/studio-agents.json`，权限设为仅本人可读。Studio 只读取其中 `deepseek-harness` 一项的 `command` 与 `env`，其余条目忽略：
-
-```json
-{ "agents": { "deepseek-harness": { "env": { "DEEPSEEK_API_KEY": "…" } } } }
-```
-
-此外，`tools/dev_container.py` 在 `create` 时会将宿主 `~/.dsh` 只读绑定到容器 `/run/host-dsh`，并在常驻守护及 `restart` 时调用 `sync_dsh` 以 `0600` 权限原子同步关键 DSH 配置与凭据文件（`.credentials.yaml`、`settings.yaml`、`profiles/` 等）到容器 `/home/texsys/.dsh`，由 `dsh_bridge.mjs` 自动将回环推理服务地址改写为 `http://host.containers.internal` 访问宿主本机模型网关。
-
-修改该文件后新建或恢复的会话即可生效，无需重启 Studio。会话历史保存在容器内的 `~/.local/state/texsys/agent-sessions`，位于用户主目录卷中，重建容器后仍保留。
-
-## 暂停与恢复
-
-只暂停 Studio 时，卸载它的登录服务，Podman 和其它容器不受影响：
+需要复现 Linux 工具链时，在已运行的 Podman 环境中执行：
 
 ```bash
-launchctl bootout "gui/$(id -u)/local.texsys.studio"
+uv run --locked tools/dev_container.py build
+uv run --locked tools/dev_container.py shell
 ```
 
-等待服务退出后，运行 `install` 可立即恢复；下次登录也会自动恢复。如果要跨登录保持暂停，先运行 `launchctl disable "gui/$(id -u)/local.texsys.studio"`，再卸载。`install` 会重新启用。
+容器以当前工作树作为工程输入，用独立的卷保存 Python 环境、Node 工具和容器用户目录。交互 shell 退出后容器结束。工程计算可在容器中运行，桌面工作区继续由本机 Electron 管理。
 
-需要手动停止 Podman 虚拟机时，先暂停 Studio 并卸载 `gui/$(id -u)/local.texsys.podman-machine`，否则系统会再次启动虚拟机。确认其中其他工作负载可以停机后，再运行 `podman machine stop podman-machine-default`。Podman 登录服务同样可以用 `launchctl disable` 跨登录暂停，并用 `install` 恢复。
-
-若 `8710` 已被占用或存在旧锁，服务会在日志中说明原因。不要另开端口或删除来源不明的锁。先确认旧实例归属和实际进程状态，再完成交接。
-
-## 只读 USD 检查
-
-从资源管理器或快速打开进入 USD 文件预览。构件树常驻场景左侧。搜索只缩小树中的结果，专业、楼层、分区、材料、构件类型和 USD 集合可筛选视口。单击树或视口中的构件，属性卡随选择在视口右侧浮出。按住 Ctrl 单击可追加或取消选择，macOS 同时支持 Command。固定属性在上、当前属性在下，有两组时各占一半，只有一组时占满可用高度。每张卡可单独关闭。属性区也提供源码定位、聚焦、隐藏、半透明和隔离。
-
-激活场景预览标签后可直接使用 WASD 水平移动、Q/E 下降或上升、方向键转向，按住 Shift 加速。F 聚焦选中构件，Home 适应可见范围。鼠标左键拖动旋转，右键拖动平移，滚轮缩放。在全局设置的「USD 场景预览」下可以独立调整移动速度、加速倍率和鼠标转向灵敏度。
-
-使用编辑器控制栏中的全屏图标、Shift+F 或命令面板的「切换场景全屏」，在 Tex Studio 内展开当前预览。Esc 可结束测距、退出全屏，或从场景内的非输入控件返回视口。退出全屏恢复原工作区布局。使用俯视、正视、侧视和等轴测切换方向，沿 X/Y/Z 滑动剖切面，或在可见表面选取两点测量三维直线距离。包络几何的测量对应显示的包络尺寸。
-
-OpenUSD 负责解析组合层、世界变换、集合与材质绑定。Three.js 驱动浏览器视口。工程导出器可在 Prim 或其祖先写入字符串属性 `texsys:discipline`、`texsys:level`、`texsys:zone`、`texsys:material` 和 `texsys:role`。当部件各有独立标识时，可在装配根写入 `texsys:assembly`。自定义标量属性可通过属性的 `unit` 扩展数据提供单位。普通 USD 的 Prim 树、组合材质和集合同样可用。材料隔离依赖可独立选择的几何部件。
+原有 Podman 开发容器和登录服务的停止由使用者安排。确认相关用户已保存工作后，可用 `launchctl disable "gui/$(id -u)/local.texsys.studio"` 和 `launchctl bootout "gui/$(id -u)/local.texsys.studio"` 退役该用户的旧 Studio 登录项。独立软件包源和其他 Podman 工作负载各自维护。

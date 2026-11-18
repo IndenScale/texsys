@@ -6,13 +6,13 @@
 
 | 组成                 | 用途                                                                             |
 | -------------------- | -------------------------------------------------------------------------------- |
-| **Tex Studio**       | 在本地浏览器工作区编辑模型、查看 Git 差异，打开生成的图纸、物料清单和场景。      |
+| **Tex Studio**       | 在本地桌面窗口编辑模型、查看 Git 差异，打开生成的图纸、物料清单和场景。          |
 | **texsys CLI**       | 在终端或 CI 中运行相同的模型检查、依赖锁定、按目标构建和工程校核。               |
 | **SDL 与工程能力包** | 用声明式模型描述对象、端口和连接；通过锁定的能力包引入专业规则、计算和出图能力。 |
 
 ## 快速开始
 
-准备 Git、uv 和 Node.js 22 或 24（含 npm）。仓库使用 Python 3.12，uv 会按仓库配置选择版本。首次安装需要联网。从默认分支开始：
+准备 Git、uv 和 Node.js 24.9 或更高的 24.x（含 npm）。仓库使用 Python 3.12，uv 会按仓库配置选择版本。首次安装需要联网。从默认分支开始：
 
 ```bash
 git clone https://github.com/IndenScale/texsys.git
@@ -35,13 +35,18 @@ uv run --locked texsys build -p examples/hvac-dynamic-station \
 
 ## 打开 Tex Studio
 
-在 Google Chrome 中使用 [本地工作区](http://127.0.0.1:8710/)。已有实例时复用该服务和标签页；确认端口空闲后，才能从源码目录启动：
+完成上面的源码安装后，在仓库根目录准备本机 Electron、原生终端和渲染器。macOS 可直接运行，Linux 需要图形会话、GTK 与构建原生模块的工具。
 
 ```bash
+npm --prefix desktop ci --ignore-scripts --no-audit --no-fund
+npm --prefix desktop run setup
+npm --prefix desktop run build
 uv run --locked texsys studio -p examples/hvac-dynamic-station
 ```
 
-如果在 macOS 上长期开发本仓库，按 [常驻开发容器](docs/development-container.md) 使用 Podman 登录服务和 Vite 热更新。开发、启动和单实例约定见 [AGENTS.md](AGENTS.md#tex-studio-开发与验证)。
+`uv run --locked texsys studio` 打开空白窗口。使用「文件 → 打开文件夹…」可在当前窗口切换工程或普通目录，「文件 → 新建窗口」可并排工作。「最近打开的工程」可重新打开本机目录。
+
+使用智能体时，可运行 `npm --prefix desktop run setup:agent` 安装锁定的 DeepSeek Harness，再按自己的 DSH 配置连接模型。开发自动重载、可搬移桌面应用构建、测试和旧登录服务交接见[桌面开发与 Linux 容器](docs/development-container.md)。
 
 ## 重跑一项工程判断
 

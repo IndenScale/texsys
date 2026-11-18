@@ -76,14 +76,13 @@ uv run --locked texsys --version</code></pre>
 </tbody></table>
 <p>对照<a href="/lab/pipe-change/">Lab 实验页</a>理解变化，再阅读<a href="/docs/evidence/">结果与证据</a>。如果脚本提前停止，按错误提示检查已保存的命令输出；无需删除失败记录或通过修改期望值消除失败。</p>
 <h2 id="studio">按需要进入 Tex Studio</h2>
-<p>macOS 上的标准暖通工作台由常驻 Podman 容器运行。系统在用户登录后启动虚拟机和容器。用现有 Google Chrome 标签页访问 <code>http://127.0.0.1:8710</code>。</p>
-<details><summary>首次配置常驻开发容器</summary>
-<p>准备 macOS 的 Python 3、Podman CLI 和已初始化的 <code>podman-machine-default</code>，在仓库根目录执行：</p>
-<pre><code class="language-bash">/usr/bin/python3 tools/dev_container.py install
-/usr/bin/python3 tools/dev_container.py status</code></pre>
-<p>首次启动会从锁文件同步依赖。脚本管理实例和独占锁。重新启动、重建和日志位置见仓库的 <code>docs/development-container.md</code>。</p>
-</details>
-<p>前面的 CLI 实验可独立运行。标准暖通工作台加载的是仓库中的暖通示例。</p>
+<p>Tex Studio 使用本机 Electron 窗口打开工程。完成 Python 环境同步后，准备 Node.js 24.9 或更高的 24.x 与 npm，在仓库根目录执行：</p>
+<pre><code class="language-bash">npm ci --ignore-scripts --no-audit --no-fund
+npm --prefix desktop ci --ignore-scripts --no-audit --no-fund
+npm --prefix desktop run setup
+npm --prefix desktop run build
+uv run --locked texsys studio -p examples/hvac-dynamic-station</code></pre>
+<p>使用「文件 → 打开文件夹…」打开其他目录，或新建窗口并排查看工程。要检查上面实验的实际输出，可以选择本次实验创建的项目副本。桌面开发、Agent 配置和本机应用打包见仓库的 <code>docs/development-container.md</code>。</p>
 <h2 id="next-step">继续一次手动变更</h2>
 <p>保留本次输出目录，使用其中的 <code>project/</code> 跟随<a href="/docs/engineering-workflow/">工程变更流程</a>操作。依次核对源文件、Git 差异和各次运行的检查结果。</p>`,
     related: [

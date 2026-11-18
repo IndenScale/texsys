@@ -65,6 +65,10 @@ Phase 2 的原生 Electron 验收从中文空窗口选择普通文件夹，同�
 
 Phase 3 移除 Python HTTP 服务、静态托管和旧 IDE 模块，CLI 启动真实桌面窗口。通过同一 Node 与 Sidecar 通道重跑预览 POC 的 11 项命令和包平台 POC 的 34 项命令。622 项 Python 门禁的首轮有 20 项因并行修改工具链或缺少虚拟环境的命令搜索路径失败，在稳定输入和锁定环境中复跑这 20 项全部通过。桌面将受信解释器的命令目录加入子进程环境，GUI 启动也可以调用安装的工程工具。
 
+Phase 4 在稳定源码与锁定环境中重新收集并分片执行全部 624 项 Python 测试，6 个分片各 104 项全部通过。macOS arm64 与隔离的 Debian arm64/Xvfb 分别运行 202 项前端与宿主 Node 测试，均无跳过。真实 Electron 窗口验证打开、切换、共享工程、跨窗传递未保存草稿、HTML 沙箱和求解检查；实际 DSH 0.2.2-rc.1 经桌面 Preload 接收本机回环模型的流式回复。macOS 应用复制至源码树外仍可使用指定解释器启动，Linux 的 CSS 原位更新与有未保存内容时延迟重载均通过。
+
+macOS 标题栏在 650 pt 与 1000 pt 宽度下均为 32 pt，窗口边框额外占高 0 pt。系统原生拖动将窗口移动 (64, 42) pt，窗口尺寸不变，按钮与全屏操作正常。验收脚本为 `desktop/test/window-frame.mjs`；本次打包应用截图保存在 `build/studio-migration/tex-studio-packaged-titlebar.png`。架构决策见 [ADR-0037](adr/0037-electron-studio-host-and-python-sidecar.md)。
+
 ### 2026-11-17：IFC 协调模型构建
 
 从干净基线 `2d9785c` 开始，不制造空提交。本轮优先推进 G10／G13：让已有 AIDC 设备、空间与设施水拓扑可以通过 IFC 交换，并通过一次源变更核对身份、几何与构建证据。采用同源解析数据，不从渲染网格猜测专业对象；不增加 Studio 专用页面。
@@ -2082,7 +2086,7 @@ CLI 回放 0→0→1→1→1→0。净内径增至 0.84 m，使工作水量增�
 
 从干净基线 `13f830b` 补齐几何与详细属性分批读取。普通磁盘场景先传几何、筛选维度和来源映射。打开构件卡后只传选中身份的已声明属性，组合子层变化后旧修订的属性查询返回 409。未保存草稿仍随内存场景返回属性。相同 AIDC 场景的完整响应和几何响应逐字段比对，来源映射和几何一致。综合场景从 539,193 B 降至 474,016 B，接地场景从 7,079,550 B 降至 5,371,479 B，降幅约 24%。抽查属性较多的两个构件，分别返回 388 B 与 1,176 B，与完整场景中同一构件的属性一致。
 
-同一 Podman 共享卷的 99 份历史清单逐项作文件指纹校验。独立对照中串行 p50／p95 为 44.0／52.5 ms，八路分组复查为 15.6／31.0 ms。长谱系遂使用共享的固定大小线程池。原 `8710` 服务重启后每项 40 次实测，综合及接地场景条件查询 p95 为 24.5 ms、48.5 ms，普通源码及生成文本热读 p95 为 25.9 ms、56.9 ms。运行 `uv run --locked tools/benchmark_studio_files.py --http --scene-geometry` 并指定文件、场景、次数与输出路径可复跑，记录在 `build/studio-loading-proof/optimized-scene-geometry-parallel.json` 和 `optimized-scene-properties.json`。这一轮的 51 项相关 Python 回归、73 项 Studio 前端回归和生产前端构建通过，正式 Chrome 复验仍需要原标签页。
+同一 Podman 共享卷的 99 份历史清单逐项作文件指纹校验。独立对照中串行 p50／p95 为 44.0／52.5 ms，八路分组复查为 15.6／31.0 ms。长谱系遂使用共享的固定大小线程池。原 `8710` 服务重启后每项 40 次实测，综合及接地场景条件查询 p95 为 24.5 ms、48.5 ms，普通源码及生成文本热读 p95 为 25.9 ms、56.9 ms。运行 `uv run --locked tools/benchmark_studio_files.py --scene-geometry` 并指定文件、场景、次数与输出路径可复跑，记录在 `build/studio-loading-proof/optimized-scene-geometry-parallel.json` 和 `optimized-scene-properties.json`。这一轮的 51 项相关 Python 回归、73 项 Studio 前端回归和生产前端构建通过，正式 Chrome 复验仍需要原标签页。
 
 从干净基线 `4af9e53` 恢复现有 Google Chrome 中原工作台标签，完成 G04 与 G10 的最终浏览器复验。对最新清单未登记的 `build/datacenter-reference/spatial/fws-routing.json` 重复关闭、打开 20 次，从点击到 Monaco 可编辑首屏的 p50／p95 为 91.6／149.4 ms，达到 250 ms 门槛。服务缓存已就绪、Chrome 首次打开时，综合及接地场景首帧分别为 197.4／333.7 ms。各四次切回分别为 103.8–166.4 ms、242.1–343.2 ms，切回各使用一次条件查询，响应分别为 164 B 和 162 B。
 

@@ -64,3 +64,4 @@ adr/NNNN-short-title.md
 | [0034](0034-acp-agent-client.md)                                         | Studio 作为 ACP 客户端接入外部智能体，不内置智能体循环      | 已接受；补充 0021 与 0026；部分由 0035 取代           |
 | [0035](0035-deepseek-harness-as-agent-kernel.md)                         | 以 DeepSeek Harness 作为唯一智能体内核，Studio 持有会话历史 | 已接受；部分取代 0034                                 |
 | [0036](0036-manual-first-design-sources-and-generated-layouts.md)        | 手工优先的设计源、布局文件与生成器写回归属                  | 已接受；修订 0028 的布局源编辑边界                    |
+| [0037](0037-electron-studio-host-and-python-sidecar.md)                  | Electron 桌面窗口、具名 IPC 与 Python 工程 Sidecar          | 已接受，落实 0021 的桌面宿主与 0035 的 DSH 接线       |
