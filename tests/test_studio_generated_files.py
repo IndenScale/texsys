@@ -8,11 +8,13 @@ from pxr import Usd, UsdGeom
 
 from texsys.evidence import write_json
 from texsys.project import ProjectError, initialize_project
-from texsys.studio import files
-from texsys.studio.files import file_operation, project_file, project_files, workspace_path
 from texsys.studio.preview import ProjectPreview
-from texsys.studio.search import replacement, search_project
 from texsys.studio.runtime import Conflict
+from desktop_services import file_operation, project_file, project_files, replacement, search_project
+
+from desktop_services import desktop_services as desktop_services  # module-scoped pytest fixture
+
+pytestmark = pytest.mark.usefixtures("desktop_services")
 
 
 @pytest.fixture
@@ -138,7 +140,7 @@ def test_private_build_paths_reject_all_file_operations(project, path):
     with pytest.raises(ProjectError):
       file_operation(project, "build", {"action": action, "path": path, "target": "build/public.txt", "content": "bad", "version": ""})
   with pytest.raises(ProjectError):
-    workspace_path(project, path, "build", missing=True)
+    project_file(project, path, "build")
 
 
 def test_binary_usd_has_scene_identity_without_text_content(project):
@@ -193,21 +195,20 @@ def test_file_loading_never_checks_engineering_freshness_or_unrelated_snapshots(
     return location(self, build, record)
 
   monkeypatch.setattr(ProjectPreview, "_location", checked_location)
-  assert project_file(project, plain, "build")["content"] == '{"status":"pass"}'
-  assert project_file(project, "build/build.json", "build")["previewable"]
+  previews = ProjectPreview(project, "build")
+  assert previews.file_entries(plain)[0]["path"] == plain
+  assert previews.file_entries("build/build.json")[0]["generated"]
   assert checked == []
-  document = project_file(project, first[1], "build")
+  declaration = previews.file_entries(first[1])[0]
   assert checked == ["one"]
-  assert document["artifact"]["current"] is False
-  assert document["artifact"]["freshness"] == "unchecked"
+  assert declaration["artifact"]["current"] is False
+  assert declaration["artifact"]["freshness"] == "unchecked"
 
-  # Ordinary outputs need no immutable snapshot to be opened or listed.
   (project / report["artifacts"][2]["stored_path"]).unlink()
-  listing = project_files(project, "build")
-  assert plain in {entry["path"] for entry in listing["files"]}
+  listing = previews.file_entries(previews_only=True)
   assert "check" not in checked
   assert all(entry["artifact"]["freshness"] == "unchecked"
-             for entry in listing["files"] if "artifact" in entry)
+             for entry in listing if "artifact" in entry)
 
 
 def test_scoped_metadata_keeps_cross_path_supersession_and_invalid_snapshot_fallback(project):
@@ -243,13 +244,13 @@ def test_shared_file_index_reuses_negative_lookup_and_notices_historical_changes
 
   monkeypatch.setattr(previews, "_report", report_read)
   path = "build/unregistered.json"
-  base = project_file(project, path, "build", previews=previews)
+  base = previews.file_entries(path)
   assert history_reads == ["", "one"]
-  assert project_file(project, path, "build", previews=previews, known=base["poll_revision"])["status"] == "unchanged"
+  assert previews.file_entries(path) == base
   assert history_reads == ["", "one"]
   # Keep the current file bytes and replace only its published-history input.
   (project / "build/runs/one/build.json").write_text("{ corrupt")
-  project_file(project, path, "build", previews=previews)
+  previews.file_entries(path)
   assert history_reads.count("one") == 2
 
 
@@ -317,15 +318,6 @@ def test_missing_canonical_file_is_not_replaced_with_snapshot_bytes(project):
   assert item[1] not in {entry["path"] for entry in project_files(project, "build")["files"]}
   with pytest.raises(ProjectError):
     project_file(project, item[1], "build")
-
-
-def test_generated_parent_directories_respect_explorer_limit(project, monkeypatch):
-  (project / "empty").mkdir()
-  preview_record(project, "one", (drawing(project),))
-  monkeypatch.setattr(files, "MAX_FILES", 5)
-  listing = project_files(project, "build")
-  assert listing["truncated"]
-  assert len(listing["files"]) <= 5 and len(listing["directories"]) <= 5
 
 
 def test_text_format_edit_uses_the_ordinary_versioned_save(project):

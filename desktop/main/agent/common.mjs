@@ -138,11 +138,18 @@ function parseCommand(value) {
 export function managedRuntime() {
   const directory = fileURLToPath(new URL("../../agent-runtime/node_modules/", import.meta.url));
   try {
-    const dsh = path.join(directory, ".bin", "dsh");
-    const node = fs.readFileSync(path.join(directory, ".studio-node"), "utf8").trim();
+    const dsh = path.join(directory, "@deepseek-ai/dsh/lib/bin.js");
+    const bundled = path.resolve(
+      directory,
+      "../bin",
+      process.platform === "win32" ? "node.exe" : "node",
+    );
+    const node = fs.existsSync(bundled)
+      ? bundled
+      : fs.readFileSync(path.join(directory, ".studio-node"), "utf8").trim();
     if (!path.isAbsolute(node)) return;
     fs.accessSync(node, fs.constants.X_OK);
-    fs.accessSync(dsh, fs.constants.X_OK);
+    fs.accessSync(dsh, fs.constants.R_OK);
     return { dsh, node };
   } catch {
     return;
@@ -205,6 +212,7 @@ export function loadKernel(config = path.join(configDir(), "studio-agents.json")
     env,
     config,
     executable: managed?.dsh ?? executable(command[0], env),
+    node: managed?.node,
     source: configured ? "configured" : managed ? "managed" : "path",
     isDsh: path.basename(command[0]) === "dsh" && command.includes("--profile"),
     diagnostics,

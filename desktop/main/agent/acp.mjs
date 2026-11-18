@@ -24,7 +24,8 @@ export class Connection {
     this.closed = false;
   }
   start() {
-    this.proc = spawn(this.kernel.executable, this.args, {
+    const args = this.kernel.node ? [this.kernel.executable, ...this.args] : this.args;
+    this.proc = spawn(this.kernel.node ?? this.kernel.executable, args, {
       cwd: this.cwd,
       env: this.env,
       stdio: ["pipe", "pipe", "pipe"],

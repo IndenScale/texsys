@@ -93,6 +93,45 @@ async function main() {
         assert.equal(await render(record, "typeof window.require"), "undefined");
         assert.equal(pool.entries.size, 0);
         assert.match(await render(record, "document.body.innerText"), /欢迎/);
+        assert.equal(
+          await render(record, 'typeof window.studioHost.operations["domain.fileMetadata"]'),
+          "undefined",
+        );
+        // The preview must keep its opaque origin even after replacing contents with the editor buffer.
+        const previewFrame = await render(
+          record,
+          `new Promise((resolve,reject)=>{
+          const frame=document.createElement("iframe");
+          frame.sandbox="allow-scripts";
+          frame.src="studio://preview/html";
+          const timer=setTimeout(()=>reject(new Error("HTML preview handshake failed")),8000);
+          const onMessage=event=>{
+            if(event.source!==frame.contentWindow)return;
+            if(event.data?.type==="texsys:html-preview-ready"){
+              frame.contentWindow.postMessage({type:"texsys:html-preview",content:"<script>parent.postMessage({type:'probe',host:typeof window.studioHost},'*')<"+"/script>"},"*");
+            } else if(event.data?.type==="probe"){
+              clearTimeout(timer);removeEventListener("message",onMessage);frame.remove();resolve([event.origin,event.data.host]);
+            }
+          };
+          addEventListener("message",onMessage);document.body.append(frame);
+        })`,
+        );
+        assert.deepEqual(previewFrame, ["null", "undefined"]);
+        const draft = {
+          document: { id: "transfer-test", name: "draft.md", value: "unsaved edit", saved: "" },
+          view: { path: "transfer-test" },
+        };
+        const accepted = await render(
+          record,
+          `window.studioHost.workspace.sendEditor({draft:${JSON.stringify(draft)}})`,
+        );
+        assert.equal(accepted.ok, true, JSON.stringify(accepted));
+        const moved = [...windows.values()].find((other) => other !== record);
+        assert.ok(moved);
+        await until(() => moved.dirty, "unsaved editor received in a second window");
+        moved.window.destroy();
+        win.focus();
+        await until(() => win.isFocused(), "returning to the source window");
         // Exercise the native menu action with only the OS picker result substituted.
         const realPicker = dialog.showOpenDialog;
         dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [ordinary] });

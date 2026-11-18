@@ -628,25 +628,38 @@ def sim_command(
 
 @app.command("studio")
 def studio_command(
-  path: PathOption = Path("."),
-  port: Annotated[int, typer.Option("--port", min=0, max=65535, help="Local Studio HTTP port.")] = 8710,
-  open_browser: Annotated[bool, typer.Option("--open", help="Open Studio in the default browser.")] = False,
-  hmr: Annotated[bool, typer.Option("--hmr", help="Run the Studio frontend with Vite hot module replacement.")] = False,
-  host: Annotated[str, typer.Option("--host", help="HMR bind address (127.0.0.1 or 0.0.0.0).")] = "127.0.0.1",
-  empty_workspace: Annotated[bool, typer.Option(
-    "--empty-workspace", help="Land on the empty workspace welcome page instead of opening the project.")] = False,
+  path: Annotated[Path | None, typer.Option("--project", "-p", help="Local folder to open in a new window.")] = None,
 ) -> None:
-  """Open the plugin-based Tex Studio workbench for a local project."""
-  from texsys.studio.server import serve, serve_hmr
+  """Open a Tex Studio desktop window, optionally bound to a local directory."""
+  import os
+  import shutil
+  import subprocess
+
+  folder = path.expanduser().resolve() if path is not None else None
+  if folder is not None and not folder.is_dir():
+    _print_error(ProjectError(f"Workspace directory does not exist: {folder}"), code=2)
+  desktop = Path(__file__).resolve().parents[2] / "desktop"
+  executable = os.environ.get("TEXSYS_STUDIO_DESKTOP")
+  if executable:
+    if not Path(executable).is_absolute() or not os.access(executable, os.X_OK) or not Path(executable).is_file():
+      _print_error(ProjectError("TEXSYS_STUDIO_DESKTOP must name an absolute desktop executable."), code=2)
+    command = [executable]
+  else:
+    node = shutil.which("node")
+    launcher = desktop / "node_modules/electron/cli.js"
+    if not (node and launcher.is_file() and (desktop / "dist/preload.cjs").is_file()):
+      _print_error(ProjectError("Install and build the desktop host as described in README.md, "
+                                "or set TEXSYS_STUDIO_DESKTOP to its installed executable."), code=2)
+    command = [node, str(launcher), str(desktop)]
+  if folder is not None:
+    command.extend(["--workspace", str(folder)])
   try:
-    if hmr:
-      serve_hmr(path, port, open_browser, host=host, empty_workspace=empty_workspace)
-    elif host != "127.0.0.1":
-      raise ProjectError("--host can only change the bind address in HMR mode.")
-    else:
-      serve(path, port, open_browser, empty_workspace=empty_workspace)
-  except (ProjectError, OSError) as error:
+    result = subprocess.run(command, env={**os.environ, "TEXSYS_PYTHON": sys.executable})
+  except OSError as error:
     _print_error(ProjectError(str(error)), code=2)
+  else:
+    if result.returncode:
+      raise typer.Exit(result.returncode if result.returncode > 0 else 128 - result.returncode)
 
 
 def run() -> None:

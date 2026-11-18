@@ -94,7 +94,7 @@ export function SceneCameraControls({
       setViews(values);
       return true;
     } catch {
-      setError(t("无法在此浏览器保存固定机位。"));
+      setError(t("无法在本机保存固定机位。"));
       return false;
     }
   };

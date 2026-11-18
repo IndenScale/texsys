@@ -40,7 +40,7 @@ if (process.isMainFrame) {
   );
   contextBridge.exposeInMainWorld("studioHost", {
     version: 1,
-    info: { kind: info.kind, platform: process.platform },
+    info: { kind: info.kind, platform: process.platform, fullscreen: info.fullscreen },
     operations,
     workspace,
     abort: (id: string) => ipcRenderer.send("studio:abort", info.binding, id),

@@ -22,7 +22,7 @@ export async function startLoopbackProvider({ config, dshHome, home, kernel }) {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const payload = JSON.parse(Buffer.concat(chunks).toString());
-    requests.push({ model: payload.model, prompt: payload.messages?.at(-1) });
+    requests.push({ model: payload.model, messages: payload.messages });
     res.writeHead(200, { "Content-Type": "text/event-stream" });
     const chunk = (delta, finish_reason) =>
       "data: " +
@@ -81,7 +81,11 @@ export async function startLoopbackProvider({ config, dshHome, home, kernel }) {
       const deadline = Date.now() + 55000;
       async function observe(predicate) {
         while (Date.now() < deadline) {
-          const batch = await request("agent.events", { session: id, after, wait: 0.5 });
+          const batch = await request("agent.events", {
+            session: id,
+            after: String(after),
+            wait: "0.5",
+          });
           after = batch.seq;
           assert.ok(
             !["error", "exited"].includes(batch.session.state),
@@ -111,7 +115,7 @@ export async function startLoopbackProvider({ config, dshHome, home, kernel }) {
         assert.ok(
           requests.some(
             (r) =>
-              r.model === model && JSON.stringify(r.prompt).includes("Reply with only " + reply),
+              r.model === model && JSON.stringify(r.messages).includes("Reply with only " + reply),
           ),
         );
       } finally {

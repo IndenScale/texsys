@@ -35,3 +35,22 @@ def test_unknown_option_fails() -> None:
 
   assert result.exit_code != 0
   assert "No such option" in result.output
+
+
+def test_studio_launches_a_window_with_an_optional_local_folder(tmp_path, monkeypatch):
+  import os
+  import subprocess
+  import sys
+
+  calls = []
+  def launch(command, *, env):
+    calls.append((command, env["TEXSYS_PYTHON"]))
+    return subprocess.CompletedProcess(command, 0)
+  monkeypatch.setenv("TEXSYS_STUDIO_DESKTOP", sys.executable)
+  monkeypatch.setattr(subprocess, "run", launch)
+  assert runner.invoke(app, ["studio"]).exit_code == 0
+  assert runner.invoke(app, ["studio", "-p", str(tmp_path)]).exit_code == 0
+  assert calls == [([sys.executable], sys.executable),
+                   ([sys.executable, "--workspace", os.path.realpath(tmp_path)], sys.executable)]
+  assert runner.invoke(app, ["studio", "-p", str(tmp_path / "missing")]).exit_code == 2
+  assert len(calls) == 2

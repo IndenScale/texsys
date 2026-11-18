@@ -168,13 +168,17 @@ button svg {
   --titlebar-controls-width: 66px;
 }
 .studio-titlebar:has(.titlebar-layout) {
-  --titlebar-controls-width: 100px;
+  --titlebar-trailing-min: 152px;
 }
-.studio-titlebar:has(.titlebar-navigation):has(.titlebar-layout) {
-  --titlebar-controls-width: calc(66px + 100px + var(--titlebar-controls-gap));
+.studio-titlebar.window-controls-right:has(.titlebar-layout) {
+  --titlebar-trailing-min: 292px;
+}
+.native-fullscreen .window-controls-reserve,
+.native-fullscreen .window-caption-reserve {
+  display: none;
 }
 .window-controls-reserve {
-  flex: 0 0 88px;
+  flex: 0 0 82px;
   align-self: stretch;
 }
 .window-caption-reserve {

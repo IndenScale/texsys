@@ -7,6 +7,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import test from "node:test";
+import { withPythonPath } from "../desktop/main/paths.mjs";
 import { SidecarPool } from "../desktop/main/sidecar.mjs";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
@@ -128,4 +129,32 @@ test("a physical project has one job owner across windows and while the last win
   const reopened = pool.acquire(root);
   assert.equal((await reopened.request("domain.state", { query })).jobs[0].result.status, "pass");
   await reopened.release();
+});
+
+test("discovery uses installed entry points with the workspace excluded from Python imports", async (t) => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "studio-plugins-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(
+    path.join(root, "texsys.py"),
+    "# A project may have an unrelated module with the same name.\n",
+  );
+  const pool = new SidecarPool({ python, cwd: root, env: { ...process.env, PYTHONPATH: root } });
+  t.after(() => pool.close());
+  const catalog = await pool.discoverPlugins();
+  assert.ok(catalog.plugins.some(({ manifest }) => manifest.id === "texsys:hvac"));
+  assert.ok(catalog.plugins.every(({ frontend }) => !frontend.startsWith(root + path.sep)));
+});
+
+test("desktop workers can resolve their interpreter's CLI scripts with a GUI process PATH", async () => {
+  const inherited = path.join(os.tmpdir(), "unrelated-tools");
+  const pathKey = Object.keys(process.env).find((key) => key.toUpperCase() === "PATH") ?? "PATH";
+  const env = withPythonPath(python, { ...process.env, [pathKey]: inherited });
+  assert.equal(env[pathKey], path.dirname(python) + path.delimiter + inherited);
+  assert.deepEqual(withPythonPath(python, env), env);
+  const { stdout } = await promisify(execFile)(
+    python,
+    ["-I", "-c", "import shutil; print(shutil.which('hvac-check-bom') or '')"],
+    { env },
+  );
+  assert.equal(path.dirname(stdout.trim()), path.dirname(python));
 });

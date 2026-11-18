@@ -11,8 +11,7 @@ import sys
 import time
 import uuid
 
-from texsys.studio.preview import ProjectPreview
-from texsys.studio.files import project_file, project_files
+from studio_probe import studio_probe
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -34,7 +33,7 @@ def digest(path):
   return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main():
+def main(studio):
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument("--output", type=Path, help="New directory for projects, command logs and evidence.")
   options = parser.parse_args()
@@ -75,7 +74,7 @@ def main():
   def build(root, label, expected=0):
     cli(root, "build", expected=expected)
     report = json.loads((root / "build/build.json").read_text(encoding="utf-8"))
-    preview = ProjectPreview(root, "build").read()
+    preview = studio(root, "domain.preview")
     write_json(output / "previews" / f"{label}.json", preview)
     summary["steps"][label] = {"run_id": report["run_id"], "status": report["status"],
                                "targets": {item["id"]: {key: item[key] for key in ("execution", "status")}
@@ -94,13 +93,13 @@ def main():
     require(EXPECTED_KINDS <= {item["kind"] for item in preview["artifacts"]}, "Missing project preview kinds")
     require(all(item["current"] and item["available"] for item in preview["artifacts"]), "Initial previews are not current")
     require(all(item["execution"] == "executed" for item in baseline["targets"]), "First build unexpectedly reused another project")
-    listing = project_files(first, "build")
+    listing = studio(first, "files.list")
     files = {item["path"]: item for item in listing["files"]}
     require({item["path"] for item in baseline["artifacts"]} <= files.keys(), "Formal artifacts are missing from the file explorer")
     require(not any(name.startswith(("build/runs/", "build/.cache/", "build/dependencies/", "build/studio/"))
                     for name in files), "File explorer exposed internal build storage")
     for item in preview["artifacts"]:
-      file = project_file(first, item["path"], "build")
+      file = studio(first, "files.read", query={"path": item["path"]})
       require(not file.get("readonly") and file.get("generated"), "Generated file was made read-only")
       require(file["path"] == item["path"] and file["version"] == digest(first / item["path"]),
               "File opening selected another path or snapshot")
@@ -108,7 +107,7 @@ def main():
     old_bytes = (first / "build/runs" / baseline["run_id"] / "build.json").read_bytes()
     for item in preview["artifacts"]:
       if item["kind"] != "scene":
-        ProjectPreview(first, "build").artifact(item["run_id"], item["target"], item["id"])
+        studio(first, "domain.previewArtifact", query={"run": item["run_id"], "target": item["target"], "id": item["id"]})
 
     repeated, _ = build(first, "cached")
     require(all_cached(repeated), "Unchanged public CLI build did not reuse every target")
@@ -118,7 +117,7 @@ def main():
     identity = next(iter(changed["objects"]))
     changed["objects"][identity]["origin"][0] += 1
     write_json(layout, changed)
-    stale = ProjectPreview(first, "build").read()
+    stale = studio(first, "domain.preview")
     require(not stale["build"]["current"], "Source edit retained current preview status")
     write_json(output / "previews/source-changed.json", stale)
     modified, _ = build(first, "layout-changed")
@@ -172,7 +171,7 @@ def main():
     other_scene = next(item for item in other_preview["artifacts"] if item["kind"] == "scene")
     first_scene = next(item for item in restored_preview["artifacts"] if item["kind"] == "scene")
     require(other_scene["digest"] != first_scene["digest"], "Second project did not use its own geometry inputs")
-    require(layout.read_bytes() == layout_original and ProjectPreview(first, "build").read()["build"]["current"],
+    require(layout.read_bytes() == layout_original and studio(first, "domain.preview")["build"]["current"],
             "Second project changed the first project's inputs or applicability")
     repeated_other, _ = build(second, "second-project-cached")
     require(all_cached(repeated_other), "Second project's own cache failed")
@@ -187,4 +186,5 @@ def main():
 
 
 if __name__ == "__main__":
-  main()
+  with studio_probe() as request:
+    main(request)

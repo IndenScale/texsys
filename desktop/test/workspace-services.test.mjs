@@ -462,3 +462,44 @@ test(
     assert.match(output, /27 90/);
   },
 );
+
+test("file listing bounds generated parent directories without traversing the overflow", async (t) => {
+  const ctx = await workspace(t);
+  const generated = file(ctx, ctx.build);
+  await fs.mkdir(generated, { recursive: true });
+  const entries = Array.from({ length: 5001 }, (_, i) => ({
+    name: "document-" + i,
+    isDirectory: () => true,
+    isFile: () => false,
+    isSymbolicLink: () => false,
+  }));
+  const readdir = fs.readdir.bind(fs);
+  t.mock.method(fs, "readdir", (name, ...args) =>
+    name === generated ? Promise.resolve(entries) : readdir(name, ...args),
+  );
+  const listing = await handleFiles(ctx, "files.list", { compact: "1" });
+  assert(listing.truncated);
+  assert.equal(listing.directories.length, 5000);
+});
+
+test("replacement reports a partial disk failure and preserves untouched documents", async (t) => {
+  const ctx = await workspace(t);
+  await put(ctx, "a.txt", "test");
+  await put(ctx, "b.txt", "test");
+  const request = { query: "test", replacement: "new" };
+  const { snapshot } = await handleSearch(ctx, "search.replace", {}, request);
+  const rename = fs.rename.bind(fs);
+  t.mock.method(fs, "rename", (source, destination) => {
+    if (destination === file(ctx, "b.txt")) throw new Error("disk failure");
+    return rename(source, destination);
+  });
+  const result = await handleSearch(
+    ctx,
+    "search.replace",
+    {},
+    { ...request, apply: true, snapshot },
+  );
+  assert.deepEqual(result, { complete: false, applied: ["a.txt"], error: "disk failure" });
+  assert.equal(await disk(ctx, "a.txt"), "new");
+  assert.equal(await disk(ctx, "b.txt"), "test");
+});

@@ -101,7 +101,7 @@ const titlebarDescriptions: Record<TitlebarGroup, string> = {
 };
 
 const aiDescription = "配置模型或 Agent 网关。保存连接后可测试。";
-const browserScope = "改动保存在此浏览器。";
+const desktopScope = "改动保存在本机的 Tex Studio 中。";
 const aiScope = "由本机保存，适用于所有项目。";
 
 function matchesSearch(query: string[], ...messages: string[]) {
@@ -228,7 +228,7 @@ export function Settings({
               {t("应用并重新加载")}
             </button>
           )}
-          {localeSaveFailed && <span role="alert">{t("无法在此浏览器中保存显示语言。")}</span>}
+          {localeSaveFailed && <span role="alert">{t("无法保存 Tex Studio 的显示语言。")}</span>}
         </>
       ),
     },
@@ -538,13 +538,13 @@ export function Settings({
               </p>
             )}
             {!searching && (
-              <p className="settings-description">{t(showAi ? aiScope : browserScope)}</p>
+              <p className="settings-description">{t(showAi ? aiScope : desktopScope)}</p>
             )}
           </header>
           {rows.length > 0 && (
             <>
               {searching && (
-                <p className="settings-description settings-search-scope">{t(browserScope)}</p>
+                <p className="settings-description settings-search-scope">{t(desktopScope)}</p>
               )}
               {!searching && category === "workbench" && <h2>{t("窗口标题栏")}</h2>}
               <div className="settings-card">

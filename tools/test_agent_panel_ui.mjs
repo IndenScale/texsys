@@ -51,7 +51,10 @@ const { createRoot } = await import("react-dom/client");
 function loadStudioModule(source) {
   const filename = path.resolve("src/texsys/assets/studio", source);
   const result = esbuild.buildSync({
-    entryPoints: [filename],
+    stdin: {
+      contents: `export * from "./${source}"; export { setStudioHost } from "./studio-host";`,
+      resolveDir: path.dirname(filename),
+    },
     bundle: true,
     write: false,
     platform: "node",
@@ -64,7 +67,7 @@ function loadStudioModule(source) {
   loaded._compile(result.outputFiles[0].text, filename);
   return loaded.exports;
 }
-const { AgentPanel } = loadStudioModule("AgentPanel.tsx");
+const { AgentPanel, setStudioHost } = loadStudioModule("AgentPanel.tsx");
 const { Icon } = loadStudioModule("ui.tsx");
 
 const ROOT = "/workspace/project";
@@ -152,7 +155,7 @@ const reasoningOption = (current = "high", efforts = ["off", "low", "high", "max
 });
 
 /** In-memory Studio agent API (ADR-0035) with preloaded catalog, mode endpoint and session log. */
-function backend({ available = true, history = [], goalTool = true } = {}) {
+function backend({ available = true, history = [], goalTool = true, workspace = "project" } = {}) {
   const state = { requests: [], sessions: new Map(), history: [...history], next: 1 };
   const summaryOf = (session) => ({
     id: session.id,
@@ -213,114 +216,111 @@ function backend({ available = true, history = [], goalTool = true } = {}) {
       { type: "turn_end", stopReason: "end_turn" },
       { type: "state", state: "ready", error: "" },
     );
-  const json = (data, status = 200) => ({ ok: status < 400, status, json: async () => data });
-  globalThis.fetch = async (url, options = {}) => {
-    const body = options.body ? JSON.parse(options.body) : undefined;
-    state.requests.push([url, body]);
-    const parsed = new URL(url, "http://localhost");
-    const route = parsed.pathname;
-    if (route === "/api/files")
-      return json({ files: ["src/room.json", "src/cooling.json", "README.md"] });
-    if (route === "/api/agent") {
-      const workspace = parsed.searchParams.get("workspace") ?? "project";
-      return json({
-        kernel: {
-          id: "deepseek-harness",
-          name: "DeepSeek Harness",
-          command: "dsh --profile acp",
-          available,
-          goalTool,
-          permissionModes: ["auto", "full", "custom"],
-          reason: available ? "" : "未找到命令 dsh。",
-        },
-        ...(available
-          ? { catalog: { configOptions: [modelOption(), reasoningOption()], modelMeta } }
-          : {}),
-        diagnostics: [],
-        sessions: [...state.sessions.values()]
-          .filter((item) => item.state !== "closed")
-          .map(summaryOf),
-        history: state.history,
-        root: workspace === "empty" ? SCRATCH : ROOT,
-        workspace,
-      });
-    }
-    if (route === "/api/agent/sessions") {
-      const id = `s${state.next++}`;
-      return json(summaryOf(create(id, body.workspace, body.mode ?? "agent")));
-    }
-    if (route === "/api/agent/mode") {
-      const session = state.sessions.get(body.session);
-      session.mode = body.mode;
-      return json(summaryOf(session));
-    }
-    if (route === "/api/agent/resume") {
-      const entry = state.history.find((item) => item.id === body.session);
-      const session = create(body.session, body.workspace, entry.mode ?? "agent", [
-        { type: "user", text: entry.title, context: [] },
-        {
-          type: "update",
-          update: {
-            sessionUpdate: "agent_message_chunk",
-            content: { type: "text", text: "旧回答" },
+  setStudioHost({
+    async request({ method, query, body }, signal) {
+      state.requests.push([method, body]);
+      if (method === "files.list")
+        return { files: ["src/room.json", "src/cooling.json", "README.md"] };
+      if (method === "agent.state") {
+        return {
+          kernel: {
+            id: "deepseek-harness",
+            name: "DeepSeek Harness",
+            command: "dsh --profile acp",
+            available,
+            goalTool,
+            permissionModes: ["auto", "full", "custom"],
+            reason: available ? "" : "未找到命令 dsh。",
           },
-        },
-        { type: "turn_end", stopReason: "end_turn" },
-        { type: "history", count: 3 },
-      ]);
-      session.title = entry.title;
-      return json(summaryOf(session));
-    }
-    if (route === "/api/agent/events") {
-      const session = state.sessions.get(parsed.searchParams.get("session"));
-      if (!session) return json({ error: "智能体会话不存在或已关闭。" }, 400);
-      const after = Number(parsed.searchParams.get("after"));
-      if (session.events.length <= after)
-        await new Promise((resolve, reject) => {
-          session.waiters.push(resolve);
-          options.signal?.addEventListener("abort", () => reject(new Error("aborted")));
+          ...(available
+            ? { catalog: { configOptions: [modelOption(), reasoningOption()], modelMeta } }
+            : {}),
+          diagnostics: [],
+          sessions: [...state.sessions.values()]
+            .filter((item) => item.state !== "closed")
+            .map(summaryOf),
+          history: state.history,
+          root: workspace === "empty" ? SCRATCH : ROOT,
+          workspace,
+        };
+      }
+      if (method === "agent.create") {
+        const id = `s${state.next++}`;
+        return summaryOf(create(id, workspace, body.mode ?? "agent"));
+      }
+      if (method === "agent.mode") {
+        const session = state.sessions.get(body.session);
+        session.mode = body.mode;
+        return summaryOf(session);
+      }
+      if (method === "agent.resume") {
+        const entry = state.history.find((item) => item.id === body.session);
+        const session = create(body.session, workspace, entry.mode ?? "agent", [
+          { type: "user", text: entry.title, context: [] },
+          {
+            type: "update",
+            update: {
+              sessionUpdate: "agent_message_chunk",
+              content: { type: "text", text: "旧回答" },
+            },
+          },
+          { type: "turn_end", stopReason: "end_turn" },
+          { type: "history", count: 3 },
+        ]);
+        session.title = entry.title;
+        return summaryOf(session);
+      }
+      if (method === "agent.events") {
+        const session = state.sessions.get(query.session);
+        if (!session) throw new Error("智能体会话不存在或已关闭。");
+        const after = Number(query.after);
+        if (session.events.length <= after)
+          await new Promise((resolve, reject) => {
+            session.waiters.push(resolve);
+            signal?.addEventListener("abort", () => reject(new Error("aborted")));
+          });
+        return {
+          session: summaryOf(session),
+          events: session.events.filter((event) => event.seq > after),
+          seq: session.events.length,
+          reset: false,
+        };
+      }
+      if (method === "agent.prompt") {
+        const session = state.sessions.get(body.session);
+        session.title ||= body.text;
+        state.emit(
+          body.session,
+          { type: "user", text: body.text, context: body.context },
+          { type: "state", state: "prompting", error: "" },
+        );
+        return summaryOf(session);
+      }
+      if (method === "agent.config") {
+        const session = state.sessions.get(body.session);
+        const optionsList = session.config.map((option) => {
+          if (option.id !== body.config) return option;
+          if (body.config === "reasoning_effort") {
+            return body.value === "off"
+              ? reasoningOption("off", ["off"])
+              : reasoningOption(body.value);
+          }
+          return { ...option, currentValue: body.value };
         });
-      return json({
-        session: summaryOf(session),
-        events: session.events.filter((event) => event.seq > after),
-        seq: session.events.length,
-        reset: false,
-      });
-    }
-    if (route === "/api/agent/prompt") {
-      const session = state.sessions.get(body.session);
-      session.title ||= body.text;
-      state.emit(
-        body.session,
-        { type: "user", text: body.text, context: body.context },
-        { type: "state", state: "prompting", error: "" },
-      );
-      return json(summaryOf(session));
-    }
-    if (route === "/api/agent/config") {
-      const session = state.sessions.get(body.session);
-      const optionsList = session.config.map((option) => {
-        if (option.id !== body.config) return option;
-        if (body.config === "reasoning_effort") {
-          return body.value === "off"
-            ? reasoningOption("off", ["off"])
-            : reasoningOption(body.value);
-        }
-        return { ...option, currentValue: body.value };
-      });
-      state.emit(body.session, { type: "configured", configOptions: optionsList });
-      return json({ ok: true });
-    }
-    if (route === "/api/agent/close") {
-      state.emit(body.session, { type: "state", state: "closed", error: "" });
-      return json({ closed: body.session });
-    }
-    if (route === "/api/agent/history/delete") {
-      state.history = state.history.filter((item) => item.id !== body.session);
-      return json({ deleted: body.session });
-    }
-    return json({ ok: true });
-  };
+        state.emit(body.session, { type: "configured", configOptions: optionsList });
+        return { ok: true };
+      }
+      if (method === "agent.close") {
+        state.emit(body.session, { type: "state", state: "closed", error: "" });
+        return { closed: body.session };
+      }
+      if (method === "agent.deleteHistory") {
+        state.history = state.history.filter((item) => item.id !== body.session);
+        return { deleted: body.session };
+      }
+      return { ok: true };
+    },
+  });
   state.posts = (endpoint) =>
     state.requests.filter(([url, body]) => url === endpoint && body).map(([, body]) => body);
   return state;
@@ -431,7 +431,7 @@ test("header has 3 direct actions without ⋯ menu, hero omits invented logo, an
   );
   assert.equal($(".ag-picker .ag-picker-label").textContent, "DeepSeek-V4.1-Flash");
   assert.equal(button("发送").disabled, true);
-  assert.equal(api.posts("/api/agent/sessions").length, 0, "no kernel process before first send");
+  assert.equal(api.posts("agent.create").length, 0, "no kernel process before first send");
   assert.equal($(".ag-chip"), null, "draft starts with no references");
 });
 
@@ -451,8 +451,8 @@ test("the plus command applies Plan in read-only and permissions can be restored
   assert.equal($(".ag-input").value, "/plan 核对冷通道设计");
   await key("Enter");
   await flush(10);
-  assert.equal(api.posts("/api/agent/sessions")[0].mode, "ask");
-  assert.equal(api.posts("/api/agent/prompt")[0].text, "/plan 核对冷通道设计");
+  assert.equal(api.posts("agent.create")[0].mode, "ask");
+  assert.equal(api.posts("agent.prompt")[0].text, "/plan 核对冷通道设计");
   assert.equal($(".ag-permission-picker").textContent.trim(), "请求批准");
   await act(async () => api.reply("s1", "已给出方案。"));
   await flush();
@@ -476,7 +476,7 @@ test("the plus command applies Plan in read-only and permissions can be restored
   assert.equal(document.activeElement, button("取消"));
   assert.match(warning.textContent, /运行智能体的账户能访问的文件，包括工作区以外的文件/);
   assert.equal(
-    api.posts("/api/agent/mode").some(({ mode }) => mode === "full"),
+    api.posts("agent.mode").some(({ mode }) => mode === "full"),
     false,
   );
   await click(button("取消"));
@@ -495,7 +495,7 @@ test("the plus command applies Plan in read-only and permissions can be restored
   await click($(".ag-permission-picker"));
   await click($(".ag-permission-menu [data-permission=agent]"));
   await flush();
-  assert.deepEqual(api.posts("/api/agent/mode"), [
+  assert.deepEqual(api.posts("agent.mode"), [
     { session: "s1", mode: "auto" },
     { session: "s1", mode: "full" },
     { session: "s1", mode: "custom" },
@@ -509,7 +509,7 @@ test("the plus command applies Plan in read-only and permissions can be restored
   await type("/goal 完成约定的检查");
   await key("Enter");
   await flush(10);
-  assert.equal(api.posts("/api/agent/prompt")[1].text, "/goal 完成约定的检查");
+  assert.equal(api.posts("agent.prompt")[1].text, "/goal 完成约定的检查");
 });
 
 test("the paperclip triggers the native file input, attaches only on send, and usage comes from the kernel", async (t) => {
@@ -534,10 +534,10 @@ test("the paperclip triggers the native file input, attaches only on send, and u
   await act(async () => input.dispatchEvent(new dom.window.Event("change", { bubbles: true })));
   assert.match($(".ag-composer .ag-chips").textContent, /local\.txt/);
   assert.equal($(".ag-input").value, "对比文件");
-  assert.equal(api.posts("/api/agent/prompt").length, 0);
+  assert.equal(api.posts("agent.prompt").length, 0);
   await key("Enter");
   await flush(20);
-  assert.deepEqual(api.posts("/api/agent/prompt")[0], {
+  assert.deepEqual(api.posts("agent.prompt")[0], {
     session: "s1",
     text: "对比文件",
     context: [],
@@ -561,13 +561,13 @@ test("Enter starts a session without implicit editor context", async (t) => {
   reset();
   await mount(t);
   await flush();
-  assert.equal(api.posts("/api/agent/prompt").length, 0);
+  assert.equal(api.posts("agent.prompt").length, 0);
 
   await type("检查冷通道温度");
   await key("Enter");
   await flush(10);
-  assert.equal(api.posts("/api/agent/sessions").length, 1);
-  assert.deepEqual(api.posts("/api/agent/prompt"), [
+  assert.equal(api.posts("agent.create").length, 1);
+  assert.deepEqual(api.posts("agent.prompt"), [
     { session: "s1", text: "检查冷通道温度", context: [] },
   ]);
   assert.deepEqual(tabs(), ["检查冷通道温度"]);
@@ -598,7 +598,7 @@ test("@ mentions add project files as chips and attach them to prompts", async (
   );
   await key("Enter");
   await flush(10);
-  assert.deepEqual(api.posts("/api/agent/prompt")[0].context, ["src/cooling.json"]);
+  assert.deepEqual(api.posts("agent.prompt")[0].context, ["src/cooling.json"]);
 });
 
 test("only retained explicit references are sent, with the editor selection snapshot", async (t) => {
@@ -640,7 +640,7 @@ test("only retained explicit references are sent, with the editor selection snap
   await type("核对片段");
   await key("Enter");
   await flush(10);
-  assert.deepEqual(api.posts("/api/agent/prompt")[0].context, [selection, directory]);
+  assert.deepEqual(api.posts("agent.prompt")[0].context, [selection, directory]);
   assert.equal($(".ag-composer .ag-chips"), null);
   assert.ok($(".ag-user .ag-chip-label"));
 });
@@ -653,7 +653,7 @@ test("model catalog supports search, model-specific settings and switching think
   await click($(".ag-picker"));
   await flush();
   assert.equal(
-    api.posts("/api/agent/sessions").length,
+    api.posts("agent.create").length,
     0,
     "preloaded catalog avoids premature session start",
   );
@@ -758,7 +758,7 @@ test("model catalog supports search, model-specific settings and switching think
   await type("分析冷通道气流");
   await key("Enter");
   await flush(10);
-  assert.deepEqual(api.posts("/api/agent/config"), [
+  assert.deepEqual(api.posts("agent.config"), [
     { session: "s1", config: "model", value: PRO_ID },
     { session: "s1", config: "reasoning_effort", value: "low" },
   ]);
@@ -778,7 +778,7 @@ test("model catalog supports search, model-specific settings and switching think
   await click(thinkingRow("高默认"));
   await flush();
   assert.equal(thinkingRow("高默认").getAttribute("aria-selected"), "true");
-  assert.deepEqual(api.posts("/api/agent/config").slice(2), [
+  assert.deepEqual(api.posts("agent.config").slice(2), [
     { session: "s1", config: "reasoning_effort", value: "off" },
     { session: "s1", config: "reasoning_effort", value: "high" },
   ]);
@@ -824,7 +824,7 @@ test("tabs, history resume and delete keep each conversation separate", async (t
   const row = $$(".ag-history .ag-menu-item").find((item) => /核算冷却塔/.test(item.textContent));
   await click(row);
   await flush(10);
-  assert.deepEqual(api.posts("/api/agent/resume"), [{ session: "h1", workspace: "project" }]);
+  assert.deepEqual(api.posts("agent.resume"), [{ session: "h1" }]);
   assert.deepEqual(tabs(), ["第一个会话", "核算冷却塔"], "resume reuses the blank tab");
   assert.match(text(), /旧回答/);
   assert.ok($(".ag-history-divider"));
@@ -836,23 +836,23 @@ test("tabs, history resume and delete keep each conversation separate", async (t
   assert.match($(".ag-history-confirm").textContent, /删除此记录？/);
   await click($(".ag-history-confirm .is-danger"));
   await flush();
-  assert.deepEqual(api.posts("/api/agent/history/delete"), [{ session: "h2" }]);
+  assert.deepEqual(api.posts("agent.deleteHistory"), [{ session: "h2" }]);
 
   const first = $$('[role="tab"]')[0];
   await click(first.querySelector(".ag-tab-close"));
   await flush();
-  assert.deepEqual(api.posts("/api/agent/close"), [{ session: "s1" }]);
+  assert.deepEqual(api.posts("agent.close"), [{ session: "s1" }]);
   assert.deepEqual(tabs(), ["核算冷却塔"]);
 });
 
 test("empty workspace explains isolation and a missing kernel disables the composer", async (t) => {
-  backend({ available: false });
+  backend({ available: false, workspace: "empty" });
   reset();
   await mount(t, { workspace: "empty" });
   await flush();
   assert.match(text(), /当前未打开项目/);
   assert.match(text(), /DeepSeek Harness 不可用/);
-  assert.match(text(), /npm install -g @deepseek-ai\/dsh/);
+  assert.match(text(), /npm --prefix desktop run setup:agent/);
   assert.equal($(".ag-input").disabled, true);
   assert.equal($(".ag-chip"), null);
   assert.equal($(".ag-input").placeholder, "有什么想问的？/ 使用命令");
@@ -875,7 +875,7 @@ test("texsys:agent-new-session event opens a fresh draft session when current ta
   assert.deepEqual(tabs(), ["检查冷站水力平衡", "新会话"]);
   assert.equal($$('[role="tab"]')[1].getAttribute("aria-selected"), "true");
   assert.ok($(".ag-hero"));
-  assert.equal(api.posts("/api/agent/sessions").length, 1);
+  assert.equal(api.posts("agent.create").length, 1);
 });
 
 test("hero empty state centers the block optically and horizontally while left-aligning text", async () => {

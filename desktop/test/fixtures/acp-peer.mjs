@@ -20,7 +20,7 @@ async function handle(method, p) {
         protocolVersion: 1,
         agentInfo: { title: "Scripted DSH", version: "test" },
         agentCapabilities: {
-          sessionCapabilities: { close: {}, resume: {} },
+          sessionCapabilities: process.env.NO_RESUME ? { close: {} } : { close: {}, resume: {} },
           promptCapabilities: { image: true },
         },
       };
@@ -34,6 +34,14 @@ async function handle(method, p) {
       return { configOptions: [{ id: p.configId, currentValue: p.value }] };
     case "session/prompt": {
       const text = p.prompt[0].text;
+      if (text === "crash") process.exit(3);
+      if (text === "echo context") {
+        update({
+          sessionUpdate: "agent_message_chunk",
+          content: { type: "text", text: JSON.stringify(p.prompt) },
+        });
+        return { stopReason: "end_turn" };
+      }
       if (text === "wait") await new Promise((resolve) => (cancel = resolve));
       if (text === "tools") {
         const file = path.join(process.cwd(), "notes.txt");

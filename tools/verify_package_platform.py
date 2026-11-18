@@ -14,6 +14,8 @@ import uuid
 
 import tomlkit
 
+from studio_probe import studio_probe
+
 
 REPO = Path(__file__).resolve().parents[1]
 
@@ -123,29 +125,26 @@ def main():
   assert upgraded["current"] and upgraded["freshness"] == "current"
   # The same IDE plugin must run each project's own version, without importing
   # its private implementation dependencies into the engineering process.
-  from texsys.studio.runtime import StudioRuntime
   studio_checks = []
-  for project, expected_version in ((a, "0.1.1"), (b, "0.1.0")):
-    studio = StudioRuntime(project)
-    try:
-      state = studio.state()
-      job = studio.submit({"plugin": "texsys:hvac", "action": "check", "options": {},
-                           "revision": state["project"]["revision"]})
+  with studio_probe() as studio:
+    for project, expected_version in ((a, "0.1.1"), (b, "0.1.0")):
+      state = studio(project, "domain.state", query={"summary": "1"})
+      job = studio(project, "domain.submitJob", body={"plugin": "texsys:hvac", "action": "check", "options": {},
+                                                     "revision": state["project"]["revision"]})
       deadline = time.monotonic() + 60
-      while time.monotonic() < deadline:
-        current = next(item for item in studio.state()["jobs"] if item["id"] == job["id"])
-        if current["state"] != "running":
+      while True:
+        jobs = studio(project, "domain.state", query={"summary": "1"})["jobs"]
+        current = next(item for item in jobs if item["id"] == job["id"])
+        if current["state"] != "running" or time.monotonic() >= deadline:
           break
         time.sleep(.05)
       assert current["state"] == "completed", current
-      response = json.loads((project / "build/studio/jobs" / job["id"] / "response.json").read_text())
+      response = current["result"]
       runtime = next(item for item in response["runtime"] if item["name"] == "hvac-dynamics")
       assert runtime["version"] == expected_version
       assert response["status"] == "pass"
       studio_checks.append({"project": project.name, "job_id": job["id"], "status": response["status"],
                             "runtime": runtime})
-    finally:
-      studio.close()
   # Use verified local cache while the registry is absent.
   offline_registry = output / "registry-offline"
   registry.rename(offline_registry)
@@ -160,17 +159,17 @@ def main():
   assert restored["result"]["assessment"] == "pass"
   assert restored["toolchain_digest"] == baseline["toolchain_digest"]
   status = cli("package", "status", project=a, json_result=True)
-  from texsys.studio.library_sources import library_index, reference_library_entry
-  index = library_index(a, "src", [])
-  sources = {item["name"]: item for item in index["sources"]}
-  assert set(sources) == {"hvac-equipment", "structure"}, sources
-  equipment = sources["hvac-equipment"]
-  selected = next(item for item in index["library"] if item.get("source") == equipment["id"] and item["owner"] is None)
-  definition = index["definitions"][selected["definition"]]
-  before_dependencies = tomlkit.parse((a / "texsys.toml").read_text())["dependencies"].unwrap()
-  before_lock = (a / "texsys.lock").read_bytes()
-  reference = reference_library_entry(a, {"folder": equipment["path"], "digest": equipment["digest"],
-                                          "entry": definition["entry"]})
+  with studio_probe() as studio:
+    index = studio(a, "domain.designIndex")
+    sources = {item["name"]: item for item in index["sources"]}
+    assert set(sources) == {"hvac-equipment", "structure"}, sources
+    equipment = sources["hvac-equipment"]
+    selected = next(item for item in index["library"] if item.get("source") == equipment["id"] and item["owner"] is None)
+    definition = index["definitions"][selected["definition"]]
+    before_dependencies = tomlkit.parse((a / "texsys.toml").read_text())["dependencies"].unwrap()
+    before_lock = (a / "texsys.lock").read_bytes()
+    reference = studio(a, "domain.library", body={"action": "reference", "folder": equipment["path"], "digest": equipment["digest"],
+                                            "entry": definition["entry"]})
   assert tomlkit.parse((a / "texsys.toml").read_text())["dependencies"].unwrap() == before_dependencies
   assert (a / "texsys.lock").read_bytes() == before_lock
   summary = {"status": "pass", "scope": "capability-package-distribution-and-project-isolation",

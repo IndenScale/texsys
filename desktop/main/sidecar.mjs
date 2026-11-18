@@ -1,9 +1,8 @@
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { realpathSync } from "node:fs";
-import { homedir } from "node:os";
-import path from "node:path";
-import { createInterface } from "node:readline";
+import { withPythonPath } from "./paths.mjs";
+import { privatePaths } from "./private-paths.mjs";
 
 const MAX_FRAME = 12 * 1024 * 1024;
 const MAX_RESULT = 256 * 1024 * 1024;
@@ -38,11 +37,24 @@ class Connection {
         resolve();
       }),
     );
-    createInterface({ input: this.child.stdout, crlfDelay: Infinity }).on("line", (line) => {
+    let fragments = [],
+      frameLength = 0;
+    this.child.stdout.on("data", (buffer) => {
+      if (this.error) return;
       try {
-        if (Buffer.byteLength(line) > MAX_FRAME)
-          throw new Error("Oversized domain response frame.");
-        this.receive(JSON.parse(line));
+        let start = 0;
+        while (start < buffer.length) {
+          const newline = buffer.indexOf(10, start);
+          const end = newline === -1 ? buffer.length : newline;
+          frameLength += end - start;
+          if (frameLength > MAX_FRAME) throw new Error("Oversized domain response frame.");
+          fragments.push(buffer.subarray(start, end));
+          if (newline === -1) break;
+          this.receive(JSON.parse(Buffer.concat(fragments, frameLength).toString("utf8")));
+          fragments = [];
+          frameLength = 0;
+          start = newline + 1;
+        }
       } catch (error) {
         this.fail(failure(error.message, "PROTOCOL_ERROR"));
         this.child.kill("SIGKILL");
@@ -146,20 +158,12 @@ export class SidecarPool {
     idlePollMs = 500,
   } = {}) {
     if (!python) throw new TypeError("A trusted texsys Python interpreter is required.");
-    this.options = { python, env, cwd, requestTimeoutMs };
+    this.options = { python, env: withPythonPath(python, env), cwd, requestTimeoutMs };
     this.idlePollMs = idlePollMs;
     this.entries = new Map();
     this.closed = false;
     this.descriptions = new Set();
-    const config = path.join(
-      path.isAbsolute(env.XDG_CONFIG_HOME ?? "")
-        ? env.XDG_CONFIG_HOME
-        : path.join(homedir(), ".config"),
-      "texsys",
-    );
-    this.protectedFiles = ["studio-ai.json", "studio-agents.json", "config.toml"].map((name) =>
-      path.join(config, name),
-    );
+    this.privatePaths = privatePaths(env);
   }
 
   async discoverPlugins() {
@@ -226,7 +230,8 @@ export class SidecarPool {
       await connection.call("workspace.attach", {
         contextId: entry.id,
         root: entry.root,
-        protectedFiles: this.protectedFiles,
+        protectedFiles: this.privatePaths.files,
+        protectedDirectories: this.privatePaths.trees,
       });
       return connection;
     } catch (error) {

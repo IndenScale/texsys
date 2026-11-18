@@ -1,19 +1,9 @@
 import fs from "node:fs";
-import os from "node:os";
+import { privatePaths } from "../private-paths.mjs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { spawn } from "node:child_process";
-import {
-  atomicWrite,
-  cacheDir,
-  canonical,
-  configDir,
-  executable,
-  historyDir,
-  object,
-  sameFile,
-  within,
-} from "./common.mjs";
+import { atomicWrite, canonical, executable, object, sameFile, within } from "./common.mjs";
 import { killGroup } from "./acp.mjs";
 
 const maxRead = 4 * 1024 * 1024;
@@ -37,16 +27,8 @@ export function scopedPath(cwd, value, { absolute = false, kind } = {}) {
         .some((part) => [".git", ".svn", ".hg"].includes(part.toLowerCase()))
     )
       throw new Error("智能体不能直接访问版本库内部目录。");
-  const protectedFiles = ["studio-ai.json", "studio-agents.json", "config.toml"].map((name) =>
-    path.join(configDir(), name),
-  );
-  const dshHome = canonical(process.env.DSH_HOME || path.join(os.homedir(), ".dsh"));
-  if (
-    protectedFiles.some((p) => sameFile(p, file)) ||
-    within(dshHome, file) ||
-    within(canonical(historyDir()), file) ||
-    within(canonical(path.join(cacheDir(), "dsh-patches")), file)
-  )
+  const { files, trees } = privatePaths();
+  if (files.some((p) => sameFile(p, file)) || trees.some((p) => within(canonical(p), file)))
     throw new Error("智能体不能访问本机 AI 设置。");
   const stat = fs.statSync(file, { throwIfNoEntry: false });
   if (kind === "directory" && !stat?.isDirectory()) throw new Error("工作目录不存在。");

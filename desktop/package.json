@@ -7,6 +7,8 @@
   "main": "entry.mjs",
   "scripts": {
     "build": "node build.mjs",
+    "package:app": "node package-app.mjs",
+    "test:package": "node test/package-smoke.mjs",
     "start": "electron .",
     "test": "node --test test/*.test.mjs",
     "setup": "node setup.mjs",

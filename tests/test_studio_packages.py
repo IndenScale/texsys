@@ -1,21 +1,17 @@
 """Retired dependency endpoints do not expose or change the project."""
 
-from io import BytesIO
-import json
-from types import SimpleNamespace
+from domain_context import attached_domain
 
 import pytest
 from typer.testing import CliRunner
 
 from texsys.cli import app
 from texsys.project import initialize_project
-from texsys.studio import server
-from texsys.studio.runtime import StudioRuntime
+from texsys.studio.sidecar import RpcError
 
 
 @pytest.mark.parametrize("installed", [False, True])
-@pytest.mark.parametrize("method", ["GET", "POST"])
-def test_retired_package_endpoint_is_unknown_and_preserves_project(tmp_path, monkeypatch, installed, method):
+def test_retired_package_method_is_unknown_and_preserves_project(tmp_path, installed):
   project = tmp_path / "project"
   initialize_project(project)
   if installed:
@@ -25,32 +21,14 @@ def test_retired_package_endpoint_is_unknown_and_preserves_project(tmp_path, mon
     manifest.write_text(manifest.read_text().replace("[project]", '[project]\nversion = "1.0"'))
     added = CliRunner().invoke(app, ["add", str(vendor), "-p", str(project)])
     assert added.exit_code == 0, added.output
-  runtime = StudioRuntime(project, plugins={})
-  monkeypatch.setattr(server, "StudioServer", lambda address, handler, terminals: handler)
-  handler_type = server.create_server(runtime, frontend=tmp_path, token="package-test")
 
   def files():
     return {path.relative_to(project).as_posix(): path.read_bytes()
             for path in project.rglob("*") if path.is_file()}
 
-  def request(authorized):
-    handler = object.__new__(handler_type)
-    handler.server = SimpleNamespace(server_port=8710)
-    handler.path = "/api/packages"
-    content = json.dumps({"action": "sync"}).encode()
-    handler.headers = {"Host": "127.0.0.1:8710", "Content-Length": str(len(content))}
-    if authorized:
-      handler.headers["X-Tex-Studio-Token"] = "package-test"
-    handler.rfile = BytesIO(content)
-    result = []
-    handler._send = lambda code, payload: result.extend([code, payload])
-    getattr(handler, "do_" + method)()
-    return result
-
-  try:
+  with attached_domain(project) as request:
     before = files()
-    assert request(False)[0] == 403
-    assert request(True) == [404, {"error": "Unknown API route."}]
+    with pytest.raises(RpcError) as missing:
+      request("domain.packages", body={"action": "sync"})
+    assert missing.value.code == "METHOD_NOT_FOUND"
     assert files() == before
-  finally:
-    runtime.close()

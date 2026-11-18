@@ -4,13 +4,12 @@ import os from "node:os";
 import path from "node:path";
 import { conflict, inside, MAX_TEXT, readFile, sha, workspacePath } from "./files.mjs";
 
+import { sharedAssets } from "./paths.mjs";
+
 const MAX_CHANGES = 2000;
 const DRAFT_LIMIT = 48 * 1024;
 const policy = JSON.parse(
-  await fs.readFile(
-    new URL("../../src/texsys/assets/distribution-policy.json", import.meta.url),
-    "utf8",
-  ),
+  await fs.readFile(path.join(sharedAssets, "distribution-policy.json"), "utf8"),
 );
 const locks = new Map();
 

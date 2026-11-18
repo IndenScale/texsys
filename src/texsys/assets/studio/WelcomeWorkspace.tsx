@@ -34,20 +34,17 @@ import { Settings, type TitlebarSettings } from "./Settings";
 import { useUserPreferences } from "./user-preferences";
 import { EmptyEditorArea } from "./EmptyEditorArea";
 import { editorGroupLockItem, editorGroupMenuItems } from "./editor-group-menu";
-import { ExplorerTree } from "./ExplorerTree";
 import { ExplorerSideSections } from "./ExplorerSideSections";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
-import { NavigatorButton, NavigatorPage, NavigatorPanel, NavigatorToolbar } from "./NavigatorPanel";
+import { NavigatorPage, NavigatorPanel } from "./NavigatorPanel";
 import { AgentPanel } from "./AgentPanel";
 import { SourceEditor, revealSourceOutline, type SourceModels } from "./SourceEditor";
 import { t } from "./i18n";
 import { closeDocumentCommand } from "./menus";
 import type { StudioLayout, WorkbenchProps } from "./sdk";
 import { Icon } from "./ui";
-import { compileExcludes } from "./file-excludes";
 import { getStudioHost } from "./studio-host";
-import type { LocalEntry, LocalFile, LocalFolder, RecentLocalEntry } from "./workspace-host";
-import type { TreeEntry } from "./workspace-model";
+import type { LocalEntry, LocalFile, RecentLocalEntry } from "./workspace-host";
 import "./welcome-workspace.css";
 
 export type WelcomeEditorState = {
@@ -56,7 +53,6 @@ export type WelcomeEditorState = {
   canSaveAs: boolean;
   canClose: boolean;
   editorTitle?: string;
-  workspaceTitle?: string;
 };
 type LocalDocument = {
   id: string;
@@ -102,7 +98,7 @@ export function WelcomeWorkspace({
   notify: (message: string, error?: boolean) => void;
   onEditorState: (state: WelcomeEditorState) => void;
 }) {
-  const { files, native } = getStudioHost().workspace;
+  const { files } = getStudioHost().workspace;
   const { editorTabs, editorActions, editorPreviewTabs } = useUserPreferences();
   const [groups, setGroups] = useState(() =>
     openEditorView([emptyEditorGroup()], primaryEditorGroup, welcomeId),
@@ -134,18 +130,10 @@ export function WelcomeWorkspace({
   const openGroup = (path?: string) =>
     editorGroupForOpen(groupsRef.current, group.id, path) ?? addGroup(group.id, "right");
   const sectionId = useId();
-  const [root, setRoot] = useState<LocalFolder>();
-  const [excluded, setExcluded] = useState<(relative: string) => boolean>(() => compileExcludes());
-  const [directories, setDirectories] = useState<Record<string, LocalEntry[]>>({});
-  const [expanded, setExpanded] = useState(() => new Set<string>());
-  const [selected, setSelected] = useState("");
-  const [treeFocus, setTreeFocus] = useState<{ path: string; token: number }>();
-  const treeFocusSequence = useRef(0);
   const [cursor, setCursor] = useState<{ line: number; column: number }>();
   const [recents, setRecents] = useState<RecentLocalEntry[]>([]);
   const [focusRecent, setFocusRecent] = useState(0);
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
-  const [rootOpen, setRootOpen] = useState(true);
   const recentSection = useRef<HTMLElement>(null);
   const models = useRef<SourceModels>(new Map());
   const sequence = useRef(0);
@@ -179,8 +167,8 @@ export function WelcomeWorkspace({
     return () => window.removeEventListener("beforeunload", preventUnload);
   }, [dirty]);
   useEffect(() => {
-    onEditorState({ dirty, canSave, canSaveAs, canClose, editorTitle, workspaceTitle: root?.name });
-  }, [dirty, canSave, canSaveAs, canClose, editorTitle, root?.name, onEditorState]);
+    onEditorState({ dirty, canSave, canSaveAs, canClose, editorTitle });
+  }, [dirty, canSave, canSaveAs, canClose, editorTitle, onEditorState]);
   useEffect(() => {
     if (!focusRecent) return;
     recentSection.current?.scrollIntoView({ block: "nearest" });
@@ -207,17 +195,6 @@ export function WelcomeWorkspace({
     } catch {
       // An unavailable history store should not prevent opening a file.
     }
-  }
-  async function openLocalFolder(folder: LocalFolder) {
-    const matcher = await files.readExcludes(folder);
-    setExcluded(() => matcher);
-    const items = await files.listFolder(folder, "", matcher);
-    setRoot(folder);
-    setDirectories({ "": items });
-    setExpanded(new Set());
-    setSelected("");
-    changeLayout({ sidebarOpen: true });
-    await remember(folder);
   }
   async function openLocalFile(handle: LocalFile) {
     const existing = await Promise.all(
@@ -255,14 +232,7 @@ export function WelcomeWorkspace({
     }
     await remember(handle);
   }
-  function openFolder() {
-    void perform(async () => {
-      const folder = await files.pickFolder();
-      if (!folder) return;
-      await openLocalFolder(folder);
-      dismissWelcome();
-    });
-  }
+  const openFolder = openProject;
   function openFile() {
     void perform(async () => {
       const handle = await files.pickFile();
@@ -271,11 +241,8 @@ export function WelcomeWorkspace({
   }
   function openRecent(handle: LocalEntry) {
     void perform(async () => {
-      if (!(await files.requestAccess(handle, "read"))) return;
-      if (handle.kind === "directory") {
-        await openLocalFolder(handle);
-        dismissWelcome();
-      } else await openLocalFile(handle);
+      if (handle.kind === "directory") await files.openRecentFolder(handle);
+      else await openLocalFile(handle);
     });
   }
   function newFile() {
@@ -293,15 +260,6 @@ export function WelcomeWorkspace({
   function showRecents() {
     showWelcome();
     setFocusRecent((previous) => previous + 1);
-  }
-  function dismissWelcome() {
-    closeTabs([welcomeId], group.id, true);
-  }
-  function refreshFolder() {
-    if (root) void perform(() => openLocalFolder(root));
-  }
-  function collapseExplorer() {
-    setExpanded(new Set());
   }
   function closeTabs(ids: string[], groupId: string, keepGroup = false, received?: LocalDocument) {
     let next = groupsRef.current;
@@ -342,7 +300,7 @@ export function WelcomeWorkspace({
       if (!handle || as) {
         handle = await files.pickSave(name);
         if (!handle) return;
-      } else if (!(await files.requestAccess(handle, "readwrite"))) return;
+      }
       if (
         current.handle &&
         (await files.sameEntry(current.handle, handle)) &&
@@ -371,20 +329,6 @@ export function WelcomeWorkspace({
         ),
       );
       await remember(handle);
-      if (root && (!current.handle || as)) {
-        // A newly saved file may belong to a directory already expanded in the Explorer.
-        const path = await files.resolve(root, handle).catch(() => null);
-        if (path) {
-          const parent = path.slice(0, -1).join("/");
-          if (Object.hasOwn(directories, parent)) {
-            const folder = parent ? handles.get(parent) : root;
-            if (folder?.kind === "directory") {
-              const items = await files.listFolder(folder, parent, excluded).catch(() => undefined);
-              if (items) setDirectories((previous) => ({ ...previous, [parent]: items }));
-            }
-          }
-        }
-      }
     });
   }
 
@@ -432,34 +376,6 @@ export function WelcomeWorkspace({
     return () => window.removeEventListener("keydown", onSaveKey, true);
   });
 
-  const tree: TreeEntry[] = [];
-  const handles = new Map<string, LocalEntry>();
-  function walk(parent: string, depth: number) {
-    for (const handle of Object.hasOwn(directories, parent) ? directories[parent] : []) {
-      const path = parent ? parent + "/" + handle.name : handle.name;
-      const directory = handle.kind === "directory";
-      tree.push({ path, name: handle.name, depth, directory });
-      handles.set(path, handle);
-      if (directory && expanded.has(path)) walk(path, depth + 1);
-    }
-  }
-  walk("", 0);
-  function toggle(path: string) {
-    const handle = handles.get(path);
-    if (handle?.kind !== "directory") return;
-    if (expanded.has(path)) {
-      setExpanded((previous) => new Set([...previous].filter((item) => item !== path)));
-      return;
-    }
-    void perform(async () => {
-      if (!Object.hasOwn(directories, path)) {
-        const children = await files.listFolder(handle, path, excluded);
-        setDirectories((previous) => ({ ...previous, [path]: children }));
-      }
-      setExpanded((previous) => new Set(previous).add(path));
-    });
-  }
-
   const action = (icon: string, label: string, run: () => void, localize = true) => (
     <button className="welcome-link" type="button" disabled={busy} onClick={run}>
       <Icon name={icon} size={17} />
@@ -479,14 +395,13 @@ export function WelcomeWorkspace({
       </div>
     </details>
   );
-  type LocalTransfer = { document?: LocalDocument; view: EditorView; root?: LocalFolder };
-  useIncomingEditor<LocalTransfer>(({ document, view, root }) => {
+  type LocalTransfer = { document?: LocalDocument; view: EditorView };
+  useIncomingEditor<LocalTransfer>(({ document, view }) => {
     if (document) {
       setDocuments([document]);
       if (!document.handle) sequence.current += 1;
     }
     setGroups(openEditorView([emptyEditorGroup()], primaryEditorGroup, view.path, view));
-    if (root) void perform(() => openLocalFolder(root));
   });
   function tabsFor(group: EditorGroup) {
     return orderedEditorViews(group.views).flatMap((view) => {
@@ -508,35 +423,6 @@ export function WelcomeWorkspace({
           action: { label: t("关闭 {0}", { 0: label }), icon: "close" },
         },
       ];
-    });
-  }
-  function revealLocal(doc: LocalDocument) {
-    if (!root || !doc.handle) return;
-    const handle = doc.handle;
-    void perform(async () => {
-      const path = await files.resolve(root, handle);
-      if (!path) {
-        notify(t("此文件不在当前打开的文件夹中。"), true);
-        return;
-      }
-      const open = new Set<string>();
-      const listing: Record<string, LocalEntry[]> = {};
-      let parent = "";
-      let folder: LocalFolder = root;
-      for (const segment of path.slice(0, -1)) {
-        folder = await files.childFolder(folder, segment);
-        parent = parent ? `${parent}/${segment}` : segment;
-        open.add(parent);
-        listing[parent] = await files.listFolder(folder, parent, excluded);
-      }
-      setDirectories((previous) => ({ ...previous, ...listing }));
-      setExpanded((previous) => new Set([...previous, ...open]));
-      setWorkspaceOpen(true);
-      setRootOpen(true);
-      const relative = path.join("/");
-      setSelected(relative);
-      setTreeFocus({ path: relative, token: ++treeFocusSequence.current });
-      changeLayout({ explorerFolders: true, sidebarOpen: true, sidebarActivity: "explorer" });
     });
   }
   function toggleGroupLock(id: string) {
@@ -561,7 +447,7 @@ export function WelcomeWorkspace({
       if (!tab) return;
       openEditorWindow<LocalTransfer>(
         "empty",
-        { document: doc, view: tab.view, root },
+        { document: doc, view: tab.view },
         move
           ? () => {
               const current = documentsRef.current.find((item) => item.id === tab.id);
@@ -625,18 +511,7 @@ export function WelcomeWorkspace({
       closeRight: tab && close(tabs.slice(index + 1)),
       closeSaved: close(tabs.filter((entry) => !entry.dirty && (!entry.doc || entry.doc.handle))),
       closeAll: close(tabs),
-      copyRelativePath: doc?.handle
-        ? () => {
-            if (!root) return copyEditorPath(doc.name, notify);
-            void files
-              .resolve(root, doc.handle!)
-              .then((path) => {
-                if (path) copyEditorPath(path.join("/"), notify);
-                else notify(t("此文件不在当前打开的文件夹中。"), true);
-              })
-              .catch((error) => notify(String(error), true));
-          }
-        : undefined,
+      copyRelativePath: doc?.handle ? () => copyEditorPath(doc.name, notify) : undefined,
       reopen:
         tab && doc && /\.(md|markdown)$/i.test(doc.name)
           ? () => {
@@ -659,7 +534,6 @@ export function WelcomeWorkspace({
               );
             }
           : undefined,
-      revealExplorer: doc?.handle && root ? () => revealLocal(doc) : undefined,
       keep: tab?.view.transient
         ? () =>
             setGroups((previous) => updateEditorView(previous, group.id, id, { transient: false }))
@@ -757,7 +631,6 @@ export function WelcomeWorkspace({
                 {action("new-file", "新建文本文件", newFile)}
                 {action("file", "打开文件…", openFile)}
                 {action("folder", "打开文件夹…", openFolder)}
-                {!native && action("grid", "打开已启动的项目", openProject)}
               </section>
               <section
                 className="welcome-recents"
@@ -797,10 +670,8 @@ export function WelcomeWorkspace({
               {guide(
                 "sparkles",
                 "开始使用 Tex Studio",
-                native
-                  ? "打开工程目录后可使用工程检查、模型和专业图纸。"
-                  : "打开已启动的工程，即可使用工程检查、模型和专业图纸。",
-                action("grid", native ? "打开文件夹…" : "打开已启动的项目", openProject),
+                "打开工程目录后可使用工程检查、模型和专业图纸。",
+                action("folder", "打开文件夹…", openProject),
               )}
               {guide(
                 "folder",
@@ -906,71 +777,22 @@ export function WelcomeWorkspace({
                       <span className="core-tree-twistie" aria-hidden="true">
                         <Icon name="chevron" size={12} expanded={workspaceOpen} />
                       </span>
-                      <span>{root ? t("工作区") : t("无打开的文件夹")}</span>
+                      <span>{t("无打开的文件夹")}</span>
                     </button>
-                    {workspaceOpen && root && (
-                      <NavigatorToolbar
-                        className="core-workspace-tools"
-                        role="toolbar"
-                        aria-label={t("项目文件操作")}
-                      >
-                        <NavigatorButton
-                          label={t("新建文本文件")}
-                          icon="new-file"
-                          disabled={busy}
-                          onClick={newFile}
-                        />
-                        <NavigatorButton
-                          label={t("刷新资源")}
-                          icon="refresh"
-                          disabled={busy}
-                          onClick={refreshFolder}
-                        />
-                        <NavigatorButton
-                          label={t("全部折叠")}
-                          icon="collapse"
-                          disabled={busy}
-                          onClick={collapseExplorer}
-                        />
-                      </NavigatorToolbar>
-                    )}
                   </div>
-                  {workspaceOpen &&
-                    (root ? (
-                      tree.length ? (
-                        <ExplorerTree
-                          entries={tree}
-                          root={{
-                            name: root.name,
-                            expanded: rootOpen,
-                            toggle: () => setRootOpen(!rootOpen),
-                          }}
-                          expanded={expanded}
-                          selected={selected}
-                          focusRequest={treeFocus}
-                          select={setSelected}
-                          toggle={toggle}
-                          open={(path) => {
-                            const handle = handles.get(path);
-                            if (handle?.kind === "file") void perform(() => openLocalFile(handle));
-                          }}
-                        />
-                      ) : (
-                        <p className="welcome-explorer-note">{t("此文件夹为空。")}</p>
-                      )
-                    ) : (
-                      <>
-                        <p className="welcome-explorer-note">{t("尚未打开文件夹")}</p>
-                        <div className="welcome-explorer-actions">
-                          <button className="core-primary" disabled={busy} onClick={openFolder}>
-                            {t("打开文件夹")}
-                          </button>
-                          <button className="core-primary" onClick={showRecents}>
-                            {t("打开最近的文件")}
-                          </button>
-                        </div>
-                      </>
-                    ))}
+                  {workspaceOpen && (
+                    <>
+                      <p className="welcome-explorer-note">{t("尚未打开文件夹")}</p>
+                      <div className="welcome-explorer-actions">
+                        <button className="core-primary" disabled={busy} onClick={openFolder}>
+                          {t("打开文件夹")}
+                        </button>
+                        <button className="core-primary" onClick={showRecents}>
+                          {t("打开最近的文件")}
+                        </button>
+                      </div>
+                    </>
+                  )}
                 </>
               )}
               <ExplorerSideSections
@@ -1004,7 +826,7 @@ export function WelcomeWorkspace({
                 <Icon name={coreItems.find((item) => item.id === id)?.icon ?? "files"} size={26} />
                 <p>{t(activityEmptyHints[id])}</p>
                 <button className="core-primary" onClick={openProject}>
-                  {native ? t("打开文件夹…") : t("打开已启动的项目")}
+                  {t("打开文件夹…")}
                 </button>
               </div>
             </NavigatorPage>

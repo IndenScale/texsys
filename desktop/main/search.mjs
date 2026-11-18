@@ -57,10 +57,11 @@ function validate(query, options, replacement) {
   )
     throw new Error("替换内容必须是不超过 4000 字符的文本。");
 }
-async function matcher(query, options) {
+async function matcher(query, options, onReady) {
   if (options.regex) {
     const { createPCRE2, FLAGS } = await import("pcre2-wasm");
     const engine = await createPCRE2();
+    onReady?.();
     let expression = query;
     // Bare Python Unicode/ascii directives select the PCRE character-property mode.
     let flags = FLAGS.UTF | FLAGS.UCP | (options.case_sensitive ? 0 : FLAGS.CASELESS);
@@ -143,9 +144,9 @@ const titleCase = (text) =>
     .toLowerCase()
     .replace(/(^|[^\p{L}])(\p{L})/gu, (_m, prefix, char) => prefix + char.toUpperCase());
 
-export async function scan(ctx, query, options, replacement) {
+export async function scan(ctx, query, options, replacement, onMatcherReady) {
   validate(query, options, replacement);
-  const compiled = await matcher(query, options);
+  const compiled = await matcher(query, options, onMatcherReady);
   try {
     const listing = await listFiles(ctx, { metadata: false });
     const include = filterPaths(options.include),
@@ -290,12 +291,17 @@ async function boundedScan(ctx, query, options, replacement) {
   let timer, abort;
   try {
     return await new Promise((resolve, reject) => {
-      timer = setTimeout(() => reject(new Error(TIMEOUT)), 2000);
+      // Worker startup and WASM initialization are bounded independently of user expressions.
+      timer = setTimeout(() => reject(new Error("搜索引擎启动超时，请稍后重试。")), 15000);
       abort = () => reject(ctx.signal.reason);
       ctx.signal?.addEventListener("abort", abort, { once: true });
-      worker.once("message", (message) =>
-        message.error ? reject(new Error(message.error)) : resolve(message.result),
-      );
+      worker.on("message", (message) => {
+        if (message.ready) {
+          clearTimeout(timer);
+          timer = setTimeout(() => reject(new Error(TIMEOUT)), 2000);
+        } else if (message.error) reject(new Error(message.error));
+        else resolve(message.result);
+      });
       worker.once("error", reject);
       worker.once("exit", (code) => reject(new Error("搜索进程已退出 (" + code + ")。")));
     });

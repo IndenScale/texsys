@@ -31,7 +31,7 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 24
 
       - name: Synchronize locked Python environment
         run: uv sync --locked
@@ -54,13 +54,23 @@ jobs:
           node node_modules/markdownlint-cli2/markdownlint-cli2.mjs "**/*.md"
           node --test tools/markdownlint-rules/no-python-pip-commands.test.cjs
 
+      - name: Install the desktop runtime and build the renderer
+        run: |
+          npm --prefix desktop ci --ignore-scripts --no-audit --no-fund
+          npm --prefix desktop run setup
+          npm --prefix desktop run setup:agent
+          npm --prefix desktop run build
+
       - name: Test Studio hosts, workbenches, localization and engineering geometry
-        run: node --test tools/test_*.mjs
+        run: node --test tools/test_*.mjs desktop/test/*.test.mjs
+
+      - name: Verify the native desktop workflow
+        run: xvfb-run -a npm --prefix desktop run test:desktop
 
       - name: Check TypeScript
         run: |
           node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck packages/hvac-graphics/src/texsys_hvac_graphics/assets/*.ts packages/hvac-graphics/src/texsys_hvac_graphics/assets/*.tsx
-          node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck src/texsys/assets/studio/*.ts src/texsys/assets/studio/*.tsx src/texsys/assets/studio/agent/*.tsx packages/studio-hvac/src/texsys_studio_hvac/assets/*.tsx
+          node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck src/texsys/assets/studio/*.ts src/texsys/assets/studio/*.tsx src/texsys/assets/studio/agent/*.tsx desktop/renderer/init.ts desktop/preload.ts packages/studio-hvac/src/texsys_studio_hvac/assets/*.tsx
 
       - name: Verify public examples
         run: |

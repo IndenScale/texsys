@@ -1,11 +1,14 @@
 from pathlib import Path
 
+from domain_context import attached_domain
 import pytest
 from preview_records import preview_record
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdShade
 
 from texsys.geometry import Box
 from texsys.project import ProjectError, initialize_project
+from texsys.studio.resources import file_version
+from texsys.studio.runtime import Conflict
 from texsys.studio.scene import ScenePreview
 from texsys.usd_brep import write_box_scene
 
@@ -161,31 +164,26 @@ def test_multiple_scenes_require_explicit_selection(tmp_path):
 
 
 def test_current_scene_uses_edited_file_and_does_not_change_recorded_snapshot(tmp_path):
-  from texsys.studio.files import file_operation, project_file
-
   initialize_project(tmp_path)
   file = tmp_path / "build/scene.usda"
   _cube(file, 4)
   report = preview_record(tmp_path, "one", (("scene", "build/scene.usda", {"kind": "scene"}),))
   snapshot = tmp_path / report["artifacts"][0]["stored_path"]
   original = snapshot.read_bytes()
-  document = project_file(tmp_path, "build/scene.usda", "build")
-  updated = file_operation(tmp_path, "build", {"action": "save", "path": "build/scene.usda", "version": document["version"],
-                                              "content": document["content"].replace("double size = 4", "double size = 8")})
+  file.write_text(file.read_text().replace("double size = 4", "double size = 8"))
+  updated_version = file_version(file)
   preview = ScenePreview(tmp_path, "build")
-  current = preview.read_file("build/scene.usda", version=updated["version"])
+  current = preview.read_file("build/scene.usda", version=updated_version)
   assert current["objects"][0]["points"][0] == (-4, -4, -4)
-  assert current["version"] == updated["version"] and "artifact" not in current
+  assert current["version"] == updated_version and "artifact" not in current
   assert "current" not in current and "freshness" not in current
-  assert preview.read_file("build/scene.usda", current["revision"], version=updated["version"])["status"] == "unchanged"
+  assert preview.read_file("build/scene.usda", current["revision"], version=updated_version)["status"] == "unchanged"
   assert snapshot.read_bytes() == original
   historical = preview.read(run="one", target="test:preview", artifact="scene")
   assert historical["objects"][0]["points"][0] == (-2, -2, -2)
 
 
 def test_unsaved_usda_preview_uses_memory_and_relative_public_dependencies(tmp_path):
-  from texsys.studio.files import project_file
-  from texsys.studio.runtime import Conflict
 
   initialize_project(tmp_path)
   _cube(tmp_path / "build/asset.usda", 4)
@@ -194,7 +192,8 @@ def test_unsaved_usda_preview_uses_memory_and_relative_public_dependencies(tmp_p
   UsdGeom.SetStageUpAxis(scene, UsdGeom.Tokens.z)
   scene.GetRootLayer().subLayerPaths.append("asset.usda")
   scene.Save()
-  document = project_file(tmp_path, "build/main.usda", "build")
+  file = tmp_path / "build/main.usda"
+  document = {"content": file.read_text(), "version": file_version(file)}
   unchanged = (tmp_path / "build/main.usda").read_bytes()
   content = document["content"] + '\nover "Cube" {\n  double size = 10\n}\n'
   preview = ScenePreview(tmp_path, "build")
@@ -226,14 +225,8 @@ def test_current_and_unsaved_scenes_cannot_reference_private_build_storage(tmp_p
     preview.read_file("build/" + dependency)
 
 
-def test_current_scene_http_uses_file_version_and_previews_buffer_without_writing(tmp_path, monkeypatch):
-  from io import BytesIO
-  import json
-  from types import SimpleNamespace
-
-  from texsys.project import inspect_project
-  from texsys.studio import scene, server
-  from texsys.studio.files import project_file
+def test_scene_rpc_uses_file_version_and_previews_buffer_without_writing(tmp_path, monkeypatch):
+  from texsys.studio import scene
 
   initialize_project(tmp_path)
   file = tmp_path / "build/scene.usda"
@@ -241,7 +234,7 @@ def test_current_scene_http_uses_file_version_and_previews_buffer_without_writin
   stage = Usd.Stage.Open(str(file))
   stage.GetPrimAtPath("/Cube").CreateAttribute("thickness", Sdf.ValueTypeNames.Double).Set(0.5)
   stage.Save()
-  document = project_file(tmp_path, "build/scene.usda", "build")
+  version = file_version(file)
   before = (tmp_path / "build/scene.usda").read_bytes()
   calls = []
   geometry = scene._geometry
@@ -251,60 +244,37 @@ def test_current_scene_http_uses_file_version_and_previews_buffer_without_writin
     return geometry(*args)
 
   monkeypatch.setattr(scene, "_geometry", observed_geometry)
-  monkeypatch.setattr(server, "StudioServer", lambda address, handler, terminals: handler)
-  inspected = inspect_project(tmp_path)
-  runtime = SimpleNamespace(root=tmp_path, project=inspected, build=inspected.build)
-  handler_type = server.create_server(runtime, frontend=tmp_path, token="scene-test")
-
-  def request(path, body=None, authorized=True):
-    handler = object.__new__(handler_type)
-    handler.server = SimpleNamespace(server_port=8710)
-    handler.path = path
-    handler.headers = {"Host": "127.0.0.1:8710", **({"X-Tex-Studio-Token": "scene-test"} if authorized else {})}
-    result = []
-    handler._send = lambda code, payload: result.extend([code, payload])
-    if body is None:
-      handler.do_GET()
-    else:
-      payload = json.dumps(body).encode()
-      handler.headers["Content-Length"] = str(len(payload))
-      handler.rfile = BytesIO(payload)
-      handler.do_POST()
-    return result
-
-  url = "/api/scene?path=build/scene.usda&version=" + document["version"]
-  current = request(url + "&view=geometry")
-  assert current[0] == 200 and current[1]["status"] == "ready"
-  assert current[1]["version"] == document["version"]
-  assert current[1]["properties_deferred"] is True
-  assert "properties" not in current[1]["objects"][0]
-  expected = {"path": "build/scene.usda", "version": document["version"], "revision": current[1]["revision"], "ids": ["/Cube"]}
-  assert request("/api/scene/properties", expected, authorized=False)[0] == 403
-  code, details = request("/api/scene/properties", expected)
-  assert code == 200 and details["revision"] == current[1]["revision"]
-  full = request(url)[1]
-  assert details["properties"]["/Cube"] == full["objects"][0]["properties"]
-  assert details["properties"]["/Cube"]["thickness"]["value"] == 0.5
-  assert request("/api/scene/properties", {**expected, "revision": "stale"})[0] == 409
-  assert request("/api/scene/properties", {**expected, "ids": ["/missing"]})[0] == 400
-  conditional = url + "&view=geometry&revision=" + current[1]["revision"]
-  assert request(conditional)[1]["status"] == "unchanged"
-  assert len(calls) == 1
-  content = document["content"].replace("double size = 4", "double size = 12")
-  draft = {"path": "build/scene.usda", "version": document["version"], "content": content}
-  assert request("/api/scene", draft, authorized=False)[0] == 403
-  memory = request("/api/scene", draft)
-  assert memory[0] == 200 and memory[1]["objects"][0]["points"][0] == (-6, -6, -6)
-  assert memory[1]["objects"][0]["properties"]["thickness"]["value"] == 0.5
-  assert request(conditional)[1]["status"] == "unchanged"
-  assert len(calls) == 2
-  assert (tmp_path / "build/scene.usda").read_bytes() == before
-  assert request("/api/scene?path=build/scene.usda&version=stale")[0] == 409
+  with attached_domain(tmp_path) as request:
+    query = {"path": "build/scene.usda", "version": version}
+    current = request("domain.scene", query={**query, "view": "geometry"})
+    assert current["status"] == "ready" and current["version"] == version
+    assert current["properties_deferred"] is True
+    assert "properties" not in current["objects"][0]
+    expected = {**query, "revision": current["revision"], "ids": ["/Cube"]}
+    details = request("domain.sceneProperties", body=expected)
+    assert details["revision"] == current["revision"]
+    full = request("domain.scene", query=query)
+    assert details["properties"]["/Cube"] == full["objects"][0]["properties"]
+    assert details["properties"]["/Cube"]["thickness"]["value"] == 0.5
+    with pytest.raises(Conflict):
+      request("domain.sceneProperties", body={**expected, "revision": "stale"})
+    with pytest.raises(ProjectError):
+      request("domain.sceneProperties", body={**expected, "ids": ["/missing"]})
+    conditional = {**query, "view": "geometry", "revision": current["revision"]}
+    assert request("domain.scene", query=conditional)["status"] == "unchanged"
+    assert len(calls) == 1
+    content = file.read_text().replace("double size = 4", "double size = 12")
+    draft = request("domain.sceneDraft", body={**query, "content": content})
+    assert draft["objects"][0]["points"][0] == (-6, -6, -6)
+    assert draft["objects"][0]["properties"]["thickness"]["value"] == 0.5
+    assert request("domain.scene", query=conditional)["status"] == "unchanged"
+    assert len(calls) == 2 and file.read_bytes() == before
+    with pytest.raises(Conflict):
+      request("domain.scene", query={**query, "version": "stale"})
 
 
 def test_cached_scene_reloads_when_only_a_sublayer_changes(tmp_path, monkeypatch):
   from texsys.studio import scene
-  from texsys.studio.runtime import Conflict
 
   initialize_project(tmp_path)
   layer = tmp_path / "build/layer.usda"

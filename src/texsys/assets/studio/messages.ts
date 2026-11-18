@@ -28,8 +28,8 @@ export const englishMessages: Record<string, string> = {
   "界面和源码编辑器在重新加载工作台后切换语言。":
     "The interface and source editor switch languages after the workbench reloads.",
   应用并重新加载: "Apply and Reload",
-  "无法在此浏览器中保存显示语言。": "Could not save the display language in this browser.",
-  "改动保存在此浏览器。": "Changes are saved in this browser.",
+  "无法保存 Tex Studio 的显示语言。": "Could not save the Tex Studio display language.",
+  "改动保存在本机的 Tex Studio 中。": "Changes are saved in Tex Studio on this device.",
   "后台进程已退出（退出码 {0}）。请查看任务日志。": "Worker exited with code {0}; inspect its log.",
   "部件库文件夹必须包含 texsys.toml：{0}": "Library folder must contain texsys.toml: {0}",
   "已安装的包中缺少引用的条目：{0}": "Referenced entry is absent from the installed package: {0}",
@@ -124,7 +124,7 @@ export const englishMessages: Record<string, string> = {
   删除固定机位: "Delete saved camera view",
   机位名称: "View name",
   "已有同名机位。": "A camera view already has this name.",
-  "无法在此浏览器保存固定机位。": "Could not save camera views in this browser.",
+  "无法在本机保存固定机位。": "Could not save camera views on this device.",
   等轴测: "Isometric",
   俯视: "Top",
   正视: "Front",
@@ -259,8 +259,8 @@ export const englishMessages: Record<string, string> = {
   库来源: "Library source",
   库目录路径: "Library folder path",
   添加: "Add",
-  "输入包含 texsys.toml 的库目录。目录在此浏览器中保存。":
-    "Enter a library folder containing texsys.toml. Folders are saved in this browser.",
+  "输入包含 texsys.toml 的库目录。所选目录保存在本机的 Tex Studio 中。":
+    "Enter a library folder containing texsys.toml. Selected folders are saved in Tex Studio on this device.",
   移除库目录: "Remove library folder",
   无法读取库目录: "Unable to read library folder",
   "此库目录已经添加。": "This library folder has already been added.",
@@ -1985,7 +1985,8 @@ export const englishMessages: Record<string, string> = {
   "当前未打开项目，可直接提问讨论": "No project is open; ask questions or discuss ideas",
   智能体只在独立缓存目录中工作: "The agent works only in a separate cache folder",
   "DeepSeek Harness 不可用": "DeepSeek Harness is unavailable",
-  "安装后重新打开面板：": "Install it, then reopen the panel: ",
+  "在 Tex Studio 源码目录运行以下命令，再重新打开面板。":
+    "Run this command from the Tex Studio source directory, then reopen the panel.",
   "最多同时打开 {count} 个会话，请先关闭不用的会话。":
     "At most {count} sessions can be open. Close one you no longer need.",
   提供方: "Provider",

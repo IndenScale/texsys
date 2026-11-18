@@ -1,16 +1,15 @@
 import json
-from io import BytesIO
-from types import SimpleNamespace
 
 import pytest
 import tomllib
 
+from domain_context import attached_domain
+
 from texsys.dependencies import add_dependency, lock_project
 from texsys.project import ProjectError, initialize_project
-from texsys.studio import server
 from texsys.studio.design import design_index
 from texsys.studio.library_sources import library_index, reference_library_entry
-from texsys.studio.runtime import StudioRuntime
+from texsys.studio.sidecar import RpcError
 
 
 def write_manifest(root, text):
@@ -155,49 +154,24 @@ def test_library_selection_requires_cli_import_and_never_updates_dependencies(tm
   assert library_index(project, "src", [])["references"][0]["state"] == "current"
 
 
-def test_library_api_requires_session_and_exposes_locked_reference(tmp_path, monkeypatch):
+def test_library_rpc_requires_context_and_exposes_locked_reference(tmp_path):
   project, vendor = tmp_path / "project", tmp_path / "vendor"
   initialize_project(project)
   create_vendor(vendor)
-  runtime = StudioRuntime(project, plugins={})
-  monkeypatch.setattr(server, "StudioServer", lambda address, handler, terminals: handler)
-  handler_type = server.create_server(runtime, frontend=tmp_path, token="catalog-test")
-
-  def request(body=None, authorized=True):
-    handler = object.__new__(handler_type)
-    handler.server = SimpleNamespace(server_port=8710)
-    handler.headers = {"Host": "127.0.0.1:8710"}
-    if authorized:
-      handler.headers["X-Tex-Studio-Token"] = "catalog-test"
-    result = []
-    handler._send = lambda code, payload: result.extend([code, payload])
-    if body is None:
-      handler.path = "/api/design-index"
-      handler.do_GET()
-    else:
-      handler.path = "/api/library"
-      payload = json.dumps(body).encode()
-      handler.headers["Content-Length"] = str(len(payload))
-      handler.rfile = BytesIO(payload)
-      handler.do_POST()
-    return result
-
-  try:
+  with attached_domain(project) as request:
     operation = {"action": "index", "folders": [str(vendor)]}
-    assert request(operation, authorized=False)[0] == 403
-    status, index = request(operation)
-    assert status == 200 and not index["references"]
+    with pytest.raises(RpcError, match="Unknown or released workspace"):
+      request("domain.library", contextId="unknown", body=operation)
+    index = request("domain.library", body=operation)
+    assert not index["references"]
     add_dependency(project, vendor, "1.0")
-    status, record = request({"action": "reference", "folder": str(vendor),
-                              "digest": index["sources"][0]["digest"], "entry": "src/library/models.json#pump-80"})
-    assert status == 200 and record["version"] == "1.0"
-    status, index = request()
-    assert status == 200 and index["sources"][0]["locked"]
-  finally:
-    runtime.close()
+    record = request("domain.library", body={"action": "reference", "folder": str(vendor),
+                     "digest": index["sources"][0]["digest"], "entry": "src/library/models.json#pump-80"})
+    assert record["version"] == "1.0"
+    assert request("domain.designIndex")["sources"][0]["locked"]
 
 
-def test_design_index_layouts_envelope_and_design_api_edits(tmp_path, monkeypatch):
+def test_design_index_layouts_envelope_and_design_rpc_edits(tmp_path):
   project = tmp_path / "project"
   initialize_project(project)
   module_dir = project / "src/library/modules/pump"
@@ -223,33 +197,18 @@ def test_design_index_layouts_envelope_and_design_api_edits(tmp_path, monkeypatc
     "components": {"Plant": {}},
   }))
 
-  runtime = StudioRuntime(project, plugins={})
-  monkeypatch.setattr(server, "StudioServer", lambda address, handler, terminals: handler)
-  handler_type = server.create_server(runtime, frontend=tmp_path, token="design-test")
+  with attached_domain(project) as request:
+    def post_design(body):
+      return request("domain.design", body=body)
 
-  def post_design(body):
-    handler = object.__new__(handler_type)
-    handler.server = SimpleNamespace(server_port=8710)
-    handler.headers = {"Host": "127.0.0.1:8710", "X-Tex-Studio-Token": "design-test"}
-    result = []
-    handler._send = lambda code, payload: result.extend([code, payload])
-    handler.path = "/api/design"
-    payload = json.dumps(body).encode()
-    handler.headers["Content-Length"] = str(len(payload))
-    handler.rfile = BytesIO(payload)
-    handler.do_POST()
-    return result
-
-  try:
     index = design_index(project, "src")
     pump = index["definitions"]["src/library/modules/pump/pump.sdl.json#Pump"]
     assert pump["module_package"]["name"] == "端吸泵"
     assert pump["envelope_m"] == [1.2, 0.5, 0.8]
     assert index["layouts"] == []
 
-    status, inspected = post_design({"action": "inspect", "source": "system.sdl.json"})
-    assert status == 200
-    status, planned = post_design({
+    inspected = post_design({"action": "inspect", "source": "system.sdl.json"})
+    planned = post_design({
       "action": "plan",
       "request": {
         "version": 1,
@@ -263,10 +222,10 @@ def test_design_index_layouts_envelope_and_design_api_edits(tmp_path, monkeypatc
         ],
       },
     })
-    assert status == 200 and planned["status"] == "pass"
+    assert planned["status"] == "pass"
     assert not (project / "src/system.sdl.json").read_text().count("P1")
 
-    status, applied = post_design({
+    applied = post_design({
       "action": "edit",
       "request": {
         "version": 1,
@@ -280,11 +239,11 @@ def test_design_index_layouts_envelope_and_design_api_edits(tmp_path, monkeypatc
         ],
       },
     })
-    assert status == 200 and applied["applied"] is True
+    assert applied["applied"] is True
 
-    status, layout_state = post_design({"action": "inspect", "source": "room.placement.json"})
-    assert status == 200 and layout_state["document"] is None
-    status, created = post_design({
+    layout_state = post_design({"action": "inspect", "source": "room.placement.json"})
+    assert layout_state["document"] is None
+    created = post_design({
       "action": "edit",
       "request": {
         "version": 1,
@@ -300,9 +259,9 @@ def test_design_index_layouts_envelope_and_design_api_edits(tmp_path, monkeypatc
         ],
       },
     })
-    assert status == 200 and created["applied"] is True
+    assert created["applied"] is True
 
-    status, bad = post_design({
+    bad = post_design({
       "action": "edit",
       "request": {
         "version": 1,
@@ -311,7 +270,7 @@ def test_design_index_layouts_envelope_and_design_api_edits(tmp_path, monkeypatc
         "operations": [{"op": "place", "id": "Unknown", "placement": {"state": "fixed", "position": [0, 0, 0]}}],
       },
     })
-    assert status == 200 and bad["status"] == "fail" and bad["diagnostics"][0]["rule"] == "L017"
+    assert bad["status"] == "fail" and bad["diagnostics"][0]["rule"] == "L017"
 
     refreshed = design_index(project, "src")
     assert refreshed["layouts"] == [{
@@ -320,5 +279,3 @@ def test_design_index_layouts_envelope_and_design_api_edits(tmp_path, monkeypatc
       "frame": {"reference": "L01/Plant", "units": "m", "up_axis": "Z"},
       "placements": {"P1": "fixed"},
     }]
-  finally:
-    runtime.close()

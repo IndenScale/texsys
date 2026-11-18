@@ -548,10 +548,14 @@ function Studio({
     : coreHistory.active
       ? coreHistory.editorTitle
       : historyStates[active]?.editorTitle;
+  const workspaceName = state?.project.name ?? (emptyWorkspace ? t("欢迎") : t("打开项目中"));
+  const windowTitle =
+    editorTitle && editorTitle !== workspaceName
+      ? `${workspaceName} — ${editorTitle}`
+      : workspaceName;
   useEffect(() => {
-    const workspaceTitle = `${t("工作区")} — Tex Studio`;
-    document.title = editorTitle ? `${editorTitle} — ${workspaceTitle}` : workspaceTitle;
-  }, [editorTitle, locale]);
+    document.title = `${windowTitle} — Tex Studio`;
+  }, [windowTitle]);
   const professionalVisible = !coreHistory.active || layout.sidebarActivity === "instances";
   const activePlugin = state?.plugins.find((plugin) => plugin.id === active)?.id;
   const professionalRevision = state?.project.revision;
@@ -925,25 +929,15 @@ function Studio({
       label: t(group.label),
       items: (group.id === "run"
         ? [...(activeRunCommands ?? []), ...group.items]
-        : workspaceHost.native && group.id === "file"
+        : group.id === "file"
           ? group.items.flatMap((item) =>
               item.id === "file.open"
                 ? [item, { id: "file.openProject", label: "打开文件夹…", icon: "folder" }]
                 : [item],
             )
-          : emptyWorkspace && group.id === "file"
-            ? group.items.flatMap((item) =>
-                item.id === "file.open"
-                  ? [
-                      item,
-                      { id: "file.openFolder", label: "打开文件夹…", icon: "folder" },
-                      { id: "file.openProject", label: "打开已启动的项目", icon: "grid" },
-                    ]
-                  : [item],
-              )
-            : emptyWorkspace && group.id === "help"
-              ? [{ id: "help.welcome", label: "显示欢迎页", icon: "sparkles" }, ...group.items]
-              : group.items
+          : emptyWorkspace && group.id === "help"
+            ? [{ id: "help.welcome", label: "显示欢迎页", icon: "sparkles" }, ...group.items]
+            : group.items
       ).map((item) => ({
         ...item,
         label: t(item.label),
@@ -1008,7 +1002,7 @@ function Studio({
       disabled:
         (emptyWorkspace
           ? !emptyWorkspaceCommands.has(item.id)
-          : !state && item.id !== "file.newWindow") ||
+          : !state && !["file.newWindow", "file.openProject"].includes(item.id)) ||
         (!emptyWorkspace && isEditorMenuCommand(item.id) && !editorMenuEnabled[item.id]) ||
         !!activeRunCommands?.find((command) => command.id === item.id)?.disabled ||
         (item.id === "view.fullscreen" && !document.fullscreenEnabled) ||
@@ -1055,7 +1049,7 @@ function Studio({
                                 : undefined,
     })),
   );
-  const nativeMenu = chrome.nativeMenu
+  const nativeMenu = workspaceHost.setMenu
     ? JSON.stringify({
         locale,
         groups: localizedMenus.map((group) => ({
@@ -1084,7 +1078,6 @@ function Studio({
     void workspaceHost.setDirty?.(workspaceDirty);
   }, [workspaceHost, workspaceDirty]);
   useEffect(() => {
-    if (!workspaceHost.native) return;
     const run = (event: Event) => {
       const id = (event as CustomEvent<string>).detail;
       if (menuItems.some((item) => item.id === id && !item.disabled)) invokeCommand(id);
@@ -1352,7 +1345,7 @@ function Studio({
               dismiss={commandOpen || !!titlebarMenuPoint}
             />
           )}
-          {(showNavigation || showLayout) && (
+          {showNavigation && (
             <div className="titlebar-controls">
               {showNavigation && (
                 <div className="titlebar-navigation" role="group" aria-label={t("导航控件")}>
@@ -1376,52 +1369,11 @@ function Studio({
                   </ToolbarButton>
                 </div>
               )}
-              {showLayout && (
-                <div className="titlebar-layout" role="group" aria-label={t("布局控件")}>
-                  <ToolbarButton
-                    aria-label={t("切换资源面板")}
-                    tooltip={t("显示/隐藏资源面板")}
-                    shortcut={[macKeys ? "⌘" : "Ctrl", "\\"]}
-                    aria-pressed={layout.sidebarOpen}
-                    onClick={() => updateLayout(active, { sidebarOpen: !layout.sidebarOpen })}
-                  >
-                    <Icon
-                      name={layout.sidebarPosition === "right" ? "inspector" : "sidebar"}
-                      size={18}
-                      expanded={layout.sidebarOpen}
-                    />
-                  </ToolbarButton>
-                  <ToolbarButton
-                    aria-label={t("切换底部面板")}
-                    tooltip={t("显示/隐藏底部面板")}
-                    aria-pressed={layout.bottomOpen}
-                    onClick={() => updateLayout(active, { bottomOpen: !layout.bottomOpen })}
-                  >
-                    <Icon name="bottom-panel" size={18} expanded={layout.bottomOpen} />
-                  </ToolbarButton>
-                  <ToolbarButton
-                    aria-label={t("切换智能体面板")}
-                    tooltip={t("显示/隐藏智能体面板")}
-                    shortcut={macKeys ? ["⌃", "⌘", "I"] : ["Ctrl", "Alt", "I"]}
-                    aria-pressed={layout.inspectorOpen}
-                    onClick={() => updateLayout(active, { inspectorOpen: !layout.inspectorOpen })}
-                  >
-                    <Icon
-                      name={layout.sidebarPosition === "right" ? "sidebar" : "inspector"}
-                      size={18}
-                      expanded={layout.inspectorOpen}
-                    />
-                  </ToolbarButton>
-                </div>
-              )}
             </div>
           )}
         </div>
         <CommandCenter
-          project={
-            state?.project.name ??
-            (emptyWorkspace ? (welcomeEditor?.workspaceTitle ?? t("工作区")) : t("打开项目中"))
-          }
+          project={windowTitle}
           showTrigger={!hiddenTitlebarGroups.includes("commandCenter")}
           disabled={!state && !emptyWorkspace}
           open={commandOpen}
@@ -1499,6 +1451,44 @@ function Studio({
           onFile={openFile}
         />
         <div className="titlebar-trailing">
+          {showLayout && (
+            <div className="titlebar-layout" role="group" aria-label={t("布局控件")}>
+              <ToolbarButton
+                aria-label={t("切换资源面板")}
+                tooltip={t("显示/隐藏资源面板")}
+                shortcut={[macKeys ? "⌘" : "Ctrl", "\\"]}
+                aria-pressed={layout.sidebarOpen}
+                onClick={() => updateLayout(active, { sidebarOpen: !layout.sidebarOpen })}
+              >
+                <Icon
+                  name={layout.sidebarPosition === "right" ? "inspector" : "sidebar"}
+                  size={18}
+                  expanded={layout.sidebarOpen}
+                />
+              </ToolbarButton>
+              <ToolbarButton
+                aria-label={t("切换底部面板")}
+                tooltip={t("显示/隐藏底部面板")}
+                aria-pressed={layout.bottomOpen}
+                onClick={() => updateLayout(active, { bottomOpen: !layout.bottomOpen })}
+              >
+                <Icon name="bottom-panel" size={18} expanded={layout.bottomOpen} />
+              </ToolbarButton>
+              <ToolbarButton
+                aria-label={t("切换智能体面板")}
+                tooltip={t("显示/隐藏智能体面板")}
+                shortcut={macKeys ? ["⌃", "⌘", "I"] : ["Ctrl", "Alt", "I"]}
+                aria-pressed={layout.inspectorOpen}
+                onClick={() => updateLayout(active, { inspectorOpen: !layout.inspectorOpen })}
+              >
+                <Icon
+                  name={layout.sidebarPosition === "right" ? "sidebar" : "inspector"}
+                  size={18}
+                  expanded={layout.inspectorOpen}
+                />
+              </ToolbarButton>
+            </div>
+          )}
           <div ref={setEditorTitlebar} className="titlebar-editor-actions" />
           <ToolbarButton
             className="settings-trigger"
@@ -1772,18 +1762,14 @@ function Studio({
   );
 }
 
-export function startStudio(
-  plugins: WorkbenchPlugin[],
-  chrome: StudioChrome = { nativeMenu: false, windowControls: "external" },
-  host?: StudioHost,
-) {
+export function startStudio(plugins: WorkbenchPlugin[], chrome: StudioChrome, host: StudioHost) {
   const seen = new Set<string>();
   for (const plugin of plugins) {
     if (plugin.manifest.api_version !== 1 || seen.has(plugin.manifest.id))
       throw new Error("Incompatible or duplicate Studio frontend contribution.");
     seen.add(plugin.manifest.id);
   }
-  if (host) setStudioHost(host);
+  setStudioHost(host);
   const emptyWorkspace = getStudioHost().workspace.initialKind() === "empty";
   createRoot(document.getElementById("root")!).render(
     <Studio plugins={plugins} chrome={chrome} emptyWorkspace={emptyWorkspace} />,

@@ -2,11 +2,17 @@ import { spawnSync } from "node:child_process";
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { createRequire } from "node:module";
-import { assets, desktop, pythonExecutable, renderer as productionRenderer, repo } from "./main/paths.mjs";
+import {
+  assets,
+  desktop,
+  pythonExecutable,
+  renderer as productionRenderer,
+  repo,
+} from "./main/paths.mjs";
 
 const devIndex = process.argv.indexOf("--dev-output");
 const watching = devIndex !== -1;
-const renderer = watching ? path.resolve(process.argv[devIndex+1]) : productionRenderer;
+const renderer = watching ? path.resolve(process.argv[devIndex + 1]) : productionRenderer;
 const require = createRequire(path.join(repo, "package.json"));
 function capture(bin, args, input) {
   const result = spawnSync(bin, args, {
@@ -59,9 +65,12 @@ for (const name of ["index.html", "preview.html"])
 await writeFile(path.join(renderer, "plugins.json"), JSON.stringify(discovered));
 if (watching) {
   const { readFile } = await import("node:fs/promises");
-  const inputs = new Set(JSON.parse(await readFile(path.join(renderer, "watch-inputs.json"), "utf8")));
+  const inputs = new Set(
+    JSON.parse(await readFile(path.join(renderer, "watch-inputs.json"), "utf8")),
+  );
   for (const entry of Object.keys(preload.metafile.inputs)) inputs.add(path.resolve(repo, entry));
-  for (const entry of ["index.html", "preview.html"]) inputs.add(path.join(desktop, "renderer", entry));
+  for (const entry of ["index.html", "preview.html"])
+    inputs.add(path.join(desktop, "renderer", entry));
   inputs.add(path.join(assets, "favicon.svg"));
   inputs.add(path.join(assets, "studio-routes.ts"));
   await writeFile(path.join(renderer, "watch-inputs.json"), JSON.stringify([...inputs]));

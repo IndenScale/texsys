@@ -146,6 +146,7 @@ class StudioRuntime:
     self.name = self.project.name
     self.plugins, self.diagnostics = discover_plugins() if plugins is None else (plugins, [])
     self.directory = self.root / self.build / "studio"
+    self._check_storage(self.directory / "jobs")
     self.directory.mkdir(parents=True, exist_ok=True)
     self.lock = threading.RLock()
     self._summary_lock = threading.Lock()
@@ -154,13 +155,21 @@ class StudioRuntime:
     self.jobs = {}
     for file in sorted((self.directory / "jobs").glob("*/job.json")):
       try:
+        self._check_storage(file)
         job = json.loads(file.read_text())
+        if (not isinstance(job, dict) or job.get("id") != file.parent.name or
+            not all(isinstance(job.get(key), str) for key in ("created_at", "revision", "plugin", "state"))):
+          raise ValueError("Invalid task record.")
         if job["state"] in {"running", "queued"}:
           job.update(state="interrupted", message="Studio stopped before task completion.")
           write_json(file, job)
         self.jobs[job["id"]] = job
-      except (OSError, ValueError, KeyError):
+      except (OSError, ValueError, ProjectError):
         self.diagnostics.append({"message": f"Unreadable task record: {file.name}"})
+
+  def _check_storage(self, path):
+    if path.resolve() != path or not path.is_relative_to(self.root):
+      raise ProjectError("Task storage must stay within the project without symbolic links.")
 
   def _plugin(self, identity):
     if identity not in self.plugins:
@@ -176,12 +185,18 @@ class StudioRuntime:
       if job["state"] != "cancelled":
         response = self.directory / "jobs" / identity / "response.json"
         try:
+          self._check_storage(response)
           output = json.loads(response.read_text())
           job.update(state="completed" if code == 0 else "failed", result=output)
-        except (OSError, ValueError):
+        except (OSError, ValueError, ProjectError):
           job.update(state="failed", message=f"Worker exited with code {code}; inspect its log.")
       job["finished_at"] = datetime.now(timezone.utc).isoformat()
-      write_json(self.directory / "jobs" / identity / "job.json", job)
+      record = self.directory / "jobs" / identity / "job.json"
+      try:
+        self._check_storage(record)
+        write_json(record, job)
+      except (OSError, ProjectError) as error:
+        self.diagnostics.append({"message": f"Cannot persist task completion: {error}"})
       self.processes.pop(identity)
 
   def state(self, *, summary=False, plugin_id=None, known="", branch=None):
@@ -208,6 +223,8 @@ class StudioRuntime:
                     "root": self.directory / "jobs" / job["id"] / "project"}
                    for job in jobs if job["plugin"] == identity and job["state"] == "completed"]
       try:
+        for artifact in artifacts:
+          self._check_storage(artifact["root"])
         state["data"][identity] = plugin.state(self.root, artifacts)
       except Exception as error:
         state["data"][identity] = {"error": str(error)}
@@ -237,6 +254,7 @@ class StudioRuntime:
       plugin.validate_action(self.root, action, options)
       job_id = uuid.uuid4().hex
       directory = self.directory / "jobs" / job_id
+      self._check_storage(directory)
       try:
         snapshot_project(self.root, directory / "project", records)
         job = {"id": job_id, "plugin": identity, "action": action, "options": options,

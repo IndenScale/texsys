@@ -84,7 +84,7 @@ export function LibraryFolders({
             onChange={(event) => setPath(event.target.value)}
           />
         </label>
-        <p>{t("输入包含 texsys.toml 的库目录。目录在此浏览器中保存。")}</p>
+        <p>{t("输入包含 texsys.toml 的库目录。所选目录保存在本机的 Tex Studio 中。")}</p>
         {folders.length > 0 && (
           <ul className="core-library-folders">
             {folders.map((folder) => {

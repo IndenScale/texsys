@@ -13,6 +13,7 @@ import type { StudioMethod } from "../../src/texsys/assets/studio/studio-routes"
 type Ref = LocalEntry & { id?: string };
 type Reply = { ok: true; value: unknown } | { ok: false; status: number; error: string };
 type Event =
+  | { type: "windowFrame"; fullscreen: boolean }
   | { type: "command"; id: string }
   | { type: "transfer"; value: unknown; key: string }
   | {
@@ -25,7 +26,7 @@ type Event =
         | { type: "error"; message: string };
     };
 type NativeBridge = {
-  info: { kind: WorkspaceKind; platform: string };
+  info: { kind: WorkspaceKind; platform: string; fullscreen: boolean };
   version: number;
   operations: Record<StudioMethod, (params: unknown, id: string) => Promise<Reply>>;
   workspace: Record<string, (params?: unknown) => Promise<Reply>>;
@@ -43,7 +44,14 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
     value<T>(await native.workspace[name](params));
   const terminalEvents = new Map<string, TerminalEvents>();
   let receive: ((value: unknown) => void) | undefined;
+  const setFrame = (fullscreen: boolean) =>
+    document.documentElement.classList.toggle("native-fullscreen", fullscreen);
+  setFrame(native.info.fullscreen);
   native.subscribe((message) => {
+    if (message.type === "windowFrame") {
+      setFrame(message.fullscreen);
+      return;
+    }
     if (message.type === "command")
       window.dispatchEvent(new CustomEvent("texsys:desktop-command", { detail: message.id }));
     if (message.type === "transfer" && receive) {
@@ -74,7 +82,6 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
     initialKind: () => native.info.kind,
     newWindow: () => action("newWindow"),
     openProject: () => action("openFolder"),
-    native: true,
     setMenu: (menu) => action("menu", menu),
     setDirty: (dirty) => action("dirty", { dirty }),
     sendEditor: (_workspace, draft) => action("sendEditor", { draft }),
@@ -86,19 +93,9 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
       };
     },
     files: {
-      async pickFolder() {
-        await action("openFolder");
-        return undefined;
-      },
       pickFile: () => action("pickFile"),
       pickSave: (name) => action("pickSave", { name }),
-      async requestAccess(entry) {
-        if (entry.kind === "directory") {
-          await action("openRecent", { id: (entry as Ref).id });
-          return false;
-        }
-        return true;
-      },
+      openRecentFolder: (entry) => action("openRecent", { id: (entry as Ref).id }),
       async sameEntry(a, b) {
         return (a as Ref).id === (b as Ref).id;
       },
@@ -107,19 +104,6 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
       recents: () => action<RecentLocalEntry[]>("recents"),
       remember: (entry) => action("remember", { id: (entry as Ref).id }),
       forget: (id) => action("forget", { id }),
-      // Desktop directories become ordinary workspace bindings in Main, including recent folders.
-      async readExcludes() {
-        throw new Error("Expected a bound workspace directory.");
-      },
-      async listFolder() {
-        throw new Error("Expected a bound workspace directory.");
-      },
-      async resolve() {
-        return null;
-      },
-      async childFolder() {
-        throw new Error("Expected a bound workspace directory.");
-      },
     },
   };
   const host: StudioHost = {
@@ -170,5 +154,12 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
       }
     },
   };
-  startWorkbench(plugins, { nativeMenu: true, windowControls: "external" }, host);
+  startWorkbench(
+    plugins,
+    {
+      nativeMenu: native.info.platform === "darwin",
+      windowControls: native.info.platform === "darwin" ? "left" : "right",
+    },
+    host,
+  );
 }

@@ -23,8 +23,6 @@ ENV HOME=/home/texsys \
     LANG=C.UTF-8 \
     UV_PROJECT_ENVIRONMENT=/var/texsys/venv \
     UV_LINK_MODE=copy \
-    CHOKIDAR_USEPOLLING=true \
-    CHOKIDAR_INTERVAL=500 \
     PATH="/var/texsys/venv/bin:${PATH}"
 USER texsys
 WORKDIR /workspace/texsys

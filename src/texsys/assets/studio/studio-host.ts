@@ -1,7 +1,7 @@
-import { localizeError, t } from "./i18n";
-import { resolveStudioRoute, studioRoutes, type StudioRequest } from "./studio-routes";
-import { webStudioStreams, type StudioStreams } from "./studio-streams";
-import { webWorkspaceHost, type WorkspaceHost } from "./workspace-host";
+import { localizeError } from "./i18n";
+import { resolveStudioRoute, type StudioRequest } from "./studio-routes";
+import type { StudioStreams } from "./studio-streams";
+import type { WorkspaceHost } from "./workspace-host";
 
 export type ArtifactData = { bytes: Uint8Array<ArrayBuffer>; mediaType: string };
 
@@ -20,43 +20,11 @@ export class StudioRequestError extends Error {
   }
 }
 
-export const webStudioHost: StudioHost = {
-  workspace: webWorkspaceHost,
-  streams: webStudioStreams,
-  async request({ method, query, body, jobId }, signal) {
-    const [verb, template] = studioRoutes[method];
-    const path = template.replace(":jobId", encodeURIComponent(jobId ?? ""));
-    const search = new URLSearchParams(query).toString();
-    const token =
-      document.querySelector<HTMLMetaElement>('meta[name="tex-studio-token"]')?.content ?? "";
-    const response = await fetch(search ? `${path}?${search}` : path, {
-      signal,
-      method: verb,
-      headers: {
-        "X-Tex-Studio-Token": token,
-        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
-      },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
-    if (!response.ok) {
-      const error = (await response.json().catch(() => null))?.error;
-      const message =
-        typeof error === "string" && error
-          ? localizeError(error)
-          : t("请求失败（HTTP {0}）。", { 0: response.status });
-      throw new StudioRequestError(message, response.status);
-    }
-    if (method === "artifacts.read")
-      return {
-        bytes: new Uint8Array(await response.arrayBuffer()),
-        mediaType: response.headers.get("Content-Type") ?? "application/octet-stream",
-      } satisfies ArtifactData;
-    return response.json();
-  },
-};
-
-let currentHost = webStudioHost;
-export const getStudioHost = () => currentHost;
+let currentHost: StudioHost;
+export function getStudioHost() {
+  if (!currentHost) throw new Error("StudioHost is not initialized.");
+  return currentHost;
+}
 export function setStudioHost(host: StudioHost) {
   currentHost = host;
 }

@@ -1,15 +1,15 @@
 import json
 import os
 from pathlib import Path
-from types import SimpleNamespace
+from domain_context import attached_domain
 
 import pytest
 from preview_records import preview_record, save_record
 
 from texsys.evidence import write_json
-from texsys.project import ProjectError, initialize_project, inspect_project
+from texsys.project import ProjectError, initialize_project
 from texsys.studio.preview import ProjectPreview
-from texsys.studio import server
+from texsys.studio.sidecar import RpcError
 from texsys.targets import BuildContext
 from texsys_hvac_equipment.project_layout import build_project_layout
 
@@ -129,27 +129,15 @@ def test_manifest_checksum_symlinks_and_unknown_identifiers_are_rejected(project
     preview.artifact("one", "test:preview", "bom")
 
 
-def test_preview_endpoints_require_session_and_have_no_write_operation(project, monkeypatch):
+def test_preview_rpc_requires_context_and_resolves_declared_artifacts(project):
   bom_record(project)
-  monkeypatch.setattr(server, "StudioServer", lambda address, handler, terminals: handler)
-  inspected = inspect_project(project)
-  runtime = SimpleNamespace(root=project, project=inspected, build=inspected.build)
-  handler_type = server.create_server(runtime, frontend=project / "build", token="preview-test")
-
-  def get(path, authorized=True):
-    handler = object.__new__(handler_type)
-    handler.server = SimpleNamespace(server_port=8710)
-    handler.path = path
-    handler.headers = {"Host": "127.0.0.1:8710", **({"X-Tex-Studio-Token": "preview-test"} if authorized else {})}
-    response = []
-    handler._send = lambda code, payload: response.extend([code, payload])
-    handler.do_GET()
-    return response
-
-  assert get("/api/preview", False)[0] == 403
-  assert get("/api/preview?root=Plant")[1]["artifacts"][0]["id"] == "bom"
-  assert get("/api/preview/artifact?run=one&target=test%3Apreview&id=bom")[1]["format"] == "json"
-  assert get("/api/preview/artifact?path=src/system.sdl.json")[0] == 400
+  with attached_domain(project) as request:
+    with pytest.raises(RpcError, match="Unknown or released workspace"):
+      request("domain.preview", contextId="unknown")
+    assert request("domain.preview", query={"root": "Plant"})["artifacts"][0]["id"] == "bom"
+    assert request("domain.previewArtifact", query={"run": "one", "target": "test:preview", "id": "bom"})["format"] == "json"
+    with pytest.raises(ProjectError):
+      request("domain.previewArtifact", query={"path": "src/system.sdl.json"})
 
 
 def test_layout_uses_explicit_identity_and_omits_missing_geometry(tmp_path):

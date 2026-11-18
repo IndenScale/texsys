@@ -263,8 +263,8 @@ function Hero({
           <strong>{t("DeepSeek Harness 不可用")}</strong>
           {unavailable}
           <br />
-          {t("安装后重新打开面板：")}
-          <code>npm install -g @deepseek-ai/dsh</code>
+          {t("在 Tex Studio 源码目录运行以下命令，再重新打开面板。")}
+          <code>npm --prefix desktop run setup:agent</code>
         </div>
       )}
       {diagnostics.length > 0 && (
@@ -298,6 +298,18 @@ export function AgentPanel({
   const [prefsApplied, setPrefsApplied] = useState<Set<string>>(() => new Set());
   const [prefsState, setPrefsState] = useState<ModelPrefs>(readPrefs);
   const [contextByTab, setContextByTab] = useState<Record<string, AgentContextReference[]>>({});
+  useEffect(() => {
+    if (
+      !Object.values(drafts).some(Boolean) &&
+      !Object.values(attachmentsByTab).some((items) => items.length) &&
+      !Object.values(contextByTab).some((items) => items.length) &&
+      !Object.keys(pending).length
+    )
+      return;
+    const retainDrafts = (event: Event) => event.preventDefault();
+    window.addEventListener("texsys:development-reload", retainDrafts);
+    return () => window.removeEventListener("texsys:development-reload", retainDrafts);
+  }, [drafts, attachmentsByTab, contextByTab, pending]);
   const [draggingContext, setDraggingContext] = useState(false);
   const [projectFiles, setProjectFiles] = useState<string[]>();
   const [error, setError] = useState("");
@@ -453,16 +465,14 @@ export function AgentPanel({
 
   const loadService = useCallback(async () => {
     try {
-      const next = await request<AgentServiceState>(
-        `/api/agent?workspace=${encodeURIComponent(workspace)}`,
-      );
+      const next = await request<AgentServiceState>("/api/agent");
       setService(next);
       return next;
     } catch (cause) {
       setError(message(cause));
       return undefined;
     }
-  }, [workspace]);
+  }, []);
 
   useEffect(() => {
     if (visible) void loadService();
@@ -790,7 +800,6 @@ export function AgentPanel({
   const startSession = useCallback(
     async (modeOverride?: AgentMode) => {
       const created = await request<AgentSessionSummary>("/api/agent/sessions", {
-        workspace,
         mode: modeOverride ?? activeMode,
         ...(modeOverride === "ask" && configuredMode !== "agent"
           ? { permissionMode: configuredMode }
@@ -808,7 +817,7 @@ export function AgentPanel({
       void loadService();
       return created.id;
     },
-    [workspace, activeMode, configuredMode, active, updateTabs, loadService],
+    [activeMode, configuredMode, active, updateTabs, loadService],
   );
 
   const focusInput = () => requestAnimationFrame(() => input.current?.focus());
@@ -894,7 +903,6 @@ export function AgentPanel({
       try {
         const resumed = await request<AgentSessionSummary>("/api/agent/resume", {
           session: entry.id,
-          workspace,
         });
         cache.current.delete(entry.id);
         setPrefsApplied((current) => new Set(current).add(entry.id));
@@ -918,7 +926,7 @@ export function AgentPanel({
         setError(message(cause));
       }
     },
-    [tabs, activeTab, draft, activate, workspace, updateTabs, loadService],
+    [tabs, activeTab, draft, activate, updateTabs, loadService],
   );
 
   const deleteHistory = useCallback(

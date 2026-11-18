@@ -392,6 +392,7 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   // The source editor uses browser workers. The fixture renders the real Explorer and menu
   // and uses the normal file-selection path without mounting the editor surface.
   const { CoreWorkspaceProvider, useCoreWorkspace } = loadStudioModule("CoreWorkspace.tsx", {
+    "./studio-host": { getStudioHost: () => ({ workspace: { receiveEditor: () => undefined } }) },
     "./SourceEditor": {
       supportsSourceLineComments: () => false,
       watchSourceProblems: () => () => {},
@@ -673,6 +674,7 @@ test("editor tab rows route blank and tab context menus and return keyboard focu
 });
 
 test("local workspace view actions and closing all editors preserve the workspace", async (t) => {
+  let openedFolders = 0;
   const { WelcomeWorkspace } = loadStudioModule("WelcomeWorkspace.tsx", {
     "./atomstudio/Layout": {
       ActivityBar: () => null,
@@ -710,16 +712,9 @@ test("local workspace view actions and closing all editors preserve the workspac
           files: {
             recents: async () => [],
             remember: async () => [],
-            readExcludes: async () => () => false,
-            listFolder: async () => [{ kind: "directory", name: "examples" }],
-            pickFolder: async () => ({ kind: "directory", name: "fixture" }),
           },
         },
       }),
-    },
-    "./file-excludes": {
-      compileExcludes: () => () => false,
-      readWorkspaceExcludes: async () => () => false,
     },
   });
   const defaults = {
@@ -740,7 +735,9 @@ test("local workspace view actions and closing all editors preserve the workspac
       ref: commands,
       layout,
       changeLayout: (patch) => setLayout((current) => ({ ...current, ...patch })),
-      openProject: () => {},
+      openProject: () => {
+        openedFolders++;
+      },
       api: async () => ({}),
       titlebarSettings: { hidden: [], toggle: () => {}, reset: () => {} },
       notify: () => {},
@@ -814,10 +811,10 @@ test("local workspace view actions and closing all editors preserve the workspac
     (button) => button.textContent.trim() === "打开文件夹",
   );
   await click(openFolderButton);
-  assert.ok(document.querySelector('.core-workspace-tools [aria-label="新建文本文件"]'));
+  assert.equal(openedFolders, 1);
 
   await act(async () => commands.current.run("file.untitled"));
-  assert.equal(document.querySelectorAll(".mock-tabs span").length, 2);
+  assert.equal(document.querySelectorAll(".mock-tabs span").length, 3);
   await click(document.querySelector(".file-editor-more-action"));
   const more = [...popovers].find((element) => element.getAttribute("aria-label") === "更多操作");
   await click([...more.querySelectorAll("button")].find((b) => b.textContent === "全部关闭"));
@@ -832,8 +829,7 @@ test("local workspace view actions and closing all editors preserve the workspac
   );
   assert.equal(canvas.querySelector("button"), null);
   assert.equal(document.querySelector(".welcome-page"), null);
-  assert.match(document.querySelector(".core-project-root").textContent, /fixture/);
-  assert.equal(editorState.workspaceTitle, "fixture");
+  assert.equal(document.querySelector(".core-project-root"), null);
   assert.equal(editorState.canClose, false);
 
   async function areaMenu(target) {

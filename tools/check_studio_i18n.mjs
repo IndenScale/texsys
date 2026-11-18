@@ -47,7 +47,7 @@ const technicalCopy = new Map([
   [
     `${studioPath}/agent/AgentPanel.tsx`,
     [
-      "npm install -g @deepseek-ai/dsh",
+      "npm --prefix desktop run setup:agent",
       "DeepSeek",
       "~/.config/texsys/config.toml",
       '[agent.permissions] sandbox_mode = "workspace-write" approval_policy = "ask"',

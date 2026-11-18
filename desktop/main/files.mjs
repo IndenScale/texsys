@@ -1,9 +1,14 @@
 import fs from "node:fs/promises";
 import { constants } from "node:fs";
 import path from "node:path";
-import os from "node:os";
+import { privatePaths } from "./private-paths.mjs";
 import { createHash, randomUUID } from "node:crypto";
-import { compileExcludes } from "../../src/texsys/assets/studio/file-visibility.mjs";
+import { pathToFileURL } from "node:url";
+import { assets } from "./paths.mjs";
+
+const { compileExcludes } = await import(
+  pathToFileURL(path.join(assets, "file-visibility.mjs")).href
+);
 
 export const MAX_TEXT = 1024 * 1024;
 export const MAX_FILES = 5000;
@@ -36,23 +41,8 @@ function privateOutput(ctx, file) {
   return privateBuild.has(parts[0].toLowerCase()) || parts.some((name) => name.startsWith("."));
 }
 
-function xdg(variable, fallback) {
-  return path.isAbsolute(process.env[variable] || "")
-    ? process.env[variable]
-    : path.join(os.homedir(), fallback);
-}
-
 async function personalFiles() {
-  const config = path.join(xdg("XDG_CONFIG_HOME", ".config"), "texsys");
-  const files = ["studio-ai.json", "studio-agents.json", "config.toml"].map((name) =>
-    path.join(config, name),
-  );
-  const trees = [
-    path.resolve(process.env.DSH_HOME || path.join(os.homedir(), ".dsh")),
-    path.join(xdg("XDG_STATE_HOME", ".local/state"), "texsys/agent-sessions"),
-    path.join(xdg("XDG_CACHE_HOME", ".cache"), "texsys/dsh-patches"),
-  ];
-  files.push(path.join(trees[0], ".env"), path.join(trees[0], ".credentials.yaml"));
+  const { files, trees } = privatePaths();
   const inodes = new Set();
   for (const file of files) {
     const info = await fs.stat(file, { bigint: true }).catch(() => null);

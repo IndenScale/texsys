@@ -4,7 +4,7 @@ import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { SidecarPool } from "./sidecar.mjs";
-import { handleFiles } from "./files.mjs";
+import { handleFiles, workspacePath } from "./files.mjs";
 import { handleSearch } from "./search.mjs";
 import { handleGit } from "./git.mjs";
 import { handleTerminal, openPty } from "./terminal.mjs";
@@ -12,7 +12,7 @@ import { createAgentService } from "./agent/index.mjs";
 import { handleAi } from "./ai.mjs";
 import { handleExtensions } from "./extensions.mjs";
 import { appUrl, previewUrl, serveAsset } from "./protocol.mjs";
-import { pythonExecutable, renderer } from "./paths.mjs";
+import { pythonExecutable, renderer, withPythonPath } from "./paths.mjs";
 import { Recents, fileId } from "./recents.mjs";
 import { installMenu } from "./menus.mjs";
 import { serialize } from "node:v8";
@@ -152,6 +152,13 @@ function openWindow(folder = null) {
     minWidth: 650,
     minHeight: 420,
     show: false,
+    titleBarStyle: "hidden",
+    ...(process.platform === "darwin"
+      ? { trafficLightPosition: { x: 12, y: 10 } }
+      : {
+          titleBarOverlay: { color: "#f2f4f5", symbolColor: "#58616a", height: 32 },
+          autoHideMenuBar: true,
+        }),
     webPreferences: {
       preload: path.join(renderer, "preload.cjs"),
       contextIsolation: true,
@@ -195,9 +202,17 @@ function openWindow(folder = null) {
     const current = windows.get(id);
     windows.delete(id);
     if (current) void dispose(current);
-    if (!windows.size && !quitting) installActiveMenu();
+    if (!quitting) {
+      const focused = BrowserWindow.getFocusedWindow();
+      installActiveMenu(windows.get(focused?.webContents.id) ?? [...windows.values()].at(-1));
+    }
   });
   win.on("focus", () => installActiveMenu(windows.get(id)));
+  for (const event of ["enter-full-screen", "leave-full-screen"]) {
+    win.on(event, () =>
+      send(windows.get(id), { type: "windowFrame", fullscreen: win.isFullScreen() }),
+    );
+  }
   win.once("ready-to-show", () => win.show());
   void win.loadURL(appUrl).catch((error) => {
     if (!win.isDestroyed()) dialog.showErrorBox("Tex Studio", error.message);
@@ -212,10 +227,21 @@ async function context(r, signal) {
   };
   let info = null,
     problem = null;
-  if (r.root && fs.existsSync(path.join(r.root, "texsys.toml"))) {
+  const manifest =
+    r.root &&
+    fs.statSync(path.join(r.root, "texsys.toml"), { bigint: true, throwIfNoEntry: false });
+  const stamp =
+    manifest &&
+    [manifest.dev, manifest.ino, manifest.size, manifest.mtimeNs, manifest.ctimeNs].join("/");
+  if (r.manifestStamp !== stamp) {
+    r.info = null;
+    r.manifestStamp = stamp;
+  }
+  if (stamp) {
     try {
       r.info ??= domain("workspace.info");
       info = await r.info;
+      if (info.pendingLayout) r.info = null;
     } catch (error) {
       r.info = null;
       problem = error.message;
@@ -295,7 +321,7 @@ function grant(r, file) {
   r.rights.set(id, { file: canonical, version: null });
   return { id, kind: "file", name: path.basename(canonical) };
 }
-function fileGrant(r, id) {
+async function fileGrant(r, id) {
   let right = r.rights.get(id);
   if (!right) {
     const saved = recents.entries().find((entry) => entry.id === id && entry.kind === "file");
@@ -311,6 +337,8 @@ function fileGrant(r, id) {
     fs.lstatSync(right.file, { throwIfNoEntry: false })?.isSymbolicLink()
   )
     throw fail("File path changed.", 409);
+  await workspacePath({ root: parent }, path.basename(right.file), { missing: true });
+  if (r.disposed) throw fail("Workspace changed.", 409);
   return right;
 }
 function readGranted(right) {
@@ -346,7 +374,7 @@ async function windowAction(r, key, p) {
     case "forget":
       return recents.forget(p.id);
     case "remember":
-      return recents.remember(fileGrant(r, p.id).file, "file");
+      return recents.remember((await fileGrant(r, p.id)).file, "file");
     case "pickFile":
     case "pickSave": {
       const save = key === "pickSave";
@@ -358,12 +386,13 @@ async function windowAction(r, key, p) {
       const file = save ? picked.filePath : picked.filePaths?.[0];
       if (picked.canceled || !file || r.disposed) return;
       const entry = grant(r, file);
+      await fileGrant(r, entry.id);
       if (save && fs.existsSync(file))
         r.rights.get(entry.id).version = readGranted(r.rights.get(entry.id)).version;
       return entry;
     }
     case "readText": {
-      const right = fileGrant(r, p.id),
+      const right = await fileGrant(r, p.id),
         read = readGranted(right);
       right.version = read.version;
       return read.text;
@@ -375,7 +404,7 @@ async function windowAction(r, key, p) {
         p.content.includes("\0")
       )
         throw fail("Invalid text content.");
-      const right = fileGrant(r, p.id);
+      const right = await fileGrant(r, p.id);
       return inOrder(right.file, async () => {
         if (r.disposed) throw fail("Workspace changed.", 409);
         if (right.version !== null) {
@@ -411,7 +440,7 @@ async function windowAction(r, key, p) {
       )
         throw fail("Invalid menu.");
       r.menu = p;
-      if (r.window.isFocused()) installActiveMenu(r);
+      if (windows.size === 1 || r.window.isFocused()) installActiveMenu(r);
       return;
     }
     case "dirty":
@@ -511,7 +540,11 @@ function registerIpc() {
   ipcMain.on("studio:bootstrap", (event) => {
     try {
       const r = byFrame(event);
-      event.returnValue = { binding: r.binding, kind: r.root ? "project" : "empty" };
+      event.returnValue = {
+        binding: r.binding,
+        kind: r.root ? "project" : "empty",
+        fullscreen: r.window.isFullScreen(),
+      };
     } catch {
       event.returnValue = null;
     }
@@ -594,9 +627,28 @@ export async function runDesktop({ initialFolder = cliFolder(process.argv), onRe
   });
   await app.whenReady();
   recents = new Recents(app.getPath("userData"));
-  pool = new SidecarPool({ python: pythonExecutable() });
+  const python = pythonExecutable();
+  process.env.PATH = withPythonPath(python, process.env).PATH;
+  pool = new SidecarPool({ python, cwd: app.getPath("home") });
   protocol.handle("studio", serveAsset);
-  session.defaultSession.setPermissionRequestHandler((_wc, _permission, cb) => cb(false));
+  const workbenchPermission = (wc, permission) =>
+    wc &&
+    windows.has(wc.id) &&
+    wc.getURL() === appUrl &&
+    ["clipboard-sanitized-write", "fullscreen", "pointerLock"].includes(permission);
+  session.defaultSession.setPermissionCheckHandler(
+    (wc, permission, origin, details) =>
+      !!workbenchPermission(wc, permission) &&
+      !details.embeddingOrigin &&
+      [appUrl, "studio://app"].includes(origin),
+  );
+  session.defaultSession.setPermissionRequestHandler((wc, permission, cb, details) =>
+    cb(
+      !!workbenchPermission(wc, permission) &&
+        details.isMainFrame &&
+        details.requestingUrl === appUrl,
+    ),
+  );
   allowedMethods = new Set(JSON.parse(fs.readFileSync(path.join(renderer, "routes.json"), "utf8")));
   registerIpc();
   const record = openWindow(startup);

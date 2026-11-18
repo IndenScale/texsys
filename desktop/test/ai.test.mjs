@@ -140,3 +140,25 @@ test("AI rejects redirects and provider errors without leaking a token, supports
   process.env.XDG_CONFIG_HOME = path.join(ctx.root, "nested");
   await assert.rejects(req("saveSettings", settings), /仓库之外/);
 });
+test("changing a provider revokes its stored key, staged Git input is required, and disabling AI clears credentials", async (t) => {
+  const { req, settings, draft, calls } = await fixture(t);
+  const { apiKey, ...provider } = settings;
+  assert.equal((await req("settings")).mode, "disabled");
+  await req("saveSettings", settings);
+  await assert.rejects(draft(), /暂存/);
+  assert.deepEqual(calls, []);
+  assert.equal((await req("saveSettings", { ...provider, model: "second" })).hasApiKey, true);
+  assert.equal((await req("saveSettings", { ...provider, apiKey: "" })).hasApiKey, false);
+  await req("saveSettings", { ...provider, apiKey });
+  assert.equal(
+    (await req("saveSettings", { ...provider, baseUrl: provider.baseUrl + "/different" }))
+      .hasApiKey,
+    false,
+  );
+  assert.deepEqual(await req("saveSettings", { mode: "disabled" }), {
+    mode: "disabled",
+    model: "",
+    baseUrl: "",
+    hasApiKey: false,
+  });
+});

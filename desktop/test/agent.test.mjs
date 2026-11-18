@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { createAgentService } from "../main/agent/index.mjs";
 import { loadDshProfile } from "../main/agent/profile.mjs";
 const peer = fileURLToPath(new URL("./fixtures/acp-peer.mjs", import.meta.url));
@@ -198,4 +198,241 @@ test("DSH mode patches are loaded directly and native sessions attest and resume
   assert.ok(b.events.some((e) => e.update?.sessionUpdate === "usage_update"));
   await req("prompt", { session: id, text: "/plan design" });
   await until(req, id, (s) => s.state === "ready" && s.mode === "agent");
+});
+test("kernel configuration, unavailable executable and user permissions stay outside the project", async (t) => {
+  const { make, config, base, root } = fixture(t),
+    req = make();
+  const { loadKernel, customPreset } = await import("../main/agent/common.mjs");
+  const missing = loadKernel(path.join(base, "absent.json"));
+  assert.deepEqual(missing.command, ["dsh", "--profile", "acp"]);
+  assert.deepEqual(missing.diagnostics, []);
+  assert.ok(missing.env.PATH.split(path.delimiter).includes(path.join(os.homedir(), ".local/bin")));
+  fs.writeFileSync(
+    config,
+    JSON.stringify({
+      agents: { other: { env: { OTHER_TEST: "private" } }, "deepseek-harness": { command: [] } },
+    }),
+  );
+  const invalid = loadKernel(config);
+  assert.ok(invalid.diagnostics.length);
+  assert.equal(invalid.env.OTHER_TEST, undefined);
+  fs.writeFileSync(
+    config,
+    JSON.stringify({
+      agents: { "deepseek-harness": { command: [path.join(base, "missing-dsh")] } },
+    }),
+  );
+  assert.equal((await req("state")).kernel.available, false);
+  await assert.rejects(req("create"), /未找到命令/);
+  assert.throws(customPreset, /请先/);
+  const permissionFile = path.join(path.dirname(config), "config.toml");
+  fs.writeFileSync(
+    permissionFile,
+    '[agent.permissions]\nsandbox_mode="workspace-write"\napproval_policy="never"',
+  );
+  assert.deepEqual(customPreset(), {
+    sandbox: "workspace-write",
+    preset: "texsys-custom-workspace-write-never",
+  });
+  fs.writeFileSync(
+    permissionFile,
+    '[agent.permissions]\nsandbox_mode="invalid"\napproval_policy="never"',
+  );
+  assert.throws(customPreset, /无效/);
+  const scoped = createAgentService({ root, config, history: path.join(root, "history") });
+  try {
+    assert.ok((await scoped.request("agent.state")).diagnostics.some((d) => d.includes("历史")));
+  } finally {
+    await scoped.close();
+  }
+});
+test("ACP prompts validate scoped file references and send the selected unsaved text and exact directory URI", async (t) => {
+  const { make, root } = fixture(t),
+    req = make(),
+    { id } = await req("create");
+  await ready(req, id);
+  const selection = {
+    kind: "selection",
+    path: "notes.txt",
+    text: "  unsaved text\n",
+    range: { startLine: 2, startColumn: 1, endLine: 3, endColumn: 1 },
+  };
+  fs.mkdirSync(process.env.DSH_HOME, { recursive: true });
+  const privateFile = path.join(process.env.DSH_HOME, ".credentials.yaml");
+  fs.writeFileSync(privateFile, "fixture credential store");
+  fs.linkSync(privateFile, path.join(root, "profile-hardlink"));
+  for (const ref of [
+    "profile-hardlink",
+    "../outside",
+    ".git/config",
+    path.join(root, "notes.txt"),
+    { kind: "directory", path: "..", label: "outside" },
+    { ...selection, range: { startLine: 1 } },
+    { ...selection, text: "字".repeat(6000) },
+  ]) {
+    await assert.rejects(req("prompt", { session: id, text: "bad reference", context: [ref] }));
+  }
+  assert.deepEqual((await req("state")).history, []);
+  await assert.rejects(req("prompt", { session: id, text: "/plan example" }), /只读/);
+  await assert.rejects(
+    req("prompt", {
+      session: id,
+      text: "invalid attachment",
+      attachments: [{ name: "../outside.txt", mimeType: "text/plain", data: "Cg==" }],
+    }),
+    /附件格式/,
+  );
+  const context = [{ kind: "directory", path: ".", label: "Project" }, selection];
+  await req("prompt", { session: id, text: "echo context", context });
+  const { all } = await ready(req, id);
+  const blocks = JSON.parse(
+    all.find((e) => e.update?.content?.type === "text").update.content.text,
+  );
+  assert.deepEqual(blocks, [
+    { type: "text", text: "echo context" },
+    { type: "resource_link", name: path.basename(root), uri: pathToFileURL(root).href + "/" },
+    { type: "text", text: "Selected text from notes.txt:2:1-3:1:\n  unsaved text\n" },
+  ]);
+  assert.deepEqual(all.find((e) => e.type === "user").context, context);
+  await req("prompt", { session: id, text: "crash" });
+  const exited = await until(req, id, (s) => s.state === "exited");
+  assert.match(exited.summary.error, /退出码 3/);
+});
+test("legacy desktop resume keeps transcript readable, drops open prompts and requires a new host permission decision", async (t) => {
+  const { make, base, config } = fixture(t),
+    req = make(),
+    { id } = await req("create");
+  await ready(req, id);
+  await req("prompt", { session: id, text: "historic turn" });
+  await ready(req, id);
+  await req("close", { session: id });
+  const dir = path.join(base, "state/texsys/agent-sessions");
+  const index = path.join(dir, "index.json");
+  const data = JSON.parse(fs.readFileSync(index));
+  delete data.sessions[id].permissionHost;
+  data.sessions[id].mode = "full";
+  data.sessions[id].permissionMode = "full";
+  fs.writeFileSync(index, JSON.stringify(data));
+  fs.appendFileSync(
+    path.join(dir, id + ".jsonl"),
+    '{"type":"permission","key":"dangling"}\nnot json\n',
+  );
+  const cfg = JSON.parse(fs.readFileSync(config));
+  cfg.agents["deepseek-harness"].env.NO_RESUME = "1";
+  fs.writeFileSync(config, JSON.stringify(cfg));
+  const second = make();
+  assert.equal((await second("state")).history[0].live, false);
+  assert.equal((await second("resume", { session: id })).mode, "agent");
+  const { summary, all } = await until(second, id, (s) => s.state === "error");
+  assert.match(summary.error, /恢复.*session\/resume/);
+  assert.ok(all.some((e) => e.type === "history"));
+  assert.ok(all.some((e) => e.type === "user" && e.text === "historic turn"));
+  assert.ok(!all.some((e) => e.key === "dangling"));
+  await assert.rejects(
+    second("prompt", { session: id, text: "cannot send" }),
+    (e) => e.status === 409,
+  );
+  await second("deleteHistory", { session: id });
+  assert.equal(fs.existsSync(path.join(dir, id + ".jsonl")), false);
+  await assert.rejects(second("resume", { session: id }));
+  await assert.rejects(second("deleteHistory", { session: "../index" }), /标识无效/);
+});
+test("oversized histories stop growing and storage errors leave active Agent turns available", async (t) => {
+  const { make, base } = fixture(t),
+    req = make(),
+    { id } = await req("create");
+  await ready(req, id);
+  await req("prompt", { session: id, text: "first" });
+  await ready(req, id);
+  const dir = path.join(base, "state/texsys/agent-sessions"),
+    log = path.join(dir, id + ".jsonl");
+  const limit = 16 * 1024 * 1024;
+  fs.truncateSync(log, limit);
+  await req("prompt", { session: id, text: "capped" });
+  await ready(req, id);
+  assert.equal(fs.statSync(log).size, limit);
+  fs.renameSync(dir, dir + "-old");
+  fs.writeFileSync(dir, "stored elsewhere");
+  await req("prompt", { session: id, text: "still works" });
+  const { all } = await ready(req, id);
+  assert.ok(all.some((e) => e.text === "still works"));
+  assert.ok((await req("state")).diagnostics.some((d) => d.includes("历史")));
+});
+test("desktop/acp profile layers preserve local routes, filter unavailable providers and keep credentials private", async (t) => {
+  const { base } = fixture(t),
+    home = process.env.DSH_HOME;
+  const write = (file, text) => {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, text);
+  };
+  const json = (file, data) => write(file, JSON.stringify(data));
+  const executable = path.join(base, "dsh");
+  write(executable, "");
+  json(path.join(base, "node_modules/@deepseek-ai/dsh-llm-pi-ai/package.json"), {});
+  const builtin = path.join(base, "node_modules/@earendil-works/pi-ai");
+  json(path.join(builtin, "package.json"), { type: "module" });
+  write(
+    path.join(builtin, "dist/providers/all.js"),
+    'export const getBuiltinModels = (id) => id === "coding" ? [{ id:"builtin", reasoning:true, levels:["low","high"] }] : [];',
+  );
+  write(
+    path.join(builtin, "dist/models.js"),
+    "export const getSupportedThinkingLevels = (model) => model.levels;",
+  );
+  json(path.join(home, ".credentials.yaml"), {
+    refs: { STUDIO_FIXTURE_KEY: "sample-only-secret-value" },
+  });
+  json(path.join(home, "settings.yaml"), {
+    "llm-pi-ai": {
+      providers: {
+        local: {
+          apiKeyEnv: "STUDIO_FIXTURE_KEY",
+          baseURL: "http://127.0.0.1:3425/v1",
+          models: [
+            {
+              id: "local-model",
+              contextWindow: 1000000,
+              reasoningEfforts: { off: null, low: "low", high: "high" },
+            },
+          ],
+        },
+        coding: { displayName: "Coding" },
+      },
+    },
+  });
+  const desktop = path.join(home, "profiles/desktop/cordis.patch.yml");
+  json(desktop, [
+    {
+      id: "llm-pi-ai",
+      config: {
+        providers: {
+          proxy: { apiKeyEnv: "STUDIO_FIXTURE_KEY", models: [{ id: "second" }] },
+          unavailable: { apiKeyEnv: "UNCONFIGURED_TEST_KEY", models: [{ id: "hidden" }] },
+        },
+      },
+    },
+  ]);
+  json(path.join(home, "profiles/acp/cordis.patch.yml"), [
+    { id: "agent-default-model", config: { provider: "proxy", model: "second" } },
+  ]);
+  const data = await loadDshProfile(executable, path.join(base, "patches"), { DSH_HOME: home });
+  assert.deepEqual(data.defaultRoute, { provider: "proxy", model: "second" });
+  assert.deepEqual(
+    data.configOptions[0].options.map((g) => g.group),
+    ["local", "coding", "proxy"],
+  );
+  assert.equal(data.modelMeta['["local","local-model"]'].contextWindow, 1000000);
+  assert.deepEqual(data.modelMeta['["coding","builtin"]'].efforts, ["", "low", "high"]);
+  assert.ok(!JSON.stringify(data).includes("sample-only-secret-value"));
+  const ask = fs.readFileSync(data.patches.ask, "utf8");
+  assert.ok(!ask.includes("sample-only-secret-value"));
+  const patch = JSON.parse(ask);
+  assert.equal(
+    patch.find((e) => e.id === "llm-pi-ai").config.providers.local.baseURL,
+    "http://127.0.0.1:3425/v1",
+  );
+  assert.equal(patch.find((e) => e.id === "tool-fs").config.write, false);
+  assert.equal(patch.find((e) => e.id === "tool-bash").disabled, true);
+  const team = JSON.parse(fs.readFileSync(data.patches.team));
+  assert.ok(team.some((e) => e.insert?.some((p) => p.id === "agent-team")));
 });

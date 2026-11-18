@@ -9,7 +9,11 @@ export let renderer = path.join(desktop, "dist");
 export function useDevelopmentRenderer(directory) {
   renderer = path.resolve(directory);
 }
-export const assets = path.join(repo, "src", "texsys", "assets", "studio");
+const packagedAssets = path.join(desktop, "app-assets");
+export const sharedAssets = existsSync(packagedAssets)
+  ? packagedAssets
+  : path.join(repo, "src", "texsys", "assets");
+export const assets = path.join(sharedAssets, "studio");
 
 export function pythonExecutable() {
   if (process.env.TEXSYS_PYTHON) {
@@ -17,11 +21,24 @@ export function pythonExecutable() {
       throw new Error("TEXSYS_PYTHON must be an absolute interpreter path.");
     return process.env.TEXSYS_PYTHON;
   }
+  if (sharedAssets === packagedAssets) return process.platform === "win32" ? "python" : "python3";
   const local = path.join(
     repo,
     ".venv",
     process.platform === "win32" ? "Scripts/python.exe" : "bin/python",
   );
-  if (existsSync(local)) return local;
   return local; // A missing interpreter is reported when a project requests its first domain operation.
+}
+
+/** Console scripts from the selected interpreter must be available to project workers and terminals. */
+export function withPythonPath(python, env = process.env) {
+  if (!path.isAbsolute(python)) return { ...env };
+  const bin = path.dirname(python);
+  const key =
+    process.platform === "win32"
+      ? (Object.keys(env).find((name) => name.toUpperCase() === "PATH") ?? "PATH")
+      : "PATH";
+  const previous = env[key] ?? (process.platform === "win32" ? "" : "/usr/bin:/bin");
+  if (previous.split(path.delimiter)[0] === bin) return { ...env };
+  return { ...env, [key]: previous ? bin + path.delimiter + previous : bin };
 }

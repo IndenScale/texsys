@@ -5,12 +5,16 @@ import subprocess
 import pytest
 
 from texsys.project import ProjectError, initialize_project, inspect_project
-from texsys.studio.files import (file_operation, project_file, project_files, search_project,
-                                 MAX_PREVIEW_BYTES)
+from texsys.studio.resources import MAX_PREVIEW_BYTES
 from texsys.studio.runtime import Conflict
-from texsys.studio.server import run_terminal_command
-from texsys.studio.source_control import (source_branches, source_diff, source_operation, source_status,
-                                         staged_commit_diff, switch_source_branch)
+from desktop_services import (call, file_operation, project_file, project_files,
+                              run_terminal_command, search_project, source_branches, source_commit_diff,
+                              source_diff, source_history, source_operation, source_status,
+                              staged_commit_diff, switch_source_branch)
+
+from desktop_services import desktop_services as desktop_services  # module-scoped pytest fixture
+
+pytestmark = pytest.mark.usefixtures("desktop_services")
 
 
 def git(root, *args):
@@ -133,12 +137,10 @@ def test_literal_search_offsets_case_filter_and_skips(tmp_path):
   assert search_project(tmp_path, "build", "pump")["skipped"] == 2
 
 
-def test_search_limits_are_explicit(tmp_path, monkeypatch):
-  import texsys.studio.files as files
-  monkeypatch.setattr(files, "MAX_SEARCH_MATCHES", 2)
-  (tmp_path / "text").write_text("x x x x")
+def test_search_limits_are_explicit(tmp_path):
+  (tmp_path / "text").write_text("x " * 1001)
   result = search_project(tmp_path, "build", "x")
-  assert len(result["matches"]) == 2 and result["truncated"]
+  assert len(result["matches"]) == 1000 and result["truncated"]
 
 
 def test_git_working_and_index_diffs_stage_unstage_and_commit(repo):
@@ -252,56 +254,6 @@ def test_unborn_unstage_preserves_unsaved_worktree_content(tmp_path):
   assert file.read_text() == "working"
 
 
-def test_common_apis_work_without_professional_plugins_and_require_authorization(tmp_path):
-  import json
-  import re
-  import threading
-  from urllib.error import HTTPError
-  from urllib.request import Request, urlopen
-  from texsys.studio.runtime import StudioRuntime
-  from texsys.studio.server import create_server
-  initialize_project(tmp_path)
-  runtime = StudioRuntime(tmp_path, plugins={})
-  server = create_server(runtime, port=0, frontend=tmp_path / "build/frontend")
-  thread = threading.Thread(target=server.serve_forever, daemon=True)
-  thread.start()
-  url = f"http://127.0.0.1:{server.server_port}"
-  page = urlopen(url).read().decode()
-  token = re.search(r'name="tex-studio-token" content="([^"]+)"', page)[1]
-  def request(path, body=None, headers=None):
-    return json.loads(urlopen(Request(url + path, data=json.dumps(body).encode() if body is not None else None,
-                      headers=headers if headers is not None else {"X-Tex-Studio-Token": token})).read())
-  try:
-    assert request("/api/state")["plugins"] == []
-    with pytest.raises(HTTPError) as invalid_file:
-      request("/api/file/reveal", {"path": "../outside.txt"})
-    assert invalid_file.value.code == 400
-    request("/api/file", {"action": "create", "path": "src/note.txt"})
-    file = request("/api/file?path=src/note.txt")
-    saved = request("/api/file", {"action": "save", "path": "src/note.txt", "version": file["version"], "content": "Pump"})
-    assert saved["content"] == "Pump"
-    assert request("/api/search?q=pump")["matches"][0]["path"] == "src/note.txt"
-    assert not request("/api/scm")["available"]
-    request("/api/scm", {"action": "init"})
-    assert request("/api/scm")["available"]
-    for path, body in [("/api/search?q=pump", None), ("/api/scm", None), ("/api/scm/diff?path=src/note.txt", None),
-                       ("/api/file", {"action": "delete", "path": "src/note.txt", "version": saved["version"]}),
-                       ("/api/scm", {"action": "stage", "path": "src/note.txt"}),
-                       ("/api/file/host", None), ("/api/file/reveal", {"path": "src/note.txt"})]:
-      with pytest.raises(HTTPError) as error:
-        request(path, body, headers={})
-      assert error.value.code == 403
-    with pytest.raises(HTTPError) as error:
-      request("/api/file", {"action": "save", "path": "src/note.txt", "version": file["version"], "content": "overwrite"})
-    assert error.value.code == 409
-    assert (tmp_path / "src/note.txt").read_text() == "Pump"
-  finally:
-    server.shutdown()
-    server.server_close()
-    thread.join()
-    runtime.close()
-
-
 def test_editor_normalizes_display_newlines_but_preserves_file_format(tmp_path):
   path = tmp_path / "windows.txt"
   path.write_bytes(b"one\r\ntwo\r\n")
@@ -357,7 +309,6 @@ def test_discard_preserves_index_and_deletes_only_selected_untracked_file(repo):
 
 
 def test_history_topology_refs_limit_and_scoped_commit_diff(repo):
-  from texsys.studio.source_control import source_history, source_commit_diff
   git(repo, "checkout", "-b", "feature")
   (repo / "feature").write_text("feature")
   git(repo, "add", "feature")
@@ -497,7 +448,6 @@ def test_checkout_picker_creates_branches_tracks_remotes_and_detaches_at_refs(re
 
 
 def test_empty_history_and_unborn_bulk_unstage(tmp_path):
-  from texsys.studio.source_control import source_history
   operation(tmp_path, "init")
   assert source_history(tmp_path)["commits"] == []
   (tmp_path / "new").write_text("keep")
@@ -507,13 +457,6 @@ def test_empty_history_and_unborn_bulk_unstage(tmp_path):
 
 
 def test_scm_api_repository_scope_is_explicit_and_cannot_choose_arbitrary_root(repo):
-  import json
-  import re
-  import threading
-  from urllib.error import HTTPError
-  from urllib.request import Request, urlopen
-  from texsys.studio.runtime import StudioRuntime
-  from texsys.studio.server import create_server
   project = repo / "project"
   project.mkdir()
   initialize_project(project)
@@ -521,47 +464,24 @@ def test_scm_api_repository_scope_is_explicit_and_cannot_choose_arbitrary_root(r
   git(repo, "commit", "-m", "add project")
   git(repo, "branch", "feature")
   (repo / "model.txt").write_text("outside")
-  runtime = StudioRuntime(project, plugins={})
-  server = create_server(runtime, port=0, frontend=project / "build/frontend")
-  thread = threading.Thread(target=server.serve_forever, daemon=True)
-  thread.start()
-  url = f"http://127.0.0.1:{server.server_port}"
-  token = re.search(r'name="tex-studio-token" content="([^"]+)"', urlopen(url).read().decode())[1]
-  def request(path, body=None):
-    return json.loads(urlopen(Request(url + path, data=json.dumps(body).encode() if body else None,
-                                    headers={"X-Tex-Studio-Token": token})).read())
-  try:
-    scoped = request("/api/scm")
-    assert "model.txt" not in [entry["path"] for entry in scoped["entries"]]
-    whole = request("/api/scm?scope=repository")
-    assert whole["scope"] == "." and whole["project_prefix"] == "project"
-    assert "model.txt" in [entry["path"] for entry in whole["entries"]]
-    with pytest.raises(HTTPError):
-      request("/api/scm?scope=/tmp")
-    staged = request("/api/scm", {"action": "stage", "scope": "repository", "path": "model.txt", "snapshot": whole["snapshot"]})
-    assert next(entry for entry in staged["entries"] if entry["path"] == "model.txt")["index"] == "M"
-    assert "+outside" in request("/api/scm/diff?scope=repository&path=model.txt&staged=true")["content"]
-    assert request("/api/scm/history")["commits"][0]["subject"] == "add project"
-    listing = request("/api/scm/branches")
-    feature = next(item for item in listing["refs"] if item["name"] == "feature")
-    selected = {"action": "checkout", "ref": feature["ref"], "commit": feature["commit"], "head": listing["head"]}
-    assert request("/api/scm/branches", selected)["name"] == "feature"
-    assert request("/api/state")["project"]["branch"] == {"kind": "branch", "name": "feature"}
-    assert git(repo, "show", ":model.txt") == b"outside"
-    for path in ("/api/scm/branches", "/api/scm/history",
-                 "/api/scm/commit?id=" + git(repo, "rev-parse", "HEAD").decode().strip()):
-      with pytest.raises(HTTPError) as error:
-        urlopen(url + path)
-      assert error.value.code == 403
-  finally:
-    server.shutdown()
-    server.server_close()
-    thread.join()
-    runtime.close()
+  scoped = call(project, "git.status")
+  assert "model.txt" not in [entry["path"] for entry in scoped["entries"]]
+  whole = call(project, "git.status", query={"scope": "repository"})
+  assert whole["scope"] == "." and whole["project_prefix"] == "project"
+  assert "model.txt" in [entry["path"] for entry in whole["entries"]]
+  with pytest.raises(ProjectError):
+    call(project, "git.status", query={"scope": "/tmp"})
+  staged = call(project, "git.change", body={"action": "stage", "scope": "repository", "path": "model.txt",
+                                            "snapshot": whole["snapshot"]})
+  assert next(entry for entry in staged["entries"] if entry["path"] == "model.txt")["index"] == "M"
+  assert "+outside" in call(project, "git.diff", query={"scope": "repository", "path": "model.txt", "staged": "true"})["content"]
+  assert call(project, "git.history")["commits"][0]["subject"] == "add project"
+  assert call(project, "git.checkout", body=branch_choice(project, "feature"))["name"] == "feature"
+  assert call(project, "git.branchIdentity") == {"kind": "branch", "name": "feature"}
+  assert git(repo, "show", ":model.txt") == b"outside"
 
 
 def test_history_and_commit_diff_scoped_to_file(repo):
-  from texsys.studio.source_control import source_history, source_commit_diff
   (repo / "a.txt").write_text("one")
   (repo / "b.txt").write_text("one")
   git(repo, "add", "a.txt", "b.txt")

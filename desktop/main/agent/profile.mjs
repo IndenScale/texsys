@@ -163,10 +163,7 @@ function collectConfiguredRefs(dshHome, yaml, env) {
 export function resolveDshHome(env) {
   const explicit = env.DSH_HOME?.trim();
   if (explicit) return explicit;
-  const primary = path.join(os.homedir(), ".dsh");
-  if (fs.existsSync(primary)) return primary;
-  if (fs.existsSync("/run/host-dsh")) return "/run/host-dsh";
-  return primary;
+  return path.join(env.HOME || os.homedir(), ".dsh");
 }
 
 function mergeProviderData(target, source) {
