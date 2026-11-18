@@ -1,6 +1,17 @@
 /** Right-side agent panel bound to the DeepSeek Harness kernel (DDR-0033, ADR-0035). */
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Icon } from "../ui";
+import {
+  AGENT_CONTEXT_ADD,
+  AGENT_CONTEXT_DRAG_TYPE,
+  MAX_AGENT_CONTEXT,
+  MAX_AGENT_SELECTION_BYTES,
+  contextReferenceKey,
+  mergeContextReferences,
+  readAgentContextDrag,
+  type AgentContextReference,
+} from "../agent-context";
+import { ContextChip, type OpenContextFile } from "./ContextChip";
 import { t, localizeError, useLocale } from "../i18n";
 import {
   applyAgentEvents,
@@ -64,7 +75,6 @@ async function request<T>(path: string, body?: unknown, signal?: AbortSignal): P
 const message = (cause: unknown) => String(cause instanceof Error ? cause.message : cause);
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const TABS_KEY = "texsys.agent.tabs";
-const CONTEXT_KEY = "texsys.agent.includeActiveFile";
 const PREFS_KEY = "texsys.agent.modelPrefs";
 const MODEL_LABEL_KEY = "texsys.agent.modelName";
 const MAX_TABS = 8;
@@ -149,7 +159,8 @@ type ModelPrefs = {
   reasoningByModel?: Record<string, string>;
 };
 type Attachment = { id: string; file: File };
-type Pending = { text: string; context: string[]; attachments: Attachment[] };
+type Pending = { text: string; context: AgentContextReference[]; attachments: Attachment[] };
+const EMPTY_CONTEXT: AgentContextReference[] = [];
 const MAX_ATTACHMENTS = 8;
 const MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024;
 
@@ -222,8 +233,8 @@ export type AgentPanelProps = {
   visible: boolean;
   /** Whether the right panel is maximized across the editor stage. */
   maximized?: boolean;
-  activeFile?: string;
-  openFile?: (path: string, line?: number) => void;
+  contextRequests?: EventTarget;
+  openFile?: OpenContextFile;
   reviewChanges?: () => void;
   onToggleMaximize?: () => void;
 };
@@ -290,7 +301,7 @@ export function AgentPanel({
   workspace = "project",
   visible,
   maximized = false,
-  activeFile,
+  contextRequests,
   openFile,
   reviewChanges,
   onToggleMaximize,
@@ -305,8 +316,8 @@ export function AgentPanel({
   const [pending, setPending] = useState<Record<string, Pending>>({});
   const [prefsApplied, setPrefsApplied] = useState<Set<string>>(() => new Set());
   const [prefsState, setPrefsState] = useState<ModelPrefs>(readPrefs);
-  const [includeActive, setIncludeActive] = useState(() => readStorage(CONTEXT_KEY) !== "false");
-  const [extraContext, setExtraContext] = useState<string[]>([]);
+  const [contextByTab, setContextByTab] = useState<Record<string, AgentContextReference[]>>({});
+  const [draggingContext, setDraggingContext] = useState(false);
   const [projectFiles, setProjectFiles] = useState<string[]>();
   const [error, setError] = useState("");
   const [atBottom, setAtBottom] = useState(true);
@@ -364,6 +375,13 @@ export function AgentPanel({
   const kernel = service?.kernel;
   const draft = drafts[active] ?? "";
   const attachments = attachmentsByTab[active];
+  const references =
+    workspace === "project" ? (contextByTab[active] ?? EMPTY_CONTEXT) : EMPTY_CONTEXT;
+  const attachedFiles = useMemo(
+    () => new Set(references.flatMap((item) => (item.kind === "file" ? [item.path] : []))),
+    [references],
+  );
+
   const state =
     (summary?.id === sessionId ? summary?.state : undefined) ??
     (sessionId ? "starting" : undefined);
@@ -410,6 +428,48 @@ export function AgentPanel({
     },
     [active],
   );
+
+  const restoreContext = useCallback(
+    (items: AgentContextReference[]) => {
+      if (items.length)
+        setContextByTab((current) => ({
+          ...current,
+          [active]: mergeContextReferences(current[active] ?? EMPTY_CONTEXT, items),
+        }));
+    },
+    [active],
+  );
+
+  const addContext = useCallback(
+    (reference: AgentContextReference) => {
+      if (workspace !== "project") return;
+      const key = contextReferenceKey(reference);
+      if (references.some((item) => contextReferenceKey(item) === key)) return;
+      if (references.length >= MAX_AGENT_CONTEXT) {
+        setError(t("每条消息最多添加 {count} 个上下文引用。", { count: MAX_AGENT_CONTEXT }));
+        return;
+      }
+      if (
+        reference.kind === "selection" &&
+        new TextEncoder().encode(reference.text).byteLength > MAX_AGENT_SELECTION_BYTES
+      ) {
+        setError(t("所选内容超过 16 KiB，请缩小选区。"));
+        return;
+      }
+      setError("");
+      restoreContext([reference]);
+    },
+    [references, restoreContext, workspace],
+  );
+
+  useLayoutEffect(() => {
+    if (!contextRequests) return;
+    const onAdd = (event: Event) => {
+      addContext((event as CustomEvent<AgentContextReference>).detail);
+    };
+    contextRequests.addEventListener(AGENT_CONTEXT_ADD, onAdd);
+    return () => contextRequests.removeEventListener(AGENT_CONTEXT_ADD, onAdd);
+  }, [contextRequests, addContext]);
 
   const loadService = useCallback(async () => {
     try {
@@ -703,9 +763,7 @@ export function AgentPanel({
     const restore = () => {
       setDraft((value) => value || queued.text);
       restoreAttachments(queued.attachments);
-      setExtraContext((current) =>
-        current.length ? current : queued.context.filter((path) => path !== activeFile),
-      );
+      restoreContext(queued.context);
     };
     const remove = () => setPending(({ [sessionId]: _removed, ...rest }) => rest);
     if (state === "ready" && prefsApplied.has(sessionId)) {
@@ -719,7 +777,7 @@ export function AgentPanel({
           await request("/api/agent/prompt", {
             session: sessionId,
             text: queued.text,
-            context: queued.context,
+            context: queued.context.map((item) => (item.kind === "file" ? item.path : item)),
             ...(files.length ? { attachments: files } : {}),
           });
           if (attempt.cancelled) await request("/api/agent/cancel", { session: sessionId });
@@ -744,7 +802,7 @@ export function AgentPanel({
     prefsApplied,
     loadService,
     setDraft,
-    activeFile,
+    restoreContext,
     restoreAttachments,
   ]);
 
@@ -786,7 +844,6 @@ export function AgentPanel({
   const activate = useCallback(
     (key: string) => {
       updateTabs((current) => ({ ...current, active: key }));
-      setExtraContext([]);
       setError("");
       setMenu(undefined);
       setPermissionOpen(false);
@@ -809,7 +866,6 @@ export function AgentPanel({
     }
     const tab = newTab("agent");
     updateTabs((current) => ({ tabs: [...current.tabs, tab], active: tab.key }));
-    setExtraContext([]);
     setError("");
     focusInput();
   }, [tabs, titleOf, pending, activate, updateTabs]);
@@ -827,6 +883,7 @@ export function AgentPanel({
     (key: string) => {
       const tab = tabs.find((item) => item.key === key);
       setAttachmentsByTab(({ [key]: _removed, ...rest }) => rest);
+      setContextByTab(({ [key]: _removed, ...rest }) => rest);
       if (tab?.sessionId) {
         const id = tab.sessionId;
         cache.current.delete(id);
@@ -934,14 +991,6 @@ export function AgentPanel({
     [active, sessionId, state, updateTabs],
   );
 
-  const attachedFiles = useMemo(() => {
-    if (workspace !== "project") return [];
-    const list: string[] = [];
-    if (includeActive && activeFile) list.push(activeFile);
-    for (const file of extraContext) if (!list.includes(file) && list.length < 16) list.push(file);
-    return list;
-  }, [workspace, includeActive, activeFile, extraContext]);
-
   const send = useCallback(async () => {
     const text = draft.trim();
     if (!text || busy || sending.current || kernel?.available === false) return;
@@ -966,7 +1015,7 @@ export function AgentPanel({
       setError(t("当前智能体未提供此命令。"));
       return;
     }
-    const context = attachedFiles;
+    const context = references;
     setPermissionOpen(false);
     setUsageOpen(false);
     setModelOpen(false);
@@ -985,7 +1034,11 @@ export function AgentPanel({
         await selectMode(configuredMode);
       }
       setDraft((current) => (current === draft ? "" : current));
-      setExtraContext([]);
+      const sent = new Set(context);
+      setContextByTab((current) => ({
+        ...current,
+        [active]: current[active]?.filter((item) => !sent.has(item)) ?? [],
+      }));
       const files = attachments ?? [];
       setAttachmentsByTab(({ [active]: _sent, ...rest }) => rest);
       setPending((current) => ({ ...current, [id!]: { text, context, attachments: files } }));
@@ -1000,7 +1053,7 @@ export function AgentPanel({
     busy,
     kernel?.available,
     kernel?.goalTool,
-    attachedFiles,
+    references,
     attachments,
     active,
     setDraft,
@@ -1024,15 +1077,13 @@ export function AgentPanel({
       setPending(({ [sessionId]: _dropped, ...rest }) => rest);
       setDraft((value) => value || queued.text);
       restoreAttachments(queued.attachments);
-      setExtraContext((current) =>
-        current.length ? current : queued.context.filter((path) => path !== activeFile),
-      );
+      restoreContext(queued.context);
       return;
     }
     void request("/api/agent/cancel", { session: sessionId }).catch((cause) =>
       setError(message(cause)),
     );
-  }, [sessionId, queued, setDraft, activeFile, restoreAttachments]);
+  }, [sessionId, queued, setDraft, restoreContext, restoreAttachments]);
 
   const respond = (key: string, option: string | null) =>
     sessionId &&
@@ -1159,7 +1210,7 @@ export function AgentPanel({
       );
     }
     return (projectFiles ?? [])
-      .filter((path) => !attachedFiles.includes(path) && path.toLowerCase().includes(query))
+      .filter((path) => !attachedFiles.has(path) && path.toLowerCase().includes(query))
       .sort((a, b) => {
         const an = (a.split("/").at(-1) ?? a).toLowerCase().startsWith(query) ? 0 : 1;
         const bn = (b.split("/").at(-1) ?? b).toLowerCase().startsWith(query) ? 0 : 1;
@@ -1171,13 +1222,14 @@ export function AgentPanel({
         label: path.split("/").at(-1) ?? path,
         detail: path,
         icon: "file",
-        disabled: attachedFiles.length >= 16,
+        disabled: references.length >= MAX_AGENT_CONTEXT,
       }));
   }, [
     menu,
     transcript.commands,
     projectFiles,
     attachedFiles,
+    references.length,
     locale,
     kernel?.goalTool,
     activeMode,
@@ -1200,12 +1252,7 @@ export function AgentPanel({
         setDraft(draft.slice(0, menu.start) + draft.slice(end));
         caret = menu.start;
       }
-      if (key === activeFile) {
-        writeStorage(CONTEXT_KEY, "true");
-        setIncludeActive(true);
-      } else {
-        setExtraContext((current) => (current.includes(key) ? current : [...current, key]));
-      }
+      addContext({ kind: "file", path: key });
     }
     setMenu(undefined);
     requestAnimationFrame(() => {
@@ -1729,38 +1776,55 @@ export function AgentPanel({
             </ul>
           </details>
         )}
-        <div className="ag-composer-main" ref={composer}>
-          {((workspace === "project" && (activeFile || extraContext.length > 0)) ||
-            !!attachments?.length) && (
+        <div
+          className={`ag-composer-main${draggingContext ? " is-context-drop" : ""}`}
+          ref={composer}
+          onDragOver={(event) => {
+            if (
+              workspace !== "project" ||
+              !event.dataTransfer.types.includes(AGENT_CONTEXT_DRAG_TYPE)
+            )
+              return;
+            event.preventDefault();
+            event.dataTransfer.dropEffect = "copy";
+            setDraggingContext(true);
+          }}
+          onDragLeave={(event) => {
+            if (
+              event.relatedTarget instanceof Node &&
+              event.currentTarget.contains(event.relatedTarget)
+            )
+              return;
+            setDraggingContext(false);
+          }}
+          onDrop={(event) => {
+            if (
+              workspace !== "project" ||
+              !event.dataTransfer.types.includes(AGENT_CONTEXT_DRAG_TYPE)
+            )
+              return;
+            event.preventDefault();
+            setDraggingContext(false);
+            const reference = readAgentContextDrag(event.dataTransfer);
+            if (reference) addContext(reference);
+          }}
+        >
+          {(references.length > 0 || !!attachments?.length) && (
             <div className="ag-chips" translate="no">
-              {workspace === "project" && activeFile && (
-                <Chip
-                  label={activeFile.split("/").at(-1) ?? activeFile}
-                  title={t(
-                    includeActive ? "当前文件 {path} 已附带，点击取消" : "点击附带当前文件 {path}",
-                    {
-                      path: activeFile,
-                    },
-                  )}
-                  off={!includeActive}
-                  onClick={() => {
-                    writeStorage(CONTEXT_KEY, String(!includeActive));
-                    setIncludeActive(!includeActive);
+              {references.map((reference) => (
+                <ContextChip
+                  key={contextReferenceKey(reference)}
+                  reference={reference}
+                  openFile={openFile}
+                  onRemove={() => {
+                    setContextByTab((current) => ({
+                      ...current,
+                      [active]: current[active]?.filter((item) => item !== reference) ?? [],
+                    }));
+                    focusInput();
                   }}
                 />
-              )}
-              {extraContext
-                .filter((path) => path !== activeFile)
-                .map((path) => (
-                  <Chip
-                    key={path}
-                    label={path.split("/").at(-1) ?? path}
-                    title={path}
-                    onRemove={() =>
-                      setExtraContext((current) => current.filter((item) => item !== path))
-                    }
-                  />
-                ))}
+              ))}
               {attachments?.map(({ id, file }) => (
                 <Chip
                   key={id}

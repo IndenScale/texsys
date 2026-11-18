@@ -34,7 +34,8 @@ PROTOCOL_VERSION = 1
 CONFIG_FILENAME = "studio-agents.json"
 MAX_EVENTS = 20000
 MAX_PROMPT_LENGTH = 64 * 1024
-MAX_CONTEXT_FILES = 16
+MAX_CONTEXT_REFERENCES = 16
+MAX_CONTEXT_SELECTION_BYTES = 16 * 1024
 MAX_ATTACHMENTS = 8
 MAX_ATTACHMENT_BYTES = 4 * 1024 * 1024
 MAX_ATTACHMENT_TEXT_BYTES = 256 * 1024
@@ -886,12 +887,50 @@ class AgentSession:
     # The process cannot serve this session any more; the transcript stays readable.
     self.connection.close()
 
+  def _prompt_context(self, context):
+    for reference in context:
+      if isinstance(reference, str):
+        file = self.service.resolve(reference, must_exist=True, root=self.cwd)
+        yield {"type": "resource_link", "uri": file.as_uri(), "name": file.name}
+        continue
+      if not isinstance(reference, dict):
+        raise ProjectError("上下文引用无效。")
+      relative = reference.get("path")
+      kind = reference.get("kind")
+      if kind == "directory":
+        directory = self.service.resolve(relative, root=self.cwd)
+        if not directory.is_dir():
+          raise ProjectError(f"文件夹不存在：{relative}")
+        if not isinstance(reference.get("label"), str) or not reference["label"]:
+          raise ProjectError("上下文引用无效。")
+        yield {"type": "resource_link", "uri": directory.as_uri() + "/", "name": directory.name}
+      elif kind == "selection":
+        self.service.resolve(relative, must_exist=True, root=self.cwd)
+        selection = reference.get("text")
+        if not isinstance(selection, str) or not selection:
+          raise ProjectError("上下文引用无效。")
+        if len(selection.encode("utf-8", errors="replace")) > MAX_CONTEXT_SELECTION_BYTES:
+          raise ProjectError("所选内容超过 16 KiB，请缩小选区。")
+        location = relative
+        if "range" in reference:
+          source_range = reference["range"]
+          if not isinstance(source_range, dict):
+            raise ProjectError("所选内容的范围无效。")
+          positions = [source_range.get(key) for key in ("startLine", "startColumn", "endLine", "endColumn")]
+          if any(type(value) is not int or not 1 <= value <= 2**53 - 1 for value in positions):
+            raise ProjectError("所选内容的范围无效。")
+          start_line, start_column, end_line, end_column = positions
+          if (end_line, end_column) <= (start_line, start_column):
+            raise ProjectError("所选内容的范围无效。")
+          location = f"{relative}:{start_line}:{start_column}-{end_line}:{end_column}"
+        yield {"type": "text", "text": f"Selected text from {location}:\n{selection}"}
+      else:
+        raise ProjectError("上下文引用无效。")
+
   def prompt(self, text, context, *, instruction=None, attachments=None):
     planning = bool(instruction and re.match(r"\s*/(?:plan|grill-me)(?:\s|$)", text, re.I))
     blocks = [{"type": "text", "text": instruction or text}]
-    for relative in context:
-      file = self.service.resolve(relative, must_exist=True, root=self.cwd)
-      blocks.append({"type": "resource_link", "uri": file.as_uri(), "name": file.name})
+    blocks.extend(self._prompt_context(context))
     names, attached_blocks = _prompt_attachments(
       [] if attachments is None else attachments,
       supports_images=(self.capabilities.get("promptCapabilities") or {}).get("image") is True,
@@ -1404,11 +1443,13 @@ class AgentService:
 
   def prompt(self, body):
     text = body.get("text")
-    context = body.get("context") or []
+    context = body.get("context")
+    if context is None:
+      context = []
     if not isinstance(text, str) or not text.strip() or len(text) > MAX_PROMPT_LENGTH:
       raise ProjectError("消息不能为空且不超过 64 KiB。")
-    if not isinstance(context, list) or len(context) > MAX_CONTEXT_FILES:
-      raise ProjectError("上下文文件过多。")
+    if not isinstance(context, list) or len(context) > MAX_CONTEXT_REFERENCES:
+      raise ProjectError(f"每条消息最多添加 {MAX_CONTEXT_REFERENCES} 个上下文引用。")
     session = self.get(body.get("session"))
     command = re.fullmatch(r"/(plan|grill-me|goal)(?:\s+([\s\S]*))?", text.strip(), flags=re.IGNORECASE)
     instruction = None

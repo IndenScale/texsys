@@ -427,39 +427,60 @@
 .ag-chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  max-width: 160px;
-  height: 22px;
-  padding: 0 6px;
+  gap: 2px;
+  max-width: min(100%, 220px);
+  height: 28px;
+  padding-inline: 5px;
   border: 1px solid transparent;
   border-radius: var(--ag-radius);
   background: var(--ag-accent-soft);
   color: var(--ag-text);
-  cursor: pointer;
 }
-.ag-chip.is-off {
-  border: 1px dashed var(--ag-line);
+.ag-chip-label,
+.ag-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ag-radius);
   background: transparent;
-  color: var(--ag-text-3);
+  color: inherit;
 }
-.ag-chip > span {
+.ag-chip-label {
+  gap: 5px;
+  min-width: 0;
+}
+.ag-chip-label > span:last-child {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.ag-chip > svg {
+.ag-chip-label > svg {
   flex: none;
   color: var(--ag-text-2);
 }
+button.ag-chip-label,
 .ag-chip-remove {
-  display: inline-flex;
-  margin-inline-end: -2px;
-  border-radius: 3px;
+  cursor: pointer;
+}
+button.ag-chip-label:hover {
+  color: var(--ag-accent);
+}
+.ag-chip-remove {
+  flex: none;
+  justify-content: center;
+  width: 24px;
+  margin-inline-end: -3px;
   color: var(--ag-text-2);
 }
 .ag-chip-remove:hover {
   background: var(--ag-bg-hover);
   color: var(--ag-text);
+}
+.ag-chip :is(.ag-chip-label, .ag-chip-remove):focus-visible {
+  outline: 1px solid var(--ag-accent);
+  outline-offset: 0;
 }
 
 .ag-badge {
@@ -1232,6 +1253,10 @@ button.ag-tool-detail:hover {
   border: 1px solid var(--ag-line);
   border-radius: var(--ag-radius-lg);
   background: var(--ag-bg-subtle);
+}
+.ag-composer-main.is-context-drop {
+  border-color: var(--ag-accent);
+  background: var(--ag-accent-soft);
 }
 .ag-composer-main > .ag-chips {
   padding-right: 4px;

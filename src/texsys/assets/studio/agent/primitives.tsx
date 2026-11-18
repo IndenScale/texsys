@@ -301,48 +301,47 @@ export function Switch({
 
 export function Chip({
   icon = "file",
+  graphic,
   label,
-  title,
-  off,
+  title = label,
   onClick,
   onRemove,
 }: {
   icon?: string;
+  graphic?: React.ReactNode;
   label: string;
   title?: string;
-  off?: boolean;
   onClick?: () => void;
   onRemove?: () => void;
 }) {
-  return (
-    <span
-      role="button"
-      tabIndex={0}
-      className={`ag-chip${off ? " is-off" : ""}`}
-      title={title ?? label}
-      onClick={onClick}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onClick?.();
-        }
-      }}
-    >
-      <Icon name={icon} size={12} />
+  const content = (
+    <>
+      {graphic ?? <Icon name={icon} size={16} />}
       <span>{label}</span>
-      {onRemove && (
-        <span
-          role="button"
-          tabIndex={-1}
-          aria-label={t("移除 {name}", { name: label })}
-          className="ag-chip-remove"
-          onClick={(event) => {
-            event.stopPropagation();
-            onRemove();
-          }}
-        >
-          <Icon name="close" size={12} />
+    </>
+  );
+  const remove = t("移除 {name}", { name: label });
+  return (
+    <span className="ag-chip">
+      {onClick ? (
+        <button type="button" className="ag-chip-label" title={title} onClick={onClick}>
+          {content}
+        </button>
+      ) : (
+        <span className="ag-chip-label" title={title}>
+          {content}
         </span>
+      )}
+      {onRemove && (
+        <button
+          type="button"
+          aria-label={remove}
+          title={remove}
+          className="ag-chip-remove"
+          onClick={onRemove}
+        >
+          <Icon name="close" size={16} />
+        </button>
       )}
     </span>
   );

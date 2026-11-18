@@ -1,3 +1,4 @@
+import { AGENT_CONTEXT_ADD, type AgentContextReference } from "./agent-context";
 import { t } from "./i18n";
 import React, {
   createContext,
@@ -181,9 +182,8 @@ type Core = {
   sourceProblems: SourceProblem[];
   openSourceProblem: (problem: SourceProblem) => void;
   /** Open a project file from panels outside the editor, such as the agent panel. */
-  openProjectFile: (path: string, line?: number) => void;
-  /** Path of the active ordinary project file, when one is shown. */
-  activeFile?: string;
+  openProjectFile: (path: string, line?: number, column?: number) => void;
+  contextRequests: EventTarget;
 };
 const CoreContext = createContext<Core | null>(null);
 export const useCoreWorkspace = () => useContext(CoreContext);
@@ -407,6 +407,11 @@ export function CoreWorkspaceProvider({
   const { autoSave, confirmBeforeUnload, fileAssociations } = useUserPreferences();
   const sidebarActivity = layout.sidebarActivity ?? "explorer";
   const activity = isCoreActivity(sidebarActivity) ? sidebarActivity : "explorer";
+  const [contextRequests] = useState(() => new EventTarget());
+  const addAgentContext = (reference: AgentContextReference) => {
+    if (!layout.inspectorOpen) changeLayout({ inspectorOpen: true });
+    contextRequests.dispatchEvent(new CustomEvent(AGENT_CONTEXT_ADD, { detail: reference }));
+  };
   const [listing, setListing] = useState<FileListing>(emptyListing),
     [listingError, setListingError] = useState("");
   const [loadingFiles, setLoadingFiles] = useState(false);
@@ -1908,36 +1913,48 @@ export function CoreWorkspaceProvider({
       runSourceEditCommand(active.path, sourceModels, id, focusedGroup);
     }
   }, [editorMenuRequest]);
-  const explorerActions = (path: string): NavigatorMenuItem[] => [
-    {
-      label: t("新建文件…"),
-      icon: "new-file",
-      run: busy ? undefined : () => startCreation("create", path),
-    },
-    {
-      label: t("新建文件夹…"),
-      icon: "new-folder",
-      run: busy ? undefined : () => startCreation("mkdir", path),
-    },
-    { label: t("刷新"), icon: "refresh", run: busy ? undefined : () => void reload() },
-    {
-      label: t("折叠所有文件夹"),
-      icon: "collapse",
-      run: busy ? undefined : collapseExplorer,
-    },
-    {
-      label: t("重命名…"),
-      icon: "edit",
-      shortcut: ["F2"],
-      separator: true,
-      run: busy || !path ? undefined : () => startForm("rename", path),
-    },
-    {
-      label: t("删除…"),
-      icon: "trash",
-      run: busy || !path ? undefined : () => startForm("delete", path),
-    },
-  ];
+  const explorerActions = (path: string): NavigatorMenuItem[] => {
+    const entry = tree.find((item) => item.path === path);
+    const reference: AgentContextReference =
+      !path || entry?.directory
+        ? { kind: "directory", path: path || ".", label: entry?.name ?? state.project.name }
+        : { kind: "file", path };
+    return [
+      {
+        label: t("添加到对话"),
+        icon: "plus",
+        run: () => addAgentContext(reference),
+      },
+      {
+        label: t("新建文件…"),
+        icon: "new-file",
+        run: busy ? undefined : () => startCreation("create", path),
+      },
+      {
+        label: t("新建文件夹…"),
+        icon: "new-folder",
+        run: busy ? undefined : () => startCreation("mkdir", path),
+      },
+      { label: t("刷新"), icon: "refresh", run: busy ? undefined : () => void reload() },
+      {
+        label: t("折叠所有文件夹"),
+        icon: "collapse",
+        run: busy ? undefined : collapseExplorer,
+      },
+      {
+        label: t("重命名…"),
+        icon: "edit",
+        shortcut: ["F2"],
+        separator: true,
+        run: busy || !path ? undefined : () => startForm("rename", path),
+      },
+      {
+        label: t("删除…"),
+        icon: "trash",
+        run: busy || !path ? undefined : () => startForm("delete", path),
+      },
+    ];
+  };
   useEffect(() => {
     setExplorerMenu(undefined);
     setHeadingMenu(undefined);
@@ -2272,6 +2289,7 @@ export function CoreWorkspaceProvider({
                 else void openFile(path, { focus: keyboard });
               }}
               contextMenu={(path, x, y) => setExplorerMenu({ path, x, y })}
+              dragAgentContext
               rename={() => startForm("rename")}
               remove={() => startForm("delete")}
               creation={creation}
@@ -3402,11 +3420,13 @@ export function CoreWorkspaceProvider({
             value={active.content}
             onChange={(content) => changeDocumentContent(active.path, content)}
             onFocus={() => focusGroup(group.id)}
+            addAgentContext={active.untitled ? undefined : addAgentContext}
           />
         ) : (
           <>
             <SourceEditor
               path={active.path}
+              addAgentContext={active.untitled ? undefined : addAgentContext}
               viewId={group.id}
               onFocus={() => focusGroup(group.id)}
               value={active.content}
@@ -3476,16 +3496,18 @@ export function CoreWorkspaceProvider({
     sourceProblems,
     openSourceProblem: ({ path, line, column }) =>
       void openFile(path, { location: { line, column }, focus: true, presentation: "source" }),
-    openProjectFile: (path, line) =>
-      void openFile(path, line ? { location: { line, column: 1 }, focus: true } : {}),
-    activeFile:
-      active &&
-      !active.design &&
-      !active.extension &&
-      !active.untitled &&
-      !active.path.startsWith("\0")
-        ? active.path
-        : undefined,
+    openProjectFile: (path, line, column) =>
+      void openFile(
+        path,
+        line
+          ? {
+              location: { line, column: column ?? 1 },
+              focus: true,
+              presentation: column === undefined ? undefined : "source",
+            }
+          : {},
+      ),
+    contextRequests,
   };
   return (
     <CoreContext.Provider value={value}>
@@ -3580,7 +3602,7 @@ export function WorkbenchSurface({
           workspace="project"
           visible={layout.inspectorOpen}
           maximized={Boolean(layout.inspectorMaximized)}
-          activeFile={core.documentActive ? core.activeFile : undefined}
+          contextRequests={core.contextRequests}
           openFile={core.openProjectFile}
           reviewChanges={() => core.select("scm")}
           onToggleMaximize={() =>

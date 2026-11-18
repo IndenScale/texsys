@@ -84,7 +84,7 @@ test("message and thought chunks merge by message while turns stay separate", ()
       ["turn", "end_turn"],
     ],
   );
-  assert.deepEqual(transcript.items[0].context, ["src/room.json"]);
+  assert.deepEqual(transcript.items[0].context, [{ kind: "file", path: "src/room.json" }]);
   assert.equal(transcript.state, "ready");
 });
 

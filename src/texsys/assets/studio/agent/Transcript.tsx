@@ -13,7 +13,10 @@ import {
 } from "../agent-model";
 import { Chip, IconButton } from "./primitives";
 
-type OpenFile = (path: string, line?: number) => void;
+import { contextReferenceKey } from "../agent-context";
+import { ContextChip, type OpenContextFile } from "./ContextChip";
+
+type OpenFile = OpenContextFile;
 
 function Chevron() {
   return (
@@ -263,12 +266,11 @@ export function TranscriptView({
                 <p>{item.text}</p>
                 {(item.context.length > 0 || !!item.attachments?.length) && (
                   <div className="ag-chips">
-                    {item.context.map((path) => (
-                      <Chip
-                        key={path}
-                        label={path.split("/").at(-1) ?? path}
-                        title={path}
-                        onClick={() => openFile?.(path)}
+                    {item.context.map((reference, index) => (
+                      <ContextChip
+                        key={`${index}:${contextReferenceKey(reference)}`}
+                        reference={reference}
+                        openFile={openFile}
                       />
                     ))}
                     {item.attachments?.map((name, fileIndex) => (

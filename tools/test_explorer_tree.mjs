@@ -40,7 +40,7 @@ const listing = {
   truncated: false,
 };
 
-async function fixture(t, withRoot = true) {
+async function fixture(t, withRoot = true, dragAgentContext = false) {
   document.body.innerHTML = '<div id="app"></div>';
   const reactRoot = createRoot(document.getElementById("app"));
   const events = [];
@@ -54,6 +54,7 @@ async function fixture(t, withRoot = true) {
     controls = { setRootOpen, setCreation, setFocusRequest, expanded, selected };
     return React.createElement(ExplorerTree, {
       entries: visibleFileTree(listing, expanded),
+      dragAgentContext,
       root: withRoot
         ? { name: "project-a", expanded: rootOpen, toggle: () => setRootOpen(!rootOpen) }
         : undefined,
@@ -174,4 +175,24 @@ test("Rootless reuse retains its original levels, parent navigation and file act
   await key(row("README.md"), "F2");
   await key(row("README.md"), "Delete");
   assert.deepEqual(events, [["parent"], ["rename", "README.md"], ["delete", "README.md"]]);
+});
+
+test("Explorer drags copyable context without opening the source row", async (t) => {
+  const { row, events } = await fixture(t, true, true);
+  async function dragReference(path) {
+    const data = new Map();
+    const transfer = { setData: (type, value) => data.set(type, value) };
+    const drag = new dom.window.Event("dragstart", { bubbles: true });
+    Object.defineProperty(drag, "dataTransfer", { value: transfer });
+    const target = row(path);
+    assert.equal(target.draggable, true);
+    await act(async () => target.dispatchEvent(drag));
+    assert.equal(target.getAttribute("aria-selected"), "true");
+    assert.equal(transfer.effectAllowed, "copy");
+    return JSON.parse(data.get("application/x-texsys-agent-context"));
+  }
+  assert.deepEqual(await dragReference("README.md"), { kind: "file", path: "README.md" });
+  assert.deepEqual(await dragReference("src"), { kind: "directory", path: "src", label: "src" });
+  assert.deepEqual(await dragReference(""), { kind: "directory", path: ".", label: "project-a" });
+  assert.deepEqual(events, []);
 });

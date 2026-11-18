@@ -21,12 +21,14 @@ export async function createMarkdownEditor({
   label,
   onChange,
   onFocus,
+  onSelectionChange,
 }: {
   root: HTMLElement;
   value: string;
   label: string;
   onChange: (value: string) => void;
   onFocus?: () => void;
+  onSelectionChange?: (hasSelection: boolean) => void;
 }) {
   let applying = false;
   let currentValue = value;
@@ -36,7 +38,10 @@ export async function createMarkdownEditor({
       new Plugin({
         view: () => ({
           update: (view, previous) => {
-            if (applying || destroyed || view.state.doc.eq(previous.doc)) return;
+            if (destroyed) return;
+            if (view.state.selection.empty !== previous.selection.empty)
+              onSelectionChange?.(!view.state.selection.empty);
+            if (applying || view.state.doc.eq(previous.doc)) return;
             const markdown = ctx.get(serializerCtx)(view.state.doc);
             if (markdown !== currentValue) {
               currentValue = markdown;
@@ -74,6 +79,12 @@ export async function createMarkdownEditor({
   await instance.create();
   return {
     editor: instance,
+    selectedText() {
+      return instance.action((ctx) => {
+        const { doc, selection } = ctx.get(editorViewCtx).state;
+        return selection.empty ? "" : doc.textBetween(selection.from, selection.to, "\n");
+      });
+    },
     setValue(next: string) {
       if (destroyed || next === currentValue) return;
       instance.action((ctx) => {

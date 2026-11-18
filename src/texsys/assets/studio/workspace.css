@@ -704,6 +704,32 @@
   min-height: 0;
   overflow: hidden;
 }
+.core-code-editor-content {
+  width: 100%;
+  height: 100%;
+}
+.core-context-selectable {
+  position: relative;
+}
+.core-context-selection-button {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: 8px;
+  inset-inline-end: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border: 1px solid var(--ui-context-divider);
+  border-radius: 4px;
+  background: var(--ui-context-chrome);
+  color: inherit;
+  cursor: grab;
+}
+.core-context-selection-button:active {
+  cursor: grabbing;
+}
 .core-welcome {
   height: 100%;
   display: flex;

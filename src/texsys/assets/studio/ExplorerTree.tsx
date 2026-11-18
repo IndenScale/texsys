@@ -1,5 +1,6 @@
 import { t } from "./i18n";
 import React, { useLayoutEffect, useRef, type CSSProperties, type Ref } from "react";
+import { writeAgentContextDrag } from "./agent-context";
 import { FileIcon } from "./FileIcon";
 import { Icon } from "./ui";
 import { explorerCreationIndex, type TreeEntry } from "./workspace-model";
@@ -24,6 +25,7 @@ export function ExplorerTree({
   toggle,
   open,
   contextMenu,
+  dragAgentContext,
   rename,
   remove,
   creation,
@@ -44,6 +46,7 @@ export function ExplorerTree({
   select: (path: string) => void;
   toggle: (path: string) => void;
   open: (path: string, keyboard: boolean) => void;
+  dragAgentContext?: boolean;
   contextMenu?: (path: string, x: number, y: number) => void;
   rename?: () => void;
   remove?: () => void;
@@ -104,6 +107,7 @@ export function ExplorerTree({
     const split = entry.directory && entry.opensDocument;
     const entryExpanded = isExpanded(entry);
     const indent = { "--tree-depth": entry.depth + 1 } as CSSProperties;
+    const draggable = dragAgentContext && !entry.virtual;
     const row = (
       <button
         key={entry.path}
@@ -123,6 +127,20 @@ export function ExplorerTree({
             : entry.virtual || isRoot
               ? entry.name
               : entry.path
+        }
+        draggable={draggable || undefined}
+        onDragStart={
+          draggable
+            ? (event) => {
+                select(entry.path);
+                writeAgentContextDrag(
+                  event.dataTransfer,
+                  entry.directory
+                    ? { kind: "directory", path: entry.path || ".", label: entry.name }
+                    : { kind: "file", path: entry.path },
+                );
+              }
+            : undefined
         }
         onFocus={() => select(entry.path)}
         onContextMenu={(event) => {
@@ -260,6 +278,19 @@ export function ExplorerTree({
       role="tree"
       aria-label={label}
       onKeyDown={(event) => {
+        if (
+          (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) &&
+          contextMenu
+        ) {
+          const row = (event.target as HTMLElement).closest<HTMLElement>("[data-tree-path]");
+          const entry = visibleEntries.find((item) => item.path === row?.dataset.treePath);
+          if (row && entry && !entry.virtual) {
+            event.preventDefault();
+            const { left, bottom } = row.getBoundingClientRect();
+            contextMenu(entry.path, left, bottom);
+            return;
+          }
+        }
         if (
           event.key === "F2" &&
           selectedEntry &&

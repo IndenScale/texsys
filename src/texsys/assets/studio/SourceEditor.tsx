@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef } from "react";
+import React, { useLayoutEffect, useRef, useState } from "react";
 import { editor, MarkerSeverity } from "monaco-editor/editor/editor.api.js";
 import EditorWorker from "monaco-editor/editor/editor.worker.js?worker";
 import JsonWorker from "monaco-editor/language/json/json.worker.js?worker";
@@ -26,6 +26,8 @@ import "monaco-editor/languages/definitions/shell/register.js";
 import "monaco-editor/languages/definitions/xml/register.js";
 import "monaco-editor/languages/definitions/yaml/register.js";
 import { t } from "./i18n";
+import type { AgentContextReference } from "./agent-context";
+import { ContextSelectionButton } from "./ContextSelectionButton";
 import type { SourceEditorStatus, SourceStatusAction } from "./editor-groups";
 import type { SourceEditCommand } from "./menus";
 import "./toml-language";
@@ -259,6 +261,7 @@ export function SourceEditor({
   onChange,
   onStatus,
   onFocus,
+  addAgentContext,
 }: {
   viewId?: string;
   path: string;
@@ -271,12 +274,34 @@ export function SourceEditor({
   onChange: (value: string) => void;
   onStatus?: (status: SourceEditorStatus) => void;
   onFocus?: () => void;
+  addAgentContext?: (reference: AgentContextReference) => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const instance = useRef<editor.IStandaloneCodeEditor>(null);
   const attached = useRef<ModelState>(null);
   const callbacks = useRef({ onChange, onStatus, onFocus });
   callbacks.current = { onChange, onStatus, onFocus };
+  const [hasSelection, setHasSelection] = useState(false);
+  const selectedReference = (): AgentContextReference | undefined => {
+    const code = instance.current;
+    const model = code?.getModel();
+    const range = code?.getSelection();
+    if (!model || !range || range.isEmpty()) return;
+    return {
+      kind: "selection",
+      path,
+      text: model.getValueInRange(range),
+      range: {
+        startLine: range.startLineNumber,
+        startColumn: range.startColumn,
+        endLine: range.endLineNumber,
+        endColumn: range.endColumn,
+      },
+    };
+  };
+  const contextAction = useRef({ addAgentContext, selectedReference });
+  contextAction.current = { addAgentContext, selectedReference };
+  const addSelectionLabel = t("将所选内容添加到对话");
   const label = t("文件内容");
   const language = detectedSourceLanguage(path);
   const { editorFontSize, editorWordWrap, editorLineNumbers, editorMinimap, editorScreenReader } =
@@ -302,7 +327,11 @@ export function SourceEditor({
       reportSourceStatus(code, callbacks.current.onStatus, attached.current?.languageOverride);
     sourceReports.set(code, report);
     const statusListeners = [
-      code.onDidChangeCursorSelection(report),
+      code.onDidChangeCursorSelection(({ selection }) => {
+        setHasSelection(!selection.isEmpty());
+        report();
+      }),
+      code.onDidChangeModel(() => setHasSelection(!(code.getSelection()?.isEmpty() ?? true))),
       code.onDidChangeModelOptions(report),
       code.onDidChangeModelLanguage(report),
     ];
@@ -320,6 +349,21 @@ export function SourceEditor({
       code.dispose();
     };
   }, [viewId]);
+
+  useLayoutEffect(() => {
+    if (!addAgentContext) return;
+    const action = instance.current?.addAction({
+      id: "texsys.agent.add-selection",
+      label: addSelectionLabel,
+      precondition: "editorHasSelection",
+      contextMenuGroupId: "1_modification",
+      run: () => {
+        const item = contextAction.current.selectedReference();
+        if (item) contextAction.current.addAgentContext?.(item);
+      },
+    });
+    return () => action?.dispose();
+  }, [viewId, Boolean(addAgentContext), addSelectionLabel]);
 
   useLayoutEffect(() => {
     instance.current?.updateOptions({
@@ -397,5 +441,12 @@ export function SourceEditor({
     onFocusHandled();
   }, [viewId, visible, focusRequest, onFocusHandled]);
 
-  return <div className="core-code-editor" ref={container} />;
+  return (
+    <div className="core-code-editor core-context-selectable">
+      <div className="core-code-editor-content" ref={container} />
+      {visible && hasSelection && addAgentContext && (
+        <ContextSelectionButton reference={selectedReference} add={addAgentContext} />
+      )}
+    </div>
+  );
 }

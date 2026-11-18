@@ -336,8 +336,9 @@ async function mount(t, props = {}) {
         workspace,
         visible: true,
         maximized: props.maximized ?? false,
-        activeFile: workspace === "project" ? "src/room.json" : undefined,
-        openFile: (file, line) => opened.push([file, line]),
+        contextRequests: props.contextRequests,
+        openFile: (file, ...location) =>
+          opened.push([file, ...location.filter((value) => value !== undefined)]),
         reviewChanges: () => opened.push(["scm"]),
         onToggleMaximize: () => opened.push(["maximize"]),
       }),
@@ -425,7 +426,7 @@ test("header has 3 direct actions without ⋯ menu, hero omits invented logo, an
   assert.equal($(".ag-picker .ag-picker-label").textContent, "DeepSeek-V4.1-Flash");
   assert.equal(button("发送").disabled, true);
   assert.equal(api.posts("/api/agent/sessions").length, 0, "no kernel process before first send");
-  assert.ok($(".ag-chip"), "current file attached as a chip");
+  assert.equal($(".ag-chip"), null, "draft starts with no references");
 });
 
 test("the plus command applies Plan in read-only and permissions can be restored before implementation", async (t) => {
@@ -533,7 +534,7 @@ test("the paperclip triggers the native file input, attaches only on send, and u
   assert.deepEqual(api.posts("/api/agent/prompt")[0], {
     session: "s1",
     text: "对比文件",
-    context: ["src/room.json"],
+    context: [],
     attachments: [{ name: "local.txt", mimeType: "text/plain", data: "bG9jYWwgbm90ZXM=" }],
   });
   await act(async () =>
@@ -549,7 +550,7 @@ test("the paperclip triggers the native file input, attaches only on send, and u
   assert.equal($(".ag-usage-tokens").title, "已用 2,500 Token，共 10,000 Token");
 });
 
-test("Enter starts kernel session with attached context", async (t) => {
+test("Enter starts a session without implicit editor context", async (t) => {
   const api = backend();
   reset();
   await mount(t);
@@ -561,7 +562,7 @@ test("Enter starts kernel session with attached context", async (t) => {
   await flush(10);
   assert.equal(api.posts("/api/agent/sessions").length, 1);
   assert.deepEqual(api.posts("/api/agent/prompt"), [
-    { session: "s1", text: "检查冷通道温度", context: ["src/room.json"] },
+    { session: "s1", text: "检查冷通道温度", context: [] },
   ]);
   assert.deepEqual(tabs(), ["检查冷通道温度"]);
   assert.ok(button("停止"), "send turns into stop while prompting");
@@ -587,15 +588,55 @@ test("@ mentions add project files as chips and attach them to prompts", async (
   assert.equal($(".ag-input").value, "对比 ");
   assert.deepEqual(
     $$(".ag-composer .ag-chip").map((chip) => chip.textContent),
-    ["room.json", "cooling.json"],
+    ["cooling.json"],
   );
-  await type("对比两个文件");
   await key("Enter");
   await flush(10);
-  assert.deepEqual(api.posts("/api/agent/prompt")[0].context, [
-    "src/room.json",
-    "src/cooling.json",
-  ]);
+  assert.deepEqual(api.posts("/api/agent/prompt")[0].context, ["src/cooling.json"]);
+});
+
+test("only retained explicit references are sent, with the editor selection snapshot", async (t) => {
+  const api = backend();
+  reset();
+  const contextRequests = new EventTarget();
+  const { opened } = await mount(t, { contextRequests });
+  const selection = {
+    kind: "selection",
+    path: "src/room.json",
+    text: '  "cooling": true',
+    range: { startLine: 2, startColumn: 1, endLine: 3, endColumn: 1 },
+  };
+  const add = (detail) =>
+    contextRequests.dispatchEvent(new CustomEvent("add-reference", { detail }));
+  await act(async () => {
+    add({ kind: "file", path: selection.path });
+    add(selection);
+    add(selection);
+  });
+  const drop = new dom.window.Event("drop", { bubbles: true, cancelable: true });
+  const directory = { kind: "directory", path: "src", label: "src" };
+  Object.defineProperty(drop, "dataTransfer", {
+    value: {
+      types: ["application/x-texsys-agent-context"],
+      getData: () => JSON.stringify(directory),
+    },
+  });
+  await act(async () => $(".ag-input").dispatchEvent(drop));
+  assert.ok(drop.defaultPrevented);
+  assert.deepEqual(
+    $$(".ag-composer .ag-chip-label").map((chip) => chip.textContent),
+    ["room.json", "room.json 2", "src"],
+  );
+  assert.equal(button("移除 room.json").tagName, "BUTTON");
+  await click(button("移除 room.json"));
+  await click(button("room.json 2"));
+  assert.deepEqual(opened, [["src/room.json", 2, 1]]);
+  await type("核对片段");
+  await key("Enter");
+  await flush(10);
+  assert.deepEqual(api.posts("/api/agent/prompt")[0].context, [selection, directory]);
+  assert.equal($(".ag-composer .ag-chips"), null);
+  assert.ok($(".ag-user .ag-chip-label"));
 });
 
 test("preloaded multi-provider catalog supports search, hover details, tooltip-free ✎ and conditional thinking switch", async (t) => {

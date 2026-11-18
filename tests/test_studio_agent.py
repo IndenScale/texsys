@@ -303,11 +303,38 @@ def test_cancel_resolves_turn_and_exit_is_reported(service):
 def test_prompt_context_must_stay_inside_project(service):
   session = service.get(service.create()["id"])
   ready(session)
-  for context in (["../outside.txt"], [".git/config"], ["/etc/hosts"]):
+  for context in (
+    ["../outside.txt"], [".git/config"], ["/etc/hosts"],
+    [{"kind": "directory", "path": "..", "label": "outside"}],
+    [{"kind": "selection", "path": ".git/config", "text": "sample"}],
+    [{"kind": "selection", "path": "notes.txt", "text": "字" * 6000}],
+    [{"kind": "selection", "path": "notes.txt", "text": "sample", "range": {"startLine": 1}}],
+  ):
     with pytest.raises(Exception):
       service.prompt({"session": session.id, "text": "x", "context": context})
   assert session.state == "ready"
   assert service.state()["history"] == []
+
+
+def test_prompt_sends_directory_and_exact_selected_buffer_to_kernel(service, setup):
+  session = service.get(service.create()["id"])
+  ready(session)
+  selection = {
+    "kind": "selection", "path": "notes.txt", "text": "  unsaved text\n",
+    "range": {"startLine": 2, "startColumn": 1, "endLine": 3, "endColumn": 1},
+  }
+  directory = {"kind": "directory", "path": ".", "label": service.root.name}
+  markdown = {"kind": "selection", "path": "notes.txt", "text": "visual selection"}
+  context = [directory, selection, markdown]
+  run_turn(service, session, context=context)
+  request = next(item for item in calls(setup["log"]) if item["method"] == "session/prompt")
+  assert request["params"]["prompt"] == [
+    {"type": "text", "text": "do it"},
+    {"type": "resource_link", "uri": service.root.as_uri() + "/", "name": service.root.name},
+    {"type": "text", "text": "Selected text from notes.txt:2:1-3:1:\n  unsaved text\n"},
+    {"type": "text", "text": "Selected text from notes.txt:\nvisual selection"},
+  ]
+  assert next(item for item in session.events if item["type"] == "user")["context"] == context
 
 
 def test_unavailable_kernel_cannot_start(service, setup, monkeypatch):

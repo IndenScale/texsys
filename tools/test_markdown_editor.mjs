@@ -29,8 +29,9 @@ test.after(() => dom.window.close());
 const { createMarkdownEditor } = await import("../src/texsys/assets/studio/markdown-editor.ts");
 const { editorViewCtx } = await import("@milkdown/kit/core");
 const { undo } = await import("@milkdown/kit/prose/history");
+const { TextSelection } = await import("@milkdown/kit/prose/state");
 
-async function create(value, onChange = () => {}) {
+async function create(value, onChange = () => {}, onSelectionChange) {
   const root = document.createElement("div");
   document.body.append(root);
   const controller = await createMarkdownEditor({
@@ -38,6 +39,7 @@ async function create(value, onChange = () => {}) {
     value,
     label: "Markdown 编辑器",
     onChange,
+    onSelectionChange,
   });
   return { controller, root, view: controller.editor.action((ctx) => ctx.get(editorViewCtx)) };
 }
@@ -95,6 +97,27 @@ test("external source updates do not echo edits and rapid destruction is idempot
     assert.match(changes[0], /a!fter/);
   } finally {
     await controller.destroy();
+    await controller.destroy();
+    root.remove();
+  }
+});
+
+test("visual Markdown exposes selected visible text without serializing the document", async () => {
+  const selections = [];
+  const changes = [];
+  const { controller, root, view } = await create(
+    "前缀 **选中文本** 后缀\n",
+    (value) => changes.push(value),
+    (selected) => selections.push(selected),
+  );
+  try {
+    view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4, 8)));
+    assert.equal(controller.selectedText(), "选中文本");
+    view.dispatch(view.state.tr.setSelection(TextSelection.create(view.state.doc, 4)));
+    assert.equal(controller.selectedText(), "");
+    assert.deepEqual(selections, [true, false]);
+    assert.deepEqual(changes, []);
+  } finally {
     await controller.destroy();
     root.remove();
   }
