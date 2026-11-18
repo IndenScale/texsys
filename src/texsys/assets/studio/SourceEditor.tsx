@@ -317,6 +317,8 @@ export function SourceEditor({
       padding: { top: 8, bottom: 8 },
       scrollBeyondLastLine: false,
       fixedOverflowWidgets: true,
+      // Studio mounts Monaco in the light DOM so popup controls can use workbench styles.
+      useShadowDOM: false,
     });
     instance.current = code;
     editorViews.set(code, viewId);

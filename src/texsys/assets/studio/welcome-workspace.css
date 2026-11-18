@@ -199,11 +199,6 @@
   margin: 0 0 4px;
 }
 
-.welcome-no-editor {
-  display: grid;
-  place-items: center;
-}
-
 .editor-area:has(.welcome-no-editor) {
   grid-template-rows: minmax(0, 1fr);
 }

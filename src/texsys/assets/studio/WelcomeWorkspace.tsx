@@ -3,6 +3,7 @@ import { ActivityBar, WorkbenchLayout } from "./atomstudio/Layout";
 import { WorkspaceTabStrip } from "./atomstudio/WorkspaceTabs";
 import { WorkbenchBottomPanel } from "./BottomPanel";
 import { coreItems, coreSidebarTitles, isCoreActivity, type Activity } from "./CoreWorkspace";
+import { EmptyEditorArea } from "./EmptyEditorArea";
 import { ExplorerTree } from "./ExplorerTree";
 import { ExplorerSideSections } from "./ExplorerSideSections";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
@@ -34,6 +35,7 @@ export type WelcomeEditorState = {
   canSaveAs: boolean;
   canClose: boolean;
   editorTitle?: string;
+  workspaceTitle?: string;
 };
 type LocalDocument = {
   id: string;
@@ -58,6 +60,7 @@ export function WelcomeWorkspace({
   layout,
   changeLayout,
   openProject,
+  emptyEditorItems,
   activityRequest,
   notify,
   onEditorState,
@@ -66,6 +69,7 @@ export function WelcomeWorkspace({
   layout: StudioLayout;
   changeLayout: (patch: Partial<StudioLayout>) => void;
   openProject: () => void;
+  emptyEditorItems: NavigatorMenuItem[];
   activityRequest?: { id: "explorer" | "search" | "scm"; token: number; replace?: boolean };
   notify: (message: string, error?: boolean) => void;
   onEditorState: (state: WelcomeEditorState) => void;
@@ -84,6 +88,7 @@ export function WelcomeWorkspace({
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
   const [rootOpen, setRootOpen] = useState(true);
   const recentSection = useRef<HTMLElement>(null);
+  const emptyEditor = useRef<HTMLDivElement>(null);
   const models = useRef<SourceModels>(new Map());
   const sequence = useRef(0);
   const busyRef = useRef(false);
@@ -92,8 +97,8 @@ export function WelcomeWorkspace({
   const dirty = documents.some((doc) => doc.value !== doc.saved);
   const canSave = !!current && (!current.handle || current.value !== current.saved) && !busy;
   const canSaveAs = !!current && !busy;
-  const canClose = !!active && !busy;
   const welcomeVisible = welcomeOpen && active === welcomeId;
+  const canClose = (welcomeVisible || !!current) && !busy;
   const editorTitle = welcomeVisible ? t("欢迎") : current?.name;
   const sidebarActivity = layout.sidebarActivity ?? "explorer";
   const activity = isCoreActivity(sidebarActivity) ? sidebarActivity : "explorer";
@@ -116,8 +121,11 @@ export function WelcomeWorkspace({
     return () => window.removeEventListener("beforeunload", preventUnload);
   }, [dirty]);
   useEffect(() => {
-    onEditorState({ canSave, canSaveAs, canClose, editorTitle });
-  }, [canSave, canSaveAs, canClose, editorTitle, onEditorState]);
+    onEditorState({ canSave, canSaveAs, canClose, editorTitle, workspaceTitle: root?.name });
+  }, [canSave, canSaveAs, canClose, editorTitle, root?.name, onEditorState]);
+  useEffect(() => {
+    if (!active) emptyEditor.current?.focus({ preventScroll: true });
+  }, [active]);
   useEffect(() => {
     if (!focusRecent) return;
     recentSection.current?.scrollIntoView({ block: "nearest" });
@@ -222,25 +230,29 @@ export function WelcomeWorkspace({
   function collapseExplorer() {
     setExpanded(new Set());
   }
-  function close(id: string) {
+  function closeTabs(ids: string[]) {
     if (busyRef.current) return;
-    const doc = documents.find((item) => item.id === id);
-    if (doc && doc.value !== doc.saved && !window.confirm(t("放弃此文件的未保存修改？"))) return;
-    if (id === welcomeId) setWelcomeOpen(false);
-    else {
-      setDocuments((previous) => previous.filter((item) => item.id !== id));
-      for (const [path, { model }] of models.current) {
-        if (!path.startsWith(id + "/")) continue;
-        models.current.delete(path);
-        requestAnimationFrame(() => model.dispose());
-      }
+    const closing = new Set<string>();
+    for (const id of ids) {
+      const doc = documents.find((item) => item.id === id);
+      if (doc && doc.value !== doc.saved && !window.confirm(t("放弃此文件的未保存修改？"))) break;
+      closing.add(id);
     }
-    if (active === id) {
-      setActive(
-        documents.filter((item) => item.id !== id).at(-1)?.id ??
-          (id !== welcomeId && welcomeOpen ? welcomeId : ""),
-      );
+    if (!closing.size) return;
+    if (closing.has(welcomeId)) setWelcomeOpen(false);
+    setDocuments((previous) => previous.filter((item) => !closing.has(item.id)));
+    for (const [path, { model }] of models.current) {
+      if (!closing.has(path.split("/")[0])) continue;
+      models.current.delete(path);
+      requestAnimationFrame(() => model.dispose());
     }
+    if (closing.has(active)) {
+      const remaining = documents.filter((doc) => !closing.has(doc.id)).at(-1);
+      setActive(remaining?.id ?? (welcomeOpen && !closing.has(welcomeId) ? welcomeId : ""));
+    }
+  }
+  function close(id: string) {
+    closeTabs([id]);
   }
   function save(as: boolean) {
     if (!current || (!as && !canSave)) return;
@@ -400,7 +412,6 @@ export function WelcomeWorkspace({
       dirty: doc.value !== doc.saved,
     })),
   ].map((tab) => ({ ...tab, action: { label: t("关闭") + ": " + tab.label, icon: "close" } }));
-  const closeTabs = (ids: string[]) => ids.forEach((id) => close(id));
   const moreItems: NavigatorMenuItem[] = [
     { label: t("关闭"), run: canClose ? () => close(active) : undefined },
     {
@@ -630,8 +641,13 @@ export function WelcomeWorkspace({
             />
           </div>
         </div>
-        {active === welcomeId ? (
-          <div className="welcome-scroll" role="tabpanel" aria-label={t("欢迎")}>
+        {welcomeVisible ? (
+          <EmptyEditorArea
+            className="welcome-scroll"
+            label={t("欢迎")}
+            role="tabpanel"
+            items={emptyEditorItems}
+          >
             <div className="welcome-page">
               <header>
                 <h1>Tex Studio</h1>
@@ -704,7 +720,7 @@ export function WelcomeWorkspace({
                 </section>
               </div>
             </div>
-          </div>
+          </EmptyEditorArea>
         ) : current ? (
           <div className="welcome-document" role="tabpanel" aria-label={current.name}>
             <SourceEditor
@@ -722,7 +738,11 @@ export function WelcomeWorkspace({
             />
           </div>
         ) : (
-          <div className="welcome-no-editor">{action("sparkles", "显示欢迎页", showWelcome)}</div>
+          <EmptyEditorArea
+            className="welcome-no-editor"
+            items={emptyEditorItems}
+            ref={emptyEditor}
+          />
         )}
       </div>
     </WorkbenchLayout>

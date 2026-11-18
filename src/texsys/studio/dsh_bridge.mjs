@@ -11,6 +11,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const EFFORT_LABELS = {
+  "": "Provider default",
   off: "Off",
   minimal: "Minimal",
   low: "Low",
@@ -76,8 +77,15 @@ async function loadBuiltinPiAi(dshExecutable) {
     ]) {
       const candidate = path.resolve(pkgDir, rel);
       if (fs.existsSync(candidate)) {
-        const mod = await import(pathToFileURL(candidate).href);
-        if (typeof mod.getBuiltinModels === "function") return mod.getBuiltinModels;
+        const { getBuiltinModels } = await import(pathToFileURL(candidate).href);
+        if (typeof getBuiltinModels !== "function") continue;
+        const modelUrl = pathToFileURL(path.resolve(path.dirname(candidate), "../models.js"));
+        const { getSupportedThinkingLevels } = await import(modelUrl.href).catch(() => ({}));
+        return (provider) =>
+          getBuiltinModels(provider).map((model) => ({
+            ...model,
+            efforts: model.reasoning ? getSupportedThinkingLevels?.(model) : undefined,
+          }));
       }
     }
   } catch {
@@ -254,21 +262,14 @@ function loadLayeredDshConfig(dshHome, yaml) {
   return { providers, defaultRoute };
 }
 
-function normalizeEfforts(modelEntry, builtinModel) {
-  if (modelEntry?.reasoningEfforts === false)
-    return { efforts: undefined, defaultEffort: undefined };
-  if (modelEntry?.reasoningEfforts && typeof modelEntry.reasoningEfforts === "object") {
-    const efforts = Object.keys(modelEntry.reasoningEfforts).filter(Boolean);
-    if (efforts.length === 0) return { efforts: undefined, defaultEffort: undefined };
-    const defaultEffort = efforts.includes("high")
-      ? "high"
-      : (efforts.find((level) => level !== "off") ?? efforts[0]);
-    return { efforts, defaultEffort };
-  }
-  if (builtinModel?.reasoning) {
-    return { efforts: ["off", "low", "medium", "high", "xhigh"], defaultEffort: "high" };
-  }
-  return { efforts: undefined, defaultEffort: undefined };
+function normalizeEfforts(declared, builtinEfforts, configuredDefault) {
+  if (declared === false) return {};
+  const efforts = declared
+    ? Object.keys(EFFORT_LABELS).filter((level) => Object.hasOwn(declared, level))
+    : builtinEfforts;
+  if (!efforts?.some((level) => level !== "off")) return {};
+  if (efforts.includes(configuredDefault)) return { efforts, defaultEffort: configuredDefault };
+  return { efforts: ["", ...efforts], defaultEffort: "" };
 }
 
 function buildCatalog(providers, configuredRefs, getBuiltinModels, preferredRoute) {
@@ -352,13 +353,20 @@ function buildCatalog(providers, configuredRefs, getBuiltinModels, preferredRout
       const contextWindow =
         model.contextWindow ?? builtin?.contextWindow ?? provider.defaultContextWindow;
       const maxTokens = model.maxTokens ?? builtin?.maxTokens ?? provider.defaultMaxTokens;
-      const { efforts, defaultEffort } = normalizeEfforts(model, builtin);
+      const declaredEfforts = explicitModels
+        ? model.reasoningEfforts
+        : provider.modelOverrides?.[id]?.reasoningEfforts;
+      const { efforts, defaultEffort } = normalizeEfforts(
+        declaredEfforts,
+        builtin?.efforts,
+        provider.reasoning,
+      );
       modelMeta[value] = {
         providerName,
         ...(typeof contextWindow === "number" ? { contextWindow } : {}),
         ...(typeof maxTokens === "number" ? { maxTokens } : {}),
         vision: Array.isArray(input) && input.includes("image"),
-        ...(defaultEffort ? { defaultEffort } : {}),
+        ...(defaultEffort !== undefined ? { defaultEffort } : {}),
         ...(efforts ? { efforts } : {}),
       };
       return {

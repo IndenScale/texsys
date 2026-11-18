@@ -130,8 +130,8 @@ const modelMeta = {
   [GLM_ID]: {
     providerName: "Magpie · Responses",
     contextWindow: 200000,
-    defaultEffort: "high",
-    efforts: ["medium", "high"],
+    defaultEffort: "",
+    efforts: ["", "medium", "high"],
   },
   [KIMI_ID]: {
     providerName: "kimi-coding",
@@ -139,13 +139,13 @@ const modelMeta = {
   },
 };
 
-const reasoningOption = (current = "high") => ({
+const reasoningOption = (current = "high", efforts = ["off", "low", "high", "max"]) => ({
   id: "reasoning_effort",
   name: "Reasoning effort",
   category: "thought_level",
   type: "select",
   currentValue: current,
-  options: ["off", "low", "high", "max"].map((value) => ({
+  options: efforts.map((value) => ({
     value,
     name: value[0].toUpperCase() + value.slice(1),
   })),
@@ -299,9 +299,15 @@ function backend({ available = true, history = [], goalTool = true } = {}) {
     }
     if (route === "/api/agent/config") {
       const session = state.sessions.get(body.session);
-      const optionsList = session.config.map((option) =>
-        option.id === body.config ? { ...option, currentValue: body.value } : option,
-      );
+      const optionsList = session.config.map((option) => {
+        if (option.id !== body.config) return option;
+        if (body.config === "reasoning_effort") {
+          return body.value === "off"
+            ? reasoningOption("off", ["off"])
+            : reasoningOption(body.value);
+        }
+        return { ...option, currentValue: body.value };
+      });
       state.emit(body.session, { type: "configured", configOptions: optionsList });
       return json({ ok: true });
     }
@@ -639,7 +645,7 @@ test("only retained explicit references are sent, with the editor selection snap
   assert.ok($(".ag-user .ag-chip-label"));
 });
 
-test("preloaded multi-provider catalog supports search, hover details, tooltip-free ✎ and conditional thinking switch", async (t) => {
+test("model catalog supports search, model-specific settings and switching thinking off and back on", async (t) => {
   const api = backend();
   reset();
   await mount(t);
@@ -701,17 +707,19 @@ test("preloaded multi-provider catalog supports search, hover details, tooltip-f
   assert.ok(settings);
   assert.match(settings.textContent, /1M默认/);
   assert.match(settings.textContent, /思考模式/);
-  assert.equal(settings.querySelector('[role="switch"]').getAttribute("aria-checked"), "true");
+  assert.equal(settings.querySelector('[role="switch"]'), null);
   assert.match(
     [...settings.querySelectorAll(".ag-menu-item")].find((item) => /高/.test(item.textContent))
       .textContent,
     /默认/,
   );
 
-  const low = [...settings.querySelectorAll(".ag-menu-item")].find((item) =>
-    /低/.test(item.textContent),
-  );
-  await click(low);
+  const thinkingRow = (label) =>
+    $$(".ag-flyout.is-settings .ag-menu-item").find((item) => item.textContent === label);
+  await click(thinkingRow("关闭"));
+  assert.equal(thinkingRow("关闭").getAttribute("aria-selected"), "true");
+  assert.equal(thinkingRow("低").disabled, false);
+  await click(thinkingRow("低"));
   await flush();
   assert.deepEqual(JSON.parse(localStorage.getItem("texsys.agent.modelPrefs")), {
     model: PRO_ID,
@@ -719,12 +727,24 @@ test("preloaded multi-provider catalog supports search, hover details, tooltip-f
     reasoningByModel: { [PRO_ID]: "low" },
   });
 
-  // GLM-5 lacks "off" in efforts so the thinking Switch is hidden.
+  // Selecting GLM-5 in a draft must use its own levels even though the catalog defaults to Flash.
+  await click($$(".ag-model-menu .ag-menu-item").find((item) => item.textContent === "GLM-5"));
+  await click($(".ag-picker"));
   const glmRow = $$(".ag-model-menu .ag-menu-row").find((item) => /GLM-5/.test(item.textContent));
   await click(glmRow.querySelector('[aria-label="模型设置"]'));
-  const glmSettings = $(".ag-flyout.is-settings");
-  assert.ok(glmSettings);
-  assert.equal(glmSettings.querySelector('[role="switch"]'), null, "no switch without off effort");
+  assert.deepEqual(
+    $$(".ag-flyout.is-settings .ag-flyout-items:last-child .ag-menu-item-label").map(
+      (item) => item.textContent,
+    ),
+    ["默认", "中", "高"],
+  );
+  await click(thinkingRow("高"));
+  await click(thinkingRow("默认"));
+  assert.equal(thinkingRow("默认").getAttribute("aria-selected"), "true");
+  assert.equal(
+    JSON.parse(localStorage.getItem("texsys.agent.modelPrefs")).reasoningByModel[GLM_ID],
+    "",
+  );
   await act(async () =>
     document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape" })),
   );
@@ -732,11 +752,7 @@ test("preloaded multi-provider catalog supports search, hover details, tooltip-f
     document.dispatchEvent(new dom.window.KeyboardEvent("keydown", { key: "Escape" })),
   );
 
-  // Restore DeepSeek-V4-Pro preference and verify first prompt applies both model and remembered effort.
-  localStorage.setItem(
-    "texsys.agent.modelPrefs",
-    JSON.stringify({ model: PRO_ID, reasoning: "low", reasoningByModel: { [PRO_ID]: "low" } }),
-  );
+  // Returning to DeepSeek-V4-Pro applies its remembered effort with the first prompt.
   await click($(".ag-picker"));
   await click($$(".ag-model-menu .ag-menu-item").find((item) => /V4-Pro/.test(item.textContent)));
   await type("分析冷通道气流");
@@ -745,6 +761,26 @@ test("preloaded multi-provider catalog supports search, hover details, tooltip-f
   assert.deepEqual(api.posts("/api/agent/config"), [
     { session: "s1", config: "model", value: PRO_ID },
     { session: "s1", config: "reasoning_effort", value: "low" },
+  ]);
+
+  await act(async () => api.reply("s1", "答复"));
+  await flush();
+  await click($(".ag-picker"));
+  const liveProRow = $$(".ag-model-menu .ag-menu-row").find((item) =>
+    /V4-Pro/.test(item.textContent),
+  );
+  await click(liveProRow.querySelector('[aria-label="模型设置"]'));
+  await click(thinkingRow("关闭"));
+  await flush();
+  assert.deepEqual(reasoningOption("off", ["off"]), api.sessions.get("s1").config[1]);
+  assert.equal(thinkingRow("关闭").getAttribute("aria-selected"), "true");
+  assert.equal(thinkingRow("高默认").disabled, false);
+  await click(thinkingRow("高默认"));
+  await flush();
+  assert.equal(thinkingRow("高默认").getAttribute("aria-selected"), "true");
+  assert.deepEqual(api.posts("/api/agent/config").slice(2), [
+    { session: "s1", config: "reasoning_effort", value: "off" },
+    { session: "s1", config: "reasoning_effort", value: "high" },
   ]);
 });
 

@@ -730,6 +730,30 @@
 .core-context-selection-button:active {
   cursor: grabbing;
 }
+.studio-empty-editor {
+  min-height: 0;
+  height: 100%;
+}
+.studio-empty-editor:focus-visible {
+  outline: 1px solid var(--ui-proof);
+  outline-offset: -2px;
+}
+.context-view.monaco-component.monaco-menu-container {
+  --vscode-cornerRadius-large: var(--workbench-card-radius, 8px);
+}
+@media (forced-colors: none) {
+  .context-view.monaco-component.monaco-menu-container {
+    --vscode-menu-background: var(--ui-canvas);
+    --vscode-menu-foreground: var(--ui-text);
+    --vscode-list-hoverBackground: var(--ui-surface-active);
+    --vscode-list-hoverForeground: var(--ui-text);
+    --vscode-menu-separatorBackground: var(--ui-chrome-divider);
+    background: var(--ui-canvas);
+    border: 1px solid var(--ui-border);
+    color: var(--ui-text);
+    box-shadow: 0 4px 15px #1d35421f;
+  }
+}
 .core-welcome {
   height: 100%;
   display: flex;
@@ -745,14 +769,15 @@
   display: inline-flex;
   color: #dedede;
 }
-.core-editor-surface.no-tabs .core-welcome-logo {
+.core-editor-surface.no-tabs .core-welcome-logo,
+.welcome-no-editor .core-welcome-logo {
   color: #d2d5d8;
 }
 .core-welcome-shortcuts {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: 248px;
+  width: min(100%, 248px);
 }
 .core-welcome-shortcut {
   display: flex;
@@ -772,7 +797,8 @@
   border-color: #e0e0e0;
   color: #737373;
 }
-.core-editor-surface.no-tabs .core-welcome .keycaps kbd {
+.core-editor-surface.no-tabs .core-welcome .keycaps kbd,
+.welcome-no-editor .core-welcome .keycaps kbd {
   background: rgba(255, 255, 255, 0.7);
   border-color: #dcdcdc;
 }

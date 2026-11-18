@@ -486,6 +486,7 @@ test("Explorer and Source Control use view menus without moving file or scope ac
         shortcutCommands: [],
         hasDomain: false,
         showEditorPicker: noop,
+        emptyEditorItems: [],
       },
       React.createElement(Sidebar),
     );
@@ -622,7 +623,7 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   assert.equal(Number(sash().getAttribute("aria-valuenow")), foldedHeight + 8);
 });
 
-test("welcome explorer title menu manages view visibility like the reference", async (t) => {
+test("local workspace view actions and closing all editors preserve the workspace", async (t) => {
   const { WelcomeWorkspace } = loadStudioModule("WelcomeWorkspace.tsx", {
     "./atomstudio/Layout": {
       ActivityBar: () => null,
@@ -655,7 +656,7 @@ test("welcome explorer title menu manages view visibility like the reference", a
       readLocalRecents: async () => [],
       rememberLocalEntry: async () => [],
       forgetLocalEntry: async () => [],
-      listLocalFolder: async () => [],
+      listLocalFolder: async () => [{ kind: "directory", name: "examples" }],
       readLocalText: async () => "",
       requestFileAccess: async () => true,
       localPickers: { showDirectoryPicker: async () => ({ kind: "directory", name: "fixture" }) },
@@ -674,14 +675,23 @@ test("welcome explorer title menu manages view visibility like the reference", a
     inspectorWidth: 320,
     bottomHeight: 240,
   };
+  const commands = React.createRef();
+  const opened = [];
+  let editorState;
+  const reportState = (state) => (editorState = state);
   function Fixture() {
     const [layout, setLayout] = React.useState(defaults);
     return React.createElement(WelcomeWorkspace, {
+      ref: commands,
       layout,
       changeLayout: (patch) => setLayout((current) => ({ ...current, ...patch })),
       openProject: () => {},
       notify: () => {},
-      onEditorState: () => {},
+      onEditorState: reportState,
+      emptyEditorItems: [
+        { label: "新建文本文件", run: () => commands.current.run("file.untitled") },
+        { label: "新建终端", run: () => opened.push("terminal") },
+      ],
     });
   }
   document.body.innerHTML = '<div id="app"></div>';
@@ -743,4 +753,40 @@ test("welcome explorer title menu manages view visibility like the reference", a
   );
   await click(openFolderButton);
   assert.ok(document.querySelector('.core-workspace-tools [aria-label="新建文本文件"]'));
+
+  await act(async () => commands.current.run("file.untitled"));
+  assert.equal(document.querySelectorAll(".mock-tabs span").length, 2);
+  await click(document.querySelector(".file-editor-more-action"));
+  const more = [...popovers].find((element) => element.getAttribute("aria-label") === "更多操作");
+  await click([...more.querySelectorAll("button")].find((b) => b.textContent === "全部关闭"));
+  const canvas = document.querySelector(".welcome-no-editor");
+  assert.ok(canvas);
+  assert.ok(canvas.querySelector(".core-welcome-logo svg"));
+  assert.deepEqual(
+    [...canvas.querySelectorAll(".core-welcome-shortcut > span:first-child")].map(
+      (label) => label.textContent,
+    ),
+    ["新建智能体会话", "显示所有命令"],
+  );
+  assert.equal(canvas.querySelector("button"), null);
+  assert.equal(document.querySelector(".welcome-page"), null);
+  assert.match(document.querySelector(".core-project-root").textContent, /fixture/);
+  assert.equal(editorState.workspaceTitle, "fixture");
+  assert.equal(editorState.canClose, false);
+
+  const context = new dom.window.MouseEvent("contextmenu", { bubbles: true, cancelable: true });
+  await act(async () => canvas.dispatchEvent(context));
+  assert.equal(context.defaultPrevented, true);
+  const areaMenu = [...popovers].find(
+    (element) => element.getAttribute("aria-label") === "编辑区操作",
+  );
+  assert.ok(areaMenu);
+  await click([...areaMenu.querySelectorAll("button")].find((b) => b.textContent === "新建终端"));
+  assert.deepEqual(opened, ["terminal"]);
+
+  await act(async () => root.render(React.createElement(Fixture, { key: "without-folder" })));
+  await act(async () => commands.current.run("document.close"));
+  assert.ok(document.querySelector(".welcome-no-editor .core-welcome-logo svg"));
+  assert.equal(document.querySelector(".welcome-page"), null);
+  assert.equal(editorState.workspaceTitle, undefined);
 });

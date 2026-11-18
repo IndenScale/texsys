@@ -46,6 +46,7 @@ import { visitDocument, stepDocument, type DocumentHistory } from "./navigation"
 import { rememberRecentFile, type FileLocation, type EditorPickerItem } from "./search";
 import { useUserPreferences, fileEditorDefault, setFileEditorDefault } from "./user-preferences";
 import { useCodeSearch } from "./CodeSearch";
+import { EmptyEditorArea } from "./EmptyEditorArea";
 import { ExplorerTree, type ExplorerCreation } from "./ExplorerTree";
 import {
   DesignDocument,
@@ -359,6 +360,7 @@ export function CoreWorkspaceProvider({
   openAiSettingsRequest,
   hasDomain,
   showEditorPicker,
+  emptyEditorItems,
   children,
 }: {
   state: StudioState;
@@ -402,6 +404,7 @@ export function CoreWorkspaceProvider({
   openAiSettingsRequest?: number;
   hasDomain: boolean;
   showEditorPicker: (items: EditorPickerItem[]) => void;
+  emptyEditorItems: NavigatorMenuItem[];
   children: ReactNode;
 }) {
   const { autoSave, confirmBeforeUnload, fileAssociations } = useUserPreferences();
@@ -3247,34 +3250,7 @@ export function CoreWorkspaceProvider({
         )}
       </section>
     ) : !active ? (
-      <div className="core-welcome">
-        <div className="core-welcome-logo" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="136" height="136" fill="currentColor">
-            <path
-              fillRule="evenodd"
-              d="M5.5 4H22.5A1.5 1.5 0 0 1 24 5.5V12H50.5A1.5 1.5 0 0 1 52 13.5V40H58.5A1.5 1.5 0 0 1 60 41.5V58.5A1.5 1.5 0 0 1 58.5 60H41.5A1.5 1.5 0 0 1 40 58.5V52H13.5A1.5 1.5 0 0 1 12 50.5V24H5.5A1.5 1.5 0 0 1 4 22.5V5.5A1.5 1.5 0 0 1 5.5 4ZM24 16H48V40H41.5A1.5 1.5 0 0 0 40 41.5V48H16V24H22.5A1.5 1.5 0 0 0 24 22.5ZM8 8H20V20H8ZM44 44H56V56H44Z"
-            />
-          </svg>
-        </div>
-        <div className="core-welcome-shortcuts">
-          <div className="core-welcome-shortcut">
-            <span>{t("新建智能体会话")}</span>
-            <Keycaps keys={macKeys ? ["⌘", "L"] : ["Ctrl", "L"]} />
-          </div>
-          <div className="core-welcome-shortcut">
-            <span>{t("搜索文件")}</span>
-            <Keycaps keys={macKeys ? ["⌘", "P"] : ["Ctrl", "P"]} />
-          </div>
-          <div className="core-welcome-shortcut">
-            <span>{t("搜索项目内容")}</span>
-            <Keycaps keys={macKeys ? ["⇧", "⌘", "F"] : ["Ctrl", "Shift", "F"]} />
-          </div>
-          <div className="core-welcome-shortcut">
-            <span>{t("显示所有命令")}</span>
-            <Keycaps keys={macKeys ? ["⇧", "⌘", "P"] : ["Ctrl", "Shift", "P"]} />
-          </div>
-        </div>
-      </div>
+      <EmptyEditorArea items={emptyEditorItems} project />
     ) : active.extension ? (
       extensions.renderDocument(active.extension, (version) =>
         setDocuments((previous) =>
@@ -3709,7 +3685,8 @@ function EditorGroupSurface({
     const selected = Array.from(
       list.querySelectorAll<HTMLButtonElement>('[role="tab"][aria-selected="true"]'),
     ).find((tab) => !tab.closest(".inactive"));
-    (selected ?? documentArea.current)?.focus();
+    const emptyEditor = documentArea.current?.querySelector<HTMLElement>(".studio-empty-editor");
+    (selected ?? emptyEditor ?? documentArea.current)?.focus();
   }, [closeFocusRequest, focused]);
   const lastSelectedTab = useRef<Element | null>(null);
   useLayoutEffect(() => {

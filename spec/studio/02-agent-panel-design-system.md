@@ -72,7 +72,6 @@
 | `Menu`／`MenuItem` | 行高 28 px，模型菜单与搜索框内边距均与 `12px` 轴线对齐；前导图标 14 px 可选；尾部插槽 `.ag-menu-row` 放无 `title` 的编辑按钮；分组标题 11 px | 悬停或 `.ag-menu-row.is-active` 时显示尾部的编辑按钮并高亮行；当前 `--ag-bg-selected`；禁用行按低对比呈现                                               |
 | `.ag-model-search` | 宽 `268px` 模型菜单顶部内置搜索输入，高 34 px，下边线 `--ag-line`，文本左偏 `12px` 对齐分组标题                                              | 自动聚焦，即时按模型名／提供方／标识过滤，↑／↓ 联动焦点行                                                                                               |
 | `Flyout`           | 侧挂于当前菜单左侧（不足时右侧），对齐触发行并对视口做垂直边界钳位；说明卡宽 `252px`，设置卡 `.ag-flyout.is-settings` 内元素左右对齐 `14px`  | 说明卡：标题 + 正文 + 两列属性表；设置卡：标题 + `.ag-flyout-section` 分区标题 + 通栏 `.ag-flyout-divider` + 选项列（含 `.ag-default-tag`「默认」徽标） |
-| `Switch`           | 28×16 胶囊，拇指 12 px                                                                                                                       | 开：`--ag-accent`；关：`#cfd8dd`；仅当模型声明包含 `off` 档位时呈现，`role="switch"`                                                                    |
 | `Chip`             | 高 28 px，圆角 4 px，图标 16 px，最多 220 px，长名称省略                                                                                     | 显式引用与附件使用 `--ag-accent-soft` 底色。草稿中常显独立的 24 px 移除按钮，支持键盘操作                                                               |
 | `PermissionPicker` | 高 24 px，圆角 4 px；权限图标统一为 18 px，沿用默认线宽和原有状态色                                                                          | 点击打开四项说明及了解更多；勾选当前项                                                                                                                  |
 | `PickerButton`     | 高 `24px`，内边距 `0 6px`，文字 `12px` + 下拉箭头 `12px`，无底色                                                                             | 悬停 `--ag-bg-hover`；展开 `--ag-bg-selected`                                                                                                           |
@@ -86,6 +85,8 @@
 | `ToolRow`          | 行高 24 px：状态图标 14 + 动作 12 px + 路径或命令（等宽 11.5 px、`--ag-text-2`、单行截断）+ 展开箭头                                         | 进行中旋转；失败 `--ag-danger` 并默认展开；展开体左侧 1 px 引导线，最大高 320 px 内部滚动                                                               |
 | `PermissionCard`   | `--ag-accent-soft` 底，圆角 8 px，标题行 + 说明 + 按钮组                                                                                     | 处理后收起为一行「已选择：…」                                                                                                                           |
 | `HistoryDivider`   | 细分隔线中嵌 11 px 文字「以上为历史记录」                                                                                                    | 恢复失败时追加一行说明                                                                                                                                  |
+
+支持关闭的模型把「关闭」和其他思考档位放在同一列表，当前档位带勾选。
 
 ## 可访问性
 

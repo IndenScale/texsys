@@ -713,7 +713,8 @@ def test_dsh_bridge_merges_profiles_filters_credentials_and_writes_mode_patches(
   assert [g["group"] for g in groups] == ["magpie", "omlx"]
   assert "missing-key-provider" not in [g["group"] for g in groups]
   meta = data["modelMeta"]['["magpie","deepseek/v4"]']
-  assert meta["contextWindow"] == 1000000 and meta["efforts"] == ["off", "low", "high"]
+  assert meta["contextWindow"] == 1000000 and meta["efforts"] == ["", "off", "low", "high"]
+  assert meta["defaultEffort"] == ""
   ask_patch = json.loads(Path(data["patches"]["ask"]).read_text())
   assert any(item.get("id") == "tool-fs" and item["config"]["write"] is False for item in ask_patch)
   assert any(item.get("id") == "tool-bash" and item.get("disabled") is True for item in ask_patch)

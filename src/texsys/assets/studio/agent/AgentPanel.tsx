@@ -46,7 +46,6 @@ import {
   PickerButton,
   Popover,
   SendButton,
-  Switch,
   UsageRing,
 } from "./primitives";
 import { TranscriptView } from "./Transcript";
@@ -359,7 +358,6 @@ export function AgentPanel({
   const cache = useRef(
     new Map<string, { transcript: Transcript; summary?: AgentSessionSummary; after: number }>(),
   );
-  const lastThinking = useRef<string | undefined>(undefined);
   const validated = useRef(false);
 
   const { tabs, active } = tabsState;
@@ -613,42 +611,38 @@ export function AgentPanel({
   }, [workspace, transcript.fileChanges]);
 
   // Merge live session options with preloaded catalog so all local models appear immediately.
-  const hasLiveModels = transcript.configOptions.some(isModelOption);
+  const liveModelOption = transcript.configOptions.find(isModelOption);
+  const liveReasoningOption = reasoningConfigOption(transcript);
+  const hasLiveModels = Boolean(liveModelOption);
   const catalogSnapshot = service?.catalog;
+  const catalogModelOption = catalogSnapshot?.configOptions.find(isModelOption);
+  const catalogReasoningOption = catalogSnapshot && reasoningConfigOption(catalogSnapshot);
   const effectiveCatalogTranscript = useMemo(() => {
     if (hasLiveModels) return transcript;
     const rawOptions = catalogSnapshot?.configOptions ?? [];
     if (rawOptions.length === 0) return transcript;
-    const baseModelOpt = rawOptions.find(isModelOption);
     const chosenModel =
       prefsState.model &&
-      baseModelOpt &&
-      configChoices(baseModelOpt).some((choice) => choice.value === prefsState.model)
+      catalogModelOption &&
+      configChoices(catalogModelOption).some((choice) => choice.value === prefsState.model)
         ? prefsState.model
-        : baseModelOpt?.currentValue;
-    const options = rawOptions.map((option) => {
-      if (isModelOption(option) && chosenModel) return { ...option, currentValue: chosenModel };
-      if (isReasoningOption(option)) {
-        const wanted =
-          (chosenModel ? prefsState.reasoningByModel?.[chosenModel] : undefined) ??
-          prefsState.reasoning;
-        if (wanted && configChoices(option).some((choice) => choice.value === wanted)) {
-          return { ...option, currentValue: wanted };
-        }
-      }
-      return option;
-    });
+        : catalogModelOption?.currentValue;
+    const options = rawOptions.map((option) =>
+      isModelOption(option) && chosenModel ? { ...option, currentValue: chosenModel } : option,
+    );
     return { ...transcript, configOptions: options };
-  }, [hasLiveModels, transcript, catalogSnapshot?.configOptions, prefsState]);
+  }, [
+    hasLiveModels,
+    transcript,
+    catalogSnapshot?.configOptions,
+    catalogModelOption,
+    prefsState.model,
+  ]);
 
   const models = useMemo(
     () =>
       modelCatalog(effectiveCatalogTranscript, undefined, undefined, catalogSnapshot?.modelMeta),
     [effectiveCatalogTranscript, catalogSnapshot?.modelMeta],
-  );
-  const reasoning = useMemo(
-    () => reasoningConfigOption(effectiveCatalogTranscript),
-    [effectiveCatalogTranscript],
   );
   const contextOption = useMemo(
     () => contextWindowConfigOption(effectiveCatalogTranscript),
@@ -660,14 +654,6 @@ export function AgentPanel({
     setModelName(models.currentLabel);
     writeStorage(MODEL_LABEL_KEY, models.currentLabel);
   }, [models?.currentLabel, modelName]);
-
-  useEffect(() => {
-    if (reasoning && reasoning.currentValue !== "off")
-      lastThinking.current = reasoning.currentValue;
-  }, [reasoning]);
-
-  const liveModelOption = transcript.configOptions.find(isModelOption);
-  const liveReasoningOption = reasoningConfigOption(transcript);
 
   const setConfig = useCallback(
     async (option: ConfigOption, value: string, targetModelValue?: string) => {
@@ -709,13 +695,16 @@ export function AgentPanel({
     const wantedReasoning =
       (targetModel ? prefs.reasoningByModel?.[targetModel] : undefined) ?? prefs.reasoning;
     void (async () => {
-      if (fresh && modelOpt && targetModel && targetModel !== modelOpt.currentValue) {
+      const startingModel = modelOpt?.currentValue;
+      let activeModel = startingModel;
+      if (fresh && modelOpt && targetModel && targetModel !== startingModel) {
         try {
           await request("/api/agent/config", {
             session: sessionId,
             config: modelOpt.id,
             value: targetModel,
           });
+          activeModel = targetModel;
         } catch {
           // Keep kernel default model.
         }
@@ -724,17 +713,18 @@ export function AgentPanel({
         ? catalogSnapshot?.modelMeta?.[targetModel]?.efforts
         : undefined;
       const validForTarget = allowedEfforts
-        ? Boolean(wantedReasoning && allowedEfforts.includes(wantedReasoning))
+        ? wantedReasoning !== undefined && allowedEfforts.includes(wantedReasoning)
         : Boolean(
-            wantedReasoning &&
+            wantedReasoning !== undefined &&
             reasoningOpt &&
             configChoices(reasoningOpt).some((choice) => choice.value === wantedReasoning),
           );
       if (
         fresh &&
-        wantedReasoning &&
+        activeModel === targetModel &&
+        wantedReasoning !== undefined &&
         validForTarget &&
-        wantedReasoning !== reasoningOpt?.currentValue
+        (activeModel !== startingModel || wantedReasoning !== reasoningOpt?.currentValue)
       ) {
         try {
           await request("/api/agent/config", {
@@ -1359,7 +1349,7 @@ export function AgentPanel({
         }
         const rememberedEffort = prefsState.reasoningByModel?.[choice.value];
         const allowed = choice.meta?.efforts;
-        if (rememberedEffort && (!allowed || allowed.includes(rememberedEffort))) {
+        if (rememberedEffort !== undefined && (!allowed || allowed.includes(rememberedEffort))) {
           await request("/api/agent/config", {
             session: sessionId,
             config: liveReasoningOption?.id ?? "reasoning_effort",
@@ -1411,15 +1401,31 @@ export function AgentPanel({
     ? models?.choices.find((choice) => choice.value === editingModel)
     : undefined;
 
-  const effortsForChoice = (choice: NormalizedModelChoice): string[] => {
-    if (choice.value === models?.currentValue && reasoning) {
-      return configChoices(reasoning).map((item) => item.value);
-    }
-    return choice.meta?.efforts ?? [];
+  const thinkingForChoice = (choice: NormalizedModelChoice) => {
+    const live = choice.value === liveModelOption?.currentValue ? liveReasoningOption : undefined;
+    const preloaded =
+      choice.value === catalogModelOption?.currentValue ? catalogReasoningOption : undefined;
+    const liveEfforts = live ? configChoices(live).map((item) => item.value) : [];
+    const catalogEfforts =
+      choice.meta?.efforts ?? (preloaded ? configChoices(preloaded).map((item) => item.value) : []);
+    // An off-only reply still needs the model's catalog levels so thinking can be re-enabled.
+    const efforts = liveEfforts.some((effort) => effort !== "" && effort !== "off")
+      ? liveEfforts
+      : [...new Set([...liveEfforts, ...catalogEfforts])];
+    if (live?.currentValue === "off" && !efforts.includes("off")) efforts.unshift("off");
+    const remembered =
+      prefsState.reasoningByModel?.[choice.value] ??
+      (!hasLiveModels && choice.value === models?.currentValue ? prefsState.reasoning : undefined);
+    const defaultEffort = choice.meta?.defaultEffort;
+    const activeEffort =
+      [live?.currentValue, remembered, defaultEffort, preloaded?.currentValue].find(
+        (effort) => effort !== undefined && efforts.includes(effort),
+      ) ?? efforts[0];
+    return { efforts, activeEffort, defaultEffort };
   };
 
   const isChoiceConfigurable = (choice: NormalizedModelChoice): boolean =>
-    effortsForChoice(choice).length > 0 ||
+    thinkingForChoice(choice).efforts.length > 0 ||
     (choice.value === models?.currentValue && Boolean(contextOption));
 
   const contextLabel = transcript.usage?.size
@@ -1435,13 +1441,9 @@ export function AgentPanel({
       (current && contextLabel) ||
       (choice.meta?.contextWindow ? formatContextTokens(choice.meta.contextWindow) : "");
     if (windowLabel) rows.push([t("上下文窗口"), windowLabel]);
-    const efforts = effortsForChoice(choice);
-    const effortValue =
-      current && reasoning
-        ? reasoning.currentValue
-        : (prefsState.reasoningByModel?.[choice.value] ?? choice.meta?.defaultEffort);
-    if (efforts.length > 0 && effortValue) {
-      rows.push([t("思考模式"), formatThinkingLabel(effortValue, locale)]);
+    const { activeEffort } = thinkingForChoice(choice);
+    if (activeEffort !== undefined) {
+      rows.push([t("思考模式"), formatThinkingLabel(activeEffort, locale)]);
     }
     return (
       <>
@@ -1463,16 +1465,7 @@ export function AgentPanel({
 
   const renderSettingsFlyout = (choice: NormalizedModelChoice) => {
     const isCurrent = choice.value === models?.currentValue;
-    const efforts = effortsForChoice(choice);
-    const hasOff = efforts.includes("off");
-    const nonOff = efforts.filter((item) => item !== "off");
-    const defaultEffort = choice.meta?.defaultEffort;
-    const activeEffort =
-      (isCurrent && reasoning ? reasoning.currentValue : undefined) ??
-      prefsState.reasoningByModel?.[choice.value] ??
-      defaultEffort ??
-      nonOff[0];
-    const thinkingOn = Boolean(activeEffort && activeEffort !== "off");
+    const { efforts, activeEffort, defaultEffort } = thinkingForChoice(choice);
     const showLiveContext = isCurrent && Boolean(contextOption);
     const staticWindow = choice.meta?.contextWindow
       ? formatContextTokens(choice.meta.contextWindow)
@@ -1512,44 +1505,23 @@ export function AgentPanel({
             </div>
           </>
         )}
-        {nonOff.length > 0 && (
+        {efforts.length > 0 && (
           <>
             {showContext && <div className="ag-flyout-divider" />}
-            <div className="ag-flyout-section">
-              <span>{t("思考模式")}</span>
-              {hasOff && (
-                <Switch
-                  label={t("思考模式")}
-                  checked={thinkingOn}
-                  onChange={(on) => {
-                    const fallback =
-                      (lastThinking.current && nonOff.includes(lastThinking.current)
-                        ? lastThinking.current
-                        : undefined) ??
-                      (defaultEffort && nonOff.includes(defaultEffort)
-                        ? defaultEffort
-                        : undefined) ??
-                      nonOff[0];
-                    const nextValue = on ? fallback : "off";
-                    if (nextValue) void applyModelEffort(choice, nextValue);
-                  }}
-                />
-              )}
-            </div>
+            <div className="ag-flyout-section">{t("思考模式")}</div>
             <div className="ag-flyout-items">
-              {nonOff.map((effort) => (
+              {efforts.map((effort) => (
                 <MenuItem
                   key={effort}
                   label={
                     <>
                       {formatThinkingLabel(effort, locale)}
-                      {effort === defaultEffort && (
+                      {effort !== "" && effort === defaultEffort && (
                         <span className="ag-default-tag">{t("默认")}</span>
                       )}
                     </>
                   }
                   checked={effort === activeEffort}
-                  disabled={hasOff && !thinkingOn}
                   onClick={() => void applyModelEffort(choice, effort)}
                 />
               ))}

@@ -738,6 +738,8 @@ export const englishMessages: Record<string, string> = {
   打开已启动的项目: "Open Local Project",
   欢迎: "Welcome",
   显示欢迎页: "Show Welcome",
+  编辑区: "Editor area",
+  编辑区操作: "Editor area actions",
   启动: "Start",
   演练: "Walkthroughs",
   无打开的文件夹: "No Folder Open",

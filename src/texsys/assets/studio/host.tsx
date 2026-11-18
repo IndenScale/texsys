@@ -241,6 +241,7 @@ const welcomeEditorCommands = new Set([
 ]);
 const emptyWorkspaceCommands = new Set([
   ...welcomeEditorCommands,
+  "commands.open",
   "file.newWindow",
   "file.openProject",
   "view.sidebar",
@@ -1053,6 +1054,25 @@ function Studio({
                                 : undefined,
     })),
   );
+  const emptyEditorItems = [
+    "file.untitled",
+    "file.open",
+    ...(emptyWorkspace ? ["file.openFolder", "file.openProject"] : []),
+    "terminal.new",
+    "file.newWindow",
+  ].flatMap((id) => {
+    const command = menuItems.find((item) => item.id === id);
+    if (!command) return [];
+    return [
+      {
+        label: command.label,
+        icon: command.icon,
+        separator: id === "terminal.new" || id === "file.newWindow",
+        shortcut: command.keys,
+        run: command.disabled ? undefined : () => invokeCommand(id),
+      },
+    ];
+  });
   useEffect(() => {
     const closeHandler = (event: KeyboardEvent) => {
       if (
@@ -1088,6 +1108,11 @@ function Studio({
     const handler = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
       if (event.target instanceof Element && event.target.closest('[aria-modal="true"]')) return;
+      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "p") {
+        event.preventDefault();
+        openCommands("commands");
+        return;
+      }
       if (emptyWorkspace) {
         const shellShortcut =
           ((event.metaKey || event.ctrlKey) && event.key === "\\") ||
@@ -1098,11 +1123,6 @@ function Studio({
           ((macKeys ? event.metaKey && event.altKey : event.ctrlKey && event.altKey) &&
             event.key.toLowerCase() === "j");
         if (!shellShortcut) return;
-      }
-      if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "p") {
-        event.preventDefault();
-        openCommands("commands");
-        return;
       }
       if (
         (macKeys ? event.metaKey && event.ctrlKey : event.ctrlKey && event.altKey) &&
@@ -1343,7 +1363,10 @@ function Studio({
           )}
         </div>
         <CommandCenter
-          project={state?.project.name ?? t(emptyWorkspace ? "欢迎" : "打开项目中")}
+          project={
+            state?.project.name ??
+            (emptyWorkspace ? (welcomeEditor?.workspaceTitle ?? t("工作区")) : t("打开项目中"))
+          }
           showTrigger={!hiddenTitlebarGroups.includes("commandCenter")}
           disabled={!state && !emptyWorkspace}
           open={commandOpen}
@@ -1468,6 +1491,7 @@ function Studio({
             layout={layout}
             changeLayout={(patch) => updateLayout(active, patch)}
             openProject={() => invokeCommand("file.openProject")}
+            emptyEditorItems={emptyEditorItems}
             activityRequest={activityRequest}
             notify={notify}
             onEditorState={setWelcomeEditor}
@@ -1502,6 +1526,7 @@ function Studio({
             onSourceProblems={setEditorProblems}
             openAiSettingsRequest={openAiSettingsRequest}
             hasDomain={available.length > 0}
+            emptyEditorItems={emptyEditorItems}
             showEditorPicker={(items) => {
               setEditorPickerItems(items);
               openCommands("editors");

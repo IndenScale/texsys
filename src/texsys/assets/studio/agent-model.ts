@@ -1114,12 +1114,12 @@ export function formatThinkingLabel(
   raw: string | undefined,
   language: "zh-CN" | "en" = "zh-CN",
 ): string {
-  if (!raw) return "";
+  if (raw === undefined) return "";
   const cleaned = raw
     .trim()
     .replace(/^Thinking\s+/i, "")
     .trim();
-  const key = cleaned.toLowerCase();
+  const key = raw === "" ? "provider_default" : cleaned.toLowerCase();
   const map = language === "en" ? enThinkingLabels : zhThinkingLabels;
   return Object.hasOwn(map, key) ? map[key] : cleaned;
 }
