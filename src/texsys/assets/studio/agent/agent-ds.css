@@ -594,7 +594,9 @@ button.ag-chip-label:hover {
   min-height: 0;
 }
 .ag-scroll {
+  display: flex;
   flex: 1 1 auto;
+  flex-direction: column;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
@@ -602,8 +604,10 @@ button.ag-chip-label:hover {
 }
 .ag-transcript {
   display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
   padding: 16px var(--ag-gutter) 20px;
   font-size: var(--ag-size-body);
   line-height: var(--ag-leading-body);
@@ -611,11 +615,26 @@ button.ag-chip-label:hover {
 
 /* Hero (empty state) */
 .ag-hero {
+  box-sizing: border-box;
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
-  padding: 56px var(--ag-gutter) 24px;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 24px var(--ag-gutter);
+  text-align: left;
+}
+.ag-hero::before {
+  content: "";
+  flex: 4 0 0;
+}
+.ag-hero::after {
+  content: "";
+  flex: 5 0 0;
 }
 .ag-hero-title {
+  min-width: 0;
   margin: 0 0 12px;
   font-size: var(--ag-size-hero);
   line-height: var(--ag-leading-hero);
@@ -636,6 +655,7 @@ button.ag-chip-label:hover {
   color: transparent;
 }
 .ag-hero-text {
+  min-width: 0;
   margin: 0;
   font-size: var(--ag-size-ui);
   line-height: 20px;
@@ -648,11 +668,14 @@ button.ag-chip-label:hover {
   white-space: nowrap;
 }
 .ag-hero-notice {
+  box-sizing: border-box;
+  max-width: 280px;
   margin-top: 24px;
   padding: 10px 12px;
   border-radius: var(--ag-radius-lg);
   background: var(--ag-bg-subtle);
   color: var(--ag-text-2);
+  overflow-wrap: anywhere;
 }
 .ag-hero-notice strong {
   display: block;

@@ -877,3 +877,32 @@ test("texsys:agent-new-session event opens a fresh draft session when current ta
   assert.ok($(".ag-hero"));
   assert.equal(api.posts("/api/agent/sessions").length, 1);
 });
+
+test("hero empty state centers the block optically and horizontally while left-aligning text", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { parse } = Module.createRequire(import.meta.resolve("vite"))("postcss");
+  const root = parse(readFileSync("src/texsys/assets/studio/agent/agent-ds.css", "utf8"));
+  const rules = new Map();
+  root.walkRules((rule) => {
+    const declarations = {};
+    rule.walkDecls((decl) => {
+      declarations[decl.prop] = decl.value;
+    });
+    rules.set(rule.selector, { ...rules.get(rule.selector), ...declarations });
+  });
+
+  assert.equal(rules.get(".ag-scroll")?.display, "flex");
+  assert.equal(rules.get(".ag-scroll")?.["flex-direction"], "column");
+  assert.equal(rules.get(".ag-transcript")?.flex, "0 0 auto");
+
+  const hero = rules.get(".ag-hero") ?? {};
+  assert.equal(hero["box-sizing"], "border-box");
+  assert.equal(hero.flex, "1 0 auto");
+  assert.equal(hero.width, "fit-content");
+  assert.equal(hero["max-width"], "100%");
+  assert.equal(hero["margin-inline"], "auto");
+  assert.equal(hero["text-align"], "left");
+  assert.equal(rules.get(".ag-hero::before")?.flex, "4 0 0");
+  assert.equal(rules.get(".ag-hero::after")?.flex, "5 0 0");
+  assert.equal(rules.get(".ag-hero-notice")?.["max-width"], "280px");
+});
