@@ -16,6 +16,8 @@
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                          | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性 |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                 | 物理网表、来源摘要和未决端点                               |
 | domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表 | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元       |
+| domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                   | 每条水箱至末端热传递连接及其供回水路径                     |
+| domain-rc:storage-transient    | network，已提取热传递网表；inventory，水箱选型；schedule，失冷和恢复时序   | 分工况的逐段能量收支、首次供冷缺口和已确认时间范围         |
 | domain-rc:lvs                  | schematic_netlist、physical_netlist                                        | 缺接、多接、端口身份差异和无法判定项                       |
 | domain-rc:rack-heat-allocation | power，逐设备运行功率表；rejection，逐设备散热分配表                       | 同一工况下各设备的功率、空气侧与液侧等散热量、残差和缺项   |
 
@@ -28,6 +30,8 @@
 `airflow-cases` 按工况登记机械送回排风量（m³/h）、定压区域及室外压力（Pa），以及各开口在该状态下有来源的漏风系数和指数。正流量从开口记录的第一个区域流向第二个区域。多个未知区域共同求解，每个自由压力区须通过有效路径连至定压边界；逐区残差达到容差后才交付数值结果。给定目标室外压差时固定该区压力，重新求解其余区域以得到所需净送风量。开口面积用于核对布置，系数取自独立工况资料。[气流交换 Schema](assets/zonal-airflow.schema.json)
 
 直线路线剖面以米为单位，保存通道、门洞和障碍的世界坐标包络，允许多个设备运输任务共用一次提取。通道净宽取连续可通行的地面带宽。运输宽度还需考虑同一设备在给定高度下能否沿固定横向位置直线平移；门洞和架空障碍可成为控制位置。参考底标高取沿线通道与开口的最高底面。成果记录源场景摘要与路线标识。转弯、坡道、轮压与搬运工艺由对应模型校核。[直线剖面交换格式](assets/clearance-profile.schema.json)
+
+蓄冷模型用内净包络及有效水位计算水量，结合体积热容（kWh/(m³·K)）、可用温差及系数得出初始可用冷量（kWh）。每一时段列出末端负荷、其他冷源实际送达功率、各箱可用放冷功率（kW）、停用管段和末端分配比例。时间从事故起点按分钟累计。模型按既定比例放冷，逐段核对能量守恒。结果的 service 计入恢复供冷，storage_only 单独计算蓄冷能力。某段缺少恢复供冷记录时，两者可有不同的已确认时长。适用范围为给定出力和可用路径的分段恒负荷工况，未建模充冷、混水温度、泵曲线或控制器切换。[蓄冷时序交换格式](assets/storage-transient.schema.json)
 
 规则配置的 rc.conditions 按条列出 left、relation、right 和可选 tolerance。fact 引用本次已校核来源的观测量，parameter 引用同一规则的参数。容差可设为常数，也可绑定本次量测的精度。支持 minimum、maximum、above、below、within 和 equals。缺观测量为无法判定，缺配置参数为输入错误。已知违例优先，on_violation 可指定无法判定，例如共路证据不足以证明物理独立。
 
