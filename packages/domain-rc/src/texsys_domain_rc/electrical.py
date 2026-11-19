@@ -1,6 +1,6 @@
 """Supply quality metrics across measured phases or poles."""
 
-
+from collections import defaultdict, deque
 from graphlib import TopologicalSorter
 
 
@@ -41,3 +41,43 @@ def supplying_ups(parents, electrical):
     kind = electrical[key]
     states[key] = {None} if kind == "source" else {key} if kind == "ups" and inherited else inherited
   return states
+
+
+def reachable_paths(starts, graph, skip=()):
+  """Record a path predecessor for every reachable node, optionally excluding equipment."""
+  previous = dict.fromkeys(starts)
+  queue = deque(starts)
+  while queue:
+    at = queue.popleft()
+    for name in sorted(graph.get(at, ())):
+      if name not in previous and name not in skip:
+        previous[name] = at
+        queue.append(name)
+  return previous
+
+
+def energized_feeder_network(load, edges, enabled, incoming, sources):
+  """Topology reachable upstream in one switching position, with inactive and unrelated routes."""
+  upstream = defaultdict(set)
+  for key in enabled:
+    start, end = edges[key]
+    upstream[end].add(start)
+  ancestors = reachable_paths([load], upstream)
+  return {"ancestors": sorted(ancestors), "roots": sorted(ancestors.keys() & sources),
+          "multiple_upstream": {key: sorted(upstream[key]) for key in sorted(ancestors) if len(upstream[key]) > 1},
+          "unrelated_routes": [key for key in enabled if edges[key][1] not in ancestors],
+          "inactive_upstream_routes": sorted({route for key in ancestors for route in incoming.get(key, {}).values()}
+                                           - set(enabled))}
+
+
+def terminal_transfer_paths(routes, hops, load, transfer, incoming, outgoing, is_switch, allowed_loads):
+  """Observe the two sources, common upstream equipment and the physical last transfer point."""
+  first, second = hops
+  sources = [first[0], second[0]]
+  shared = sorted(set(first[:-2]).intersection(second[:-2]))
+  at_terminal = is_switch and first[-2] == second[-2] == transfer
+  if at_terminal:
+    entries = {route[-2] for route in routes}
+    at_terminal = (len(entries) == 2 and entries == set(incoming[transfer].values())
+                   and set(incoming[load]) == {transfer} and outgoing[transfer].keys() <= allowed_loads)
+  return sources, shared, at_terminal

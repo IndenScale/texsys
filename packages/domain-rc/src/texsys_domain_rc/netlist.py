@@ -166,6 +166,19 @@ def _incidence(document, origin):
   return ports, incidence
 
 
+def _difference_records(document, differences):
+  # Parallel connections have indistinguishable incidence. Report all candidates at that pair.
+  if not differences:
+    return []
+  counts = Counter(differences)
+  rows = {pair: [] for pair in counts}
+  for key, connection in sorted(document["connections"].items()):
+    pair = tuple(sorted(connection["ports"]))
+    if pair in rows:
+      rows[pair].append({"id": key, **connection})
+  return [{"ports": pair, "difference_count": counts[pair], "records": rows[pair]} for pair in sorted(rows)]
+
+
 def compare_netlists(schematic, physical):
   """Compare undirected installed incidence, retaining parallel edges and definite differences."""
   intended_ports, intended = _incidence(schematic, "schematic")
@@ -184,6 +197,90 @@ def compare_netlists(schematic, physical):
   return {"schema_version": 1, "kind": "domain-lvs", **header,
           "status": "fail" if mismatch else "pass" if complete else "indeterminate",
           "missing_connections": sorted(missing), "extra_connections": sorted(extra),
+          "missing_connection_records": _difference_records(schematic, missing),
+          "extra_connection_records": _difference_records(physical, extra),
           "different_ports": different_ports, "missing_ports": missing_ports, "extra_ports": extra_ports,
           "unresolved": list(chain(schematic["unresolved"], physical["unresolved"])),
           "schematic_digest": canonical_digest(schematic), "physical_digest": canonical_digest(physical)}
+
+
+def cable_netlist(layout, terminations):
+  """Expand independently recorded multicore terminations on installed USD feeder routes."""
+  header = _header(layout, "port-layout")
+  if (_header(terminations, "cable-terminations") != header or header["domain"] != "electrical"
+      or _text(terminations["frame"]) != _text(layout["frame"])):
+    raise ValueError("Cable and layout records require the same electrical scope, baseline and frame.")
+  _text(terminations["source"])
+  feeders = _table(terminations["feeders"])
+  routes = _table(layout["routes"])
+  if feeders.keys() - routes.keys():
+    raise ValueError("A termination record references an unknown installed feeder.")
+  physical_routes, cable_cores, feed_ends, missing = {}, {}, {}, []
+  for route_id, route in sorted(routes.items()):
+    prim = _text(route["prim"])
+    ends = route["ends"]
+    if (not isinstance(ends, list) or len(ends) != 2
+        or any(not isinstance(end, dict) or "port" in end or "joint" in end for end in ends)):
+      raise ValueError("Multicore routes require two unassigned envelope ends.")
+    schedule = _table(feeders.get(route_id, {}))
+    feed_end = schedule.get("feed_end")
+    if feed_end is not None and (type(feed_end) is not int or feed_end not in (0, 1)):
+      raise ValueError("Feeding end must identify route end 0 or 1.")
+    feed_ends[route_id] = feed_end
+    cores = _table(schedule.get("cores", {}))
+    if not cores:
+      missing.append({"route": route_id, "reason": "missing-core-inventory", "evidence": prim})
+    for key, terminals in cores.items():
+      if key in physical_routes or not isinstance(terminals, list) or len(terminals) != 2:
+        raise ValueError(f"Expected one unique two-ended core record for {key}.")
+      cable_cores[key] = route_id
+      physical_routes[key] = {"prim": prim, "ends": [{"port": port} if port is not None else {} for port in terminals]}
+  expanded = {**layout, "routes": physical_routes, "complete": layout["complete"] and terminations["complete"]}
+  result = physical_netlist(expanded)
+  result["source_digest"] = canonical_digest([layout, terminations])
+  result["termination_source"] = terminations["source"]
+  for key, port in result["ports"].items():
+    port["xyz_m"] = _point(layout["ports"][key]["xyz_m"])
+    port["prim"] = _text(layout["ports"][key]["prim"])
+  for core, connection in result["connections"].items():
+    connection["feeder"] = cable_cores[core]
+    connection["termination_record"] = ["feeders", cable_cores[core], "cores", core]
+  for item in result["unresolved"]:
+    item["core"] = item["route"]
+    item["route"] = cable_cores[item["core"]]
+    item["termination_record"] = ["feeders", item["route"], "cores", item["core"], item["end"]]
+  result["unresolved"].extend(missing)
+  result["complete"] = result["complete"] and not missing
+  result["feeder_ends"] = feed_ends
+  return result
+
+
+class FeederProjectionUnavailable(ValueError):
+  """Installed incidence alone does not establish a single directed equipment feed."""
+
+
+def feeder_links(physical):
+  """Project a complete core inventory into fixed-direction equipment feeds for a case."""
+  ports, _ = _incidence(physical, "physical")
+  if physical["domain"] != "electrical" or not physical["complete"]:
+    raise ValueError("Feeder projection requires a complete electrical physical netlist.")
+  feed_ends = _table(physical["feeder_ends"])
+  owners = {}
+  for key, connection in physical["connections"].items():
+    feeder = _text(connection["feeder"])
+    pair = [ports[port]["instance"] for port in connection["ports"]]
+    if feeder not in feed_ends:
+      raise ValueError(f"Core {key} references an unknown feeder.")
+    if pair[0] == pair[1] or owners.setdefault(feeder, pair) != pair:
+      raise FeederProjectionUnavailable(f"馈线 {feeder} 的芯线未形成同一对设备端点（{key}）")
+  if owners.keys() != feed_ends.keys():
+    raise ValueError("Feeder and core inventories disagree.")
+  links = []
+  for feeder, pair in sorted(owners.items()):
+    end = feed_ends[feeder]
+    if end is None:
+      raise FeederProjectionUnavailable(f"馈线 {feeder} 在本次工况下的送电端未确认")
+    if type(end) is not int or end not in (0, 1):
+      raise ValueError(f"Invalid feed end on {feeder}.")
+    links.append({"route": feeder, "from": pair[end], "to": pair[1-end], "feed_end": end})
+  return links

@@ -1,7 +1,7 @@
 import pytest
 
 from texsys_domain_rc.assessment import assess
-from texsys_domain_rc.netlist import compare_netlists, physical_netlist, schematic_netlist
+from texsys_domain_rc.netlist import cable_netlist, compare_netlists, feeder_links, physical_netlist, schematic_netlist
 
 
 def design(domain):
@@ -59,3 +59,31 @@ def test_configured_predicate_and_missing_evidence():
   del rule["allowed"]
   with pytest.raises(KeyError):
     assess(rule, {"gap": 10})
+
+
+def test_cable_envelope_is_separate_from_individual_cores():
+  intent, layout = design("electrical")
+  layout["routes"] = {"cable": {"ends": [{}, {}], "prim": "/room/cable"}}
+  for key, port in layout["ports"].items():
+    port["prim"] = "/room/" + key
+  header = {key: layout[key] for key in ("schema_version", "domain", "scope", "baseline", "frame", "complete")}
+  schedule = {**header, "kind": "cable-terminations", "source": "installation record",
+              "feeders": {"cable": {"feed_end": 1, "cores": {"core-1": ["b.in", "a.out"]}}}}
+  installed = cable_netlist(layout, schedule)
+  assert compare_netlists(schematic_netlist(intent), installed)["status"] == "pass"
+  assert feeder_links(installed) == [{"route": "cable", "from": "a", "to": "b", "feed_end": 1}]
+  schedule["feeders"]["cable"]["cores"] = {}
+  empty = cable_netlist(layout, schedule)
+  assert not empty["complete"] and empty["unresolved"][0]["reason"] == "missing-core-inventory"
+  assert compare_netlists(schematic_netlist(intent), empty)["status"] == "indeterminate"
+  with pytest.raises(ValueError, match="baseline"):
+    cable_netlist(layout, {**schedule, "baseline": "another drawing"})
+
+
+def test_parallel_lvs_difference_keeps_all_candidate_records():
+  intent, layout = design("hydraulic")
+  layout["routes"]["second"] = layout["routes"]["route"]
+  mismatch = compare_netlists(schematic_netlist(intent), physical_netlist(layout))
+  item, = mismatch["extra_connection_records"]
+  assert item["difference_count"] == 1
+  assert [record["id"] for record in item["records"]] == ["route", "second"]

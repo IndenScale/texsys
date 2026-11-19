@@ -8,12 +8,13 @@ from texsys.packages import TexsysPackage
 from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
-from .netlist import compare_netlists, diagram_netlist, physical_netlist, schematic_netlist
+from .netlist import cable_netlist, compare_netlists, diagram_netlist, physical_netlist, schematic_netlist
 from .thermal import rack_heat_allocation
 
 OPERATIONS = {
   "domain-rc:schematic-netlist": (schematic_netlist, ("schematic",)),
   "domain-rc:diagram-netlist": (diagram_netlist, ("drawing", "selection")),
+  "domain-rc:cable-netlist": (cable_netlist, ("layout", "terminations")),
   "domain-rc:physical-netlist": (physical_netlist, ("layout",)),
   "domain-rc:rack-heat-allocation": (rack_heat_allocation, ("power", "rejection")),
   "domain-rc:lvs": (compare_netlists, ("schematic_netlist", "physical_netlist")),
