@@ -533,16 +533,17 @@ button.ag-chip-label:hover {
   padding: 0;
   border: 0;
   border-radius: var(--ag-radius);
-  background: var(--ag-text);
-  color: var(--ag-bg);
+  background: color-mix(in srgb, var(--ag-accent) 65%, var(--ag-bg));
+  color: var(--ag-text);
   cursor: pointer;
 }
-.ag-send:hover:not(:disabled) {
-  background: var(--ag-text-2);
+.agent-panel .ag-send:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ag-accent) 50%, var(--ag-bg));
 }
 .agent-panel .ag-send:disabled {
-  background: var(--ag-bg-selected);
-  color: var(--ag-text-3);
+  background: var(--ag-accent-soft);
+  color: var(--ag-text-2);
+  opacity: 1;
   cursor: default;
 }
 
