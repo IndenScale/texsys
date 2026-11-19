@@ -139,3 +139,44 @@ def test_outage_leaves_open_dead_ends_at_terminal_pressure():
     assert all(circuit["flows_lps"][side + pipe] == 0 for pipe in ("tail", "tip", "parallel-tip"))
     assert max(map(abs, circuit["balance_residual_lps"].values())) < 1e-8
   assert case["terminals"]["b"]["margin_kpa"] == pytest.approx(-10, abs=1e-5)
+
+
+def test_transfer_durations_by_terminal_and_feedback_revision():
+  network, schedule = inputs()
+  base = schedule["cases"]["base"]
+  network["topology"]["supply"]["reserve"] = ["source", "tee"]
+  base["pipes"]["reserve"] = {"state": "closed", "source": "reserve test", "resistance_kpa_per_lps2": .25}
+  schedule.update(network_digest=canonical_digest(network), pipe_outages={"switch": {
+    "source": "operating plan", "base_case": "base", "base_case_digest": canonical_digest(base),
+    "unavailable_pipes": ["main"], "switching": {"reserve": "open"}}})
+  study = water_pressure(network, schedule)
+  ids = {"clock": "logger clock", "run_id": "test1"}
+  trial = {**ids, "case": "switch", "source": "switch test", "terminals": {}}
+  for key, name, t in (("before", "base", 0.05), ("after", "switch", 0.45)):
+    trial[key] = {**ids, "time_s": t, "time_error_s": .01, "source": "position log",
+                  "pipe_states": study["cases"][name]["operating_point"]["pipe_states"]}
+  for key in ("a", "b"):
+    trial["terminals"][key] = {**ids, "asset": key, "meter": "meter-" + key, "source": "draw test", "calibration_source": "lab",
+                               "kind": "continuous-extrema", "direction": "supply-to-return", "unit": "L/s",
+                               "edge_error_s": 0, "absolute_error_lps": .1, "intervals": [
+                                 {"window_s": [0, .1], "minimum_lps": 1.9}, {"window_s": [.1, .4], "maximum_lps": 1.6},
+                                 {"window_s": [.4, .5], "minimum_lps": 1.9}]}
+  spec = {**ids, "run_digest": canonical_digest(trial), "window_s": [0, .5], "terminals": {
+    "a": {"minimum_flow_lps": 1.8, "maximum_deficit_s": .3}, "b": {"minimum_flow_lps": 1.8, "maximum_deficit_s": .29}}}
+  data = {k: study[k] for k in ("scene_digest", "water_netlist_digest", "schedule_digest", "baseline", "frame", "scope")}
+  data.update(kind="water-pressure-observations", schema_version=1, transfers={"test1": trial})
+  plan = {"required_cases": ["switch"], "source": "review", "schedule_digest": study["schedule_digest"],
+          "flow_transfers": {"source": "two terminals", "cases": {"switch": spec}}}
+  result = pressure_check(study, plan, data)
+  assert result["status"] == "fail" and result["design_status"] == "pass"
+  rows = result["flow_transfers"]["cases"]["switch"]["terminals"]
+  assert rows["a"]["longest_deficit_bounds_s"] == [.3, .3] and rows["a"]["status"] == "pass"
+  assert rows["b"]["status"] == "fail"
+  trial["before"]["pipe_states"] = trial["after"]["pipe_states"]
+  assert pressure_check(study, plan, data)["flow_transfers"]["status"] == "indeterminate"
+  spec["run_digest"] = canonical_digest(trial)
+  assert pressure_check(study, plan, data)["flow_transfers"]["status"] == "indeterminate"
+  # A steady isolation of already closed pipes has no observed transfer.
+  study["cases"]["base"]["operating_point"]["pipe_states"] = trial["after"]["pipe_states"]
+  result = pressure_check(study, plan, data)["flow_transfers"]["cases"]["switch"]
+  assert result["status"] == "indeterminate" and "前后阀位相同" in result["reason"]

@@ -8,6 +8,7 @@ from texsys.evidence import canonical_digest
 from .netlist import _table, _text
 from .pressure_network import PressureUnresolved, solve_pressures
 from .water_observations import compare_observations
+from .water_transfers import compare_flow_transfers
 
 
 def _sourced(record):
@@ -294,16 +295,21 @@ def _design_check(study, plan):
 
 def pressure_check(study, plan, observations=None):
   result = _design_check(study, plan)
-  if "field_comparison" not in plan and observations is None:
-    return result
-  design_status = result["status"]
-  if not plan.get("schedule_digest") or plan["schedule_digest"] != study.get("schedule_digest"):
-    comparison = {"status": "indeterminate", "reason": "项目选择的工况摘要与计算不符"}
-  else:
-    comparison = compare_observations(study, plan.get("field_comparison"), observations)
-  states = {design_status, comparison["status"]}
-  result.update(design_status=design_status, field_comparison=comparison,
-                status="fail" if "fail" in states else "indeterminate" if "indeterminate" in states else "pass")
-  if comparison["status"] == "indeterminate":
-    result["unresolved"].append("现场对照")
+  checks = []
+  if "field_comparison" in plan or (observations is not None and "flow_transfers" not in plan):
+    checks.append(("field_comparison", compare_observations, "现场对照"))
+  if "flow_transfers" in plan:
+    checks.append(("flow_transfers", compare_flow_transfers, "末端切换流量"))
+  if checks:
+    result["design_status"] = result["status"]
+  for key, compare, label in checks:
+    if not plan.get("schedule_digest") or plan["schedule_digest"] != study.get("schedule_digest"):
+      comparison = {"status": "indeterminate", "reason": "项目选择的工况摘要与计算不符"}
+    else:
+      comparison = compare(study, plan.get(key), observations)
+    result[key] = comparison
+    states = {result["status"], comparison["status"]}
+    result["status"] = "fail" if "fail" in states else "indeterminate" if "indeterminate" in states else "pass"
+    if comparison["status"] == "indeterminate":
+      result["unresolved"].append(label)
   return result

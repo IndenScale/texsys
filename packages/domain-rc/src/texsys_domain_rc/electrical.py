@@ -4,6 +4,8 @@ import math
 from collections import defaultdict, deque
 from graphlib import TopologicalSorter
 
+from .service_intervals import continuous_service_bounds
+
 
 def voltage_deviation_pct(interval_v, nominal_v):
   if nominal_v <= 0:
@@ -25,24 +27,12 @@ def interruption_bounds(window_ms, segments, edge_error_ms):
   if (len(window_ms) != 2 or not all(finite(v) for v in window_ms) or window_ms[0] >= window_ms[1]
       or not finite(edge_error_ms) or edge_error_ms < 0):
     raise ValueError("Invalid observation window or edge timing error.")
-  start, stop = window_ms
-  runs = []
+  states = []
   for begin, end, state in segments:
-    if (not all(finite(v) for v in (begin, end)) or begin >= end or state not in ("powered", "interrupted")
-        or (runs and begin < runs[-1][1])):
-      raise ValueError("Expected ordered, non-overlapping terminal state intervals.")
-    if runs and begin == runs[-1][1] and state == runs[-1][2]:
-      runs[-1][1] = end
-    else:
-      runs.append([begin, end, state])
-  powered, interrupted = [], []
-  for begin, end, state in runs:
-    lo, hi = max(start, begin + edge_error_ms), min(stop, end - edge_error_ms)
-    if lo < hi:
-      (powered if state == "powered" else interrupted).append([lo, hi])
-  lower = max((hi - lo for lo, hi in interrupted), default=0)
-  bracketed = bool(powered and powered[0][0] == start and powered[-1][1] == stop)
-  upper = max((right[0] - left[1] for left, right in zip(powered, powered[1:])), default=0) if bracketed else None
+    if not all(finite(v) for v in (begin, end)) or state not in ("powered", "interrupted"):
+      raise ValueError("Expected terminal state intervals.")
+    states.append((begin, end, state == "powered"))
+  lower, upper, powered, interrupted, bracketed = continuous_service_bounds(window_ms, states, edge_error_ms)
   return {"longest_bounds_ms": [lower, upper], "confirmed_outages_ms": interrupted,
           "confirmed_powered_ms": powered, "bracketed": bracketed}
 

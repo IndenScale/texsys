@@ -110,17 +110,20 @@ def _point(spec, sample, case, run_id):
   return {**result, "asset": asset, "quantity": kind, "direction": orientation, "reference_direction": ends}
 
 
+def matching_observations(study, observations):
+  return (isinstance(observations, dict) and observations.get("kind") == "water-pressure-observations"
+          and type(observations.get("schema_version")) is int and observations["schema_version"] == 1
+          and study.get("kind") == "water-pressure-study" and study.get("domain") == "hydraulic"
+          and type(study.get("schema_version")) is int and study["schema_version"] == 1 and not study.get("unresolved")
+          and all(_named(study.get(k)) and observations.get(k) == study[k]
+                  for k in ("scene_digest", "water_netlist_digest", "schedule_digest", "baseline", "frame", "scope")))
+
+
 def compare_observations(study, plan, observations):
   result = {"status": "indeterminate", "cases": {}, "source": plan.get("source") if isinstance(plan, dict) else None}
   if not isinstance(plan, dict) or not _named(result["source"]) or not isinstance(plan.get("cases"), dict) or not plan["cases"]:
     return {**result, "reason": "缺少现场对照计划、适用工况或其出处"}
-  if (not isinstance(observations, dict) or observations.get("kind") != "water-pressure-observations"
-      or type(observations.get("schema_version")) is not int or observations["schema_version"] != 1
-      or study.get("kind") != "water-pressure-study" or study.get("domain") != "hydraulic"
-      or type(study.get("schema_version")) is not int or study["schema_version"] != 1 or study.get("unresolved")
-      or not all(_named(study.get(k)) and observations.get(k) == study[k]
-                 for k in ("scene_digest", "water_netlist_digest", "schedule_digest", "baseline", "frame", "scope"))
-      or not isinstance(observations.get("cases"), dict)):
+  if not matching_observations(study, observations) or not isinstance(observations.get("cases"), dict):
     return {**result, "reason": "现场资料缺失或未绑定同一安装场景、水力网表和计算工况"}
   result["observations_digest"] = canonical_digest(observations)
   for name, points in plan["cases"].items():

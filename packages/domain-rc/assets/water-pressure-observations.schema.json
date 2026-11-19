@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Steady chilled-water observations and project acceptance plan",
+  "title": "Chilled-water steady observations, transfer trials and project acceptance plan",
   "oneOf": [
     {"$ref": "#/definitions/observations"},
     {"$ref": "#/definitions/requirements"}
@@ -35,12 +35,14 @@
     },
     "observations": {
       "type": "object", "required": ["schema_version", "kind", "scene_digest", "water_netlist_digest",
-        "schedule_digest", "scope", "frame", "baseline", "cases"],
+        "schedule_digest", "scope", "frame", "baseline"],
+      "anyOf": [{"required": ["cases"]}, {"required": ["transfers"]}],
       "properties": {
         "kind": {"const": "water-pressure-observations"}, "schema_version": {"const": 1},
         "scene_digest": {"$ref": "#/definitions/id"}, "water_netlist_digest": {"$ref": "#/definitions/id"},
         "schedule_digest": {"$ref": "#/definitions/id"}, "scope": {"$ref": "#/definitions/id"},
         "baseline": {"$ref": "#/definitions/id"}, "frame": {"$ref": "#/definitions/id"},
+        "transfers": {"type": "object", "additionalProperties": {"$ref": "#/definitions/transfer"}},
         "cases": {"type": "object", "additionalProperties": {"$ref": "#/definitions/snapshot"}}
       }
     },
@@ -58,9 +60,59 @@
         ]}}
       }
     },
+    "window": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}},
+    "feedback": {
+      "type": "object", "required": ["source", "run_id", "clock", "time_s", "time_error_s", "pipe_states"],
+      "properties": {
+        "source": {"$ref": "#/definitions/id"}, "run_id": {"$ref": "#/definitions/id"}, "clock": {"$ref": "#/definitions/id"},
+        "time_s": {"type": "number"}, "time_error_s": {"$ref": "#/definitions/nonnegative"},
+        "pipe_states": {"type": "object", "additionalProperties": {"enum": ["open", "closed"]}}
+      }
+    },
+    "flow_trace": {
+      "type": "object", "required": ["asset", "kind", "unit", "direction", "run_id", "clock", "meter", "source",
+                                    "calibration_source", "edge_error_s", "absolute_error_lps", "intervals"],
+      "properties": {
+        "asset": {"$ref": "#/definitions/id"}, "kind": {"const": "continuous-extrema"}, "unit": {"const": "L/s"},
+        "direction": {"enum": ["supply-to-return", "return-to-supply"]},
+        "run_id": {"$ref": "#/definitions/id"}, "clock": {"$ref": "#/definitions/id"}, "meter": {"$ref": "#/definitions/id"},
+        "source": {"$ref": "#/definitions/id"}, "calibration_source": {"$ref": "#/definitions/id"},
+        "edge_error_s": {"$ref": "#/definitions/nonnegative"}, "absolute_error_lps": {"$ref": "#/definitions/nonnegative"},
+        "intervals": {"type": "array", "items": {"type": "object", "required": ["window_s"],
+          "properties": {"window_s": {"$ref": "#/definitions/window"}, "minimum_lps": {"type": ["number", "null"]},
+                         "maximum_lps": {"type": ["number", "null"]}}}}
+      }
+    },
+    "transfer": {
+      "type": "object", "required": ["case", "run_id", "clock", "source", "before", "after", "terminals"],
+      "properties": {
+        "case": {"$ref": "#/definitions/id"}, "run_id": {"$ref": "#/definitions/id"}, "clock": {"$ref": "#/definitions/id"},
+        "source": {"$ref": "#/definitions/id"}, "before": {"$ref": "#/definitions/feedback"}, "after": {"$ref": "#/definitions/feedback"},
+        "terminals": {"type": "object", "additionalProperties": {"$ref": "#/definitions/flow_trace"}}
+      }
+    },
+    "transfer_plan": {
+      "type": "object", "required": ["source", "cases"],
+      "properties": {
+        "source": {"$ref": "#/definitions/id"},
+        "cases": {"type": "object", "minProperties": 1, "additionalProperties": {
+          "type": "object", "required": ["run_id", "run_digest", "clock", "window_s", "terminals"],
+          "properties": {
+            "run_id": {"$ref": "#/definitions/id"}, "run_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+            "clock": {"$ref": "#/definitions/id"}, "window_s": {"$ref": "#/definitions/window"},
+            "terminals": {"type": "object", "minProperties": 1, "additionalProperties": {
+              "type": "object", "required": ["minimum_flow_lps", "maximum_deficit_s"],
+              "properties": {"minimum_flow_lps": {"type": "number", "exclusiveMinimum": 0},
+                             "maximum_deficit_s": {"$ref": "#/definitions/nonnegative"}}
+            }}
+          }
+        }}
+      }
+    },
     "requirements": {
       "type": "object", "required": ["source", "schedule_digest", "required_cases"],
       "properties": {
+        "flow_transfers": {"$ref": "#/definitions/transfer_plan"},
         "source": {"$ref": "#/definitions/id"}, "schedule_digest": {"$ref": "#/definitions/id"},
         "required_cases": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/id"}},
         "field_comparison": {
