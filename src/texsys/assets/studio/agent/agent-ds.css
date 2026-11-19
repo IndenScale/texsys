@@ -523,7 +523,7 @@ button.ag-chip-label:hover {
   flex: none;
 }
 
-.ag-send {
+.agent-panel .ag-send {
   display: inline-flex;
   flex: none;
   align-items: center;
@@ -540,7 +540,7 @@ button.ag-chip-label:hover {
 .ag-send:hover:not(:disabled) {
   background: var(--ag-text-2);
 }
-.ag-send:disabled {
+.agent-panel .ag-send:disabled {
   background: var(--ag-bg-selected);
   color: var(--ag-text-3);
   cursor: default;
