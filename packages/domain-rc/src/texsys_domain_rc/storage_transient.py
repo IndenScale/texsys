@@ -219,6 +219,11 @@ def _integrate(network, tanks, case, *, storage_only):
           "remaining_kwh": {k: float(v) for k, v in remaining.items()}, "intervals": trace, "unresolved": issues}
 
 
+def cooling_case_digest(schedule, name):
+  """Identify a named cooling case and its common schedule context independently of sibling cases."""
+  return canonical_digest({**schedule, "cases": {name: schedule["cases"][name]}})
+
+
 def storage_transient(network, inventory, schedule):
   if (type(network.get("schema_version")) is not int or network["schema_version"] != 1
       or (network.get("domain"), network.get("origin"), network.get("kind")) != ("thermal", "physical", "domain-netlist")):
@@ -248,7 +253,7 @@ def storage_transient(network, inventory, schedule):
       if not case.get("source"):
         issues.append(f"{name}：缺少工况来源")
         continue
-      cases[name] = {"source": _text(case["source"])}
+      cases[name] = {"source": _text(case["source"]), "case_digest": cooling_case_digest(schedule, name)}
       for track in ("service", "storage_only"):
         result = _integrate(network, tanks, case, storage_only=track == "storage_only")
         cases[name][track] = result
@@ -259,4 +264,5 @@ def storage_transient(network, inventory, schedule):
     issues.append(str(exc))
   return {"kind": "storage-transient", "schema_version": 1, "domain": "thermal", **header, "scene_digest": network["scene_digest"],
           "water_netlist_digest": network["source_digest"], "stores": tanks, "terminals": sorted(network["terminals"]),
-          "network_digest": canonical_digest(network), "cases": cases, "complete": not issues, "unresolved": issues}
+          "network_digest": canonical_digest(network), "inventory_digest": canonical_digest(inventory),
+          "cases": cases, "complete": not issues, "unresolved": issues}

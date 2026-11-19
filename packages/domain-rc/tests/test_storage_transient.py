@@ -2,7 +2,7 @@
 
 import pytest
 
-from texsys_domain_rc.storage_transient import storage_transient
+from texsys_domain_rc.storage_transient import cooling_case_digest, storage_transient
 
 
 def inputs():
@@ -121,3 +121,13 @@ def test_exhaustion_at_end_of_decimal_interval_does_not_prove_a_shortfall():
                               for k, kw in [("X", .1), ("Y", .2)]})
   row = storage_transient(network, inventory, schedule)["cases"]["outage"]["service"]
   assert row["first_shortfall_min"] is None and row["remaining_kwh"]["A"] == 0
+
+
+def test_case_revision_binds_issuing_scope_and_name_but_ignores_other_cases():
+  _, _, schedule = inputs()
+  old = cooling_case_digest(schedule, "outage")
+  schedule["cases"]["other"] = schedule["cases"]["outage"].copy()
+  assert cooling_case_digest(schedule, "outage") == old
+  assert cooling_case_digest(schedule, "other") != old
+  for key in ("scope", "frame", "baseline"):
+    assert cooling_case_digest({**schedule, key: "another"}, "outage") != old
