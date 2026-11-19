@@ -140,3 +140,5 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 
 几何模块 `quarter_turn.overlap_angles(length, width, local_bounds, tolerance)` 计算矩形货物绕底面中心旋转四分之一圈时，与固定正交矩形重叠的角段。坐标原点为转轴，第一、第二轴分别指向运动的进向和出向，单位为米。结果按度给出临界角和可复核的内部姿态。调用方提供竖向交叠、所在层、货物包络和净空清单。由四个分离轴上的投影等式求出临界角，可识别两个整数角度之间的短碰撞。[多边形裁剪对照算例](tests/test_quarter_turn.py)
+
+冷却水补水计算 `makeup_endurance` 接受各水箱的有效容积（m³）、各入口的同时需求（m³/h）及有向支路的能力（m³/h）。在市政补水中断、阀位与需求恒定的工况下，以管网流量分配核算所有入口能同时得到所需补水的最长时间。输出含各弧累计输水量及限制时长的割集；可用不同的支路能力假设分别计算时间下界和上界。[领域算法](src/texsys_domain_rc/makeup_reserve.py) · [独立割集与水量守恒校验](tests/test_makeup_reserve.py)

@@ -2,6 +2,7 @@
 
 import math
 from collections import defaultdict, deque
+from fractions import Fraction
 
 from texsys.evidence import canonical_digest
 
@@ -12,13 +13,16 @@ def flow_capacity(edges, source, sink):
   """Edmonds–Karp residual flow. Edge identities also distinguish parallel arcs."""
   graph = defaultdict(list)
   residual = []
+  exact = any(isinstance(edge[2], Fraction) for edge in edges)
   for start, end, capacity in edges:
-    if type(capacity) not in (float, int) or not math.isfinite(capacity) or capacity < 0:
+    if not isinstance(capacity, Fraction) and (type(capacity) not in (float, int) or not math.isfinite(capacity)):
+      raise ValueError("Flow capacities must be finite and nonnegative.")
+    if capacity < 0:
       raise ValueError("Flow capacities must be finite and nonnegative.")
     i = len(residual)
     graph[start].append((end, i))
     graph[end].append((start, i + 1))
-    residual.extend((capacity, 0.))
+    residual.extend((capacity, 0 if exact else 0.))
   if source == sink:
     raise ValueError("Supply and receiving nodes must be distinct.")
   while True:
@@ -42,7 +46,8 @@ def flow_capacity(edges, source, sink):
       residual[i] -= increment
       residual[i ^ 1] += increment
   cut = [i for i, (a, b, _) in enumerate(edges) if a in parent and b not in parent]
-  return {"capacity": math.fsum(edges[i][2] for i in cut), "cut": cut,
+  total = sum if exact else math.fsum
+  return {"capacity": total(edges[i][2] for i in cut), "cut": cut,
           "edge_flows": residual[1::2]}
 
 def airflow_capacity(network):
