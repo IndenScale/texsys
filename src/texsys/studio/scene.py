@@ -58,6 +58,98 @@ def _box(low, high):
   return points, _BOX_FACES
 
 
+def _cylinder(radius: float, height: float, axis: str, segments: int = 12):
+  half = height / 2.0
+  points = []
+  for end in (-half, half):
+    for i in range(segments):
+      angle = (2.0 * math.pi * i) / segments
+      c, s = radius * math.cos(angle), radius * math.sin(angle)
+      if axis == "X":
+        points.append((end, c, s))
+      elif axis == "Y":
+        points.append((c, end, s))
+      else:
+        points.append((c, s, end))
+  faces = []
+  for i in range(segments):
+    nxt = (i + 1) % segments
+    faces.append([i, nxt, segments + nxt, segments + i])
+  faces.append(list(range(segments - 1, -1, -1)))
+  faces.append(list(range(segments, 2 * segments)))
+  return points, faces
+
+
+def _validate_scene_geometry(objects: list[dict]) -> None:
+  """Reject scenes with 3D solid clashes or near-coplanar Z-fighting faces instead of rendering broken geometry."""
+  solids = []
+  for obj in objects:
+    if obj.get("envelope") or obj.get("type") not in {"Cube", "Mesh"}:
+      continue
+    pts = obj.get("points")
+    if not pts:
+      continue
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    zs = [p[2] for p in pts]
+    lo = (min(xs), min(ys), min(zs))
+    hi = (max(xs), max(ys), max(zs))
+    solids.append((lo[0], hi[0], lo, hi, obj["prim_path"]))
+  if len(solids) < 2 or len(solids) > 5000:
+    return
+  solids.sort(key=lambda item: item[0])
+
+  clash_tol = 1e-3      # > 1 mm 3D volume intersection
+  zfight_gap = 4e-3     # <= 4 mm gap between parallel faces on a thin overlay or same-side face
+  min_face_span = 5e-3  # >= 5 mm overlap on the other 2 axes
+  thin_limit = 0.025    # slabs/strips thinner than 25 mm are highly prone to depth-buffer Z-fighting
+
+  defects: list[str] = []
+  n = len(solids)
+  for i in range(n):
+    x1_lo, x1_hi, lo1, hi1, p1 = solids[i]
+    for j in range(i + 1, n):
+      x2_lo, x2_hi, lo2, hi2, p2 = solids[j]
+      if x2_lo > x1_hi + zfight_gap:
+        break
+      ox = min(hi1[0], hi2[0]) - max(lo1[0], lo2[0])
+      oy = min(hi1[1], hi2[1]) - max(lo1[1], lo2[1])
+      oz = min(hi1[2], hi2[2]) - max(lo1[2], lo2[2])
+      # 1. Hard 3D solid volume intersection (穿模)
+      if ox > clash_tol and oy > clash_tol and oz > clash_tol:
+        defects.append(f"[穿模/Clash] {p1} <-> {p2} (重叠 {ox*1000:.1f}×{oy*1000:.1f}×{oz*1000:.1f} mm)")
+        if len(defects) >= 8:
+          break
+        continue
+      # 2. Same-side coplanar or thin-overlay Z-fighting faces (共面闪烁)
+      overlaps = (ox, oy, oz)
+      for axis in range(3):
+        a, b = (axis + 1) % 3, (axis + 2) % 3
+        if overlaps[a] <= min_face_span or overlaps[b] <= min_face_span:
+          continue
+        # Same-side faces within 4mm (e.g. two overlapping floor strips at same Z)
+        if abs(lo1[axis] - lo2[axis]) <= zfight_gap or abs(hi1[axis] - hi2[axis]) <= zfight_gap:
+          if overlaps[axis] > -zfight_gap:
+            defects.append(f"[共面闪烁/Z-Fighting] {p1} <-> {p2} (轴{axis}同向面距 <= 4 mm)")
+            break
+        # Thin overlay resting within 4mm of a parallel face (e.g. 2mm floor strip or 0mm bezel on cabinet)
+        t1 = hi1[axis] - lo1[axis]
+        t2 = hi2[axis] - lo2[axis]
+        if (t1 <= thin_limit or t2 <= thin_limit) and -zfight_gap <= overlaps[axis] <= clash_tol:
+          defects.append(f"[薄层贴面闪烁/Thin-Face Z-Fighting] {p1} <-> {p2} (轴{axis}净缝 {-overlaps[axis]*1000:.1f} mm)")
+          break
+      if len(defects) >= 8:
+        break
+    if len(defects) >= 8:
+      break
+
+  if defects:
+    detail = "; ".join(defects[:5])
+    raise ProjectError(
+      f"USD 场景几何质量门禁拦截（检出 {len(defects)}+ 处穿模或共面 Z-fighting 闪烁，已禁止渲染）：{detail}"
+    )
+
+
 _FACETS = ("discipline", "level", "zone", "material", "role")
 
 
@@ -136,7 +228,7 @@ def _geometry(stage, source_map):
   elements = 0
   for prim in prims:
     kind = prim.GetTypeName()
-    if kind not in {"Mesh", "Cube", "BrepArray"} or UsdGeom.Imageable(prim).ComputeVisibility() == UsdGeom.Tokens.invisible:
+    if kind not in {"Mesh", "Cube", "Cylinder", "BrepArray"} or UsdGeom.Imageable(prim).ComputeVisibility() == UsdGeom.Tokens.invisible:
       continue
     if kind == "Mesh":
       mesh = UsdGeom.Mesh(prim)
@@ -152,6 +244,12 @@ def _geometry(stage, source_map):
     elif kind == "Cube":
       half = UsdGeom.Cube(prim).GetSizeAttr().Get() / 2
       points, faces = _box((-half,) * 3, (half,) * 3)
+    elif kind == "Cylinder":
+      cyl = UsdGeom.Cylinder(prim)
+      radius = float(cyl.GetRadiusAttr().Get() or 0.05)
+      height = float(cyl.GetHeightAttr().Get() or 1.0)
+      axis = str(cyl.GetAxisAttr().Get() or "Z")
+      points, faces = _cylinder(radius, height, axis)
     else:
       extent = prim.GetAttribute("brep:extent").Get()
       if not extent or len(extent) != 2:
@@ -185,6 +283,7 @@ def _geometry(stage, source_map):
                     "owner_path": str(owner.GetPath()) if identity else prim_path,
                     "points": vertices, "faces": faces,
                     "envelope": kind == "BrepArray" or bool(prim.GetCustomDataByKey("envelope")), **metadata})
+  _validate_scene_geometry(objects)
   return objects
 
 

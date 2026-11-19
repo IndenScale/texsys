@@ -3,7 +3,10 @@ import test from "node:test";
 import {
   defaults,
   plan,
+  planSummary,
   readSource,
+  resolveSelection,
+  targetSelection,
   writeSource,
 } from "../src/texsys_studio_rack_planner/assets/planner.ts";
 
@@ -154,4 +157,81 @@ test("single-fed switch and server loads use a feasible pair of 1 kW PDUs", () =
   assert.equal(power.length, 3);
   assert.equal(new Set(power.map((c) => c.to)).size, 3);
   assert.ok(power.every((c) => c.from.endsWith("/PSU1")));
+});
+
+test("selection resolution tracks relocated devices, inspects PDUs and flags missing ports", () => {
+  const twoRack = plan(defaults);
+  const srv2 = resolveSelection(twoRack, defaults, { rack: "R01", device: "SRV-002" });
+  assert.equal(srv2.kind, "device");
+  // SRV-002 is installed in R02; resolving with stale rack R01 still finds R02 accurately.
+  assert.equal(srv2.rack.id, "R02");
+  assert.equal(srv2.device.id, "SRV-002");
+  assert.deepEqual(srv2.missingLinks, []);
+  assert.ok(srv2.linkedIds.has("SW-R02"));
+  assert.ok(srv2.linkedIds.has("R02-PDU-A"));
+
+  const pduB = resolveSelection(twoRack, defaults, { rack: "R02", device: "R02-PDU-B" });
+  assert.equal(pduB.kind, "pdu");
+  assert.equal(pduB.feedIndex, 1);
+  assert.equal(pduB.ports.length, 8);
+
+  // Switching to 1 feed degrades R02-PDU-B cleanly to R02-PDU-A and never falsely claims outlet shortage when outlets suffice (#16).
+  const oneFeedInputs = { ...defaults, feeds: 1 };
+  const oneFeed = plan(oneFeedInputs);
+  const fallbackPdu = resolveSelection(oneFeed, oneFeedInputs, {
+    rack: "R02",
+    device: "R02-PDU-B",
+  });
+  assert.equal(fallbackPdu.kind, "pdu");
+  assert.equal(fallbackPdu.pduId, "R02-PDU-A");
+  const oneFeedSrv = resolveSelection(oneFeed, oneFeedInputs, {
+    rack: "R01",
+    device: "SRV-001",
+  });
+  assert.equal(oneFeedSrv.kind, "device");
+  assert.deepEqual(oneFeedSrv.missingLinks, []);
+  assert.ok(oneFeedSrv.issues.some((i) => i.code === "feed"));
+
+  // Clearance-constrained space summary reflects gap envelope and redundancy summary uses non-inverted feed counts (#17).
+  const gapConstrainedInputs = { ...defaults, rackCount: 1, gapU: 3, servers1U: 20, servers2U: 0 };
+  const gapConstrained = plan(gapConstrainedInputs);
+  const gapSummary = planSummary(gapConstrainedInputs, gapConstrained);
+  assert.equal(gapSummary.checks.space.passed, false);
+  assert.ok(gapSummary.checks.space.used > 25);
+  const redSummary = planSummary(oneFeedInputs, oneFeed);
+  assert.equal(redSummary.checks.redundancy.passed, false);
+  assert.equal(redSummary.checks.redundancy.used, 1);
+  assert.equal(redSummary.checks.redundancy.allowance, 2);
+
+  // Shortages report exact missing device links on unallocated servers.
+  const starvedInputs = {
+    ...defaults,
+    rackCount: 1,
+    servers2U: 0,
+    servers1U: 6,
+    switchPorts: 4,
+    pduOutlets: 4,
+    reservePct: 0,
+  };
+  const starved = plan(starvedInputs);
+  const lastServer = resolveSelection(starved, starvedInputs, {
+    rack: "R01",
+    device: "SRV-006",
+  });
+  assert.equal(lastServer.kind, "device");
+  assert.deepEqual(lastServer.missingLinks, ["data", "management", "power"]);
+
+  assert.deepEqual(targetSelection(twoRack, "R02-PDU-B/04"), {
+    rack: "R02",
+    device: "R02-PDU-B",
+  });
+  assert.deepEqual(targetSelection(twoRack, "SW-R02/SFP01"), {
+    rack: "R02",
+    device: "SW-R02",
+  });
+
+  const summary = planSummary(defaults, twoRack);
+  assert.equal(summary.totalWatts, 9060);
+  assert.equal(summary.interRackCables, 0);
+  assert.equal(summary.checks.power.passed, true);
 });

@@ -3,6 +3,7 @@ import { t } from "../../../../../src/texsys/assets/studio/i18n";
 import type { FilePreview, StudioActivityProps } from "../../../../../src/texsys/assets/studio/sdk";
 import {
   defaults,
+  inputsEqual,
   numericLimits,
   type NumericKey,
   plan,
@@ -15,7 +16,7 @@ import {
 } from "./planner";
 
 export type ActivityProps = StudioActivityProps;
-export type Tab = "racks" | "cables" | "checks";
+export type Tab = "racks" | "scene" | "cables" | "checks";
 type Session = {
   inputs: Inputs;
   invalidFields: Partial<Record<NumericKey, string>>;
@@ -29,8 +30,11 @@ type Session = {
   dirty: boolean;
   conflict: boolean;
   readFailed: boolean;
+  canUndo: boolean;
+  canRedo: boolean;
 };
 type Draft = { inputs: Inputs; version?: string };
+const MAX_HISTORY = 50;
 const storageKey = (path: string) => "texsys.rack-planner.draft.v1:" + path;
 function readDraft(key: string): Draft | undefined {
   try {
@@ -47,6 +51,8 @@ function missingFile(error: unknown) {
 }
 export function createSession(projectPath: string) {
   const key = storageKey(projectPath);
+  let past: Inputs[] = [];
+  let future: Inputs[] = [];
   let state: Session = {
     inputs: defaults,
     invalidFields: {},
@@ -57,11 +63,18 @@ export function createSession(projectPath: string) {
     dirty: false,
     conflict: false,
     readFailed: false,
+    canUndo: false,
+    canRedo: false,
   };
   const listeners = new Set<() => void>();
   let surfaces = 0;
   function update(patch: Partial<Session>) {
-    state = { ...state, ...patch };
+    state = {
+      ...state,
+      ...patch,
+      canUndo: past.length > 0,
+      canRedo: future.length > 0,
+    };
     for (const cb of listeners) cb();
   }
   function stash() {
@@ -73,8 +86,7 @@ export function createSession(projectPath: string) {
       /* In-memory drafts remain available when storage is full. */
     }
   }
-  function edit(inputs: Inputs, invalidFields = state.invalidFields) {
-    if (state.status !== "ready") return;
+  function applyInputs(inputs: Inputs, invalidFields: Session["invalidFields"]) {
     update({
       inputs,
       invalidFields,
@@ -82,6 +94,42 @@ export function createSession(projectPath: string) {
       dirty: state.conflict || writeSource(inputs) !== state.saved,
     });
     stash();
+  }
+  function edit(inputs: Inputs, invalidFields = state.invalidFields) {
+    if (state.status !== "ready") return;
+    if (!inputsEqual(inputs, state.inputs)) {
+      past = [...past.slice(-(MAX_HISTORY - 1)), state.inputs];
+      future = [];
+    } else if (invalidFields === state.invalidFields) {
+      return;
+    }
+    applyInputs(inputs, invalidFields);
+  }
+  function undo() {
+    if (state.status !== "ready" || !past.length) return;
+    const previous = past[past.length - 1];
+    past = past.slice(0, -1);
+    future = [state.inputs, ...future.slice(0, MAX_HISTORY - 1)];
+    applyInputs(previous, {});
+  }
+  function redo() {
+    if (state.status !== "ready" || !future.length) return;
+    const [next, ...rest] = future;
+    past = [...past.slice(-(MAX_HISTORY - 1)), state.inputs];
+    future = rest;
+    applyInputs(next, {});
+  }
+  function clearInvalidFields() {
+    if (!Object.keys(state.invalidFields).length) return;
+    update({ invalidFields: {} });
+  }
+  function revertToSaved() {
+    if (state.status !== "ready" || !state.saved || state.conflict) return;
+    edit(readSource(state.saved), {});
+  }
+  function resetDefaults() {
+    if (state.status !== "ready") return;
+    edit(defaults, {});
   }
   function changeNumber(field: NumericKey, raw: string) {
     if (state.status !== "ready") return;
@@ -119,6 +167,10 @@ export function createSession(projectPath: string) {
       const saved = file ? writeSource(diskInputs) : undefined;
       const dirty = !!draft && writeSource(inputs) !== saved;
       const conflict = dirty && draft?.version !== file?.version;
+      if (discard || !draft) {
+        past = [];
+        future = [];
+      }
       update({
         inputs,
         invalidFields: discard ? {} : state.invalidFields,
@@ -210,6 +262,11 @@ export function createSession(projectPath: string) {
       };
     },
     edit,
+    undo,
+    redo,
+    clearInvalidFields,
+    revertToSaved,
+    resetDefaults,
     changeNumber,
     load,
     save,
@@ -240,6 +297,11 @@ export function useSession({ projectPath, api }: ActivityProps) {
   return {
     ...state,
     edit: current.edit,
+    undo: current.undo,
+    redo: current.redo,
+    clearInvalidFields: current.clearInvalidFields,
+    revertToSaved: current.revertToSaved,
+    resetDefaults: current.resetDefaults,
     changeNumber: current.changeNumber,
     select: current.select,
     save: () =>

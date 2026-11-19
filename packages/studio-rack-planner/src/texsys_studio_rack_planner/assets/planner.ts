@@ -60,6 +60,24 @@ function inputProblem(value: unknown): string | undefined {
 export function validInputs(value: unknown): value is Inputs {
   return inputProblem(value) === undefined;
 }
+export function inputsEqual(a: Inputs, b: Inputs): boolean {
+  return (
+    a.rackCount === b.rackCount &&
+    a.rackUnits === b.rackUnits &&
+    a.servers1U === b.servers1U &&
+    a.servers2U === b.servers2U &&
+    a.switchPorts === b.switchPorts &&
+    a.pduKW === b.pduKW &&
+    a.pduOutlets === b.pduOutlets &&
+    a.gapU === b.gapU &&
+    a.reservePct === b.reservePct &&
+    a.topology === b.topology &&
+    a.dataMedium === b.dataMedium &&
+    a.management === b.management &&
+    a.dualPower === b.dualPower &&
+    a.feeds === b.feeds
+  );
+}
 export function readSource(text: string): Inputs {
   const document = JSON.parse(text);
   const problem =
@@ -112,7 +130,18 @@ export type Issue = {
   limit: number;
 };
 const pad = (n: number) => String(n).padStart(2, "0");
-const isServer = (d: Device) => d.kind === "server1" || d.kind === "server2";
+export const isServer = (d: Device) => d.kind === "server1" || d.kind === "server2";
+export const pduIdFor = (rackId: string, feedIndex: number) =>
+  `${rackId}-PDU-${feedIndex ? "B" : "A"}`;
+export function parsePduId(
+  id: string | undefined,
+): { rackId: string; feedIndex: 0 | 1 } | undefined {
+  if (!id) return undefined;
+  const match = /^(R\d+)-PDU-([AB])$/.exec(id);
+  if (!match) return undefined;
+  return { rackId: match[1], feedIndex: match[2] === "B" ? 1 : 0 };
+}
+
 export function plan(input: Inputs) {
   if (!validInputs(input)) throw new RangeError("invalid-rack-inputs");
   const fraction = (100 - input.reservePct) / 100;
@@ -306,4 +335,334 @@ export function installationRecord(inputs: Inputs, result: Plan) {
     status: result.issues.length ? "unmet" : "satisfied",
     ...result,
   };
+}
+
+export type Selection = { rack: string; device?: string };
+export type MissingDeviceLink = "data" | "management" | "power";
+export type ConnectedPort = {
+  cable: Cable;
+  localPort: string;
+  peerEndpoint: string;
+  peerId: string;
+  peerRack: string;
+};
+export type ResolvedSelection =
+  | {
+      kind: "rack";
+      rack: Rack;
+      issues: Issue[];
+      cableCount: number;
+      linkedIds: ReadonlySet<string>;
+    }
+  | {
+      kind: "device";
+      rack: Rack;
+      device: Device;
+      ports: ConnectedPort[];
+      missingLinks: MissingDeviceLink[];
+      issues: Issue[];
+      linkedIds: ReadonlySet<string>;
+    }
+  | {
+      kind: "pdu";
+      rack: Rack;
+      pduId: string;
+      feedIndex: 0 | 1;
+      watts: number;
+      safeWatts: number;
+      maxWatts: number;
+      outletsUsed: number;
+      safeOutlets: number;
+      maxOutlets: number;
+      ports: ConnectedPort[];
+      issues: Issue[];
+      linkedIds: ReadonlySet<string>;
+    };
+
+export function endpointId(endpoint: string): string {
+  return endpoint.split("/")[0] ?? endpoint;
+}
+
+export function endpointPort(endpoint: string): string {
+  return endpoint.split("/")[1] ?? "";
+}
+
+/** Resolve any target identifier (rack, device, PDU, or port endpoint) to a valid Selection. */
+export function targetSelection(result: Plan, rawTarget: string): Selection {
+  const id = endpointId(rawTarget.trim());
+  const pdu = parsePduId(id);
+  if (pdu) {
+    const rack = result.racks.find((r) => r.id === pdu.rackId) ?? result.racks[0];
+    return { rack: rack.id, device: pduIdFor(rack.id, pdu.feedIndex) };
+  }
+  const directRack = result.racks.find((r) => r.id === id);
+  if (directRack) return { rack: directRack.id };
+  for (const rack of result.racks) {
+    if (rack.devices.some((d) => d.id === id)) return { rack: rack.id, device: id };
+  }
+  return { rack: result.racks[0]?.id ?? "R01" };
+}
+
+function portsForOwner(cables: readonly Cable[], ownerId: string): ConnectedPort[] {
+  const prefix = ownerId + "/";
+  const ports: ConnectedPort[] = [];
+  for (const cable of cables) {
+    if (cable.from.startsWith(prefix)) {
+      const peerEndpoint = cable.to;
+      ports.push({
+        cable,
+        localPort: endpointPort(cable.from),
+        peerEndpoint,
+        peerId: endpointId(peerEndpoint),
+        peerRack: cable.toRack,
+      });
+    } else if (cable.to.startsWith(prefix)) {
+      const peerEndpoint = cable.from;
+      ports.push({
+        cable,
+        localPort: endpointPort(cable.to),
+        peerEndpoint,
+        peerId: endpointId(peerEndpoint),
+        peerRack: cable.fromRack,
+      });
+    }
+  }
+  return ports;
+}
+
+export function missingDeviceLinks(
+  inputs: Inputs,
+  device: Device,
+  ports: readonly ConnectedPort[],
+): MissingDeviceLink[] {
+  const missing: MissingDeviceLink[] = [];
+  if (isServer(device)) {
+    if (!ports.some((p) => p.cable.kind === "data")) missing.push("data");
+    if (inputs.management && !ports.some((p) => p.cable.kind === "management"))
+      missing.push("management");
+  } else if (device.kind === "data" && inputs.management) {
+    if (!ports.some((p) => p.cable.kind === "management")) missing.push("management");
+  }
+  const expectedPower = inputs.dualPower ? 2 : 1;
+  const actualPower = ports.filter((p) => p.cable.kind === "power").length;
+  if (actualPower < expectedPower) missing.push("power");
+  return missing;
+}
+
+/** Deterministically resolve a UI selection even after rack counts or placements change. */
+export function resolveSelection(
+  result: Plan,
+  inputs: Inputs,
+  selection: Selection,
+): ResolvedSelection {
+  const fraction = (100 - inputs.reservePct) / 100;
+  const maxWatts = inputs.pduKW * 1000;
+  const safeWatts = Math.floor(maxWatts * fraction);
+  const safeOutlets = Math.floor(inputs.pduOutlets * fraction);
+
+  if (selection.device) {
+    const pdu = parsePduId(selection.device);
+    if (pdu) {
+      const rack = result.racks.find((r) => r.id === pdu.rackId);
+      if (rack) {
+        const feedIndex: 0 | 1 = pdu.feedIndex < inputs.feeds ? pdu.feedIndex : 0;
+        const pduId = pduIdFor(rack.id, feedIndex);
+        const ports = portsForOwner(result.cables, pduId);
+        const linkedIds = new Set<string>([pduId, ...ports.map((p) => p.peerId)]);
+        const issues = result.issues.filter(
+          (i) => i.target === pduId || (i.category === "redundancy" && i.target === rack.id),
+        );
+        return {
+          kind: "pdu",
+          rack,
+          pduId,
+          feedIndex,
+          watts: rack.feedWatts[feedIndex] ?? 0,
+          safeWatts,
+          maxWatts,
+          outletsUsed: rack.outlets[feedIndex] ?? 0,
+          safeOutlets,
+          maxOutlets: inputs.pduOutlets,
+          ports,
+          issues,
+          linkedIds,
+        };
+      }
+    } else {
+      for (const rack of result.racks) {
+        const device = rack.devices.find((d) => d.id === selection.device);
+        if (device) {
+          const ports = portsForOwner(result.cables, device.id);
+          const linkedIds = new Set<string>([device.id, ...ports.map((p) => p.peerId)]);
+          const issues = result.issues.filter(
+            (i) => i.target === device.id || (i.category === "redundancy" && i.target === rack.id),
+          );
+          return {
+            kind: "device",
+            rack,
+            device,
+            ports,
+            missingLinks: missingDeviceLinks(inputs, device, ports),
+            issues,
+            linkedIds,
+          };
+        }
+      }
+    }
+  }
+
+  const rack = result.racks.find((r) => r.id === selection.rack) ?? result.racks[0];
+  const issues = result.issues.filter(
+    (i) =>
+      i.target === rack.id ||
+      i.target.startsWith(rack.id + "-PDU-") ||
+      rack.devices.some((d) => d.id === i.target),
+  );
+  const cableCount = result.cables.filter(
+    (c) => c.fromRack === rack.id || c.toRack === rack.id,
+  ).length;
+  return {
+    kind: "rack",
+    rack,
+    issues,
+    cableCount,
+    linkedIds: new Set<string>(),
+  };
+}
+
+export type CheckSummary = {
+  category: Check;
+  passed: boolean;
+  issues: Issue[];
+  used: number;
+  allowance: number;
+  maximum: number;
+  ratio: number;
+};
+
+export function planSummary(inputs: Inputs, result: Plan) {
+  const fraction = (100 - inputs.reservePct) / 100;
+  const maxWatts = inputs.pduKW * 1000;
+  const safeWatts = Math.floor(maxWatts * fraction);
+  const safeOutlets = Math.floor(inputs.pduOutlets * fraction);
+  const safePorts = Math.floor(inputSwitchPorts(inputs) * fraction);
+
+  const totalWatts = result.racks.reduce((sum, r) => sum + r.watts, 0);
+  const peakRackWatts = result.racks.reduce((max, r) => Math.max(max, r.watts), 0);
+  const totalUsedU = result.racks.reduce((sum, r) => sum + r.usedU, 0);
+  const totalCapacityU = inputs.rackCount * inputs.rackUnits;
+  const totalReservedU = result.racks.reduce((sum, r) => sum + r.reservedU, 0);
+
+  let dataCables = 0;
+  let managementCables = 0;
+  let powerCables = 0;
+  let interRackCables = 0;
+  for (const c of result.cables) {
+    if (c.kind === "data") dataCables++;
+    else if (c.kind === "management") managementCables++;
+    else powerCables++;
+    if (c.fromRack !== c.toRack) interRackCables++;
+  }
+
+  const issuesByRack = new Map<string, Issue[]>();
+  const issuesByTarget = new Map<string, Issue[]>();
+  for (const r of result.racks) issuesByRack.set(r.id, []);
+  for (const item of result.issues) {
+    if (item.target) {
+      const list = issuesByTarget.get(item.target) ?? [];
+      list.push(item);
+      issuesByTarget.set(item.target, list);
+      const sel = targetSelection(result, item.target);
+      issuesByRack.get(sel.rack)?.push(item);
+    }
+  }
+
+  // Compute peak utilization per check category for visual capacity bars.
+  const usableRackU = Math.max(1, inputs.rackUnits - (result.racks[0]?.reservedU ?? 0));
+  const peakUsedU = result.racks.reduce((max, r) => Math.max(max, r.usedU), 0);
+  const spaceRatio =
+    result.missing.length > 0 ? 1.05 : Math.min(1.2, peakUsedU / Math.max(1, usableRackU));
+
+  const switchDemands = result.issues.filter((i) => i.category === "network").map((i) => i.count);
+  let peakSwitchUsed = switchDemands.length ? Math.max(...switchDemands) : 0;
+  if (!peakSwitchUsed) {
+    for (const r of result.racks) {
+      for (const d of r.devices) {
+        if (d.kind === "data" || d.kind === "management") {
+          const count = result.cables.filter((c) => c.to.startsWith(d.id + "/")).length;
+          if (count > peakSwitchUsed) peakSwitchUsed = count;
+        }
+      }
+    }
+  }
+
+  const peakFeedWatts = result.racks.reduce((max, r) => Math.max(max, ...r.feedWatts), 0);
+  const peakFeedOutlets = result.racks.reduce((max, r) => Math.max(max, ...r.outlets), 0);
+  const wattsRatio = safeWatts > 0 ? peakFeedWatts / safeWatts : peakFeedWatts > 0 ? 1.1 : 0;
+  const outletsRatio =
+    safeOutlets > 0 ? peakFeedOutlets / safeOutlets : peakFeedOutlets > 0 ? 1.1 : 0;
+
+  const checks: Record<Check, CheckSummary> = {
+    space: {
+      category: "space",
+      passed: !result.issues.some((i) => i.category === "space"),
+      issues: result.issues.filter((i) => i.category === "space"),
+      used: peakUsedU,
+      allowance: usableRackU,
+      maximum: inputs.rackUnits,
+      ratio: spaceRatio,
+    },
+    network: {
+      category: "network",
+      passed: !result.issues.some((i) => i.category === "network"),
+      issues: result.issues.filter((i) => i.category === "network"),
+      used: peakSwitchUsed,
+      allowance: safePorts,
+      maximum: inputs.switchPorts,
+      ratio: safePorts > 0 ? peakSwitchUsed / safePorts : peakSwitchUsed > 0 ? 1.1 : 0,
+    },
+    power: {
+      category: "power",
+      passed: !result.issues.some((i) => i.category === "power"),
+      issues: result.issues.filter((i) => i.category === "power"),
+      used: peakFeedWatts,
+      allowance: safeWatts,
+      maximum: maxWatts,
+      ratio: Math.max(wattsRatio, outletsRatio),
+    },
+    redundancy: {
+      category: "redundancy",
+      passed: !result.issues.some((i) => i.category === "redundancy"),
+      issues: result.issues.filter((i) => i.category === "redundancy"),
+      used: inputs.feeds,
+      allowance: inputs.dualPower ? 2 : 1,
+      maximum: 2,
+      ratio: inputs.dualPower && inputs.feeds < 2 ? 1.1 : 0.5,
+    },
+  };
+
+  return {
+    totalWatts,
+    peakRackWatts,
+    peakFeedWatts,
+    peakFeedOutlets,
+    safeWatts,
+    maxWatts,
+    safeOutlets,
+    safePorts,
+    totalUsedU,
+    totalCapacityU,
+    totalReservedU,
+    dataCables,
+    managementCables,
+    powerCables,
+    interRackCables,
+    issuesByRack,
+    issuesByTarget,
+    checks,
+  };
+}
+
+function inputSwitchPorts(inputs: Inputs) {
+  return inputs.switchPorts;
 }

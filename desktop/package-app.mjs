@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { desktop, renderer, sharedAssets } from "./main/paths.mjs";
+import { desktop, pythonExecutable, renderer, sharedAssets } from "./main/paths.mjs";
 import { managedRuntime } from "./main/agent/common.mjs";
 
 const require = createRequire(import.meta.url);
@@ -89,6 +89,13 @@ try {
     main: "entry.mjs",
   };
   fs.writeFileSync(path.join(app, "package.json"), JSON.stringify(packageInfo, null, 2) + "\n");
+  const buildPython = pythonExecutable();
+  if (path.isAbsolute(buildPython) && fs.existsSync(buildPython)) {
+    fs.writeFileSync(
+      path.join(app, "runtime-python.json"),
+      JSON.stringify({ python: buildPython }, null, 2) + "\n",
+    );
+  }
   for (const [name, info] of Object.entries(packages)) {
     if (!name || info.dev) continue;
     copy(path.join(desktop, name), path.join(app, name), (file) => {

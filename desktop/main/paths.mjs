@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,13 +15,27 @@ export const sharedAssets = existsSync(packagedAssets)
   : path.join(repo, "src", "texsys", "assets");
 export const assets = path.join(sharedAssets, "studio");
 
+function packagedPython() {
+  const manifest = path.join(desktop, "runtime-python.json");
+  if (!existsSync(manifest)) return null;
+  try {
+    const parsed = JSON.parse(readFileSync(manifest, "utf8"));
+    if (typeof parsed?.python === "string" && path.isAbsolute(parsed.python) && existsSync(parsed.python))
+      return parsed.python;
+  } catch {
+    // Ignore malformed runtime metadata and fall back to PATH lookup.
+  }
+  return null;
+}
+
 export function pythonExecutable() {
   if (process.env.TEXSYS_PYTHON) {
     if (!path.isAbsolute(process.env.TEXSYS_PYTHON))
       throw new Error("TEXSYS_PYTHON must be an absolute interpreter path.");
     return process.env.TEXSYS_PYTHON;
   }
-  if (sharedAssets === packagedAssets) return process.platform === "win32" ? "python" : "python3";
+  if (sharedAssets === packagedAssets)
+    return packagedPython() ?? (process.platform === "win32" ? "python" : "python3");
   const local = path.join(
     repo,
     ".venv",
