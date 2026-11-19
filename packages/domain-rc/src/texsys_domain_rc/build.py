@@ -15,6 +15,7 @@ from .clearance import read_clearance_profile
 from .cooling_performance import cooling_performance
 from .cooling_redistribution import cooling_redistribution
 from .cooling_service import cooling_dispatch, cooling_service_netlist
+from .dew_history import dew_margin_history
 from .distribution_loading import distribution_loading, power_dispatch
 from .equipment_clearance import equipment_clearances
 from .federation import physical_federation
@@ -58,6 +59,7 @@ OPERATIONS = {
   "domain-rc:drainage-paths": (extract_drainage_paths, ("installation",)),
   "domain-rc:tailwater-study": (tailwater_study, ("paths", "schedule")),
   "domain-rc:rack-heat-coupling": (rack_heat_coupling, ("federation", "power", "calorimetry")),
+  "domain-rc:dew-margin-history": (dew_margin_history, ("plan", "observations")),
   "domain-rc:project-lvs": (project_lvs, ("spec", "schematics", "netlists")),
   "domain-rc:physical-federation": (physical_federation, ("spec", "netlists")),
   "domain-rc:feeder-conductors": (feeder_conductors, ("physical_netlist", "designations")),

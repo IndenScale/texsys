@@ -24,6 +24,7 @@
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
 | domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
+| domain-rc:dew-margin-history | plan，管段、测点及必验时窗；observations，独立记录及其温度与时钟误差 | 各共同观测时段的表温、露点、温差区间及未覆盖时段 |
 | domain-rc:project-lvs | spec，已签发的端口清单；schematics 与 netlists，各成员的原理与实施网表 | 按资产和成员归集指定端口的一致、差异、未决数量及接续证据 |
 | domain-rc:fuel-endurance | inventory，与实施场景绑定的油箱有效升数及供油机组；schedule，必验工况及各运行机组的 L/h | 各油箱的控制工况、储油时长、已知耗油给出的时长上界、缺失的工况或机组耗油 |
 | domain-rc:ups-discharge-curves | scene，实际 UPS 图元；catalog，产品交流输出放电曲线；selection，逐台选型及电池运行条件 | 按 UPS 交付适用的曲线点、工况、安装及产品依据，另列未决设备 |
@@ -145,3 +146,5 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 冷却水补水计算 `makeup_endurance` 接受各水箱的有效容积（m³）、各入口的同时需求（m³/h）及有向支路的能力（m³/h）。在市政补水中断、阀位与需求恒定的工况下，以管网流量分配核算所有入口能同时得到所需补水的最长时间。输出含各弧累计输水量及限制时长的割集；可用不同的支路能力假设分别计算时间下界和上界。[领域算法](src/texsys_domain_rc/makeup_reserve.py) · [独立割集与水量守恒校验](tests/test_makeup_reserve.py)
 
 项目端口核对可运行 `texsys build -p examples/domain-rc --target project-lvs`。清单复用联邦的设备、专业编号、端口和修订选择。成员的 `lvs_basis` 记录独立的设计与实施接续资料，`schematic_digest` 与 `netlist_digest` 可分别固定交付版本。由项目声明 `lvs_inventory_complete` 并为每个选定成员列出端口后，报告才计算比例。同一专业、范围和修订下的同一端口只能列一次。独立性由项目根据实际资料确认，工具可识别同源声明及交付物中可见的相同接续源摘要。`conclusive_fraction` 计入一致和确认差异，`matched_fraction` 只计一致。部分网表中的已知错接仍可举证；端口全部接续尚无完整清单时，其余端口保持未决。未列入范围的端口差异可在成员的完整 LVS 结果中查阅。[清单样例](../../examples/domain-rc/src/federation.json) · [报告格式](assets/project-lvs.schema.json)
+
+管段露点观测的时刻以带时区的 `time_origin` 为原点，以秒计。项目为同一管段和工况指定有校准依据的表面温度与空气露点通道，固定该次记录摘要。每个读数给出整个时段内成立的温度区间。计算按通道各自的最大计时误差收缩时段，求共同覆盖，再按两个温度区间求温差上下界。离散读数之间的空档保留在 `gaps_s`。报告保留管段位置、测点、校准、工况选择、时间原点与资料摘要，供条款检查逐时段判断。[测点计划、观测及成果格式](assets/dew-history.schema.json) · [区间运算及回放](tests/test_dew_history.py)
