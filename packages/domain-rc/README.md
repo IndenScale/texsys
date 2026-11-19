@@ -119,3 +119,7 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 `domain-rc:annual-energy` 接受两个版本 1 的 JSON 文件。`basis`（`kind=annual-energy-basis`）用 `year` 和固定时差 `utc_offset_minutes` 确定日历年，提供 `frame`、`scene_digest`、`source`、`comparison_basis`、气象资料摘要 `weather_digest`、运行计划摘要 `operation_digest` 和计量范围 `meter_boundary`。`runs`（`kind=annual-energy-runs`）在 `rooms[房间][方案]` 给出 `basis_digest`、方案 `model_digest`、构件传热系数 `u_values_w_m2k`、计算出处 `source`、`quantity=hourly-mean-input-kw` 与 `blocks`。每个块以带 UTC 偏移的 ISO 时间 `start` 和非负小时均值序列 `mean_kw` 描述连续时段。首值覆盖从起始时刻到一小时后的区间，缺值可写 `null`。年内各块可以乱序交付。计算按绝对时刻对齐到基准年，当地时间变更需要在输入时刻中显式保留偏移。
 
 `known_kwh` 为已覆盖、无重叠的时段能耗；`annual_kwh` 仅在全年完整时给值。平年共 8760 小时，闰年共 8784 小时。缺项和重复时段分别以从年初起算的左闭右开小时序号区间给出。物理模型、动态仿真的气象与运行输入及用能边界由出具方确认。此积分口径适用于计量范围内的非负输入功率。
+
+### 气流通路容量
+
+`domain-rc:airflow-capacity` 以 `scope.network` 读取版本 1 的 `airflow-capacity-network`。交付物包含 `frame`、`scene_digest`、`case`、`zone`、供风节点 `inlet`、接收节点 `delivery`，以及有向通路表 `arcs`。各通路给出 `from`、`to` 和非负容量 `capacity_m3_s`。并行通路分别计量。输出所选网络的内容摘要、最大可分配风量、各通路的一组可行流量和最小割的通路序号。成果用于复核容量约束及节点流量守恒；运行压差和风机工况由相应专业模型计算。
