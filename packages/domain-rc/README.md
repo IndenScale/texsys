@@ -150,3 +150,5 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 管段露点观测的时刻以带时区的 `time_origin` 为原点，以秒计。项目为同一管段和工况指定有校准依据的表面温度与空气露点通道，固定该次记录摘要。每个读数给出整个时段内成立的温度区间。计算按通道各自的最大计时误差收缩时段，求共同覆盖，再按两个温度区间求温差上下界。离散读数之间的空档保留在 `gaps_s`。报告保留管段位置、测点、校准、工况选择、时间原点与资料摘要，供条款检查逐时段判断。[测点计划、观测及成果格式](assets/dew-history.schema.json) · [区间运算及回放](tests/test_dew_history.py)
 
 竖直矩形窗洞可调用 `texsys_domain_rc.sunlight.opening_exposure` 计算单一太阳位置下的直射可见面积。输入为窗面世界轴与朝向、窗洞横向及高度范围、指向太阳的向量，以及有标识的正交遮挡体包络和阻光属性。计算会裁去构件位于窗面室内一侧的部分，在窗洞坐标系合并投影，报告每个投影多边形及可见面积上下界。调用方负责工况选择、玻璃直射特性和外部遮挡清单完整性。[几何反例](tests/test_sunlight.py)
+
+整窗气密性可调用 `texsys_domain_rc.air_permeability.check_permeability` 核对指定压差下的流量记录。计算先比对总流量和夹具本底试验的压力区间、配对容差及空气体积换算基准，再求净流量上下界和单位面积、单位开启缝长的空气渗透量。项目提供选定工况及限值，整窗样本识别、等级证据和尺寸适用性由调用方核对。[流量及压力反例](tests/test_air_permeability.py)
