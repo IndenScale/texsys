@@ -92,6 +92,7 @@ def _circuit(side, topology, nodes, states, plants, loads):
   pressure = result["pressure_kpa"]
   result["pipes"] = {
     key: {"from": a, "to": b, "state": states[key]["state"], "source": states[key]["source"],
+          **({"state_source": states[key]["state_source"]} if "state_source" in states[key] else {}),
           "resistance_kpa_per_lps2": states[key].get("resistance_kpa_per_lps2"), "flow_lps": result["flows_lps"].get(key),
           "pressure_drop_kpa": pressure[a] - pressure[b] if a in pressure and b in pressure else None}
     for key, (a, b) in topology.items()}
@@ -166,6 +167,39 @@ def _case(network, case):
           "least_measured_margin_terminal": min(ranked)[1] if ranked else None}
 
 
+def _outage_case(network, base_cases, event):
+  """Apply the specified isolation and switching to one independently selected duty."""
+  if not isinstance(event, dict) or event.keys() - {"source", "base_case", "base_case_digest", "unavailable_pipes", "switching"}:
+    raise ValueError("管段退出方案含未知字段或格式错误")
+  base_name = event.get("base_case")
+  if not isinstance(base_name, str) or not _sourced(event):
+    raise PressureUnresolved("管段退出方案缺少基准工况或出处")
+  base = base_cases.get(base_name)
+  if not isinstance(base, dict) or canonical_digest(base) != event.get("base_case_digest"):
+    raise PressureUnresolved("管段退出方案选定的基准工况缺失或修订不符")
+  failed = event.get("unavailable_pipes")
+  if not isinstance(failed, list) or not failed:
+    raise PressureUnresolved("缺少本次共同退出的管段清单")
+  if any(not isinstance(k, str) or not k.strip() for k in failed) or len(set(failed)) != len(failed):
+    raise ValueError("退出管段须使用唯一的非空安装编号")
+  switching = _table(event.get("switching", {}))
+  if set(failed) & switching.keys() or any(v not in ("open", "closed") for v in switching.values()):
+    raise ValueError("切换指令须给出其他管段的开闭状态")
+  states = dict(_table(base.get("pipes", {})))
+  installed = network["topology"]["supply"].keys() | network["topology"]["return"].keys()
+  changes = {}
+  for pipe, target in (dict.fromkeys(failed, "closed") | switching).items():
+    original = states.get(pipe)
+    if pipe not in installed or not isinstance(original, dict) or not _sourced(original) or original.get("state") not in ("open", "closed"):
+      raise PressureUnresolved(f"{pipe} 缺少安装管段或有出处的基准阀位")
+    changes[pipe] = {"before": original["state"], "after": target, "baseline_source": original["source"],
+                     "action": "unavailable" if pipe in failed else "switching"}
+    states[pipe] = {**original, "state": target, "state_source": event["source"]}
+  result = _case(network, {**base, "pipes": states})
+  result["pipe_outage"] = {**event, "pipes": changes}
+  return result
+
+
 def water_pressure(network, schedule):
   for obj, kind in ((network, "chilled-water-network"), (schedule, "water-pressure-schedule")):
     if type(obj.get("schema_version")) is not int or obj["schema_version"] != 1 or obj.get("kind") != kind:
@@ -177,11 +211,20 @@ def water_pressure(network, schedule):
   if schedule.get("network_digest") != canonical_digest(network):
     issues.append("压力工况与选定的安装管网摘要不一致")
   if not issues:
-    for name, case in sorted(_table(schedule.get("cases", {})).items()):
+    base_cases = _table(schedule.get("cases", {}))
+    outages = _table(schedule.get("pipe_outages", {}))
+    if base_cases.keys() & outages.keys():
+      raise ValueError("管段退出工况与基准工况重名")
+    for name, case in sorted(base_cases.items()):
       try:
         cases[name] = _case(network, case)
       except PressureUnresolved as error:
         cases[name] = {"status": "indeterminate", "unresolved": [str(error)]}
+    for name, event in sorted(outages.items()):
+      try:
+        cases[name] = _outage_case(network, base_cases, event)
+      except PressureUnresolved as error:
+        cases[name] = {"status": "indeterminate", "pipe_outage": event, "unresolved": [str(error)]}
   return {"kind": "water-pressure-study", "schema_version": 1, "domain": "hydraulic", **header,
           "terminals": sorted(k for k, v in network["nodes"].items() if v["kind"] == "terminal"),
           "schedule_digest": canonical_digest(schedule), "cases": cases, "unresolved": issues}
@@ -230,7 +273,8 @@ def _design_check(study, plan):
     rows = case.get("terminals") if isinstance(case, dict) else None
     if not isinstance(rows, dict):
       reason = case.get("unresolved") if isinstance(case, dict) else None
-      case = {"status": "indeterminate", "unresolved": reason or ["缺少适用工况或逐末端结果"]}
+      outage = {"pipe_outage": case["pipe_outage"]} if isinstance(case, dict) and "pipe_outage" in case else {}
+      case = {**outage, "status": "indeterminate", "unresolved": reason or ["缺少适用工况或逐末端结果"]}
     else:
       states = {_terminal_evidence(k, rows.get(k), case) for k in expected}
       if set(rows) != set(expected):

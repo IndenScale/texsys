@@ -75,3 +75,67 @@ def test_acceptance_uses_terminal_evidence_even_when_case_summary_is_wrong():
   del case["terminals"]["b"]["available_dp_kpa"]
   case["status"] = "fail"
   assert pressure_check(study, plan)["status"] == "indeterminate"
+
+
+def test_outages_inherit_duty_and_leave_other_cases_unchanged():
+  network, schedule = inputs()
+  network["topology"]["supply"]["standby"] = ["source", "tee"]
+  base = schedule["cases"]["base"]
+  base["pipes"]["standby"] = {"state": "closed", "source": "standby pipe test", "resistance_kpa_per_lps2": .25}
+  event = {"base_case": "base", "base_case_digest": canonical_digest(base), "source": "maintenance sequence",
+           "unavailable_pipes": ["main"], "switching": {"standby": "open"}}
+  schedule.update(network_digest=canonical_digest(network), pipe_outages={"reroute": event, "isolated": {**event, "switching": {}}})
+  original = copy.deepcopy(schedule)
+  study = water_pressure(network, schedule)
+  cases = study["cases"]
+  assert schedule == original and cases["base"]["operating_point"]["pipe_states"]["main"] == "open"
+  assert cases["reroute"]["status"] == "pass" and cases["isolated"]["status"] == "fail"
+  assert cases["reroute"]["operating_point"]["terminal_flow_lps"] == {"a": 2, "b": 3}
+  # 70 kPa less (0.25 + 1) * 5² at common mains and 2 * 3² on branch b.
+  assert cases["reroute"]["terminals"]["b"]["available_dp_kpa"] == pytest.approx(20.75)
+  assert cases["reroute"]["circuits"]["supply"]["pipes"]["main"]["flow_lps"] == 0
+  assert cases["isolated"]["terminals"]["b"]["isolated_circuits"] == ["supply"]
+  assert cases["reroute"]["pipe_outage"]["pipes"]["standby"]["before"] == "closed"
+  assert cases["reroute"]["pipe_outage"]["base_case_digest"] == canonical_digest(base)
+
+
+def test_outage_scope_and_stale_baseline():
+  network, schedule = inputs()
+  base = schedule["cases"]["base"]
+  event = {"base_case": "base", "base_case_digest": canonical_digest(base), "source": "maintenance",
+           "unavailable_pipes": ["main", "rmain"]}
+  schedule.update(network_digest=canonical_digest(network),
+                  pipe_outages={"pair": event, "bad": {**event, "unavailable_pipes": ["missing"]}})
+  study = water_pressure(network, schedule)
+  assert study["cases"]["pair"]["terminals"]["a"]["isolated_circuits"] == ["supply", "return"]
+  plan = {"source": "test plan", "required_cases": ["pair", "bad"], "schedule_digest": canonical_digest(schedule)}
+  decision = pressure_check(study, plan)
+  assert decision["status"] == "fail" and decision["cases"]["bad"]["status"] == "indeterminate"
+  base["terminals"]["a"]["flow_lps"] = 1.5
+  assert "修订" in water_pressure(network, schedule)["cases"]["pair"]["unresolved"][0]
+  event["base_case_digest"] = canonical_digest(base)
+  event["switching"] = {"main": "open"}
+  with pytest.raises(ValueError, match="切换"):
+    water_pressure(network, schedule)
+  del event["switching"]
+  schedule["pipe_outages"]["base"] = event
+  with pytest.raises(ValueError, match="重名"):
+    water_pressure(network, schedule)
+
+
+def test_outage_leaves_open_dead_ends_at_terminal_pressure():
+  network, schedule = inputs()
+  base = schedule["cases"]["base"]
+  for node in ("dead1", "dead2"):
+    network["nodes"][node] = {"kind": "junction"}
+  for side, circuit in network["topology"].items():
+    for name, ends in (("tail", ["b", "dead1"]), ("tip", ["dead1", "dead2"]), ("parallel-tip", ["dead2", "dead1"])):
+      pipe = side + name
+      circuit[pipe] = ends
+      base["pipes"][pipe] = {"state": "open", "source": "instrumented dead leg", "resistance_kpa_per_lps2": 0.5}
+  case = solve(network, schedule)
+  for side, circuit in case["circuits"].items():
+    assert circuit["pressure_kpa"]["b"] == circuit["pressure_kpa"]["dead2"]
+    assert all(circuit["flows_lps"][side + pipe] == 0 for pipe in ("tail", "tip", "parallel-tip"))
+    assert max(map(abs, circuit["balance_residual_lps"].values())) < 1e-8
+  assert case["terminals"]["b"]["margin_kpa"] == pytest.approx(-10, abs=1e-5)
