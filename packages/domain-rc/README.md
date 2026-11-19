@@ -137,3 +137,6 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 
 在电气计算模块中，`electrical.interruption_bounds(window_ms, segments, edge_error_ms)` 从负载端连续受电状态记录求最长单次断电时长范围（ms）。区间按时序输入，只接受有记录的 `powered` 和 `interrupted`；间隙保留未知。函数按每个边沿的绝对计时误差缩小已确认的状态区间，并返回上下界、各已确认时段及观测窗口起止是否已确认供电。测点归属、切换场景和产品耐受限值由消费方核对。
+
+
+几何模块 `quarter_turn.overlap_angles(length, width, local_bounds, tolerance)` 计算矩形货物绕底面中心旋转四分之一圈时，与固定正交矩形重叠的角段。坐标原点为转轴，第一、第二轴分别指向运动的进向和出向，单位为米。结果按度给出临界角和可复核的内部姿态。调用方提供竖向交叠、所在层、货物包络和净空清单。由四个分离轴上的投影等式求出临界角，可识别两个整数角度之间的短碰撞。[多边形裁剪对照算例](tests/test_quarter_turn.py)
