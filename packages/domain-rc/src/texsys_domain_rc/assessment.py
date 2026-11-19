@@ -27,6 +27,8 @@ def _matches(condition, facts, parameters):
   if relation == "equals":
     return type(left) is type(right) and left == right
   tolerance = condition.get("tolerance", 0)
+  if isinstance(tolerance, str):
+    tolerance = _operand(tolerance, facts, parameters)
   if any(type(v) not in (float, int) or not math.isfinite(v) for v in (left, right, tolerance)) or tolerance < 0:
     raise ValueError("Numeric RC conditions require finite quantities and nonnegative tolerance.")
   if relation == "above":

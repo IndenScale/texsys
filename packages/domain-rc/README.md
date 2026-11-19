@@ -6,20 +6,23 @@
 
 在项目中锁定 domain-rc 后，用命名目标声明 scope、上游依赖和输出。源文件位于项目源或资产目录；消费构建结果时显式写入 dependencies。示例在[机柜液冷接管](../../examples/domain-rc/texsys.toml)。
 
-| 目标                           | scope 输入                                                                 | 结果                                                     |
-| ------------------------------ | -------------------------------------------------------------------------- | -------------------------------------------------------- |
-| domain-rc:schematic-netlist    | schematic，领域原理接续 JSON                                               | 原理网表                                                 |
-| domain-rc:diagram-netlist      | drawing，Texsys 原理图 JSON；selection，模型摘要、专业接口种类映射及范围   | 原理图中所选端口的网表                                   |
-| domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                 | 物理网表、来源摘要和未决端点                             |
-| domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表 | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元     |
-| domain-rc:lvs                  | schematic_netlist、physical_netlist                                        | 缺接、多接、端口身份差异和无法判定项                     |
-| domain-rc:rack-heat-allocation | power，逐设备运行功率表；rejection，逐设备散热分配表                       | 同一工况下各设备的功率、空气侧与液侧等散热量、残差和缺项 |
+| 目标                           | scope 输入                                                                 | 结果                                                       |
+| ------------------------------ | -------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| domain-rc:schematic-netlist    | schematic，领域原理接续 JSON                                               | 原理网表                                                   |
+| domain-rc:diagram-netlist      | drawing，Texsys 原理图 JSON；selection，模型摘要、专业接口种类映射及范围   | 原理图中所选端口的网表                                     |
+| domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                          | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性 |
+| domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                 | 物理网表、来源摘要和未决端点                               |
+| domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表 | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元       |
+| domain-rc:lvs                  | schematic_netlist、physical_netlist                                        | 缺接、多接、端口身份差异和无法判定项                       |
+| domain-rc:rack-heat-allocation | power，逐设备运行功率表；rejection，逐设备散热分配表                       | 同一工况下各设备的功率、空气侧与液侧等散热量、残差和缺项   |
 
 端口交换格式见[JSON Schema](assets/netlist-contract.json)。USD 适配器从默认 Prim 读取 schema_version、scope、domain、baseline、frame、complete。端口 Prim 使用 rcRole=port、identity、instance 和 interface；其局部原点经过世界变换后给出配接点。路由采用一条 linear BasisCurves，并标记 rcRole=route 和 identity。每端可使用 startPort / endPort 显式端接，或使用带 start / end 前缀的 Joint、Interface、ToleranceM 声明点配接。多个候选保留为未决。[输入场景](../../examples/domain-rc/assets/hydraulic.usda)
 
 电缆端接表采用 `cable-terminations` v1，与布置共享 domain、scope、baseline 和 frame。每条馈线的 cores 按全范围唯一芯号记录两个端子，次序与实施侧路由首末点一致。端子未知时填 null，未获得整条馈线的芯线清单时保留未决。馈线可选的 `feed_end` 为 0 或 1，供固定送电方向的工况研究使用。缺方向仍可比较无向安装接续。芯线级差异带有图元、馈线和端接表路径；并行同端接续有计数差异时列出全部候选记录。
 
-规则配置的 rc.conditions 按条列出 left、relation、right 和可选 tolerance。fact 引用本次已校核来源的观测量，parameter 引用同一规则的参数。支持 minimum、maximum、above、below、within 和 equals。缺观测量为无法判定，缺配置参数为输入错误。已知违例优先，on_violation 可指定无法判定，例如共路证据不足以证明物理独立。
+直线路线剖面以米为单位，保存通道、门洞和障碍的世界坐标包络，允许多个设备运输任务共用一次提取。通道净宽取连续可通行的地面带宽。运输宽度还需考虑同一设备在给定高度下能否沿固定横向位置直线平移；门洞和架空障碍可成为控制位置。参考底标高取沿线通道与开口的最高底面。成果记录源场景摘要与路线标识。转弯、坡道、轮压与搬运工艺由对应模型校核。[直线剖面交换格式](assets/clearance-profile.schema.json)
+
+规则配置的 rc.conditions 按条列出 left、relation、right 和可选 tolerance。fact 引用本次已校核来源的观测量，parameter 引用同一规则的参数。容差可设为常数，也可绑定本次量测的精度。支持 minimum、maximum、above、below、within 和 equals。缺观测量为无法判定，缺配置参数为输入错误。已知违例优先，on_violation 可指定无法判定，例如共路证据不足以证明物理独立。
 
 从主仓根目录运行：
 

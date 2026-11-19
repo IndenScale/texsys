@@ -8,10 +8,12 @@ from texsys.packages import TexsysPackage
 from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
+from .clearance import read_clearance_profile
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, physical_netlist, schematic_netlist
 from .thermal import rack_heat_allocation
 
 OPERATIONS = {
+  "domain-rc:clearance-profile": (read_clearance_profile, ("scene", "route")),
   "domain-rc:schematic-netlist": (schematic_netlist, ("schematic",)),
   "domain-rc:diagram-netlist": (diagram_netlist, ("drawing", "selection")),
   "domain-rc:cable-netlist": (cable_netlist, ("layout", "terminations")),
@@ -37,8 +39,13 @@ def _inputs(context):
   project = inspect_project(context.root)
   documents, sources = [], {}
   for key in keys:
+    if key == "route":
+      documents.append(context.scope[key])
+      continue
     relative = PurePosixPath(context.scope[key])
     suffixes = (".json", ".usda", ".usdc") if key == "layout" else (".json",)
+    if key == "scene":
+      suffixes = (".usda", ".usdc")
     if relative.is_absolute() or ".." in relative.parts or relative.suffix not in suffixes:
       raise ValueError(f"{key} requires a supported project-relative input path.")
     if relative.is_relative_to(project.build):
@@ -51,7 +58,9 @@ def _inputs(context):
       raise ValueError(f"Indirect input path: {relative}")
     if not path.is_file():
       raise FileNotFoundError(str(relative))
-    if relative.suffix == ".json":
+    if key == "scene":
+      documents.append(path)
+    elif relative.suffix == ".json":
       documents.append(json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique))
     else:
       from .usd_layout import read_port_layout
