@@ -1,0 +1,29 @@
+{
+  "schema_version": 1, "kind": "federation-spec", "scope": "liquid-cooled-row", "baseline": "coordinated-01",
+  "source": "合成项目的协调发图清单",
+  "members": {
+    "secondary": {"domain": "hydraulic", "scope": "secondary-cooling", "baseline": "design-A"},
+    "distribution": {"domain": "electrical", "scope": "rack-feeds", "baseline": "switchboard-B"}
+  },
+  "assets": {
+    "IT-RACK-01": {
+      "source": "合成跨专业设备对照表 R01",
+      "bindings": {
+        "secondary": {
+          "instance": "rack",
+          "ports": {
+            "rack.inlet": {"interface": "DN25", "requires_connection": true},
+            "rack.outlet": {"interface": "DN25", "requires_connection": true}
+          }
+        },
+        "distribution": {
+          "instance": "R01",
+          "ports": {
+            "R01.A": {"interface": "AC400V", "requires_connection": true},
+            "R01.B": {"interface": "AC400V", "requires_connection": true}
+          }
+        }
+      }
+    }
+  }
+}

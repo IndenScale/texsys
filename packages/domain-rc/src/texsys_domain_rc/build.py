@@ -9,12 +9,14 @@ from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
 from .clearance import read_clearance_profile
+from .federation import physical_federation
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, feeder_conductors, physical_netlist, schematic_netlist
 from .storage_transient import storage_network, storage_transient
 from .thermal import rack_heat_allocation
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:physical-federation": (physical_federation, ("spec", "netlists")),
   "domain-rc:feeder-conductors": (feeder_conductors, ("physical_netlist", "designations")),
   "domain-rc:storage-network": (storage_network, ("scene", "water_netlist")),
   "domain-rc:storage-transient": (storage_transient, ("network", "inventory", "schedule")),
@@ -40,6 +42,33 @@ def _unique(pairs):
   return result
 
 
+def _read_input(context, project, key, value):
+  relative = PurePosixPath(value)
+  suffixes = (".json", ".usda", ".usdc") if key == "layout" else (".json",)
+  if key == "scene":
+    suffixes = (".usda", ".usdc")
+  if relative.is_absolute() or ".." in relative.parts or relative.suffix not in suffixes:
+    raise ValueError(f"{key} requires a supported project-relative input path.")
+  if relative.is_relative_to(project.build):
+    path = context.build_path / relative.relative_to(project.build)
+  elif any(relative.is_relative_to(prefix) for prefix in (project.source, project.assets)):
+    path = context.root / relative
+  else:
+    raise ValueError(f"{key} is outside declared project inputs.")
+  if path.resolve() != path:
+    raise ValueError(f"Indirect input path: {relative}")
+  if not path.is_file():
+    raise FileNotFoundError(str(relative))
+  if key == "scene":
+    document = path
+  elif relative.suffix == ".json":
+    document = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique)
+  else:
+    from .usd_layout import read_port_layout
+    document = read_port_layout(path)
+  return document, {"path": str(relative), "digest": file_digest(path)}
+
+
 def _inputs(context):
   operation, keys = OPERATIONS[context.target]
   if context.scope.keys() != set(keys):
@@ -50,30 +79,20 @@ def _inputs(context):
     if key == "route":
       documents.append(context.scope[key])
       continue
-    relative = PurePosixPath(context.scope[key])
-    suffixes = (".json", ".usda", ".usdc") if key == "layout" else (".json",)
-    if key == "scene":
-      suffixes = (".usda", ".usdc")
-    if relative.is_absolute() or ".." in relative.parts or relative.suffix not in suffixes:
-      raise ValueError(f"{key} requires a supported project-relative input path.")
-    if relative.is_relative_to(project.build):
-      path = context.build_path / relative.relative_to(project.build)
-    elif any(relative.is_relative_to(prefix) for prefix in (project.source, project.assets)):
-      path = context.root / relative
+    if key == "netlists":
+      entries = context.scope[key]
+      if not isinstance(entries, dict) or any(not isinstance(name, str) or not name.strip() for name in entries):
+        raise ValueError("netlists must map member IDs to project-relative paths.")
+      members, sources[key] = {}, {}
+      for name, value in sorted(entries.items()):
+        try:
+          members[name], sources[key][name] = _read_input(context, project, key, value)
+        except FileNotFoundError:
+          sources[key][name] = {"path": value, "digest": None}
+      documents.append(members)
     else:
-      raise ValueError(f"{key} is outside declared project inputs.")
-    if path.resolve() != path:
-      raise ValueError(f"Indirect input path: {relative}")
-    if not path.is_file():
-      raise FileNotFoundError(str(relative))
-    if key == "scene":
-      documents.append(path)
-    elif relative.suffix == ".json":
-      documents.append(json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique))
-    else:
-      from .usd_layout import read_port_layout
-      documents.append(read_port_layout(path))
-    sources[key] = {"path": str(relative), "digest": file_digest(path)}
+      document, sources[key] = _read_input(context, project, key, context.scope[key])
+      documents.append(document)
   return operation, documents, sources
 
 
@@ -89,7 +108,11 @@ def build_netlist(context):
   # A complete extraction *record* can enumerate unresolved joints. Only the LVS
   # target decides engineering equivalence and may use definite partial mismatches.
   status = result.get("status", "pass")
-  diagnostics = () if status == "pass" else ({"rule": context.target, "message": f"LVS {status}", **result},)
+  diagnostics = ()
+  if status != "pass":
+    label = "LVS" if context.target == "domain-rc:lvs" else result["kind"]
+    detail = {key: result[key] for key in ("mismatches", "unresolved")} if label == "physical-netlist-federation" else result
+    diagnostics = ({"rule": context.target, "message": f"{label} {status}", **detail},)
   return TargetResult(status, artifacts=(Artifact(result["kind"], str(output)),), diagnostics=diagnostics,
                       details={**{key: result[key] for key in ("domain", "scope", "zone", "case") if key in result},
                                "unresolved_count": len(result["unresolved"])})

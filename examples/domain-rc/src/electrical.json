@@ -1,0 +1,11 @@
+{
+  "schema_version": 1, "kind": "domain-schematic", "domain": "electrical",
+  "scope": "rack-feeds", "baseline": "switchboard-B", "complete": true,
+  "ports": {
+    "R01.A": {"instance": "R01", "interface": "AC400V"},
+    "R01.B": {"instance": "R01", "interface": "AC400V"},
+    "panel-a.out": {"instance": "panel-a", "interface": "AC400V"},
+    "panel-b.out": {"instance": "panel-b", "interface": "AC400V"}
+  },
+  "connections": {"normal": ["R01.A", "panel-a.out"], "reserve": ["R01.B", "panel-b.out"]}
+}

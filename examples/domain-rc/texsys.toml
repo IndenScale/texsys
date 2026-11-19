@@ -13,7 +13,7 @@ path = "../../packages/domain-rc"
 version = "0.1.0"
 
 [build]
-default_targets = ["supply-lvs"]
+default_targets = ["supply-lvs", "power-lvs", "federation"]
 
 [build.targets.supply-intent]
 using = "domain-rc:schematic-netlist"
@@ -30,3 +30,25 @@ using = "domain-rc:lvs"
 dependencies = ["supply-intent", "supply-installed"]
 scope = { schematic_netlist = "build/hydraulic/schematic-netlist.json", physical_netlist = "build/hydraulic/physical-netlist.json" }
 output = "build/hydraulic/lvs.json"
+
+[build.targets.power-intent]
+using = "domain-rc:schematic-netlist"
+scope = { schematic = "src/electrical.json" }
+output = "build/electrical/schematic-netlist.json"
+
+[build.targets.power-installed]
+using = "domain-rc:physical-netlist"
+scope = { layout = "assets/electrical.json" }
+output = "build/electrical/physical-netlist.json"
+
+[build.targets.power-lvs]
+using = "domain-rc:lvs"
+dependencies = ["power-intent", "power-installed"]
+scope = { schematic_netlist = "build/electrical/schematic-netlist.json", physical_netlist = "build/electrical/physical-netlist.json" }
+output = "build/electrical/lvs.json"
+
+[build.targets.federation]
+using = "domain-rc:physical-federation"
+dependencies = ["supply-installed", "power-installed"]
+scope = { spec = "src/federation.json", netlists = { secondary = "build/hydraulic/physical-netlist.json", distribution = "build/electrical/physical-netlist.json" } }
+output = "build/physical-federation.json"
