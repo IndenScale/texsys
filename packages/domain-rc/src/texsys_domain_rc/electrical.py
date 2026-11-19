@@ -15,6 +15,24 @@ def interval_envelope(intervals):
   return [min(pair[0] for pair in values), max(pair[1] for pair in values)]
 
 
+def spectrum_coverage(scans, required):
+  """Union of scan intervals inside each requested band, with any missing ranges in MHz."""
+  gaps = []
+  for low, high in required:
+    if low >= high:
+      raise ValueError("Frequency bands must have increasing bounds.")
+    cursor = low
+    missing = []
+    for start, end in sorted((a, b) for a, b in scans if low <= a < b <= high):
+      if start > cursor:
+        missing.append([cursor, start])
+      cursor = max(cursor, end)
+    if cursor < high:
+      missing.append([cursor, high])
+    gaps.append(missing)
+  return gaps
+
+
 def distribution_paths(parents, sources, memberships, busways):
   """Track UPS groups and any unprotected or undistributed path to energized nodes."""
   groups, no_ups, no_distribution, energized = {}, set(), set(), set()

@@ -1,6 +1,7 @@
 """Steady heat balance and sensible storage, using explicit engineering units."""
 
 import math
+from itertools import pairwise
 
 
 def heat_balance(power_kw, heat_flows_kw, tolerance_kw):
@@ -62,3 +63,22 @@ def rack_heat_allocation(power, rejection):
   return {"schema_version": 1, "kind": "rack-heat-allocation", **header, "items": items,
           "source": f"{power['source']} / {rejection['source']}",
           "complete": power["complete"] and rejection["complete"] and not unresolved, "unresolved": unresolved}
+
+def temperature_transition(samples):
+  """Adjacent absolute slopes and the least surface-to-dew-point margin in a sampled sequence."""
+  if len(samples) < 2:
+    raise ValueError("At least two temperature samples are required.")
+  steps = []
+  for time, temperature, dew, surface in samples:
+    if not all(math.isfinite(v) for v in (time, temperature, dew, surface)) or time < 0:
+      raise ValueError("Finite readings and nonnegative elapsed hours are required.")
+  for first, last in pairwise(samples):
+    elapsed = last[0] - first[0]
+    if elapsed <= 0:
+      raise ValueError("温变序列的时刻需严格递增")
+    steps.append({"start_h": first[0], "end_h": last[0], "interval_h": elapsed,
+                  "rate_c_per_h": abs(last[1] - first[1]) / elapsed})
+  time, _, dew, surface = min(samples, key=lambda row: row[3] - row[2])
+  return {"steps": steps, "peak_rate_c_per_h": max(step["rate_c_per_h"] for step in steps),
+          "maximum_interval_h": max(step["interval_h"] for step in steps),
+          "minimum_margin_sample": {"elapsed_hours": time, "dew_point_c": dew, "minimum_surface_c": surface}}

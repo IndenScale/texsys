@@ -33,7 +33,9 @@
 
 蓄冷模型用内净包络及有效水位计算水量，结合体积热容（kWh/(m³·K)）、可用温差及系数得出初始可用冷量（kWh）。每一时段列出末端负荷、其他冷源实际送达功率、各箱可用放冷功率（kW）、停用管段和末端分配比例。时间从事故起点按分钟累计。模型按既定比例放冷，逐段核对能量守恒。结果的 service 计入恢复供冷，storage_only 单独计算蓄冷能力。某段缺少恢复供冷记录时，两者可有不同的已确认时长。适用范围为给定出力和可用路径的分段恒负荷工况，未建模充冷、混水温度、泵曲线或控制器切换。[蓄冷时序交换格式](assets/storage-transient.schema.json)
 
-规则配置的 rc.conditions 按条列出 left、relation、right 和可选 tolerance。fact 引用本次已校核来源的观测量，parameter 引用同一规则的参数。容差可设为常数，也可绑定本次量测的精度。支持 minimum、maximum、above、below、within 和 equals。缺观测量为无法判定，缺配置参数为输入错误。已知违例优先，on_violation 可指定无法判定，例如共路证据不足以证明物理独立。
+规则配置采用[判据交换格式 v1](assets/rc-conditions.schema.json)。rc.conditions 按条列出 left、relation、right 和可选 tolerance。fact 引用本次已校核来源的观测量，parameter 引用同一规则的参数。容差可设为常数，也可绑定本次量测的精度。支持 minimum、maximum、above、below、within、equals 和 one_of。one_of 从右侧的参数列表选择同类型的值。缺观测量为无法判定，缺配置参数为输入错误。已知违例优先，on_violation 可指定无法判定，例如共路证据不足以证明物理独立。
+
+rc.qualifiers 可声明测量依据必须满足的条件。例如，粒径门槛及静态或动态测量工况必须匹配，累计粒子浓度才可与上限比较。工况不符或缺失时该读数无法判定。已经取得适用读数，仅有部分范围未覆盖时，rc.conditions 可以同时表达峰值约束与覆盖要求。扫描中已知超限优先于范围缺失。多变量区间评估保留每个量的结论。温度测序按相邻时刻求绝对温变率，并保留采样间隔及最小表面露点裕量所在时刻。
 
 从主仓根目录运行：
 

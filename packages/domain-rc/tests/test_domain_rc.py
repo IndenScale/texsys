@@ -31,3 +31,34 @@ def test_heat_exchange_preserves_balance_and_incomplete_observations():
   assert result["unresolved"] == [{"instance": "rack", "missing": ["room_kw", "liquid_kw", "outside_kw"]}]
   with pytest.raises(ValueError, match="baseline"):
     rack_heat_allocation(power, {**heat, "baseline": "B"})
+
+
+def test_temperature_rate_and_range_verdicts_with_partial_evidence():
+  from texsys_domain_rc.assessment import assess_ranges
+  from texsys_domain_rc.thermal import temperature_transition
+
+  observed = temperature_transition([(0, 24, 16, 20), (.25, 20, 17, 17), (1, 23, 17, 19)])
+  assert observed["peak_rate_c_per_h"] == 16 and observed["maximum_interval_h"] == .75
+  assert observed["minimum_margin_sample"] == {"elapsed_hours": .25, "dew_point_c": 17, "minimum_surface_c": 17}
+  rule = {"rc": {"conditions": [
+    {"left": "fact.temp", "right": "fact.upper_temp", "relation": "maximum"},
+    {"left": "fact.rh", "right": "fact.upper_rh", "relation": "maximum"}]}}
+  assert assess_ranges(rule, {"temp": 30}, {"temp": (None, 28), "rh": (None, 60)}) == (
+    "fail", {"temp": "fail", "rh": "indeterminate"})
+
+
+def test_measurement_basis_precedes_peak_and_scan_coverage():
+  from texsys_domain_rc.assessment import assess
+  from texsys_domain_rc.electrical import spectrum_coverage
+
+  rule = {"modes": ["static", "dynamic"], "maximum": 100, "rc": {
+    "qualifiers": [{"left": "fact.mode", "relation": "one_of", "right": "parameter.modes"}],
+    "conditions": [{"left": "fact.peak", "relation": "below", "right": "parameter.maximum"},
+                   {"left": "fact.coverage", "relation": "equals", "right": True, "on_violation": "indeterminate"}]}}
+  facts = {"peak": 100, "coverage": False}
+  assert assess(rule, facts) == "indeterminate"
+  assert assess(rule, {**facts, "mode": "other"}) == "indeterminate"
+  assert assess(rule, {**facts, "mode": "dynamic"}) == "fail"
+  assert assess({**rule, "maximum": 101}, {**facts, "mode": "dynamic"}) == "indeterminate"
+  assert spectrum_coverage([(90, 100), (82, 89), (85, 88)], [(80, 100), (105, 110)]) == [
+    [[80, 82], [89, 90]], [[105, 110]]]
