@@ -9,6 +9,7 @@ from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
 from .clearance import read_clearance_profile
+from .distribution_loading import distribution_loading, power_dispatch
 from .federation import physical_federation
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, feeder_conductors, physical_netlist, schematic_netlist
 from .rack_coupling import rack_heat_coupling
@@ -18,6 +19,8 @@ from .thermal import rack_heat_allocation
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:power-dispatch": (power_dispatch, ("network", "schedule")),
+  "domain-rc:distribution-loading": (distribution_loading, ("network", "schedule")),
   "domain-rc:drainage-paths": (extract_drainage_paths, ("installation",)),
   "domain-rc:tailwater-study": (tailwater_study, ("paths", "schedule")),
   "domain-rc:rack-heat-coupling": (rack_heat_coupling, ("federation", "power", "calorimetry")),

@@ -18,6 +18,8 @@
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
 | domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
+| domain-rc:distribution-loading | network，配电线路及端点依据；schedule，扩容前后各负荷的路径、相别及同期 kVA | 各段现状和新增 kVA、分相分布、偏差率及未决线路 |
+| domain-rc:power-dispatch | network，同版配电网络；schedule，按馈线标识指定供电份额和退出对象 | 各末端实际收到、各设备和线路承载的 kW 与 kVA，以及未送达的份额 |
 | domain-rc:feeder-conductors    | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表                   | 各馈线具备的导体、功能冲突和标注未决的芯线                   |
 | domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表             | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元         |
 | domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                               | 每条水箱至末端热传递连接及其供回水路径                       |
@@ -37,6 +39,8 @@
 电缆端接表采用 `cable-terminations` v1，与布置共享 domain、scope、baseline 和 frame。每条馈线的 cores 按全范围唯一芯号记录两个端子，次序与实施侧路由首末点一致。端子未知时填 null，未获得整条馈线的芯线清单时保留未决。馈线可选的 `feed_end` 为 0 或 1，供固定送电方向的工况研究使用。缺方向仍可比较无向安装接续。芯线级差异带有图元、馈线和端接表路径；并行同端接续有计数差异时列出全部候选记录。
 
 电气端子功能表按稳定端口 ID 登记 L、N、PE、PEN、DC+ 或 DC-，来源可为端子铭牌或产品接线资料。每根芯线匹配两端的功能后归入馈线，保留两端标识、功能和安装几何引用。两端功能冲突可定位到芯线；缺少某一标注只影响使用该馈线的路径。路径上还可单独追踪 PE 后再次出现 PEN 的位置。设备内部接线与电源接地方式需另交证据，线路阻抗及保护动作需另行校核。[导体交换格式](assets/feeder-conductors.schema.json)
+
+配电网络逐线路记录起讫设备及端点核实依据。扩容工况按设备序列给出辐射路径，要求相邻两设备之间可唯一识别馈线。计算采用项目声明的同期视在功率标量和。分相表仅计承载于三相线路的单相负荷，偏差率取各相与三相平均值之差的绝对值最大值除以平均值。相别缺失时，总量与分相的证据分别记录。分流工况直接指定馈线序列，可区分同端点的不同馈线。多路供电须给出分流依据，退出设备或线路对应的份额单列，要计入接替供电需显式声明新路径和份额。两种工况都绑定场景与坐标系，交付物记录网络和工况摘要。适用范围为给定同时系数、负荷与分配的稳态回放，功率因数、潮流、损耗和自动切换响应需要各自的模型。[配电网络、工况和观测交换格式](assets/distribution-loading.schema.json)
 
 气流模型从 `ClassifiedSpaces` 的正交房间识别垂直共墙。每个实施开口以一个垂直薄盒标记，`rcRole=airflow-opening`，并给出 identity、zone、normal（±x 或 ±y）和 boundaryKind（interior 或 exterior）。薄盒中心须在所指面上，矩形须完全落入该面；室内开口的另一侧从共墙识别。室外开口须显式标注。根对象给出 frame、baseline、spaceUsesComplete、airflowOpeningsComplete。仅有几何邻接的房间可以比较压差，开口记录决定模型中的空气交换。
 
