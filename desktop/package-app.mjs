@@ -45,11 +45,13 @@ try {
       CFBundleName: manifest.productName,
       CFBundleDisplayName: manifest.productName,
       CFBundleIdentifier: "org.texsys.studio",
+      CFBundleIconFile: "TexStudio.icns",
       CFBundleShortVersionString: manifest.version,
       CFBundleVersion: manifest.version,
     }))
       execFileSync("/usr/bin/plutil", ["-replace", key, "-string", value, plist]);
     resources = path.join(bundle, "Contents/Resources");
+    copy(path.join(desktop, "assets/TexStudio.icns"), path.join(resources, "TexStudio.icns"));
     executable = "Tex Studio.app/Contents/MacOS/Electron";
     copy(path.join(distribution, "LICENSE"), path.join(staging, "LICENSE.electron"));
     copy(

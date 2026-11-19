@@ -12,7 +12,7 @@ import { createAgentService } from "./agent/index.mjs";
 import { handleAi } from "./ai.mjs";
 import { handleExtensions } from "./extensions.mjs";
 import { appUrl, previewUrl, serveAsset } from "./protocol.mjs";
-import { pythonExecutable, renderer, withPythonPath } from "./paths.mjs";
+import { desktop, pythonExecutable, renderer, withPythonPath } from "./paths.mjs";
 import { Recents, fileId } from "./recents.mjs";
 import { installMenu } from "./menus.mjs";
 import { serialize } from "node:v8";
@@ -632,6 +632,8 @@ export async function runDesktop({ initialFolder = cliFolder(process.argv), onRe
     }
   });
   await app.whenReady();
+  if (app.dock && process.defaultApp)
+    app.dock.setIcon(path.join(desktop, "assets", "TexStudio.png"));
   recents = new Recents(app.getPath("userData"));
   const python = pythonExecutable();
   process.env.PATH = withPythonPath(python, process.env).PATH;
