@@ -16,6 +16,10 @@ if (process.isMainFrame) {
   const actions = [
     "newWindow",
     "openFolder",
+    "closeFolder",
+    "closeWindow",
+    "toggleFullscreen",
+    "openProjectFile",
     "openRecent",
     "recents",
     "pickFile",

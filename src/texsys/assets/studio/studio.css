@@ -309,7 +309,15 @@ button svg {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.application-menu-popup .keycaps {
+.application-menu-popup .command-row-meta:has(.keycaps-chord) {
+  grid-template-columns: 44px 124px 14px;
+  width: 198px;
+  flex-basis: 198px;
+}
+.command-row-shortcut:has(.keycaps-chord) {
+  width: 124px;
+}
+.keycaps {
   margin-left: 12px;
   color: #8b939b;
 }

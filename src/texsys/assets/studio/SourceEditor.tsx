@@ -175,6 +175,50 @@ export function revealSourceOutline(
   target.code.revealRangeInCenter(selection);
 }
 
+// The desktop dispatcher owns the Cmd/Ctrl+K prefix. Keep the chords supplied by
+// the source editor's loaded Monaco contributions available through that dispatcher.
+const sourceChordActions: Record<string, string> = {
+  C: "editor.action.addCommentLine",
+  U: "editor.action.removeCommentLine",
+  D: "editor.action.moveSelectionToNextFindMatch",
+  "[": "editor.foldRecursively",
+  "]": "editor.unfoldRecursively",
+  L: "editor.toggleFold",
+  "Shift L": "editor.toggleFoldRecursively",
+  "/": "editor.foldAllBlockComments",
+  "8": "editor.foldAllMarkerRegions",
+  "9": "editor.unfoldAllMarkerRegions",
+  "-": "editor.foldAllExcept",
+  "=": "editor.unfoldAllExcept",
+  "0": "editor.foldAll",
+  J: "editor.unfoldAll",
+  ",": "editor.createFoldingRangeFromSelection",
+  ".": "editor.removeManualFoldingRanges",
+  ...Object.fromEntries(
+    Array.from({ length: 7 }, (_, index) => {
+      const level = index + 1;
+      return [String(level), `editor.foldLevel${level}`];
+    }),
+  ),
+};
+
+export function sourceChordBindings(mac: boolean) {
+  const mod = mac ? "⌘" : "Ctrl";
+  return Object.entries(sourceChordActions).map(([stroke, id]) => ({
+    id,
+    keys: [mod, "K", "then", mod, ...stroke.split(" ")],
+  }));
+}
+
+export function runSourceChord(id: string) {
+  if (!Object.values(sourceChordActions).includes(id)) return;
+  const action = editor
+    .getEditors()
+    .find((code) => code.hasTextFocus())
+    ?.getAction(id);
+  if (action?.isSupported()) void action.run();
+}
+
 export function selectedSourceText(path: string, models: SourceModels, viewId?: string) {
   const target = visibleSourceEditor(path, models, viewId);
   const selection = target?.code.getSelection();

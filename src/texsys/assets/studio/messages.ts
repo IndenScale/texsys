@@ -1,5 +1,17 @@
 /** Interface messages. Chinese source text is the stable lookup key. */
 export const englishMessages: Record<string, string> = {
+  聚焦第一个编辑器组: "Focus First Editor Group",
+  聚焦第二个编辑器组: "Focus Second Editor Group",
+  聚焦第三个编辑器组: "Focus Third Editor Group",
+  上一个编辑器: "Previous Editor",
+  下一个编辑器: "Next Editor",
+  保持编辑器打开: "Keep Editor Open",
+  重新打开已关闭的编辑器: "Reopen Closed Editor",
+  关闭组中的全部编辑器: "Close Editors in Group",
+  关闭所有编辑器: "Close All Editors",
+  关闭文件夹: "Close Folder",
+  关闭窗口: "Close Window",
+  拆分编辑器: "Split Editor",
   "设计已写入。刷新工作区失败：{0}": "Design saved. Could not refresh the workspace: {0}",
   "请求失败（HTTP {0}）。": "Request failed (HTTP {0}).",
   "Open VSX 请求失败（HTTP {0}）。": "The Open VSX request failed (HTTP {0}).",

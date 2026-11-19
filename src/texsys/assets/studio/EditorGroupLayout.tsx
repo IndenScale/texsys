@@ -36,10 +36,17 @@ function insert(
   };
 }
 
+function groupOrder(tree: GroupLayout): string[] {
+  return typeof tree === "string"
+    ? [tree]
+    : [...groupOrder(tree.first), ...groupOrder(tree.second)];
+}
+
 export function useEditorGroupLayout(ids: string[]) {
   const [tree, setTree] = useState<GroupLayout>(primaryEditorGroup);
   return {
     tree,
+    order: groupOrder(tree).filter((id) => ids.includes(id)),
     add(source: string, direction: SplitDirection) {
       const id = crypto.randomUUID();
       setTree((previous) =>
@@ -55,15 +62,18 @@ export function EditorGroupLayout({
   ids,
   render,
   maximized,
+  layoutRef,
 }: {
   tree: GroupLayout;
   ids: string[];
   render: (id: string) => ReactNode;
   maximized?: string;
+  layoutRef?: React.Ref<HTMLDivElement>;
 }) {
   const layout = prune(tree, new Set(ids));
   return (
     <div
+      ref={layoutRef}
       className={`core-editor-groups${ids.length > 1 ? " is-split" : ""}`}
       data-maximized-editor={maximized}
     >

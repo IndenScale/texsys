@@ -107,7 +107,16 @@ import {
   SourceEditor,
   type SourceModels,
 } from "./SourceEditor";
-import { isSourceEditCommand, type EditorMenuCommand, type CommandItem } from "./menus";
+import {
+  availableEditorGroupCommands,
+  focusEditorGroupIndex,
+  isEditorGroupCommand,
+  isSourceEditCommand,
+  workbenchBindings,
+  type EditorGroupCommand,
+  type EditorMenuCommand,
+  type CommandItem,
+} from "./menus";
 import { Settings, type TitlebarSettings } from "./Settings";
 import { Keycaps } from "./Keycaps";
 import { FilePreviewContent } from "./ProjectPreview";
@@ -126,6 +135,7 @@ import {
   resolvedEditorPresentation,
   initializeEditorView,
   editorViewCount,
+  adjacentEditor,
   closeEditorsInOrder,
   primaryEditorGroup,
   orderedEditorViews,
@@ -184,6 +194,8 @@ type Core = {
   sidebar: (domainTabs: EditorGroupTab[]) => ReactNode;
   groups: EditorGroup[];
   groupTree: ReturnType<typeof useEditorGroupLayout>["tree"];
+  groupCommand?: { id: EditorGroupCommand | EditorMenuCommand };
+  runGroupCommand: (id: EditorGroupCommand, domainTabs: EditorGroupTab[]) => void;
   renderTabs: (group: EditorGroup) => ReactNode;
   renderActions: (group: EditorGroup, domainTabs?: EditorGroupTab[]) => ReactNode;
   renderEditor: (group: EditorGroup) => ReactNode;
@@ -416,7 +428,7 @@ export function CoreWorkspaceProvider({
   titlebarSettings: TitlebarSettings;
   closeRequest?: number;
   saveRequest?: number;
-  editorMenuRequest?: { id: EditorMenuCommand };
+  editorMenuRequest?: { id: EditorMenuCommand | EditorGroupCommand };
   shortcutCommands: CommandItem[];
   closeShortcut?: string[];
   navigationRequest?: WorkbenchProps["navigationRequest"];
@@ -426,6 +438,7 @@ export function CoreWorkspaceProvider({
     canBack: boolean;
     canForward: boolean;
     canClose: boolean;
+    editorGroups: EditorGroupCommand[];
     canSave: boolean;
     canSaveAs: boolean;
     canCreateFile: boolean;
@@ -900,6 +913,32 @@ export function CoreWorkspaceProvider({
     showShortcuts
   );
   const canClose = !!activeTab && !closeDisabled;
+  const [closedEditors, setClosedEditors] = useState<EditorView[]>([]);
+  const tabCount =
+    activeGroup.views.length +
+    (focusedGroup === primaryEditorGroup
+      ? Number(settingsOpen) +
+        Number(searchDocumentOpen) +
+        Number(diffActive) +
+        (domainTabsOpen ? 2 : 0)
+      : 0);
+  const groupCommands = closeDisabled
+    ? []
+    : availableEditorGroupCommands({
+        groupCount: editorGroups.length,
+        tabCount,
+        hasTabs: Boolean(
+          tabCount ||
+          settingsOpen ||
+          searchDocumentOpen ||
+          diffActive ||
+          domainTabsOpen ||
+          editorGroups.some((group) => group.views.length),
+        ),
+        canKeep: activeTab === "source" && !!activeView?.transient,
+        canReopen: closedEditors.length > 0,
+      });
+  const groupCommandSignature = groupCommands.join();
   const canReadSource =
     activeTab === "source" &&
     !!active &&
@@ -1129,6 +1168,7 @@ export function CoreWorkspaceProvider({
       recordHistory = true,
       focus = false,
       fromDiskSearch = false,
+      permanent = false,
       groupId: requestedGroup,
       presentation,
     }: {
@@ -1136,6 +1176,7 @@ export function CoreWorkspaceProvider({
       recordHistory?: boolean;
       focus?: boolean;
       fromDiskSearch?: boolean;
+      permanent?: boolean;
       groupId?: string;
       presentation?: EditorPresentation;
     } = {},
@@ -1176,7 +1217,8 @@ export function CoreWorkspaceProvider({
     setRootOpen(true);
     setSelected(path);
     const group = groupsRef.current.find(({ id }) => id === groupId);
-    const openingPreview = editorPreviewTabs && !group?.views.some((view) => view.path === path);
+    const openingPreview =
+      !permanent && editorPreviewTabs && !group?.views.some((view) => view.path === path);
     const previousPreview =
       openingPreview &&
       replaceablePreview(group, path, (candidate) => {
@@ -1302,6 +1344,7 @@ export function CoreWorkspaceProvider({
         (focusedGroup !== primaryEditorGroup || !settingsActive) &&
         history.index < history.entries.length - 1,
       canClose,
+      editorGroups: groupCommands,
       canSave,
       canSaveAs,
       canCreateFile: !closeDisabled,
@@ -1322,6 +1365,7 @@ export function CoreWorkspaceProvider({
     history.index,
     history.entries.length,
     canClose,
+    groupCommandSignature,
     canSave,
     canSaveAs,
     canSaveAll,
@@ -1658,7 +1702,15 @@ export function CoreWorkspaceProvider({
     close();
     setCloseFocusRequest((request) => request + 1);
   };
-  const closeFileView = (path: string, groupId: string) => {
+  const closeFileView = (path: string, groupId: string, remember = true) => {
+    const view = groupsRef.current
+      .find((group) => group.id === groupId)
+      ?.views.find((item) => item.path === path);
+    // Reopening a file reads the saved contents. Closing a draft explicitly discards it.
+    if (remember && view && !path.startsWith("\0"))
+      setClosedEditors((previous) =>
+        [view, ...previous.filter((item) => item.path !== path)].slice(0, 20),
+      );
     const nextGroups = closeEditorView(groupsRef.current, groupId, path);
     finishClosingTab(() => {
       if (editorViewCount(nextGroups, path) === 0) removeDocument(path);
@@ -1763,7 +1815,13 @@ export function CoreWorkspaceProvider({
   }, [saveRequest]);
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
+      if (
+        getStudioHost().workspace.setMenu ||
+        event.defaultPrevented ||
+        event.isComposing ||
+        event.keyCode === 229
+      )
+        return;
       if (!(event.metaKey || event.ctrlKey) || event.altKey) return;
       if (event.target instanceof Element && event.target.closest('[aria-modal="true"]')) return;
       if (!event.shiftKey && event.key.toLowerCase() === "s" && activeTab === "source") {
@@ -2100,7 +2158,7 @@ export function CoreWorkspaceProvider({
     setHistory((previous) => visitDocument(previous, path));
   };
   useEffect(() => {
-    if (!editorMenuRequest) return;
+    if (!editorMenuRequest || isEditorGroupCommand(editorMenuRequest.id)) return;
     const { id } = editorMenuRequest;
     if (closeDisabled) return;
     if (id === "help.shortcuts") setShowShortcuts(true);
@@ -3190,7 +3248,7 @@ export function CoreWorkspaceProvider({
               current?.formatChange === file.formatChange &&
               !pendingClose.current
             ) {
-              closeFileView(file.path, groupId);
+              closeFileView(file.path, groupId, false);
             } else notify(t("原编辑器在传输期间发生变化，已保留。"));
           }
         : undefined,
@@ -3350,12 +3408,12 @@ export function CoreWorkspaceProvider({
     );
   };
   const closeGroupTabs = async (group: EditorGroup, tabs: EditorGroupTab[], savedOnly: boolean) => {
-    if (closeDisabled) return;
+    if (closeDisabled) return false;
     focusGroup(group.id);
     setClosingGroup(true);
     const remaining = new Map(tabs.map((tab) => [tab.id, tab]));
     try {
-      await closeEditorsInOrder(
+      return await closeEditorsInOrder(
         (savedOnly ? tabs.filter((tab) => !tab.dirty) : tabs).map((tab) => ({
           ...tab,
           close: async () => {
@@ -3380,6 +3438,56 @@ export function CoreWorkspaceProvider({
           }
         }
       }
+    }
+  };
+  const runGroupCommand = (id: EditorGroupCommand, domainTabs: EditorGroupTab[]) => {
+    if (!groupCommands.includes(id)) return;
+    const tabs = groupTabs(activeGroup, domainTabs);
+    const requestFocus = () => setCloseFocusRequest((request) => request + 1);
+    switch (id) {
+      case "editors.split":
+        setMaximizedScene(undefined);
+        splitFile(activeGroup, "right", activeTab === "source" ? activeView : undefined);
+        break;
+      case "editors.focus1":
+      case "editors.focus2":
+      case "editors.focus3":
+        setMaximizedScene(undefined);
+        focusGroup(groupLayout.order[focusEditorGroupIndex[id]]);
+        requestFocus();
+        break;
+      case "editors.previous":
+      case "editors.next": {
+        const tab = adjacentEditor(
+          tabs,
+          tabs.findIndex((item) => item.selected),
+          id === "editors.next",
+        );
+        if (tab) {
+          tab.select();
+          requestFocus();
+        }
+        break;
+      }
+      case "editors.keep":
+        if (activeView) updateView(activeGroup.id, activeView.path, { transient: false });
+        break;
+      case "editors.reopen": {
+        const [view, ...remaining] = closedEditors;
+        setClosedEditors(remaining);
+        void openFile(view.path, { presentation: view.presentation, focus: true, permanent: true });
+        break;
+      }
+      case "editors.closeGroup":
+        void closeGroupTabs(activeGroup, tabs, false);
+        break;
+      case "editors.closeAll":
+        void (async () => {
+          for (const group of editorGroups) {
+            if (!(await closeGroupTabs(group, groupTabs(group, domainTabs), false))) break;
+          }
+        })();
+        break;
     }
   };
   const toggleGroupLock = (id: string) => {
@@ -3846,6 +3954,8 @@ export function CoreWorkspaceProvider({
     sidebar,
     groups: editorGroups,
     groupTree: groupLayout.tree,
+    groupCommand: editorMenuRequest,
+    runGroupCommand,
     renderTabs,
     renderActions,
     tabMenuItems,
@@ -3946,6 +4056,12 @@ export function WorkbenchSurface({
 }) {
   const core = useCoreWorkspace();
   if (!core) throw new Error("WorkbenchSurface requires the Studio host.");
+  const surface = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const id = core.groupCommand?.id;
+    if (id && isEditorGroupCommand(id) && surface.current && !surface.current.closest("[hidden]"))
+      core.runGroupCommand(id, editorTabs);
+  }, [core.groupCommand]);
   const items = [
     ...coreItems,
     ...core.activities.map(({ id, label, icon }) => ({ id, label, icon, shortcutKey: undefined })),
@@ -3954,12 +4070,7 @@ export function WorkbenchSurface({
     label,
     icon: <Icon name={icon} size={19} />,
     count: id === "scm" ? core.changeCount : undefined,
-    shortcut: shortcutKey
-      ? [
-          ...(macKeys ? (id === "explorer" ? ["⇧", "⌘"] : ["⌃", "⇧"]) : ["Ctrl", "Shift"]),
-          shortcutKey,
-        ]
-      : undefined,
+    shortcut: shortcutKey ? workbenchBindings(macKeys, false)[`workspace.${id}`]?.[0] : undefined,
   }));
   const hasTabs = core.hasCoreTabs || Boolean(tabs);
   const groups = core.groups.filter((group) =>
@@ -4001,6 +4112,7 @@ export function WorkbenchSurface({
       bottom={bottom}
     >
       <EditorGroupLayout
+        layoutRef={surface}
         tree={core.groupTree}
         ids={groups.map(({ id }) => id)}
         maximized={core.maximizedEditor}

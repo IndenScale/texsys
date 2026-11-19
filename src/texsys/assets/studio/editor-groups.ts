@@ -88,6 +88,12 @@ export async function closeEditorsInOrder(tabs: readonly EditorGroupTab[]): Prom
   }
   return true;
 }
+export function adjacentEditor<T>(tabs: readonly T[], index: number, forward: boolean) {
+  if (tabs.length < 2) return undefined;
+  if (index < 0) return forward ? tabs[0] : tabs.at(-1);
+  return tabs[(index + (forward ? 1 : -1) + tabs.length) % tabs.length];
+}
+
 export const primaryEditorGroup = "primary";
 export const secondaryEditorGroup = "secondary";
 export const emptyEditorGroup = (id = primaryEditorGroup): EditorGroup => ({

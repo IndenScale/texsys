@@ -429,7 +429,7 @@ test("menu and command search share group names and stable action identities", (
   assert.equal(new Set(commands.map((item) => item.id)).size, commands.length);
   assert.deepEqual(
     filterCommands(commands, "> 查看 面板").map((item) => item.id),
-    ["commands.open", "view.sidebar", "view.bottom", "view.inspector", "view.panelPosition"],
+    ["commands.open", "view.sidebar", "view.bottom", "view.agent", "view.panelPosition"],
   );
   assert.deepEqual(
     filterCommands(commands, "任务 日志").map((item) => item.id),
@@ -442,6 +442,8 @@ test("menu and command search share group names and stable action identities", (
       .map((item) => item.id),
     [
       "view.open",
+      "view.sidebar",
+      "view.bottom",
       "view.agent",
       "view.panelPosition",
       "view.statusbar",
@@ -451,11 +453,11 @@ test("menu and command search share group names and stable action identities", (
   );
   assert.deepEqual(
     filterCommands(commands, "智能体").map((item) => item.id),
-    ["view.agent", "agent.newSession", "view.inspector"],
+    ["view.agent", "agent.newSession"],
   );
   assert.deepEqual(
     filterCommands(commands, "布局").map((item) => item.id),
-    ["view.sidebar", "view.bottom", "view.inspector", "view.statusbar"],
+    ["view.sidebar", "view.bottom", "view.agent", "view.statusbar"],
   );
 });
 

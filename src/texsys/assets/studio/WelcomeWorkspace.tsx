@@ -6,6 +6,7 @@ import { coreItems, coreSidebarTitles, isCoreActivity, type Activity } from "./C
 import { EditorGroupSurface } from "./EditorGroupSurface";
 import { EditorGroupLayout, useEditorGroupLayout } from "./EditorGroupLayout";
 import {
+  adjacentEditor,
   closeEditorView,
   editorViewCount,
   emptyEditorGroup,
@@ -40,7 +41,13 @@ import { NavigatorPage, NavigatorPanel } from "./NavigatorPanel";
 import { AgentPanel } from "./AgentPanel";
 import { SourceEditor, revealSourceOutline, type SourceModels } from "./SourceEditor";
 import { t } from "./i18n";
-import { closeDocumentCommand } from "./menus";
+import {
+  availableEditorGroupCommands,
+  closeDocumentCommand,
+  focusEditorGroupIndex,
+  isEditorGroupCommand,
+  workbenchBindings,
+} from "./menus";
 import type { StudioLayout, WorkbenchProps } from "./sdk";
 import { Icon } from "./ui";
 import { getStudioHost } from "./studio-host";
@@ -52,6 +59,8 @@ export type WelcomeEditorState = {
   canSave: boolean;
   canSaveAs: boolean;
   canClose: boolean;
+  canSaveAll: boolean;
+  editorGroups: ReturnType<typeof availableEditorGroupCommands>;
   editorTitle?: string;
 };
 type LocalDocument = {
@@ -94,7 +103,11 @@ export function WelcomeWorkspace({
   titlebarSettings: TitlebarSettings;
   showEditorPicker: (items: EditorPickerItem[]) => void;
   emptyEditorItems: NavigatorMenuItem[];
-  activityRequest?: { id: "explorer" | "search" | "scm"; token: number; replace?: boolean };
+  activityRequest?: {
+    id: "explorer" | "search" | "scm" | "extensions";
+    token: number;
+    replace?: boolean;
+  };
   notify: (message: string, error?: boolean) => void;
   onEditorState: (state: WelcomeEditorState) => void;
 }) {
@@ -144,6 +157,21 @@ export function WelcomeWorkspace({
   const canSave = !!current && (!current.handle || current.value !== current.saved) && !busy;
   const canSaveAs = !!current && !busy;
   const canClose = !!active && !busy;
+  const canSaveAll = dirty && !busy;
+  const [closedEditors, setClosedEditors] = useState<{ view: EditorView; handle?: LocalFile }[]>(
+    [],
+  );
+  const editorGroups = busy
+    ? []
+    : availableEditorGroupCommands({
+        groupCount: groups.length,
+        tabCount: group.views.length,
+        hasTabs: groups.some((item) => item.views.length),
+        canKeep: !!group.views.find((view) => view.path === active)?.transient,
+        canReopen: closedEditors.length > 0,
+      });
+  const editorGroupSignature = editorGroups.join();
+
   const editorTitle =
     active === welcomeId ? t("欢迎") : active === settingsId ? t("设置") : current?.name;
   const sidebarActivity = layout.sidebarActivity ?? "explorer";
@@ -167,8 +195,17 @@ export function WelcomeWorkspace({
     return () => window.removeEventListener("beforeunload", preventUnload);
   }, [dirty]);
   useEffect(() => {
-    onEditorState({ dirty, canSave, canSaveAs, canClose, editorTitle });
-  }, [dirty, canSave, canSaveAs, canClose, editorTitle, onEditorState]);
+    onEditorState({ dirty, canSave, canSaveAs, canClose, canSaveAll, editorGroups, editorTitle });
+  }, [
+    dirty,
+    canSave,
+    canSaveAs,
+    canClose,
+    canSaveAll,
+    editorGroupSignature,
+    editorTitle,
+    onEditorState,
+  ]);
   useEffect(() => {
     if (!focusRecent) return;
     recentSection.current?.scrollIntoView({ block: "nearest" });
@@ -196,7 +233,7 @@ export function WelcomeWorkspace({
       // An unavailable history store should not prevent opening a file.
     }
   }
-  async function openLocalFile(handle: LocalFile) {
+  async function openLocalFile(handle: LocalFile, reopen?: EditorView) {
     const existing = await Promise.all(
       documents.map((doc) => doc.handle && files.sameEntry(doc.handle, handle).catch(() => false)),
     );
@@ -215,6 +252,7 @@ export function WelcomeWorkspace({
       ]);
       const target = openGroup(id);
       const preview =
+        !reopen &&
         editorPreviewTabs &&
         replaceablePreview(
           groupsRef.current.find(({ id }) => id === target),
@@ -226,7 +264,10 @@ export function WelcomeWorkspace({
         );
       if (preview) closeTabs([preview.path], target, true);
       setGroups((previous) =>
-        openEditorView(previous, target, id, { transient: editorPreviewTabs }),
+        openEditorView(previous, target, id, {
+          presentation: reopen?.presentation,
+          transient: !reopen && editorPreviewTabs,
+        }),
       );
       focusGroup(target);
     }
@@ -264,7 +305,11 @@ export function WelcomeWorkspace({
   function closeTabs(ids: string[], groupId: string, keepGroup = false, received?: LocalDocument) {
     let next = groupsRef.current;
     const closing = new Set<string>();
+    const closed: typeof closedEditors = [];
+    let completed = true;
     for (const id of ids) {
+      const view = next.find((item) => item.id === groupId)?.views.find((item) => item.path === id);
+      if (!view) continue;
       const doc = documentsRef.current.find((item) => item.id === id);
       if (
         doc &&
@@ -272,15 +317,20 @@ export function WelcomeWorkspace({
         editorViewCount(next, id) === 1 &&
         doc.value !== doc.saved &&
         !window.confirm(t("放弃此文件的未保存修改？"))
-      )
+      ) {
+        completed = false;
         break;
+      }
+      if (!keepGroup && !received && (doc?.handle || id === welcomeId || id === settingsId))
+        closed.unshift({ view, handle: doc?.handle });
       next = closeEditorView(next, groupId, id, keepGroup);
       if (!editorViewCount(next, id)) closing.add(id);
     }
-    if (next === groupsRef.current) return;
+    if (next === groupsRef.current) return completed;
+    if (closed.length) setClosedEditors((previous) => [...closed, ...previous].slice(0, 20));
     groupsRef.current = next;
     setGroups(next);
-    if (!next.some(({ id }) => id === groupId)) focusGroup(next[0].id);
+    if (!next.some(({ id }) => id === focused)) focusGroup(next[0].id);
     setCloseFocusRequest((previous) => previous + 1);
     setDocuments((previous) => previous.filter((item) => !closing.has(item.id)));
     for (const [path, { model }] of models.current) {
@@ -288,52 +338,133 @@ export function WelcomeWorkspace({
       models.current.delete(path);
       requestAnimationFrame(() => model.dispose());
     }
+    return completed;
   }
   function close(id: string) {
     if (!busyRef.current) closeTabs([id], group.id);
   }
+  async function saveDocument(doc: LocalDocument, as: boolean) {
+    const { id, value, saved, name } = doc;
+    let handle = doc.handle;
+    if (!handle || as) {
+      handle = await files.pickSave(name);
+      if (!handle) return false;
+    }
+    if (
+      doc.handle &&
+      (await files.sameEntry(doc.handle, handle)) &&
+      (await files.readText(handle)) !== saved
+    ) {
+      throw new Error("文件已在外部修改。请另存为其他文件。");
+    }
+    const destination = handle;
+    if (
+      (
+        await Promise.all(
+          documentsRef.current
+            .filter((doc) => doc.id !== id)
+            .map(
+              (doc) => doc.handle && files.sameEntry(doc.handle, destination).catch(() => false),
+            ),
+        )
+      ).includes(true)
+    ) {
+      throw new Error("另一个编辑器已打开此文件。请选择其他位置。");
+    }
+    await files.writeText(handle, value);
+    const savedName = handle.name;
+    const markSaved = (item: LocalDocument) =>
+      item.id === id ? { ...item, handle, name: savedName, saved: value } : item;
+    documentsRef.current = documentsRef.current.map(markSaved);
+    setDocuments((previous) => previous.map(markSaved));
+    await remember(handle);
+    return true;
+  }
   function save(as: boolean) {
     if (!current || (!as && !canSave)) return;
-    const { id, value, saved, name } = current;
     void perform(async () => {
-      let handle = current.handle;
-      if (!handle || as) {
-        handle = await files.pickSave(name);
-        if (!handle) return;
-      }
-      if (
-        current.handle &&
-        (await files.sameEntry(current.handle, handle)) &&
-        (await files.readText(handle)) !== saved
-      ) {
-        throw new Error("文件已在外部修改。请另存为其他文件。");
-      }
-      const destination = handle;
-      if (
-        (
-          await Promise.all(
-            documents
-              .filter((doc) => doc.id !== id)
-              .map(
-                (doc) => doc.handle && files.sameEntry(doc.handle, destination).catch(() => false),
-              ),
-          )
-        ).includes(true)
-      ) {
-        throw new Error("另一个编辑器已打开此文件。请选择其他位置。");
-      }
-      await files.writeText(handle, value);
-      setDocuments((previous) =>
-        previous.map((item) =>
-          item.id === id ? { ...item, handle, name: handle.name, saved: value } : item,
-        ),
-      );
-      await remember(handle);
+      await saveDocument(current, as);
     });
+  }
+
+  function split(group: EditorGroup, direction: SplitDirection, view?: EditorView) {
+    const target = addGroup(group.id, direction, view?.path);
+    if (view?.presentation)
+      setGroups((previous) =>
+        updateEditorView(previous, target, view.path, { presentation: view.presentation }),
+      );
+    focusGroup(target);
+    setCloseFocusRequest((previous) => previous + 1);
+  }
+
+  function runGroupCommand(id: string) {
+    if (!isEditorGroupCommand(id) || !editorGroups.includes(id) || busyRef.current) return;
+    switch (id) {
+      case "editors.split":
+        split(
+          group,
+          "right",
+          group.views.find((view) => view.path === active),
+        );
+        break;
+      case "editors.focus1":
+      case "editors.focus2":
+      case "editors.focus3":
+        focusGroup(groupLayout.order[focusEditorGroupIndex[id]]);
+        setCloseFocusRequest((previous) => previous + 1);
+        break;
+      case "editors.previous":
+      case "editors.next": {
+        const tabs = orderedEditorViews(group.views);
+        const tab = adjacentEditor(
+          tabs,
+          tabs.findIndex((view) => view.path === active),
+          id === "editors.next",
+        );
+        if (!tab) break;
+        setActive(tab.path);
+        setCloseFocusRequest((previous) => previous + 1);
+        break;
+      }
+      case "editors.keep":
+        if (active)
+          setGroups((previous) =>
+            updateEditorView(previous, group.id, active, { transient: false }),
+          );
+        break;
+      case "editors.closeGroup":
+        closeTabs(
+          orderedEditorViews(group.views).map((view) => view.path),
+          group.id,
+        );
+        break;
+      case "editors.closeAll":
+        for (const item of groups) {
+          if (
+            !closeTabs(
+              orderedEditorViews(item.views).map((view) => view.path),
+              item.id,
+            )
+          )
+            break;
+        }
+        break;
+      case "editors.reopen": {
+        const [closed, ...remaining] = closedEditors;
+        setClosedEditors(remaining);
+        if (closed.handle) void perform(() => openLocalFile(closed.handle!, closed.view));
+        else setActive(closed.view.path);
+        break;
+      }
+    }
   }
 
   useImperativeHandle(ref, () => ({
     run(id) {
+      if (isEditorGroupCommand(id)) {
+        runGroupCommand(id);
+        return;
+      }
       switch (id) {
         case "file.untitled":
           newFile();
@@ -353,6 +484,14 @@ export function WelcomeWorkspace({
         case "file.saveAs":
           save(true);
           break;
+        case "file.saveAll":
+          void perform(async () => {
+            for (const { id } of documentsRef.current) {
+              const doc = documentsRef.current.find((item) => item.id === id);
+              if (doc && doc.value !== doc.saved && !(await saveDocument(doc, false))) break;
+            }
+          });
+          break;
         case closeDocumentCommand.id:
           if (active) close(active);
           break;
@@ -367,7 +506,12 @@ export function WelcomeWorkspace({
   }));
   useEffect(() => {
     const onSaveKey = (event: KeyboardEvent) => {
-      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.key.toLowerCase() !== "s")
+      if (
+        getStudioHost().workspace.setMenu ||
+        !(event.metaKey || event.ctrlKey) ||
+        event.altKey ||
+        event.key.toLowerCase() !== "s"
+      )
         return;
       event.preventDefault();
       if (current) save(event.shiftKey);
@@ -459,19 +603,7 @@ export function WelcomeWorkspace({
       );
     };
     const groupActions = {
-      split: !busy
-        ? (direction: SplitDirection) => {
-            const target = addGroup(group.id, direction, tab?.id);
-            if (tab?.view.presentation)
-              setGroups((previous) =>
-                updateEditorView(previous, target, tab.id, {
-                  presentation: tab.view.presentation,
-                }),
-              );
-            focusGroup(target);
-            setCloseFocusRequest((previous) => previous + 1);
-          }
-        : undefined,
+      split: !busy ? (direction: SplitDirection) => split(group, direction, tab?.view) : undefined,
       move: !busy && tab ? () => transfer(true) : undefined,
       copy: !busy && tab ? () => transfer(false) : undefined,
     };
@@ -581,12 +713,7 @@ export function WelcomeWorkspace({
     id,
     label,
     icon: <Icon name={icon} size={19} />,
-    shortcut: shortcutKey
-      ? [
-          ...(macKeys ? (id === "explorer" ? ["⇧", "⌘"] : ["⌃", "⇧"]) : ["Ctrl", "Shift"]),
-          shortcutKey,
-        ]
-      : undefined,
+    shortcut: shortcutKey ? workbenchBindings(macKeys, false)[`workspace.${id}`]?.[0] : undefined,
   }));
   function emptyGroupMenu(group: EditorGroup) {
     return editorGroupMenuItems(emptyEditorItems, {

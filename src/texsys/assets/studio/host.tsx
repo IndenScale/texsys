@@ -56,6 +56,10 @@ import {
   isAgentSelectionFallbackShortcut,
   isCloseDocumentShortcut,
   isEditorMenuCommand,
+  isEditorGroupCommand,
+  localWorkbenchBindings,
+  workbenchBindings,
+  editorGroupCommands,
   isNewAgentSessionShortcut,
   isSourceEditCommand,
   newAgentSessionKeys,
@@ -63,6 +67,7 @@ import {
   studioMenus,
   type EditorMenuCommand,
 } from "./menus";
+import { runSourceChord, sourceChordBindings } from "./SourceEditor";
 import { t, useLocale, getLocale, localizeError } from "./i18n";
 import "./studio.css";
 
@@ -197,10 +202,15 @@ function initialLayout(): StudioLayout {
 
 const panelPositions = { bottom: "底部", left: "左侧", right: "右侧" } as const;
 const macKeys = /Mac|iPhone|iPad/.test(navigator.platform);
+const desktopKeys = workbenchBindings(macKeys, /^Win/.test(navigator.platform));
+const localKeys = localWorkbenchBindings(macKeys);
+const sourceChords = sourceChordBindings(macKeys);
 
 const welcomeEditorCommands = new Set([
+  ...editorGroupCommands.map((item) => item.id),
   "file.untitled",
   "file.open",
+  "file.saveAll",
   "file.openFolder",
   "file.recent",
   "document.save",
@@ -212,12 +222,14 @@ const welcomeEditorCommands = new Set([
 const emptyWorkspaceCommands = new Set([
   ...welcomeEditorCommands,
   "commands.open",
+  "files.search",
+  "file.closeWindow",
   "file.newWindow",
+  "view.open",
   "file.openProject",
   "view.sidebar",
   "view.fullscreen",
   "view.bottom",
-  "view.inspector",
   "view.agent",
   "agent.newSession",
   "view.statusbar",
@@ -235,6 +247,7 @@ const emptyWorkspaceCommands = new Set([
   "workspace.explorer",
   "workspace.search",
   "workspace.scm",
+  "workspace.extensions",
 ]);
 
 function Studio({
@@ -263,23 +276,33 @@ function Studio({
   const [settingsRequest, setSettingsRequest] = useState(0);
   const [closeRequest, setCloseRequest] = useState(0);
   const [saveRequest, setSaveRequest] = useState(0);
-  const [editorMenuRequest, setEditorMenuRequest] = useState<{ id: EditorMenuCommand }>();
-  const [fullscreen, setFullscreen] = useState(
-    () => document.fullscreenElement === document.documentElement,
-  );
+  const [editorMenuRequest, setEditorMenuRequest] = useState<{
+    id: EditorMenuCommand | import("./menus").EditorGroupCommand;
+  }>();
+  const readFullscreen = () =>
+    document.documentElement.classList.contains("native-fullscreen") ||
+    document.fullscreenElement === document.documentElement;
+  const [fullscreen, setFullscreen] = useState(readFullscreen);
   useEffect(() => {
-    const syncFullscreen = () =>
-      setFullscreen(document.fullscreenElement === document.documentElement);
+    const syncFullscreen = () => setFullscreen(readFullscreen());
     document.addEventListener("fullscreenchange", syncFullscreen);
-    return () => document.removeEventListener("fullscreenchange", syncFullscreen);
+    window.addEventListener("texsys:window-frame", syncFullscreen);
+    return () => {
+      document.removeEventListener("fullscreenchange", syncFullscreen);
+      window.removeEventListener("texsys:window-frame", syncFullscreen);
+    };
   }, []);
-  const closeShortcut = fullscreen ? closeDocumentKeys(macKeys) : undefined;
+  const closeShortcut = workspaceHost.setMenu
+    ? desktopKeys[closeDocumentCommand.id][0]
+    : fullscreen
+      ? closeDocumentKeys(macKeys)
+      : undefined;
   const [pluginActivityRequest, setPluginActivityRequest] = useState<{
     id: string;
     token: number;
   }>();
   const [activityRequest, setActivityRequest] = useState<{
-    id: "explorer" | "search" | "scm";
+    id: "explorer" | "search" | "scm" | "extensions";
     token: number;
     replace?: boolean;
   }>();
@@ -351,6 +374,7 @@ function Studio({
     canBack: false,
     canForward: false,
     canClose: false,
+    editorGroups: [] as import("./menus").EditorGroupCommand[],
     canSave: false,
     canSaveAs: false,
     canCreateFile: false,
@@ -372,6 +396,7 @@ function Studio({
         previous.canBack === next.canBack &&
         previous.canForward === next.canForward &&
         previous.canClose === next.canClose &&
+        previous.editorGroups.join() === next.editorGroups.join() &&
         previous.canSave === next.canSave &&
         previous.canSaveAs === next.canSaveAs &&
         previous.canCreateFile === next.canCreateFile &&
@@ -686,6 +711,10 @@ function Studio({
         return;
       }
     }
+    if (isEditorGroupCommand(id)) {
+      if (coreHistory.canCreateFile) setEditorMenuRequest({ id });
+      return;
+    }
     if (isEditorMenuCommand(id)) {
       if (editorMenuEnabled[id]) setEditorMenuRequest({ id });
       return;
@@ -730,14 +759,25 @@ function Studio({
       case "workspace.explorer":
       case "workspace.search":
       case "workspace.scm":
+      case "workspace.extensions":
         setActivityRequest((previous) => ({
-          id: id.split(".")[1] as "explorer" | "search" | "scm",
+          id: id.split(".")[1] as "explorer" | "search" | "scm" | "extensions",
           token: (previous?.token ?? 0) + 1,
         }));
         break;
       case "files.search":
+        if (emptyWorkspace) welcome.current?.run("file.open");
+        else openCommands("files");
+        break;
       case "file.open":
-        openCommands("files");
+        if (!workspaceHost.openProjectFile) openCommands("files");
+        else
+          void workspaceHost
+            .openProjectFile()
+            .then((path) => {
+              if (path) setFileRequest((previous) => ({ path, token: (previous?.token ?? 0) + 1 }));
+            })
+            .catch((error) => notify(localizeError(String(error)), true));
         break;
       case "file.recent":
         openCommands("recent");
@@ -747,6 +787,13 @@ function Studio({
           .workspace.newWindow()
           .catch((error) => notify(localizeError(String(error)), true));
         break;
+      case "file.closeWindow":
+      case "file.closeProject": {
+        const close =
+          id === "file.closeWindow" ? workspaceHost.closeWindow : workspaceHost.closeProject;
+        void close?.().catch((error) => notify(localizeError(String(error)), true));
+        break;
+      }
       case "file.openProject":
         void getStudioHost()
           .workspace.openProject()
@@ -781,9 +828,6 @@ function Studio({
         break;
       case "view.statusbar":
         statusBar.setVisible(!statusBar.visible);
-        break;
-      case "view.inspector":
-        updateLayout(active, { inspectorOpen: !layout.inspectorOpen });
         break;
       case "view.agent": {
         const nextOpen = !layout.inspectorOpen;
@@ -830,9 +874,10 @@ function Studio({
         break;
       case "view.fullscreen":
         void (
-          document.fullscreenElement
+          workspaceHost.toggleFullscreen?.() ??
+          (document.fullscreenElement
             ? document.exitFullscreen()
-            : document.documentElement.requestFullscreen()
+            : document.documentElement.requestFullscreen())
         ).catch((error) => notify(String(error), true));
         break;
       case "view.toggleMaximize":
@@ -947,13 +992,7 @@ function Studio({
       ).map((item) => ({
         ...item,
         label: t(item.label),
-        keys: isSourceEditCommand(item.id)
-          ? editKeys[item.id]
-          : item.id === "view.agent"
-            ? macKeys
-              ? ["⌃", "⌘", "I"]
-              : ["Ctrl", "Alt", "I"]
-            : item.keys,
+        keys: isSourceEditCommand(item.id) ? editKeys[item.id] : item.keys,
       })),
     }));
   }, [locale, activeRunCommands, emptyWorkspace]);
@@ -964,54 +1003,25 @@ function Studio({
       keys:
         item.id === closeDocumentCommand.id
           ? closeShortcut
-          : item.id === "document.save"
-            ? [macKeys ? "⌘" : "Ctrl", "S"]
-            : item.id === "commands.open"
-              ? macKeys
-                ? ["⇧", "⌘", "P"]
-                : ["Ctrl", "Shift", "P"]
-              : item.id === "navigation.back"
-                ? macKeys
-                  ? ["⌘", "["]
-                  : ["Alt", "←"]
-                : item.id === "navigation.forward"
-                  ? macKeys
-                    ? ["⌘", "]"]
-                    : ["Alt", "→"]
-                  : item.id === "view.sidebar"
-                    ? [macKeys ? "⌘" : "Ctrl", "\\"]
-                    : item.id === "files.search"
-                      ? [macKeys ? "⌘" : "Ctrl", "P"]
-                      : item.id === "terminal.new"
-                        ? macKeys
-                          ? ["⌃", "⇧", "`"]
-                          : ["Ctrl", "Shift", "`"]
-                        : item.id === "tasks.build"
-                          ? macKeys
-                            ? ["⇧", "⌘", "B"]
-                            : ["Ctrl", "Shift", "B"]
-                          : item.id === "view.toggleMaximize"
-                            ? macKeys
-                              ? ["⌥", "⌘", "J"]
-                              : ["Alt", "Ctrl", "J"]
-                            : item.id === "view.terminal"
-                              ? macKeys
-                                ? ["⌃", "`"]
-                                : ["Ctrl", "`"]
-                              : item.id === "view.problems"
-                                ? macKeys
-                                  ? ["⇧", "⌘", "M"]
-                                  : ["Ctrl", "Shift", "M"]
-                                : item.id === "agent.newSession"
-                                  ? newAgentSessionKeys(macKeys)
-                                  : item.keys,
+          : (desktopKeys[item.id]?.[0] ??
+            localKeys[item.id] ??
+            (item.id === "agent.newSession" ? newAgentSessionKeys(macKeys) : item.keys)),
       disabled:
         (emptyWorkspace
           ? !emptyWorkspaceCommands.has(item.id)
           : !state && !["file.newWindow", "file.openProject"].includes(item.id)) ||
         (!emptyWorkspace && isEditorMenuCommand(item.id) && !editorMenuEnabled[item.id]) ||
+        (isEditorGroupCommand(item.id) &&
+          !(emptyWorkspace ? welcomeEditor?.editorGroups : coreHistory.editorGroups)?.includes(
+            item.id,
+          )) ||
+        (item.id === "file.closeProject" && (!workspaceHost.closeProject || emptyWorkspace)) ||
+        (item.id === "file.closeWindow" && !workspaceHost.closeWindow) ||
+        (emptyWorkspace && item.id === "file.saveAll" && !welcomeEditor?.canSaveAll) ||
         !!activeRunCommands?.find((command) => command.id === item.id)?.disabled ||
-        (item.id === "view.fullscreen" && !document.fullscreenEnabled) ||
+        (item.id === "view.fullscreen" &&
+          !workspaceHost.toggleFullscreen &&
+          !document.fullscreenEnabled) ||
         (item.id === "view.wordWrap" && !coreHistory.canReadSource) ||
         (item.id === "objects.search" && !objectIndex?.objects.length) ||
         (item.id === "objects.definition" && !objectDefinition) ||
@@ -1044,7 +1054,7 @@ function Studio({
                       ? layout.bottomOpen && layout.bottomTab === "terminal"
                       : item.id === "view.problems"
                         ? layout.bottomOpen && layout.bottomTab === "problems"
-                        : item.id === "view.inspector"
+                        : item.id === "view.agent"
                           ? layout.inspectorOpen
                           : item.id === "view.screenReader"
                             ? editorScreenReader
@@ -1058,6 +1068,12 @@ function Studio({
   const nativeMenu = workspaceHost.setMenu
     ? JSON.stringify({
         locale,
+        bindings: [
+          ...menuItems
+            .filter((item) => !item.disabled)
+            .flatMap((item) => (desktopKeys[item.id] ?? []).map((keys) => ({ id: item.id, keys }))),
+          ...sourceChords,
+        ],
         groups: localizedMenus.map((group) => ({
           label: group.label,
           items: menuItems
@@ -1068,7 +1084,8 @@ function Studio({
               enabled: !item.disabled,
               checked: item.checked,
               separator: item.separator,
-              keys: item.keys,
+              keys:
+                desktopKeys[item.id]?.[0] ?? (isSourceEditCommand(item.id) ? item.keys : undefined),
             })),
         })),
       })
@@ -1085,7 +1102,19 @@ function Studio({
   }, [workspaceHost, workspaceDirty]);
   useEffect(() => {
     const run = (event: Event) => {
-      const id = (event as CustomEvent<string>).detail;
+      const { id, shortcut } = (event as CustomEvent<{ id: string; shortcut?: boolean }>).detail;
+      if (shortcut) {
+        if (document.activeElement?.closest('[aria-modal="true"]')) return;
+        if (id === "editors.split" && macKeys && document.activeElement?.closest(".xterm")) {
+          invokeCommand("terminal.split");
+          return;
+        }
+        if (commandOpen && !["commands.open", "files.search", "view.open"].includes(id)) return;
+        if (sourceChords.some((binding) => binding.id === id)) {
+          runSourceChord(id);
+          return;
+        }
+      }
       if (menuItems.some((item) => item.id === id && !item.disabled)) invokeCommand(id);
     };
     window.addEventListener("texsys:desktop-command", run);
@@ -1104,7 +1133,7 @@ function Studio({
         label: command.label,
         icon: command.icon,
         separator: id === "file.newWindow",
-        shortcut: id === "file.open" ? [macKeys ? "⌘" : "Ctrl", "P"] : command.keys,
+        shortcut: command.keys,
         run: command.disabled ? undefined : () => invokeCommand(id),
       },
     ];
@@ -1112,6 +1141,7 @@ function Studio({
   useEffect(() => {
     const closeHandler = (event: KeyboardEvent) => {
       if (
+        workspaceHost.setMenu ||
         document.fullscreenElement !== document.documentElement ||
         !isCloseDocumentShortcut(event, macKeys)
       )
@@ -1125,7 +1155,7 @@ function Studio({
     // Monaco handles key events in the editor before they bubble to the workbench.
     window.addEventListener("keydown", closeHandler, true);
     return () => window.removeEventListener("keydown", closeHandler, true);
-  }, [emptyWorkspace, historyState.canClose, commandOpen]);
+  }, [workspaceHost, emptyWorkspace, historyState.canClose, commandOpen]);
   useEffect(() => {
     const newAgentHandler = (event: KeyboardEvent) => {
       const primaryShortcut = isNewAgentSessionShortcut(event, macKeys);
@@ -1148,9 +1178,28 @@ function Studio({
     return () => window.removeEventListener("keydown", newAgentHandler, true);
   }, [emptyWorkspace, active, layout.inspectorOpen]);
   useEffect(() => {
+    const handleLocalShortcut = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || commandOpen)
+        return;
+      if (!event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      if (event.target instanceof Element && event.target.closest('.xterm,[aria-modal="true"]'))
+        return;
+      const id =
+        event.code === "KeyG" ? "editor.gotoLine" : event.code === "KeyQ" ? "view.open" : null;
+      if (!id || !menuItems.some((item) => item.id === id && !item.disabled)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) invokeCommand(id);
+    };
+    window.addEventListener("keydown", handleLocalShortcut, true);
+    return () => window.removeEventListener("keydown", handleLocalShortcut, true);
+  });
+  useEffect(() => {
     const handler = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.isComposing || event.keyCode === 229) return;
-      if (event.target instanceof Element && event.target.closest('[aria-modal="true"]')) return;
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('[aria-modal="true"]')) return;
+      if (workspaceHost.setMenu) return;
       if ((event.metaKey || event.ctrlKey) && event.shiftKey && event.key.toLowerCase() === "p") {
         event.preventDefault();
         openCommands("commands");
@@ -1184,9 +1233,11 @@ function Studio({
         if (!shellShortcut) return;
       }
       if (
-        (macKeys ? event.metaKey && event.ctrlKey : event.ctrlKey && event.altKey) &&
+        (macKeys
+          ? event.metaKey && event.altKey && !event.ctrlKey
+          : event.ctrlKey && event.altKey && !event.metaKey) &&
         !event.shiftKey &&
-        event.key.toLowerCase() === "i"
+        event.code === "KeyB"
       ) {
         event.preventDefault();
         invokeCommand("view.agent");
@@ -1358,7 +1409,7 @@ function Studio({
                   <ToolbarButton
                     aria-label={t("后退")}
                     tooltip={t("后退")}
-                    shortcut={macKeys ? ["⌘", "["] : ["Alt", "←"]}
+                    shortcut={desktopKeys["navigation.back"][0]}
                     disabled={!historyState.canBack}
                     onClick={() => requestNavigation("navigation.back")}
                   >
@@ -1367,7 +1418,7 @@ function Studio({
                   <ToolbarButton
                     aria-label={t("前进")}
                     tooltip={t("前进")}
-                    shortcut={macKeys ? ["⌘", "]"] : ["Alt", "→"]}
+                    shortcut={desktopKeys["navigation.forward"][0]}
                     disabled={!historyState.canForward}
                     onClick={() => requestNavigation("navigation.forward")}
                   >
@@ -1467,9 +1518,9 @@ function Studio({
               <ToolbarButton
                 aria-label={t("切换资源面板")}
                 tooltip={t("显示/隐藏资源面板")}
-                shortcut={[macKeys ? "⌘" : "Ctrl", "\\"]}
+                shortcut={desktopKeys["view.sidebar"][0]}
                 aria-pressed={layout.sidebarOpen}
-                onClick={() => updateLayout(active, { sidebarOpen: !layout.sidebarOpen })}
+                onClick={() => invokeCommand("view.sidebar")}
               >
                 <Icon
                   name={layout.sidebarPosition === "right" ? "inspector" : "sidebar"}
@@ -1480,17 +1531,18 @@ function Studio({
               <ToolbarButton
                 aria-label={t("切换底部面板")}
                 tooltip={t("显示/隐藏底部面板")}
+                shortcut={desktopKeys["view.bottom"][0]}
                 aria-pressed={layout.bottomOpen}
-                onClick={() => updateLayout(active, { bottomOpen: !layout.bottomOpen })}
+                onClick={() => invokeCommand("view.bottom")}
               >
                 <Icon name="bottom-panel" size={18} expanded={layout.bottomOpen} />
               </ToolbarButton>
               <ToolbarButton
                 aria-label={t("切换智能体面板")}
                 tooltip={t("显示/隐藏智能体面板")}
-                shortcut={macKeys ? ["⌃", "⌘", "I"] : ["Ctrl", "Alt", "I"]}
+                shortcut={desktopKeys["view.agent"][0]}
                 aria-pressed={layout.inspectorOpen}
-                onClick={() => updateLayout(active, { inspectorOpen: !layout.inspectorOpen })}
+                onClick={() => invokeCommand("view.agent")}
               >
                 <Icon
                   name={layout.sidebarPosition === "right" ? "sidebar" : "inspector"}

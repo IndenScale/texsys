@@ -14,7 +14,7 @@ type Ref = LocalEntry & { id?: string };
 type Reply = { ok: true; value: unknown } | { ok: false; status: number; error: string };
 type Event =
   | { type: "windowFrame"; fullscreen: boolean }
-  | { type: "command"; id: string }
+  | { type: "command"; id: string; shortcut?: boolean }
   | { type: "transfer"; value: unknown; key: string }
   | {
       type: "terminal";
@@ -44,8 +44,10 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
     value<T>(await native.workspace[name](params));
   const terminalEvents = new Map<string, TerminalEvents>();
   let receive: ((value: unknown) => void) | undefined;
-  const setFrame = (fullscreen: boolean) =>
+  const setFrame = (fullscreen: boolean) => {
     document.documentElement.classList.toggle("native-fullscreen", fullscreen);
+    window.dispatchEvent(new Event("texsys:window-frame"));
+  };
   setFrame(native.info.fullscreen);
   native.subscribe((message) => {
     if (message.type === "windowFrame") {
@@ -53,7 +55,7 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
       return;
     }
     if (message.type === "command")
-      window.dispatchEvent(new CustomEvent("texsys:desktop-command", { detail: message.id }));
+      window.dispatchEvent(new CustomEvent("texsys:desktop-command", { detail: message }));
     if (message.type === "transfer" && receive) {
       let accepted = false;
       try {
@@ -82,6 +84,10 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
     initialKind: () => native.info.kind,
     newWindow: () => action("newWindow"),
     openProject: () => action("openFolder"),
+    closeProject: () => action("closeFolder"),
+    closeWindow: () => action("closeWindow"),
+    toggleFullscreen: () => action("toggleFullscreen"),
+    openProjectFile: () => action<string | undefined>("openProjectFile"),
     setMenu: (menu) => action("menu", menu),
     setDirty: (dirty) => action("dirty", { dirty }),
     sendEditor: (_workspace, draft) => action("sendEditor", { draft }),

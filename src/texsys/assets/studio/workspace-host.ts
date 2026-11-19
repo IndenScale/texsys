@@ -30,11 +30,19 @@ export type NativeMenuGroup = {
   }[];
 };
 export interface WorkspaceHost {
-  setMenu?(menu: { groups: NativeMenuGroup[]; locale: string }): Promise<void>;
+  setMenu?(menu: {
+    groups: NativeMenuGroup[];
+    locale: string;
+    bindings: { id: string; keys: string[] }[];
+  }): Promise<void>;
   setDirty?(dirty: boolean): Promise<void>;
   initialKind(): WorkspaceKind;
   newWindow(): Promise<void>;
   openProject(): Promise<void>;
+  closeProject?(): Promise<void>;
+  closeWindow?(): Promise<void>;
+  toggleFullscreen?(): Promise<void>;
+  openProjectFile?(): Promise<string | undefined>;
   files: WelcomeFiles;
   /** Resolves only once the receiving renderer has accepted the draft. */
   sendEditor(workspace: WorkspaceKind, value: unknown): Promise<void>;

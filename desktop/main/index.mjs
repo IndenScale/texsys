@@ -14,7 +14,7 @@ import { handleExtensions } from "./extensions.mjs";
 import { appUrl, previewUrl, serveAsset } from "./protocol.mjs";
 import { desktop, pythonExecutable, renderer, withPythonPath } from "./paths.mjs";
 import { Recents, fileId } from "./recents.mjs";
-import { installMenu } from "./menus.mjs";
+import { createWorkbenchKeyboard, installMenu } from "./menus.mjs";
 import { serialize } from "node:v8";
 
 protocol.registerSchemesAsPrivileged([
@@ -131,7 +131,7 @@ function canLeave(r) {
   return response === 2;
 }
 async function switchFolder(r, folder) {
-  const root = lookupRoot(folder);
+  const root = folder ? lookupRoot(folder) : null;
   if (!r) return openWindow(root);
   if (r.disposed || r.root === root || !canLeave(r)) return;
   const win = r.window;
@@ -140,7 +140,7 @@ async function switchFolder(r, folder) {
   windows.set(win.webContents.id, next);
   await dispose(r);
   if (win.isDestroyed()) return;
-  recents.remember(root, "directory");
+  if (root) recents.remember(root, "directory");
   await win.loadURL(appUrl);
 }
 function openWindow(folder = null) {
@@ -172,6 +172,16 @@ function openWindow(folder = null) {
   const r = newBinding(win, root);
   windows.set(id, r);
   if (root) recents.remember(root, "directory");
+  const keyboard = createWorkbenchKeyboard((command) =>
+    send(windows.get(id), { type: "command", id: command, shortcut: true }),
+  );
+  win.webContents.on("before-input-event", (event, input) =>
+    keyboard.handle(event, input, windows.get(id)?.menu?.bindings ?? []),
+  );
+  win.on("blur", keyboard.reset);
+  win.webContents.on("did-start-navigation", (_event, details) => {
+    if (details.isMainFrame && !details.isSameDocument) keyboard.reset();
+  });
   win.webContents.setWindowOpenHandler(({ url }) => {
     external(url);
     return { action: "deny" };
@@ -354,11 +364,72 @@ function readGranted(right) {
     fs.closeSync(fd);
   }
 }
+function transferEditor(source, target, draft) {
+  const key = randomUUID();
+  return new Promise((resolve, reject) => {
+    const finish = (accepted, message) => {
+      clearTimeout(timer);
+      transfers.delete(key);
+      if (accepted) resolve();
+      else reject(fail(message || "新窗口无法读取此编辑器。"));
+    };
+    const timer = setTimeout(() => finish(false, "新窗口未确认接收，原编辑器已保留。"), 30000);
+    transfers.set(key, {
+      source,
+      target,
+      key,
+      draft,
+      finish,
+      cancel: (message) => finish(false, message),
+    });
+  });
+}
 async function windowAction(r, key, p) {
   switch (key) {
     case "newWindow":
       openWindow();
       return;
+    case "closeWindow":
+      r.window.close();
+      return;
+    case "closeFolder":
+      return switchFolder(r, null);
+    case "toggleFullscreen":
+      r.window.setFullScreen(!r.window.isFullScreen());
+      return;
+    case "openProjectFile": {
+      if (!r.root) return;
+      const picked = await dialog.showOpenDialog(r.window, {
+        defaultPath: r.root,
+        properties: ["openFile"],
+      });
+      if (picked.canceled || !picked.filePaths[0] || r.disposed) return;
+      const absolute = fs.realpathSync(picked.filePaths[0]);
+      const relative = path.relative(r.root, absolute);
+      if (
+        relative &&
+        relative !== ".." &&
+        !relative.startsWith(".." + path.sep) &&
+        !path.isAbsolute(relative)
+      ) {
+        await workspacePath(r, relative);
+        return relative.split(path.sep).join("/");
+      }
+      // An explicitly selected external file opens with a single-file grant in a fresh workspace.
+      const handle = grant(r, absolute);
+      const right = await fileGrant(r, handle.id);
+      const read = readGranted(right);
+      right.version = read.version;
+      const target = openWindow();
+      target.rights.set(handle.id, { ...right });
+      const id = randomUUID();
+      await transferEditor(r, target, {
+        document: { id, name: handle.name, handle, value: read.text, saved: read.text },
+        view: { path: id },
+      });
+      recents.remember(absolute, "file");
+      return;
+    }
     case "openFolder": {
       const selected = await dialog.showOpenDialog(r.window, { properties: ["openDirectory"] });
       if (!selected.canceled && selected.filePaths[0]) await switchFolder(r, selected.filePaths[0]);
@@ -423,6 +494,16 @@ async function windowAction(r, key, p) {
     }
     case "menu": {
       if (
+        !Array.isArray(p.bindings) ||
+        p.bindings.length > 128 ||
+        p.bindings.some(
+          (binding) =>
+            typeof binding?.id !== "string" ||
+            !Array.isArray(binding.keys) ||
+            !binding.keys.length ||
+            binding.keys.length > 9 ||
+            binding.keys.some((key) => typeof key !== "string" || key.length > 12),
+        ) ||
         !Array.isArray(p.groups) ||
         p.groups.length > 16 ||
         p.groups.some(
@@ -450,24 +531,7 @@ async function windowAction(r, key, p) {
       const target = openWindow(r.root);
       const handleId = p.draft?.document?.handle?.id;
       if (r.rights.has(handleId)) target.rights.set(handleId, { ...r.rights.get(handleId) });
-      const key = randomUUID();
-      return new Promise((resolve, reject) => {
-        const finish = (accepted, message) => {
-          clearTimeout(timer);
-          transfers.delete(key);
-          if (accepted) resolve();
-          else reject(fail(message || "新窗口无法读取此编辑器。"));
-        };
-        const timer = setTimeout(() => finish(false, "新窗口未确认接收，原编辑器已保留。"), 30000);
-        transfers.set(key, {
-          source: r,
-          target,
-          key,
-          draft: p.draft,
-          finish,
-          cancel: (message) => finish(false, message),
-        });
-      });
+      return transferEditor(r, target, p.draft);
     }
     case "receiveEditor": {
       const t = [...transfers.values()].find((item) => item.target === r);

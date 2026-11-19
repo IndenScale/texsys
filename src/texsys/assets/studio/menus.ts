@@ -54,6 +54,118 @@ export function isAgentSelectionFallbackShortcut(event: KeyboardEvent, mac: bool
   );
 }
 
+export const editorGroupCommands = [
+  { id: "editors.split", label: "拆分编辑器", keywords: "Split Editor" },
+  { id: "editors.focus1", label: "聚焦第一个编辑器组", keywords: "Focus First Editor Group" },
+  { id: "editors.focus2", label: "聚焦第二个编辑器组", keywords: "Focus Second Editor Group" },
+  { id: "editors.focus3", label: "聚焦第三个编辑器组", keywords: "Focus Third Editor Group" },
+  { id: "editors.previous", label: "上一个编辑器", keywords: "Previous Editor" },
+  { id: "editors.next", label: "下一个编辑器", keywords: "Next Editor" },
+  { id: "editors.keep", label: "保持编辑器打开", keywords: "Keep Editor Open" },
+  { id: "editors.reopen", label: "重新打开已关闭的编辑器", keywords: "Reopen Closed Editor" },
+  { id: "editors.closeGroup", label: "关闭组中的全部编辑器", keywords: "Close Editors in Group" },
+  { id: "editors.closeAll", label: "关闭所有编辑器", keywords: "Close All Editors" },
+] as const satisfies readonly MenuItem[];
+export type EditorGroupCommand = (typeof editorGroupCommands)[number]["id"];
+export function isEditorGroupCommand(id: string): id is EditorGroupCommand {
+  return editorGroupCommands.some((item) => item.id === id);
+}
+
+export function availableEditorGroupCommands({
+  groupCount,
+  tabCount,
+  hasTabs,
+  canKeep,
+  canReopen,
+}: {
+  groupCount: number;
+  tabCount: number;
+  hasTabs: boolean;
+  canKeep: boolean;
+  canReopen: boolean;
+}): EditorGroupCommand[] {
+  const ids: EditorGroupCommand[] = ["editors.split", "editors.focus1"];
+  if (groupCount > 1) ids.push("editors.focus2");
+  if (groupCount > 2) ids.push("editors.focus3");
+  if (tabCount > 1) ids.push("editors.previous", "editors.next");
+  if (tabCount) ids.push("editors.closeGroup");
+  if (hasTabs) ids.push("editors.closeAll");
+  if (canKeep) ids.push("editors.keep");
+  if (canReopen) ids.push("editors.reopen");
+  return ids;
+}
+
+export const focusEditorGroupIndex = {
+  "editors.focus1": 0,
+  "editors.focus2": 1,
+  "editors.focus3": 2,
+} as const;
+
+export function workbenchBindings(mac: boolean, windows: boolean): Record<string, string[][]> {
+  const mod = mac ? "⌘" : "Ctrl";
+  const shift = mac ? "⇧" : "Shift";
+  const ctrl = mac ? "⌃" : "Ctrl";
+  const alt = mac ? "⌥" : "Alt";
+  return {
+    "commands.open": [[shift, mod, "P"], ["F1"]],
+    "files.search": [[mod, "P"]],
+    "file.untitled": [[mod, "N"]],
+    "file.open": [[mod, "O"]],
+    "file.newWindow": [[shift, mod, "N"]],
+    "file.openProject": [[mod, "K", "then", mod, "O"]],
+    "file.closeProject": [[mod, "K", "then", "F"]],
+    "file.closeWindow": mac ? [[shift, mod, "W"]] : [],
+    "document.save": [[mod, "S"]],
+    "file.saveAs": [[shift, mod, "S"]],
+    "file.saveAll": mac ? [[alt, mod, "S"]] : [[mod, "K", "then", "S"]],
+    "document.close": [
+      windows ? ["Ctrl", "F4"] : closeDocumentKeys(mac),
+      ...(windows ? [["Ctrl", "W"]] : []),
+    ],
+    "settings.open": [[mod, ","]],
+    "editors.split": [[mod, "\\"]],
+    "editors.focus1": [[mod, "1"]],
+    "editors.focus2": [[mod, "2"]],
+    "editors.focus3": [[mod, "3"]],
+    "editors.previous": mac ? [[alt, mod, "←"]] : [[ctrl, "PageUp"]],
+    "editors.next": mac ? [[alt, mod, "→"]] : [[ctrl, "PageDown"]],
+    "editors.keep": [[mod, "K", "then", "Enter"]],
+    "editors.reopen": [[shift, mod, "T"]],
+    "editors.closeGroup": [[mod, "K", "then", "W"]],
+    "editors.closeAll": [[mod, "K", "then", mod, "W"]],
+    "navigation.back": mac ? [[ctrl, "-"]] : [[alt, "←"]],
+    "navigation.forward": mac ? [[ctrl, shift, "-"]] : [[alt, "→"]],
+    "navigation.nextIssue": [["F8"]],
+    "navigation.previousIssue": [[shift, "F8"]],
+    "view.sidebar": [[mod, "B"]],
+    "view.bottom": [[mod, "J"]],
+    "view.agent": mac ? [[alt, mod, "B"]] : [[ctrl, alt, "B"]],
+    "view.wordWrap": [[alt, "Z"]],
+    "view.fullscreen": mac ? [[ctrl, mod, "F"]] : [["F11"]],
+    "view.terminal": [[ctrl, "`"]],
+    "view.problems": [[shift, mod, "M"]],
+    "view.toggleMaximize": [[alt, mod, "J"]],
+    "workspace.explorer": [[shift, mod, "E"]],
+    "workspace.search": [[shift, mod, "F"]],
+    "workspace.replace": [[shift, mod, "H"]],
+    "workspace.scm": mac
+      ? [
+          [ctrl, shift, "G"],
+          [shift, mod, "G"],
+        ]
+      : [[ctrl, shift, "G"]],
+    "workspace.extensions": [[shift, mod, "X"]],
+    "terminal.new": [[ctrl, shift, "`"]],
+    "tasks.build": [[shift, mod, "B"]],
+  };
+}
+
+// These depend on renderer focus and must let terminal input pass through.
+export function localWorkbenchBindings(mac: boolean): Record<string, string[]> {
+  const ctrl = mac ? "⌃" : "Ctrl";
+  return { "editor.gotoLine": [ctrl, "G"], "view.open": [ctrl, "Q"] };
+}
+
 const sourceEditCommands = [
   { id: "editor.undo", label: "撤销", keywords: "Undo" },
   { id: "editor.redo", label: "重做", keywords: "Redo 恢复" },
@@ -131,6 +243,8 @@ export const studioMenus: MenuGroup[] = [
       { id: "settings.open", label: "设置…", icon: "settings", keywords: "Preferences" },
       { id: "file.revert", label: "还原文件…", separator: true, keywords: "Revert File" },
       closeDocumentCommand,
+      { id: "file.closeProject", label: "关闭文件夹", keywords: "Close Folder Workspace" },
+      { id: "file.closeWindow", label: "关闭窗口", keywords: "Close Window" },
       {
         id: "file.confirmUnload",
         label: "离开前确认",
@@ -153,7 +267,14 @@ export const studioMenus: MenuGroup[] = [
     label: "查看",
     items: [
       { id: "commands.open", label: "命令面板…", icon: "search" },
-      { id: "view.open", label: "打开视图…", icon: "search", keywords: "Open View" },
+      ...editorGroupCommands.map((item, index) => ({ ...item, separator: index === 0 })),
+      {
+        id: "view.open",
+        separator: true,
+        label: "打开视图…",
+        icon: "search",
+        keywords: "Open View",
+      },
       {
         id: "workspace.explorer",
         label: "资源管理器",
@@ -172,11 +293,24 @@ export const studioMenus: MenuGroup[] = [
         icon: "branch",
         keywords: "Source Control Git 版本控制",
       },
+      { id: "workspace.extensions", label: "扩展", icon: "extensions", keywords: "Extensions" },
+      {
+        id: "view.sidebar",
+        label: "资源面板",
+        icon: "sidebar",
+        keywords: "布局 侧栏 左侧",
+      },
+      {
+        id: "view.bottom",
+        label: "底部面板",
+        icon: "bottom-panel",
+        keywords: "布局 Toggle Panel",
+      },
       {
         id: "view.agent",
-        label: "智能体",
-        icon: "sparkles",
-        keywords: "Agent Chat AI ACP 聊天 对话 助手",
+        label: "智能体面板",
+        icon: "inspector",
+        keywords: "Toggle Agent Secondary Side Bar Chat AI ACP 布局 聊天 对话 助手 右侧",
       },
       {
         id: "agent.newSession",
@@ -184,27 +318,6 @@ export const studioMenus: MenuGroup[] = [
         icon: "plus",
         searchOnly: true,
         keywords: "New Agent Session 新建会话 智能体 对话 Chat",
-      },
-      {
-        id: "view.sidebar",
-        label: "资源面板",
-        icon: "sidebar",
-        searchOnly: true,
-        keywords: "布局 侧栏 左侧",
-      },
-      {
-        id: "view.bottom",
-        label: "底部面板",
-        icon: "bottom-panel",
-        searchOnly: true,
-        keywords: "布局",
-      },
-      {
-        id: "view.inspector",
-        label: "智能体面板",
-        icon: "inspector",
-        searchOnly: true,
-        keywords: "布局 侧栏 右侧 Agent Chat",
       },
       {
         id: "view.toggleMaximize",
