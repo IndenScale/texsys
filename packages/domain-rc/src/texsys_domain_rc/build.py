@@ -9,7 +9,9 @@ from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
 from .clearance import read_clearance_profile
+from .cooling_performance import cooling_performance
 from .distribution_loading import distribution_loading, power_dispatch
+from .equipment_clearance import equipment_clearances
 from .federation import physical_federation
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, feeder_conductors, physical_netlist, schematic_netlist
 from .rack_coupling import rack_heat_coupling
@@ -19,6 +21,8 @@ from .thermal import rack_heat_allocation
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:equipment-clearances": (equipment_clearances, ("scene", "selection")),
+  "domain-rc:cooling-performance": (cooling_performance, ("catalog", "conditions")),
   "domain-rc:power-dispatch": (power_dispatch, ("network", "schedule")),
   "domain-rc:distribution-loading": (distribution_loading, ("network", "schedule")),
   "domain-rc:drainage-paths": (extract_drainage_paths, ("installation",)),

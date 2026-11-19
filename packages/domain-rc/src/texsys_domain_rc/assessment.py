@@ -33,6 +33,13 @@ def _matches(condition, facts, parameters):
   tolerance = condition.get("tolerance", 0)
   if isinstance(tolerance, str):
     tolerance = _operand(tolerance, facts, parameters)
+  if relation == "between":
+    if not isinstance(right, list) or len(right) != 2:
+      raise ValueError("RC between requires a two-value closed interval.")
+    low, high = right
+    if any(type(v) not in (float, int) or not math.isfinite(v) for v in (left, low, high, tolerance)) or low > high or tolerance < 0:
+      raise ValueError("Invalid RC interval, tolerance or measured quantity.")
+    return low - tolerance <= left <= high + tolerance
   if any(type(v) not in (float, int) or not math.isfinite(v) for v in (left, right, tolerance)) or tolerance < 0:
     raise ValueError("Numeric RC conditions require finite quantities and nonnegative tolerance.")
   if relation == "above":

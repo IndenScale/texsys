@@ -35,7 +35,7 @@
       "properties": {
         "left": { "$ref": "#/definitions/operand" },
         "right": { "$ref": "#/definitions/operand" },
-        "relation": { "enum": ["equals", "one_of", "minimum", "maximum", "within", "above", "below"] },
+        "relation": { "enum": ["equals", "one_of", "minimum", "maximum", "within", "between", "above", "below"] },
         "tolerance": {
           "anyOf": [
             { "type": "number", "minimum": 0 }, { "$ref": "#/definitions/reference" }
@@ -56,7 +56,7 @@
           }
         },
         {
-          "if": { "properties": { "relation": { "const": "one_of" } } },
+          "if": { "properties": { "relation": { "enum": ["one_of", "between"] } } },
           "then": { "properties": { "right": { "$ref": "#/definitions/reference" } } }
         }
       ]

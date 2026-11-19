@@ -15,6 +15,8 @@
 | domain-rc:zonal-pressure       | boundaries，实施侧开口清单；schedule，独立运行工况表                                   | 各区压力、逐开口流量、逐区残差及指定压差的净送风量           |
 | domain-rc:drainage-paths       | installation，安装中心线、地漏坐标、候选排放段序列及阀门端口                           | 逐地漏核实的管段与接入里程、阀端里程、未决路径               |
 | domain-rc:tailwater-study      | paths，已安装排水路径和阀端位置；schedule，回水工况与阀门额定资料                      | 每个地漏的静态水位裕量、逐阀承受水头与额定裕量、未决观测     |
+| domain-rc:equipment-clearances | scene，米制正交设备布置；selection，设备、空间、障碍、可选拆装任务及源修订 | 设备六面的世界坐标净距、控制对象、碰撞和指定任务的拆装包络 |
+| domain-rc:cooling-performance | catalog，按型号和出处登记设备性能点；conditions，各工况的室外温度 | 每台设备的可用冷量、COP、插值区间和缺少依据的工况 |
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
 | domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
@@ -46,11 +48,15 @@
 
 `airflow-cases` 按工况登记机械送回排风量（m³/h）、定压区域及室外压力（Pa），以及各开口在该状态下有来源的漏风系数和指数。正流量从开口记录的第一个区域流向第二个区域。多个未知区域共同求解，每个自由压力区须通过有效路径连至定压边界；逐区残差达到容差后才交付数值结果。给定目标室外压差时固定该区压力，重新求解其余区域以得到所需净送风量。开口面积用于核对布置，系数取自独立工况资料。[气流交换 Schema](assets/zonal-airflow.schema.json)
 
+`equipment-placement` 给出设备、机房和固定障碍的 USD 图元路径，六个面按世界坐标轴标识。整面净距沿面法向量取，横向投影有面积交叠的实体与机房边界均可成为控制对象；穿出墙面的距离保留负值。具体拆装任务还可给出面、深度、宽度及从设备底面起算的高度，在水平检修面中央生成独立作业包络。障碍清单是否完整随结果交付，已查到的碰撞可以直接定位。旋转拆装、曲线路径和非正交实体需其他几何模型。[设备净空交换格式](assets/equipment-clearances.schema.json)
+
+`cooling-performance` 取同一型号表中包围指定温度的两个相邻性能点，对额定冷量（kW）和 COP 分别线性插值。超出温区或缺少产品资料时，逐工况、逐台标为未决。数据表和工况各有摘要。同一产品观测可被另一个项目采用，消费方需核对安装型号、选用工况与设计温度。设备实际供给还取决于运行状态、输配路径和已分配的负荷。适用范围为表中其余边界条件相同的稳态设备数据。[设备性能交换格式](assets/cooling-performance.schema.json)
+
 直线路线剖面以米为单位，保存通道、门洞和障碍的世界坐标包络，允许多个设备运输任务共用一次提取。通道净宽取连续可通行的地面带宽。运输宽度还需考虑同一设备在给定高度下能否沿固定横向位置直线平移；门洞和架空障碍可成为控制位置。参考底标高取沿线通道与开口的最高底面。成果记录源场景摘要与路线标识。转弯、坡道、轮压与搬运工艺由对应模型校核。[直线剖面交换格式](assets/clearance-profile.schema.json)
 
 蓄冷模型用内净包络及有效水位计算水量，结合体积热容（kWh/(m³·K)）、可用温差及系数得出初始可用冷量（kWh）。每一时段列出末端负荷、其他冷源实际送达功率、各箱可用放冷功率（kW）、停用管段和末端分配比例。时间从事故起点按分钟累计。模型按既定比例放冷，逐段核对能量守恒。结果的 service 计入恢复供冷，storage_only 单独计算蓄冷能力。某段缺少恢复供冷记录时，两者可有不同的已确认时长。适用范围为给定出力和可用路径的分段恒负荷工况，未建模充冷、混水温度、泵曲线或控制器切换。[蓄冷时序交换格式](assets/storage-transient.schema.json)
 
-规则配置采用[判据交换格式 v1](assets/rc-conditions.schema.json)。rc.conditions 按条列出 left、relation、right 和可选 tolerance。fact 引用本次已校核来源的观测量，parameter 引用同一规则的参数。容差可设为常数，也可绑定本次量测的精度。支持 minimum、maximum、above、below、within、equals 和 one_of。one_of 从右侧的参数列表选择同类型的值。缺观测量为无法判定，缺配置参数为输入错误。已知违例优先，on_violation 可指定无法判定，例如共路证据不足以证明物理独立。
+规则配置采用[判据交换格式 v1](assets/rc-conditions.schema.json)。rc.conditions 按条列出 left、relation、right 和可选 tolerance。fact 引用本次已校核来源的观测量，parameter 引用同一规则的参数。容差可设为常数，也可绑定本次量测的精度。支持 minimum、maximum、above、below、within、between、equals 和 one_of。between 使用含端点的两值区间，可以直接绑定标准规定的上下限数组。one_of 从右侧的参数列表选择同类型的值。缺观测量为无法判定，缺配置参数为输入错误。已知违例优先，on_violation 可指定无法判定，例如共路证据不足以证明物理独立。
 
 rc.qualifiers 可声明测量依据必须满足的条件。例如，粒径门槛及静态或动态测量工况必须匹配，累计粒子浓度才可与上限比较。工况不符或缺失时该读数无法判定。已经取得适用读数，仅有部分范围未覆盖时，rc.conditions 可以同时表达峰值约束与覆盖要求。扫描中已知超限优先于范围缺失。多变量区间评估保留每个量的结论。温度测序按相邻时刻求绝对温变率，并保留采样间隔及最小表面露点裕量所在时刻。
 
