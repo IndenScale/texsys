@@ -328,6 +328,23 @@
             }
           ]
         },
+        "shortfall_by_min": {
+          "description": "Latest possible onset of the first shortfall, including evidence after an unresolved interval.",
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "shortfall_witness": {
+          "type": ["object", "null"],
+          "required": ["by_min", "reason", "tank", "source", "interval_min"],
+          "properties": {
+            "by_min": {"type": "number", "minimum": 0},
+            "reason": {"enum": ["no-round-trip", "discharge-power", "stored-energy"]},
+            "tank": {"type": "string", "minLength": 1},
+            "source": {"type": "string", "minLength": 1},
+            "interval_min": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}},
+            "no_charge_source": {"type": "string", "pattern": "\\S"}
+          }
+        },
         "remaining_kwh": {
           "type": "object",
           "additionalProperties": {
@@ -427,6 +444,10 @@
               "source": {
                 "type": "string",
                 "minLength": 1
+              },
+              "no_charge_source": {
+                "type": "string", "pattern": "\\S",
+                "description": "Case-wide evidence that none of the modeled tanks can recharge, including during record gaps."
               },
               "intervals": {
                 "type": "array",

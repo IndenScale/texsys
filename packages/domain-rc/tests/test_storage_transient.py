@@ -47,3 +47,77 @@ def test_interrupted_record_and_missing_case_source():
   assert first["first_shortfall_min"] is None and first["confirmed_through_min"] == 60
   assert first["unresolved"]
   assert "unqualified" not in result["cases"]
+
+
+def test_missing_interval_retains_later_shortfall_and_continuous_prefix_separately():
+  network, inventory, schedule = inputs()
+  case = schedule["cases"]["outage"]
+  first, later = case["intervals"]
+  first["end_min"] = 30
+  later.update(start_min=45, end_min=100)
+  def check():
+    return storage_transient(network, inventory, schedule)["cases"]["outage"]["storage_only"]
+  assert check()["shortfall_by_min"] is None
+  case["no_charge_source"] = "charging isolated for entire outage"
+  row = check()
+  assert row["first_shortfall_min"] is None and row["confirmed_through_min"] == 30
+  assert row["remaining_kwh"] == {"A": 2.5, "B": 7.5}
+  assert row["shortfall_by_min"] == 75
+  assert row["shortfall_witness"]["initial_kwh_upper_bound"] == 2.5
+  assert row["shortfall_witness"]["no_charge_source"] == case["no_charge_source"]
+  del case["no_charge_source"]
+  later["available_discharge_kw"] = {"A": 4, "B": 10}
+  assert check()["shortfall_by_min"] == 45
+  assert check()["shortfall_witness"]["reason"] == "discharge-power"
+
+
+def test_late_thermal_shortfall_depends_on_recovery_and_complete_installed_path():
+  network, inventory, schedule = inputs()
+  case = schedule["cases"]["outage"]
+  first, later = case["intervals"]
+  first["end_min"] = 30
+  later.update(start_min=40, end_min=70, unavailable_segments=["XA"])
+  later["terminals"] = {load: {**row, "other_delivered_kw": row["load_kw"]} for load, row in later["terminals"].items()}
+  result = storage_transient(network, inventory, schedule)["cases"]["outage"]
+  assert result["service"]["shortfall_by_min"] is None
+  witness = result["storage_only"]["shortfall_witness"]
+  assert (witness["by_min"], witness["terminal"], witness["reason"]) == (40, "X", "no-round-trip")
+  assert result["storage_only"]["first_shortfall_min"] is None
+
+
+@pytest.mark.parametrize("known", ["X", "Y"])
+def test_independent_power_violation_with_missing_sibling_load_and_unknown_operating_rating(known):
+  network, inventory, schedule = inputs()
+  case = schedule["cases"]["outage"]
+  interval = case["intervals"][1]
+  interval.update(start_min=70, end_min=80, available_discharge_kw={})
+  interval["terminals"] = {known: {"load_kw": 11, "dispatch_fraction": {"A": 1}, "other_delivered_kw": 0}}
+  result = storage_transient(network, inventory, schedule)["cases"]["outage"]["service"]
+  assert result["confirmed_through_min"] == 60
+  witness = result["shortfall_witness"]
+  assert witness["by_min"] == 70 and witness["capacity_upper_kw"] == 10
+  assert witness["assigned_kw"] == {known: 11}
+  assert result["first_shortfall_min"] is None
+
+
+@pytest.mark.parametrize(("second_kw", "shortfall"), [(0.2, None), (0.20000000000000004, 70)])
+def test_shared_decimal_rating_boundary_after_gap(second_kw, shortfall):
+  network, inventory, schedule = inputs()
+  stages = schedule["cases"]["outage"]["intervals"]
+  stages[1].update(start_min=70, available_discharge_kw={"A": .3, "B": 10},
+                   terminals={k: {"load_kw": kw, "other_delivered_kw": 0, "dispatch_fraction": {"A": 1}}
+                              for k, kw in [("X", .1), ("Y", second_kw)]})
+  row = storage_transient(network, inventory, schedule)["cases"]["outage"]["storage_only"]
+  assert row["shortfall_by_min"] == shortfall
+
+
+def test_exhaustion_at_end_of_decimal_interval_does_not_prove_a_shortfall():
+  network, inventory, schedule = inputs()
+  for tank in inventory["tanks"].values():
+    tank["usable_delta_k"] = .3
+  stages = schedule["cases"]["outage"]["intervals"]
+  stages.pop()
+  stages[0].update(terminals={k: {"load_kw": kw, "other_delivered_kw": 0, "dispatch_fraction": {"A": 1}}
+                              for k, kw in [("X", .1), ("Y", .2)]})
+  row = storage_transient(network, inventory, schedule)["cases"]["outage"]["service"]
+  assert row["first_shortfall_min"] is None and row["remaining_kwh"]["A"] == 0
