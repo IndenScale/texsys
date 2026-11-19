@@ -74,3 +74,9 @@ uv run --locked texsys lock -p examples/domain-rc --check
 uv run --locked texsys build -p examples/domain-rc
 uv run --locked texsys package test domain-rc -p examples/domain-rc
 ```
+
+### 竖向承压接触
+
+`domain-rc:bearing-contacts` 接受米制、Z 向上的展平场景 `scene` 与 `selection`。选择文件采用 `bearing-layout` 版本 1，包含场景的 `frame`、`scene_digest`、承载设备和楼板分区的 ID 到 USD 路径映射 `assets`、`zones`，以及每个支座的路径和设备归属 `pads[id] = {prim, asset}`。选中的对象使用世界坐标下正交的实心包络。
+
+每个已确认的支座须在顶部与指定设备接触、在底部完整落于唯一分区。结果记录设备、分区、水平承压面的两个世界角点和面积（m²），另列悬空、部分接触、跨区或未定位的对象。几何提取适用于选定的承压面，反力、工况、材料和结构承载限值由下游项目提供。

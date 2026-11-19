@@ -8,6 +8,7 @@ from texsys.packages import TexsysPackage
 from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
+from .bearing_contacts import bearing_contacts
 from .clearance import read_clearance_profile
 from .cooling_performance import cooling_performance
 from .cooling_redistribution import cooling_redistribution
@@ -23,6 +24,7 @@ from .thermal import rack_heat_allocation
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:bearing-contacts": (bearing_contacts, ("scene", "selection")),
   "domain-rc:cooling-redistribution": (cooling_redistribution, ("network", "plan", "performance", "study")),
   "domain-rc:cooling-service-netlist": (cooling_service_netlist, ("scene", "selection")),
   "domain-rc:cooling-dispatch": (cooling_dispatch, ("network", "plan", "schedule")),
