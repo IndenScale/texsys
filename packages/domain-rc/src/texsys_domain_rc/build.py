@@ -18,6 +18,7 @@ from .cooling_service import cooling_dispatch, cooling_service_netlist
 from .distribution_loading import distribution_loading, power_dispatch
 from .equipment_clearance import equipment_clearances
 from .federation import physical_federation
+from .filtration import filtration_study
 from .flow_capacity import airflow_capacity
 from .fuel_endurance import fuel_endurance
 from .generator_duty import generator_load_study, generator_ratings
@@ -32,6 +33,7 @@ from .water_pressure import pressure_check, water_pressure
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:air-filtration-paths": (filtration_study, ("network",)),
   "domain-rc:airflow-capacity": (airflow_capacity, ("network",)),
   "domain-rc:annual-energy": (annual_energy, ("basis", "runs")),
   "domain-rc:ups-discharge-curves": (ups_discharge_curves, ("scene", "catalog", "selection")),

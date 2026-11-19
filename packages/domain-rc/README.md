@@ -10,6 +10,7 @@
 | ------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
 | domain-rc:schematic-netlist    | schematic，领域原理接续 JSON                                                           | 原理网表                                                     |
 | domain-rc:diagram-netlist      | drawing，Texsys 原理图 JSON；selection，模型摘要、专业接口种类映射及范围               | 原理图中所选端口的网表                                       |
+| domain-rc:air-filtration-paths | network，按工况声明的送风网络及过滤器清单 | 末端可达路径的过滤级数范围、代表路径及可能成为末级的过滤器 |
 | domain-rc:airflow-boundaries   | scene，带分区和已标注开口的米制静态 USD                                                | 分区、共墙、已定位开口的两侧区域、面积及未决项               |
 | domain-rc:airflow-netlist      | boundaries，实施侧开口清单                                                             | 每区一个集总端口、每个开口一条接续的 HVAC 物理网表           |
 | domain-rc:zonal-pressure       | boundaries，实施侧开口清单；schedule，独立运行工况表                                   | 各区压力、逐开口流量、逐区残差及指定压差的净送风量           |
@@ -55,6 +56,8 @@
 电气端子功能表按稳定端口 ID 登记 L、N、PE、PEN、DC+ 或 DC-，来源可为端子铭牌或产品接线资料。每根芯线匹配两端的功能后归入馈线，保留两端标识、功能和安装几何引用。两端功能冲突可定位到芯线；缺少某一标注只影响使用该馈线的路径。路径上还可单独追踪 PE 后再次出现 PEN 的位置。设备内部接线与电源接地方式需另交证据，线路阻抗及保护动作需另行校核。[导体交换格式](assets/feeder-conductors.schema.json)
 
 配电网络逐线路记录起讫设备及端点核实依据。扩容工况按设备序列给出辐射路径，要求相邻两设备之间可唯一识别馈线。计算采用项目声明的同期视在功率标量和。分相表仅计承载于三相线路的单相负荷，偏差率取各相与三相平均值之差的绝对值最大值除以平均值。相别缺失时，总量与分相的证据分别记录。分流工况直接指定馈线序列，可区分同端点的不同馈线。多路供电须给出分流依据，退出设备或线路对应的份额单列，要计入接替供电需显式声明新路径和份额。两种工况都绑定场景与坐标系，交付物记录网络和工况摘要。适用范围为给定同时系数、负荷与分配的稳态回放，功率因数、潮流、损耗和自动切换响应需要各自的模型。[配电网络、工况和观测交换格式](assets/distribution-loading.schema.json)
+
+送风过滤路径目标读取 v1 `air-supply-network`，其中 `baseline`、`frame`、`case`、`scene_digests.building`、`scene_digests.equipment` 选定工程范围。`systems_complete` 说明系统清单完整性，各系统提供 `kind`、`complete`、`source`、`precision_air_units`、`nodes` 与 `edges`。连接可写成已开启的节点对，也可用 `from`、`to` 和 `state` 描述开启、关闭或待确认（`open`、`closed`、`unknown`）。网络为有向无环送风图。报告为每一种可达过滤状态保留一条示例路径及其启用状态，按不同初效、中效级别计数；同一等级重复串联只计一次。每个未分类装置最多可能补足一个等级。拓扑及开闭状态来自项目声明，实际流量与泄漏须另行验证。[送风过滤交换格式](assets/air-filtration.schema.json)
 
 气流模型从 `ClassifiedSpaces` 的正交房间识别垂直共墙。每个实施开口以一个垂直薄盒标记，`rcRole=airflow-opening`，并给出 identity、zone、normal（±x 或 ±y）和 boundaryKind（interior 或 exterior）。薄盒中心须在所指面上，矩形须完全落入该面；室内开口的另一侧从共墙识别。室外开口须显式标注。根对象给出 frame、baseline、spaceUsesComplete、airflowOpeningsComplete。仅有几何邻接的房间可以比较压差，开口记录决定模型中的空气交换。
 
