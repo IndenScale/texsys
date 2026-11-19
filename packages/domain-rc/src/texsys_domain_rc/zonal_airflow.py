@@ -180,8 +180,11 @@ def _solve_case(geometry, case):
       remaining = {k: v for k, v in nets.items() if k != zone}
       row["target_outdoor_pa"] = target
       try:
-        _, _, target_out, _ = solve_pressures(edges, remaining, {**references, zone: references[OUTSIDE]+target})
+        _, target_flows, target_out, _ = solve_pressures(edges, remaining, {**references, zone: references[OUTSIDE]+target})
         row["required_net_mechanical_m3_h"] = target_out[zone]
+        row["target_path_flows_out_m3_h"] = {
+          key: q if edges[key]["ends"][0] == zone else -q for key, q in target_flows.items() if zone in edges[key]["ends"]
+        }
       except UnresolvedAirflow as exc:
         row["target_unresolved"] = str(exc)
     rows[zone] = row
@@ -210,4 +213,4 @@ def airflow_study(geometry, schedule):
       issues.append(f"{name}：{exc}")
   return {"kind": "zonal-pressure-study", "schema_version": 1, "domain": "hvac", "frame": geometry["frame"],
           "baseline": geometry["baseline"], "scene_digest": geometry["scene_digest"], "zones": geometry["zones"],
-          "cases": cases, "complete": not issues, "unresolved": issues}
+          "schedule_digest": canonical_digest(schedule), "cases": cases, "complete": not issues, "unresolved": issues}

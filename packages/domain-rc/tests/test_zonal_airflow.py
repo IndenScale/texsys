@@ -1,4 +1,5 @@
 import pytest
+from texsys.evidence import canonical_digest
 
 from texsys_domain_rc.zonal_airflow import airflow_study, shared_vertical_face
 
@@ -18,11 +19,15 @@ def inputs():
 
 def test_two_unknown_zone_pressures_and_target_resolve():
   geometry, schedule = inputs()
-  solved = airflow_study(geometry, schedule)["cases"]["normal"]
+  study = airflow_study(geometry, schedule)
+  assert study["schedule_digest"] == canonical_digest(schedule)
+  solved = study["cases"]["normal"]
   # 3a - 2b = 18 and -2a + 3b = -1; at a=12 the second room must rebalance.
   assert solved["pressure_pa"] == pytest.approx({"a": 10.4, "b": 6.6, "outdoors": 0}, abs=1e-6)
   assert solved["rooms"]["a"]["required_net_mechanical_m3_h"] == pytest.approx(12 + 2*(12-23/3), abs=1e-6)
   a, b = (solved["rooms"][k] for k in ("a", "b"))
+  assert a["target_path_flows_out_m3_h"] == pytest.approx({"ao": 12, "ab": 2*(12-23/3)}, abs=1e-6)
+  assert sum(a["target_path_flows_out_m3_h"].values()) == pytest.approx(a["required_net_mechanical_m3_h"])
   assert a["references"]["b"]["leakage_out_m3_h"] == -b["references"]["a"]["leakage_out_m3_h"]
   assert all(abs(room["flow_balance_residual_m3_h"]) <= 1e-6 for room in (a, b))
 

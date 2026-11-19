@@ -341,6 +341,15 @@
         },
         "required_net_mechanical_m3_h": {
           "type": "number"
+        },
+        "target_path_flows_out_m3_h": {
+          "type": "object",
+          "propertyNames": {
+            "minLength": 1
+          },
+          "additionalProperties": {
+            "type": "number"
+          }
         }
       },
       "required": [
@@ -605,6 +614,10 @@
               }
             ]
           }
+        },
+        "schedule_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
         }
       },
       "required": [
