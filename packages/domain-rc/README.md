@@ -33,6 +33,7 @@
 | domain-rc:feeder-conductors    | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表                   | 各馈线具备的导体、功能冲突和标注未决的芯线                   |
 | domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表             | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元         |
 | domain-rc:chilled-water-network | scene、water_netlist，同版布置及端口级水力物理网表 | 设备清单、供回水接续、场景与网表摘要 |
+| domain-rc:winter-water-protection | scene，设备与冷却水分段 USD；schedule，按冬季工况提供的措施和区间依据 | 分段对应机组、各工况温度裕量或排空结果及未决项 |
 | domain-rc:water-pressure | network、schedule，选定的安装管网和项目同时流量工况 | 正常及阀门关闭工况的管段流量、压降、节点残差、末端压差及裕量 |
 | domain-rc:terminal-pressure-check | study、requirements，研究及项目必验工况；可选 observations 为现场稳态读数 | 项目验收结果与退出码，可追踪模型压差、现场对照、测量不确定度及实测服务裕量 |
 | domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                               | 每条水箱至末端热传递连接及其供回水路径                       |
@@ -58,6 +59,8 @@
 配电网络逐线路记录起讫设备及端点核实依据。扩容工况按设备序列给出辐射路径，要求相邻两设备之间可唯一识别馈线。计算采用项目声明的同期视在功率标量和。分相表仅计承载于三相线路的单相负荷，偏差率取各相与三相平均值之差的绝对值最大值除以平均值。相别缺失时，总量与分相的证据分别记录。分流工况直接指定馈线序列，可区分同端点的不同馈线。多路供电须给出分流依据，退出设备或线路对应的份额单列，要计入接替供电需显式声明新路径和份额。两种工况都绑定场景与坐标系，交付物记录网络和工况摘要。适用范围为给定同时系数、负荷与分配的稳态回放，功率因数、潮流、损耗和自动切换响应需要各自的模型。[配电网络、工况和观测交换格式](assets/distribution-loading.schema.json)
 
 送风过滤路径目标读取 v1 `air-supply-network`，其中 `baseline`、`frame`、`case`、`scene_digests.building`、`scene_digests.equipment` 选定工程范围。`systems_complete` 说明系统清单完整性，各系统提供 `kind`、`complete`、`source`、`precision_air_units`、`nodes` 与 `edges`。连接可写成已开启的节点对，也可用 `from`、`to` 和 `state` 描述开启、关闭或待确认（`open`、`closed`、`unknown`）。网络为有向无环送风图。报告为每一种可达过滤状态保留一条示例路径及其启用状态，按不同初效、中效级别计数；同一等级重复串联只计一次。每个未分类装置最多可能补足一个等级。拓扑及开闭状态来自项目声明，实际流量与泄漏须另行验证。[送风过滤交换格式](assets/air-filtration.schema.json)
+
+冬季冷却水研究读取同一实施场景的 `water-cooled-chiller` 及 `cooling-water-section`，以 `texsys:identity` 标识，各分段的字符串数组 `texsys:waterChillers` 列出关联机组，共用管段只计算一次。场景根的 `frame`、`baseline`、`hvacEnergyInventoryComplete`、`coolingWaterSectionsComplete` 确定计算边界与清单完整性。v1 `winter-water-cases` 输入以场景修订、基线、坐标系定位工况；每个 `cases` 表项提供 `season = winter`、`outdoor_design_c`（°C）、`duration_h`（h）、边界依据 `source` 及按分段索引的 `sections`。每段声明措施清单的 `complete`、出处及 `measures`。每项措施提供自工况起点计时的证据时段 `window_h`、名称 `action`、出处 `source` 和计算方法。`fluid-temperature` 使用证据时段内的 `minimum_fluid_c`、`freezing_point_c` 上下界与 `fluid_source`。`drain-down` 使用项目声明完全排空后的 `residual_volume_l` 上下界。此接口消费独立研究或试验的结果，保留其来源。[冬季工况交换格式](assets/winter-water-cases.schema.json)
 
 气流模型从 `ClassifiedSpaces` 的正交房间识别垂直共墙。每个实施开口以一个垂直薄盒标记，`rcRole=airflow-opening`，并给出 identity、zone、normal（±x 或 ±y）和 boundaryKind（interior 或 exterior）。薄盒中心须在所指面上，矩形须完全落入该面；室内开口的另一侧从共墙识别。室外开口须显式标注。根对象给出 frame、baseline、spaceUsesComplete、airflowOpeningsComplete。仅有几何邻接的房间可以比较压差，开口记录决定模型中的空气交换。
 

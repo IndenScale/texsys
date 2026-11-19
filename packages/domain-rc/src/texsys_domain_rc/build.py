@@ -30,9 +30,11 @@ from .thermal import rack_heat_allocation
 from .ups_discharge import ups_discharge_curves
 from .water_network import chilled_water_network
 from .water_pressure import pressure_check, water_pressure
+from .winter_water import winter_water_study
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:winter-water-protection": (winter_water_study, ("scene", "schedule")),
   "domain-rc:air-filtration-paths": (filtration_study, ("network",)),
   "domain-rc:airflow-capacity": (airflow_capacity, ("network",)),
   "domain-rc:annual-energy": (annual_energy, ("basis", "runs")),
