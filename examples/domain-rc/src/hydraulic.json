@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "kind": "domain-schematic",
+  "domain": "hydraulic",
+  "scope": "secondary-cooling",
+  "baseline": "design-A",
+  "complete": true,
+  "ports": {
+    "cdu.supply": {"instance": "cdu", "interface": "DN25"},
+    "cdu.return": {"instance": "cdu", "interface": "DN25"},
+    "rack.inlet": {"instance": "rack", "interface": "DN25"},
+    "rack.outlet": {"instance": "rack", "interface": "DN25"}
+  },
+  "connections": {"supply": ["cdu.supply", "rack.inlet"], "return": ["rack.outlet", "cdu.return"]}
+}

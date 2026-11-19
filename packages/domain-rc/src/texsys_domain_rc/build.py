@@ -1,0 +1,89 @@
+"""Texsys build adapters for independently sourced netlists and LVS."""
+
+import json
+from pathlib import PurePosixPath
+
+from texsys.evidence import file_digest, write_json
+from texsys.packages import TexsysPackage
+from texsys.project import inspect_project
+from texsys.targets import Artifact, TargetDefinition, TargetResult
+
+from .netlist import compare_netlists, diagram_netlist, physical_netlist, schematic_netlist
+from .thermal import rack_heat_allocation
+
+OPERATIONS = {
+  "domain-rc:schematic-netlist": (schematic_netlist, ("schematic",)),
+  "domain-rc:diagram-netlist": (diagram_netlist, ("drawing", "selection")),
+  "domain-rc:physical-netlist": (physical_netlist, ("layout",)),
+  "domain-rc:rack-heat-allocation": (rack_heat_allocation, ("power", "rejection")),
+  "domain-rc:lvs": (compare_netlists, ("schematic_netlist", "physical_netlist")),
+}
+
+
+def _unique(pairs):
+  result = {}
+  for key, value in pairs:
+    if key in result:
+      raise ValueError(f"Duplicate JSON key: {key}")
+    result[key] = value
+  return result
+
+
+def _inputs(context):
+  operation, keys = OPERATIONS[context.target]
+  if context.scope.keys() != set(keys):
+    raise ValueError(f"{context.target} requires scope {keys}.")
+  project = inspect_project(context.root)
+  documents, sources = [], {}
+  for key in keys:
+    relative = PurePosixPath(context.scope[key])
+    suffixes = (".json", ".usda", ".usdc") if key == "layout" else (".json",)
+    if relative.is_absolute() or ".." in relative.parts or relative.suffix not in suffixes:
+      raise ValueError(f"{key} requires a supported project-relative input path.")
+    if relative.is_relative_to(project.build):
+      path = context.build_path / relative.relative_to(project.build)
+    elif any(relative.is_relative_to(prefix) for prefix in (project.source, project.assets)):
+      path = context.root / relative
+    else:
+      raise ValueError(f"{key} is outside declared project inputs.")
+    if path.resolve() != path:
+      raise ValueError(f"Indirect input path: {relative}")
+    if not path.is_file():
+      raise FileNotFoundError(str(relative))
+    if relative.suffix == ".json":
+      documents.append(json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique))
+    else:
+      from .usd_layout import read_port_layout
+      documents.append(read_port_layout(path))
+    sources[key] = {"path": str(relative), "digest": file_digest(path)}
+  return operation, documents, sources
+
+
+def build_netlist(context):
+  try:
+    operation, documents, sources = _inputs(context)
+  except FileNotFoundError as error:
+    return TargetResult("indeterminate", diagnostics=({"rule": context.target, "message": str(error)},))
+  result = operation(*documents)
+  result["sources"] = sources
+  output = context.build_path / (context.output or f"rc/{context.target.split(':')[1]}.json")
+  write_json(output, result)
+  # A complete extraction *record* can enumerate unresolved joints. Only the LVS
+  # target decides engineering equivalence and may use definite partial mismatches.
+  status = result.get("status", "pass")
+  diagnostics = () if status == "pass" else ({"rule": context.target, "message": f"LVS {status}", **result},)
+  return TargetResult(status, artifacts=(Artifact(result["kind"], str(output)),), diagnostics=diagnostics,
+                      details={**{key: result[key] for key in ("domain", "scope", "zone", "case") if key in result},
+                               "unresolved_count": len(result["unresolved"])})
+
+
+class DomainRCPackage(TexsysPackage):
+  name = "domain-rc"
+  version = "0.1.0"
+
+  def targets(self):
+    return tuple(TargetDefinition(key, self.name, self.version, build_netlist, named_output=True)
+                 for key in OPERATIONS)
+
+
+package = DomainRCPackage()

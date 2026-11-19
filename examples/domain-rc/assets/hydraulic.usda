@@ -1,0 +1,106 @@
+#usda 1.0
+(
+    defaultPrim = "Cooling"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Cooling" (
+    customData = {
+        string baseline = "design-A"
+        bool complete = 1
+        string domain = "hydraulic"
+        string frame = "room"
+        int schema_version = 1
+        string scope = "secondary-cooling"
+    }
+)
+{
+    def Xform "cdu_supply" (
+        customData = {
+            string identity = "cdu.supply"
+            string instance = "cdu"
+            string interface = "DN25"
+            string rcRole = "port"
+        }
+    )
+    {
+        double3 xformOp:translate = (0, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "cdu_return" (
+        customData = {
+            string identity = "cdu.return"
+            string instance = "cdu"
+            string interface = "DN25"
+            string rcRole = "port"
+        }
+    )
+    {
+        double3 xformOp:translate = (0, 1, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "rack_inlet" (
+        customData = {
+            string identity = "rack.inlet"
+            string instance = "rack"
+            string interface = "DN25"
+            string rcRole = "port"
+        }
+    )
+    {
+        double3 xformOp:translate = (4, 1, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def Xform "rack_outlet" (
+        customData = {
+            string identity = "rack.outlet"
+            string instance = "rack"
+            string interface = "DN25"
+            string rcRole = "port"
+        }
+    )
+    {
+        double3 xformOp:translate = (4, 0, 0)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+
+    def BasisCurves "hose1" (
+        customData = {
+            string endInterface = "DN25"
+            string endJoint = "point-mate"
+            double endToleranceM = 0.01
+            string identity = "hose1"
+            string rcRole = "route"
+            string startInterface = "DN25"
+            string startJoint = "point-mate"
+            double startToleranceM = 0.01
+        }
+    )
+    {
+        int[] curveVertexCounts = [2]
+        point3f[] points = [(0, 0, 0), (4, 1, 0)]
+        uniform token type = "linear"
+    }
+
+    def BasisCurves "hose2" (
+        customData = {
+            string endInterface = "DN25"
+            string endJoint = "point-mate"
+            double endToleranceM = 0.01
+            string identity = "hose2"
+            string rcRole = "route"
+            string startInterface = "DN25"
+            string startJoint = "point-mate"
+            double startToleranceM = 0.01
+        }
+    )
+    {
+        int[] curveVertexCounts = [2]
+        point3f[] points = [(4, 0, 0), (0, 1, 0)]
+        uniform token type = "linear"
+    }
+}

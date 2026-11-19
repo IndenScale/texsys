@@ -1,0 +1,189 @@
+"""Version 1 port-level schematic and implementation exchange for discrete connections."""
+
+import math
+from collections import Counter
+from itertools import chain
+
+from texsys.evidence import canonical_digest
+
+DOMAINS = ("electrical", "thermal", "hydraulic", "hvac", "spatial")
+
+
+def _text(value):
+  if not isinstance(value, str) or not value.strip():
+    raise ValueError("Expected a nonempty identifier.")
+  return value
+
+
+def _table(value):
+  if not isinstance(value, dict):
+    raise ValueError("Expected an ID-indexed object.")
+  for key in value:
+    _text(key)
+  return value
+
+
+def _point(value):
+  if not isinstance(value, list) or len(value) != 3 or any(
+    type(x) not in (int, float) or not math.isfinite(x) for x in value
+  ):
+    raise ValueError("Expected three finite coordinates in metres.")
+  return value
+
+
+def _header(source, kind):
+  if type(source.get("schema_version")) is not int or source["schema_version"] != 1 or source.get("kind") != kind:
+    raise ValueError(f"Expected a version 1 {kind}.")
+  if source.get("domain") not in DOMAINS or type(source.get("complete")) is not bool:
+    raise ValueError("Domain and explicit inventory completeness are required.")
+  return {key: _text(source[key]) for key in ("domain", "scope", "baseline")}
+
+
+def _port_table(ports):
+  return {key: {field: _text(port[field]) for field in ("instance", "interface")}
+          for key, port in sorted(_table(ports).items())}
+
+
+def _netlist(source, origin, ports, connections, unresolved):
+  return {"schema_version": 1, "kind": "domain-netlist", **_header(source, source["kind"]),
+          "origin": origin, "source_digest": canonical_digest(source), "granularity": "port",
+          "complete": source["complete"] and not unresolved,
+          "ports": ports, "connections": connections, "unresolved": unresolved}
+
+
+def schematic_netlist(source):
+  """Project declared two-terminal connections. The drawing's page geometry is irrelevant."""
+  _header(source, "domain-schematic")
+  ports = _port_table(source["ports"])
+  connections = {}
+  for key, ends in sorted(_table(source["connections"]).items()):
+    if not isinstance(ends, list) or len(ends) != 2 or any(_text(end) not in ports for end in ends):
+      raise ValueError(f"Unknown or missing schematic terminal on {key}.")
+    connections[key] = {"ports": ends, "evidence": f"connections/{key}"}
+  return _netlist(source, "schematic", ports, connections, [])
+
+
+def diagram_netlist(drawing, selection):
+  """Read semantic port references from a Texsys schematic; exclude page geometry."""
+  _header(selection, "domain-selection")
+  if drawing.get("deliverable") != "schematic" or type(drawing.get("schema_version")) is not int or drawing["schema_version"] != 1:
+    raise ValueError("Expected a Texsys schematic drawing, version 1.")
+  if _text(selection["model_digest"]) != drawing.get("model_digest"):
+    raise ValueError("Schematic selection references another source model revision.")
+  interfaces = _table(selection["interfaces"])
+  if not interfaces:
+    raise ValueError("Declare at least one interface kind for the selected domain.")
+  port_refs, ports, connections = {}, {}, {}
+  matched_kinds = set()
+  for node in drawing["nodes"]:
+    for port in node["ports"]:
+      kind = port["kind"]
+      if kind not in interfaces:
+        continue
+      matched_kinds.add(kind)
+      identifier, reference = _text(port["id"]), _text(port["semantic_ref"])
+      if reference in ports or identifier in port_refs:
+        raise ValueError(f"Ambiguous diagram port {reference}.")
+      port_refs[identifier] = reference
+      ports[reference] = {"instance": _text(node["semantic_ref"]), "interface": _text(interfaces[kind])}
+  if matched_kinds != interfaces.keys():
+    raise ValueError("A selected interface kind is absent from the schematic.")
+  for edge in drawing["edges"]:
+    source, target = edge["source"], edge["target"]
+    if source not in port_refs and target not in port_refs:
+      continue
+    if source not in port_refs or target not in port_refs:
+      raise ValueError("A schematic connection crosses the selected interface boundary.")
+    key = _text(edge["semantic_ref"])
+    if key in connections:
+      raise ValueError(f"Duplicate schematic connection {key}.")
+    connections[key] = {"ports": [port_refs[source], port_refs[target]], "evidence": edge["id"]}
+  result = _netlist(selection, "schematic", ports, connections, [])
+  result["source_digest"] = canonical_digest(drawing)
+  result["selection_digest"] = canonical_digest(selection)
+  return result
+
+
+def physical_netlist(layout):
+  """Extract from implementation terminations alone; geometric matching is opt-in per joint."""
+  _header(layout, "port-layout")
+  _text(layout["frame"])
+  ports = _port_table(layout["ports"])
+  positions = {key: _point(port["xyz_m"]) for key, port in layout["ports"].items() if "xyz_m" in port}
+  connections, unresolved = {}, []
+  for key, route in sorted(_table(layout["routes"]).items()):
+    ends = route["ends"]
+    if not isinstance(ends, list) or len(ends) != 2:
+      raise ValueError(f"Route {key} requires two end records.")
+    resolved = []
+    for index, end in enumerate(ends):
+      if not isinstance(end, dict):
+        raise ValueError(f"Invalid end on route {key}.")
+      if "port" in end:
+        identity = _text(end["port"])
+        if identity not in ports:
+          raise ValueError(f"{key} names an unknown physical port: {identity}")
+        if "joint" in end:
+          raise ValueError(f"{key} end has conflicting termination methods.")
+        resolved.append(identity)
+        continue
+      candidates = []
+      if end.get("joint") == "point-mate":
+        point = _point(end["xyz_m"])
+        interface = _text(end["interface"])
+        tolerance = end["tolerance_m"]
+        if type(tolerance) not in (int, float) or not math.isfinite(tolerance) or tolerance < 0:
+          raise ValueError(f"{key} requires a finite, nonnegative mating tolerance.")
+        candidates = sorted(port for port, xyz in positions.items()
+                            if ports[port]["interface"] == interface and math.dist(point, xyz) <= tolerance)
+      elif "joint" in end:
+        raise ValueError(f"Unsupported joint rule on {key}.")
+      if len(candidates) == 1:
+        resolved.append(candidates[0])
+      else:
+        unresolved.append({"route": key, "end": index, "candidates": candidates,
+                           "evidence": route.get("prim", f"routes/{key}") + f"/ends/{index}"})
+    if len(resolved) == 2:
+      connections[key] = {"ports": resolved, "evidence": route.get("prim", f"routes/{key}/ends")}
+  return _netlist(layout, "physical", ports, connections, unresolved)
+
+
+def _incidence(document, origin):
+  _header(document, "domain-netlist")
+  if document.get("origin") != origin or document.get("granularity") != "port":
+    raise ValueError(f"Expected a {origin} port-level netlist.")
+  _text(document["source_digest"])
+  ports = _port_table(document["ports"])
+  if not isinstance(document["unresolved"], list) or (document["complete"] and document["unresolved"]):
+    raise ValueError("Unresolved ends cannot substantiate a complete netlist.")
+  incidence = Counter()
+  for record in _table(document["connections"]).values():
+    ends = record["ports"]
+    _text(record["evidence"])
+    if not isinstance(ends, list) or len(ends) != 2 or any(_text(end) not in ports for end in ends):
+      raise ValueError("Netlist connection references an invalid port.")
+    incidence[tuple(sorted(ends))] += 1
+  return ports, incidence
+
+
+def compare_netlists(schematic, physical):
+  """Compare undirected installed incidence, retaining parallel edges and definite differences."""
+  intended_ports, intended = _incidence(schematic, "schematic")
+  installed_ports, installed = _incidence(physical, "physical")
+  header = {key: schematic[key] for key in ("domain", "scope", "baseline")}
+  if any(physical[key] != value for key, value in header.items()):
+    raise ValueError("LVS requires the same domain, scope and design baseline.")
+  missing = list((intended - installed).elements()) if physical["complete"] else []
+  extra = list((installed - intended).elements()) if schematic["complete"] else []
+  different_ports = sorted(key for key in installed_ports.keys() & intended_ports.keys()
+                           if installed_ports[key] != intended_ports[key])
+  missing_ports = sorted(intended_ports.keys() - installed_ports.keys()) if physical["complete"] else []
+  extra_ports = sorted(installed_ports.keys() - intended_ports.keys()) if schematic["complete"] else []
+  mismatch = any((missing, extra, different_ports, missing_ports, extra_ports))
+  complete = schematic["complete"] and physical["complete"]
+  return {"schema_version": 1, "kind": "domain-lvs", **header,
+          "status": "fail" if mismatch else "pass" if complete else "indeterminate",
+          "missing_connections": sorted(missing), "extra_connections": sorted(extra),
+          "different_ports": different_ports, "missing_ports": missing_ports, "extra_ports": extra_ports,
+          "unresolved": list(chain(schematic["unresolved"], physical["unresolved"])),
+          "schematic_digest": canonical_digest(schematic), "physical_digest": canonical_digest(physical)}

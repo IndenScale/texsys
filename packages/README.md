@@ -4,26 +4,27 @@
 
 Tex Studio 界面插件另通过 `texsys.studio` 入口发现。`studio-hvac/`（`texsys-studio-hvac`）是首个专业工作台，依赖既有暖通领域包和共享工程图元；它属于应用插件，不作为项目的设计依赖包，也不伪造 `texsys.packages` 入口。宿主与专业契约见 [工作台契约](../spec/studio/01-workbench.md)。
 
-| 目录               | Python 分发包            | 设计包            | 主要职责                                       |
-| ------------------ | ------------------------ | ----------------- | ---------------------------------------------- |
-| `bom/`             | `texsys-bom`             | `bom`             | 通用 BOM 投影、外部快照、映射、比较与检查      |
-| `architecture/`    | `texsys-architecture`    | `architecture`    | 房间空间、墙、门洞、竖井和折返楼梯             |
-| `controls/`        | `texsys-controls`        | `controls`        | 带时间戳与质量的二值点、执行器、反馈确认切换   |
-| `electrical/`      | `texsys-electrical`      | `electrical`      | 供电路径、备用切换、短路保护与等电位连接       |
-| `fire-protection/` | `texsys-fire-protection` | `fire-protection` | 防火边界、贯穿封堵、疏散路径与共享通行容量     |
-| `plumbing/`        | `texsys-plumbing`        | `plumbing`        | 排液、集液、补水处理、储水与共享排放校核       |
-| `datacenter/`      | `texsys-datacenter`      | `datacenter`      | 数据中心单元的配电、风液冷及结构跨联合方案分析 |
-| `spatial/`         | `texsys-spatial`         | `spatial`         | 通用轴网、命名水平基准面和轴交点定位           |
-| `structure/`       | `texsys-structure`       | `structure`       | 结构专业的钢框架、钢筋混凝土典型构造与模块目录 |
-| `hvac-equipment/`  | `texsys-hvac-equipment`  | `hvac-equipment`  | 设备族、USD BRep 投影、几何事件                |
-| `hvac-linter/`     | `texsys-hvac-linter`     | `hvac-linter`     | 领域静态规则                                   |
-| `hvac-formatter/`  | `texsys-hvac-formatter`  | `hvac-formatter`  | 输入格式化与投影                               |
-| `hvac-checks/`     | `texsys-hvac-checks`     | `hvac-checks`     | 容量／通风／露点的 Python 设计校核             |
-| `hvac-dynamics/`   | `texsys-hvac-dynamics`   | `hvac-dynamics`   | 热水力、径向供回水配水、泵组调度与热瞬态       |
-| `hvac-bom/`        | `texsys-hvac-bom`        | `hvac-bom`        | 暖通来源适配、专业规则与视图                   |
-| `diagram/`         | `texsys-diagram`         | `diagram`         | 通用绘图契约、图元解析、人工排版层、检查与导出 |
-| `diagram-elk/`     | `texsys-diagram-elk`     | `diagram-elk`     | 锁定 ELK 解析、完整性校验与排版配置            |
-| `hvac-diagram/`    | `texsys-hvac-diagram`    | `hvac-diagram`    | 暖通投影、概念符号与系统图／原理图目标         |
+| 目录                              | Python 分发包            | 设计包            | 主要职责                                                   |
+| --------------------------------- | ------------------------ | ----------------- | ---------------------------------------------------------- |
+| `bom/`                            | `texsys-bom`             | `bom`             | 通用 BOM 投影、外部快照、映射、比较与检查                  |
+| `architecture/`                   | `texsys-architecture`    | `architecture`    | 房间空间、墙、门洞、竖井和折返楼梯                         |
+| `controls/`                       | `texsys-controls`        | `controls`        | 带时间戳与质量的二值点、执行器、反馈确认切换               |
+| [domain-rc/](domain-rc/README.md) | `texsys-domain-rc`       | `domain-rc`       | 领域算法、实施侧端口提取、原理与物理网表比较及机柜散热分配 |
+| `electrical/`                     | `texsys-electrical`      | `electrical`      | 供电路径、备用切换、短路保护与等电位连接                   |
+| `fire-protection/`                | `texsys-fire-protection` | `fire-protection` | 防火边界、贯穿封堵、疏散路径与共享通行容量                 |
+| `plumbing/`                       | `texsys-plumbing`        | `plumbing`        | 排液、集液、补水处理、储水与共享排放校核                   |
+| `datacenter/`                     | `texsys-datacenter`      | `datacenter`      | 数据中心单元的配电、风液冷及结构跨联合方案分析             |
+| `spatial/`                        | `texsys-spatial`         | `spatial`         | 通用轴网、命名水平基准面和轴交点定位                       |
+| `structure/`                      | `texsys-structure`       | `structure`       | 结构专业的钢框架、钢筋混凝土典型构造与模块目录             |
+| `hvac-equipment/`                 | `texsys-hvac-equipment`  | `hvac-equipment`  | 设备族、USD BRep 投影、几何事件                            |
+| `hvac-linter/`                    | `texsys-hvac-linter`     | `hvac-linter`     | 领域静态规则                                               |
+| `hvac-formatter/`                 | `texsys-hvac-formatter`  | `hvac-formatter`  | 输入格式化与投影                                           |
+| `hvac-checks/`                    | `texsys-hvac-checks`     | `hvac-checks`     | 容量／通风／露点的 Python 设计校核                         |
+| `hvac-dynamics/`                  | `texsys-hvac-dynamics`   | `hvac-dynamics`   | 热水力、径向供回水配水、泵组调度与热瞬态                   |
+| `hvac-bom/`                       | `texsys-hvac-bom`        | `hvac-bom`        | 暖通来源适配、专业规则与视图                               |
+| `diagram/`                        | `texsys-diagram`         | `diagram`         | 通用绘图契约、图元解析、人工排版层、检查与导出             |
+| `diagram-elk/`                    | `texsys-diagram-elk`     | `diagram-elk`     | 锁定 ELK 解析、完整性校验与排版配置                        |
+| `hvac-diagram/`                   | `texsys-hvac-diagram`    | `hvac-diagram`    | 暖通投影、概念符号与系统图／原理图目标                     |
 
 依赖方向保持单向：通用 BOM 只依赖核心协议，专业适配器依赖通用内核和相应专业包；核心与通用 BOM 均不反向导入专业规则。新增领域包时，应同时提供独立版本、适用边界、测试和设计包清单，而不是将领域概念加入 SDL 核心。
 
@@ -57,7 +58,7 @@ Tex Studio 界面插件另通过 `texsys.studio` 入口发现。`studio-hvac/`�
 每份构造的 `specification.json` 记录尺寸、保护层、配筋和局部接口位置。`texsys_structure.concrete` 从规格生成分离的混凝土和钢筋 USD 几何，并检查配筋能否放进给定的保护层。钢筋以直线段和矩形箍筋示意，尺寸与配筋均为方案假设。锚固、弯钩、搭接、承载与抗震应由项目详图和专业验算确定。
 
 ```bash
-uv run --locked python -m texsys_structure.concrete \
+uv run --locked -m texsys_structure.concrete \
   packages/structure/src/library/modules/reinforced-concrete-beam/assets/specification.json --check
 ```
 

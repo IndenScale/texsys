@@ -16,6 +16,7 @@ members = [
     "texsys-datacenter-reference",
     "texsys-diagram",
     "texsys-diagram-elk",
+    "texsys-domain-rc",
     "texsys-electrical",
     "texsys-fire-protection",
     "texsys-hvac-bom",
@@ -1172,6 +1173,11 @@ requires-dist = [
     { name = "texsys", editable = "." },
     { name = "texsys-diagram", editable = "packages/diagram" },
 ]
+
+[[package]]
+name = "texsys-domain-rc"
+version = "0.1.0"
+source = { editable = "packages/domain-rc" }
 
 [[package]]
 name = "texsys-electrical"

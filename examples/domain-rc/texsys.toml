@@ -1,0 +1,32 @@
+schema_version = 1
+
+[project]
+name = "cdu-port-comparison"
+
+[layout]
+source = "src"
+assets = "assets"
+build = "build"
+
+[dependencies.domain-rc]
+path = "../../packages/domain-rc"
+version = "0.1.0"
+
+[build]
+default_targets = ["supply-lvs"]
+
+[build.targets.supply-intent]
+using = "domain-rc:schematic-netlist"
+scope = { schematic = "src/hydraulic.json" }
+output = "build/hydraulic/schematic-netlist.json"
+
+[build.targets.supply-installed]
+using = "domain-rc:physical-netlist"
+scope = { layout = "assets/hydraulic.usda" }
+output = "build/hydraulic/physical-netlist.json"
+
+[build.targets.supply-lvs]
+using = "domain-rc:lvs"
+dependencies = ["supply-intent", "supply-installed"]
+scope = { schematic_netlist = "build/hydraulic/schematic-netlist.json", physical_netlist = "build/hydraulic/physical-netlist.json" }
+output = "build/hydraulic/lvs.json"
