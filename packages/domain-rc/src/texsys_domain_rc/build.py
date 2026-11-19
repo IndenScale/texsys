@@ -11,11 +11,13 @@ from texsys.targets import Artifact, TargetDefinition, TargetResult
 from .clearance import read_clearance_profile
 from .federation import physical_federation
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, feeder_conductors, physical_netlist, schematic_netlist
+from .rack_coupling import rack_heat_coupling
 from .storage_transient import storage_network, storage_transient
 from .thermal import rack_heat_allocation
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:rack-heat-coupling": (rack_heat_coupling, ("federation", "power", "calorimetry")),
   "domain-rc:physical-federation": (physical_federation, ("spec", "netlists")),
   "domain-rc:feeder-conductors": (feeder_conductors, ("physical_netlist", "designations")),
   "domain-rc:storage-network": (storage_network, ("scene", "water_netlist")),

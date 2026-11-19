@@ -1,0 +1,10 @@
+{
+  "schema_version": 1, "kind": "rack-calorimetry", "scope": "liquid-cooled-row", "baseline": "coordinated-01",
+  "case": "full-load", "zone": "L01/rack-row", "frame": "room", "complete": true, "source": "合成量热记录与介质热容表",
+  "items": {
+    "IT-RACK-01": {"room_kw": 8, "outside_kw": 0, "circuits": {
+      "cold-plates": {"member": "secondary", "inlet": "rack.inlet", "outlet": "rack.outlet",
+        "mass_flow_in_to_out_kg_s": 1, "specific_heat_kj_kg_k": 4, "inlet_c": 24, "outlet_c": 32}
+    }}
+  }
+}

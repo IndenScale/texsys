@@ -6,22 +6,25 @@
 
 在项目中锁定 domain-rc 后，用命名目标声明 scope、上游依赖和输出。源文件位于项目源或资产目录；消费构建结果时显式写入 dependencies。示例在[机柜液冷接管](../../examples/domain-rc/texsys.toml)。
 
-| 目标                           | scope 输入                                                                 | 结果                                                         |
-| ------------------------------ | -------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| domain-rc:schematic-netlist    | schematic，领域原理接续 JSON                                               | 原理网表                                                     |
-| domain-rc:diagram-netlist      | drawing，Texsys 原理图 JSON；selection，模型摘要、专业接口种类映射及范围   | 原理图中所选端口的网表                                       |
-| domain-rc:airflow-boundaries   | scene，带分区和已标注开口的米制静态 USD                                    | 分区、共墙、已定位开口的两侧区域、面积及未决项               |
-| domain-rc:airflow-netlist      | boundaries，实施侧开口清单                                                 | 每区一个集总端口、每个开口一条接续的 HVAC 物理网表           |
-| domain-rc:zonal-pressure       | boundaries，实施侧开口清单；schedule，独立运行工况表                       | 各区压力、逐开口流量、逐区残差及指定压差的净送风量           |
-| domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                          | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
-| domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                 | 物理网表、来源摘要和未决端点                                 |
-| domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射       | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
-| domain-rc:feeder-conductors    | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表       | 各馈线具备的导体、功能冲突和标注未决的芯线                   |
-| domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表 | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元         |
-| domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                   | 每条水箱至末端热传递连接及其供回水路径                       |
-| domain-rc:storage-transient    | network，已提取热传递网表；inventory，水箱选型；schedule，失冷和恢复时序   | 分工况的逐段能量收支、首次供冷缺口和已确认时间范围           |
-| domain-rc:lvs                  | schematic_netlist、physical_netlist                                        | 缺接、多接、端口身份差异和无法判定项                         |
-| domain-rc:rack-heat-allocation | power，逐设备运行功率表；rejection，逐设备散热分配表                       | 同一工况下各设备的功率、空气侧与液侧等散热量、残差和缺项     |
+| 目标                           | scope 输入                                                                             | 结果                                                         |
+| ------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| domain-rc:schematic-netlist    | schematic，领域原理接续 JSON                                                           | 原理网表                                                     |
+| domain-rc:diagram-netlist      | drawing，Texsys 原理图 JSON；selection，模型摘要、专业接口种类映射及范围               | 原理图中所选端口的网表                                       |
+| domain-rc:airflow-boundaries   | scene，带分区和已标注开口的米制静态 USD                                                | 分区、共墙、已定位开口的两侧区域、面积及未决项               |
+| domain-rc:airflow-netlist      | boundaries，实施侧开口清单                                                             | 每区一个集总端口、每个开口一条接续的 HVAC 物理网表           |
+| domain-rc:zonal-pressure       | boundaries，实施侧开口清单；schedule，独立运行工况表                                   | 各区压力、逐开口流量、逐区残差及指定压差的净送风量           |
+| domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
+| domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
+| domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
+| domain-rc:feeder-conductors    | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表                   | 各馈线具备的导体、功能冲突和标注未决的芯线                   |
+| domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表             | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元         |
+| domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                               | 每条水箱至末端热传递连接及其供回水路径                       |
+| domain-rc:storage-transient    | network，已提取热传递网表；inventory，水箱选型；schedule，失冷和恢复时序               | 分工况的逐段能量收支、首次供冷缺口和已确认时间范围           |
+| domain-rc:lvs                  | schematic_netlist、physical_netlist                                                    | 缺接、多接、端口身份差异和无法判定项                         |
+| domain-rc:rack-heat-allocation | power，逐设备运行功率表；rejection，逐设备散热分配表                                   | 同一工况下各设备的功率、空气侧与液侧等散热量、残差和缺项     |
+| domain-rc:rack-heat-coupling   | federation，项目物理网表；power，逐端口输入功率；calorimetry，逐回路量热及其他散热记录 | 逐设备热量分配、已核对的安装端口、热量差额与未决观测         |
+
+同一设备的 A、B 端口分别记录工况输入功率，备用端口以显式零值表示。每条单相液路以有向质量流量（kg/s）、定压比热（kJ/(kg·K)）及两端温度（°C）计算显热功率。房间和其他边界的散热量独立给出，因而可以发现未闭合的热量。按机柜标识及已安装端口核对各输入，未决观测保留原因。运行 `texsys build -p examples/domain-rc --target rack-heat` 可复算 40 kW 输入、32 kW 液冷、8 kW 入室的合成案例。[输入与输出契约](assets/rack-coupling.schema.json)
 
 项目可将不同出图修订纳入同一协调基线。对照清单为每个成员给出 domain、scope、baseline，可选 netlist_digest 固定具体内容；各设备给出对照表出处、在成员中的实例 ID、要核对的端口、接口类型及是否要求已接线。来源有冲突的成员会保留未决，其余成员仍可独立核对。同一名称在不同成员中不自动建立接续。运行示例的默认构建可得到两份独立的 LVS 和一份项目物理网表。[联邦交换格式](assets/federation.schema.json) · [机柜电、水接口对照](../../examples/domain-rc/src/federation.json)
 

@@ -52,3 +52,9 @@ using = "domain-rc:physical-federation"
 dependencies = ["supply-installed", "power-installed"]
 scope = { spec = "src/federation.json", netlists = { secondary = "build/hydraulic/physical-netlist.json", distribution = "build/electrical/physical-netlist.json" } }
 output = "build/physical-federation.json"
+
+[build.targets.rack-heat]
+using = "domain-rc:rack-heat-coupling"
+dependencies = ["federation"]
+scope = { federation = "build/physical-federation.json", power = "assets/terminal-power.json", calorimetry = "assets/rack-calorimetry.json" }
+output = "build/thermal/rack-heat.json"
