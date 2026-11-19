@@ -23,6 +23,7 @@
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
 | domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
+| domain-rc:fuel-endurance | inventory，与实施场景绑定的油箱有效升数及供油机组；schedule，必验工况及各运行机组的 L/h | 各油箱的控制工况、储油时长、已知耗油给出的时长上界、缺失的工况或机组耗油 |
 | domain-rc:generator-ratings | scene，机组实施布置；catalog，产品额定资料、现场降额系数及来源 | 逐机组现场可用 kW、kVA、额定类别和所绑定的产品资料摘要 |
 | domain-rc:generator-load-study | ratings，已定位机组的现场额定；schedule，各机组分摊的有功负荷时序和平均时窗 | 每个工况已见的最大滑动平均 kW、对应时段、证据来源和覆盖完整性 |
 | domain-rc:distribution-loading | network，配电线路及端点依据；schedule，扩容前后各负荷的路径、相别及同期 kVA | 各段现状和新增 kVA、分相分布、偏差率及未决线路 |
@@ -87,6 +88,12 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 `generator-rating-catalog` 版本 1 用 `scene_digest` 和 `frame` 绑定实施场景。按安装机组 ID 在 `generators` 中给出额定类别 `rating_basis`（unlimited、500h 或 other）、产品资料出处 `source`、`rated_kw`、`rated_kva`、现场条件出处 `site_source` 及各自的 `site_factor_kw`、`site_factor_kva`。限时选型可给出产品运行上限 `product_annual_limit_hours`。两种容量分别降额；有功输出还受可用视在容量约束。
 
 `generator-load-schedule` 版本 1 用 `ratings_digest` 锁定额定交付物。每个 `cases` 条目声明 `source`、`duration_seconds`、`averaging_seconds`、`complete`，以及按时间排序的 `intervals`。每段以 `start_s`、`end_s`、`source` 和 `generator_kw` 给出分配给各机组的恒定 kW。缺失区间或机组读数时，仅在连续且有来源的时段内计算完整窗口，保留其起止秒数。项目提供平均时窗及并机分配依据。
+
+### 储油量与并发耗油工况
+
+`fuel-inventory` 版本 1 以 `frame`、`scene_digest` 绑定安装基线。每个 `tanks` 条目提供有效容积 `usable_liters` 及 `capacity_source`、供油机组数组 `generators` 及 `connection_source`。每台机组在所分析的工况中由一个固定油箱供油。`fuel-duty-schedule` 版本 1 以 `inventory_digest` 指定油箱资料，提供计划出处 `source`、必验工况数组 `required_cases` 和 `cases`。每个工况列出 `active_generators`、`fuel_liters_per_hour` 及耗油数据来源 `source`。耗油量按恒定工况折算，未计入途中的补油。
+
+各油箱分别累计同一工况内已确认的运行机组耗油量。以有效容积除以该流量得到 `hours_upper_bound`，缺测机组运行时会进一步缩短供油时长。必验工况的运行机组及其耗油完整时，交付控制工况 `limiting_case` 及 `observed_hours`。报告另列在全部必验工况中均未运行的备用机组。工程判据由条款或项目选定。
 
 ### 竖向承压接触
 
