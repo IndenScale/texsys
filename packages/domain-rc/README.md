@@ -27,6 +27,9 @@
 | domain-rc:power-dispatch | network，同版配电网络；schedule，按馈线标识指定供电份额和退出对象 | 各末端实际收到、各设备和线路承载的 kW 与 kVA，以及未送达的份额 |
 | domain-rc:feeder-conductors    | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表                   | 各馈线具备的导体、功能冲突和标注未决的芯线                   |
 | domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表             | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元         |
+| domain-rc:chilled-water-network | scene、water_netlist，同版布置及端口级水力物理网表 | 设备清单、供回水接续、场景与网表摘要 |
+| domain-rc:water-pressure | network、schedule，选定的安装管网和项目同时流量工况 | 正常及阀门关闭工况的管段流量、压降、节点残差、末端压差及裕量 |
+| domain-rc:terminal-pressure-check | study、requirements，研究及项目必验工况 | 项目验收结果与退出码，含缺失工况及已确认不足 |
 | domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                               | 每条水箱至末端热传递连接及其供回水路径                       |
 | domain-rc:storage-transient    | network，已提取热传递网表；inventory，水箱选型；schedule，失冷和恢复时序               | 分工况的逐段能量收支、首次供冷缺口和已确认时间范围           |
 | domain-rc:lvs                  | schematic_netlist、physical_netlist                                                    | 缺接、多接、端口身份差异和无法判定项                         |

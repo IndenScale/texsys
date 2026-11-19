@@ -5,7 +5,8 @@ from itertools import combinations
 
 from texsys.evidence import canonical_digest, file_digest
 
-from .hvac import room_pressure
+from .pressure_network import PressureUnresolved as UnresolvedAirflow
+from .pressure_network import solve_pressures
 from .netlist import physical_netlist
 from .usd_geometry import open_scene, world_box
 
@@ -129,43 +130,6 @@ def airflow_netlist(geometry):
   return result
 
 
-class UnresolvedAirflow(ValueError):
-  """A pressure result requires additional case or boundary evidence."""
-
-
-def _solve(edges, nets, references):
-  """Iterate local mass balances. A converged solution must satisfy every nodal residual."""
-  incident = {key: {} for key in nets}
-  for key, edge in edges.items():
-    a, b = edge["ends"]
-    for zone, neighbor in ((a, b), (b, a)):
-      if zone in nets and edge["coefficient_m3_h_pa_n"] > 0:
-        incident[zone][key] = neighbor
-  anchored = set(references)
-  while reached := {zone for zone in nets.keys() - anchored if anchored.intersection(incident[zone].values())}:
-    anchored.update(reached)
-  if missing := nets.keys() - anchored:
-    raise UnresolvedAirflow(f"区域没有连至定压边界的有效开口：{sorted(missing)}")
-  pressures = {**references, **dict.fromkeys(nets, references[OUTSIDE])}
-  for _ in range(2000):
-    for zone in sorted(nets):
-      local = {key: {**edges[key], "pressure_pa": pressures[other]} for key, other in incident[zone].items()}
-      pressures[zone], _, _ = room_pressure(nets[zone], local)
-    flows = {}
-    exchange = {zone: [] for zone in pressures}
-    for key, edge in edges.items():
-      a, b = edge["ends"]
-      delta = pressures[a]-pressures[b]
-      flows[key] = math.copysign(edge["coefficient_m3_h_pa_n"] * abs(delta)**edge["exponent"], delta)
-      exchange[a].append(flows[key])
-      exchange[b].append(-flows[key])
-    outgoing = {zone: math.fsum(parts) for zone, parts in exchange.items()}
-    residuals = {zone: outgoing[zone]-duty for zone, duty in nets.items()}
-    if all(abs(value) <= max(1e-6, abs(nets[zone])*1e-9) for zone, value in residuals.items()):
-      return pressures, flows, outgoing, residuals
-  raise UnresolvedAirflow("多区压力迭代未达到逐区风量守恒容差")
-
-
 def _solve_case(geometry, case):
   zones, openings = geometry["zones"], geometry["openings"]
   if geometry["unresolved"] or geometry["complete"] is not True or case.get("complete") is not True:
@@ -199,7 +163,7 @@ def _solve_case(geometry, case):
       raise ValueError("送、回、排风量应为非负数")
     flows[zone] = flow
     nets[zone] = math.fsum((flow["supply"], -flow["return"], -flow["exhaust"]))
-  pressures, leakage, outgoing, residuals = _solve(edges, nets, references)
+  pressures, leakage, outgoing, residuals = solve_pressures(edges, nets, references)
   rows = {}
   for zone, record in sorted(duties.items()):
     peers = {**zones[zone]["neighbors"], OUTSIDE: None}
@@ -216,7 +180,7 @@ def _solve_case(geometry, case):
       remaining = {k: v for k, v in nets.items() if k != zone}
       row["target_outdoor_pa"] = target
       try:
-        _, _, target_out, _ = _solve(edges, remaining, {**references, zone: references[OUTSIDE]+target})
+        _, _, target_out, _ = solve_pressures(edges, remaining, {**references, zone: references[OUTSIDE]+target})
         row["required_net_mechanical_m3_h"] = target_out[zone]
       except UnresolvedAirflow as exc:
         row["target_unresolved"] = str(exc)

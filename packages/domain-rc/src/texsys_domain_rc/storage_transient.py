@@ -2,12 +2,11 @@
 
 import math
 
-from texsys.evidence import canonical_digest, file_digest
+from texsys.evidence import canonical_digest
 
 from .hydraulic import round_trip, terminal_network
 from .thermal import stored_energy_kwh
-from .usd_geometry import open_scene, world_box
-from .usd_layout import read_port_layout
+from .water_network import chilled_water_network
 
 
 class MissingStorageEvidence(ValueError):
@@ -51,56 +50,13 @@ def tank_observation(key, prim, bounds, levels, capacity):
 
 def storage_network(scene, hydraulic):
   """One possible sensible-cooling transfer per tank/terminal with an installed round trip."""
-  from pxr import Usd
-
-  stage = open_scene(scene)
-  root = stage.GetDefaultPrim()
-  if stage.GetRootLayer().ListAllTimeSamples():
-    raise ValueError("蓄冷实施场景须为静态")
-  digest = file_digest(scene)
-  header = {key: _text(root.GetCustomDataByKey(key)) for key in ("scope", "baseline", "frame")}
-  nodes, segments, issues = {}, {}, []
-  for prim in Usd.PrimRange(root):
-    role = prim.GetCustomDataByKey("role")
-    if role not in ("chilled-water-node", "chilled-water-segment"):
-      continue
-    key = _text(prim.GetCustomDataByKey("identity"))
-    if key in nodes or key in segments:
-      raise ValueError(f"重复的冷冻水构件 {key}")
-    if role == "chilled-water-node":
-      nodes[key] = {"kind": _text(prim.GetCustomDataByKey("nodeKind")), "prim": str(prim.GetPath()), "bounds_m": world_box(prim)}
-    else:
-      circuit = prim.GetCustomDataByKey("circuit")
-      if circuit not in ("supply", "return"):
-        raise ValueError(f"{key} 未声明管段用途")
-      segments[key] = circuit
-  if (hydraulic.get("kind") != "domain-netlist" or hydraulic.get("origin") != "physical"
-      or hydraulic.get("domain") != "hydraulic" or hydraulic.get("granularity") != "port"
-      or type(hydraulic.get("schema_version")) is not int or hydraulic["schema_version"] != 1):
-    raise ValueError("热传递提取需要端口级水力物理网表")
-  if (hydraulic.get("scope"), hydraulic.get("baseline"), hydraulic.get("sources", {}).get("layout", {}).get("digest")) != (
-      header["scope"], header["baseline"], digest):
-    issues.append("水力网表与蓄冷场景的范围、基线或来源摘要不一致")
-  if (hydraulic.get("complete") is not True or hydraulic.get("unresolved") or root.GetCustomDataByKey("chilledWaterInventoryComplete") is not True
-      or set(hydraulic["connections"]) != segments.keys()):
-    issues.append("管段、设备或实施端接清单未确认完整")
+  network = chilled_water_network(scene, hydraulic)
+  nodes, topology, issues = network["nodes"], network["topology"], network["unresolved"]
   stores = {k: n for k, n in nodes.items() if n["kind"] == "storage"}
   loads = {k: n for k, n in nodes.items() if n["kind"] == "terminal"}
   junctions = {k for k, n in nodes.items() if n["kind"] == "junction"}
   ports = {k: {"instance": k, "interface": "sensible-cooling"} for k in stores.keys() | loads.keys()}
   links = {}
-  topology = {"supply": {}, "return": {}}
-  if not issues:
-    layout = read_port_layout(scene)
-    for key, conn in hydraulic["connections"].items():
-      ends = [hydraulic["ports"][p]["instance"] for p in conn["ports"]]
-      if len(ends) != 2 or not all(end in nodes for end in ends):
-        raise ValueError(f"{key} 的实施端接引用未知设备")
-      for placed, owner in zip(layout["routes"][key]["ends"], ends, strict=True):
-        low, high = nodes[owner]["bounds_m"]
-        if not all(a-1e-6 <= x <= b+1e-6 for x, a, b in zip(placed["xyz_m"], low, high, strict=True)):
-          issues.append(f"{key} 的管段端点位于 {owner} 的设备包络之外")
-      topology[segments[key]][key] = ends
   if not issues:
     for store in sorted(stores):
       for load in sorted(loads):
@@ -110,7 +66,7 @@ def storage_network(scene, hydraulic):
           links[str(len(links)+1)] = {"ports": [store, load], "evidence": stores[store]["prim"],
                                       "supply": supply, "return": returned}
   return {"kind": "domain-netlist", "schema_version": 1, "origin": "physical", "granularity": "port", "domain": "thermal",
-          **header, "scene_digest": digest, "source_digest": canonical_digest(hydraulic), "complete": not issues,
+          **{k: network[k] for k in ("scope", "baseline", "frame", "scene_digest")}, "source_digest": network["water_netlist_digest"], "complete": not issues,
           "unresolved": [{"reason": msg} for msg in issues], "ports": ports, "connections": links, "stores": stores, "terminals": loads,
           "hydraulic_topology": topology, "junctions": sorted(junctions)}
 

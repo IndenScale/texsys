@@ -21,9 +21,14 @@ from .rack_coupling import rack_heat_coupling
 from .storage_transient import storage_network, storage_transient
 from .tailwater import extract_drainage_paths, tailwater_study
 from .thermal import rack_heat_allocation
+from .water_network import chilled_water_network
+from .water_pressure import pressure_check, water_pressure
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:chilled-water-network": (chilled_water_network, ("scene", "water_netlist")),
+  "domain-rc:terminal-pressure-check": (pressure_check, ("study", "requirements")),
+  "domain-rc:water-pressure": (water_pressure, ("network", "schedule")),
   "domain-rc:bearing-contacts": (bearing_contacts, ("scene", "selection")),
   "domain-rc:cooling-redistribution": (cooling_redistribution, ("network", "plan", "performance", "study")),
   "domain-rc:cooling-service-netlist": (cooling_service_netlist, ("scene", "selection")),
