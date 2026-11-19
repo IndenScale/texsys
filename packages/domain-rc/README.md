@@ -23,6 +23,8 @@
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
 | domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
+| domain-rc:generator-ratings | scene，机组实施布置；catalog，产品额定资料、现场降额系数及来源 | 逐机组现场可用 kW、kVA、额定类别和所绑定的产品资料摘要 |
+| domain-rc:generator-load-study | ratings，已定位机组的现场额定；schedule，各机组分摊的有功负荷时序和平均时窗 | 每个工况已见的最大滑动平均 kW、对应时段、证据来源和覆盖完整性 |
 | domain-rc:distribution-loading | network，配电线路及端点依据；schedule，扩容前后各负荷的路径、相别及同期 kVA | 各段现状和新增 kVA、分相分布、偏差率及未决线路 |
 | domain-rc:power-dispatch | network，同版配电网络；schedule，按馈线标识指定供电份额和退出对象 | 各末端实际收到、各设备和线路承载的 kW 与 kVA，以及未送达的份额 |
 | domain-rc:feeder-conductors    | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表                   | 各馈线具备的导体、功能冲突和标注未决的芯线                   |
@@ -79,6 +81,12 @@ uv run --locked texsys lock -p examples/domain-rc --check
 uv run --locked texsys build -p examples/domain-rc
 uv run --locked texsys package test domain-rc -p examples/domain-rc
 ```
+
+### 发电机额定与工况时序
+
+`generator-rating-catalog` 版本 1 用 `scene_digest` 和 `frame` 绑定实施场景。按安装机组 ID 在 `generators` 中给出额定类别 `rating_basis`（unlimited、500h 或 other）、产品资料出处 `source`、`rated_kw`、`rated_kva`、现场条件出处 `site_source` 及各自的 `site_factor_kw`、`site_factor_kva`。限时选型可给出产品运行上限 `product_annual_limit_hours`。两种容量分别降额；有功输出还受可用视在容量约束。
+
+`generator-load-schedule` 版本 1 用 `ratings_digest` 锁定额定交付物。每个 `cases` 条目声明 `source`、`duration_seconds`、`averaging_seconds`、`complete`，以及按时间排序的 `intervals`。每段以 `start_s`、`end_s`、`source` 和 `generator_kw` 给出分配给各机组的恒定 kW。缺失区间或机组读数时，仅在连续且有来源的时段内计算完整窗口，保留其起止秒数。项目提供平均时窗及并机分配依据。
 
 ### 竖向承压接触
 

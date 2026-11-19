@@ -16,6 +16,7 @@ from .cooling_service import cooling_dispatch, cooling_service_netlist
 from .distribution_loading import distribution_loading, power_dispatch
 from .equipment_clearance import equipment_clearances
 from .federation import physical_federation
+from .generator_duty import generator_load_study, generator_ratings
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, feeder_conductors, physical_netlist, schematic_netlist
 from .rack_coupling import rack_heat_coupling
 from .storage_transient import storage_network, storage_transient
@@ -26,6 +27,8 @@ from .water_pressure import pressure_check, water_pressure
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:generator-ratings": (generator_ratings, ("scene", "catalog")),
+  "domain-rc:generator-load-study": (generator_load_study, ("ratings", "schedule")),
   "domain-rc:chilled-water-network": (chilled_water_network, ("scene", "water_netlist")),
   "domain-rc:terminal-pressure-check": (pressure_check, ("study", "requirements")),
   "domain-rc:water-pressure": (water_pressure, ("network", "schedule")),
