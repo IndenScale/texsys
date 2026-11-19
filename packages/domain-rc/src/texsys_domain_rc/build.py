@@ -11,8 +11,12 @@ from texsys.targets import Artifact, TargetDefinition, TargetResult
 from .clearance import read_clearance_profile
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, physical_netlist, schematic_netlist
 from .thermal import rack_heat_allocation
+from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:airflow-boundaries": (read_airflow_boundaries, ("scene",)),
+  "domain-rc:airflow-netlist": (airflow_netlist, ("boundaries",)),
+  "domain-rc:zonal-pressure": (airflow_study, ("boundaries", "schedule")),
   "domain-rc:clearance-profile": (read_clearance_profile, ("scene", "route")),
   "domain-rc:schematic-netlist": (schematic_netlist, ("schematic",)),
   "domain-rc:diagram-netlist": (diagram_netlist, ("drawing", "selection")),

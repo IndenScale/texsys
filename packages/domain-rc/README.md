@@ -10,6 +10,9 @@
 | ------------------------------ | -------------------------------------------------------------------------- | ---------------------------------------------------------- |
 | domain-rc:schematic-netlist    | schematic，领域原理接续 JSON                                               | 原理网表                                                   |
 | domain-rc:diagram-netlist      | drawing，Texsys 原理图 JSON；selection，模型摘要、专业接口种类映射及范围   | 原理图中所选端口的网表                                     |
+| domain-rc:airflow-boundaries   | scene，带分区和已标注开口的米制静态 USD                                    | 分区、共墙、已定位开口的两侧区域、面积及未决项             |
+| domain-rc:airflow-netlist      | boundaries，实施侧开口清单                                                 | 每区一个集总端口、每个开口一条接续的 HVAC 物理网表         |
+| domain-rc:zonal-pressure       | boundaries，实施侧开口清单；schedule，独立运行工况表                       | 各区压力、逐开口流量、逐区残差及指定压差的净送风量         |
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                          | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性 |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                 | 物理网表、来源摘要和未决端点                               |
 | domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表 | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元       |
@@ -19,6 +22,10 @@
 端口交换格式见[JSON Schema](assets/netlist-contract.json)。USD 适配器从默认 Prim 读取 schema_version、scope、domain、baseline、frame、complete。端口 Prim 使用 rcRole=port、identity、instance 和 interface；其局部原点经过世界变换后给出配接点。路由采用一条 linear BasisCurves，并标记 rcRole=route 和 identity。每端可使用 startPort / endPort 显式端接，或使用带 start / end 前缀的 Joint、Interface、ToleranceM 声明点配接。多个候选保留为未决。[输入场景](../../examples/domain-rc/assets/hydraulic.usda)
 
 电缆端接表采用 `cable-terminations` v1，与布置共享 domain、scope、baseline 和 frame。每条馈线的 cores 按全范围唯一芯号记录两个端子，次序与实施侧路由首末点一致。端子未知时填 null，未获得整条馈线的芯线清单时保留未决。馈线可选的 `feed_end` 为 0 或 1，供固定送电方向的工况研究使用。缺方向仍可比较无向安装接续。芯线级差异带有图元、馈线和端接表路径；并行同端接续有计数差异时列出全部候选记录。
+
+气流模型从 `ClassifiedSpaces` 的正交房间识别垂直共墙。每个实施开口以一个垂直薄盒标记，`rcRole=airflow-opening`，并给出 identity、zone、normal（±x 或 ±y）和 boundaryKind（interior 或 exterior）。薄盒中心须在所指面上，矩形须完全落入该面；室内开口的另一侧从共墙识别。室外开口须显式标注。根对象给出 frame、baseline、spaceUsesComplete、airflowOpeningsComplete。仅有几何邻接的房间可以比较压差，开口记录决定模型中的空气交换。
+
+`airflow-cases` 按工况登记机械送回排风量（m³/h）、定压区域及室外压力（Pa），以及各开口在该状态下有来源的漏风系数和指数。正流量从开口记录的第一个区域流向第二个区域。多个未知区域共同求解，每个自由压力区须通过有效路径连至定压边界；逐区残差达到容差后才交付数值结果。给定目标室外压差时固定该区压力，重新求解其余区域以得到所需净送风量。开口面积用于核对布置，系数取自独立工况资料。[气流交换 Schema](assets/zonal-airflow.schema.json)
 
 直线路线剖面以米为单位，保存通道、门洞和障碍的世界坐标包络，允许多个设备运输任务共用一次提取。通道净宽取连续可通行的地面带宽。运输宽度还需考虑同一设备在给定高度下能否沿固定横向位置直线平移；门洞和架空障碍可成为控制位置。参考底标高取沿线通道与开口的最高底面。成果记录源场景摘要与路线标识。转弯、坡道、轮压与搬运工艺由对应模型校核。[直线剖面交换格式](assets/clearance-profile.schema.json)
 
