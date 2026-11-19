@@ -13,7 +13,10 @@
       "properties": {
         "scope": { "$ref": "#/definitions/text" }, "baseline": { "$ref": "#/definitions/text" },
         "domain": { "enum": ["spatial", "electrical", "thermal", "hydraulic", "hvac"] },
-        "netlist_digest": { "$ref": "#/definitions/text" }
+        "netlist_digest": { "$ref": "#/definitions/text" }, "schematic_digest": { "$ref": "#/definitions/text" },
+        "lvs_basis": { "type": "object", "properties": {
+          "schematic_source": { "$ref": "#/definitions/text" }, "physical_source": { "$ref": "#/definitions/text" }
+        } }
       }
     },
     "port": {
@@ -72,7 +75,7 @@
     {
       "required": ["assets"],
       "properties": {
-        "kind": { "const": "federation-spec" },
+        "kind": { "const": "federation-spec" }, "lvs_inventory_complete": { "type": "boolean" },
         "members": { "type": "object", "minProperties": 1, "additionalProperties": { "$ref": "#/definitions/selection" } },
         "assets": { "type": "object", "additionalProperties": { "$ref": "#/definitions/asset" } }
       }

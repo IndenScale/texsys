@@ -1,9 +1,11 @@
 {
   "schema_version": 1, "kind": "federation-spec", "scope": "liquid-cooled-row", "baseline": "coordinated-01",
-  "source": "合成项目的协调发图清单",
+  "source": "合成项目的协调发图清单", "lvs_inventory_complete": true,
   "members": {
-    "secondary": {"domain": "hydraulic", "scope": "secondary-cooling", "baseline": "design-A"},
-    "distribution": {"domain": "electrical", "scope": "rack-feeds", "baseline": "switchboard-B"}
+    "secondary": {"domain": "hydraulic", "scope": "secondary-cooling", "baseline": "design-A",
+      "lvs_basis": {"schematic_source": "合成水力原理端接表", "physical_source": "合成安装管口记录"}},
+    "distribution": {"domain": "electrical", "scope": "rack-feeds", "baseline": "switchboard-B",
+      "lvs_basis": {"schematic_source": "合成双回路设计端接表", "physical_source": "合成机柜安装端接记录"}}
   },
   "assets": {
     "IT-RACK-01": {

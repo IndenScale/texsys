@@ -58,3 +58,9 @@ using = "domain-rc:rack-heat-coupling"
 dependencies = ["federation"]
 scope = { federation = "build/physical-federation.json", power = "assets/terminal-power.json", calorimetry = "assets/rack-calorimetry.json" }
 output = "build/thermal/rack-heat.json"
+
+[build.targets.project-lvs]
+using = "domain-rc:project-lvs"
+dependencies = ["supply-intent", "supply-installed", "power-intent", "power-installed"]
+scope = { spec = "src/federation.json", schematics = { secondary = "build/hydraulic/schematic-netlist.json", distribution = "build/electrical/schematic-netlist.json" }, netlists = { secondary = "build/hydraulic/physical-netlist.json", distribution = "build/electrical/physical-netlist.json" } }
+output = "build/project-lvs.json"

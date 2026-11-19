@@ -23,6 +23,7 @@ from .flow_capacity import airflow_capacity
 from .fuel_endurance import fuel_endurance
 from .generator_duty import generator_load_study, generator_ratings
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, feeder_conductors, physical_netlist, schematic_netlist
+from .project_lvs import project_lvs
 from .rack_coupling import rack_heat_coupling
 from .storage_transient import storage_network, storage_transient
 from .tailwater import extract_drainage_paths, tailwater_study
@@ -57,6 +58,7 @@ OPERATIONS = {
   "domain-rc:drainage-paths": (extract_drainage_paths, ("installation",)),
   "domain-rc:tailwater-study": (tailwater_study, ("paths", "schedule")),
   "domain-rc:rack-heat-coupling": (rack_heat_coupling, ("federation", "power", "calorimetry")),
+  "domain-rc:project-lvs": (project_lvs, ("spec", "schematics", "netlists")),
   "domain-rc:physical-federation": (physical_federation, ("spec", "netlists")),
   "domain-rc:feeder-conductors": (feeder_conductors, ("physical_netlist", "designations")),
   "domain-rc:storage-network": (storage_network, ("scene", "water_netlist")),
@@ -122,10 +124,10 @@ def _inputs(context):
     if key == "route":
       documents.append(context.scope[key])
       continue
-    if key == "netlists":
+    if key in ("netlists", "schematics"):
       entries = context.scope[key]
       if not isinstance(entries, dict) or any(not isinstance(name, str) or not name.strip() for name in entries):
-        raise ValueError("netlists must map member IDs to project-relative paths.")
+        raise ValueError(f"{key} must map member IDs to project-relative paths.")
       members, sources[key] = {}, {}
       for name, value in sorted(entries.items()):
         try:

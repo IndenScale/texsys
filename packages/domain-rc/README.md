@@ -24,6 +24,7 @@
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
 | domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
+| domain-rc:project-lvs | spec，已签发的端口清单；schematics 与 netlists，各成员的原理与实施网表 | 按资产和成员归集指定端口的一致、差异、未决数量及接续证据 |
 | domain-rc:fuel-endurance | inventory，与实施场景绑定的油箱有效升数及供油机组；schedule，必验工况及各运行机组的 L/h | 各油箱的控制工况、储油时长、已知耗油给出的时长上界、缺失的工况或机组耗油 |
 | domain-rc:ups-discharge-curves | scene，实际 UPS 图元；catalog，产品交流输出放电曲线；selection，逐台选型及电池运行条件 | 按 UPS 交付适用的曲线点、工况、安装及产品依据，另列未决设备 |
 | domain-rc:generator-ratings | scene，机组实施布置；catalog，产品额定资料、现场降额系数及来源 | 逐机组现场可用 kW、kVA、额定类别和所绑定的产品资料摘要 |
@@ -142,3 +143,5 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 几何模块 `quarter_turn.overlap_angles(length, width, local_bounds, tolerance)` 计算矩形货物绕底面中心旋转四分之一圈时，与固定正交矩形重叠的角段。坐标原点为转轴，第一、第二轴分别指向运动的进向和出向，单位为米。结果按度给出临界角和可复核的内部姿态。调用方提供竖向交叠、所在层、货物包络和净空清单。由四个分离轴上的投影等式求出临界角，可识别两个整数角度之间的短碰撞。[多边形裁剪对照算例](tests/test_quarter_turn.py)
 
 冷却水补水计算 `makeup_endurance` 接受各水箱的有效容积（m³）、各入口的同时需求（m³/h）及有向支路的能力（m³/h）。在市政补水中断、阀位与需求恒定的工况下，以管网流量分配核算所有入口能同时得到所需补水的最长时间。输出含各弧累计输水量及限制时长的割集；可用不同的支路能力假设分别计算时间下界和上界。[领域算法](src/texsys_domain_rc/makeup_reserve.py) · [独立割集与水量守恒校验](tests/test_makeup_reserve.py)
+
+项目端口核对可运行 `texsys build -p examples/domain-rc --target project-lvs`。清单复用联邦的设备、专业编号、端口和修订选择。成员的 `lvs_basis` 记录独立的设计与实施接续资料，`schematic_digest` 与 `netlist_digest` 可分别固定交付版本。由项目声明 `lvs_inventory_complete` 并为每个选定成员列出端口后，报告才计算比例。同一专业、范围和修订下的同一端口只能列一次。独立性由项目根据实际资料确认，工具可识别同源声明及交付物中可见的相同接续源摘要。`conclusive_fraction` 计入一致和确认差异，`matched_fraction` 只计一致。部分网表中的已知错接仍可举证；端口全部接续尚无完整清单时，其余端口保持未决。未列入范围的端口差异可在成员的完整 LVS 结果中查阅。[清单样例](../../examples/domain-rc/src/federation.json) · [报告格式](assets/project-lvs.schema.json)
