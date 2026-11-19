@@ -1,6 +1,7 @@
 """Shared metre/Z-up scene and orthogonal world-box readers."""
 
 import math
+from itertools import pairwise
 
 
 def open_scene(path):
@@ -35,3 +36,21 @@ def world_box(prim):
   if not all(math.isfinite(a) and math.isfinite(b) and a < b for a, b in zip(low, high, strict=True)):
     raise ValueError(f"{prim.GetPath()} 的几何范围无效")
   return low, high
+
+
+def world_polyline(prim, cache):
+  from pxr import UsdGeom
+
+  curve = UsdGeom.BasisCurves(prim)
+  if not curve or curve.GetTypeAttr().Get() != "linear" or curve.GetWrapAttr().Get() != "nonperiodic":
+    raise ValueError(f"{prim.GetPath()} 须为非闭合线性 USD 曲线")
+  local = curve.GetPointsAttr().Get()
+  if local is None or len(local) < 2 or list(curve.GetCurveVertexCountsAttr().Get() or ()) != [len(local)]:
+    raise ValueError(f"{prim.GetPath()} 须包含一根有序中心线")
+  matrix = cache.GetLocalToWorldTransform(prim)
+  points = [tuple(matrix.Transform(point)) for point in local]
+  if not all(math.isfinite(value) for point in points for value in point):
+    raise ValueError(f"{prim.GetPath()} 含无效坐标")
+  if any(math.dist(a, b) <= 1e-6 for a, b in pairwise(points)):
+    raise ValueError(f"{prim.GetPath()} 含零长段")
+  return points

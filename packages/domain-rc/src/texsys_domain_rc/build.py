@@ -10,6 +10,8 @@ from texsys.targets import Artifact, TargetDefinition, TargetResult
 
 from .clearance import read_clearance_profile
 from .cooling_performance import cooling_performance
+from .cooling_redistribution import cooling_redistribution
+from .cooling_service import cooling_dispatch, cooling_service_netlist
 from .distribution_loading import distribution_loading, power_dispatch
 from .equipment_clearance import equipment_clearances
 from .federation import physical_federation
@@ -21,6 +23,9 @@ from .thermal import rack_heat_allocation
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:cooling-redistribution": (cooling_redistribution, ("network", "plan", "performance", "study")),
+  "domain-rc:cooling-service-netlist": (cooling_service_netlist, ("scene", "selection")),
+  "domain-rc:cooling-dispatch": (cooling_dispatch, ("network", "plan", "schedule")),
   "domain-rc:equipment-clearances": (equipment_clearances, ("scene", "selection")),
   "domain-rc:cooling-performance": (cooling_performance, ("catalog", "conditions")),
   "domain-rc:power-dispatch": (power_dispatch, ("network", "schedule")),

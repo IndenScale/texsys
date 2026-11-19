@@ -42,3 +42,14 @@ def room_pressure(net, boundaries):
   if abs(residual) > max(1e-6, abs(net) * 1e-9):
     raise ValueError("压力求解的风量残差超限")
   return pressure, leakage, residual
+
+
+def parallel_capacities(ratings, basic_units, outage_units):
+  """Independent, simultaneously available units, all rated at the same boundary and in the same units."""
+  if type(basic_units) is not int or basic_units < 1 or type(outage_units) is not int or not 0 <= outage_units <= basic_units:
+    raise ValueError("Invalid design or outage unit count.")
+  if any(type(v) not in (float, int) or not math.isfinite(v) or v <= 0 for v in ratings.values()):
+    raise ValueError("Parallel ratings must be finite positive quantities.")
+  capacities = sorted(((v, k) for k, v in ratings.items()), reverse=True)
+  return {"count": len(ratings), "normal": math.fsum(ratings.values()), "basic": math.fsum(v for v, _ in capacities[:basic_units]),
+          "remaining": math.fsum(v for v, _ in capacities[outage_units:]), "unavailable": [k for _, k in capacities[:outage_units]]}
