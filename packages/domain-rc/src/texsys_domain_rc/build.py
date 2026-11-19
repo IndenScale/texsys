@@ -8,6 +8,7 @@ from texsys.packages import TexsysPackage
 from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
+from .planar_surface import planar_surface_study
 from .bearing_contacts import bearing_contacts
 from .clearance import read_clearance_profile
 from .cooling_performance import cooling_performance
@@ -36,6 +37,7 @@ OPERATIONS = {
   "domain-rc:chilled-water-network": (chilled_water_network, ("scene", "water_netlist")),
   "domain-rc:terminal-pressure-check": (pressure_check, ("study", "requirements")),
   "domain-rc:water-pressure": (water_pressure, ("network", "schedule")),
+  "domain-rc:planar-surface-study": (planar_surface_study, ("scene", "sections", "schedule")),
   "domain-rc:bearing-contacts": (bearing_contacts, ("scene", "selection")),
   "domain-rc:cooling-redistribution": (cooling_redistribution, ("network", "plan", "performance", "study")),
   "domain-rc:cooling-service-netlist": (cooling_service_netlist, ("scene", "selection")),

@@ -107,3 +107,9 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 `domain-rc:bearing-contacts` 接受米制、Z 向上的展平场景 `scene` 与 `selection`。选择文件采用 `bearing-layout` 版本 1，包含场景的 `frame`、`scene_digest`、承载设备和楼板分区的 ID 到 USD 路径映射 `assets`、`zones`，以及每个支座的路径和设备归属 `pads[id] = {prim, asset}`。选中的对象使用世界坐标下正交的实心包络。
 
 每个已确认的支座须在顶部与指定设备接触、在底部完整落于唯一分区。结果记录设备、分区、水平承压面的两个世界角点和面积（m²），另列悬空、部分接触、跨区或未定位的对象。几何提取适用于选定的承压面，反力、工况、材料和结构承载限值由下游项目提供。
+
+### 平壁内表面温度
+
+`domain-rc:planar-surface-study` 接受米制场景 `scene`、版本 1 的断面资料 `sections`（`kind=planar-sections`）和工况表 `schedule`（`kind=surface-boundaries`）。断面资料用 `scene_digest`、`frame` 绑定场景。`faces` 以构件 ID 索引，每项提供房间 `room`、场景路径 `prim`、确认整块面片适用一维稳态近似的 `one_dimensional_basis`，以及材料层 `layers`。每层记录 `material`、`source`、`thickness_m` 和 `conductivity_w_mk`。实际构造层厚度取项目断面资料。
+
+工况表以 `sections_digest` 选定断面资料的规范化 JSON 摘要。`rooms[房间][工况]` 提供 `source`、空气干球与露点 `air_c`、`dew_point_c`；`boundaries[面片]` 提供 `source`、对侧空气温度 `opposite_air_c` 与两侧表面换热热阻 `inside_film_m2k_w`、`opposite_film_m2k_w`。对侧也可给出有出处的界面温度 `opposite_surface_c`；此时传热止于该界面，省略对侧空气和表面热阻。计算将边界表面热阻与各层厚度／导热系数串联，热流向对侧为正，内表面温度等于本侧空气温度减去热流密度与本侧表面热阻之积。报告保存逐层热阻、边界、热流、内表面温度及未决面片。此模型用于具有独立适用依据的均匀平壁断面。局部热桥、土壤侧边界温度和瞬态工况需要相应专项依据。
