@@ -7,6 +7,7 @@ from texsys.evidence import canonical_digest
 
 from .netlist import _table, _text
 from .pressure_network import PressureUnresolved, solve_pressures
+from .water_observations import compare_observations
 
 
 def _sourced(record):
@@ -158,7 +159,10 @@ def _case(network, case):
   statuses = {r["status"] for r in rows.values()}
   status = ("fail" if "fail" in statuses else "indeterminate" if "indeterminate" in statuses else
             "pass" if "pass" in statuses else "not-applicable")
-  return {"status": status, "source": case["source"], "pressure_datum": case["pressure_datum"], "plant_balance": plant_balance, "circuits": circuits, "terminals": rows,
+  operating_point = {"pipe_states": {k: v.get("state") for k, v in states.items()},
+                     "terminal_flow_lps": {k: v.get("flow_lps") for k, v in loads.items()},
+                     **{f"plant_{side}_kpa": {k: v.get(f"{side}_kpa") for k, v in plants.items()} for side in pipes}}
+  return {"status": status, "operating_point": operating_point, "source": case["source"], "pressure_datum": case["pressure_datum"], "plant_balance": plant_balance, "circuits": circuits, "terminals": rows,
           "least_measured_margin_terminal": min(ranked)[1] if ranked else None}
 
 
@@ -183,19 +187,26 @@ def water_pressure(network, schedule):
           "schedule_digest": canonical_digest(schedule), "cases": cases, "unresolved": issues}
 
 
-def _supported_terminal(row):
-  if not _sourced(row) or type(row.get("flow_lps")) not in (int, float) or not math.isfinite(row["flow_lps"]):
-    return False
-  if row["flow_lps"] == 0:
-    return row.get("status") == "not-applicable"
-  if row["flow_lps"] < 0 or row.get("status") != "pass" or row.get("isolated_circuits") or row.get("unresolved"):
-    return False
+def _terminal_evidence(key, row, case):
+  if not isinstance(row, dict) or not _sourced(row) or type(row.get("flow_lps")) not in (int, float) or not math.isfinite(row["flow_lps"]):
+    return "indeterminate"
+  if row["flow_lps"] == 0 and row.get("status") == "not-applicable":
+    return "not-applicable"
+  if row["flow_lps"] <= 0:
+    return "indeterminate"
+  if any(key in case.get("circuits", {}).get(side, {}).get("isolated", []) for side in row.get("isolated_circuits", [])
+         if side in ("supply", "return")):
+    return "fail"
   observed, required = row.get("available_dp_kpa"), row.get("minimum_dp_kpa")
-  return (all(type(v) in (int, float) and math.isfinite(v) for v in (observed, required))
-          and required >= 0 and observed >= required - 1e-6)
+  if (row.get("isolated_circuits") or row.get("unresolved") or not all(type(v) in (int, float) and math.isfinite(v)
+                                                                      for v in (observed, required)) or required < 0):
+    return "indeterminate"
+  if observed < required - 1e-6:
+    return "fail"
+  return "pass" if row.get("status") == "pass" else "indeterminate"
 
 
-def pressure_check(study, plan):
+def _design_check(study, plan):
   """Independent project decision on named duties, traceable to the chosen schedule."""
   result = {"kind": "terminal-pressure-check", "schema_version": 1, "domain": "hydraulic",
             "status": "indeterminate", "source": plan.get("source"), "schedule_digest": plan.get("schedule_digest"),
@@ -216,17 +227,39 @@ def pressure_check(study, plan):
     return result
   for key in required:
     case = study.get("cases", {}).get(key, {})
-    if case.get("status") not in ("fail", "indeterminate", "pass"):
-      case = {"status": "indeterminate", "unresolved": ["缺少适用工况或有流量需求的末端"]}
-    elif case["status"] == "pass":
-      rows = case.get("terminals", {})
-      if (not isinstance(rows, dict) or set(rows) != set(expected)
-          or not any(row.get("status") == "pass" for row in rows.values())
-          or not all(_supported_terminal(row) for row in rows.values())):
-        case = {**case, "status": "indeterminate", "unresolved": ["通过结论缺少完整的逐末端流量或压差证据"]}
+    rows = case.get("terminals") if isinstance(case, dict) else None
+    if not isinstance(rows, dict):
+      reason = case.get("unresolved") if isinstance(case, dict) else None
+      case = {"status": "indeterminate", "unresolved": reason or ["缺少适用工况或逐末端结果"]}
+    else:
+      states = {_terminal_evidence(k, rows.get(k), case) for k in expected}
+      if set(rows) != set(expected):
+        states.add("indeterminate")
+      status = ("fail" if "fail" in states else "indeterminate" if "indeterminate" in states or "pass" not in states else "pass")
+      if status == "pass" and case.get("status") != "pass":
+        status = "indeterminate"
+      if case.get("status") != status:
+        case = {**case, "status": status, "reported_status": case.get("status"),
+                "unresolved": ["工况汇总与逐末端可核实的结论不一致"]}
     result["cases"][key] = case
     if case["status"] == "indeterminate":
       result["unresolved"].append(key)
   states = {v["status"] for v in result["cases"].values()}
   result["status"] = "fail" if "fail" in states else "indeterminate" if "indeterminate" in states else "pass"
+  return result
+
+def pressure_check(study, plan, observations=None):
+  result = _design_check(study, plan)
+  if "field_comparison" not in plan and observations is None:
+    return result
+  design_status = result["status"]
+  if not plan.get("schedule_digest") or plan["schedule_digest"] != study.get("schedule_digest"):
+    comparison = {"status": "indeterminate", "reason": "项目选择的工况摘要与计算不符"}
+  else:
+    comparison = compare_observations(study, plan.get("field_comparison"), observations)
+  states = {design_status, comparison["status"]}
+  result.update(design_status=design_status, field_comparison=comparison,
+                status="fail" if "fail" in states else "indeterminate" if "indeterminate" in states else "pass")
+  if comparison["status"] == "indeterminate":
+    result["unresolved"].append("现场对照")
   return result

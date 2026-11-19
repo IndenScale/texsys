@@ -29,7 +29,7 @@
 | domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表             | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元         |
 | domain-rc:chilled-water-network | scene、water_netlist，同版布置及端口级水力物理网表 | 设备清单、供回水接续、场景与网表摘要 |
 | domain-rc:water-pressure | network、schedule，选定的安装管网和项目同时流量工况 | 正常及阀门关闭工况的管段流量、压降、节点残差、末端压差及裕量 |
-| domain-rc:terminal-pressure-check | study、requirements，研究及项目必验工况 | 项目验收结果与退出码，含缺失工况及已确认不足 |
+| domain-rc:terminal-pressure-check | study、requirements，研究及项目必验工况；可选 observations 为现场稳态读数 | 项目验收结果与退出码，可追踪模型压差、现场对照、测量不确定度及实测服务裕量 |
 | domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                               | 每条水箱至末端热传递连接及其供回水路径                       |
 | domain-rc:storage-transient    | network，已提取热传递网表；inventory，水箱选型；schedule，失冷和恢复时序               | 分工况的逐段能量收支、首次供冷缺口和已确认时间范围           |
 | domain-rc:lvs                  | schematic_netlist、physical_netlist                                                    | 缺接、多接、端口身份差异和无法判定项                         |
@@ -45,6 +45,8 @@
 端口交换格式见[JSON Schema](assets/netlist-contract.json)。USD 适配器从默认 Prim 读取 schema_version、scope、domain、baseline、frame、complete。端口 Prim 使用 rcRole=port、identity、instance 和 interface；其局部原点经过世界变换后给出配接点。路由采用一条 linear BasisCurves，并标记 rcRole=route 和 identity。每端可使用 startPort / endPort 显式端接，或使用带 start / end 前缀的 Joint、Interface、ToleranceM 声明点配接。多个候选保留为未决。[输入场景](../../examples/domain-rc/assets/hydraulic.usda)
 
 电缆端接表采用 `cable-terminations` v1，与布置共享 domain、scope、baseline 和 frame。每条馈线的 cores 按全范围唯一芯号记录两个端子，次序与实施侧路由首末点一致。端子未知时填 null，未获得整条馈线的芯线清单时保留未决。馈线可选的 `feed_end` 为 0 或 1，供固定送电方向的工况研究使用。缺方向仍可比较无向安装接续。芯线级差异带有图元、馈线和端接表路径；并行同端接续有计数差异时列出全部候选记录。
+
+冷冻水现场快照按试验批次绑定完整阀位、冷源供回水压力、末端流量以及独立必测点。仪表正方向和不确定度用于比较；取压值需折算到工况采用的同一水头基准。项目验收计划定义各必测点的允许差值。[快照与验收计划格式](assets/water-pressure-observations.schema.json)
 
 电气端子功能表按稳定端口 ID 登记 L、N、PE、PEN、DC+ 或 DC-，来源可为端子铭牌或产品接线资料。每根芯线匹配两端的功能后归入馈线，保留两端标识、功能和安装几何引用。两端功能冲突可定位到芯线；缺少某一标注只影响使用该馈线的路径。路径上还可单独追踪 PE 后再次出现 PEN 的位置。设备内部接线与电源接地方式需另交证据，线路阻抗及保护动作需另行校核。[导体交换格式](assets/feeder-conductors.schema.json)
 

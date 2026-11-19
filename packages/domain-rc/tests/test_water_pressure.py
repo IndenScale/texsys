@@ -2,7 +2,7 @@ import copy
 
 import pytest
 from texsys.evidence import canonical_digest
-from texsys_domain_rc.water_pressure import water_pressure
+from texsys_domain_rc.water_pressure import pressure_check, water_pressure
 
 
 def inputs():
@@ -62,3 +62,16 @@ def test_independent_plants_must_each_close_the_water_balance():
   assert result["status"] == "indeterminate"
   assert result["plant_balance"]["other"]["residual_lps"] == pytest.approx(-5)
   assert result["plant_balance"]["source"]["residual_lps"] == pytest.approx(5)
+
+def test_acceptance_uses_terminal_evidence_even_when_case_summary_is_wrong():
+  network, schedule = inputs()
+  schedule["network_digest"] = canonical_digest(network)
+  study = water_pressure(network, schedule)
+  plan = {"source": "coordination plan", "schedule_digest": study["schedule_digest"], "required_cases": ["base"]}
+  case = study["cases"]["base"]
+  case["status"] = "pass"
+  del case["terminals"]["a"]
+  assert pressure_check(study, plan)["status"] == "fail"
+  del case["terminals"]["b"]["available_dp_kpa"]
+  case["status"] = "fail"
+  assert pressure_check(study, plan)["status"] == "indeterminate"

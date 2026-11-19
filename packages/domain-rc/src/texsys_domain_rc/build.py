@@ -95,6 +95,8 @@ def _read_input(context, project, key, value):
 
 def _inputs(context):
   operation, keys = OPERATIONS[context.target]
+  if context.target == "domain-rc:terminal-pressure-check" and "observations" in context.scope:
+    keys = (*keys, "observations")
   if context.scope.keys() != set(keys):
     raise ValueError(f"{context.target} requires scope {keys}.")
   project = inspect_project(context.root)
@@ -115,7 +117,12 @@ def _inputs(context):
           sources[key][name] = {"path": value, "digest": None}
       documents.append(members)
     else:
-      document, sources[key] = _read_input(context, project, key, context.scope[key])
+      try:
+        document, sources[key] = _read_input(context, project, key, context.scope[key])
+      except FileNotFoundError:
+        if key != "observations":
+          raise
+        document, sources[key] = {}, {"path": context.scope[key], "digest": None}
       documents.append(document)
   return operation, documents, sources
 
