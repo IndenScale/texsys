@@ -668,9 +668,21 @@ function cliFolder(argv, workingDirectory = process.cwd()) {
   const i = argv.indexOf("--workspace");
   return i >= 0 && argv[i + 1] ? lookupRoot(path.resolve(workingDirectory, argv[i + 1])) : null;
 }
+function acquireStudioLock(folder) {
+  const profile = app.getPath("userData");
+  const lockDirectory = path.join(app.getPath("appData"), "Tex Studio");
+  fs.mkdirSync(lockDirectory, { recursive: true, mode: 0o700 });
+  // Electron binds the lock to userData at acquisition. All Studio profiles share this lock.
+  app.setPath("userData", lockDirectory);
+  try {
+    return app.requestSingleInstanceLock({ folder });
+  } finally {
+    app.setPath("userData", profile);
+  }
+}
 export async function runDesktop({ initialFolder = cliFolder(process.argv), onReady } = {}) {
   const startup = initialFolder;
-  if (!app.requestSingleInstanceLock({ folder: startup })) {
+  if (!acquireStudioLock(startup)) {
     app.quit();
     return;
   }

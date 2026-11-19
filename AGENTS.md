@@ -60,8 +60,8 @@ Tex Studio 使用简体中文作为界面文案源键。新增或修改菜单、
 
 ## Tex Studio 开发与验证
 
-- Tex Studio 使用 Electron 主进程管理本机窗口和目录。每个桌面用户配置复用一个主进程；再次执行 `uv run --locked texsys studio` 打开新的空窗口，`-p DIR` 为该窗口选择目录。工程根目录和用户设置属于不同的生命周期。
+- Tex Studio 使用 Electron 主进程管理本机窗口和目录。同一系统用户的各启动入口和 Electron 用户数据目录共用一个实例锁。再次执行 `uv run --locked texsys studio` 由已运行的主进程打开新窗口，`-p DIR` 为该窗口选择目录。工程根目录和用户设置属于不同的生命周期。
 - 在实际 Electron 应用验收桌面操作。生产和开发渲染器共用 `StudioHost`、安全 Preload、原生菜单及私有 stdio Sidecar。桌面业务接口没有监听端口。浏览外部网页时只使用现有 Google Chrome。
 - 在源码树运行生产构建 `npm --prefix desktop run build`，开发自动重载使用 `npm --prefix desktop run dev -- --workspace examples/hvac-dynamic-station`。两个入口共享实例锁，切换开发模式前先保存窗口再退出应用。
 - 工程检查、构建和场景计算在 Python 中维护。验收专业插件时保留清单、修订、取消、作业和产物语义。Node 与 Python 的接口和资源归属见[宿主接口清单](spec/studio/03-host-adapters.md)。
-- 桌面集成测试使用临时用户配置和工程副本，包括多窗口、工程检查、HTML 预览与原生 PTY。源码安装、打包、DSH 与独立 Linux 环境见[桌面开发与 Linux 容器](docs/development-container.md)。
+- 桌面集成测试使用临时用户配置和工程副本，包括多窗口、工程检查、HTML 预览与原生 PTY。先保存工作并退出运行中的应用，再运行需要启动主进程的测试。macOS 应用包统一发布到 `desktop/build/darwin-<arch>/Tex Studio.app`，版本回退使用 Git 和重新打包。源码安装、打包、DSH 与独立 Linux 环境见[桌面开发与 Linux 容器](docs/development-container.md)。

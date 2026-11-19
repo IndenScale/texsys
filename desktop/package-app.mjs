@@ -15,15 +15,36 @@ if (args.some((arg) => arg !== "--with-agent"))
   throw new Error("Usage: npm run package:app -- [--with-agent]");
 const agent = args.includes("--with-agent") && managedRuntime();
 if (args.includes("--with-agent") && !agent) throw new Error("Run npm run setup:agent first.");
-const output = path.join(desktop, "build", platform + "-" + arch);
+const buildDirectory = path.join(desktop, "build");
+const output = path.join(buildDirectory, platform + "-" + arch);
+const mac = platform === "darwin";
+const appBundleName = manifest.productName + ".app";
 const marker = "tex-studio-package.json";
 if (fs.existsSync(output) && !fs.existsSync(path.join(output, marker)))
   throw new Error(
     "Output directory already exists and is not a generated Tex Studio package: " + output,
   );
+function findAdditionalBundles(directory, canonicalBundle) {
+  const matches = [];
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    const candidate = path.join(directory, entry.name);
+    if (entry.name.toLowerCase() === appBundleName.toLowerCase() && candidate !== canonicalBundle)
+      matches.push(candidate);
+    if (entry.isDirectory() && !entry.name.toLowerCase().endsWith(".app"))
+      matches.push(...findAdditionalBundles(candidate, canonicalBundle));
+  }
+  return matches;
+}
+if (mac && fs.existsSync(buildDirectory)) {
+  const duplicates = findAdditionalBundles(buildDirectory, path.join(output, appBundleName));
+  if (duplicates.length)
+    throw new Error(
+      "Remove these duplicate Tex Studio app bundles before packaging:\n" + duplicates.join("\n"),
+    );
+}
 execFileSync(process.execPath, [path.join(desktop, "build.mjs")], { stdio: "inherit" });
-fs.mkdirSync(path.dirname(output), { recursive: true });
-const staging = fs.mkdtempSync(path.join(path.dirname(output), ".package-"));
+fs.mkdirSync(buildDirectory, { recursive: true });
+const staging = fs.mkdtempSync(path.join(buildDirectory, ".package-"));
 function copy(from, to, filter) {
   fs.mkdirSync(path.dirname(to), { recursive: true });
   fs.cpSync(from, to, {
@@ -35,10 +56,9 @@ function copy(from, to, filter) {
 }
 try {
   const distribution = path.join(path.dirname(require.resolve("electron/package.json")), "dist");
-  const mac = platform === "darwin";
   let resources, executable;
   if (mac) {
-    const bundle = path.join(staging, "Tex Studio.app");
+    const bundle = path.join(staging, appBundleName);
     copy(path.join(distribution, "Electron.app"), bundle);
     const plist = path.join(bundle, "Contents/Info.plist");
     for (const [key, value] of Object.entries({
@@ -52,7 +72,7 @@ try {
       execFileSync("/usr/bin/plutil", ["-replace", key, "-string", value, plist]);
     resources = path.join(bundle, "Contents/Resources");
     copy(path.join(desktop, "assets/TexStudio.icns"), path.join(resources, "TexStudio.icns"));
-    executable = "Tex Studio.app/Contents/MacOS/Electron";
+    executable = appBundleName + "/Contents/MacOS/Electron";
     copy(path.join(distribution, "LICENSE"), path.join(staging, "LICENSE.electron"));
     copy(
       path.join(distribution, "LICENSES.chromium.html"),
@@ -128,7 +148,7 @@ try {
     // Local ad hoc Mach-O signature for Apple Silicon. This uses no distribution identity.
     execFileSync(
       "/usr/bin/codesign",
-      ["--force", "--sign", "-", path.join(staging, "Tex Studio.app")],
+      ["--force", "--sign", "-", path.join(staging, appBundleName)],
       { stdio: "inherit" },
     );
   }

@@ -15,6 +15,7 @@ if (!fs.existsSync(marker)) throw new Error("Run npm run package:app first.");
 const meta = JSON.parse(fs.readFileSync(marker, "utf8"));
 const isolated = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), "texsys-relocated-app-")));
 const project = path.join(isolated, "portable-project");
+const secondProject = path.join(isolated, "second-project");
 const profile = path.join(isolated, "profile");
 const home = path.join(isolated, "home");
 const copy = path.join(isolated, "relocated");
@@ -41,8 +42,9 @@ try {
     [
       "-I",
       "-c",
-      "from texsys.project import initialize_project; from pathlib import Path; import sys; initialize_project(Path(sys.argv[1]))",
+      "from texsys.project import initialize_project; from pathlib import Path; import sys\nfor folder in sys.argv[1:]: initialize_project(Path(folder))",
       project,
+      secondProject,
     ],
     { cwd: isolated, env },
   );
@@ -97,8 +99,27 @@ try {
   }
   const recent = JSON.parse(fs.readFileSync(path.join(profile, "recent.json"), "utf8"));
   assert.equal(recent[0].path, fs.realpathSync(project));
+  const secondProfile = path.join(isolated, "second-profile");
+  const secondDomainStore = path.join(secondProject, "build", "studio");
+  assert.equal(fs.existsSync(secondDomainStore), false);
+  execFileSync(executable, ["--user-data-dir=" + secondProfile, "--workspace", secondProject], {
+    cwd: isolated,
+    env,
+    timeout: 10000,
+  });
+  const handoffDeadline = Date.now() + 15000;
+  while (!fs.existsSync(secondDomainStore)) {
+    assert.ok(
+      proc.exitCode === null && proc.signalCode === null && Date.now() < handoffDeadline,
+      "The primary instance did not load the second project's renderer: " + diagnostic,
+    );
+    await delay(100);
+  }
+  const handoff = JSON.parse(fs.readFileSync(path.join(profile, "recent.json"), "utf8"));
+  assert.equal(handoff[0].path, fs.realpathSync(secondProject));
+  assert.equal(fs.existsSync(path.join(secondProfile, "recent.json")), false);
   console.log(
-    "PASS: relocated native executable, isolated window profile, packaged Node dependencies and renderer-initiated Python domain context" +
+    "PASS: relocated native executable, cross-profile single-instance handoff, packaged Node dependencies and renderer-initiated Python domain context" +
       (meta.managedAgent ? ", bundled DSH runtime." : "."),
   );
 } finally {
