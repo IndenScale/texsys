@@ -5,8 +5,10 @@ import math
 
 
 def minimum_outdoor_air(occupants, per_person_m3_h, pressure_flow_m3_h):
-  people_flow = occupants * per_person_m3_h
-  return people_flow, max(people_flow, pressure_flow_m3_h)
+  """Return the occupant demand and the exact minimum when both demands are known."""
+  people_flow = None if occupants is None else occupants * per_person_m3_h
+  minimum = None if people_flow is None or pressure_flow_m3_h is None else max(people_flow, pressure_flow_m3_h)
+  return people_flow, minimum
 
 
 def summer_air_exchange(flow_m3_h, density_kg_m3, inside, outside):
