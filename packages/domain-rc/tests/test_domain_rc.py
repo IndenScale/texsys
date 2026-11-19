@@ -62,3 +62,17 @@ def test_measurement_basis_precedes_peak_and_scan_coverage():
   assert assess({**rule, "maximum": 101}, {**facts, "mode": "dynamic"}) == "indeterminate"
   assert spectrum_coverage([(90, 100), (82, 89), (85, 88)], [(80, 100), (105, 110)]) == [
     [[80, 82], [89, 90]], [[105, 110]]]
+
+
+def test_protective_path_uses_known_roles_and_retains_unresolved_segments():
+  from texsys_domain_rc.electrical import protective_path
+
+  segments = {"a": {"complete": True, "conductors": ["L", "N", "PE"]},
+              "b": {"complete": False, "conductors": ["L", "PEN"], "conflicts": ["b/5"]},
+              "c": {"complete": True, "conductors": ["L"]}}
+  path = protective_path(["a", "b", "c", "d"], segments)
+  assert path["recombined_routes"] == ["b"] and path["missing_protection"] == ["c"]
+  assert path["terminal_role_conflicts"] == ["b/5"] and path["unresolved_routes"] == ["b", "d"]
+  assert path["routes_without_neutral"] == ["c"] and path["non_separate_conductor_routes"] == ["b", "c"]
+  assert interval_envelope([(None, 42), (None, 51)]) == [None, 51]
+  assert voltage_deviation_pct((220, None), 200)[0] == pytest.approx(10)

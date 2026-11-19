@@ -9,12 +9,13 @@ from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
 from .clearance import read_clearance_profile
-from .netlist import cable_netlist, compare_netlists, diagram_netlist, physical_netlist, schematic_netlist
+from .netlist import cable_netlist, compare_netlists, diagram_netlist, feeder_conductors, physical_netlist, schematic_netlist
 from .storage_transient import storage_network, storage_transient
 from .thermal import rack_heat_allocation
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:feeder-conductors": (feeder_conductors, ("physical_netlist", "designations")),
   "domain-rc:storage-network": (storage_network, ("scene", "water_netlist")),
   "domain-rc:storage-transient": (storage_transient, ("network", "inventory", "schedule")),
   "domain-rc:airflow-boundaries": (read_airflow_boundaries, ("scene",)),

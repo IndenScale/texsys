@@ -15,6 +15,7 @@
 | domain-rc:zonal-pressure       | boundaries，实施侧开口清单；schedule，独立运行工况表                       | 各区压力、逐开口流量、逐区残差及指定压差的净送风量         |
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                          | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性 |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                 | 物理网表、来源摘要和未决端点                               |
+| domain-rc:feeder-conductors    | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表       | 各馈线具备的导体、功能冲突和标注未决的芯线                 |
 | domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表 | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元       |
 | domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                   | 每条水箱至末端热传递连接及其供回水路径                     |
 | domain-rc:storage-transient    | network，已提取热传递网表；inventory，水箱选型；schedule，失冷和恢复时序   | 分工况的逐段能量收支、首次供冷缺口和已确认时间范围         |
@@ -24,6 +25,8 @@
 端口交换格式见[JSON Schema](assets/netlist-contract.json)。USD 适配器从默认 Prim 读取 schema_version、scope、domain、baseline、frame、complete。端口 Prim 使用 rcRole=port、identity、instance 和 interface；其局部原点经过世界变换后给出配接点。路由采用一条 linear BasisCurves，并标记 rcRole=route 和 identity。每端可使用 startPort / endPort 显式端接，或使用带 start / end 前缀的 Joint、Interface、ToleranceM 声明点配接。多个候选保留为未决。[输入场景](../../examples/domain-rc/assets/hydraulic.usda)
 
 电缆端接表采用 `cable-terminations` v1，与布置共享 domain、scope、baseline 和 frame。每条馈线的 cores 按全范围唯一芯号记录两个端子，次序与实施侧路由首末点一致。端子未知时填 null，未获得整条馈线的芯线清单时保留未决。馈线可选的 `feed_end` 为 0 或 1，供固定送电方向的工况研究使用。缺方向仍可比较无向安装接续。芯线级差异带有图元、馈线和端接表路径；并行同端接续有计数差异时列出全部候选记录。
+
+电气端子功能表按稳定端口 ID 登记 L、N、PE、PEN、DC+ 或 DC-，来源可为端子铭牌或产品接线资料。每根芯线匹配两端的功能后归入馈线，保留两端标识、功能和安装几何引用。两端功能冲突可定位到芯线；缺少某一标注只影响使用该馈线的路径。路径上还可单独追踪 PE 后再次出现 PEN 的位置。设备内部接线与电源接地方式需另交证据，线路阻抗及保护动作需另行校核。[导体交换格式](assets/feeder-conductors.schema.json)
 
 气流模型从 `ClassifiedSpaces` 的正交房间识别垂直共墙。每个实施开口以一个垂直薄盒标记，`rcRole=airflow-opening`，并给出 identity、zone、normal（±x 或 ±y）和 boundaryKind（interior 或 exterior）。薄盒中心须在所指面上，矩形须完全落入该面；室内开口的另一侧从共墙识别。室外开口须显式标注。根对象给出 frame、baseline、spaceUsesComplete、airflowOpeningsComplete。仅有几何邻接的房间可以比较压差，开口记录决定模型中的空气交换。
 

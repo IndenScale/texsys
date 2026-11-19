@@ -7,12 +7,13 @@ from graphlib import TopologicalSorter
 def voltage_deviation_pct(interval_v, nominal_v):
   if nominal_v <= 0:
     raise ValueError("Nominal voltage must be positive.")
-  return [(value / nominal_v - 1) * 100 for value in interval_v]
+  return [None if value is None else (value / nominal_v - 1) * 100 for value in interval_v]
 
 
 def interval_envelope(intervals):
   values = list(intervals)
-  return [min(pair[0] for pair in values), max(pair[1] for pair in values)]
+  return [min((low for low, _ in values if low is not None), default=None),
+          max((high for _, high in values if high is not None), default=None)]
 
 
 def spectrum_coverage(scans, required):
@@ -99,3 +100,28 @@ def terminal_transfer_paths(routes, hops, load, transfer, incoming, outgoing, is
     at_terminal = (len(entries) == 2 and entries == set(incoming[transfer].values())
                    and set(incoming[load]) == {transfer} and outgoing[transfer].keys() <= allowed_loads)
   return sources, shared, at_terminal
+
+
+def protective_path(path, feeders):
+  """Observe conductor functions along an ordered feeder path without assuming internal bonds."""
+  missing, nonseparate, no_neutral, recombined, conflicts, unknown = [], [], [], [], [], []
+  previous = set()
+  for key in path:
+    row = feeders.get(key, {})
+    roles = set(row.get("conductors", ()))
+    complete = row.get("complete") is True
+    if not complete:
+      unknown.append(key)
+    if complete and not roles & {"PE", "PEN"}:
+      missing.append(key)
+    if "PEN" in roles or (complete and "PE" not in roles):
+      nonseparate.append(key)
+    if complete and "N" not in roles:
+      no_neutral.append(key)
+    if "PE" in previous and "PEN" in roles:
+      recombined.append(key)
+    conflicts.extend(row.get("conflicts", ()))
+    previous = roles
+  return {"missing_protection": missing, "non_separate_conductor_routes": nonseparate,
+          "routes_without_neutral": no_neutral, "recombined_routes": recombined,
+          "terminal_role_conflicts": conflicts, "unresolved_routes": unknown}

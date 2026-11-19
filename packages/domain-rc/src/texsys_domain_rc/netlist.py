@@ -284,3 +284,49 @@ def feeder_links(physical):
       raise ValueError(f"Invalid feed end on {feeder}.")
     links.append({"route": feeder, "from": pair[end], "to": pair[1-end], "feed_end": end})
   return links
+
+
+def feeder_conductors(physical, designations):
+  """Join installed two-ended cores to independently declared terminal functions."""
+  ports, _ = _incidence(physical, "physical")
+  header = _header(designations, "terminal-designations")
+  if header["domain"] != "electrical" or physical["domain"] != "electrical":
+    raise ValueError("Conductor observations require electrical evidence.")
+  source = _text(designations["source"])
+  declared = _table(designations["terminals"])
+  roles = {"L", "N", "PE", "PEN", "DC+", "DC-"}
+  if any(role is not None and role not in roles for role in declared.values()):
+    raise ValueError("Unknown terminal function.")
+  feeders = {key: {"cores": {}, "conductors": [], "conflicts": [], "unknown_cores": []}
+             for key in sorted(_table(physical["feeder_ends"]))}
+  issues = []
+  matched = all(physical[key] == header[key] for key in header)
+  if not matched:
+    issues.append({"reason": "designation-baseline-mismatch"})
+  elif declared.keys() - ports.keys():
+    raise ValueError("Terminal designations reference ports outside the installed inventory.")
+  if not designations["complete"]:
+    issues.append({"reason": "unconfirmed-designation-inventory"})
+  if not physical["complete"]:
+    issues.append({"reason": "unconfirmed-installed-inventory"})
+  for core, connection in sorted(physical["connections"].items()):
+    feeder = _text(connection["feeder"])
+    if feeder not in feeders:
+      raise ValueError("Core references unknown feeder.")
+    row = feeders[feeder]
+    ends = connection["ports"]
+    pair = [declared.get(port) if matched else None for port in ends]
+    row["cores"][core] = {"ports": ends, "terminal_roles": pair, "evidence": connection["evidence"]}
+    if None in pair:
+      row["unknown_cores"].append(core)
+      issues.append({"feeder": feeder, "core": core, "reason": "unknown-terminal-function"})
+    elif pair[0] != pair[1]:
+      row["conflicts"].append(core)
+    elif pair[0] not in row["conductors"]:
+      row["conductors"].append(pair[0])
+  for row in feeders.values():
+    row["conductors"].sort()
+    row["complete"] = physical["complete"] and designations["complete"] and matched and not row["unknown_cores"]
+  return {"schema_version": 1, "kind": "feeder-conductors", "domain": "electrical",
+          "baseline": physical["baseline"], "scope": physical["scope"], "netlist_digest": canonical_digest(physical),
+          "designation_source": source, "feeders": feeders, "unresolved": issues, "complete": not issues}
