@@ -113,3 +113,9 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 `domain-rc:planar-surface-study` 接受米制场景 `scene`、版本 1 的断面资料 `sections`（`kind=planar-sections`）和工况表 `schedule`（`kind=surface-boundaries`）。断面资料用 `scene_digest`、`frame` 绑定场景。`faces` 以构件 ID 索引，每项提供房间 `room`、场景路径 `prim`、确认整块面片适用一维稳态近似的 `one_dimensional_basis`，以及材料层 `layers`。每层记录 `material`、`source`、`thickness_m` 和 `conductivity_w_mk`。实际构造层厚度取项目断面资料。
 
 工况表以 `sections_digest` 选定断面资料的规范化 JSON 摘要。`rooms[房间][工况]` 提供 `source`、空气干球与露点 `air_c`、`dew_point_c`；`boundaries[面片]` 提供 `source`、对侧空气温度 `opposite_air_c` 与两侧表面换热热阻 `inside_film_m2k_w`、`opposite_film_m2k_w`。对侧也可给出有出处的界面温度 `opposite_surface_c`；此时传热止于该界面，省略对侧空气和表面热阻。计算将边界表面热阻与各层厚度／导热系数串联，热流向对侧为正，内表面温度等于本侧空气温度减去热流密度与本侧表面热阻之积。报告保存逐层热阻、边界、热流、内表面温度及未决面片。此模型用于具有独立适用依据的均匀平壁断面。局部热桥、土壤侧边界温度和瞬态工况需要相应专项依据。
+
+### 全年逐时能耗
+
+`domain-rc:annual-energy` 接受两个版本 1 的 JSON 文件。`basis`（`kind=annual-energy-basis`）用 `year` 和固定时差 `utc_offset_minutes` 确定日历年，提供 `frame`、`scene_digest`、`source`、`comparison_basis`、气象资料摘要 `weather_digest`、运行计划摘要 `operation_digest` 和计量范围 `meter_boundary`。`runs`（`kind=annual-energy-runs`）在 `rooms[房间][方案]` 给出 `basis_digest`、方案 `model_digest`、构件传热系数 `u_values_w_m2k`、计算出处 `source`、`quantity=hourly-mean-input-kw` 与 `blocks`。每个块以带 UTC 偏移的 ISO 时间 `start` 和非负小时均值序列 `mean_kw` 描述连续时段。首值覆盖从起始时刻到一小时后的区间，缺值可写 `null`。年内各块可以乱序交付。计算按绝对时刻对齐到基准年，当地时间变更需要在输入时刻中显式保留偏移。
+
+`known_kwh` 为已覆盖、无重叠的时段能耗；`annual_kwh` 仅在全年完整时给值。平年共 8760 小时，闰年共 8784 小时。缺项和重复时段分别以从年初起算的左闭右开小时序号区间给出。物理模型、动态仿真的气象与运行输入及用能边界由出具方确认。此积分口径适用于计量范围内的非负输入功率。

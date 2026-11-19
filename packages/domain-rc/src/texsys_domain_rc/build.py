@@ -9,6 +9,7 @@ from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
 from .planar_surface import planar_surface_study
+from .annual_energy import annual_energy
 from .bearing_contacts import bearing_contacts
 from .clearance import read_clearance_profile
 from .cooling_performance import cooling_performance
@@ -30,6 +31,7 @@ from .water_pressure import pressure_check, water_pressure
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:annual-energy": (annual_energy, ("basis", "runs")),
   "domain-rc:ups-discharge-curves": (ups_discharge_curves, ("scene", "catalog", "selection")),
   "domain-rc:fuel-endurance": (fuel_endurance, ("inventory", "schedule")),
   "domain-rc:generator-ratings": (generator_ratings, ("scene", "catalog")),
