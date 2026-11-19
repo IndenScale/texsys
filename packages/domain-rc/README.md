@@ -24,6 +24,7 @@
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
 | domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
 | domain-rc:fuel-endurance | inventory，与实施场景绑定的油箱有效升数及供油机组；schedule，必验工况及各运行机组的 L/h | 各油箱的控制工况、储油时长、已知耗油给出的时长上界、缺失的工况或机组耗油 |
+| domain-rc:ups-discharge-curves | scene，实际 UPS 图元；catalog，产品交流输出放电曲线；selection，逐台选型及电池运行条件 | 按 UPS 交付适用的曲线点、工况、安装及产品依据，另列未决设备 |
 | domain-rc:generator-ratings | scene，机组实施布置；catalog，产品额定资料、现场降额系数及来源 | 逐机组现场可用 kW、kVA、额定类别和所绑定的产品资料摘要 |
 | domain-rc:generator-load-study | ratings，已定位机组的现场额定；schedule，各机组分摊的有功负荷时序和平均时窗 | 每个工况已见的最大滑动平均 kW、对应时段、证据来源和覆盖完整性 |
 | domain-rc:distribution-loading | network，配电线路及端点依据；schedule，扩容前后各负荷的路径、相别及同期 kVA | 各段现状和新增 kVA、分相分布、偏差率及未决线路 |
@@ -82,6 +83,12 @@ uv run --locked texsys lock -p examples/domain-rc --check
 uv run --locked texsys build -p examples/domain-rc
 uv run --locked texsys package test domain-rc -p examples/domain-rc
 ```
+
+### UPS 恒功率放电资料
+
+`ups-discharge-catalog` 版本 1 的 `curves` 以曲线 ID 索引。每条记录有出处 `source`、电池组配置 `configuration`、老化依据 `ageing_basis`、电池温度 `battery_temperature_c`、终止直流电压 `dc_cutoff_v` 及初始荷电状态 `initial_soc_percent`。按交流输出功率递增排列 `ac_output_points`，每点给出 `kw` 和 `minutes`。`runtime_basis` 取 `cutoff-runtime`（产品或试验记录的截止时长）或 `guaranteed-minimum`（保证的最短时长）。有依据在相邻点间使用单调包络时，以 `monotonic_source` 指明出处。
+
+`ups-discharge-selection` 版本 1 用 `catalog_digest`、`scene_digest` 和 `frame` 绑定产品表和安装场景。每个 `ups` 条目记录图元 `prim`、选用曲线 `curve`、现场依据 `source` 及同组运行条件。消费方按设计交流负荷查表，落在两个合格点之间时可交付时长上下界。保证值只提供下界，超出曲线负荷范围时保留未决。
 
 ### 发电机额定与工况时序
 

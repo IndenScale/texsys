@@ -23,11 +23,13 @@ from .rack_coupling import rack_heat_coupling
 from .storage_transient import storage_network, storage_transient
 from .tailwater import extract_drainage_paths, tailwater_study
 from .thermal import rack_heat_allocation
+from .ups_discharge import ups_discharge_curves
 from .water_network import chilled_water_network
 from .water_pressure import pressure_check, water_pressure
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:ups-discharge-curves": (ups_discharge_curves, ("scene", "catalog", "selection")),
   "domain-rc:fuel-endurance": (fuel_endurance, ("inventory", "schedule")),
   "domain-rc:generator-ratings": (generator_ratings, ("scene", "catalog")),
   "domain-rc:generator-load-study": (generator_load_study, ("ratings", "schedule")),
