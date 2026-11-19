@@ -13,6 +13,8 @@
 | domain-rc:airflow-boundaries   | scene，带分区和已标注开口的米制静态 USD                                                | 分区、共墙、已定位开口的两侧区域、面积及未决项               |
 | domain-rc:airflow-netlist      | boundaries，实施侧开口清单                                                             | 每区一个集总端口、每个开口一条接续的 HVAC 物理网表           |
 | domain-rc:zonal-pressure       | boundaries，实施侧开口清单；schedule，独立运行工况表                                   | 各区压力、逐开口流量、逐区残差及指定压差的净送风量           |
+| domain-rc:drainage-paths       | installation，安装中心线、地漏坐标、候选排放段序列及阀门端口                           | 逐地漏核实的管段与接入里程、阀端里程、未决路径               |
+| domain-rc:tailwater-study      | paths，已安装排水路径和阀端位置；schedule，回水工况与阀门额定资料                      | 每个地漏的静态水位裕量、逐阀承受水头与额定裕量、未决观测     |
 | domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
 | domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
 | domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
@@ -27,6 +29,8 @@
 同一设备的 A、B 端口分别记录工况输入功率，备用端口以显式零值表示。每条单相液路以有向质量流量（kg/s）、定压比热（kJ/(kg·K)）及两端温度（°C）计算显热功率。房间和其他边界的散热量独立给出，因而可以发现未闭合的热量。按机柜标识及已安装端口核对各输入，未决观测保留原因。运行 `texsys build -p examples/domain-rc --target rack-heat` 可复算 40 kW 输入、32 kW 液冷、8 kW 入室的合成案例。[输入与输出契约](assets/rack-coupling.schema.json)
 
 项目可将不同出图修订纳入同一协调基线。对照清单为每个成员给出 domain、scope、baseline，可选 netlist_digest 固定具体内容；各设备给出对照表出处、在成员中的实例 ID、要核对的端口、接口类型及是否要求已接线。来源有冲突的成员会保留未决，其余成员仍可独立核对。同一名称在不同成员中不自动建立接续。运行示例的默认构建可得到两份独立的 LVS 和一份项目物理网表。[联邦交换格式](assets/federation.schema.json) · [机柜电、水接口对照](../../examples/domain-rc/src/federation.json)
+
+静态回水使用同一标高基准。施工资料提供各地漏位置、按排水方向排列的候选管段及排放段。提取器把上一段末端投影到下一段中心线，核对是否存在唯一接入里程。折线共享顶点对应同一里程，重叠折返导致的不同里程保留未决。先定位阀的两端并核对方向，只在该地漏实际经过的区间计入止回装置。地漏裕量为地漏标高减排放端回水标高。阀的静压水头以两个端口中较低者计算，下限为零。工况交付记录阀的可用性、额定依据和额定裕量。阀关闭后的流量、泵启动过程及集水池蓄量另行验算。交换文件使用米和同版场景摘要。[排水路径、工况与结果契约](assets/tailwater.schema.json)
 
 端口交换格式见[JSON Schema](assets/netlist-contract.json)。USD 适配器从默认 Prim 读取 schema_version、scope、domain、baseline、frame、complete。端口 Prim 使用 rcRole=port、identity、instance 和 interface；其局部原点经过世界变换后给出配接点。路由采用一条 linear BasisCurves，并标记 rcRole=route 和 identity。每端可使用 startPort / endPort 显式端接，或使用带 start / end 前缀的 Joint、Interface、ToleranceM 声明点配接。多个候选保留为未决。[输入场景](../../examples/domain-rc/assets/hydraulic.usda)
 
