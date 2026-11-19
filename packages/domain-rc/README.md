@@ -134,3 +134,6 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 ### 气流通路容量
 
 `domain-rc:airflow-capacity` 以 `scope.network` 读取版本 1 的 `airflow-capacity-network`。交付物包含 `frame`、`scene_digest`、`case`、`zone`、供风节点 `inlet`、接收节点 `delivery`，以及有向通路表 `arcs`。各通路给出 `from`、`to` 和非负容量 `capacity_m3_s`。并行通路分别计量。输出所选网络的内容摘要、最大可分配风量、各通路的一组可行流量和最小割的通路序号。成果用于复核容量约束及节点流量守恒；运行压差和风机工况由相应专业模型计算。
+
+
+在电气计算模块中，`electrical.interruption_bounds(window_ms, segments, edge_error_ms)` 从负载端连续受电状态记录求最长单次断电时长范围（ms）。区间按时序输入，只接受有记录的 `powered` 和 `interrupted`；间隙保留未知。函数按每个边沿的绝对计时误差缩小已确认的状态区间，并返回上下界、各已确认时段及观测窗口起止是否已确认供电。测点归属、切换场景和产品耐受限值由消费方核对。

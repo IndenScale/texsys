@@ -1,6 +1,6 @@
 import pytest
 
-from texsys_domain_rc.electrical import interval_envelope, voltage_deviation_pct
+from texsys_domain_rc.electrical import interruption_bounds, interval_envelope, voltage_deviation_pct
 from texsys_domain_rc.hvac import minimum_outdoor_air
 from texsys_domain_rc.hydraulic import round_trip
 from texsys_domain_rc.thermal import heat_balance, rack_heat_allocation, stored_energy_kwh, support_minutes
@@ -16,6 +16,18 @@ def test_independent_domain_quantities():
   topology = {"supply": {"s": ("plant", "rack")}, "return": {"r": ("rack", "plant")}}
   assert round_trip(topology, {"plant"}, "rack") == ("plant", ["s"], ["r"])
   assert round_trip(topology, {"plant"}, "rack", removed="r") == (None, None, None)
+
+
+def test_contiguous_state_evidence_and_invalid_terminal_record():
+  window = [-5, 15]
+  trace = [[-10, 0, "powered"], [0, 3, "interrupted"], [3, 8, "interrupted"], [8, 20, "powered"]]
+  assert interruption_bounds(window, trace, 1)["longest_bounds_ms"] == [6, 10]
+  assert interruption_bounds(window, [], 0)["longest_bounds_ms"] == [0, None]
+  for broken in ([[-5, 1, "powered"], [0, 2, "interrupted"]], [[5, 5, "powered"]], [[0, 2, "sample"]]):
+    with pytest.raises(ValueError):
+      interruption_bounds(window, broken, 0)
+  with pytest.raises(ValueError):
+    interruption_bounds(window, trace, -1)
 
 
 def test_heat_exchange_preserves_balance_and_incomplete_observations():
