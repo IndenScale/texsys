@@ -37,9 +37,10 @@ export function MarkdownEditor({
   const [menu, setMenu] = useState<{
     point: { x: number; y: number };
     editor: HTMLElement;
-    reference: AgentContextReference;
+    reference?: AgentContextReference;
   }>();
   const macKeys = /Mac|iPhone|iPad/.test(navigator.platform);
+  const mod = macKeys ? "⌘" : "Ctrl";
   const addSelectionLabel = t("将所选内容添加到对话");
   const selectedReference = (point?: {
     left: number;
@@ -145,11 +146,10 @@ export function MarkdownEditor({
           }
         }}
         onContextMenu={(event) => {
-          if (!addAgentContext) return;
           const { clientX, clientY } = event;
-          const reference = selectedReference({ left: clientX, top: clientY });
           const editor = root.current?.querySelector<HTMLElement>(".ProseMirror");
-          if (!reference || !editor) return;
+          if (!editor) return;
+          const reference = selectedReference({ left: clientX, top: clientY });
           event.preventDefault();
           setMenu({ point: { x: clientX, y: clientY }, editor, reference });
         }}
@@ -168,17 +168,54 @@ export function MarkdownEditor({
           <ContextSelectionButton reference={selectedReference} add={addAgentContext} />
         </div>
       )}
-      {menu && addAgentContext && (
+      {menu && (
         <NavigatorMenu
-          label={addSelectionLabel}
+          label={t("Markdown 编辑器")}
           point={menu.point}
           returnFocus={menu.editor}
           onDismiss={() => setMenu(undefined)}
           items={[
+            ...(menu.reference && addAgentContext
+              ? [
+                  {
+                    label: addSelectionLabel,
+                    shortcut: newAgentSessionKeys(macKeys),
+                    run: () => addAgentContext(menu.reference!),
+                  },
+                ]
+              : []),
             {
-              label: addSelectionLabel,
-              shortcut: newAgentSessionKeys(macKeys),
-              run: () => addAgentContext(menu.reference),
+              label: t("剪切"),
+              separator: Boolean(menu.reference && addAgentContext),
+              shortcut: [mod, "X"],
+              run: menu.reference
+                ? () => {
+                    menu.editor.focus({ preventScroll: true });
+                    document.execCommand("cut");
+                  }
+                : undefined,
+            },
+            {
+              label: t("复制"),
+              shortcut: [mod, "C"],
+              run: menu.reference
+                ? () => {
+                    menu.editor.focus({ preventScroll: true });
+                    if (!document.execCommand("copy") && menu.reference?.text) {
+                      void navigator.clipboard?.writeText(menu.reference.text);
+                    }
+                  }
+                : undefined,
+            },
+            {
+              label: t("粘贴"),
+              shortcut: [mod, "V"],
+              run: () => {
+                menu.editor.focus({ preventScroll: true });
+                void navigator.clipboard?.readText().then((text) => {
+                  if (text) document.execCommand("insertText", false, text);
+                });
+              },
             },
           ]}
         />

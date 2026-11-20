@@ -14,9 +14,10 @@ import {
   repoBoundary,
   within,
 } from "./common.mjs";
+import { Connection } from "./acp.mjs";
 import { History, validId } from "./history.mjs";
 import { loadDshProfile, resolveDshHome } from "./profile.mjs";
-import { Session } from "./session.mjs";
+import { Session, initializeConnection, launchSpec } from "./session.mjs";
 
 const liveOwners = new Map();
 const elevated = new Set(["full", "custom", "auto"]);
@@ -29,8 +30,11 @@ function fingerprint(kernel) {
     "profiles/acp/cordis.patch.yml",
     "profiles/desktop/cordis.patch.yml",
   ].map((name) => {
-    const s = fs.statSync(path.join(home, name), { throwIfNoEntry: false, bigint: true });
-    return s?.mtimeNs.toString() ?? "";
+    try {
+      return createHash("sha256").update(fs.readFileSync(path.join(home, name))).digest("hex");
+    } catch {
+      return "";
+    }
   });
   return createHash("sha256")
     .update(JSON.stringify([kernel.executable, files, kernel.env]))
@@ -44,11 +48,87 @@ export function createAgentService({ root, windowId, build, config, history, scr
     configFile = canonical(config ?? path.join(configDir(), "studio-agents.json"));
   const sessions = new Map();
   let profileCache,
+    standby = null,
+    replenishTimer = null,
+    warmMode = "agent",
     closed = false;
   const diagnostic = [];
   const historyStore = within(cwd, directory) ? null : new History(directory);
   if (!historyStore) diagnostic.push("会话历史目录不得位于项目目录内，本次不保存会话历史。");
-  const service = { cwd, workspace, history: historyStore, windowId, build };
+  function warmSpec(kernel, profile, mode) {
+    if (!kernel?.executable || !kernel.isDsh || !profile?.patches?.[mode]) return null;
+    try {
+      return launchSpec(kernel, profile, mode, cwd);
+    } catch {
+      return null;
+    }
+  }
+  async function disposeStandby(target = standby) {
+    if (!target) return;
+    if (standby === target) standby = null;
+    target.disposed = true;
+    await target.conn.close();
+  }
+  function ensureWarm(kernel, profile, mode = warmMode) {
+    if (closed || liveOwners.size >= 8) return;
+    const spec = warmSpec(kernel, profile, mode);
+    if (!spec) {
+      void disposeStandby();
+      return;
+    }
+    if (standby && !standby.disposed && !standby.conn.closed && standby.key === spec.key) return;
+    void disposeStandby();
+    if (workspace === "empty") fs.mkdirSync(cwd, { recursive: true, mode: 0o700 });
+    const entry = { key: spec.key, mode, conn: null, ready: null, disposed: false };
+    const conn = new Connection({
+      kernel,
+      args: spec.args,
+      env: spec.env,
+      cwd,
+      onRequest: () => {
+        throw new Error("智能体会话尚未建立。");
+      },
+      onNotification: () => {},
+      onExit: (_code, source) => {
+        if (standby === entry && source === conn) {
+          standby = null;
+          entry.disposed = true;
+        }
+      },
+    });
+    entry.conn = conn;
+    standby = entry;
+    conn.start();
+    const ready = initializeConnection(conn);
+    entry.ready = ready;
+    void ready.catch(() => {
+      if (standby === entry) {
+        standby = null;
+        entry.disposed = true;
+        void conn.close();
+      }
+    });
+  }
+  function claimWarm(kernel, profile, mode) {
+    const spec = warmSpec(kernel, profile, mode);
+    if (!spec || !standby || standby.disposed || standby.conn.closed || standby.key !== spec.key)
+      return null;
+    const entry = standby;
+    standby = null;
+    return entry;
+  }
+  function scheduleWarm(mode) {
+    clearTimeout(replenishTimer);
+    if (closed || liveOwners.size >= 8) return;
+    replenishTimer = setTimeout(() => {
+      replenishTimer = null;
+      void kernelInfo()
+        .then(({ kernel, profile }) => ensureWarm(kernel, profile, mode))
+        .catch(() => {});
+    }, 1500);
+    replenishTimer.unref?.();
+  }
+  const service = { cwd, workspace, history: historyStore, windowId, build, claimWarm };
   const owns = (entry) => entry?.cwd === cwd && entry?.workspace === workspace;
   function get(id) {
     const session = sessions.get(id);
@@ -120,7 +200,10 @@ export function createAgentService({ root, windowId, build, config, history, scr
     if (resume) session.preload(historyStore.events(session.id));
     liveOwners.set(session.id, service);
     sessions.set(session.id, session);
-    session.starting = session.connect(resume);
+    const warm = claimWarm(kernel, profile, mode);
+    warmMode = mode;
+    session.starting = session.connect(resume, warm);
+    scheduleWarm(mode);
     return session.summary();
   }
   async function closeSession(id) {
@@ -140,6 +223,11 @@ export function createAgentService({ root, windowId, build, config, history, scr
             customPreset();
           } catch (error) {
             permissionConfigError = error.message;
+          }
+          try {
+            ensureWarm(kernel, profile, query.mode ? checkMode(query.mode) : warmMode);
+          } catch {
+            ensureWarm(kernel, profile, warmMode);
           }
           const entries = historyEntries();
           return {
@@ -214,7 +302,9 @@ export function createAgentService({ root, windowId, build, config, history, scr
     },
     async close() {
       closed = true;
-      await Promise.all([...sessions.keys()].map(closeSession));
+      clearTimeout(replenishTimer);
+      replenishTimer = null;
+      await Promise.all([disposeStandby(), ...[...sessions.keys()].map(closeSession)]);
     },
   };
 }

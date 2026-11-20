@@ -218,11 +218,12 @@ test("imported tabs wrap keyboard focus and tolerate empty groups", () => {
   assert.equal(tabNavigationIndex(0, "End", 3), 2);
   assert.equal(tabNavigationIndex(0, "End", 0), -1);
 });
-test("dragging below the minimum previews collapse and crossing back restores the panel", () => {
+test("dragging below the minimum clamps until crossing the half-min collapse threshold", () => {
   assert.deepEqual(snapPanelDrag(208, 208), { collapsed: false, value: 208 });
-  assert.deepEqual(snapPanelDrag(207, 208), { collapsed: true, value: 0 });
+  assert.deepEqual(snapPanelDrag(207, 208), { collapsed: false, value: 208 });
+  assert.deepEqual(snapPanelDrag(104, 208), { collapsed: false, value: 208 });
+  assert.deepEqual(snapPanelDrag(103, 208), { collapsed: true, value: 0 });
   assert.deepEqual(snapPanelDrag(0, 208), { collapsed: true, value: 0 });
-  assert.deepEqual(snapPanelDrag(208, 208), { collapsed: false, value: 208 });
   assert.deepEqual(snapPanelDrag(250, 208), { collapsed: false, value: 250 });
 });
 test("imported resizing respects panel edges, clamp and dismissal intent", () => {
@@ -2633,4 +2634,221 @@ test("timeline view lists per-file commits, opens diffs and reports empty states
   });
   assert.match(container.textContent, /Git 不可用/);
   await act(() => root.unmount());
+});
+
+test("status bar omits project and discipline selectors and hides empty task counts", async () => {
+  const { JSDOM } = await import("jsdom");
+  const React = await import("react");
+  const { act } = React;
+  const { createRoot } = await import("react-dom/client");
+  const dom = new JSDOM("<!doctype html><body></body>", {
+    url: "http://localhost/",
+    pretendToBeVisual: true,
+  });
+  for (const name of ["window", "document", "Element", "HTMLElement", "Node", "localStorage"])
+    globalThis[name] = dom.window[name];
+  dom.window.HTMLElement.prototype.showPopover = function () {};
+  dom.window.HTMLElement.prototype.hidePopover = function () {};
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  const { StatusBar, createSourceStatusStore } = load("src/texsys/assets/studio/StatusBar.tsx");
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const noop = () => {};
+  const sourceStore = createSourceStatusStore();
+  const baseProps = {
+    preferences: { visible: true, hidden: [], setVisible: noop, toggleItem: noop },
+    hasWorkspace: true,
+    branch: { label: "main", description: "main", canOpen: true },
+    disconnected: false,
+    editorProblems: { errors: 0, warnings: 0 },
+    screenReader: false,
+    onToggleScreenReader: noop,
+    terminalVisible: false,
+    notices: [],
+    onClearNotices: noop,
+    aiMode: "disabled",
+    onOpenAi: noop,
+    onReconnect: noop,
+    onSourceAction: noop,
+    jobs: 0,
+    running: 0,
+    sourceStore,
+    onBranch: noop,
+    onProblems: noop,
+    onTasks: noop,
+    onGoToLine: noop,
+    onHide: noop,
+  };
+  const renderBar = (overrides = {}) =>
+    act(async () => root.render(React.createElement(StatusBar, { ...baseProps, ...overrides })));
+
+  await renderBar();
+  assert.equal(container.querySelector(".statusbar-project"), null);
+  assert.equal(container.querySelector(".statusbar-discipline"), null);
+  assert.equal(container.querySelector(".statusbar-tasks"), null);
+  assert.ok(container.querySelector(".statusbar-branch"));
+  assert.ok(container.querySelector(".statusbar-problems"));
+  assert.ok(container.querySelector(".statusbar-ai"));
+
+  await renderBar({ jobs: 2 });
+  assert.ok(container.querySelector(".statusbar-tasks"));
+  assert.equal(container.querySelector(".statusbar-tasks").textContent, "2");
+
+  await act(async () => {
+    container
+      .querySelector(".studio-statusbar")
+      .dispatchEvent(new dom.window.MouseEvent("contextmenu", { bubbles: true, clientX: 20 }));
+  });
+  const menuText = document.body.textContent;
+  assert.doesNotMatch(menuText, /当前项目/);
+  assert.doesNotMatch(menuText, /当前专业/);
+  assert.match(menuText, /任务与日志/);
+
+  await act(() => root.unmount());
+});
+
+test("output model parses log levels, filters include/exclude terms, merges compound logs and exports bundles", () => {
+  const {
+    buildCompoundLines,
+    filterOutputLines,
+    formatExportBundle,
+    outputStore,
+    parseLogLine,
+  } = load("src/texsys/assets/studio/output-model.ts");
+
+  outputStore.resetForTest();
+  const parsedError = parseLogLine("2026-11-20 10:18:25.123 [error] Failed to resolve dependency", 1);
+  assert.equal(parsedError.timestamp, "2026-11-20 10:18:25.123");
+  assert.equal(parsedError.level, "error");
+  assert.equal(parsedError.text, "[error] Failed to resolve dependency");
+
+  outputStore.append("tasks", "2026-11-20 10:18:01.000 [info] Build started\n2026-11-20 10:18:02.000 [warn] Slow solver\n2026-11-20 10:18:03.000 [error] Constraint failed");
+  outputStore.append("git", "2026-11-20 10:18:01.500 [info] git status --porcelain");
+
+  const snap = outputStore.getSnapshot();
+  const tasksChannel = snap.channels.find((c) => c.id === "tasks");
+  assert.equal(tasksChannel.lines.length, 3);
+  assert.equal(filterOutputLines(tasksChannel.lines, "solver, failed").length, 2);
+  assert.equal(filterOutputLines(tasksChannel.lines, "!solver").length, 2);
+  assert.equal(filterOutputLines(tasksChannel.lines, "build, !slow").length, 1);
+
+  const compound = outputStore.addCompoundChannel("任务 + Git", ["tasks", "git"]);
+  assert.equal(outputStore.getSnapshot().activeChannelId, compound.id);
+  const merged = buildCompoundLines(
+    outputStore.getSnapshot().channels,
+    compound.sourceIds,
+    (c) => c.label,
+  );
+  assert.equal(merged.length, 4);
+  assert.equal(merged[0].sourceChannel, "任务");
+  assert.equal(merged[1].sourceChannel, "Git");
+  assert.equal(merged[2].sourceChannel, "任务");
+
+  const exported = formatExportBundle(outputStore.getSnapshot().channels, (c) => c.label);
+  assert.match(exported, /===== Git =====/);
+  assert.match(exported, /===== 任务 =====/);
+  assert.doesNotMatch(exported, /===== 任务 \+ Git =====/);
+
+  const imported = outputStore.importLogChannel("build.log", "[info] imported line");
+  assert.equal(imported.group, "imported");
+  assert.equal(outputStore.getSnapshot().activeChannelId, imported.id);
+  outputStore.clear(imported.id);
+  assert.equal(
+    outputStore.getSnapshot().channels.find((c) => c.id === imported.id).lines.length,
+    0,
+  );
+  outputStore.resetForTest();
+});
+
+test("output panel toolbar and viewport match VS Code channel picker, filter, lock scroll, clear and more menu", async () => {
+  const { JSDOM } = await import("jsdom");
+  const React = await import("react");
+  const { act } = React;
+  const { createRoot } = await import("react-dom/client");
+  const dom = new JSDOM("<!doctype html><html><body><div id='root'></div></body></html>", {
+    url: "http://localhost/",
+    pretendToBeVisual: true,
+  });
+  for (const name of ["window", "document", "Element", "HTMLElement", "Node", "Event", "CustomEvent", "MouseEvent", "KeyboardEvent", "localStorage"])
+    globalThis[name] = dom.window[name];
+  dom.window.HTMLElement.prototype.showPopover = function () {};
+  dom.window.HTMLElement.prototype.hidePopover = function () {};
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  Object.defineProperty(globalThis, "navigator", { value: dom.window.navigator, configurable: true });
+  globalThis.requestAnimationFrame = (fn) => setTimeout(fn, 0);
+  globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
+
+  const { OutputToolbar, OutputViewport, useOutputPanelState, outputStore } = load("src/texsys/assets/studio/OutputPanel.tsx");
+  outputStore.resetForTest();
+  outputStore.append("tasks", "2026-11-20 10:18:01.000 [info] Task running\n2026-11-20 10:18:02.000 [error] Task failed");
+
+  let openedEditor = null;
+  function Harness() {
+    const state = useOutputPanelState({
+      openOutputInEditor: (title, content) => {
+        openedEditor = { title, content };
+      },
+    });
+    return React.createElement(
+      "div",
+      null,
+      React.createElement("div", { className: "bottom-panel-actions" }, React.createElement(OutputToolbar, { state })),
+      React.createElement(OutputViewport, { state, fontSize: 13 }),
+    );
+  }
+
+  const container = document.getElementById("root");
+  const root = createRoot(container);
+  await act(async () => {
+    root.render(React.createElement(Harness));
+  });
+
+  // Channel selector defaults to "任务" and renders 2 log lines
+  const channelBtn = container.querySelector(".output-channel-select");
+  assert.ok(channelBtn);
+  assert.match(channelBtn.textContent, /任务/);
+  assert.equal(container.querySelectorAll(".output-line").length, 2);
+
+  // Filter input narrows lines
+  const filterInput = container.querySelector(".output-filter-input");
+  const valueSetter = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value").set;
+  await act(async () => {
+    valueSetter.call(filterInput, "failed");
+    filterInput.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  });
+  assert.equal(container.querySelectorAll(".output-line").length, 1);
+
+  // Lock scroll toggles aria-pressed
+  const lockBtn = container.querySelector('button[aria-label="锁定输出滚动"]');
+  assert.ok(lockBtn);
+  await act(async () => lockBtn.click());
+  assert.ok(container.querySelector('button[aria-label="解锁输出滚动"]'));
+
+  // More actions menu contains VS Code Output actions and opens in editor
+  const moreBtn = container.querySelector('button[aria-label="更多操作…"]');
+  assert.ok(moreBtn);
+  await act(async () => moreBtn.click());
+  const menuText = document.body.textContent;
+  assert.match(menuText, /在编辑器中打开输出/);
+  assert.match(menuText, /在新窗口中打开输出/);
+  assert.match(menuText, /将输出另存为…/);
+  assert.match(menuText, /导出日志…/);
+  assert.match(menuText, /添加复合日志…/);
+  assert.match(menuText, /导入日志…/);
+  const openEditorItem = [...document.querySelectorAll('[role="menuitem"]')].find((el) =>
+    el.textContent.includes("在编辑器中打开输出"),
+  );
+  await act(async () => openEditorItem.click());
+  assert.ok(openedEditor);
+  assert.match(openedEditor.title, /任务/);
+  assert.match(openedEditor.content, /Task failed/);
+
+  // Clear button empties channel
+  const clearBtn = container.querySelector('button[aria-label="清空输出"]');
+  await act(async () => clearBtn.click());
+  assert.equal(container.querySelectorAll(".output-line").length, 0);
+
+  await act(() => root.unmount());
+  outputStore.resetForTest();
 });

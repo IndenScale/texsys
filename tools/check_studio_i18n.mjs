@@ -37,6 +37,7 @@ const technicalCopy = new Map([
     ["https://api.example.com/v1", "http://127.0.0.1:8080/v1"],
   ],
   [`${studioPath}/BottomPanel.tsx`, ["bash", "zsh"]],
+  [`${studioPath}/output-model.ts`, ["Git", "Texsys CLI", "Agent"]],
   [`${studioPath}/CodeSearch.tsx`, ["Aa", "ab", "AB", "U"]],
   [`${studioPath}/ExtensionActivity.tsx`, ["Open VSX"]],
   [`${studioPath}/FileIcon.tsx`, ["JS", "M↓", "Py", "TS"]],

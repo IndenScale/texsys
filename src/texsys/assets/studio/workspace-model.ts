@@ -35,6 +35,37 @@ export function detectedSourceLanguage(path: string) {
 }
 
 export type FileListing = { files: ProjectFile[]; directories: string[]; truncated: boolean };
+
+function parentDirectory(path: string): string {
+  const index = path.lastIndexOf("/");
+  return index >= 0 ? path.slice(0, index) : "";
+}
+
+export function mergeDirectoryListing(
+  previous: FileListing,
+  dir: string,
+  incoming: FileListing,
+): FileListing {
+  const files = new Map<string, ProjectFile>();
+  for (const file of previous.files) {
+    if (parentDirectory(file.path) !== dir) files.set(file.path, file);
+  }
+  for (const file of incoming.files) {
+    files.set(file.path, file);
+  }
+  const directories = new Set<string>();
+  for (const folder of previous.directories) {
+    if (parentDirectory(folder) !== dir) directories.add(folder);
+  }
+  for (const folder of incoming.directories) {
+    directories.add(folder);
+  }
+  return {
+    files: Array.from(files.values()),
+    directories: Array.from(directories),
+    truncated: false,
+  };
+}
 export type TreeEntry = {
   path: string;
   name: string;

@@ -60,6 +60,7 @@ Tex Studio 使用简体中文作为界面文案源键。新增或修改菜单、
 
 ## Tex Studio 开发与验证
 
+- **修改后直接重新打包。** 每次修改 Tex Studio 前端界面、桌面主进程、Preload 或内建插件代码后，不得只停留在 `npm --prefix desktop run build`，必须直接执行 `npm --prefix desktop run package:app` 重新打包 `desktop/build/darwin-<arch>/Tex Studio.app`，确保用户直接启动应用包即可看到最新改动。
 - Tex Studio 使用 Electron 主进程管理本机窗口和目录。同一系统用户的各启动入口和 Electron 用户数据目录共用一个实例锁。再次执行 `uv run --locked texsys studio` 由已运行的主进程打开新窗口，`-p DIR` 为该窗口选择目录。工程根目录和用户设置属于不同的生命周期。
 - 在实际 Electron 应用验收桌面操作。生产和开发渲染器共用 `StudioHost`、安全 Preload、原生菜单及私有 stdio Sidecar。桌面业务接口没有监听端口。浏览外部网页时只使用现有 Google Chrome。
 - 在源码树运行生产构建 `npm --prefix desktop run build`，开发自动重载使用 `npm --prefix desktop run dev -- --workspace examples/hvac-dynamic-station`。两个入口共享实例锁，切换开发模式前先保存窗口再退出应用。

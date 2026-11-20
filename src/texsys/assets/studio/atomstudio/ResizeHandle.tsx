@@ -9,6 +9,7 @@ import { clampPanelSize, panelSizeFromPointer } from "./layoutSizing";
 import { Separator } from "./primitives";
 
 export const RESIZE_INTENT_THRESHOLD = 3;
+export const COLLAPSE_THRESHOLD_RATIO = 0.5;
 const SNAP_DAMPING_MS = 48;
 
 export function hasResizeIntent(start: number, current: number): boolean {
@@ -16,8 +17,11 @@ export function hasResizeIntent(start: number, current: number): boolean {
 }
 
 export function snapPanelDrag(value: number, min: number) {
-  const collapsed = value < min;
-  return { collapsed, value: collapsed ? 0 : value };
+  const collapseThreshold = Math.round(min * COLLAPSE_THRESHOLD_RATIO);
+  if (value < collapseThreshold) {
+    return { collapsed: true, value: 0 };
+  }
+  return { collapsed: false, value: Math.max(min, value) };
 }
 
 type ResizeHandleProps = {

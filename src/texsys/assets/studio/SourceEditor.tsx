@@ -13,16 +13,25 @@ import JsonWorker from "monaco-editor/language/json/json.worker.js?worker";
 import "monaco-editor/features/codicon/register.js";
 import "monaco-editor/editor/browser/coreCommands.js";
 import "monaco-editor/editor/contrib/bracketMatching/browser/bracketMatching.js";
+import "monaco-editor/editor/contrib/clipboard/browser/clipboard.js";
 import "monaco-editor/editor/contrib/comment/browser/comment.js";
-import "monaco-editor/editor/contrib/indentation/browser/indentation.js";
-import "monaco-editor/editor/contrib/multicursor/browser/multicursor.js";
 import "monaco-editor/editor/contrib/contextmenu/browser/contextmenu.js";
+import "monaco-editor/editor/contrib/cursorUndo/browser/cursorUndo.js";
 import "monaco-editor/editor/contrib/find/browser/findController.js";
 import "monaco-editor/editor/contrib/folding/browser/folding.js";
+import "monaco-editor/editor/contrib/format/browser/formatActions.js";
+import "monaco-editor/editor/contrib/hover/browser/hoverContribution.js";
+import "monaco-editor/editor/contrib/indentation/browser/indentation.js";
+import "monaco-editor/editor/contrib/linesOperations/browser/linesOperations.js";
+import "monaco-editor/editor/contrib/links/browser/links.js";
+import "monaco-editor/editor/contrib/multicursor/browser/multicursor.js";
+import "monaco-editor/editor/contrib/smartSelect/browser/smartSelect.js";
 import "monaco-editor/editor/contrib/suggest/browser/suggestController.js";
 import "monaco-editor/features/snippet/register.js";
 import "monaco-editor/editor/contrib/toggleTabFocusMode/browser/toggleTabFocusMode.js";
 import "monaco-editor/editor/contrib/tokenization/browser/tokenization.js";
+import "monaco-editor/editor/contrib/wordHighlighter/browser/wordHighlighter.js";
+import "monaco-editor/editor/contrib/wordOperations/browser/wordOperations.js";
 import "monaco-editor/language/json/monaco.contribution.js";
 import "monaco-editor/languages/definitions/html/register.js";
 import "monaco-editor/languages/definitions/ini/register.js";
@@ -226,7 +235,29 @@ export function selectedSourceText(path: string, models: SourceModels, viewId?: 
 }
 
 export function supportsSourceLineComments(path: string) {
-  return ["ini", "py", "sh", "toml", "yaml", "yml"].includes(sourceFileFormat(path));
+  return [
+    "cjs",
+    "css",
+    "cts",
+    "htm",
+    "html",
+    "ini",
+    "js",
+    "jsonc",
+    "jsx",
+    "md",
+    "mjs",
+    "mts",
+    "py",
+    "sh",
+    "svg",
+    "toml",
+    "ts",
+    "tsx",
+    "xml",
+    "yaml",
+    "yml",
+  ].includes(sourceFileFormat(path));
 }
 
 function visibleSourceEditor(path: string, models: SourceModels, viewId?: string) {
@@ -421,6 +452,7 @@ export function SourceEditor({
   onStatus,
   onFocus,
   addAgentContext,
+  onOpenCommandPalette,
 }: {
   viewId?: string;
   path: string;
@@ -434,12 +466,13 @@ export function SourceEditor({
   onStatus?: (status: SourceEditorStatus) => void;
   onFocus?: () => void;
   addAgentContext?: (reference: AgentContextReference) => void;
+  onOpenCommandPalette?: () => void;
 }) {
   const container = useRef<HTMLDivElement>(null);
   const instance = useRef<editor.IStandaloneCodeEditor>(null);
   const attached = useRef<ModelState>(null);
-  const callbacks = useRef({ onChange, onStatus, onFocus });
-  callbacks.current = { onChange, onStatus, onFocus };
+  const callbacks = useRef({ onChange, onStatus, onFocus, onOpenCommandPalette });
+  callbacks.current = { onChange, onStatus, onFocus, onOpenCommandPalette };
   const [selectionWidget] = useState(() => document.createElement("div"));
   const selectedReference = (): AgentContextReference | undefined => {
     const code = instance.current;
@@ -461,6 +494,7 @@ export function SourceEditor({
   const contextAction = useRef({ addAgentContext, selectedReference });
   contextAction.current = { addAgentContext, selectedReference };
   const addSelectionLabel = t("将所选内容添加到对话");
+  const commandPaletteLabel = t("命令面板…");
   const label = t("文件内容");
   const language = detectedSourceLanguage(path);
   const { editorFontSize, editorWordWrap, editorLineNumbers, editorMinimap, editorScreenReader } =
@@ -506,6 +540,23 @@ export function SourceEditor({
       code.dispose();
     };
   }, [viewId]);
+
+  useLayoutEffect(() => {
+    if (!onOpenCommandPalette) return;
+    const code = instance.current!;
+    const action = code.addAction({
+      id: "texsys.workbench.command-palette",
+      label: commandPaletteLabel,
+      keybindings: [KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.KeyP],
+      keybindingContext: "editorTextFocus",
+      contextMenuGroupId: "z_commands",
+      contextMenuOrder: 1,
+      run: () => {
+        callbacks.current.onOpenCommandPalette?.();
+      },
+    });
+    return () => action.dispose();
+  }, [viewId, Boolean(onOpenCommandPalette), commandPaletteLabel]);
 
   useLayoutEffect(() => {
     if (!addAgentContext) return;

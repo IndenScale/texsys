@@ -1,7 +1,8 @@
 import { Worker } from "node:worker_threads";
-import { changeFile, conflict, listFiles, MAX_FILES, MAX_TEXT, readFile, sha } from "./files.mjs";
+import { changeFile, conflict, listFiles, MAX_TEXT, readFile, sha } from "./files.mjs";
 
 const MAX_MATCHES = 1000;
+const MAX_SCOPE_PATHS = 5000;
 const MAX_SCAN = 32 * 1024 * 1024;
 const TIMEOUT = "正则搜索超过 2 秒，请简化表达式或缩小文件范围。";
 let workers = 0;
@@ -47,7 +48,7 @@ function validate(query, options, replacement) {
   if (
     options.paths !== undefined &&
     (!Array.isArray(options.paths) ||
-      options.paths.length > MAX_FILES ||
+      options.paths.length > MAX_SCOPE_PATHS ||
       options.paths.some((item) => typeof item !== "string"))
   )
     throw new Error("替换范围必须是不超过 5000 项的文件路径列表。");

@@ -90,6 +90,7 @@ export function WelcomeWorkspace({
   api,
   titlebarSettings,
   showEditorPicker,
+  onOpenCommandPalette,
   emptyEditorItems,
   activityRequest,
   notify,
@@ -102,6 +103,7 @@ export function WelcomeWorkspace({
   api: WorkbenchProps["api"];
   titlebarSettings: TitlebarSettings;
   showEditorPicker: (items: EditorPickerItem[]) => void;
+  onOpenCommandPalette?: () => void;
   emptyEditorItems: NavigatorMenuItem[];
   activityRequest?: {
     id: "explorer" | "search" | "scm" | "extensions";
@@ -858,6 +860,7 @@ export function WelcomeWorkspace({
             visible
             onChange={changeContent}
             onFocusHandled={noAction}
+            onOpenCommandPalette={onOpenCommandPalette}
             onStatus={(status) => {
               if (group.id === focused) setCursor({ line: status.line, column: status.column });
             }}

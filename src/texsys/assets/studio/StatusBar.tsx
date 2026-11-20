@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { sourceLanguages, type SourceEditorStatus, type SourceStatusAction } from "./editor-groups";
 import type { StudioAiSettings } from "./ai-settings";
 import { getLocale, t } from "./i18n";
-import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
+import { NavigatorMenu } from "./NavigatorMenu";
 import { Icon } from "./ui";
 import "./statusbar.css";
 
@@ -21,8 +21,6 @@ const standardItems = [
   { id: "notifications", label: "通知" },
 ] as const;
 const extensionItems = [
-  { id: "project", label: "当前项目" },
-  { id: "discipline", label: "当前专业" },
   { id: "engineeringProblems", label: "工程问题" },
   { id: "tasks", label: "任务与日志" },
 ] as const;
@@ -106,11 +104,8 @@ const formatLabel = { utf8: "UTF-8", utf8bom: "UTF-8 BOM" } as const;
 
 export function StatusBar({
   preferences,
-  project,
-  projectActions,
+  hasWorkspace,
   branch,
-  discipline,
-  disciplineActions,
   disconnected,
   editorProblems,
   screenReader,
@@ -133,11 +128,8 @@ export function StatusBar({
   onHide,
 }: {
   preferences: ReturnType<typeof useStatusBarPreferences>;
-  project?: { name: string; path: string; revision: string };
-  projectActions: NavigatorMenuItem[];
+  hasWorkspace: boolean;
   branch?: { label: string; description: string; canOpen: boolean };
-  discipline?: string;
-  disciplineActions: NavigatorMenuItem[];
   disconnected: boolean;
   editorProblems: { errors: number; warnings: number };
   screenReader: boolean;
@@ -267,47 +259,6 @@ export function StatusBar({
             {t("屏幕阅读器模式")}
           </button>
         )}
-        {show("project") && project && (
-          <NavigatorMenu
-            label={t("当前项目")}
-            title={project.path}
-            placement="start"
-            direction="up"
-            triggerClassName="statusbar-item statusbar-project"
-            triggerIcon={
-              <>
-                <Icon name="folder" size={14} />
-                <span className="statusbar-label">{project.name}</span>
-                <Icon name="chevron" size={12} />
-              </>
-            }
-            detail={
-              <>
-                <strong>{project.name}</strong>
-                <span>{project.path}</span>
-                <span>{t("输入修订：{0}", { "0": project.revision })}</span>
-              </>
-            }
-            items={projectActions}
-          />
-        )}
-        {show("discipline") && discipline && (
-          <NavigatorMenu
-            label={t("当前专业")}
-            title={discipline}
-            placement="start"
-            direction="up"
-            triggerClassName="statusbar-item statusbar-discipline"
-            triggerIcon={
-              <>
-                <Icon name="grid" size={14} />
-                <span className="statusbar-label">{discipline}</span>
-                <Icon name="chevron" size={12} />
-              </>
-            }
-            items={disciplineActions}
-          />
-        )}
         {show("engineeringProblems") && engineeringProblems !== undefined && (
           <button
             type="button"
@@ -320,7 +271,7 @@ export function StatusBar({
             {engineeringProblems}
           </button>
         )}
-        {show("tasks") && project && (
+        {show("tasks") && hasWorkspace && (running > 0 || jobs > 0) && (
           <button
             type="button"
             className="statusbar-item statusbar-tasks"
@@ -467,7 +418,7 @@ export function StatusBar({
             }))}
           />
         )}
-        {show("ai") && project && (
+        {show("ai") && hasWorkspace && (
           <button
             type="button"
             className="statusbar-item statusbar-ai"

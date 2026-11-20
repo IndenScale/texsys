@@ -188,16 +188,30 @@ export function NavigatorMenu({
     const dismiss = () => {
       if (menuRef.current?.matches(":popover-open")) menuRef.current.hidePopover();
     };
+    const isInside = (target: EventTarget | null) =>
+      target instanceof Node &&
+      Boolean(menuRef.current?.contains(target) || submenuRef.current?.contains(target));
     const dismissOnOutsideScroll = (event: Event) => {
-      if (!(event.target instanceof Node) || !menuRef.current?.contains(event.target)) dismiss();
+      if (!isInside(event.target)) dismiss();
+    };
+    const dismissOnOutsidePointerDown = (event: PointerEvent) => {
+      if (!isInside(event.target)) dismiss();
     };
     window.addEventListener("resize", dismiss);
     window.addEventListener("scroll", dismissOnOutsideScroll, true);
+    if (point) {
+      window.addEventListener("pointerdown", dismissOnOutsidePointerDown, true);
+      window.addEventListener("blur", dismiss);
+    }
     return () => {
       window.removeEventListener("resize", dismiss);
       window.removeEventListener("scroll", dismissOnOutsideScroll, true);
+      if (point) {
+        window.removeEventListener("pointerdown", dismissOnOutsidePointerDown, true);
+        window.removeEventListener("blur", dismiss);
+      }
     };
-  }, [open]);
+  }, [open, Boolean(point)]);
 
   useLayoutEffect(() => {
     if (openRequest && !menuRef.current?.matches(":popover-open")) {
@@ -256,7 +270,7 @@ export function NavigatorMenu({
         ref={menuRef}
         role="menu"
         aria-label={label}
-        popover="auto"
+        popover={point ? "manual" : "auto"}
         tabIndex={-1}
         onToggle={(event) => {
           const isOpen = event.newState === "open";

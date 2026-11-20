@@ -436,3 +436,34 @@ test("desktop/acp profile layers preserve local routes, filter unavailable provi
   const team = JSON.parse(fs.readFileSync(data.patches.team));
   assert.ok(team.some((e) => e.insert?.some((p) => p.id === "agent-team")));
 });
+test("agent.state pre-warms a standby DSH process and agent.create claims it without re-spawning", async (t) => {
+  const { make, base, config } = fixture(t);
+  const spawnLog = path.join(base, "spawns.log");
+  const executable = path.join(base, "dsh");
+  fs.writeFileSync(
+    executable,
+    "#!" +
+      process.execPath +
+      `\nimport fs from "node:fs";\nfs.appendFileSync(${JSON.stringify(spawnLog)}, process.pid + "\\n");\nvoid import(` +
+      JSON.stringify(new URL("./fixtures/acp-peer.mjs", import.meta.url).href) +
+      ");\n",
+    { mode: 0o700 },
+  );
+  fs.writeFileSync(
+    config,
+    JSON.stringify({
+      agents: { "deepseek-harness": { command: [executable, "--profile", "acp"] } },
+    }),
+  );
+  const req = make();
+  await req("state");
+  const deadline = Date.now() + 5000;
+  while (!fs.existsSync(spawnLog) && Date.now() < deadline)
+    await new Promise((r) => setTimeout(r, 20));
+  const before = fs.readFileSync(spawnLog, "utf8").trim().split("\n").filter(Boolean);
+  assert.equal(before.length, 1);
+  const { id } = await req("create");
+  await ready(req, id);
+  const after = fs.readFileSync(spawnLog, "utf8").trim().split("\n").filter(Boolean);
+  assert.deepEqual(after, before);
+});

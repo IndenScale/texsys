@@ -225,6 +225,43 @@ export function orderedEditorViews(views: EditorView[]): EditorView[] {
   return [...views.filter((view) => view.pinned), ...views.filter((view) => !view.pinned)];
 }
 
+export function moveEditorView(
+  groups: EditorGroup[],
+  fromGroupId: string,
+  path: string,
+  toGroupId: string,
+  targetPath?: string,
+): EditorGroup[] {
+  const source = groups.find((group) => group.id === fromGroupId);
+  const moving = source?.views.find((view) => view.path === path);
+  if (!moving) return groups;
+  if (fromGroupId === toGroupId) {
+    if (!targetPath || targetPath === path) return groups;
+    return groups.map((group) => {
+      if (group.id !== fromGroupId) return group;
+      const ordered = orderedEditorViews(group.views);
+      const without = ordered.filter((view) => view.path !== path);
+      const targetIndex = without.findIndex((view) => view.path === targetPath);
+      if (targetIndex < 0) return group;
+      const next = [...without];
+      next.splice(targetIndex, 0, moving);
+      return { ...group, views: next };
+    });
+  }
+  const inserted = groups.map((group) => {
+    if (group.id !== toGroupId) return group;
+    const without = orderedEditorViews(group.views).filter((view) => view.path !== path);
+    const existing = group.views.find((view) => view.path === path);
+    const entry = existing ?? { ...moving, transient: false };
+    const targetIndex = targetPath ? without.findIndex((view) => view.path === targetPath) : -1;
+    const next = [...without];
+    if (targetIndex >= 0) next.splice(targetIndex, 0, entry);
+    else next.push(entry);
+    return { ...group, views: next, activePath: path };
+  });
+  return closeEditorView(inserted, fromGroupId, path);
+}
+
 export function replaceablePreview(
   group: EditorGroup | undefined,
   path: string,

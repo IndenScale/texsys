@@ -463,10 +463,12 @@ test(
   },
 );
 
-test("file listing bounds generated parent directories without traversing the overflow", async (t) => {
+test("file listing returns all entries beyond 5000 without truncation and supports on-demand directory loading", async (t) => {
   const ctx = await workspace(t);
   const generated = file(ctx, ctx.build);
   await fs.mkdir(generated, { recursive: true });
+  await put(ctx, "src/nested/deep.txt", "deep");
+  await put(ctx, "README.md", "root");
   const entries = Array.from({ length: 5001 }, (_, i) => ({
     name: "document-" + i,
     isDirectory: () => true,
@@ -474,12 +476,36 @@ test("file listing bounds generated parent directories without traversing the ov
     isSymbolicLink: () => false,
   }));
   const readdir = fs.readdir.bind(fs);
-  t.mock.method(fs, "readdir", (name, ...args) =>
-    name === generated ? Promise.resolve(entries) : readdir(name, ...args),
+  const visited = [];
+  t.mock.method(fs, "readdir", (name, ...args) => {
+    visited.push(name);
+    if (name === generated) return Promise.resolve(entries);
+    if (typeof name === "string" && name.startsWith(generated + path.sep))
+      return Promise.resolve([]);
+    return readdir(name, ...args);
+  });
+  const rootOnly = await handleFiles(ctx, "files.list", {
+    compact: "1",
+    dirs: JSON.stringify([""]),
+  });
+  assert.equal(rootOnly.truncated, false);
+  assert.deepEqual(
+    rootOnly.files.map((item) => item.path),
+    ["README.md"],
   );
-  const listing = await handleFiles(ctx, "files.list", { compact: "1" });
-  assert(listing.truncated);
-  assert.equal(listing.directories.length, 5000);
+  assert(rootOnly.directories.includes("src"));
+  assert(!rootOnly.directories.includes("src/nested"));
+  assert(!visited.includes(generated));
+
+  const singleDir = await handleFiles(ctx, "files.list", { compact: "1", dir: "src" });
+  assert.equal(singleDir.truncated, false);
+  assert.deepEqual(singleDir.directories, ["src/nested"]);
+  assert.deepEqual(singleDir.files, []);
+
+  const full = await handleFiles(ctx, "files.list", { compact: "1" });
+  assert.equal(full.truncated, false);
+  assert(full.directories.length >= 5001);
+  assert(full.files.some((item) => item.path === "src/nested/deep.txt"));
 });
 
 test("replacement reports a partial disk failure and preserves untouched documents", async (t) => {

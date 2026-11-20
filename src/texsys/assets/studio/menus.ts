@@ -144,6 +144,7 @@ export function workbenchBindings(mac: boolean, windows: boolean): Record<string
     "view.fullscreen": mac ? [[ctrl, mod, "F"]] : [["F11"]],
     "view.terminal": [[ctrl, "`"]],
     "view.problems": [[shift, mod, "M"]],
+    "view.output": [[shift, mod, "U"]],
     "view.toggleMaximize": [[alt, mod, "J"]],
     "workspace.explorer": [[shift, mod, "E"]],
     "workspace.search": [[shift, mod, "F"]],
@@ -338,6 +339,13 @@ export const studioMenus: MenuGroup[] = [
         icon: "check",
         searchOnly: true,
         keywords: "Problems",
+      },
+      {
+        id: "view.output",
+        label: "输出",
+        icon: "file",
+        searchOnly: true,
+        keywords: "Output 日志",
       },
       { id: "tasks.show", label: "显示任务与日志", icon: "terminal" },
       {

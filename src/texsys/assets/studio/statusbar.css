@@ -64,20 +64,12 @@
   text-overflow: ellipsis;
 }
 
-.studio-statusbar :is(.statusbar-project, .statusbar-branch, .statusbar-discipline) {
+.studio-statusbar .statusbar-branch {
   flex-shrink: 1;
-}
-
-.statusbar-project .statusbar-label {
-  max-width: 28ch;
 }
 
 .statusbar-branch .statusbar-label {
   max-width: 26ch;
-}
-
-.statusbar-discipline .statusbar-label {
-  max-width: 20ch;
 }
 
 .studio-statusbar .statusbar-connection {
@@ -164,8 +156,6 @@
 }
 
 @media (max-width: 740px) {
-  .statusbar-discipline .statusbar-label,
-  .statusbar-discipline > svg:last-child,
   .statusbar-selected {
     display: none;
   }
@@ -185,8 +175,7 @@
   .studio-statusbar .statusbar-item {
     padding-inline: 4px;
   }
-  .statusbar-item .statusbar-label,
-  .statusbar-project > svg:last-child {
+  .statusbar-item .statusbar-label {
     display: none;
   }
 }

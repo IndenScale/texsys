@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import fs from "node:fs";
 import { EventEmitter } from "node:events";
 import { Connection } from "./acp.mjs";
 import { checkMode, conflict, customPreset, now, uuid } from "./common.mjs";
@@ -11,6 +13,57 @@ const presets = {
   auto: "auto",
   full: "danger-full-access",
 };
+
+export function launchSpec(kernel, profile, mode, cwd) {
+  const baseArgs = kernel.command.slice(1);
+  const args = [...baseArgs];
+  const env = { ...kernel.env };
+  let patchHash = "";
+  if (kernel.isDsh) {
+    const { sandbox, preset } =
+      mode === "custom"
+        ? customPreset()
+        : {
+            sandbox: mode === "auto" ? "workspace-write" : presets[mode],
+            preset: presets[mode],
+          };
+    env.DSH_PERMISSION_MODE = sandbox;
+    env.TEXSYS_SESSION_PERMISSION = preset;
+    const patchFile = profile.patches[mode];
+    args.push("--patch", patchFile);
+    try {
+      patchHash = createHash("sha256").update(fs.readFileSync(patchFile)).digest("hex");
+    } catch {
+      patchHash = patchFile ?? "";
+    }
+  }
+  const key = JSON.stringify([
+    kernel.executable,
+    kernel.node ?? "",
+    baseArgs,
+    patchHash,
+    env.DSH_PERMISSION_MODE ?? "",
+    env.TEXSYS_SESSION_PERMISSION ?? "",
+    cwd,
+  ]);
+  return { args, env, key };
+}
+
+export async function initializeConnection(conn) {
+  const init = await conn.request(
+    "initialize",
+    {
+      protocolVersion: 1,
+      clientCapabilities: { fs: { readTextFile: true, writeTextFile: true }, terminal: true },
+      clientInfo: { name: "tex-studio", title: "Tex Studio", version: "0.1" },
+    },
+    90000,
+  );
+  if (init?.protocolVersion !== 1)
+    throw new Error(`DeepSeek Harness 使用不兼容的 ACP 协议版本 ${init?.protocolVersion}。`);
+  return init;
+}
+
 export class Session {
   constructor(service, kernel, profile, { record, mode, permissionMode }) {
     this.service = service;
@@ -140,40 +193,23 @@ export class Session {
       reset,
     };
   }
-  async connect(resume) {
+  async connect(resume, warm = null) {
     if (this.closed) return;
     let conn;
     try {
       this.checkMode(this.mode);
       if (!this.kernel.executable) throw new Error(`未找到智能体命令 ${this.kernel.command[0]}。`);
-      const args = this.kernel.command.slice(1),
-        env = { ...this.kernel.env };
-      if (this.kernel.isDsh) {
-        const { sandbox, preset } =
-          this.mode === "custom"
-            ? customPreset()
-            : {
-                sandbox: this.mode === "auto" ? "workspace-write" : presets[this.mode],
-                preset: presets[this.mode],
-              };
-        env.DSH_PERMISSION_MODE = sandbox;
-        env.TEXSYS_SESSION_PERMISSION = preset;
-        args.push("--patch", this.profile.patches[this.mode]);
-      }
-      conn = this.conn = new Connection({
-        kernel: this.kernel,
-        args,
-        env,
-        cwd: this.cwd,
-        onRequest: (method, params) => {
-          if (this.closed || this.conn !== conn || params.sessionId !== this.acp)
+      const { args, env } = launchSpec(this.kernel, this.profile, this.mode, this.cwd);
+      const attachHandlers = (target) => {
+        target.onRequest = (method, params) => {
+          if (this.closed || this.conn !== target || params.sessionId !== this.acp)
             throw new Error("智能体会话不存在或已关闭。");
           return this.clientRequest(method, params);
-        },
-        onNotification: (method, params) => {
+        };
+        target.onNotification = (method, params) => {
           if (
             !this.closed &&
-            this.conn === conn &&
+            this.conn === target &&
             method === "session/update" &&
             params.sessionId === this.acp &&
             params.update
@@ -181,8 +217,8 @@ export class Session {
             this.observeGoal(params.update);
             this.emit("update", { update: params.update });
           }
-        },
-        onExit: (code, source) => {
+        };
+        target.onExit = (code, source) => {
           if (this.closed || source !== this.conn) return;
           this.cancelPermissions();
           this.goalActive = false;
@@ -190,20 +226,42 @@ export class Session {
           void this.closeTerminals();
           if (this.state !== "error")
             this.status("exited", `DeepSeek Harness 进程已退出（退出码 ${code}）。`);
-        },
-      });
-      conn.start();
-      const init = await conn.request(
-        "initialize",
-        {
-          protocolVersion: 1,
-          clientCapabilities: { fs: { readTextFile: true, writeTextFile: true }, terminal: true },
-          clientInfo: { name: "tex-studio", title: "Tex Studio", version: "0.1" },
-        },
-        90000,
-      );
-      if (init?.protocolVersion !== 1)
-        throw new Error(`DeepSeek Harness 使用不兼容的 ACP 协议版本 ${init?.protocolVersion}。`);
+        };
+      };
+
+      let init = null;
+      if (warm && !warm.conn.closed) {
+        conn = this.conn = warm.conn;
+        attachHandlers(conn);
+        try {
+          init = await warm.ready;
+        } catch {
+          init = null;
+        }
+        if (this.closed || this.conn !== conn) return;
+        if (!init || conn.closed) {
+          await conn.close();
+          conn = this.conn = null;
+          init = null;
+        }
+      }
+
+      if (!conn) {
+        conn = this.conn = new Connection({
+          kernel: this.kernel,
+          args,
+          env,
+          cwd: this.cwd,
+          onRequest: () => {
+            throw new Error("智能体会话不存在或已关闭。");
+          },
+          onNotification: () => {},
+          onExit: () => {},
+        });
+        attachHandlers(conn);
+        conn.start();
+        init = await initializeConnection(conn);
+      }
       this.info = init.agentInfo ?? {};
       this.capabilities = init.agentCapabilities ?? {};
       this.emit("initialized", { agent: this.info, capabilities: this.capabilities });
@@ -437,7 +495,10 @@ export class Session {
       this.status("starting");
       this.starting = (async () => {
         await this.stopConnection(old);
-        if (!this.closed) await this.connect(true);
+        if (!this.closed) {
+          const warm = this.service.claimWarm?.(this.kernel, this.profile, this.mode) ?? null;
+          await this.connect(true, warm);
+        }
       })();
     } else if (afterPlan) this.status("ready");
     return this.summary();

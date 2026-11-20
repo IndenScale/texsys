@@ -11,7 +11,8 @@ const { compileExcludes } = await import(
 );
 
 export const MAX_TEXT = 1024 * 1024;
-export const MAX_FILES = 5000;
+const LIST_CONCURRENCY = 24;
+const STAT_BATCH = 32;
 const BOM = Buffer.from([0xef, 0xbb, 0xbf]);
 const vcs = new Set([".git", ".hg", ".svn"]);
 const privateBuild = new Set(["runs", "studio", "dependencies"]);
@@ -46,12 +47,14 @@ async function personalFiles() {
   const inodes = new Set();
   for (const file of files) {
     const info = await fs.stat(file, { bigint: true }).catch(() => null);
-    if (info) inodes.add(info.dev + ":" + info.ino);
+    if (info && info.nlink > 1n) inodes.add(info.dev + ":" + info.ino);
   }
-  return (file, stat) =>
+  const check = (file, stat) =>
     files.includes(file) ||
     trees.some((root) => inside(root, file)) ||
     (stat && inodes.has(stat.dev + ":" + stat.ino));
+  check.hasInodes = inodes.size > 0;
+  return check;
 }
 
 export async function workspacePath(
@@ -112,7 +115,7 @@ async function fileMetadata(ctx, path) {
   }
 }
 
-export async function listFiles(ctx, { compact = false, metadata = true } = {}) {
+async function prepareListing(ctx, { compact = false, metadata = true } = {}) {
   const privatePath = await personalFiles();
   let settings;
   try {
@@ -123,48 +126,155 @@ export async function listFiles(ctx, { compact = false, metadata = true } = {}) 
   }
   const excluded = compileExcludes(settings);
   const info = metadata && !compact ? await fileMetadata(ctx) : {};
-  const result = { files: [], directories: [], truncated: false };
-  const pending = [""];
-  while (pending.length) {
-    const parent = pending.pop();
-    const folder = path.join(ctx.root, parent);
-    if (privatePath(folder) || !(await fs.lstat(folder).catch(() => null))?.isDirectory()) continue;
-    const items = await fs.readdir(folder, { withFileTypes: true }).catch(() => []);
-    items.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-    const dirs = [];
-    for (const item of items) {
-      const relative = path.join(parent, item.name);
-      const file = path.join(ctx.root, relative);
-      if (
-        vcs.has(item.name.toLowerCase()) ||
-        excluded(relative) ||
-        privateOutput(ctx, file) ||
-        privatePath(file) ||
-        item.isSymbolicLink()
-      )
-        continue;
-      if (item.isDirectory()) {
-        dirs.push(relative);
-        result.directories.push(relative);
-        if (result.directories.length >= MAX_FILES) {
-          result.truncated = true;
-          return result;
-        }
-      } else if (item.isFile()) {
-        const stat = await fs.lstat(file, { bigint: true }).catch(() => null);
-        if (!stat?.isFile() || privatePath(file, stat)) continue;
-        const entry = { ...info[relative], path: relative, name: item.name, parent };
+  const buildRoot = ctx.build ? path.resolve(ctx.root, ctx.build) : "";
+  return { privatePath, excluded, info, buildRoot, compact };
+}
+
+async function readDirectoryEntries(ctx, parent, folder, state) {
+  const { privatePath, excluded, info, buildRoot, compact } = state;
+  const items = await fs.readdir(folder, { withFileTypes: true }).catch(() => []);
+  items.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  const directories = [];
+  const fileCandidates = [];
+  for (const item of items) {
+    const relative = parent ? `${parent}/${item.name}` : item.name;
+    const file = path.join(ctx.root, relative);
+    if (
+      vcs.has(item.name.toLowerCase()) ||
+      excluded(relative) ||
+      privateOutput(ctx, file) ||
+      privatePath(file) ||
+      item.isSymbolicLink()
+    )
+      continue;
+    if (item.isDirectory()) {
+      directories.push(relative);
+    } else if (item.isFile()) {
+      fileCandidates.push({ name: item.name, relative, file });
+    }
+  }
+  const files = [];
+  const needStat = !compact || privatePath.hasInodes;
+  if (!needStat) {
+    for (const candidate of fileCandidates) {
+      const entry = {
+        ...info[candidate.relative],
+        path: candidate.relative,
+        name: candidate.name,
+        parent,
+      };
+      if (buildRoot && inside(buildRoot, candidate.file)) entry.generated = true;
+      files.push(entry);
+    }
+  } else {
+    for (let i = 0; i < fileCandidates.length; i += STAT_BATCH) {
+      const batch = fileCandidates.slice(i, i + STAT_BATCH);
+      const stats = await Promise.all(
+        batch.map((candidate) => fs.lstat(candidate.file, { bigint: true }).catch(() => null)),
+      );
+      for (let j = 0; j < batch.length; j++) {
+        const candidate = batch[j];
+        const stat = stats[j];
+        if (!stat?.isFile() || privatePath(candidate.file, stat)) continue;
+        const entry = {
+          ...info[candidate.relative],
+          path: candidate.relative,
+          name: candidate.name,
+          parent,
+        };
         if (!compact) entry.size = Number(stat.size);
-        if (ctx.build && inside(path.resolve(ctx.root, ctx.build), file)) entry.generated = true;
-        result.files.push(entry);
-        if (result.files.length >= MAX_FILES) {
-          result.truncated = true;
-          return result;
-        }
+        if (buildRoot && inside(buildRoot, candidate.file)) entry.generated = true;
+        files.push(entry);
       }
     }
-    pending.push(...dirs.reverse());
   }
+  return { files, directories };
+}
+
+export async function listDirectories(ctx, dirs, { compact = false, metadata = true } = {}) {
+  const state = await prepareListing(ctx, { compact, metadata });
+  const normalized = Array.from(
+    new Set(
+      dirs.filter((dir) => typeof dir === "string").map((dir) => dir.replace(/^\/+|\/+$/g, "")),
+    ),
+  );
+  const files = [];
+  const directories = [];
+  let cursor = 0;
+  const worker = async () => {
+    while (cursor < normalized.length) {
+      ctx.signal?.throwIfAborted();
+      const parent = normalized[cursor++];
+      let folder;
+      if (!parent) {
+        folder = ctx.root;
+        if (state.privatePath(folder)) continue;
+      } else {
+        try {
+          folder = await workspacePath(ctx, parent, { privatePath: state.privatePath });
+        } catch {
+          continue;
+        }
+      }
+      if (!(await fs.lstat(folder).catch(() => null))?.isDirectory()) continue;
+      const entries = await readDirectoryEntries(ctx, parent, folder, state);
+      files.push(...entries.files);
+      directories.push(...entries.directories);
+    }
+  };
+  await Promise.all(
+    Array.from({ length: Math.min(LIST_CONCURRENCY, Math.max(1, normalized.length)) }, worker),
+  );
+  files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  directories.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  return { files, directories, truncated: false };
+}
+
+export async function listFiles(ctx, { compact = false, metadata = true } = {}) {
+  const state = await prepareListing(ctx, { compact, metadata });
+  const result = { files: [], directories: [], truncated: false };
+  if (state.privatePath(ctx.root) || !(await fs.lstat(ctx.root).catch(() => null))?.isDirectory())
+    return result;
+  const queue = [""];
+  let active = 0;
+  await new Promise((resolve, reject) => {
+    let failed = false;
+    const pump = () => {
+      if (failed) return;
+      while (active < LIST_CONCURRENCY && queue.length) {
+        try {
+          ctx.signal?.throwIfAborted();
+        } catch (error) {
+          failed = true;
+          reject(error);
+          return;
+        }
+        const parent = queue.shift();
+        const folder = parent ? path.join(ctx.root, parent) : ctx.root;
+        active++;
+        readDirectoryEntries(ctx, parent, folder, state).then(
+          ({ files, directories }) => {
+            if (failed) return;
+            result.files.push(...files);
+            result.directories.push(...directories);
+            for (const dir of directories) queue.push(dir);
+            active--;
+            if (active === 0 && queue.length === 0) resolve();
+            else pump();
+          },
+          (error) => {
+            if (failed) return;
+            failed = true;
+            reject(error);
+          },
+        );
+      }
+      if (active === 0 && queue.length === 0) resolve();
+    };
+    pump();
+  });
+  result.files.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+  result.directories.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   return result;
 }
 
@@ -354,7 +464,22 @@ async function applyFileChange(ctx, request) {
 export async function handleFiles(ctx, method, query = {}, body = {}) {
   switch (method) {
     case "files.list": {
-      const listing = await listFiles(ctx, { compact: query.compact === "1" });
+      const compact = query.compact === "1";
+      let listing;
+      if (typeof query.dir === "string") {
+        listing = await listDirectories(ctx, [query.dir], { compact });
+      } else if (typeof query.dirs === "string") {
+        let dirs;
+        try {
+          const parsed = JSON.parse(query.dirs);
+          dirs = Array.isArray(parsed) ? parsed : [""];
+        } catch {
+          dirs = [""];
+        }
+        listing = await listDirectories(ctx, dirs, { compact });
+      } else {
+        listing = await listFiles(ctx, { compact });
+      }
       const tag = version(JSON.stringify(listing));
       return query.revision === tag
         ? { status: "unchanged", poll_revision: tag }

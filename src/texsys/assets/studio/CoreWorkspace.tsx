@@ -39,6 +39,7 @@ import {
   isDocumentDirty,
   editorTextFormat,
   FileReadRequests,
+  mergeDirectoryListing,
   type FileListing,
   type GitDiff,
   type GitEntry,
@@ -47,7 +48,12 @@ import {
 } from "./workspace-model";
 import { visitDocument, stepDocument, type DocumentHistory } from "./navigation";
 import { rememberRecentFile, type FileLocation, type EditorPickerItem } from "./search";
-import { useUserPreferences, fileEditorDefault, setFileEditorDefault } from "./user-preferences";
+import {
+  useUserPreferences,
+  updateUserPreferences,
+  fileEditorDefault,
+  setFileEditorDefault,
+} from "./user-preferences";
 import { useCodeSearch } from "./CodeSearch";
 import { EditorGroupSurface } from "./EditorGroupSurface";
 import { EditorGroupLayout, useEditorGroupLayout } from "./EditorGroupLayout";
@@ -139,6 +145,7 @@ import {
   closeEditorsInOrder,
   primaryEditorGroup,
   orderedEditorViews,
+  moveEditorView,
   replaceablePreview,
   type EditorGroup,
   type EditorPresentation,
@@ -219,6 +226,8 @@ type Core = {
   openSourceProblem: (problem: SourceProblem) => void;
   /** Open a project file from panels outside the editor, such as the agent panel. */
   openProjectFile: (path: string, line?: number, column?: number) => void;
+  openOutputInEditor: (title: string, content: string) => void;
+  openOutputInNewWindow: (title: string, content: string) => void;
   contextRequests: EventTarget;
 };
 const CoreContext = createContext<Core | null>(null);
@@ -260,6 +269,22 @@ function editorDocumentTitle(
   return document.untitled ?? fileDocumentTitle(document.path, openPaths);
 }
 
+const EDITOR_TAB_DRAG_MIME = "application/x-texsys-editor-tab";
+
+function readEditorTabDrag(dataTransfer: DataTransfer): { groupId: string; path: string } | null {
+  const raw = dataTransfer.getData(EDITOR_TAB_DRAG_MIME);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.groupId === "string" && typeof parsed.path === "string") {
+      return parsed;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function DocumentTab({
   selected,
   extension,
@@ -275,6 +300,8 @@ function DocumentTab({
   pinned,
   transient,
   onKeep,
+  dragData,
+  onDropTab,
 }: {
   selected: boolean;
   extension?: boolean;
@@ -290,6 +317,8 @@ function DocumentTab({
   pinned?: boolean;
   transient?: boolean;
   onKeep?: () => void;
+  dragData?: { groupId: string; path: string };
+  onDropTab?: (fromGroupId: string, path: string, targetPath?: string) => void;
 }) {
   return (
     <div
@@ -297,6 +326,44 @@ function DocumentTab({
       data-extension={extension || undefined}
       data-editor-menu-tab={menuId}
       data-transient={transient || undefined}
+      draggable={Boolean(dragData)}
+      onDragStart={
+        dragData
+          ? (event) => {
+              event.dataTransfer.setData(EDITOR_TAB_DRAG_MIME, JSON.stringify(dragData));
+              event.dataTransfer.effectAllowed = "move";
+            }
+          : undefined
+      }
+      onDragOver={
+        dragData && onDropTab
+          ? (event) => {
+              if (!event.dataTransfer.types.includes(EDITOR_TAB_DRAG_MIME)) return;
+              event.preventDefault();
+              event.dataTransfer.dropEffect = "move";
+            }
+          : undefined
+      }
+      onDrop={
+        dragData && onDropTab
+          ? (event) => {
+              const payload = readEditorTabDrag(event.dataTransfer);
+              if (!payload) return;
+              event.preventDefault();
+              event.stopPropagation();
+              onDropTab(payload.groupId, payload.path, dragData.path);
+            }
+          : undefined
+      }
+      onMouseDown={(event) => {
+        if (event.button === 1) event.preventDefault();
+      }}
+      onAuxClick={(event) => {
+        if (event.button !== 1 || closeDisabled) return;
+        event.preventDefault();
+        event.stopPropagation();
+        onClose();
+      }}
       onDoubleClick={onKeep}
       onKeyDown={(event) => {
         if (
@@ -411,6 +478,7 @@ export function CoreWorkspaceProvider({
   openAiSettingsRequest,
   hasDomain,
   showEditorPicker,
+  onOpenCommandPalette,
   emptyEditorItems,
   children,
 }: {
@@ -458,6 +526,7 @@ export function CoreWorkspaceProvider({
   openAiSettingsRequest?: number;
   hasDomain: boolean;
   showEditorPicker: (items: EditorPickerItem[]) => void;
+  onOpenCommandPalette?: () => void;
   emptyEditorItems: NavigatorMenuItem[];
   children: ReactNode;
 }) {
@@ -1059,25 +1128,50 @@ export function CoreWorkspaceProvider({
     setSearchEditorActive(false);
     setDiffActive(false);
   }, [focusGroup]);
+  const expandedRef = useRef(expanded);
+  expandedRef.current = expanded;
   const listingReadSequence = useRef(0);
   const listingRevision = useRef("");
-  const readFiles = useCallback(async () => {
-    const sequence = ++listingReadSequence.current;
-    setLoadingFiles(true);
-    try {
-      const next = await api<FileListing & { status?: "unchanged"; poll_revision: string }>(
-        `/api/files?compact=1&revision=${encodeURIComponent(listingRevision.current)}`,
-      );
-      if (sequence !== listingReadSequence.current) return;
-      listingRevision.current = next.poll_revision;
-      if (next.status !== "unchanged") setListing(next);
-      setListingError("");
-    } catch (error) {
-      if (sequence === listingReadSequence.current) setListingError(String(error));
-    } finally {
-      if (sequence === listingReadSequence.current) setLoadingFiles(false);
-    }
-  }, [api]);
+  const listingDirsKey = useRef("");
+  const readFiles = useCallback(
+    async (overrideExpanded?: Iterable<string>) => {
+      const sequence = ++listingReadSequence.current;
+      const dirs = ["", ...Array.from(new Set(overrideExpanded ?? expandedRef.current)).sort()];
+      const dirsKey = JSON.stringify(dirs);
+      const revision = dirsKey === listingDirsKey.current ? listingRevision.current : "";
+      setLoadingFiles(true);
+      try {
+        const next = await api<FileListing & { status?: "unchanged"; poll_revision: string }>(
+          `/api/files?compact=1&dirs=${encodeURIComponent(dirsKey)}&revision=${encodeURIComponent(revision)}`,
+        );
+        if (sequence !== listingReadSequence.current) return;
+        listingDirsKey.current = dirsKey;
+        listingRevision.current = next.poll_revision;
+        if (next.status !== "unchanged") setListing(next);
+        setListingError("");
+      } catch (error) {
+        if (sequence === listingReadSequence.current) setListingError(String(error));
+      } finally {
+        if (sequence === listingReadSequence.current) setLoadingFiles(false);
+      }
+    },
+    [api],
+  );
+  const loadDirectory = useCallback(
+    async (dir: string) => {
+      try {
+        const next = await api<FileListing & { status?: "unchanged"; poll_revision?: string }>(
+          `/api/files?compact=1&dir=${encodeURIComponent(dir)}`,
+        );
+        if (next.status === "unchanged") return;
+        setListing((previous) => mergeDirectoryListing(previous, dir, next));
+        listingRevision.current = "";
+      } catch (error) {
+        setListingError(String(error));
+      }
+    },
+    [api],
+  );
   const gitReadSequence = useRef(0);
   const readGit = useCallback(async () => {
     const sequence = ++gitReadSequence.current;
@@ -2026,14 +2120,21 @@ export function CoreWorkspaceProvider({
       }) ?? [],
     notify,
   });
-  const moduleDirectories = new Map<string, string>();
-  for (const entry of designIndex?.library ?? []) {
-    if (entry.folder) moduleDirectories.set(entry.folder, entry.definition);
-  }
-  const tree = visibleFileTree(listing, expanded).map((entry) =>
-    entry.directory && moduleDirectories.has(entry.path)
-      ? { ...entry, icon: "module", opensDocument: true }
-      : entry,
+  const moduleDirectories = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const entry of designIndex?.library ?? []) {
+      if (entry.folder) map.set(entry.folder, entry.definition);
+    }
+    return map;
+  }, [designIndex?.library]);
+  const tree = useMemo(
+    () =>
+      visibleFileTree(listing, expanded).map((entry) =>
+        entry.directory && moduleDirectories.has(entry.path)
+          ? { ...entry, icon: "module", opensDocument: true }
+          : entry,
+      ),
+    [listing, expanded, moduleDirectories],
   );
   useEffect(() => {
     if (!activityRequest) return;
@@ -2048,15 +2149,20 @@ export function CoreWorkspaceProvider({
   const revealDirectory = (path: string) => {
     setWorkspaceOpen(true);
     setRootOpen(true);
+    const toOpen: string[] = [];
+    const parts = path.split("/").filter(Boolean);
+    while (parts.length) {
+      toOpen.push(parts.join("/"));
+      parts.pop();
+    }
     setExpanded((previous) => {
       const next = new Set(previous);
-      const parts = path.split("/").filter(Boolean);
-      while (parts.length) {
-        next.add(parts.join("/"));
-        parts.pop();
-      }
+      for (const dir of toOpen) next.add(dir);
       return next;
     });
+    if (toOpen.length) {
+      void readFiles(new Set([...expandedRef.current, ...toOpen]));
+    }
   };
   const startCreation = (action: "create" | "mkdir", path = selected) => {
     if (busy) return;
@@ -2137,6 +2243,32 @@ export function CoreWorkspaceProvider({
       path,
       value: path,
     });
+  };
+  const openOutputInEditor = (title: string, content: string) => {
+    const number = ++untitledSequence.current;
+    const path = `\0untitled:${number}`;
+    setDocuments((previous) => [
+      ...previous,
+      { path, untitled: title, saved: content, content, version: "" },
+    ]);
+    const groupId = implicitGroup();
+    focusGroup(groupId);
+    setSourceFocus({ path, groupId, origin: document.activeElement });
+    if (groupId === primaryEditorGroup) {
+      setSettingsActive(false);
+      setSearchEditorActive(false);
+      setDiffActive(false);
+      setDocumentActive(true);
+    }
+    setActivePath(path, groupId);
+    setHistory((previous) => visitDocument(previous, path));
+  };
+  const openOutputInNewWindow = (title: string, content: string) => {
+    const number = ++untitledSequence.current;
+    const path = `\0untitled:${number}`;
+    const file: Document = { path, untitled: title, saved: content, content, version: "" };
+    const view: EditorView = { path, presentation: "source", permanent: true };
+    openEditorWindow("project", { document: file, view, project: state.project.path }, undefined, notify);
   };
   const newUntitled = () => {
     const number = ++untitledSequence.current;
@@ -2546,14 +2678,16 @@ export function CoreWorkspaceProvider({
                 )
               }
               select={setSelected}
-              toggle={(path) =>
+              toggle={(path) => {
+                const opening = !expanded.has(path);
                 setExpanded((previous) => {
                   const next = new Set(previous);
                   if (next.has(path)) next.delete(path);
                   else next.add(path);
                   return next;
-                })
-              }
+                });
+                if (opening) void loadDirectory(path);
+              }}
               open={(path, keyboard) => {
                 const definition = moduleDirectories.get(path);
                 if (definition) openDesign({ definition }, "model");
@@ -2573,9 +2707,6 @@ export function CoreWorkspaceProvider({
               focusRequest={treeFocusRequest}
               focusHandled={() => setTreeFocusRequest(undefined)}
             />
-            {listing.truncated && (
-              <p className="core-hint">{t("文件列表达到上限，部分文件未显示。")}</p>
-            )}
             {!loadingFiles && !listing.files.length && !listing.directories.length && (
               <p className="core-hint">{t("项目中尚无文件，可在上方新建。")}</p>
             )}
@@ -3024,11 +3155,35 @@ export function CoreWorkspaceProvider({
                 : "source"
         : "source";
     const tabStop = activeTab;
+    const dropTab = (fromGroupId: string, path: string, targetPath?: string) => {
+      const next = moveEditorView(groupsRef.current, fromGroupId, path, group.id, targetPath);
+      if (next === groupsRef.current) return;
+      groupsRef.current = next;
+      setEditorGroups(next);
+      focusGroup(group.id);
+      setDocumentActive(true);
+      if (group.id === primaryEditorGroup) {
+        setSettingsActive(false);
+        setSearchEditorActive(false);
+        setDiffActive(false);
+      }
+    };
     return (
       <div
         className="core-file-tabs"
         role="tablist"
         aria-label={t("工作区文档")}
+        onDragOver={(event) => {
+          if (!event.dataTransfer.types.includes(EDITOR_TAB_DRAG_MIME)) return;
+          event.preventDefault();
+          event.dataTransfer.dropEffect = "move";
+        }}
+        onDrop={(event) => {
+          const payload = readEditorTabDrag(event.dataTransfer);
+          if (!payload) return;
+          event.preventDefault();
+          dropTab(payload.groupId, payload.path);
+        }}
         onKeyDown={(event) => {
           if (event.defaultPrevented || event.nativeEvent.isComposing || event.keyCode === 229)
             return;
@@ -3078,6 +3233,8 @@ export function CoreWorkspaceProvider({
               pinned={view.pinned}
               transient={view.transient}
               onKeep={() => updateView(group.id, document.path, { transient: false })}
+              dragData={{ groupId: group.id, path: document.path }}
+              onDropTab={dropTab}
               extension={!!document.extension}
               selected={activeTab === "source" && activePath === document.path}
               tabStop={tabStop === "source" && activePath === document.path}
@@ -3226,7 +3383,7 @@ export function CoreWorkspaceProvider({
     if (document.untitled) {
       const number = ++untitledSequence.current;
       document.path = view.path = `\0untitled:${number}`;
-      document.untitled = t("未命名-{0}", { 0: number });
+      if (!document.untitled.trim()) document.untitled = t("未命名-{0}", { 0: number });
     }
     setDocuments((previous) => [
       ...previous.filter((item) => item.path !== document.path),
@@ -3546,13 +3703,16 @@ export function CoreWorkspaceProvider({
       !closeDisabled && targets.some((tab) => !savedOnly || !tab.dirty)
         ? () => void closeGroupTabs(group, targets, savedOnly)
         : undefined;
+    const mod = macKeys ? "⌘" : "Ctrl";
     return editorTabItems({
       ...groupActions,
       close: selected && close([selected]),
+      closeShortcut,
       closeOthers: close(tabs.filter((tab) => tab.id !== id)),
       closeRight: selected && close(tabs.slice(tabs.indexOf(selected) + 1)),
       closeSaved: close(tabs, true),
       closeAll: close(tabs),
+      closeAllShortcut: [mod, "K", "then", "W"],
       copyPath: onDisk
         ? () => copyEditorPath(`${hostProjectPath ?? state.project.path}/${file.path}`, notify)
         : undefined,
@@ -3592,6 +3752,7 @@ export function CoreWorkspaceProvider({
       keep: view?.transient
         ? () => updateView(group.id, view.path, { transient: false })
         : undefined,
+      keepShortcut: [mod, "K", "then", "Enter"],
       pin: view
         ? () => updateView(group.id, view.path, { pinned: !view.pinned, transient: false })
         : undefined,
@@ -3600,6 +3761,7 @@ export function CoreWorkspaceProvider({
   };
   const renderActions = (group: EditorGroup, domainTabs: EditorGroupTab[] = []) => {
     const tabs = groupTabs(group, domainTabs);
+    const mod = macKeys ? "⌘" : "Ctrl";
     const items: NavigatorMenuItem[] = [
       {
         label: t("显示打开的编辑器"),
@@ -3623,6 +3785,8 @@ export function CoreWorkspaceProvider({
       },
       {
         label: t("全部关闭"),
+        separator: true,
+        shortcut: [mod, "K", "then", "W"],
         run:
           tabs.length && !closeDisabled ? () => void closeGroupTabs(group, tabs, false) : undefined,
       },
@@ -3632,6 +3796,30 @@ export function CoreWorkspaceProvider({
           tabs.some((tab) => !tab.dirty) && !closeDisabled
             ? () => void closeGroupTabs(group, tabs, true)
             : undefined,
+      },
+      {
+        label: t("启用预览编辑器"),
+        separator: true,
+        checkbox: true,
+        checked: editorPreviewTabs,
+        run: () => updateUserPreferences({ editorPreviewTabs: !editorPreviewTabs }),
+      },
+      {
+        ...editorGroupLockItem(group.locked, () => toggleGroupLock(group.id)),
+        separator: true,
+      },
+      {
+        label: t("配置编辑器"),
+        separator: true,
+        run: () => {
+          focusGroup(primaryEditorGroup);
+          setSettingsOpen(true);
+          setSettingsActive(true);
+          setSettingsCategoryRequest((previous) => ({
+            category: "editor",
+            token: (previous?.token ?? 0) + 1,
+          }));
+        },
       },
     ];
     const more = (
@@ -3923,6 +4111,7 @@ export function CoreWorkspaceProvider({
             <SourceEditor
               path={active.path}
               addAgentContext={active.untitled ? undefined : addAgentContext}
+              onOpenCommandPalette={onOpenCommandPalette}
               viewId={group.id}
               onFocus={() => focusGroup(group.id)}
               value={active.content}
@@ -4002,6 +4191,8 @@ export function CoreWorkspaceProvider({
             }
           : {},
       ),
+    openOutputInEditor,
+    openOutputInNewWindow,
     contextRequests,
   };
   return (

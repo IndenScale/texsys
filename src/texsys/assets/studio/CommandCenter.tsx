@@ -43,7 +43,6 @@ export function CommandCenter({
   recentPaths,
   filesLoading,
   filesError,
-  filesTruncated,
   onFile,
 }: {
   project: string;
@@ -73,7 +72,6 @@ export function CommandCenter({
   recentPaths: string[];
   filesLoading: boolean;
   filesError: string;
-  filesTruncated: boolean;
   onFile: (file: ProjectFile, location?: FileLocation) => void;
 }) {
   const root = useRef<HTMLDivElement>(null),
@@ -455,9 +453,6 @@ export function CommandCenter({
               )}
             {pickerScope && pickerTruncated && (
               <p className="search-limit">{t("仅索引前 5000 个工程实例。")}</p>
-            )}
-            {fileQuery && filesTruncated && (
-              <p className="search-limit">{t("仅索引前 5000 个项目文件。")}</p>
             )}
           </div>
           {!dedicatedPicker && (

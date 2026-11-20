@@ -97,32 +97,35 @@ export function editorTabBarItems(
 export function editorTabItems(
   actions: EditorMenuActions & {
     close?: () => void;
+    closeShortcut?: string[];
     closeOthers?: () => void;
     closeRight?: () => void;
     closeSaved?: () => void;
     closeAll?: () => void;
+    closeAllShortcut?: string[];
     copyPath?: () => void;
     copyRelativePath?: () => void;
     reopen?: () => void;
     revealNative?: () => void;
     revealExplorer?: () => void;
     keep?: () => void;
+    keepShortcut?: string[];
     pin?: () => void;
     pinned?: boolean;
   },
 ): NavigatorMenuItem[] {
   return [
-    { label: t("关闭"), run: actions.close },
+    { label: t("关闭"), shortcut: actions.closeShortcut, run: actions.close },
     { label: t("关闭其他"), run: actions.closeOthers },
     { label: t("关闭右侧"), run: actions.closeRight },
     { label: t("关闭已保存"), run: actions.closeSaved },
-    { label: t("全部关闭"), run: actions.closeAll },
+    { label: t("全部关闭"), shortcut: actions.closeAllShortcut, run: actions.closeAll },
     { label: t("复制路径"), separator: true, run: actions.copyPath },
     { label: t("复制相对路径"), run: actions.copyRelativePath },
     { label: t("选择重新打开方式…"), separator: true, run: actions.reopen },
     { label: t("在 Finder 中显示"), separator: true, run: actions.revealNative },
     { label: t("在资源管理器中显示"), run: actions.revealExplorer },
-    { label: t("保持打开"), separator: true, run: actions.keep },
+    { label: t("保持打开"), separator: true, shortcut: actions.keepShortcut, run: actions.keep },
     { label: t(actions.pinned ? "取消固定" : "固定"), run: actions.pin },
     ...splitItems(actions.split),
     ...windowItems(actions),

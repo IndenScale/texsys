@@ -42,6 +42,7 @@ import type { SourceStatusAction } from "./editor-groups";
 import type { StudioAiSettings } from "./ai-settings";
 import { NavigatorMenu } from "./NavigatorMenu";
 import { WorkbenchBottomPanel } from "./BottomPanel";
+import { outputStore } from "./output-model";
 import {
   readRecentFiles,
   type FileLocation,
@@ -352,7 +353,6 @@ function Studio({
   const [recentPaths, setRecentPaths] = useState<string[]>([]);
   const [filesLoading, setFilesLoading] = useState(false),
     [filesError, setFilesError] = useState("");
-  const [filesTruncated, setFilesTruncated] = useState(false);
   const [commandFocusRequest, setCommandFocusRequest] = useState(0);
   const commandOrigin = useRef<HTMLElement | null>(null);
   const closeCommands = useCallback(() => setCommandOpen(false), []);
@@ -646,7 +646,7 @@ function Studio({
     : [];
   const activeRunCommands = current ? runCommands[active] : undefined;
   const running = state?.jobs.filter((job) => job.state === "running").length ?? 0;
-  const revealPanel = (tab: "problems" | "tasks") =>
+  const revealPanel = (tab: "problems" | "output" | "tasks") =>
     updateLayout(active, {
       bottomOpen: true,
       bottomTab: tab,
@@ -654,6 +654,41 @@ function Studio({
         hiddenBottomTabs: layout.hiddenBottomTabs.filter((id) => id !== tab),
       }),
     });
+  const loggedProjectRef = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!state?.project.path) return;
+    outputStore.syncPlugins(state.plugins);
+    if (loggedProjectRef.current !== state.project.path) {
+      loggedProjectRef.current = state.project.path;
+      outputStore.append("window", `[info] ${state.project.name} (${state.project.path})`, {
+        timestamp: true,
+      });
+      if (state.plugins.length > 0) {
+        outputStore.append(
+          "extension-host",
+          `[info] Loaded ${state.plugins.length} extension(s): ${state.plugins.map((p) => p.name).join(", ")}`,
+          { timestamp: true },
+        );
+      }
+    }
+  }, [state?.project.path, state?.project.name, state?.plugins]);
+  const latestJob = state?.jobs[0];
+  useEffect(() => {
+    if (!latestJob?.log) return;
+    const controller = new AbortController();
+    api<string>(
+      `/api/artifact?path=${encodeURIComponent(latestJob.log)}&format=text`,
+      undefined,
+      controller.signal,
+    )
+      .then((value) => {
+        if (!controller.signal.aborted && value) {
+          outputStore.replace("tasks", value);
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, [latestJob?.id, latestJob?.state, latestJob?.log]);
   const showTasks = (id?: string) => {
     setTaskId(id);
     revealPanel("tasks");
@@ -900,6 +935,13 @@ function Studio({
           revealPanel("problems");
         }
         break;
+      case "view.output":
+        if (layout.bottomOpen && layout.bottomTab === "output") {
+          updateLayout(active, { bottomOpen: false });
+        } else {
+          revealPanel("output");
+        }
+        break;
       case "objects.search":
         if (objectIndex?.objects.length) openCommands("objects");
         break;
@@ -1054,7 +1096,9 @@ function Studio({
                       ? layout.bottomOpen && layout.bottomTab === "terminal"
                       : item.id === "view.problems"
                         ? layout.bottomOpen && layout.bottomTab === "problems"
-                        : item.id === "view.agent"
+                        : item.id === "view.output"
+                          ? layout.bottomOpen && layout.bottomTab === "output"
+                          : item.id === "view.agent"
                           ? layout.inspectorOpen
                           : item.id === "view.screenReader"
                             ? editorScreenReader
@@ -1332,11 +1376,10 @@ function Studio({
     let current = true;
     setFilesLoading(true);
     setFilesError("");
-    void api<{ files: ProjectFile[]; truncated: boolean }>("/api/files?compact=1")
+    void api<{ files: ProjectFile[] }>("/api/files?compact=1")
       .then((data) => {
         if (current) {
           setFiles(data.files);
-          setFilesTruncated(data.truncated);
         }
       })
       .catch((error) => {
@@ -1509,7 +1552,6 @@ function Studio({
           recentPaths={recentPaths}
           filesLoading={filesLoading}
           filesError={filesError}
-          filesTruncated={filesTruncated}
           onFile={openFile}
         />
         <div className="titlebar-trailing">
@@ -1612,6 +1654,7 @@ function Studio({
               notify={notify}
               onEditorState={setWelcomeEditor}
               showEditorPicker={showEditorPicker}
+              onOpenCommandPalette={() => openCommands("commands")}
             />
           ) : !state ? (
             <Empty title={t("正在打开工作空间")}>{t("读取项目、专业和运行记录。")}</Empty>
@@ -1647,6 +1690,7 @@ function Studio({
               hasDomain={available.length > 0}
               emptyEditorItems={emptyEditorItems}
               showEditorPicker={showEditorPicker}
+              onOpenCommandPalette={() => openCommands("commands")}
             >
               {available.length === 0 ? (
                 <WorkbenchSurface
@@ -1748,25 +1792,7 @@ function Studio({
       {showStatusBar && (
         <StatusBar
           preferences={statusBar}
-          project={state?.project}
-          projectActions={[
-            {
-              label: t("项目概览"),
-              icon: "folder",
-              run: current
-                ? () => requestNavigation("overview")
-                : () => invokeCommand("workspace.explorer"),
-            },
-            ...(current
-              ? [
-                  {
-                    label: t("专业能力与范围"),
-                    icon: "info",
-                    run: () => requestNavigation("capabilities"),
-                  },
-                ]
-              : []),
-          ]}
+          hasWorkspace={!!state?.project}
           branch={
             state && {
               label: branchLabel,
@@ -1777,12 +1803,6 @@ function Studio({
               canOpen: branch?.kind === "branch" || branch?.kind === "detached",
             }
           }
-          discipline={current && t(current.manifest.discipline)}
-          disciplineActions={available.map(({ manifest }) => ({
-            label: t(manifest.discipline),
-            checked: manifest.id === active,
-            run: () => setActive(manifest.id),
-          }))}
           disconnected={!!error}
           editorProblems={editorProblems}
           screenReader={editorScreenReader}

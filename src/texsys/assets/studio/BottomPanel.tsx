@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./ui";
 import { useCoreWorkspace } from "./CoreWorkspace";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
@@ -13,6 +13,7 @@ import {
   type TerminalSession,
 } from "./TerminalPane";
 import { useUserPreferences } from "./user-preferences";
+import { OutputToolbar, OutputViewport, useOutputPanelState } from "./OutputPanel";
 import "./terminal.css";
 
 function createSession(profile: TerminalProfile = "default", command?: string): TerminalSession {
@@ -25,6 +26,25 @@ function sessionName(session: TerminalSession) {
     session.info?.shell ??
     (session.profile === "default" ? "Shell" : session.profile)
   );
+}
+
+function splitProblemPath(filePath: string): { fileName: string; dirPath: string } {
+  const normalized = filePath.replace(/\\/g, "/");
+  const lastSlash = normalized.lastIndexOf("/");
+  if (lastSlash === -1) return { fileName: normalized, dirPath: "" };
+  return {
+    fileName: normalized.slice(lastSlash + 1),
+    dirPath: normalized.slice(0, lastSlash),
+  };
+}
+
+function panelMaximizeIcon(
+  position: "bottom" | "left" | "right",
+  maximized: boolean,
+): "chevron-up" | "chevron-down" | "chevron-left" | "chevron-right" {
+  if (position === "left") return maximized ? "chevron-left" : "chevron-right";
+  if (position === "right") return maximized ? "chevron-right" : "chevron-left";
+  return maximized ? "chevron-down" : "chevron-up";
 }
 
 export type PanelTabDefinition = {
@@ -71,8 +91,78 @@ export function WorkbenchBottomPanel({
 }) {
   const { terminalFontSize } = useUserPreferences();
   const core = useCoreWorkspace();
+  const outputState = useOutputPanelState({
+    notify,
+    openOutputInEditor: core?.openOutputInEditor,
+    openOutputInNewWindow: core?.openOutputInNewWindow,
+  });
   const sourceProblems = core?.sourceProblems ?? [];
   const totalProblems = problemsCount + sourceProblems.length;
+  const [problemFilter, setProblemFilter] = useState("");
+  const [severityFilter, setSeverityFilter] = useState<"all" | "error" | "warning">("all");
+  const [collapsedFiles, setCollapsedFiles] = useState<Set<string>>(() => new Set());
+  const filteredSourceProblems = useMemo(() => {
+    const query = problemFilter.trim().toLowerCase();
+    return sourceProblems.filter((problem) => {
+      if (severityFilter !== "all" && problem.severity !== severityFilter) return false;
+      if (!query) return true;
+      return (
+        problem.message.toLowerCase().includes(query) || problem.path.toLowerCase().includes(query)
+      );
+    });
+  }, [problemFilter, severityFilter, sourceProblems]);
+  const groupedProblems = useMemo(() => {
+    const map = new Map<string, typeof filteredSourceProblems>();
+    for (const problem of filteredSourceProblems) {
+      const list = map.get(problem.path);
+      if (list) list.push(problem);
+      else map.set(problem.path, [problem]);
+    }
+    return [...map.entries()].map(([filePath, items]) => ({
+      filePath,
+      ...splitProblemPath(filePath),
+      items: [...items].sort((a, b) => a.line - b.line || a.column - b.column),
+    }));
+  }, [filteredSourceProblems]);
+  const allProblemsCollapsed =
+    groupedProblems.length > 0 &&
+    groupedProblems.every((group) => collapsedFiles.has(group.filePath));
+  const toggleFileCollapsed = useCallback((filePath: string) => {
+    setCollapsedFiles((previous) => {
+      const next = new Set(previous);
+      if (next.has(filePath)) next.delete(filePath);
+      else next.add(filePath);
+      return next;
+    });
+  }, []);
+  const toggleCollapseAllProblems = useCallback(() => {
+    setCollapsedFiles((previous) => {
+      if (groupedProblems.every((group) => previous.has(group.filePath))) return new Set();
+      return new Set(groupedProblems.map((group) => group.filePath));
+    });
+  }, [groupedProblems]);
+  const errorProblemsCount = sourceProblems.filter((p) => p.severity === "error").length;
+  const warningProblemsCount = sourceProblems.length - errorProblemsCount;
+  const problemFilterMenuItems: NavigatorMenuItem[] = [
+    {
+      label: t("显示错误 ({count})", { count: errorProblemsCount }),
+      checked: severityFilter === "all" || severityFilter === "error",
+      checkbox: true,
+      run: () => setSeverityFilter((current) => (current === "error" ? "all" : "error")),
+    },
+    {
+      label: t("显示警告 ({count})", { count: warningProblemsCount }),
+      checked: severityFilter === "all" || severityFilter === "warning",
+      checkbox: true,
+      run: () => setSeverityFilter((current) => (current === "warning" ? "all" : "warning")),
+    },
+    {
+      label: t("显示全部"),
+      separator: true,
+      checked: severityFilter === "all",
+      run: () => setSeverityFilter("all"),
+    },
+  ];
   const [sessions, setSessions] = useState<TerminalSession[]>(() => [createSession()]);
   const [primaryId, setPrimaryId] = useState(() => sessions[0].id);
   const [splitSessionId, setSplitSessionId] = useState<string | null>(null);
@@ -357,7 +447,7 @@ export function WorkbenchBottomPanel({
 
   const [contextMenu, setContextMenu] = useState<BottomPanelContextMenu | null>(null);
 
-  const hiddenTabs = layout.hiddenBottomTabs ?? ["output", "debug", "ports", "comments"];
+  const hiddenTabs = layout.hiddenBottomTabs ?? ["tasks", "debug", "ports", "comments"];
   const hideBadges = layout.hideBadges ?? {};
   const showPanelIcons = layout.showPanelIcons ?? false;
   const panelPosition = layout.panelPosition ?? "bottom";
@@ -715,23 +805,26 @@ export function WorkbenchBottomPanel({
   };
 
   const handleHeaderDoubleClick = (event: React.MouseEvent<HTMLDivElement>) => {
-    if ((event.target as HTMLElement).closest("button")) return;
+    if ((event.target as HTMLElement).closest("button, input")) return;
     changeLayout({ bottomMaximized: !layout.bottomMaximized, bottomOpen: true });
   };
 
   const handleHeaderContextMenu = (event: React.MouseEvent<HTMLDivElement>) => {
-    const actionsToolbar = (event.target as HTMLElement).closest(".bottom-panel-actions");
-    if (actionsToolbar) {
-      event.preventDefault();
-      event.stopPropagation();
-      const btn = (event.target as HTMLElement).closest("button");
-      const actionId = btn?.getAttribute("aria-label") ?? btn?.getAttribute("title");
-      setContextMenu({
-        type: "actions-toolbar",
-        actionId: actionId ?? undefined,
-        point: { x: event.clientX, y: event.clientY },
-      });
-      return;
+    if ((event.target as HTMLElement).closest("input")) return;
+    if (layout.bottomTab === "terminal") {
+      const actionsToolbar = (event.target as HTMLElement).closest(".bottom-panel-actions");
+      if (actionsToolbar) {
+        event.preventDefault();
+        event.stopPropagation();
+        const btn = (event.target as HTMLElement).closest("button");
+        const actionId = btn?.getAttribute("aria-label") ?? btn?.getAttribute("title");
+        setContextMenu({
+          type: "actions-toolbar",
+          actionId: actionId ?? undefined,
+          point: { x: event.clientX, y: event.clientY },
+        });
+        return;
+      }
     }
     if ((event.target as HTMLElement).closest(".terminal-header-session-wrapper")) {
       return;
@@ -906,9 +999,9 @@ export function WorkbenchBottomPanel({
               }
             >
               <Icon
-                name={layout.bottomMaximized ? "panel-restore" : "panel-maximize"}
-                size={16}
-                strokeWidth={1.5}
+                name={panelMaximizeIcon(panelPosition, Boolean(layout.bottomMaximized))}
+                size={15}
+                strokeWidth={1.6}
               />
             </button>
 
@@ -920,20 +1013,68 @@ export function WorkbenchBottomPanel({
               aria-label={t("关闭面板")}
               onClick={() => changeLayout({ bottomOpen: false, bottomMaximized: false })}
             >
-              <Icon name="close" size={16} strokeWidth={1.5} />
+              <Icon name="close" size={15} strokeWidth={1.6} />
             </button>
           </div>
         ) : (
           <div className="bottom-panel-actions" role="toolbar" aria-label={t("面板操作")}>
-            {layout.bottomTab === "problems" && openChecks && (
+            {layout.bottomTab === "problems" && (
               <>
-                <button type="button" className="text-button" onClick={openChecks}>
-                  {t("完整检查")}
-                  <Icon name="arrow" size={13} />
-                </button>
+                <div className="problems-filter-box">
+                  <input
+                    type="text"
+                    className="problems-filter-input"
+                    value={problemFilter}
+                    onChange={(event) => setProblemFilter(event.target.value)}
+                    placeholder={t("筛选(例如文本、路径)")}
+                    aria-label={t("筛选问题")}
+                  />
+                  {problemFilter && (
+                    <button
+                      type="button"
+                      className="problems-filter-clear"
+                      title={t("清除筛选")}
+                      aria-label={t("清除筛选")}
+                      onClick={() => setProblemFilter("")}
+                    >
+                      <Icon name="close" size={12} strokeWidth={1.7} />
+                    </button>
+                  )}
+                </div>
+                <NavigatorMenu
+                  label={t("更多筛选条件")}
+                  title={t("更多筛选条件")}
+                  items={problemFilterMenuItems}
+                  direction="down"
+                  triggerClassName={`panel-header-action${severityFilter !== "all" ? " is-active" : ""}`}
+                  triggerIcon={<Icon name="filter" size={14} strokeWidth={1.6} />}
+                />
+                {groupedProblems.length > 0 && (
+                  <button
+                    type="button"
+                    className="panel-header-action"
+                    title={allProblemsCollapsed ? t("全部展开") : t("全部折叠")}
+                    aria-label={allProblemsCollapsed ? t("全部展开") : t("全部折叠")}
+                    onClick={toggleCollapseAllProblems}
+                  >
+                    <Icon
+                      name={allProblemsCollapsed ? "expand" : "collapse"}
+                      size={14}
+                      strokeWidth={1.6}
+                    />
+                  </button>
+                )}
+                {openChecks && (
+                  <button type="button" className="panel-text-action" onClick={openChecks}>
+                    {t("完整检查")}
+                    <Icon name="arrow" size={13} />
+                  </button>
+                )}
                 <div className="panel-actions-separator" aria-hidden="true" />
               </>
             )}
+
+            {layout.bottomTab === "output" && <OutputToolbar state={outputState} />}
 
             <button
               type="button"
@@ -945,9 +1086,9 @@ export function WorkbenchBottomPanel({
               }
             >
               <Icon
-                name={layout.bottomMaximized ? "panel-restore" : "panel-maximize"}
-                size={16}
-                strokeWidth={1.5}
+                name={panelMaximizeIcon(panelPosition, Boolean(layout.bottomMaximized))}
+                size={15}
+                strokeWidth={1.6}
               />
             </button>
 
@@ -958,7 +1099,7 @@ export function WorkbenchBottomPanel({
               aria-label={t("关闭面板")}
               onClick={() => changeLayout({ bottomOpen: false, bottomMaximized: false })}
             >
-              <Icon name="close" size={16} strokeWidth={1.5} />
+              <Icon name="close" size={15} strokeWidth={1.6} />
             </button>
           </div>
         )}
@@ -984,36 +1125,92 @@ export function WorkbenchBottomPanel({
       )}
 
       <div className="bottom-panel-content" hidden={layout.bottomTab !== "problems"}>
-        {sourceProblems.length > 0 && (
-          <section className="editor-problems" aria-label={t("源码诊断")}>
-            <strong>{t("源码诊断")}</strong>
-            {sourceProblems.map((problem, index) => (
-              <button
-                className="editor-problem"
-                type="button"
-                key={`${problem.path}:${problem.line}:${problem.column}:${index}`}
-                onClick={() => core?.openSourceProblem(problem)}
-              >
-                <Icon name={problem.severity === "error" ? "error-circle" : "warning"} size={14} />
-                <span>{problem.message}</span>
-                <small>
-                  {problem.path}:{problem.line}:{problem.column}
-                </small>
-              </button>
-            ))}
+        {groupedProblems.length > 0 && (
+          <section className="problems-tree" role="tree" aria-label={t("源码诊断")}>
+            {groupedProblems.map((group) => {
+              const collapsed = collapsedFiles.has(group.filePath);
+              return (
+                <div
+                  className="problems-file-group"
+                  key={group.filePath}
+                  role="treeitem"
+                  aria-expanded={!collapsed}
+                >
+                  <button
+                    type="button"
+                    className="problems-file-row"
+                    onClick={() => toggleFileCollapsed(group.filePath)}
+                  >
+                    <Icon
+                      name={collapsed ? "chevron-right" : "chevron-down"}
+                      size={13}
+                      strokeWidth={1.6}
+                    />
+                    <Icon name="file" size={14} strokeWidth={1.5} />
+                    <span className="problems-file-name">{group.fileName}</span>
+                    {group.dirPath && <span className="problems-file-dir">{group.dirPath}</span>}
+                    <span className="problems-file-badge">{group.items.length}</span>
+                  </button>
+                  {!collapsed && (
+                    <div className="problems-file-items" role="group">
+                      {group.items.map((problem, index) => (
+                        <button
+                          className={`problems-item-row is-${problem.severity}`}
+                          type="button"
+                          key={`${problem.path}:${problem.line}:${problem.column}:${index}`}
+                          onClick={() => core?.openSourceProblem(problem)}
+                        >
+                          <span className={`problems-severity-icon is-${problem.severity}`}>
+                            <Icon
+                              name={problem.severity === "error" ? "error-circle" : "warning"}
+                              size={14}
+                              strokeWidth={1.6}
+                            />
+                          </span>
+                          <span className="problems-item-message">{problem.message}</span>
+                          <span className="problems-item-loc">
+                            [
+                            {t("行 {line}, 列 {column}", {
+                              line: problem.line,
+                              column: problem.column,
+                            })}
+                            ]
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </section>
         )}
+        {sourceProblems.length > 0 && groupedProblems.length === 0 && (
+          <div className="problems-empty-state">
+            <span>{t("没有与当前筛选条件匹配的问题。")}</span>
+            <button
+              type="button"
+              className="problems-clear-link"
+              onClick={() => {
+                setProblemFilter("");
+                setSeverityFilter("all");
+              }}
+            >
+              {t("清除筛选")}
+            </button>
+          </div>
+        )}
         {problemsContent ??
-          (!sourceProblems.length && <p className="resource-hint">{t("当前没有源码诊断。")}</p>)}
+          (!sourceProblems.length && (
+            <p className="problems-empty-state">{t("目前为止在工作区中未检测到问题。")}</p>
+          ))}
       </div>
 
-      <div className="bottom-panel-content" hidden={layout.bottomTab !== "output"}>
-        <div className="bottom-panel-empty-view">
-          <div className="bottom-panel-empty-text">
-            <Icon name="file" size={24} />
-            <p>{t("输出")}</p>
-          </div>
-        </div>
+      <div
+        className="bottom-panel-content output-tab-content"
+        hidden={layout.bottomTab !== "output"}
+      >
+        <OutputViewport state={outputState} fontSize={terminalFontSize} />
       </div>
 
       <div className="bottom-panel-content" hidden={layout.bottomTab !== "tasks"}>
@@ -1022,28 +1219,19 @@ export function WorkbenchBottomPanel({
 
       <div className="bottom-panel-content" hidden={layout.bottomTab !== "debug"}>
         <div className="bottom-panel-empty-view">
-          <div className="bottom-panel-empty-text">
-            <Icon name="code" size={24} />
-            <p>{t("调试控制台")}</p>
-          </div>
+          <p>{t("暂无活动调试会话。")}</p>
         </div>
       </div>
 
       <div className="bottom-panel-content" hidden={layout.bottomTab !== "ports"}>
         <div className="bottom-panel-empty-view">
-          <div className="bottom-panel-empty-text">
-            <Icon name="cube" size={24} />
-            <p>{t("端口")}</p>
-          </div>
+          <p>{t("当前没有已转发的端口。")}</p>
         </div>
       </div>
 
       <div className="bottom-panel-content" hidden={layout.bottomTab !== "comments"}>
         <div className="bottom-panel-empty-view">
-          <div className="bottom-panel-empty-text">
-            <Icon name="info" size={24} />
-            <p>{t("注释")}</p>
-          </div>
+          <p>{t("目前为止在工作区中未检测到注释。")}</p>
         </div>
       </div>
 
