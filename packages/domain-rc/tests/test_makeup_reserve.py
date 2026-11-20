@@ -1,8 +1,8 @@
 from fractions import Fraction
-from itertools import combinations
+from itertools import combinations, product
 from random import Random
 
-from texsys_domain_rc.makeup_reserve import makeup_endurance
+from texsys_domain_rc.makeup_reserve import makeup_endurance, makeup_shortfall
 
 
 def test_endurance_matches_every_network_cut_and_conserves_the_allocation():
@@ -34,3 +34,33 @@ def test_endurance_matches_every_network_cut_and_conserves_the_allocation():
         balance[row["from"]] -= volume
         balance[row["to"]] += volume
     assert max(map(abs, balance.values())) < 1e-12
+
+
+def test_shortfall_bounds_match_all_maximum_delivery_dispatches():
+  # Enumerate physically feasible integer dispatches independently on a branched
+  # network with a shared header, one dedicated tank and three receiving plants.
+  rng = Random(12140)
+  for _ in range(80):
+    stored, dedicated, header, x, y, z = (rng.randrange(5) for _ in range(6))
+    demands = {name: rng.randrange(1, 5) for name in "XYZ"}
+    links = [("A", "J", header), ("J", "X", x), ("J", "Y", y), ("J", "Z", z), ("B", "Z", None)]
+    report = makeup_shortfall({"A": stored, "B": dedicated}, demands, links, 1)
+    possible = []
+    for a, b, c in product(*(range(n+1) for n in demands.values())):
+      shared_z = max(0, c-dedicated)
+      if a <= x and b <= y and shared_z <= z and a+b+shared_z <= min(stored, header):
+        possible.append((a, b, c))
+    maximum = max(map(sum, possible))
+    optimal = [row for row in possible if sum(row) == maximum]
+    assert report["max_delivered_m3"] == maximum
+    assert report["shortfall_m3"] == sum(demands.values()) - maximum
+    for i, (name, target) in enumerate(demands.items()):
+      deficits = [target-row[i] for row in optimal]
+      assert report["plant_shortfall_bounds_m3"][name] == [min(deficits), max(deficits)]
+
+
+def test_fractional_service_and_stopped_plant():
+  report = makeup_shortfall({"T": 6}, {"X": 1.2, "Y": 1.2, "Z": 0},
+                            [("T", "X", None), ("T", "Y", 0.7)], 2.5)
+  assert report["shortfall_m3"] == 1.25
+  assert report["plant_shortfall_bounds_m3"] == {"X": [0, 0], "Y": [1.25, 1.25], "Z": [0, 0]}
