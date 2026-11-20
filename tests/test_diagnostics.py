@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import subprocess
+import sys
 from typer.testing import CliRunner
 
 from texsys.cli import app
 from texsys.diagnostics import (
   JsonSourceIndex,
-  collect_project_diagnostics,
   collect_tier1_diagnostics,
-  collect_tier2_diagnostics,
   collect_tier3_diagnostics,
   write_build_diagnostics,
 )
@@ -211,9 +211,16 @@ def test_tier2_hvac_linter_diagnostics_on_invalid_hvac_json(tmp_path: Path) -> N
   assert sync_res.exit_code == 0, sync_res.stdout + sync_res.stderr
 
   (tmp_path / "src" / "hvac.json").write_text("{ invalid json", encoding="utf-8")
-  tier2 = collect_tier2_diagnostics(tmp_path)
-  assert any(item.rule_id == "H001" and item.tier == "tier2" and item.file == "src/hvac.json" for item in tier2)
-
-  # Combined collector includes tier2 cleanly.
-  combined = collect_project_diagnostics(tmp_path, tiers=("tier1", "tier2"))
-  assert any(item.rule_id == "H001" for item in combined)
+  # Run in a fresh subprocess so locked package modules never collide with other pytest modules.
+  proc = subprocess.run(
+    [sys.executable, "-m", "texsys", "diagnostics", "-p", str(tmp_path), "--tier", "2", "--json"],
+    capture_output=True,
+    text=True,
+    check=False,
+  )
+  assert proc.returncode == 1, proc.stdout + proc.stderr
+  payload = json.loads(proc.stdout)
+  assert any(
+    item["rule_id"] == "H001" and item["tier"] == "tier2" and item["file"] == "src/hvac.json"
+    for item in payload["diagnostics"]
+  )
