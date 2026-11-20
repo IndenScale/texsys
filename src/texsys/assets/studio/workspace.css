@@ -523,7 +523,90 @@
   --tab-surface: var(--ui-context-chrome);
   display: flex;
   min-width: 0;
+  height: 100%;
   background: var(--ui-workspace-chrome);
+}
+.core-document-tab-viewport {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+.core-document-tab-viewport[hidden] {
+  display: none;
+}
+.core-document-tab-viewport::before,
+.core-document-tab-viewport::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.core-document-tab-viewport::before {
+  left: 0;
+  background: linear-gradient(to right, var(--ui-workspace-chrome), transparent);
+}
+.core-document-tab-viewport::after {
+  right: 0;
+  background: linear-gradient(to left, var(--ui-workspace-chrome), transparent);
+}
+.core-document-tab-viewport[data-overflow-left="true"]::before,
+.core-document-tab-viewport[data-overflow-right="true"]::after {
+  opacity: 1;
+}
+.core-document-tab-scrollbar {
+  position: absolute;
+  top: 0;
+  left: var(--workbench-card-radius, 8px);
+  right: var(--tab-corner, 6px);
+  height: 7px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 350ms ease-out;
+}
+.core-document-tab-scrollbar[data-visible="true"] {
+  opacity: 1;
+  transition: opacity 120ms ease-out;
+}
+.core-document-tab-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 7px;
+  pointer-events: none;
+  touch-action: none;
+}
+.core-document-tab-scrollbar[data-visible="true"] .core-document-tab-scrollbar-thumb {
+  pointer-events: auto;
+  cursor: grab;
+}
+.core-document-tab-scrollbar[data-dragging="true"] .core-document-tab-scrollbar-thumb {
+  cursor: grabbing;
+}
+.core-document-tab-scrollbar-thumb::after {
+  content: "";
+  position: absolute;
+  top: 1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ui-text, #263b46) 24%, transparent);
+  transition:
+    background-color 140ms ease,
+    height 140ms ease;
+}
+.core-document-tab-scrollbar-thumb:hover::after,
+.core-document-tab-scrollbar[data-dragging="true"] .core-document-tab-scrollbar-thumb::after {
+  height: 4px;
+  background: color-mix(in srgb, var(--ui-text, #263b46) 42%, transparent);
 }
 .core-document-tab-list {
   display: flex;
@@ -531,9 +614,13 @@
   gap: var(--space-1);
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   min-width: 0;
+  height: 100%;
   padding-inline-end: var(--tab-corner);
+}
+.core-document-tab-list::-webkit-scrollbar {
+  display: none;
 }
 .core-document-tab-list[hidden] {
   display: none;
@@ -1456,6 +1543,7 @@
   min-height: 0;
   min-width: 0;
 }
+.core-editor-groups[data-maximized-editor] .core-document-tab-viewport,
 .core-editor-groups[data-maximized-editor] .core-document-tab-list,
 .core-editor-groups[data-maximized-editor] .core-text-document > .core-document-header {
   display: none;
