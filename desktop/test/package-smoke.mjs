@@ -132,5 +132,16 @@ try {
       clearTimeout(timer);
     }
   }
+  if (process.platform === "darwin") {
+    const lsregister =
+      "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
+    if (fs.existsSync(lsregister)) {
+      try {
+        execFileSync(lsregister, ["-u", path.join(copy, "Tex Studio.app")], { stdio: "ignore" });
+      } catch {
+        // Best-effort cleanup of LaunchServices entry for temporary smoke-test bundle.
+      }
+    }
+  }
   fs.rmSync(isolated, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
 }

@@ -1,7 +1,7 @@
 // Assemble the current platform's Electron distribution with only locked runtime dependencies.
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { desktop, pythonExecutable, renderer, sharedAssets } from "./main/paths.mjs";
 import { managedRuntime } from "./main/agent/common.mjs";
@@ -19,11 +19,80 @@ const buildDirectory = path.join(desktop, "build");
 const output = path.join(buildDirectory, platform + "-" + arch);
 const mac = platform === "darwin";
 const appBundleName = manifest.productName + ".app";
+const bundleIdentifier = "org.texsys.studio";
+const lsregister =
+  "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
 const marker = "tex-studio-package.json";
 if (fs.existsSync(output) && !fs.existsSync(path.join(output, marker)))
   throw new Error(
     "Output directory already exists and is not a generated Tex Studio package: " + output,
   );
+
+function sleepMs(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+function runningMacAppPids() {
+  const result = spawnSync("/usr/bin/pgrep", ["-f", `${appBundleName}/Contents/MacOS/`], {
+    encoding: "utf8",
+  });
+  if (result.status !== 0 || !result.stdout) return [];
+  return result.stdout
+    .split(/\s+/)
+    .map((line) => Number(line.trim()))
+    .filter((pid) => Number.isInteger(pid) && pid > 0 && pid !== process.pid);
+}
+
+function stopRunningMacApp() {
+  if (!mac || runningMacAppPids().length === 0) return;
+  spawnSync("/usr/bin/osascript", ["-e", `tell application id "${bundleIdentifier}" to quit`], {
+    stdio: "ignore",
+  });
+  const gracefulDeadline = Date.now() + 3000;
+  while (Date.now() < gracefulDeadline && runningMacAppPids().length > 0) sleepMs(100);
+  if (runningMacAppPids().length > 0) {
+    spawnSync("/usr/bin/pkill", ["-TERM", "-f", `${appBundleName}/Contents/MacOS/`], {
+      stdio: "ignore",
+    });
+    const termDeadline = Date.now() + 1500;
+    while (Date.now() < termDeadline && runningMacAppPids().length > 0) sleepMs(100);
+  }
+  if (runningMacAppPids().length > 0) {
+    spawnSync("/usr/bin/pkill", ["-KILL", "-f", `${appBundleName}/Contents/MacOS/`], {
+      stdio: "ignore",
+    });
+    sleepMs(200);
+  }
+}
+
+function unregisterMacBundle(bundlePath) {
+  if (!mac || !fs.existsSync(lsregister)) return;
+  spawnSync(lsregister, ["-u", bundlePath], { stdio: "ignore" });
+}
+
+function pruneStaleMacRegistrations(canonicalBundle) {
+  if (!mac || !fs.existsSync(lsregister)) return;
+  const dump = spawnSync(lsregister, ["-dump"], {
+    encoding: "utf8",
+    maxBuffer: 32 * 1024 * 1024,
+  });
+  if (dump.status !== 0 || !dump.stdout) return;
+  const seen = new Set();
+  for (const line of dump.stdout.split("\n")) {
+    const match = line.match(/^\s*path:\s+(.+?)\s+\(0x[0-9a-f]+\)\s*$/i);
+    if (!match) continue;
+    const registeredPath = match[1].trim();
+    if (!registeredPath.toLowerCase().endsWith("/" + appBundleName.toLowerCase())) continue;
+    if (registeredPath === canonicalBundle || seen.has(registeredPath)) continue;
+    seen.add(registeredPath);
+    if (!fs.existsSync(registeredPath)) unregisterMacBundle(registeredPath);
+  }
+}
+
+function registerMacBundle(bundlePath) {
+  if (!mac || !fs.existsSync(lsregister)) return;
+  spawnSync(lsregister, ["-f", bundlePath], { stdio: "ignore" });
+}
 function findAdditionalBundles(directory, canonicalBundle) {
   const matches = [];
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -156,15 +225,16 @@ try {
     path.join(staging, marker),
     JSON.stringify({ platform, arch, executable, managedAgent: Boolean(agent) }) + "\n",
   );
-  const previous = staging + ".previous";
-  if (fs.existsSync(output)) fs.renameSync(output, previous);
-  try {
-    fs.renameSync(staging, output);
-  } catch (error) {
-    if (fs.existsSync(previous)) fs.renameSync(previous, output);
-    throw error;
+  stopRunningMacApp();
+  const canonicalBundle = path.join(output, appBundleName);
+  if (mac && fs.existsSync(canonicalBundle)) unregisterMacBundle(canonicalBundle);
+  if (fs.existsSync(output))
+    fs.rmSync(output, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
+  fs.renameSync(staging, output);
+  if (mac) {
+    pruneStaleMacRegistrations(canonicalBundle);
+    registerMacBundle(canonicalBundle);
   }
-  fs.rmSync(previous, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
   console.log(path.join(output, executable));
 } finally {
   fs.rmSync(staging, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
