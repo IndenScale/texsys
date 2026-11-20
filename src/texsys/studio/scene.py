@@ -1,5 +1,6 @@
 """Preview named USD documents, editor buffers and immutable build snapshots."""
 
+import json
 import math
 from collections import OrderedDict
 from pathlib import Path
@@ -358,6 +359,47 @@ class ScenePreview:
         _, (_, _, removed) = self._scenes.popitem(last=False)
         self._cache_bytes -= removed
 
+  def _load_cae_overlay(self) -> dict | None:
+    overlay_path = self.build / "overlay" / "latest.overlay.json"
+    if not overlay_path.is_file():
+      return None
+    try:
+      data = json.loads(overlay_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+      return None
+    if not isinstance(data, dict) or not isinstance(data.get("fields"), dict) or not isinstance(data.get("bindings"), dict):
+      return None
+    # Attach prim_path-anchored Tier 3 diagnostics for 3D highlight & source navigation
+    diag_by_prim: dict[str, list[dict]] = {}
+    diag_path = self.build / "diagnostics.json"
+    if diag_path.is_file():
+      try:
+        diag_doc = json.loads(diag_path.read_text(encoding="utf-8"))
+        for item in diag_doc.get("diagnostics", []) if isinstance(diag_doc, dict) else []:
+          if not isinstance(item, dict):
+            continue
+          prim = (item.get("anchor") or {}).get("prim_path")
+          if isinstance(prim, str) and prim:
+            diag_by_prim.setdefault(prim, []).append({
+              "rule_id": item.get("rule_id"),
+              "severity": item.get("severity"),
+              "message": item.get("message"),
+              "file": item.get("file"),
+              "span": item.get("span"),
+            })
+      except (OSError, ValueError):
+        pass
+    return {
+      "schema_version": data.get("schema_version", 1),
+      "run_id": data.get("run_id", ""),
+      "mode": data.get("mode", "post-layout"),
+      "digest": data.get("digest", ""),
+      "timestamps_s": data.get("timestamps_s", []),
+      "fields": data.get("fields", {}),
+      "bindings": data.get("bindings", {}),
+      "diagnostics_by_prim": diag_by_prim,
+    }
+
   def read_file(self, relative: str, known_revision: str = "", *, version: str = "",
                 content: str | None = None, geometry_only=False) -> dict:
     """Preview the current document or an unsaved USDA buffer without writing it."""
@@ -381,12 +423,19 @@ class ScenePreview:
     def response(scene):
       if version and version != scene["version"]:
         raise Conflict("文件已被外部修改，请刷新后预览。")
-      if known_revision == scene["revision"]:
+      overlay = self._load_cae_overlay()
+      effective_revision = (
+        canonical_digest({"scene": scene["revision"], "overlay": overlay.get("digest", "")})
+        if overlay
+        else scene["revision"]
+      )
+      if known_revision == effective_revision:
         return {"status": "unchanged", "path": relative, "version": scene["version"]}
+      extra = {"revision": effective_revision, **({"cae_overlay": overlay} if overlay else {})}
       if geometry_only and not draft:
-        return {**scene, "properties_deferred": True,
+        return {**scene, **extra, "properties_deferred": True,
                 "objects": [{key: value for key, value in obj.items() if key != "properties"} for obj in scene["objects"]]}
-      return scene
+      return {**scene, **extra}
 
     source_map = mapping()
     cached = self._cached(key, lambda scene: scene["source_map"] == source_map, draft=draft)
@@ -525,4 +574,12 @@ class ScenePreview:
       except Tf.ErrorException as error:
         raise ProjectError(f"Cannot preview {record['path']}: {error}") from error
       self._remember(key, scene, stamps)
-      return {"status": "unchanged"} if known_revision == revision else scene
+      overlay = self._load_cae_overlay()
+      effective_revision = (
+        canonical_digest({"scene": revision, "overlay": overlay.get("digest", "")})
+        if overlay
+        else revision
+      )
+      if known_revision == effective_revision:
+        return {"status": "unchanged"}
+      return {**scene, "revision": effective_revision, **({"cae_overlay": overlay} if overlay else {})}

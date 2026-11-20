@@ -16,6 +16,12 @@ import { SceneCameraControls } from "./SceneCameraControls";
 import { NavigatorMenu } from "./NavigatorMenu";
 import { useUserPreferences } from "./user-preferences";
 import { SceneRenderer, type ModelObject, type SceneAxis } from "./scene-renderer";
+import {
+  bindingScalarAt,
+  colormapGradientCss,
+  sampleColormap,
+  type CaeOverlay,
+} from "./cae-colormap";
 import { usePreviewSize } from "./use-preview-size";
 import "./scene-preview.css";
 
@@ -27,6 +33,7 @@ type Scene = {
   objects: ModelObject[];
   source_map?: Record<string, PreviewSource>;
   properties_deferred?: true;
+  cae_overlay?: CaeOverlay;
 };
 type Response = Scene | { status: "empty"; directory: string } | { status: "unchanged" };
 type AuthoredProperties = NonNullable<ModelObject["properties"]>;
@@ -487,9 +494,68 @@ export function ScenePreview({
   useLayoutEffect(() => {
     if (objects?.length) renderer.current?.load(objects, viewportRef.current);
   }, [active, canvas, objects]);
+  const [overlayFieldId, setOverlayFieldId] = useState("");
+  const [overlayTimeIndex, setOverlayTimeIndex] = useState(0);
+  const [overlayPlaying, setOverlayPlaying] = useState(false);
+
+  const caeOverlay = scene?.cae_overlay;
+  const caeFieldList = useMemo(
+    () => (caeOverlay ? Object.values(caeOverlay.fields) : []),
+    [caeOverlay],
+  );
+  const activeCaeField = overlayFieldId && caeOverlay ? caeOverlay.fields[overlayFieldId] : undefined;
+  const caeTimestamps = caeOverlay?.timestamps_s ?? [];
+
+  useEffect(() => {
+    if (!overlayPlaying || !activeCaeField?.transient || caeTimestamps.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setOverlayTimeIndex((prev) => (prev + 1) % caeTimestamps.length);
+    }, 250);
+    return () => window.clearInterval(timer);
+  }, [overlayPlaying, activeCaeField, caeTimestamps.length]);
+
+  const { overlayColors, effectiveGhost } = useMemo(() => {
+    if (!activeCaeField || !caeOverlay || !objects) {
+      return { overlayColors: undefined, effectiveGhost: ghost };
+    }
+    const [lo, hi] = activeCaeField.range;
+    const span = hi - lo > 1e-12 ? hi - lo : 1;
+    const colors = new Map<string, Point3>();
+    const nextGhost = new Set(ghost);
+    for (const obj of objects) {
+      const binding = caeOverlay.bindings[obj.prim_path];
+      const val = bindingScalarAt(binding, activeCaeField.id, overlayTimeIndex);
+      if (val !== undefined) {
+        colors.set(obj.id, sampleColormap(activeCaeField.colormap, (val - lo) / span));
+      } else {
+        nextGhost.add(obj.id);
+      }
+    }
+    return { overlayColors: colors, effectiveGhost: nextGhost };
+  }, [activeCaeField, caeOverlay, objects, overlayTimeIndex, ghost]);
+
+  useEffect(() => {
+    const onFocusPrim = (event: Event) => {
+      const detail = (event as CustomEvent<{ primPath?: string }>).detail;
+      if (!detail?.primPath || !objects?.length) return;
+      const target = objects.find((obj) => obj.prim_path === detail.primPath);
+      if (!target) return;
+      setInspection((prev) => ({ ...prev, selected: [target.id], following: [target.id] }));
+      renderer.current?.fit([target.id]);
+    };
+    window.addEventListener("texsys:scene-focus-prim", onFocusPrim);
+    return () => window.removeEventListener("texsys:scene-focus-prim", onFocusPrim);
+  }, [objects]);
+
   useLayoutEffect(() => {
-    renderer.current?.setState({ visible, ghost, selected: selection, hovered: hoverId ?? "" });
-  }, [active, canvas, visible, ghost, selection, hoverId]);
+    renderer.current?.setState({
+      visible,
+      ghost: effectiveGhost,
+      selected: selection,
+      hovered: hoverId ?? "",
+      overlayColors,
+    });
+  }, [active, canvas, visible, effectiveGhost, selection, hoverId, overlayColors]);
   useLayoutEffect(() => {
     renderer.current?.setSection(axis, section);
   }, [active, canvas, objects, axis, section]);
@@ -881,6 +947,75 @@ export function ScenePreview({
               />
             )}
             {!visible.size && <div className="scene-view-message">{t("当前没有可见构件")}</div>}
+            {caeFieldList.length > 0 && (
+              <div className="scene-cae-overlay-bar" aria-label={t("CAE 后处理叠加")}>
+                <label className="scene-cae-field-select">
+                  <span>{t("后处理场")}</span>
+                  <select
+                    value={overlayFieldId}
+                    onChange={(event) => {
+                      setOverlayFieldId(event.target.value);
+                      setOverlayPlaying(false);
+                      setOverlayTimeIndex(0);
+                    }}
+                  >
+                    <option value="">{t("关闭叠加")}</option>
+                    {caeFieldList.map((field) => (
+                      <option key={field.id} value={field.id}>
+                        {field.label}
+                        {field.unit ? ` (${field.unit})` : ""}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {activeCaeField && (
+                  <div className="scene-cae-legend">
+                    <div
+                      className="scene-cae-colorbar"
+                      style={{ background: colormapGradientCss(activeCaeField.colormap) }}
+                    />
+                    <div className="scene-cae-ticks">
+                      <span>{activeCaeField.range[0].toFixed(2)}</span>
+                      {activeCaeField.limit_max != null && (
+                        <span>
+                          {t("上限")} {activeCaeField.limit_max}
+                        </span>
+                      )}
+                      <span>
+                        {activeCaeField.range[1].toFixed(2)} {activeCaeField.unit}
+                      </span>
+                    </div>
+                  </div>
+                )}
+                {activeCaeField?.transient && caeTimestamps.length > 1 && (
+                  <div className="scene-cae-timeline">
+                    <button
+                      type="button"
+                      className="scene-cae-play"
+                      onClick={() => setOverlayPlaying((prev) => !prev)}
+                      aria-label={t(overlayPlaying ? "暂停时间步" : "播放时间步")}
+                    >
+                      {t(overlayPlaying ? "暂停" : "播放")}
+                    </button>
+                    <input
+                      type="range"
+                      min={0}
+                      max={caeTimestamps.length - 1}
+                      value={Math.min(overlayTimeIndex, caeTimestamps.length - 1)}
+                      onChange={(event) => {
+                        setOverlayPlaying(false);
+                        setOverlayTimeIndex(Number(event.target.value));
+                      }}
+                    />
+                    <span className="scene-cae-time">
+                      {t("时间 {seconds} s", {
+                        seconds: (caeTimestamps[overlayTimeIndex] ?? 0).toFixed(0),
+                      })}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
             {measuring && (
               <div className="scene-view-message">
                 {distance === undefined
@@ -1078,6 +1213,41 @@ export function ScenePreview({
                                     </React.Fragment>
                                   ))}
                                 </dl>
+                              </details>
+                            )}
+                            {caeOverlay?.bindings[inspected.prim_path] && (
+                              <details className="scene-authored" open>
+                                <summary>{t("PEX 与仿真结果")}</summary>
+                                <dl className="scene-properties">
+                                  {Object.entries(
+                                    caeOverlay.bindings[inspected.prim_path].values,
+                                  ).map(([fieldKey]) => {
+                                    const val = bindingScalarAt(
+                                      caeOverlay.bindings[inspected.prim_path],
+                                      fieldKey,
+                                      overlayTimeIndex,
+                                    );
+                                    const spec = caeOverlay.fields[fieldKey];
+                                    if (val === undefined) return null;
+                                    return (
+                                      <React.Fragment key={fieldKey}>
+                                        <dt>{spec?.label ?? fieldKey}</dt>
+                                        <dd>
+                                          {val.toFixed(3)} {spec?.unit ?? ""}
+                                        </dd>
+                                      </React.Fragment>
+                                    );
+                                  })}
+                                </dl>
+                                {(caeOverlay.diagnostics_by_prim?.[inspected.prim_path] ?? []).map(
+                                  (diag, idx) => (
+                                    <div key={idx} className="scene-cae-diag-item">
+                                      <span>
+                                        [{diag.rule_id}] {diag.message}
+                                      </span>
+                                    </div>
+                                  ),
+                                )}
                               </details>
                             )}
                           </div>

@@ -420,8 +420,16 @@ def test_project(path: Path) -> ExecutionResult:
   return ExecutionResult(status, report, tuple(results))
 
 
-def evaluate_project(path: Path, scenario: str | Path, backend: str = "scipy") -> ExecutionResult:
+def evaluate_project(
+  path: Path,
+  scenario: str | Path,
+  backend: str = "scipy",
+  *,
+  pex_mode: str = "auto",
+) -> ExecutionResult:
   """Evaluate one fixed design-time scenario through its owning domain package."""
+  import inspect as _inspect
+
   root = path.expanduser().resolve()
   project = _project(root)
   source = (root / scenario).resolve()
@@ -435,7 +443,11 @@ def evaluate_project(path: Path, scenario: str | Path, backend: str = "scipy") -
     lock_project(root, check=True)
   results = []
   for package in project_packages(root):
-    result = package.evaluate(root, source, backend)
+    sig = _inspect.signature(package.evaluate)
+    if "pex_mode" in sig.parameters:
+      result = package.evaluate(root, source, backend, pex_mode=pex_mode)
+    else:
+      result = package.evaluate(root, source, backend)
     if result is not None:
       if not isinstance(result, ExecutionResult):
         raise ProjectError(f"Package {package.name} returned an invalid scenario result.")

@@ -90,7 +90,7 @@ def _is_texsys_file(rel_path: str) -> bool:
   lowered = rel_path.lower()
   if lowered in {"texsys.toml", "texsys.lock"}:
     return True
-  return lowered.endswith((".sdl.json", ".placement.json", ".ir.json", "/hvac.json")) or lowered == "src/hvac.json"
+  return lowered.endswith((".sdl.json", ".placement.json", ".routing.json", ".ir.json", "/hvac.json")) or lowered == "src/hvac.json"
 
 
 def _token_at_position(text: str, line: int, character: int) -> tuple[str, tuple[int, int, int, int]] | None:
@@ -211,6 +211,12 @@ class TexsysLanguageServer:
     eng_dir = build_root / "engineering"
     if eng_dir.is_dir():
       watched.extend(sorted(p for p in eng_dir.rglob("*.json") if p.is_file()))
+    pex_dir = build_root / "pex"
+    if pex_dir.is_dir():
+      watched.extend(sorted(p for p in pex_dir.glob("*.json") if p.is_file()))
+    scenarios_dir = build_root / "tests" / "scenarios"
+    if scenarios_dir.is_dir():
+      watched.extend(sorted(p for p in scenarios_dir.rglob("results.json") if p.is_file()))
     sig: list[tuple[str, int, int]] = []
     for p in watched:
       try:
@@ -252,7 +258,7 @@ class TexsysLanguageServer:
       by_uri: dict[str, list[dict[str, Any]]] = {}
       for diag in combined:
         uri = self._uri_for_rel(diag.file)
-        by_uri.setdefault(uri, []).append(diag.to_lsp_diagnostic())
+        by_uri.setdefault(uri, []).append(diag.to_lsp_diagnostic(uri_resolver=self._uri_for_rel))
       all_uris = set(by_uri.keys()) | set(self._published_uris)
       # Keep open texsys documents explicitly refreshed (clearing fixed ones)
       for uri, doc in self.open_docs.items():
@@ -361,6 +367,8 @@ class TexsysLanguageServer:
       return self._on_document_symbol(params)
     if method == "textDocument/codeAction":
       return self._on_code_action(params)
+    if method == "textDocument/inlayHint":
+      return self._on_inlay_hint(params)
     if method == "textDocument/formatting":
       return self._on_formatting(params)
     if method == "workspace/executeCommand":
@@ -467,6 +475,7 @@ class TexsysLanguageServer:
         "codeActionProvider": {
           "codeActionKinds": ["quickfix", "source"],
         },
+        "inlayHintProvider": True,
         "documentFormattingProvider": True,
         "executeCommandProvider": {
           "commands": ["texsys.refreshDiagnostics", "texsys.formatDocument"],
@@ -561,6 +570,10 @@ class TexsysLanguageServer:
       behavior = comp.get("behavior")
       if isinstance(behavior, dict):
         lines.append(f"- **Behavior**: `{behavior.get('reference', '')}` (`{behavior.get('state', '')}`)")
+      pex_md = self._pex_hover_summary(comp_type=token, sdl=data)
+      if pex_md:
+        lines.append("")
+        lines.append(pex_md)
       return "\n".join(lines)
 
     # Check if token is an instance name or endpoint "inst.port"
@@ -573,7 +586,11 @@ class TexsysLanguageServer:
         if isinstance(instances, dict) and inst_name in instances and isinstance(instances[inst_name], dict):
           inst = instances[inst_name]
           ctype = inst.get("component", "?")
-          return f"### SDL Instance `{inst_name}` (in `{comp_name}`)\n- **Component**: `{ctype}`"
+          md = f"### SDL Instance `{inst_name}` (in `{comp_name}`)\n- **Component**: `{ctype}`"
+          pex_md = self._pex_hover_summary(entity_id=f"{comp_name}.{inst_name}", sdl=data)
+          if pex_md:
+            md += "\n\n" + pex_md
+          return md
         ports = comp.get("ports")
         if isinstance(ports, dict) and token in ports and isinstance(ports[token], dict):
           p = ports[token]
@@ -582,6 +599,155 @@ class TexsysLanguageServer:
     if token in VALUE_STATES:
       return f"**SDL Value State**: `{token}`\n\nAllowed states: {', '.join(f'`{s}`' for s in sorted(VALUE_STATES))}"
     return None
+
+  def _pex_hover_summary(
+    self,
+    *,
+    entity_id: str | None = None,
+    comp_type: str | None = None,
+    sdl: dict[str, Any] | None = None,
+  ) -> str | None:
+    if self.root is None:
+      return None
+    from texsys.pex import load_pex_artifacts
+
+    artifacts = load_pex_artifacts(self.root)
+    if not artifacts:
+      return None
+
+    target_entities: set[str] = set()
+    if entity_id:
+      target_entities.add(entity_id)
+    elif comp_type and isinstance(sdl, dict):
+      root_name = str(sdl.get("root", ""))
+      root_comp = (sdl.get("components") or {}).get(root_name) or {}
+      for iname, idata in (root_comp.get("instances") or {}).items():
+        if isinstance(idata, dict) and idata.get("component") == comp_type:
+          target_entities.add(f"{root_name}.{iname}")
+
+    if not target_entities:
+      return None
+
+    # Load optional latest CAE overlay for simulation peak metrics
+    overlay_sch: dict[str, Any] = {}
+    try:
+      project = inspect_project(self.root)
+      if project is not None:
+        ov_path = self.root / project.build / "overlay" / "latest.overlay.json"
+        if ov_path.is_file():
+          ov_data = json.loads(ov_path.read_text(encoding="utf-8"))
+          if isinstance(ov_data, dict):
+            overlay_sch = ov_data.get("schematic_bindings") or {}
+    except (OSError, ValueError, ProjectError):
+      pass
+
+    lines: list[str] = []
+    for _, payload in artifacts:
+      fidelity = payload.get("provenance", {}).get("fidelity", "concept")
+      for net in (payload.get("nets") or {}).values():
+        if not isinstance(net, dict):
+          continue
+        eid = str(net.get("entity_id", ""))
+        if eid not in target_entities:
+          continue
+        lines.append(f"**PEX 寄生反注** (`{eid}`, fidelity=`{fidelity}`, LVS=`{net.get('lvs_status')}`):")
+        lumped = net.get("lumped") or {}
+        budget_by_param = {
+          c["parameter"]: c for c in (net.get("budget_checks") or []) if isinstance(c, dict) and c.get("parameter")
+        }
+        for pname, qty in lumped.items():
+          if not isinstance(qty, dict):
+            continue
+          val = qty.get("value")
+          unit = qty.get("unit", "")
+          bchk = budget_by_param.get(pname)
+          if bchk:
+            status_badge = "超限" if bchk.get("status") == "fail" else "满足预算"
+            lines.append(
+              f"- `{pname}`: **{val} {unit}**（预算上限 {bchk.get('budget_max')} {unit}，{status_badge}）"
+            )
+          else:
+            lines.append(f"- `{pname}`: `{val} {unit}`")
+        if eid in overlay_sch and isinstance(overlay_sch[eid], dict):
+          vals = overlay_sch[eid].get("values") or {}
+          if isinstance(vals.get("temperature_c"), list) and vals["temperature_c"]:
+            t_max = max(vals["temperature_c"])
+            lines.append(f"- 后仿最高温度: `{t_max:.2f} °C`")
+          if isinstance(vals.get("pressure_drop_kpa"), list) and vals["pressure_drop_kpa"]:
+            dp_max = max(vals["pressure_drop_kpa"])
+            lines.append(f"- 后仿最大压降: `{dp_max:.2f} kPa`")
+    return "\n".join(lines) if lines else None
+
+  def _on_inlay_hint(self, params: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return inline PEX back-annotation hints next to budgeted parameters in system.sdl.json."""
+    if self.root is None:
+      return []
+    td = params.get("textDocument") or {}
+    uri = str(td.get("uri", ""))
+    loaded = self._doc_text(uri)
+    if loaded is None:
+      return []
+    rel_path, text = loaded
+    if not rel_path.endswith(".sdl.json"):
+      return []
+    from texsys.pex import load_pex_artifacts
+
+    artifacts = load_pex_artifacts(self.root)
+    if not artifacts:
+      return []
+
+    try:
+      index = JsonSourceIndex(text)
+    except Exception:
+      return []
+
+    rng = params.get("range") or {}
+    start_line = int((rng.get("start") or {}).get("line", 0))
+    end_line = int((rng.get("end") or {}).get("line", 10**6))
+
+    hints: list[dict[str, Any]] = []
+    seen_positions: set[tuple[int, int]] = set()
+
+    for _, payload in artifacts:
+      for net in (payload.get("nets") or {}).values():
+        if not isinstance(net, dict):
+          continue
+        for check in net.get("budget_checks", []):
+          if not isinstance(check, dict):
+            continue
+          ptr = check.get("source_pointer")
+          if not isinstance(ptr, str) or not ptr.startswith("/"):
+            continue
+          span = index.resolve(json_pointer=ptr + "/value") or index.resolve(json_pointer=ptr)
+          if span is None:
+            continue
+          lsp_line = max(0, span.end_line - 1)
+          lsp_char = max(0, span.end_column - 1)
+          if lsp_line < start_line or lsp_line > end_line:
+            continue
+          if (lsp_line, lsp_char) in seen_positions:
+            continue
+          seen_positions.add((lsp_line, lsp_char))
+          actual = check.get("actual")
+          unit = check.get("unit", "")
+          ratio = check.get("budget_ratio_pct")
+          failed = check.get("status") == "fail"
+          status_txt = " 超限" if failed else ""
+          ratio_txt = f", {ratio:.0f}%" if isinstance(ratio, (int, float)) else ""
+          label = f" /* PEX: {actual} {unit}{ratio_txt}{status_txt} */"
+          hints.append(
+            {
+              "position": {"line": lsp_line, "character": lsp_char},
+              "label": label,
+              "kind": 2,  # Parameter hint
+              "paddingLeft": True,
+              "tooltip": (
+                f"PEX 提取自 `{net.get('route_ref', '')}`（{net.get('entity_id', '')}）: "
+                f"实测 {actual} {unit} vs 预算上限 {check.get('budget_max')} {unit}"
+              ),
+            }
+          )
+    return hints
 
   def _hover_ir(self, rel_path: str, text: str, token: str) -> str | None:
     try:

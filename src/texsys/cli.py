@@ -39,6 +39,8 @@ engineering_app = typer.Typer(help="Inspect engineering inputs and evaluate them
 app.add_typer(engineering_app, name="engineering")
 package_app = typer.Typer(help="Publish, inspect and manage versioned engineering capability packages.", no_args_is_help=True)
 app.add_typer(package_app, name="package")
+pex_app = typer.Typer(help="Parasitic extraction (PEX), post-layout simulation, and CAE field overlay.", no_args_is_help=True)
+app.add_typer(pex_app, name="pex")
 
 PathOption = Annotated[
   Path,
@@ -720,6 +722,150 @@ def diagnostics_command(
         typer.echo(f"[{item.tier}/{item.severity}] {item.rule_id} {item.file}{loc}{anchor_text}: {item.message}")
   if has_error:
     raise typer.Exit(code=1)
+
+
+@pex_app.command("extract")
+def pex_extract_command(
+  path: PathOption = Path("."),
+  routing: Annotated[
+    str | None,
+    typer.Option("--routing", help="Optional relative path to a routing JSON file."),
+  ] = None,
+  discipline: Annotated[
+    str | None,
+    typer.Option("--discipline", help="Optional discipline filter (e.g. hvac, electrical, optical)."),
+  ] = None,
+  scene: Annotated[
+    bool,
+    typer.Option("--scene", help="Also generate a 3D OpenUSD (.usda) scene matching PEX prim_paths."),
+  ] = False,
+  json_output: Annotated[
+    bool,
+    typer.Option("--json", help="Emit structured JSON output."),
+  ] = False,
+) -> None:
+  """Extract physical parasitics from spatial routing geometry, run LVS/budget checks, and refresh diagnostics & overlay."""
+  from texsys.diagnostics import collect_project_diagnostics, write_build_diagnostics
+  from texsys.pex import extract_pex
+  from texsys.pex_overlay import build_field_overlay, generate_pex_scene_usda
+
+  try:
+    result = extract_pex(path, routing_file=routing, discipline=discipline)
+    overlay_path, _ = build_field_overlay(path, mode="post-layout")
+    scene_path = generate_pex_scene_usda(path) if scene else None
+    diags = collect_project_diagnostics(path, tiers=("tier1", "tier2", "tier3"))
+    write_build_diagnostics(path, diags)
+  except ProjectError as error:
+    _print_error(error)
+    return
+
+  root = path.expanduser().resolve()
+  if json_output:
+    typer.echo(
+      json.dumps(
+        {
+          "status": result.status,
+          "index": result.index_path.relative_to(root).as_posix(),
+          "artifacts": [p.relative_to(root).as_posix() for p in result.artifacts],
+          "overlay": overlay_path.relative_to(root).as_posix(),
+          "scene": scene_path.relative_to(root).as_posix() if scene_path else None,
+          "diagnostics_count": len(diags),
+        },
+        ensure_ascii=False,
+        indent=2,
+      )
+    )
+  else:
+    typer.echo(f"PEX extract: {result.status}")
+    for art in result.artifacts:
+      typer.echo(f"  artifact: {art.relative_to(root).as_posix()}")
+    typer.echo(f"  overlay:  {overlay_path.relative_to(root).as_posix()}")
+    if scene_path:
+      typer.echo(f"  scene:    {scene_path.relative_to(root).as_posix()}")
+  if result.status != "pass":
+    raise typer.Exit(code=1)
+
+
+@pex_app.command("eval")
+def pex_eval_command(
+  scenario: Annotated[
+    str,
+    typer.Option("--scenario", "-s", help="Scenario path under assets/ to evaluate."),
+  ],
+  path: PathOption = Path("."),
+  mode: Annotated[
+    str,
+    typer.Option("--mode", help="Simulation parameter mode: auto, pre-layout, or post-layout."),
+  ] = "post-layout",
+  backend: Annotated[
+    str,
+    typer.Option("--backend", help="Solver backend (scipy or openmodelica)."),
+  ] = "scipy",
+) -> None:
+  """Run Pre-Layout or Post-Layout (PEX back-annotated) simulation and refresh Tier 3 diagnostics & CAE overlay."""
+  from texsys.diagnostics import collect_project_diagnostics, write_build_diagnostics
+
+  if mode not in {"auto", "pre-layout", "post-layout"}:
+    _print_error(ProjectError(f"Unsupported --mode: {mode}. Use auto, pre-layout, or post-layout."), code=2)
+  try:
+    result = evaluate_project(path, scenario, backend=backend, pex_mode=mode)
+    diags = collect_project_diagnostics(path, tiers=("tier1", "tier2", "tier3"))
+    write_build_diagnostics(path, diags)
+  except ProjectError as error:
+    _print_error(error)
+    return
+
+  root = path.expanduser().resolve()
+  typer.echo(f"PEX eval ({mode}): {result.status}")
+  typer.echo(f"  report: {result.report.relative_to(root).as_posix()}")
+  if result.status != "pass":
+    raise typer.Exit(code=1)
+
+
+@pex_app.command("status")
+def pex_status_command(
+  path: PathOption = Path("."),
+  json_output: Annotated[
+    bool,
+    typer.Option("--json", help="Emit structured JSON output."),
+  ] = False,
+) -> None:
+  """Show current PEX artifacts, LVS status, and budget summary."""
+  from texsys.pex import load_pex_artifacts
+
+  root = path.expanduser().resolve()
+  artifacts = load_pex_artifacts(root)
+  if json_output:
+    typer.echo(
+      json.dumps(
+        {
+          "count": len(artifacts),
+          "artifacts": [
+            {
+              "path": p.relative_to(root).as_posix(),
+              "discipline": d.get("discipline"),
+              "status": d.get("status"),
+              "lvs": d.get("lvs"),
+              "nets": len(d.get("nets") or {}),
+            }
+            for p, d in artifacts
+          ],
+        },
+        ensure_ascii=False,
+        indent=2,
+      )
+    )
+    return
+  if not artifacts:
+    typer.echo("No PEX artifacts found. Run `texsys pex extract`.")
+    return
+  for p, d in artifacts:
+    lvs = d.get("lvs") or {}
+    typer.echo(
+      f"[{d.get('status')}] {d.get('discipline')} ({p.relative_to(root).as_posix()}): "
+      f"matched={len(lvs.get('matched', []))} unrouted={len(lvs.get('unrouted', []))} "
+      f"open={len(lvs.get('open', []))} orphan={len(lvs.get('orphan', []))}"
+    )
 
 
 @app.command("lsp")

@@ -68,7 +68,7 @@ class HvacDynamicsPackage(TexsysPackage):
                         details={"model_digest": model.snapshot_digest, "branches": len(model.branches),
                                  "components": len(model.components), "backend_model": ThermalNetwork.version})
 
-  def evaluate(self, root, scenario, backend):
+  def evaluate(self, root, scenario, backend, *, pex_mode: str = "auto"):
     if not has_physics(root):
       return None
     if backend not in {"scipy", "openmodelica"}:
@@ -77,7 +77,7 @@ class HvacDynamicsPackage(TexsysPackage):
     directory = root / info.build / "tests/scenarios" / scenario.stem / backend
     artifacts = []
     try:
-      model = compile_model(root)
+      model = compile_model(root, pex_mode=pex_mode)
       experiment = load_scenario(scenario, model)
       directory = root / info.build / "tests/scenarios" / experiment.identity / backend
       snapshot = directory / "model.json"
@@ -92,6 +92,20 @@ class HvacDynamicsPackage(TexsysPackage):
         raise PhysicsInputError(f"Unknown physical backend: {backend}")
       result["source_digests"] = [{"path": p, "digest": d} for p, d in model.source_digests]
       result["scenario_source"] = {"path": scenario.relative_to(root).as_posix(), "digest": file_digest(scenario)}
+      if model.pex_back_annotations:
+        result["pex"] = {
+          "mode": "post-layout",
+          "back_annotations": list(model.pex_back_annotations),
+        }
+        from texsys.pex_overlay import build_field_overlay
+        overlay_path, _ = build_field_overlay(
+          root,
+          simulation_report=result,
+          run_id=f"{experiment.identity}-{backend}",
+          mode="post-layout",
+        )
+        result["overlay_ref"] = overlay_path.relative_to(root).as_posix()
+        artifacts.append(overlay_path)
     except PhysicsUnresolved as error:
       result = {"schema_version": 1, "status": "indeterminate", "backend": backend,
                 "diagnostics": [{"rule": "H_UNRESOLVED", "status": "indeterminate", "message": str(error)}]}

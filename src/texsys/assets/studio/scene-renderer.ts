@@ -49,6 +49,7 @@ type ViewState = {
   ghost: Set<string>;
   selected: ReadonlySet<string>;
   hovered: string;
+  overlayColors?: ReadonlyMap<string, Point3>;
 };
 const axes = { x: new Vector3(1, 0, 0), y: new Vector3(0, 1, 0), z: new Vector3(0, 0, 1) };
 const directions = {
@@ -121,6 +122,7 @@ export class SceneRenderer {
   private ghost = new Set<string>();
   private selected: ReadonlySet<string> = new Set();
   private hovered = "";
+  private overlayColors: ReadonlyMap<string, Point3> | undefined = undefined;
   private pickable: Mesh<BufferGeometry, MeshLambertMaterial>[] = [];
   private keys = new Set<string>();
   private width = 0;
@@ -413,21 +415,24 @@ export class SceneRenderer {
     this.draw();
   }
 
-  setState({ visible, ghost, selected, hovered }: ViewState) {
+  setState({ visible, ghost, selected, hovered, overlayColors }: ViewState) {
     const visibilityChanged = this.visible !== visible;
-    const appearanceChanged = this.ghost !== ghost || this.selected !== selected;
-    const dirtyIds = visibilityChanged
-      ? this.meshes.keys()
-      : new Set([
-          ...(appearanceChanged ? [...this.ghost, ...ghost, ...this.selected, ...selected] : []),
-          this.hovered,
-          hovered,
-        ]);
+    const overlayChanged = this.overlayColors !== overlayColors;
+    const appearanceChanged = this.ghost !== ghost || this.selected !== selected || overlayChanged;
+    const dirtyIds =
+      visibilityChanged || overlayChanged
+        ? this.meshes.keys()
+        : new Set([
+            ...(appearanceChanged ? [...this.ghost, ...ghost, ...this.selected, ...selected] : []),
+            this.hovered,
+            hovered,
+          ]);
     if (!visibilityChanged && !appearanceChanged && this.hovered === hovered) return;
     this.visible = visible;
     this.ghost = ghost;
     this.selected = selected;
     this.hovered = hovered;
+    this.overlayColors = overlayColors;
     let changed = false;
     for (const id of dirtyIds) {
       const mesh = this.meshes.get(id);
@@ -435,8 +440,10 @@ export class SceneRenderer {
       if (mesh.visible !== visible.has(id)) changed = true;
       mesh.visible = visible.has(id);
       if (!mesh.visible) continue;
+      const ov = overlayColors?.get(id);
+      const baseColor = ov ? new Color(ov[0], ov[1], ov[2]) : (mesh.userData.color as Color);
       const material = this.material(
-        mesh.userData.color as Color,
+        baseColor,
         ghost.has(id)
           ? "ghost"
           : selected.has(id)

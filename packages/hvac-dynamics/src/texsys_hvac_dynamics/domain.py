@@ -13,6 +13,7 @@ from types import MappingProxyType
 
 from texsys.evidence import canonical_digest, file_digest
 from texsys.formal import _load_json
+from texsys.pex import resolve_pex_parameter_overrides
 from texsys.project import inspect_project
 
 KINDS = {"pipe", "pump", "valve", "tank", "load", "tower", "chiller", "junction"}
@@ -83,23 +84,27 @@ class PhysicalModel:
   snapshot_digest: str
   source_digests: tuple[tuple[str, str], ...]
   assumptions: tuple[str, ...]
+  pex_back_annotations: tuple[dict, ...] = ()
 
   @property
   def by_id(self):
     return {component.identity: component for component in self.components}
 
   def as_dict(self):
-    return {"schema_version": 1, "backend_model": "lumped-water-network/1", "root": self.root,
-            "snapshot_digest": self.snapshot_digest,
-            "sources": [{"path": path, "digest": value} for path, value in self.source_digests],
-            "water": {"density_kg_m3": self.density_kg_m3, "cp_j_kg_k": self.cp_j_kg_k,
-                      "viscosity_pa_s": self.viscosity_pa_s, "gravity_m_s2": self.gravity_m_s2},
-            "components": [{"identity": c.identity, "definition": c.definition, "kind": c.kind,
-                            "behavior_reference": c.behavior_reference, "behavior_digest": c.behavior_digest,
-                            "parameters": {k: vars(v) for k, v in c.parameters.items()}, "ports": dict(c.ports)} for c in self.components],
-            "branches": [vars(branch) for branch in self.branches], "junctions": list(self.junctions),
-            "port_junctions": dict(self.port_junctions), "connections": [list(pair) for pair in self.connections],
-            "assumptions": list(self.assumptions)}
+    payload = {"schema_version": 1, "backend_model": "lumped-water-network/1", "root": self.root,
+               "snapshot_digest": self.snapshot_digest,
+               "sources": [{"path": path, "digest": value} for path, value in self.source_digests],
+               "water": {"density_kg_m3": self.density_kg_m3, "cp_j_kg_k": self.cp_j_kg_k,
+                         "viscosity_pa_s": self.viscosity_pa_s, "gravity_m_s2": self.gravity_m_s2},
+               "components": [{"identity": c.identity, "definition": c.definition, "kind": c.kind,
+                               "behavior_reference": c.behavior_reference, "behavior_digest": c.behavior_digest,
+                               "parameters": {k: vars(v) for k, v in c.parameters.items()}, "ports": dict(c.ports)} for c in self.components],
+               "branches": [vars(branch) for branch in self.branches], "junctions": list(self.junctions),
+               "port_junctions": dict(self.port_junctions), "connections": [list(pair) for pair in self.connections],
+               "assumptions": list(self.assumptions)}
+    if self.pex_back_annotations:
+      payload["pex_back_annotations"] = list(self.pex_back_annotations)
+    return payload
 
 
 def validate_component(component):
@@ -176,7 +181,7 @@ def _descriptor(root, reference, source, assets, records):
   return value
 
 
-def compile_model(path: Path) -> PhysicalModel:
+def compile_model(path: Path, *, pex_mode: str = "auto") -> PhysicalModel:
   root = path.expanduser().resolve()
   info = inspect_project(root)
   if info is None:
@@ -187,6 +192,10 @@ def compile_model(path: Path) -> PhysicalModel:
   root_name = sdl["root"]
   system = sdl["components"][root_name]
   records = {sdl_path.relative_to(root).as_posix(): file_digest(sdl_path)}
+  pex_overrides, pex_digests = resolve_pex_parameter_overrides(root, mode=pex_mode)
+  for pex_rel, pex_dig in pex_digests:
+    records[pex_rel] = pex_dig
+  pex_annotations: list[dict] = []
   behavior = system.get("behavior", {})
   descriptor = _descriptor(root, behavior.get("reference"), source, assets, records)
   if descriptor["kind"] != "water-network":
@@ -212,6 +221,33 @@ def compile_model(path: Path) -> PhysicalModel:
     if behavior.get("state") not in {"known", "assumed"}:
       raise PhysicsUnresolved(f"{identity}: unresolved constitutive model.")
     parameters = _bindings({**behavior.get("parameters", {}), **instance.get("parameters", {})}, identity)
+    if identity in pex_overrides:
+      merged_params = dict(parameters)
+      for param_name, pex_info in sorted(pex_overrides[identity].items()):
+        if param_name not in merged_params:
+          continue
+        orig = merged_params[param_name]
+        if pex_info["unit"] != orig.unit:
+          continue
+        merged_params[param_name] = Parameter(
+          float(pex_info["value"]),
+          orig.unit,
+          "assumed",
+          str(pex_info["source"]),
+        )
+        pex_annotations.append({
+          "entity_id": identity,
+          "parameter": param_name,
+          "unit": orig.unit,
+          "budgeted_value": orig.value,
+          "extracted_value": float(pex_info["value"]),
+          "delta": round(float(pex_info["value"]) - orig.value, 6),
+          "pex_file": pex_info["pex_file"],
+          "route_ref": pex_info.get("route_ref"),
+          "prim_paths": list(pex_info.get("prim_paths", ())),
+          "fidelity": pex_info.get("fidelity", "concept"),
+        })
+      parameters = MappingProxyType(merged_params)
     ports = MappingProxyType({p: v["kind"] for p, v in sorted(definition.get("ports", {}).items())})
     if not ports or any(medium not in {"chilled-water", "cooling-water"} for medium in ports.values()):
       raise PhysicsInputError(f"{identity}: only typed liquid-water ports are supported by this backend.")
@@ -277,4 +313,4 @@ def compile_model(path: Path) -> PhysicalModel:
                        MappingProxyType(port_junctions), tuple((f"{root_name}.{c['from']}", f"{root_name}.{c['to']}") for c in system.get("connections", [])), water.number("density_kg_m3", "kg/m3", positive=True),
                        water.number("cp_j_kg_k", "J/(kg.K)", positive=True), water.number("viscosity_pa_s", "Pa.s", positive=True),
                        water.number("gravity_m_s2", "m/s2", positive=True), canonical_digest({"sdl": sdl, "resources": records}),
-                       tuple(sorted(records.items())), tuple(sorted(set(assumptions))))
+                       tuple(sorted(records.items())), tuple(sorted(set(assumptions))), tuple(pex_annotations))

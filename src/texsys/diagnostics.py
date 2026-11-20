@@ -89,6 +89,22 @@ class EntityAnchor:
 
 
 @dataclass(frozen=True)
+class RelatedLocation:
+  """Secondary cross-file location (e.g. schematic budget <-> spatial routing segment)."""
+
+  file: str
+  span: SourceSpan
+  message: str
+
+  def as_dict(self) -> dict[str, Any]:
+    return {
+      "file": self.file,
+      "span": self.span.as_dict(),
+      "message": self.message,
+    }
+
+
+@dataclass(frozen=True)
 class EngineeringDiagnostic:
   """Canonical dual-anchored diagnostic shared by CLI, CI, Agents, Studio and LSP."""
 
@@ -105,6 +121,7 @@ class EngineeringDiagnostic:
   category: str | None = None
   evidence_ref: str | None = None
   suggested_fix: str | None = None
+  related: tuple[RelatedLocation, ...] = ()
 
   def as_dict(self) -> dict[str, Any]:
     data: dict[str, Any] = {
@@ -130,9 +147,11 @@ class EngineeringDiagnostic:
       data["evidence_ref"] = self.evidence_ref
     if self.suggested_fix:
       data["suggested_fix"] = self.suggested_fix
+    if self.related:
+      data["related"] = [item.as_dict() for item in self.related]
     return data
 
-  def to_lsp_diagnostic(self) -> dict[str, Any]:
+  def to_lsp_diagnostic(self, *, uri_resolver: Any = None) -> dict[str, Any]:
     span = self.span or SourceSpan(1, 1, 1, 2)
     extra: dict[str, Any] = {
       "rule_id": self.rule_id,
@@ -152,7 +171,7 @@ class EngineeringDiagnostic:
     message = self.message
     if self.suggested_fix and self.suggested_fix not in message:
       message = f"{message}\n建议修复：{self.suggested_fix}"
-    return {
+    diag_dict: dict[str, Any] = {
       "range": span.to_lsp_range(),
       "severity": _LSP_SEVERITY.get(self.severity, 1),
       "code": self.rule_id,
@@ -160,6 +179,21 @@ class EngineeringDiagnostic:
       "message": message,
       "data": extra,
     }
+    if self.related:
+      related_info = []
+      for item in self.related:
+        uri = uri_resolver(item.file) if callable(uri_resolver) else item.file
+        related_info.append(
+          {
+            "location": {
+              "uri": uri,
+              "range": item.span.to_lsp_range(),
+            },
+            "message": item.message,
+          }
+        )
+      diag_dict["relatedInformation"] = related_info
+    return diag_dict
 
 
 def _line_offsets(text: str) -> list[int]:
@@ -927,8 +961,300 @@ def _parse_canonical_diagnostics_file(path: Path) -> list[EngineeringDiagnostic]
   return parsed
 
 
+def _split_source_ref(ref: str | None) -> tuple[str | None, str | None]:
+  if not isinstance(ref, str) or not ref:
+    return None, None
+  if "#" in ref:
+    file_part, ptr_part = ref.split("#", 1)
+    return (file_part or None), (ptr_part if ptr_part.startswith("/") else None)
+  return ref, None
+
+
+def _parse_pex_diagnostics(
+  root: Path,
+  build_root: Path,
+  candidates: list[tuple[str, JsonSourceIndex]],
+) -> list[EngineeringDiagnostic]:
+  """Convert build/pex/*.pex.json LVS and geometry budget violations into dual-anchored Tier 3 diagnostics."""
+  pex_dir = build_root / "pex"
+  if not pex_dir.is_dir():
+    return []
+  diagnostics: list[EngineeringDiagnostic] = []
+
+  for pex_file in sorted(pex_dir.glob("*.pex.json")):
+    if not pex_file.is_file():
+      continue
+    try:
+      payload = json.loads(pex_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+      continue
+    if not isinstance(payload, dict):
+      continue
+    rel_pex = pex_file.relative_to(root).as_posix()
+    discipline = str(payload.get("discipline", "pex"))
+    sdl_file = str(payload.get("provenance", {}).get("sdl_file") or "src/system.sdl.json")
+    root_name = str(payload.get("root", ""))
+
+    # 1. Unrouted SDL instances (LVS PEX101)
+    lvs = payload.get("lvs") or {}
+    for inst_name in lvs.get("unrouted", []):
+      if not isinstance(inst_name, str):
+        continue
+      ptr = f"/components/{root_name}/instances/{inst_name}" if root_name else None
+      target_file, span = _project_to_source(
+        candidates,
+        preferred_file=sdl_file,
+        entity_id=inst_name,
+        object_path=f"{root_name}.{inst_name}" if root_name else inst_name,
+        json_pointer=ptr,
+        fallback_file=sdl_file,
+      )
+      diagnostics.append(
+        EngineeringDiagnostic(
+          rule_id="PEX101",
+          tier="tier3",
+          severity="warning",
+          status="indeterminate",
+          file=target_file,
+          message=f"[PEX:{discipline}] 原理图实例 `{inst_name}` 尚未在空间路由中布线，当前仿真仍使用原理图假设预算。",
+          source="texsys:pex",
+          span=span,
+          anchor=EntityAnchor(
+            entity_id=f"{root_name}.{inst_name}" if root_name else inst_name,
+            object_path=f"{root_name}.{inst_name}" if root_name else inst_name,
+          ),
+          category="pex-lvs",
+          evidence_ref=rel_pex,
+          suggested_fix=f"在空间路由文件中补充 `{inst_name}` 的三维路径后重新执行 `texsys pex extract`。",
+        )
+      )
+
+    # 2. Per-net LVS errors & budget checks
+    for net_id, net in (payload.get("nets") or {}).items():
+      if not isinstance(net, dict):
+        continue
+      lvs_status = str(net.get("lvs_status", "matched"))
+      entity_id = str(net.get("entity_id") or net_id)
+      short_inst = str(net.get("target_instance") or net_id)
+      prim_path = str(net.get("prim_path") or "")
+      first_seg_prim = ""
+      segments = net.get("segments") or []
+      if segments and isinstance(segments[0], dict):
+        first_seg_prim = str(segments[0].get("prim_path") or prim_path)
+      anchor_prim = first_seg_prim or prim_path or None
+
+      route_file, route_ptr = _split_source_ref(net.get("route_ref"))
+      sdl_ref_file, sdl_ref_ptr = _split_source_ref(net.get("sdl_ref"))
+      route_loc_file, route_loc_span = _project_to_source(
+        candidates,
+        preferred_file=route_file,
+        entity_id=net_id,
+        object_path=entity_id,
+        json_pointer=route_ptr,
+        fallback_file=route_file or sdl_file,
+      )
+
+      if lvs_status == "orphan":
+        diagnostics.append(
+          EngineeringDiagnostic(
+            rule_id="PEX103",
+            tier="tier3",
+            severity="error",
+            status="fail",
+            file=route_loc_file,
+            message=f"[PEX:{discipline}] 空间路由 `{net_id}` 引用的目标实例 `{short_inst}` 在原理图 `{sdl_file}` 中不存在（LVS 孤立路由）。",
+            source="texsys:pex",
+            span=route_loc_span,
+            anchor=EntityAnchor(entity_id=entity_id, object_path=entity_id, prim_path=anchor_prim),
+            category="pex-lvs",
+            evidence_ref=rel_pex,
+            suggested_fix=f"检查路由 `{net_id}` 的 target 字段，或在 `{sdl_file}` 中声明实例 `{short_inst}`。",
+          )
+        )
+        continue
+
+      if lvs_status == "open":
+        gap_detail = "；".join(str(g) for g in (net.get("open_gaps") or []))
+        diagnostics.append(
+          EngineeringDiagnostic(
+            rule_id="PEX102",
+            tier="tier3",
+            severity="error",
+            status="fail",
+            file=route_loc_file,
+            message=f"[PEX:{discipline}] 空间路由 `{net_id}` 存在几何断路：{gap_detail}",
+            source="texsys:pex",
+            span=route_loc_span,
+            anchor=EntityAnchor(entity_id=entity_id, object_path=entity_id, prim_path=anchor_prim),
+            category="pex-lvs",
+            evidence_ref=rel_pex,
+            suggested_fix="连接相邻路由段端点（允许容差 50 mm 内）后重新提取 PEX。",
+          )
+        )
+
+      for check in net.get("budget_checks", []):
+        if not isinstance(check, dict) or check.get("status") != "fail":
+          continue
+        param = str(check.get("parameter", "parameter"))
+        unit = str(check.get("unit", ""))
+        actual = check.get("actual")
+        bmax = check.get("budget_max")
+        ratio = check.get("budget_ratio_pct")
+        chk_file = str(check.get("source_file") or sdl_ref_file or sdl_file)
+        chk_ptr = check.get("source_pointer") or sdl_ref_ptr
+        target_file, span = _project_to_source(
+          candidates,
+          preferred_file=chk_file,
+          entity_id=short_inst,
+          object_path=entity_id,
+          json_pointer=chk_ptr,
+          fallback_file=sdl_file,
+        )
+        related_locs: list[RelatedLocation] = []
+        if route_loc_span is not None and route_loc_file != target_file:
+          related_locs.append(
+            RelatedLocation(
+              file=route_loc_file,
+              span=route_loc_span,
+              message=f"对应空间路由 `{net_id}`（实测提取 {actual} {unit}，共 {len(segments)} 段）",
+            )
+          )
+        ratio_txt = f"（占用率 {ratio}%）" if ratio is not None else ""
+        diagnostics.append(
+          EngineeringDiagnostic(
+            rule_id="PEX201",
+            tier="tier3",
+            severity="error",
+            status="fail",
+            file=target_file,
+            message=(
+              f"[PEX:{discipline}] `{entity_id}.{param}` 空间提取值 {actual} {unit} "
+              f"超出原理图几何预算上限 {bmax} {unit}{ratio_txt}。"
+            ),
+            source="texsys:pex",
+            span=span,
+            anchor=EntityAnchor(entity_id=entity_id, object_path=entity_id, prim_path=anchor_prim),
+            category="pex-budget",
+            evidence_ref=rel_pex,
+            suggested_fix=f"优化 `{route_loc_file}` 中 `{net_id}` 的空间路径以缩短长度/减少弯头，或评审后调整原理图预算并重新仿真。",
+            related=tuple(related_locs),
+          )
+        )
+  return diagnostics
+
+
+def _parse_simulation_diagnostics(
+  root: Path,
+  build_root: Path,
+  candidates: list[tuple[str, JsonSourceIndex]],
+) -> list[EngineeringDiagnostic]:
+  """Project failed post-layout/transient simulation assertions into dual-anchored Tier 3 diagnostics."""
+  scenarios_dir = build_root / "tests" / "scenarios"
+  if not scenarios_dir.is_dir():
+    return []
+  diagnostics: list[EngineeringDiagnostic] = []
+
+  for results_file in sorted(scenarios_dir.rglob("results.json")):
+    if not results_file.is_file():
+      continue
+    try:
+      payload = json.loads(results_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+      continue
+    if not isinstance(payload, dict):
+      continue
+    rel_res = results_file.relative_to(root).as_posix()
+    pex_info = payload.get("pex") or {}
+    pex_annotations = pex_info.get("back_annotations") or []
+    is_post_layout = pex_info.get("mode") == "post-layout"
+    mode_tag = "Post-Layout" if is_post_layout else "Pre-Layout"
+
+    # Build related locations from PEX back-annotations
+    pex_related: list[RelatedLocation] = []
+    first_prim: str | None = None
+    for ann in pex_annotations:
+      if not isinstance(ann, dict):
+        continue
+      prims = ann.get("prim_paths") or []
+      if prims and first_prim is None:
+        first_prim = str(prims[0])
+      rfile, rptr = _split_source_ref(ann.get("route_ref"))
+      if rfile:
+        rf, rspan = _project_to_source(
+          candidates,
+          preferred_file=rfile,
+          entity_id=ann.get("entity_id"),
+          object_path=ann.get("entity_id"),
+          json_pointer=rptr,
+          fallback_file=rfile,
+        )
+        if rspan is not None:
+          pex_related.append(
+            RelatedLocation(
+              file=rf,
+              span=rspan,
+              message=(
+                f"PEX 反注 `{ann.get('entity_id')}.{ann.get('parameter')}`: "
+                f"{ann.get('budgeted_value')} → {ann.get('extracted_value')} {ann.get('unit', '')}"
+              ),
+            )
+          )
+    # Deduplicate related locations by (file, line)
+    seen_rel: set[tuple[str, int]] = set()
+    unique_pex_related: list[RelatedLocation] = []
+    for rl in pex_related:
+      key = (rl.file, rl.span.line)
+      if key not in seen_rel:
+        seen_rel.add(key)
+        unique_pex_related.append(rl)
+
+    for assertion in payload.get("assertions", []):
+      if not isinstance(assertion, dict) or assertion.get("status") not in {"fail", "error"}:
+        continue
+      var_name = str(assertion.get("variable", ""))
+      entity_prefix = var_name.rsplit(".", 1)[0] if "." in var_name else var_name
+      short_inst = entity_prefix.split("#", 1)[0].split(".")[-1] if entity_prefix else None
+      target_file, span = _project_to_source(
+        candidates,
+        preferred_file="src/system.sdl.json",
+        entity_id=short_inst,
+        object_path=entity_prefix,
+        json_pointer=None,
+        fallback_file="src/system.sdl.json",
+      )
+      op = assertion.get("operator", "")
+      limit = assertion.get("value")
+      actual = assertion.get("actual")
+      unit = assertion.get("unit", "")
+      diagnostics.append(
+        EngineeringDiagnostic(
+          rule_id="SIM301",
+          tier="tier3",
+          severity="error",
+          status="fail",
+          file=target_file,
+          message=(
+            f"[{mode_tag} 仿真] 断言失败：`{var_name}` 实算极值 {actual} {unit} "
+            f"不满足约束 `{op} {limit} {unit}`。"
+          ),
+          source="texsys:sim",
+          span=span,
+          anchor=EntityAnchor(
+            entity_id=entity_prefix or None,
+            object_path=entity_prefix or None,
+            prim_path=first_prim,
+          ),
+          category="simulation-assertion",
+          evidence_ref=rel_res,
+          suggested_fix="检查 PEX 寄生管阻/路径长度或调整设备选型参数后重新运行仿真。",
+          related=tuple(unique_pex_related[:3]),
+        )
+      )
+  return diagnostics
+
+
 def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
-  """Tier 3: Project build-derived heavy DRC/EERC/engineering evidence back into source files."""
+  """Tier 3: Project build-derived heavy DRC/EERC/PEX/simulation evidence back into source files."""
   root = root.expanduser().resolve()
   try:
     project = inspect_project(root)
@@ -950,6 +1276,12 @@ def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
     collected.extend(
       item for item in _parse_canonical_diagnostics_file(canonical_file) if item.tier == "tier3"
     )
+
+  # 1b. build/pex/*.pex.json (PEX LVS & geometry budget checks)
+  collected.extend(_parse_pex_diagnostics(root, build_root, candidates))
+
+  # 1c. build/tests/scenarios/**/results.json (Pre-Layout / Post-Layout simulation assertions)
+  collected.extend(_parse_simulation_diagnostics(root, build_root, candidates))
 
   # 2. build/checks/*.json (DRC / EERC sign-off reports)
   checks_dir = build_root / "checks"

@@ -2488,4 +2488,12 @@ export const englishMessages: Record<string, string> = {
   扩展宿主: "Extension Host",
   文件观察程序: "File Watcher",
   主进程: "Main",
+  "CAE 后处理叠加": "CAE Post-Processing Overlay",
+  后处理场: "Field",
+  关闭叠加: "Overlay Off",
+  上限: "Limit",
+  暂停时间步: "Pause Time Step",
+  播放时间步: "Play Time Step",
+  "时间 {seconds} s": "t = {seconds} s",
+  "PEX 与仿真结果": "PEX & Simulation Results",
 };
