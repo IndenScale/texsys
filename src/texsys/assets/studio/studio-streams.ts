@@ -24,8 +24,28 @@ export type TerminalConnection = {
   close(): void;
 };
 
+export type LspStreamEvent =
+  | {
+      type: "diagnostics";
+      serverId: string;
+      uri: string;
+      path: string;
+      diagnostics: unknown[];
+    }
+  | {
+      type: "status";
+      servers: unknown[];
+    }
+  | {
+      type: "log";
+      serverId: string;
+      level: "error" | "warn" | "info" | "debug";
+      message: string;
+    };
+
 export type StudioStreams = {
   htmlPreviewUrl: string;
   /** Events start after the connection handle is returned. */
   openTerminal(options: TerminalStart, events: TerminalEvents): TerminalConnection | undefined;
+  subscribeLsp?(listener: (event: LspStreamEvent) => void): () => void;
 };

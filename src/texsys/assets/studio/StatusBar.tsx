@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { sourceLanguages, type SourceEditorStatus, type SourceStatusAction } from "./editor-groups";
 import type { StudioAiSettings } from "./ai-settings";
 import { getLocale, t } from "./i18n";
+import { getLspClient } from "./lsp-client";
+import type { LspServerStatus } from "./lsp-types";
 import { NavigatorMenu } from "./NavigatorMenu";
 import { Icon } from "./ui";
 import "./statusbar.css";
@@ -153,6 +155,10 @@ export function StatusBar({
 }) {
   const sourceSnapshot = useSyncExternalStore(sourceStore.subscribe, sourceStore.get);
   const [terminalFocused, setTerminalFocused] = useState(false);
+  const [lspServers, setLspServers] = useState<LspServerStatus[]>(() =>
+    getLspClient().getServers(),
+  );
+  useEffect(() => getLspClient().subscribeServers(setLspServers), []);
   useEffect(() => {
     const sync = (event: FocusEvent) => {
       if (!(event.target instanceof Element) || event.target.closest(".studio-statusbar")) return;
@@ -378,26 +384,52 @@ export function StatusBar({
             }))}
           />
         )}
-        {source && show("languageStatus") && (
-          <NavigatorMenu
-            label={t("编辑器语言状态")}
-            direction="up"
-            triggerClassName="statusbar-item statusbar-language-status"
-            triggerIcon={<Icon name="braces" size={14} />}
-            detail={
-              <span>
-                {t(
-                  source.language === "json"
-                    ? "JSON 诊断已启用"
-                    : source.language === "plaintext"
-                      ? "纯文本模式"
-                      : "语法高亮已启用",
-                )}
-              </span>
-            }
-            items={[{ label: t("显示问题"), run: onProblems }]}
-          />
-        )}
+        {source &&
+          show("languageStatus") &&
+          (() => {
+            const matched = lspServers.filter(
+              (server) => server.available && server.languages.includes(source.language),
+            );
+            const ready = matched.filter((s) => s.state === "ready");
+            const starting = matched.filter((s) => s.state === "starting");
+            const errored = matched.filter((s) => s.state === "error");
+            const statusText = ready.length
+              ? t("LSP 已就绪：{0}", { "0": ready.map((s) => s.name).join("、") })
+              : starting.length
+                ? t("正在启动语言服务器：{0}", { "0": starting.map((s) => s.name).join("、") })
+                : errored.length
+                  ? t("语言服务器异常：{0}", { "0": errored.map((s) => s.name).join("、") })
+                  : t(
+                      source.language === "json"
+                        ? "JSON 诊断已启用"
+                        : source.language === "plaintext"
+                          ? "纯文本模式"
+                          : "语法高亮已启用",
+                    );
+            const menuItems = [
+              { label: t("显示问题"), run: onProblems },
+              ...(matched.length
+                ? [
+                    {
+                      label: t("重启语言服务器"),
+                      run: () => {
+                        for (const server of matched) void getLspClient().restart(server.id);
+                      },
+                    },
+                  ]
+                : []),
+            ];
+            return (
+              <NavigatorMenu
+                label={t("编辑器语言状态")}
+                direction="up"
+                triggerClassName="statusbar-item statusbar-language-status"
+                triggerIcon={<Icon name="braces" size={14} />}
+                detail={<span>{statusText}</span>}
+                items={menuItems}
+              />
+            );
+          })()}
         {source && show("language") && (
           <NavigatorMenu
             label={t("编辑器语言")}

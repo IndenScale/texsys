@@ -101,6 +101,9 @@ import {
   type ExtensionDocument,
 } from "./ExtensionActivity";
 import { SourceControl } from "./SourceControl";
+import { getLspClient } from "./lsp-client";
+import { registerLspMonacoProviders } from "./lsp-monaco";
+import { outputStore } from "./output-model";
 import {
   goToSourcePosition,
   supportsSourceLineComments,
@@ -824,11 +827,32 @@ export function CoreWorkspaceProvider({
   );
   const [sourceModels] = useState<SourceModels>(() => new Map());
   const [diagnostics, setDiagnostics] = useState<SourceProblem[]>([]);
+  const openFileForLsp = useRef<
+    | ((
+        path: string,
+        location?: { line: number; column: number; endLine?: number; endColumn?: number },
+      ) => void)
+    | undefined
+  >(undefined);
+  useEffect(() => {
+    const lsp = getLspClient();
+    void lsp.start();
+    const providers = registerLspMonacoProviders(lsp, {
+      openLocation: (path, range) => openFileForLsp.current?.(path, range),
+    });
+    const unsubLogs = lsp.subscribeLogs((entry) => {
+      outputStore.append("lsp", `[${entry.serverId}] ${entry.message}`, {
+        level: entry.level === "warn" ? "warning" : entry.level,
+        timestamp: true,
+      });
+    });
+    return () => {
+      unsubLogs();
+      providers.dispose();
+    };
+  }, []);
   useEffect(() => watchSourceProblems(sourceModels, setDiagnostics), [sourceModels]);
-  const sourceProblems = useMemo(() => {
-    const openPaths = new Set(documents.map(({ path }) => path));
-    return diagnostics.filter(({ path }) => openPaths.has(path));
-  }, [documents, diagnostics]);
+  const sourceProblems = diagnostics;
   const errors = sourceProblems.filter(({ severity }) => severity === "error").length;
   const warnings = sourceProblems.length - errors;
   useEffect(() => onSourceProblems?.({ errors, warnings }), [errors, warnings, onSourceProblems]);
@@ -1428,6 +1452,19 @@ export function CoreWorkspaceProvider({
       read.finish();
     }
   };
+  openFileForLsp.current = (path, range) => {
+    void openFile(path, {
+      location: range
+        ? {
+            line: range.line,
+            column: range.column,
+            end_column: range.endColumn ?? range.column,
+          }
+        : undefined,
+      focus: true,
+      presentation: "source",
+    });
+  };
   useEffect(() => {
     const model = canEditSource ? sourceModels.get(active.path)?.model : undefined;
     onNavigationState?.({
@@ -1540,6 +1577,7 @@ export function CoreWorkspaceProvider({
           );
           documentsRef.current = nextDocuments;
           setDocuments(nextDocuments);
+          getLspClient().didSave(path, document.content);
           failedAutoSaves.current.delete(path);
           count += 1;
         } catch (error) {
@@ -2268,7 +2306,12 @@ export function CoreWorkspaceProvider({
     const path = `\0untitled:${number}`;
     const file: Document = { path, untitled: title, saved: content, content, version: "" };
     const view: EditorView = { path, presentation: "source", permanent: true };
-    openEditorWindow("project", { document: file, view, project: state.project.path }, undefined, notify);
+    openEditorWindow(
+      "project",
+      { document: file, view, project: state.project.path },
+      undefined,
+      notify,
+    );
   };
   const newUntitled = () => {
     const number = ++untitledSequence.current;

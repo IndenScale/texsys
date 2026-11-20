@@ -6,6 +6,7 @@ import { t } from "./i18n";
 import {
   filterOutlineSymbols,
   outlineForDocument,
+  outlineFromLspSymbols,
   outlineSymbolAt,
   sortOutlineSymbols,
   supportsOutline,
@@ -13,6 +14,8 @@ import {
   type OutlineSort,
   type OutlineSymbol,
 } from "./outline-model";
+import { getLspClient } from "./lsp-client";
+import type { LspDocumentSymbol, LspServerStatus, LspSymbolInformation } from "./lsp-types";
 import { Icon } from "./ui";
 import "./outline-view.css";
 
@@ -47,10 +50,62 @@ export function OutlineView({
   const docKey = document?.name;
   const content = document?.value;
   const expandedDocument = useRef<string | undefined>(undefined);
-  const symbols = useMemo(
-    () => (open !== false && content !== undefined ? outlineForDocument(language, content) : []),
-    [open, content, language],
+  const [lspServers, setLspServers] = useState<LspServerStatus[]>(() =>
+    getLspClient().getServers(),
   );
+  const [lspSymbols, setLspSymbols] = useState<OutlineSymbol[] | null>(null);
+
+  useEffect(() => getLspClient().subscribeServers(setLspServers), []);
+
+  const hasLspOutline = useMemo(
+    () =>
+      Boolean(
+        docKey &&
+        lspServers.some(
+          (server) =>
+            server.state === "ready" &&
+            server.languages.includes(language) &&
+            server.capabilities.documentSymbol,
+        ),
+      ),
+    [docKey, language, lspServers],
+  );
+
+  useEffect(() => {
+    if (open === false || !docKey || !hasLspOutline) {
+      setLspSymbols(null);
+      return;
+    }
+    let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      void getLspClient()
+        .request<(LspDocumentSymbol | LspSymbolInformation)[]>(
+          { kind: "documentSymbol", path: docKey },
+          controller.signal,
+        )
+        .then((result) => {
+          if (cancelled) return;
+          setLspSymbols(Array.isArray(result) ? outlineFromLspSymbols(result) : []);
+        })
+        .catch(() => {
+          if (!cancelled) setLspSymbols(null);
+        });
+    }, 150);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [open, docKey, content, hasLspOutline]);
+
+  const builtinSupported = supportsOutline(language);
+  const outlineSupported = builtinSupported || hasLspOutline;
+  const symbols = useMemo(() => {
+    if (open === false || content === undefined) return [];
+    if (lspSymbols !== null && (lspSymbols.length > 0 || !builtinSupported)) return lspSymbols;
+    return outlineForDocument(language, content);
+  }, [open, content, language, lspSymbols, builtinSupported]);
   const filtering = filterOpen && filterQuery.trim() !== "";
   const displayed = useMemo(
     () => filterOutlineSymbols(sortOutlineSymbols(symbols, sort), filterQuery),
@@ -215,7 +270,7 @@ export function OutlineView({
       >
         {!document ? (
           <p className="core-hint">{t("打开文档后可查看大纲。")}</p>
-        ) : !supportsOutline(language) ? (
+        ) : !outlineSupported ? (
           <p className="core-hint">{t("此文件无法提供大纲信息。")}</p>
         ) : symbols.length === 0 ? (
           <p className="core-hint">{t("文档中没有可显示的大纲符号。")}</p>

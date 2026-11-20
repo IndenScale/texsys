@@ -6,6 +6,7 @@ import {
   KeyCode,
   KeyMod,
   MarkerSeverity,
+  Uri,
   type IPosition,
 } from "monaco-editor/editor/editor.api.js";
 import EditorWorker from "monaco-editor/editor/editor.worker.js?worker";
@@ -14,17 +15,28 @@ import "monaco-editor/features/codicon/register.js";
 import "monaco-editor/editor/browser/coreCommands.js";
 import "monaco-editor/editor/contrib/bracketMatching/browser/bracketMatching.js";
 import "monaco-editor/editor/contrib/clipboard/browser/clipboard.js";
+import "monaco-editor/editor/contrib/codeAction/browser/codeActionContributions.js";
+import "monaco-editor/editor/contrib/colorPicker/browser/colorPickerContribution.js";
 import "monaco-editor/editor/contrib/comment/browser/comment.js";
 import "monaco-editor/editor/contrib/contextmenu/browser/contextmenu.js";
 import "monaco-editor/editor/contrib/cursorUndo/browser/cursorUndo.js";
+import "monaco-editor/editor/contrib/documentSymbols/browser/documentSymbols.js";
 import "monaco-editor/editor/contrib/find/browser/findController.js";
 import "monaco-editor/editor/contrib/folding/browser/folding.js";
 import "monaco-editor/editor/contrib/format/browser/formatActions.js";
+import "monaco-editor/editor/contrib/gotoError/browser/gotoError.js";
+import "monaco-editor/editor/contrib/gotoSymbol/browser/goToCommands.js";
+import "monaco-editor/editor/contrib/gotoSymbol/browser/link/goToDefinitionAtPosition.js";
+import "monaco-editor/editor/contrib/gotoSymbol/browser/peek/referencesController.js";
 import "monaco-editor/editor/contrib/hover/browser/hoverContribution.js";
 import "monaco-editor/editor/contrib/indentation/browser/indentation.js";
+import "monaco-editor/editor/contrib/inlayHints/browser/inlayHintsContribution.js";
 import "monaco-editor/editor/contrib/linesOperations/browser/linesOperations.js";
 import "monaco-editor/editor/contrib/links/browser/links.js";
 import "monaco-editor/editor/contrib/multicursor/browser/multicursor.js";
+import "monaco-editor/editor/contrib/parameterHints/browser/parameterHints.js";
+import "monaco-editor/editor/contrib/rename/browser/rename.js";
+import "monaco-editor/editor/contrib/semanticTokens/browser/documentSemanticTokens.js";
 import "monaco-editor/editor/contrib/smartSelect/browser/smartSelect.js";
 import "monaco-editor/editor/contrib/suggest/browser/suggestController.js";
 import "monaco-editor/features/snippet/register.js";
@@ -32,6 +44,7 @@ import "monaco-editor/editor/contrib/toggleTabFocusMode/browser/toggleTabFocusMo
 import "monaco-editor/editor/contrib/tokenization/browser/tokenization.js";
 import "monaco-editor/editor/contrib/wordHighlighter/browser/wordHighlighter.js";
 import "monaco-editor/editor/contrib/wordOperations/browser/wordOperations.js";
+import { getLspClient } from "./lsp-client";
 import "monaco-editor/language/json/monaco.contribution.js";
 import "monaco-editor/languages/definitions/html/register.js";
 import "monaco-editor/languages/definitions/ini/register.js";
@@ -106,16 +119,21 @@ export type SourceProblem = {
   column: number;
   message: string;
   severity: "error" | "warning";
+  source?: string;
+  code?: string;
 };
 
 export function watchSourceProblems(
   models: SourceModels,
   report: (items: SourceProblem[]) => void,
 ) {
-  const update = () =>
-    report(
-      [...models].flatMap(([path, { model }]) =>
-        editor.getModelMarkers({ resource: model.uri }).flatMap((item): SourceProblem[] =>
+  const lsp = getLspClient();
+  const update = () => {
+    const markerItems: SourceProblem[] = [...models].flatMap(([path, { model }]) =>
+      editor
+        .getModelMarkers({ resource: model.uri })
+        .filter((item) => !item.owner.startsWith("lsp:"))
+        .flatMap((item): SourceProblem[] =>
           item.severity === MarkerSeverity.Error || item.severity === MarkerSeverity.Warning
             ? [
                 {
@@ -124,15 +142,37 @@ export function watchSourceProblems(
                   column: item.startColumn,
                   message: item.message,
                   severity: item.severity === MarkerSeverity.Error ? "error" : "warning",
+                  source: item.source,
+                  code: typeof item.code === "object" ? item.code.value : item.code,
                 },
               ]
             : [],
         ),
-      ),
     );
+    const lspItems: SourceProblem[] = lsp.getAllProblems().map((item) => ({
+      path: item.path,
+      line: item.line,
+      column: item.column,
+      message: item.message,
+      severity: item.severity,
+      source: item.source,
+      code: item.code,
+    }));
+    report([...markerItems, ...lspItems]);
+  };
   const listener = editor.onDidChangeMarkers(update);
+  const unsubLsp = lsp.subscribeProblems(update);
   update();
-  return () => listener.dispose();
+  return () => {
+    listener.dispose();
+    unsubLsp();
+  };
+}
+
+export function formatSourceDocument(path: string, models: SourceModels, viewId?: string) {
+  const target = visibleSourceEditor(path, models, viewId);
+  if (!target) return;
+  void target.code.getAction("editor.action.formatDocument")?.run();
 }
 
 export function runSourceStatusAction(
@@ -512,10 +552,35 @@ export function SourceEditor({
       fixedOverflowWidgets: true,
       // Studio mounts Monaco in the light DOM so popup controls can use workbench styles.
       useShadowDOM: false,
+      inlayHints: { enabled: "on" },
+      "semanticHighlighting.enabled": true,
+      parameterHints: { enabled: true },
+      suggestOnTriggerCharacters: true,
     });
     instance.current = code;
     editorViews.set(code, viewId);
     const change = code.onDidChangeModelContent((event) => {
+      const activeModel = code.getModel();
+      if (activeModel) {
+        const relPath = getLspClient().uriToPath(activeModel.uri.toString());
+        if (relPath) {
+          const changes = event.isFlush
+            ? undefined
+            : event.changes.map((c) => ({
+                range: {
+                  start: { line: c.range.startLineNumber - 1, character: c.range.startColumn - 1 },
+                  end: { line: c.range.endLineNumber - 1, character: c.range.endColumn - 1 },
+                },
+                text: c.text,
+              }));
+          getLspClient().didChange(
+            relPath,
+            activeModel.getVersionId(),
+            activeModel.getValue(),
+            changes,
+          );
+        }
+      }
       if (!event.isFlush) callbacks.current.onChange(code.getValue());
     });
     const report = () =>
@@ -683,8 +748,18 @@ export function SourceEditor({
     if (attached.current && !attached.current.model.isDisposed())
       attached.current.viewStates.set(viewId, code.saveViewState());
     if (!next) {
-      const model = editor.createModel(value, language);
+      const lsp = getLspClient();
+      const uri = Uri.parse(lsp.pathToUri(path));
+      const existing = editor.getModel(uri);
+      const model =
+        existing && !existing.isDisposed() ? existing : editor.createModel(value, language, uri);
+      if (model.getValue() !== value) model.setValue(value);
+      if (model.getLanguageId() !== language) editor.setModelLanguage(model, language);
       model.updateOptions({ tabSize: 2, insertSpaces: true });
+      model.onWillDispose(() => {
+        lsp.didClose(path);
+      });
+      void lsp.didOpen(path, model.getLanguageId(), model.getVersionId(), model.getValue());
       next = { model, viewStates: new Map() };
       models.set(path, next);
     } else if (next.model.getValue() !== value) {

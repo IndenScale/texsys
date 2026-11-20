@@ -128,6 +128,49 @@
   content: "\ea90";
 }
 
+.outline-symbol[data-kind="module"]::before {
+  content: "\ea8b";
+}
+
+.outline-symbol[data-kind="class"]::before,
+.outline-symbol[data-kind="struct"]::before {
+  content: "\eb5b";
+}
+
+.outline-symbol[data-kind="interface"]::before {
+  content: "\eb61";
+}
+
+.outline-symbol[data-kind="enum"]::before {
+  content: "\ea95";
+}
+
+.outline-symbol[data-kind="function"]::before,
+.outline-symbol[data-kind="method"]::before {
+  content: "\ea8c";
+}
+
+.outline-symbol[data-kind="property"]::before,
+.outline-symbol[data-kind="field"]::before {
+  content: "\eb65";
+}
+
+.outline-symbol[data-kind="variable"]::before {
+  content: "\ea88";
+}
+
+.outline-symbol[data-kind="constant"]::before {
+  content: "\eb5d";
+}
+
+.outline-symbol[data-kind="key"]::before {
+  content: "\ea93";
+}
+
+.outline-symbol[data-kind="typeParameter"]::before {
+  content: "\ea92";
+}
+
 .outline-name {
   flex: 0 1 auto;
   min-width: 0;

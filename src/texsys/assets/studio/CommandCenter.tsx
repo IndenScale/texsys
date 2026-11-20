@@ -5,6 +5,8 @@ import { filterFiles, parseFileQuery, type FileLocation, type SearchScope } from
 import type { ProjectFile } from "./sdk";
 import { InlineTabStrip } from "./atomstudio/WorkspaceTabs";
 import { Keycaps } from "./Keycaps";
+import { getLspClient } from "./lsp-client";
+import type { LspSymbolInformation } from "./lsp-types";
 import { Icon } from "./ui";
 
 type Result = {
@@ -20,6 +22,7 @@ type Result = {
   links?: CommandItem["links"];
   keys?: string[];
   file?: ProjectFile;
+  symbolLocation?: FileLocation;
 };
 export function CommandCenter({
   project,
@@ -83,8 +86,11 @@ export function CommandCenter({
     restore = useRef(false);
   const activeRequest = useRef(-1);
   const [query, setQuery] = useState(""),
-    [selected, setSelected] = useState(0);
+    [selected, setSelected] = useState(0),
+    [workspaceSymbols, setWorkspaceSymbols] = useState<LspSymbolInformation[]>([]);
   const dedicatedPicker = scope === "editors" || scope === "branches";
+  const isWorkspaceSymbolQuery = !dedicatedPicker && query.trimStart().startsWith("#");
+  const symbolQuery = isWorkspaceSymbolQuery ? query.trimStart().slice(1).trim() : "";
   const resultScope = !dedicatedPicker && query.trimStart().startsWith(">") ? "commands" : scope;
   const pickerScope =
     resultScope === "views" ||
@@ -92,6 +98,32 @@ export function CommandCenter({
     resultScope === "references" ||
     resultScope === "panel" ||
     dedicatedPicker;
+  useEffect(() => {
+    if (!open || !isWorkspaceSymbolQuery) {
+      setWorkspaceSymbols([]);
+      return;
+    }
+    let cancelled = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      void getLspClient()
+        .request<LspSymbolInformation[]>(
+          { kind: "workspaceSymbol", query: symbolQuery },
+          controller.signal,
+        )
+        .then((items) => {
+          if (!cancelled) setWorkspaceSymbols(Array.isArray(items) ? items.slice(0, 100) : []);
+        })
+        .catch(() => {
+          if (!cancelled) setWorkspaceSymbols([]);
+        });
+    }, 120);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [open, isWorkspaceSymbolQuery, symbolQuery]);
   const fileIndex =
     resultScope === "recent" ? new Map(files.map((file) => [file.path, file])) : undefined;
   const visibleFiles = fileIndex
@@ -101,35 +133,58 @@ export function CommandCenter({
       })
     : files;
   const fileQuery =
-    resultScope !== "commands" && !pickerScope ? parseFileQuery(visibleFiles, query) : undefined;
+    !isWorkspaceSymbolQuery && resultScope !== "commands" && !pickerScope
+      ? parseFileQuery(visibleFiles, query)
+      : undefined;
   const location = fileQuery?.location;
-  const matches: Result[] = [
-    ...(pickerScope
-      ? filterCommands(pickerCommands, query)
-          .slice(0, dedicatedPicker ? pickerCommands.length : 100)
-          .map((command) => ({
-            ...command,
-            icon: command.icon ?? "arrow",
-          }))
-      : []),
-    ...(resultScope === "all" || resultScope === "commands"
-      ? filterCommands(commands, query).map((command) => ({
-          ...command,
-          icon: command.icon ?? "arrow",
-        }))
-      : []),
-    ...(fileQuery
-      ? filterFiles(visibleFiles, fileQuery.text)
-          .slice(0, 100)
-          .map((file) => ({
-            id: `file:${file.path}`,
-            label: file.name,
-            group: t("文件"),
-            icon: "file",
-            file,
-          }))
-      : []),
-  ];
+  const matches: Result[] = isWorkspaceSymbolQuery
+    ? workspaceSymbols
+        .filter((sym) => Boolean(sym.path))
+        .map((sym, idx) => {
+          const symPath = sym.path!;
+          const slash = symPath.lastIndexOf("/");
+          const name = slash >= 0 ? symPath.slice(slash + 1) : symPath;
+          const parent = slash >= 0 ? symPath.slice(0, slash) : "";
+          return {
+            id: `ws-symbol:${idx}:${symPath}:${sym.name}`,
+            label: sym.name,
+            detail: sym.containerName ? `${sym.containerName} · ${symPath}` : symPath,
+            group: t("工作区符号"),
+            icon: "code",
+            file: { path: symPath, name, parent },
+            symbolLocation: {
+              line: sym.location.range.start.line + 1,
+              column: sym.location.range.start.character + 1,
+            },
+          };
+        })
+    : [
+        ...(pickerScope
+          ? filterCommands(pickerCommands, query)
+              .slice(0, dedicatedPicker ? pickerCommands.length : 100)
+              .map((command) => ({
+                ...command,
+                icon: command.icon ?? "arrow",
+              }))
+          : []),
+        ...(resultScope === "all" || resultScope === "commands"
+          ? filterCommands(commands, query).map((command) => ({
+              ...command,
+              icon: command.icon ?? "arrow",
+            }))
+          : []),
+        ...(fileQuery
+          ? filterFiles(visibleFiles, fileQuery.text)
+              .slice(0, 100)
+              .map((file) => ({
+                id: `file:${file.path}`,
+                label: file.name,
+                group: t("文件"),
+                icon: "file",
+                file,
+              }))
+          : []),
+      ];
   const enabled = matches
     .map((item, index) => (item.disabled ? -1 : index))
     .filter((index) => index >= 0);
@@ -205,7 +260,7 @@ export function CommandCenter({
     const result = matches[position];
     if (result && !result.disabled) {
       if (!result.keepOpen) close(true);
-      if (result.file) onFile(result.file, location);
+      if (result.file) onFile(result.file, result.symbolLocation ?? location);
       else invoke(result.id);
     }
   };

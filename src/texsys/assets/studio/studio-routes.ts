@@ -50,6 +50,13 @@ export const studioRoutes = {
   "extensions.search": ["GET", "/api/extensions/search"],
   "extensions.detail": ["GET", "/api/extensions/detail"],
   "extensions.compatibility": ["GET", "/api/extensions/compatibility"],
+  "lsp.state": ["GET", "/api/lsp"],
+  "lsp.didOpen": ["POST", "/api/lsp/open"],
+  "lsp.didChange": ["POST", "/api/lsp/change"],
+  "lsp.didSave": ["POST", "/api/lsp/save"],
+  "lsp.didClose": ["POST", "/api/lsp/close"],
+  "lsp.request": ["POST", "/api/lsp/request"],
+  "lsp.restart": ["POST", "/api/lsp/restart"],
 } as const;
 
 export type StudioMethod = keyof typeof studioRoutes;

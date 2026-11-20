@@ -7,7 +7,11 @@ import type {
   RecentLocalEntry,
   WorkspaceKind,
 } from "../../src/texsys/assets/studio/workspace-host";
-import type { TerminalEvents, TerminalStart } from "../../src/texsys/assets/studio/studio-streams";
+import type {
+  LspStreamEvent,
+  TerminalEvents,
+  TerminalStart,
+} from "../../src/texsys/assets/studio/studio-streams";
 import type { StudioMethod } from "../../src/texsys/assets/studio/studio-routes";
 
 type Ref = LocalEntry & { id?: string };
@@ -16,6 +20,7 @@ type Event =
   | { type: "windowFrame"; fullscreen: boolean }
   | { type: "command"; id: string; shortcut?: boolean }
   | { type: "transfer"; value: unknown; key: string }
+  | { type: "lsp"; event: LspStreamEvent }
   | {
       type: "terminal";
       id: string;
@@ -43,6 +48,7 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
   const action = async <T = void>(name: string, params?: unknown) =>
     value<T>(await native.workspace[name](params));
   const terminalEvents = new Map<string, TerminalEvents>();
+  const lspListeners = new Set<(event: LspStreamEvent) => void>();
   let receive: ((value: unknown) => void) | undefined;
   const setFrame = (fullscreen: boolean) => {
     document.documentElement.classList.toggle("native-fullscreen", fullscreen);
@@ -64,6 +70,10 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
       } finally {
         void action("editorReceived", { key: message.key, accepted });
       }
+    }
+    if (message.type === "lsp") {
+      for (const listener of lspListeners) listener(message.event);
+      return;
     }
     if (message.type !== "terminal") return;
     const events = terminalEvents.get(message.id);
@@ -143,6 +153,12 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
             terminalEvents.delete(id);
             void action("terminalClose", { id }).catch(() => {});
           },
+        };
+      },
+      subscribeLsp(listener: (event: LspStreamEvent) => void) {
+        lspListeners.add(listener);
+        return () => {
+          lspListeners.delete(listener);
         };
       },
     },

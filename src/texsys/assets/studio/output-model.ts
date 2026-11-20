@@ -156,6 +156,13 @@ function createInitialChannels(): OutputChannel[] {
       group: "extension",
       lines: [],
     },
+    {
+      id: "lsp",
+      label: "语言服务器 (LSP)",
+      translateLabel: true,
+      group: "extension",
+      lines: [],
+    },
     { id: "texsys-cli", label: "Texsys CLI", group: "extension", lines: [] },
     // Built-in / system channels (bottom group, separated by divider)
     { id: "window", label: "窗口", translateLabel: true, group: "builtin", lines: [] },
@@ -358,11 +365,7 @@ class OutputChannelStore {
     this.channels =
       firstBuiltin === -1
         ? [...this.channels, channel]
-        : [
-            ...this.channels.slice(0, firstBuiltin),
-            channel,
-            ...this.channels.slice(firstBuiltin),
-          ];
+        : [...this.channels.slice(0, firstBuiltin), channel, ...this.channels.slice(firstBuiltin)];
     this.activeChannelId = id;
     this.emit();
     return channel;
@@ -386,11 +389,7 @@ class OutputChannelStore {
     this.channels =
       firstBuiltin === -1
         ? [...this.channels, channel]
-        : [
-            ...this.channels.slice(0, firstBuiltin),
-            channel,
-            ...this.channels.slice(firstBuiltin),
-          ];
+        : [...this.channels.slice(0, firstBuiltin), channel, ...this.channels.slice(firstBuiltin)];
     this.activeChannelId = id;
     this.emit();
     return channel;

@@ -11,6 +11,7 @@ import { handleTerminal, openPty } from "./terminal.mjs";
 import { createAgentService } from "./agent/index.mjs";
 import { handleAi } from "./ai.mjs";
 import { handleExtensions } from "./extensions.mjs";
+import { LspManager } from "./lsp/manager.mjs";
 import { appUrl, previewUrl, serveAsset } from "./protocol.mjs";
 import { desktop, pythonExecutable, renderer, withPythonPath } from "./paths.mjs";
 import { Recents, fileId } from "./recents.mjs";
@@ -85,6 +86,7 @@ function newBinding(win, root) {
     ref: null,
     info: null,
     agents: null,
+    lsp: null,
     rights: new Map(),
     terminals: new Map(),
     requests: new Map(),
@@ -102,6 +104,7 @@ async function dispose(r) {
   );
   r.terminals.clear();
   if (r.agents) cleanup.push(Promise.resolve(r.agents.close()));
+  if (r.lsp) cleanup.push(Promise.resolve(r.lsp.dispose()));
   if (r.ref) cleanup.push(r.ref.release());
   await Promise.allSettled(cleanup);
 }
@@ -316,6 +319,13 @@ async function dispatch(r, method, params, signal) {
   if (method.startsWith("search.")) return handleSearch(ctx, method, query, body);
   if (method.startsWith("git.")) return handleGit(ctx, method, query, body);
   if (method === "terminal.run") return handleTerminal(ctx, method, query, body);
+  if (method.startsWith("lsp.")) {
+    r.lsp ??= new LspManager({
+      root: r.root,
+      emit: (event) => send(r, { type: "lsp", event }),
+    });
+    return r.lsp.handle(method, query, body, signal);
+  }
   throw fail("Unknown Studio operation.", 404);
 }
 function grant(r, file) {
