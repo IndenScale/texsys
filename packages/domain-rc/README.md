@@ -153,6 +153,8 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 同一网络可用 `makeup_shortfall` 计算给定时长（h）内的累计需求、最大供水量、系统缺水量和限制供水的割集。逐入口缺水区间的两个端点分别来自优先供应该入口和优先供应其他入口的最大总量分配。各入口的上界不能相加；运行人员的调度顺序需由项目另行给出。
 
+`first_flow_deficit` 按连续净入流的区间极值、流量误差和时基误差，给出从断水开始可确认的连续供水时长及首次缺流的最晚时刻。只有极值所在区间能完全落入核验窗口时，单个低谷才可用于举证；若可确认整段均低于需求，则采用与核验窗口相交的确定缺流区间。[时间界限验收](tests/test_first_flow_deficit.py)
+
 项目端口核对可运行 `texsys build -p examples/domain-rc --target project-lvs`。清单复用联邦的设备、专业编号、端口和修订选择。成员的 `lvs_basis` 记录独立的设计与实施接续资料，`schematic_digest` 与 `netlist_digest` 可分别固定交付版本。由项目声明 `lvs_inventory_complete` 并为每个选定成员列出端口后，报告才计算比例。同一专业、范围和修订下的同一端口只能列一次。独立性由项目根据实际资料确认，工具可识别同源声明及交付物中可见的相同接续源摘要。`conclusive_fraction` 计入一致和确认差异，`matched_fraction` 只计一致。部分网表中的已知错接仍可举证；端口全部接续尚无完整清单时，其余端口保持未决。未列入范围的端口差异可在成员的完整 LVS 结果中查阅。[清单样例](../../examples/domain-rc/src/federation.json) · [报告格式](assets/project-lvs.schema.json)
 
 管段露点观测的时刻以带时区的 `time_origin` 为原点，以秒计。项目为同一管段和工况指定有校准依据的表面温度与空气露点通道，固定该次记录摘要。每个读数给出整个时段内成立的温度区间。计算按通道各自的最大计时误差收缩时段，求共同覆盖，再按两个温度区间求温差上下界。离散读数之间的空档保留在 `gaps_s`。报告保留管段位置、测点、校准、工况选择、时间原点与资料摘要，供条款检查逐时段判断。[测点计划、观测及成果格式](assets/dew-history.schema.json) · [区间运算及回放](tests/test_dew_history.py)
