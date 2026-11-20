@@ -662,5 +662,78 @@ def studio_command(
       raise typer.Exit(result.returncode if result.returncode > 0 else 128 - result.returncode)
 
 
+@app.command("diagnostics")
+def diagnostics_command(
+  path: PathOption = Path("."),
+  tier: Annotated[
+    str,
+    typer.Option("--tier", help="Diagnostic tiers to collect: all, 1, 2, 3, or comma-separated (e.g. 1,2)."),
+  ] = "all",
+  json_output: Annotated[
+    bool,
+    typer.Option("--json", help="Emit canonical dual-anchored diagnostics JSON."),
+  ] = False,
+) -> None:
+  """Collect unified dual-anchored diagnostics across Tier 1 (formal), Tier 2 (rules) and Tier 3 (build/DRC/EERC)."""
+  from texsys.diagnostics import DIAGNOSTICS_SCHEMA_VERSION, collect_project_diagnostics
+
+  tier_map = {"1": "tier1", "tier1": "tier1", "2": "tier2", "tier2": "tier2", "3": "tier3", "tier3": "tier3"}
+  if tier.strip().lower() == "all":
+    selected_tiers: tuple[str, ...] = ("tier1", "tier2", "tier3")
+  else:
+    parsed_tiers: list[str] = []
+    for part in tier.split(","):
+      key = part.strip().lower()
+      if key not in tier_map:
+        _print_error(ProjectError(f"Invalid --tier value: {part!r}. Use all, 1, 2, or 3."), code=2)
+      if tier_map[key] not in parsed_tiers:
+        parsed_tiers.append(tier_map[key])
+    selected_tiers = tuple(parsed_tiers)
+
+  diagnostics = collect_project_diagnostics(path, tiers=selected_tiers)
+  has_error = any(item.severity == "error" for item in diagnostics)
+  if json_output:
+    typer.echo(
+      json.dumps(
+        {
+          "schema_version": DIAGNOSTICS_SCHEMA_VERSION,
+          "tiers": list(selected_tiers),
+          "count": len(diagnostics),
+          "diagnostics": [item.as_dict() for item in diagnostics],
+        },
+        ensure_ascii=False,
+        indent=2,
+      )
+    )
+  else:
+    if not diagnostics:
+      typer.echo("Status: pass (0 diagnostics)")
+    else:
+      for item in diagnostics:
+        loc = f":{item.span.line}:{item.span.column}" if item.span else ""
+        anchor_bits: list[str] = []
+        if item.anchor and item.anchor.entity_id:
+          anchor_bits.append(f"entity={item.anchor.entity_id}")
+        if item.anchor and item.anchor.prim_path:
+          anchor_bits.append(f"prim={item.anchor.prim_path}")
+        anchor_text = f" [{' '.join(anchor_bits)}]" if anchor_bits else ""
+        typer.echo(f"[{item.tier}/{item.severity}] {item.rule_id} {item.file}{loc}{anchor_text}: {item.message}")
+  if has_error:
+    raise typer.Exit(code=1)
+
+
+@app.command("lsp")
+def lsp_command(
+  path: Annotated[
+    Path | None,
+    typer.Option("--path", "-p", help="Optional default workspace root when client omits rootUri."),
+  ] = None,
+) -> None:
+  """Run the Texsys Language Server (LSP 3.17) over stdio."""
+  from texsys.lsp import run_stdio_server
+
+  raise typer.Exit(code=run_stdio_server(root=path))
+
+
 def run() -> None:
   app()

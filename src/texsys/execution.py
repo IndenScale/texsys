@@ -372,6 +372,12 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
   payload["record_digest"] = canonical_digest(payload)
   write_json(run_root / "build.json", payload)
   write_json(report, payload)
+  from texsys.diagnostics import collect_tier3_diagnostics, write_build_diagnostics
+
+  try:
+    write_build_diagnostics(root, collect_tier3_diagnostics(root), project.build)
+  except OSError:
+    pass
   unique = sorted(generated, key=lambda item: item.relative_to(root).as_posix())
   return ExecutionResult(status, report, tuple(unique), selection.resolved)
 

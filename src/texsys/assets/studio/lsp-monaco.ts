@@ -35,6 +35,7 @@ import type {
 } from "./lsp-types";
 
 const LSP_LANGUAGES = [
+  "json",
   "python",
   "typescript",
   "javascript",

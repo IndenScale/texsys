@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { LspClient } from "./client.mjs";
@@ -126,12 +127,22 @@ export class LspManager {
   async handle(method, _query = {}, body = {}, signal) {
     if (this.disposed) throw new Error("LSP manager disposed.");
     switch (method) {
-      case "lsp.state":
+      case "lsp.state": {
+        const texsysClient = this.clients.get("texsys");
+        if (
+          texsysClient &&
+          texsysClient.spec.available &&
+          texsysClient.state === "idle" &&
+          fs.existsSync(path.join(this.root, "texsys.toml"))
+        ) {
+          void texsysClient.ensureStarted();
+        }
         return {
           rootUri: this.rootUri,
           servers: this.serverStatuses(),
           diagnostics: this.diagnosticsSnapshot(),
         };
+      }
       case "lsp.didOpen":
         return this.didOpen(body);
       case "lsp.didChange":

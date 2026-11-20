@@ -1,0 +1,1109 @@
+"""Unified dual-anchored engineering diagnostics across Tier 1/2/3 checks.
+
+Every diagnostic carries both:
+- Source location (file + line/column span + optional JSON Pointer) for editors / LSP
+- Model anchor (entity_id / object_path / USD prim_path) for 2D/3D views and agents
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import re
+import tomllib
+from typing import Any
+
+from texsys.evidence import write_json
+from texsys.formal import (
+  Diagnostic as FormalDiagnostic,
+  DuplicateKeyError,
+  _check_schema,
+  _load_json,
+  check_sdl_sources,
+)
+from texsys.layouts import check_layouts
+from texsys.packages import project_packages
+from texsys.project import ProjectError, inspect_project
+from texsys.sdl_catalog import read_sdl_catalog
+
+DIAGNOSTICS_SCHEMA_VERSION = 1
+
+_LSP_SEVERITY = {
+  "error": 1,
+  "warning": 2,
+  "info": 3,
+  "hint": 4,
+}
+
+
+@dataclass(frozen=True)
+class SourceSpan:
+  """1-based inclusive start / exclusive end source span."""
+
+  line: int
+  column: int
+  end_line: int
+  end_column: int
+  json_pointer: str | None = None
+
+  def as_dict(self) -> dict[str, Any]:
+    data: dict[str, Any] = {
+      "line": self.line,
+      "column": self.column,
+      "end_line": self.end_line,
+      "end_column": self.end_column,
+    }
+    if self.json_pointer:
+      data["json_pointer"] = self.json_pointer
+    return data
+
+  def to_lsp_range(self) -> dict[str, Any]:
+    start_line = max(0, self.line - 1)
+    start_char = max(0, self.column - 1)
+    end_line = max(start_line, self.end_line - 1)
+    end_char = max(start_char + 1 if end_line == start_line else 0, self.end_column - 1)
+    return {
+      "start": {"line": start_line, "character": start_char},
+      "end": {"line": end_line, "character": end_char},
+    }
+
+
+@dataclass(frozen=True)
+class EntityAnchor:
+  """Model-level anchor for 2D layouts, 3D OpenUSD scenes and engineering agents."""
+
+  entity_id: str | None = None
+  object_path: str | None = None
+  prim_path: str | None = None
+
+  def as_dict(self) -> dict[str, Any]:
+    data: dict[str, Any] = {}
+    if self.entity_id:
+      data["entity_id"] = self.entity_id
+    if self.object_path:
+      data["object_path"] = self.object_path
+    if self.prim_path:
+      data["prim_path"] = self.prim_path
+    return data
+
+
+@dataclass(frozen=True)
+class EngineeringDiagnostic:
+  """Canonical dual-anchored diagnostic shared by CLI, CI, Agents, Studio and LSP."""
+
+  rule_id: str
+  tier: str  # "tier1" | "tier2" | "tier3"
+  severity: str  # "error" | "warning" | "info" | "hint"
+  status: str  # "fail" | "error" | "indeterminate" | "warning" | "pass"
+  file: str
+  message: str
+  source: str = "texsys"
+  span: SourceSpan | None = None
+  anchor: EntityAnchor | None = None
+  standard_clause: str | None = None
+  category: str | None = None
+  evidence_ref: str | None = None
+  suggested_fix: str | None = None
+
+  def as_dict(self) -> dict[str, Any]:
+    data: dict[str, Any] = {
+      "rule_id": self.rule_id,
+      "tier": self.tier,
+      "severity": self.severity,
+      "status": self.status,
+      "file": self.file,
+      "message": self.message,
+      "source": self.source,
+    }
+    if self.span is not None:
+      data["span"] = self.span.as_dict()
+    if self.anchor is not None:
+      anchor_dict = self.anchor.as_dict()
+      if anchor_dict:
+        data["anchor"] = anchor_dict
+    if self.standard_clause:
+      data["standard_clause"] = self.standard_clause
+    if self.category:
+      data["category"] = self.category
+    if self.evidence_ref:
+      data["evidence_ref"] = self.evidence_ref
+    if self.suggested_fix:
+      data["suggested_fix"] = self.suggested_fix
+    return data
+
+  def to_lsp_diagnostic(self) -> dict[str, Any]:
+    span = self.span or SourceSpan(1, 1, 1, 2)
+    extra: dict[str, Any] = {
+      "rule_id": self.rule_id,
+      "tier": self.tier,
+      "status": self.status,
+    }
+    if self.anchor is not None:
+      extra.update(self.anchor.as_dict())
+    if self.standard_clause:
+      extra["standard_clause"] = self.standard_clause
+    if self.category:
+      extra["category"] = self.category
+    if self.evidence_ref:
+      extra["evidence_ref"] = self.evidence_ref
+    if self.suggested_fix:
+      extra["suggested_fix"] = self.suggested_fix
+    message = self.message
+    if self.suggested_fix and self.suggested_fix not in message:
+      message = f"{message}\n建议修复：{self.suggested_fix}"
+    return {
+      "range": span.to_lsp_range(),
+      "severity": _LSP_SEVERITY.get(self.severity, 1),
+      "code": self.rule_id,
+      "source": self.source,
+      "message": message,
+      "data": extra,
+    }
+
+
+def _line_offsets(text: str) -> list[int]:
+  offsets = [0]
+  idx = 0
+  while True:
+    nl = text.find("\n", idx)
+    if nl < 0:
+      break
+    offsets.append(nl + 1)
+    idx = nl + 1
+  return offsets
+
+
+def offset_to_line_col(offsets: list[int], pos: int) -> tuple[int, int]:
+  """Convert a 0-based character offset to 1-based (line, column)."""
+  lo, hi = 0, len(offsets) - 1
+  while lo < hi:
+    mid = (lo + hi + 1) // 2
+    if offsets[mid] <= pos:
+      lo = mid
+    else:
+      hi = mid - 1
+  return lo + 1, (pos - offsets[lo]) + 1
+
+
+def _escape_pointer_token(token: str) -> str:
+  return token.replace("~", "~0").replace("/", "~1")
+
+
+class JsonSourceIndex:
+  """Exact source-span index for JSON documents (dotted paths, JSON Pointers and entity IDs)."""
+
+  def __init__(self, text: str) -> None:
+    self.text = text
+    self.offsets = _line_offsets(text)
+    self.by_dotted: dict[str, SourceSpan] = {}
+    self.by_pointer: dict[str, SourceSpan] = {}
+    self.by_key_dotted: dict[str, SourceSpan] = {}
+    self.by_entity_id: dict[str, SourceSpan] = {}
+    self._n = len(text)
+    self._i = 0
+    try:
+      self._skip_ws()
+      if self._i < self._n:
+        self._parse_value("", "")
+    except ValueError:
+      pass
+
+  def _span(self, start: int, end: int, pointer: str) -> SourceSpan:
+    sl, sc = offset_to_line_col(self.offsets, start)
+    el, ec = offset_to_line_col(self.offsets, max(start + 1, end))
+    return SourceSpan(sl, sc, el, ec, pointer or "/")
+
+  def _skip_ws(self) -> None:
+    text, n, i = self.text, self._n, self._i
+    while i < n and text[i] in " \t\r\n":
+      i += 1
+    self._i = i
+
+  def _parse_string(self) -> tuple[str, int, int]:
+    text, n, i = self.text, self._n, self._i
+    if i >= n or text[i] != '"':
+      raise ValueError("Expected string")
+    start = i
+    i += 1
+    chars: list[str] = []
+    while i < n:
+      ch = text[i]
+      if ch == '"':
+        i += 1
+        self._i = i
+        return "".join(chars), start, i
+      if ch == "\\":
+        i += 1
+        if i >= n:
+          raise ValueError("Unterminated escape")
+        esc = text[i]
+        if esc == "u" and i + 4 < n:
+          try:
+            chars.append(chr(int(text[i + 1 : i + 5], 16)))
+          except ValueError:
+            chars.append("?")
+          i += 5
+        else:
+          chars.append({"n": "\n", "r": "\r", "t": "\t", '"': '"', "\\": "\\", "/": "/"}.get(esc, esc))
+          i += 1
+      else:
+        chars.append(ch)
+        i += 1
+    raise ValueError("Unterminated string")
+
+  def _parse_value(self, dotted: str, pointer: str) -> tuple[Any, int, int]:
+    self._skip_ws()
+    if self._i >= self._n:
+      raise ValueError("Unexpected EOF")
+    ch = self.text[self._i]
+    if ch == "{":
+      val, start, end = self._parse_object(dotted, pointer)
+    elif ch == "[":
+      val, start, end = self._parse_array(dotted, pointer)
+    elif ch == '"':
+      val, start, end = self._parse_string()
+    else:
+      start = self._i
+      while self._i < self._n and self.text[self._i] not in " \t\r\n,}]":
+        self._i += 1
+      end = self._i
+      raw = self.text[start:end]
+      if raw == "true":
+        val = True
+      elif raw == "false":
+        val = False
+      elif raw == "null":
+        val = None
+      else:
+        val = raw
+    span = self._span(start, end, pointer)
+    if dotted:
+      self.by_dotted.setdefault(dotted, span)
+    if pointer:
+      self.by_pointer.setdefault(pointer, span)
+    return val, start, end
+
+  def _parse_object(self, dotted: str, pointer: str) -> tuple[dict[str, Any], int, int]:
+    start = self._i
+    self._i += 1  # '{'
+    self._skip_ws()
+    result: dict[str, Any] = {}
+    entity_id_span: tuple[str, SourceSpan] | None = None
+    if self._i < self._n and self.text[self._i] == "}":
+      self._i += 1
+      return result, start, self._i
+    while self._i < self._n:
+      self._skip_ws()
+      key, kstart, kend = self._parse_string()
+      self._skip_ws()
+      if self._i >= self._n or self.text[self._i] != ":":
+        raise ValueError("Expected ':'")
+      self._i += 1
+      child_dotted = f"{dotted}.{key}" if dotted else key
+      child_pointer = f"{pointer}/{_escape_pointer_token(key)}"
+      self.by_key_dotted.setdefault(child_dotted, self._span(kstart, kend, child_pointer))
+      val, vstart, vend = self._parse_value(child_dotted, child_pointer)
+      result[key] = val
+      if key == "id" and isinstance(val, str) and val:
+        entity_id_span = (val, self._span(vstart, vend, child_pointer))
+      self._skip_ws()
+      if self._i < self._n and self.text[self._i] == ",":
+        self._i += 1
+        continue
+      if self._i < self._n and self.text[self._i] == "}":
+        self._i += 1
+        end = self._i
+        if entity_id_span is not None:
+          eid, eid_span = entity_id_span
+          self.by_entity_id.setdefault(eid, eid_span)
+        return result, start, end
+      raise ValueError("Expected ',' or '}'")
+    raise ValueError("Unterminated object")
+
+  def _parse_array(self, dotted: str, pointer: str) -> tuple[list[Any], int, int]:
+    start = self._i
+    self._i += 1  # '['
+    self._skip_ws()
+    result: list[Any] = []
+    if self._i < self._n and self.text[self._i] == "]":
+      self._i += 1
+      return result, start, self._i
+    index = 0
+    while self._i < self._n:
+      child_dotted = f"{dotted}[{index}]" if dotted else f"[{index}]"
+      child_pointer = f"{pointer}/{index}"
+      val, _, _ = self._parse_value(child_dotted, child_pointer)
+      result.append(val)
+      index += 1
+      self._skip_ws()
+      if self._i < self._n and self.text[self._i] == ",":
+        self._i += 1
+        continue
+      if self._i < self._n and self.text[self._i] == "]":
+        self._i += 1
+        return result, start, self._i
+      raise ValueError("Expected ',' or ']'")
+    raise ValueError("Unterminated array")
+
+  def resolve(
+    self,
+    *,
+    object_path: str | None = None,
+    json_pointer: str | None = None,
+    entity_id: str | None = None,
+    prefer_key: bool = True,
+  ) -> SourceSpan | None:
+    if json_pointer and json_pointer in self.by_pointer:
+      return self.by_pointer[json_pointer]
+    if object_path:
+      candidates = [object_path]
+      if not object_path.startswith("components."):
+        parts = object_path.split(".")
+        if len(parts) == 1:
+          candidates.append(f"components.{parts[0]}")
+        elif len(parts) == 2:
+          candidates.extend([
+            f"components.{parts[0]}.instances.{parts[1]}",
+            f"components.{parts[0]}.ports.{parts[1]}",
+            f"components.{parts[0]}.{parts[1]}",
+          ])
+        elif len(parts) >= 3:
+          candidates.extend([
+            f"components.{parts[0]}.instances.{parts[1]}",
+            f"components.{parts[0]}.ports.{parts[1]}",
+            f"components.{parts[0]}.ports.{parts[2]}",
+            f"components.{parts[0]}",
+          ])
+      for candidate in candidates:
+        if prefer_key and candidate in self.by_key_dotted:
+          return self.by_key_dotted[candidate]
+        if candidate in self.by_dotted:
+          return self.by_dotted[candidate]
+      # Try stripping trailing segments until a parent anchor matches.
+      cursor = object_path
+      while "." in cursor or "[" in cursor:
+        if cursor.endswith("]") and "[" in cursor:
+          cursor = cursor[: cursor.rfind("[")]
+        elif "." in cursor:
+          cursor = cursor[: cursor.rfind(".")]
+        else:
+          break
+        if cursor in self.by_key_dotted:
+          return self.by_key_dotted[cursor]
+        if cursor in self.by_dotted:
+          return self.by_dotted[cursor]
+    if entity_id:
+      if entity_id in self.by_entity_id:
+        return self.by_entity_id[entity_id]
+      # Also match map-keyed entities (e.g. components.Pump or instances.p1)
+      suffix = f".{entity_id}"
+      for key, span in self.by_key_dotted.items():
+        if key == entity_id or key.endswith(suffix):
+          return span
+    return None
+
+
+def resolve_json_span(
+  text: str,
+  *,
+  object_path: str | None = None,
+  json_pointer: str | None = None,
+  entity_id: str | None = None,
+) -> SourceSpan | None:
+  return JsonSourceIndex(text).resolve(
+    object_path=object_path,
+    json_pointer=json_pointer,
+    entity_id=entity_id,
+  )
+
+
+def resolve_toml_span(text: str, key: str | None) -> SourceSpan | None:
+  if not key:
+    return None
+  pattern = re.compile(rf"^\s*{re.escape(key)}\s*=")
+  section_pattern = re.compile(rf"^\s*\[+{re.escape(key)}\]+\s*$")
+  for idx, line in enumerate(text.splitlines(), start=1):
+    if pattern.match(line) or section_pattern.match(line):
+      col = len(line) - len(line.lstrip()) + 1
+      return SourceSpan(idx, col, idx, len(line) + 1)
+  return None
+
+
+def _severity_from_status(status: str) -> str:
+  lowered = status.lower()
+  if lowered in {"fail", "error", "mandatory"}:
+    return "error"
+  if lowered in {"indeterminate", "warning", "warn", "project_rule", "advisory"}:
+    return "warning"
+  if lowered == "info":
+    return "info"
+  return "warning"
+
+
+def from_formal_diagnostic(
+  diag: FormalDiagnostic,
+  *,
+  text_by_file: dict[str, str],
+  index_cache: dict[str, JsonSourceIndex],
+  tier: str = "tier1",
+  source: str = "texsys:formal",
+) -> EngineeringDiagnostic:
+  span: SourceSpan | None = None
+  if diag.line is not None:
+    col = diag.column or 1
+    span = SourceSpan(diag.line, col, diag.line, col + 1)
+  elif diag.file in text_by_file:
+    text = text_by_file[diag.file]
+    if diag.file.endswith(".json"):
+      idx = index_cache.get(diag.file)
+      if idx is None:
+        idx = JsonSourceIndex(text)
+        index_cache[diag.file] = idx
+      span = idx.resolve(object_path=diag.object)
+    elif diag.file.endswith(".toml") or diag.file == "texsys.lock":
+      span = resolve_toml_span(text, diag.object)
+  anchor = EntityAnchor(object_path=diag.object) if diag.object else None
+  suggested_fix = "Run `texsys format` to apply canonical JSON formatting." if diag.rule == "F001" else None
+  return EngineeringDiagnostic(
+    rule_id=diag.rule,
+    tier=tier,
+    severity=_severity_from_status(diag.status),
+    status=diag.status,
+    file=diag.file,
+    message=diag.message,
+    source=source,
+    span=span,
+    anchor=anchor,
+    suggested_fix=suggested_fix,
+  )
+
+
+def _read_text_with_overrides(root: Path, rel_path: str, overrides: dict[str, str]) -> str | None:
+  if rel_path in overrides:
+    return overrides[rel_path]
+  target = root / rel_path
+  if target.is_file():
+    try:
+      return target.read_text(encoding="utf-8")
+    except OSError:
+      return None
+  return None
+
+
+def _load_overlaid_sdl_sources(
+  root: Path,
+  source_prefix: str,
+  overrides: dict[str, str],
+) -> tuple[dict[str, dict[str, Any]], list[FormalDiagnostic], dict[str, str]]:
+  source_root = root / source_prefix
+  sdl_rel_paths: set[str] = set()
+  if source_root.is_dir():
+    for path in sorted(source_root.rglob("*.sdl.json")):
+      if path.is_file() and path == path.resolve():
+        sdl_rel_paths.add(path.relative_to(root).as_posix())
+  prefix_slash = f"{source_prefix}/"
+  for rel in overrides:
+    if rel.startswith(prefix_slash) and rel.endswith(".sdl.json"):
+      sdl_rel_paths.add(rel)
+
+  documents: dict[str, dict[str, Any]] = {}
+  diagnostics: list[FormalDiagnostic] = []
+  text_by_file: dict[str, str] = {}
+  for rel in sorted(sdl_rel_paths):
+    text = _read_text_with_overrides(root, rel, overrides)
+    if text is None:
+      continue
+    text_by_file[rel] = text
+    sdl_key = rel[len(prefix_slash) :] if rel.startswith(prefix_slash) else rel
+    try:
+      data = _load_json(text)
+    except json.JSONDecodeError as error:
+      diagnostics.append(FormalDiagnostic("S001", "fail", rel, error.msg, line=error.lineno, column=error.colno))
+      continue
+    except (UnicodeError, DuplicateKeyError, ValueError) as error:
+      diagnostics.append(FormalDiagnostic("S001", "fail", rel, str(error)))
+      continue
+    schema_errors = _check_schema(data, rel)
+    diagnostics.extend(schema_errors)
+    if not schema_errors:
+      documents[sdl_key] = data
+  return documents, diagnostics, text_by_file
+
+
+def collect_tier1_diagnostics(
+  root: Path,
+  *,
+  overrides: dict[str, str] | None = None,
+) -> list[EngineeringDiagnostic]:
+  """Tier 1: Fast in-memory formal checks (texsys.toml, SDL schema/topology, layouts)."""
+  root = root.expanduser().resolve()
+  ov = {k.replace("\\", "/").lstrip("/"): v for k, v in (overrides or {}).items()}
+  text_by_file: dict[str, str] = {}
+  index_cache: dict[str, JsonSourceIndex] = {}
+  results: list[EngineeringDiagnostic] = []
+
+  manifest_text = _read_text_with_overrides(root, "texsys.toml", ov)
+  if manifest_text is not None:
+    text_by_file["texsys.toml"] = manifest_text
+    try:
+      tomllib.loads(manifest_text)
+    except tomllib.TOMLDecodeError as error:
+      line_match = re.search(r"line (\d+),\s*column (\d+)", str(error))
+      span = (
+        SourceSpan(int(line_match.group(1)), int(line_match.group(2)), int(line_match.group(1)), int(line_match.group(2)) + 1)
+        if line_match
+        else None
+      )
+      results.append(
+        EngineeringDiagnostic(
+          rule_id="P001",
+          tier="tier1",
+          severity="error",
+          status="fail",
+          file="texsys.toml",
+          message=f"TOML syntax error: {error}",
+          source="texsys:formal",
+          span=span,
+        )
+      )
+      return results
+
+  try:
+    project = inspect_project(root)
+  except ProjectError as error:
+    return [
+      EngineeringDiagnostic(
+        rule_id="P001",
+        tier="tier1",
+        severity="error",
+        status="fail",
+        file="texsys.toml",
+        message=str(error),
+        source="texsys:formal",
+      )
+    ]
+  if project is None:
+    return []
+
+  formal_diags: list[FormalDiagnostic] = []
+  for name in ("source", "assets", "build"):
+    relative = getattr(project, name)
+    target = root / relative
+    if name == "build" and not target.exists() and not target.is_symlink():
+      continue
+    if not target.is_dir():
+      formal_diags.append(
+        FormalDiagnostic("P002", "fail", relative, f"Project layout directory is missing: {relative}")
+      )
+
+  if ov:
+    documents, parse_diags, sdl_texts = _load_overlaid_sdl_sources(root, project.source, ov)
+    text_by_file.update(sdl_texts)
+    formal_diags.extend(parse_diags)
+    # Include locked external libraries if referenced.
+    try:
+      disk_catalog = read_sdl_catalog(root / project.source, root)
+      for key, doc in disk_catalog.documents.items():
+        if key.startswith("@") and key not in documents:
+          documents[key] = doc
+    except Exception:
+      pass
+    formal_diags.extend(check_sdl_sources(documents, project.source))
+  else:
+    catalog = read_sdl_catalog(root / project.source, root)
+    documents = catalog.documents
+    for key, file_path in catalog.files.items():
+      if not key.startswith("@") and file_path.is_file():
+        rel = file_path.relative_to(root).as_posix()
+        try:
+          text_by_file[rel] = file_path.read_text(encoding="utf-8")
+        except OSError:
+          pass
+    formal_diags.extend(catalog.diagnostics)
+    formal_diags.extend(check_sdl_sources(documents, project.source))
+
+  # Layout checks
+  layout_diags, _ = check_layouts(root, project.source, documents)
+  for diag in layout_diags:
+    if diag.file not in text_by_file:
+      content = _read_text_with_overrides(root, diag.file, ov)
+      if content is not None:
+        text_by_file[diag.file] = content
+  formal_diags.extend(layout_diags)
+
+  for diag in formal_diags:
+    results.append(
+      from_formal_diagnostic(
+        diag,
+        text_by_file=text_by_file,
+        index_cache=index_cache,
+        tier="tier1",
+        source="texsys:formal",
+      )
+    )
+  return results
+
+
+def collect_tier2_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
+  """Tier 2: Lightweight static capability package rules (e.g. hvac-linter, static DRC/EERC)."""
+  root = root.expanduser().resolve()
+  try:
+    project = inspect_project(root)
+  except ProjectError:
+    return []
+  if project is None:
+    return []
+
+  text_by_file: dict[str, str] = {}
+  index_cache: dict[str, JsonSourceIndex] = {}
+  results: list[EngineeringDiagnostic] = []
+  try:
+    packages = project_packages(root)
+  except (ImportError, OSError, TypeError, ValueError, ProjectError) as error:
+    return [
+      EngineeringDiagnostic(
+        rule_id="P003",
+        tier="tier2",
+        severity="error",
+        status="error",
+        file="texsys.toml",
+        message=str(error),
+        source="texsys:rules",
+      )
+    ]
+
+  for package in packages:
+    try:
+      pkg_diags = package.check(root)
+    except Exception as error:
+      results.append(
+        EngineeringDiagnostic(
+          rule_id="P003",
+          tier="tier2",
+          severity="error",
+          status="error",
+          file="texsys.toml",
+          message=f"Package {package.name} check failed: {error}",
+          source=f"texsys:rules:{package.name}",
+        )
+      )
+      continue
+    for diag in pkg_diags:
+      if diag.file not in text_by_file:
+        target = root / diag.file
+        if target.is_file():
+          try:
+            text_by_file[diag.file] = target.read_text(encoding="utf-8")
+          except OSError:
+            pass
+      results.append(
+        from_formal_diagnostic(
+          diag,
+          text_by_file=text_by_file,
+          index_cache=index_cache,
+          tier="tier2",
+          source=f"texsys:rules:{package.name}",
+        )
+      )
+  return results
+
+
+def _candidate_source_files(root: Path, source_dir: str) -> list[tuple[str, JsonSourceIndex]]:
+  """Load and index candidate JSON source files for projecting build/DRC violations back to source."""
+  src = root / source_dir
+  if not src.is_dir():
+    return []
+  ordered: list[Path] = []
+  for pattern in ("*.ir.json", "*.sdl.json", "*.placement.json", "*.json"):
+    for path in sorted(src.rglob(pattern)):
+      if path.is_file() and path not in ordered:
+        ordered.append(path)
+  indexed: list[tuple[str, JsonSourceIndex]] = []
+  for path in ordered[:16]:
+    try:
+      rel = path.relative_to(root).as_posix()
+      indexed.append((rel, JsonSourceIndex(path.read_text(encoding="utf-8"))))
+    except OSError:
+      continue
+  return indexed
+
+
+def _extract_violation_anchor(violation: Any) -> tuple[str | None, str | None, str | None]:
+  """Return (entity_id, prim_path, object_path) from a DRC/EERC violation dict."""
+  if not isinstance(violation, dict):
+    return None, None, None
+  entity_id: str | None = None
+  for key in ("entity_id", "rack", "rack_id", "aisle", "aisle_id", "device", "device_id", "equipment", "id", "node"):
+    val = violation.get(key)
+    if isinstance(val, str) and val.strip():
+      entity_id = val.strip()
+      break
+  prim_path: str | None = None
+  for key in ("prim_path", "prim_a", "prim"):
+    val = violation.get(key)
+    if isinstance(val, str) and val.strip():
+      prim_path = val.strip()
+      if entity_id is None and "/" in prim_path:
+        entity_id = prim_path.rsplit("/", 1)[-1]
+      break
+  object_path = violation.get("object") if isinstance(violation.get("object"), str) else None
+  return entity_id, prim_path, object_path
+
+
+def _project_to_source(
+  candidates: list[tuple[str, JsonSourceIndex]],
+  *,
+  preferred_file: str | None,
+  entity_id: str | None,
+  object_path: str | None,
+  json_pointer: str | None,
+  fallback_file: str,
+) -> tuple[str, SourceSpan | None]:
+  if preferred_file:
+    for rel, idx in candidates:
+      if rel == preferred_file:
+        span = idx.resolve(object_path=object_path, json_pointer=json_pointer, entity_id=entity_id)
+        return rel, span
+  for rel, idx in candidates:
+    span = idx.resolve(object_path=object_path, json_pointer=json_pointer, entity_id=entity_id)
+    if span is not None:
+      return rel, span
+  if preferred_file:
+    return preferred_file, None
+  if candidates:
+    return candidates[0][0], None
+  return fallback_file, None
+
+
+def _parse_drc_check_report(
+  report_path: Path,
+  root: Path,
+  candidates: list[tuple[str, JsonSourceIndex]],
+) -> list[EngineeringDiagnostic]:
+  try:
+    payload = json.loads(report_path.read_text(encoding="utf-8"))
+  except (OSError, ValueError):
+    return []
+  if not isinstance(payload, dict):
+    return []
+  rel_report = report_path.relative_to(root).as_posix()
+  results: list[EngineeringDiagnostic] = []
+
+  rules = payload.get("rules")
+  if isinstance(rules, list):
+    for rule in rules:
+      if not isinstance(rule, dict):
+        continue
+      status = str(rule.get("status", "")).lower()
+      if status in {"pass", "ok", "skipped"}:
+        continue
+      rule_id = str(rule.get("rule_id") or rule.get("id") or "DRC")
+      category = rule.get("category") if isinstance(rule.get("category"), str) else None
+      clause = rule.get("standard_clause") if isinstance(rule.get("standard_clause"), str) else None
+      if clause is None and category:
+        m = re.search(r"(GB\s*\d[\d-]*|TIA[\w-]*|IEC[\w-]*)", category)
+        if m:
+          clause = m.group(1)
+      raw_sev = str(rule.get("severity", "MANDATORY"))
+      severity = _severity_from_status(raw_sev if raw_sev else status)
+      summary = str(rule.get("summary") or rule.get("message") or f"Rule {rule_id} failed.")
+      suggested_fix = rule.get("suggested_fix") if isinstance(rule.get("suggested_fix"), str) and rule.get("suggested_fix") else None
+      violations = rule.get("violations")
+      if isinstance(violations, list) and violations:
+        for violation in violations:
+          entity_id, prim_path, obj_path = _extract_violation_anchor(violation)
+          target_file, span = _project_to_source(
+            candidates,
+            preferred_file=violation.get("file") if isinstance(violation, dict) and isinstance(violation.get("file"), str) else None,
+            entity_id=entity_id,
+            object_path=obj_path,
+            json_pointer=violation.get("json_pointer") if isinstance(violation, dict) and isinstance(violation.get("json_pointer"), str) else None,
+            fallback_file=rel_report,
+          )
+          detail = ""
+          if isinstance(violation, dict):
+            pairs = [f"{k}={v}" for k, v in violation.items() if k not in {"file", "json_pointer"}]
+            if pairs:
+              detail = " (" + ", ".join(pairs[:5]) + ")"
+          results.append(
+            EngineeringDiagnostic(
+              rule_id=rule_id,
+              tier="tier3",
+              severity=severity,
+              status="fail" if severity == "error" else "warning",
+              file=target_file,
+              message=f"[{category or rule_id}] {summary}{detail}",
+              source="texsys:drc",
+              span=span,
+              anchor=EntityAnchor(entity_id=entity_id, object_path=obj_path, prim_path=prim_path),
+              standard_clause=clause,
+              category=category,
+              evidence_ref=rel_report,
+              suggested_fix=suggested_fix,
+            )
+          )
+      else:
+        target_file, span = _project_to_source(
+          candidates,
+          preferred_file=None,
+          entity_id=None,
+          object_path=None,
+          json_pointer=None,
+          fallback_file=rel_report,
+        )
+        results.append(
+          EngineeringDiagnostic(
+            rule_id=rule_id,
+            tier="tier3",
+            severity=severity,
+            status="fail" if severity == "error" else "warning",
+            file=target_file,
+            message=f"[{category or rule_id}] {summary}",
+            source="texsys:drc",
+            span=span,
+            standard_clause=clause,
+            category=category,
+            evidence_ref=rel_report,
+            suggested_fix=suggested_fix,
+          )
+        )
+  return results
+
+
+def _parse_canonical_diagnostics_file(path: Path) -> list[EngineeringDiagnostic]:
+  try:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+  except (OSError, ValueError):
+    return []
+  if not isinstance(payload, dict) or payload.get("schema_version") != DIAGNOSTICS_SCHEMA_VERSION:
+    return []
+  items = payload.get("diagnostics")
+  if not isinstance(items, list):
+    return []
+  parsed: list[EngineeringDiagnostic] = []
+  for item in items:
+    if not isinstance(item, dict):
+      continue
+    span_data = item.get("span")
+    span = (
+      SourceSpan(
+        line=int(span_data["line"]),
+        column=int(span_data["column"]),
+        end_line=int(span_data.get("end_line", span_data["line"])),
+        end_column=int(span_data.get("end_column", int(span_data["column"]) + 1)),
+        json_pointer=span_data.get("json_pointer"),
+      )
+      if isinstance(span_data, dict) and "line" in span_data and "column" in span_data
+      else None
+    )
+    anchor_data = item.get("anchor")
+    anchor = (
+      EntityAnchor(
+        entity_id=anchor_data.get("entity_id"),
+        object_path=anchor_data.get("object_path"),
+        prim_path=anchor_data.get("prim_path"),
+      )
+      if isinstance(anchor_data, dict)
+      else None
+    )
+    parsed.append(
+      EngineeringDiagnostic(
+        rule_id=str(item.get("rule_id", "DIAG")),
+        tier=str(item.get("tier", "tier3")),
+        severity=str(item.get("severity", "error")),
+        status=str(item.get("status", "fail")),
+        file=str(item.get("file", "texsys.toml")),
+        message=str(item.get("message", "")),
+        source=str(item.get("source", "texsys:build")),
+        span=span,
+        anchor=anchor,
+        standard_clause=item.get("standard_clause"),
+        category=item.get("category"),
+        evidence_ref=item.get("evidence_ref"),
+        suggested_fix=item.get("suggested_fix"),
+      )
+    )
+  return parsed
+
+
+def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
+  """Tier 3: Project build-derived heavy DRC/EERC/engineering evidence back into source files."""
+  root = root.expanduser().resolve()
+  try:
+    project = inspect_project(root)
+  except ProjectError:
+    return []
+  if project is None:
+    return []
+
+  build_root = root / project.build
+  if not build_root.is_dir():
+    return []
+
+  candidates = _candidate_source_files(root, project.source)
+  collected: list[EngineeringDiagnostic] = []
+
+  # 1. Canonical build/diagnostics.json (if written by build or engineering runner)
+  canonical_file = build_root / "diagnostics.json"
+  if canonical_file.is_file():
+    collected.extend(
+      item for item in _parse_canonical_diagnostics_file(canonical_file) if item.tier == "tier3"
+    )
+
+  # 2. build/checks/*.json (DRC / EERC sign-off reports)
+  checks_dir = build_root / "checks"
+  if checks_dir.is_dir():
+    for check_file in sorted(checks_dir.glob("*.json")):
+      if check_file.is_file():
+        collected.extend(_parse_drc_check_report(check_file, root, candidates))
+
+  # 3. build/build.json target & build diagnostics
+  build_report = build_root / "build.json"
+  if build_report.is_file():
+    try:
+      payload = json.loads(build_report.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+      payload = None
+    if isinstance(payload, dict):
+      rel_build = build_report.relative_to(root).as_posix()
+      for diag in payload.get("diagnostics", []):
+        if not isinstance(diag, dict):
+          continue
+        status = str(diag.get("status", "error"))
+        if status == "pass":
+          continue
+        collected.append(
+          EngineeringDiagnostic(
+            rule_id=str(diag.get("rule", "B001")),
+            tier="tier3",
+            severity=_severity_from_status(status),
+            status=status,
+            file=str(diag.get("file", "texsys.toml")),
+            message=str(diag.get("message", "Build diagnostic")),
+            source="texsys:build",
+            evidence_ref=rel_build,
+          )
+        )
+      for target in payload.get("targets", []):
+        if not isinstance(target, dict):
+          continue
+        target_id = str(target.get("id", "target"))
+        for diag in target.get("diagnostics", []):
+          if not isinstance(diag, dict):
+            continue
+          status = str(diag.get("status", "fail"))
+          if status == "pass":
+            continue
+          pref = diag.get("file") if isinstance(diag.get("file"), str) else None
+          obj = diag.get("object") if isinstance(diag.get("object"), str) else None
+          target_file, span = _project_to_source(
+            candidates,
+            preferred_file=pref,
+            entity_id=None,
+            object_path=obj,
+            json_pointer=None,
+            fallback_file="texsys.toml",
+          )
+          collected.append(
+            EngineeringDiagnostic(
+              rule_id=str(diag.get("rule", target_id)),
+              tier="tier3",
+              severity=_severity_from_status(status),
+              status=status,
+              file=target_file,
+              message=f"[{target_id}] {diag.get('message', 'Target check failed')}",
+              source=f"texsys:build:{target_id}",
+              span=span,
+              anchor=EntityAnchor(object_path=obj) if obj else None,
+              evidence_ref=rel_build,
+              suggested_fix=diag.get("suggested_fix") if isinstance(diag.get("suggested_fix"), str) else None,
+            )
+          )
+
+  # 4. build/engineering/**/result.json (failed or indeterminate engineering evaluations)
+  eng_dir = build_root / "engineering"
+  if eng_dir.is_dir():
+    for result_file in sorted(eng_dir.rglob("*.json")):
+      if not result_file.is_file():
+        continue
+      try:
+        payload = json.loads(result_file.read_text(encoding="utf-8"))
+      except (OSError, ValueError):
+        continue
+      if not isinstance(payload, dict):
+        continue
+      assessment = str(payload.get("assessment", "")).lower()
+      if assessment not in {"fail", "indeterminate"}:
+        continue
+      adapter_id = str(payload.get("adapter", {}).get("id") or result_file.stem)
+      rel_eng = result_file.relative_to(root).as_posix()
+      summary = payload.get("summary") or payload.get("conclusion") or f"Engineering check {adapter_id}: {assessment}"
+      target_file, span = _project_to_source(
+        candidates,
+        preferred_file=None,
+        entity_id=None,
+        object_path=None,
+        json_pointer=None,
+        fallback_file="texsys.toml",
+      )
+      collected.append(
+        EngineeringDiagnostic(
+          rule_id=adapter_id,
+          tier="tier3",
+          severity="error" if assessment == "fail" else "warning",
+          status=assessment,
+          file=target_file,
+          message=f"[{adapter_id}] {summary}",
+          source="texsys:engineering",
+          span=span,
+          evidence_ref=rel_eng,
+        )
+      )
+
+  return deduplicate_diagnostics(collected)
+
+
+def deduplicate_diagnostics(diagnostics: list[EngineeringDiagnostic]) -> list[EngineeringDiagnostic]:
+  seen: set[tuple[str, str, str, str, str]] = set()
+  unique: list[EngineeringDiagnostic] = []
+  for item in diagnostics:
+    eid = item.anchor.entity_id if item.anchor and item.anchor.entity_id else ""
+    key = (item.tier, item.rule_id, item.file, eid, item.message)
+    if key in seen:
+      continue
+    seen.add(key)
+    unique.append(item)
+  return unique
+
+
+def collect_project_diagnostics(
+  root: Path,
+  *,
+  tiers: tuple[str, ...] = ("tier1", "tier2", "tier3"),
+  overrides: dict[str, str] | None = None,
+) -> list[EngineeringDiagnostic]:
+  results: list[EngineeringDiagnostic] = []
+  if "tier1" in tiers:
+    results.extend(collect_tier1_diagnostics(root, overrides=overrides))
+  if "tier2" in tiers:
+    results.extend(collect_tier2_diagnostics(root))
+  if "tier3" in tiers:
+    results.extend(collect_tier3_diagnostics(root))
+  return deduplicate_diagnostics(results)
+
+
+def write_build_diagnostics(
+  root: Path,
+  diagnostics: list[EngineeringDiagnostic],
+  build_dir: str = "build",
+) -> Path:
+  """Write canonical dual-anchored build/diagnostics.json for LSP, CLI, Agents and Studio."""
+  target = root.expanduser().resolve() / build_dir / "diagnostics.json"
+  payload = {
+    "schema_version": DIAGNOSTICS_SCHEMA_VERSION,
+    "count": len(diagnostics),
+    "diagnostics": [item.as_dict() for item in diagnostics],
+  }
+  write_json(target, payload)
+  return target

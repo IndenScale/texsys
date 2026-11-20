@@ -1,13 +1,31 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { repo } from "../paths.mjs";
+import { pythonExecutable, repo } from "../paths.mjs";
+
+function texsysLspCandidates() {
+  const candidates = [{ command: "texsys", args: ["lsp"] }];
+  try {
+    const py = pythonExecutable();
+    if (py) candidates.push({ command: py, args: ["-m", "texsys", "lsp"] });
+  } catch {
+    // Ignore invalid TEXSYS_PYTHON override during static catalog construction.
+  }
+  return candidates;
+}
 
 /**
  * Built-in LSP server catalog modeled after VS Code / Zed defaults.
  * Multiple servers can match the same language (e.g. basedpyright + ruff for Python).
  */
 export const BUILTIN_SERVERS = [
+  {
+    id: "texsys",
+    name: "Texsys Language Server",
+    languages: ["json", "toml"],
+    priority: 110,
+    candidates: texsysLspCandidates(),
+  },
   {
     id: "basedpyright",
     name: "BasedPyright",

@@ -347,3 +347,158 @@ test("LspManager integrates with real ruff server for Python diagnostics, code a
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("LspManager integrates with real texsys lsp for tiered SDL + DRC diagnostics and features", async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "texstudio-lsp-texsys-"));
+  fs.mkdirSync(path.join(root, "src"), { recursive: true });
+  fs.mkdirSync(path.join(root, "assets"), { recursive: true });
+  fs.mkdirSync(path.join(root, "build", "checks"), { recursive: true });
+  fs.writeFileSync(
+    path.join(root, "texsys.toml"),
+    'schema_version = 1\n\n[project]\nname = "lsp-studio-test"\n\n[layout]\nsource = "src"\nassets = "assets"\nbuild = "build"\n',
+  );
+  const sdlText =
+    JSON.stringify(
+      {
+        components: {
+          Plant: {
+            connections: [{ from: "p1.out", to: "p2.in" }],
+            instances: {
+              p1: { component: "Pump" },
+              p2: { component: "Pump" },
+            },
+          },
+          Pump: {
+            ports: {
+              in: { direction: "in", kind: "chilled_water" },
+              out: { direction: "out", kind: "chilled_water" },
+            },
+          },
+        },
+        root: "Plant",
+        schema_version: 1,
+      },
+      null,
+      2,
+    ) + "\n";
+  fs.writeFileSync(path.join(root, "src", "system.sdl.json"), sdlText);
+  const irText =
+    JSON.stringify(
+      {
+        project: { id: "HALL-407" },
+        aisles: [{ id: "CA-01", kind: "cold", width_m: 1.0 }],
+      },
+      null,
+      2,
+    ) + "\n";
+  fs.writeFileSync(path.join(root, "src", "hall.ir.json"), irText);
+  fs.writeFileSync(
+    path.join(root, "build", "checks", "drc-signoff-report.json"),
+    JSON.stringify(
+      {
+        project_id: "HALL-407",
+        rules: [
+          {
+            rule_id: "DRC-01",
+            category: "空间净距 (GB 50174)",
+            severity: "MANDATORY",
+            status: "FAIL",
+            summary: "冷通道宽度 1.0 m < 1.2 m",
+            suggested_fix: "加宽冷通道 CA-01 至 1.2 m",
+            violations: [{ aisle: "CA-01", width_m: 1.0 }],
+          },
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const events = [];
+  const manager = new LspManager({
+    root,
+    emit: (event) => events.push(event),
+  });
+
+  try {
+    const state = await manager.handle("lsp.state");
+    assert.ok(state.servers.some((s) => s.id === "texsys" && s.available));
+
+    // Eager startup on texsys.toml pushes Tier 3 DRC diagnostics for src/hall.ir.json
+    const drcEvent = await waitForEvent(
+      events,
+      (e) =>
+        e.type === "diagnostics" &&
+        e.serverId === "texsys" &&
+        e.path === "src/hall.ir.json" &&
+        e.diagnostics.some((d) => String(d.code) === "DRC-01"),
+      8000,
+    );
+    assert.equal(drcEvent.diagnostics[0].data.tier, "tier3");
+    assert.equal(drcEvent.diagnostics[0].data.entity_id, "CA-01");
+
+    // Open SDL file and test Hover + live Tier 1 error via didChange
+    await manager.handle(
+      "lsp.didOpen",
+      {},
+      {
+        path: "src/system.sdl.json",
+        languageId: "json",
+        version: 1,
+        text: sdlText,
+      },
+    );
+
+    const pumpLine = sdlText.split("\n").findIndex((line) => line.includes('"component": "Pump"'));
+    const pumpCol = sdlText.split("\n")[pumpLine].indexOf('"Pump"') + 2;
+    const hover = await manager.handle(
+      "lsp.request",
+      {},
+      {
+        kind: "hover",
+        path: "src/system.sdl.json",
+        position: { line: pumpLine, character: pumpCol },
+      },
+    );
+    assert.ok(
+      hover &&
+        Array.isArray(hover.contents) &&
+        hover.contents.some((item) => String(item?.value ?? "").includes("SDL Component `Pump`")),
+    );
+
+    const defs = await manager.handle(
+      "lsp.request",
+      {},
+      {
+        kind: "definition",
+        path: "src/system.sdl.json",
+        position: { line: pumpLine, character: pumpCol },
+      },
+    );
+    assert.ok(Array.isArray(defs) && defs.length === 1);
+
+    events.length = 0;
+    await manager.handle(
+      "lsp.didChange",
+      {},
+      {
+        path: "src/system.sdl.json",
+        version: 2,
+        text: sdlText.replace('"component": "Pump"', '"component": "MissingPump"'),
+      },
+    );
+    const tier1Event = await waitForEvent(
+      events,
+      (e) =>
+        e.type === "diagnostics" &&
+        e.serverId === "texsys" &&
+        e.path === "src/system.sdl.json" &&
+        e.diagnostics.length > 0,
+      8000,
+    );
+    assert.equal(tier1Event.diagnostics[0].data.tier, "tier1");
+  } finally {
+    await manager.dispose();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
