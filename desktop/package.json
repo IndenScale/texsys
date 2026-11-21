@@ -8,6 +8,7 @@
   "scripts": {
     "build": "node build.mjs",
     "package:app": "node package-app.mjs",
+    "package:release": "node package-app.mjs --release",
     "test:package": "node test/package-smoke.mjs",
     "start": "electron .",
     "test": "node --test test/*.test.mjs",
@@ -24,6 +25,6 @@
     "yauzl": "3.2.0"
   },
   "devDependencies": {
-    "electron": "44.7.0"
+    "electron": "45.4.1"
   }
 }

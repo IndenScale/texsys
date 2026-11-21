@@ -15,7 +15,13 @@ import { ActivityBar, WorkbenchLayout } from "./atomstudio/Layout";
 import { getStudioHost } from "./studio-host";
 import { WorkbenchBoundary } from "./WorkbenchBoundary";
 import { AgentPanel } from "./AgentPanel";
-import { ExplorerSideSections } from "./ExplorerSideSections";
+import { OutlineView } from "./OutlineView";
+import {
+  SidePane,
+  SidePaneContainer,
+  SideWelcomeGuide,
+  type SidePaneDescriptor,
+} from "./SidePaneView";
 import { TimelineView } from "./TimelineView";
 import { Empty, Icon } from "./ui";
 import type {
@@ -555,6 +561,107 @@ export function CoreWorkspaceProvider({
   const [loadingFiles, setLoadingFiles] = useState(false);
   const [designIndex, setDesignIndex] = useState<DesignIndex>();
   const [designError, setDesignError] = useState("");
+  const [projectBusy, setProjectBusy] = useState(false);
+  const projectStatus = state.project.status ?? "ready";
+  const projectReady = projectStatus === "ready";
+  const projectRelativePath = state.project.relative_path ?? "";
+  const discoveredProjects = useMemo(
+    () => state.project.discovered ?? [],
+    [state.project.discovered],
+  );
+  const toWorkspacePath = useCallback(
+    (projectPath: string) => {
+      if (!projectRelativePath) return projectPath;
+      if (!projectPath) return projectRelativePath;
+      return `${projectRelativePath}/${projectPath}`;
+    },
+    [projectRelativePath],
+  );
+  const autoSelectedWorkspaceRef = useRef<string | null>(null);
+  const selectActiveProject = useCallback(
+    async (relativePath: string, options?: { silent?: boolean }) => {
+      const selectProject = getStudioHost().workspace.selectProject;
+      if (!selectProject) return;
+      setProjectBusy(true);
+      try {
+        await selectProject(relativePath);
+        setDesignIndex(undefined);
+        setDesignError("");
+        await refresh();
+        setLibraryRevision((previous) => previous + 1);
+        if (!options?.silent) {
+          notify(
+            t("已切换当前项目：{0}", {
+              0: relativePath || state.project.name || t("工作区根目录"),
+            }),
+          );
+        }
+      } catch (error) {
+        notify(
+          t("切换项目失败：{0}", {
+            0: error instanceof Error ? error.message : String(error),
+          }),
+          true,
+        );
+      } finally {
+        setProjectBusy(false);
+      }
+    },
+    [notify, refresh, state.project.name],
+  );
+  useEffect(() => {
+    if (projectStatus !== "uninitialized" || discoveredProjects.length === 0 || projectBusy) return;
+    if (!getStudioHost().workspace.selectProject) return;
+    const workspaceKey = state.project.path ?? "";
+    if (autoSelectedWorkspaceRef.current === workspaceKey) return;
+    autoSelectedWorkspaceRef.current = workspaceKey;
+    void selectActiveProject(discoveredProjects[0].path, { silent: true });
+  }, [
+    discoveredProjects,
+    projectBusy,
+    projectStatus,
+    selectActiveProject,
+    state.project.path,
+  ]);
+  async function openSubprojectWindow(relativePath: string, newWindow = true) {
+    const openSubproject = getStudioHost().workspace.openSubproject;
+    if (!openSubproject) return;
+    setProjectBusy(true);
+    try {
+      await openSubproject(relativePath, newWindow);
+    } catch (error) {
+      notify(
+        t("打开项目失败：{0}", {
+          0: error instanceof Error ? error.message : String(error),
+        }),
+        true,
+      );
+    } finally {
+      setProjectBusy(false);
+    }
+  }
+  async function initWorkspaceProject() {
+    const initProject = getStudioHost().workspace.initProject;
+    if (!initProject) return;
+    setProjectBusy(true);
+    try {
+      await initProject("");
+      setDesignIndex(undefined);
+      setDesignError("");
+      await Promise.all([refresh(), readFiles()]);
+      setLibraryRevision((previous) => previous + 1);
+      notify(t("已在当前目录初始化 Texsys 项目。"));
+    } catch (error) {
+      notify(
+        t("初始化项目失败：{0}", {
+          0: error instanceof Error ? error.message : String(error),
+        }),
+        true,
+      );
+    } finally {
+      setProjectBusy(false);
+    }
+  }
   const [libraryFolders, setLibraryFolders] = useState(readLibraryFolders);
   const [libraryDialog, setLibraryDialog] = useState(false);
   const [libraryRevision, setLibraryRevision] = useState(0);
@@ -571,7 +678,8 @@ export function CoreWorkspaceProvider({
     changeLibraryFolders([...libraryFolders, source.path]);
   }
   async function referenceLibrary(source: LibrarySource, entry: string, previousDigest?: string) {
-    if (documents.some((item) => item.path === "texsys.toml" && isDocumentDirty(item))) {
+    const manifestPath = toWorkspacePath("texsys.toml");
+    if (documents.some((item) => item.path === manifestPath && isDocumentDirty(item))) {
       throw new Error(t("请先保存项目清单的修改。"));
     }
     await api("/api/library", {
@@ -591,10 +699,13 @@ export function CoreWorkspaceProvider({
       revision: string;
       document: { imports?: Record<string, string>; components?: Record<string, unknown> } | null;
     }>("/api/design", { action: "inspect", source });
+    const inspectedWorkspaceFile = toWorkspacePath(inspected.file);
     if (
-      documentsRef.current.some((item) => item.path === inspected.file && isDocumentDirty(item))
+      documentsRef.current.some(
+        (item) => item.path === inspectedWorkspaceFile && isDocumentDirty(item),
+      )
     ) {
-      throw new Error(t("请先保存 {0} 的修改。", { 0: inspected.file }));
+      throw new Error(t("请先保存 {0} 的修改。", { 0: inspectedWorkspaceFile }));
     }
     let nextOperations = operations;
     if (importTarget) {
@@ -636,13 +747,23 @@ export function CoreWorkspaceProvider({
     }
     setLibraryRevision((previous) => previous + 1);
     const refreshes = [readFiles(), readGit(), refresh()];
-    if (documentsRef.current.some((item) => item.path === result.file && !isDocumentDirty(item))) {
-      refreshes.push(rereadFile(result.file));
+    const resultWorkspaceFile = toWorkspacePath(result.file);
+    if (
+      documentsRef.current.some(
+        (item) => item.path === resultWorkspaceFile && !isDocumentDirty(item),
+      )
+    ) {
+      refreshes.push(rereadFile(resultWorkspaceFile));
     }
     const failed = (await Promise.allSettled(refreshes)).find((task) => task.status === "rejected");
     if (failed) notify(t("设计已写入。刷新工作区失败：{0}", { 0: String(failed.reason) }), true);
   }
   useEffect(() => {
+    if (!projectReady) {
+      setDesignIndex(undefined);
+      setDesignError("");
+      return;
+    }
     let current = true;
     const request = libraryFolders.length
       ? api<DesignIndex>("/api/library", { action: "index", folders: libraryFolders })
@@ -662,19 +783,29 @@ export function CoreWorkspaceProvider({
       (error: unknown) => {
         if (current) {
           setDesignIndex(undefined);
-          setDesignError(String(error));
+          setDesignError(error instanceof Error ? error.message : String(error));
         }
       },
     );
     return () => {
       current = false;
     };
-  }, [api, libraryFolders, libraryRevision, state.project.revision, state.project.path]);
+  }, [
+    api,
+    libraryFolders,
+    libraryRevision,
+    projectReady,
+    projectRelativePath,
+    state.project.revision,
+    state.project.path,
+  ]);
   const [expanded, setExpanded] = useState(new Set<string>(["src", "assets"]));
   const [explorerMenu, setExplorerMenu] = useState<{ x: number; y: number; path: string }>();
   const [headingMenu, setHeadingMenu] = useState<SidebarHeadingMenu>();
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
   const [openEditorsExpanded, setOpenEditorsExpanded] = useState(true);
+  const [outlineOpen, setOutlineOpen] = useState(false);
+  const [timelineOpen, setTimelineOpen] = useState(false);
   const workspaceTreeId = React.useId();
   const openEditorsId = React.useId();
   const workspaceToggleRef = useRef<HTMLButtonElement>(null);
@@ -2128,12 +2259,31 @@ export function CoreWorkspaceProvider({
       if (sequence === diffSequence.current) setDiffLoading(false);
     }
   };
+  const openSearchDocuments = useMemo(
+    () =>
+      documents
+        .filter((doc) => !isObjectDocument(doc) && !doc.loading && !doc.error && !doc.reason)
+        .map((doc) => ({
+          path: doc.path,
+          name: doc.untitled,
+          content: doc.content,
+          dirty: isDocumentDirty(doc) || !!doc.untitled,
+        })),
+    [documents],
+  );
   const codeSearch = useCodeSearch({
+    hasWorkspace: true,
     api,
     revision: state.project.revision,
     generation: searchGeneration,
     inputRef: searchInput,
+    openDocuments: openSearchDocuments,
     onOpenFile: (path, match) => void openFile(path, { location: match, fromDiskSearch: true }),
+    onReplaceOpenDocument: (path, content) => {
+      setDocuments((previous) =>
+        previous.map((item) => (item.path === path ? { ...item, content } : item)),
+      );
+    },
     onOpenEditor: () => {
       setSettingsActive(false);
       setSearchDocumentOpen(true);
@@ -2161,10 +2311,10 @@ export function CoreWorkspaceProvider({
   const moduleDirectories = useMemo(() => {
     const map = new Map<string, string>();
     for (const entry of designIndex?.library ?? []) {
-      if (entry.folder) map.set(entry.folder, entry.definition);
+      if (entry.folder) map.set(toWorkspacePath(entry.folder), entry.definition);
     }
     return map;
-  }, [designIndex?.library]);
+  }, [designIndex?.library, toWorkspacePath]);
   const tree = useMemo(
     () =>
       visibleFileTree(listing, expanded).map((entry) =>
@@ -2365,12 +2515,46 @@ export function CoreWorkspaceProvider({
       !path || entry?.directory
         ? { kind: "directory", path: path || ".", label: entry?.name ?? state.project.name }
         : { kind: "file", path };
+    const discoveredTarget =
+      entry?.directory && path
+        ? discoveredProjects.find((project) => project.path === path)
+        : undefined;
+    const projectItems: NavigatorMenuItem[] = discoveredTarget
+      ? [
+          ...(projectRelativePath !== discoveredTarget.path &&
+          getStudioHost().workspace.selectProject
+            ? [
+                {
+                  label: t("设为当前 Texsys 项目"),
+                  icon: "system",
+                  separator: true,
+                  run: projectBusy
+                    ? undefined
+                    : () => void selectActiveProject(discoveredTarget.path),
+                },
+              ]
+            : []),
+          ...(getStudioHost().workspace.openSubproject
+            ? [
+                {
+                  label: t("在新窗口打开此项目"),
+                  icon: "window",
+                  separator: projectRelativePath === discoveredTarget.path,
+                  run: projectBusy
+                    ? undefined
+                    : () => void openSubprojectWindow(discoveredTarget.path, true),
+                },
+              ]
+            : []),
+        ]
+      : [];
     return [
       {
         label: t("添加到对话"),
         icon: "plus",
         run: () => addAgentContext(reference),
       },
+      ...projectItems,
       {
         label: t("新建文件…"),
         icon: "new-file",
@@ -2573,7 +2757,7 @@ export function CoreWorkspaceProvider({
       <NavigatorMenu key="scm" label={t("源代码管理视图")} items={scmViewActions} />
     ) : activity === "extensions" ? (
       extensions.actions
-    ) : activity === "library" ? (
+    ) : activity === "library" && projectReady ? (
       <>
         <Tool label={t("添加库目录…")} icon="new-folder" onClick={() => setLibraryDialog(true)} />
         <Tool
@@ -2622,167 +2806,194 @@ export function CoreWorkspaceProvider({
         }}
       >
         <div className="core-explorer">
-          {layout.explorerOpenEditors && (
-            <>
-              <div className="core-open-editors-heading" {...sidebarHeadingEvents("editors")}>
-                <button
-                  type="button"
-                  className="core-open-editors-toggle"
-                  aria-expanded={openEditorsExpanded}
-                  aria-controls={openEditorsId}
-                  onClick={() => setOpenEditorsExpanded(!openEditorsExpanded)}
-                >
-                  <span className="core-tree-twistie" aria-hidden="true">
-                    <Icon name="chevron" size={12} expanded={openEditorsExpanded} />
-                  </span>
-                  <span>{t("打开的编辑器")}</span>
-                </button>
-              </div>
-              <div id={openEditorsId} className="core-open-editors" hidden={!openEditorsExpanded}>
-                {renderOpenedEditors(domainTabs)}
-              </div>
-            </>
-          )}
-          <div className="core-workspace-heading" {...sidebarHeadingEvents("workspace")}>
-            <button
-              ref={workspaceToggleRef}
-              className="core-workspace-toggle"
-              aria-expanded={workspaceOpen}
-              aria-controls={workspaceTreeId}
-              onClick={() => setWorkspaceOpen(!workspaceOpen)}
-            >
-              <span className="core-tree-twistie" aria-hidden="true">
-                <Icon name="chevron" size={12} expanded={workspaceOpen} />
-              </span>
-              <span>{t("工作区")}</span>
-            </button>
-            {workspaceOpen && (
-              <NavigatorToolbar
-                className="core-workspace-tools"
-                role="toolbar"
-                aria-label={t("项目文件操作")}
-              >
-                <Tool
-                  label={t("新建文件")}
-                  icon="new-file"
-                  onClick={() => startCreation("create")}
-                  disabled={busy}
-                />
-                <Tool
-                  label={t("新建文件夹")}
-                  icon="new-folder"
-                  onClick={() => startCreation("mkdir")}
-                  disabled={busy}
-                />
-                <Tool
-                  label={t("刷新资源")}
-                  icon="refresh"
-                  onClick={() => void reload()}
-                  disabled={busy}
-                />
-                <Tool
-                  label={t("全部折叠")}
-                  icon="collapse"
-                  onClick={collapseExplorer}
-                  disabled={busy}
-                />
-              </NavigatorToolbar>
-            )}
-          </div>
-          <div
-            id={workspaceTreeId}
-            ref={explorerRef}
-            className="core-explorer-tree"
-            hidden={!workspaceOpen}
-          >
-            {listingError && (
-              <p className="core-error" role="alert">
-                {listingError}
-              </p>
-            )}
-            {loadingFiles && !listing.files.length && (
-              <p className="core-hint">{t("正在读取文件…")}</p>
-            )}
-            <ExplorerTree
-              entries={tree}
-              root={{
-                name: state.project.name,
-                expanded: rootOpen,
-                toggle: () => setRootOpen(!rootOpen),
-                ref: projectRootRef,
-              }}
-              expanded={expanded}
-              selected={selected}
-              dirtyPaths={
-                new Set(
-                  documents
-                    .filter((document) => isDocumentDirty(document))
-                    .map((document) => document.path),
-                )
-              }
-              select={setSelected}
-              toggle={(path) => {
-                const opening = !expanded.has(path);
-                setExpanded((previous) => {
-                  const next = new Set(previous);
-                  if (next.has(path)) next.delete(path);
-                  else next.add(path);
-                  return next;
+          <SidePaneContainer
+            panes={[
+              ...(layout.explorerOpenEditors
+                ? [
+                    {
+                      id: "editors",
+                      title: t("打开的编辑器"),
+                      open: openEditorsExpanded,
+                      onOpenChange: setOpenEditorsExpanded,
+                      preferredHeight: 150,
+                      minBodyHeight: 48,
+                      bodyId: openEditorsId,
+                      bodyClassName: "core-open-editors",
+                      headerProps: sidebarHeadingEvents("editors"),
+                      body: renderOpenedEditors(domainTabs),
+                    } satisfies SidePaneDescriptor,
+                  ]
+                : []),
+              {
+                id: "workspace",
+                title: t("工作区"),
+                open: workspaceOpen,
+                onOpenChange: setWorkspaceOpen,
+                defaultWeight: 3,
+                minBodyHeight: 72,
+                alwaysShowActions: true,
+                toggleRef: workspaceToggleRef,
+                bodyId: workspaceTreeId,
+                bodyRef: explorerRef,
+                bodyClassName: "core-explorer-tree",
+                headerProps: sidebarHeadingEvents("workspace"),
+                actions: (
+                  <NavigatorToolbar
+                    className="core-workspace-tools"
+                    role="toolbar"
+                    aria-label={t("项目文件操作")}
+                  >
+                    <Tool
+                      label={t("新建文件")}
+                      icon="new-file"
+                      onClick={() => startCreation("create")}
+                      disabled={busy}
+                    />
+                    <Tool
+                      label={t("新建文件夹")}
+                      icon="new-folder"
+                      onClick={() => startCreation("mkdir")}
+                      disabled={busy}
+                    />
+                    <Tool
+                      label={t("刷新资源")}
+                      icon="refresh"
+                      onClick={() => void reload()}
+                      disabled={busy}
+                    />
+                    <Tool
+                      label={t("全部折叠")}
+                      icon="collapse"
+                      onClick={collapseExplorer}
+                      disabled={busy}
+                    />
+                  </NavigatorToolbar>
+                ),
+                body: (
+                  <>
+                    {listingError && (
+                      <p className="core-error" role="alert">
+                        {listingError}
+                      </p>
+                    )}
+                    {loadingFiles && !listing.files.length && (
+                      <p className="core-hint">{t("正在读取文件…")}</p>
+                    )}
+                    <ExplorerTree
+                      entries={tree}
+                      root={{
+                        name: state.project.name,
+                        expanded: rootOpen,
+                        toggle: () => setRootOpen(!rootOpen),
+                        ref: projectRootRef,
+                      }}
+                      expanded={expanded}
+                      selected={selected}
+                      dirtyPaths={
+                        new Set(
+                          documents
+                            .filter((document) => isDocumentDirty(document))
+                            .map((document) => document.path),
+                        )
+                      }
+                      select={setSelected}
+                      toggle={(path) => {
+                        const opening = !expanded.has(path);
+                        setExpanded((previous) => {
+                          const next = new Set(previous);
+                          if (next.has(path)) next.delete(path);
+                          else next.add(path);
+                          return next;
+                        });
+                        if (opening) void loadDirectory(path);
+                      }}
+                      open={(path, keyboard) => {
+                        const definition = moduleDirectories.get(path);
+                        if (definition) openDesign({ definition }, "model");
+                        else void openFile(path, { focus: keyboard });
+                      }}
+                      contextMenu={(path, x, y) => setExplorerMenu({ path, x, y })}
+                      dragAgentContext
+                      rename={() => startForm("rename")}
+                      remove={() => startForm("delete")}
+                      creation={creation}
+                      creating={creating}
+                      changeCreation={(value) =>
+                        setCreation((previous) => previous && { ...previous, value, error: undefined })
+                      }
+                      submitCreation={() => void submitCreation()}
+                      cancelCreation={cancelCreation}
+                      focusRequest={treeFocusRequest}
+                      focusHandled={() => setTreeFocusRequest(undefined)}
+                    />
+                    {!loadingFiles && !listing.files.length && !listing.directories.length && (
+                      <p className="core-hint">{t("项目中尚无文件，可在上方新建。")}</p>
+                    )}
+                  </>
+                ),
+              },
+              ...(showOutline
+                ? [
+                    {
+                      id: "outline",
+                      title: t("大纲"),
+                      open: outlineOpen,
+                      onOpenChange: setOutlineOpen,
+                      preferredHeight: layout.outlineHeight ?? 260,
+                      minBodyHeight: 48,
+                      renderPane: (controls) => (
+                        <OutlineView
+                          document={outlineDocument}
+                          cursor={outlineCursor}
+                          onNavigate={(range) => {
+                            if (active) revealSourceOutline(active.path, sourceModels, range);
+                          }}
+                          {...controls}
+                        />
+                      ),
+                    } satisfies SidePaneDescriptor,
+                  ]
+                : []),
+              ...(showTimeline
+                ? [
+                    {
+                      id: "timeline",
+                      title: t("时间线"),
+                      open: timelineOpen,
+                      onOpenChange: setTimelineOpen,
+                      preferredHeight: layout.timelineHeight ?? 160,
+                      minBodyHeight: 48,
+                      renderPane: (controls) => (
+                        <TimelineView
+                          path={timelineRepoPath}
+                          api={api}
+                          token={gitStatus?.head}
+                          onOpen={(id) =>
+                            void openScmDiff(
+                              `/api/scm/commit?${new URLSearchParams({
+                                id,
+                                scope: gitScope,
+                                ...(timelineRepoPath ? { path: timelineRepoPath } : {}),
+                              })}`,
+                            )
+                          }
+                          {...controls}
+                        />
+                      ),
+                    } satisfies SidePaneDescriptor,
+                  ]
+                : []),
+            ]}
+            onCommitHeights={(committed) => {
+              if (committed.outline !== undefined || committed.timeline !== undefined) {
+                changeLayout({
+                  ...(committed.outline !== undefined ? { outlineHeight: committed.outline } : {}),
+                  ...(committed.timeline !== undefined
+                    ? { timelineHeight: committed.timeline }
+                    : {}),
                 });
-                if (opening) void loadDirectory(path);
-              }}
-              open={(path, keyboard) => {
-                const definition = moduleDirectories.get(path);
-                if (definition) openDesign({ definition }, "model");
-                else void openFile(path, { focus: keyboard });
-              }}
-              contextMenu={(path, x, y) => setExplorerMenu({ path, x, y })}
-              dragAgentContext
-              rename={() => startForm("rename")}
-              remove={() => startForm("delete")}
-              creation={creation}
-              creating={creating}
-              changeCreation={(value) =>
-                setCreation((previous) => previous && { ...previous, value, error: undefined })
               }
-              submitCreation={() => void submitCreation()}
-              cancelCreation={cancelCreation}
-              focusRequest={treeFocusRequest}
-              focusHandled={() => setTreeFocusRequest(undefined)}
-            />
-            {!loadingFiles && !listing.files.length && !listing.directories.length && (
-              <p className="core-hint">{t("项目中尚无文件，可在上方新建。")}</p>
-            )}
-          </div>
-          <ExplorerSideSections
-            showOutline={showOutline}
-            showTimeline={showTimeline}
-            activeDocument={outlineDocument}
-            cursor={outlineCursor}
-            onNavigate={(range) => {
-              if (active) revealSourceOutline(active.path, sourceModels, range);
             }}
-            initialHeights={{ outline: layout.outlineHeight, timeline: layout.timelineHeight }}
-            onCommit={(heights) =>
-              changeLayout({ outlineHeight: heights.outline, timelineHeight: heights.timeline })
-            }
-            renderTimeline={(controls) => (
-              <TimelineView
-                path={timelineRepoPath}
-                api={api}
-                token={gitStatus?.head}
-                onOpen={(id) =>
-                  void openScmDiff(
-                    `/api/scm/commit?${new URLSearchParams({
-                      id,
-                      scope: gitScope,
-                      ...(timelineRepoPath ? { path: timelineRepoPath } : {}),
-                    })}`,
-                  )
-                }
-                {...controls}
-              />
-            )}
           />
         </div>
       </NavigatorPage>
@@ -2799,24 +3010,18 @@ export function CoreWorkspaceProvider({
         aria-label={t("源代码管理内容")}
       >
         {showScmRepositories && (
-          <section className="scm-repository">
-            <div className="scm-section-heading">
-              <button
-                type="button"
-                className="scm-section-toggle"
-                aria-expanded={gitRepositoryExpanded}
-                aria-controls={gitRepositoryId}
-                onClick={() => setGitRepositoryExpanded(!gitRepositoryExpanded)}
-              >
-                <Icon name="scm-chevron" size={14} />
-                <strong>{t("存储库")}</strong>
-              </button>
-            </div>
-            <div
-              className="scm-repository-row"
-              id={gitRepositoryId}
-              hidden={!gitRepositoryExpanded}
-            >
+          <SidePane
+            id="scm-repositories"
+            className="scm-repository"
+            title={t("存储库")}
+            open={gitRepositoryExpanded}
+            onOpenChange={setGitRepositoryExpanded}
+            bodyId={gitRepositoryId}
+            bodyHeight={34}
+            fixedHeightPane
+            toggleClassName="scm-section-toggle"
+          >
+            <div className="scm-repository-row">
               <Icon name="repository" size={16} />
               <span title={gitStatus?.repository}>
                 {gitStatus?.repository?.split("/").at(-1) ?? state.project.name}
@@ -2848,7 +3053,7 @@ export function CoreWorkspaceProvider({
                 ]}
               />
             </div>
-          </section>
+          </SidePane>
         )}
         {gitError && (
           <div className="scm-status-error">
@@ -2861,13 +3066,17 @@ export function CoreWorkspaceProvider({
         {!gitStatus ? (
           <p className="core-hint">{t("正在读取 Git 状态…")}</p>
         ) : !gitStatus.available ? (
-          <div className="core-scm-empty">
-            <Icon name="branch" size={26} />
-            <p>{t(gitStatus.reason)}</p>
-            <button className="core-primary" disabled={busy} onClick={() => void scmAction("init")}>
-              {t("初始化 Git 仓库")}
-            </button>
-          </div>
+          <SideWelcomeGuide
+            summary={t(gitStatus.reason)}
+            actions={[
+              {
+                label: t("初始化 Git 仓库"),
+                disabled: busy,
+                primary: true,
+                onClick: () => void scmAction("init"),
+              },
+            ]}
+          />
         ) : (
           <>
             <SourceControl
@@ -2910,25 +3119,161 @@ export function CoreWorkspaceProvider({
         </NavigatorPage>
       )}
       {extensions.page}
-      {(["library", "instances"] as const).map((mode) => (
-        <NavigatorPage key={mode} hidden={activity !== mode}>
-          {designError ? (
-            <p className="core-error" role="alert">
-              {designError}
-            </p>
-          ) : designIndex ? (
-            <DesignExplorer
-              mode={mode}
-              index={designIndex}
-              open={openDesign}
-              editTags={() => void openFile("texsys.toml")}
-              openLayout={(path) => void openFile(path, { focus: true, presentation: "preview" })}
-            />
-          ) : (
-            <p className="core-hint">{t("读取中")}</p>
-          )}
-        </NavigatorPage>
-      ))}
+      {(["library", "instances"] as const).map((mode) => {
+        const activeProject = discoveredProjects.find((item) => item.path === projectRelativePath);
+        const activeProjectLabel =
+          activeProject?.name ??
+          (projectRelativePath || state.project.name || discoveredProjects[0]?.name || "");
+        const canSelectProject = Boolean(getStudioHost().workspace.selectProject);
+        const canOpenWindow = Boolean(
+          getStudioHost().workspace.openSubproject && projectRelativePath,
+        );
+        const projectMenuItems = [
+          ...(canSelectProject
+            ? discoveredProjects.map((project) => ({
+                label:
+                  project.path && project.path !== project.name
+                    ? `${project.name} (${project.path})`
+                    : project.name,
+                checked: projectStatus !== "uninitialized" && project.path === projectRelativePath,
+                disabled: projectBusy,
+                run: () => void selectActiveProject(project.path),
+              }))
+            : []),
+          ...(projectReady || projectStatus === "invalid"
+            ? [
+                {
+                  label: t("打开 texsys.toml"),
+                  icon: "file-config",
+                  separator: canSelectProject && discoveredProjects.length > 0,
+                  run: () => void openFile(toWorkspacePath("texsys.toml")),
+                },
+              ]
+            : []),
+          ...(canOpenWindow
+            ? [
+                {
+                  label: t("在新窗口打开"),
+                  icon: "external-link",
+                  disabled: projectBusy,
+                  run: () => void openSubprojectWindow(projectRelativePath, true),
+                },
+              ]
+            : []),
+        ];
+        const showProjectSelector =
+          Boolean(activeProjectLabel) &&
+          (discoveredProjects.length > 0 || projectReady || projectStatus === "invalid");
+        return (
+          <NavigatorPage key={mode} hidden={activity !== mode}>
+            <div className="core-design-page">
+              {showProjectSelector && (
+                <div className="core-project-selector">
+                  {projectMenuItems.length > 0 ? (
+                    <NavigatorMenu
+                      label={t("切换当前项目")}
+                      title={projectRelativePath || activeProjectLabel}
+                      placement="start"
+                      triggerClassName="core-project-selector-trigger"
+                      triggerIcon={
+                        <>
+                          <Icon name="system" size={14} />
+                          <span className="core-project-selector-name">{activeProjectLabel}</span>
+                          <Icon name="chevron" size={13} />
+                        </>
+                      }
+                      items={projectMenuItems}
+                    />
+                  ) : (
+                    <div
+                      className="core-project-selector-static"
+                      title={projectRelativePath || activeProjectLabel}
+                    >
+                      <Icon name="system" size={14} />
+                      <span className="core-project-selector-name">{activeProjectLabel}</span>
+                    </div>
+                  )}
+                </div>
+              )}
+              {projectStatus === "uninitialized" ? (
+                discoveredProjects.length > 0 ? (
+                  <p className="core-hint">{t("读取中")}</p>
+                ) : (
+                  <SideWelcomeGuide
+                    summary={t("当前工作区中未找到 Texsys 项目。")}
+                    actions={[
+                      ...(getStudioHost().workspace.initProject
+                        ? [
+                            {
+                              label: t("初始化 Texsys 项目"),
+                              disabled: projectBusy,
+                              primary: true,
+                              onClick: () => void initWorkspaceProject(),
+                            },
+                          ]
+                        : []),
+                      {
+                        label: t("打开文件夹"),
+                        disabled: projectBusy,
+                        primary: !getStudioHost().workspace.initProject,
+                        onClick: () => void getStudioHost().workspace.openProject(),
+                      },
+                    ]}
+                  />
+                )
+              ) : projectStatus === "invalid" ? (
+                <div className="core-project-empty">
+                  <p>{t("项目清单 texsys.toml 无法解析。")}</p>
+                  {state.project.error && (
+                    <p className="core-error" role="alert">
+                      {state.project.error}
+                    </p>
+                  )}
+                  <div className="core-project-inline-actions">
+                    <button
+                      type="button"
+                      className="core-design-link"
+                      onClick={() => void openFile(toWorkspacePath("texsys.toml"))}
+                    >
+                      {t("打开 texsys.toml")}
+                    </button>
+                    <button
+                      type="button"
+                      className="core-design-link"
+                      disabled={projectBusy}
+                      onClick={() => void refresh()}
+                    >
+                      {t("重试")}
+                    </button>
+                  </div>
+                </div>
+              ) : designError ? (
+                <div className="core-project-empty">
+                  <p className="core-error" role="alert">
+                    {designError}
+                  </p>
+                  <button
+                    type="button"
+                    className="core-design-link"
+                    onClick={() => setLibraryRevision((value) => value + 1)}
+                  >
+                    {t("重试")}
+                  </button>
+                </div>
+              ) : designIndex ? (
+                <DesignExplorer
+                  mode={mode}
+                  index={designIndex}
+                  open={openDesign}
+                  editTags={() => void openFile(toWorkspacePath("texsys.toml"))}
+                />
+              ) : (
+                <p className="core-hint">{t("读取中")}</p>
+              )}
+            </div>
+          </NavigatorPage>
+        );
+      })}
       {headingMenu &&
         (headingMenu.heading === "scm" ? activity === "scm" : activity === "explorer") &&
         layout.sidebarOpen && (
@@ -3972,7 +4317,7 @@ export function CoreWorkspaceProvider({
                   ))
                 : t("没有文本差异。文件可能仅有权限变更。")}
             </pre>
-            {diff?.truncated && <p className="core-hint">{t("差异超过 1 MiB，显示已截断。")}</p>}
+            {diff?.truncated && <p className="core-hint">{t("差异超过 16 MiB，显示已截断。")}</p>}
           </>
         )}
       </section>
@@ -3998,7 +4343,9 @@ export function CoreWorkspaceProvider({
           index={designIndex}
           selection={active.design.selection}
           view={active.design.view}
-          openFile={(path) => void openFile(path, { focus: true, groupId: group.id })}
+          openFile={(path) =>
+            void openFile(toWorkspacePath(path), { focus: true, groupId: group.id })
+          }
           referenceEntry={referenceLibrary}
           openDesign={(selection, view) => openDesign(selection, view)}
           editDesign={editDesign}

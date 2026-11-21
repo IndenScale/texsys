@@ -5,8 +5,7 @@ import { FileIcon } from "./FileIcon";
 import { NavigatorButton, NavigatorToolbar } from "./NavigatorPanel";
 import { NavigatorMenu } from "./NavigatorMenu";
 import { TooltipButton } from "./ToolbarButton";
-import { NavigatorSash } from "./NavigatorSash";
-import { usePreviewSize } from "./use-preview-size";
+import { SidePaneContainer, type SidePaneDescriptor } from "./SidePaneView";
 import {
   commitGraph,
   gitGroups,
@@ -23,9 +22,6 @@ type DraftGeneration =
   | { phase: "loading" | "generating" }
   | { phase: "review"; destination: Omit<StudioAiSettings, "hasApiKey">; context: object }
   | { phase: "error" | "changed"; message: string };
-
-const CHANGES_HEADING_HEIGHT = 27;
-const GRAPH_HEADING_HEIGHT = 22;
 
 export function SourceControl({
   status,
@@ -80,36 +76,6 @@ export function SourceControl({
     return gitGroups({ ...status, entries });
   }, [status]);
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
-  const [dragHeight, setDragHeight] = useState<number>();
-  const {
-    setElement,
-    size: { height },
-  } = usePreviewSize<HTMLDivElement>();
-  const changesExpanded = !collapsed.changes;
-  const minGraphHeight = Math.min(GRAPH_HEADING_HEIGHT, Math.floor(height / 2));
-  const maxGraphHeight = Math.max(minGraphHeight, height - CHANGES_HEADING_HEIGHT);
-  const splitHeight = Math.min(
-    maxGraphHeight,
-    Math.max(minGraphHeight, dragHeight ?? graphHeight ?? Math.round(height / 2)),
-  );
-  const visibleGraphHeight = graphExpanded
-    ? changesExpanded
-      ? splitHeight
-      : maxGraphHeight
-    : minGraphHeight;
-  const startResize = () => ({
-    minDelta: visibleGraphHeight - maxGraphHeight,
-    maxDelta: visibleGraphHeight - minGraphHeight,
-    apply: (delta: number, commit: boolean) => {
-      const next = visibleGraphHeight - delta;
-      const nextGraphExpanded = next > minGraphHeight;
-      const nextChangesExpanded = next < maxGraphHeight;
-      setCollapsed((previous) => ({ ...previous, changes: !nextChangesExpanded }));
-      setGraphExpanded(nextGraphExpanded);
-      setDragHeight(commit || !delta ? undefined : next);
-      if (commit && delta && nextGraphExpanded && nextChangesExpanded) saveGraphHeight(next);
-    },
-  });
   const [commitAttempted, setCommitAttempted] = useState(false);
   const messageInput = useRef<HTMLTextAreaElement>(null);
   const generationHintId = useId();
@@ -169,7 +135,7 @@ export function SourceControl({
       ? t("请输入提交说明。")
       : "";
   const submitCommit = () => {
-    if (busy || status.truncated) return;
+    if (busy) return;
     if (commitHint) {
       if (collapsed.changes) toggle("changes");
       setCommitAttempted(true);
@@ -183,7 +149,6 @@ export function SourceControl({
   if (generation?.phase === "loading") generationBlocker = "正在读取 AI 设置…";
   else if (generation?.phase === "generating") generationBlocker = "正在生成提交说明…";
   else if (busy) generationBlocker = "正在操作…";
-  else if (status.truncated) generationBlocker = "变更数量超过显示上限，请先在终端处理部分变更。";
   else if (!groups.staged.length)
     generationBlocker = "没有暂存的更改。点击文件旁的 + 暂存，再生成提交说明。";
   const canGenerate = !generationBlocker;
@@ -250,47 +215,8 @@ export function SourceControl({
     20,
     ...rows.map((row) => Math.max(row.before.length, row.after.length) * 14 + 6),
   );
-  return (
-    <div className="scm-views" ref={setElement}>
-      <div className={`scm-working${collapsed.changes ? " collapsed" : ""}`} hidden={!showChanges}>
-        <div
-          className="scm-section-heading scm-changes-heading"
-          style={{ minHeight: CHANGES_HEADING_HEIGHT }}
-        >
-          <button
-            type="button"
-            className="scm-section-toggle"
-            aria-expanded={!collapsed.changes}
-            onClick={() => toggle("changes")}
-          >
-            <Icon name="scm-chevron" size={14} />
-            <strong>{t("更改")}</strong>
-          </button>
-          <NavigatorToolbar role="toolbar" aria-label={t("更改操作")}>
-            {tool(t("提交"), "tick", submitCommit, busy || !hasChanges || !!status.truncated)}
-            {tool(t("刷新源代码管理"), "refresh", refresh)}
-            <NavigatorMenu
-              label={t("更多更改操作")}
-              items={[
-                {
-                  label: t("暂存全部更改"),
-                  run:
-                    !busy && !status.truncated && groups.changes.length
-                      ? () => void action("stage_all")
-                      : undefined,
-                },
-                {
-                  label: t("取消暂存全部更改"),
-                  run:
-                    !busy && !status.truncated && groups.staged.length
-                      ? () => void action("unstage_all")
-                      : undefined,
-                },
-              ]}
-            />
-          </NavigatorToolbar>
-        </div>
-        <div className="scm-working-content" hidden={collapsed.changes}>
+  const changesBody = (
+    <>
           {hasChanges && (
             <form
               className="core-commit"
@@ -377,11 +303,7 @@ export function SourceControl({
                 </p>
               )}
               <div className="scm-commit-split">
-                <button
-                  type="submit"
-                  className="core-primary scm-commit-submit"
-                  disabled={busy || !!status.truncated}
-                >
+                <button type="submit" className="core-primary scm-commit-submit" disabled={busy}>
                   <Icon name="tick" size={16} />
                   {busy ? t("正在操作…") : t("提交")}
                 </button>
@@ -391,7 +313,7 @@ export function SourceControl({
                   triggerClassName="core-primary scm-commit-menu-trigger"
                   triggerIcon={<Icon name="scm-chevron" size={18} />}
                   items={[
-                    { label: t("提交"), run: busy || status.truncated ? undefined : submitCommit },
+                    { label: t("提交"), run: busy ? undefined : submitCommit },
                     { label: t("提交（修订）"), reason: t("Tex Studio 暂不支持修订提交。") },
                     {
                       label: t("提交并推送"),
@@ -433,7 +355,7 @@ export function SourceControl({
                       staged ? t("取消暂存全部更改") : t("暂存全部更改"),
                       staged ? "minus" : "plus",
                       () => void action(staged ? "unstage_all" : "stage_all"),
-                      busy || !!status.truncated,
+                      busy,
                     )}
                   </div>
                   {!collapsed[id] && (
@@ -495,13 +417,13 @@ export function SourceControl({
                                     )
                                       void action("discard", entry);
                                   },
-                                  busy || !!status.truncated,
+                                  busy,
                                 )}
                               {tool(
                                 `${staged ? t("取消暂存") : t("暂存")} ${entry.path}`,
                                 staged ? "minus" : "plus",
                                 () => void action(staged ? "unstage" : "stage", entry),
-                                busy || !!status.truncated,
+                                busy,
                               )}
                             </div>
                             <span
@@ -528,40 +450,11 @@ export function SourceControl({
             )}
             {dirty && <p className="core-hint">{t("有未保存的文件；暂存与提交使用磁盘内容。")}</p>}
           </div>
-        </div>
-      </div>
-      {showChanges && showGraph && (changesExpanded || graphExpanded) && (
-        <NavigatorSash
-          label={t("调整更改与图谱高度")}
-          min={minGraphHeight}
-          max={maxGraphHeight}
-          value={visibleGraphHeight}
-          startResize={startResize}
-          reset={() => saveGraphHeight()}
-        />
-      )}
-      <div
-        className={`scm-graph${graphExpanded ? "" : " collapsed"}`}
-        hidden={!showGraph}
-        style={
-          showChanges && !collapsed.changes && graphExpanded
-            ? { flex: `0 0 ${splitHeight}px` }
-            : undefined
-        }
-      >
-        <div className="scm-section-heading" style={{ minHeight: GRAPH_HEADING_HEIGHT }}>
-          <button
-            className="scm-section-toggle"
-            aria-expanded={graphExpanded}
-            title={t("仓库历史")}
-            onClick={() => setGraphExpanded(!graphExpanded)}
-          >
-            <Icon name="scm-chevron" size={14} />
-            <strong>{t("图谱")}</strong>
-          </button>
-        </div>
-        {graphExpanded && (
-          <div className="scm-graph-list" aria-label={t("仓库提交历史")} aria-busy={loading}>
+    </>
+  );
+
+  const graphBody = (
+    <div aria-label={t("仓库提交历史")} aria-busy={loading}>
             {error && (
               <p className="core-error" role="alert">
                 {error}
@@ -640,9 +533,74 @@ export function SourceControl({
                 {limit >= 500 ? t("已显示 500 条，请在终端查看更早历史") : t("加载更多提交")}
               </button>
             )}
-          </div>
-        )}
-      </div>
     </div>
+  );
+
+  const panes: SidePaneDescriptor[] = [
+    ...(showChanges
+      ? [
+          {
+            id: "changes",
+            title: t("更改"),
+            open: !collapsed.changes,
+            onOpenChange: (open) => setCollapsed((prev) => ({ ...prev, changes: !open })),
+            defaultWeight: 3,
+            minBodyHeight: 72,
+            alwaysShowActions: true,
+            className: "scm-working",
+            bodyClassName: "scm-working-content",
+            toggleClassName: "scm-section-toggle",
+            actions: (
+              <NavigatorToolbar role="toolbar" aria-label={t("更改操作")}>
+                {tool(t("提交"), "tick", submitCommit, busy || !hasChanges)}
+                {tool(t("刷新源代码管理"), "refresh", refresh)}
+                <NavigatorMenu
+                  label={t("更多更改操作")}
+                  items={[
+                    {
+                      label: t("暂存全部更改"),
+                      run: !busy && groups.changes.length ? () => void action("stage_all") : undefined,
+                    },
+                    {
+                      label: t("取消暂存全部更改"),
+                      run:
+                        !busy && groups.staged.length ? () => void action("unstage_all") : undefined,
+                    },
+                  ]}
+                />
+              </NavigatorToolbar>
+            ),
+            body: changesBody,
+          } satisfies SidePaneDescriptor,
+        ]
+      : []),
+    ...(showGraph
+      ? [
+          {
+            id: "graph",
+            title: t("图谱"),
+            open: graphExpanded,
+            onOpenChange: setGraphExpanded,
+            preferredHeight: graphHeight ?? 240,
+            minBodyHeight: 52,
+            className: "scm-graph",
+            bodyClassName: "scm-graph-list",
+            toggleClassName: "scm-section-toggle",
+            toggleTitle: t("仓库历史"),
+            body: graphBody,
+          } satisfies SidePaneDescriptor,
+        ]
+      : []),
+  ];
+
+  return (
+    <SidePaneContainer
+      className="scm-views"
+      panes={panes}
+      onCommitHeights={(committed) => {
+        if (committed.graph !== undefined) saveGraphHeight(committed.graph);
+        else if (Object.keys(committed).length === 0) saveGraphHeight();
+      }}
+    />
   );
 }

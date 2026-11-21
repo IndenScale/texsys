@@ -101,7 +101,7 @@ async function shellStartup(shell, directory, env) {
 async function descendants(pid) {
   const { stdout } = await runFile("/bin/ps", ["-axo", "pid=,ppid="], {
     timeout: 2000,
-    maxBuffer: 2 * 1024 * 1024,
+    maxBuffer: 32 * 1024 * 1024,
   });
   const children = new Map();
   for (const line of stdout.trim().split("\n")) {
@@ -122,10 +122,22 @@ const signalAll = (pids, signal) => {
       if (error.code !== "ESRCH") throw error;
     }
 };
+async function defaultHomeCwd() {
+  const home = os.homedir();
+  if (
+    home &&
+    (await fs
+      .stat(home)
+      .then((stat) => stat.isDirectory())
+      .catch(() => false))
+  )
+    return home;
+  return os.tmpdir();
+}
 export async function openPty(ctx, start, emit) {
   if (!["darwin", "linux"].includes(process.platform))
     throw new Error("Interactive terminals require macOS or Linux.");
-  if (!ctx.root || !["project", "repository"].includes(start.cwd ?? "project"))
+  if (!["project", "repository"].includes(start.cwd ?? "project"))
     throw new Error("Invalid terminal starting directory.");
   dimensions(start.cols, start.rows);
   if (
@@ -142,10 +154,11 @@ export async function openPty(ctx, start, emit) {
   try {
     const api = await import("node-pty");
     const shell = await shellFor(start.shell ?? "default");
-    const cwd =
-      start.cwd === "repository"
+    const cwd = ctx.root
+      ? start.cwd === "repository"
         ? ((await (await import("./git.mjs")).getRepoRoot(ctx.root)) ?? ctx.root)
-        : ctx.root;
+        : ctx.root
+      : await defaultHomeCwd();
     directory = await fs.mkdtemp(path.join(os.tmpdir(), "texsys-pty-"));
     const env = {
       ...process.env,

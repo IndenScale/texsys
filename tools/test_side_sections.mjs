@@ -81,13 +81,14 @@ const key = (ctx, el, k, shiftKey = false) =>
   ctx.act(async () =>
     el.dispatchEvent(new window.KeyboardEvent("keydown", { key: k, shiftKey, bubbles: true })),
   );
-const bodyHeight = (container, selector) => container.querySelector(selector).style.height;
+const bodyHeight = (container, selector) =>
+  container.querySelector(selector).parentElement.style.height;
+const isPaneOpen = (el) => el.classList.contains("open");
 
 const openSections = (ctx, container) =>
   ctx.act(async () => {
-    for (const section of container.querySelectorAll("details")) {
-      section.open = true;
-      section.dispatchEvent(new window.Event("toggle"));
+    for (const toggle of container.querySelectorAll('.side-pane-toggle[aria-expanded="false"]')) {
+      toggle.click();
     }
   });
 
@@ -127,12 +128,12 @@ test("first sash uses available tree height and collapses the outline at zero", 
   await pointer(ctx, first, "pointerdown", 200);
   const outline = container.querySelector(".welcome-outline-section");
   await pointer(ctx, first, "pointermove", 664);
-  assert.equal(outline.open, true);
+  assert.equal(isPaneOpen(outline), true);
   assert.equal(bodyHeight(container, ".outline-body"), "1px");
   await pointer(ctx, first, "pointerup", 4000);
-  assert.equal(outline.open, false, "release beyond the last move still collapses the panel");
+  assert.equal(isPaneOpen(outline), false, "release beyond the last move still collapses the panel");
   assert.equal(first.getAttribute("aria-valuenow"), "0");
-  assert.equal(bodyHeight(container, ".outline-body"), "465px", "last open height is remembered");
+  assert.equal(bodyHeight(container, ".outline-body"), "0px", "collapsed pane animates height to zero");
   await ctx.act(() => root.unmount());
 });
 
@@ -147,18 +148,18 @@ test("transfer sash collapses either section at the edge and reopens on reversal
   assert.equal(bodyHeight(container, ".outline-body"), "340px");
   assert.equal(bodyHeight(container, ".timeline-body"), "110px");
   await pointer(ctx, transfer, "pointermove", 4000);
-  assert.equal(container.querySelector(".welcome-timeline-section").open, false);
+  assert.equal(isPaneOpen(container.querySelector(".welcome-timeline-section")), false);
   assert.equal(bodyHeight(container, ".outline-body"), "450px");
   await pointer(ctx, transfer, "pointermove", 449);
-  assert.equal(container.querySelector(".welcome-timeline-section").open, true);
+  assert.equal(isPaneOpen(container.querySelector(".welcome-timeline-section")), true);
   assert.equal(bodyHeight(container, ".timeline-body"), "1px");
   await pointer(ctx, transfer, "pointerup", 4000);
-  assert.equal(container.querySelector(".welcome-timeline-section").open, false);
+  assert.equal(isPaneOpen(container.querySelector(".welcome-timeline-section")), false);
   assert.deepEqual(commits.at(-1), { outline: 450, timeline: 150 });
   await openSections(ctx, container);
   await pointer(ctx, transfer, "pointerdown", 500);
   await pointer(ctx, transfer, "pointermove", -20);
-  assert.equal(container.querySelector(".welcome-outline-section").open, false);
+  assert.equal(isPaneOpen(container.querySelector(".welcome-outline-section")), false);
   assert.equal(bodyHeight(container, ".timeline-body"), "600px");
   await pointer(ctx, transfer, "pointerup", -20);
   await ctx.act(() => root.unmount());
@@ -190,23 +191,23 @@ test("a collapsed section follows the first pixel of movement and folds at the s
   const outline = container.querySelector(".welcome-outline-section");
   const timeline = container.querySelector(".welcome-timeline-section");
   const first = container.querySelector(".side-sash");
-  assert.equal(outline.open, false);
-  assert.equal(timeline.open, false);
+  assert.equal(isPaneOpen(outline), false);
+  assert.equal(isPaneOpen(timeline), false);
   assert.equal(first.getAttribute("aria-valuenow"), "0");
   await pointer(ctx, first, "pointerdown", 200);
-  assert.equal(outline.open, false, "pressing the handle does not unfold the pane");
+  assert.equal(isPaneOpen(outline), false, "pressing the handle does not unfold the pane");
   await pointer(ctx, first, "pointermove", 210);
-  assert.equal(outline.open, false, "dragging towards the collapsed body cannot shrink it");
+  assert.equal(isPaneOpen(outline), false, "dragging towards the collapsed body cannot shrink it");
   await pointer(ctx, first, "pointerup", 210);
   assert.deepEqual(commits, []);
   await pointer(ctx, first, "pointerdown", 200);
   await pointer(ctx, first, "pointermove", 198);
-  assert.equal(outline.open, true);
-  assert.equal(timeline.open, false);
+  assert.equal(isPaneOpen(outline), true);
+  assert.equal(isPaneOpen(timeline), false);
   assert.equal(bodyHeight(container, ".outline-body"), "2px");
   await pointer(ctx, first, "pointermove", 200);
-  assert.equal(outline.open, false);
-  assert.equal(bodyHeight(container, ".outline-body"), "300px", "remembered height is restored");
+  assert.equal(isPaneOpen(outline), false);
+  assert.equal(bodyHeight(container, ".outline-body"), "0px", "collapsed pane folds cleanly to zero");
   await pointer(ctx, first, "pointermove", 160);
   await pointer(ctx, first, "pointerup", 160);
   assert.deepEqual(commits, [{ outline: 40, timeline: 150 }]);
@@ -214,7 +215,7 @@ test("a collapsed section follows the first pixel of movement and folds at the s
   assert.equal(bodyHeight(container, ".outline-body"), "40px");
   await view({ activeDocument: { name: "main.py", value: "print(1)" } });
   assert.equal(bodyHeight(container, ".outline-body"), "40px");
-  assert.equal(bodyHeight(container, ".timeline-body"), "150px");
+  assert.equal(bodyHeight(container, ".timeline-body"), "0px");
   await ctx.act(() => root.unmount());
 });
 
@@ -257,7 +258,7 @@ test("timeline render slot receives controlled open and live body height", async
   await pointer(ctx, transfer, "pointermove", 270);
   assert.equal(slot().dataset.open, "true");
   assert.equal(slot().style.height, "30px");
-  assert.equal(container.querySelector(".welcome-outline-section").open, false);
+  assert.equal(isPaneOpen(container.querySelector(".welcome-outline-section")), false);
   await pointer(ctx, transfer, "pointerup", 270);
   assert.equal(controls.bodyHeight, 30);
   await ctx.act(() => root.unmount());

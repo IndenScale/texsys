@@ -15,29 +15,8 @@
   margin-top: auto;
 }
 
-.welcome-side-section summary {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 28px;
-  padding: 0 8px;
-  font-size: 11px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.welcome-side-section summary::-webkit-details-marker {
-  display: none;
-}
-
-.welcome-side-section summary > svg {
-  color: var(--ui-text-muted);
-  transform: rotate(-90deg);
-  transition: transform var(--motion-fast);
-}
-
-.welcome-side-section[open] summary > svg {
-  transform: rotate(0deg);
+.welcome-side-sections .side-pane {
+  border-top: 0;
 }
 
 .welcome-side-section .core-hint {
@@ -49,6 +28,9 @@
   /* 固定布局高度：空态与内容增减不改变节高度（DDR-0005）。 */
   height: min(160px, 20vh);
   overflow: auto;
+}
+.side-pane-body-frame:not(.auto-height) > .timeline-body {
+  height: 100%;
 }
 .timeline-body::after {
   content: "";

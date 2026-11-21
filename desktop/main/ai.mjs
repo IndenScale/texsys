@@ -12,7 +12,7 @@ import {
   within,
 } from "./agent/common.mjs";
 
-const MAX_RESPONSE = 64 * 1024;
+const MAX_RESPONSE = 1024 * 1024;
 const disabled = () => ({ mode: "disabled", baseUrl: "", model: "", apiKey: "" });
 const destination = ({ mode, baseUrl, model }) => ({ mode, baseUrl, model });
 const publicSettings = (c) => ({ ...destination(c), hasApiKey: Boolean(c.apiKey) });

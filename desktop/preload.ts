@@ -16,7 +16,11 @@ if (process.isMainFrame) {
   const actions = [
     "newWindow",
     "openFolder",
+    "cloneRepository",
     "closeFolder",
+    "selectProject",
+    "openSubproject",
+    "initProject",
     "closeWindow",
     "toggleFullscreen",
     "openProjectFile",

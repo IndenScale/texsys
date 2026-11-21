@@ -6,7 +6,7 @@ import { spawn } from "node:child_process";
 import { atomicWrite, canonical, executable, object, sameFile, within } from "./common.mjs";
 import { killGroup } from "./acp.mjs";
 
-const maxRead = 4 * 1024 * 1024;
+const maxRead = 32 * 1024 * 1024;
 export function scopedPath(cwd, value, { absolute = false, kind } = {}) {
   if (
     typeof value !== "string" ||
@@ -77,7 +77,7 @@ export function promptContext(cwd, refs) {
 }
 export function attachments(items, images) {
   if (!Array.isArray(items) || items.length > 8)
-    throw new Error("每条消息最多添加 8 个附件，总大小不超过 4 MiB。");
+    throw new Error("每条消息最多添加 8 个附件，总大小不超过 32 MiB。");
   const names = [],
     blocks = [];
   let total = 0,
@@ -95,11 +95,11 @@ export function attachments(items, images) {
     )
       throw new Error("附件格式无效。");
     if (data.length > Math.ceil(maxRead / 3) * 4)
-      throw new Error("每条消息最多添加 8 个附件，总大小不超过 4 MiB。");
+      throw new Error("每条消息最多添加 8 个附件，总大小不超过 32 MiB。");
     const buf = Buffer.from(data, "base64");
     if (buf.toString("base64") !== data) throw new Error("附件格式无效。");
     total += buf.length;
-    if (total > maxRead) throw new Error("每条消息最多添加 8 个附件，总大小不超过 4 MiB。");
+    if (total > maxRead) throw new Error("每条消息最多添加 8 个附件，总大小不超过 32 MiB。");
     if (["image/png", "image/jpeg", "image/webp", "image/gif"].includes(mimeType)) {
       if (!images) throw new Error("当前智能体尚未启用图片附件。");
       blocks.push(
@@ -108,7 +108,7 @@ export function attachments(items, images) {
       );
     } else {
       textBytes += buf.length;
-      if (textBytes > 256 * 1024) throw new Error("每条消息的文本附件总大小不得超过 256 KiB。");
+      if (textBytes > 2 * 1024 * 1024) throw new Error("每条消息的文本附件总大小不得超过 2 MiB。");
       let content;
       try {
         content = new TextDecoder("utf-8", { fatal: true }).decode(buf);
@@ -131,7 +131,7 @@ export function attachments(items, images) {
 
 export function readText(cwd, params, emit) {
   const file = scopedPath(cwd, params.path, { absolute: true, kind: "file" });
-  if (fs.statSync(file).size > maxRead) throw new Error("文件超过 4 MiB，无法通过智能体读取。");
+  if (fs.statSync(file).size > maxRead) throw new Error("文件超过 32 MiB，无法通过智能体读取。");
   let content = fs.readFileSync(file, "utf8");
   if (params.line != null || params.limit != null) {
     const start = Math.max(Number(params.line || 1) - 1, 0);

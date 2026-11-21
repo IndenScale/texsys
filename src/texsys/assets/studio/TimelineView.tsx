@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { getLocale, t } from "./i18n";
 import { Icon } from "./ui";
+import { SidePane } from "./SidePaneView";
 import "./timeline-view.css";
 
 export type TimelineCommit = {
@@ -91,46 +92,43 @@ export function TimelineView({
     };
   }, [path, api, token, open]);
 
+  const isOpen = open !== false;
+
   return (
-    <details
+    <SidePane
+      id="timeline"
       className="welcome-side-section welcome-timeline-section"
-      open={open}
-      onToggle={(event) => onOpenChange?.(event.currentTarget.open)}
+      bodyClassName="timeline-body"
+      title={t("时间线")}
+      open={isOpen}
+      onOpenChange={onOpenChange}
+      bodyHeight={bodyHeight}
     >
-      <summary>
-        <Icon name="chevron" size={14} />
-        <span>{t("时间线")}</span>
-      </summary>
-      <div
-        className="timeline-body"
-        style={bodyHeight === undefined ? undefined : { height: bodyHeight }}
-      >
-        {!path ? (
-          <p className="core-hint">{t("打开文件后可查看时间线。")}</p>
-        ) : !commits ? (
-          <p className="core-hint">{t("正在读取提交历史…")}</p>
-        ) : error ? (
-          <p className="core-hint">{error}</p>
-        ) : commits.length === 0 ? (
-          <p className="core-hint">{t("此文件暂无提交历史。")}</p>
-        ) : (
-          commits.map((commit) => (
-            <button
-              key={commit.id}
-              type="button"
-              className="timeline-row"
-              title={`${commit.subject} · ${commit.author}`}
-              onClick={() => onOpen(commit.id)}
-            >
-              <span className="timeline-icon" aria-hidden="true">
-                <Icon name="history" size={16} />
-              </span>
-              <span className="timeline-subject">{commit.subject}</span>
-              <small className="timeline-when">{relativeTime(commit.date)}</small>
-            </button>
-          ))
-        )}
-      </div>
-    </details>
+      {!path ? (
+        <p className="core-hint">{t("打开文件后可查看时间线。")}</p>
+      ) : !commits ? (
+        <p className="core-hint">{t("正在读取提交历史…")}</p>
+      ) : error ? (
+        <p className="core-hint">{error}</p>
+      ) : commits.length === 0 ? (
+        <p className="core-hint">{t("此文件暂无提交历史。")}</p>
+      ) : (
+        commits.map((commit) => (
+          <button
+            key={commit.id}
+            type="button"
+            className="timeline-row"
+            title={`${commit.subject} · ${commit.author}`}
+            onClick={() => onOpen(commit.id)}
+          >
+            <span className="timeline-icon" aria-hidden="true">
+              <Icon name="history" size={16} />
+            </span>
+            <span className="timeline-subject">{commit.subject}</span>
+            <small className="timeline-when">{relativeTime(commit.date)}</small>
+          </button>
+        ))
+      )}
+    </SidePane>
   );
 }

@@ -64,6 +64,11 @@ export type StudioJob = {
   result?: { status: string; message?: string; diagnostics?: Record<string, unknown>[] };
   options: Record<string, unknown>;
 };
+export type DiscoveredProject = {
+  name: string;
+  path: string;
+};
+export type ProjectStatus = "ready" | "uninitialized" | "invalid";
 export type StudioState = {
   api_version: number;
   project: {
@@ -72,6 +77,10 @@ export type StudioState = {
     revision: string;
     build_revision?: string;
     branch?: { kind: "branch" | "detached" | "unversioned" | "unavailable"; name?: string };
+    status?: ProjectStatus;
+    relative_path?: string;
+    error?: string;
+    discovered?: DiscoveredProject[];
   };
   plugins: PluginManifest[];
   data: Record<string, unknown>;

@@ -6,7 +6,15 @@ import { NavigatorButton } from "./NavigatorPanel";
 import { Icon } from "./ui";
 import type { WorkbenchProps } from "./sdk";
 import type { GitEntry, SearchLine, SearchMatch, SearchResults } from "./workspace-model";
-import { groupCodeSearchResults, searchLineSegments } from "./code-search-model";
+import {
+  groupCodeSearchResults,
+  mergeSearchResults,
+  previewSearchReplacement,
+  replaceInOpenDocument,
+  searchLineSegments,
+  searchOpenDocuments,
+  type OpenSearchDocument,
+} from "./code-search-model";
 import "./code-search.css";
 
 type ReplacementRequest = {
@@ -26,8 +34,7 @@ type ReplacementPreview = {
   skipped: number;
   changes: { path: string; count: number; before: string; after: string; line: number }[];
 };
-// Search actions use a small, consistent 16px vocabulary instead of detailed
-// document and bidirectional-arrow icons from the engineering workbench.
+
 const searchActionPaths: Record<string, ReactNode> = {
   refresh: <path d="M12.5 6a5 5 0 1 0 .2 4.5M12.5 2.5V6H9" />,
   "clear-search": <path d="M2 3.5h12M2 7.5h8M2 11.5h5m3-1 4 4m0-4-4 4" />,
@@ -40,9 +47,24 @@ const searchActionPaths: Record<string, ReactNode> = {
       <path d="M7.5 9.5h4" />
     </>
   ),
+  expand: (
+    <>
+      <path d="M10.5 2.5h-8v8" />
+      <rect x="5.5" y="5.5" width="8" height="8" />
+      <path d="M7.5 9.5h4M9.5 7.5v4" />
+    </>
+  ),
   replace: <path d="M2.5 4.5h10m-3-3 3 3-3 3M2.5 11.5h7" />,
   "replace-all": <path d="M2.5 4.5h10m-3-3 3 3-3 3M2.5 10.5h10M2.5 13.5h10" />,
+  dismiss: <path d="M4 4l8 8m0-8-8 8" />,
+  "open-editors": (
+    <>
+      <path d="M2.5 3.5h4.5a1.5 1.5 0 0 1 1 1.4V13a1 1 0 0 0-1-1H2.5V3.5z" />
+      <path d="M13.5 3.5H9a1.5 1.5 0 0 0-1 1.4V13a1 1 0 0 1 1-1h4.5V3.5z" />
+    </>
+  ),
 };
+
 function SearchTool({
   label,
   icon,
@@ -52,7 +74,7 @@ function SearchTool({
 }: {
   label: string;
   icon: string;
-  onClick: () => void;
+  onClick: (event: React.MouseEvent) => void;
   disabled?: boolean;
   pressed?: boolean;
 }) {
@@ -81,29 +103,35 @@ function SearchTool({
     />
   );
 }
+
 function SearchToggle({
   label,
   pressed,
+  disabled,
   onClick,
   children,
 }: {
   label: string;
   pressed: boolean;
+  disabled?: boolean;
   onClick: () => void;
   children: ReactNode;
 }) {
   return (
     <button
+      type="button"
       className="code-search-toggle"
       aria-label={label}
       title={label}
       aria-pressed={pressed}
+      disabled={disabled}
       onClick={onClick}
     >
       {children}
     </button>
   );
 }
+
 function ReplacementDialog({
   preview,
   request,
@@ -210,39 +238,52 @@ function ReplacementDialog({
 }
 
 export function useCodeSearch({
+  hasWorkspace = true,
   api,
-  revision,
-  generation,
+  revision = "",
+  generation = 0,
   inputRef,
+  openDocuments = [],
   onOpenFile,
   onOpenEditor,
+  onOpenFolder,
+  onReplaceOpenDocument,
   onChanged,
-  hasDirtyFile,
-  dirty,
-  gitEntries,
+  hasDirtyFile = () => false,
+  gitEntries = [],
   notify,
 }: {
-  api: WorkbenchProps["api"];
-  revision: string;
-  generation: number;
+  hasWorkspace?: boolean;
+  api?: WorkbenchProps["api"];
+  revision?: string;
+  generation?: number;
   inputRef: RefObject<HTMLInputElement | null>;
+  openDocuments?: OpenSearchDocument[];
   onOpenFile: (path: string, match?: SearchMatch) => void;
-  onOpenEditor: () => void;
-  onChanged: (paths: string[]) => Promise<void>;
-  hasDirtyFile: (path: string) => boolean;
-  dirty: boolean;
-  gitEntries: GitEntry[];
+  onOpenEditor?: () => void;
+  onOpenFolder?: () => void;
+  onReplaceOpenDocument?: (path: string, content: string) => void;
+  onChanged?: (paths: string[]) => Promise<void>;
+  hasDirtyFile?: (path: string) => boolean;
+  dirty?: boolean;
+  gitEntries?: GitEntry[];
   notify: WorkbenchProps["notify"];
 }) {
   const replaceInput = useRef<HTMLInputElement>(null);
+  const queryHistory = useRef<string[]>([]);
+  const queryHistoryIndex = useRef(-1);
+  const replaceHistory = useRef<string[]>([]);
+  const replaceHistoryIndex = useRef(-1);
+
   const [query, setQuery] = useState(""),
     [replaceText, setReplaceText] = useState("");
   const [caseSensitive, setCaseSensitive] = useState(false),
     [wholeWord, setWholeWord] = useState(false),
     [regex, setRegex] = useState(false),
     [preserveCase, setPreserveCase] = useState(false);
-  const [replaceOpen, setReplaceOpen] = useState(true),
-    [detailsOpen, setDetailsOpen] = useState(false);
+  const [replaceOpen, setReplaceOpen] = useState(false),
+    [detailsOpen, setDetailsOpen] = useState(false),
+    [onlyOpenEditors, setOnlyOpenEditors] = useState(false);
   const [include, setInclude] = useState(""),
     [exclude, setExclude] = useState("");
   const [results, setResults] = useState<SearchResults>(),
@@ -250,6 +291,8 @@ export function useCodeSearch({
     [searching, setSearching] = useState(false),
     [run, setRun] = useState(0);
   const [collapsed, setCollapsed] = useState(new Set<string>()),
+    [dismissedFiles, setDismissedFiles] = useState(new Set<string>()),
+    [dismissedLines, setDismissedLines] = useState(new Set<string>()),
     [grouped, setGrouped] = useState(true),
     [selected, setSelected] = useState("");
   const [replaceError, setReplaceError] = useState("");
@@ -258,8 +301,46 @@ export function useCodeSearch({
       request: ReplacementRequest;
       result: ReplacementPreview;
     }>();
-  const groups = useMemo(() => groupCodeSearchResults(results), [results]);
-  const occurrenceCount = results?.matches.length ?? 0;
+
+  const effectiveOnlyOpen = !hasWorkspace || onlyOpenEditors;
+  const openDocMap = useMemo(
+    () => new Map(openDocuments.map((doc) => [doc.path, doc])),
+    [openDocuments],
+  );
+  const openDocsSignature = useMemo(
+    () =>
+      openDocuments
+        .map((doc) => `${doc.path}:${doc.content.length}:${doc.dirty ? 1 : 0}`)
+        .join("\0"),
+    [openDocuments],
+  );
+  const openDocumentsRef = useRef(openDocuments);
+  openDocumentsRef.current = openDocuments;
+
+  const rawGroups = useMemo(() => groupCodeSearchResults(results), [results]);
+  const groups = useMemo(
+    () =>
+      rawGroups
+        .filter((group) => !dismissedFiles.has(group.path))
+        .map((group) => {
+          const lines = group.lines.filter(
+            (line) => !dismissedLines.has(`${line.path}:${line.line}`),
+          );
+          return {
+            ...group,
+            lines,
+            count: lines.reduce((sum, line) => sum + line.count, 0),
+          };
+        })
+        .filter((group) => group.lines.length > 0),
+    [rawGroups, dismissedFiles, dismissedLines],
+  );
+  const occurrenceCount = useMemo(
+    () => groups.reduce((sum, group) => sum + group.count, 0),
+    [groups],
+  );
+  const allCollapsed = groups.length > 0 && groups.every((group) => collapsed.has(group.path));
+
   const searchOptions = {
     query,
     replacement: replaceText,
@@ -270,9 +351,39 @@ export function useCodeSearch({
     exclude,
     preserve_case: preserveCase,
   };
+  const modelOptions = {
+    caseSensitive,
+    wholeWord,
+    regex,
+    include,
+    exclude,
+    preserveCase,
+  };
+
   const gitStatuses = new Map(
     gitEntries.map((entry) => [entry.path, entry.index === " " ? entry.worktree : entry.index]),
   );
+
+  const recordHistory = (ref: RefObject<string[]>, indexRef: RefObject<number>, value: string) => {
+    const trimmed = value;
+    if (!trimmed) return;
+    ref.current = [trimmed, ...ref.current.filter((item) => item !== trimmed)].slice(0, 50);
+    indexRef.current = -1;
+  };
+
+  const stepHistory = (
+    ref: RefObject<string[]>,
+    indexRef: RefObject<number>,
+    direction: -1 | 1,
+    setter: (value: string) => void,
+  ) => {
+    const items = ref.current;
+    if (!items.length) return;
+    const next = Math.max(-1, Math.min(items.length - 1, indexRef.current + direction));
+    indexRef.current = next;
+    setter(next === -1 ? "" : items[next]);
+  };
+
   useEffect(() => {
     if (!query) {
       setResults(undefined);
@@ -283,37 +394,106 @@ export function useCodeSearch({
     let valid = true;
     setSearching(true);
     setError("");
-    setResults(undefined);
-    const timer = setTimeout(() => {
-      const params = new URLSearchParams({
-        q: query,
-        case: String(caseSensitive),
-        word: String(wholeWord),
-        regex: String(regex),
-        include,
-        exclude,
-      });
-      void api<SearchResults>(`/api/search?${params}`)
-        .then((value) => {
-          if (valid) setResults(value);
-        })
-        .catch((error) => {
-          if (valid) setError(error instanceof Error ? error.message : String(error));
-        })
-        .finally(() => {
-          if (valid) setSearching(false);
+    const timer = setTimeout(
+      () => {
+        const currentDocs = openDocumentsRef.current;
+        if (effectiveOnlyOpen || !api) {
+          try {
+            const memory = searchOpenDocuments(currentDocs, query, {
+              caseSensitive,
+              wholeWord,
+              regex,
+              include,
+              exclude,
+            });
+            if (valid) {
+              setResults(memory);
+              setError("");
+            }
+          } catch (err) {
+            if (valid) {
+              setResults(undefined);
+              setError(err instanceof Error ? err.message : String(err));
+            }
+          } finally {
+            if (valid) setSearching(false);
+          }
+          return;
+        }
+
+        const params = new URLSearchParams({
+          q: query,
+          case: String(caseSensitive),
+          word: String(wholeWord),
+          regex: String(regex),
+          include,
+          exclude,
         });
-    }, 250);
+        void api<SearchResults>(`/api/search?${params}`)
+          .then((disk) => {
+            if (!valid) return;
+            const dirtyDocs = currentDocs.filter((doc) => doc.dirty);
+            if (dirtyDocs.length) {
+              try {
+                const memory = searchOpenDocuments(dirtyDocs, query, {
+                  caseSensitive,
+                  wholeWord,
+                  regex,
+                  include,
+                  exclude,
+                });
+                const merged = mergeSearchResults(
+                  disk,
+                  memory,
+                  new Set(dirtyDocs.map((doc) => doc.path)),
+                );
+                setResults(merged);
+                return;
+              } catch {
+                // Fall back to disk results if local regex engine differs from backend PCRE2.
+              }
+            }
+            setResults(disk);
+          })
+          .catch((err) => {
+            if (valid) {
+              setResults(undefined);
+              setError(err instanceof Error ? err.message : String(err));
+            }
+          })
+          .finally(() => {
+            if (valid) setSearching(false);
+          });
+      },
+      effectiveOnlyOpen ? 120 : 250,
+    );
     return () => {
       valid = false;
       clearTimeout(timer);
     };
-  }, [query, caseSensitive, wholeWord, regex, include, exclude, run, generation, revision, api]);
+  }, [
+    query,
+    caseSensitive,
+    wholeWord,
+    regex,
+    include,
+    exclude,
+    effectiveOnlyOpen,
+    openDocsSignature,
+    run,
+    generation,
+    revision,
+    api,
+  ]);
+
   useEffect(() => {
     setCollapsed(new Set());
+    setDismissedFiles(new Set());
+    setDismissedLines(new Set());
     setSelected("");
     setReplaceError("");
-  }, [query, caseSensitive, wholeWord, regex, include, exclude]);
+  }, [query, caseSensitive, wholeWord, regex, include, exclude, effectiveOnlyOpen]);
+
   const navigate = (line: SearchLine, match = line.matches[0]) => {
     if (!match) return;
     setSelected(`${line.path}:${line.line}:${match.column}`);
@@ -327,9 +507,81 @@ export function useCodeSearch({
       length: match.length,
     });
   };
+
+  const replaceInMemoryPaths = (paths: string[]) => {
+    if (!query || !onReplaceOpenDocument) return;
+    recordHistory(replaceHistory, replaceHistoryIndex, replaceText);
+    let totalCount = 0;
+    let totalFiles = 0;
+    try {
+      for (const path of paths) {
+        const doc = openDocMap.get(path);
+        if (!doc) continue;
+        const { content, count } = replaceInOpenDocument(
+          doc.content,
+          query,
+          replaceText,
+          modelOptions,
+        );
+        if (count > 0) {
+          onReplaceOpenDocument(path, content);
+          totalCount += count;
+          totalFiles += 1;
+        }
+      }
+      if (!totalCount) {
+        notify(t("没有需要替换的内容。"));
+      } else {
+        notify(t("已替换 {0} 处，涉及 {1} 个文件。", { "0": totalCount, "1": totalFiles }));
+      }
+      setRun((value) => value + 1);
+    } catch (err) {
+      setReplaceError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const replaceSingleLine = (line: SearchLine) => {
+    if (!query || !onReplaceOpenDocument) return;
+    const doc = openDocMap.get(line.path);
+    if (!doc) return;
+    recordHistory(replaceHistory, replaceHistoryIndex, replaceText);
+    try {
+      const { content, count } = replaceInOpenDocument(
+        doc.content,
+        query,
+        replaceText,
+        modelOptions,
+        {
+          line: line.line,
+        },
+      );
+      if (count > 0) {
+        onReplaceOpenDocument(line.path, content);
+        setRun((value) => value + 1);
+      }
+    } catch (err) {
+      setReplaceError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
   const previewReplacement = async (paths?: string[]) => {
     if (!query || replacementBusy || !occurrenceCount) return;
-    const request = { ...searchOptions, ...(paths ? { paths } : {}) };
+    recordHistory(replaceHistory, replaceHistoryIndex, replaceText);
+
+    const targetPaths = paths ?? groups.map((group) => group.path);
+    if (!targetPaths.length) return;
+
+    // Pure in-memory replacement when no workspace or only open editors are targeted and all are open.
+    if (
+      effectiveOnlyOpen ||
+      !api ||
+      (onReplaceOpenDocument && targetPaths.every((path) => openDocMap.get(path)?.dirty))
+    ) {
+      replaceInMemoryPaths(targetPaths);
+      return;
+    }
+
+    const request = { ...searchOptions, paths: targetPaths };
     setReplacementBusy(true);
     setReplaceError("");
     try {
@@ -342,14 +594,15 @@ export function useCodeSearch({
         return;
       }
       setReplacementPreview({ request, result });
-    } catch (error) {
-      setReplaceError(error instanceof Error ? error.message : String(error));
+    } catch (err) {
+      setReplaceError(err instanceof Error ? err.message : String(err));
     } finally {
       setReplacementBusy(false);
     }
   };
+
   const applyReplacement = async () => {
-    if (!replacementPreview || replacementBusy) return;
+    if (!replacementPreview || replacementBusy || !api) return;
     setReplacementBusy(true);
     try {
       const dirtyPath = replacementPreview.result.changes.find((change) =>
@@ -366,7 +619,7 @@ export function useCodeSearch({
         snapshot: replacementPreview.result.snapshot,
         apply: true,
       });
-      await onChanged(result.applied);
+      if (onChanged) await onChanged(result.applied);
       setReplacementPreview(undefined);
       setRun((value) => value + 1);
       if (!result.complete)
@@ -379,13 +632,14 @@ export function useCodeSearch({
       notify(
         t("已替换 {0} 处，涉及 {1} 个文件。", { "0": result.count, "1": result.applied.length }),
       );
-    } catch (error) {
-      setReplaceError(error instanceof Error ? error.message : String(error));
-      notify(error instanceof Error ? error.message : String(error), true);
+    } catch (err) {
+      setReplaceError(err instanceof Error ? err.message : String(err));
+      notify(err instanceof Error ? err.message : String(err), true);
     } finally {
       setReplacementBusy(false);
     }
   };
+
   const reset = () => {
     setQuery("");
     setReplaceText("");
@@ -395,9 +649,13 @@ export function useCodeSearch({
     setWholeWord(false);
     setRegex(false);
     setPreserveCase(false);
+    setOnlyOpenEditors(false);
     setResults(undefined);
+    setDismissedFiles(new Set());
+    setDismissedLines(new Set());
     inputRef.current?.focus();
   };
+
   const toggleFile = (path: string) =>
     setCollapsed((previous) => {
       const next = new Set(previous);
@@ -405,42 +663,110 @@ export function useCodeSearch({
       else next.add(path);
       return next;
     });
-  const resultRow = (line: SearchLine, flat = false) => (
-    <div key={`${line.path}:${line.line}`} className="code-search-result-row">
-      <button
-        role="treeitem"
-        aria-level={grouped ? 2 : 1}
-        aria-selected={selected.startsWith(`${line.path}:${line.line}:`)}
-        className="code-search-result"
-        title={t("{0}:{1} · {2} 处匹配", { "0": line.path, "1": line.line, "2": line.count })}
-        onClick={() => navigate(line)}
-      >
-        <span className="code-search-line" aria-hidden="true">
-          {line.line}
-        </span>
-        <span className="code-search-snippet">
-          {flat && <span className="code-result-path">{line.path} </span>}
-          {line.prefix && "…"}
-          {searchLineSegments(line, { trimIndent: true }).map((segment, index) =>
-            segment.match ? (
-              <mark
-                key={index}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  navigate(line, segment.match);
-                }}
-              >
-                {segment.text}
-              </mark>
-            ) : (
-              <React.Fragment key={index}>{segment.text}</React.Fragment>
-            ),
+
+  const dismissFile = (path: string) =>
+    setDismissedFiles((previous) => new Set(previous).add(path));
+
+  const dismissLine = (line: SearchLine) =>
+    setDismissedLines((previous) => new Set(previous).add(`${line.path}:${line.line}`));
+
+  const displayInfo = (path: string) => {
+    const doc = openDocMap.get(path);
+    if (doc?.name) {
+      return { fileName: doc.name, parent: "" };
+    }
+    const parts = path.split("/");
+    return {
+      fileName: parts.pop() ?? path,
+      parent: parts.join("/"),
+    };
+  };
+
+  const showInlineReplace = replaceOpen && replaceText.length > 0;
+
+  const resultRow = (line: SearchLine, flat = false) => {
+    const info = displayInfo(line.path);
+    const canInlineReplaceLine =
+      replaceOpen && !!onReplaceOpenDocument && openDocMap.has(line.path);
+    return (
+      <div key={`${line.path}:${line.line}`} className="code-search-result-row">
+        <button
+          role="treeitem"
+          aria-level={grouped ? 2 : 1}
+          aria-selected={selected.startsWith(`${line.path}:${line.line}:`)}
+          className="code-search-result"
+          title={t("{0}:{1} · {2} 处匹配", {
+            "0": info.parent ? `${info.parent}/${info.fileName}` : info.fileName,
+            "1": line.line,
+            "2": line.count,
+          })}
+          onClick={() => navigate(line)}
+        >
+          <span className="code-search-line" aria-hidden="true">
+            {line.line}
+          </span>
+          <span className="code-search-snippet">
+            {flat && <span className="code-result-path">{info.fileName} </span>}
+            {line.prefix && "…"}
+            {searchLineSegments(line, { trimIndent: true }).map((segment, index) =>
+              segment.match ? (
+                showInlineReplace ? (
+                  <span
+                    key={index}
+                    className="code-search-replace-inline"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      navigate(line, segment.match);
+                    }}
+                  >
+                    <del>{segment.text}</del>
+                    <ins>
+                      {previewSearchReplacement(segment.text, query, replaceText, modelOptions)}
+                    </ins>
+                  </span>
+                ) : (
+                  <mark
+                    key={index}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      navigate(line, segment.match);
+                    }}
+                  >
+                    {segment.text}
+                  </mark>
+                )
+              ) : (
+                <React.Fragment key={index}>{segment.text}</React.Fragment>
+              ),
+            )}
+            {line.suffix && "…"}
+          </span>
+        </button>
+        <div className="code-search-row-actions">
+          {canInlineReplaceLine && (
+            <SearchTool
+              label={t("替换")}
+              icon="replace"
+              disabled={replacementBusy || searching}
+              onClick={(event) => {
+                event.stopPropagation();
+                replaceSingleLine(line);
+              }}
+            />
           )}
-          {line.suffix && "…"}
-        </span>
-      </button>
-    </div>
-  );
+          <SearchTool
+            label={t("消除")}
+            icon="dismiss"
+            onClick={(event) => {
+              event.stopPropagation();
+              dismissLine(line);
+            }}
+          />
+        </div>
+      </div>
+    );
+  };
+
   const resultTree = (
     <div
       className="code-search-result-tree"
@@ -479,58 +805,72 @@ export function useCodeSearch({
       }}
     >
       {grouped
-        ? groups.map((group) => (
-            <div key={group.path} role="group" className="code-search-file">
-              <div className="code-search-file-heading">
-                <button
-                  role="treeitem"
-                  aria-level={1}
-                  aria-expanded={!collapsed.has(group.path)}
-                  data-file={group.path}
-                  title={group.path}
-                  onClick={() => toggleFile(group.path)}
-                >
-                  <span className="code-search-twistie" aria-hidden="true">
-                    <Icon name="chevron" size={12} expanded={!collapsed.has(group.path)} />
-                  </span>
-                  <span className="code-search-file-icon" aria-hidden="true">
-                    <FileIcon path={group.path} />
-                  </span>
-                  <span className="code-search-file-name">{group.path.split("/").pop()}</span>
-                  {group.path.includes("/") && (
-                    <span className="code-search-parent">
-                      {group.path.split("/").slice(0, -1).join("/")}
+        ? groups.map((group) => {
+            const info = displayInfo(group.path);
+            return (
+              <div key={group.path} role="group" className="code-search-file">
+                <div className="code-search-file-heading">
+                  <button
+                    role="treeitem"
+                    aria-level={1}
+                    aria-expanded={!collapsed.has(group.path)}
+                    data-file={group.path}
+                    title={info.parent ? `${info.parent}/${info.fileName}` : info.fileName}
+                    onClick={() => toggleFile(group.path)}
+                  >
+                    <span className="code-search-twistie" aria-hidden="true">
+                      <Icon name="chevron" size={12} expanded={!collapsed.has(group.path)} />
                     </span>
-                  )}
-                  {gitStatuses.get(group.path) && (
-                    <span className="code-search-git">
-                      {gitStatuses.get(group.path) === "?" ? "U" : gitStatuses.get(group.path)}
+                    <span className="code-search-file-icon" aria-hidden="true">
+                      <FileIcon path={info.fileName} />
                     </span>
-                  )}
-                  <span className="code-search-count">{group.count}</span>
-                </button>
-                {replaceOpen && (
-                  <SearchTool
-                    label={t("替换文件 {0}", { "0": group.path })}
-                    icon="replace"
-                    disabled={replacementBusy || searching}
-                    onClick={() => void previewReplacement([group.path])}
-                  />
-                )}
+                    <span className="code-search-file-name">{info.fileName}</span>
+                    {info.parent && <span className="code-search-parent">{info.parent}</span>}
+                    {gitStatuses.get(group.path) && (
+                      <span className="code-search-git">
+                        {gitStatuses.get(group.path) === "?" ? "U" : gitStatuses.get(group.path)}
+                      </span>
+                    )}
+                    <span className="code-search-count">{group.count}</span>
+                  </button>
+                  <div className="code-search-file-actions">
+                    {replaceOpen && (
+                      <SearchTool
+                        label={t("替换文件 {0}", { "0": info.fileName })}
+                        icon="replace"
+                        disabled={replacementBusy || searching}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          void previewReplacement([group.path]);
+                        }}
+                      />
+                    )}
+                    <SearchTool
+                      label={t("消除")}
+                      icon="dismiss"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        dismissFile(group.path);
+                      }}
+                    />
+                  </div>
+                </div>
+                <div role="group" hidden={collapsed.has(group.path)}>
+                  {group.lines.map((line) => resultRow(line))}
+                </div>
               </div>
-              <div role="group" hidden={collapsed.has(group.path)}>
-                {group.lines.map((line) => resultRow(line))}
-              </div>
-            </div>
-          ))
+            );
+          })
         : groups.flatMap((group) => group.lines.map((line) => resultRow(line, true)))}
     </div>
   );
+
   const status = searching
     ? t("正在搜索…")
-    : results
+    : query && results
       ? t("{0} 个结果，{1} 个文件", { "0": occurrenceCount, "1": groups.length })
-      : t("搜索项目中的代码与文本");
+      : "";
+
   const actions = (
     <>
       <SearchTool
@@ -544,16 +884,20 @@ export function useCodeSearch({
         icon="clear-search"
         onClick={() => {
           setQuery("");
+          setResults(undefined);
+          setError("");
           inputRef.current?.focus();
         }}
-        disabled={!query}
+        disabled={!query && !results}
       />
-      <SearchTool
-        label={t("在编辑器中打开搜索")}
-        icon="new-file"
-        onClick={onOpenEditor}
-        disabled={!occurrenceCount || searching}
-      />
+      {onOpenEditor && (
+        <SearchTool
+          label={t("在编辑器中打开搜索")}
+          icon="new-file"
+          onClick={onOpenEditor}
+          disabled={!occurrenceCount || searching}
+        />
+      )}
       <SearchTool
         label={t("切换平铺结果")}
         icon="list"
@@ -562,17 +906,21 @@ export function useCodeSearch({
         disabled={!groups.length}
       />
       <SearchTool
-        label={t("折叠所有搜索结果")}
-        icon="collapse"
-        onClick={() => setCollapsed(new Set(groups.map((group) => group.path)))}
+        label={allCollapsed ? t("展开所有搜索结果") : t("折叠所有搜索结果")}
+        icon={allCollapsed ? "expand" : "collapse"}
+        onClick={() =>
+          setCollapsed(allCollapsed ? new Set() : new Set(groups.map((group) => group.path)))
+        }
         disabled={!groups.length || !grouped}
       />
     </>
   );
+
   const controls = (
     <div className="code-search-controls">
       <div className="code-query-row">
         <button
+          type="button"
           className="code-replace-toggle"
           aria-label={replaceOpen ? t("隐藏替换") : t("显示替换")}
           aria-expanded={replaceOpen}
@@ -583,16 +931,27 @@ export function useCodeSearch({
         <div className={`code-search-box ${error ? "has-error" : ""}`}>
           <input
             ref={inputRef}
-            aria-label={t("搜索项目内容")}
+            aria-label={t("搜索")}
             aria-invalid={!!error}
             aria-describedby={error ? "code-search-error" : undefined}
             placeholder={t("搜索")}
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              queryHistoryIndex.current = -1;
+              setQuery(event.target.value);
+            }}
             onKeyDown={(event) => {
-              if (event.key === "Enter") setRun((value) => value + 1);
-              if (event.key === "Escape") {
+              if (event.key === "Enter") {
+                recordHistory(queryHistory, queryHistoryIndex, query);
+                setRun((value) => value + 1);
+              } else if (event.key === "Escape") {
                 setQuery("");
+              } else if (event.key === "ArrowUp") {
+                event.preventDefault();
+                stepHistory(queryHistory, queryHistoryIndex, 1, setQuery);
+              } else if (event.key === "ArrowDown") {
+                event.preventDefault();
+                stepHistory(queryHistory, queryHistoryIndex, -1, setQuery);
               }
             }}
           />
@@ -628,7 +987,19 @@ export function useCodeSearch({
             aria-label={t("替换内容")}
             placeholder={t("替换")}
             value={replaceText}
-            onChange={(event) => setReplaceText(event.target.value)}
+            onChange={(event) => {
+              replaceHistoryIndex.current = -1;
+              setReplaceText(event.target.value);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "ArrowUp") {
+                event.preventDefault();
+                stepHistory(replaceHistory, replaceHistoryIndex, 1, setReplaceText);
+              } else if (event.key === "ArrowDown") {
+                event.preventDefault();
+                stepHistory(replaceHistory, replaceHistoryIndex, -1, setReplaceText);
+              }
+            }}
           />
           <SearchToggle
             label={t("保留大小写")}
@@ -639,15 +1010,16 @@ export function useCodeSearch({
           </SearchToggle>
         </div>
         <SearchTool
-          label={t("预览全部替换")}
+          label={t("全部替换")}
           icon="replace-all"
-          disabled={!occurrenceCount || searching || replacementBusy || results?.truncated}
+          disabled={!occurrenceCount || searching || replacementBusy}
           onClick={() => void previewReplacement()}
         />
       </div>
       <div className={`code-search-details-area ${detailsOpen ? "is-expanded" : ""}`}>
         <div className="code-search-details-toggle">
           <button
+            type="button"
             aria-label={t("搜索详细条件")}
             title={t("包含与排除文件")}
             aria-expanded={detailsOpen}
@@ -659,12 +1031,33 @@ export function useCodeSearch({
         <div className="code-search-details" hidden={!detailsOpen}>
           <label>
             {t("包含文件")}
-            <input
-              aria-label={t("搜索路径包含")}
-              placeholder={t("例如 src/ 或 *.json")}
-              value={include}
-              onChange={(event) => setInclude(event.target.value)}
-            />
+            <div className="code-search-detail-box">
+              <input
+                aria-label={t("搜索路径包含")}
+                placeholder={t("例如 src/ 或 *.json")}
+                value={include}
+                onChange={(event) => setInclude(event.target.value)}
+              />
+              <SearchToggle
+                label={t("仅在打开的编辑器中搜索")}
+                pressed={effectiveOnlyOpen}
+                disabled={!hasWorkspace}
+                onClick={() => setOnlyOpenEditors(!onlyOpenEditors)}
+              >
+                <svg
+                  className="code-search-action-icon"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.1"
+                  aria-hidden="true"
+                >
+                  {searchActionPaths["open-editors"]}
+                </svg>
+              </SearchToggle>
+            </div>
           </label>
           <label>
             {t("排除文件")}
@@ -680,34 +1073,46 @@ export function useCodeSearch({
       </div>
     </div>
   );
+
   const notices = (
     <>
-      {results?.matches.length === 0 && !searching && (
-        <p className="core-hint">{t("没有匹配结果。")}</p>
-      )}
-      {results && (results.truncated || results.skipped > 0) && (
-        <p className="core-hint">
-          {results.truncated ? t("结果达到上限，请缩小范围。") : ""}
-          {results.skipped ? t("已跳过 {0} 个大文件或不可读文本。", { "0": results.skipped }) : ""}
+      {!hasWorkspace && !query && (
+        <p className="code-search-workspace-note">
+          {t("尚未打开或指定文件夹。当前仅搜索已打开的文件。")}
+          {onOpenFolder && (
+            <>
+              {" "}
+              <button type="button" className="code-search-inline-link" onClick={onOpenFolder}>
+                {t("打开文件夹")}
+              </button>
+            </>
+          )}
         </p>
       )}
-      {dirty && <p className="core-hint">{t("未保存的编辑不参与磁盘搜索。")}</p>}
+      {query && results && occurrenceCount === 0 && !searching && (
+        <p className="core-hint">{t("没有匹配结果。")}</p>
+      )}
     </>
   );
+
   return {
     actions,
     sidebar: (
       <div className="code-search-panel">
         {controls}
-        <div className="code-search-summary" aria-live="polite">
-          <span>{status}</span>
-          {!!occurrenceCount && !searching && (
-            <>
-              <span aria-hidden="true">·</span>
-              <button onClick={onOpenEditor}>{t("在编辑器中打开")}</button>
-            </>
-          )}
-        </div>
+        {status && (
+          <div className="code-search-summary" aria-live="polite">
+            <span>{status}</span>
+            {!!occurrenceCount && !searching && onOpenEditor && (
+              <>
+                <span aria-hidden="true">·</span>
+                <button type="button" onClick={onOpenEditor}>
+                  {t("在编辑器中打开")}
+                </button>
+              </>
+            )}
+          </div>
+        )}
         {error && (
           <p id="code-search-error" className="code-search-error" role="alert">
             {error}
@@ -737,7 +1142,8 @@ export function useCodeSearch({
         <div className="core-document-header">
           <span>
             {t("搜索：")}
-            {query || t("（空）")} · {status}
+            {query || t("（空）")}
+            {status ? ` · ${status}` : ""}
           </span>
         </div>
         <div className="code-search-editor-results">

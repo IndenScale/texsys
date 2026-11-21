@@ -2,12 +2,14 @@
 
 /* Panel Header */
 .bottom-panel-header {
+  position: relative;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   height: 35px;
+  min-width: 0;
   background: var(--ui-canvas, #ffffff);
   border-bottom: 1px solid var(--ui-context-divider, #e6ebed);
   padding: 0 8px 0 12px;
@@ -18,6 +20,46 @@
     color 150ms ease;
 }
 
+.bottom-tabs-measure {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.bottom-panel-tabs-region {
+  flex: 1 1 auto;
+  min-width: 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bottom-panel-tabs-region[data-align="center"] {
+  justify-content: center;
+}
+
+.bottom-panel-tabs-region[data-align="right"] {
+  justify-content: flex-end;
+}
+
+.bottom-tabs-overflow-trigger {
+  flex-shrink: 0;
+}
+
+.bottom-panel-action-slot {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
 /* Panel Tabs (VS Code flat underline tabs) */
 .bottom-panel-header .inline-tabs,
 .bottom-panel-header .bottom-tabs {
@@ -26,7 +68,7 @@
   display: flex;
   align-items: stretch;
   gap: 4px;
-  overflow-x: auto;
+  overflow: hidden;
   scrollbar-width: none;
 }
 .bottom-panel-header .inline-tabs::-webkit-scrollbar,
@@ -162,6 +204,7 @@ button.navigator-button.panel-header-action {
   min-width: 24px !important;
   height: 24px !important;
   padding: 0 !important;
+  flex-shrink: 0 !important;
   border-radius: 4px !important;
   border: none !important;
   background: transparent !important;
@@ -427,6 +470,7 @@ button.navigator-button.terminal-header-session:hover {
 .panel-split-button {
   display: inline-flex !important;
   align-items: center !important;
+  flex-shrink: 0 !important;
   height: 24px !important;
   border-radius: 4px !important;
   background: transparent !important;
@@ -475,6 +519,7 @@ button.navigator-button.panel-split-chevron {
 .panel-actions-separator {
   width: 1px !important;
   height: 14px !important;
+  flex-shrink: 0 !important;
   background: var(--ui-chrome-divider, #dfe5e8) !important;
   margin: 0 4px !important;
   opacity: 1 !important;

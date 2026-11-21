@@ -87,6 +87,7 @@ export const chineseServiceErrors = new Map([
   ["Interactive terminals require macOS or Linux.", "交互式终端需要 macOS 或 Linux。"],
   ["Studio terminal authorization required.", "工作台终端需要授权。"],
   ["Studio terminal session limit reached.", "已达到工作台终端会话数上限。"],
+  ["Terminal is unavailable.", "终端不可用。"],
   ["Invalid terminal upgrade.", "终端连接升级请求无效。"],
   ["The terminal shell did not start.", "终端 Shell 尚未启动。"],
   ["The terminal shell could not be started.", "无法启动终端 Shell。"],

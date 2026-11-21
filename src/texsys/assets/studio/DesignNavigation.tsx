@@ -5,19 +5,21 @@ import {
   instantiateTemplateRequest,
 } from "./design-instantiation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { NavigatorMenu } from "./NavigatorMenu";
 import { ExplorerTree } from "./ExplorerTree";
 import { writeAgentContextDrag, type AgentContextReference } from "./agent-context";
 import {
   CatalogControls,
   CatalogGroups,
+  CatalogSections,
   groupByTag,
   matchesCatalog,
   tagFields,
   tagGroupings,
   type CatalogGroup,
   type CatalogRow,
+  type CatalogSection,
   type CatalogTags,
+  type CatalogViewOption,
 } from "./CatalogBrowser";
 import { localizeError, t } from "./i18n";
 import { LAYOUT_DEFINITION_DRAG, LAYOUT_OCCURRENCE_DRAG } from "./layout-model";
@@ -37,9 +39,11 @@ export type ModuleAsset = {
   source: string;
   fidelity: string;
 };
+export type DesignTier = "macro" | "cell" | "device";
 export type Definition = {
   name: string;
   file: string;
+  tier?: DesignTier;
   instances: Instance[];
   ports: Record<string, { kind: string; direction: string }>;
   behavior: { reference: string; parameters: Record<string, Binding> } | null;
@@ -180,15 +184,54 @@ function definitionOccurrences(index: DesignIndex, targetKey: string): string[][
   return matches;
 }
 
+const DESIGN_TIERS: { id: DesignTier; label: string; icon: string }[] = [
+  { id: "macro", label: "Macro", icon: "system" },
+  { id: "cell", label: "Cell", icon: "module" },
+  { id: "device", label: "Device", icon: "cube" },
+];
+
+function normalizeTier(value?: string): DesignTier | null {
+  const cleaned = value?.trim().toLowerCase();
+  return cleaned === "macro" || cleaned === "cell" || cleaned === "device" ? cleaned : null;
+}
+
+function tierIcon(tier: DesignTier) {
+  return tier === "macro" ? "system" : tier === "cell" ? "module" : "cube";
+}
+
+export function resolveDesignTier(
+  index: DesignIndex,
+  definitionKey: string | null,
+  libraryKind?: LibraryItem["kind"],
+  tags?: CatalogTags,
+): DesignTier {
+  const definition = definitionKey ? index.definitions[definitionKey] : undefined;
+  const explicit = normalizeTier(definition?.tier) ?? normalizeTier(tags?.tier?.[0]);
+  if (explicit) return explicit;
+  if (libraryKind === "devices" || libraryKind === "models") return "device";
+  if (libraryKind === "cells") return "cell";
+  if (definitionKey && definitionKey === index.root) return "macro";
+  if (!definition || definition.instances.length === 0) return "device";
+  const hasCompositeChild = definition.instances.some((child) => {
+    const childDef = child.definition ? index.definitions[child.definition] : undefined;
+    return Boolean(childDef && childDef.instances.length > 0);
+  });
+  return hasCompositeChild ? "macro" : "cell";
+}
+
 type DesignCatalogRow = CatalogRow & {
   selection: DesignSelection;
+  tier: DesignTier;
+  isRoot?: boolean;
   groupId: string;
   groupLabel: string;
+  typeGroupId: string;
+  typeGroupLabel: string;
   tags: CatalogTags;
   searchFields: string[];
 };
 
-function libraryCatalog(index: DesignIndex, byTag: boolean): DesignCatalogRow[] {
+function libraryCatalog(index: DesignIndex): DesignCatalogRow[] {
   const byDefinition = new Map(index.library.map((item) => [item.definition, item]));
   const sources = new Map(index.sources.map((source) => [source.id, source]));
   return index.library.map((item) => {
@@ -199,25 +242,34 @@ function libraryCatalog(index: DesignIndex, byTag: boolean): DesignCatalogRow[] 
     }
     const source = item.source ? sources.get(item.source) : undefined;
     const origin = source ? sourceLabel(source) : t("项目部件库");
+    const originShort = source ? source.name : t("本地");
     const scope = [origin, ...owners].join(" / ");
     const type = t(libraryLabels[item.kind]);
     const displayName = definition.module_package?.name ?? definition.name;
     const identifier = displayName !== definition.name ? definition.name : undefined;
+    const tier = resolveDesignTier(index, item.definition, item.kind, item.tags);
     return {
       id: item.definition,
       name: displayName,
-      detail: byTag ? [identifier, scope].filter(Boolean).join(" · ") : identifier,
-      icon: item.kind === "modules" ? "module" : "cube",
+      detail: [identifier, owners.length ? owners.join(" / ") : originShort]
+        .filter(Boolean)
+        .join(" · "),
+      icon: tierIcon(tier),
       selection: { definition: item.definition },
+      tier,
       groupId: (item.owner ?? item.source ?? "project") + ":" + item.kind,
       groupLabel: scope + " · " + type,
+      typeGroupId: item.kind,
+      typeGroupLabel: type,
       tags: item.tags,
       searchFields: [
         definition.name,
         definition.module_package?.name ?? "",
         definition.file,
         scope,
+        originShort,
         type,
+        tier,
         item.definition.split("#").at(-1) ?? "",
         definition.model?.model ?? "",
         definition.model?.manufacturer ?? "",
@@ -227,32 +279,68 @@ function libraryCatalog(index: DesignIndex, byTag: boolean): DesignCatalogRow[] 
   });
 }
 
-function instanceCatalog(index: DesignIndex, byTag: boolean): DesignCatalogRow[] {
+function instanceCatalog(index: DesignIndex): DesignCatalogRow[] {
   if (!index.root) return [];
-  const rootName = index.definitions[index.root].name;
+  const rootDef = index.definitions[index.root];
+  if (!rootDef) return [];
+  const rootName = rootDef.name;
+  const libraryKindByDef = new Map(index.library.map((item) => [item.definition, item.kind]));
   const rows: DesignCatalogRow[] = [];
+  const rootTags = index.instance_tags?.[rootName] ?? {};
+  const rootTier = resolveDesignTier(index, index.root, libraryKindByDef.get(index.root), rootTags);
+  rows.push({
+    id: rootName,
+    name: rootName,
+    detail: rootDef.instances.length
+      ? t("{0} 个子实例", { 0: rootDef.instances.length })
+      : t("系统入口"),
+    icon: tierIcon(rootTier),
+    selection: { occurrence: [] },
+    tier: rootTier,
+    isRoot: true,
+    groupId: rootName,
+    groupLabel: rootName,
+    typeGroupId: index.root,
+    typeGroupLabel: rootDef.module_package?.name ?? rootName,
+    tags: rootTags,
+    searchFields: [rootName, rootDef.file, rootTier],
+  });
   const ancestors = new Set<string>();
   function visit(key: string, parent: string[]) {
     if (ancestors.has(key)) return;
     ancestors.add(key);
     const parentPath = [rootName, ...parent].join(".");
-    for (const item of index.definitions[key].instances) {
+    const compactParent = parent.join(".");
+    for (const item of index.definitions[key]?.instances ?? []) {
       const occurrence = [...parent, item.name];
       const path = parentPath + "." + item.name;
       const definition = item.definition ? index.definitions[item.definition] : undefined;
       const typeLabel = definition?.module_package?.name ?? definition?.name ?? item.type;
+      const tags = index.instance_tags?.[path] ?? {};
+      const tier = resolveDesignTier(
+        index,
+        item.definition,
+        item.definition ? libraryKindByDef.get(item.definition) : undefined,
+        tags,
+      );
       rows.push({
         id: path,
         name: item.name,
-        detail: byTag ? `${parentPath} · ${typeLabel}` : typeLabel,
-        icon: definition?.instances.length ? "system" : "cube",
+        detail: compactParent ? `${compactParent} · ${typeLabel}` : typeLabel,
+        icon: tierIcon(tier),
         selection: { occurrence },
+        tier,
         groupId: parentPath,
         groupLabel: parentPath,
-        tags: index.instance_tags?.[path] ?? {},
+        typeGroupId: item.definition ?? item.type,
+        typeGroupLabel: typeLabel,
+        tags,
         searchFields: [
           path,
+          compactParent,
           item.type,
+          typeLabel,
+          tier,
           definition?.name ?? "",
           definition?.module_package?.name ?? "",
         ],
@@ -265,19 +353,48 @@ function instanceCatalog(index: DesignIndex, byTag: boolean): DesignCatalogRow[]
   return rows;
 }
 
-function catalogResults(rows: DesignCatalogRow[], query: string, grouping: string) {
-  const matching = rows.filter((row) =>
+function filterCatalogRows(rows: DesignCatalogRow[], query: string) {
+  if (!query.trim()) return rows;
+  return rows.filter((row) =>
     matchesCatalog(query, row.name, ...row.searchFields, ...tagFields(row.tags)),
   );
-  if (grouping.startsWith("tag:"))
-    return groupByTag(matching, grouping.slice(4), (row) => row.tags);
-  const groups = new Map<string, CatalogGroup<DesignCatalogRow>>();
-  for (const row of matching) {
-    const group = groups.get(row.groupId) ?? { id: row.groupId, label: row.groupLabel, items: [] };
-    group.items.push(row);
-    groups.set(row.groupId, group);
+}
+
+function groupCatalogRows(
+  rows: DesignCatalogRow[],
+  mode: "scope" | "types" | string,
+): CatalogGroup<DesignCatalogRow>[] {
+  if (mode.startsWith("tag:")) {
+    return groupByTag(rows, mode.slice(4), (row) => row.tags);
   }
-  return [...groups.values()];
+  const groups = new Map<string, CatalogGroup<DesignCatalogRow>>();
+  for (const row of rows) {
+    const id = mode === "types" ? row.typeGroupId : row.groupId;
+    const label = mode === "types" ? row.typeGroupLabel : row.groupLabel;
+    const group = groups.get(id) ?? { id, label, items: [] };
+    group.items.push(row);
+    groups.set(id, group);
+  }
+  const result = [...groups.values()];
+  if (mode === "types") {
+    result.sort((left, right) =>
+      left.label.localeCompare(right.label, undefined, { numeric: true }),
+    );
+  }
+  return result;
+}
+
+export function buildTierSections(
+  rows: DesignCatalogRow[],
+  libraryMode: boolean,
+): CatalogSection<DesignCatalogRow>[] {
+  return DESIGN_TIERS.map((tier) => ({
+    id: tier.id,
+    label: tier.label,
+    icon: tier.icon,
+    items: rows.filter((row) => row.tier === tier.id),
+    emptyHint: t(libraryMode ? "暂无该层级母版。" : "暂无该层级实例。"),
+  }));
 }
 
 export function DesignExplorer({
@@ -285,13 +402,11 @@ export function DesignExplorer({
   index,
   open,
   editTags,
-  openLayout,
 }: {
   mode: "library" | "instances";
   index: DesignIndex;
   open: OpenDesign;
   editTags?: () => void;
-  openLayout?: (path: string) => void;
 }) {
   const [expanded, setExpanded] = useState(() => {
     const firstSource = index.library.some((item) => !item.source && item.owner === null)
@@ -301,35 +416,94 @@ export function DesignExplorer({
   });
   const [selected, select] = useState("");
   const [query, setQuery] = useState("");
-  const [grouping, setGrouping] = useState("default");
+  const [activeView, setActiveView] = useState("tiers");
+  const [activeTag, setActiveTag] = useState<string | null>(null);
   const libraryMode = mode === "library";
-  const groupings = [
-    { id: "default", label: t(libraryMode ? "库来源" : "项目层级") },
-    ...(libraryMode
-      ? tagGroupings(
-          index.library.map((item) => item.tags),
-          ["discipline", "family"],
-        )
-      : tagGroupings(Object.values(index.instance_tags ?? {}), ["floor", "discipline", "lot"])),
-  ];
-  const activeGrouping = groupings.some((item) => item.id === grouping) ? grouping : "default";
-  const byTag = activeGrouping.startsWith("tag:");
-  const showResults = query.trim() !== "" || activeGrouping !== "default";
-  const rows = useMemo(
+  const views: CatalogViewOption[] = libraryMode
+    ? [
+        {
+          id: "tiers",
+          label: t("分层"),
+          icon: "layers",
+          title: t("按 Macro / Cell / Device 分层查看"),
+        },
+        {
+          id: "sources",
+          label: t("来源"),
+          icon: "library",
+          title: t("按部件库来源查看"),
+        },
+      ]
+    : [
+        {
+          id: "tiers",
+          label: t("分层"),
+          icon: "layers",
+          title: t("按 Macro / Cell / Device 分层查看"),
+        },
+        {
+          id: "hierarchy",
+          label: t("结构树"),
+          icon: "system",
+          title: t("按系统包含层级查看"),
+        },
+        {
+          id: "types",
+          label: t("类型"),
+          icon: "cube",
+          title: t("按母版类型聚合查看"),
+        },
+      ];
+  const resolvedView = views.some((item) => item.id === activeView) ? activeView : "tiers";
+  const tagOptions = useMemo(
     () =>
-      showResults
-        ? libraryMode
-          ? libraryCatalog(index, byTag)
-          : instanceCatalog(index, byTag)
-        : [],
-    [showResults, libraryMode, index, byTag],
+      libraryMode
+        ? tagGroupings(
+            index.library.map((item) => item.tags),
+            [],
+          )
+        : tagGroupings(Object.values(index.instance_tags ?? {}), []),
+    [libraryMode, index.library, index.instance_tags],
   );
-  const groups = catalogResults(rows, query, activeGrouping);
+  const resolvedTag =
+    activeTag && tagOptions.some((item) => item.id === activeTag) ? activeTag : null;
+  const hasQuery = query.trim() !== "";
+  const allRows = useMemo(
+    () => (libraryMode ? libraryCatalog(index) : instanceCatalog(index)),
+    [libraryMode, index],
+  );
+  const matchingRows = useMemo(() => filterCatalogRows(allRows, query), [allRows, query]);
+  const nonRootMatchingRows = useMemo(
+    () => matchingRows.filter((row) => !row.isRoot),
+    [matchingRows],
+  );
+  const tierSections = useMemo(
+    () => buildTierSections(matchingRows, libraryMode),
+    [matchingRows, libraryMode],
+  );
+  const groupedRows = useMemo(() => {
+    if (resolvedTag) {
+      const target = libraryMode ? matchingRows : nonRootMatchingRows;
+      return groupCatalogRows(target, resolvedTag);
+    }
+    if (!libraryMode && resolvedView === "types") {
+      return groupCatalogRows(nonRootMatchingRows, "types");
+    }
+    if (hasQuery && resolvedView !== "tiers") {
+      const target = libraryMode ? matchingRows : nonRootMatchingRows;
+      return groupCatalogRows(target, "scope");
+    }
+    return [];
+  }, [resolvedTag, libraryMode, resolvedView, hasQuery, matchingRows, nonRootMatchingRows]);
   const tagErrors = index.tag_errors.filter((error) =>
     error.startsWith(libraryMode ? "studio.library_tags" : "studio.instance_tags"),
   );
   const entries: TreeEntry[] = [];
   const destinations = new Map<string, { selection: DesignSelection; view?: DesignView }>();
+  const libraryKindByDef = useMemo(
+    () => new Map(index.library.map((item) => [item.definition, item.kind])),
+    [index.library],
+  );
 
   const append = (
     path: string,
@@ -361,10 +535,11 @@ export function DesignExplorer({
       const name = definition.module_package?.name ?? definition.name;
       const hasChildren =
         item.kind === "modules" && index.library.some((member) => member.owner === item.definition);
+      const tier = resolveDesignTier(index, item.definition, item.kind, item.tags);
       append(
         child,
         name,
-        item.kind === "modules" ? "module" : "cube",
+        tierIcon(tier),
         hasChildren ? () => appendLibrary(item.definition, child, source) : undefined,
         { selection: { definition: item.definition }, view: "model" },
         name === definition.name ? t(libraryLabels[item.kind]) : definition.name,
@@ -396,15 +571,20 @@ export function DesignExplorer({
   ) {
     const selection = { occurrence };
     const children = key ? (index.definitions[key]?.instances ?? []) : [];
+    const tier = resolveDesignTier(
+      index,
+      key,
+      key ? libraryKindByDef.get(key) : undefined,
+    );
     if (!key || ancestors.has(key) || !children.length) {
-      append(path, name, "cube", undefined, { selection }, detail);
+      append(path, name, tierIcon(tier), undefined, { selection }, detail);
       return;
     }
     const next = new Set([...ancestors, key]);
     append(
       path,
       name,
-      "system",
+      tierIcon(tier),
       () => {
         for (const child of children) {
           const childDef = child.definition ? index.definitions[child.definition] : undefined;
@@ -424,7 +604,8 @@ export function DesignExplorer({
     );
   }
 
-  if (mode === "library" && !showResults) {
+  const showTree = !resolvedTag && !hasQuery && (resolvedView === "sources" || resolvedView === "hierarchy");
+  if (libraryMode && showTree) {
     if (index.library.some((item) => !item.source && item.owner === null)) {
       appendSource("library", t("项目部件库"));
     }
@@ -433,10 +614,10 @@ export function DesignExplorer({
       appendSource(path, source.name, source);
     }
   }
-  if (mode === "instances" && !showResults && index.root) {
+  if (!libraryMode && showTree && index.root) {
     appendInstance("root", [], index.definitions[index.root].name, index.root, new Set());
   }
-  const layouts = index.layouts ?? [];
+
   function canDrag(selection?: DesignSelection) {
     if (!selection) return false;
     if ("occurrence" in selection) return selection.occurrence.length > 0;
@@ -464,27 +645,37 @@ export function DesignExplorer({
         writeAgentContextDrag(transfer, { kind: "file", path: parent.definition.file });
     }
   }
+
+  const showTiers = !resolvedTag && resolvedView === "tiers";
+  const hasAnyItems = libraryMode ? index.library.length > 0 : Boolean(index.root);
+  const matchCount = showTiers
+    ? matchingRows.length
+    : new Set(groupedRows.flatMap((group) => group.items.map((row) => row.id))).size;
+
+  const useTierPanes = hasAnyItems && showTiers && !(hasQuery && matchingRows.length === 0);
+
   return (
     <div className="core-object-browser">
       <CatalogControls
         searchLabel={t(libraryMode ? "搜索母版名称、型号或标签" : "搜索位号、母版或路径")}
-        countLabel={
-          showResults
-            ? t("{0} 个结果", {
-                0: new Set(groups.flatMap((group) => group.items.map((row) => row.id))).size,
-              })
-            : libraryMode
-              ? t("{0} 项", { 0: index.library.length })
-              : undefined
-        }
+        countLabel={hasQuery ? t("{0} 个结果", { 0: matchCount }) : undefined}
         query={query}
         setQuery={setQuery}
-        grouping={activeGrouping}
-        groupings={groupings}
-        setGrouping={setGrouping}
+        views={views}
+        activeView={resolvedView}
+        setActiveView={setActiveView}
+        tagOptions={tagOptions}
+        activeTag={resolvedTag}
+        setActiveTag={setActiveTag}
         onEditTags={editTags}
       />
-      <div className="core-object-browser-tree">
+      <div
+        className={
+          useTierPanes
+            ? "core-object-browser-tree core-object-browser-panes"
+            : "core-object-browser-tree"
+        }
+      >
         {libraryMode &&
           index.source_errors.map((error) => (
             <p className="core-hint" key={error.path} title={error.message}>
@@ -509,104 +700,77 @@ export function DesignExplorer({
             </ul>
           </details>
         )}
-        {showResults ? (
-          groups.length ? (
-            <CatalogGroups
-              key={activeGrouping + ":" + query.trim()}
-              label={t(libraryMode ? "母版搜索结果" : "实例搜索结果")}
-              groups={groups}
+        {!hasAnyItems ? (
+          <p className="core-hint">
+            {t(libraryMode ? "项目部件库中尚无定义。" : "尚无可读取的项目设计入口。")}
+          </p>
+        ) : showTiers ? (
+          hasQuery && matchingRows.length === 0 ? (
+            <div className="core-catalog-empty">
+              <Icon name="search" size={22} />
+              <p>{t(libraryMode ? "没有匹配的部件定义。" : "没有匹配的项目实例。")}</p>
+              <button className="core-design-link" onClick={() => setQuery("")}>
+                {t("清除搜索")}
+              </button>
+            </div>
+          ) : (
+            <CatalogSections
+              sections={tierSections}
+              searching={hasQuery}
               canDrag={(row) => canDrag(row.selection)}
               drag={(row, transfer) => drag(row.selection, transfer)}
               open={(row) => open(row.selection, "model")}
             />
-          ) : (
-            <div className="core-catalog-empty">
-              <Icon name="search" size={22} />
-              <p>{t(libraryMode ? "没有匹配的部件定义。" : "没有匹配的项目实例。")}</p>
-              {query && (
-                <button className="core-design-link" onClick={() => setQuery("")}>
-                  {t("清除搜索")}
-                </button>
-              )}
-            </div>
           )
-        ) : entries.length ? (
-          <ExplorerTree
-            label={t(mode === "library" ? "母版库" : "项目组成")}
-            entries={entries}
-            expanded={expanded}
-            selected={selected}
-            select={select}
-            isDraggable={(path) => canDrag(destinations.get(path)?.selection)}
-            onDragEntry={(path, transfer) => drag(destinations.get(path)?.selection, transfer)}
-            toggle={(path) =>
-              setExpanded((previous) => {
-                const next = new Set(previous);
-                if (next.has(path)) next.delete(path);
-                else next.add(path);
-                return next;
-              })
-            }
-            open={(path) => {
-              const item = destinations.get(path);
-              if (item) open(item.selection, item.view);
-            }}
+        ) : showTree ? (
+          entries.length ? (
+            <ExplorerTree
+              label={t(mode === "library" ? "母版库" : "项目组成")}
+              entries={entries}
+              expanded={expanded}
+              selected={selected}
+              select={select}
+              isDraggable={(path) => canDrag(destinations.get(path)?.selection)}
+              onDragEntry={(path, transfer) => drag(destinations.get(path)?.selection, transfer)}
+              toggle={(path) =>
+                setExpanded((previous) => {
+                  const next = new Set(previous);
+                  if (next.has(path)) next.delete(path);
+                  else next.add(path);
+                  return next;
+                })
+              }
+              open={(path) => {
+                const item = destinations.get(path);
+                if (item) open(item.selection, item.view);
+              }}
+            />
+          ) : (
+            <p className="core-hint">
+              {t(mode === "library" ? "项目部件库中尚无定义。" : "尚无可读取的项目设计入口。")}
+            </p>
+          )
+        ) : groupedRows.length ? (
+          <CatalogGroups
+            key={(resolvedTag ?? resolvedView) + ":" + query.trim()}
+            label={t(libraryMode ? "母版分组结果" : "实例分组结果")}
+            groups={groupedRows}
+            canDrag={(row) => canDrag(row.selection)}
+            drag={(row, transfer) => drag(row.selection, transfer)}
+            open={(row) => open(row.selection, "model")}
           />
         ) : (
-          <p className="core-hint">
-            {t(mode === "library" ? "项目部件库中尚无定义。" : "尚无可读取的项目设计入口。")}
-          </p>
+          <div className="core-catalog-empty">
+            <Icon name="search" size={22} />
+            <p>{t(libraryMode ? "没有匹配的部件定义。" : "没有匹配的项目实例。")}</p>
+            {query && (
+              <button className="core-design-link" onClick={() => setQuery("")}>
+                {t("清除搜索")}
+              </button>
+            )}
+          </div>
         )}
       </div>
-      {(index.root || layouts.length > 0) && openLayout && (
-        <div className="core-catalog-layouts">
-          {layouts.length > 1 ? (
-            <NavigatorMenu
-              label={t("打开布局图")}
-              direction="auto"
-              triggerClassName="core-catalog-layout-trigger"
-              triggerIcon={
-                <>
-                  <Icon name="grid" size={16} />
-                  <span>{t("打开布局图")}</span>
-                  <Icon name="chevron" size={12} />
-                </>
-              }
-              items={layouts.map((layout) => ({
-                label: layout.file,
-                icon: "grid",
-                run: () => openLayout(layout.file),
-              }))}
-            />
-          ) : layouts.length === 1 ? (
-            <button
-              className="core-catalog-layout-trigger"
-              title={layouts[0].file}
-              onClick={() => openLayout(layouts[0].file)}
-            >
-              <Icon name="grid" size={16} />
-              <span>{t("打开布局图")}</span>
-              <Icon name="forward" size={13} />
-            </button>
-          ) : (
-            <button
-              className="core-catalog-layout-trigger"
-              onClick={() => open({ occurrence: [] }, "layout-source")}
-            >
-              <Icon name="grid" size={16} />
-              <span>{t("创建布局源")}</span>
-              <Icon name="plus" size={13} />
-            </button>
-          )}
-          <small>
-            {t(
-              libraryMode
-                ? "将母版拖入布局图，创建并放置实例。"
-                : "将已有实例拖入布局图，放置或定位设备。",
-            )}
-          </small>
-        </div>
-      )}
     </div>
   );
 }

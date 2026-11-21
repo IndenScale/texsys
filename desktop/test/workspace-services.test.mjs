@@ -245,9 +245,10 @@ test("replacement previews reject scope/content drift and retain named captures 
   assert.equal(await disk(ctx, "b"), "P-88");
   await put(ctx, "many", "a ".repeat(1001));
   const search = await handleSearch(ctx, "search.query", { q: "a", include: "many" });
-  assert(search.truncated);
-  assert.equal(search.matches.length, 1000);
-  await assert.rejects(replace({ query: "a", replacement: "b", paths: ["many"] }), /超过上限/);
+  assert.equal(search.truncated, false);
+  assert.equal(search.matches.length, 1001);
+  const bigPlan = await replace({ query: "a", replacement: "b", paths: ["many"] });
+  assert.equal(bigPlan.count, 1001);
 });
 test("Git snapshot protects index/worktree, scopes nested project and enforces distribution exclusions", async (t) => {
   const ctx = await repo(t);
@@ -460,6 +461,51 @@ test(
     t.after(() => terminal.close());
     assert.equal(await done, 7);
     assert.match(output, /27 90/);
+  },
+);
+
+test(
+  "openPty works without an open workspace folder and defaults cwd to home directory",
+  { timeout: 10000, skip: !["linux", "darwin"].includes(process.platform) },
+  async (t) => {
+    const fakeHome = await fs.realpath(
+      await fs.mkdtemp(path.join(os.tmpdir(), "texsys-empty-pty-home-")),
+    );
+    const originalHome = process.env.HOME;
+    process.env.HOME = fakeHome;
+    t.after(async () => {
+      if (originalHome !== undefined) process.env.HOME = originalHome;
+      else delete process.env.HOME;
+      await fs.rm(fakeHome, { recursive: true, force: true });
+    });
+    let ready,
+      finish,
+      output = "",
+      terminal;
+    const done = new Promise((resolve) => {
+      finish = resolve;
+    });
+    terminal = await openPty(
+      { root: null },
+      {
+        shell: "bash",
+        cols: 80,
+        rows: 24,
+        command: "pwd -P; exit 0",
+      },
+      (event) => {
+        if (event.type === "ready") ready = event;
+        if (event.type === "data") {
+          output += Buffer.from(event.bytes).toString();
+          terminal.ack(event.bytes.length);
+        }
+        if (event.type === "exit") finish(event.code);
+      },
+    );
+    t.after(() => terminal.close());
+    assert.equal(await done, 0);
+    assert.equal(ready.cwd, fakeHome);
+    assert.match(output, new RegExp(fakeHome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   },
 );
 

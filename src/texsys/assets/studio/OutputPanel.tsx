@@ -211,15 +211,12 @@ export function useOutputPanelState({
     notify?.(t("已导入日志：{name}", { name: picked.name }));
   }, [notify]);
 
-  const createCompoundChannel = useCallback(
-    (name: string, sourceIds: string[]) => {
-      const trimmed = name.trim();
-      if (!trimmed || sourceIds.length < 2) return;
-      outputStore.addCompoundChannel(trimmed, sourceIds);
-      setCompoundDialogOpen(false);
-    },
-    [],
-  );
+  const createCompoundChannel = useCallback((name: string, sourceIds: string[]) => {
+    const trimmed = name.trim();
+    if (!trimmed || sourceIds.length < 2) return;
+    outputStore.addCompoundChannel(trimmed, sourceIds);
+    setCompoundDialogOpen(false);
+  }, []);
 
   const channelMenuItems: NavigatorMenuItem[] = useMemo(() => {
     const topGroup = channels.filter((channel) => channel.group !== "builtin");
@@ -301,90 +298,141 @@ export function useOutputPanelState({
   };
 }
 
-export function OutputToolbar({ state }: { state: OutputPanelState }) {
+export function OutputToolbar({
+  state,
+  hiddenActions,
+}: {
+  state: OutputPanelState;
+  hiddenActions?: ReadonlySet<string>;
+}) {
+  const hideFilter = Boolean(hiddenActions?.has("filter"));
+  const hideChannel = Boolean(hiddenActions?.has("channel"));
+  const hideClear = Boolean(hiddenActions?.has("clear"));
+  const hideLock = Boolean(hiddenActions?.has("lock"));
+
+  const overflowPrefix: NavigatorMenuItem[] = [];
+  if (hideChannel) {
+    overflowPrefix.push({
+      label: t("选择输出通道"),
+      submenu: state.channelMenuItems,
+    });
+  }
+  if (hideClear) {
+    overflowPrefix.push({
+      label: t("清空输出"),
+      run: state.clearActiveChannel,
+    });
+  }
+  if (hideLock) {
+    overflowPrefix.push({
+      label: state.scrollLocked ? t("解锁输出滚动") : t("锁定输出滚动"),
+      checked: state.scrollLocked,
+      checkbox: true,
+      run: state.toggleScrollLocked,
+    });
+  }
+
+  const combinedMoreItems: NavigatorMenuItem[] =
+    overflowPrefix.length > 0
+      ? [
+          ...overflowPrefix,
+          ...state.moreMenuItems.map((item, index) =>
+            index === 0 ? { ...item, separator: true } : item,
+          ),
+        ]
+      : state.moreMenuItems;
+
   return (
     <>
-      <div className="output-filter-box">
-        <input
-          type="text"
-          className="output-filter-input"
-          value={state.filter}
-          onChange={(event) => state.setFilter(event.target.value)}
-          placeholder={t("筛选器")}
-          aria-label={t("筛选输出")}
+      {!hideFilter && (
+        <div className="output-filter-box" data-action-id="output:filter">
+          <input
+            type="text"
+            className="output-filter-input"
+            value={state.filter}
+            onChange={(event) => state.setFilter(event.target.value)}
+            placeholder={t("筛选器")}
+            aria-label={t("筛选输出")}
+          />
+          {state.filter && (
+            <button
+              type="button"
+              className="output-filter-clear"
+              title={t("清除筛选")}
+              aria-label={t("清除筛选")}
+              onClick={() => state.setFilter("")}
+            >
+              <Icon name="close" size={12} strokeWidth={1.7} />
+            </button>
+          )}
+        </div>
+      )}
+
+      {!hideChannel && (
+        <span className="bottom-panel-action-slot" data-action-id="output:channel">
+          <NavigatorMenu
+            label={t("选择输出通道")}
+            title={state.activeLabel}
+            items={state.channelMenuItems}
+            placement="start"
+            direction="auto"
+            triggerClassName="output-channel-select"
+            menuClassName="output-channel-menu"
+            triggerIcon={
+              <>
+                <span className="output-channel-select-label">{state.activeLabel}</span>
+                <Icon name="chevron-down" size={13} strokeWidth={1.6} />
+              </>
+            }
+          />
+        </span>
+      )}
+
+      {!hideClear && (
+        <button
+          type="button"
+          className="panel-header-action"
+          data-action-id="output:clear"
+          title={t("清空输出")}
+          aria-label={t("清空输出")}
+          onClick={state.clearActiveChannel}
+        >
+          <Icon name="clear-search" size={15} strokeWidth={1.6} />
+        </button>
+      )}
+
+      {!hideLock && (
+        <button
+          type="button"
+          className={`panel-header-action${state.scrollLocked ? " is-active" : ""}`}
+          data-action-id="output:lock"
+          title={state.scrollLocked ? t("解锁输出滚动") : t("锁定输出滚动")}
+          aria-label={state.scrollLocked ? t("解锁输出滚动") : t("锁定输出滚动")}
+          aria-pressed={state.scrollLocked}
+          onClick={state.toggleScrollLocked}
+        >
+          <Icon name="lock" size={14} strokeWidth={1.6} />
+        </button>
+      )}
+
+      <span className="bottom-panel-action-slot" data-action-id="output:more">
+        <NavigatorMenu
+          label={t("更多操作…")}
+          title={t("更多操作…")}
+          items={combinedMoreItems}
+          placement="end"
+          direction="auto"
+          triggerClassName="panel-header-action"
+          triggerIcon={<Icon name="more" size={16} strokeWidth={1.5} />}
         />
-        {state.filter && (
-          <button
-            type="button"
-            className="output-filter-clear"
-            title={t("清除筛选")}
-            aria-label={t("清除筛选")}
-            onClick={() => state.setFilter("")}
-          >
-            <Icon name="close" size={12} strokeWidth={1.7} />
-          </button>
-        )}
-      </div>
+      </span>
 
-      <NavigatorMenu
-        label={t("选择输出通道")}
-        title={state.activeLabel}
-        items={state.channelMenuItems}
-        placement="start"
-        direction="auto"
-        triggerClassName="output-channel-select"
-        menuClassName="output-channel-menu"
-        triggerIcon={
-          <>
-            <span className="output-channel-select-label">{state.activeLabel}</span>
-            <Icon name="chevron-down" size={13} strokeWidth={1.6} />
-          </>
-        }
-      />
-
-      <button
-        type="button"
-        className="panel-header-action"
-        title={t("清空输出")}
-        aria-label={t("清空输出")}
-        onClick={state.clearActiveChannel}
-      >
-        <Icon name="clear-search" size={15} strokeWidth={1.6} />
-      </button>
-
-      <button
-        type="button"
-        className={`panel-header-action${state.scrollLocked ? " is-active" : ""}`}
-        title={state.scrollLocked ? t("解锁输出滚动") : t("锁定输出滚动")}
-        aria-label={state.scrollLocked ? t("解锁输出滚动") : t("锁定输出滚动")}
-        aria-pressed={state.scrollLocked}
-        onClick={state.toggleScrollLocked}
-      >
-        <Icon name="lock" size={14} strokeWidth={1.6} />
-      </button>
-
-      <NavigatorMenu
-        label={t("更多操作…")}
-        title={t("更多操作…")}
-        items={state.moreMenuItems}
-        placement="end"
-        direction="auto"
-        triggerClassName="panel-header-action"
-        triggerIcon={<Icon name="more" size={16} strokeWidth={1.5} />}
-      />
-
-      <div className="panel-actions-separator" aria-hidden="true" />
+      <div className="panel-actions-separator" data-action-id="output:sep" aria-hidden="true" />
     </>
   );
 }
 
-export function OutputViewport({
-  state,
-  fontSize,
-}: {
-  state: OutputPanelState;
-  fontSize: number;
-}) {
+export function OutputViewport({ state, fontSize }: { state: OutputPanelState; fontSize: number }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [contextPoint, setContextPoint] = useState<{ x: number; y: number } | null>(null);
 
@@ -465,10 +513,7 @@ export function OutputViewport({
         {hasFilteredLines ? (
           <div className="output-lines">
             {state.filteredLines.map((line, index) => (
-              <div
-                key={line.id}
-                className={`output-line${line.level ? ` is-${line.level}` : ""}`}
-              >
+              <div key={line.id} className={`output-line${line.level ? ` is-${line.level}` : ""}`}>
                 <span className="output-line-number" aria-hidden="true">
                   {index + 1}
                 </span>
@@ -545,9 +590,7 @@ function CompoundLogDialog({
     () => channels.filter((channel) => channel.group === "compound").length,
     [channels],
   );
-  const [name, setName] = useState(
-    t("复合日志 {index}", { index: existingCompoundCount + 1 }),
-  );
+  const [name, setName] = useState(t("复合日志 {index}", { index: existingCompoundCount + 1 }));
   const [selectedIds, setSelectedIds] = useState<string[]>(() =>
     selectable.slice(0, 2).map((channel) => channel.id),
   );

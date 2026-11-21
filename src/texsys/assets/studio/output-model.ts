@@ -21,7 +21,7 @@ export type OutputChannel = {
   sourceIds?: string[];
 };
 
-const MAX_LINES_PER_CHANNEL = 5000;
+const MAX_LINES_PER_CHANNEL = 50000;
 
 const TIMESTAMP_PREFIX_RE =
   /^(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?|\[\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?\]|\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?)\s+/;

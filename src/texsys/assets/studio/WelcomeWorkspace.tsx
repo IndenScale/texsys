@@ -1,8 +1,9 @@
-import React, { useId, useEffect, useImperativeHandle, useRef, useState } from "react";
+import React, { useId, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { ActivityBar, WorkbenchLayout } from "./atomstudio/Layout";
 import { WorkspaceTabStrip } from "./atomstudio/WorkspaceTabs";
 import { WorkbenchBottomPanel } from "./BottomPanel";
-import { coreItems, coreSidebarTitles, isCoreActivity, type Activity } from "./CoreWorkspace";
+import { useCodeSearch } from "./CodeSearch";
+import { coreItems, coreSidebarTitles, isCoreActivity } from "./CoreWorkspace";
 import { EditorGroupSurface } from "./EditorGroupSurface";
 import { EditorGroupLayout, useEditorGroupLayout } from "./EditorGroupLayout";
 import {
@@ -35,7 +36,17 @@ import { Settings, type TitlebarSettings } from "./Settings";
 import { useUserPreferences } from "./user-preferences";
 import { EmptyEditorArea } from "./EmptyEditorArea";
 import { editorGroupLockItem, editorGroupMenuItems } from "./editor-group-menu";
-import { ExplorerSideSections } from "./ExplorerSideSections";
+import { OutlineView } from "./OutlineView";
+import {
+  SidePane,
+  SidePaneContainer,
+  SideWelcomeGuide,
+  type SidePaneDescriptor,
+} from "./SidePaneView";
+import { useExtensionActivity, type ExtensionDocument } from "./ExtensionActivity";
+import { readLibraryFolders, saveLibraryFolders } from "./LibraryFolders";
+import { CloneRepositoryDialog, StudioDocs } from "./StudioDocs";
+import type { DocsTopicId } from "./studio-docs-data";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
 import { NavigatorPage, NavigatorPanel } from "./NavigatorPanel";
 import { AgentPanel } from "./AgentPanel";
@@ -52,6 +63,7 @@ import type { StudioLayout, WorkbenchProps } from "./sdk";
 import { Icon } from "./ui";
 import { getStudioHost } from "./studio-host";
 import type { LocalEntry, LocalFile, RecentLocalEntry } from "./workspace-host";
+import type { SearchMatch } from "./workspace-model";
 import "./welcome-workspace.css";
 
 export type WelcomeEditorState = {
@@ -69,18 +81,14 @@ type LocalDocument = {
   value: string;
   saved: string;
   handle?: LocalFile;
+  location?: SearchMatch;
 };
 const noAction = () => {};
 const welcomeId = "welcome";
 const settingsId = "settings";
+const extensionDocId = "\0extension-details";
+const docsId = "\0tex-studio-docs";
 const macKeys = /Mac|iPhone|iPad/.test(navigator.platform);
-const activityEmptyHints: Record<Exclude<Activity, "explorer">, string> = {
-  search: "全文搜索在打开项目后可用。",
-  scm: "源代码管理在打开项目后可用。",
-  extensions: "扩展管理在打开项目后可用。",
-  library: "部件库在打开项目后可用。",
-  instances: "项目实例在打开项目后可用。",
-};
 
 export function WelcomeWorkspace({
   ref,
@@ -149,6 +157,21 @@ export function WelcomeWorkspace({
   const [recents, setRecents] = useState<RecentLocalEntry[]>([]);
   const [focusRecent, setFocusRecent] = useState(0);
   const [workspaceOpen, setWorkspaceOpen] = useState(true);
+  const [outlineOpen, setOutlineOpen] = useState(false);
+  const [timelineOpen, setTimelineOpen] = useState(false);
+  const [extensionDoc, setExtensionDoc] = useState<ExtensionDocument>();
+  const [libraryFolders, setLibraryFolders] = useState(readLibraryFolders);
+  const [libraryFolderDraft, setLibraryFolderDraft] = useState("");
+  const [libraryGuideOpen, setLibraryGuideOpen] = useState(true);
+  const [libraryLocalOpen, setLibraryLocalOpen] = useState(true);
+  const [instancesGuideOpen, setInstancesGuideOpen] = useState(true);
+  const [welcomeTierOpen, setWelcomeTierOpen] = useState<Record<"macro" | "cell" | "device", boolean>>({
+    macro: false,
+    cell: false,
+    device: false,
+  });
+  const [docsTopic, setDocsTopic] = useState<DocsTopicId>("getting-started");
+  const [cloneDialogOpen, setCloneDialogOpen] = useState(false);
   const recentSection = useRef<HTMLElement>(null);
   const models = useRef<SourceModels>(new Map());
   const sequence = useRef(0);
@@ -175,14 +198,109 @@ export function WelcomeWorkspace({
   const editorGroupSignature = editorGroups.join();
 
   const editorTitle =
-    active === welcomeId ? t("欢迎") : active === settingsId ? t("设置") : current?.name;
+    active === welcomeId
+      ? t("欢迎")
+      : active === settingsId
+        ? t("设置")
+        : active === docsId
+          ? t("Tex Studio 文档")
+          : current?.name;
   const sidebarActivity = layout.sidebarActivity ?? "explorer";
   const activity = isCoreActivity(sidebarActivity) ? sidebarActivity : "explorer";
+  const searchInput = useRef<HTMLInputElement>(null);
+  const openSearchDocuments = useMemo(
+    () =>
+      documents.map((doc) => ({
+        path: doc.id,
+        name: doc.name,
+        content: doc.value,
+        dirty: doc.value !== doc.saved,
+      })),
+    [documents],
+  );
+  const codeSearch = useCodeSearch({
+    hasWorkspace: false,
+    inputRef: searchInput,
+    openDocuments: openSearchDocuments,
+    onOpenFile: (path, match) => {
+      if (match) {
+        setDocuments((previous) =>
+          previous.map((item) => (item.id === path ? { ...item, location: { ...match } } : item)),
+        );
+      }
+      const target = openGroup(path);
+      setActive(path, target);
+      focusGroup(target);
+    },
+    onOpenFolder: openProject,
+    onReplaceOpenDocument: (path, content) => {
+      setGroups((previous) =>
+        previous.map((item) => ({
+          ...item,
+          views: item.views.map((view) =>
+            view.path === path && view.transient ? { ...view, transient: false } : view,
+          ),
+        })),
+      );
+      setDocuments((previous) =>
+        previous.map((item) => (item.id === path ? { ...item, value: content } : item)),
+      );
+    },
+    notify,
+  });
+  const extensions = useExtensionActivity({
+    active: activity === "extensions" && layout.sidebarOpen,
+    api,
+    layout,
+    changeLayout,
+    notify,
+    plugins: [],
+    activeDocument: group.activePath === extensionDocId ? extensionDoc : undefined,
+    openDocument: (extension) => {
+      setExtensionDoc(extension);
+      setActive(extensionDocId, primaryEditorGroup);
+      focusGroup(primaryEditorGroup);
+    },
+    recommendInWorkspace: async () => {
+      throw new Error(t("打开文件夹后可添加工作区扩展建议。"));
+    },
+  });
+  const addLocalLibraryFolder = () => {
+    const trimmed = libraryFolderDraft.trim();
+    if (!trimmed) return;
+    if (libraryFolders.includes(trimmed)) {
+      setLibraryFolderDraft("");
+      return;
+    }
+    const next = [...libraryFolders, trimmed].slice(0, 16);
+    saveLibraryFolders(next);
+    setLibraryFolders(next);
+    setLibraryFolderDraft("");
+    notify(t("已添加外部库目录：{0}", { 0: trimmed }));
+  };
+  const removeLocalLibraryFolder = (target: string) => {
+    const next = libraryFolders.filter((item) => item !== target);
+    saveLibraryFolders(next);
+    setLibraryFolders(next);
+  };
+  const openDocs = (topic: DocsTopicId = "getting-started") => {
+    setDocsTopic(topic);
+    setActive(docsId, primaryEditorGroup);
+    focusGroup(primaryEditorGroup);
+  };
+  const requestCloneRepository = () => {
+    if (!getStudioHost().workspace.cloneRepository) {
+      notify(t("当前运行环境不支持直接克隆仓库，请在终端运行 git clone 后打开文件夹。"), true);
+      return;
+    }
+    setCloneDialogOpen(true);
+  };
   const lastActivityRequest = useRef(0);
   useEffect(() => {
     if (!activityRequest || activityRequest.token === lastActivityRequest.current) return;
     lastActivityRequest.current = activityRequest.token;
     changeLayout({ sidebarOpen: true, sidebarActivity: activityRequest.id });
+    if (activityRequest.id === "search") codeSearch.focus(activityRequest.replace);
   }, [activityRequest, changeLayout]);
 
   useEffect(() => {
@@ -552,16 +670,32 @@ export function WelcomeWorkspace({
   function tabsFor(group: EditorGroup) {
     return orderedEditorViews(group.views).flatMap((view) => {
       const doc = documents.find((item) => item.id === view.path);
-      const special = view.path === welcomeId || view.path === settingsId;
+      const isExtension = view.path === extensionDocId && Boolean(extensionDoc);
+      const isDocs = view.path === docsId;
+      const special = view.path === welcomeId || view.path === settingsId || isExtension || isDocs;
       if (!doc && !special) return [];
-      const label = doc?.name ?? t(view.path === welcomeId ? "欢迎" : "设置");
+      const label =
+        doc?.name ??
+        (isExtension
+          ? (extensionDoc?.entry.name ?? t("扩展"))
+          : isDocs
+            ? t("Tex Studio 文档")
+            : t(view.path === welcomeId ? "欢迎" : "设置"));
       return [
         {
           id: view.path,
           label,
           view,
           doc,
-          icon: doc ? "file" : view.path === welcomeId ? "sparkles" : "settings",
+          icon: doc
+            ? "file"
+            : isExtension
+              ? "extensions"
+              : isDocs
+                ? "library"
+                : view.path === welcomeId
+                  ? "sparkles"
+                  : "settings",
           focused: group.activePath === view.path,
           dirty: !!doc && doc.value !== doc.saved,
           pinned: view.pinned,
@@ -825,6 +959,15 @@ export function WelcomeWorkspace({
     if (group.activePath === welcomeId) return renderWelcome(group);
     if (group.activePath === settingsId)
       return <Settings api={api} titlebar={titlebarSettings} categoryRequest={settingsRequest} />;
+    if (group.activePath === docsId)
+      return <StudioDocs topicId={docsTopic} onSelectTopic={setDocsTopic} />;
+    if (group.activePath === extensionDocId && extensionDoc) {
+      return extensions.renderDocument(extensionDoc, (version) =>
+        setExtensionDoc((previous) =>
+          previous ? { ...previous, version, intent: undefined } : previous,
+        ),
+      );
+    }
     const doc = documents.find((item) => item.id === group.activePath);
     if (!doc)
       return <EmptyEditorArea className="welcome-no-editor" items={emptyGroupMenu(group)} />;
@@ -856,6 +999,7 @@ export function WelcomeWorkspace({
             path={path}
             viewId={group.id}
             value={doc.value}
+            location={doc.location}
             models={models.current}
             visible
             onChange={changeContent}
@@ -871,7 +1015,8 @@ export function WelcomeWorkspace({
   }
 
   return (
-    <WorkbenchLayout
+    <>
+      <WorkbenchLayout
       layout={layout}
       change={changeLayout}
       activity={
@@ -891,76 +1036,383 @@ export function WelcomeWorkspace({
           actions={
             activity === "explorer" ? (
               <NavigatorMenu label={t("资源管理器更多操作")} items={explorerViewItems} />
+            ) : activity === "search" ? (
+              codeSearch.actions
+            ) : activity === "extensions" ? (
+              extensions.actions
             ) : undefined
           }
+          headingProps={activity === "extensions" ? extensions.headingProps : undefined}
         >
           <NavigatorPage hidden={activity !== "explorer"} aria-label={t("资源管理器内容")}>
             <div className="welcome-explorer">
-              {showFolders && (
-                <>
-                  <div className="core-workspace-heading">
-                    <button
-                      className="core-workspace-toggle"
-                      aria-expanded={workspaceOpen}
-                      onClick={() => setWorkspaceOpen(!workspaceOpen)}
-                    >
-                      <span className="core-tree-twistie" aria-hidden="true">
-                        <Icon name="chevron" size={12} expanded={workspaceOpen} />
-                      </span>
-                      <span>{t("无打开的文件夹")}</span>
-                    </button>
-                  </div>
-                  {workspaceOpen && (
-                    <>
-                      <p className="welcome-explorer-note">{t("尚未打开文件夹")}</p>
-                      <div className="welcome-explorer-actions">
-                        <button className="core-primary" disabled={busy} onClick={openFolder}>
-                          {t("打开文件夹")}
-                        </button>
-                        <button className="core-primary" onClick={showRecents}>
-                          {t("打开最近的文件")}
-                        </button>
-                      </div>
-                    </>
-                  )}
-                </>
-              )}
-              <ExplorerSideSections
-                showOutline={showOutline}
-                showTimeline={showTimeline}
-                activeDocument={
-                  current && active !== welcomeId
-                    ? { name: current.name, value: current.value }
-                    : undefined
-                }
-                cursor={cursor}
-                onNavigate={(range) => {
-                  if (current)
-                    revealSourceOutline(
-                      current.id + "/" + current.name,
-                      models.current,
-                      range,
-                      group.id,
-                    );
+              <SidePaneContainer
+                panes={[
+                  ...(showFolders
+                    ? [
+                        {
+                          id: "workspace",
+                          title: t("无打开的文件夹"),
+                          open: workspaceOpen,
+                          onOpenChange: setWorkspaceOpen,
+                          defaultWeight: 3,
+                          minBodyHeight: 72,
+                          body: (
+                            <SideWelcomeGuide
+                              blocks={[
+                                { kind: "text", content: t("尚未打开文件夹。") },
+                                {
+                                  kind: "button",
+                                  label: t("打开文件夹"),
+                                  onClick: openFolder,
+                                  disabled: busy,
+                                  primary: true,
+                                },
+                                { kind: "text", content: t("可以在本地克隆仓库。") },
+                                {
+                                  kind: "button",
+                                  label: t("克隆仓库"),
+                                  onClick: requestCloneRepository,
+                                  disabled: busy,
+                                  primary: true,
+                                },
+                                {
+                                  kind: "text",
+                                  muted: true,
+                                  content: (
+                                    <>
+                                      {t("若要详细了解如何在 Tex Studio 中使用 Git 和源代码管理，请")}
+                                      <button
+                                        type="button"
+                                        className="side-welcome-doc-link"
+                                        onClick={() => openDocs("git")}
+                                      >
+                                        {t("参阅我们的文档")}
+                                      </button>
+                                      {t("。")}
+                                    </>
+                                  ),
+                                },
+                              ]}
+                            />
+                          ),
+                        } satisfies SidePaneDescriptor,
+                      ]
+                    : []),
+                  ...(showOutline
+                    ? [
+                        {
+                          id: "outline",
+                          title: t("大纲"),
+                          open: outlineOpen,
+                          onOpenChange: setOutlineOpen,
+                          preferredHeight: layout.outlineHeight ?? 260,
+                          minBodyHeight: 48,
+                          renderPane: (controls) => (
+                            <OutlineView
+                              document={
+                                current && active !== welcomeId
+                                  ? { name: current.name, value: current.value }
+                                  : undefined
+                              }
+                              cursor={cursor}
+                              onNavigate={(range) => {
+                                if (current)
+                                  revealSourceOutline(
+                                    current.id + "/" + current.name,
+                                    models.current,
+                                    range,
+                                    group.id,
+                                  );
+                              }}
+                              {...controls}
+                            />
+                          ),
+                        } satisfies SidePaneDescriptor,
+                      ]
+                    : []),
+                  ...(showTimeline
+                    ? [
+                        {
+                          id: "timeline",
+                          title: t("时间线"),
+                          open: timelineOpen,
+                          onOpenChange: setTimelineOpen,
+                          preferredHeight: layout.timelineHeight ?? 160,
+                          minBodyHeight: 48,
+                          renderPane: (controls) => (
+                            <SidePane
+                              id="timeline"
+                              className="welcome-side-section welcome-timeline-section"
+                              bodyClassName="timeline-body"
+                              title={t("时间线")}
+                              open={controls.open}
+                              onOpenChange={controls.onOpenChange}
+                              bodyHeight={controls.bodyHeight}
+                            >
+                              <p className="core-hint">{t("打开文件后可查看时间线。")}</p>
+                            </SidePane>
+                          ),
+                        } satisfies SidePaneDescriptor,
+                      ]
+                    : []),
+                ]}
+                onCommitHeights={(committed) => {
+                  if (committed.outline !== undefined || committed.timeline !== undefined) {
+                    changeLayout({
+                      ...(committed.outline !== undefined
+                        ? { outlineHeight: committed.outline }
+                        : {}),
+                      ...(committed.timeline !== undefined
+                        ? { timelineHeight: committed.timeline }
+                        : {}),
+                    });
+                  }
                 }}
-                initialHeights={{ outline: layout.outlineHeight, timeline: layout.timelineHeight }}
-                onCommit={(heights) =>
-                  changeLayout({ outlineHeight: heights.outline, timelineHeight: heights.timeline })
-                }
               />
             </div>
           </NavigatorPage>
-          {(Object.keys(activityEmptyHints) as Exclude<Activity, "explorer">[]).map((id) => (
-            <NavigatorPage key={id} hidden={activity !== id} aria-label={t(coreSidebarTitles[id])}>
-              <div className="core-scm-empty">
-                <Icon name={coreItems.find((item) => item.id === id)?.icon ?? "files"} size={26} />
-                <p>{t(activityEmptyHints[id])}</p>
-                <button className="core-primary" onClick={openProject}>
-                  {t("打开文件夹…")}
-                </button>
-              </div>
-            </NavigatorPage>
-          ))}
+          <NavigatorPage hidden={activity !== "search"} aria-label={t("搜索内容")}>
+            {codeSearch.sidebar}
+          </NavigatorPage>
+          <NavigatorPage hidden={activity !== "scm"} aria-label={t("源代码管理")}>
+            <SideWelcomeGuide
+              blocks={[
+                {
+                  kind: "text",
+                  content: t("为了使用 Git 功能，可打开包含 Git 仓库的文件夹或从 URL 克隆。"),
+                },
+                {
+                  kind: "button",
+                  label: t("打开文件夹"),
+                  onClick: openFolder,
+                  disabled: busy,
+                  primary: true,
+                },
+                {
+                  kind: "button",
+                  label: t("克隆仓库"),
+                  onClick: requestCloneRepository,
+                  disabled: busy,
+                  primary: true,
+                },
+                {
+                  kind: "text",
+                  muted: true,
+                  content: (
+                    <>
+                      {t("若要详细了解如何在 Tex Studio 中使用 Git 和源代码管理，请")}
+                      <button
+                        type="button"
+                        className="side-welcome-doc-link"
+                        onClick={() => openDocs("git")}
+                      >
+                        {t("参阅我们的文档")}
+                      </button>
+                      {t("。")}
+                    </>
+                  ),
+                },
+              ]}
+            />
+          </NavigatorPage>
+          {extensions.page}
+          <NavigatorPage hidden={activity !== "library"} aria-label={t("母版库")}>
+            <div className="welcome-explorer">
+              <SidePaneContainer
+                panes={[
+                  {
+                    id: "library-guide",
+                    title: t("无打开的项目"),
+                    open: libraryGuideOpen,
+                    onOpenChange: setLibraryGuideOpen,
+                    defaultWeight: 2,
+                    minBodyHeight: 140,
+                    body: (
+                      <SideWelcomeGuide
+                        blocks={[
+                          {
+                            kind: "text",
+                            content: t("打开工程目录以按 Macro / Cell / Device 浏览项目母版与依赖包。"),
+                          },
+                          {
+                            kind: "button",
+                            label: t("打开文件夹"),
+                            onClick: openFolder,
+                            disabled: busy,
+                            primary: true,
+                          },
+                          {
+                            kind: "text",
+                            content: t("也可以在本地克隆包含部件库的工程仓库。"),
+                          },
+                          {
+                            kind: "button",
+                            label: t("克隆仓库"),
+                            onClick: requestCloneRepository,
+                            disabled: busy,
+                            primary: true,
+                          },
+                          {
+                            kind: "text",
+                            muted: true,
+                            content: (
+                              <>
+                                {t("若要了解母版库与工程能力包管理，请")}
+                                <button
+                                  type="button"
+                                  className="side-welcome-doc-link"
+                                  onClick={() => openDocs("library")}
+                                >
+                                  {t("参阅我们的文档")}
+                                </button>
+                                {t("。")}
+                              </>
+                            ),
+                          },
+                        ]}
+                      />
+                    ),
+                  },
+                  {
+                    id: "library-local-folders",
+                    title: t("本机外部库目录"),
+                    badge: libraryFolders.length,
+                    open: libraryLocalOpen,
+                    onOpenChange: setLibraryLocalOpen,
+                    preferredHeight: 190,
+                    minBodyHeight: 72,
+                    body: (
+                      <div className="side-welcome-guide">
+                        <form
+                          className="side-welcome-library-form"
+                          onSubmit={(event) => {
+                            event.preventDefault();
+                            addLocalLibraryFolder();
+                          }}
+                        >
+                          <input
+                            aria-label={t("库目录路径")}
+                            placeholder={t("输入本机部件库目录路径")}
+                            value={libraryFolderDraft}
+                            onChange={(event) => setLibraryFolderDraft(event.target.value)}
+                          />
+                          <button type="submit" disabled={!libraryFolderDraft.trim()}>
+                            {t("添加")}
+                          </button>
+                        </form>
+                        {libraryFolders.length > 0 ? (
+                          <ul className="side-welcome-library-list">
+                            {libraryFolders.map((folder) => (
+                              <li className="side-welcome-library-item" key={folder}>
+                                <Icon name="folder" size={14} />
+                                <span title={folder}>{folder}</span>
+                                <button
+                                  type="button"
+                                  className="side-welcome-library-remove"
+                                  aria-label={t("移除外部库目录 {0}", { 0: folder })}
+                                  title={t("移除")}
+                                  onClick={() => removeLocalLibraryFolder(folder)}
+                                >
+                                  <Icon name="close" size={13} />
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="side-welcome-footer">{t("尚未登记本机外部库目录。")}</p>
+                        )}
+                      </div>
+                    ),
+                  },
+                ]}
+              />
+            </div>
+          </NavigatorPage>
+          <NavigatorPage hidden={activity !== "instances"} aria-label={t("项目组成")}>
+            <div className="welcome-explorer">
+              <SidePaneContainer
+                panes={[
+                  {
+                    id: "instances-guide",
+                    title: t("无打开的项目"),
+                    open: instancesGuideOpen,
+                    onOpenChange: setInstancesGuideOpen,
+                    defaultWeight: 3,
+                    minBodyHeight: 140,
+                    body: (
+                      <SideWelcomeGuide
+                        blocks={[
+                          {
+                            kind: "text",
+                            content: t("打开 Texsys 工程目录以浏览系统组成、端口连接与参数覆盖。"),
+                          },
+                          {
+                            kind: "button",
+                            label: t("打开文件夹"),
+                            onClick: openFolder,
+                            disabled: busy,
+                            primary: true,
+                          },
+                          {
+                            kind: "text",
+                            content: t("也可以在本地克隆已有工程仓库。"),
+                          },
+                          {
+                            kind: "button",
+                            label: t("克隆仓库"),
+                            onClick: requestCloneRepository,
+                            disabled: busy,
+                            primary: true,
+                          },
+                          {
+                            kind: "text",
+                            muted: true,
+                            content: (
+                              <>
+                                {t("若要了解 Macro / Cell / Device 建模与项目组成，请")}
+                                <button
+                                  type="button"
+                                  className="side-welcome-doc-link"
+                                  onClick={() => openDocs("composition")}
+                                >
+                                  {t("参阅我们的文档")}
+                                </button>
+                                {t("。")}
+                              </>
+                            ),
+                          },
+                        ]}
+                      />
+                    ),
+                  },
+                  ...(
+                    [
+                      ["macro", "Macro", "system"],
+                      ["cell", "Cell", "module"],
+                      ["device", "Device", "cube"],
+                    ] as const
+                  ).map(([tierId, tierLabel, tierIcon]) => ({
+                    id: `welcome-tier-${tierId}`,
+                    title: tierLabel,
+                    icon: tierIcon,
+                    badge: 0,
+                    dataTier: tierId,
+                    open: welcomeTierOpen[tierId],
+                    onOpenChange: (nextOpen: boolean) =>
+                      setWelcomeTierOpen((previous) => ({ ...previous, [tierId]: nextOpen })),
+                    preferredHeight: 88,
+                    minBodyHeight: 48,
+                    body: (
+                      <p className="core-tier-section-empty">
+                        {t("打开 Texsys 工程目录后，此层级将显示对应的工程实例。")}
+                      </p>
+                    ),
+                  })),
+                ]}
+              />
+            </div>
+          </NavigatorPage>
         </NavigatorPanel>
       }
       inspector={
@@ -1028,5 +1480,16 @@ export function WelcomeWorkspace({
         }}
       />
     </WorkbenchLayout>
+    {cloneDialogOpen && (
+      <CloneRepositoryDialog
+        onClone={async (url) => {
+          const clone = getStudioHost().workspace.cloneRepository;
+          if (!clone) throw new Error(t("当前运行环境不支持直接克隆仓库。"));
+          return clone(url);
+        }}
+        onClose={() => setCloneDialogOpen(false)}
+      />
+    )}
+    </>
   );
 }

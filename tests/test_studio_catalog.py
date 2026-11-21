@@ -284,3 +284,23 @@ def test_design_index_layouts_envelope_and_design_rpc_edits(tmp_path):
       "frame": {"reference": "L01/Plant", "units": "m", "up_axis": "Z"},
       "placements": {"P1": "fixed"},
     }]
+
+
+def test_design_index_preserves_custom_domain_agnostic_tags(tmp_path):
+  initialize_project(tmp_path)
+  (tmp_path / "src/system.sdl.json").write_text(json.dumps({
+    "schema_version": 2,
+    "root": "Hall",
+    "components": {
+      "Hall": {"instances": {"P1": {"component": "Pod"}, "D1": {"component": "Unit"}}},
+      "Pod": {},
+      "Unit": {},
+    },
+  }))
+  write_manifest(
+    tmp_path,
+    '\n[studio.instance_tags."Hall.P1"]\ntier = "cell"\nzone = "North"\n',
+  )
+  index = design_index(tmp_path, "src")
+  assert index["instance_tags"]["Hall.P1"] == {"tier": ["cell"], "zone": ["North"]}
+  assert index["tag_errors"] == []

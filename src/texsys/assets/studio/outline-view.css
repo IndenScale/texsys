@@ -1,20 +1,16 @@
-.welcome-outline-section summary .outline-actions {
-  margin-left: auto;
+.welcome-outline-section .outline-actions {
   display: flex;
   align-items: center;
   gap: 2px;
-  visibility: hidden;
-}
-
-.welcome-outline-section:hover .outline-actions,
-.welcome-outline-section:focus-within .outline-actions {
-  visibility: visible;
 }
 
 .outline-body {
   /* 固定布局高度：内容增减与空态只改变滚动内容，不改变节高度（DDR-0005）。 */
   height: min(320px, 40vh);
   overflow: auto;
+}
+.side-pane-body-frame:not(.auto-height) > .outline-body {
+  height: 100%;
 }
 .outline-body::after {
   content: "";

@@ -39,7 +39,11 @@ export interface WorkspaceHost {
   initialKind(): WorkspaceKind;
   newWindow(): Promise<void>;
   openProject(): Promise<void>;
+  cloneRepository?(url: string): Promise<{ canceled: boolean; path?: string }>;
   closeProject?(): Promise<void>;
+  selectProject?(relativePath: string): Promise<{ path: string }>;
+  openSubproject?(relativePath: string, newWindow?: boolean): Promise<void>;
+  initProject?(relativePath?: string): Promise<{ path: string; created: string[] }>;
   closeWindow?(): Promise<void>;
   toggleFullscreen?(): Promise<void>;
   openProjectFile?(): Promise<string | undefined>;

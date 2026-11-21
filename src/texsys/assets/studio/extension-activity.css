@@ -45,8 +45,23 @@
 .extension-results {
   position: relative;
   flex: 1;
+  min-height: 0;
   overflow: auto;
   scrollbar-gutter: stable;
+  padding-inline: var(--navigator-gutter) max(3px, calc(var(--navigator-end) / 2));
+}
+.extension-results.extension-results-panes {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-inline: 0;
+  scrollbar-gutter: auto;
+}
+.extension-pane-view {
+  flex: 1;
+  min-height: 0;
+}
+.extension-section-body {
   padding-inline: var(--navigator-gutter) max(3px, calc(var(--navigator-end) / 2));
 }
 .extension-progress {
@@ -75,34 +90,8 @@
     transform: translateX(286%);
   }
 }
-.extension-section + .extension-section {
-  margin-top: 6px;
-  border-top: 1px solid var(--ui-chrome-divider);
-}
-.extension-section-toggle {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  width: 100%;
-  min-height: 28px;
-  padding: 2px 4px;
-  text-align: left;
-  font-size: 13px;
-}
-.extension-section-toggle:hover,
 .extension-row:is(:hover, :focus-within, [data-context]) {
   background: var(--ui-control-hover);
-}
-.extension-count {
-  margin-inline-start: auto;
-  border-radius: 999px;
-  min-inline-size: 19px;
-  padding: 1px 5px;
-  text-align: center;
-  background: var(--ui-control-hover);
-  color: var(--ui-text);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
 }
 .extension-list {
   list-style: none;

@@ -1,12 +1,12 @@
-import { app, BrowserWindow, dialog, ipcMain, protocol, session } from "electron";
+import { app, BrowserWindow, dialog, ipcMain, protocol, session, shell } from "electron";
 import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { SidecarPool } from "./sidecar.mjs";
-import { handleFiles, workspacePath } from "./files.mjs";
+import { handleFiles, MAX_TEXT, workspacePath } from "./files.mjs";
 import { handleSearch } from "./search.mjs";
-import { handleGit } from "./git.mjs";
+import { cloneRepository, handleGit } from "./git.mjs";
 import { handleTerminal, openPty } from "./terminal.mjs";
 import { createAgentService } from "./agent/index.mjs";
 import { handleAi } from "./ai.mjs";
@@ -16,6 +16,18 @@ import { appUrl, previewUrl, serveAsset } from "./protocol.mjs";
 import { desktop, pythonExecutable, renderer, withPythonPath } from "./paths.mjs";
 import { Recents, fileId } from "./recents.mjs";
 import { createWorkbenchKeyboard, installMenu } from "./menus.mjs";
+import {
+  attachProcessDebug,
+  attachWindowDebug,
+  createDebugLogger,
+  setupDebugSwitches,
+} from "./debug.mjs";
+import {
+  discoverProjects,
+  hasManifest,
+  initializeTexsysProject,
+  resolveWorkspaceProjectDir,
+} from "./projects.mjs";
 import { serialize } from "node:v8";
 
 protocol.registerSchemesAsPrivileged([
@@ -30,6 +42,8 @@ const windows = new Map(),
 let pool,
   recents,
   allowedMethods,
+  debugEnabled = false,
+  debugLog = createDebugLogger(null),
   quitting = false;
 const fail = (message, status = 400) => Object.assign(new Error(message), { status });
 function byFrame(event) {
@@ -80,6 +94,11 @@ function newBinding(win, root) {
   return {
     window: win,
     root,
+    projectRoot: null,
+    refRoot: null,
+    manifestStamp: null,
+    lastDomainRevision: "",
+    lastStateMetaTag: "",
     binding: randomUUID(),
     dirty: false,
     menu: null,
@@ -92,6 +111,16 @@ function newBinding(win, root) {
     requests: new Map(),
     disposed: false,
   };
+}
+async function releaseDomainRef(r) {
+  const ref = r.ref;
+  r.ref = null;
+  r.refRoot = null;
+  r.info = null;
+  r.manifestStamp = null;
+  r.lastDomainRevision = "";
+  r.lastStateMetaTag = "";
+  if (ref) await ref.release().catch(() => {});
 }
 async function dispose(r) {
   if (r.disposed) return;
@@ -113,14 +142,24 @@ function installActiveMenu(r) {
     r,
     recents,
     (file) =>
-      void switchFolder(r, file).catch((error) => dialog.showErrorBox("Tex Studio", error.message)),
+      void switchFolder(r, file).catch((error) => {
+        debugLog.error("menu", "switchFolder failed", error);
+        dialog.showErrorBox("Tex Studio", error.message);
+      }),
     send,
     () => openWindow(),
+    debugEnabled
+      ? {
+          enabled: true,
+          openLogs: debugLog.logsDir ? () => void shell.openPath(debugLog.logsDir) : undefined,
+        }
+      : undefined,
   );
 }
 function canLeave(r) {
   if (!r.dirty) return true;
   const en = r.menu?.locale === "en";
+  debugLog.info("dialog", "showMessageBoxSync:open", { winId: r.window.id });
   const response = dialog.showMessageBoxSync(r.window, {
     type: "warning",
     message: en ? "The workspace has unsaved changes." : "工作区有未保存修改。",
@@ -130,6 +169,7 @@ function canLeave(r) {
     defaultId: 0,
     cancelId: 0,
   });
+  debugLog.info("dialog", "showMessageBoxSync:close", { winId: r.window.id, response });
   if (response === 1) send(r, { type: "command", id: r.root ? "file.saveAll" : "document.save" });
   return response === 2;
 }
@@ -172,6 +212,7 @@ function openWindow(folder = null) {
     },
   });
   const id = win.webContents.id;
+  attachWindowDebug(win, debugLog, { root });
   const r = newBinding(win, root);
   windows.set(id, r);
   if (root) recents.remember(root, "directory");
@@ -228,24 +269,63 @@ function openWindow(folder = null) {
   }
   win.once("ready-to-show", () => win.show());
   void win.loadURL(appUrl).catch((error) => {
+    debugLog.error("main", "loadURL failed", error);
     if (!win.isDestroyed()) dialog.showErrorBox("Tex Studio", error.message);
   });
   return r;
 }
 async function context(r, signal) {
+  let projectRoot = null;
+  if (r.root) {
+    if (r.projectRoot && hasManifest(r.projectRoot)) {
+      projectRoot = r.projectRoot;
+    } else {
+      if (r.projectRoot) r.projectRoot = null;
+      if (hasManifest(r.root)) {
+        projectRoot = r.root;
+      } else {
+        const discovered = discoverProjects(r.root);
+        if (discovered.projects.length > 0) {
+          try {
+            const first = resolveWorkspaceProjectDir(r.root, discovered.projects[0].path);
+            if (hasManifest(first.absolutePath)) {
+              r.projectRoot = first.absolutePath;
+              projectRoot = first.absolutePath;
+            }
+          } catch {
+            // Fall back to uninitialized when candidate project cannot be resolved.
+          }
+        }
+      }
+    }
+  }
+  if (r.ref && r.refRoot !== projectRoot) {
+    await releaseDomainRef(r);
+  }
   const domain = (method, params = {}) => {
-    if (!r.root || r.disposed || signal.aborted) throw fail("Workspace is not available.", 409);
-    r.ref ??= pool.acquire(r.root);
+    if (!projectRoot || r.disposed || signal.aborted)
+      throw fail("Workspace is not available.", 409);
+    if (!r.ref) {
+      r.ref = pool.acquire(projectRoot);
+      r.refRoot = projectRoot;
+    }
     return r.ref.request(method, params, method === "workspace.info" ? undefined : signal);
   };
   let info = null,
     problem = null;
   const manifest =
-    r.root &&
-    fs.statSync(path.join(r.root, "texsys.toml"), { bigint: true, throwIfNoEntry: false });
+    projectRoot &&
+    fs.statSync(path.join(projectRoot, "texsys.toml"), { bigint: true, throwIfNoEntry: false });
   const stamp =
     manifest &&
-    [manifest.dev, manifest.ino, manifest.size, manifest.mtimeNs, manifest.ctimeNs].join("/");
+    [
+      projectRoot,
+      manifest.dev,
+      manifest.ino,
+      manifest.size,
+      manifest.mtimeNs,
+      manifest.ctimeNs,
+    ].join("/");
   if (r.manifestStamp !== stamp) {
     r.info = null;
     r.manifestStamp = stamp;
@@ -260,8 +340,12 @@ async function context(r, signal) {
       problem = error.message;
     }
   }
+  const projectRelativePath =
+    r.root && projectRoot ? path.relative(r.root, projectRoot).split(path.sep).join("/") : "";
   return {
     root: r.root,
+    projectRoot,
+    projectRelativePath,
     build: info?.build ?? null,
     info,
     problem,
@@ -295,10 +379,60 @@ async function dispatch(r, method, params, signal) {
   if (!r.root) throw fail("Open a workspace folder first.");
   if (method === "domain.state") {
     const branch = await handleGit(ctx, "git.branchIdentity", {}, undefined);
-    if (ctx.info) return ctx.domain(method, { query, branch });
+    const discovered = discoverProjects(r.root);
+    const meta = {
+      status: ctx.info ? "ready" : ctx.problem ? "invalid" : "uninitialized",
+      relative_path: ctx.projectRelativePath,
+      ...(ctx.problem ? { error: ctx.problem } : {}),
+      discovered: discovered.projects,
+    };
+    if (ctx.info) {
+      const metaTag = createHash("sha256").update(JSON.stringify(meta)).digest("hex");
+      const forwardedQuery =
+        query.summary === "1" && query.revision && r.lastStateMetaTag === metaTag
+          ? { ...query, revision: r.lastDomainRevision || "" }
+          : query.summary === "1"
+            ? { ...query, revision: "" }
+            : query;
+      const domainState = await ctx.domain(method, { query: forwardedQuery, branch });
+      if (query.summary === "1") {
+        const domainRev = domainState.poll_revision || "";
+        const compositeRev = createHash("sha256")
+          .update(domainRev + ":" + metaTag)
+          .digest("hex");
+        r.lastDomainRevision = domainRev;
+        r.lastStateMetaTag = metaTag;
+        if (domainState.status === "unchanged" && compositeRev === query.revision) {
+          return { status: "unchanged", poll_revision: compositeRev };
+        }
+        if (domainState.status === "unchanged") {
+          const fresh = await ctx.domain(method, { query: { ...query, revision: "" }, branch });
+          return {
+            ...fresh,
+            project: { ...fresh.project, ...meta },
+            poll_revision: compositeRev,
+          };
+        }
+        return {
+          ...domainState,
+          project: { ...domainState.project, ...meta },
+          poll_revision: compositeRev,
+        };
+      }
+      return {
+        ...domainState,
+        project: { ...domainState.project, ...meta },
+      };
+    }
     const state = {
       api_version: 1,
-      project: { name: path.basename(r.root) || r.root, path: r.root, revision: "", branch },
+      project: {
+        name: path.basename(r.root) || r.root,
+        path: r.root,
+        revision: "",
+        branch,
+        ...meta,
+      },
       plugins: [],
       data: {},
       jobs: [],
@@ -365,9 +499,9 @@ function readGranted(right) {
   const fd = fs.openSync(right.file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
   try {
     const stat = fs.fstatSync(fd);
-    if (!stat.isFile() || stat.size > 1024 * 1024) throw fail("文件超过 1 MiB，暂不提供文本编辑。");
+    if (!stat.isFile() || stat.size > MAX_TEXT) throw fail("文件超过 50 MiB，暂不提供文本编辑。");
     const buf = fs.readFileSync(fd);
-    if (buf.length > 1024 * 1024 || buf.includes(0)) throw fail("该文件不能以 UTF-8 文本编辑。");
+    if (buf.length > MAX_TEXT || buf.includes(0)) throw fail("该文件不能以 UTF-8 文本编辑。");
     const text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(buf);
     return { text, version: createHash("sha256").update(buf).digest("hex") };
   } finally {
@@ -394,6 +528,26 @@ function transferEditor(source, target, draft) {
     });
   });
 }
+async function trackedDialog(r, name, run) {
+  const started = Date.now();
+  debugLog.info("dialog", `${name}:open`, { winId: r.window.id });
+  try {
+    const result = await run();
+    debugLog.info("dialog", `${name}:close`, {
+      winId: r.window.id,
+      canceled: Boolean(result?.canceled),
+      ms: Date.now() - started,
+    });
+    return result;
+  } catch (error) {
+    debugLog.error("dialog", `${name}:error`, {
+      winId: r.window.id,
+      ms: Date.now() - started,
+      error: String(error?.message ?? error),
+    });
+    throw error;
+  }
+}
 async function windowAction(r, key, p) {
   switch (key) {
     case "newWindow":
@@ -409,10 +563,12 @@ async function windowAction(r, key, p) {
       return;
     case "openProjectFile": {
       if (!r.root) return;
-      const picked = await dialog.showOpenDialog(r.window, {
-        defaultPath: r.root,
-        properties: ["openFile"],
-      });
+      const picked = await trackedDialog(r, "openProjectFile", () =>
+        dialog.showOpenDialog(r.window, {
+          defaultPath: r.root,
+          properties: ["openFile"],
+        }),
+      );
       if (picked.canceled || !picked.filePaths[0] || r.disposed) return;
       const absolute = fs.realpathSync(picked.filePaths[0]);
       const relative = path.relative(r.root, absolute);
@@ -441,9 +597,58 @@ async function windowAction(r, key, p) {
       return;
     }
     case "openFolder": {
-      const selected = await dialog.showOpenDialog(r.window, { properties: ["openDirectory"] });
+      const selected = await trackedDialog(r, "openFolder", () =>
+        dialog.showOpenDialog(r.window, { properties: ["openDirectory"] }),
+      );
       if (!selected.canceled && selected.filePaths[0]) await switchFolder(r, selected.filePaths[0]);
       return;
+    }
+    case "cloneRepository": {
+      const url = typeof p?.url === "string" ? p.url.trim() : "";
+      if (!url) throw fail("请输入有效的 Git 仓库 URL。");
+      const selected = await trackedDialog(r, "cloneRepository", () =>
+        dialog.showOpenDialog(r.window, {
+          title: "选择克隆目标位置",
+          properties: ["openDirectory", "createDirectory"],
+        }),
+      );
+      if (selected.canceled || !selected.filePaths[0]) return { canceled: true };
+      const cloned = await cloneRepository(url, selected.filePaths[0]);
+      await switchFolder(r, cloned.path);
+      return { canceled: false, path: cloned.path };
+    }
+    case "selectProject": {
+      if (!r.root) throw fail("Open a workspace folder first.");
+      const rel = typeof p?.path === "string" ? p.path : "";
+      if (!rel && !hasManifest(r.root)) {
+        r.projectRoot = null;
+        await releaseDomainRef(r);
+        return { path: "" };
+      }
+      const target = resolveWorkspaceProjectDir(r.root, rel);
+      if (!hasManifest(target.absolutePath)) throw fail("Selected folder is not a texsys project.");
+      if (r.projectRoot !== target.absolutePath) {
+        r.projectRoot = target.absolutePath;
+        await releaseDomainRef(r);
+      }
+      return { path: target.relativePath };
+    }
+    case "openSubproject": {
+      if (!r.root) throw fail("Open a workspace folder first.");
+      const target = resolveWorkspaceProjectDir(r.root, typeof p?.path === "string" ? p.path : "");
+      if (p?.newWindow) {
+        openWindow(target.absolutePath);
+        return;
+      }
+      return switchFolder(r, target.absolutePath);
+    }
+    case "initProject": {
+      if (!r.root) throw fail("Open a workspace folder first.");
+      const rel = typeof p?.path === "string" ? p.path : "";
+      const result = initializeTexsysProject(r.root, rel);
+      r.projectRoot = result.absolutePath;
+      await releaseDomainRef(r);
+      return { path: result.relativePath, created: result.created };
     }
     case "recents":
       return recents.view();
@@ -459,11 +664,13 @@ async function windowAction(r, key, p) {
     case "pickFile":
     case "pickSave": {
       const save = key === "pickSave";
-      const picked = save
-        ? await dialog.showSaveDialog(r.window, {
-            defaultPath: path.basename(String(p.name || "untitled.txt")),
-          })
-        : await dialog.showOpenDialog(r.window, { properties: ["openFile"] });
+      const picked = await trackedDialog(r, key, () =>
+        save
+          ? dialog.showSaveDialog(r.window, {
+              defaultPath: path.basename(String(p.name || "untitled.txt")),
+            })
+          : dialog.showOpenDialog(r.window, { properties: ["openFile"] }),
+      );
       const file = save ? picked.filePath : picked.filePaths?.[0];
       if (picked.canceled || !file || r.disposed) return;
       const entry = grant(r, file);
@@ -481,7 +688,7 @@ async function windowAction(r, key, p) {
     case "writeText": {
       if (
         typeof p.content !== "string" ||
-        Buffer.byteLength(p.content) > 1024 * 1024 ||
+        Buffer.byteLength(p.content) > MAX_TEXT ||
         p.content.includes("\0")
       )
         throw fail("Invalid text content.");
@@ -555,7 +762,7 @@ async function windowAction(r, key, p) {
       return;
     }
     case "terminalOpen": {
-      if (!r.root || !validId(p.id) || r.terminals.has(p.id) || r.terminals.size >= 32)
+      if (!validId(p.id) || r.terminals.has(p.id) || r.terminals.size >= 32)
         throw fail("Terminal is unavailable.");
       const handle = Promise.resolve().then(() =>
         openPty({ root: r.root }, p.options, (event) => {
@@ -643,7 +850,7 @@ function registerIpc() {
         !params ||
         typeof params !== "object" ||
         Array.isArray(params) ||
-        serialize(params).length > 8 * 1024 * 1024
+        serialize(params).length > 64 * 1024 * 1024
       )
         throw fail("Invalid Studio request.");
       controller = new AbortController();
@@ -657,15 +864,22 @@ function registerIpc() {
       const result = await Promise.race([work, aborted]);
       return { ok: true, value: result };
     } catch (error) {
+      const status =
+        error.status ??
+        (error.code === "CONFLICT"
+          ? 409
+          : method === "files.read" && error.code === "ENOENT"
+            ? 404
+            : 400);
+      if (status !== 499) {
+        debugLog.warn("ipc", `${method} failed`, {
+          status,
+          error: String(error.message),
+        });
+      }
       return {
         ok: false,
-        status:
-          error.status ??
-          (error.code === "CONFLICT"
-            ? 409
-            : method === "files.read" && error.code === "ENOENT"
-              ? 404
-              : 400),
+        status,
         error: String(error.message),
       };
     } finally {
@@ -697,27 +911,49 @@ export async function runDesktop({ initialFolder = cliFolder(process.argv), onRe
     return;
   }
   app.setName("Tex Studio");
+  const debugConfig = setupDebugSwitches(app);
+  debugEnabled = debugConfig.enabled;
+  debugLog = createDebugLogger(debugConfig.studioLog);
+  attachProcessDebug(debugLog);
+  debugLog.info("main", "startup", {
+    pid: process.pid,
+    initialFolder: startup,
+    userData: app.getPath("userData"),
+    logsDir: debugConfig.logsDir,
+    chromiumLog: debugConfig.chromiumLog,
+    cdpPort: debugConfig.port,
+    electron: process.versions.electron,
+    chrome: process.versions.chrome,
+    node: process.versions.node,
+    platform: process.platform,
+    arch: process.arch,
+  });
   const pending = [];
   const open = (file) => {
     if (app.isReady() && recents) openWindow(file);
     else pending.push(file);
   };
   app.on("second-instance", (_event, argv, cwd, data) => {
+    debugLog.info("main", "second-instance", { folder: data?.folder ?? null, cwd });
     try {
       open(data?.folder || cliFolder(argv, cwd));
     } catch (error) {
+      debugLog.error("main", "second-instance failed", error);
       dialog.showErrorBox("Tex Studio", error.message);
     }
   });
   app.on("open-file", (event, file) => {
     event.preventDefault();
+    debugLog.info("main", "open-file", { file });
     try {
       open(lookupRoot(file));
     } catch (error) {
+      debugLog.error("main", "open-file failed", error);
       dialog.showErrorBox("Tex Studio", error.message);
     }
   });
   await app.whenReady();
+  debugLog.info("main", "app ready");
   if (app.dock && process.defaultApp)
     app.dock.setIcon(path.join(desktop, "assets", "TexStudio.png"));
   recents = new Recents(app.getPath("userData"));
@@ -748,9 +984,11 @@ export async function runDesktop({ initialFolder = cliFolder(process.argv), onRe
   const record = openWindow(startup);
   for (const file of pending) openWindow(file);
   app.on("activate", () => {
+    debugLog.info("main", "activate", { windowCount: windows.size });
     if (!windows.size) openWindow();
   });
   app.on("window-all-closed", () => {
+    debugLog.info("main", "window-all-closed");
     if (process.platform !== "darwin") app.quit();
   });
   let cleaned = false;
@@ -760,12 +998,15 @@ export async function runDesktop({ initialFolder = cliFolder(process.argv), onRe
     if (quitting) return;
     for (const current of windows.values()) if (!canLeave(current)) return;
     quitting = true;
+    debugLog.info("main", "before-quit");
     void Promise.allSettled([...windows.values()].map(dispose))
       .then(() => pool.close())
       .finally(() => {
+        debugLog.info("main", "shutdown complete");
+        debugLog.close();
         cleaned = true;
         app.quit();
       });
   });
-  await onReady?.({ record, openWindow, switchFolder, windows, pool, send });
+  await onReady?.({ record, openWindow, switchFolder, windows, pool, send, debugLog });
 }

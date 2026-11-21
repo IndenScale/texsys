@@ -1,8 +1,17 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { Icon } from "./ui";
 import { useCoreWorkspace } from "./CoreWorkspace";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
-import { InlineTabStrip } from "./atomstudio/WorkspaceTabs";
+import { formatBadgeCount, InlineTabStrip } from "./atomstudio/WorkspaceTabs";
+import { computeBottomPanelHeaderLayout, type BottomPanelHeaderLayout } from "./bottomPanelLayout";
 import { t } from "./i18n";
 import type { StudioLayout } from "./sdk";
 import {
@@ -62,6 +71,8 @@ export const PANEL_TABS: PanelTabDefinition[] = [
   { id: "ports", label: "端口", icon: "cube" },
   { id: "comments", label: "注释", icon: "info" },
 ];
+
+const DEFAULT_HIDDEN_TABS = ["tasks", "debug", "ports", "comments"];
 
 export type BottomPanelContextMenu =
   | { type: "header"; point: { x: number; y: number } }
@@ -447,13 +458,273 @@ export function WorkbenchBottomPanel({
 
   const [contextMenu, setContextMenu] = useState<BottomPanelContextMenu | null>(null);
 
-  const hiddenTabs = layout.hiddenBottomTabs ?? ["tasks", "debug", "ports", "comments"];
+  const hiddenTabs = layout.hiddenBottomTabs ?? DEFAULT_HIDDEN_TABS;
   const hideBadges = layout.hideBadges ?? {};
   const showPanelIcons = layout.showPanelIcons ?? false;
   const panelPosition = layout.panelPosition ?? "bottom";
   const panelAlign = layout.panelAlign ?? "left";
 
-  const visibleTabs = PANEL_TABS.filter((tab) => !hiddenTabs.includes(tab.id));
+  const visibleTabs = useMemo(
+    () => PANEL_TABS.filter((tab) => !hiddenTabs.includes(tab.id)),
+    [hiddenTabs],
+  );
+  const visibleTabKey = visibleTabs.map((tab) => tab.id).join(",");
+  const headerRef = useRef<HTMLDivElement>(null);
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  const actionWidthsRef = useRef<Map<string, number>>(new Map());
+  const [headerLayout, setHeaderLayout] = useState<BottomPanelHeaderLayout | null>(null);
+
+  const tabBadge = (tabId: string): number | undefined => {
+    if (tabId === "problems" && !hideBadges[tabId] && totalProblems > 0) {
+      return totalProblems;
+    }
+    return undefined;
+  };
+
+  const hasGroupedProblems = groupedProblems.length > 0;
+  const hasOpenChecks = Boolean(openChecks);
+  const hasActiveSession = Boolean(activeSession);
+
+  const actionPlan = useMemo(() => {
+    type Spec = { id: string; key: string; fallbackWidth: number };
+    const specs: Spec[] = [];
+    let collapseOrder: string[] = [];
+
+    if (layout.bottomTab === "terminal") {
+      if (!showSessionsSidebar && hasActiveSession) {
+        specs.push({ id: "session", key: "terminal:session", fallbackWidth: 76 });
+      }
+      specs.push({ id: "newTerminal", key: "terminal:newTerminal", fallbackWidth: 40 });
+      if (!showSessionsSidebar) {
+        specs.push({ id: "split", key: "terminal:split", fallbackWidth: 24 });
+        specs.push({ id: "kill", key: "terminal:kill", fallbackWidth: 24 });
+      }
+      specs.push({ id: "more", key: "terminal:more", fallbackWidth: 24 });
+      specs.push({ id: "sep", key: "terminal:sep", fallbackWidth: 9 });
+      collapseOrder = ["session", "split", "kill", "newTerminal"];
+    } else if (layout.bottomTab === "output") {
+      specs.push({ id: "filter", key: "output:filter", fallbackWidth: 194 });
+      specs.push({ id: "channel", key: "output:channel", fallbackWidth: 152 });
+      specs.push({ id: "clear", key: "output:clear", fallbackWidth: 24 });
+      specs.push({ id: "lock", key: "output:lock", fallbackWidth: 24 });
+      specs.push({ id: "more", key: "output:more", fallbackWidth: 24 });
+      specs.push({ id: "sep", key: "output:sep", fallbackWidth: 9 });
+      collapseOrder = ["filter", "channel", "clear", "lock"];
+    } else if (layout.bottomTab === "problems") {
+      specs.push({ id: "filter", key: "problems:filter", fallbackWidth: 204 });
+      specs.push({ id: "severityFilter", key: "problems:severityFilter", fallbackWidth: 24 });
+      if (hasGroupedProblems) {
+        specs.push({ id: "collapse", key: "problems:collapse", fallbackWidth: 24 });
+      }
+      if (hasOpenChecks) {
+        specs.push({ id: "openChecks", key: "problems:openChecks", fallbackWidth: 84 });
+      }
+      specs.push({ id: "sep", key: "problems:sep", fallbackWidth: 9 });
+      collapseOrder = ["filter", "openChecks", "collapse", "severityFilter"];
+    }
+
+    specs.push({ id: "maximize", key: "panel:maximize", fallbackWidth: 24 });
+    specs.push({ id: "close", key: "panel:close", fallbackWidth: 24 });
+    return { specs, collapseOrder };
+  }, [layout.bottomTab, showSessionsSidebar, hasActiveSession, hasGroupedProblems, hasOpenChecks]);
+
+  useLayoutEffect(() => {
+    const headerEl = headerRef.current;
+    const measureEl = measureRef.current;
+    if (!headerEl || !measureEl) return;
+
+    const measureOuterWidth = (el: Element): number => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0) return 0;
+      const style = window.getComputedStyle(el);
+      return (
+        rect.width +
+        (Number.parseFloat(style.marginLeft) || 0) +
+        (Number.parseFloat(style.marginRight) || 0)
+      );
+    };
+
+    const recalculate = () => {
+      const headerWidth = headerEl.clientWidth;
+      if (headerWidth <= 0) return;
+
+      const probeChildren = Array.from(measureEl.children);
+      const tabNodes = probeChildren.slice(0, visibleTabs.length);
+      const triggerNode = probeChildren[visibleTabs.length];
+      const measuredTabs = visibleTabs.map((tab, index) => ({
+        id: tab.id,
+        width: tabNodes[index]?.getBoundingClientRect().width ?? 0,
+      }));
+      if (measuredTabs.some((tab) => tab.width <= 0)) return;
+
+      const actionsEl = actionsRef.current;
+      if (actionsEl) {
+        for (const child of Array.from(actionsEl.children)) {
+          const actionKey = child.getAttribute("data-action-id");
+          if (!actionKey) continue;
+          const width = measureOuterWidth(child);
+          if (width > 0) actionWidthsRef.current.set(actionKey, width);
+        }
+      }
+
+      const headerStyle = window.getComputedStyle(headerEl);
+      const paddingX =
+        (Number.parseFloat(headerStyle.paddingLeft) || 0) +
+        (Number.parseFloat(headerStyle.paddingRight) || 0);
+      const headerGap = Number.parseFloat(headerStyle.columnGap) || 8;
+      const actionGap = actionsEl
+        ? Number.parseFloat(window.getComputedStyle(actionsEl).columnGap) || 2
+        : 2;
+      const overflowTriggerWidth = triggerNode?.getBoundingClientRect().width || 24;
+
+      const measuredActions = actionPlan.specs.map((spec) => ({
+        id: spec.id,
+        width: actionWidthsRef.current.get(spec.key) ?? spec.fallbackWidth,
+      }));
+
+      const nextLayout = computeBottomPanelHeaderLayout({
+        availableWidth: headerWidth - paddingX,
+        tabs: measuredTabs,
+        activeTabId: layout.bottomTab,
+        tabOverflowWidth: overflowTriggerWidth,
+        actions: measuredActions,
+        collapseOrder: actionPlan.collapseOrder,
+        headerGap,
+        tabGap: 4,
+        actionGap,
+      });
+
+      setHeaderLayout((prev) =>
+        prev &&
+        prev.visibleTabIds.length === nextLayout.visibleTabIds.length &&
+        prev.overflowTabIds.length === nextLayout.overflowTabIds.length &&
+        prev.hiddenActionIds.length === nextLayout.hiddenActionIds.length &&
+        prev.visibleTabIds.every((id, index) => id === nextLayout.visibleTabIds[index]) &&
+        prev.overflowTabIds.every((id, index) => id === nextLayout.overflowTabIds[index]) &&
+        prev.hiddenActionIds.every((id, index) => id === nextLayout.hiddenActionIds[index])
+          ? prev
+          : nextLayout,
+      );
+    };
+
+    recalculate();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(recalculate);
+    observer.observe(headerEl);
+    observer.observe(measureEl);
+    if (actionsRef.current) observer.observe(actionsRef.current);
+    return () => observer.disconnect();
+  }, [
+    actionPlan,
+    layout.bottomOpen,
+    layout.bottomTab,
+    showPanelIcons,
+    totalProblems,
+    visibleTabKey,
+    visibleTabs,
+    dirty,
+    activeSession?.name,
+    activeSession?.info?.shell,
+    outputState.activeLabel,
+  ]);
+
+  const visibleTabIdSet = new Set(visibleTabs.map((tab) => tab.id));
+  const actionIdSet = new Set(actionPlan.specs.map((spec) => spec.id));
+  const effectiveHeaderLayout: BottomPanelHeaderLayout =
+    headerLayout &&
+    headerLayout.visibleTabIds.every((id) => visibleTabIdSet.has(id)) &&
+    headerLayout.overflowTabIds.every((id) => visibleTabIdSet.has(id)) &&
+    headerLayout.visibleTabIds.length + headerLayout.overflowTabIds.length === visibleTabs.length &&
+    headerLayout.hiddenActionIds.every((id) => actionIdSet.has(id))
+      ? headerLayout
+      : {
+          visibleTabIds: visibleTabs.map((tab) => tab.id),
+          overflowTabIds: [],
+          hiddenActionIds: [],
+        };
+  const visibleTabIdLookup = new Set(effectiveHeaderLayout.visibleTabIds);
+  const overflowTabIdLookup = new Set(effectiveHeaderLayout.overflowTabIds);
+  const hiddenActions = new Set(effectiveHeaderLayout.hiddenActionIds);
+  const displayedTabDefs = visibleTabs.filter((tab) => visibleTabIdLookup.has(tab.id));
+  const overflowTabDefs = visibleTabs.filter((tab) => overflowTabIdLookup.has(tab.id));
+  const hasTabOverflow = overflowTabDefs.length > 0;
+
+  const buildTabMenuItem = (tabDef: PanelTabDefinition): NavigatorMenuItem => {
+    const badge = tabBadge(tabDef.id);
+    const badgeText = badge !== undefined ? formatBadgeCount(badge) : "";
+    return {
+      label: badgeText ? `${t(tabDef.label)} (${badgeText})` : t(tabDef.label),
+      icon: tabDef.icon,
+      checked: layout.bottomTab === tabDef.id,
+      run: () => changeLayout({ bottomTab: tabDef.id }),
+    };
+  };
+
+  const terminalMoreMenuItems: NavigatorMenuItem[] = (() => {
+    const collapsedPrefix: NavigatorMenuItem[] = [];
+    if (hiddenActions.has("session") && !showSessionsSidebar && activeSession) {
+      collapsedPrefix.push({
+        label: sessionName(activeSession),
+        icon: "terminal",
+        submenu: sessionsMenuItems,
+      });
+    }
+    if (hiddenActions.has("newTerminal")) {
+      collapsedPrefix.push({
+        label: t("新建终端"),
+        icon: "plus",
+        shortcut: mac ? ["⌃", "⇧", "`"] : ["Ctrl", "Shift", "`"],
+        run: () => addSession(),
+      });
+    }
+    if (hiddenActions.has("split") && !showSessionsSidebar) {
+      collapsedPrefix.push({
+        label: t("拆分终端"),
+        icon: "split-horizontal",
+        shortcut: [mac ? "⌘" : "Ctrl", "\\"],
+        run: toggleSplit,
+      });
+    }
+    if (hiddenActions.has("kill") && !showSessionsSidebar) {
+      collapsedPrefix.push({
+        label: t("终止终端"),
+        icon: "trash",
+        run: () => closeSession(activeSessionId),
+      });
+    }
+    if (collapsedPrefix.length === 0) return moreMenuItems;
+    return [
+      ...collapsedPrefix,
+      ...moreMenuItems.map((item, index) => (index === 0 ? { ...item, separator: true } : item)),
+    ];
+  })();
+
+  const problemsOverflowMenuItems: NavigatorMenuItem[] = (() => {
+    const items: NavigatorMenuItem[] = [];
+    if (hiddenActions.has("severityFilter")) {
+      items.push({
+        label: t("更多筛选条件"),
+        icon: "filter",
+        submenu: problemFilterMenuItems,
+      });
+    }
+    if (hiddenActions.has("collapse") && groupedProblems.length > 0) {
+      items.push({
+        label: allProblemsCollapsed ? t("全部展开") : t("全部折叠"),
+        icon: allProblemsCollapsed ? "expand" : "collapse",
+        run: toggleCollapseAllProblems,
+      });
+    }
+    if (hiddenActions.has("openChecks") && openChecks) {
+      items.push({
+        label: t("完整检查"),
+        icon: "arrow",
+        run: openChecks,
+      });
+    }
+    return items;
+  })();
 
   const toggleTabVisibility = (tabId: string) => {
     const isCurrentlyHidden = hiddenTabs.includes(tabId);
@@ -837,41 +1108,80 @@ export function WorkbenchBottomPanel({
   return (
     <>
       <div
+        ref={headerRef}
         className="bottom-panel-header"
         onDoubleClick={handleHeaderDoubleClick}
         onContextMenu={handleHeaderContextMenu}
       >
-        <InlineTabStrip
-          className="bottom-tabs"
-          label={t("底部工具")}
-          showIcons={showPanelIcons}
-          align={panelAlign}
-          tabs={visibleTabs.map((tabDef) => {
-            const isBadgeHidden = Boolean(hideBadges[tabDef.id]);
-            let badge: number | string | undefined = undefined;
-            if (tabDef.id === "problems" && !isBadgeHidden && totalProblems > 0) {
-              badge = totalProblems;
-            }
-            return {
-              id: tabDef.id,
-              label: t(tabDef.label),
-              icon: tabDef.icon,
-              badge,
-              focused: layout.bottomTab === tabDef.id,
-            };
+        <div className="bottom-tabs-measure" ref={measureRef} aria-hidden="true" inert>
+          {visibleTabs.map((tabDef) => {
+            const badge = tabBadge(tabDef.id);
+            return (
+              <span
+                key={tabDef.id}
+                className={`inline-tab${layout.bottomTab === tabDef.id ? " is-focused" : ""}`}
+              >
+                {showPanelIcons && tabDef.icon && (
+                  <span className="tab-icon">
+                    <Icon name={tabDef.icon} />
+                  </span>
+                )}
+                <span>{t(tabDef.label)}</span>
+                {badge !== undefined && (
+                  <span className="tab-badge">{formatBadgeCount(badge)}</span>
+                )}
+              </span>
+            );
           })}
-          onSelect={(id) => changeLayout({ bottomTab: id })}
-          onContextMenu={(event, id) => {
-            setContextMenu({
-              type: "tab",
-              tabId: id,
-              point: { x: event.clientX, y: event.clientY },
-            });
-          }}
-        />
+          <span className="bottom-tabs-overflow-trigger panel-header-action">
+            <Icon name="more" size={16} strokeWidth={1.5} />
+          </span>
+        </div>
+
+        <div
+          className="bottom-panel-tabs-region"
+          data-align={hasTabOverflow ? "left" : panelAlign}
+          data-overflow={hasTabOverflow ? "true" : undefined}
+        >
+          {displayedTabDefs.length > 0 && (
+            <InlineTabStrip
+              className="bottom-tabs"
+              label={t("底部工具")}
+              showIcons={showPanelIcons}
+              align={hasTabOverflow ? "left" : panelAlign}
+              tabs={displayedTabDefs.map((tabDef) => ({
+                id: tabDef.id,
+                label: t(tabDef.label),
+                icon: tabDef.icon,
+                badge: tabBadge(tabDef.id),
+                focused: layout.bottomTab === tabDef.id,
+              }))}
+              onSelect={(id) => changeLayout({ bottomTab: id })}
+              onContextMenu={(event, id) => {
+                setContextMenu({
+                  type: "tab",
+                  tabId: id,
+                  point: { x: event.clientX, y: event.clientY },
+                });
+              }}
+            />
+          )}
+          {hasTabOverflow && (
+            <NavigatorMenu
+              label={t("更多面板视图")}
+              title={t("更多面板视图")}
+              items={overflowTabDefs.map(buildTabMenuItem)}
+              placement="start"
+              direction="auto"
+              triggerClassName="bottom-tabs-overflow-trigger panel-header-action"
+              triggerIcon={<Icon name="more" size={16} strokeWidth={1.5} />}
+            />
+          )}
+        </div>
 
         {layout.bottomTab === "terminal" ? (
           <div
+            ref={actionsRef}
             className="bottom-panel-actions"
             role="toolbar"
             aria-label={t("终端操作")}
@@ -888,10 +1198,10 @@ export function WorkbenchBottomPanel({
             }}
           >
             {/* Session indicator / switcher in single-terminal mode (VS Code Image 4) */}
-            {/* Session indicator / switcher in single-terminal mode (VS Code Image 4) */}
-            {!showSessionsSidebar && activeSession && (
+            {!showSessionsSidebar && activeSession && !hiddenActions.has("session") && (
               <div
                 className="terminal-header-session-wrapper"
+                data-action-id="terminal:session"
                 onMouseEnter={() => handleSessionMouseEnter(activeSession.id)}
                 onMouseLeave={handleSessionMouseLeave}
                 onContextMenu={(e) => {
@@ -929,32 +1239,35 @@ export function WorkbenchBottomPanel({
             )}
 
             {/* New Terminal split button: + ⌵ */}
-            <div className="panel-split-button">
-              <button
-                type="button"
-                className="panel-split-main"
-                title={`${t("新建终端")} ${mac ? "(⌃⇧`)" : "(Ctrl+Shift+`)"}`}
-                aria-label={t("新建终端")}
-                onClick={() => addSession()}
-              >
-                <Icon name="plus" size={16} strokeWidth={1.5} />
-              </button>
-              <NavigatorMenu
-                label={t("新建终端与配置")}
-                title={t("新建终端与配置")}
-                items={profileMenuItems}
-                placement="start"
-                direction="down"
-                triggerClassName="panel-split-chevron"
-                triggerIcon={<Icon name="chevron-down" size={14} strokeWidth={1.5} />}
-              />
-            </div>
+            {!hiddenActions.has("newTerminal") && (
+              <div className="panel-split-button" data-action-id="terminal:newTerminal">
+                <button
+                  type="button"
+                  className="panel-split-main"
+                  title={`${t("新建终端")} ${mac ? "(⌃⇧`)" : "(Ctrl+Shift+`)"}`}
+                  aria-label={t("新建终端")}
+                  onClick={() => addSession()}
+                >
+                  <Icon name="plus" size={16} strokeWidth={1.5} />
+                </button>
+                <NavigatorMenu
+                  label={t("新建终端与配置")}
+                  title={t("新建终端与配置")}
+                  items={profileMenuItems}
+                  placement="start"
+                  direction="down"
+                  triggerClassName="panel-split-chevron"
+                  triggerIcon={<Icon name="chevron-down" size={14} strokeWidth={1.5} />}
+                />
+              </div>
+            )}
 
             {/* Split Terminal button when single terminal */}
-            {!showSessionsSidebar && (
+            {!showSessionsSidebar && !hiddenActions.has("split") && (
               <button
                 type="button"
                 className="panel-header-action"
+                data-action-id="terminal:split"
                 title={`${t("拆分终端")} ${mac ? "(⌘\\)" : "(Ctrl+\\)"}`}
                 aria-label={t("拆分终端")}
                 onClick={toggleSplit}
@@ -964,10 +1277,11 @@ export function WorkbenchBottomPanel({
             )}
 
             {/* Kill / Close Terminal button when single terminal */}
-            {!showSessionsSidebar && (
+            {!showSessionsSidebar && !hiddenActions.has("kill") && (
               <button
                 type="button"
                 className="panel-header-action"
+                data-action-id="terminal:kill"
                 title={t("终止终端")}
                 aria-label={t("终止终端")}
                 onClick={() => closeSession(activeSessionId)}
@@ -977,21 +1291,28 @@ export function WorkbenchBottomPanel({
             )}
 
             {/* More actions menu */}
-            <NavigatorMenu
-              label={t("更多")}
-              title={t("更多操作…")}
-              items={moreMenuItems}
-              direction="down"
-              triggerClassName="panel-header-action"
-              triggerIcon={<Icon name="more" size={16} strokeWidth={1.5} />}
-            />
+            <span className="bottom-panel-action-slot" data-action-id="terminal:more">
+              <NavigatorMenu
+                label={t("更多")}
+                title={t("更多操作…")}
+                items={terminalMoreMenuItems}
+                direction="down"
+                triggerClassName="panel-header-action"
+                triggerIcon={<Icon name="more" size={16} strokeWidth={1.5} />}
+              />
+            </span>
 
-            <div className="panel-actions-separator" aria-hidden="true" />
+            <div
+              className="panel-actions-separator"
+              data-action-id="terminal:sep"
+              aria-hidden="true"
+            />
 
             {/* Maximize / Restore Panel button */}
             <button
               type="button"
               className="panel-header-action"
+              data-action-id="panel:maximize"
               title={layout.bottomMaximized ? t("还原面板大小") : t("最大化面板大小")}
               aria-label={layout.bottomMaximized ? t("还原面板大小") : t("最大化面板大小")}
               onClick={() =>
@@ -1009,6 +1330,7 @@ export function WorkbenchBottomPanel({
             <button
               type="button"
               className="panel-header-action"
+              data-action-id="panel:close"
               title={t("关闭面板")}
               aria-label={t("关闭面板")}
               onClick={() => changeLayout({ bottomOpen: false, bottomMaximized: false })}
@@ -1017,42 +1339,57 @@ export function WorkbenchBottomPanel({
             </button>
           </div>
         ) : (
-          <div className="bottom-panel-actions" role="toolbar" aria-label={t("面板操作")}>
+          <div
+            ref={actionsRef}
+            className="bottom-panel-actions"
+            role="toolbar"
+            aria-label={t("面板操作")}
+          >
             {layout.bottomTab === "problems" && (
               <>
-                <div className="problems-filter-box">
-                  <input
-                    type="text"
-                    className="problems-filter-input"
-                    value={problemFilter}
-                    onChange={(event) => setProblemFilter(event.target.value)}
-                    placeholder={t("筛选(例如文本、路径)")}
-                    aria-label={t("筛选问题")}
-                  />
-                  {problemFilter && (
-                    <button
-                      type="button"
-                      className="problems-filter-clear"
-                      title={t("清除筛选")}
-                      aria-label={t("清除筛选")}
-                      onClick={() => setProblemFilter("")}
-                    >
-                      <Icon name="close" size={12} strokeWidth={1.7} />
-                    </button>
-                  )}
-                </div>
-                <NavigatorMenu
-                  label={t("更多筛选条件")}
-                  title={t("更多筛选条件")}
-                  items={problemFilterMenuItems}
-                  direction="down"
-                  triggerClassName={`panel-header-action${severityFilter !== "all" ? " is-active" : ""}`}
-                  triggerIcon={<Icon name="filter" size={14} strokeWidth={1.6} />}
-                />
-                {groupedProblems.length > 0 && (
+                {!hiddenActions.has("filter") && (
+                  <div className="problems-filter-box" data-action-id="problems:filter">
+                    <input
+                      type="text"
+                      className="problems-filter-input"
+                      value={problemFilter}
+                      onChange={(event) => setProblemFilter(event.target.value)}
+                      placeholder={t("筛选(例如文本、路径)")}
+                      aria-label={t("筛选问题")}
+                    />
+                    {problemFilter && (
+                      <button
+                        type="button"
+                        className="problems-filter-clear"
+                        title={t("清除筛选")}
+                        aria-label={t("清除筛选")}
+                        onClick={() => setProblemFilter("")}
+                      >
+                        <Icon name="close" size={12} strokeWidth={1.7} />
+                      </button>
+                    )}
+                  </div>
+                )}
+                {!hiddenActions.has("severityFilter") && (
+                  <span
+                    className="bottom-panel-action-slot"
+                    data-action-id="problems:severityFilter"
+                  >
+                    <NavigatorMenu
+                      label={t("更多筛选条件")}
+                      title={t("更多筛选条件")}
+                      items={problemFilterMenuItems}
+                      direction="down"
+                      triggerClassName={`panel-header-action${severityFilter !== "all" ? " is-active" : ""}`}
+                      triggerIcon={<Icon name="filter" size={14} strokeWidth={1.6} />}
+                    />
+                  </span>
+                )}
+                {groupedProblems.length > 0 && !hiddenActions.has("collapse") && (
                   <button
                     type="button"
                     className="panel-header-action"
+                    data-action-id="problems:collapse"
                     title={allProblemsCollapsed ? t("全部展开") : t("全部折叠")}
                     aria-label={allProblemsCollapsed ? t("全部展开") : t("全部折叠")}
                     onClick={toggleCollapseAllProblems}
@@ -1064,21 +1401,52 @@ export function WorkbenchBottomPanel({
                     />
                   </button>
                 )}
-                {openChecks && (
-                  <button type="button" className="panel-text-action" onClick={openChecks}>
+                {openChecks && !hiddenActions.has("openChecks") && (
+                  <button
+                    type="button"
+                    className="panel-text-action"
+                    data-action-id="problems:openChecks"
+                    onClick={openChecks}
+                  >
                     {t("完整检查")}
                     <Icon name="arrow" size={13} />
                   </button>
                 )}
-                <div className="panel-actions-separator" aria-hidden="true" />
+                {problemsOverflowMenuItems.length > 0 && (
+                  <span className="bottom-panel-action-slot" data-action-id="problems:more">
+                    <NavigatorMenu
+                      label={t("更多操作…")}
+                      title={t("更多操作…")}
+                      items={problemsOverflowMenuItems}
+                      placement="end"
+                      direction="auto"
+                      triggerClassName="panel-header-action"
+                      triggerIcon={<Icon name="more" size={16} strokeWidth={1.5} />}
+                    />
+                  </span>
+                )}
+                {(!hiddenActions.has("filter") ||
+                  !hiddenActions.has("severityFilter") ||
+                  (groupedProblems.length > 0 && !hiddenActions.has("collapse")) ||
+                  (openChecks && !hiddenActions.has("openChecks")) ||
+                  problemsOverflowMenuItems.length > 0) && (
+                  <div
+                    className="panel-actions-separator"
+                    data-action-id="problems:sep"
+                    aria-hidden="true"
+                  />
+                )}
               </>
             )}
 
-            {layout.bottomTab === "output" && <OutputToolbar state={outputState} />}
+            {layout.bottomTab === "output" && (
+              <OutputToolbar state={outputState} hiddenActions={hiddenActions} />
+            )}
 
             <button
               type="button"
               className="panel-header-action"
+              data-action-id="panel:maximize"
               title={layout.bottomMaximized ? t("还原面板大小") : t("最大化面板大小")}
               aria-label={layout.bottomMaximized ? t("还原面板大小") : t("最大化面板大小")}
               onClick={() =>
@@ -1095,6 +1463,7 @@ export function WorkbenchBottomPanel({
             <button
               type="button"
               className="panel-header-action"
+              data-action-id="panel:close"
               title={t("关闭面板")}
               aria-label={t("关闭面板")}
               onClick={() => changeLayout({ bottomOpen: false, bottomMaximized: false })}

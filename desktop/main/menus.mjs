@@ -20,7 +20,7 @@ function accelerator(keys) {
     ? parts.join("+")
     : undefined;
 }
-export function installMenu(record, recents, open, send, newWindow) {
+export function installMenu(record, recents, open, send, newWindow, debug) {
   const english = (record?.menu?.locale ?? "zh-CN") === "en";
   const t = (zh, en) => (english ? en : zh);
   const entries = recents.entries().filter((entry) => entry.kind === "directory");
@@ -33,7 +33,16 @@ export function installMenu(record, recents, open, send, newWindow) {
         }))
       : [{ label: t("暂无最近工程", "No Recent Projects"), enabled: false }],
   };
+  const debugItems = debug?.enabled
+    ? [
+        { role: "toggleDevTools", label: t("切换开发者工具", "Toggle Developer Tools") },
+        ...(debug.openLogs
+          ? [{ label: t("打开调试日志目录", "Open Debug Logs Folder"), click: debug.openLogs }]
+          : []),
+      ]
+    : [];
   const groups = record?.menu?.groups || [{ label: t("文件", "File"), items: [] }];
+  let hasViewDebug = false;
   const template = groups.map((group, index) => {
     const submenu = [];
     for (const item of group.items) {
@@ -57,8 +66,15 @@ export function installMenu(record, recents, open, send, newWindow) {
     }
     if (group.items.some((item) => item.id === "editor.undo"))
       submenu.push({ type: "separator" }, { role: "cut" }, { role: "copy" }, { role: "paste" });
+    if (debugItems.length && group.items.some((item) => item.id === "view.fullscreen")) {
+      submenu.push({ type: "separator" }, ...debugItems);
+      hasViewDebug = true;
+    }
     return { label: group.label, submenu };
   });
+  if (debugItems.length && !hasViewDebug) {
+    template.push({ label: t("视图", "View"), submenu: debugItems });
+  }
   if (process.platform === "darwin") template.unshift({ role: "appMenu" });
   Menu.setApplicationMenu(Menu.buildFromTemplate(template));
 }

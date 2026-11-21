@@ -11,10 +11,34 @@ const manifest = require("./package.json");
 const { packages } = require("./package-lock.json");
 const { platform, arch } = process;
 const args = process.argv.slice(2);
-if (args.some((arg) => arg !== "--with-agent"))
-  throw new Error("Usage: npm run package:app -- [--with-agent]");
-const agent = args.includes("--with-agent") && managedRuntime();
-if (args.includes("--with-agent") && !agent) throw new Error("Run npm run setup:agent first.");
+let withAgent = false;
+let debug = true;
+let debugPort = "9229";
+for (const arg of args) {
+  if (arg === "--with-agent") {
+    withAgent = true;
+  } else if (arg === "--debug") {
+    debug = true;
+  } else if (arg === "--no-debug" || arg === "--release") {
+    debug = false;
+  } else if (arg.startsWith("--debug-port=")) {
+    const raw = arg.slice("--debug-port=".length).trim().toLowerCase();
+    if (["0", "off", "false", "none"].includes(raw)) {
+      debugPort = null;
+    } else {
+      const num = Number(raw);
+      if (!Number.isInteger(num) || num < 1 || num > 65535)
+        throw new Error("Invalid --debug-port value: " + raw);
+      debugPort = String(num);
+    }
+  } else {
+    throw new Error(
+      "Usage: npm run package:app -- [--with-agent] [--debug|--no-debug|--release] [--debug-port=<port>]",
+    );
+  }
+}
+const agent = withAgent && managedRuntime();
+if (withAgent && !agent) throw new Error("Run npm run setup:agent first.");
 const buildDirectory = path.join(desktop, "build");
 const output = path.join(buildDirectory, platform + "-" + arch);
 const mac = platform === "darwin";
@@ -178,6 +202,10 @@ try {
     main: "entry.mjs",
   };
   fs.writeFileSync(path.join(app, "package.json"), JSON.stringify(packageInfo, null, 2) + "\n");
+  fs.writeFileSync(
+    path.join(app, "debug-config.json"),
+    JSON.stringify({ enabled: debug, port: debug ? debugPort : null }, null, 2) + "\n",
+  );
   const buildPython = pythonExecutable();
   if (path.isAbsolute(buildPython) && fs.existsSync(buildPython)) {
     fs.writeFileSync(
@@ -223,7 +251,14 @@ try {
   }
   fs.writeFileSync(
     path.join(staging, marker),
-    JSON.stringify({ platform, arch, executable, managedAgent: Boolean(agent) }) + "\n",
+    JSON.stringify({
+      platform,
+      arch,
+      executable,
+      managedAgent: Boolean(agent),
+      debug,
+      debugPort: debug ? debugPort : null,
+    }) + "\n",
   );
   stopRunningMacApp();
   const canonicalBundle = path.join(output, appBundleName);

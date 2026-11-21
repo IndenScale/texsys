@@ -668,9 +668,14 @@ test("commit graph joins merge parents without duplicate lanes", () => {
   assert.equal(rows[3].lane, 0);
 });
 
-const { groupCodeSearchResults, searchLineSegments } = load(
-  "src/texsys/assets/studio/code-search-model.ts",
-);
+const {
+  groupCodeSearchResults,
+  searchLineSegments,
+  searchOpenDocuments,
+  mergeSearchResults,
+  replaceInOpenDocument,
+  previewSearchReplacement,
+} = load("src/texsys/assets/studio/code-search-model.ts");
 test("Code Search groups same-line occurrences and retains occurrence counts", () => {
   const results = {
     matches: [1, 2, 3, 4],
@@ -735,6 +740,86 @@ test("search preview preserves whitespace that is itself a match", () => {
       .map((segment) => segment.text)
       .join(""),
     "  valve",
+  );
+});
+
+test("in-memory open-document search returns empty results cleanly when no documents are open", () => {
+  const result = searchOpenDocuments([], "valve", {
+    caseSensitive: false,
+    wholeWord: false,
+    regex: false,
+    include: "",
+    exclude: "",
+  });
+  assert.deepEqual(result, { matches: [], lines: [], scanned: 0, skipped: 0, truncated: false });
+});
+
+test("in-memory open-document search matches Unicode columns, filters, and merges over disk results", () => {
+  const docs = [
+    { path: "doc-1", name: "notes.md", content: "😀 Valve and valve_2\nsecond line", dirty: true },
+    { path: "doc-2", name: "ignore.txt", content: "valve here", dirty: false },
+  ];
+  const result = searchOpenDocuments(docs, "valve", {
+    caseSensitive: false,
+    wholeWord: true,
+    regex: false,
+    include: "*.md",
+    exclude: "",
+  });
+  assert.equal(result.scanned, 1);
+  assert.equal(result.matches.length, 1);
+  assert.equal(result.matches[0].path, "doc-1");
+  assert.equal(result.matches[0].column, 3);
+  assert.equal(result.matches[0].end_column, 8);
+
+  const disk = {
+    matches: [
+      { path: "doc-1", line: 9, column: 1, end_column: 6, text: "stale", offset: 0, length: 5 },
+    ],
+    lines: [{ path: "doc-1", line: 9, text: "stale", matches: [], count: 1 }],
+    scanned: 1,
+    skipped: 0,
+    truncated: false,
+  };
+  const merged = mergeSearchResults(disk, result, new Set(["doc-1"]));
+  assert.equal(merged.matches.length, 1);
+  assert.equal(merged.matches[0].line, 1);
+});
+
+test("in-memory replacement supports single-line replace, regex groups, and preserve-case preview", () => {
+  const updated = replaceInOpenDocument(
+    "VALVE_1\nvalve_2",
+    "valve",
+    "pump",
+    {
+      caseSensitive: false,
+      wholeWord: false,
+      regex: false,
+      include: "",
+      exclude: "",
+      preserveCase: true,
+    },
+    { line: 1 },
+  );
+  assert.equal(updated.count, 1);
+  assert.equal(updated.content, "PUMP_1\nvalve_2");
+  assert.equal(
+    previewSearchReplacement("Valve", "valve", "pump", {
+      caseSensitive: false,
+      wholeWord: false,
+      regex: false,
+      preserveCase: true,
+    }),
+    "Pump",
+  );
+  assert.equal(
+    previewSearchReplacement("chiller-01", "(chiller)-(\\d+)", "$1_$2", {
+      caseSensitive: false,
+      wholeWord: false,
+      regex: true,
+      preserveCase: false,
+    }),
+    "chiller_01",
   );
 });
 
@@ -2709,21 +2794,22 @@ test("status bar omits project and discipline selectors and hides empty task cou
 });
 
 test("output model parses log levels, filters include/exclude terms, merges compound logs and exports bundles", () => {
-  const {
-    buildCompoundLines,
-    filterOutputLines,
-    formatExportBundle,
-    outputStore,
-    parseLogLine,
-  } = load("src/texsys/assets/studio/output-model.ts");
+  const { buildCompoundLines, filterOutputLines, formatExportBundle, outputStore, parseLogLine } =
+    load("src/texsys/assets/studio/output-model.ts");
 
   outputStore.resetForTest();
-  const parsedError = parseLogLine("2026-11-20 10:18:25.123 [error] Failed to resolve dependency", 1);
+  const parsedError = parseLogLine(
+    "2026-11-20 10:18:25.123 [error] Failed to resolve dependency",
+    1,
+  );
   assert.equal(parsedError.timestamp, "2026-11-20 10:18:25.123");
   assert.equal(parsedError.level, "error");
   assert.equal(parsedError.text, "[error] Failed to resolve dependency");
 
-  outputStore.append("tasks", "2026-11-20 10:18:01.000 [info] Build started\n2026-11-20 10:18:02.000 [warn] Slow solver\n2026-11-20 10:18:03.000 [error] Constraint failed");
+  outputStore.append(
+    "tasks",
+    "2026-11-20 10:18:01.000 [info] Build started\n2026-11-20 10:18:02.000 [warn] Slow solver\n2026-11-20 10:18:03.000 [error] Constraint failed",
+  );
   outputStore.append("git", "2026-11-20 10:18:01.500 [info] git status --porcelain");
 
   const snap = outputStore.getSnapshot();
@@ -2770,18 +2856,37 @@ test("output panel toolbar and viewport match VS Code channel picker, filter, lo
     url: "http://localhost/",
     pretendToBeVisual: true,
   });
-  for (const name of ["window", "document", "Element", "HTMLElement", "Node", "Event", "CustomEvent", "MouseEvent", "KeyboardEvent", "localStorage"])
+  for (const name of [
+    "window",
+    "document",
+    "Element",
+    "HTMLElement",
+    "Node",
+    "Event",
+    "CustomEvent",
+    "MouseEvent",
+    "KeyboardEvent",
+    "localStorage",
+  ])
     globalThis[name] = dom.window[name];
   dom.window.HTMLElement.prototype.showPopover = function () {};
   dom.window.HTMLElement.prototype.hidePopover = function () {};
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  Object.defineProperty(globalThis, "navigator", { value: dom.window.navigator, configurable: true });
+  Object.defineProperty(globalThis, "navigator", {
+    value: dom.window.navigator,
+    configurable: true,
+  });
   globalThis.requestAnimationFrame = (fn) => setTimeout(fn, 0);
   globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
 
-  const { OutputToolbar, OutputViewport, useOutputPanelState, outputStore } = load("src/texsys/assets/studio/OutputPanel.tsx");
+  const { OutputToolbar, OutputViewport, useOutputPanelState, outputStore } = load(
+    "src/texsys/assets/studio/OutputPanel.tsx",
+  );
   outputStore.resetForTest();
-  outputStore.append("tasks", "2026-11-20 10:18:01.000 [info] Task running\n2026-11-20 10:18:02.000 [error] Task failed");
+  outputStore.append(
+    "tasks",
+    "2026-11-20 10:18:01.000 [info] Task running\n2026-11-20 10:18:02.000 [error] Task failed",
+  );
 
   let openedEditor = null;
   function Harness() {
@@ -2793,7 +2898,11 @@ test("output panel toolbar and viewport match VS Code channel picker, filter, lo
     return React.createElement(
       "div",
       null,
-      React.createElement("div", { className: "bottom-panel-actions" }, React.createElement(OutputToolbar, { state })),
+      React.createElement(
+        "div",
+        { className: "bottom-panel-actions" },
+        React.createElement(OutputToolbar, { state }),
+      ),
       React.createElement(OutputViewport, { state, fontSize: 13 }),
     );
   }
@@ -2812,7 +2921,10 @@ test("output panel toolbar and viewport match VS Code channel picker, filter, lo
 
   // Filter input narrows lines
   const filterInput = container.querySelector(".output-filter-input");
-  const valueSetter = Object.getOwnPropertyDescriptor(dom.window.HTMLInputElement.prototype, "value").set;
+  const valueSetter = Object.getOwnPropertyDescriptor(
+    dom.window.HTMLInputElement.prototype,
+    "value",
+  ).set;
   await act(async () => {
     valueSetter.call(filterInput, "failed");
     filterInput.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
@@ -2851,4 +2963,481 @@ test("output panel toolbar and viewport match VS Code channel picker, filter, lo
 
   await act(() => root.unmount());
   outputStore.resetForTest();
+});
+
+test("DesignExplorer defaults to Macro/Cell/Device sections, switches via card tabs, omits layout footer and hardcoded domain tags", async () => {
+  const { JSDOM } = await import("jsdom");
+  const dom = new JSDOM("<!doctype html><div id='root'></div>", { url: "http://localhost/" });
+  const prevWindow = globalThis.window;
+  const prevDocument = globalThis.document;
+  const prevNavigator = globalThis.navigator;
+  const prevHTMLElement = globalThis.HTMLElement;
+  const prevSVGElement = globalThis.SVGElement;
+  const prevEvent = globalThis.Event;
+  globalThis.window = dom.window;
+  globalThis.document = dom.window.document;
+  Object.defineProperty(globalThis, "navigator", { value: dom.window.navigator, configurable: true });
+  globalThis.HTMLElement = dom.window.HTMLElement;
+  globalThis.SVGElement = dom.window.SVGElement;
+  globalThis.Event = dom.window.Event;
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+  try {
+    const React = await import("react");
+    const { act } = React;
+    const { createRoot } = await import("react-dom/client");
+    const { DesignExplorer, resolveDesignTier } = load(
+      "src/texsys/assets/studio/DesignNavigation.tsx",
+    );
+
+    const sampleIndex = {
+      source_directory: "src",
+      root: "src/system.sdl.json#Hall",
+      definitions: {
+        "src/system.sdl.json#Hall": {
+          name: "Hall",
+          file: "src/system.sdl.json",
+          instances: [
+            { name: "POD-1", type: "Pod", definition: "src/system.sdl.json#Pod", parameters: {} },
+            { name: "CDU-1", type: "Cdu", definition: "src/system.sdl.json#Cdu", parameters: {} },
+          ],
+          ports: {},
+          behavior: null,
+          connections: [],
+        },
+        "src/system.sdl.json#Pod": {
+          name: "Pod",
+          file: "src/system.sdl.json",
+          instances: [
+            { name: "SRV-1", type: "Server", definition: "src/system.sdl.json#Server", parameters: {} },
+          ],
+          ports: {},
+          behavior: null,
+          connections: [],
+        },
+        "src/system.sdl.json#Cdu": {
+          name: "Cdu",
+          file: "src/system.sdl.json",
+          instances: [],
+          ports: {},
+          behavior: null,
+          connections: [],
+        },
+        "src/system.sdl.json#Server": {
+          name: "Server",
+          file: "src/system.sdl.json",
+          instances: [],
+          ports: {},
+          behavior: null,
+          connections: [],
+        },
+      },
+      library: [
+        { definition: "src/system.sdl.json#Pod", kind: "cells", owner: null, folder: null, tags: {} },
+        { definition: "src/system.sdl.json#Cdu", kind: "devices", owner: null, folder: null, tags: {} },
+      ],
+      diagnostics: [],
+      tag_errors: [],
+      instance_tags: {},
+      sources: [],
+      source_errors: [],
+      references: [],
+      layouts: [],
+    };
+
+    assert.equal(resolveDesignTier(sampleIndex, "src/system.sdl.json#Hall"), "macro");
+    assert.equal(resolveDesignTier(sampleIndex, "src/system.sdl.json#Pod"), "cell");
+    assert.equal(resolveDesignTier(sampleIndex, "src/system.sdl.json#Cdu"), "device");
+    assert.equal(resolveDesignTier(sampleIndex, "src/system.sdl.json#Server"), "device");
+
+    const opened = [];
+    const container = document.getElementById("root");
+    const root = createRoot(container);
+    await act(async () => {
+      root.render(
+        React.createElement(DesignExplorer, {
+          mode: "instances",
+          index: sampleIndex,
+          open: (selection) => opened.push(selection),
+        }),
+      );
+    });
+
+    // 1. No sticky bottom layout-source CTA
+    assert.equal(container.querySelector(".core-catalog-layouts"), null);
+    assert.doesNotMatch(container.textContent, /创建布局源|打开布局图/);
+
+    // 2. No hardcoded AEC domain tags (楼层 / 专业 / 标段) when project defines none
+    assert.doesNotMatch(container.textContent, /楼层|标段|标签分组/);
+
+    // 3. Default view is Macro / Cell / Device collapsible sections with compact parent disambiguation
+    const tabs = [...container.querySelectorAll('[role="tab"]')];
+    assert.deepEqual(
+      tabs.map((el) => el.textContent.trim()),
+      ["分层", "结构树", "类型"],
+    );
+    assert.equal(tabs[0].getAttribute("aria-selected"), "true");
+
+    const sections = [...container.querySelectorAll(".side-pane[data-tier]")];
+    assert.deepEqual(
+      sections.map((el) => el.getAttribute("data-tier")),
+      ["macro", "cell", "device"],
+    );
+    assert.equal(container.querySelectorAll('.side-pane-view [role="separator"]').length, 2);
+    assert.match(sections[0].textContent, /Macro.*1/);
+    assert.match(sections[1].textContent, /Cell.*1/);
+    assert.match(sections[2].textContent, /Device.*2/);
+    assert.match(sections[2].textContent, /POD-1 · Server/);
+
+    // 4. Card tab switches to Hierarchy tree view
+    await act(async () => tabs[1].click());
+    assert.equal(tabs[1].getAttribute("aria-selected"), "true");
+    assert.equal(container.querySelector(".core-tier-sections"), null);
+    assert.match(container.textContent, /Hall/);
+    assert.match(container.textContent, /POD-1/);
+
+    // 5. Card tab switches to Definition Type grouping view
+    await act(async () => tabs[2].click());
+    assert.equal(tabs[2].getAttribute("aria-selected"), "true");
+    assert.match(container.textContent, /Cdu/);
+    assert.match(container.textContent, /Server/);
+
+    // 6. Dynamic custom tags appear ONLY when declared in instance_tags
+    const taggedIndex = {
+      ...sampleIndex,
+      instance_tags: { "Hall.CDU-1": { zone: ["North"] } },
+    };
+    await act(async () => {
+      root.render(
+        React.createElement(DesignExplorer, {
+          mode: "instances",
+          index: taggedIndex,
+          open: (selection) => opened.push(selection),
+        }),
+      );
+    });
+    assert.match(container.textContent, /标签分组/);
+
+    // 7. SplitView pane height distribution gives collapsed panes 0 and balances open panes with min height
+    const { distributePaneHeights, SIDE_PANE_HEADER_HEIGHT } = load(
+      "src/texsys/assets/studio/SidePaneView.tsx",
+    );
+    const panes = [
+      { id: "macro", open: true, defaultWeight: 1, minBodyHeight: 48 },
+      { id: "cell", open: false, defaultWeight: 1, minBodyHeight: 48 },
+      { id: "device", open: true, defaultWeight: 3, minBodyHeight: 48 },
+    ];
+    const total = 400 + 3 * SIDE_PANE_HEADER_HEIGHT;
+    assert.deepEqual(distributePaneHeights(panes, total, {}), [100, 0, 300]);
+    assert.deepEqual(distributePaneHeights(panes, total, { macro: 200, device: 200 }), [200, 0, 200]);
+
+    // Fixed-height + preferred-height + flexible pane distribution (Explorer / SCM contract)
+    const mixedPanes = [
+      { id: "repo", open: true, fixedBodyHeight: 34 },
+      { id: "changes", open: true, defaultWeight: 3, minBodyHeight: 72 },
+      { id: "graph", open: true, preferredHeight: 200, minBodyHeight: 52 },
+    ];
+    const mixedTotal = 534 + 3 * SIDE_PANE_HEADER_HEIGHT;
+    assert.deepEqual(distributePaneHeights(mixedPanes, mixedTotal, {}), [34, 300, 200]);
+
+    await act(() => root.unmount());
+  } finally {
+    globalThis.window = prevWindow;
+    globalThis.document = prevDocument;
+    Object.defineProperty(globalThis, "navigator", { value: prevNavigator, configurable: true });
+    globalThis.HTMLElement = prevHTMLElement;
+    globalThis.SVGElement = prevSVGElement;
+    globalThis.Event = prevEvent;
+  }
+});
+
+test("bottom panel header layout collapses overflowing tabs into three dots and hides right actions without squeezing", () => {
+  const { computeBottomPanelTabsLayout, computeBottomPanelHeaderLayout } = load(
+    "src/texsys/assets/studio/bottomPanelLayout.ts",
+  );
+
+  const tabs = [
+    { id: "problems", width: 42 },
+    { id: "output", width: 42 },
+    { id: "terminal", width: 42 },
+  ];
+
+  // All 3 fit (42*3 + 4*2 = 134)
+  assert.deepEqual(computeBottomPanelTabsLayout(134, tabs, "output", 24, 4), {
+    visibleIds: ["problems", "output", "terminal"],
+    overflowIds: [],
+  });
+
+  // Partial overflow: active "output" + "problems" + `...` trigger (42 + 4 + 42 + 4 + 24 = 116)
+  assert.deepEqual(computeBottomPanelTabsLayout(120, tabs, "output", 24, 4), {
+    visibleIds: ["problems", "output"],
+    overflowIds: ["terminal"],
+  });
+
+  // One tab + `...` trigger fits (42 + 4 + 24 = 70)
+  assert.deepEqual(computeBottomPanelTabsLayout(72, tabs, "terminal", 24, 4), {
+    visibleIds: ["terminal"],
+    overflowIds: ["problems", "output"],
+  });
+
+  // Even one tab + `...` does not fit: collapses all tabs into the single `...` button
+  assert.deepEqual(computeBottomPanelTabsLayout(32, tabs, "terminal", 24, 4), {
+    visibleIds: [],
+    overflowIds: ["problems", "output", "terminal"],
+  });
+
+  // Full header layout on Terminal tab: keeps actions intact until space is absolutely insufficient
+  const terminalActions = [
+    { id: "session", width: 76 },
+    { id: "newTerminal", width: 40 },
+    { id: "split", width: 24 },
+    { id: "kill", width: 24 },
+    { id: "more", width: 24 },
+    { id: "sep", width: 9 },
+    { id: "maximize", width: 24 },
+    { id: "close", width: 24 },
+  ];
+  const terminalCollapseOrder = ["session", "split", "kill", "newTerminal"];
+  // Total terminal actions = 245 + 7*2 = 259px
+  // At 300px available: 24 (tab ...) + 8 + 259 = 291 <= 300 -> actions stay untouched, tabs collapse to `...`
+  assert.deepEqual(
+    computeBottomPanelHeaderLayout({
+      availableWidth: 300,
+      tabs,
+      activeTabId: "terminal",
+      tabOverflowWidth: 24,
+      actions: terminalActions,
+      collapseOrder: terminalCollapseOrder,
+    }),
+    {
+      visibleTabIds: [],
+      overflowTabIds: ["problems", "output", "terminal"],
+      hiddenActionIds: [],
+    },
+  );
+
+  // At 250px available (< 291px): space is absolutely insufficient -> collapses `session` cleanly instead of squeezing
+  assert.deepEqual(
+    computeBottomPanelHeaderLayout({
+      availableWidth: 250,
+      tabs,
+      activeTabId: "terminal",
+      tabOverflowWidth: 24,
+      actions: terminalActions,
+      collapseOrder: terminalCollapseOrder,
+    }),
+    {
+      visibleTabIds: [],
+      overflowTabIds: ["problems", "output", "terminal"],
+      hiddenActionIds: ["session"],
+    },
+  );
+
+  // At 180px available: collapses session + split + kill while keeping `...` + `+ v` + `...` + `^` + `x`
+  assert.deepEqual(
+    computeBottomPanelHeaderLayout({
+      availableWidth: 180,
+      tabs,
+      activeTabId: "terminal",
+      tabOverflowWidth: 24,
+      actions: terminalActions,
+      collapseOrder: terminalCollapseOrder,
+    }),
+    {
+      visibleTabIds: [],
+      overflowTabIds: ["problems", "output", "terminal"],
+      hiddenActionIds: ["session", "split", "kill"],
+    },
+  );
+});
+
+test("WorkbenchBottomPanel uses three-dot tab overflow and collapses right controls when space is insufficient", async () => {
+  const { JSDOM } = await import("jsdom");
+  const React = await import("react");
+  const { act } = React;
+  const { createRoot } = await import("react-dom/client");
+  const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
+    url: "http://localhost/",
+    pretendToBeVisual: true,
+  });
+  const prevWindow = globalThis.window;
+  const prevDocument = globalThis.document;
+  const prevNavigator = globalThis.navigator;
+  const prevHTMLElement = globalThis.HTMLElement;
+  const prevSVGElement = globalThis.SVGElement;
+  const prevEvent = globalThis.Event;
+  const prevNode = globalThis.Node;
+  const prevElement = globalThis.Element;
+  const prevResizeObserver = globalThis.ResizeObserver;
+  const prevRAF = globalThis.requestAnimationFrame;
+  const prevCAF = globalThis.cancelAnimationFrame;
+
+  const resizeListeners = new Set();
+  class FakeResizeObserver {
+    constructor(cb) {
+      this.cb = cb;
+      resizeListeners.add(cb);
+    }
+    observe() {}
+    disconnect() {
+      resizeListeners.delete(this.cb);
+    }
+  }
+
+  try {
+    globalThis.window = dom.window;
+    globalThis.document = dom.window.document;
+    Object.defineProperty(globalThis, "navigator", {
+      value: dom.window.navigator,
+      configurable: true,
+    });
+    globalThis.HTMLElement = dom.window.HTMLElement;
+    globalThis.SVGElement = dom.window.SVGElement;
+    globalThis.Event = dom.window.Event;
+    globalThis.Node = dom.window.Node;
+    globalThis.Element = dom.window.Element;
+    dom.window.HTMLElement.prototype.showPopover = function () {};
+    dom.window.HTMLElement.prototype.hidePopover = function () {};
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    globalThis.ResizeObserver = FakeResizeObserver;
+    globalThis.requestAnimationFrame = (fn) => setTimeout(fn, 0);
+    globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
+
+    let mockHeaderWidth = 480;
+    const actionWidths = {
+      "output:filter": 194,
+      "output:channel": 152,
+      "output:clear": 24,
+      "output:lock": 24,
+      "output:more": 24,
+      "output:sep": 9,
+      "terminal:session": 76,
+      "terminal:newTerminal": 40,
+      "terminal:split": 24,
+      "terminal:kill": 24,
+      "terminal:more": 24,
+      "terminal:sep": 9,
+      "panel:maximize": 24,
+      "panel:close": 24,
+    };
+
+    const rectOf = (width) => ({
+      width,
+      height: 24,
+      top: 0,
+      left: 0,
+      right: width,
+      bottom: 24,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    const origRect = dom.window.Element.prototype.getBoundingClientRect;
+    dom.window.Element.prototype.getBoundingClientRect = function () {
+      const actionKey = this.getAttribute?.("data-action-id");
+      if (actionKey && actionWidths[actionKey]) return rectOf(actionWidths[actionKey]);
+      if (this.closest?.(".bottom-tabs-measure")) {
+        if (this.classList?.contains("bottom-tabs-overflow-trigger")) return rectOf(24);
+        if (this.classList?.contains("inline-tab")) return rectOf(44);
+      }
+      return origRect.call(this);
+    };
+    Object.defineProperty(dom.window.HTMLElement.prototype, "clientWidth", {
+      configurable: true,
+      get() {
+        if (this.classList?.contains("bottom-panel-header")) return mockHeaderWidth;
+        return 0;
+      },
+    });
+
+    const { WorkbenchBottomPanel } = load("src/texsys/assets/studio/BottomPanel.tsx", {
+      "./CoreWorkspace": {
+        useCoreWorkspace: () => null,
+      },
+      "./TerminalPane": {
+        TerminalPane: () => React.createElement("div", { className: "mock-terminal" }),
+      },
+    });
+
+    let currentTab = "output";
+    const container = document.getElementById("root");
+    const root = createRoot(container);
+
+    const renderPanel = async () => {
+      await act(async () => {
+        root.render(
+          React.createElement(WorkbenchBottomPanel, {
+            layout: {
+              bottomOpen: true,
+              bottomTab: currentTab,
+              bottomHeight: 240,
+              bottomMaximized: false,
+            },
+            changeLayout: (patch) => {
+              if (patch.bottomTab) currentTab = patch.bottomTab;
+            },
+            taskPanel: React.createElement("div", null, "tasks"),
+          }),
+        );
+      });
+    };
+
+    // 1. Output at 480px (full actions ~489px + 24px tab ... > 480px): filter collapses cleanly instead of squeezing
+    await renderPanel();
+    assert.equal(Boolean(container.querySelector(".output-filter-box")), false);
+    assert.equal(Boolean(container.querySelector(".output-channel-select")), true);
+    assert.equal(container.querySelectorAll('.bottom-panel-tabs-region [role="tab"]').length, 3);
+
+    // 2. Output at 300px (< 325px needed for ... + channel + icons): filter AND channel collapse cleanly into right `...` menu
+    mockHeaderWidth = 300;
+    await renderPanel();
+    await act(async () => {
+      for (const cb of [...resizeListeners]) cb();
+    });
+    assert.equal(Boolean(container.querySelector(".output-filter-box")), false);
+    assert.equal(Boolean(container.querySelector(".output-channel-select")), false);
+    const rightMoreBtn = container.querySelector('[data-action-id="output:more"] button');
+    assert.ok(rightMoreBtn);
+    await act(async () => rightMoreBtn.click());
+    assert.ok(
+      [...document.querySelectorAll('[role^="menuitem"]')].some((el) =>
+        el.textContent.includes("选择输出通道"),
+      ),
+      "collapsed channel picker should be reachable via right overflow menu",
+    );
+
+    // 3. Switch to Terminal at 250px: session pill collapses cleanly, tabs collapse into left three-dot `...` button
+    currentTab = "terminal";
+    mockHeaderWidth = 250;
+    await renderPanel();
+    await act(async () => {
+      for (const cb of [...resizeListeners]) cb();
+    });
+    assert.equal(Boolean(container.querySelector(".terminal-header-session-wrapper")), false);
+    assert.equal(container.querySelectorAll('.bottom-panel-tabs-region [role="tab"]').length, 0);
+    const tabOverflowBtn = container.querySelector("button.bottom-tabs-overflow-trigger");
+    assert.ok(tabOverflowBtn, "left three-dot tab switcher should always stay visible");
+    await act(async () => tabOverflowBtn.click());
+    const problemsItem = [...document.querySelectorAll('[role^="menuitem"]')].find((el) =>
+      el.textContent.includes("问题"),
+    );
+    assert.ok(problemsItem, "left three-dot menu should list all panel tabs when all tabs overflow");
+    await act(async () => problemsItem.click());
+    assert.equal(currentTab, "problems");
+
+    await act(() => root.unmount());
+  } finally {
+    globalThis.window = prevWindow;
+    globalThis.document = prevDocument;
+    Object.defineProperty(globalThis, "navigator", { value: prevNavigator, configurable: true });
+    globalThis.HTMLElement = prevHTMLElement;
+    globalThis.SVGElement = prevSVGElement;
+    globalThis.Event = prevEvent;
+    globalThis.Node = prevNode;
+    globalThis.Element = prevElement;
+    globalThis.ResizeObserver = prevResizeObserver;
+    globalThis.requestAnimationFrame = prevRAF;
+    globalThis.cancelAnimationFrame = prevCAF;
+  }
 });

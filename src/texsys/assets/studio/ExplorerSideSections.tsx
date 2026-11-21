@@ -2,8 +2,8 @@ import React, { useRef, useState, type ReactNode } from "react";
 import { OutlineView } from "./OutlineView";
 import type { OutlineRange } from "./outline-model";
 import { t } from "./i18n";
-import { Icon } from "./ui";
 import { NavigatorSash } from "./NavigatorSash";
+import { SidePane } from "./SidePaneView";
 
 const MAX_SECTION_BODY = 4096;
 const SUMMARY_HEIGHT = 28;
@@ -157,19 +157,17 @@ export function ExplorerSideSections({
   };
 
   const defaultTimeline = (controls: SectionControls) => (
-    <details
+    <SidePane
+      id="timeline"
       className="welcome-side-section welcome-timeline-section"
+      bodyClassName="timeline-body"
+      title={t("时间线")}
       open={controls.open}
-      onToggle={(event) => controls.onOpenChange(event.currentTarget.open)}
+      onOpenChange={controls.onOpenChange}
+      bodyHeight={controls.bodyHeight}
     >
-      <summary>
-        <Icon name="chevron" size={14} />
-        <span>{t("时间线")}</span>
-      </summary>
-      <div className="timeline-body" style={{ height: controls.bodyHeight }}>
-        <p className="core-hint">{t("打开文件后可查看时间线。")}</p>
-      </div>
-    </details>
+      <p className="core-hint">{t("打开文件后可查看时间线。")}</p>
+    </SidePane>
   );
 
   return (

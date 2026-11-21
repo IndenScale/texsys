@@ -103,8 +103,9 @@ test("AI settings and draft use write-only credentials, staged bytes, and the co
   fs.writeFileSync(path.join(ctx.root, "large"), "x".repeat(50 * 1024));
   git("add", "large");
   const callCount = calls.length;
-  await assert.rejects(draft(), /48 KiB/);
-  assert.equal(calls.length, callCount);
+  assert.deepEqual(await draft(), { message: "Staged changes" });
+  assert.equal(calls.length, callCount + 1);
+  assert.ok(calls.at(-1).request.messages[1].content.includes("(truncated)"));
 });
 test("AI rejects redirects and provider errors without leaking a token, supports BYOA, and protects configuration paths", async (t) => {
   const { req, settings, calls, responses, ctx } = await fixture(t);

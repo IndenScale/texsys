@@ -836,11 +836,6 @@ export function AgentPanel({
   );
 
   const newSession = useCallback(() => {
-    const blank = tabs.find((tab) => !titleOf(tab) && !(tab.sessionId && pending[tab.sessionId]));
-    if (blank) {
-      activate(blank.key);
-      return;
-    }
     if (tabs.length >= MAX_TABS) {
       setError(t("最多同时打开 {count} 个会话，请先关闭不用的会话。", { count: MAX_TABS }));
       return;
@@ -849,7 +844,7 @@ export function AgentPanel({
     updateTabs((current) => ({ tabs: [...current.tabs, tab], active: tab.key }));
     setError("");
     focusInput();
-  }, [tabs, titleOf, pending, activate, updateTabs]);
+  }, [tabs.length, updateTabs]);
 
   useEffect(() => {
     const onNewSession = () => {
@@ -862,6 +857,7 @@ export function AgentPanel({
 
   const closeTab = useCallback(
     (key: string) => {
+      if (tabs.length <= 1) return;
       const tab = tabs.find((item) => item.key === key);
       setAttachmentsByTab(({ [key]: _removed, ...rest }) => rest);
       setContextByTab(({ [key]: _removed, ...rest }) => rest);
@@ -1602,26 +1598,28 @@ export function AgentPanel({
                 className="ag-tab"
                 title={title}
                 onClick={() => activate(tab.key)}
-                onAuxClick={(event) => event.button === 1 && closeTab(tab.key)}
+                onAuxClick={(event) => event.button === 1 && tabs.length > 1 && closeTab(tab.key)}
               >
                 <span className="ag-tab-icon">
                   <Icon name="chat" size={14} />
                   {tabBusy && <span className="ag-tab-busy" aria-label={t("处理中")} />}
                 </span>
                 <span className="ag-tab-title">{title}</span>
-                <span
-                  role="button"
-                  tabIndex={-1}
-                  className="ag-tab-close"
-                  aria-label={t("关闭会话 {name}", { name: title })}
-                  title={t("关闭会话")}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    closeTab(tab.key);
-                  }}
-                >
-                  <Icon name="close" size={12} />
-                </span>
+                {tabs.length > 1 && (
+                  <span
+                    role="button"
+                    tabIndex={-1}
+                    className="ag-tab-close"
+                    aria-label={t("关闭会话 {name}", { name: title })}
+                    title={t("关闭会话")}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      closeTab(tab.key);
+                    }}
+                  >
+                    <Icon name="close" size={12} />
+                  </span>
+                )}
               </div>
             );
           })}

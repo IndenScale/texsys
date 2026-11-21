@@ -10,7 +10,7 @@ const { compileExcludes } = await import(
   pathToFileURL(path.join(assets, "file-visibility.mjs")).href
 );
 
-export const MAX_TEXT = 1024 * 1024;
+export const MAX_TEXT = 50 * 1024 * 1024;
 const LIST_CONCURRENCY = 24;
 const STAT_BATCH = 32;
 const BOM = Buffer.from([0xef, 0xbb, 0xbf]);
@@ -317,7 +317,7 @@ export async function readFile(ctx, relative, { known, metadata = true, privateP
       poll_revision: tag,
       ...declaration,
     };
-    if (result.size > MAX_TEXT) return { ...result, reason: "文件超过 1 MiB，暂不提供文本编辑。" };
+    if (result.size > MAX_TEXT) return { ...result, reason: "文件超过 50 MiB，暂不提供文本编辑。" };
     // The size check above remains bounded if another writer grows this descriptor.
     const chunks = [];
     let total = 0;
@@ -328,7 +328,7 @@ export async function readFile(ctx, relative, { known, metadata = true, privateP
       chunks.push(chunk.subarray(0, bytesRead));
       total += bytesRead;
     }
-    if (total > MAX_TEXT) return { ...result, reason: "文件超过 1 MiB，暂不提供文本编辑。" };
+    if (total > MAX_TEXT) return { ...result, reason: "文件超过 50 MiB，暂不提供文本编辑。" };
     const bytes = Buffer.concat(chunks, total);
     result.version = version(bytes);
     if (result.artifact && result.artifact.digest !== result.version) {
@@ -370,7 +370,7 @@ function encode(request, original, oldBytes) {
       ? oldBytes.subarray(original.textFormat.encoding === "utf8bom" ? 3 : 0)
       : Buffer.from(text.replace(/\r\n|\r|\n/g, { LF: "\n", CRLF: "\r\n", CR: "\r" }[ending]));
   const output = encoding === "utf8bom" ? Buffer.concat([BOM, bytes]) : bytes;
-  if (output.length > MAX_TEXT) throw new Error("文件超过 1 MiB。");
+  if (output.length > MAX_TEXT) throw new Error("文件超过 50 MiB。");
   return output;
 }
 

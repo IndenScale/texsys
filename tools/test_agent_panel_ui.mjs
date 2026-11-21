@@ -401,6 +401,7 @@ test("header has 3 direct actions without ⋯ menu, hero omits invented logo, an
   await flush();
   assert.deepEqual(tabs(), ["新会话"]);
   assert.equal($('[role="tab"]').getAttribute("aria-selected"), "true");
+  assert.equal($(".ag-tab-close"), null, "single tab hides close button");
   assert.deepEqual(
     $$(".ag-tabbar-actions > button").map((item) => item.getAttribute("aria-label")),
     ["新建会话", "对话历史", "最大化面板大小"],
@@ -843,6 +844,27 @@ test("tabs, history resume and delete keep each conversation separate", async (t
   await flush();
   assert.deepEqual(api.posts("agent.close"), [{ session: "s1" }]);
   assert.deepEqual(tabs(), ["核算冷却塔"]);
+  assert.equal($(".ag-tab-close"), null, "close button hides again when back to a single tab");
+});
+
+test("single tab hides close button and new session can create multiple blank tabs", async (t) => {
+  backend();
+  reset();
+  await mount(t);
+  await flush();
+  assert.deepEqual(tabs(), ["新会话"]);
+  assert.equal($(".ag-tab-close"), null);
+
+  await click(button("新建会话"));
+  await flush();
+  assert.deepEqual(tabs(), ["新会话", "新会话"]);
+  assert.equal($$('[role="tab"]')[1].getAttribute("aria-selected"), "true");
+  assert.equal($$(".ag-tab-close").length, 2);
+
+  await click($$(".ag-tab-close")[0]);
+  await flush();
+  assert.deepEqual(tabs(), ["新会话"]);
+  assert.equal($(".ag-tab-close"), null);
 });
 
 test("empty workspace explains isolation and a missing kernel disables the composer", async (t) => {

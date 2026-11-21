@@ -39,12 +39,14 @@ const technicalCopy = new Map([
   [`${studioPath}/BottomPanel.tsx`, ["bash", "zsh"]],
   [`${studioPath}/output-model.ts`, ["Git", "Texsys CLI", "Agent"]],
   [`${studioPath}/CodeSearch.tsx`, ["Aa", "ab", "AB", "U"]],
+  [`${studioPath}/DesignNavigation.tsx`, ["Macro", "Cell", "Device"]],
   [`${studioPath}/ExtensionActivity.tsx`, ["Open VSX"]],
   [`${studioPath}/FileIcon.tsx`, ["JS", "M↓", "Py", "TS"]],
   [`${studioPath}/ScenePreview.tsx`, ["m"]],
   [`${studioPath}/Settings.tsx`, ["English", "px", "m/s"]],
   [`${studioPath}/SourceControl.tsx`, ["U"]],
-  [`${studioPath}/WelcomeWorkspace.tsx`, ["Tex Studio"]],
+  [`${studioPath}/StudioDocs.tsx`, ["https://github.com/org/repo.git"]],
+  [`${studioPath}/WelcomeWorkspace.tsx`, ["Tex Studio", "Macro", "Cell", "Device"]],
   [
     `${studioPath}/agent/AgentPanel.tsx`,
     [

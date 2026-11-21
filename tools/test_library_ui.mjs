@@ -486,7 +486,7 @@ test("template and instance search rows provide the same layout drag identities 
       );
       input.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
     });
-    assert.ok(document.querySelector('[role="tree"][aria-label$="搜索结果"]'));
+    assert.ok(document.querySelector('[role="tree"] [role="treeitem"][draggable="true"]'));
     await readDrag();
   }
 });

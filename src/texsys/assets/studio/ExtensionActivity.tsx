@@ -10,6 +10,7 @@ import {
   type ExtensionMarkdown,
 } from "./extension-loading";
 import { NavigatorButton, NavigatorPage } from "./NavigatorPanel";
+import { SidePaneContainer, type SidePaneDescriptor } from "./SidePaneView";
 import { NavigatorMenu, NavigatorSplitButton, type NavigatorMenuItem } from "./NavigatorMenu";
 import { activityBarPositionMenuItem, sidebarLayoutMenuItems } from "./atomstudio/Layout";
 import { useExtensionSnippets, type ExtensionSnippet } from "./extension-snippets";
@@ -1023,7 +1024,12 @@ export function useExtensionActivity({
             </span>
           )}
         </div>
-        <div className="extension-results" aria-busy={marketplace && (searchPending || paging)}>
+        <div
+          className={
+            marketplace ? "extension-results" : "extension-results extension-results-panes"
+          }
+          aria-busy={marketplace && (searchPending || paging)}
+        >
           {marketplace && (searchPending || paging) && (
             <span className="extension-progress" aria-hidden="true" />
           )}
@@ -1063,44 +1069,48 @@ export function useExtensionActivity({
               )}
             </>
           ) : (
-            visibleViews.map((view) => {
-              const text = filter?.[2]?.trim().toLowerCase();
-              const matching = entries[view].filter(
-                (entry) =>
-                  !text ||
-                  `${entry.id} ${entry.name} ${entry.description}`.toLowerCase().includes(text),
-              );
-              const open = !!filteredView || expanded.includes(view);
-              const waiting =
-                view === "recommended"
-                  ? loadingRecommendations ||
-                    (showRecommendations &&
-                      recommendationRevision.current !== revision &&
-                      !recommendationError)
-                  : !inventoryReady;
-              return (
-                <section className="extension-section" key={view}>
-                  <button
-                    type="button"
-                    className="extension-section-toggle"
-                    aria-expanded={open}
-                    onClick={() =>
-                      filteredView
-                        ? setSearchText("")
-                        : setExpanded((before) =>
-                            open ? before.filter((item) => item !== view) : [...before, view],
-                          )
-                    }
-                    onContextMenu={(event) => openContext(event, view)}
-                    onKeyDown={(event) => openContext(event, view)}
-                  >
-                    <Icon name={open ? "chevron-down" : "chevron-right"} size={14} />
-                    <strong>{t(views[view])}</strong>
-                    {matching.length || !waiting ? (
-                      <span className="extension-count">{matching.length}</span>
-                    ) : null}
-                  </button>
-                  {open && (
+            <SidePaneContainer
+              className="extension-pane-view"
+              panes={visibleViews.map((view) => {
+                const text = filter?.[2]?.trim().toLowerCase();
+                const matching = entries[view].filter(
+                  (entry) =>
+                    !text ||
+                    `${entry.id} ${entry.name} ${entry.description}`.toLowerCase().includes(text),
+                );
+                const open = !!filteredView || expanded.includes(view);
+                const waiting =
+                  view === "recommended"
+                    ? loadingRecommendations ||
+                      (showRecommendations &&
+                        recommendationRevision.current !== revision &&
+                        !recommendationError)
+                    : !inventoryReady;
+                return {
+                  id: view,
+                  title: t(views[view]),
+                  badge: matching.length || !waiting ? matching.length : undefined,
+                  open,
+                  onOpenChange: (nextOpen) =>
+                    filteredView
+                      ? setSearchText("")
+                      : setExpanded((before) =>
+                          nextOpen
+                            ? before.includes(view)
+                              ? before
+                              : [...before, view]
+                            : before.filter((item) => item !== view),
+                        ),
+                  defaultWeight: view === "installed" ? 2 : 1,
+                  minBodyHeight: 56,
+                  className: "extension-section",
+                  bodyClassName: "extension-section-body",
+                  toggleClassName: "extension-section-toggle",
+                  headerProps: {
+                    onContextMenu: (event) => openContext(event, view),
+                    onKeyDown: (event) => openContext(event, view),
+                  },
+                  body: (
                     <>
                       {view === "recommended" && recommendationError && (
                         <p className="core-error" role="alert">
@@ -1122,10 +1132,10 @@ export function useExtensionActivity({
                           <p className="extension-message">{t("此视图中没有扩展。")}</p>
                         )}
                     </>
-                  )}
-                </section>
-              );
-            })
+                  ),
+                } satisfies SidePaneDescriptor;
+              })}
+            />
           )}
         </div>
         {context && (

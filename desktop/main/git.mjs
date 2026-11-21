@@ -6,7 +6,8 @@ import { conflict, inside, MAX_TEXT, readFile, sha, workspacePath } from "./file
 
 import { sharedAssets } from "./paths.mjs";
 
-const MAX_CHANGES = 2000;
+const MAX_CHANGES = 10000;
+const MAX_DIFF = 16 * 1024 * 1024;
 const DRAFT_LIMIT = 48 * 1024;
 const policy = JSON.parse(
   await fs.readFile(path.join(sharedAssets, "distribution-policy.json"), "utf8"),
@@ -16,7 +17,7 @@ const locks = new Map();
 function git(
   cwd,
   args,
-  { accepted = [0], limit = 8 * 1024 * 1024, truncate = false, indexFile } = {},
+  { accepted = [0], limit = 32 * 1024 * 1024, truncate = false, indexFile } = {},
 ) {
   return new Promise((resolve, reject) => {
     const env = { ...process.env, GIT_OPTIONAL_LOCKS: "0", GIT_TERMINAL_PROMPT: "0", LC_ALL: "C" };
@@ -72,6 +73,50 @@ export async function getRepoRoot(root) {
     if (error.message.includes("not a git repository")) return null;
     throw error;
   }
+}
+
+export async function cloneRepository(rawUrl, parentDir) {
+  const url = typeof rawUrl === "string" ? rawUrl.trim() : "";
+  if (!url || url.startsWith("-") || /[\r\n\0]/.test(url)) {
+    throw new Error("请输入有效的 Git 仓库 URL。");
+  }
+  const cleanUrl = url.replace(/[\\/]+$/, "");
+  const lastSegment = cleanUrl.split(/[/:]/).pop() || "repository";
+  const repoName = lastSegment.replace(/\.git$/i, "").replace(/[^\w.-]+/g, "-") || "repository";
+  const targetDir = path.join(parentDir, repoName);
+  const existing = await fs.stat(targetDir).catch(() => null);
+  if (existing) {
+    throw new Error(`目标目录已存在：${repoName}`);
+  }
+  await new Promise((resolve, reject) => {
+    const env = { ...process.env, GIT_TERMINAL_PROMPT: "0", LC_ALL: "C" };
+    const child = spawn("git", ["clone", "--", url, targetDir], {
+      cwd: parentDir,
+      env,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+    let errorText = "";
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill("SIGKILL");
+    }, 120000);
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (chunk) => {
+      errorText = (errorText + chunk).slice(-2000);
+    });
+    child.once("error", (error) => {
+      clearTimeout(timer);
+      reject(error);
+    });
+    child.once("close", (code) => {
+      clearTimeout(timer);
+      if (timedOut) reject(new Error("Git 克隆超时，请检查网络连接或在终端执行。"));
+      else if (code !== 0) reject(new Error(errorText.trim() || "Git 克隆失败。"));
+      else resolve();
+    });
+  });
+  return { path: targetDir, name: repoName };
 }
 
 async function indexContents(root) {
@@ -153,7 +198,6 @@ async function statusOf(root, build) {
 function validate(status, snapshot) {
   if (!status.available) throw new Error("当前项目没有 Git 仓库。");
   if (status.snapshot !== snapshot) throw conflict("Git 变更已更新，请刷新后再操作。");
-  if (status.truncated) throw new Error("变更数量超过显示上限，请先在终端处理部分变更。");
 }
 export async function verifySourceSnapshot(root, build, snapshot) {
   validate((await statusOf(root, build)).status, snapshot);
@@ -243,8 +287,20 @@ export async function stagedCommitDiff(root, build, snapshot) {
       { indexFile, limit: DRAFT_LIMIT, truncate: true },
     );
     await verifySourceSnapshot(root, build, snapshot);
-    if (patch.length > DRAFT_LIMIT) throw new Error("暂存差异超过 48 KiB，请缩小暂存范围后重试。");
     if (!patch.length || patch.includes(0)) throw new Error("暂存区没有可用的文本差异。");
+    if (patch.length > DRAFT_LIMIT) {
+      const stat = await git(root, ["diff", "--cached", "--stat", "--no-color", base, "--", "."], {
+        indexFile,
+        limit: DRAFT_LIMIT,
+        truncate: true,
+      }).catch(() => Buffer.alloc(0));
+      const statText = new TextDecoder("utf-8", { fatal: false }).decode(stat);
+      const excerptBudget = Math.max(4096, DRAFT_LIMIT - Buffer.byteLength(statText) - 128);
+      const excerpt = new TextDecoder("utf-8", { fatal: false }).decode(
+        patch.subarray(0, excerptBudget),
+      );
+      return `${statText}\n${excerpt}\n... (truncated)`;
+    }
     try {
       return new TextDecoder("utf-8", { fatal: true }).decode(patch);
     } catch {
@@ -434,13 +490,13 @@ async function workingDiff(root, build, relative, staged) {
         relative,
         ...(item.original ? [item.original] : []),
       ],
-      { limit: MAX_TEXT, truncate: true },
+      { limit: MAX_DIFF, truncate: true },
     );
   return {
     path: relative,
     staged,
-    content: raw.subarray(0, MAX_TEXT).toString(),
-    truncated: raw.length > MAX_TEXT,
+    content: raw.subarray(0, MAX_DIFF).toString(),
+    truncated: raw.length > MAX_DIFF,
   };
 }
 async function history(root, build, q) {
@@ -490,7 +546,7 @@ async function commitDiff(root, build, q) {
       "--",
       q.path || ".",
     ],
-    { limit: MAX_TEXT, truncate: true },
+    { limit: MAX_DIFF, truncate: true },
   );
   const short = q.id.slice(0, 8);
   return {
@@ -498,8 +554,8 @@ async function commitDiff(root, build, q) {
     title: "提交 " + short + " · " + (q.path || "所选范围差异"),
     staged: false,
     historical: true,
-    content: raw.subarray(0, MAX_TEXT).toString() || "此提交未更改当前管理范围内的文件。",
-    truncated: raw.length > MAX_TEXT,
+    content: raw.subarray(0, MAX_DIFF).toString() || "此提交未更改当前管理范围内的文件。",
+    truncated: raw.length > MAX_DIFF,
   };
 }
 

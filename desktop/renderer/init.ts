@@ -94,7 +94,14 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
     initialKind: () => native.info.kind,
     newWindow: () => action("newWindow"),
     openProject: () => action("openFolder"),
+    cloneRepository: (url) =>
+      action<{ canceled: boolean; path?: string }>("cloneRepository", { url }),
     closeProject: () => action("closeFolder"),
+    selectProject: (relativePath) => action<{ path: string }>("selectProject", { path: relativePath }),
+    openSubproject: (relativePath, newWindow) =>
+      action("openSubproject", { path: relativePath, newWindow }),
+    initProject: (relativePath) =>
+      action<{ path: string; created: string[] }>("initProject", { path: relativePath }),
     closeWindow: () => action("closeWindow"),
     toggleFullscreen: () => action("toggleFullscreen"),
     openProjectFile: () => action<string | undefined>("openProjectFile"),

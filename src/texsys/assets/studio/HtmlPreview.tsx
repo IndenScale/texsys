@@ -13,8 +13,6 @@ export function HtmlPreview({ content, path }: { content: string; path: string }
     return () => window.clearTimeout(timer);
   }, [content, snapshot]);
 
-  if (new TextEncoder().encode(snapshot.content).byteLength > 1024 * 1024)
-    return <Empty title={t("无法预览此文件")}>{t("HTML 预览限 1 MiB")}</Empty>;
   return <HtmlPreviewFrame key={snapshot.revision} content={snapshot.content} path={path} />;
 }
 
