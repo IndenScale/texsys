@@ -43,6 +43,8 @@ pex_app = typer.Typer(help="Parasitic extraction (PEX), post-layout simulation, 
 app.add_typer(pex_app, name="pex")
 sysda_app = typer.Typer(help="Multi-view PDK, FMI/FMU grey-box inspection, and dual-loop AIDC synthesis.", no_args_is_help=True)
 app.add_typer(sysda_app, name="sysda")
+ide_app = typer.Typer(help="Synchronize standard cross-IDE (VS Code / Antigravity) and CI configurations.", no_args_is_help=True)
+app.add_typer(ide_app, name="ide")
 
 PathOption = Annotated[
   Path,
@@ -590,12 +592,19 @@ def test_command(
   path: PathOption = Path("."),
   scenario: Annotated[str | None, typer.Option("--scenario", help="Fixed behavior scenario inside project assets.")] = None,
   backend: Annotated[str, typer.Option("--backend", help="Behavior backend: scipy or openmodelica.")] = "scipy",
+  junit: Annotated[Path | None, typer.Option("--junit", help="Write standard JUnit XML report to this path.")] = None,
 ) -> None:
   """Run behavior and capacity cases as stimulus, solve and assertions."""
   try:
     result = evaluate_project(path, scenario, backend) if scenario else test_project(path)
   except ProjectError as error:
     _print_error(error, code=2)
+  if junit is not None:
+    from texsys.runner import write_junit_xml
+
+    junit_target = junit if junit.is_absolute() else (path.expanduser().resolve() / junit)
+    write_junit_xml(junit_target, result.items, suite_name=f"texsys:{scenario or 'test'}")
+    typer.echo(f"JUnit: {junit_target}")
   if scenario:
     for item in result.items:
       typer.echo(f"Generated {item.relative_to(path.expanduser().resolve())}")
@@ -673,13 +682,29 @@ def diagnostics_command(
     str,
     typer.Option("--tier", help="Diagnostic tiers to collect: all, 1, 2, 3, or comma-separated (e.g. 1,2)."),
   ] = "all",
+  output_format: Annotated[
+    str,
+    typer.Option("--format", help="Output format: text, json, or sarif (SARIF 2.1.0)."),
+  ] = "text",
+  output_file: Annotated[
+    Path | None,
+    typer.Option("--output", "-o", help="Optional output file path (relative to project root or absolute)."),
+  ] = None,
   json_output: Annotated[
     bool,
-    typer.Option("--json", help="Emit canonical dual-anchored diagnostics JSON."),
+    typer.Option("--json", help="Emit canonical dual-anchored diagnostics JSON (alias for --format json)."),
   ] = False,
 ) -> None:
   """Collect unified dual-anchored diagnostics across Tier 1 (formal), Tier 2 (rules) and Tier 3 (build/DRC/EERC)."""
-  from texsys.diagnostics import DIAGNOSTICS_SCHEMA_VERSION, collect_project_diagnostics
+  from texsys.diagnostics import (
+    DIAGNOSTICS_SCHEMA_VERSION,
+    collect_project_diagnostics,
+    diagnostics_to_sarif,
+  )
+
+  fmt = "json" if json_output else output_format.strip().lower()
+  if fmt not in {"text", "json", "sarif"}:
+    _print_error(ProjectError(f"Invalid --format value: {output_format!r}. Use text, json, or sarif."), code=2)
 
   tier_map = {"1": "tier1", "tier1": "tier1", "2": "tier2", "tier2": "tier2", "3": "tier3", "tier3": "tier3"}
   if tier.strip().lower() == "all":
@@ -696,23 +721,25 @@ def diagnostics_command(
 
   diagnostics = collect_project_diagnostics(path, tiers=selected_tiers)
   has_error = any(item.severity == "error" for item in diagnostics)
-  if json_output:
-    typer.echo(
-      json.dumps(
-        {
-          "schema_version": DIAGNOSTICS_SCHEMA_VERSION,
-          "tiers": list(selected_tiers),
-          "count": len(diagnostics),
-          "diagnostics": [item.as_dict() for item in diagnostics],
-        },
-        ensure_ascii=False,
-        indent=2,
-      )
+
+  if fmt == "sarif":
+    rendered = json.dumps(diagnostics_to_sarif(diagnostics), ensure_ascii=False, indent=2)
+  elif fmt == "json":
+    rendered = json.dumps(
+      {
+        "schema_version": DIAGNOSTICS_SCHEMA_VERSION,
+        "tiers": list(selected_tiers),
+        "count": len(diagnostics),
+        "diagnostics": [item.as_dict() for item in diagnostics],
+      },
+      ensure_ascii=False,
+      indent=2,
     )
   else:
     if not diagnostics:
-      typer.echo("Status: pass (0 diagnostics)")
+      rendered = "Status: pass (0 diagnostics)"
     else:
+      lines: list[str] = []
       for item in diagnostics:
         loc = f":{item.span.line}:{item.span.column}" if item.span else ""
         anchor_bits: list[str] = []
@@ -721,7 +748,17 @@ def diagnostics_command(
         if item.anchor and item.anchor.prim_path:
           anchor_bits.append(f"prim={item.anchor.prim_path}")
         anchor_text = f" [{' '.join(anchor_bits)}]" if anchor_bits else ""
-        typer.echo(f"[{item.tier}/{item.severity}] {item.rule_id} {item.file}{loc}{anchor_text}: {item.message}")
+        lines.append(f"[{item.tier}/{item.severity}] {item.rule_id} {item.file}{loc}{anchor_text}: {item.message}")
+      rendered = "\n".join(lines)
+
+  if output_file is not None:
+    target = output_file if output_file.is_absolute() else (path.expanduser().resolve() / output_file)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(rendered + "\n", encoding="utf-8")
+    typer.echo(f"Wrote {fmt} diagnostics ({len(diagnostics)}) to {target}")
+  else:
+    typer.echo(rendered)
+
   if has_error:
     raise typer.Exit(code=1)
 
@@ -1004,6 +1041,91 @@ def sysda_synthesize_command(
 
   if report["status"] != "pass":
     raise typer.Exit(code=1)
+
+
+@app.command("run")
+def run_task_command(
+  task_id: Annotated[str | None, typer.Argument(help="Task id or unique name from `texsys run --list`.")] = None,
+  path: PathOption = Path("."),
+  list_tasks: Annotated[bool, typer.Option("--list", "-l", help="List discovered project and workspace tasks.")] = False,
+  dry_run: Annotated[bool, typer.Option("--dry-run", help="Print the resolved task command without executing it.")] = False,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Discover and execute headless verification, build, PEX, SysDA, and workspace tasks."""
+  from texsys.runner import RUNNER_SCHEMA_VERSION, discover_project_tasks, find_project_task, run_project_task
+
+  try:
+    if list_tasks or task_id is None:
+      tasks = discover_project_tasks(path)
+      if json_output:
+        typer.echo(
+          json.dumps(
+            {
+              "schema_version": RUNNER_SCHEMA_VERSION,
+              "root": str(path.expanduser().resolve()),
+              "count": len(tasks),
+              "tasks": [t.as_dict() for t in tasks],
+            },
+            ensure_ascii=False,
+            indent=2,
+          )
+        )
+      else:
+        for task in tasks:
+          typer.echo(f"[{task.source}/{task.badge}] {task.id}  ->  {task.command}")
+      return
+
+    if dry_run:
+      task = find_project_task(path, task_id)
+      if json_output:
+        typer.echo(json.dumps(task.as_dict(), ensure_ascii=False, indent=2))
+      else:
+        typer.echo(task.command)
+      return
+
+    result = run_project_task(path, task_id, capture_output=json_output)
+  except ProjectError as error:
+    _print_error(error, code=2)
+
+  if json_output:
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+  if result["returncode"] != 0:
+    raise typer.Exit(code=int(result["returncode"]))
+
+
+@ide_app.command("sync")
+def ide_sync_command(
+  path: PathOption = Path("."),
+  vscode: Annotated[bool, typer.Option("--vscode/--no-vscode", help="Generate standard .vscode/tasks.json and .vscode/launch.json.")] = True,
+  github_actions: Annotated[bool, typer.Option("--github-actions", help="Generate headless .github/workflows/texsys-verify.yml.")] = False,
+  force: Annotated[bool, typer.Option("--force", help="Overwrite existing config files.")] = False,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON summary.")] = False,
+) -> None:
+  """Generate zero-lock-in VS Code / Antigravity and GitHub Actions configuration files."""
+  from texsys.runner import sync_ide_configs
+
+  try:
+    result = sync_ide_configs(path, vscode=vscode, github_actions=github_actions, force=force)
+  except ProjectError as error:
+    _print_error(error, code=2)
+
+  if json_output:
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    return
+  for item in result["written"]:
+    typer.echo(f"Written {item}")
+  for item in result["skipped"]:
+    typer.echo(f"Skipped {item} (already exists; pass --force to overwrite)")
+
+
+@app.command("mcp")
+def mcp_command(
+  path: PathOption = Path("."),
+) -> None:
+  """Run the standard Model Context Protocol (MCP) server over stdio."""
+  from texsys.mcp_server import run_stdio_mcp_server
+
+  raise typer.Exit(code=run_stdio_mcp_server(root=path))
 
 
 @app.command("lsp")

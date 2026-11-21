@@ -5,11 +5,14 @@ import {
   discoverAutomaticConfigs,
   discoverEvidenceFiles,
   generateDefaultLaunchJson,
+  generateDefaultTasksJson,
   parseLaunchJson,
-  resolveLaunchItems,
+  parseTasksJson,
+  resolveRunItems,
   type LaunchJsonParseResult,
   type ResolvedRunItem,
   type RunRecord,
+  type TasksJsonParseResult,
 } from "./run-and-verify-model";
 import { SidePaneContainer, SideWelcomeGuide, type SidePaneDescriptor } from "./SidePaneView";
 import { Icon } from "./ui";
@@ -45,6 +48,8 @@ export function RunAndVerify({
 }: RunAndVerifyProps) {
   const [launchPath, setLaunchPath] = useState<string | null>(null);
   const [launchDoc, setLaunchDoc] = useState<LaunchJsonParseResult | undefined>(undefined);
+  const [tasksPath, setTasksPath] = useState<string | null>(null);
+  const [tasksDoc, setTasksDoc] = useState<TasksJsonParseResult | undefined>(undefined);
   const [tomlText, setTomlText] = useState("");
   const [selectedId, setSelectedId] = useState("");
   const [showAutomatic, setShowAutomatic] = useState(true);
@@ -61,6 +66,7 @@ export function RunAndVerify({
     () => LAUNCH_CANDIDATES.find((candidate) => files.includes(candidate)) ?? null,
     [files],
   );
+  const hasTasksFile = useMemo(() => files.includes(".vscode/tasks.json"), [files]);
 
   const reloadMetadata = useCallback(async () => {
     const manifestPromise = files.includes("texsys.toml")
@@ -68,6 +74,16 @@ export function RunAndVerify({
           .then((res) => (typeof res.content === "string" ? res.content : ""))
           .catch(() => "")
       : Promise.resolve("");
+
+    const tasksPromise = api<FilePreview>(
+      `/api/file?path=${encodeURIComponent(".vscode/tasks.json")}`,
+    )
+      .then((res) =>
+        typeof res.content === "string"
+          ? { path: ".vscode/tasks.json", parsed: parseTasksJson(res.content) }
+          : null,
+      )
+      .catch(() => null);
 
     const candidate = existingLaunchPath ?? ".vscode/launch.json";
     const launchPromise = api<FilePreview>(`/api/file?path=${encodeURIComponent(candidate)}`)
@@ -92,8 +108,19 @@ export function RunAndVerify({
         return null;
       });
 
-    const [manifest, launch] = await Promise.all([manifestPromise, launchPromise]);
+    const [manifest, tasks, launch] = await Promise.all([
+      manifestPromise,
+      tasksPromise,
+      launchPromise,
+    ]);
     setTomlText(manifest);
+    if (tasks) {
+      setTasksPath(tasks.path);
+      setTasksDoc(tasks.parsed);
+    } else {
+      setTasksPath(null);
+      setTasksDoc(undefined);
+    }
     if (launch) {
       setLaunchPath(launch.path);
       setLaunchDoc(launch.parsed);
@@ -101,7 +128,7 @@ export function RunAndVerify({
       setLaunchPath(null);
       setLaunchDoc(undefined);
     }
-  }, [api, existingLaunchPath, files]);
+  }, [api, existingLaunchPath, files, hasTasksFile]);
 
   useEffect(() => {
     if (!active) return;
@@ -113,8 +140,8 @@ export function RunAndVerify({
     [files, tomlText, activeFile],
   );
   const allItems = useMemo(
-    () => resolveLaunchItems(launchDoc, autoItems, { activeFile }),
-    [launchDoc, autoItems, activeFile],
+    () => resolveRunItems(tasksDoc, launchDoc, autoItems, { activeFile }),
+    [tasksDoc, launchDoc, autoItems, activeFile],
   );
 
   useEffect(() => {
@@ -163,6 +190,33 @@ export function RunAndVerify({
     },
     [notify, projectRevision, runTerminalCommand],
   );
+
+  const openOrCreateTasksJson = useCallback(async () => {
+    if (tasksPath) {
+      openFile(tasksPath);
+      return;
+    }
+    if (creatingLaunch) return;
+    setCreatingLaunch(true);
+    try {
+      await api("/api/file", { action: "mkdir", path: ".vscode" }).catch(() => undefined);
+      const content = generateDefaultTasksJson(autoItems, projectName);
+      await api<FilePreview>("/api/file", {
+        action: "create_text",
+        path: ".vscode/tasks.json",
+        content,
+      });
+      setTasksPath(".vscode/tasks.json");
+      setTasksDoc(parseTasksJson(content));
+      refreshFiles();
+      openFile(".vscode/tasks.json");
+      notify(t("已创建 .vscode/tasks.json"));
+    } catch (error) {
+      notify(String(error), true);
+    } finally {
+      setCreatingLaunch(false);
+    }
+  }, [api, autoItems, creatingLaunch, notify, openFile, projectName, refreshFiles, tasksPath]);
 
   const openOrCreateLaunchJson = useCallback(async () => {
     if (launchPath) {
@@ -226,6 +280,11 @@ export function RunAndVerify({
                 <span className="run-verify-row-sub">{t(item.description)}</span>
               )}
             </div>
+            {item.source === "tasks.json" && (
+              <span className="run-verify-source-tag" title={t("来自 tasks.json")}>
+                {t("任务")}
+              </span>
+            )}
             {item.source === "launch.json" && (
               <span className="run-verify-source-tag" title={t("来自 launch.json")}>
                 {t("配置")}
@@ -251,7 +310,7 @@ export function RunAndVerify({
 
   // VS Code Run and Debug welcome screen when no launch.json exists and user has not expanded automatic configs,
   // or when the directory has no discoverable configurations yet.
-  if ((!launchPath && !showAutomatic) || allItems.length === 0) {
+  if ((!launchPath && !tasksPath && !showAutomatic) || allItems.length === 0) {
     return (
       <div className="run-verify-root">
         <SideWelcomeGuide
@@ -442,6 +501,17 @@ export function RunAndVerify({
           value={selectedItem?.id ?? ""}
           onChange={(event) => setSelectedId(event.target.value)}
         >
+          {tasksDoc && tasksDoc.tasks.length > 0 && (
+            <optgroup label={tasksPath ?? t("tasks.json 任务")}>
+              {allItems
+                .filter((item) => item.source === "tasks.json")
+                .map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.name}
+                  </option>
+                ))}
+            </optgroup>
+          )}
           {launchDoc && launchDoc.configurations.length > 0 && (
             <optgroup label={launchPath ?? t("launch.json 配置")}>
               {allItems
@@ -466,15 +536,40 @@ export function RunAndVerify({
         <button
           type="button"
           className="run-verify-gear"
-          aria-label={launchPath ? t("打开 launch.json") : t("创建 launch.json 文件")}
-          title={launchPath ? t("打开 launch.json") : t("创建 launch.json 文件")}
-          onClick={() => void openOrCreateLaunchJson()}
+          aria-label={
+            tasksPath
+              ? t("打开 tasks.json")
+              : launchPath
+                ? t("打开 launch.json")
+                : t("创建 tasks.json 文件")
+          }
+          title={
+            tasksPath
+              ? t("打开 tasks.json")
+              : launchPath
+                ? t("打开 launch.json")
+                : t("创建 tasks.json 文件")
+          }
+          onClick={() =>
+            void (tasksPath || !launchPath ? openOrCreateTasksJson() : openOrCreateLaunchJson())
+          }
         >
           <Icon name="settings" size={14} />
         </button>
       </div>
 
-      {launchDoc?.error ? (
+      {tasksDoc?.error ? (
+        <div className="run-verify-hint-strip is-error">
+          <span>{t("tasks.json 解析错误")}</span>
+          <button
+            type="button"
+            className="run-verify-inline-link"
+            onClick={() => tasksPath && openFile(tasksPath)}
+          >
+            {t("打开修复")}
+          </button>
+        </div>
+      ) : launchDoc?.error ? (
         <div className="run-verify-hint-strip is-error">
           <span>{t("launch.json 解析错误")}</span>
           <button
@@ -485,22 +580,22 @@ export function RunAndVerify({
             {t("打开修复")}
           </button>
         </div>
-      ) : !launchPath ? (
+      ) : !tasksPath && !launchPath ? (
         <div className="run-verify-hint-strip">
-          <span>{t("兼容 VS Code launch.json")}</span>
+          <span>{t("兼容 VS Code tasks.json / launch.json")}</span>
           <button
             type="button"
             className="run-verify-inline-link"
             disabled={creatingLaunch}
-            onClick={() => void openOrCreateLaunchJson()}
+            onClick={() => void openOrCreateTasksJson()}
           >
-            {t("创建 launch.json 文件")}
+            {t("创建 tasks.json 文件")}
           </button>
         </div>
       ) : null}
 
       <div className="run-verify-panes">
-        <SidePaneContainer panes={panes} storageKey="texsys:run-verify-panes" />
+        <SidePaneContainer panes={panes} />
       </div>
     </div>
   );

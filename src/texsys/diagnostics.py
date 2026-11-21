@@ -1439,3 +1439,154 @@ def write_build_diagnostics(
   }
   write_json(target, payload)
   return target
+
+
+_SARIF_LEVEL = {
+  "error": "error",
+  "warning": "warning",
+  "info": "note",
+  "hint": "note",
+}
+
+
+def diagnostics_to_sarif(
+  diagnostics: list[EngineeringDiagnostic],
+  *,
+  tool_version: str = "0.1.1",
+) -> dict[str, Any]:
+  """Convert dual-anchored engineering diagnostics into standard SARIF 2.1.0."""
+  rules_by_id: dict[str, dict[str, Any]] = {}
+  results: list[dict[str, Any]] = []
+
+  for item in diagnostics:
+    level = _SARIF_LEVEL.get(item.severity, "warning")
+    if item.rule_id not in rules_by_id:
+      rule_entry: dict[str, Any] = {
+        "id": item.rule_id,
+        "shortDescription": {"text": item.category or item.rule_id},
+        "defaultConfiguration": {"level": level},
+        "properties": {"tier": item.tier, "source": item.source},
+      }
+      if item.standard_clause:
+        rule_entry["properties"]["standard_clause"] = item.standard_clause
+      rules_by_id[item.rule_id] = rule_entry
+
+    rel_uri = item.file.replace("\\", "/").lstrip("/")
+    physical: dict[str, Any] = {"artifactLocation": {"uri": rel_uri}}
+    if item.span is not None:
+      start_line = max(1, item.span.line)
+      start_col = max(1, item.span.column)
+      end_line = max(start_line, item.span.end_line)
+      end_col = max(start_col + 1 if end_line == start_line else 1, item.span.end_column)
+      physical["region"] = {
+        "startLine": start_line,
+        "startColumn": start_col,
+        "endLine": end_line,
+        "endColumn": end_col,
+      }
+
+    location: dict[str, Any] = {"physicalLocation": physical}
+    if item.anchor is not None:
+      logical_locations: list[dict[str, Any]] = []
+      if item.anchor.entity_id:
+        logical_locations.append(
+          {
+            "name": item.anchor.entity_id,
+            "fullyQualifiedName": item.anchor.object_path or item.anchor.entity_id,
+            "kind": "engineeringEntity",
+          }
+        )
+      if item.anchor.prim_path:
+        logical_locations.append(
+          {
+            "name": item.anchor.prim_path.rsplit("/", 1)[-1] or item.anchor.prim_path,
+            "fullyQualifiedName": item.anchor.prim_path,
+            "kind": "usdPrim",
+          }
+        )
+      if logical_locations:
+        location["logicalLocations"] = logical_locations
+
+    props: dict[str, Any] = {
+      "tier": item.tier,
+      "status": item.status,
+      "source": item.source,
+    }
+    if item.category:
+      props["category"] = item.category
+    if item.standard_clause:
+      props["standard_clause"] = item.standard_clause
+    if item.evidence_ref:
+      props["evidence_ref"] = item.evidence_ref
+    if item.suggested_fix:
+      props["suggested_fix"] = item.suggested_fix
+    if item.span and item.span.json_pointer:
+      props["json_pointer"] = item.span.json_pointer
+    if item.anchor is not None:
+      anchor_dict = item.anchor.as_dict()
+      if anchor_dict:
+        props["anchor"] = anchor_dict
+
+    result_entry: dict[str, Any] = {
+      "ruleId": item.rule_id,
+      "level": level,
+      "message": {"text": item.message},
+      "locations": [location],
+      "properties": props,
+    }
+
+    if item.related:
+      related_entries: list[dict[str, Any]] = []
+      for idx, rel in enumerate(item.related, start=1):
+        rel_start_line = max(1, rel.span.line)
+        rel_start_col = max(1, rel.span.column)
+        rel_end_line = max(rel_start_line, rel.span.end_line)
+        rel_end_col = max(rel_start_col + 1 if rel_end_line == rel_start_line else 1, rel.span.end_column)
+        related_entries.append(
+          {
+            "id": idx,
+            "message": {"text": rel.message},
+            "physicalLocation": {
+              "artifactLocation": {"uri": rel.file.replace("\\", "/").lstrip("/")},
+              "region": {
+                "startLine": rel_start_line,
+                "startColumn": rel_start_col,
+                "endLine": rel_end_line,
+                "endColumn": rel_end_col,
+              },
+            },
+          }
+        )
+      result_entry["relatedLocations"] = related_entries
+
+    results.append(result_entry)
+
+  return {
+    "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+    "version": "2.1.0",
+    "runs": [
+      {
+        "tool": {
+          "driver": {
+            "name": "texsys",
+            "version": tool_version,
+            "informationUri": "https://github.com/IndenScale/texsys",
+            "rules": list(rules_by_id.values()),
+          }
+        },
+        "results": results,
+      }
+    ],
+  }
+
+
+def write_sarif_diagnostics(
+  target: Path,
+  diagnostics: list[EngineeringDiagnostic],
+  *,
+  tool_version: str = "0.1.1",
+) -> Path:
+  """Write standard SARIF 2.1.0 diagnostics to target path."""
+  resolved = target.expanduser().resolve()
+  write_json(resolved, diagnostics_to_sarif(diagnostics, tool_version=tool_version))
+  return resolved

@@ -3119,8 +3119,8 @@ export function CoreWorkspaceProvider({
           active={activity === "run" && layout.sidebarOpen}
           projectName={state.project.name}
           projectRevision={state.project.revision}
-          files={listing.files}
-          activeFile={activePath}
+          files={listing.files.map((item) => item.path)}
+          activeFile={activePath ?? undefined}
           api={api}
           openFile={(filePath) => void openFile(filePath)}
           refreshFiles={() => void readFiles()}

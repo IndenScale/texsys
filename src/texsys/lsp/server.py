@@ -90,7 +90,7 @@ def _is_texsys_file(rel_path: str) -> bool:
   lowered = rel_path.lower()
   if lowered in {"texsys.toml", "texsys.lock"}:
     return True
-  return lowered.endswith((".sdl.json", ".placement.json", ".routing.json", ".ir.json", "/hvac.json")) or lowered == "src/hvac.json"
+  return lowered.endswith((".sdl.json", ".placement.json", ".routing.json", ".ir.json", ".intent.json", "/hvac.json")) or lowered == "src/hvac.json"
 
 
 def _token_at_position(text: str, line: int, character: int) -> tuple[str, tuple[int, int, int, int]] | None:
@@ -367,6 +367,8 @@ class TexsysLanguageServer:
       return self._on_document_symbol(params)
     if method == "textDocument/codeAction":
       return self._on_code_action(params)
+    if method == "textDocument/codeLens":
+      return self._on_code_lens(params)
     if method == "textDocument/inlayHint":
       return self._on_inlay_hint(params)
     if method == "textDocument/formatting":
@@ -475,10 +477,13 @@ class TexsysLanguageServer:
         "codeActionProvider": {
           "codeActionKinds": ["quickfix", "source"],
         },
+        "codeLensProvider": {
+          "resolveProvider": False,
+        },
         "inlayHintProvider": True,
         "documentFormattingProvider": True,
         "executeCommandProvider": {
-          "commands": ["texsys.refreshDiagnostics", "texsys.formatDocument"],
+          "commands": ["texsys.refreshDiagnostics", "texsys.formatDocument", "texsys.listTasks"],
         },
       },
       "serverInfo": {"name": "texsys-lsp", "version": "0.1.1"},
@@ -1052,6 +1057,67 @@ class TexsysLanguageServer:
       return []
     return self._canonical_format_edits(text)
 
+  # --- CodeLens ---
+
+  def _on_code_lens(self, params: dict[str, Any]) -> list[dict[str, Any]]:
+    td = params.get("textDocument") or {}
+    uri = str(td.get("uri", ""))
+    loaded = self._doc_text(uri)
+    if loaded is None:
+      return []
+    rel_path, text = loaded
+    lowered = rel_path.lower()
+    top_range = {"start": {"line": 0, "character": 0}, "end": {"line": 0, "character": 1}}
+    lenses: list[dict[str, Any]] = []
+
+    if lowered == "texsys.toml":
+      lenses.append({
+        "range": top_range,
+        "command": {"title": "▶ Texsys: Formal Check", "command": "texsys.runTask", "arguments": ["auto:verify:check"]},
+      })
+      lenses.append({
+        "range": top_range,
+        "command": {"title": "▶ Texsys: Full Build", "command": "texsys.runTask", "arguments": ["auto:verify:build"]},
+      })
+      lenses.append({
+        "range": top_range,
+        "command": {"title": "↻ Refresh Diagnostics", "command": "texsys.refreshDiagnostics"},
+      })
+    elif lowered.endswith(".sdl.json"):
+      root_range = top_range
+      try:
+        data = json.loads(text)
+        if isinstance(data, dict) and isinstance(data.get("root"), str):
+          idx = JsonSourceIndex(text)
+          span = idx.resolve(object_path=f"components.{data['root']}", prefer_key=True)
+          if span is not None:
+            root_range = span.to_lsp_range()
+      except ValueError:
+        pass
+      lenses.append({
+        "range": root_range,
+        "command": {"title": "▶ Texsys: Formal Check", "command": "texsys.runTask", "arguments": ["auto:verify:check"]},
+      })
+      lenses.append({
+        "range": root_range,
+        "command": {"title": "▶ Texsys: Full Build", "command": "texsys.runTask", "arguments": ["auto:verify:build"]},
+      })
+    elif lowered.endswith(".routing.json") or lowered.endswith("/routing.json") or lowered == "routing.json":
+      lenses.append({
+        "range": top_range,
+        "command": {"title": "▶ Texsys: PEX Extract + 3D CAE Scene", "command": "texsys.runTask", "arguments": ["auto:pex:extract"]},
+      })
+    elif lowered.endswith(".intent.json"):
+      lenses.append({
+        "range": top_range,
+        "command": {
+          "title": "▶ Texsys: SysDA Dual-Loop Synthesis",
+          "command": "texsys.runTask",
+          "arguments": [f"auto:sysda:{rel_path}"],
+        },
+      })
+    return lenses
+
   # --- Execute Command ---
 
   def _on_execute_command(self, params: dict[str, Any]) -> Any:
@@ -1059,6 +1125,17 @@ class TexsysLanguageServer:
     if command == "texsys.refreshDiagnostics":
       self.refresh_all()
       return {"ok": True}
+    if command == "texsys.listTasks":
+      if self.root is None:
+        return {"tasks": []}
+      from texsys.runner import RUNNER_SCHEMA_VERSION, discover_project_tasks
+
+      tasks = discover_project_tasks(self.root)
+      return {
+        "schema_version": RUNNER_SCHEMA_VERSION,
+        "count": len(tasks),
+        "tasks": [task.as_dict() for task in tasks],
+      }
     return None
 
   def serve_forever(self) -> int:

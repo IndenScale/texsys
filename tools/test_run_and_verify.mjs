@@ -165,3 +165,69 @@ default_targets = ["domain-rc:lvs", "aidc-hall:drc-signoff"]
     "build/sysda/pareto-and-signoff.svg",
   ]);
 });
+
+test("parseTasksJson and resolveRunItems support zero-extension VS Code tasks.json and debugpy module launch.json", () => {
+  const tasksRaw = `{
+    // Standard VS Code / Antigravity tasks.json
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Texsys: Formal Check",
+        "type": "shell",
+        "command": "texsys",
+        "args": ["check", "-p", "\${workspaceFolder}"],
+        "detail": "SDL check",
+      },
+      {
+        "label": "Texsys: Export SARIF",
+        "type": "shell",
+        "command": "texsys diagnostics --format sarif -o build/diagnostics.sarif",
+      },
+    ],
+  }`;
+  const launchRaw = `{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug Texsys Build",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "texsys",
+        "args": ["build", "--target", "domain-rc:lvs"],
+      },
+    ],
+  }`;
+
+  const parsedTasks = model.parseTasksJson(tasksRaw);
+  assert.equal(parsedTasks.error, undefined);
+  assert.equal(parsedTasks.tasks.length, 2);
+
+  const parsedLaunch = model.parseLaunchJson(launchRaw);
+  assert.equal(parsedLaunch.error, undefined);
+
+  const merged = model.resolveRunItems(parsedTasks, parsedLaunch, [], {
+    workspaceFolder: "/work/aidc",
+  });
+  assert.equal(merged.length, 3);
+  assert.equal(merged[0].source, "tasks.json");
+  assert.equal(merged[0].command, "texsys check -p /work/aidc");
+  assert.equal(merged[0].badge, "CHECK");
+  assert.equal(merged[1].source, "tasks.json");
+  assert.equal(merged[1].badge, "SARIF");
+  assert.equal(merged[2].source, "launch.json");
+  assert.equal(merged[2].command, "texsys build --target domain-rc:lvs");
+  assert.equal(merged[2].badge, "LVS");
+
+  const simCmd = model.buildCommandForConfig({
+    name: "SciPy Transient",
+    type: "texsys-sim",
+    scenario: "assets/scenarios/load-step.json",
+    backend: "scipy",
+  });
+  assert.equal(simCmd, "texsys test --scenario assets/scenarios/load-step.json --backend scipy");
+
+  const generatedTasks = model.generateDefaultTasksJson(merged, "aidc-demo");
+  const roundTrip = model.parseTasksJson(generatedTasks);
+  assert.equal(roundTrip.error, undefined);
+  assert.ok(roundTrip.tasks.length >= 2);
+});

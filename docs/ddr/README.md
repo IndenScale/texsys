@@ -66,4 +66,6 @@ ddr/NNNN-short-title.md
 | [0032](0032-studio-agent-panel-grid-and-model-sliders.md)                | 智能体面板双层网格对齐、ChatGPT 风格双滑块与按 Provider 堆叠的模型目录                      | 已取代 |
 | [0033](0033-studio-agent-panel-qoder-redesign.md)                        | 对标 Qoder 重新设计智能体面板：会话标签、历史快速选择、品牌空态、单层输入区与侧挂模型设置   | 已接受 |
 | [0034](0034-studio-agent-composer.md)                                    | 智能体输入区：命令、系统附件、权限与上下文用量                                              | 已接受 |
-| [0035](0035-studio-editor-tab-context-menus.md) | 标签栏与标签页右键菜单、四向分栏和窗口转移 | 已接受 |
+| [0035](0035-studio-editor-tab-context-menus.md)                          | 标签栏与标签页右键菜单、四向分栏和窗口转移                                                  | 已接受 |
+| [0036](0036-studio-run-and-verify-activity.md)                           | 运行与验证活动栏入口及 `launch.json` 兼容                                                   | 已接受 |
+| [0037](0037-cross-ide-interoperability-and-run-parity.md)                | 跨 IDE 互操作交互约定与运行配置对等体验（tasks.json / launch.json 双兼容与同源命令）        | 已接受 |

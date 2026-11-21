@@ -1,0 +1,120 @@
+name: "Texsys Headless Design Verification"
+description: "Run deterministic texsys check, build, PEX extraction, and SARIF 2.1.0 diagnostics in headless CI."
+
+inputs:
+  project-path:
+    description: "Path to the texsys project directory containing texsys.toml"
+    required: false
+    default: "."
+  texsys-command:
+    description: "Command prefix used to invoke texsys (e.g. 'uv run texsys' or 'texsys')"
+    required: false
+    default: "uv run texsys"
+  check-lock:
+    description: "Verify texsys.lock when present"
+    required: false
+    default: "true"
+  run-check:
+    description: "Run formal SDL and domain static checks"
+    required: false
+    default: "true"
+  run-build:
+    description: "Run deterministic build"
+    required: false
+    default: "true"
+  targets:
+    description: "Optional space-separated build targets passed via --target"
+    required: false
+    default: ""
+  run-pex:
+    description: "Run PEX parasitic extraction if routing sources exist"
+    required: false
+    default: "false"
+  sarif-file:
+    description: "Output path (relative to project-path) for SARIF 2.1.0 diagnostics"
+    required: false
+    default: "build/diagnostics.sarif"
+  write-summary:
+    description: "Write a Markdown verification summary to GITHUB_STEP_SUMMARY"
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Overall verification status (pass, fail, error, indeterminate)"
+    value: ${{ steps.verify.outputs.status }}
+  sarif-path:
+    description: "Resolved path to the generated SARIF 2.1.0 file"
+    value: ${{ steps.verify.outputs.sarif_path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run headless texsys verification
+      id: verify
+      shell: bash
+      env:
+        TEXSYS_PROJECT: ${{ inputs.project-path }}
+        TEXSYS_CMD: ${{ inputs.texsys-command }}
+        CHECK_LOCK: ${{ inputs.check-lock }}
+        RUN_CHECK: ${{ inputs.run-check }}
+        RUN_BUILD: ${{ inputs.run-build }}
+        BUILD_TARGETS: ${{ inputs.targets }}
+        RUN_PEX: ${{ inputs.run-pex }}
+        SARIF_FILE: ${{ inputs.sarif-file }}
+        WRITE_SUMMARY: ${{ inputs.write-summary }}
+      run: |
+        set -uo pipefail
+        status="pass"
+        exit_code=0
+
+        if [ "$CHECK_LOCK" = "true" ] && [ -f "$TEXSYS_PROJECT/texsys.lock" ]; then
+          $TEXSYS_CMD lock --check -p "$TEXSYS_PROJECT" || { exit_code=$?; status="fail"; }
+        fi
+
+        if [ "$RUN_CHECK" = "true" ] && [ "$exit_code" -eq 0 ]; then
+          $TEXSYS_CMD check -p "$TEXSYS_PROJECT" || { exit_code=$?; status="fail"; }
+        fi
+
+        if [ "$RUN_BUILD" = "true" ] && [ "$exit_code" -eq 0 ]; then
+          target_args=()
+          if [ -n "$BUILD_TARGETS" ]; then
+            for t in $BUILD_TARGETS; do
+              target_args+=(--target "$t")
+            done
+          fi
+          $TEXSYS_CMD build -p "$TEXSYS_PROJECT" "${target_args[@]}" || { exit_code=$?; status="fail"; }
+        fi
+
+        if [ "$RUN_PEX" = "true" ] && [ "$exit_code" -eq 0 ]; then
+          $TEXSYS_CMD pex extract -p "$TEXSYS_PROJECT" || { exit_code=$?; status="fail"; }
+        fi
+
+        sarif_path="$TEXSYS_PROJECT/$SARIF_FILE"
+        $TEXSYS_CMD diagnostics -p "$TEXSYS_PROJECT" --format sarif -o "$SARIF_FILE" || diag_code=$?
+        diag_code="${diag_code:-0}"
+        if [ "$exit_code" -eq 0 ] && [ "$diag_code" -ne 0 ]; then
+          exit_code="$diag_code"
+          status="fail"
+        fi
+
+        if [ "$exit_code" -eq 2 ]; then
+          status="error"
+        elif [ "$exit_code" -eq 3 ]; then
+          status="indeterminate"
+        fi
+
+        echo "status=$status" >> "$GITHUB_OUTPUT"
+        echo "sarif_path=$sarif_path" >> "$GITHUB_OUTPUT"
+
+        if [ "$WRITE_SUMMARY" = "true" ] && [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          {
+            echo "### Texsys Headless Verification"
+            echo ""
+            echo "- **Project**: \`$TEXSYS_PROJECT\`"
+            echo "- **Status**: \`$status\` (exit code \`$exit_code\`)"
+            echo "- **SARIF**: \`$sarif_path\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+        fi
+
+        exit "$exit_code"

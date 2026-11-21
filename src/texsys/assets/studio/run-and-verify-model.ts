@@ -38,6 +38,7 @@ export type LaunchConfig = {
   output?: string;
   pdkModule?: string;
   // generic / VS Code launch.json compatible fields
+  module?: string;
   program?: string;
   command?: string;
   args?: string[];
@@ -45,12 +46,28 @@ export type LaunchConfig = {
   env?: Record<string, string>;
 };
 
+export type VsCodeTaskConfig = {
+  label: string;
+  type?: string;
+  command: string;
+  args?: string[];
+  detail?: string;
+  group?: string | { kind?: string; isDefault?: boolean };
+  isBackground?: boolean;
+};
+
+export type TasksJsonParseResult = {
+  version: string;
+  tasks: VsCodeTaskConfig[];
+  error?: string;
+};
+
 export type ResolvedRunItem = {
   id: string;
   name: string;
   type: string;
   category: RunCategory;
-  source: "launch.json" | "auto";
+  source: "tasks.json" | "launch.json" | "auto";
   badge: string;
   description?: string;
   command: string;
@@ -286,7 +303,7 @@ export function buildCommandForConfig(
   if (config.type === "texsys-sim") {
     const parts = config.pexMode
       ? [texsys, "pex", "eval", "--mode", quoteShellArg(config.pexMode)]
-      : [texsys, "evaluate"];
+      : [texsys, "test"];
     if (config.scenario) parts.push("--scenario", quoteShellArg(sub(config.scenario)));
     if (config.backend) parts.push("--backend", quoteShellArg(config.backend));
     return [...parts, ...extraArgs].join(" ");
@@ -298,6 +315,10 @@ export function buildCommandForConfig(
   }
 
   if (config.type === "python" || config.type === "debugpy") {
+    if (config.module) {
+      if (config.module === "texsys") return [texsys, ...extraArgs].join(" ");
+      return ["python3", "-m", quoteShellArg(config.module), ...extraArgs].join(" ");
+    }
     const prog = config.program ? quoteShellArg(sub(config.program)) : "";
     return ["python3", ...(prog ? [prog] : []), ...extraArgs].join(" ");
   }
@@ -526,23 +547,200 @@ export function discoverAutomaticConfigs(
   return items;
 }
 
+export function parseTasksJson(text: string): TasksJsonParseResult {
+  try {
+    const cleaned = stripJsonCommentsAndTrailingCommas(text.trim());
+    if (!cleaned) return { version: "2.0.0", tasks: [] };
+    const parsed = JSON.parse(cleaned) as { version?: unknown; tasks?: unknown };
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return { version: "2.0.0", tasks: [], error: "tasks.json 根节点必须是对象" };
+    }
+    const version = typeof parsed.version === "string" ? parsed.version : "2.0.0";
+    if (!Array.isArray(parsed.tasks)) {
+      return { version, tasks: [], error: "tasks.json 缺少 tasks 数组" };
+    }
+    const tasks: VsCodeTaskConfig[] = [];
+    for (const entry of parsed.tasks) {
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+      const raw = entry as Record<string, unknown>;
+      const label = typeof raw.label === "string" ? raw.label.trim() : "";
+      const command = typeof raw.command === "string" ? raw.command.trim() : "";
+      if (!label || !command) continue;
+      tasks.push({
+        label,
+        type: typeof raw.type === "string" ? raw.type.trim() : "shell",
+        command,
+        args: Array.isArray(raw.args) ? raw.args.map((a) => String(a)) : undefined,
+        detail: typeof raw.detail === "string" ? raw.detail : undefined,
+        group: raw.group as VsCodeTaskConfig["group"],
+        isBackground: typeof raw.isBackground === "boolean" ? raw.isBackground : undefined,
+      });
+    }
+    return { version, tasks };
+  } catch (error) {
+    return {
+      version: "2.0.0",
+      tasks: [],
+      error: error instanceof Error ? error.message : String(error),
+    };
+  }
+}
+
+function classifyShellCommand(
+  command: string,
+  label: string,
+): { badge: string; category: RunCategory } {
+  const joined = `${label} ${command}`.toLowerCase();
+  if (joined.includes("pex")) {
+    if (joined.includes("eval")) {
+      return { badge: joined.includes("pre-layout") ? "PRE" : "POST", category: "pex" };
+    }
+    if (joined.includes("status")) return { badge: "STAT", category: "pex" };
+    return { badge: "PEX", category: "pex" };
+  }
+  if (joined.includes("sysda")) {
+    if (joined.includes("fmu-inspect")) return { badge: "FMU", category: "simulation" };
+    if (joined.includes("pdk-inspect")) return { badge: "PDK", category: "simulation" };
+    return { badge: "SYSDA", category: "simulation" };
+  }
+  if (joined.includes("openmodelica")) return { badge: "DAE", category: "simulation" };
+  if (
+    joined.includes("texsys test") ||
+    joined.includes("--scenario") ||
+    joined.includes("texsys sim")
+  ) {
+    return { badge: "SIM", category: "simulation" };
+  }
+  if (joined.includes("lvs")) return { badge: "LVS", category: "physical-verification" };
+  if (joined.includes("drc")) return { badge: "DRC", category: "physical-verification" };
+  if (joined.includes("sarif")) return { badge: "SARIF", category: "physical-verification" };
+  if (joined.includes("diagnostics")) return { badge: "DIAG", category: "physical-verification" };
+  if (joined.includes("texsys build")) return { badge: "BUILD", category: "physical-verification" };
+  if (joined.includes("texsys check")) return { badge: "CHECK", category: "physical-verification" };
+  return { badge: "TASK", category: "custom" };
+}
+
 export function resolveLaunchItems(
   launchDoc: LaunchJsonParseResult | undefined,
   autoItems: readonly ResolvedRunItem[],
   vars: { workspaceFolder?: string; activeFile?: string; texsysCmd?: string } = {},
 ): ResolvedRunItem[] {
-  const manual: ResolvedRunItem[] = (launchDoc?.configurations ?? []).map((config, idx) => ({
-    id: `launch:${idx}:${config.name}`,
-    name: config.name,
-    type: config.type,
-    category: inferCategory(config),
-    source: "launch.json",
-    badge: inferBadge(config),
-    description: config.description,
-    command: buildCommandForConfig(config, vars),
-    config,
-  }));
-  return [...manual, ...autoItems];
+  return resolveRunItems(undefined, launchDoc, autoItems, vars);
+}
+
+export function resolveRunItems(
+  tasksDoc: TasksJsonParseResult | undefined,
+  launchDoc: LaunchJsonParseResult | undefined,
+  autoItems: readonly ResolvedRunItem[],
+  vars: { workspaceFolder?: string; activeFile?: string; texsysCmd?: string } = {},
+): ResolvedRunItem[] {
+  const workspaceFolder = vars.workspaceFolder ?? ".";
+  const activeFile = vars.activeFile ?? "";
+  const sub = (s: string) => expandVars(s, { workspaceFolder, activeFile });
+
+  const fromTasks: ResolvedRunItem[] = (tasksDoc?.tasks ?? []).map((task, idx) => {
+    const base = sub(task.command);
+    const args = (task.args ?? []).map((a) => quoteShellArg(sub(a)));
+    const command = [base, ...args].filter(Boolean).join(" ");
+    const { badge, category } = classifyShellCommand(command, task.label);
+    return {
+      id: `task:${idx}:${task.label}`,
+      name: task.label,
+      type: task.type ?? "shell",
+      category,
+      source: "tasks.json",
+      badge,
+      description: task.detail,
+      command,
+      config: {
+        name: task.label,
+        type: task.type ?? "shell",
+        command: task.command,
+        args: task.args,
+        description: task.detail,
+      },
+    };
+  });
+
+  const fromLaunch: ResolvedRunItem[] = (launchDoc?.configurations ?? []).map((config, idx) => {
+    const command = buildCommandForConfig(config, vars);
+    const isDebugpyTexsys =
+      (config.type === "debugpy" || config.type === "python") && config.module === "texsys";
+    const classified = isDebugpyTexsys ? classifyShellCommand(command, config.name) : null;
+    return {
+      id: `launch:${idx}:${config.name}`,
+      name: config.name,
+      type: config.type,
+      category: classified?.category ?? inferCategory(config),
+      source: "launch.json",
+      badge: classified?.badge ?? inferBadge(config),
+      description: config.description,
+      command,
+      config,
+    };
+  });
+
+  return [...fromTasks, ...fromLaunch, ...autoItems];
+}
+
+export function generateDefaultTasksJson(
+  autoItems: readonly ResolvedRunItem[],
+  projectName?: string,
+): string {
+  const problemMatcher = {
+    owner: "texsys",
+    fileLocation: ["relative", "${workspaceFolder}"],
+    pattern: [
+      {
+        regexp:
+          "^\\[(tier[123])/(error|warning|info|hint)\\]\\s+(\\S+)\\s+([^:\\s]+)(?::(\\d+)(?::(\\d+))?)?(?:\\s+\\[[^\\]]*\\])?:\\s+(.+)$",
+        severity: 2,
+        code: 3,
+        file: 4,
+        line: 5,
+        column: 6,
+        message: 7,
+      },
+    ],
+  };
+
+  const picked = autoItems.slice(0, 8).map((item) => {
+    const task: Record<string, unknown> = {
+      type: "shell",
+      command: item.command,
+      detail: item.description,
+      problemMatcher,
+    };
+    task["label"] = `Texsys: ${item.name}`;
+    if (item.id === "auto:verify:build") {
+      task.group = { kind: "build", isDefault: true };
+    } else if (item.id === "auto:verify:check") {
+      task.group = { kind: "test", isDefault: true };
+    }
+    return task;
+  });
+
+  if (picked.length === 0) {
+    picked.push(
+      {
+        ["label"]: "Texsys: Formal Check",
+        type: "shell",
+        command: "texsys check",
+        group: { kind: "test", isDefault: true },
+        problemMatcher,
+      },
+      {
+        ["label"]: "Texsys: Full Build",
+        type: "shell",
+        command: "texsys build",
+        group: { kind: "build", isDefault: true },
+        problemMatcher,
+      },
+    );
+  }
+
+  const header = `// 标准 VS Code / Antigravity / Tex Studio 任务配置（零扩展直接可用）${projectName ? ` — ${projectName}` : ""}\n`;
+  return header + JSON.stringify({ version: "2.0.0", tasks: picked }, null, 2) + "\n";
 }
 
 export function generateDefaultLaunchJson(
@@ -592,7 +790,7 @@ export function generateDefaultLaunchJson(
     );
   }
 
-  const header = `// Tex Studio 运行与验证配置（兼容 VS Code launch.json）${projectName ? ` — ${projectName}` : ""}\n// 支持类型: texsys-verify | texsys-pex | texsys-sysda | texsys-sim | python | shell\n`;
+  const header = `// Tex Studio 运行与验证配置（兼容 VS Code launch.json）${projectName ? ` — ${projectName}` : ""}\n// 支持类型: debugpy | texsys-verify | texsys-pex | texsys-sysda | texsys-sim | python | shell\n`;
   return header + JSON.stringify({ version: "0.2.0", configurations: picked }, null, 2) + "\n";
 }
 
@@ -604,6 +802,7 @@ const EVIDENCE_SUFFIXES = [
   "acceptance-report.md",
   "pex-routing.usda",
   "latest.overlay.json",
+  "diagnostics.sarif",
   "build.json",
 ];
 

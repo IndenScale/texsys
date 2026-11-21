@@ -1,0 +1,412 @@
+"""Standard Model Context Protocol (MCP) server over stdio for texsys.
+
+Exposes deterministic System Design Automation capabilities (project metadata,
+dual-anchored diagnostics, task catalog & execution, design inspect/plan/apply,
+and PEX status) to Antigravity IDE, VS Code, Claude Code, and Tex Studio agents.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import sys
+from typing import Any, BinaryIO
+
+from texsys.diagnostics import (
+  DIAGNOSTICS_SCHEMA_VERSION,
+  collect_project_diagnostics,
+  diagnostics_to_sarif,
+)
+from texsys.editing import apply_edit, plan_edit, read_design
+from texsys.pex import load_pex_artifacts
+from texsys.project import ProjectError, inspect_project
+from texsys.runner import RUNNER_SCHEMA_VERSION, discover_project_tasks, run_project_task
+
+MCP_PROTOCOL_VERSION = "2024-11-05"
+SERVER_NAME = "texsys-mcp"
+SERVER_VERSION = "0.1.1"
+
+
+def _tool_definitions() -> list[dict[str, Any]]:
+  return [
+    {
+      "name": "texsys_project_info",
+      "description": "Inspect texsys project metadata, layout directories, and manifest presence.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path (defaults to server root)."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_diagnostics",
+      "description": "Collect unified dual-anchored Tier 1/2/3 engineering diagnostics as JSON or SARIF 2.1.0.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "tiers": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["tier1", "tier2", "tier3"]},
+            "description": "Diagnostic tiers to collect (default: tier1, tier2, tier3).",
+          },
+          "format": {
+            "type": "string",
+            "enum": ["json", "sarif"],
+            "description": "Output schema format (default: json).",
+          },
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_list_tasks",
+      "description": "List canonical project verification, build, PEX, SysDA, and workspace tasks (tasks.json / launch.json / auto).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_run_task",
+      "description": "Execute a discovered texsys task deterministically and return its exit code, status, and output.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {"type": "string", "description": "Task id or unique name from texsys_list_tasks."},
+          "path": {"type": "string", "description": "Optional project path."},
+          "timeout_seconds": {"type": "number", "description": "Optional execution timeout in seconds (default: 120)."},
+        },
+        "required": ["task_id"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_design_inspect",
+      "description": "Read an SDL or layout design source document along with its current input revision digest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {"type": "string", "description": "Source path relative to src/ (default: system.sdl.json)."},
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_design_plan",
+      "description": "Validate and preview a structured SDL/layout design edit without writing files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {"type": "object", "description": "Structured design edit request payload."},
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "required": ["request"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_design_apply",
+      "description": "Apply a previously previewed design edit using its exact plan digest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "request": {"type": "object", "description": "Original structured design edit request payload."},
+          "plan": {"type": "string", "description": "Exact plan digest returned by texsys_design_plan."},
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "required": ["request", "plan"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_pex_status",
+      "description": "Inspect current PEX parasitic extraction artifacts, LVS match summary, and budget checks.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "additionalProperties": False,
+      },
+    },
+  ]
+
+
+class TexsysMcpServer:
+  """Minimal, deterministic JSON-RPC 2.0 MCP server bound to a texsys workspace."""
+
+  def __init__(self, root: Path) -> None:
+    self.root = root.expanduser().resolve()
+
+  def _resolve_root(self, arguments: dict[str, Any]) -> Path:
+    raw = arguments.get("path")
+    if not raw:
+      return self.root
+    candidate = Path(str(raw)).expanduser()
+    if not candidate.is_absolute():
+      candidate = self.root / candidate
+    resolved = candidate.resolve()
+    if not resolved.is_relative_to(self.root):
+      raise ProjectError("Requested path must stay inside the MCP server workspace root.")
+    return resolved
+
+  def _call_tool(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+    target_root = self._resolve_root(arguments)
+
+    if name == "texsys_project_info":
+      project = inspect_project(target_root)
+      if project is None:
+        return {"initialized": False, "root": str(target_root)}
+      return {
+        "initialized": True,
+        "name": project.name,
+        "root": str(project.root),
+        "source": project.source,
+        "assets": project.assets,
+        "build": project.build,
+        "has_lock": (project.root / "texsys.lock").is_file(),
+      }
+
+    if name == "texsys_diagnostics":
+      raw_tiers = arguments.get("tiers") or ["tier1", "tier2", "tier3"]
+      tiers = tuple(str(t) for t in raw_tiers if str(t) in {"tier1", "tier2", "tier3"}) or ("tier1", "tier2", "tier3")
+      fmt = str(arguments.get("format") or "json")
+      diags = collect_project_diagnostics(target_root, tiers=tiers)
+      if fmt == "sarif":
+        return diagnostics_to_sarif(diags)
+      return {
+        "schema_version": DIAGNOSTICS_SCHEMA_VERSION,
+        "tiers": list(tiers),
+        "count": len(diags),
+        "diagnostics": [d.as_dict() for d in diags],
+      }
+
+    if name == "texsys_list_tasks":
+      tasks = discover_project_tasks(target_root)
+      return {
+        "schema_version": RUNNER_SCHEMA_VERSION,
+        "root": str(target_root),
+        "count": len(tasks),
+        "tasks": [t.as_dict() for t in tasks],
+      }
+
+    if name == "texsys_run_task":
+      task_id = str(arguments.get("task_id") or "").strip()
+      if not task_id:
+        raise ProjectError("task_id is required.")
+      timeout = arguments.get("timeout_seconds", 120)
+      timeout_val = float(timeout) if timeout is not None else 120.0
+      return run_project_task(target_root, task_id, capture_output=True, timeout=timeout_val)
+
+    if name == "texsys_design_inspect":
+      source = str(arguments.get("source") or "system.sdl.json")
+      return read_design(target_root, source)
+
+    if name == "texsys_design_plan":
+      req = arguments.get("request")
+      if not isinstance(req, dict):
+        raise ProjectError("request must be a JSON object.")
+      return plan_edit(target_root, req)
+
+    if name == "texsys_design_apply":
+      req = arguments.get("request")
+      plan = arguments.get("plan")
+      if not isinstance(req, dict) or not isinstance(plan, str) or not plan:
+        raise ProjectError("request object and non-empty plan digest are required.")
+      return apply_edit(target_root, req, plan)
+
+    if name == "texsys_pex_status":
+      artifacts = load_pex_artifacts(target_root)
+      return {
+        "count": len(artifacts),
+        "artifacts": [
+          {
+            "path": p.relative_to(target_root).as_posix(),
+            "discipline": d.get("discipline"),
+            "status": d.get("status"),
+            "lvs": d.get("lvs"),
+            "nets": len(d.get("nets") or {}),
+          }
+          for p, d in artifacts
+        ],
+      }
+
+    raise KeyError(f"Unknown MCP tool: {name}")
+
+  def _list_resources(self) -> list[dict[str, Any]]:
+    resources: list[dict[str, Any]] = [
+      {
+        "uri": "texsys://project/diagnostics",
+        "name": "Dual-Anchored Diagnostics",
+        "description": "Current Tier 1/2/3 dual-anchored engineering diagnostics (JSON).",
+        "mimeType": "application/json",
+      },
+      {
+        "uri": "texsys://project/tasks",
+        "name": "Project Task Catalog",
+        "description": "Canonical list of discovered verification, build, PEX, and SysDA tasks.",
+        "mimeType": "application/json",
+      },
+    ]
+    if (self.root / "texsys.toml").is_file():
+      resources.insert(
+        0,
+        {
+          "uri": "texsys://project/manifest",
+          "name": "Project Manifest (texsys.toml)",
+          "description": "Authoritative project configuration and dependency manifest.",
+          "mimeType": "application/toml",
+        },
+      )
+    return resources
+
+  def _read_resource(self, uri: str) -> dict[str, Any]:
+    if uri == "texsys://project/manifest":
+      manifest = self.root / "texsys.toml"
+      if not manifest.is_file():
+        raise ProjectError("texsys.toml not found in workspace.")
+      return {
+        "contents": [
+          {
+            "uri": uri,
+            "mimeType": "application/toml",
+            "text": manifest.read_text(encoding="utf-8"),
+          }
+        ]
+      }
+    if uri == "texsys://project/diagnostics":
+      diags = collect_project_diagnostics(self.root)
+      payload = {
+        "schema_version": DIAGNOSTICS_SCHEMA_VERSION,
+        "count": len(diags),
+        "diagnostics": [d.as_dict() for d in diags],
+      }
+      return {
+        "contents": [
+          {
+            "uri": uri,
+            "mimeType": "application/json",
+            "text": json.dumps(payload, ensure_ascii=False, indent=2),
+          }
+        ]
+      }
+    if uri == "texsys://project/tasks":
+      tasks = discover_project_tasks(self.root)
+      payload = {
+        "schema_version": RUNNER_SCHEMA_VERSION,
+        "count": len(tasks),
+        "tasks": [t.as_dict() for t in tasks],
+      }
+      return {
+        "contents": [
+          {
+            "uri": uri,
+            "mimeType": "application/json",
+            "text": json.dumps(payload, ensure_ascii=False, indent=2),
+          }
+        ]
+      }
+    raise ProjectError(f"Unknown MCP resource URI: {uri}")
+
+  def handle_message(self, message: dict[str, Any]) -> dict[str, Any] | None:
+    """Process one JSON-RPC 2.0 MCP message and return a response dict or None for notifications."""
+    method = str(message.get("method") or "")
+    request_id = message.get("id")
+    params = message.get("params") if isinstance(message.get("params"), dict) else {}
+
+    # Notifications have no id and expect no response
+    if request_id is None:
+      return None
+
+    try:
+      if method == "initialize":
+        requested_version = params.get("protocolVersion")
+        negotiated = str(requested_version) if isinstance(requested_version, str) and requested_version else MCP_PROTOCOL_VERSION
+        result: Any = {
+          "protocolVersion": negotiated,
+          "capabilities": {"tools": {}, "resources": {}},
+          "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
+        }
+      elif method == "ping":
+        result = {}
+      elif method == "tools/list":
+        result = {"tools": _tool_definitions()}
+      elif method == "tools/call":
+        tool_name = str(params.get("name") or "")
+        arguments = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
+        try:
+          payload = self._call_tool(tool_name, arguments)
+          result = {
+            "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, indent=2)}],
+            "isError": False,
+          }
+        except (ProjectError, ValueError, OSError) as tool_error:
+          result = {
+            "content": [{"type": "text", "text": json.dumps({"error": str(tool_error)}, ensure_ascii=False)}],
+            "isError": True,
+          }
+      elif method == "resources/list":
+        result = {"resources": self._list_resources()}
+      elif method == "resources/read":
+        uri = str(params.get("uri") or "")
+        result = self._read_resource(uri)
+      elif method == "shutdown":
+        result = {}
+      else:
+        return {
+          "jsonrpc": "2.0",
+          "id": request_id,
+          "error": {"code": -32601, "message": f"Method not found: {method}"},
+        }
+      return {"jsonrpc": "2.0", "id": request_id, "result": result}
+    except KeyError as error:
+      return {
+        "jsonrpc": "2.0",
+        "id": request_id,
+        "error": {"code": -32602, "message": str(error)},
+      }
+    except Exception as error:
+      return {
+        "jsonrpc": "2.0",
+        "id": request_id,
+        "error": {"code": -32603, "message": str(error)},
+      }
+
+
+def serve_stdio(root: Path, source: BinaryIO, pipe: BinaryIO) -> int:
+  server = TexsysMcpServer(root)
+  for raw_line in source:
+    line = raw_line.strip()
+    if not line:
+      continue
+    try:
+      message = json.loads(line.decode("utf-8"))
+    except (UnicodeDecodeError, ValueError):
+      err = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "Parse error"}}
+      pipe.write((json.dumps(err, ensure_ascii=False) + "\n").encode("utf-8"))
+      pipe.flush()
+      continue
+    if not isinstance(message, dict):
+      continue
+    response = server.handle_message(message)
+    if response is not None:
+      pipe.write((json.dumps(response, ensure_ascii=False) + "\n").encode("utf-8"))
+      pipe.flush()
+    if message.get("method") == "shutdown":
+      break
+  return 0
+
+
+def run_stdio_mcp_server(root: Path | None = None) -> int:
+  target = (root or Path(".")).expanduser().resolve()
+  with os.fdopen(os.dup(sys.stdout.fileno()), "wb") as pipe:
+    os.dup2(sys.stderr.fileno(), sys.stdout.fileno())
+    return serve_stdio(target, sys.stdin.buffer, pipe)

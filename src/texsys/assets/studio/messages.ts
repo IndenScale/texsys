@@ -2546,8 +2546,7 @@ export const englishMessages: Record<string, string> = {
   "初始化项目失败：{0}": "Failed to initialize project: {0}",
   "当前工作区中未找到 Texsys 项目。": "No Texsys project found in the current workspace.",
   "初始化 Texsys 项目": "Initialize Texsys Project",
-  "打开文件夹后可添加工作区扩展建议。":
-    "Open a folder to add workspace extension recommendations.",
+  "打开文件夹后可添加工作区扩展建议。": "Open a folder to add workspace extension recommendations.",
   "已添加外部库目录：{0}": "Added external library folder: {0}",
   "尚未打开文件夹。": "You have not yet opened a folder.",
   "为了使用 Git 功能，可打开包含 Git 仓库的文件夹。":
@@ -2603,13 +2602,20 @@ export const englishMessages: Record<string, string> = {
   选择运行与验证配置: "Select Run and Verify configuration",
   自动发现的工程验证: "Automatic Texsys Configurations",
   "launch.json 配置": "launch.json configurations",
+  "tasks.json 任务": "tasks.json tasks",
   "来自 launch.json": "From launch.json",
+  "来自 tasks.json": "From tasks.json",
   "打开 launch.json": "Open launch.json",
+  "打开 tasks.json": "Open tasks.json",
   "创建 launch.json 文件": "create a launch.json file",
+  "创建 tasks.json 文件": "create a tasks.json file",
   "已创建 .vscode/launch.json": "Created .vscode/launch.json",
+  "已创建 .vscode/tasks.json": "Created .vscode/tasks.json",
   "launch.json 解析错误": "Failed to parse launch.json",
+  "tasks.json 解析错误": "Failed to parse tasks.json",
   打开修复: "Open to fix",
   "兼容 VS Code launch.json": "Compatible with VS Code launch.json",
+  "兼容 VS Code tasks.json / launch.json": "Compatible with VS Code tasks.json / launch.json",
   没有可执行的运行配置: "No runnable configuration selected",
   "运行 {0}": "Run {0}",
   "即可运行物理验证、寄生提取或高精度仿真。":
@@ -2631,12 +2637,12 @@ export const englishMessages: Record<string, string> = {
     "SDL formal check, port topology, and domain static rule gate",
   "确定性编译图纸、OpenUSD 场景、清册与签核证据":
     "Deterministic build for drawings, OpenUSD scenes, schedules, and sign-off evidence",
-  "刷新全量双锚定诊断并同步至问题面板":
+  刷新全量双锚定诊断并同步至问题面板:
     "Refresh dual-anchored diagnostics and sync to the Problems panel",
   按目标执行: "Build and verify target",
   "从三维路由提取管阻、阻抗与光衰，执行 LVS 核对并生成 CAE 色标层":
     "Extract hydraulic/electrical/optical parasitics from 3D routes, check LVS, and generate CAE overlays",
-  "查看当前寄生参数提取与预算裕量状态": "Inspect current PEX extraction and budget margin status",
+  查看当前寄生参数提取与预算裕量状态: "Inspect current PEX extraction and budget margin status",
   "快循环多目标帕累托综合 → 慢循环多灰盒故障穿越与 PID 抗振荡签核":
     "Fast-loop Pareto synthesis -> slow-loop grey-box fault ride-through and PID oscillation sign-off",
   "将 PEX 提取寄生参数无损反注后执行后仿复算":
