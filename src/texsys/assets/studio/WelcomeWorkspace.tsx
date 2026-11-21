@@ -114,7 +114,7 @@ export function WelcomeWorkspace({
   onOpenCommandPalette?: () => void;
   emptyEditorItems: NavigatorMenuItem[];
   activityRequest?: {
-    id: "explorer" | "search" | "scm" | "extensions";
+    id: "explorer" | "search" | "scm" | "run" | "extensions";
     token: number;
     replace?: boolean;
   };
@@ -1212,6 +1212,28 @@ export function WelcomeWorkspace({
                       {t("。")}
                     </>
                   ),
+                },
+              ]}
+            />
+          </NavigatorPage>
+          <NavigatorPage hidden={activity !== "run"} aria-label={t("运行与验证")}>
+            <SideWelcomeGuide
+              blocks={[
+                {
+                  kind: "text",
+                  content: t("打开包含 Texsys 工程或 launch.json 的文件夹，即可运行物理验证（DRC / LVS / RC）、寄生提取（PEX）及高精度仿真。"),
+                },
+                {
+                  kind: "button",
+                  label: t("打开文件夹"),
+                  onClick: openFolder,
+                  disabled: busy,
+                  primary: true,
+                },
+                {
+                  kind: "text",
+                  muted: true,
+                  content: t("打开工程后将自动发现物理验证、PEX 与仿真配置，并兼容标准 .vscode/launch.json。"),
                 },
               ]}
             />

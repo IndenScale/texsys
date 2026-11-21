@@ -107,6 +107,7 @@ import {
   type ExtensionDocument,
 } from "./ExtensionActivity";
 import { SourceControl } from "./SourceControl";
+import { RunAndVerify } from "./RunAndVerify";
 import { getLspClient } from "./lsp-client";
 import { registerLspMonacoProviders } from "./lsp-monaco";
 import { outputStore } from "./output-model";
@@ -165,7 +166,7 @@ import {
 } from "./editor-groups";
 export type { EditorGroupTab } from "./editor-groups";
 
-export type Activity = "explorer" | "search" | "scm" | "extensions" | "library" | "instances";
+export type Activity = "explorer" | "search" | "scm" | "run" | "extensions" | "library" | "instances";
 export function isCoreActivity(id: string): id is Activity {
   return coreItems.some((item) => item.id === id);
 }
@@ -246,6 +247,7 @@ export const coreItems: { id: Activity; label: string; icon: string; shortcutKey
   { id: "explorer", label: "资源管理器", icon: "files", shortcutKey: "E" },
   { id: "search", label: "搜索", icon: "search", shortcutKey: "F" },
   { id: "scm", label: "源代码管理", icon: "branch", shortcutKey: "G" },
+  { id: "run", label: "运行与验证", icon: "debug-run", shortcutKey: "D" },
   { id: "extensions", label: "扩展", icon: "extensions", shortcutKey: "X" },
   { id: "library", label: "母版库", icon: "library" },
   { id: "instances", label: "项目组成", icon: "system" },
@@ -254,6 +256,7 @@ export const coreSidebarTitles: Record<Activity, string> = {
   explorer: "资源管理器",
   search: "搜索",
   scm: "源代码管理",
+  run: "运行与验证",
   extensions: "扩展",
   library: "母版库",
   instances: "项目组成",
@@ -3110,6 +3113,23 @@ export function CoreWorkspaceProvider({
             />
           </>
         )}
+      </NavigatorPage>
+      <NavigatorPage hidden={activity !== "run"} aria-label={t("运行与验证")}>
+        <RunAndVerify
+          active={activity === "run" && layout.sidebarOpen}
+          projectName={state.project.name}
+          projectRevision={state.project.revision}
+          files={listing.files}
+          activeFile={activePath}
+          api={api}
+          openFile={(filePath) => void openFile(filePath)}
+          refreshFiles={() => void readFiles()}
+          notify={notify}
+          runTerminalCommand={(command) => {
+            changeLayout({ bottomOpen: true, bottomTab: "terminal" });
+            window.dispatchEvent(new CustomEvent("texsys:terminal:runCommand", { detail: { command } }));
+          }}
+        />
       </NavigatorPage>
       {contributed && (
         <NavigatorPage key={contributed.id}>

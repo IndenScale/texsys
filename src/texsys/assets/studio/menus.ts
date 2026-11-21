@@ -155,6 +155,7 @@ export function workbenchBindings(mac: boolean, windows: boolean): Record<string
           [shift, mod, "G"],
         ]
       : [[ctrl, shift, "G"]],
+    "workspace.run": [[shift, mod, "D"]],
     "workspace.extensions": [[shift, mod, "X"]],
     "terminal.new": [[ctrl, shift, "`"]],
     "tasks.build": [[shift, mod, "B"]],
@@ -293,6 +294,12 @@ export const studioMenus: MenuGroup[] = [
         label: "源代码管理",
         icon: "branch",
         keywords: "Source Control Git 版本控制",
+      },
+      {
+        id: "workspace.run",
+        label: "运行与验证",
+        icon: "debug-run",
+        keywords: "Run Debug Verify DRC LVS RC PEX Simulation launch.json 物理验证 仿真",
       },
       { id: "workspace.extensions", label: "扩展", icon: "extensions", keywords: "Extensions" },
       {

@@ -2598,4 +2598,57 @@ export const englishMessages: Record<string, string> = {
   "打开 Texsys 工程目录后，此层级将显示对应的工程实例。":
     "Open a Texsys project folder to display instances in this tier.",
   更多面板视图: "More Panel Views",
+  运行与验证: "Run and Verify",
+  开始运行: "Start Run",
+  选择运行与验证配置: "Select Run and Verify configuration",
+  自动发现的工程验证: "Automatic Texsys Configurations",
+  "launch.json 配置": "launch.json configurations",
+  "来自 launch.json": "From launch.json",
+  "打开 launch.json": "Open launch.json",
+  "创建 launch.json 文件": "create a launch.json file",
+  "已创建 .vscode/launch.json": "Created .vscode/launch.json",
+  "launch.json 解析错误": "Failed to parse launch.json",
+  打开修复: "Open to fix",
+  "兼容 VS Code launch.json": "Compatible with VS Code launch.json",
+  没有可执行的运行配置: "No runnable configuration selected",
+  "运行 {0}": "Run {0}",
+  "即可运行物理验证、寄生提取或高精度仿真。":
+    " to run physical verification, parasitic extraction, or simulation.",
+  "要自定义运行与验证配置，请": "To customize Run and Verify, ",
+  显示自动发现的工程验证配置: "Show automatic Texsys configurations",
+  "物理验证 (DRC / LVS / RC)": "Physical Verification (DRC / LVS / RC)",
+  未发现物理验证配置: "No physical verification configurations discovered",
+  "寄生提取与后仿 (PEX)": "Extraction & Post-Layout (PEX)",
+  未发现寄生提取配置: "No parasitic extraction configurations discovered",
+  综合与高精度仿真: "Synthesis & High-Precision Simulation",
+  未发现综合或仿真工况: "No synthesis intents or simulation scenarios discovered",
+  "自定义配置 (launch.json)": "Custom Configurations (launch.json)",
+  无自定义配置: "No custom configurations",
+  运行记录与证据: "Runs & Evidence",
+  签核与仿真产物: "Sign-Off & Simulation Artifacts",
+  尚无运行记录或构建产物: "No runs or build artifacts yet",
+  "SDL 形式检查、端口拓扑与领域静态规则门禁":
+    "SDL formal check, port topology, and domain static rule gate",
+  "确定性编译图纸、OpenUSD 场景、清册与签核证据":
+    "Deterministic build for drawings, OpenUSD scenes, schedules, and sign-off evidence",
+  "刷新全量双锚定诊断并同步至问题面板":
+    "Refresh dual-anchored diagnostics and sync to the Problems panel",
+  按目标执行: "Build and verify target",
+  "从三维路由提取管阻、阻抗与光衰，执行 LVS 核对并生成 CAE 色标层":
+    "Extract hydraulic/electrical/optical parasitics from 3D routes, check LVS, and generate CAE overlays",
+  "查看当前寄生参数提取与预算裕量状态": "Inspect current PEX extraction and budget margin status",
+  "快循环多目标帕累托综合 → 慢循环多灰盒故障穿越与 PID 抗振荡签核":
+    "Fast-loop Pareto synthesis -> slow-loop grey-box fault ride-through and PID oscillation sign-off",
+  "将 PEX 提取寄生参数无损反注后执行后仿复算":
+    "Back-annotate PEX parasitics non-destructively and run post-layout evaluation",
+  "集总热水力动态瞬态仿真（SciPy 后端）":
+    "Lumped thermo-hydraulic transient simulation (SciPy backend)",
+  "导出 Modelica 方程并调用 OpenModelica DASSL 高精度交叉求解":
+    "Export Modelica DAE equations and solve via OpenModelica DASSL backend",
+  "检查 FMI 2.0/3.0 灰盒端口、单位与加密 IP 摘要":
+    "Inspect FMI 2.0/3.0 grey-box ports, units, and encrypted IP digest",
+  "打开包含 Texsys 工程或 launch.json 的文件夹，即可运行物理验证（DRC / LVS / RC）、寄生提取（PEX）及高精度仿真。":
+    "Open a folder containing a Texsys project or launch.json to run physical verification (DRC / LVS / RC), PEX extraction, and simulation.",
+  "打开工程后将自动发现物理验证、PEX 与仿真配置，并兼容标准 .vscode/launch.json。":
+    "Automatic verification, PEX, and simulation configs are discovered on open, with full .vscode/launch.json compatibility.",
 };

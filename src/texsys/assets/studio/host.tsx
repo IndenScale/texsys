@@ -252,6 +252,7 @@ const emptyWorkspaceCommands = new Set([
   "workspace.explorer",
   "workspace.search",
   "workspace.scm",
+  "workspace.run",
   "workspace.extensions",
 ]);
 
@@ -307,7 +308,7 @@ function Studio({
     token: number;
   }>();
   const [activityRequest, setActivityRequest] = useState<{
-    id: "explorer" | "search" | "scm" | "extensions";
+    id: "explorer" | "search" | "scm" | "run" | "extensions";
     token: number;
     replace?: boolean;
   }>();
@@ -798,9 +799,10 @@ function Studio({
       case "workspace.explorer":
       case "workspace.search":
       case "workspace.scm":
+      case "workspace.run":
       case "workspace.extensions":
         setActivityRequest((previous) => ({
-          id: id.split(".")[1] as "explorer" | "search" | "scm" | "extensions",
+          id: id.split(".")[1] as "explorer" | "search" | "scm" | "run" | "extensions",
           token: (previous?.token ?? 0) + 1,
         }));
         break;

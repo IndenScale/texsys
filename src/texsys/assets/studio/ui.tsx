@@ -192,6 +192,13 @@ const paths: Record<string, React.ReactNode> = {
     </>
   ),
   play: <path d="m8 4 12 8-12 8Z" />,
+  "debug-run": (
+    <>
+      <path d="M9.5 4.5 20 11.5l-10.5 7V4.5Z" />
+      <circle cx="6.5" cy="15.5" r="3" />
+      <path d="M6.5 11.5v1M3 13.5l1.3 1M2.5 16h1.3M3.2 18.5l1.2-1M10 13.5l-1.3 1M10.5 16H9.2M9.8 18.5l-1.2-1" />
+    </>
+  ),
   "skip-back": <path d="M5 5v14m14-14L8 12l11 7Z" />,
   "skip-forward": <path d="M19 5v14M5 5l11 7-11 7Z" />,
   pause: (
