@@ -1,6 +1,7 @@
 # DDR-0019：状态栏分支选择与连接恢复
 
-状态：已接受
+- 状态：已接受
+- 日期：2026-11-12
 
 修订 [DDR-0018](0018-studio-status-bar-editor-and-workbench-actions.md) 的分支和宿主入口，以及 [DDR-0007](0007-studio-source-control.md) 的 Git 签出范围。
 

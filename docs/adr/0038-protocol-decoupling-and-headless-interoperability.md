@@ -3,6 +3,7 @@
 - 状态：已接受
 - 日期：2026-11-21
 - 关联决策：补充 [ADR-0021](0021-tex-studio-plugin-based-disciplinary-workbenches.md)、[ADR-0025](0025-package-component-ide-boundaries.md)、[ADR-0026](0026-git-build-workflow-and-devops-boundary.md)、[ADR-0037](0037-electron-studio-host-and-python-sidecar.md)
+- 关联交互决策：[DDR-0037](../ddr/0037-cross-ide-interoperability-and-run-parity.md)
 
 ## 背景
 

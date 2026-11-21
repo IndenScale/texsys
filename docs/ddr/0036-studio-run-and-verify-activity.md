@@ -1,6 +1,6 @@
 # DDR-0036：Tex Studio 运行与验证（Run and Verify）Activity 与 launch.json 兼容
 
-- 状态：已实现
+- 状态：已接受
 - 日期：2026-11-21
 - 关联决策：[ADR-0026](../adr/0026-git-build-workflow-and-devops-boundary.md)、[ADR-0028](../adr/0028-file-based-artifact-preview.md)、[DDR-0008](0008-studio-integrated-terminal-and-panel-system.md)
 
