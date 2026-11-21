@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "modular-double-conversion-ups-v1",
+  "state": "calibrated-reference",
+  "source": "IEC 62040-3 双变换模块化 UPS 公开典型效率标定曲线",
+  "uncertainty_pct": 1.5,
+  "operating_envelope": {
+    "rated_kva": 600.0,
+    "power_factor": 1.0,
+    "mode": "double-conversion"
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [0.1, 0.25, 0.5, 0.75, 1.0]
+    }
+  ],
+  "outputs": {
+    "efficiency": {
+      "unit": "1",
+      "min_bound": 0.5,
+      "max_bound": 0.995,
+      "values": [0.935, 0.962, 0.971, 0.969, 0.963]
+    },
+    "heat_rejection_fraction": {
+      "unit": "1",
+      "min_bound": 0.005,
+      "max_bound": 0.5,
+      "values": [0.0695, 0.0395, 0.0299, 0.032, 0.0384]
+    }
+  },
+  "limitations": "适用于双变换在线模式且功率因数 >= 0.95；ECO 旁路模式及电池浮充/均充损耗另计。"
+}

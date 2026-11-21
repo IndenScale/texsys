@@ -76,6 +76,8 @@ uv run --locked -m texsys_structure.concrete \
 
 `hvac-dynamics` 的 `TechnologyCooling` 复用成对径向网络和泵曲线，按 CDU 可移除的热量、机柜流量和温度范围、部件额定阻力及实际管长校核各机柜供液。两侧水网的压力与流量约束可以组合到同一组机柜冷量变量，供数据中心算例在局部故障后重算共用冷源到机柜的分配。 [技术冷却回路示例](../examples/datacenter-hybrid-unit/README.md)
 
-`texsys-controls` 提供专业通用的二值传感器、二位执行器与反馈确认切换控制器模块。控制器根据带时间戳和质量的闭合及流量证明决定是否允许备用，超时或证明丢失进入锁定。数据中心项目通过 SDL 连接这些模块，再绑定现场管段和水力证明。 [确认切换模块](controls/src/library/modules/confirmed-changeover/module.toml) · [动环算例](../examples/datacenter-hybrid-unit/README.md)
+`texsys-controls` 提供专业通用的二值传感器、二位执行器、反馈确认切换控制器，以及离散抗饱和闭环 PID（`pid-controller`）和群控加减载状态机（`staging-controller`）模块。控制器支持信号质量（`good`/`bad`/`stale`）、传感滞后、防短周期滞回死区与振荡定量检测，并可通过 `GreyBoxComponent` 接口接入异构联合仿真主控。[确认切换模块](controls/src/library/modules/confirmed-changeover/module.toml) · [闭环 PID 模块](controls/src/library/modules/pid-controller/module.toml) · [群控加减载模块](controls/src/library/modules/staging-controller/module.toml) · [动环算例](../examples/datacenter-hybrid-unit/README.md)
+
+`hvac-equipment` 的 `coolant-distribution-unit` 与 `datacenter-reference` 的 `water-cooled-chiller`、`ups-module` 已升级为多视图 PDK 标准单元，通过 `module.toml` 的 `[assets.liberty]` 绑定多维非线性稳态性能表（`.lib` 等价物，越界严格返回 `indeterminate` 且不静默外推）。`texsys-datacenter` 的 `cosim` 与 `synthesis` 模块在此基础上串联起“快循环帕累托 P&R 综合（铜/光互连超距 + 液冷/母排 PEX + `.lib` PPA）→ 慢循环多灰盒动态协同仿真（GPU 阶跃负载 + 10 s 市电闪断穿越 + 并联 CDU 共管网 PID 振荡检测 + 原生 FMI 2.0 `.fmu` 挂载）”双循环签核链路。[双循环综合示例](../examples/aidc-sysda-synthesis/README.md)
 
 旧有序 Modelica 解释器与 `hvac-modelica` 包已删除，原公式迁移至 `hvac-checks`。绘图的旧 Python SVG 渲染器、卡片目录与重复的 ELK 后台任务已删除；不提供兼容入口。

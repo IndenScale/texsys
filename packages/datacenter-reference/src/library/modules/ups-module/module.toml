@@ -27,6 +27,12 @@ path = "assets/behavior.json"
 source = "Texsys 数据中心参考设计库概念假设（公开产品水平脱敏）"
 fidelity = "double-conversion-ups-module"
 
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "IEC 62040-3 双变换模块化 UPS 公开典型效率标定曲线"
+fidelity = "一维稳态效率与散热比例查表"
+
 [port_bindings.ac_in]
 geometry = "/Module/Ports/ac_in"
 symbol = "port-ac_in"

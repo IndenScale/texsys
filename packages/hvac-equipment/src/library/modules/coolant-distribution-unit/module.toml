@@ -27,6 +27,12 @@ path = "assets/behavior.json"
 source = "Texsys 暖通专业库方案假设"
 fidelity = "额定点求解约定"
 
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "ASHRAE TC 9.9 / OCP ACS 800 kW 液-液 CDU 公开选型工况参考曲线"
+fidelity = "多维稳态工况查表（approach / pump_power / max_cooling / internal_dp）"
+
 [port_bindings.facility_in]
 geometry = "/Module/Ports/facility_in"
 symbol = "port-facility_in"

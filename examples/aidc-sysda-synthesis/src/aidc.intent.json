@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "project_name": "aidc-4.8mw-100kw-superpod",
+  "liquid_rack_count": 48,
+  "rack_power_kw": 100.0,
+  "liquid_cooling_fraction": 0.82,
+  "air_rack_count": 8,
+  "air_rack_power_kw": 15.0,
+  "site": {
+    "max_length_m": 42.0,
+    "max_width_m": 28.0,
+    "max_floor_load_kpa": 16.5,
+    "wet_bulb_c": 24.0
+  },
+  "interconnect": {
+    "pod_size_racks": 8,
+    "links_per_rack_to_spine": 32,
+    "copper_max_reach_m": 4.8,
+    "copper_link_cost_usd": 180.0,
+    "copper_link_power_w": 1.5,
+    "optical_link_cost_usd": 1450.0,
+    "optical_link_power_w": 18.0
+  },
+  "limits": {
+    "max_pue": 1.24,
+    "max_tcs_dp_kpa": 185.0,
+    "max_busway_vdrop_pct": 2.5
+  },
+  "thermal": {
+    "tcs_supply_setpoint_c": 32.0,
+    "max_tcs_supply_c": 38.5,
+    "max_rack_c": 64.0,
+    "cdu_rated_kw": 800.0,
+    "chiller_unit_kw": 2000.0
+  },
+  "design_space": {
+    "row_counts": [2, 4, 6],
+    "aisle_widths_m": [1.4, 1.8, 2.2],
+    "cdu_topologies": ["end-of-row", "in-row-distributed"],
+    "tcs_header_dn_mm": [150, 200, 250],
+    "buffer_tank_volumes_m3": [6.0, 45.0, 90.0],
+    "fws_supply_temps_c": [18.0, 22.0, 26.0],
+    "pid_profiles": ["balanced"]
+  }
+}

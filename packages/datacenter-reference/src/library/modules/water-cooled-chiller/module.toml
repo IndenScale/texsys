@@ -27,6 +27,12 @@ path = "assets/behavior.json"
 source = "Texsys 数据中心参考设计库概念假设（公开产品水平脱敏）"
 fidelity = "steady-water-cooled-chiller"
 
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "AHRI 550/590-2023 磁悬浮变频离心冷机中高温冷水公开标定参考曲线"
+fidelity = "三维稳态工况查表（COP / capacity_factor = f(PLR, Twb, Tchws)）"
+
 [port_bindings.chw_return]
 geometry = "/Module/Ports/chw_return"
 symbol = "port-chw_return"

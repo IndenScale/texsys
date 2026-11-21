@@ -41,6 +41,8 @@ package_app = typer.Typer(help="Publish, inspect and manage versioned engineerin
 app.add_typer(package_app, name="package")
 pex_app = typer.Typer(help="Parasitic extraction (PEX), post-layout simulation, and CAE field overlay.", no_args_is_help=True)
 app.add_typer(pex_app, name="pex")
+sysda_app = typer.Typer(help="Multi-view PDK, FMI/FMU grey-box inspection, and dual-loop AIDC synthesis.", no_args_is_help=True)
+app.add_typer(sysda_app, name="sysda")
 
 PathOption = Annotated[
   Path,
@@ -866,6 +868,142 @@ def pex_status_command(
       f"matched={len(lvs.get('matched', []))} unrouted={len(lvs.get('unrouted', []))} "
       f"open={len(lvs.get('open', []))} orphan={len(lvs.get('orphan', []))}"
     )
+
+
+@sysda_app.command("pdk-inspect")
+def sysda_pdk_inspect_command(
+  module_dir: Annotated[Path, typer.Argument(help="Path to a PDK module directory containing module.toml.")],
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Inspect a multi-view PDK module (LEF, Symbol, Liberty .lib, Behavior, FMU)."""
+  from texsys.pdk import PdkError, load_pdk_module
+
+  try:
+    mod = load_pdk_module(module_dir)
+  except (PdkError, ValueError, OSError) as error:
+    typer.echo(f"Error: {error}", err=True)
+    raise typer.Exit(code=1) from error
+  summary = mod.summary()
+  if json_output:
+    typer.echo(json.dumps(summary, ensure_ascii=False, indent=2))
+    return
+  typer.echo(f"PDK Module: {summary['name']} v{summary['version']}")
+  typer.echo(f"Views: {summary['views']}")
+  if summary["liberty_model"]:
+    typer.echo(f"Liberty: {summary['liberty_model']} axes={summary['liberty_axes']} outputs={summary['liberty_outputs']}")
+
+
+@sysda_app.command("fmu-inspect")
+def sysda_fmu_inspect_command(
+  fmu_path: Annotated[Path, typer.Argument(help="Path to a standard FMI 2.0/3.0 .fmu archive.")],
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Inspect a standard FMI 2.0/3.0 .fmu archive without executing native binaries."""
+  from texsys.fmi import FmiError, inspect_fmu
+
+  try:
+    desc = inspect_fmu(fmu_path)
+  except (FmiError, OSError) as error:
+    typer.echo(f"Error: {error}", err=True)
+    raise typer.Exit(code=1) from error
+  summary = desc.summary()
+  if json_output:
+    typer.echo(json.dumps(summary, ensure_ascii=False, indent=2))
+    return
+  typer.echo(
+    f"FMU: {summary['model_name']} (FMI {summary['fmi_version']}, encrypted_ip={summary['encrypted_ip']}, "
+    f"inputs={list(summary['inputs'])}, outputs={list(summary['outputs'])})"
+  )
+
+
+@sysda_app.command("synthesize")
+def sysda_synthesize_command(
+  intent_file: Annotated[Path, typer.Argument(help="Path to an aidc.intent.json file.")],
+  output_dir: Annotated[
+    Path | None,
+    typer.Option("--output", "-o", help="Directory for synthesis deliverables (default: <intent_dir>/../build/sysda)."),
+  ] = None,
+  top_k: Annotated[int, typer.Option("--top-k", help="Max Pareto candidates promoted to slow-loop co-simulation.")] = 8,
+  pdk_root: Annotated[
+    Path | None,
+    typer.Option("--pdk-root", help="Optional texsys repository root containing official PDK modules."),
+  ] = None,
+  fmu: Annotated[
+    Path | None,
+    typer.Option("--fmu", help="Optional native FMI 2.0 .fmu grey-box attached to CDU-1 during slow-loop sign-off."),
+  ] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON summary.")] = False,
+) -> None:
+  """Run fast-loop AIDC Pareto synthesis and slow-loop multi-grey-box dynamic sign-off."""
+  try:
+    from texsys_datacenter.synthesis import (
+      parse_synthesis_intent,
+      run_dual_loop_synthesis,
+      write_dual_loop_deliverables,
+    )
+  except ImportError as error:
+    typer.echo(f"Error: texsys-datacenter package is required for synthesis: {error}", err=True)
+    raise typer.Exit(code=1) from error
+
+  intent_path = intent_file.expanduser().resolve()
+  if not intent_path.is_file():
+    typer.echo(f"Error: Intent file not found: {intent_file}", err=True)
+    raise typer.Exit(code=1)
+
+  repo_root = (
+    pdk_root.expanduser().resolve()
+    if pdk_root is not None
+    else Path(__file__).resolve().parents[2]
+  )
+  out_dir = (
+    output_dir.expanduser().resolve()
+    if output_dir is not None
+    else (intent_path.parent.parent / "build" / "sysda").resolve()
+  )
+  try:
+    payload = _load_json(intent_path.read_text(encoding="utf-8"))
+    intent = parse_synthesis_intent(payload)
+    report = run_dual_loop_synthesis(intent, repo_root=repo_root, top_k=top_k, fmu_path=fmu)
+    artifacts = write_dual_loop_deliverables(intent, report, out_dir)
+  except (ValueError, OSError, RuntimeError) as error:
+    typer.echo(f"Error: {error}", err=True)
+    raise typer.Exit(code=1) from error
+
+  if json_output:
+    typer.echo(
+      json.dumps(
+        {
+          "status": report["status"],
+          "project_name": report["project_name"],
+          "fast_loop": {k: v for k, v in report["fast_loop"].items() if k not in {"feasible_points", "pareto_frontier"}},
+          "slow_loop": {k: v for k, v in report["slow_loop"].items() if k != "results"},
+          "recommended": report["recommended"],
+          "artifacts": {k: str(v) for k, v in artifacts.items()},
+        },
+        ensure_ascii=False,
+        indent=2,
+      )
+    )
+  else:
+    fl = report["fast_loop"]
+    sl = report["slow_loop"]
+    typer.echo(
+      f"[{report['status']}] {report['project_name']}: evaluated={fl['evaluated_count']} "
+      f"feasible={fl['feasible_count']} pareto={fl['pareto_count']} "
+      f"slow_signed_off={sl['signed_off_count']}/{sl['evaluated_count']} "
+      f"(rejected_by_slow={sl['rejected_by_slow_loop_count']})"
+    )
+    if report["recommended"]:
+      rec = report["recommended"]
+      typer.echo(
+        f"Recommended: {rec['candidate_id']} | CAPEX={rec['ppa']['capex_musd']:.3f}M$ | "
+        f"PUE={rec['ppa']['pue']:.4f} | Copper={rec['interconnect']['copper_ratio'] * 100:.1f}% | "
+        f"Buffer={rec['params']['buffer_tank_m3']}m3"
+      )
+    typer.echo(f"Deliverables: {out_dir}")
+
+  if report["status"] != "pass":
+    raise typer.Exit(code=1)
 
 
 @app.command("lsp")

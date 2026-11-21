@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "liquid-to-liquid-cdu-800kw-vfd",
+  "state": "calibrated-reference",
+  "source": "ASHRAE TC 9.9 / OCP ACS 800 kW 液-液 CDU 公开选型工况参考曲线（非特定厂牌保密数据）",
+  "uncertainty_pct": 3.5,
+  "operating_envelope": {
+    "rated_capacity_kw": 800.0,
+    "rated_fws_delta_t_k": 8.0,
+    "rated_tcs_delta_t_k": 10.0,
+    "fluid_primary": "water",
+    "fluid_secondary": "pg25-water"
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [0.2, 0.4, 0.6, 0.8, 1.0]
+    },
+    {
+      "name": "fws_supply_c",
+      "unit": "degC",
+      "values": [18.0, 22.0, 26.0, 30.0]
+    }
+  ],
+  "outputs": {
+    "approach_k": {
+      "unit": "K",
+      "min_bound": 0.5,
+      "values": [
+        [1.1, 1.15, 1.2, 1.25],
+        [1.6, 1.68, 1.75, 1.85],
+        [2.2, 2.3, 2.42, 2.55],
+        [2.9, 3.05, 3.2, 3.38],
+        [3.7, 3.9, 4.1, 4.35]
+      ]
+    },
+    "pump_power_kw": {
+      "unit": "kW",
+      "min_bound": 0.5,
+      "values": [
+        [1.8, 1.85, 1.9, 2.0],
+        [3.6, 3.7, 3.85, 4.0],
+        [6.8, 7.0, 7.3, 7.6],
+        [11.6, 12.0, 12.5, 13.1],
+        [18.2, 18.8, 19.6, 20.5]
+      ]
+    },
+    "max_cooling_kw": {
+      "unit": "kW",
+      "min_bound": 0.0,
+      "values": [
+        [860.0, 825.0, 785.0, 735.0],
+        [860.0, 825.0, 785.0, 735.0],
+        [860.0, 825.0, 785.0, 735.0],
+        [860.0, 825.0, 785.0, 735.0],
+        [860.0, 825.0, 785.0, 735.0]
+      ]
+    },
+    "internal_dp_kpa": {
+      "unit": "kPa",
+      "min_bound": 1.0,
+      "values": [
+        [6.0, 6.0, 6.2, 6.4],
+        [18.0, 18.2, 18.6, 19.0],
+        [36.0, 36.5, 37.2, 38.0],
+        [60.0, 61.0, 62.2, 63.5],
+        [90.0, 91.5, 93.0, 95.0]
+      ]
+    }
+  },
+  "limitations": "适用于单相 PG25/水板式换热稳态工况；两相蒸发、结垢老化和厂家专属固件限频须以实测曲线复核。"
+}

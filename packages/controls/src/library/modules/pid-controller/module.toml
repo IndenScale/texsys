@@ -1,0 +1,25 @@
+schema_version = 1
+name = "闭环 PID 控制器"
+version = "0.1.0"
+entry = "pid-controller.sdl.json"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "闭环调节功能与端口锚点"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "离散抗饱和 PID 与通信滞后约定"
+
+[port_bindings.measurement]
+symbol = "port-measurement"
+
+[port_bindings.setpoint]
+symbol = "port-setpoint"
+
+[port_bindings.command]
+symbol = "port-command"

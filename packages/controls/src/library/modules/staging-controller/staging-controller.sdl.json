@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "root": "StagingController",
+  "components": {
+    "StagingController": {
+      "ports": {
+        "load_signal": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "stage_command": {
+          "kind": "discrete-command",
+          "direction": "out",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "assumed",
+        "source": "Texsys 控制与监测库方案定义",
+        "parameters": {
+          "stage_up_load_ratio": {
+            "value": 0.85,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "stage_down_load_ratio": {
+            "value": 0.45,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "min_on_time": {
+            "value": 60,
+            "unit": "s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          }
+        }
+      }
+    }
+  }
+}

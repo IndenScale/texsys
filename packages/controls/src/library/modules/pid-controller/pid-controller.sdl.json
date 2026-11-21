@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "root": "PidController",
+  "components": {
+    "PidController": {
+      "ports": {
+        "measurement": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "setpoint": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "command": {
+          "kind": "analog-command",
+          "direction": "out",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "assumed",
+        "source": "Texsys 控制与监测库方案定义",
+        "parameters": {
+          "kp": {
+            "value": 0.12,
+            "unit": "1/K",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "ki": {
+            "value": 0.015,
+            "unit": "1/(K.s)",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "dead_time": {
+            "value": 2.0,
+            "unit": "s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          }
+        }
+      }
+    }
+  }
+}

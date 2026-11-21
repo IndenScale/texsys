@@ -1,0 +1,22 @@
+schema_version = 1
+name = "群控加减载状态机"
+version = "0.1.0"
+entry = "staging-controller.sdl.json"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "群控加减载功能与端口锚点"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "带滞回死区与防短周期保护的加减载状态机约定"
+
+[port_bindings.load_signal]
+symbol = "port-load_signal"
+
+[port_bindings.stage_command]
+symbol = "port-stage_command"

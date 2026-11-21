@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "assumed",
+  "module": "staging-controller",
+  "implementation": "texsys_controls.pid.StagingStateMachine",
+  "parameters": {
+    "stage_up_load_ratio": "1",
+    "stage_down_load_ratio": "1",
+    "min_on_time": "s"
+  },
+  "rule": "根据总负荷率、滞回死区与最短启停保护时间决定并机运行台数，防止短周期振荡。"
+}
