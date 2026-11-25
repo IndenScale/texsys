@@ -24,16 +24,16 @@ name = "datacenter-reference"
 version = "0.32.0"
 source = "path"
 path = "../../packages/datacenter-reference"
-digest = "sha256:b7cebacb8e543eac8c7280e3e5f30b5089268694e09b4954811008f844e0b6b0"
+digest = "sha256:344a665b5d0d005508b2b7db415fad7843bbb89955e33bc7897d26cae9596a28"
 direct = true
-dependencies = ["architecture", "bom", "electrical", "hvac-dynamics", "hvac-equipment", "spatial", "structure"]
+dependencies = ["architecture", "bom", "electrical", "hvac-dynamics", "hvac-equipment", "ocp-pdk", "spatial", "structure"]
 
 [[packages]]
 name = "electrical"
 version = "0.1.0"
 source = "path"
 path = "../../packages/electrical"
-digest = "sha256:98481964cc02ecc661bcebc85d5d16065180f84b2c7f154195a2c476f0731adb"
+digest = "sha256:86dad8cb7672be945062362a8e8967eead9c3225d8425455f27e7830b8106e46"
 direct = false
 dependencies = []
 
@@ -42,7 +42,7 @@ name = "hvac-dynamics"
 version = "0.1.0"
 source = "path"
 path = "../../packages/hvac-dynamics"
-digest = "sha256:87ef2842d5efb11c7aeb4f11267ce1c487d786b3111d730ec4df206f740e9355"
+digest = "sha256:c3426bf2934911657ce613b75a98382b0094ad1502bfdc82b0d5a4dfb7ce92bf"
 direct = false
 dependencies = []
 
@@ -51,9 +51,18 @@ name = "hvac-equipment"
 version = "0.1.0"
 source = "path"
 path = "../../packages/hvac-equipment"
-digest = "sha256:b663f89971f0086e91885094d1b4429d3f158f86e438be979143191986dd0b25"
+digest = "sha256:6322ecebc902eecf3984425754b32a83b66d0efbba5b295c39c9d976d5680282"
 direct = false
-dependencies = ["spatial", "structure"]
+dependencies = ["ocp-pdk", "spatial", "structure"]
+
+[[packages]]
+name = "ocp-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../packages/ocp-pdk"
+digest = "sha256:e3cca779fa5fcdab8ba4cea4ca141065c3451e36c87f99e74e4e3b97ccf12ef8"
+direct = false
+dependencies = []
 
 [[packages]]
 name = "sheet"

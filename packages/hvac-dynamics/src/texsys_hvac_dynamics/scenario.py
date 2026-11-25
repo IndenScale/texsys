@@ -1,15 +1,25 @@
-"""Fixed input signals and experiment configuration, independent of design state."""
+"""Fixed input signals, optional closed-loop controller bindings, and experiment configuration."""
 
 from dataclasses import dataclass
 import bisect
 import math
 from pathlib import Path
 from types import MappingProxyType
-from typing import Mapping
+from typing import Any, Mapping
 
 from texsys.evidence import canonical_digest
 from texsys.formal import _load_json
 from .domain import PhysicalModel, PhysicsInputError
+
+
+SUPPORTED_CONTROLLER_KINDS = {
+  "pid",
+  "cascade-pid",
+  "feedforward-pid",
+  "split-range",
+  "fsm",
+  "mpc",
+}
 
 
 @dataclass(frozen=True)
@@ -30,6 +40,17 @@ class Signal:
 
 
 @dataclass(frozen=True)
+class ControllerBinding:
+  identity: str
+  kind: str
+  sample_interval_s: float
+  inputs: Mapping[str, str]
+  targets: Mapping[str, str]
+  config: Mapping[str, Any]
+  initial_outputs: Mapping[str, float]
+
+
+@dataclass(frozen=True)
 class Scenario:
   identity: str
   duration_s: float
@@ -39,6 +60,8 @@ class Scenario:
   solver: Mapping[str, float | str]
   assertions: tuple[dict, ...]
   digest: str
+  controllers: tuple[ControllerBinding, ...] = ()
+  driven_targets: frozenset[str] = frozenset()
 
   def value(self, component: str, name: str, time: float) -> float:
     try:
@@ -57,10 +80,65 @@ def _number(value, label, *, positive=False):
   return float(value)
 
 
+def _parse_controllers(raw_controllers: Any, expected: dict[str, str], duration: float) -> tuple[tuple[ControllerBinding, ...], frozenset[str]]:
+  if raw_controllers is None:
+    return (), frozenset()
+  if not isinstance(raw_controllers, list):
+    raise PhysicsInputError("controllers must be an array.")
+  bindings: list[ControllerBinding] = []
+  seen_ids: set[str] = set()
+  driven_targets: set[str] = set()
+  for idx, item in enumerate(raw_controllers):
+    if not isinstance(item, dict):
+      raise PhysicsInputError(f"controllers[{idx}] must be an object.")
+    cid = item.get("id")
+    if not isinstance(cid, str) or not cid.strip() or cid in seen_ids:
+      raise PhysicsInputError(f"controllers[{idx}].id must be a unique non-empty string.")
+    seen_ids.add(cid)
+    kind = item.get("kind")
+    if kind not in SUPPORTED_CONTROLLER_KINDS:
+      raise PhysicsInputError(f"controllers.{cid}: unsupported kind {kind!r}.")
+    dt = _number(item.get("sample_interval_s"), f"controllers.{cid}.sample_interval_s", positive=True)
+    if dt > duration:
+      raise PhysicsInputError(f"controllers.{cid}.sample_interval_s cannot exceed duration_s.")
+    inputs = item.get("inputs")
+    if not isinstance(inputs, dict) or not inputs or not all(isinstance(k, str) and isinstance(v, str) and k.strip() and v.strip() for k, v in inputs.items()):
+      raise PhysicsInputError(f"controllers.{cid}.inputs must be a non-empty string map.")
+    targets = item.get("targets")
+    if not isinstance(targets, dict) or not targets:
+      raise PhysicsInputError(f"controllers.{cid}.targets must be a non-empty map.")
+    for out_port, target_sig in targets.items():
+      if not isinstance(out_port, str) or target_sig not in expected:
+        raise PhysicsInputError(f"controllers.{cid}.targets.{out_port}: unknown physical actuator target {target_sig!r}.")
+      if target_sig in driven_targets:
+        raise PhysicsInputError(f"Duplicate controller driver for target {target_sig!r}.")
+      driven_targets.add(target_sig)
+    config = item.get("config", {})
+    if not isinstance(config, dict):
+      raise PhysicsInputError(f"controllers.{cid}.config must be an object.")
+    init_raw = item.get("initial_outputs", {})
+    if not isinstance(init_raw, dict):
+      raise PhysicsInputError(f"controllers.{cid}.initial_outputs must be an object.")
+    initial_outputs = {k: _number(v, f"controllers.{cid}.initial_outputs.{k}") for k, v in init_raw.items()}
+    bindings.append(
+      ControllerBinding(
+        identity=cid,
+        kind=kind,
+        sample_interval_s=dt,
+        inputs=MappingProxyType(dict(inputs)),
+        targets=MappingProxyType(dict(targets)),
+        config=MappingProxyType(dict(config)),
+        initial_outputs=MappingProxyType(initial_outputs),
+      )
+    )
+  return tuple(bindings), frozenset(driven_targets)
+
+
 def load_scenario(path: Path, model: PhysicalModel) -> Scenario:
   raw = _load_json(path.read_text(encoding="utf-8"))
   required = {"schema_version", "id", "duration_s", "sample_interval_s", "signals", "initial", "solver", "assertions"}
-  if not isinstance(raw, dict) or set(raw) != required or type(raw.get("schema_version")) is not int or raw["schema_version"] != 1:
+  allowed = required | {"controllers"}
+  if not isinstance(raw, dict) or not (required <= set(raw)) or (set(raw) - allowed) or type(raw.get("schema_version")) is not int or raw["schema_version"] != 1:
     raise PhysicsInputError("Scenario requires the version-1 experiment contract with explicit signals and initial conditions.")
   identity = raw["id"]
   if not isinstance(identity, str) or not identity or any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_" for c in identity):
@@ -77,10 +155,14 @@ def load_scenario(path: Path, model: PhysicalModel) -> Scenario:
                 "pipe": {"ambient_c": "degC"}, "tank": {"ambient_c": "degC"}}.get(kind, {})
     for name, unit in controls.items():
       expected[f"{component.identity}.{name}"] = unit
+
+  controllers, driven_targets = _parse_controllers(raw.get("controllers"), expected, duration)
+  expected_open_loop = {k: v for k, v in expected.items() if k not in driven_targets}
+
   if not isinstance(raw["signals"], dict):
     raise PhysicsInputError("Scenario signals must be an object.")
-  if set(raw["signals"]) != set(expected):
-    raise PhysicsInputError(f"Scenario signal contract mismatch; missing={sorted(set(expected)-set(raw['signals']))}, unknown={sorted(set(raw['signals'])-set(expected))}.")
+  if set(raw["signals"]) != set(expected_open_loop):
+    raise PhysicsInputError(f"Scenario signal contract mismatch; missing={sorted(set(expected_open_loop)-set(raw['signals']))}, unknown={sorted(set(raw['signals'])-set(expected_open_loop))}.")
   signals = {}
   for name, value in sorted(raw["signals"].items()):
     if not isinstance(value, dict) or set(value) != {"unit", "interpolation", "points", "state", "source"}:
@@ -139,4 +221,5 @@ def load_scenario(path: Path, model: PhysicalModel) -> Scenario:
     if not all(isinstance(assertion[k], str) and assertion[k].strip() for k in ("variable", "unit")):
       raise PhysicsInputError("Assertion variable and unit must be non-empty strings.")
   return Scenario(identity, duration, interval, MappingProxyType(signals), initial,
-                  MappingProxyType(solver), tuple(raw["assertions"]), canonical_digest(raw))
+                  MappingProxyType(solver), tuple(raw["assertions"]), canonical_digest(raw),
+                  controllers=controllers, driven_targets=driven_targets)

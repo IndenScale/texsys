@@ -20,6 +20,18 @@
         "state": "assumed",
         "source": "Texsys 控制与监测库方案定义",
         "parameters": {
+          "total_units": {
+            "value": 3,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "min_active": {
+            "value": 1,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
           "stage_up_load_ratio": {
             "value": 0.85,
             "unit": "1",
@@ -32,7 +44,25 @@
             "state": "assumed",
             "source": "Texsys 控制与监测库方案定义"
           },
+          "stage_up_delay_s": {
+            "value": 15,
+            "unit": "s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "stage_down_delay_s": {
+            "value": 45,
+            "unit": "s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
           "min_on_time": {
+            "value": 60,
+            "unit": "s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "min_off_s": {
             "value": 60,
             "unit": "s",
             "state": "assumed",

@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "kind": "mpc-spec",
+  "model": "supervisory-storage-mpc-v1",
+  "state": "assumed",
+  "source": "Texsys 控制与监测库通用双容热缓冲预测监督模型",
+  "sample_time_s": 10.0,
+  "prediction_horizon": 6,
+  "control_horizon": 4,
+  "states": [
+    {
+      "name": "x_storage",
+      "unit": "1",
+      "min": 10.0,
+      "max": 35.0,
+      "soft_min": 16.0,
+      "soft_max": 26.0,
+      "reference": 22.0,
+      "weight": 0.4,
+      "terminal_weight": 0.8
+    },
+    {
+      "name": "x_process",
+      "unit": "1",
+      "min": 15.0,
+      "max": 45.0,
+      "soft_min": 24.0,
+      "soft_max": 36.0,
+      "reference": 32.0,
+      "weight": 4.0,
+      "terminal_weight": 8.0
+    }
+  ],
+  "controls": [
+    {
+      "name": "u_setpoint",
+      "unit": "1",
+      "type": "continuous",
+      "min": 16.0,
+      "max": 28.0,
+      "rate_min": -3.0,
+      "rate_max": 3.0,
+      "nominal": 22.0,
+      "weight": 0.05,
+      "delta_weight": 0.2,
+      "economic_weight": -0.02
+    }
+  ],
+  "disturbances": [
+    {
+      "name": "d_load",
+      "unit": "1",
+      "nominal": 1.0
+    }
+  ],
+  "prediction_model": {
+    "form": "linear-discrete-ss",
+    "A": [
+      [0.75, 0.12],
+      [0.18, 0.72]
+    ],
+    "B": [
+      [0.25],
+      [0.08]
+    ],
+    "E": [
+      [0.35],
+      [1.2]
+    ],
+    "c": [0.0, 0.0]
+  },
+  "solver": {
+    "method": "qp-slsqp",
+    "max_solve_time_ms": 500.0,
+    "soft_constraint_penalty": 200.0,
+    "max_iter": 80
+  },
+  "fallback": {
+    "mode": "safe-nominal",
+    "safe_outputs": {
+      "u_setpoint": 20.0
+    }
+  }
+}

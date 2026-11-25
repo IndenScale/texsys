@@ -18,6 +18,8 @@ from typing import Any
 
 from texsys.evidence import canonical_digest
 from texsys.fmi import NativeFmi2Instance
+from texsys.fsm import DeclarativeFsmRuntime, FsmSpec, parse_fsm_spec, verify_fsm
+from texsys.mpc import MpcSpec, RecedingHorizonMpc
 from texsys.pdk import LibertyTable, load_pdk_module
 from texsys_controls.pid import (
   DiscretePidController,
@@ -97,6 +99,7 @@ class AidcPlantConfig:
   wet_bulb_c: float = 24.0
   chiller_liberty: LibertyTable | None = None
   cdu_liberty: LibertyTable | None = None
+  supervisory_mpc: MpcSpec | None = None
 
 
 @dataclass(frozen=True)
@@ -177,6 +180,92 @@ def _load_fraction_at(t: float, sc: DynamicScenario) -> float:
   return sc.initial_load_fraction + (sc.target_load_fraction - sc.initial_load_fraction) * frac
 
 
+def build_outage_recovery_fsm(scenario: DynamicScenario) -> FsmSpec:
+  """Construct and verify a declarative outage-ride-through recovery FSM for a scenario."""
+  payload = {
+    "schema_version": 1,
+    "kind": "fsm",
+    "model": f"aidc-outage-recovery-{scenario.name}",
+    "state": "assumed",
+    "source": "AIDC 市电闪断 -> UPS -> 柴发并机 -> 冷机锁定重启声明式恢复状态机",
+    "safety_critical": False,
+    "initial_state": "utility-normal",
+    "inputs": [
+      {"name": "outage_trip", "unit": "1", "type": "boolean", "default": False},
+      {"name": "utility_restored", "unit": "1", "type": "boolean", "default": False},
+    ],
+    "outputs": [
+      {"name": "chiller_permitted", "unit": "1", "type": "boolean", "default": True},
+    ],
+    "parameters": {
+      "outage_duration_s": {"value": max(0.0, scenario.outage_duration_s), "unit": "s", "state": "assumed", "source": "DynamicScenario"},
+      "genset_sync_s": {"value": max(0.0, scenario.genset_sync_s), "unit": "s", "state": "assumed", "source": "DynamicScenario"},
+      "chiller_restart_delay_s": {"value": max(0.0, scenario.chiller_restart_delay_s), "unit": "s", "state": "assumed", "source": "DynamicScenario"},
+      "chiller_ramp_s": {"value": max(0.0, scenario.chiller_ramp_s), "unit": "s", "state": "assumed", "source": "DynamicScenario"},
+    },
+    "states": {
+      "utility-normal": {"index": 0, "outputs": {"chiller_permitted": True}},
+      "ups-battery-outage": {"index": 1, "max_dwell_s": max(0.5, scenario.outage_duration_s), "outputs": {"chiller_permitted": False}},
+      "genset-crank-sync": {"index": 2, "max_dwell_s": max(0.5, scenario.genset_sync_s), "outputs": {"chiller_permitted": False}},
+      "chiller-restart-lockout": {"index": 3, "max_dwell_s": max(0.5, scenario.chiller_restart_delay_s), "outputs": {"chiller_permitted": False}},
+      "chiller-ramping": {"index": 4, "max_dwell_s": max(0.5, scenario.chiller_ramp_s), "outputs": {"chiller_permitted": True}},
+      "genset-recovered": {"index": 5, "outputs": {"chiller_permitted": True}},
+    },
+    "transitions": [
+      {
+        "id": "trip-to-ups",
+        "from": ["utility-normal", "genset-recovered"],
+        "to": "ups-battery-outage",
+        "priority": 100,
+        "preemptive": True,
+        "guard": {"var": "outage_trip", "op": "==", "value": True},
+        "reason": "Utility outage triggers UPS battery ride-through.",
+      },
+      {
+        "id": "ups-to-genset-sync",
+        "from": "ups-battery-outage",
+        "to": "genset-crank-sync",
+        "priority": 10,
+        "after_s": "outage_duration_s",
+        "reason": "Outage transfer / genset cranking started.",
+      },
+      {
+        "id": "genset-sync-to-lockout",
+        "from": "genset-crank-sync",
+        "to": "chiller-restart-lockout",
+        "priority": 10,
+        "after_s": "genset_sync_s",
+        "reason": "Genset synchronized; chiller restart timer running.",
+      },
+      {
+        "id": "lockout-to-ramp",
+        "from": "chiller-restart-lockout",
+        "to": "chiller-ramping",
+        "priority": 10,
+        "after_s": "chiller_restart_delay_s",
+        "reason": "Chiller restart lockout cleared.",
+      },
+      {
+        "id": "ramp-to-recovered",
+        "from": "chiller-ramping",
+        "to": "genset-recovered",
+        "priority": 10,
+        "after_s": "chiller_ramp_s",
+        "reason": "Chiller ramp complete.",
+      },
+      {
+        "id": "genset-to-utility",
+        "from": "genset-recovered",
+        "to": "utility-normal",
+        "priority": 5,
+        "guard": {"var": "utility_restored", "op": "==", "value": True},
+        "reason": "Utility power restored.",
+      },
+    ],
+  }
+  return parse_fsm_spec(payload)
+
+
 def _chiller_availability_at(t: float, sc: DynamicScenario) -> tuple[float, str]:
   """Return (available_capacity_fraction, electrical_state) during utility outage & recovery."""
   if sc.outage_start_s is None or t < sc.outage_start_s:
@@ -254,6 +343,14 @@ def run_aidc_cosim_scenario(
     plant.chiller_staging,
     initial_active=max(1, min(plant.chiller_count, math.ceil(q_it0 / max(1.0, 0.75 * plant.chiller_unit_kw)))),
   )
+  outage_fsm_spec = build_outage_recovery_fsm(scenario)
+  outage_fsm_report = verify_fsm(outage_fsm_spec)
+  outage_fsm = DeclarativeFsmRuntime(outage_fsm_spec)
+
+  mpc_solver = RecedingHorizonMpc(plant.supervisory_mpc) if plant.supervisory_mpc is not None else None
+  active_fws_setpoint_c = plant.fws_supply_setpoint_c
+  next_mpc_t = 0.0
+  mpc_setpoint_hist: list[float] = []
 
   times_s: list[float] = []
   t_rack_hist: list[float] = []
@@ -288,9 +385,33 @@ def run_aidc_cosim_scenario(
       load_frac = _load_fraction_at(t, scenario)
       q_it = plant.design_it_liquid_kw * load_frac
       chiller_avail, elec_state = _chiller_availability_at(t, scenario)
+      trip_now = scenario.outage_start_s is not None and abs(t - scenario.outage_start_s) < 0.5 * dt
+      outage_fsm.step(t, {"outage_trip": trip_now, "utility_restored": False})
       if elec_state != prev_elec_state:
-        elec_state_transitions.append({"at_s": t, "state": elec_state})
+        elec_state_transitions.append({"at_s": t, "state": elec_state, "fsm_state": outage_fsm.current_state})
         prev_elec_state = elec_state
+
+      if mpc_solver is not None and t + 1e-9 >= next_mpc_t:
+        horizon = mpc_solver.spec.prediction_horizon
+        mpc_dt = mpc_solver.spec.sample_time_s
+        d_forecast = [
+          {
+            d.name: (plant.design_it_liquid_kw * _load_fraction_at(t + k * mpc_dt, scenario) / 1000.0)
+            if "mw" in d.name
+            else (plant.design_it_liquid_kw * _load_fraction_at(t + k * mpc_dt, scenario))
+            for d in mpc_solver.spec.disturbances
+          }
+          for k in range(horizon)
+        ]
+        x_map: dict[str, float] = {}
+        for st in mpc_solver.spec.states:
+          x_map[st.name] = t_tcs if "tcs" in st.name else t_buf
+        mpc_res = mpc_solver.solve(t, x_map, disturbance_forecast=d_forecast)
+        first_ctrl = mpc_solver.spec.controls[0].name
+        active_fws_setpoint_c = min(plant.max_tcs_supply_c - 4.0, max(12.0, mpc_res.commands[first_ctrl]))
+        next_mpc_t = round(next_mpc_t + mpc_dt, 9)
+      if mpc_solver is not None:
+        mpc_setpoint_hist.append(round(active_fws_setpoint_c, 4))
 
       active_cdu_mask = [
         not (scenario.cdu_trip_id == c.cdu_id and scenario.cdu_trip_at_s is not None and t >= scenario.cdu_trip_at_s)
@@ -355,8 +476,8 @@ def run_aidc_cosim_scenario(
       avail_chillers = plant.chiller_count if chiller_avail > 0.0 else 0
       staged = staging.step(t, q_cdu_total, plant.chiller_unit_kw, available_units=avail_chillers)
       q_chiller_max = staged * plant.chiller_unit_kw * chiller_avail
-      # Proportional chiller capacity regulation to hold FWS buffer tank at setpoint
-      q_chiller = min(q_chiller_max, max(0.0, 280.0 * (t_buf - plant.fws_supply_setpoint_c) + 0.85 * q_cdu_total * chiller_avail))
+      # Proportional chiller capacity regulation to hold FWS buffer tank at (optionally MPC-supervised) setpoint
+      q_chiller = min(q_chiller_max, max(0.0, 280.0 * (t_buf - active_fws_setpoint_c) + 0.85 * q_cdu_total * chiller_avail))
 
       # Record telemetry at step t before advancing to t + dt
       times_s.append(t)
@@ -482,6 +603,20 @@ def run_aidc_cosim_scenario(
       "staging_trace": staging.trace,
     },
     "electrical_transitions": elec_state_transitions,
+    "outage_fsm": {
+      "verification": outage_fsm_report.as_dict(),
+      "final_state": outage_fsm.current_state,
+      "transitions": outage_fsm.trace,
+    },
+    **({
+      "mpc_summary": {
+        "model": mpc_solver.spec.model,
+        "solve_count": mpc_solver.solve_count,
+        "fallback_count": mpc_solver.fallback_count,
+        "fws_setpoint_trajectory_c": mpc_setpoint_hist[::5],
+        "trace": mpc_solver.trace,
+      }
+    } if mpc_solver is not None else {}),
     "energy_conservation": {
       "energy_in_kj": round(e_in_kj, 2),
       "energy_out_kj": round(e_out_kj, 2),
@@ -590,14 +725,27 @@ def run_slow_loop_matrix(
   }
 
 
-def load_official_pdk_liberties(repo_root: Path) -> dict[str, LibertyTable]:
-  """Load calibrated reference Liberty tables from the official texsys PDK library modules."""
-  cdu_mod = load_pdk_module(repo_root / "packages/hvac-equipment/src/library/modules/coolant-distribution-unit")
-  chiller_mod = load_pdk_module(repo_root / "packages/datacenter-reference/src/library/modules/water-cooled-chiller")
-  ups_mod = load_pdk_module(repo_root / "packages/datacenter-reference/src/library/modules/ups-module")
-  assert cdu_mod.liberty is not None and chiller_mod.liberty is not None and ups_mod.liberty is not None
-  return {
-    "cdu": cdu_mod.liberty,
-    "chiller": chiller_mod.liberty,
-    "ups": ups_mod.liberty,
+def load_official_pdk_liberties(
+  repo_root: Path,
+  overrides: dict[str, str | Path] | None = None,
+) -> dict[str, LibertyTable]:
+  """Load calibrated reference Liberty tables from official or vendor PDK library modules."""
+  paths: dict[str, Path] = {
+    "cdu": repo_root / "packages/hvac-equipment/src/library/modules/coolant-distribution-unit",
+    "chiller": repo_root / "packages/datacenter-reference/src/library/modules/water-cooled-chiller",
+    "ups": repo_root / "packages/datacenter-reference/src/library/modules/ups-module",
   }
+  if overrides:
+    for role, raw_path in overrides.items():
+      if not raw_path:
+        continue
+      candidate = Path(raw_path)
+      paths[role] = candidate if candidate.is_absolute() else (repo_root / candidate)
+
+  loaded: dict[str, LibertyTable] = {}
+  for role, mod_path in paths.items():
+    mod = load_pdk_module(mod_path)
+    if mod.liberty is None:
+      raise ValueError(f"PDK module for role {role!r} has no Liberty (.lib) table: {mod_path}")
+    loaded[role] = mod.liberty
+  return loaded

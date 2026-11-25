@@ -92,11 +92,19 @@ class HydraulicNetwork:
                        component.number("curve_m_per_m6_s2", "s2/m5", positive=True), speed)
     return self.model.density_kg_m3 * self.model.gravity_m_s2 * head
 
-  def solve(self, scenario: Scenario, time: float) -> HydraulicSolution:
+  def solve(self, scenario: Scenario, time: float, overrides: dict[str, float] | None = None) -> HydraulicSolution:
     components, branches = self.components, self.model.branches
-    blocked = {i for i, b in enumerate(branches) if components[b.component].kind == "valve" and scenario.value(b.component, "opening", time) == 0}
-    speed = {c.identity: scenario.value(c.identity, "speed_ratio", time) for c in components.values() if c.kind == "pump"}
-    opening = {c.identity: scenario.value(c.identity, "opening", time) for c in components.values() if c.kind == "valve"}
+    ov = overrides or {}
+
+    def _val(comp_id: str, field: str) -> float:
+      key = f"{comp_id}.{field}"
+      if key in ov:
+        return float(ov[key])
+      return scenario.value(comp_id, field, time)
+
+    blocked = {i for i, b in enumerate(branches) if components[b.component].kind == "valve" and _val(b.component, "opening") == 0}
+    speed = {c.identity: _val(c.identity, "speed_ratio") for c in components.values() if c.kind == "pump"}
+    opening = {c.identity: _val(c.identity, "opening") for c in components.values() if c.kind == "valve"}
     last = None
     # Active-set check-valve handling: a reverse solution closes that branch and
     # re-solves all pressure islands. No per-device sequential state updates.

@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "state": "assumed",
+  "module": "cascade-pid-controller",
+  "factory": "cascade-pid-controller",
+  "implementation": "texsys_controls.strategies.CascadePidController",
+  "parameters": {
+    "outer_kp": "1",
+    "outer_ki": "1/s",
+    "inner_kp": "1",
+    "inner_ki": "1/s",
+    "output_min": "1",
+    "output_max": "1"
+  },
+  "rule": "外环慢过程输出作为内环快过程设定值，内环饱和时冻结外环积分。"
+}

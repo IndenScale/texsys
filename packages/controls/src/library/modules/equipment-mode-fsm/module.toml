@@ -1,0 +1,55 @@
+schema_version = 1
+name = "通用机组模态状态机"
+version = "0.1.0"
+entry = "equipment-mode-fsm.sdl.json"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "机组启停、降额、冷却停机与故障锁定状态机端口锚点"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "声明式七态工业机组状态机索引"
+
+[assets.fsm]
+kind = "fsm"
+path = "assets/fsm.json"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "可形式检验的七态机组运行与安全联锁状态机"
+
+[port_bindings.start_cmd]
+symbol = "port-start_cmd"
+
+[port_bindings.permissive_ok]
+symbol = "port-permissive_ok"
+
+[port_bindings.proved]
+symbol = "port-proved"
+
+[port_bindings.derate_req]
+symbol = "port-derate_req"
+
+[port_bindings.fault_trip]
+symbol = "port-fault_trip"
+
+[port_bindings.reset_cmd]
+symbol = "port-reset_cmd"
+
+[port_bindings.run_enable]
+symbol = "port-run_enable"
+
+[port_bindings.capacity_limit]
+symbol = "port-capacity_limit"
+
+[port_bindings.alarm_active]
+symbol = "port-alarm_active"
+
+[port_bindings.mode_code]
+symbol = "port-mode_code"
+
+[port_bindings.state_index]
+symbol = "port-state_index"

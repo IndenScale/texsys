@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "root": "MpcSupervisor",
+  "components": {
+    "MpcSupervisor": {
+      "ports": {
+        "x_storage": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "x_process": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "d_load": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "u_setpoint": {
+          "kind": "analog-command",
+          "direction": "out",
+          "max_connections": 1
+        },
+        "fallback_active": {
+          "kind": "binary-state",
+          "direction": "out",
+          "max_connections": 1
+        },
+        "solve_time_ms": {
+          "kind": "analog-signal",
+          "direction": "out",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/mpc.json",
+        "state": "assumed",
+        "source": "Texsys 控制与监测库方案定义",
+        "parameters": {}
+      }
+    }
+  }
+}

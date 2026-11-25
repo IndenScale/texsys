@@ -1,0 +1,179 @@
+{
+  "assertions": [
+    {
+      "operator": "<=",
+      "unit": "degC",
+      "value": 12.0,
+      "variable": "ColdStation.LOAD-01.outlet_temperature_c"
+    },
+    {
+      "operator": ">=",
+      "unit": "degC",
+      "value": 4.0,
+      "variable": "ColdStation.CH-01#chilled.outlet_temperature_c"
+    }
+  ],
+  "controllers": [
+    {
+      "config": {
+        "mpc_spec": {
+          "control_horizon": 3,
+          "controls": [
+            {
+              "delta_weight": 0.25,
+              "economic_weight": -0.05,
+              "max": 8.5,
+              "min": 5.0,
+              "name": "setpoint_c",
+              "nominal": 7.0,
+              "rate_max": 1.0,
+              "rate_min": -1.0,
+              "type": "continuous",
+              "unit": "degC",
+              "weight": 0.05
+            }
+          ],
+          "disturbances": [
+            {
+              "name": "load_w",
+              "nominal": 40000.0,
+              "unit": "W"
+            }
+          ],
+          "fallback": {
+            "mode": "safe-nominal",
+            "safe_outputs": {
+              "setpoint_c": 6.5
+            }
+          },
+          "kind": "mpc-spec",
+          "model": "cold-station-chiller-mpc-v1",
+          "prediction_horizon": 5,
+          "prediction_model": {
+            "A": [[0.55]],
+            "B": [[0.45]],
+            "E": [[5.0e-5]],
+            "c": [0.0],
+            "form": "linear-discrete-ss"
+          },
+          "sample_time_s": 15.0,
+          "schema_version": 1,
+          "solver": {
+            "max_iter": 60,
+            "max_solve_time_ms": 500.0,
+            "method": "qp-slsqp",
+            "soft_constraint_penalty": 200.0
+          },
+          "source": "概念冷站双态预测温度监督契约",
+          "state": "assumed",
+          "states": [
+            {
+              "max": 14.0,
+              "min": 4.0,
+              "name": "t_load_out_c",
+              "reference": 10.5,
+              "soft_max": 11.2,
+              "soft_min": 6.0,
+              "terminal_weight": 5.0,
+              "unit": "degC",
+              "weight": 2.5
+            }
+          ]
+        }
+      },
+      "id": "chiller-mpc",
+      "initial_outputs": {
+        "setpoint_c": 7.0
+      },
+      "inputs": {
+        "load_w": "signal:ColdStation.LOAD-01.load_w",
+        "t_load_out_c": "ColdStation.LOAD-01.outlet_temperature_c"
+      },
+      "kind": "mpc",
+      "sample_interval_s": 15.0,
+      "targets": {
+        "setpoint_c": "ColdStation.CH-01.setpoint_c"
+      }
+    }
+  ],
+  "duration_s": 600,
+  "id": "closed-loop-mpc",
+  "initial": {
+    "mode": "steady-state",
+    "temperature_guess_c": {
+      "chilled-water": 10,
+      "cooling-water": 28
+    }
+  },
+  "sample_interval_s": 5,
+  "schema_version": 1,
+  "signals": {
+    "ColdStation.CH-01.enabled": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    },
+    "ColdStation.CT-01.ambient_c": {
+      "interpolation": "hold",
+      "points": [[0, 25]],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "degC"
+    },
+    "ColdStation.CT-01.fan_ratio": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    },
+    "ColdStation.LOAD-01.load_w": {
+      "interpolation": "hold",
+      "points": [
+        [0, 40000],
+        [150, 80000]
+      ],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "W"
+    },
+    "ColdStation.P-CHW-01.speed_ratio": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    },
+    "ColdStation.P-CW-01.speed_ratio": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    },
+    "ColdStation.PIPE-CHW-01.ambient_c": {
+      "interpolation": "hold",
+      "points": [[0, 25]],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "degC"
+    },
+    "ColdStation.PIPE-CW-01.ambient_c": {
+      "interpolation": "hold",
+      "points": [[0, 25]],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "degC"
+    },
+    "ColdStation.V-01.opening": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证 MPC 闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    }
+  },
+  "solver": {}
+}

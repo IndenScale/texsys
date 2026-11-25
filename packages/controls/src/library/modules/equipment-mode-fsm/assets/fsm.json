@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "kind": "fsm",
+  "model": "equipment-mode-fsm-v1",
+  "state": "assumed",
+  "source": "Texsys 控制与监测库七态机组通用安全状态机契约",
+  "safety_critical": true,
+  "initial_state": "OFF",
+  "fail_safe_state": "FAULT_LOCKOUT",
+  "inputs": [
+    {"name": "start_cmd", "unit": "1", "type": "boolean", "default": false},
+    {"name": "permissive_ok", "unit": "1", "type": "boolean", "default": true},
+    {"name": "proved", "unit": "1", "type": "boolean", "default": false},
+    {"name": "derate_req", "unit": "1", "type": "boolean", "default": false},
+    {"name": "fault_trip", "unit": "1", "type": "boolean", "default": false},
+    {"name": "reset_cmd", "unit": "1", "type": "boolean", "default": false}
+  ],
+  "outputs": [
+    {"name": "run_enable", "unit": "1", "type": "boolean", "default": false},
+    {"name": "capacity_limit", "unit": "1", "type": "real", "default": 0.0},
+    {"name": "alarm_active", "unit": "1", "type": "boolean", "default": false},
+    {"name": "mode_code", "unit": "1", "type": "integer", "default": 0}
+  ],
+  "parameters": {
+    "start_timeout_s": {
+      "value": 30.0,
+      "unit": "s",
+      "state": "assumed",
+      "source": "Texsys 控制与监测库方案定义"
+    },
+    "cooldown_s": {
+      "value": 15.0,
+      "unit": "s",
+      "state": "assumed",
+      "source": "Texsys 控制与监测库方案定义"
+    },
+    "derated_cap": {
+      "value": 0.65,
+      "unit": "1",
+      "state": "assumed",
+      "source": "Texsys 控制与监测库方案定义"
+    }
+  },
+  "states": {
+    "OFF": {
+      "index": 0,
+      "min_dwell_s": 0.0,
+      "outputs": {"run_enable": false, "capacity_limit": 0.0, "alarm_active": false, "mode_code": 0}
+    },
+    "PRECHECK": {
+      "index": 1,
+      "min_dwell_s": 1.0,
+      "max_dwell_s": 20.0,
+      "outputs": {"run_enable": false, "capacity_limit": 0.0, "alarm_active": false, "mode_code": 1}
+    },
+    "STARTING": {
+      "index": 2,
+      "min_dwell_s": 2.0,
+      "max_dwell_s": 30.0,
+      "outputs": {"run_enable": true, "capacity_limit": 0.5, "alarm_active": false, "mode_code": 2}
+    },
+    "RUNNING": {
+      "index": 3,
+      "min_dwell_s": 10.0,
+      "outputs": {"run_enable": true, "capacity_limit": 1.0, "alarm_active": false, "mode_code": 3}
+    },
+    "DERATED": {
+      "index": 4,
+      "min_dwell_s": 5.0,
+      "outputs": {"run_enable": true, "capacity_limit": 0.65, "alarm_active": false, "mode_code": 4}
+    },
+    "COOLDOWN": {
+      "index": 5,
+      "min_dwell_s": 5.0,
+      "max_dwell_s": 20.0,
+      "outputs": {"run_enable": false, "capacity_limit": 0.0, "alarm_active": false, "mode_code": 5}
+    },
+    "FAULT_LOCKOUT": {
+      "index": 6,
+      "min_dwell_s": 5.0,
+      "is_fail_safe": true,
+      "outputs": {"run_enable": false, "capacity_limit": 0.0, "alarm_active": true, "mode_code": 6}
+    }
+  },
+  "transitions": [
+    {
+      "id": "preemptive-fault-trip",
+      "from": ["OFF", "PRECHECK", "STARTING", "RUNNING", "DERATED", "COOLDOWN"],
+      "to": "FAULT_LOCKOUT",
+      "priority": 100,
+      "preemptive": true,
+      "guard": {
+        "any": [
+          {"var": "fault_trip", "op": "==", "value": true},
+          {"quality": "fault_trip", "op": "!=", "value": "good"}
+        ]
+      },
+      "reason": "Hardware trip or fault sensor invalidation forces immediate fail-safe lockout."
+    },
+    {
+      "id": "off-to-precheck",
+      "from": "OFF",
+      "to": "PRECHECK",
+      "priority": 10,
+      "guard": {"var": "start_cmd", "op": "==", "value": true},
+      "reason": "Start command initiates permissive check."
+    },
+    {
+      "id": "precheck-to-starting",
+      "from": "PRECHECK",
+      "to": "STARTING",
+      "priority": 20,
+      "guard": {
+        "all": [
+          {"var": "start_cmd", "op": "==", "value": true},
+          {"var": "permissive_ok", "op": "==", "value": true}
+        ]
+      },
+      "reason": "Permissives confirmed."
+    },
+    {
+      "id": "precheck-abort",
+      "from": "PRECHECK",
+      "to": "OFF",
+      "priority": 15,
+      "guard": {"var": "start_cmd", "op": "==", "value": false},
+      "reason": "Start request withdrawn during precheck."
+    },
+    {
+      "id": "precheck-timeout",
+      "from": "PRECHECK",
+      "to": "FAULT_LOCKOUT",
+      "priority": 5,
+      "after_s": 20.0,
+      "reason": "Permissive timeout."
+    },
+    {
+      "id": "starting-to-running",
+      "from": "STARTING",
+      "to": "RUNNING",
+      "priority": 20,
+      "guard": {
+        "all": [
+          {"var": "proved", "op": "==", "value": true},
+          {"var": "start_cmd", "op": "==", "value": true}
+        ]
+      },
+      "reason": "Start proof confirmed."
+    },
+    {
+      "id": "starting-stop-abort",
+      "from": "STARTING",
+      "to": "COOLDOWN",
+      "priority": 15,
+      "guard": {"var": "start_cmd", "op": "==", "value": false},
+      "reason": "Stop requested during startup."
+    },
+    {
+      "id": "starting-timeout",
+      "from": "STARTING",
+      "to": "FAULT_LOCKOUT",
+      "priority": 5,
+      "after_s": "start_timeout_s",
+      "reason": "Failed to prove startup within start_timeout_s."
+    },
+    {
+      "id": "running-to-derated",
+      "from": "RUNNING",
+      "to": "DERATED",
+      "priority": 20,
+      "debounce_s": 2.0,
+      "guard": {"var": "derate_req", "op": "==", "value": true},
+      "reason": "Derate requested."
+    },
+    {
+      "id": "derated-to-running",
+      "from": "DERATED",
+      "to": "RUNNING",
+      "priority": 20,
+      "debounce_s": 2.0,
+      "guard": {
+        "all": [
+          {"var": "derate_req", "op": "==", "value": false},
+          {"var": "start_cmd", "op": "==", "value": true}
+        ]
+      },
+      "reason": "Derate cleared."
+    },
+    {
+      "id": "active-to-cooldown",
+      "from": ["RUNNING", "DERATED"],
+      "to": "COOLDOWN",
+      "priority": 25,
+      "guard": {"var": "start_cmd", "op": "==", "value": false},
+      "reason": "Normal stop transitions to post-run cooldown."
+    },
+    {
+      "id": "cooldown-to-off",
+      "from": "COOLDOWN",
+      "to": "OFF",
+      "priority": 10,
+      "after_s": "cooldown_s",
+      "reason": "Cooldown dwell elapsed."
+    },
+    {
+      "id": "lockout-reset",
+      "from": "FAULT_LOCKOUT",
+      "to": "OFF",
+      "priority": 10,
+      "guard": {
+        "all": [
+          {"var": "reset_cmd", "op": "==", "value": true},
+          {"var": "fault_trip", "op": "==", "value": false},
+          {"var": "start_cmd", "op": "==", "value": false}
+        ]
+      },
+      "reason": "Manual reset after fault cleared."
+    }
+  ],
+  "safety_invariants": [
+    {
+      "id": "inv-no-run-while-alarm",
+      "description": "Equipment must never hold run_enable active while fault alarm is raised.",
+      "condition": {
+        "any": [
+          {"var": "run_enable", "op": "==", "value": false},
+          {"var": "alarm_active", "op": "==", "value": false}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "state": "assumed",
+  "module": "mpc-supervisor",
+  "factory": "mpc",
+  "implementation": "texsys.mpc.RecedingHorizonMpc",
+  "mpc_ref": "assets/mpc.json",
+  "rule": "慢周期滚动时域 MPC 监督器，内置硬/软约束、爬坡率约束与超时/不可行确定性降级。"
+}

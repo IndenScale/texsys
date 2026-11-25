@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "state": "assumed",
+  "module": "equipment-mode-fsm",
+  "factory": "fsm",
+  "implementation": "texsys.fsm.DeclarativeFsmRuntime",
+  "fsm_ref": "assets/fsm.json",
+  "rule": "七态通用工业机组状态机：OFF -> PRECHECK -> STARTING -> RUNNING -> DERATED -> COOLDOWN -> FAULT_LOCKOUT，支持最短驻留、超时故障逃逸与抢占锁定。"
+}

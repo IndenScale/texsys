@@ -2,12 +2,18 @@
   "schema_version": 1,
   "state": "assumed",
   "module": "pid-controller",
+  "factory": "pid-controller",
   "signal_quality": ["good", "bad", "stale"],
   "implementation": "texsys_controls.pid.DiscretePidController",
   "parameters": {
     "kp": "1/K",
     "ki": "1/(K.s)",
-    "dead_time": "s"
+    "kd": "s/K",
+    "dead_time": "s",
+    "output_min": "1",
+    "output_max": "1",
+    "deadband": "K",
+    "max_rate_per_s": "1/s"
   },
   "rule": "离散抗饱和 PID 控制器，支持死区、执行器速率限幅、传感滞后及信号异常安全保持。"
 }

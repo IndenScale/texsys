@@ -33,7 +33,7 @@ name = "hvac-dynamics"
 version = "0.1.0"
 source = "path"
 path = "../../packages/hvac-dynamics"
-digest = "sha256:87ef2842d5efb11c7aeb4f11267ce1c487d786b3111d730ec4df206f740e9355"
+digest = "sha256:c3426bf2934911657ce613b75a98382b0094ad1502bfdc82b0d5a4dfb7ce92bf"
 direct = false
 dependencies = []
 
@@ -42,9 +42,9 @@ name = "hvac-equipment"
 version = "0.1.0"
 source = "path"
 path = "../../packages/hvac-equipment"
-digest = "sha256:b663f89971f0086e91885094d1b4429d3f158f86e438be979143191986dd0b25"
+digest = "sha256:6322ecebc902eecf3984425754b32a83b66d0efbba5b295c39c9d976d5680282"
 direct = true
-dependencies = ["spatial", "structure"]
+dependencies = ["ocp-pdk", "spatial", "structure"]
 
 [[packages]]
 name = "hvac-formatter"
@@ -63,6 +63,15 @@ path = "../../packages/hvac-linter"
 digest = "sha256:c0422479bb843f8aadc5a41b6a61a60b8ab5bab68b8165774e81b054f199f7b6"
 direct = true
 dependencies = ["hvac-equipment"]
+
+[[packages]]
+name = "ocp-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../packages/ocp-pdk"
+digest = "sha256:e3cca779fa5fcdab8ba4cea4ca141065c3451e36c87f99e74e4e3b97ccf12ef8"
+direct = false
+dependencies = []
 
 [[packages]]
 name = "spatial"

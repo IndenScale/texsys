@@ -1,0 +1,31 @@
+schema_version = 1
+name = "串级 PID 控制器"
+version = "0.1.0"
+entry = "cascade-pid-controller.sdl.json"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "串级双闭环功能与端口锚点"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "带内环饱和防积分饱和的外环-内环串级 PID 约定"
+
+[port_bindings.outer_measurement]
+symbol = "port-outer_measurement"
+
+[port_bindings.outer_setpoint]
+symbol = "port-outer_setpoint"
+
+[port_bindings.inner_measurement]
+symbol = "port-inner_measurement"
+
+[port_bindings.command]
+symbol = "port-command"
+
+[port_bindings.inner_setpoint]
+symbol = "port-inner_setpoint"

@@ -1,0 +1,123 @@
+{
+  "assertions": [
+    {
+      "operator": "<=",
+      "unit": "degC",
+      "value": 12.0,
+      "variable": "ColdStation.LOAD-01.outlet_temperature_c"
+    },
+    {
+      "operator": ">=",
+      "unit": "degC",
+      "value": 4.0,
+      "variable": "ColdStation.CH-01#chilled.outlet_temperature_c"
+    }
+  ],
+  "controllers": [
+    {
+      "config": {
+        "deadband": 0.05,
+        "initial_output": 0.65,
+        "kd": 0.0,
+        "ki": 0.012,
+        "kp": 0.08,
+        "max_rate_per_s": 0.1,
+        "output_max": 1.0,
+        "output_min": 0.35
+      },
+      "id": "chw-pump-pid",
+      "initial_outputs": {
+        "command": 0.65
+      },
+      "inputs": {
+        "measurement": "ColdStation.LOAD-01.outlet_temperature_c",
+        "setpoint": "const:10.5"
+      },
+      "kind": "pid",
+      "sample_interval_s": 5.0,
+      "targets": {
+        "command": "ColdStation.P-CHW-01.speed_ratio"
+      }
+    }
+  ],
+  "duration_s": 900,
+  "id": "closed-loop-pid",
+  "initial": {
+    "mode": "steady-state",
+    "temperature_guess_c": {
+      "chilled-water": 10,
+      "cooling-water": 28
+    }
+  },
+  "sample_interval_s": 5,
+  "schema_version": 1,
+  "signals": {
+    "ColdStation.CH-01.enabled": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    },
+    "ColdStation.CH-01.setpoint_c": {
+      "interpolation": "hold",
+      "points": [[0, 7]],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "degC"
+    },
+    "ColdStation.CT-01.ambient_c": {
+      "interpolation": "hold",
+      "points": [[0, 25]],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "degC"
+    },
+    "ColdStation.CT-01.fan_ratio": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    },
+    "ColdStation.LOAD-01.load_w": {
+      "interpolation": "hold",
+      "points": [
+        [0, 40000],
+        [300, 80000]
+      ],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "W"
+    },
+    "ColdStation.P-CW-01.speed_ratio": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    },
+    "ColdStation.PIPE-CHW-01.ambient_c": {
+      "interpolation": "hold",
+      "points": [[0, 25]],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "degC"
+    },
+    "ColdStation.PIPE-CW-01.ambient_c": {
+      "interpolation": "hold",
+      "points": [[0, 25]],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "degC"
+    },
+    "ColdStation.V-01.opening": {
+      "interpolation": "hold",
+      "points": [[0, 1]],
+      "source": "概念验证闭环工况；不代表现场运行记录。",
+      "state": "assumed",
+      "unit": "1"
+    }
+  },
+  "solver": {}
+}

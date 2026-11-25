@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "root": "CascadePidController",
+  "components": {
+    "CascadePidController": {
+      "ports": {
+        "outer_measurement": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "outer_setpoint": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "inner_measurement": {
+          "kind": "analog-signal",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "command": {
+          "kind": "analog-command",
+          "direction": "out",
+          "max_connections": 1
+        },
+        "inner_setpoint": {
+          "kind": "analog-signal",
+          "direction": "out",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "assumed",
+        "source": "Texsys 控制与监测库方案定义",
+        "parameters": {
+          "outer_kp": {
+            "value": 0.15,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "outer_ki": {
+            "value": 0.02,
+            "unit": "1/s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "inner_kp": {
+            "value": 0.25,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "inner_ki": {
+            "value": 0.05,
+            "unit": "1/s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "output_min": {
+            "value": 0.0,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "output_max": {
+            "value": 1.0,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          }
+        }
+      }
+    }
+  }
+}

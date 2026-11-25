@@ -1,0 +1,40 @@
+schema_version = 1
+name = "监督型模型预测控制器 (MPC)"
+version = "0.1.0"
+entry = "mpc-supervisor.sdl.json"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "滚动时域监督控制与降级输出端口锚点"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "声明式线性状态空间 MPC 监督器索引"
+
+[assets.mpc]
+kind = "mpc-spec"
+path = "assets/mpc.json"
+source = "Texsys 控制与监测库方案定义"
+fidelity = "带软/硬约束与确定性安全降级的滚动时域 QP 优化契约"
+
+[port_bindings.x_storage]
+symbol = "port-x_storage"
+
+[port_bindings.x_process]
+symbol = "port-x_process"
+
+[port_bindings.d_load]
+symbol = "port-d_load"
+
+[port_bindings.u_setpoint]
+symbol = "port-u_setpoint"
+
+[port_bindings.fallback_active]
+symbol = "port-fallback_active"
+
+[port_bindings.solve_time_ms]
+symbol = "port-solve_time_ms"

@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "root": "EquipmentModeFsm",
+  "components": {
+    "EquipmentModeFsm": {
+      "ports": {
+        "start_cmd": {
+          "kind": "binary-command",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "permissive_ok": {
+          "kind": "binary-state",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "proved": {
+          "kind": "binary-state",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "derate_req": {
+          "kind": "binary-command",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "fault_trip": {
+          "kind": "binary-state",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "reset_cmd": {
+          "kind": "binary-command",
+          "direction": "in",
+          "max_connections": 1
+        },
+        "run_enable": {
+          "kind": "binary-command",
+          "direction": "out",
+          "max_connections": 1
+        },
+        "capacity_limit": {
+          "kind": "analog-command",
+          "direction": "out",
+          "max_connections": 1
+        },
+        "alarm_active": {
+          "kind": "binary-state",
+          "direction": "out",
+          "max_connections": 1
+        },
+        "mode_code": {
+          "kind": "discrete-command",
+          "direction": "out",
+          "max_connections": 1
+        },
+        "state_index": {
+          "kind": "discrete-command",
+          "direction": "out",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/fsm.json",
+        "state": "assumed",
+        "source": "Texsys 控制与监测库方案定义",
+        "parameters": {
+          "start_timeout_s": {
+            "value": 30.0,
+            "unit": "s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "cooldown_s": {
+            "value": 15.0,
+            "unit": "s",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          },
+          "derated_cap": {
+            "value": 0.65,
+            "unit": "1",
+            "state": "assumed",
+            "source": "Texsys 控制与监测库方案定义"
+          }
+        }
+      }
+    }
+  }
+}

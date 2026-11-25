@@ -17,6 +17,16 @@ from texsys.pex import resolve_pex_parameter_overrides
 from texsys.project import inspect_project
 
 KINDS = {"pipe", "pump", "valve", "tank", "load", "tower", "chiller", "junction"}
+WATER_MEDIA = {"chilled-water", "cooling-water"}
+CONTROL_PORT_KINDS = {
+  "analog-signal",
+  "analog-command",
+  "binary-state",
+  "binary-command",
+  "control-signal",
+  "discrete-mode",
+  "discrete-command",
+}
 
 
 class PhysicsInputError(ValueError):
@@ -85,6 +95,8 @@ class PhysicalModel:
   source_digests: tuple[tuple[str, str], ...]
   assumptions: tuple[str, ...]
   pex_back_annotations: tuple[dict, ...] = ()
+  control_components: tuple[Component, ...] = ()
+  control_connections: tuple[tuple[str, str], ...] = ()
 
   @property
   def by_id(self):
@@ -104,6 +116,21 @@ class PhysicalModel:
                "assumptions": list(self.assumptions)}
     if self.pex_back_annotations:
       payload["pex_back_annotations"] = list(self.pex_back_annotations)
+    if self.control_components:
+      payload["control_components"] = [
+        {
+          "identity": c.identity,
+          "definition": c.definition,
+          "kind": c.kind,
+          "behavior_reference": c.behavior_reference,
+          "behavior_digest": c.behavior_digest,
+          "parameters": {k: vars(v) for k, v in c.parameters.items()},
+          "ports": dict(c.ports),
+        }
+        for c in self.control_components
+      ]
+    if self.control_connections:
+      payload["control_connections"] = [list(pair) for pair in self.control_connections]
     return payload
 
 
@@ -206,13 +233,31 @@ def compile_model(path: Path, *, pex_mode: str = "auto") -> PhysicalModel:
     raise PhysicsUnresolved("Root behavior requires a known/assumed water-network model.")
   water = Component(root_name, root_name, "water-network", _bindings(behavior.get("parameters"), root_name), MappingProxyType({}), behavior["reference"], records[behavior["reference"]])
   components = []
+  control_components = []
   assumptions = list(descriptor["assumptions"])
   for name, instance in sorted(system.get("instances", {}).items()):
     definition = sdl["components"][instance["component"]]
     identity = f"{root_name}.{name}"
     if definition.get("instances"):
       raise PhysicsInputError(f"{identity}: recursive physical-network expansion requires an explicit boundary contract.")
+    ports = MappingProxyType({p: v["kind"] for p, v in sorted(definition.get("ports", {}).items())})
     behavior = definition.get("behavior", {})
+    if ports and all(kind in CONTROL_PORT_KINDS for kind in ports.values()):
+      ref = behavior.get("reference")
+      if not isinstance(ref, str) or not ref:
+        raise PhysicsInputError("Behavior reference must be a non-empty local path.")
+      ref_path = (root / ref).resolve()
+      if not any(ref_path.is_relative_to(base.resolve()) for base in (source, assets)):
+        raise PhysicsInputError(f"Out-of-project behavior descriptor: {ref}")
+      if not ref_path.is_file():
+        raise PhysicsUnresolved(f"Missing behavior descriptor: {ref}")
+      records[ref] = file_digest(ref_path)
+      ctrl_doc = _load_json(ref_path.read_text(encoding="utf-8"))
+      ctrl_kind = str(ctrl_doc.get("kind") or ctrl_doc.get("module") or "control")
+      ctrl_params = _bindings({**behavior.get("parameters", {}), **instance.get("parameters", {})}, identity)
+      control_components.append(Component(identity, instance["component"], ctrl_kind, ctrl_params, ports, ref, records[ref]))
+      continue
+
     descriptor = _descriptor(root, behavior.get("reference"), source, assets, records)
     if descriptor["kind"] not in KINDS:
       raise PhysicsInputError(f"{identity}: unsupported constitutive model.")
@@ -248,8 +293,7 @@ def compile_model(path: Path, *, pex_mode: str = "auto") -> PhysicalModel:
           "fidelity": pex_info.get("fidelity", "concept"),
         })
       parameters = MappingProxyType(merged_params)
-    ports = MappingProxyType({p: v["kind"] for p, v in sorted(definition.get("ports", {}).items())})
-    if not ports or any(medium not in {"chilled-water", "cooling-water"} for medium in ports.values()):
+    if not ports or any(medium not in WATER_MEDIA for medium in ports.values()):
       raise PhysicsInputError(f"{identity}: only typed liquid-water ports are supported by this backend.")
     components.append(Component(identity, instance["component"], descriptor["kind"], parameters, ports, behavior["reference"], records[behavior["reference"]]))
     assumptions.extend(descriptor["assumptions"])
@@ -269,10 +313,17 @@ def compile_model(path: Path, *, pex_mode: str = "auto") -> PhysicalModel:
     parent[max(a, b)] = min(a, b)
 
   port_kinds = {f"{c.identity}.{p}": kind for c in components for p, kind in c.ports.items()}
+  ctrl_port_kinds = {f"{c.identity}.{p}": kind for c in control_components for p, kind in c.ports.items()}
+  water_connections = []
+  control_connections = []
   for connection in system.get("connections", []):
     a, b = f"{root_name}.{connection['from']}", f"{root_name}.{connection['to']}"
+    if a in ctrl_port_kinds or b in ctrl_port_kinds:
+      control_connections.append((a, b))
+      continue
     if a not in port_kinds or b not in port_kinds or port_kinds[a] != port_kinds[b]:
       raise PhysicsInputError("Connections must join existing ports of the same medium.")
+    water_connections.append((a, b))
     union(a, b)
   for component in components:
     validate_component(component)
@@ -310,7 +361,8 @@ def compile_model(path: Path, *, pex_mode: str = "auto") -> PhysicalModel:
       branches.append(Branch(component.identity + (f"#{circuit}" if circuit != "water" else ""), component.identity, circuit,
                              f"{component.identity}.{a}", f"{component.identity}.{b}", component.ports[a], volume, wall, segments))
   return PhysicalModel(root_name, tuple(components), tuple(branches), tuple(sorted(set(port_junctions.values()))),
-                       MappingProxyType(port_junctions), tuple((f"{root_name}.{c['from']}", f"{root_name}.{c['to']}") for c in system.get("connections", [])), water.number("density_kg_m3", "kg/m3", positive=True),
+                       MappingProxyType(port_junctions), tuple(water_connections), water.number("density_kg_m3", "kg/m3", positive=True),
                        water.number("cp_j_kg_k", "J/(kg.K)", positive=True), water.number("viscosity_pa_s", "Pa.s", positive=True),
                        water.number("gravity_m_s2", "m/s2", positive=True), canonical_digest({"sdl": sdl, "resources": records}),
-                       tuple(sorted(records.items())), tuple(sorted(set(assumptions))), tuple(pex_annotations))
+                       tuple(sorted(records.items())), tuple(sorted(set(assumptions))), tuple(pex_annotations),
+                       tuple(control_components), tuple(control_connections))
