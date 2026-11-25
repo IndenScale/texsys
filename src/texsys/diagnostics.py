@@ -1253,6 +1253,98 @@ def _parse_simulation_diagnostics(
   return diagnostics
 
 
+def _parse_requirements_diagnostics(
+  root: Path,
+  build_root: Path,
+  candidates: list[tuple[str, JsonSourceIndex]],
+) -> list[EngineeringDiagnostic]:
+  """Project requirements traceability and budget margin findings into Tier 3 diagnostics."""
+  trace_file = build_root / "reports" / "requirements-trace.json"
+  if not trace_file.is_file():
+    return []
+  try:
+    payload = json.loads(trace_file.read_text(encoding="utf-8"))
+  except (OSError, ValueError):
+    return []
+  if not isinstance(payload, dict):
+    return []
+
+  rel_trace = trace_file.relative_to(root).as_posix()
+  diagnostics: list[EngineeringDiagnostic] = []
+  for req in payload.get("requirements", []):
+    if not isinstance(req, dict):
+      continue
+    req_id = str(req.get("id") or "REQ")
+    eff = str(req.get("effective_status") or "").lower()
+    budget = req.get("budget") if isinstance(req.get("budget"), dict) else None
+    b_status = str(budget.get("budget_status") or "") if budget else ""
+    waiver_diag = req.get("waiver_diagnostic") if isinstance(req.get("waiver_diagnostic"), dict) else None
+
+    if eff not in {"fail", "indeterminate", "error"} and b_status != "warning" and waiver_diag is None:
+      continue
+
+    src_file = str(req.get("source_file") or "src/requirements.json")
+    ptr = req.get("json_pointer") if isinstance(req.get("json_pointer"), str) else None
+    objs = [str(o) for o in (req.get("objects") or []) if isinstance(o, str) and o]
+    first_obj = objs[0] if objs else None
+    short_ent = first_obj.split("#", 1)[0].split(".")[-1] if first_obj else None
+
+    target_file, span = _project_to_source(
+      candidates,
+      preferred_file=src_file,
+      entity_id=short_ent,
+      object_path=first_obj,
+      json_pointer=ptr,
+      fallback_file=src_file,
+    )
+    anchor = EntityAnchor(entity_id=first_obj, object_path=first_obj) if first_obj else None
+    source_ref = req.get("source_ref") if isinstance(req.get("source_ref"), str) else None
+    ev_ref = req.get("evidence_ref") if isinstance(req.get("evidence_ref"), str) else rel_trace
+
+    if eff in {"fail", "indeterminate", "error"}:
+      sev = "error" if (eff in {"fail", "error"} and req.get("priority", "mandatory") == "mandatory") else "warning"
+      msg = str(req.get("message") or f"Requirement {req_id} status={eff}")
+      if waiver_diag and waiver_diag.get("message"):
+        msg = f"{msg} ({waiver_diag['message']})"
+      diagnostics.append(
+        EngineeringDiagnostic(
+          rule_id=req_id,
+          tier="tier3",
+          severity=sev,
+          status=eff,
+          file=target_file,
+          message=f"[{req.get('tier', 'pr')}] {req.get('title', req_id)}: {msg}",
+          source="texsys:requirements",
+          span=span,
+          anchor=anchor,
+          standard_clause=source_ref,
+          category="requirements",
+          evidence_ref=ev_ref,
+        )
+      )
+    elif b_status == "warning" and budget is not None:
+      diagnostics.append(
+        EngineeringDiagnostic(
+          rule_id=f"{req_id}:BUDGET",
+          tier="tier3",
+          severity="warning",
+          status="warning",
+          file=target_file,
+          message=(
+            f"[{req_id}] 性能预算裕量偏低：actual={budget.get('actual')} {budget.get('unit', '')}，"
+            f"margin={budget.get('margin')} ({budget.get('margin_pct')}%)"
+          ),
+          source="texsys:requirements",
+          span=span,
+          anchor=anchor,
+          standard_clause=source_ref,
+          category="performance-budget",
+          evidence_ref=ev_ref,
+        )
+      )
+  return diagnostics
+
+
 def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
   """Tier 3: Project build-derived heavy DRC/EERC/PEX/simulation evidence back into source files."""
   root = root.expanduser().resolve()
@@ -1392,6 +1484,9 @@ def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
           evidence_ref=rel_eng,
         )
       )
+
+  # 5. build/reports/requirements-trace.json (requirements & performance budget findings)
+  collected.extend(_parse_requirements_diagnostics(root, build_root, candidates))
 
   return deduplicate_diagnostics(collected)
 
@@ -1590,3 +1685,170 @@ def write_sarif_diagnostics(
   resolved = target.expanduser().resolve()
   write_json(resolved, diagnostics_to_sarif(diagnostics, tool_version=tool_version))
   return resolved
+
+
+def _infer_candidate_operations(item: EngineeringDiagnostic) -> list[dict[str, Any]]:
+  """Map a diagnostic to structured candidate operations or parameter freedoms for agents."""
+  file_path = item.file.replace("\\", "/")
+  msg_lower = item.message.lower()
+  rule_upper = item.rule_id.upper()
+  ops: list[dict[str, Any]] = []
+
+  if file_path.endswith(".sdl.json"):
+    if "component" in msg_lower and ("unknown" in msg_lower or "missing" in msg_lower or "undeclared" in msg_lower):
+      ops.append(
+        {
+          "tool": "texsys_design_apply_and_check",
+          "op": "declare-component",
+          "reason": "Declare the missing component definition in SDL before referencing it.",
+        }
+      )
+      ops.append(
+        {
+          "tool": "texsys_design_apply_and_check",
+          "op": "import-component",
+          "reason": "Or import the component definition from a project/library SDL file.",
+        }
+      )
+    elif "connection" in msg_lower or "port" in msg_lower or "direction" in msg_lower:
+      ops.append(
+        {
+          "tool": "texsys_design_apply_and_check",
+          "op": "remove-connection",
+          "reason": "Remove the invalid or mismatched connection endpoint pair.",
+        }
+      )
+      ops.append(
+        {
+          "tool": "texsys_design_apply_and_check",
+          "op": "add-connection",
+          "reason": "Reconnect compatible ports with matching media kind and direction.",
+        }
+      )
+    elif "net" in msg_lower:
+      ops.append(
+        {
+          "tool": "texsys_design_apply_and_check",
+          "op": "set-net-members",
+          "reason": "Update net membership to reference existing named connections.",
+        }
+      )
+    elif "instance" in msg_lower:
+      ops.append(
+        {
+          "tool": "texsys_design_apply_and_check",
+          "op": "add-instance",
+          "reason": "Add or correct the referenced component instance.",
+        }
+      )
+    else:
+      ops.append(
+        {
+          "tool": "texsys_design_apply_and_check",
+          "op": "inspect-and-patch-sdl",
+          "reason": "Inspect the SDL source at json_pointer and apply a validated semantic edit.",
+        }
+      )
+  elif file_path.endswith(".placement.json"):
+    if "detach" in msg_lower or "origin" in msg_lower or "belongs to" in msg_lower:
+      ops.append(
+        {
+          "tool": "texsys_design_apply_and_check",
+          "op": "detach",
+          "reason": "Detach generated placement ownership before manual override.",
+        }
+      )
+    ops.append(
+      {
+        "tool": "texsys_design_apply_and_check",
+        "op": "place",
+        "freedoms": ["x", "y", "z", "rotation"],
+        "reason": "Adjust instance position/rotation or partial degrees of freedom in layout source.",
+      }
+    )
+  else:
+    if "pex" in rule_upper or "budget" in rule_upper or item.category in {"hydraulic", "electrical", "thermal", "structural", "airflow"}:
+      ops.append(
+        {
+          "tool": "texsys_design_inspect",
+          "op": "adjust-upstream-parameter",
+          "category": item.category or "engineering",
+          "reason": item.suggested_fix or "Adjust upstream sizing, routing, or boundary parameters at edit_target/related_locations.",
+        }
+      )
+    if item.status == "indeterminate":
+      ops.append(
+        {
+          "tool": "texsys_design_inspect",
+          "op": "provide-missing-evidence",
+          "reason": "Supply the missing input, rating, or study reference rather than assuming pass.",
+        }
+      )
+
+  return ops
+
+
+def diagnostics_to_agent_feedback(
+  root: Path,
+  diagnostics: list[EngineeringDiagnostic],
+) -> dict[str, Any]:
+  """Project dual-anchored diagnostics into compact, actionable feedback for LLM agents / RLVR."""
+  by_status: dict[str, int] = {}
+  by_tier: dict[str, int] = {}
+  items: list[dict[str, Any]] = []
+
+  has_fail = False
+  has_indeterminate = False
+
+  for diag in diagnostics:
+    by_status[diag.status] = by_status.get(diag.status, 0) + 1
+    by_tier[diag.tier] = by_tier.get(diag.tier, 0) + 1
+    if diag.status in {"fail", "error"} or diag.severity == "error":
+      has_fail = True
+    elif diag.status == "indeterminate":
+      has_indeterminate = True
+
+    rel_file = diag.file.replace("\\", "/")
+    edit_target: dict[str, Any] = {
+      "file": rel_file,
+      "is_structured_sdl": rel_file.endswith(".sdl.json"),
+      "is_layout": rel_file.endswith(".placement.json"),
+    }
+    if diag.span is not None:
+      edit_target["line"] = diag.span.line
+      edit_target["column"] = diag.span.column
+      if diag.span.json_pointer:
+        edit_target["json_pointer"] = diag.span.json_pointer
+
+    actionable: dict[str, Any] = {
+      "blocking": diag.status in {"fail", "error", "indeterminate"} or diag.severity == "error",
+      "edit_target": edit_target,
+      "candidate_operations": _infer_candidate_operations(diag),
+      "next_verification": "texsys_run_task" if diag.tier == "tier3" else "texsys_diagnostics",
+    }
+    if diag.anchor is not None:
+      anchor_dict = diag.anchor.as_dict()
+      if anchor_dict:
+        actionable["entity_scope"] = anchor_dict
+    if diag.suggested_fix:
+      actionable["suggested_fix"] = diag.suggested_fix
+    if diag.related:
+      actionable["related_locations"] = [rel.as_dict() for rel in diag.related]
+
+    entry = diag.as_dict()
+    entry["actionable"] = actionable
+    items.append(entry)
+
+  verdict = "fail" if has_fail else ("indeterminate" if has_indeterminate else "pass")
+  return {
+    "schema_version": DIAGNOSTICS_SCHEMA_VERSION,
+    "root": str(root.expanduser().resolve()),
+    "verdict": verdict,
+    "is_blocking": verdict != "pass",
+    "summary": {
+      "total": len(diagnostics),
+      "by_status": by_status,
+      "by_tier": by_tier,
+    },
+    "items": items,
+  }

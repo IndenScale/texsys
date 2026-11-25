@@ -1,0 +1,24 @@
+# Headless OCI runner image for texsys System Design Automation (ADR-0038).
+# Compatible with GitHub Actions `container:`, GitLab CI `image:`, Kubernetes / Argo Workflows, and local Docker/Podman.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_LINK_MODE=copy \
+    PATH="/opt/texsys/.venv/bin:/root/.local/bin:${PATH}"
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && curl -LsSf https://astral.sh/uv/install.sh | sh
+
+WORKDIR /opt/texsys
+COPY pyproject.toml uv.lock README.md ./
+COPY src ./src
+COPY packages ./packages
+
+RUN uv sync --locked --no-dev
+
+WORKDIR /workspace
+ENTRYPOINT ["texsys"]
+CMD ["--help"]

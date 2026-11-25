@@ -162,7 +162,7 @@ def main():
   with studio_probe() as studio:
     index = studio(a, "domain.designIndex")
     sources = {item["name"]: item for item in index["sources"]}
-    assert set(sources) == {"hvac-equipment", "structure"}, sources
+    assert set(sources) == {"hvac-equipment", "ocp-pdk", "structure"}, sources
     equipment = sources["hvac-equipment"]
     selected = next(item for item in index["library"] if item.get("source") == equipment["id"] and item["owner"] is None)
     definition = index["definitions"][selected["definition"]]

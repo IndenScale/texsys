@@ -61,6 +61,9 @@ jobs:
           npm --prefix desktop run setup:agent
           npm --prefix desktop run build
 
+      - name: Build VS Code / Antigravity interoperability extension and ViewBridge bundles
+        run: node integrations/vscode/build.mjs
+
       - name: Test Studio hosts, workbenches, localization and engineering geometry
         run: node --test tools/test_*.mjs desktop/test/*.test.mjs packages/studio-rack-planner/tests/*.test.mjs
 

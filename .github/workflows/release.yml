@@ -1,0 +1,193 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag or version label (e.g. v0.1.1)"
+        required: false
+        default: ""
+      publish_release:
+        description: "Publish assets to GitHub Releases"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build-artifacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Reject private files in Git history
+        run: python3 src/texsys/distribution.py --revision HEAD
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.19"
+          enable-cache: true
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Synchronize locked environment
+        run: |
+          uv sync --locked
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Package CLI wheels, VSIX extension, and static TPM registry
+        run: |
+          uv run --locked tools/package_release.py --skip-desktop --output build/release-common
+
+      - name: Upload common release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: texsys-common-artifacts
+          path: build/release-common/*
+
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            label: darwin-arm64
+          - os: ubuntu-24.04
+            label: linux-x64
+          - os: windows-latest
+            label: win32-x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.19"
+          enable-cache: true
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Install Python and desktop dependencies
+        run: |
+          uv sync --locked
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm --prefix desktop ci --ignore-scripts --no-audit --no-fund
+          npm --prefix desktop run setup
+
+      - name: Build standalone Tex Studio installer
+        env:
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+        run: |
+          uv run --locked tools/package_release.py --skip-vsix --skip-registry --skip-cli --output build/release-desktop
+
+      - name: Verify relocated standalone Tex Studio (macOS / Windows)
+        if: runner.os != 'Linux'
+        run: npm --prefix desktop run test:package
+
+      - name: Verify relocated standalone Tex Studio (Linux headless)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a npm --prefix desktop run test:package
+
+      - name: Upload desktop installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tex-studio-${{ matrix.label }}
+          path: build/release-desktop/Tex-Studio-*
+
+  build-docs-site:
+    needs: [build-artifacts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.19"
+          enable-cache: true
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Build and verify docs-site with static registry
+        run: |
+          uv sync --locked
+          npm ci --ignore-scripts --no-audit --no-fund
+          node integrations/vscode/build.mjs
+          node integrations/vscode/package-vsix.mjs
+          npm --prefix docs-site ci --ignore-scripts --no-audit --no-fund
+          npm --prefix docs-site run build
+          npm --prefix docs-site run check
+
+      - name: Upload static docs-site bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: texsys-docs-site
+          path: docs-site/.vitepress/dist
+
+  publish-github-release:
+    needs: [build-artifacts, build-desktop, build-docs-site]
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_release == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist-release
+          merge-multiple: true
+
+      - name: Generate unified SHA256SUMS.txt
+        shell: bash
+        run: |
+          cd dist-release
+          rm -f SHA256SUMS.txt release-assets.json
+          shopt -s nullglob
+          files=(Tex-Studio-* texsys-cli-* texsys-vscode-* texsys-tpm-registry-* install.sh install.ps1)
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" dist-release/* --clobber
+          else
+            gh release create "$TAG_NAME" dist-release/* --title "TexSys $TAG_NAME" --generate-notes
+          fi

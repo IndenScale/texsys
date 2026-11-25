@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indenscale.github.io/texsys/schemas/placement.schema.json",
+  "title": "Texsys Authoritative Layout Source (.placement.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "component",
+    "frame",
+    "placements"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "component": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame": {
+      "type": "object",
+      "required": [
+        "reference",
+        "units",
+        "up_axis"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string"
+        },
+        "units": {
+          "type": "string",
+          "const": "m"
+        },
+        "up_axis": {
+          "type": "string",
+          "const": "Z"
+        }
+      }
+    },
+    "placements": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "partial",
+              "unplaced"
+            ]
+          },
+          "position": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          },
+          "rotation_deg": {
+            "type": "number"
+          },
+          "relative_to": {
+            "type": "string"
+          },
+          "free": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "x",
+                "y",
+                "z",
+                "rotation"
+              ]
+            }
+          },
+          "origin": {
+            "type": "object",
+            "required": [
+              "generator",
+              "files",
+              "inputs"
+            ],
+            "properties": {
+              "generator": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "inputs": {
+                "type": "string"
+              }
+            }
+          },
+          "detached_from": {
+            "type": "object",
+            "required": [
+              "generator",
+              "files",
+              "inputs"
+            ],
+            "properties": {
+              "generator": {
+                "type": "string"
+              },
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "inputs": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

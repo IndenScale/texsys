@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "suite": "hvac-dynamic-station-requirements",
+  "budgets": [
+    {
+      "id": "BUD-LOAD-TEMP",
+      "metric": "ColdStation.LOAD-01.outlet_temperature_c",
+      "operator": "<=",
+      "limit": 12.0,
+      "unit": "degC",
+      "warn_margin_pct": 10.0,
+      "description": "负载侧供水出口温度上限（概念阶跃及调速工况）"
+    },
+    {
+      "id": "BUD-CHILLER-MIN-TEMP",
+      "metric": "ColdStation.CH-01#chilled.outlet_temperature_c",
+      "operator": ">=",
+      "limit": 4.0,
+      "unit": "degC",
+      "warn_margin_pct": 10.0,
+      "description": "冷机蒸发器出口防冻下限"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-HVAC-001",
+      "title": "SDL 模型形式检查与端口拓扑一致",
+      "source_ref": "SDL Formal Contract",
+      "tier": "fast",
+      "priority": "mandatory",
+      "objects": ["ColdStation"],
+      "verification": {
+        "kind": "formal-check"
+      }
+    },
+    {
+      "id": "REQ-HVAC-002",
+      "title": "负荷阶跃工况下负载出口温度不超过 12 degC",
+      "source_ref": "ASHRAE TC 9.9 / Concept Spec §3.1",
+      "tier": "pr",
+      "priority": "mandatory",
+      "objects": ["ColdStation.LOAD-01", "ColdStation.CH-01"],
+      "budget_id": "BUD-LOAD-TEMP",
+      "verification": {
+        "kind": "engineering-check",
+        "adapter": "hvac:capacity-change",
+        "check_id": "hvac:assertion:ColdStation.LOAD-01.outlet_temperature_c:0"
+      }
+    },
+    {
+      "id": "REQ-HVAC-003",
+      "title": "负荷阶跃工况下冷机供水温度不低于 4 degC",
+      "source_ref": "Chiller Freeze Protection §2.4",
+      "tier": "pr",
+      "priority": "mandatory",
+      "objects": ["ColdStation.CH-01"],
+      "budget_id": "BUD-CHILLER-MIN-TEMP",
+      "verification": {
+        "kind": "engineering-check",
+        "adapter": "hvac:capacity-change",
+        "check_id": "hvac:assertion:ColdStation.CH-01#chilled.outlet_temperature_c:1"
+      }
+    },
+    {
+      "id": "REQ-HVAC-004",
+      "title": "概念阶段冷站方案评审纪要已签核归档",
+      "source_ref": "Concept Review Gate",
+      "tier": "pr",
+      "priority": "mandatory",
+      "objects": ["ColdStation"],
+      "verification": {
+        "kind": "manual-signoff",
+        "artifact": "assets/reviews/concept-review.md",
+        "reviewer": "Example Concept Reviewer",
+        "evidence_digest": "sha256:ee2517e0ec7841f8c67ea4190b533b7ac1b757b14f30c743dd5d650553e07290"
+      }
+    },
+    {
+      "id": "REQ-HVAC-005",
+      "title": "水泵调速夜间瞬态回归工况负载温度受控",
+      "source_ref": "Nightly Transient Regression §4.1",
+      "tier": "nightly",
+      "priority": "mandatory",
+      "objects": ["ColdStation.LOAD-01", "ColdStation.P-CHW-01"],
+      "budget_id": "BUD-LOAD-TEMP",
+      "verification": {
+        "kind": "scenario",
+        "scenario": "assets/scenarios/pump-speed.json",
+        "backend": "scipy",
+        "variable": "ColdStation.LOAD-01.outlet_temperature_c"
+      }
+    },
+    {
+      "id": "REQ-HVAC-006",
+      "title": "负荷阶跃夜间完整热力瞬态回归通过",
+      "source_ref": "Nightly Transient Regression §4.2",
+      "tier": "nightly",
+      "priority": "mandatory",
+      "objects": ["ColdStation"],
+      "verification": {
+        "kind": "scenario",
+        "scenario": "assets/scenarios/load-step.json",
+        "backend": "scipy"
+      }
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "name": "texsys-vscode",
+  "displayName": "Texsys System Design Automation",
+  "description": "Thin protocol client for texsys: LSP 3.17 dual-anchored diagnostics & PEX hints, native Tasks, MCP integration, JSON Schemas, and ViewBridge artifact preview for VS Code and Antigravity IDE.",
+  "version": "0.1.1",
+  "publisher": "indenscale",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Visualization"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "workspaceContains:texsys.toml",
+    "onCommand:texsys.runTask",
+    "onCommand:texsys.refreshDiagnostics",
+    "onCommand:texsys.syncIdeConfigs",
+    "onCommand:texsys.exportSarif",
+    "onCommand:texsys.semanticDiff",
+    "onCommand:texsys.refreshDesignIndex",
+    "onCommand:texsys.openRackPlanner",
+    "onView:texsys.libraryView",
+    "onView:texsys.instancesView",
+    "onTaskType:texsys",
+    "onCustomEditor:texsys.artifactPreview",
+    "onCustomEditor:texsys.layoutEditor"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Texsys",
+      "properties": {
+        "texsys.executablePath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional explicit path to the texsys CLI executable. When empty, resolves .venv/bin/texsys, PATH, or `uv run texsys`."
+        },
+        "texsys.enableLsp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable the Texsys Language Server (LSP 3.17) for dual-anchored diagnostics, hover, PEX inlay hints, and CodeLens."
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          "*.sdl.json"
+        ],
+        "url": "./schemas/sdl.schema.json"
+      },
+      {
+        "fileMatch": [
+          "*.placement.json"
+        ],
+        "url": "./schemas/placement.schema.json"
+      },
+      {
+        "fileMatch": [
+          "*.routing.json"
+        ],
+        "url": "./schemas/routing.schema.json"
+      },
+      {
+        "fileMatch": [
+          "*.intent.json"
+        ],
+        "url": "./schemas/intent.schema.json"
+      },
+      {
+        "fileMatch": [
+          "*.ir.json"
+        ],
+        "url": "./schemas/ir.schema.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "texsys.runTask",
+        "title": "Texsys: Run Verification / Build Task"
+      },
+      {
+        "command": "texsys.refreshDiagnostics",
+        "title": "Texsys: Refresh Dual-Anchored Diagnostics"
+      },
+      {
+        "command": "texsys.syncIdeConfigs",
+        "title": "Texsys: Sync VS Code Tasks, Launch & MCP Configs"
+      },
+      {
+        "command": "texsys.exportSarif",
+        "title": "Texsys: Export SARIF 2.1.0 Diagnostics"
+      },
+      {
+        "command": "texsys.semanticDiff",
+        "title": "Texsys: Show Engineering Semantic Diff (vs HEAD)"
+      },
+      {
+        "command": "texsys.refreshDesignIndex",
+        "title": "Texsys: Refresh Template Library & Instances"
+      },
+      {
+        "command": "texsys.openRackPlanner",
+        "title": "Texsys: Open Rack Planner Workbench"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "texsys",
+          "title": "Texsys Design",
+          "icon": "$(circuit-board)"
+        }
+      ]
+    },
+    "views": {
+      "texsys": [
+        {
+          "id": "texsys.libraryView",
+          "name": "Template Library"
+        },
+        {
+          "id": "texsys.instancesView",
+          "name": "Project Instances"
+        }
+      ]
+    },
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "texsys.mcpServer",
+        "label": "Texsys System Design Automation (MCP)"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "texsys",
+        "required": [
+          "taskId"
+        ],
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "description": "Canonical task id from `texsys run --list`."
+          }
+        }
+      }
+    ],
+    "problemMatchers": [
+      {
+        "name": "texsys",
+        "owner": "texsys",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^\\[(tier[123])/(error|warning|info|hint)\\]\\s+(\\S+)\\s+([^:\\s]+)(?::(\\d+)(?::(\\d+))?)?(?:\\s+\\[[^\\]]*\\])?:\\s+(.+)$",
+          "severity": 2,
+          "code": 3,
+          "file": 4,
+          "line": 5,
+          "column": 6,
+          "message": 7
+        }
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "texsys.artifactPreview",
+        "displayName": "Texsys Engineering Preview",
+        "selector": [
+          {
+            "filenamePattern": "*.usda"
+          },
+          {
+            "filenamePattern": "*.drawio"
+          },
+          {
+            "filenamePattern": "*.svg"
+          }
+        ],
+        "priority": "option"
+      },
+      {
+        "viewType": "texsys.layoutEditor",
+        "displayName": "Texsys Layout Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.placement.json"
+          }
+        ],
+        "priority": "option"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node package-vsix.mjs"
+  }
+}

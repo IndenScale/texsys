@@ -174,6 +174,8 @@ def _classify_command(command: str, label: str) -> tuple[str, str]:
     return "DRC", "physical-verification"
   if "diagnostics" in joined:
     return "DIAG", "physical-verification"
+  if "requirements" in joined:
+    return "REQ", "physical-verification"
   if "texsys build" in joined:
     return "BUILD", "physical-verification"
   if "texsys check" in joined:
@@ -464,6 +466,48 @@ def _discover_auto_tasks(root: Path) -> list[RunTask]:
       (f"{project.build}/diagnostics.sarif",),
     )
 
+    src_check_dir = root / project.source
+    has_requirements = src_check_dir.is_dir() and (
+      (src_check_dir / "requirements.json").is_file() or any(src_check_dir.rglob("*.requirements.json"))
+    )
+    if has_requirements:
+      add(
+        "auto:req:trace",
+        "Requirements Trace (read-only)",
+        "physical-verification",
+        "REQ",
+        ("texsys", "requirements", "trace"),
+        "对照既有构建、校核与仿真证据生成需求双向追踪矩阵与预算裕量表",
+        (f"{project.build}/reports/requirements-trace.json", f"{project.build}/reports/requirements-trace.md"),
+      )
+      add(
+        "auto:req:verify:fast",
+        "Requirements Fast Gate (profile=fast)",
+        "physical-verification",
+        "REQ",
+        ("texsys", "requirements", "verify", "--profile", "fast"),
+        "执行快检层需求门禁（适合本地 pre-commit Hook）",
+        (f"{project.build}/reports/requirements-trace.json",),
+      )
+      add(
+        "auto:req:verify:pr",
+        "Requirements PR Gate (profile=pr)",
+        "physical-verification",
+        "REQ",
+        ("texsys", "requirements", "verify", "--profile", "pr"),
+        "执行 PR 合并层需求与性能预算门禁",
+        (f"{project.build}/reports/requirements-trace.json", f"{project.build}/reports/requirements-trace.md"),
+      )
+      add(
+        "auto:req:verify:nightly",
+        "Requirements Nightly Regression (profile=nightly)",
+        "simulation",
+        "SIM",
+        ("texsys", "requirements", "verify", "--profile", "nightly"),
+        "执行全量需求与瞬态/故障工况夜间回归测试",
+        (f"{project.build}/reports/requirements-trace.json", f"{project.build}/reports/requirements-trace.md"),
+      )
+
     for target in _extract_manifest_targets(root):
       badge, category = _classify_target(target)
       add(
@@ -731,6 +775,7 @@ def generate_github_workflow(root: Path) -> str:
   resolved = root.expanduser().resolve()
   project = inspect_project(resolved)
   project_name = project.name if project else resolved.name
+  src_dir = project.source if project else "src"
   build_dir = project.build if project else "build"
   return f"""name: Texsys Design Verification ({project_name})
 
@@ -765,6 +810,16 @@ jobs:
       - name: Deterministic build & deliverables
         run: uv run texsys build
 
+      - name: Verify PR requirements & performance budgets
+        run: |
+          if [ -f {src_dir}/requirements.json ] || [ -n "$(find {src_dir} -name '*.requirements.json' -print -quit 2>/dev/null)" ]; then
+            uv run texsys requirements verify --profile pr --junit {build_dir}/reports/requirements-pr.junit.xml
+          fi
+
+      - name: Append requirements traceability summary
+        if: always() && hashFiles('{build_dir}/reports/requirements-trace.md') != ''
+        run: cat {build_dir}/reports/requirements-trace.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Export SARIF 2.1.0 diagnostics
         if: always()
         run: uv run texsys diagnostics --format sarif -o {build_dir}/diagnostics.sarif
@@ -789,11 +844,144 @@ jobs:
 """
 
 
+def generate_nightly_workflow(root: Path) -> str:
+  """Generate a scheduled Nightly GitHub Actions simulation & requirements regression workflow."""
+  resolved = root.expanduser().resolve()
+  project = inspect_project(resolved)
+  project_name = project.name if project else resolved.name
+  src_dir = project.source if project else "src"
+  build_dir = project.build if project else "build"
+  return f"""name: Texsys Nightly Regression ({project_name})
+
+on:
+  schedule:
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  nightly-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python / uv
+        uses: astral-sh/setup-uv@v5
+
+      - name: Verify dependency lock (when present)
+        run: |
+          if [ -f texsys.lock ]; then
+            uv run texsys lock --check
+          fi
+
+      - name: Formal check & static rules
+        run: uv run texsys check
+
+      - name: Deterministic build & deliverables
+        run: uv run texsys build
+
+      - name: Nightly requirements & simulation regression
+        run: |
+          if [ -f {src_dir}/requirements.json ] || [ -n "$(find {src_dir} -name '*.requirements.json' -print -quit 2>/dev/null)" ]; then
+            uv run texsys requirements verify --profile nightly --junit {build_dir}/reports/requirements-nightly.junit.xml
+          fi
+
+      - name: Append nightly traceability summary
+        if: always() && hashFiles('{build_dir}/reports/requirements-trace.md') != ''
+        run: cat {build_dir}/reports/requirements-trace.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Export SARIF 2.1.0 diagnostics
+        if: always()
+        run: uv run texsys diagnostics --format sarif -o {build_dir}/diagnostics.sarif
+
+      - name: Upload nightly regression artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: texsys-nightly-evidence
+          path: |
+            {build_dir}/build.json
+            {build_dir}/diagnostics.json
+            {build_dir}/diagnostics.sarif
+            {build_dir}/reports/
+            {build_dir}/tests/
+"""
+
+
+def generate_git_hooks(root: Path) -> dict[str, str]:
+  """Generate fast local Git hooks; heavy simulations stay in PR/Nightly CI."""
+  resolved = root.expanduser().resolve()
+  project = inspect_project(resolved)
+  src_dir = project.source if project else "src"
+  runner_snippet = (
+    'if command -v texsys >/dev/null 2>&1; then\n'
+    '  TEXSYS=(texsys)\n'
+    'elif command -v uv >/dev/null 2>&1; then\n'
+    '  TEXSYS=(uv run --locked texsys)\n'
+    'else\n'
+    '  TEXSYS=(python3 -m texsys)\n'
+    'fi\n'
+  )
+  pre_commit = f"""#!/usr/bin/env bash
+set -euo pipefail
+
+# Fast local gate only (< 5s). Heavy builds and transient/CFD simulations run in PR & Nightly CI.
+{runner_snippet}
+if [ -f texsys.lock ]; then
+  "${{TEXSYS[@]}}" lock --check
+fi
+
+"${{TEXSYS[@]}}" check
+
+if [ -f {src_dir}/requirements.json ] || [ -n "$(find {src_dir} -name '*.requirements.json' -print -quit 2>/dev/null)" ]; then
+  "${{TEXSYS[@]}}" requirements verify --profile fast
+fi
+"""
+  pre_push = f"""#!/usr/bin/env bash
+set -euo pipefail
+
+# PR-tier local gate before push. Full nightly/fault simulation matrix runs in Nightly CI.
+{runner_snippet}
+"${{TEXSYS[@]}}" check
+
+if [ -f {src_dir}/requirements.json ] || [ -n "$(find {src_dir} -name '*.requirements.json' -print -quit 2>/dev/null)" ]; then
+  "${{TEXSYS[@]}}" requirements verify --profile pr
+fi
+"""
+  return {
+    ".githooks/pre-commit": pre_commit,
+    ".githooks/pre-push": pre_push,
+  }
+
+
+def generate_vscode_mcp_config(root: Path) -> dict[str, Any]:
+  """Generate standard .vscode/mcp.json (VS Code / Antigravity MCP server declaration)."""
+  root.expanduser().resolve()
+  return {
+    "servers": {
+      "texsys": {
+        "type": "stdio",
+        "command": "texsys",
+        "args": ["mcp", "-p", "${workspaceFolder}"],
+        "cwd": "${workspaceFolder}",
+      }
+    },
+    "inputs": [],
+  }
+
+
 def sync_ide_configs(
   root: Path,
   *,
   vscode: bool = True,
   github_actions: bool = False,
+  nightly: bool = False,
+  git_hooks: bool = False,
+  mcp: bool = False,
   force: bool = False,
 ) -> dict[str, Any]:
   """Write standard cross-IDE and CI configuration files without overwriting unless forced."""
@@ -804,21 +992,33 @@ def sync_ide_configs(
   written: list[str] = []
   skipped: list[str] = []
 
-  def write_file(rel_path: str, content: str) -> None:
+  def write_file(rel_path: str, content: str, *, executable: bool = False) -> None:
     target = resolved / rel_path
     if target.exists() and not force:
       skipped.append(rel_path)
       return
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(content, encoding="utf-8")
+    if executable:
+      target.chmod(0o755)
     written.append(rel_path)
 
   if vscode:
     write_file(".vscode/tasks.json", json.dumps(generate_vscode_tasks(resolved), ensure_ascii=False, indent=2) + "\n")
     write_file(".vscode/launch.json", json.dumps(generate_vscode_launch(resolved), ensure_ascii=False, indent=2) + "\n")
 
+  if mcp:
+    write_file(".vscode/mcp.json", json.dumps(generate_vscode_mcp_config(resolved), ensure_ascii=False, indent=2) + "\n")
+
   if github_actions:
     write_file(".github/workflows/texsys-verify.yml", generate_github_workflow(resolved))
+
+  if nightly:
+    write_file(".github/workflows/texsys-nightly.yml", generate_nightly_workflow(resolved))
+
+  if git_hooks:
+    for rel_hook, hook_script in generate_git_hooks(resolved).items():
+      write_file(rel_hook, hook_script, executable=True)
 
   return {"root": str(resolved), "written": written, "skipped": skipped}
 

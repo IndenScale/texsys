@@ -16,7 +16,10 @@ from texsys.formal import (
   check_sdl_sources,
 )
 from texsys.layouts import (
+  FREEDOMS,
+  LAYOUT_OPERATIONS,
   LAYOUT_SUFFIX,
+  STATES,
   LayoutEditError,
   apply_layout_operation,
   check_layout_schema,
@@ -24,6 +27,7 @@ from texsys.layouts import (
   check_layouts,
   inputs_digest,
   is_layout_source,
+  layout_files,
   merge_generated,
   owner,
 )
@@ -364,3 +368,180 @@ def apply_generation(path: Path, generator: str, plan: str) -> dict[str, Any]:
     result.update(applied=after is not None,
                   revision=canonical_digest(_input_digests(root, project.source, project.assets)))
     return result
+
+
+_SDL_OPERATION_DOCS: dict[str, str] = {
+  "create-design": "Create a new SDL source file with root component id.",
+  "declare-component": "Declare a component with ports and/or behavior in components.",
+  "add-instance": "Instantiate a declared or imported component inside the root component.",
+  "add-connection": "Add a named connection between two instance.port endpoints.",
+  "name-connection": "Assign an explicit id to an existing unnamed endpoint pair.",
+  "declare-net": "Declare a typed net grouping named connections.",
+  "set-net-members": "Replace the connection id list of an existing net.",
+  "import-component": "Import a component definition under an alias from another SDL file.",
+  "remove-instance": "Remove an instance (must have no remaining connections).",
+  "remove-connection": "Remove a named connection by id.",
+}
+
+_LAYOUT_OPERATION_DOCS: dict[str, str] = {
+  "create-layout": "Create a new .placement.json layout source for a component and frame.",
+  "place": "Set a fixed or partial placement record (position, rotation_deg, relative_to, free).",
+  "unplace": "Mark an instance as explicitly unplaced.",
+  "remove-placement": "Remove an instance placement record from the layout.",
+  "detach": "Detach a generator-owned placement record so manual edits are allowed.",
+}
+
+
+def list_editable_sources(path: Path) -> dict[str, Any]:
+  """List structured SDL and layout sources editable via semantic batch operations."""
+  root = path.expanduser().resolve()
+  project = inspect_project(root)
+  if project is None:
+    raise ProjectError("Initialize the project before inspecting editable design sources.")
+  source_root = root / project.source
+  sdl_files = sorted(
+    p for p in source_root.rglob("*.sdl.json")
+    if p.is_file() and p == p.resolve()
+  ) if source_root.is_dir() else []
+  placements = list(layout_files(root, project.source)) if source_root.is_dir() else []
+  revision = canonical_digest(_input_digests(root, project.source, project.assets))
+  sources = [
+    {"source": p.relative_to(source_root).as_posix(), "file": p.relative_to(root).as_posix(), "kind": "sdl"}
+    for p in sdl_files
+  ] + [
+    {"source": p.relative_to(source_root).as_posix(), "file": p.relative_to(root).as_posix(), "kind": "layout"}
+    for p in placements
+  ]
+  return {"revision": revision, "source_dir": project.source, "sources": sources}
+
+
+def design_edit_capabilities(path: Path | None = None) -> dict[str, Any]:
+  """Return canonical semantic edit operation contracts for SDL and layout sources."""
+  payload: dict[str, Any] = {
+    "version": 1,
+    "request_envelope": {
+      "version": 1,
+      "source": "<relative .sdl.json or .placement.json inside src/>",
+      "revision": "<sha256 digest from read_design or list_editable_sources>",
+      "operations": [{"op": "<operation name>", "...": "<required fields>"}],
+    },
+    "sdl_operations": [
+      {
+        "op": op_name,
+        "required_fields": sorted(fields),
+        "description": _SDL_OPERATION_DOCS.get(op_name, ""),
+      }
+      for op_name, fields in sorted(_OPERATIONS.items())
+    ],
+    "layout_operations": [
+      {
+        "op": op_name,
+        "required_fields": sorted(fields),
+        "description": _LAYOUT_OPERATION_DOCS.get(op_name, ""),
+      }
+      for op_name, fields in sorted(LAYOUT_OPERATIONS.items())
+    ],
+    "layout_placement_states": list(STATES),
+    "layout_freedoms": list(FREEDOMS),
+  }
+  if path is not None:
+    resolved = path.expanduser().resolve()
+    if inspect_project(resolved) is not None:
+      info = list_editable_sources(resolved)
+      payload["revision"] = info["revision"]
+      payload["source_dir"] = info["source_dir"]
+      payload["editable_sources"] = info["sources"]
+  return payload
+
+
+def apply_edit_checked(
+  path: Path,
+  source: str,
+  operations: list[dict[str, Any]],
+  *,
+  revision: str | None = None,
+  dry_run: bool = False,
+  tiers: tuple[str, ...] = ("tier1", "tier2", "tier3"),
+) -> dict[str, Any]:
+  """Plan, optionally apply, and immediately return diagnostic deltas + agent feedback.
+
+  Never writes to disk if schema/semantic validation fails.
+  """
+  from texsys.diagnostics import collect_project_diagnostics, diagnostics_to_agent_feedback
+
+  root = path.expanduser().resolve()
+  if inspect_project(root) is None:
+    raise ProjectError("Initialize the project before editing a design.")
+  if not isinstance(operations, list) or not operations:
+    raise ProjectError("operations must be a non-empty list of semantic edit objects.")
+
+  _, _, current_revision = _inputs(root, source)
+  base_revision = revision if isinstance(revision, str) and revision else current_revision
+  request = {
+    "version": 1,
+    "source": source,
+    "revision": base_revision,
+    "operations": operations,
+  }
+
+  before_diags = collect_project_diagnostics(root, tiers=tiers)
+  before_keys = {
+    (d.tier, d.rule_id, d.file, d.anchor.entity_id if d.anchor and d.anchor.entity_id else "", d.message): d
+    for d in before_diags
+  }
+
+  preview = plan_edit(root, request)
+  if preview["status"] != "pass":
+    return {
+      "status": preview["status"],
+      "applied": False,
+      "dry_run": dry_run,
+      "file": preview["file"],
+      "revision": preview["revision"],
+      "diff": preview["diff"],
+      "plan": preview["plan"],
+      "plan_diagnostics": preview["diagnostics"],
+      "diagnostic_delta": {
+        "before_count": len(before_diags),
+        "after_count": len(before_diags),
+        "resolved_count": 0,
+        "introduced_count": 0,
+        "resolved_rules": [],
+        "introduced_rules": [],
+      },
+      "agent_feedback": diagnostics_to_agent_feedback(root, before_diags),
+    }
+
+  applied_result: dict[str, Any]
+  if dry_run:
+    applied_result = {**preview, "applied": False}
+  else:
+    applied_result = apply_edit(root, request, preview["plan"])
+
+  after_diags = collect_project_diagnostics(root, tiers=tiers)
+  after_keys = {
+    (d.tier, d.rule_id, d.file, d.anchor.entity_id if d.anchor and d.anchor.entity_id else "", d.message): d
+    for d in after_diags
+  }
+  resolved = [before_keys[k] for k in before_keys if k not in after_keys]
+  introduced = [after_keys[k] for k in after_keys if k not in before_keys]
+
+  return {
+    "status": applied_result["status"],
+    "applied": bool(applied_result.get("applied", False)),
+    "dry_run": dry_run,
+    "file": applied_result["file"],
+    "revision": applied_result["revision"],
+    "diff": applied_result["diff"],
+    "plan": applied_result["plan"],
+    "plan_diagnostics": applied_result["diagnostics"],
+    "diagnostic_delta": {
+      "before_count": len(before_diags),
+      "after_count": len(after_diags),
+      "resolved_count": len(resolved),
+      "introduced_count": len(introduced),
+      "resolved_rules": sorted({d.rule_id for d in resolved}),
+      "introduced_rules": sorted({d.rule_id for d in introduced}),
+    },
+    "agent_feedback": diagnostics_to_agent_feedback(root, after_diags),
+  }

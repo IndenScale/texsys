@@ -30,10 +30,26 @@ inputs:
     description: "Run PEX parasitic extraction if routing sources exist"
     required: false
     default: "false"
+  run-requirements:
+    description: "Run requirements traceability and budget checks: true, false, or auto"
+    required: false
+    default: "false"
+  requirements-profile:
+    description: "Requirements verification profile (fast, pr, nightly, all)"
+    required: false
+    default: "pr"
+  junit-file:
+    description: "Optional JUnit XML output path (relative to project-path) for requirements verification"
+    required: false
+    default: ""
   sarif-file:
     description: "Output path (relative to project-path) for SARIF 2.1.0 diagnostics"
     required: false
     default: "build/diagnostics.sarif"
+  diff-base:
+    description: "Optional Git base ref (e.g. origin/main) to emit a semantic diff in GITHUB_STEP_SUMMARY"
+    required: false
+    default: ""
   write-summary:
     description: "Write a Markdown verification summary to GITHUB_STEP_SUMMARY"
     required: false
@@ -61,7 +77,11 @@ runs:
         RUN_BUILD: ${{ inputs.run-build }}
         BUILD_TARGETS: ${{ inputs.targets }}
         RUN_PEX: ${{ inputs.run-pex }}
+        RUN_REQUIREMENTS: ${{ inputs.run-requirements }}
+        REQ_PROFILE: ${{ inputs.requirements-profile }}
+        JUNIT_FILE: ${{ inputs.junit-file }}
         SARIF_FILE: ${{ inputs.sarif-file }}
+        DIFF_BASE: ${{ inputs.diff-base }}
         WRITE_SUMMARY: ${{ inputs.write-summary }}
       run: |
         set -uo pipefail
@@ -90,6 +110,23 @@ runs:
           $TEXSYS_CMD pex extract -p "$TEXSYS_PROJECT" || { exit_code=$?; status="fail"; }
         fi
 
+        should_run_req="false"
+        if [ "$RUN_REQUIREMENTS" = "true" ]; then
+          should_run_req="true"
+        elif [ "$RUN_REQUIREMENTS" = "auto" ]; then
+          if [ -f "$TEXSYS_PROJECT/src/requirements.json" ] || [ -n "$(find "$TEXSYS_PROJECT/src" -name '*.requirements.json' -print -quit 2>/dev/null)" ]; then
+            should_run_req="true"
+          fi
+        fi
+
+        if [ "$should_run_req" = "true" ] && [ "$exit_code" -eq 0 ]; then
+          req_args=(--profile "$REQ_PROFILE")
+          if [ -n "$JUNIT_FILE" ]; then
+            req_args+=(--junit "$JUNIT_FILE")
+          fi
+          $TEXSYS_CMD requirements verify -p "$TEXSYS_PROJECT" "${req_args[@]}" || { exit_code=$?; status="fail"; }
+        fi
+
         sarif_path="$TEXSYS_PROJECT/$SARIF_FILE"
         $TEXSYS_CMD diagnostics -p "$TEXSYS_PROJECT" --format sarif -o "$SARIF_FILE" || diag_code=$?
         diag_code="${diag_code:-0}"
@@ -114,6 +151,14 @@ runs:
             echo "- **Project**: \`$TEXSYS_PROJECT\`"
             echo "- **Status**: \`$status\` (exit code \`$exit_code\`)"
             echo "- **SARIF**: \`$sarif_path\`"
+            if [ -f "$TEXSYS_PROJECT/build/reports/requirements-trace.md" ]; then
+              echo ""
+              cat "$TEXSYS_PROJECT/build/reports/requirements-trace.md"
+            fi
+            if [ -n "$DIFF_BASE" ]; then
+              echo ""
+              $TEXSYS_CMD diff -p "$TEXSYS_PROJECT" --base "$DIFF_BASE" --format markdown || true
+            fi
           } >> "$GITHUB_STEP_SUMMARY"
         fi
 

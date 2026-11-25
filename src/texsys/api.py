@@ -11,6 +11,7 @@ from texsys.formal import check_project as check, lint_project as lint
 from texsys.project import ProjectError
 from texsys.project_operations import run_project_operation
 from texsys.registry import pack_package, package_details, publish_package, search_packages
+from texsys.requirements import trace_requirements, verify_requirements
 from texsys.package_tests import test_capability_package
 
 __all__ = [
@@ -19,5 +20,6 @@ __all__ = [
   "inspect_engineering", "run_engineering",
   "add_registry_dependency", "apply_dependency_change", "dependency_status", "plan_dependency_change",
   "pack_package", "package_details", "publish_package", "search_packages", "test_capability_package",
+  "trace_requirements", "verify_requirements",
   "run_project_operation", "apply_generation", "plan_generation", "load_project_layout", "resolve_poses",
 ]

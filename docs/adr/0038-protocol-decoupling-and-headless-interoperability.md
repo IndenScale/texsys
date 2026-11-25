@@ -1,4 +1,4 @@
-# ADR-0038：协议解耦与无界面互操作架构（LSP、Tasks/DAP、CI/SARIF 与 MCP）
+# ADR-0038：协议解耦与无界面互操作架构（LSP、Tasks、CI/SARIF、MCP 与 ViewBridge）
 
 - 状态：已接受
 - 日期：2026-11-21
@@ -33,7 +33,7 @@ Tex Studio 作为面向复杂物理系统工程师的一体化桌面工作台，
 
 - **任务发现下沉到内核**：新增 `texsys run --list --json` 与 `texsys run <task-id>`，由 Python 内核权威解析 `texsys.toml`、场景文件、路由文件、综合意图、FMU 以及工作区 `.vscode/tasks.json` / `.vscode/launch.json`，输出统一任务清单并按相同命令执行，消除前端与 CLI 漂移。
 - **构建与验证任务以 `.vscode/tasks.json` 为零扩展互操作基准**：通过 `texsys ide sync --vscode` 生成标准 `version: "2.0.0"`、`type: "shell"` 且带 `problemMatcher` 的 `.vscode/tasks.json`。在未安装任何专用扩展的 VS Code 或 Antigravity IDE 中即可直接运行检查、构建、PEX 与综合，并将错误送入原生 Problems 面板。
-- **`launch.json` 严格回归 DAP 语义**：常规调试配置生成标准 `debugpy`（`module: "texsys"`）条目，直接兼容通用 Python 调试扩展；未来若提供仿真步进与变量监视调试，须通过独立标准 DAP 适配器（`texsys dap`）承接，不得把仅 Tex Studio 认识的私有类型作为跨 IDE 唯一入口。
+- **`launch.json` 调试与仿真可观测性边界**：常规 `.vscode/launch.json` 调试配置仅生成标准 `debugpy`（`module: "texsys"`）条目，专门用于调试 Python 求解器、规则包与综合算法源码。**明确不维护自研 DAP 适配器（`texsys dap`）承担物理仿真可观测性**：DAP 原生的命令式代码行断点、调用栈与单点状态快照心智模型，与声明式 ODE/DAE 变步长瞬态求解、稳态代数/PEX 提取及多物理场（CFD/FEA）求解机制严重错位；仿真可观测性统一由结构化轨迹与守恒证据产物、求解进度/残差遥测流、宿主无关 `ViewBridge` 波形/2D/3D 视图及双锚定诊断（LSP/SARIF/MCP）承接。
 
 ### 4. CI / DevOps 互操作协议（GitHub Actions、SARIF 2.1.0 与 JUnit）
 

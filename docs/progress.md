@@ -4,6 +4,16 @@
 
 > 本地实现与执行证据，不代表已发布产品或真实工程接受。当前范围见 [范围契约](scope.md)，完整目标与新增闭环验收见 [工程 POC 台账](engineering-poc.md)。历史验证保留原日期，不自动覆盖后续版本。
 
+## 厂商公开资料 PDK 建族与架构边界确立（2026-11-21）
+
+依据 [ADR-0039](adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md)，正式确立“**通用内核面向所有大型工业综合体、近期全力聚焦 AIDC、远期再探索晶圆厂等其他工业综合体**”的演进策略，并完成首批基于厂商公开技术资料标定的多视图 PDK 标准单元包落地与双循环综合实测：
+
+| 能力 | 本轮实现证据 | 适用边界与未完成项 |
+| :--- | :--- | :--- |
+| 通用范式与近期聚焦 ADR | 新增 [ADR-0039](adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md) 并更新 [ADR 索引](adr/README.md)，明确内核领域中立红线、近期 AIDC 聚焦顺序、Foundry 远期延后原则及厂商公开资料建族溯源纪律 | 远期工业综合体验证（如 Foundry）待 AIDC 端到端闭环打穿后复审 |
+| 厂商公开资料 PDK 标准单元包 | 新增独立组件包 [aidc-vendor-pdk](../packages/aidc-vendor-pdk/README.md)，交付覆盖“中压备电→干式变→UPS→母线槽→液冷超节点与 AI 交换机→CDU→磁悬浮冷机→变频水泵→闭式冷却塔”全链路的 **12 个**全视图（LEF + Symbol + Behavior + Liberty `.lib`）标准单元：`nvidia-gb300-nvl72-rack`、`nvidia-sn5610-switch`、`nvidia-sn2201-oob-switch`、`nvidia-gb300-dual-su-pod`、`vertiv-liebert-xdu1350-cdu`、`york-yz-600rt-chiller`、`bac-fxv-1218-cooling-tower`、`grundfos-nk150-250-pump`、`schneider-galaxy-vl-500kw-ups`、`schneider-trihal-2500kva-transformer`、`schneider-canalis-ktc1600-busway`、`cummins-c2750d5-genset` | 数据全部取自公开发布的厂商参考架构、技术目录、ENERGY STAR 认证与 EU 2019/1783 / IEC 60076-11 / AHRI 550/590 / CTI STD-201 / EN 733 公开标准（`calibrated-reference`）；真实 OpenModelica 导出复杂 `.fmu` 与项目实测校准待续建 |
+| 带立柱障碍的自由 P&R 布局与正交 A\* 路由 | 新增 [pnr.py](../packages/datacenter/src/texsys_datacenter/pnr.py) 并接入 [synthesis.py](../packages/datacenter/src/texsys_datacenter/synthesis.py)，支持在真实带柱/井道/禁区场地中自动切片避柱排布机柜与 CDU、强制 0 碰撞 AABB DRC 门禁、执行避障正交 A\* 三维管线/母排路由并导出 `recommended-layout.usda`（含混凝土立柱与三维路由实体）及标准 PEX `recommended-routing.json`；完成 GB300 4 柱场地（192 组评估、签核 `CAND-0143`、PUE 1.1577）与韶关 407 真实 4 柱 132 柜机房（648 组评估、慢循环淘汰 5 组、签核 `CAND-0101`）双项目实测 | 当前支持任意矩形障碍与多行正交走廊路由；斜向异形边界（L/U 型机房多边形）与多楼层跨层竖井路由待扩展 |
+
 ## 多视图灰盒 PDK、闭环 PID 协同仿真与 AIDC 双循环综合（2026-11-21）
 
 在静态签核底座（LVS / PEX 寄生提取 / Post-Layout 反注 / 3D CAE 叠加，提交 `8a735ae`）之上，本轮推进了面向 AIDC 紧耦合系统的四项核心能力，并完成主仓示例与第二真实机房算例的双项目验证：

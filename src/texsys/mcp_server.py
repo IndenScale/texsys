@@ -16,9 +16,16 @@ from typing import Any, BinaryIO
 from texsys.diagnostics import (
   DIAGNOSTICS_SCHEMA_VERSION,
   collect_project_diagnostics,
+  diagnostics_to_agent_feedback,
   diagnostics_to_sarif,
 )
-from texsys.editing import apply_edit, plan_edit, read_design
+from texsys.editing import (
+  apply_edit,
+  apply_edit_checked,
+  design_edit_capabilities,
+  plan_edit,
+  read_design,
+)
 from texsys.pex import load_pex_artifacts
 from texsys.project import ProjectError, inspect_project
 from texsys.runner import RUNNER_SCHEMA_VERSION, discover_project_tasks, run_project_task
@@ -55,8 +62,8 @@ def _tool_definitions() -> list[dict[str, Any]]:
           },
           "format": {
             "type": "string",
-            "enum": ["json", "sarif"],
-            "description": "Output schema format (default: json).",
+            "enum": ["json", "sarif", "agent"],
+            "description": "Output schema format (default: json; use 'agent' for actionable fix targets & freedoms).",
           },
         },
         "additionalProperties": False,
@@ -137,6 +144,95 @@ def _tool_definitions() -> list[dict[str, Any]]:
         "additionalProperties": False,
       },
     },
+    {
+      "name": "texsys_scene_inspect",
+      "description": "Inspect a 3D OpenUSD (.usda) scene headlessly, returning object summary, prim paths, and CAE overlay metadata.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scene_file": {"type": "string", "description": "Workspace-relative path to the .usda scene file."},
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "required": ["scene_file"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_design_index",
+      "description": "Inspect project template library definitions, module manifests, instance tree, and layout sources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_semantic_diff",
+      "description": "Compute engineering semantic diff (SDL, IR, layouts, dependencies, diagnostics) against a Git base ref or snapshot directory.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "base": {"type": "string", "description": "Git base ref (default: HEAD)."},
+          "base_dir": {"type": "string", "description": "Optional snapshot directory relative to workspace root."},
+          "format": {"type": "string", "enum": ["json", "markdown"], "description": "Output format (default: json)."},
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_design_capabilities",
+      "description": "List editable SDL/layout sources (with current revision) and the exact semantic edit operation schemas.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_design_apply_and_check",
+      "description": "Closed-loop semantic edit: validate operations against SDL/layout rules, optionally apply atomically, and return diagnostic deltas with actionable agent feedback.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source": {"type": "string", "description": "Source path relative to src/ (e.g. system.sdl.json or layout.placement.json)."},
+          "operations": {
+            "type": "array",
+            "items": {"type": "object"},
+            "description": "Ordered list of semantic edit operations (see texsys_design_capabilities).",
+          },
+          "revision": {"type": "string", "description": "Optional expected input revision digest for optimistic concurrency."},
+          "dry_run": {"type": "boolean", "description": "If true, validate and preview diff without writing files (default: false)."},
+          "tiers": {
+            "type": "array",
+            "items": {"type": "string", "enum": ["tier1", "tier2", "tier3"]},
+            "description": "Diagnostic tiers to evaluate after edit (default: tier1, tier2, tier3).",
+          },
+          "path": {"type": "string", "description": "Optional project path."},
+        },
+        "required": ["source", "operations"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_requirements_verify",
+      "description": "Trace or verify declarative requirements and performance budgets across fast/pr/nightly profiles.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "profile": {"type": "string", "description": "Requirements profile (fast, pr, nightly, all, or custom)."},
+          "tier": {"type": "string", "enum": ["fast", "pr", "nightly"], "description": "Optional single-tier filter."},
+          "execute": {"type": "boolean", "description": "Run missing/stale verifiers before tracing (default: false)."},
+          "format": {"type": "string", "enum": ["json", "markdown"], "description": "Output format (default: json)."},
+        },
+        "additionalProperties": False,
+      },
+    },
   ]
 
 
@@ -182,6 +278,8 @@ class TexsysMcpServer:
       diags = collect_project_diagnostics(target_root, tiers=tiers)
       if fmt == "sarif":
         return diagnostics_to_sarif(diags)
+      if fmt == "agent":
+        return diagnostics_to_agent_feedback(target_root, diags)
       return {
         "schema_version": DIAGNOSTICS_SCHEMA_VERSION,
         "tiers": list(tiers),
@@ -239,6 +337,90 @@ class TexsysMcpServer:
         ],
       }
 
+    if name == "texsys_scene_inspect":
+      from texsys.studio.scene import ScenePreview
+
+      scene_file = str(arguments.get("scene_file") or "").strip()
+      if not scene_file:
+        raise ProjectError("scene_file is required.")
+      project = inspect_project(target_root)
+      build_dir = project.build if project is not None else "build"
+      data = ScenePreview(target_root, build_dir).read_file(scene_file, geometry_only=False)
+      objs = data.get("objects") or []
+      return {
+        "status": data.get("status"),
+        "path": data.get("path"),
+        "revision": data.get("revision"),
+        "object_count": len(objs),
+        "has_cae_overlay": bool(data.get("cae_overlay")),
+        "objects": [
+          {
+            "id": o.get("id"),
+            "name": o.get("name"),
+            "prim_path": o.get("prim_path"),
+            "semantic_ref": o.get("semantic_ref"),
+            "type": o.get("type"),
+            "facets": o.get("facets"),
+          }
+          for o in objs[:200]
+        ],
+      }
+
+    if name == "texsys_design_index":
+      from texsys.studio.library_sources import library_index
+
+      project = inspect_project(target_root)
+      if project is None:
+        raise ProjectError(f"Project is not initialized: {target_root}")
+      return library_index(target_root, project.source, [])
+
+    if name == "texsys_semantic_diff":
+      from texsys.semantic_diff import compute_semantic_diff, format_semantic_diff_markdown
+
+      base_ref = str(arguments.get("base") or "HEAD")
+      raw_base_dir = arguments.get("base_dir")
+      resolved_base_dir = self._resolve_root({"path": raw_base_dir}) if raw_base_dir else None
+      diff = compute_semantic_diff(target_root, base_ref=base_ref, base_dir=resolved_base_dir)
+      if str(arguments.get("format") or "json") == "markdown":
+        return {"markdown": format_semantic_diff_markdown(diff), "has_changes": diff["has_changes"]}
+      return diff
+
+    if name == "texsys_design_capabilities":
+      return design_edit_capabilities(target_root)
+
+    if name == "texsys_design_apply_and_check":
+      source = str(arguments.get("source") or "").strip()
+      operations = arguments.get("operations")
+      if not source or not isinstance(operations, list) or not operations:
+        raise ProjectError("source and non-empty operations array are required.")
+      raw_tiers = arguments.get("tiers") or ["tier1", "tier2", "tier3"]
+      tiers = tuple(str(t) for t in raw_tiers if str(t) in {"tier1", "tier2", "tier3"}) or ("tier1", "tier2", "tier3")
+      rev = arguments.get("revision")
+      return apply_edit_checked(
+        target_root,
+        source,
+        operations,
+        revision=str(rev) if isinstance(rev, str) and rev else None,
+        dry_run=bool(arguments.get("dry_run", False)),
+        tiers=tiers,
+      )
+
+    if name == "texsys_requirements_verify":
+      from texsys.requirements import format_requirements_markdown, verify_requirements
+
+      profile = arguments.get("profile")
+      tier = arguments.get("tier")
+      execute = bool(arguments.get("execute", False))
+      report = verify_requirements(
+        target_root,
+        profile=str(profile) if isinstance(profile, str) and profile else None,
+        tier=str(tier) if isinstance(tier, str) and tier else None,
+        execute=execute,
+      )
+      if str(arguments.get("format") or "json").lower() == "markdown":
+        return {"status": report["status"], "markdown": format_requirements_markdown(report), "summary": report["summary"]}
+      return report
+
     raise KeyError(f"Unknown MCP tool: {name}")
 
   def _list_resources(self) -> list[dict[str, Any]]:
@@ -253,6 +435,24 @@ class TexsysMcpServer:
         "uri": "texsys://project/tasks",
         "name": "Project Task Catalog",
         "description": "Canonical list of discovered verification, build, PEX, and SysDA tasks.",
+        "mimeType": "application/json",
+      },
+      {
+        "uri": "texsys://project/design-index",
+        "name": "Template Library & Instance Tree",
+        "description": "Indexed SDL component definitions, library modules, instances, and layouts.",
+        "mimeType": "application/json",
+      },
+      {
+        "uri": "texsys://project/edit-capabilities",
+        "name": "Semantic Edit Capabilities",
+        "description": "Editable SDL/layout sources (with revision) and exact semantic edit operation schemas.",
+        "mimeType": "application/json",
+      },
+      {
+        "uri": "texsys://project/requirements",
+        "name": "Requirements & Budget Traceability",
+        "description": "Current requirements traceability matrix and performance budget margins (JSON).",
         "mimeType": "application/json",
       },
     ]
@@ -305,6 +505,55 @@ class TexsysMcpServer:
         "count": len(tasks),
         "tasks": [t.as_dict() for t in tasks],
       }
+      return {
+        "contents": [
+          {
+            "uri": uri,
+            "mimeType": "application/json",
+            "text": json.dumps(payload, ensure_ascii=False, indent=2),
+          }
+        ]
+      }
+    if uri == "texsys://project/design-index":
+      from texsys.studio.library_sources import library_index
+
+      project = inspect_project(self.root)
+      if project is None:
+        raise ProjectError("Project is not initialized.")
+      payload = library_index(self.root, project.source, [])
+      return {
+        "contents": [
+          {
+            "uri": uri,
+            "mimeType": "application/json",
+            "text": json.dumps(payload, ensure_ascii=False, indent=2),
+          }
+        ]
+      }
+    if uri == "texsys://project/edit-capabilities":
+      payload = design_edit_capabilities(self.root)
+      return {
+        "contents": [
+          {
+            "uri": uri,
+            "mimeType": "application/json",
+            "text": json.dumps(payload, ensure_ascii=False, indent=2),
+          }
+        ]
+      }
+    if uri == "texsys://project/requirements":
+      from texsys.requirements import discover_requirements_files, trace_requirements
+
+      project = inspect_project(self.root)
+      if project is None:
+        raise ProjectError("Project is not initialized.")
+      trace_path = self.root / project.build / "reports" / "requirements-trace.json"
+      if discover_requirements_files(self.root, project.source):
+        payload = trace_requirements(self.root, write_reports=False)
+      elif trace_path.is_file():
+        payload = json.loads(trace_path.read_text(encoding="utf-8"))
+      else:
+        raise ProjectError("No requirements files or requirements-trace.json found in workspace.")
       return {
         "contents": [
           {

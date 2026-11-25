@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indenscale.github.io/texsys/schemas/sdl.schema.json",
+  "title": "Texsys SDL JSON Exchange Document",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "root",
+    "components"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "root": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Root component name."
+    },
+    "imports": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Map from alias to relative .sdl.json or @package/module path."
+    },
+    "components": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "ports": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "kind",
+                "direction"
+              ],
+              "properties": {
+                "kind": {
+                  "type": "string"
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "in",
+                    "out",
+                    "inout"
+                  ]
+                },
+                "media": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "instances": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "component"
+              ],
+              "properties": {
+                "component": {
+                  "type": "string"
+                },
+                "parameters": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string"
+                },
+                "to": {
+                  "type": "string"
+                },
+                "net": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "nets": {
+            "type": "object"
+          },
+          "behavior": {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "type": "string"
+              },
+              "state": {
+                "type": "string",
+                "enum": [
+                  "assumed",
+                  "failed",
+                  "known",
+                  "missing",
+                  "not-applicable",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

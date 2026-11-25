@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indenscale.github.io/texsys/schemas/intent.schema.json",
+  "title": "Texsys SysDA Dual-Loop Synthesis Intent (.intent.json)",
+  "type": "object",
+  "required": [
+    "project_name"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer"
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "it_load_mw": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "constraints": {
+      "type": "object"
+    },
+    "objectives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "search_space": {
+      "type": "object"
+    },
+    "fault_scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}
