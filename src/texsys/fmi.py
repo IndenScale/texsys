@@ -13,6 +13,7 @@ from abc import ABC, abstractmethod
 from collections import deque
 import ctypes
 from dataclasses import dataclass, field
+from graphlib import CycleError, TopologicalSorter
 import math
 from pathlib import Path
 import platform
@@ -385,6 +386,19 @@ class NativeFmi2Instance(GreyBoxComponent):
     self._lib.fmi2GetReal.argtypes = [ctypes.c_void_p, c_vr_p, ctypes.c_size_t, c_real_p]
     self._lib.fmi2GetReal.restype = ctypes.c_int
 
+    c_int_p = ctypes.POINTER(ctypes.c_int32)
+    c_bool_p = ctypes.POINTER(ctypes.c_int)
+    for sym, argtypes in (
+      ("fmi2SetInteger", [ctypes.c_void_p, c_vr_p, ctypes.c_size_t, c_int_p]),
+      ("fmi2GetInteger", [ctypes.c_void_p, c_vr_p, ctypes.c_size_t, c_int_p]),
+      ("fmi2SetBoolean", [ctypes.c_void_p, c_vr_p, ctypes.c_size_t, c_bool_p]),
+      ("fmi2GetBoolean", [ctypes.c_void_p, c_vr_p, ctypes.c_size_t, c_bool_p]),
+    ):
+      fn = getattr(self._lib, sym, None)
+      if fn is not None:
+        fn.argtypes = argtypes
+        fn.restype = ctypes.c_int
+
     self._lib.fmi2DoStep.argtypes = [ctypes.c_void_p, ctypes.c_double, ctypes.c_double, ctypes.c_int]
     self._lib.fmi2DoStep.restype = ctypes.c_int
 
@@ -414,17 +428,46 @@ class NativeFmi2Instance(GreyBoxComponent):
     if not mapping:
       return
     assert self._lib is not None and self._component is not None
-    vrs = []
-    vals = []
+    real_vrs: list[int] = []
+    real_vals: list[float] = []
+    int_vrs: list[int] = []
+    int_vals: list[int] = []
+    bool_vrs: list[int] = []
+    bool_vals: list[int] = []
     for var_name, val in mapping.items():
       if var_name not in self.description.variables:
         raise FmiError(f"Unknown FMU variable {var_name!r} on {self.name!r}.")
-      vrs.append(self.description.variables[var_name].value_reference)
-      vals.append(float(val))
-    n = len(vrs)
-    vr_arr = (ctypes.c_uint32 * n)(*vrs)
-    val_arr = (ctypes.c_double * n)(*vals)
-    self._check_status(self._lib.fmi2SetReal(self._component, vr_arr, n, val_arr), "fmi2SetReal")
+      var = self.description.variables[var_name]
+      if var.data_type in {"Integer", "Int32", "Int64"}:
+        int_vrs.append(var.value_reference)
+        int_vals.append(int(round(float(val))))
+      elif var.data_type == "Boolean":
+        bool_vrs.append(var.value_reference)
+        bool_vals.append(FMI2_TRUE if float(val) != 0.0 else FMI2_FALSE)
+      else:
+        real_vrs.append(var.value_reference)
+        real_vals.append(float(val))
+    if real_vrs:
+      n = len(real_vrs)
+      vr_arr = (ctypes.c_uint32 * n)(*real_vrs)
+      val_arr = (ctypes.c_double * n)(*real_vals)
+      self._check_status(self._lib.fmi2SetReal(self._component, vr_arr, n, val_arr), "fmi2SetReal")
+    if int_vrs:
+      fn = getattr(self._lib, "fmi2SetInteger", None)
+      if fn is None:
+        raise FmiError(f"FMU {self.name!r} declares Integer variables but binary lacks fmi2SetInteger.")
+      n = len(int_vrs)
+      vr_arr = (ctypes.c_uint32 * n)(*int_vrs)
+      val_arr = (ctypes.c_int32 * n)(*int_vals)
+      self._check_status(fn(self._component, vr_arr, n, val_arr), "fmi2SetInteger")
+    if bool_vrs:
+      fn = getattr(self._lib, "fmi2SetBoolean", None)
+      if fn is None:
+        raise FmiError(f"FMU {self.name!r} declares Boolean variables but binary lacks fmi2SetBoolean.")
+      n = len(bool_vrs)
+      vr_arr = (ctypes.c_uint32 * n)(*bool_vrs)
+      val_arr = (ctypes.c_int * n)(*bool_vals)
+      self._check_status(fn(self._component, vr_arr, n, val_arr), "fmi2SetBoolean")
 
   def initialize(self, start_time: float = 0.0, parameters: dict[str, float] | None = None) -> None:
     assert self._lib is not None and self._component is not None
@@ -454,11 +497,38 @@ class NativeFmi2Instance(GreyBoxComponent):
     outs = list(self.description.outputs.values())
     if not outs:
       return {}
-    n = len(outs)
-    vr_arr = (ctypes.c_uint32 * n)(*(v.value_reference for v in outs))
-    val_arr = (ctypes.c_double * n)()
-    self._check_status(self._lib.fmi2GetReal(self._component, vr_arr, n, val_arr), "fmi2GetReal")
-    return {var.name: float(val_arr[i]) for i, var in enumerate(outs)}
+    result: dict[str, float] = {}
+    reals = [v for v in outs if v.data_type in {"Real", "Float64", "Float32"}]
+    ints = [v for v in outs if v.data_type in {"Integer", "Int32", "Int64"}]
+    bools = [v for v in outs if v.data_type == "Boolean"]
+    if reals:
+      n = len(reals)
+      vr_arr = (ctypes.c_uint32 * n)(*(v.value_reference for v in reals))
+      val_arr = (ctypes.c_double * n)()
+      self._check_status(self._lib.fmi2GetReal(self._component, vr_arr, n, val_arr), "fmi2GetReal")
+      for i, var in enumerate(reals):
+        result[var.name] = float(val_arr[i])
+    if ints:
+      fn = getattr(self._lib, "fmi2GetInteger", None)
+      if fn is None:
+        raise FmiError(f"FMU {self.name!r} declares Integer outputs but binary lacks fmi2GetInteger.")
+      n = len(ints)
+      vr_arr = (ctypes.c_uint32 * n)(*(v.value_reference for v in ints))
+      val_arr = (ctypes.c_int32 * n)()
+      self._check_status(fn(self._component, vr_arr, n, val_arr), "fmi2GetInteger")
+      for i, var in enumerate(ints):
+        result[var.name] = float(int(val_arr[i]))
+    if bools:
+      fn = getattr(self._lib, "fmi2GetBoolean", None)
+      if fn is None:
+        raise FmiError(f"FMU {self.name!r} declares Boolean outputs but binary lacks fmi2GetBoolean.")
+      n = len(bools)
+      vr_arr = (ctypes.c_uint32 * n)(*(v.value_reference for v in bools))
+      val_arr = (ctypes.c_int * n)()
+      self._check_status(fn(self._component, vr_arr, n, val_arr), "fmi2GetBoolean")
+      for i, var in enumerate(bools):
+        result[var.name] = 1.0 if int(val_arr[i]) != 0 else 0.0
+    return result
 
   def metadata(self) -> dict[str, Any]:
     return {
@@ -509,6 +579,7 @@ class CoSimulationResult:
   connections: list[dict[str, Any]]
   digest: str
   notes: list[str] = field(default_factory=list)
+  event_log: list[dict[str, Any]] = field(default_factory=list)
 
   def series(self, component_id: str, port: str) -> list[float]:
     return self.trajectories[component_id][port]
@@ -526,15 +597,17 @@ class CoSimulationResult:
       "connections": self.connections,
       "digest": self.digest,
       "notes": self.notes,
+      "event_log": self.event_log,
     }
 
 
 class CoSimulationMaster:
-  """Synchronous fixed-step heterogeneous co-simulation master with delay buffers and unit checks."""
+  """Synchronous fixed-step and multi-rate heterogeneous co-simulation master."""
 
   def __init__(self) -> None:
     self._components: dict[str, GreyBoxComponent] = {}
     self._parameters: dict[str, dict[str, float]] = {}
+    self._sample_periods: dict[str, float | None] = {}
     self._connections: list[CoSimConnection] = []
     self._signals: dict[tuple[str, str], Callable[[float], float]] = {}
 
@@ -544,11 +617,16 @@ class CoSimulationMaster:
     component: GreyBoxComponent,
     *,
     parameters: dict[str, float] | None = None,
+    sample_period_s: float | None = None,
   ) -> None:
     if not instance_id or instance_id in self._components:
       raise FmiError(f"Duplicate or invalid co-simulation instance id: {instance_id!r}")
+    if sample_period_s is not None:
+      if type(sample_period_s) is bool or not math.isfinite(float(sample_period_s)) or float(sample_period_s) <= 0.0:
+        raise FmiError(f"sample_period_s for {instance_id!r} must be a positive finite number.")
     self._components[instance_id] = component
     self._parameters[instance_id] = dict(parameters or {})
+    self._sample_periods[instance_id] = float(sample_period_s) if sample_period_s is not None else None
 
   def connect(
     self,
@@ -583,15 +661,33 @@ class CoSimulationMaster:
       raise FmiError(f"Component {dst_id!r} has no input port {dst_port!r}.")
     self._signals[(dst_id, dst_port)] = fn
 
+  def _execution_order(self) -> list[str]:
+    sorter: TopologicalSorter[str] = TopologicalSorter()
+    for cid in self._components:
+      sorter.add(cid)
+    for conn in self._connections:
+      if conn.delay_steps == 0 and conn.src_id != conn.dst_id:
+        sorter.add(conn.dst_id, conn.src_id)
+    try:
+      return list(sorter.static_order())
+    except CycleError:
+      return list(self._components)
+
   def run(
     self,
     *,
     start_time: float = 0.0,
     stop_time: float,
     step_size: float,
+    step_mode: str = "jacobi",
   ) -> CoSimulationResult:
     if step_size <= 0 or stop_time <= start_time:
       raise FmiError("Co-simulation requires positive step_size and stop_time > start_time.")
+    if step_mode not in {"jacobi", "gauss-seidel"}:
+      raise FmiError(f"Unsupported co-simulation step_mode: {step_mode!r}")
+    for cid, period in self._sample_periods.items():
+      if period is not None and period + 1e-12 < step_size:
+        raise FmiError(f"Component {cid!r} sample_period_s ({period}) cannot be smaller than master step_size ({step_size}).")
 
     for cid, comp in self._components.items():
       comp.initialize(start_time=start_time, parameters=self._parameters[cid])
@@ -610,40 +706,102 @@ class CoSimulationMaster:
       for cid, outs in latest_outputs.items()
     }
     times_s: list[float] = [round(float(start_time), 6)]
+    event_log: list[dict[str, Any]] = []
+    next_tick: dict[str, float] = {cid: float(start_time) for cid in self._components}
+    order = self._execution_order() if step_mode == "gauss-seidel" else list(self._components)
 
     num_steps = int(round((stop_time - start_time) / step_size))
     t = float(start_time)
     for _ in range(num_steps):
-      # Gather inputs for every component from external signals and delay buffers (Jacobi exchange).
-      for cid, comp in self._components.items():
-        in_values: dict[str, float] = {}
-        for port in comp.input_ports:
-          if (cid, port) in self._signals:
-            in_values[port] = float(self._signals[(cid, port)](t))
+      if step_mode == "jacobi":
+        due = {
+          cid: (self._sample_periods[cid] is None or t + 1e-9 >= next_tick[cid])
+          for cid in self._components
+        }
+        # Gather inputs for every component from external signals and delay buffers (Jacobi exchange).
+        for cid, comp in self._components.items():
+          if not due[cid]:
+            continue
+          in_values: dict[str, float] = {}
+          for port in comp.input_ports:
+            if (cid, port) in self._signals:
+              in_values[port] = float(self._signals[(cid, port)](t))
+          for conn in self._connections:
+            if conn.dst_id == cid:
+              in_values[conn.dst_port] = float(delay_queues[conn][0])
+          if in_values:
+            comp.set_inputs(in_values)
+
+        # Advance due components (multi-rate ZOH between sample ticks).
+        for cid, comp in self._components.items():
+          if not due[cid]:
+            continue
+          period = self._sample_periods[cid]
+          dt_comp = step_size if period is None else period
+          step_ret = comp.do_step(t, dt_comp)
+          if isinstance(step_ret, dict) and step_ret.get("events"):
+            for ev in step_ret["events"]:
+              event_log.append({"component": cid, **ev})
+          if period is not None:
+            next_tick[cid] = round(next_tick[cid] + period, 9)
+
+        t = round(t + step_size, 9)
+        times_s.append(round(t, 6))
+
+        for cid, comp in self._components.items():
+          if due[cid]:
+            latest_outputs[cid] = comp.get_outputs()
+          for port, val in latest_outputs[cid].items():
+            trajectories[cid][port].append(round(float(val), 6))
+
         for conn in self._connections:
-          if conn.dst_id == cid:
-            in_values[conn.dst_port] = float(delay_queues[conn][0])
-        if in_values:
-          comp.set_inputs(in_values)
+          delay_queues[conn].append(float(latest_outputs[conn.src_id][conn.src_port]))
+      else:
+        # Gauss-Seidel topological stepping: zero-delay upstream outputs propagate within the same step.
+        executed: set[str] = set()
+        for cid in order:
+          comp = self._components[cid]
+          period = self._sample_periods[cid]
+          is_due = period is None or t + 1e-9 >= next_tick[cid]
+          if not is_due:
+            continue
+          in_values = {}
+          for port in comp.input_ports:
+            if (cid, port) in self._signals:
+              in_values[port] = float(self._signals[(cid, port)](t))
+          for conn in self._connections:
+            if conn.dst_id == cid:
+              if conn.delay_steps == 0 and conn.src_id in executed:
+                in_values[conn.dst_port] = float(latest_outputs[conn.src_id][conn.src_port])
+              else:
+                in_values[conn.dst_port] = float(delay_queues[conn][0])
+          if in_values:
+            comp.set_inputs(in_values)
+          dt_comp = step_size if period is None else period
+          step_ret = comp.do_step(t, dt_comp)
+          if isinstance(step_ret, dict) and step_ret.get("events"):
+            for ev in step_ret["events"]:
+              event_log.append({"component": cid, **ev})
+          if period is not None:
+            next_tick[cid] = round(next_tick[cid] + period, 9)
+          latest_outputs[cid] = comp.get_outputs()
+          executed.add(cid)
 
-      # Advance every component by step_size.
-      for cid, comp in self._components.items():
-        comp.do_step(t, step_size)
+        t = round(t + step_size, 9)
+        times_s.append(round(t, 6))
+        for cid in self._components:
+          for port, val in latest_outputs[cid].items():
+            trajectories[cid][port].append(round(float(val), 6))
+        for conn in self._connections:
+          delay_queues[conn].append(float(latest_outputs[conn.src_id][conn.src_port]))
 
-      t = round(t + step_size, 9)
-      times_s.append(round(t, 6))
-
-      # Collect new outputs and push into delay buffers.
-      for cid, comp in self._components.items():
-        outs = comp.get_outputs()
-        latest_outputs[cid] = outs
-        for port, val in outs.items():
-          trajectories[cid][port].append(round(float(val), 6))
-
-      for conn in self._connections:
-        delay_queues[conn].append(float(latest_outputs[conn.src_id][conn.src_port]))
-
-    meta = {cid: comp.metadata() for cid, comp in sorted(self._components.items())}
+    meta = {
+      cid: {
+        **comp.metadata(),
+        **({"sample_period_s": self._sample_periods[cid]} if self._sample_periods[cid] is not None else {}),
+      }
+      for cid, comp in sorted(self._components.items())
+    }
     conn_records = [
       {
         "from": f"{c.src_id}.{c.src_port}",
@@ -656,6 +814,7 @@ class CoSimulationMaster:
       "start_time": start_time,
       "stop_time": stop_time,
       "step_size": step_size,
+      "step_mode": step_mode,
       "components": meta,
       "connections": conn_records,
       "final_outputs": {cid: {p: s[-1] for p, s in ports.items()} for cid, ports in trajectories.items()},
@@ -670,6 +829,8 @@ class CoSimulationMaster:
       component_metadata=meta,
       connections=conn_records,
       digest=digest,
+      notes=[f"step_mode={step_mode}"],
+      event_log=event_log,
     )
 
 

@@ -42,7 +42,7 @@ symbol = "port-front"
 ```
 
 - `entry` 与旁边的 SDL 模块入口文件名一致。`name` 用于展示，`version` 随交付内容管理。
-- `assets` 的键是包内资产 ID。支持 `behavior`、`evidence`、`geometry`、`material`、`mesh`、`plan`、`render-scene`、`specification`、`symbol` 和 `texture`。每条资产声明类型、文件路径、来源和保真度。清单列出已提供的资产，可按用途选择资产类型。
+- `assets` 的键是包内资产 ID。支持 `behavior`、`control-graph`、`evidence`、`fmu`、`fsm`、`geometry`、`liberty`、`material`、`mesh`、`mpc-spec`、`plan`、`render-scene`、`specification`、`symbol` 和 `texture`。每条资产声明类型、文件路径、来源和保真度。清单列出已提供的资产，可按用途选择资产类型。
 - 资产路径以模块目录为基准，使用 `assets/` 下的普通文件。路径使用 `/`，禁止空段、`.`、`..` 和符号链接。依赖的 SDL 模块继续通过 `imports` 声明。
 - `port_bindings` 可省略。外层键是 SDL 根定义上的端口，内层键是资产 ID，值是在对应格式中可定位的标识。机房例使用 USD Prim 路径和 SVG 元素 ID。
 - `texsys check` 报告清单结构、路径、端口或资产 ID 错误（`M001`）。资产内容和绑定目标由消费该格式的构建目标检查。Studio 库索引随模块根定义提供 `module_package` 元数据。

@@ -45,6 +45,12 @@ sysda_app = typer.Typer(help="Multi-view PDK, FMI/FMU grey-box inspection, and d
 app.add_typer(sysda_app, name="sysda")
 ide_app = typer.Typer(help="Synchronize standard cross-IDE (VS Code / Antigravity) and CI configurations.", no_args_is_help=True)
 app.add_typer(ide_app, name="ide")
+schema_app = typer.Typer(help="Export standard JSON Schemas for SDL, layouts, routing, intent, and IR files.", no_args_is_help=True)
+app.add_typer(schema_app, name="schema")
+scene_app = typer.Typer(help="Inspect OpenUSD (.usda/.usd) scenes headlessly for cross-IDE ViewBridge viewers and MCP.", no_args_is_help=True)
+app.add_typer(scene_app, name="scene")
+requirements_app = typer.Typer(help="Trace and verify declarative requirements and performance budgets.", no_args_is_help=True)
+app.add_typer(requirements_app, name="requirements")
 
 PathOption = Annotated[
   Path,
@@ -354,6 +360,33 @@ def inspect_design_command(path: PathOption = Path("."), source: str = "system.s
   except (OSError, ValueError, ProjectError) as error:
     result = {"status": "error", "message": str(error)}
   _print_design_result(result)
+
+
+@design_app.command("index")
+def design_index_command(
+  path: PathOption = Path("."),
+  json_output: Annotated[bool, typer.Option("--json", help="Emit full library & instance index JSON.")] = True,
+) -> None:
+  """Inspect project template library definitions, module manifests, and instance hierarchy."""
+  from texsys.studio.library_sources import library_index
+
+  root = path.expanduser().resolve()
+  project = inspect_project(root)
+  if project is None:
+    _print_error(ProjectError(f"Project is not initialized: {root}"), code=2)
+    return
+  try:
+    payload = library_index(root, project.source, [])
+  except (ProjectError, OSError, ValueError) as error:
+    _print_error(error if isinstance(error, ProjectError) else ProjectError(str(error)), code=2)
+    return
+  if json_output:
+    typer.echo(json.dumps(payload, ensure_ascii=False, indent=2))
+    return
+  typer.echo(
+    f"Design index ({project.name}): definitions={len(payload.get('definitions') or {})}, "
+    f"library={len(payload.get('library') or [])}, layouts={len(payload.get('layouts') or [])}"
+  )
 
 
 def _run_design_edit(path: Path, request: str, plan: str | None) -> None:
@@ -684,7 +717,7 @@ def diagnostics_command(
   ] = "all",
   output_format: Annotated[
     str,
-    typer.Option("--format", help="Output format: text, json, or sarif (SARIF 2.1.0)."),
+    typer.Option("--format", help="Output format: text, json, sarif (SARIF 2.1.0), or agent (actionable feedback)."),
   ] = "text",
   output_file: Annotated[
     Path | None,
@@ -699,12 +732,13 @@ def diagnostics_command(
   from texsys.diagnostics import (
     DIAGNOSTICS_SCHEMA_VERSION,
     collect_project_diagnostics,
+    diagnostics_to_agent_feedback,
     diagnostics_to_sarif,
   )
 
   fmt = "json" if json_output else output_format.strip().lower()
-  if fmt not in {"text", "json", "sarif"}:
-    _print_error(ProjectError(f"Invalid --format value: {output_format!r}. Use text, json, or sarif."), code=2)
+  if fmt not in {"text", "json", "sarif", "agent"}:
+    _print_error(ProjectError(f"Invalid --format value: {output_format!r}. Use text, json, sarif, or agent."), code=2)
 
   tier_map = {"1": "tier1", "tier1": "tier1", "2": "tier2", "tier2": "tier2", "3": "tier3", "tier3": "tier3"}
   if tier.strip().lower() == "all":
@@ -724,6 +758,8 @@ def diagnostics_command(
 
   if fmt == "sarif":
     rendered = json.dumps(diagnostics_to_sarif(diagnostics), ensure_ascii=False, indent=2)
+  elif fmt == "agent":
+    rendered = json.dumps(diagnostics_to_agent_feedback(path, diagnostics), ensure_ascii=False, indent=2)
   elif fmt == "json":
     rendered = json.dumps(
       {
@@ -1039,8 +1075,140 @@ def sysda_synthesize_command(
       )
     typer.echo(f"Deliverables: {out_dir}")
 
+  if report["status"] == "indeterminate":
+    raise typer.Exit(code=3)
   if report["status"] != "pass":
     raise typer.Exit(code=1)
+
+
+@sysda_app.command("fsm-check")
+def sysda_fsm_check_command(
+  fsm_file: Annotated[Path, typer.Argument(help="Path to a declarative .fsm.json specification.")],
+  mermaid: Annotated[Path | None, typer.Option("--mermaid", help="Optional output path for stateDiagram-v2 Mermaid text.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON verification report.")] = False,
+) -> None:
+  """Verify a declarative FSM contract (FSM001-FSM007) and optionally export Mermaid stateDiagram-v2."""
+  from texsys.fsm import FsmError, export_fsm_mermaid, load_fsm_spec, verify_fsm
+
+  try:
+    spec = load_fsm_spec(fsm_file)
+    report = verify_fsm(spec)
+  except (FsmError, OSError, ValueError) as error:
+    typer.echo(f"Error: {error}", err=True)
+    raise typer.Exit(code=2) from error
+
+  if mermaid is not None:
+    out_mmd = mermaid.expanduser().resolve()
+    out_mmd.parent.mkdir(parents=True, exist_ok=True)
+    out_mmd.write_text(export_fsm_mermaid(spec), encoding="utf-8")
+
+  payload = report.as_dict()
+  if json_output:
+    typer.echo(json.dumps(payload, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"[{payload['status']}] FSM {payload['model']}: reachable={len(payload['reachable_states'])}, fail_safe={payload['fail_safe_reachable']}")
+    for diag in payload["diagnostics"]:
+      typer.echo(f"  - [{diag['rule']}] {diag['message']}")
+  if payload["status"] != "pass":
+    raise typer.Exit(code=1)
+
+
+@sysda_app.command("mpc-check")
+def sysda_mpc_check_command(
+  mpc_file: Annotated[Path, typer.Argument(help="Path to a declarative .mpc.json specification.")],
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON validation report.")] = False,
+) -> None:
+  """Validate a declarative MPC contract (MPC001-MPC006) and run nominal feasibility check."""
+  from texsys.mpc import MpcError, load_mpc_spec, validate_mpc_spec
+
+  try:
+    spec = load_mpc_spec(mpc_file)
+    report = validate_mpc_spec(spec)
+  except (MpcError, OSError, ValueError) as error:
+    typer.echo(f"Error: {error}", err=True)
+    raise typer.Exit(code=2) from error
+
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"[{report['status']}] MPC {report['model']}: mode={report['dry_run']['mode']} solve_ms={report['dry_run']['solve_time_ms']}")
+  if report["status"] != "pass":
+    raise typer.Exit(code=1)
+
+
+@sysda_app.command("hybrid-sim")
+def sysda_hybrid_sim_command(
+  target: Annotated[Path, typer.Argument(help="Project directory or .control.json file inside a texsys project.")],
+  sdl: Annotated[str, typer.Option("--sdl", help="Source-relative SDL filename (default: system.sdl.json).")] = "system.sdl.json",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON simulation report.")] = False,
+) -> None:
+  """Compile an SDL + PDK hybrid control graph and run multi-rate co-simulation."""
+  from texsys.hybrid_sim import HybridSimError, compile_sdl_hybrid_system
+
+  try:
+    from texsys_controls.strategies import register_control_factories
+    register_control_factories()
+  except ImportError:
+    pass
+
+  resolved = target.expanduser().resolve()
+  control_cfg: Path | None = None
+  project_root: Path | None = None
+  if resolved.is_file():
+    control_cfg = resolved
+    for parent in resolved.parents:
+      if inspect_project(parent) is not None:
+        project_root = parent
+        break
+    if project_root is None:
+      typer.echo(f"Error: Could not find initialized texsys project for {target}.", err=True)
+      raise typer.Exit(code=2)
+  else:
+    project_root = resolved
+
+  try:
+    compiled = compile_sdl_hybrid_system(project_root, sdl_file=sdl, control_config=control_cfg)
+    report = compiled.run()
+  except (HybridSimError, OSError, ValueError) as error:
+    typer.echo(f"Error: {error}", err=True)
+    raise typer.Exit(code=2) from error
+
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"[{report['status']}] HybridSim {report['root']} ({report['sdl_file']}): assertions={len(report['assertions'])} events={len(report['simulation']['event_log'])}")
+  if report["status"] != "pass":
+    raise typer.Exit(code=1)
+
+
+@app.command("diff")
+def diff_command(
+  path: PathOption = Path("."),
+  base: Annotated[str, typer.Option("--base", help="Git ref to compare against (e.g. HEAD, origin/main).")] = "HEAD",
+  base_dir: Annotated[Path | None, typer.Option("--base-dir", help="Compare against another directory instead of Git.")] = None,
+  output_format: Annotated[str, typer.Option("--format", help="Output format: markdown or json.")] = "markdown",
+  output_file: Annotated[Path | None, typer.Option("--output", "-o", help="Optional path to write the diff report.")] = None,
+) -> None:
+  """Compute engineering semantic diff (SDL, IR, layouts, dependencies, and active diagnostics)."""
+  from texsys.semantic_diff import compute_semantic_diff, format_semantic_diff_markdown
+
+  fmt = output_format.strip().lower()
+  if fmt not in {"markdown", "json"}:
+    _print_error(ProjectError(f"Invalid --format value: {output_format!r}. Use markdown or json."), code=2)
+  try:
+    diff = compute_semantic_diff(path, base_ref=base, base_dir=base_dir)
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+
+  rendered = json.dumps(diff, ensure_ascii=False, indent=2) if fmt == "json" else format_semantic_diff_markdown(diff)
+  if output_file is not None:
+    target = output_file if output_file.is_absolute() else (path.expanduser().resolve() / output_file)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(rendered + "\n", encoding="utf-8")
+    typer.echo(f"Wrote semantic diff ({fmt}) to {target}")
+  else:
+    typer.echo(rendered)
 
 
 @app.command("run")
@@ -1097,7 +1265,10 @@ def run_task_command(
 def ide_sync_command(
   path: PathOption = Path("."),
   vscode: Annotated[bool, typer.Option("--vscode/--no-vscode", help="Generate standard .vscode/tasks.json and .vscode/launch.json.")] = True,
+  mcp: Annotated[bool, typer.Option("--mcp", help="Generate standard .vscode/mcp.json for VS Code / Antigravity MCP.")] = False,
   github_actions: Annotated[bool, typer.Option("--github-actions", help="Generate headless .github/workflows/texsys-verify.yml.")] = False,
+  nightly: Annotated[bool, typer.Option("--nightly", help="Generate scheduled .github/workflows/texsys-nightly.yml regression workflow.")] = False,
+  git_hooks: Annotated[bool, typer.Option("--git-hooks", help="Generate fast local .githooks/pre-commit and .githooks/pre-push scripts.")] = False,
   force: Annotated[bool, typer.Option("--force", help="Overwrite existing config files.")] = False,
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON summary.")] = False,
 ) -> None:
@@ -1105,7 +1276,15 @@ def ide_sync_command(
   from texsys.runner import sync_ide_configs
 
   try:
-    result = sync_ide_configs(path, vscode=vscode, github_actions=github_actions, force=force)
+    result = sync_ide_configs(
+      path,
+      vscode=vscode,
+      github_actions=github_actions,
+      nightly=nightly,
+      git_hooks=git_hooks,
+      mcp=mcp,
+      force=force,
+    )
   except ProjectError as error:
     _print_error(error, code=2)
 
@@ -1116,6 +1295,60 @@ def ide_sync_command(
     typer.echo(f"Written {item}")
   for item in result["skipped"]:
     typer.echo(f"Skipped {item} (already exists; pass --force to overwrite)")
+
+
+@schema_app.command("export")
+def schema_export_command(
+  output: Annotated[Path, typer.Option("--output", "-o", help="Directory to write standard JSON Schema files.")] = Path("schemas"),
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON list of written schemas.")] = False,
+) -> None:
+  """Export standard JSON Schema (Draft 2020-12) files for cross-IDE validation."""
+  from texsys.schemas import export_schemas
+
+  written = export_schemas(output)
+  if json_output:
+    typer.echo(json.dumps({"written": [str(p) for p in written]}, ensure_ascii=False, indent=2))
+    return
+  for item in written:
+    typer.echo(f"Exported {item}")
+
+
+@scene_app.command("inspect")
+def scene_inspect_command(
+  scene_file: Annotated[str, typer.Argument(help="Project-relative or absolute path to a .usda/.usd scene file.")],
+  path: PathOption = Path("."),
+  geometry_only: Annotated[bool, typer.Option("--geometry-only", help="Omit authored prim properties for lighter payloads.")] = False,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit ViewBridge-compatible SceneRenderer JSON.")] = False,
+) -> None:
+  """Read an OpenUSD scene headlessly into SceneRenderer JSON (objects, source_map, cae_overlay)."""
+  from texsys.studio.scene import ScenePreview
+
+  root = path.expanduser().resolve()
+  project = inspect_project(root)
+  build_dir = project.build if project is not None else "build"
+  candidate = Path(scene_file)
+  if candidate.is_absolute():
+    try:
+      relative = candidate.resolve().relative_to(root).as_posix()
+    except ValueError:
+      _print_error(ProjectError("Scene file must reside inside the workspace root."), code=2)
+      return
+  else:
+    relative = candidate.as_posix().lstrip("./")
+
+  try:
+    preview = ScenePreview(root, build_dir)
+    payload = preview.read_file(relative, geometry_only=geometry_only)
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+
+  if json_output:
+    typer.echo(json.dumps(payload, ensure_ascii=False))
+    return
+  objects = payload.get("objects") or []
+  has_overlay = bool(payload.get("cae_overlay"))
+  typer.echo(f"Scene: {payload.get('path')} (revision={payload.get('revision', '')[:12]}, objects={len(objects)}, cae_overlay={has_overlay})")
 
 
 @app.command("mcp")
@@ -1139,6 +1372,104 @@ def lsp_command(
   from texsys.lsp import run_stdio_server
 
   raise typer.Exit(code=run_stdio_server(root=path))
+
+
+def _emit_requirements_result(
+  path: Path,
+  report: dict,
+  *,
+  output_format: str,
+  output_file: Path | None,
+  junit: Path | None,
+) -> None:
+  from texsys.requirements import (
+    format_requirements_markdown,
+    format_requirements_text,
+    write_requirements_junit_xml,
+  )
+
+  fmt = output_format.strip().lower()
+  if fmt == "json":
+    rendered = json.dumps(report, ensure_ascii=False, indent=2)
+  elif fmt == "markdown":
+    rendered = format_requirements_markdown(report)
+  else:
+    rendered = format_requirements_text(report)
+
+  resolved_root = path.expanduser().resolve()
+  if junit is not None:
+    junit_target = junit if junit.is_absolute() else (resolved_root / junit)
+    write_requirements_junit_xml(junit_target, report)
+    typer.echo(f"JUnit: {junit_target}", err=(fmt == "json" and output_file is None))
+
+  if output_file is not None:
+    target = output_file if output_file.is_absolute() else (resolved_root / output_file)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(rendered + "\n", encoding="utf-8")
+    typer.echo(f"Wrote requirements report ({fmt}) to {target}")
+  else:
+    typer.echo(rendered)
+
+  status = report.get("status", "indeterminate")
+  if status == "fail":
+    raise typer.Exit(code=1)
+  if status == "indeterminate":
+    raise typer.Exit(code=3)
+  if status == "error":
+    raise typer.Exit(code=2)
+
+
+@requirements_app.command("trace")
+def requirements_trace_command(
+  path: PathOption = Path("."),
+  profile: Annotated[str | None, typer.Option("--profile", help="Requirements profile: fast, pr, nightly, all, or custom.")] = None,
+  tier: Annotated[str | None, typer.Option("--tier", help="Filter to a specific tier: fast, pr, or nightly.")] = None,
+  output_format: Annotated[str, typer.Option("--format", help="Output format: text, json, or markdown.")] = "text",
+  output_file: Annotated[Path | None, typer.Option("--output", "-o", help="Optional path to write the trace report.")] = None,
+  junit: Annotated[Path | None, typer.Option("--junit", help="Optional path to write standard JUnit XML.")] = None,
+) -> None:
+  """Trace declared requirements and budgets against existing project evidence."""
+  from texsys.requirements import trace_requirements
+
+  fmt = output_format.strip().lower()
+  if fmt not in {"text", "json", "markdown"}:
+    _print_error(ProjectError(f"Invalid --format value: {output_format!r}. Use text, json, or markdown."), code=2)
+  try:
+    report = trace_requirements(path, profile=profile, tier=tier)
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+  _emit_requirements_result(path, report, output_format=fmt, output_file=output_file, junit=junit)
+
+
+@requirements_app.command("verify")
+def requirements_verify_command(
+  path: PathOption = Path("."),
+  profile: Annotated[str | None, typer.Option("--profile", help="Requirements profile: fast, pr, nightly, all, or custom.")] = None,
+  tier: Annotated[str | None, typer.Option("--tier", help="Filter to a specific tier: fast, pr, or nightly.")] = None,
+  execute: Annotated[bool, typer.Option("--execute/--no-execute", help="Run missing or stale verifiers before tracing.")] = True,
+  dry_run: Annotated[bool, typer.Option("--dry-run", help="Preview execution plan and current trace without running solvers.")] = False,
+  output_format: Annotated[str, typer.Option("--format", help="Output format: text, json, or markdown.")] = "text",
+  output_file: Annotated[Path | None, typer.Option("--output", "-o", help="Optional path to write the trace report.")] = None,
+  junit: Annotated[Path | None, typer.Option("--junit", help="Optional path to write standard JUnit XML.")] = None,
+) -> None:
+  """Verify requirements and budgets, executing missing/stale checks, builds, and simulations."""
+  from texsys.diagnostics import collect_tier3_diagnostics, write_build_diagnostics
+  from texsys.requirements import verify_requirements
+
+  fmt = output_format.strip().lower()
+  if fmt not in {"text", "json", "markdown"}:
+    _print_error(ProjectError(f"Invalid --format value: {output_format!r}. Use text, json, or markdown."), code=2)
+  try:
+    report = verify_requirements(path, profile=profile, tier=tier, execute=execute, dry_run=dry_run)
+    if not dry_run:
+      proj = inspect_project(path)
+      if proj is not None:
+        write_build_diagnostics(path, collect_tier3_diagnostics(path), proj.build)
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+  _emit_requirements_result(path, report, output_format=fmt, output_file=output_file, junit=junit)
 
 
 def run() -> None:

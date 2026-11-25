@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib.util
 import io
 import json
 from pathlib import Path
@@ -283,3 +284,364 @@ def test_github_composite_action_exists() -> None:
   assert 'using: "composite"' in text
   assert "--format sarif" in text
   assert "GITHUB_STEP_SUMMARY" in text
+
+
+def test_schema_export_and_mcp_ide_sync(tmp_path: Path) -> None:
+  out_dir = tmp_path / "schemas"
+  res = runner.invoke(app, ["schema", "export", "-o", str(out_dir), "--json"])
+  assert res.exit_code == 0, res.output
+  payload = json.loads(res.output)
+  assert len(payload["written"]) == 9
+  for name in (
+    "sdl.schema.json",
+    "placement.schema.json",
+    "routing.schema.json",
+    "intent.schema.json",
+    "ir.schema.json",
+    "requirements.schema.json",
+    "fsm.schema.json",
+    "control-graph.schema.json",
+    "mpc.schema.json",
+  ):
+    schema_data = json.loads((out_dir / name).read_text(encoding="utf-8"))
+    assert schema_data["$schema"] == "https://json-schema.org/draft/2020-12/schema"
+    assert schema_data["type"] == "object"
+
+  proj = _copy_minimal(tmp_path)
+  sync_res = runner.invoke(app, ["ide", "sync", "-p", str(proj), "--vscode", "--mcp", "--json"])
+  assert sync_res.exit_code == 0, sync_res.output
+  sync_data = json.loads(sync_res.output)
+  assert ".vscode/mcp.json" in sync_data["written"]
+  mcp_cfg = json.loads((proj / ".vscode" / "mcp.json").read_text(encoding="utf-8"))
+  assert mcp_cfg["servers"]["texsys"]["type"] == "stdio"
+  assert mcp_cfg["servers"]["texsys"]["args"] == ["mcp", "-p", "${workspaceFolder}"]
+
+
+def test_scene_inspect_cli_and_mcp_and_containerfile(tmp_path: Path) -> None:
+  proj = _copy_minimal(tmp_path)
+  scene_path = proj / "build" / "scenes" / "sample.usda"
+  scene_path.parent.mkdir(parents=True, exist_ok=True)
+  scene_path.write_text(
+    """#usda 1.0
+(
+  upAxis = "Z"
+  metersPerUnit = 1.0
+)
+
+def Xform "World" {
+  def Cube "Rack_A1" {
+    double size = 1.0
+    custom string texsys:identity = "Hall.Rack_A1"
+  }
+}
+""",
+    encoding="utf-8",
+  )
+
+  res = runner.invoke(app, ["scene", "inspect", "build/scenes/sample.usda", "-p", str(proj), "--json"])
+  assert res.exit_code == 0, res.output
+  payload = json.loads(res.output)
+  assert payload["status"] == "ready"
+  assert len(payload["objects"]) == 1
+  assert payload["objects"][0]["prim_path"] == "/World/Rack_A1"
+  assert payload["objects"][0]["semantic_ref"] == "Hall.Rack_A1"
+
+  server = TexsysMcpServer(proj)
+  mcp_resp = server.handle_message(
+    {
+      "jsonrpc": "2.0",
+      "id": 99,
+      "method": "tools/call",
+      "params": {"name": "texsys_scene_inspect", "arguments": {"scene_file": "build/scenes/sample.usda"}},
+    }
+  )
+  assert mcp_resp is not None and not mcp_resp["result"]["isError"]
+  mcp_data = json.loads(mcp_resp["result"]["content"][0]["text"])
+  assert mcp_data["object_count"] == 1
+  assert mcp_data["objects"][0]["prim_path"] == "/World/Rack_A1"
+
+  containerfile = REPO_ROOT / "integrations" / "ci" / "Containerfile"
+  assert containerfile.is_file()
+  assert 'ENTRYPOINT ["texsys"]' in containerfile.read_text(encoding="utf-8")
+
+
+def test_semantic_diff_cli_and_mcp(tmp_path: Path) -> None:
+  base = tmp_path / "base"
+  head = tmp_path / "head"
+  shutil.copytree(REPO_ROOT / "examples" / "minimal", base)
+  shutil.copytree(REPO_ROOT / "examples" / "minimal", head)
+
+  # Modify SDL, IR, layout, and dependencies in head
+  sdl_path = head / "src" / "system.sdl.json"
+  sdl = json.loads(sdl_path.read_text(encoding="utf-8"))
+  root_name = sdl["root"]
+  sdl["components"][root_name]["instances"]["P3"] = {"component": "Pump"}
+  sdl_path.write_text(json.dumps(sdl, indent=2), encoding="utf-8")
+
+  (base / "src" / "hall.ir.json").write_text(
+    json.dumps({"racks": [{"id": "R1", "power_kw": 40.0}], "cdus": [{"id": "C1"}]}),
+    encoding="utf-8",
+  )
+  (head / "src" / "hall.ir.json").write_text(
+    json.dumps({"racks": [{"id": "R1", "power_kw": 60.0}, {"id": "R2", "power_kw": 60.0}], "cdus": [{"id": "C1"}, {"id": "C2"}]}),
+    encoding="utf-8",
+  )
+  (base / "src" / "hall.placement.json").write_text(
+    json.dumps({
+      "schema_version": 1,
+      "component": "Hall",
+      "frame": {"reference": "hall", "units": "m", "up_axis": "Z"},
+      "placements": {"R1": {"state": "fixed", "position": [1.0, 2.0, 0.0]}},
+    }),
+    encoding="utf-8",
+  )
+  (head / "src" / "hall.placement.json").write_text(
+    json.dumps({
+      "schema_version": 1,
+      "component": "Hall",
+      "frame": {"reference": "hall", "units": "m", "up_axis": "Z"},
+      "placements": {
+        "R1": {
+          "state": "fixed",
+          "position": [3.0, 2.0, 0.0],
+          "detached_from": {"generator": "pkg:gen", "files": ["src/system.sdl.json"], "inputs": "abc"},
+        }
+      },
+    }),
+    encoding="utf-8",
+  )
+
+  res_json = runner.invoke(app, ["diff", "-p", str(head), "--base-dir", str(base), "--format", "json"])
+  assert res_json.exit_code == 0, res_json.output
+  data = json.loads(res_json.output)
+  assert data["has_changes"] is True
+  assert any(ic["instance"] == "P3" and ic["change"] == "added" for item in data["sdl"] for ic in item["instance_changes"])
+  assert data["ir"][0]["deltas"]["rack_count"] == 1
+  assert data["ir"][0]["deltas"]["total_it_power_kw"] == 80.0
+  assert data["layouts"][0]["newly_detached"] == ["R1"]
+
+  res_md = runner.invoke(app, ["diff", "-p", str(head), "--base-dir", str(base), "--format", "markdown"])
+  assert res_md.exit_code == 0, res_md.output
+  assert "## Texsys Semantic Diff" in res_md.output
+  assert "newly_detached=R1" in res_md.output
+
+
+def test_design_index_cli_mcp_and_sidecar_domain_tasks(tmp_path: Path) -> None:
+  from texsys.studio.sidecar import DomainService
+
+  proj = _copy_minimal(tmp_path)
+
+  idx_res = runner.invoke(app, ["design", "index", "-p", str(proj), "--json"])
+  assert idx_res.exit_code == 0, idx_res.output
+  idx_data = json.loads(idx_res.output)
+  assert "definitions" in idx_data and len(idx_data["definitions"]) >= 1
+
+  server = TexsysMcpServer(proj)
+  mcp_idx = server.handle_message(
+    {"jsonrpc": "2.0", "id": 50, "method": "tools/call", "params": {"name": "texsys_design_index", "arguments": {}}}
+  )
+  assert mcp_idx is not None and not mcp_idx["result"]["isError"]
+  assert "definitions" in json.loads(mcp_idx["result"]["content"][0]["text"])
+
+  res_read = server.handle_message(
+    {"jsonrpc": "2.0", "id": 51, "method": "resources/read", "params": {"uri": "texsys://project/design-index"}}
+  )
+  assert res_read is not None and "definitions" in res_read["result"]["contents"][0]["text"]
+
+  # Verify Sidecar exposes single-source-of-truth `domain.tasks`
+  service = DomainService()
+  try:
+    service.dispatch("initialize", {"protocolVersion": 1})
+    service.dispatch("workspace.attach", {"contextId": "ctx-1", "root": str(proj)})
+    tasks_resp = service.dispatch("domain.tasks", {"contextId": "ctx-1", "query": {}, "body": {}})
+    assert tasks_resp["count"] >= 4
+    assert any(t["id"] == "auto:verify:sarif" for t in tasks_resp["tasks"])
+  finally:
+    service.close()
+
+
+def test_custom_dap_adapter_removed() -> None:
+  assert importlib.util.find_spec("texsys.dap_server") is None
+  res = runner.invoke(app, ["dap"])
+  assert res.exit_code != 0
+
+
+def test_diagnostics_agent_feedback_actionable_and_cli_format(tmp_path: Path) -> None:
+  from texsys.diagnostics import diagnostics_to_agent_feedback
+
+  proj = _copy_minimal(tmp_path)
+  sample = [
+    EngineeringDiagnostic(
+      rule_id="F003",
+      tier="tier1",
+      severity="error",
+      status="fail",
+      file="src/system.sdl.json",
+      message="Unknown component referenced by instance p3: MissingPump",
+      span=SourceSpan(line=10, column=5, end_line=10, end_column=25, json_pointer="/components/Plant/instances/p3"),
+      anchor=EntityAnchor(entity_id="Plant.p3", object_path="Plant.p3"),
+    ),
+    EngineeringDiagnostic(
+      rule_id="PEX-BUDGET-01",
+      tier="tier3",
+      severity="error",
+      status="fail",
+      file="src/fws-routing.json",
+      message="Supply header pressure drop exceeds budget",
+      category="hydraulic",
+      suggested_fix="Increase DN100 header to DN125",
+    ),
+    EngineeringDiagnostic(
+      rule_id="GB50174-8.1.15",
+      tier="tier3",
+      severity="warning",
+      status="indeterminate",
+      file="src/fuel-system.json",
+      message="Missing fuel endurance schedule evidence",
+    ),
+  ]
+
+  feedback = diagnostics_to_agent_feedback(proj, sample)
+  assert feedback["verdict"] == "fail"
+  assert feedback["is_blocking"] is True
+  assert feedback["summary"]["total"] == 3
+  assert feedback["summary"]["by_status"]["indeterminate"] == 1
+
+  sdl_item = feedback["items"][0]["actionable"]
+  assert sdl_item["edit_target"]["is_structured_sdl"] is True
+  assert sdl_item["edit_target"]["json_pointer"] == "/components/Plant/instances/p3"
+  sdl_ops = {op["op"] for op in sdl_item["candidate_operations"]}
+  assert {"declare-component", "import-component"}.issubset(sdl_ops)
+
+  pex_item = feedback["items"][1]["actionable"]
+  assert pex_item["next_verification"] == "texsys_run_task"
+  assert any(op["op"] == "adjust-upstream-parameter" for op in pex_item["candidate_operations"])
+
+  indet_item = feedback["items"][2]["actionable"]
+  assert any(op["op"] == "provide-missing-evidence" for op in indet_item["candidate_operations"])
+
+  # Indeterminate-only verdict must not be conflated with pass
+  indet_only = diagnostics_to_agent_feedback(proj, [sample[2]])
+  assert indet_only["verdict"] == "indeterminate"
+  assert indet_only["is_blocking"] is True
+
+  # CLI --format agent parity on clean project
+  cli_res = runner.invoke(app, ["diagnostics", "-p", str(proj), "--format", "agent"])
+  assert cli_res.exit_code == 0, cli_res.output
+  cli_data = json.loads(cli_res.output)
+  assert cli_data["verdict"] == "pass"
+  assert cli_data["is_blocking"] is False
+
+
+def test_mcp_design_capabilities_and_closed_loop_apply_and_check(tmp_path: Path) -> None:
+  proj = _copy_minimal(tmp_path)
+  server = TexsysMcpServer(proj)
+
+  # 1. Inspect capabilities via tool and resource
+  cap_resp = server.handle_message(
+    {"jsonrpc": "2.0", "id": 60, "method": "tools/call", "params": {"name": "texsys_design_capabilities", "arguments": {}}}
+  )
+  assert cap_resp is not None and not cap_resp["result"]["isError"]
+  caps = json.loads(cap_resp["result"]["content"][0]["text"])
+  sdl_op_names = {item["op"] for item in caps["sdl_operations"]}
+  layout_op_names = {item["op"] for item in caps["layout_operations"]}
+  assert {"declare-component", "add-instance", "add-connection", "remove-connection"}.issubset(sdl_op_names)
+  assert {"place", "unplace", "detach"}.issubset(layout_op_names)
+  assert any(s["source"] == "system.sdl.json" and s["kind"] == "sdl" for s in caps["editable_sources"])
+  assert caps["revision"].startswith("sha256:")
+
+  res_cap = server.handle_message(
+    {"jsonrpc": "2.0", "id": 61, "method": "resources/read", "params": {"uri": "texsys://project/edit-capabilities"}}
+  )
+  assert res_cap is not None and "sdl_operations" in res_cap["result"]["contents"][0]["text"]
+
+  # 2. Invalid semantic operation must fail without modifying disk
+  before_text = (proj / "src" / "system.sdl.json").read_text(encoding="utf-8")
+  bad_resp = server.handle_message(
+    {
+      "jsonrpc": "2.0",
+      "id": 62,
+      "method": "tools/call",
+      "params": {
+        "name": "texsys_design_apply_and_check",
+        "arguments": {
+          "source": "system.sdl.json",
+          "operations": [{"op": "add-instance", "id": "p_bad", "component": "NoSuchPump"}],
+          "tiers": ["tier1"],
+        },
+      },
+    }
+  )
+  assert bad_resp is not None and not bad_resp["result"]["isError"]
+  bad_data = json.loads(bad_resp["result"]["content"][0]["text"])
+  assert bad_data["status"] == "fail"
+  assert bad_data["applied"] is False
+  assert len(bad_data["plan_diagnostics"]) >= 1
+  assert (proj / "src" / "system.sdl.json").read_text(encoding="utf-8") == before_text
+
+  # 3. Valid dry_run previews diff without writing disk
+  dry_resp = server.handle_message(
+    {
+      "jsonrpc": "2.0",
+      "id": 63,
+      "method": "tools/call",
+      "params": {
+        "name": "texsys_design_apply_and_check",
+        "arguments": {
+          "source": "system.sdl.json",
+          "operations": [{"op": "add-instance", "id": "p3", "component": "Pump"}],
+          "dry_run": True,
+          "tiers": ["tier1"],
+        },
+      },
+    }
+  )
+  assert dry_resp is not None and not dry_resp["result"]["isError"]
+  dry_data = json.loads(dry_resp["result"]["content"][0]["text"])
+  assert dry_data["status"] == "pass"
+  assert dry_data["applied"] is False
+  assert dry_data["dry_run"] is True
+  assert "p3" in dry_data["diff"]
+  assert (proj / "src" / "system.sdl.json").read_text(encoding="utf-8") == before_text
+
+  # 4. Valid apply writes atomically and returns agent_feedback + diagnostic_delta
+  ok_resp = server.handle_message(
+    {
+      "jsonrpc": "2.0",
+      "id": 64,
+      "method": "tools/call",
+      "params": {
+        "name": "texsys_design_apply_and_check",
+        "arguments": {
+          "source": "system.sdl.json",
+          "operations": [{"op": "add-instance", "id": "p3", "component": "Pump"}],
+          "tiers": ["tier1"],
+        },
+      },
+    }
+  )
+  assert ok_resp is not None and not ok_resp["result"]["isError"]
+  ok_data = json.loads(ok_resp["result"]["content"][0]["text"])
+  assert ok_data["status"] == "pass"
+  assert ok_data["applied"] is True
+  assert ok_data["diagnostic_delta"]["introduced_count"] == 0
+  assert ok_data["agent_feedback"]["verdict"] == "pass"
+  updated_sdl = json.loads((proj / "src" / "system.sdl.json").read_text(encoding="utf-8"))
+  assert "p3" in updated_sdl["components"][updated_sdl["root"]]["instances"]
+
+  # 5. MCP texsys_diagnostics with format="agent"
+  agent_diag_resp = server.handle_message(
+    {
+      "jsonrpc": "2.0",
+      "id": 65,
+      "method": "tools/call",
+      "params": {"name": "texsys_diagnostics", "arguments": {"format": "agent", "tiers": ["tier1"]}},
+    }
+  )
+  assert agent_diag_resp is not None and not agent_diag_resp["result"]["isError"]
+  agent_diag = json.loads(agent_diag_resp["result"]["content"][0]["text"])
+  assert agent_diag["verdict"] == "pass"
+  assert agent_diag["summary"]["total"] == 0
+
+
+

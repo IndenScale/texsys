@@ -383,6 +383,9 @@ class PdkModule:
   liberty: LibertyTable | None
   fmu_path: Path | None
   digests: dict[str, str]
+  fsm: Any | None = None
+  control_graph: dict[str, Any] | None = None
+  mpc: Any | None = None
 
   @property
   def views(self) -> dict[str, bool]:
@@ -394,6 +397,9 @@ class PdkModule:
       "liberty": self.liberty is not None,
       "fmu": self.fmu_path is not None,
       "behavior": self.behavior is not None,
+      "fsm": self.fsm is not None,
+      "control_graph": self.control_graph is not None,
+      "mpc": self.mpc is not None,
     }
 
   def summary(self) -> dict[str, Any]:
@@ -407,6 +413,8 @@ class PdkModule:
       "liberty_axes": list(self.liberty.axis_names) if self.liberty else [],
       "liberty_outputs": sorted(self.liberty.outputs) if self.liberty else [],
       "fmu_path": str(self.fmu_path) if self.fmu_path else None,
+      "fsm_model": self.fsm.model if self.fsm is not None else None,
+      "mpc_model": self.mpc.model if self.mpc is not None else None,
       "digests": dict(self.digests),
     }
 
@@ -436,6 +444,9 @@ def load_pdk_module(module_dir: Path) -> PdkModule:
   behavior: dict[str, Any] | None = None
   liberty: LibertyTable | None = None
   fmu_path: Path | None = None
+  fsm: Any | None = None
+  control_graph: dict[str, Any] | None = None
+  mpc: Any | None = None
 
   for key, asset in sorted(manifest.get("assets", {}).items()):
     asset_file = (folder / asset["path"]).resolve()
@@ -449,6 +460,20 @@ def load_pdk_module(module_dir: Path) -> PdkModule:
       liberty = load_liberty_table(asset_file)
     elif kind == "fmu":
       fmu_path = asset_file
+    elif kind == "fsm":
+      from texsys.fsm import FsmError, load_fsm_spec
+      try:
+        fsm = load_fsm_spec(asset_file)
+      except FsmError as error:
+        raise PdkError(str(error)) from error
+    elif kind == "control-graph":
+      control_graph = _load_json(asset_file.read_text(encoding="utf-8"))
+    elif kind == "mpc-spec":
+      from texsys.mpc import MpcError, load_mpc_spec
+      try:
+        mpc = load_mpc_spec(asset_file)
+      except MpcError as error:
+        raise PdkError(str(error)) from error
 
   return PdkModule(
     module_dir=folder,
@@ -462,4 +487,7 @@ def load_pdk_module(module_dir: Path) -> PdkModule:
     liberty=liberty,
     fmu_path=fmu_path,
     digests=digests,
+    fsm=fsm,
+    control_graph=control_graph,
+    mpc=mpc,
   )
