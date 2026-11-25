@@ -212,37 +212,68 @@ def build_earthing_view(context):
   return TargetResult("pass",(artifact(context,f"earthing-{name}",output),))
 
 
+def _stage_boxes(stage, prefix: str) -> list[Space]:
+  from pxr import Gf
+  xf = UsdGeom.XformCache()
+  root = stage.GetPrimAtPath(prefix)
+  if not root or not root.IsValid():
+    return []
+  boxes = []
+  for prim in Usd.PrimRange(root):
+    if prim.GetTypeName() != "Cube" or prim.GetCustomDataByKey("envelope"):
+      continue
+    if UsdGeom.Imageable(prim).ComputeVisibility() == UsdGeom.Tokens.invisible:
+      continue
+    h = UsdGeom.Cube(prim).GetSizeAttr().Get() / 2.0
+    tf = xf.GetLocalToWorldTransform(prim)
+    pts = [tf.Transform(Gf.Vec3d(x, y, z)) for x in (-h, h) for y in (-h, h) for z in (-h, h)]
+    lo = (min(p[0] for p in pts), min(p[1] for p in pts), min(p[2] for p in pts))
+    hi = (max(p[0] for p in pts), max(p[1] for p in pts), max(p[2] for p in pts))
+    boxes.append(Space(lo, hi))
+  return boxes
+
+
 def _draw_scene(stage, model, source, identities):
+  from ._scene_trim import trim_space
+
   root = "/AIDC/ProtectiveEarthing"
   scene_tags(UsdGeom.Scope.Define(stage,root).GetPrim(),discipline="electrical",role="保护接地")
   sections = {"ring":"ring","bar":"bars","steel":"steel","source":"bars"}
-  for name,row in sorted(model["links"].items()):
-    color = (.20,.65,.40) if row["kind"]=="ring" else (.83,.47,.21)
-    for index,(a,b) in enumerate(pairwise(row["points_m"]),1):
-      shape = carrier(a,b,row["outer_m"])
-      if row["kind"]=="ring":
-        half = model["assumptions"]["ring"]["thickness_mm"]/2000
-        shape = Space((*shape.minimum_m[:2],a[2]-half),(*shape.maximum_m[:2],a[2]+half))
-      parent = f"{root}/Conductors/{Tf.MakeValidIdentifier(name)}"
-      scene_tags(UsdGeom.Xform.Define(stage,parent).GetPrim(),assembly=name)
-      path = f"{parent}/Part_{index}"
-      _prim(stage,path,name,shape,color)
-      prim = stage.GetPrimAtPath(path)
-      scene_tags(prim,material="铜",level="YARD" if row["kind"]=="ring" else "")
-      scene_quantity(prim,"crossSection",row["section_mm2"],"mm²")
-      scene_quantity(prim,"routeResistance",row["resistance_mohm"],"mΩ")
-    identities[name] = {"file":source,"path":sections[row["kind"]]}
+  placed: list[Space] = _stage_boxes(stage, "/AIDC/Structure") + _stage_boxes(stage, "/AIDC/EquipmentFoundations")
   for name,row in sorted(model["rods"].items()):
     section = carrier(row["top_m"],row["bottom_m"],model["assumptions"]["electrodes"]["diameter_m"])
+    placed.append(section)
     path = f"{root}/Electrodes/{Tf.MakeValidIdentifier(name)}"
     _prim(stage,path,name,section,(.78,.46,.21))
     scene_tags(stage.GetPrimAtPath(path),material="铜包钢",level="YARD",role="接地极")
     identities[name] = {"file":source,"path":"electrodes"}
   for name,row in sorted(model["bars"].items()):
+    body = space(row["body"])
+    placed.append(body)
     path = f"{root}/Bars/{Tf.MakeValidIdentifier(name)}"
-    _prim(stage,path,name,space(row["body"]),(.77,.41,.22))
+    _prim(stage,path,name,body,(.77,.41,.22))
     scene_tags(stage.GetPrimAtPath(path),material="铜",role="接地汇流排")
     identities[name] = {"file":source,"path":"bars"}
+  for name,row in sorted(model["links"].items()):
+    color = (.20,.65,.40) if row["kind"]=="ring" else (.83,.47,.21)
+    parent = f"{root}/Conductors/{Tf.MakeValidIdentifier(name)}"
+    scene_tags(UsdGeom.Xform.Define(stage,parent).GetPrim(),assembly=name)
+    for index,(a,b) in enumerate(pairwise(row["points_m"]),1):
+      shape = carrier(a,b,row["outer_m"])
+      if row["kind"]=="ring":
+        half = max(model["assumptions"]["ring"]["thickness_mm"]/2000, 0.003)
+        shape = Space((*shape.minimum_m[:2],a[2]-half),(*shape.maximum_m[:2],a[2]+half))
+      pieces = trim_space(shape, placed, min_dim=6e-3)
+      for p_idx, piece in enumerate(pieces):
+        placed.append(piece)
+        suffix = "" if p_idx == 0 else f"_{p_idx + 1}"
+        path = f"{parent}/Part_{index}{suffix}"
+        _prim(stage,path,name,piece,color)
+        prim = stage.GetPrimAtPath(path)
+        scene_tags(prim,material="铜",level="YARD" if row["kind"]=="ring" else "")
+        scene_quantity(prim,"crossSection",row["section_mm2"],"mm²")
+        scene_quantity(prim,"routeResistance",row["resistance_mohm"],"mΩ")
+    identities[name] = {"file":source,"path":sections[row["kind"]]}
 
 
 def build_earthing_scene(context):

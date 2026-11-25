@@ -279,33 +279,77 @@ def build_fuel_view(context):
 
 
 def _add_fuel(stage,model,ids,source):
+  from texsys_spatial import Space
+  from ._scene_trim import trim_polyline_corners
+
   base = "/AIDC/Fuel"
+  blockers: list[Space] = []
   for key,row in sorted(model["tanks"].items()):
     root = f"{base}/Storage/{Tf.MakeValidIdentifier(key)}"
-    _pipe_prim(stage,root+"/Shell",key,row["centerline_m"],row["diameter_m"],(.74,.54,.25),sides=16)
-    _prim(stage,root+"/Pad",key,space(row["pad"]),(.62,.64,.62))
+    radius = row["diameter_m"] / 2.0
+    c_pts = row["centerline_m"]
+    shell_z = c_pts[0][2]
+    shell_bot, shell_top = shell_z - radius, shell_z + radius
+    _pipe_prim(stage,root+"/Shell",key,c_pts,row["diameter_m"],(.74,.54,.25),sides=16)
+    xs = [p[0] for p in c_pts]
+    ys = [p[1] for p in c_pts]
+    blockers.append(Space((min(xs) - radius, min(ys) - radius, shell_bot),
+                          (max(xs) + radius, max(ys) + radius, shell_top)))
+    pad_sp = space(row["pad"])
+    blockers.append(pad_sp)
+    _prim(stage,root+"/Pad",key,pad_sp,(.62,.64,.62))
     for i,saddle in enumerate(row["saddles"],1):
-      _prim(stage,f"{root}/Saddle_{i}",key,space(saddle),(.57,.52,.46))
+      sp = space(saddle)
+      hi = list(sp.maximum_m)
+      hi[2] = min(hi[2], shell_bot)
+      if hi[2] - sp.minimum_m[2] >= 6e-3:
+        sp = Space(sp.minimum_m, tuple(hi))
+        blockers.append(sp)
+        _prim(stage,f"{root}/Saddle_{i}",key,sp,(.57,.52,.46))
     for i,endpoints in enumerate(row["upper_nozzle_legs_m"],1):
-      _pipe_prim(stage,f"{root}/Nozzle_{i}",key,endpoints,.09,(.77,.56,.24),sides=8)
+      pts = [list(p) for p in endpoints]
+      lo_idx = 0 if pts[0][2] <= pts[1][2] else 1
+      pts[lo_idx][2] = max(pts[lo_idx][2], shell_top)
+      if abs(pts[1][2] - pts[0][2]) >= 6e-3:
+        _pipe_prim(stage,f"{root}/Nozzle_{i}",key,[tuple(p) for p in pts],.09,(.77,.56,.24),sides=8)
+        nx, ny = pts[0][0], pts[0][1]
+        blockers.append(Space((nx - .045, ny - .045, min(pts[0][2], pts[1][2])),
+                              (nx + .045, ny + .045, max(pts[0][2], pts[1][2]))))
     ids[key] = {"file":source,"path":"storage"}
   for key,row in sorted(model["skids"].items()):
     root = f"{base}/Transfer/{Tf.MakeValidIdentifier(key)}"
-    _prim(stage,root+"/Skid",key,space(row["body"]),(.56,.65,.58))
-    for name,body in sorted(row["pumps"].items()):
-      _prim(stage,f"{root}/{Tf.MakeValidIdentifier(name)}",name,space(body),(.35,.51,.43))
+    skid_sp = space(row["body"])
+    pump_spaces = {name: space(body) for name, body in sorted(row["pumps"].items())}
+    if pump_spaces:
+      min_pump_z = min(sp.minimum_m[2] for sp in pump_spaces.values())
+      if min_pump_z > skid_sp.minimum_m[2] + 6e-3:
+        skid_sp = Space(skid_sp.minimum_m, (*skid_sp.maximum_m[:2], min_pump_z))
+    blockers.append(skid_sp)
+    _prim(stage,root+"/Skid",key,skid_sp,(.56,.65,.58))
+    for name,p_sp in pump_spaces.items():
+      blockers.append(p_sp)
+      _prim(stage,f"{root}/{Tf.MakeValidIdentifier(name)}",name,p_sp,(.35,.51,.43))
       ids[name] = {"file":source,"path":"hydraulics"}
     ids[key] = {"file":source,"path":"storage.sides"}
   for key,row in sorted(model["day_tanks"].items()):
     path = f"{base}/DayTanks/{Tf.MakeValidIdentifier(key)}"
-    _prim(stage,path,key,space(row["body"]),(.78,.60,.33))
+    dt_sp = space(row["body"])
+    blockers.append(dt_sp)
+    _prim(stage,path,key,dt_sp,(.78,.60,.33))
     ids[key] = {"file":source,"path":"cabinet"}
   colors = {"transfer":(.81,.36,.19),"overflow":(.32,.47,.62),"suction":(.68,.51,.26),"fill":(.29,.56,.44),
             "vent":(.29,.56,.44),"engine_supply":(.81,.36,.19),"engine_return":(.58,.38,.69)}
   for key,row in sorted(model["runs"].items()):
     id_ = Tf.MakeValidIdentifier(key)
     path = f"{base}/Piping/{id_}"
-    _pipe_prim(stage,path,key,row["points_m"],row["pipe"]["outside_m"],colors[row["kind"]],sides=8)
+    od = row["pipe"]["outside_m"]
+    segs = trim_polyline_corners(row["points_m"], od / 2.0, extra_blockers=blockers)
+    for idx, (a, b) in enumerate(segs):
+      suffix = "" if idx == 0 else f"_{idx + 1}"
+      _pipe_prim(stage,f"{path}{suffix}",key,[a, b],od,colors[row["kind"]],sides=8)
+      r = od / 2.0
+      blockers.append(Space((min(a[0], b[0]) - r, min(a[1], b[1]) - r, min(a[2], b[2]) - r),
+                            (max(a[0], b[0]) + r, max(a[1], b[1]) + r, max(a[2], b[2]) + r)))
     ids[key] = {"file":source,"path":"pipes."+row["kind"]}
 
 

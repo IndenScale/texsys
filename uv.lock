@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.12'",
@@ -9,6 +9,7 @@ resolution-markers = [
 [manifest]
 members = [
     "texsys",
+    "texsys-aidc-vendor-pdk",
     "texsys-architecture",
     "texsys-bom",
     "texsys-controls",
@@ -27,6 +28,8 @@ members = [
     "texsys-hvac-formatter",
     "texsys-hvac-graphics",
     "texsys-hvac-linter",
+    "texsys-ocp-pdk",
+    "texsys-ocp-standards",
     "texsys-plumbing",
     "texsys-sheet",
     "texsys-spatial",
@@ -1001,6 +1004,7 @@ dev = [
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "ruff" },
+    { name = "texsys-aidc-vendor-pdk" },
     { name = "texsys-bom" },
     { name = "texsys-datacenter" },
     { name = "texsys-datacenter-reference" },
@@ -1014,6 +1018,8 @@ dev = [
     { name = "texsys-hvac-formatter" },
     { name = "texsys-hvac-graphics" },
     { name = "texsys-hvac-linter" },
+    { name = "texsys-ocp-pdk" },
+    { name = "texsys-ocp-standards" },
     { name = "texsys-sheet" },
     { name = "texsys-studio-hvac" },
     { name = "texsys-studio-rack-planner" },
@@ -1038,6 +1044,7 @@ dev = [
     { name = "pre-commit", specifier = ">=4" },
     { name = "pytest", specifier = ">=8" },
     { name = "ruff", specifier = ">=0.8" },
+    { name = "texsys-aidc-vendor-pdk", editable = "packages/aidc-vendor-pdk" },
     { name = "texsys-bom", editable = "packages/bom" },
     { name = "texsys-datacenter", editable = "packages/datacenter" },
     { name = "texsys-datacenter-reference", editable = "packages/datacenter-reference" },
@@ -1051,6 +1058,8 @@ dev = [
     { name = "texsys-hvac-formatter", editable = "packages/hvac-formatter" },
     { name = "texsys-hvac-graphics", editable = "packages/hvac-graphics" },
     { name = "texsys-hvac-linter", editable = "packages/hvac-linter" },
+    { name = "texsys-ocp-pdk", editable = "packages/ocp-pdk" },
+    { name = "texsys-ocp-standards", editable = "packages/ocp-standards" },
     { name = "texsys-sheet", editable = "packages/sheet" },
     { name = "texsys-studio-hvac", editable = "packages/studio-hvac" },
     { name = "texsys-studio-rack-planner", editable = "packages/studio-rack-planner" },
@@ -1059,6 +1068,17 @@ docs-lint = [
     { name = "lingua-language-detector", specifier = ">=2.1,<3" },
     { name = "markdown-it-py", specifier = ">=3,<5" },
 ]
+
+[[package]]
+name = "texsys-aidc-vendor-pdk"
+version = "0.1.0"
+source = { editable = "packages/aidc-vendor-pdk" }
+dependencies = [
+    { name = "texsys" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "texsys", editable = "." }]
 
 [[package]]
 name = "texsys-architecture"
@@ -1333,6 +1353,32 @@ dependencies = [
 requires-dist = [
     { name = "texsys", editable = "." },
     { name = "texsys-hvac-equipment", editable = "packages/hvac-equipment" },
+]
+
+[[package]]
+name = "texsys-ocp-pdk"
+version = "0.1.0"
+source = { editable = "packages/ocp-pdk" }
+dependencies = [
+    { name = "texsys" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "texsys", editable = "." }]
+
+[[package]]
+name = "texsys-ocp-standards"
+version = "0.1.0"
+source = { editable = "packages/ocp-standards" }
+dependencies = [
+    { name = "texsys" },
+    { name = "texsys-ocp-pdk" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "texsys", editable = "." },
+    { name = "texsys-ocp-pdk", editable = "packages/ocp-pdk" },
 ]
 
 [[package]]

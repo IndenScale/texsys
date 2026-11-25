@@ -9,10 +9,11 @@ import xml.etree.ElementTree as ET
 from pxr import Gf, Sdf, Usd, UsdGeom
 
 from texsys.dependencies import LOCK_NAME, _read_lock
-from texsys.formal import check_sdl_sources, read_sdl_sources
+from texsys.formal import check_sdl_sources
 from texsys.library import library_entries
 from texsys.module_package import read_module_manifests
 from texsys.project import inspect_project
+from texsys.sdl_catalog import read_sdl_catalog
 from texsys.usd_brep import _prim_name
 
 
@@ -39,10 +40,13 @@ class RoomModule:
 
 
 def read_room_modules(root: Path, source: Path, *, namespace: str = "") -> dict[str, RoomModule]:
-  documents, diagnostics, _ = read_sdl_sources(source, root)
+  catalog = read_sdl_catalog(source, root)
+  documents = catalog.documents
+  diagnostics = list(catalog.diagnostics)
   diagnostics.extend(check_sdl_sources(documents, source.relative_to(root).as_posix()))
-  entries = library_entries(set(documents))
-  manifests, errors = read_module_manifests(source, entries, documents)
+  local_documents = {key: value for key, value in documents.items() if not key.startswith("@")}
+  entries = library_entries(set(local_documents))
+  manifests, errors = read_module_manifests(source, entries, local_documents)
   if diagnostics or errors:
     messages = [f"{item.file}: {item.message}" for item in diagnostics]
     messages.extend(f"{path.relative_to(root)}: {message}" for path, message in errors.items())

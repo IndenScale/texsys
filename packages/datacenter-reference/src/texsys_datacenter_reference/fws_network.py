@@ -213,22 +213,33 @@ def pipe_envelope(record):
 
 
 def add_network_geometry(stage, segments, valves):
-  for identity, record in segments.items():
-    space = pipe_envelope(record)
-    pipe = UsdGeom.Cube.Define(stage, "/AIDC/FWSNetwork/" + identity.replace("-", "_"))
-    pipe.CreateSizeAttr(1)
-    pipe.AddTranslateOp().Set(Gf.Vec3d(*space.center_m))
-    pipe.AddScaleOp(UsdGeom.XformOp.PrecisionDouble).Set(Gf.Vec3d(*space.size_m))
-    color = (0.16, 0.48, 0.78) if record["leg"] == "supply" else (0.75, 0.29, 0.18)
-    pipe.CreateDisplayColorAttr([Gf.Vec3f(*color)])
-    pipe.GetPrim().CreateAttribute("texsys:identity", Sdf.ValueTypeNames.String).Set(identity)
+  from ._scene_trim import trim_space
+
+  placed: list[Space] = []
   for identity, record in valves.items():
+    pt, sz = record["point_m"], record["size_m"]
+    v_space = Space(tuple(c - s / 2 for c, s in zip(pt, sz, strict=True)),
+                    tuple(c + s / 2 for c, s in zip(pt, sz, strict=True)))
+    placed.append(v_space)
     valve = UsdGeom.Cube.Define(stage, "/AIDC/FWSIsolation/" + identity.replace("-", "_"))
     valve.CreateSizeAttr(1)
-    valve.AddTranslateOp().Set(Gf.Vec3d(*record["point_m"]))
-    valve.AddScaleOp(UsdGeom.XformOp.PrecisionDouble).Set(Gf.Vec3d(*record["size_m"]))
+    valve.AddTranslateOp().Set(Gf.Vec3d(*pt))
+    valve.AddScaleOp(UsdGeom.XformOp.PrecisionDouble).Set(Gf.Vec3d(*sz))
     valve.CreateDisplayColorAttr([Gf.Vec3f(.26, .25, .23)])
     valve.GetPrim().CreateAttribute("texsys:identity", Sdf.ValueTypeNames.String).Set(identity)
+  for identity, record in segments.items():
+    space = pipe_envelope(record)
+    color = (0.16, 0.48, 0.78) if record["leg"] == "supply" else (0.75, 0.29, 0.18)
+    pieces = trim_space(space, placed)
+    for p_idx, piece in enumerate(pieces):
+      placed.append(piece)
+      suffix = "" if p_idx == 0 else f"_{p_idx + 1}"
+      pipe = UsdGeom.Cube.Define(stage, "/AIDC/FWSNetwork/" + identity.replace("-", "_") + suffix)
+      pipe.CreateSizeAttr(1)
+      pipe.AddTranslateOp().Set(Gf.Vec3d(*piece.center_m))
+      pipe.AddScaleOp(UsdGeom.XformOp.PrecisionDouble).Set(Gf.Vec3d(*piece.size_m))
+      pipe.CreateDisplayColorAttr([Gf.Vec3f(*color)])
+      pipe.GetPrim().CreateAttribute("texsys:identity", Sdf.ValueTypeNames.String).Set(identity)
 
 
 def _takeoff(context, data):

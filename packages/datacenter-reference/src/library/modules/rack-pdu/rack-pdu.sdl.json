@@ -1,59 +1,37 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "root": "RackPdu",
+  "imports": {
+    "OcpPowerShelf": "@ocp-pdk/library/modules/orv3-power-shelf-33kw/orv3-power-shelf-33kw.sdl.json",
+    "OcpBusbar": "@ocp-pdk/library/modules/orv3-busbar-48v-hpr/orv3-busbar-48v-hpr.sdl.json"
+  },
   "components": {
     "RackPdu": {
       "ports": {
-        "in": {
-          "direction": "in",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "out_1": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "out_2": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "out_3": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "out_4": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "out_5": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "out_6": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "out_7": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "out_8": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        }
+        "in": {"direction": "in", "kind": "ac-power", "max_connections": 1},
+        "out_1": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "out_2": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "out_3": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "out_4": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "out_5": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "out_6": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "out_7": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "out_8": {"direction": "out", "kind": "ac-power", "max_connections": 1}
+      },
+      "instances": {
+        "Shelf": {"component": "OcpPowerShelf"},
+        "Busbar": {"component": "OcpBusbar"}
+      },
+      "connections": [
+        {"id": "dc-shelf-bus", "from": "Shelf.dc_out", "to": "Busbar.power_shelf_in"}
+      ],
+      "nets": {
+        "InternalDcBus": {"kind": "dc-48v-busbar", "connections": ["dc-shelf-bus"]}
       },
       "behavior": {
         "reference": "assets/behavior.json",
         "state": "assumed",
-        "source": "Texsys 数据中心参考设计库概念假设（公开产品水平脱敏）",
+        "source": "Texsys 数据中心参考设计库概念假设（基于 @ocp-pdk ORv3 电源框与 48V 母排重建）",
         "parameters": {
           "rated_a": {
             "value": 63,

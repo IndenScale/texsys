@@ -93,11 +93,30 @@ def build_fire_systems_coordination(context):
   stage = Usd.Stage.Open(str(context.build_path / BASE_SCENE))
   if stage is None:
     raise ValueError("The federated source scene could not be opened.")
-  for key, (shape, color) in outside.items():
-    _prim(stage, f"/AIDC/FireSystems/Hall/{key.replace('-', '_')}", key, shape, color)
+  from ._scene_trim import trim_space
+  # Place panels/devices before pipe/conduit runs so runs butt cleanly at equipment faces and elbows.
+  def _is_run(k, sh):
+    dims = sorted(sh.size_m)
+    return dims[2] > dims[1] * 2.5 or k.startswith(("FA-", "FS-", "FP-"))
+  hall_placed: list[Space] = []
+  for key, (shape, color) in sorted(outside.items(), key=lambda kv: (1 if _is_run(kv[0], kv[1][0]) else 0, kv[0])):
+    pieces = trim_space(shape, hall_placed) if _is_run(key, shape) else [shape]
+    if not pieces:
+      pieces = [shape]
+    for idx, piece in enumerate(pieces):
+      hall_placed.append(piece)
+      suffix = "" if idx == 0 else f"_{idx + 1}"
+      _prim(stage, f"/AIDC/FireSystems/Hall/{key.replace('-', '_')}{suffix}", key, piece, color)
   for pod, row in inside.items():
-    for key, shape in row["objects"].items():
-      _prim(stage, f"/AIDC/FireSystems/Pods/{pod}/{key.replace('-', '_')}", key, shape, (.69, .29, .27))
+    pod_placed: list[Space] = []
+    for key, shape in sorted(row["objects"].items(), key=lambda kv: (1 if _is_run(kv[0], kv[1]) else 0, kv[0])):
+      pieces = trim_space(shape, pod_placed) if _is_run(key, shape) else [shape]
+      if not pieces:
+        pieces = [shape]
+      for idx, piece in enumerate(pieces):
+        pod_placed.append(piece)
+        suffix = "" if idx == 0 else f"_{idx + 1}"
+        _prim(stage, f"/AIDC/FireSystems/Pods/{pod}/{key.replace('-', '_')}{suffix}", key, piece, (.69, .29, .27))
   scene = context.build_path / SCENE
   if not stage.Flatten(False).Export(str(scene)):
     raise OSError(f"Could not export {scene.name}.")

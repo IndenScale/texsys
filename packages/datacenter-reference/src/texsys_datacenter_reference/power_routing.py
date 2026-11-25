@@ -219,28 +219,36 @@ def build_power_coordination(context):
 
 
 def _draw_routes(context, stage, model, report):
+  from ._scene_trim import trim_space
+
   preview = {}
   sdl = source_path(context, "system.sdl.json").relative_to(context.root).as_posix()
   design = source_path(context, "power-routing.json").relative_to(context.root).as_posix()
-  for side, train in model["trains"].items():
-    for key, row in train["segments"].items():
-      name = key.replace("-", "_")
-      prim_path = f"/AIDC/PowerRoutes/{side}/{name}"
-      _prim(stage, prim_path, key, space(row["envelope"]), COLORS[side])
-      stage.GetPrimAtPath(prim_path).CreateAttribute("texsys:sdlLinks", Sdf.ValueTypeNames.StringArray).Set(row["links"])
-      preview[key] = (
-        {"file": sdl, "path": f"connections/{row['links'][0]}"}
-        if len(row["links"]) == 1 else {"file": design, "path": f"trains.{side}"}
-      )
+  placed: list[Space] = []
   for key, row in report["penetrations"].items():
     side = row["train"]
     width = row["width_m"]
     for building, point in (("Building", row["building_datum_m"]), ("Pod", row["pod_roof_m"])):
       x, y, z = point
       identity = f"{key}-{building}"
-      shape = _box((x, y, z-.04), (x, y, z+.04), width, width)
+      shape = _box((x, y, z), (x, y, z+.08), width, width)
+      placed.append(shape)
       _prim(stage, f"/AIDC/PowerRoutes/{side}/{identity.replace('-', '_')}", identity, shape, COLORS[side])
       preview[identity] = {"file": sdl, "path": f"connections/{row['link']}"}
+  for side, train in model["trains"].items():
+    for key, row in train["segments"].items():
+      name = key.replace("-", "_")
+      pieces = trim_space(space(row["envelope"]), placed)
+      for p_idx, piece in enumerate(pieces):
+        placed.append(piece)
+        suffix = "" if p_idx == 0 else f"_{p_idx + 1}"
+        prim_path = f"/AIDC/PowerRoutes/{side}/{name}{suffix}"
+        _prim(stage, prim_path, key, piece, COLORS[side])
+        stage.GetPrimAtPath(prim_path).CreateAttribute("texsys:sdlLinks", Sdf.ValueTypeNames.StringArray).Set(row["links"])
+      preview[key] = (
+        {"file": sdl, "path": f"connections/{row['links'][0]}"}
+        if len(row["links"]) == 1 else {"file": design, "path": f"trains.{side}"}
+      )
   return preview
 
 

@@ -131,7 +131,7 @@ def _draw_panels(stage, assembly, preview, source):
 def _draw_openings(stage, assembly, preview, context):
   for key, row in assembly["openings"].items():
     def elev(_x, y, upper):
-      return row["curb_top_m"] if upper else roof_surfaces(assembly, y)[-1]-.012
+      return row["curb_top_m"] if upper else roof_surfaces(assembly, y)[-1] + .002
     color = (.77, .57, .27) if row["service"] == "power" else (.30, .59, .65)
     _mesh(stage, _scope_path("Curbs", key), key, [(rect, elev) for rect in _flashing_parts(row)], color)
     row_src = "fws-network.json" if row["service"] == "FWS" else "system.sdl.json"

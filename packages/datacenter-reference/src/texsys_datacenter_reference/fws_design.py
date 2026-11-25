@@ -87,19 +87,29 @@ def _takeoff(points):
 
 
 def _route_scene(context, routes):
+  from texsys_spatial import Space
+  from ._scene_trim import trim_space
+
   stage = Usd.Stage.Open(str(context.build_path / SCENE))
   for leg, route in routes.items():
     prefix = "/AIDC/FWS/" + leg.capitalize()
     owner = UsdGeom.Scope.Define(stage, prefix).GetPrim()
     owner.CreateAttribute("texsys:identity", Sdf.ValueTypeNames.String).Set("FWS." + leg)
     color = Gf.Vec3f(0.1, 0.4, 0.7) if leg == "supply" else Gf.Vec3f(0.7, 0.25, 0.15)
+    od = route["outside_diameter_m"]
+    placed: list[Space] = []
     for index, (a, b) in enumerate(pairwise(route["points_m"]), start=1):
-      pipe = UsdGeom.Cube.Define(stage, f"{prefix}/Segment_{index}")
-      pipe.CreateSizeAttr(1)
-      pipe.AddTranslateOp().Set(Gf.Vec3d(*((x + y) / 2 for x, y in zip(a, b, strict=True))))
-      pipe.AddScaleOp().Set(Gf.Vec3f(*(abs(x - y) or route["outside_diameter_m"]
-                                      for x, y in zip(a, b, strict=True))))
-      pipe.CreateDisplayColorAttr([color])
+      lo = tuple(min(x, y) - (od / 2 if x == y else 0.0) for x, y in zip(a, b, strict=True))
+      hi = tuple(max(x, y) + (od / 2 if x == y else 0.0) for x, y in zip(a, b, strict=True))
+      pieces = trim_space(Space(lo, hi), placed)
+      for p_idx, piece in enumerate(pieces):
+        placed.append(piece)
+        suffix = "" if p_idx == 0 else f"_{p_idx + 1}"
+        pipe = UsdGeom.Cube.Define(stage, f"{prefix}/Segment_{index}{suffix}")
+        pipe.CreateSizeAttr(1)
+        pipe.AddTranslateOp().Set(Gf.Vec3d(*piece.center_m))
+        pipe.AddScaleOp().Set(Gf.Vec3f(*piece.size_m))
+        pipe.CreateDisplayColorAttr([color])
   output = context.build_path / "scenes/aidc-fws.usda"
   if not stage.GetRootLayer().Export(str(output)):
     raise OSError(f"Could not export {output.name}.")

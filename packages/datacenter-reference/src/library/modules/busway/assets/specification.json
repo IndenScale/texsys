@@ -74,7 +74,22 @@
       ]
     }
   },
+  "boundary": {
+    "in": ["OcpSegment.in"],
+    "tap_1": ["OcpSegment.tap_1"],
+    "tap_2": ["OcpSegment.tap_2"],
+    "tap_3": ["OcpSegment.tap_3"],
+    "tap_4": ["OcpSegment.tap_4"]
+  },
   "properties": {
+    "ocp_base_unit": "@ocp-pdk/library/modules/ocp-busway-tap-ac",
+    "ocp_port_map": {
+      "in": "in",
+      "tap_1": "tap_1",
+      "tap_2": "tap_2",
+      "tap_3": "tap_3",
+      "tap_4": "tap_4"
+    },
     "geometry_parts": {
       "Envelope": {
         "origin_m": [

@@ -162,6 +162,10 @@ def build_building_coordination(context):
   assembly = UsdGeom.Xform.Define(stage, "/AIDC/Architecture").GetPrim()
   if not assembly.GetReferences().AddReference(str(context.build_path / ARCH_SCENE), "/AIDC/Architecture"):
     raise ValueError("Could not compose the staged architecture layer.")
+  # Architectural slab and infill walls enclose embedded structural columns, plates, and plinths on gridlines.
+  for child in assembly.GetChildren():
+    if child.GetTypeName() == "Cube":
+      child.SetCustomDataByKey("envelope", True)
   walls = {key: space(row) for key, row in arch["walls"].items()}
   issues, penetrations = [], {}
   for key, pipe in network["segments"].items():

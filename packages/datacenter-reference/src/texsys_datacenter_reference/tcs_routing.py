@@ -297,17 +297,25 @@ def _export(context, model, storage, *, typical=False):
   keys = [model["typical"]] if typical else model["pods"]
   preview = {}
   source = source_path(context, "tcs-routing.json").relative_to(context.root).as_posix()
+  from ._scene_trim import trim_polyline_corners
   for pod in keys:
     equipment = storage["pods"][pod]["placement"]
+    placed_pipes: list[Space] = []
     for side, system in model["pods"][pod].items():
       for key, row in system["pipes"].items():
         identity = f"{pod}/{key}"
         path = f"/AIDC/TCS/{pod}/{key.replace('-', '_')}"
         points = row["points_m"] if typical else [_world(equipment["origin_m"], equipment["rotation_deg"], p)
                                                   for p in row["points_m"]]
-        # Remove faces hidden by adjacent physical connections in the full-site preview.
-        _pipe_prim(stage, path, identity, points, model["materials"][row["material"]]["envelope_m"],
-                   COLORS[side, row["leg"]], sides=16 if typical else 6, caps=typical)
+        od = model["materials"][row["material"]]["envelope_m"]
+        r = od / 2.0
+        segs = trim_polyline_corners(points, r, extra_blockers=placed_pipes)
+        for idx, (pa, pb) in enumerate(segs):
+          suffix = "" if idx == 0 else f"_{idx + 1}"
+          _pipe_prim(stage, f"{path}{suffix}", identity, [pa, pb], od,
+                     COLORS[side, row["leg"]], sides=16 if typical else 6, caps=typical)
+          placed_pipes.append(Space((min(pa[0], pb[0]) - r, min(pa[1], pb[1]) - r, min(pa[2], pb[2]) - r),
+                                    (max(pa[0], pb[0]) + r, max(pa[1], pb[1]) + r, max(pa[2], pb[2]) + r)))
         preview[identity] = {"file": source, "path": f"sides.{side}.{row['leg']}"}
   file = context.build_path/destination
   if not stage.Flatten(False).Export(str(file)):

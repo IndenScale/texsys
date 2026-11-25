@@ -188,6 +188,18 @@ SPECS: dict[str, dict] = {
     "model": "busway-segment-with-taps",
     "method": "一段母线四个插接口；额定电流用于机柜列配电容量筛查。",
     "limitations": "概念脱敏；实际温升、短路动稳定与插接箱保护由项目校核。",
+    "ocp_composition": {
+      "imports": {"OcpBusway": "@ocp-pdk/library/modules/ocp-busway-tap-ac/ocp-busway-tap-ac.sdl.json"},
+      "instances": {"OcpSegment": {"component": "OcpBusway"}},
+      "connections": [],
+      "nets": {},
+      "boundary": {
+        "in": ["OcpSegment.in"], "tap_1": ["OcpSegment.tap_1"], "tap_2": ["OcpSegment.tap_2"],
+        "tap_3": ["OcpSegment.tap_3"], "tap_4": ["OcpSegment.tap_4"],
+      },
+      "ocp_base_unit": "@ocp-pdk/library/modules/ocp-busway-tap-ac",
+      "ocp_port_map": {"in": "in", "tap_1": "tap_1", "tap_2": "tap_2", "tap_3": "tap_3", "tap_4": "tap_4"},
+    },
   },
   "rack-pdu": {
     "title": "机柜 PDU",
@@ -216,6 +228,18 @@ SPECS: dict[str, dict] = {
     "model": "metered-rack-pdu",
     "method": "一路输入八路输出（示意）；额定电流用于逐柜配电容量筛查。",
     "limitations": "概念脱敏；实际支路计量、谐波与漏电保护由项目校核。",
+    "ocp_composition": {
+      "imports": {
+        "OcpPowerShelf": "@ocp-pdk/library/modules/orv3-power-shelf-33kw/orv3-power-shelf-33kw.sdl.json",
+        "OcpBusbar": "@ocp-pdk/library/modules/orv3-busbar-48v-hpr/orv3-busbar-48v-hpr.sdl.json",
+      },
+      "instances": {"Shelf": {"component": "OcpPowerShelf"}, "Busbar": {"component": "OcpBusbar"}},
+      "connections": [{"id": "dc-shelf-bus", "from": "Shelf.dc_out", "to": "Busbar.power_shelf_in"}],
+      "nets": {"InternalDcBus": {"kind": "dc-48v-busbar", "connections": ["dc-shelf-bus"]}},
+      "boundary": {"in": ["Shelf.ac_in_a"]},
+      "ocp_base_unit": "@ocp-pdk/library/modules/orv3-power-shelf-33kw",
+      "ocp_port_map": {"ac_in_a": "in"},
+    },
   },
   "diesel-generator": {
     "title": "柴油发电机组",
@@ -424,7 +448,18 @@ def symbol_svg(name: str, spec: dict) -> str:
 
 
 def specification(name: str, spec: dict) -> dict:
-  return {
+  comp = spec.get("ocp_composition")
+  props = {
+    "geometry_parts": {
+      "Envelope": {"origin_m": [0, 0, 0], "size_m": spec["envelope"], "color": spec["color"]}
+    },
+    **spec["properties"],
+  }
+  if comp and "ocp_base_unit" in comp:
+    props["ocp_base_unit"] = comp["ocp_base_unit"]
+  if comp and "ocp_port_map" in comp:
+    props["ocp_port_map"] = comp["ocp_port_map"]
+  payload = {
     "schema_version": 1,
     "state": "assumed",
     "basis": SOURCE,
@@ -434,13 +469,11 @@ def specification(name: str, spec: dict) -> dict:
       port: {"position_m": pos, "normal": normal}
       for port, (_, _, pos, normal) in spec["ports"].items()
     },
-    "properties": {
-      "geometry_parts": {
-        "Envelope": {"origin_m": [0, 0, 0], "size_m": spec["envelope"], "color": spec["color"]}
-      },
-      **spec["properties"],
-    },
+    "properties": props,
   }
+  if comp and "boundary" in comp:
+    payload["boundary"] = comp["boundary"]
+  return payload
 
 
 def behavior(name: str, spec: dict) -> dict:
@@ -456,28 +489,35 @@ def behavior(name: str, spec: dict) -> dict:
 
 def sdl(name: str, spec: dict) -> dict:
   root = "".join(part.capitalize() for part in name.split("-"))
-  return {
-    "schema_version": 1,
-    "root": root,
-    "components": {
-      root: {
-        "ports": {
-          port: {"direction": direction, "kind": kind, "max_connections": 1}
-          for port, (direction, kind, _, _) in spec["ports"].items()
-        },
-        "behavior": {
-          "reference": "assets/behavior.json",
-          "state": "assumed",
-          "source": SOURCE,
-          "parameters": {
-            key: {"value": value, "unit": unit, "state": "assumed", "source": SOURCE}
-            for key, (value, unit) in spec["parameters"].items()
-            if unit is not None
-          },
-        },
-      }
+  comp = spec.get("ocp_composition")
+  root_body = {
+    "ports": {
+      port: {"direction": direction, "kind": kind, "max_connections": 1}
+      for port, (direction, kind, _, _) in spec["ports"].items()
+    },
+    "behavior": {
+      "reference": "assets/behavior.json",
+      "state": "assumed",
+      "source": SOURCE,
+      "parameters": {
+        key: {"value": value, "unit": unit, "state": "assumed", "source": SOURCE}
+        for key, (value, unit) in spec["parameters"].items()
+        if unit is not None
+      },
     },
   }
+  if comp:
+    root_body["instances"] = comp["instances"]
+    root_body["connections"] = comp["connections"]
+    root_body["nets"] = comp["nets"]
+  doc = {
+    "schema_version": 2 if comp else 1,
+    "root": root,
+    "components": {root: root_body},
+  }
+  if comp:
+    doc["imports"] = comp["imports"]
+  return doc
 
 
 def module_toml(name: str, spec: dict) -> str:

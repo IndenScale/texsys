@@ -1,7 +1,15 @@
 {
   "schema_version": 1,
   "state": "assumed",
-  "basis": "Texsys 暖通专业库方案假设",
+  "ocp_base_unit": "@ocp-pdk/library/modules/ocp-cdu-inrow-1mw",
+  "ocp_port_map": {
+    "fws_supply": "facility_in",
+    "fws_return": "facility_out",
+    "tcs_supply": "tcs_supply",
+    "tcs_return": "tcs_return",
+    "power_a": "power"
+  },
+  "basis": "基于 @ocp-pdk ocp-cdu-inrow-1mw 重建；方案尺寸与接口保留 Texsys 暖通专业库方案假设",
   "envelope_m": [0.6, 0.8, 1.5],
   "frame": {
     "origin": "cabinet-minimum-corner",

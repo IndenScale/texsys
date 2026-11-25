@@ -225,33 +225,62 @@ def _linear(stage,path,key,a,b,width,depth,color):
   cube.GetPrim().CreateAttribute("texsys:identity",Sdf.ValueTypeNames.String).Set(key)
 
 
-def _scene_content(stage,net,study,roof_source,study_source):
+def _scene_content(stage,net,study,roof_source,study_source,roof=None):
+  from texsys_spatial import Space
+  from .earthing_delivery import _stage_boxes
+  from ._scene_trim import trim_polyline_corners
+
   ids = {}
   root = "/AIDC/Lightning"
   width = net["geometry_settings"]["ribbon_width_m"]
   depth = net["geometry_settings"]["ribbon_thickness_m"]
+  blockers: list[Space] = _stage_boxes(stage, "/AIDC/ProtectiveEarthing") + _stage_boxes(stage, "/AIDC/Structure")
   for key,row in sorted(net["masts"].items()):
     path = f"{root}/AirTerminals/{Tf.MakeValidIdentifier(key)}"
-    _prim(stage,path+"/Foot",key,space(row["pad"]),(.52,.48,.40))
-    _prim(stage,path+"/Mast",key,space(row["body"]),(.85,.51,.15))
+    pad_sp, body_sp = space(row["pad"]), space(row["body"])
+    if roof is not None:
+      z_clear = max(roof_surfaces(roof, y)[-1] for y in (pad_sp.minimum_m[1], pad_sp.maximum_m[1])) + 0.002
+      if pad_sp.minimum_m[2] < z_clear:
+        pad_h = max(pad_sp.size_m[2], 0.02)
+        new_top = max(pad_sp.maximum_m[2], z_clear + pad_h)
+        pad_sp = Space((*pad_sp.minimum_m[:2], z_clear), (*pad_sp.maximum_m[:2], new_top))
+        if body_sp.minimum_m[2] < new_top:
+          body_sp = Space((*body_sp.minimum_m[:2], new_top), (*body_sp.maximum_m[:2], max(body_sp.maximum_m[2], new_top + 0.05)))
+    blockers.extend((pad_sp, body_sp))
+    _prim(stage,path+"/Foot",key,pad_sp,(.52,.48,.40))
+    _prim(stage,path+"/Mast",key,body_sp,(.85,.51,.15))
     ids[key] = {"file":roof_source,"path":"roof.mast_height_m"}
   paths = {"RoofMesh":net["links"],"Downleads":study["continuity"]["downleads"]}
+  pad_r = max(width, depth) * 0.5
   for group,routes in paths.items():
     for key,row in sorted(routes.items()):
       path = f"{root}/{group}/{Tf.MakeValidIdentifier(key)}"
-      for i,(a,b) in enumerate(pairwise(row["points_m"]),1):
-        _linear(stage,f"{path}/Run_{i}",key,a,b,width,depth,(.83,.43,.17))
+      local_blockers = list(blockers)
       if group=="Downleads":
         x,y,z = row["test_joint_m"]
+        tj = Space((x - .065, y - .045, z - .12), (x + .065, y + .045, z + .12))
+        local_blockers.append(tj)
         _linear(stage,path+"/TestJoint",key,(x,y,z-.12),(x,y,z+.12),.13,.09,(.57,.46,.29))
+      segs = trim_polyline_corners(row["points_m"], pad_r * 1.6, extra_blockers=local_blockers)
+      for i,(a,b) in enumerate(segs,1):
+        _linear(stage,f"{path}/Run_{i}",key,a,b,width,depth,(.83,.43,.17))
+        lo = (min(a[0], b[0]) - pad_r, min(a[1], b[1]) - pad_r, min(a[2], b[2]) - pad_r)
+        hi = (max(a[0], b[0]) + pad_r, max(a[1], b[1]) + pad_r, max(a[2], b[2]) + pad_r)
+        blockers.append(Space(lo, hi))
       ids[key] = {"file":roof_source,"path":"roof"} if group=="RoofMesh" else {"file":study_source,"path":"downs"}
+  surge_blockers: list[Space] = []
   for key,row in sorted(study["surge_protection"].items()):
     path = f"{root}/Surge/{Tf.MakeValidIdentifier(key)}"
-    _prim(stage,path+"/Body",key,space(row["body"]),(.52,.36,.68))
+    body_sp = space(row["body"])
+    surge_blockers.append(body_sp)
+    _prim(stage,path+"/Body",key,body_sp,(.52,.36,.68))
     for kind,points in (("Local",row["local_leads_m"]),("Bond",row["equipotential_bond_m"])):
-      for i,(a,b) in enumerate(pairwise(points),1):
+      segs = trim_polyline_corners(points, .01, extra_blockers=surge_blockers)
+      for i,(a,b) in enumerate(segs,1):
         if a!=b:
           _linear(stage,f"{path}/{kind}_{i}",key,a,b,.02,.02,(.46,.36,.63))
+          surge_blockers.append(Space((min(a[0], b[0]) - .01, min(a[1], b[1]) - .01, min(a[2], b[2]) - .01),
+                                      (max(a[0], b[0]) + .01, max(a[1], b[1]) + .01, max(a[2], b[2]) + .01)))
     ids[key] = {"file":study_source,"path":"surge"}
   return ids
 
@@ -278,7 +307,8 @@ def build_lightning_scene(context):
       UsdGeom.SetStageMetersPerUnit(stage,1.)
       stage.SetDefaultPrim(UsdGeom.Xform.Define(stage,"/AIDC").GetPrim())
       ids = {}
-    ids.update(_scene_content(stage,net,study,roof_source,study_source))
+    roof = staged_json(context, ROOF) if base else None
+    ids.update(_scene_content(stage,net,study,roof_source,study_source,roof=roof))
     path = context.build_path/f"scenes/{key}.usda"
     path.parent.mkdir(parents=True,exist_ok=True)
     if not stage.Flatten(False).Export(str(path)):

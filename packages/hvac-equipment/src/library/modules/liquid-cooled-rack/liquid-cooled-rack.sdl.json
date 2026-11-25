@@ -1,64 +1,61 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "root": "LiquidCooledRack",
+  "imports": {
+    "OcpFrame": "@ocp-pdk/library/modules/orv3-hpr-frame-48ou/orv3-hpr-frame-48ou.sdl.json",
+    "OcpBusbar": "@ocp-pdk/library/modules/orv3-busbar-48v-hpr/orv3-busbar-48v-hpr.sdl.json",
+    "OcpPowerShelf": "@ocp-pdk/library/modules/orv3-power-shelf-33kw/orv3-power-shelf-33kw.sdl.json",
+    "OcpManifold": "@ocp-pdk/library/modules/orv3-rack-manifold-bmqc/orv3-rack-manifold-bmqc.sdl.json"
+  },
   "components": {
+    "DualCircuitColdPlateBay": {
+      "ports": {
+        "dc_in": {"direction": "in", "kind": "dc-48v-busbar", "max_connections": 1},
+        "bmqc_supply_a": {"direction": "in", "kind": "tcs-bmqc", "max_connections": 1},
+        "bmqc_return_a": {"direction": "out", "kind": "tcs-bmqc", "max_connections": 1},
+        "bmqc_supply_b": {"direction": "in", "kind": "tcs-bmqc", "max_connections": 1},
+        "bmqc_return_b": {"direction": "out", "kind": "tcs-bmqc", "max_connections": 1}
+      }
+    },
     "LiquidCooledRack": {
       "ports": {
-        "air_in_a": {
-          "direction": "in",
-          "kind": "room-air",
-          "max_connections": 1
-        },
-        "air_in_b": {
-          "direction": "in",
-          "kind": "room-air",
-          "max_connections": 1
-        },
-        "air_out_a": {
-          "direction": "out",
-          "kind": "room-air",
-          "max_connections": 1
-        },
-        "air_out_b": {
-          "direction": "out",
-          "kind": "room-air",
-          "max_connections": 1
-        },
-        "power_a": {
-          "direction": "in",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "power_b": {
-          "direction": "in",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "tcs_in_a": {
-          "direction": "in",
-          "kind": "tcs",
-          "max_connections": 1
-        },
-        "tcs_in_b": {
-          "direction": "in",
-          "kind": "tcs",
-          "max_connections": 1
-        },
-        "tcs_out_a": {
-          "direction": "out",
-          "kind": "tcs",
-          "max_connections": 1
-        },
-        "tcs_out_b": {
-          "direction": "out",
-          "kind": "tcs",
-          "max_connections": 1
-        }
+        "air_in_a": {"direction": "in", "kind": "room-air", "max_connections": 1},
+        "air_in_b": {"direction": "in", "kind": "room-air", "max_connections": 1},
+        "air_out_a": {"direction": "out", "kind": "room-air", "max_connections": 1},
+        "air_out_b": {"direction": "out", "kind": "room-air", "max_connections": 1},
+        "power_a": {"direction": "in", "kind": "ac-power", "max_connections": 1},
+        "power_b": {"direction": "in", "kind": "ac-power", "max_connections": 1},
+        "tcs_in_a": {"direction": "in", "kind": "tcs", "max_connections": 1},
+        "tcs_in_b": {"direction": "in", "kind": "tcs", "max_connections": 1},
+        "tcs_out_a": {"direction": "out", "kind": "tcs", "max_connections": 1},
+        "tcs_out_b": {"direction": "out", "kind": "tcs", "max_connections": 1}
+      },
+      "instances": {
+        "Frame": {"component": "OcpFrame"},
+        "Busbar": {"component": "OcpBusbar"},
+        "PowerShelfA": {"component": "OcpPowerShelf"},
+        "PowerShelfB": {"component": "OcpPowerShelf"},
+        "ManifoldA": {"component": "OcpManifold"},
+        "ManifoldB": {"component": "OcpManifold"},
+        "ColdPlateBay": {"component": "DualCircuitColdPlateBay"}
+      },
+      "connections": [
+        {"id": "dc-ps-a", "from": "PowerShelfA.dc_out", "to": "Busbar.power_shelf_in"},
+        {"id": "dc-ps-b", "from": "PowerShelfB.dc_out", "to": "Busbar.power_shelf_in"},
+        {"id": "dc-bay", "from": "Busbar.tray_tap", "to": "ColdPlateBay.dc_in"},
+        {"id": "tcs-a-sup", "from": "ManifoldA.branch_supply", "to": "ColdPlateBay.bmqc_supply_a"},
+        {"id": "tcs-a-ret", "from": "ColdPlateBay.bmqc_return_a", "to": "ManifoldA.branch_return"},
+        {"id": "tcs-b-sup", "from": "ManifoldB.branch_supply", "to": "ColdPlateBay.bmqc_supply_b"},
+        {"id": "tcs-b-ret", "from": "ColdPlateBay.bmqc_return_b", "to": "ManifoldB.branch_return"}
+      ],
+      "nets": {
+        "InternalDcBus": {"kind": "dc-48v-busbar", "connections": ["dc-ps-a", "dc-ps-b", "dc-bay"]},
+        "InternalTcsBranches": {"kind": "tcs-bmqc", "connections": ["tcs-a-sup", "tcs-a-ret", "tcs-b-sup", "tcs-b-ret"]}
       },
       "behavior": {
         "reference": "assets/behavior.json",
         "state": "assumed",
-        "source": "Texsys 暖通专业库方案假设",
+        "source": "基于 @ocp-pdk ORv3 HPR 机框/母排/电源框/BMQC 歧管重建；双回路等效冷板保持 Texsys 暖通专业库方案假设",
         "parameters": {
           "rated_circuit_flow": {
             "value": 1.875,

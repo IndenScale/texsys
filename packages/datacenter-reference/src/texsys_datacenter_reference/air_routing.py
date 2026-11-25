@@ -334,10 +334,23 @@ def _save(context, air, layout, *, typical=False):
   design_path = source_path(context, "air-routing.json").relative_to(context.root).as_posix()
   for name in selected:
     placed = layout["pods"][name]["placement"]
-    for key, row in _parts(air["pods"][name]).items():
+    parts = _parts(air["pods"][name])
+    # Ensure thin air collar transitions (e.g. 5mm PaA1-N) are >= 6mm solid so they never trigger thin-face Z-fighting.
+    bumped_tops: dict[str, float] = {}
+    for key, row in parts.items():
+      if key.endswith("-N"):
+        lo_z, hi_z = row["minimum_m"][2], row["maximum_m"][2]
+        if 0 < hi_z - lo_z < 0.006:
+          bumped_tops[key[:-2]] = lo_z + 0.006
+    for key, row in parts.items():
       identity = f"{name}/{key}"
       color = (0.73, 0.45, 0.26) if key.endswith(("-R", "-EX")) else (0.32, 0.64, 0.72)
-      shell = row if typical else _world_space(row, placed)
+      adj = row
+      if key.endswith("-N") and key[:-2] in bumped_tops:
+        adj = {**row, "maximum_m": [*row["maximum_m"][:2], bumped_tops[key[:-2]]]}
+      elif key.endswith("-S") and key[:-2] in bumped_tops and row["minimum_m"][2] < bumped_tops[key[:-2]]:
+        adj = {**row, "minimum_m": [*row["minimum_m"][:2], bumped_tops[key[:-2]]]}
+      shell = adj if typical else _world_space(adj, placed)
       _prim(stage, f"/AIDC/Air/{name}/{key.replace('-', '_')}", identity, space(shell), color)
       field = "rack_riser" if key.endswith("-EX") else "return_grille" if key.endswith("-R") else "supply"
       preview[identity] = {"file": design_path, "path": field}

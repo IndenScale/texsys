@@ -33,6 +33,13 @@ from .cosim import (
   load_official_pdk_liberties,
   run_slow_loop_matrix,
 )
+from .pnr import (
+  PnrSolution,
+  SiteObstacle,
+  parse_obstacles,
+  place_and_route_hall,
+  render_pnr_solution_usda,
+)
 
 
 @dataclass(frozen=True)
@@ -81,6 +88,10 @@ class AidcSynthesisIntent:
   buffer_tank_volumes_m3: tuple[float, ...] = (8.0, 35.0, 65.0)
   fws_supply_temps_c: tuple[float, ...] = (18.0, 22.0, 26.0)
   pid_profiles: tuple[str, ...] = ("balanced",)
+  # Optional vendor/custom PDK module path overrides (role -> module directory)
+  pdk_overrides: tuple[tuple[str, str], ...] = ()
+  # Optional structural columns / shafts / keep-out obstacles for obstacle-aware P&R
+  obstacles: tuple[SiteObstacle, ...] = ()
 
   @property
   def total_it_kw(self) -> float:
@@ -100,10 +111,17 @@ def parse_synthesis_intent(payload: dict[str, Any]) -> AidcSynthesisIntent:
   if not isinstance(payload, dict) or payload.get("schema_version") != 1:
     raise ValueError("Synthesis intent requires schema_version = 1.")
   site = payload.get("site", {})
+  rack = payload.get("rack", {})
   ic = payload.get("interconnect", {})
   limits = payload.get("limits", {})
   thermal = payload.get("thermal", {})
   space = payload.get("design_space", {})
+  pdk = payload.get("pdk", {})
+  pdk_overrides = tuple(
+    sorted((str(k), str(v)) for k, v in pdk.items() if isinstance(v, str) and v.strip())
+  ) if isinstance(pdk, dict) else ()
+  raw_obstacles = site.get("obstacles") if isinstance(site, dict) and "obstacles" in site else payload.get("obstacles")
+  obstacles = parse_obstacles(raw_obstacles)
   return AidcSynthesisIntent(
     project_name=str(payload["project_name"]),
     liquid_rack_count=int(payload["liquid_rack_count"]),
@@ -115,6 +133,9 @@ def parse_synthesis_intent(payload: dict[str, Any]) -> AidcSynthesisIntent:
     max_width_m=float(site.get("max_width_m", 35.0)),
     max_floor_load_kpa=float(site.get("max_floor_load_kpa", 16.0)),
     wet_bulb_c=float(site.get("wet_bulb_c", 24.0)),
+    rack_width_m=float(rack.get("width_m", 0.6)),
+    rack_depth_m=float(rack.get("depth_m", 1.2)),
+    rack_mass_kg=float(rack.get("mass_kg", 1450.0)),
     pod_size_racks=int(ic.get("pod_size_racks", 8)),
     links_per_rack_to_spine=int(ic.get("links_per_rack_to_spine", 16)),
     copper_max_reach_m=float(ic.get("copper_max_reach_m", 5.0)),
@@ -137,6 +158,8 @@ def parse_synthesis_intent(payload: dict[str, Any]) -> AidcSynthesisIntent:
     buffer_tank_volumes_m3=tuple(float(x) for x in space.get("buffer_tank_volumes_m3", (8.0, 35.0, 65.0))),
     fws_supply_temps_c=tuple(float(x) for x in space.get("fws_supply_temps_c", (18.0, 22.0, 26.0))),
     pid_profiles=tuple(str(x) for x in space.get("pid_profiles", ("balanced",))),
+    pdk_overrides=pdk_overrides,
+    obstacles=obstacles,
   )
 
 
@@ -190,6 +213,7 @@ def evaluate_fast_loop_candidate(
   fws_supply_c: float,
   pid_profile: str,
   liberties: dict[str, LibertyTable],
+  pnr_cache: dict[tuple[int, float, str, int], PnrSolution] | None = None,
 ) -> dict[str, Any]:
   """Run fast-loop coupled floorplan + interconnect timing + PEX + Liberty PPA evaluation."""
   total_racks = intent.liquid_rack_count + intent.air_rack_count
@@ -200,19 +224,71 @@ def evaluate_fast_loop_candidate(
   cdu_total = cdu_active + 1  # N+1 redundancy
   cdu_width_m = 0.9 if cdu_topology == "in-row-distributed" else 1.2
 
-  # 1. Floorplan & Area + Structural Load
-  if cdu_topology == "in-row-distributed":
-    cdus_per_row = math.ceil(cdu_total / row_count)
-    row_len_m = racks_per_row * intent.rack_width_m + cdus_per_row * (cdu_width_m + 0.3)
-    cdu_zone_len_m = 0.0
-  else:
-    cdus_per_row = 0
-    row_len_m = racks_per_row * intent.rack_width_m
-    cdu_zone_len_m = 3.2  # Dedicated mechanical end-of-row CDU gallery
-
-  hall_length_m = round(row_len_m + cdu_zone_len_m + 3.6, 3)  # End maintenance corridors
+  pnr_sol: PnrSolution | None = None
+  pnr_drc_violations: list[str] = []
   row_pitch_m = intent.rack_depth_m + aisle_width_m
-  hall_width_m = round(row_count * row_pitch_m + 3.0, 3)
+
+  if intent.obstacles:
+    cache_key = (row_count, aisle_width_m, cdu_topology, tcs_header_dn_mm)
+    if pnr_cache is not None and cache_key in pnr_cache:
+      pnr_sol = pnr_cache[cache_key]
+    else:
+      pnr_sol = place_and_route_hall(
+        hall_length_m=intent.max_length_m,
+        hall_width_m=intent.max_width_m,
+        liquid_rack_count=intent.liquid_rack_count,
+        air_rack_count=intent.air_rack_count,
+        rack_width_m=intent.rack_width_m,
+        rack_depth_m=intent.rack_depth_m,
+        row_count=row_count,
+        aisle_width_m=aisle_width_m,
+        cdu_total=cdu_total,
+        cdu_topology=cdu_topology,
+        cdu_width_m=cdu_width_m,
+        tcs_header_dn_mm=tcs_header_dn_mm,
+        obstacles=intent.obstacles,
+        enable_astar_routing=True,
+      )
+      if pnr_cache is not None:
+        pnr_cache[cache_key] = pnr_sol
+    hall_length_m = pnr_sol.used_length_m
+    hall_width_m = pnr_sol.used_width_m
+    row_len_m = max(1.0, hall_length_m - 2.8)
+    cdu_zone_len_m = 3.0 if cdu_topology == "end-of-row" else 0.0
+    pnr_drc_violations = list(pnr_sol.drc_violations)
+    rack_coords = [
+      (u.row_index, idx, u.cx, u.cy)
+      for idx, u in enumerate(pnr_sol.liquid_racks)
+    ]
+  else:
+    # 1. Floorplan & Area + Structural Load (open rectangular hall)
+    if cdu_topology == "in-row-distributed":
+      cdus_per_row = math.ceil(cdu_total / row_count)
+      row_len_m = racks_per_row * intent.rack_width_m + cdus_per_row * (cdu_width_m + 0.3)
+      cdu_zone_len_m = 0.0
+    else:
+      cdus_per_row = 0
+      row_len_m = racks_per_row * intent.rack_width_m
+      cdu_zone_len_m = 3.2  # Dedicated mechanical end-of-row CDU gallery
+
+    hall_length_m = round(row_len_m + cdu_zone_len_m + 3.6, 3)  # End maintenance corridors
+    hall_width_m = round(row_count * row_pitch_m + 3.0, 3)
+    racks_placed = 0
+    rack_coords = []
+    cdu_slot_stride = max(1, racks_per_row // max(1, cdus_per_row)) if cdus_per_row > 0 else racks_per_row + 1
+
+    for r_idx in range(row_count):
+      y_m = 1.5 + r_idx * row_pitch_m + 0.5 * intent.rack_depth_m
+      x_cursor = 1.8
+      for c_idx in range(racks_per_row):
+        if racks_placed >= intent.liquid_rack_count:
+          break
+        if cdus_per_row > 0 and c_idx > 0 and c_idx % cdu_slot_stride == 0:
+          x_cursor += cdu_width_m + 0.3  # In-row CDU splits the rack row -> stretches copper cables!
+        rack_coords.append((r_idx, c_idx, x_cursor + 0.5 * intent.rack_width_m, y_m))
+        x_cursor += intent.rack_width_m
+        racks_placed += 1
+
   # Add buffer tank mechanical alcove footprint
   tank_footprint_m2 = round(max(4.0, buffer_tank_m3 * 0.42), 3)
   footprint_m2 = round(hall_length_m * hall_width_m + tank_footprint_m2, 2)
@@ -232,21 +308,6 @@ def evaluate_fast_loop_candidate(
   optical_links = 0
   max_link_m = 0.0
   total_link_m = 0.0
-  racks_placed = 0
-  rack_coords: list[tuple[int, int, float, float]] = []
-  cdu_slot_stride = max(1, racks_per_row // max(1, cdus_per_row)) if cdus_per_row > 0 else racks_per_row + 1
-
-  for r_idx in range(row_count):
-    y_m = 1.5 + r_idx * row_pitch_m + 0.5 * intent.rack_depth_m
-    x_cursor = 1.8
-    for c_idx in range(racks_per_row):
-      if racks_placed >= intent.liquid_rack_count:
-        break
-      if cdus_per_row > 0 and c_idx > 0 and c_idx % cdu_slot_stride == 0:
-        x_cursor += cdu_width_m + 0.3  # In-row CDU splits the rack row -> stretches copper cables!
-      rack_coords.append((r_idx, c_idx, x_cursor + 0.5 * intent.rack_width_m, y_m))
-      x_cursor += intent.rack_width_m
-      racks_placed += 1
 
   for pod_start in range(0, len(rack_coords), intent.pod_size_racks):
     pod = rack_coords[pod_start : pod_start + intent.pod_size_racks]
@@ -268,8 +329,11 @@ def evaluate_fast_loop_candidate(
   interconnect_power_kw = (copper_links * intent.copper_link_power_w + optical_links * intent.optical_link_power_w) / 1000.0
 
   # 3. TCS Liquid Cooling Pipe PEX Extraction (length, bends, hydraulic dp, holdup volume)
-  # Supply + Return ring/headers across all rows
-  if cdu_topology == "end-of-row":
+  # Supply + Return ring/headers across all rows (exact A* routed when obstacle-aware P&R is active)
+  if pnr_sol is not None and pnr_sol.tcs_total_length_m > 0.0:
+    tcs_header_len_m = pnr_sol.tcs_total_length_m
+    bend_count = pnr_sol.tcs_total_bends
+  elif cdu_topology == "end-of-row":
     tcs_header_len_m = 2.0 * (hall_width_m + row_count * (row_len_m + cdu_zone_len_m))
     bend_count = 6 + 4 * row_count
   else:
@@ -277,14 +341,31 @@ def evaluate_fast_loop_candidate(
     tcs_header_len_m = 2.0 * (0.55 * hall_width_m + row_count * (row_len_m * 0.62))
     bend_count = 4 + 2 * row_count
 
-  total_tcs_flow_kg_s = intent.total_liquid_kw / (PG25_CP_KJ_KG_K * 10.0)  # 10 K nominal delta-T
+  if "rack" in liberties:
+    rack_ev = liberties["rack"].evaluate({
+      "load_fraction": 1.0,
+      "tcs_supply_c": intent.tcs_supply_setpoint_c,
+    })
+    if rack_ev.status == "indeterminate":
+      return {
+        "candidate_id": candidate_id,
+        "status": "indeterminate",
+        "reason": f"rack-liberty:{rack_ev.reason}",
+      }
+    total_tcs_flow_kg_s = (
+      rack_ev.value("required_flow_lpm") * intent.liquid_rack_count / 60.0
+    ) * (WATER_RHO_KG_M3 / 1000.0)
+    rack_coldplate_dp_kpa = rack_ev.value("rack_dp_kpa")
+  else:
+    total_tcs_flow_kg_s = intent.total_liquid_kw / (PG25_CP_KJ_KG_K * 10.0)  # 10 K nominal delta-T
+    rack_coldplate_dp_kpa = 68.0  # Cold plate + quick-disconnect manifold drop
+
   per_branch_flow_kg_s = total_tcs_flow_kg_s / max(1, row_count)
   header_dp_kpa, tcs_holdup_m3 = _darcy_pressure_drop_kpa(
     per_branch_flow_kg_s, tcs_header_len_m / max(1, row_count), tcs_header_dn_mm, bend_count,
   )
   # Scale holdup to full hall A/B headers + branches
   _, full_tcs_holdup_m3 = _darcy_pressure_drop_kpa(per_branch_flow_kg_s, tcs_header_len_m, tcs_header_dn_mm, 0)
-  rack_coldplate_dp_kpa = 68.0  # Cold plate + quick-disconnect manifold drop
 
   # Evaluate CDU Liberty table (.lib)
   cdu_load_frac = min(1.0, max(0.2, intent.total_liquid_kw / (cdu_active * intent.cdu_rated_kw)))
@@ -306,7 +387,11 @@ def evaluate_fast_loop_candidate(
   pex_extra_r = header_dp_kpa / max(1.0, total_tcs_flow_kg_s * total_tcs_flow_kg_s)
 
   # 4. Electrical Busway PEX Extraction (voltage drop & I2R loss)
-  busway_len_m = round(row_count * (row_len_m + 4.5), 2)
+  busway_len_m = (
+    pnr_sol.busway_total_length_m
+    if (pnr_sol is not None and pnr_sol.busway_total_length_m > 0.0)
+    else round(row_count * (row_len_m + 4.5), 2)
+  )
   row_kw = intent.total_it_kw / row_count
   row_current_a = (row_kw * 1000.0) / (math.sqrt(3.0) * intent.voltage_v * intent.power_factor)
   # 2000A aluminum/copper busway impedance ~0.022 mOhm/m per phase
@@ -373,7 +458,7 @@ def evaluate_fast_loop_candidate(
   annual_elec_musd = round((total_facility_kw * 8760.0 * 0.085) / 1_000_000.0, 4)
 
   # 7. Hard Static DRC Gate
-  drc_violations: list[str] = []
+  drc_violations: list[str] = list(pnr_drc_violations)
   if hall_length_m > intent.max_length_m + 1e-6:
     drc_violations.append(f"hall-length:{hall_length_m}m>{intent.max_length_m}m")
   if hall_width_m > intent.max_width_m + 1e-6:
@@ -422,6 +507,9 @@ def evaluate_fast_loop_candidate(
       "hall_width_m": hall_width_m,
       "floor_load_kpa": floor_load_kpa,
       "rack_count_placed": len(rack_coords),
+      "obstacle_count": len(intent.obstacles),
+      "obstacle_collisions": pnr_sol.obstacle_collision_count if pnr_sol is not None else 0,
+      "unit_collisions": pnr_sol.unit_collision_count if pnr_sol is not None else 0,
     },
     "interconnect": {
       "copper_links": copper_links,
@@ -569,8 +657,12 @@ def run_dual_loop_synthesis(
   fmu_path: Path | None = None,
 ) -> dict[str, Any]:
   """Execute full Fast-Loop Synthesis + Pareto P&R -> Slow-Loop Grey-Box Dynamic Sign-Off."""
-  liberties = load_official_pdk_liberties(repo_root)
+  liberties = load_official_pdk_liberties(
+    repo_root,
+    overrides=dict(intent.pdk_overrides) if intent.pdk_overrides else None,
+  )
   all_candidates: list[dict[str, Any]] = []
+  pnr_cache: dict[tuple[int, float, str, int], PnrSolution] = {}
   grid = itertools.product(
     intent.row_counts,
     intent.aisle_widths_m,
@@ -592,6 +684,7 @@ def run_dual_loop_synthesis(
       fws_supply_c=fws_c,
       pid_profile=pid_prof,
       liberties=liberties,
+      pnr_cache=pnr_cache,
     )
     all_candidates.append(cand)
 
@@ -646,6 +739,7 @@ def run_dual_loop_synthesis(
     "schema_version": 1,
     "project_name": intent.project_name,
     "status": overall_status,
+    "pdk_models": {role: {"model": tbl.model, "state": tbl.state, "source": tbl.source} for role, tbl in sorted(liberties.items())},
     "intent_summary": {
       "liquid_rack_count": intent.liquid_rack_count,
       "rack_power_kw": intent.rack_power_kw,
@@ -812,7 +906,13 @@ def render_pareto_signoff_svg(report: dict[str, Any], output_path: Path) -> Path
   return output_path
 
 
-def render_winner_scene_usda(intent: AidcSynthesisIntent, report: dict[str, Any], output_path: Path) -> Path | None:
+def render_winner_scene_usda(
+  intent: AidcSynthesisIntent,
+  report: dict[str, Any],
+  output_path: Path,
+  *,
+  routing_output_path: Path | None = None,
+) -> Path | None:
   """Generate a deterministic OpenUSD (.usda) 3D scene for the signed-off Pareto champion."""
   rec = report.get("recommended")
   if rec is None:
@@ -823,6 +923,33 @@ def render_winner_scene_usda(intent: AidcSynthesisIntent, report: dict[str, Any]
   aisle = float(p["aisle_width_m"])
   topo = str(p["cdu_topology"])
   cdu_total = int(p["cdu_total"])
+
+  if intent.obstacles:
+    sol = place_and_route_hall(
+      hall_length_m=intent.max_length_m,
+      hall_width_m=intent.max_width_m,
+      liquid_rack_count=intent.liquid_rack_count,
+      air_rack_count=intent.air_rack_count,
+      rack_width_m=intent.rack_width_m,
+      rack_depth_m=intent.rack_depth_m,
+      row_count=rows,
+      aisle_width_m=aisle,
+      cdu_total=cdu_total,
+      cdu_topology=topo,
+      cdu_width_m=(0.9 if topo == "in-row-distributed" else 1.2),
+      tcs_header_dn_mm=int(p["tcs_header_dn_mm"]),
+      obstacles=intent.obstacles,
+      enable_astar_routing=True,
+    )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(
+      render_pnr_solution_usda(intent.project_name, rec["candidate_id"], sol, float(p["buffer_tank_m3"])),
+      encoding="utf-8",
+    )
+    if routing_output_path is not None:
+      write_json(routing_output_path, sol.to_pex_routing_payload(intent.project_name))
+    return output_path
+
   row_pitch = intent.rack_depth_m + aisle
   hall_w = rows * row_pitch + 3.0
   hall_l = racks_per_row * intent.rack_width_m + (3.2 if topo == "end-of-row" else 2.4) + 3.6
@@ -905,7 +1032,10 @@ def write_dual_loop_deliverables(
   json_path = out / "dual-loop-report.json"
   write_json(json_path, report)
   svg_path = render_pareto_signoff_svg(report, out / "pareto-and-signoff.svg")
-  usda_path = render_winner_scene_usda(intent, report, out / "recommended-layout.usda")
+  routing_path = (out / "recommended-routing.json") if intent.obstacles else None
+  usda_path = render_winner_scene_usda(
+    intent, report, out / "recommended-layout.usda", routing_output_path=routing_path,
+  )
 
   md_lines = [
     f"# SysDA 双循环综合与签核报告：{intent.project_name}",
@@ -946,4 +1076,6 @@ def write_dual_loop_deliverables(
   artifacts: dict[str, Path] = {"json": json_path, "markdown": md_path, "svg": svg_path}
   if usda_path is not None:
     artifacts["usda"] = usda_path
+  if routing_path is not None and routing_path.is_file():
+    artifacts["routing_json"] = routing_path
   return artifacts

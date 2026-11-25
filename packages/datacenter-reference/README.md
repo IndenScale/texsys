@@ -21,27 +21,27 @@ datacenter-reference 器件/单元库（本包）
 
 ## 模块
 
-| 类别 | 模块                 | 说明                                                                |
-| ---- | -------------------- | ------------------------------------------------------------------- |
-| 设备 | dry-type-transformer | 3150 kVA 干式变压器                                                 |
-| 设备 | lv-switchboard       | 4000 A 低压开关柜                                                   |
-| 设备 | ats                  | 自动转换开关                                                        |
-| 设备 | ups-module           | 500 kVA 模块化 UPS                                                  |
-| 设备 | battery-cabinet      | 电池柜（15 min 后备）                                               |
-| 设备 | busway               | 密集型母线槽                                                        |
-| 设备 | rack-pdu             | 机柜 PDU                                                            |
-| 设备 | diesel-generator     | 3000 kW 柴油发电机组                                                |
-| 设备 | water-cooled-chiller | 1200 kW 水冷冷水机组                                                |
-| 设备 | cooling-tower        | 1500 kW 闭式冷却塔                                                  |
-| 设备 | circulation-pump     | 端吸冷冻循环泵                                                      |
-| 设备 | condenser-water-pump | 冷却水循环泵                                                        |
-| 设备 | raised-access-floor  | 防静电活动地板                                                      |
-| 单元 | it-container         | IT 方舱：8 柜 + 2N CDU + 2N 精密空调 + 气体灭火                     |
-| 单元 | power-container      | 配电方舱：变压器→开关柜→ATS→5×500 kVA UPS→输出，每模块 120 kWh 电池 |
-| 单元 | cooling-container    | 冷却方舱：冷机 + 2 冷冻泵（1 用 1 备），对外 FWS 接口               |
-| 单元 | generator-container  | 发电机方舱：2×3000 kW N+1 + 9000 L 储油                             |
-| 构造 | steel-frame-bay      | 8.0 × 9.5 m 钢框架标准跨（组合 structure 库）                       |
-| 构造 | fire-partition-wall  | 2.0 h 防火隔墙（组合 architecture 库）                              |
+| 类别 | 模块                 | 底座来源 | 说明                                                                |
+| ---- | -------------------- | -------- | ------------------------------------------------------------------- |
+| 设备 | dry-type-transformer | 自定义 | 3150 kVA 干式变压器                                                 |
+| 设备 | lv-switchboard       | 自定义 | 4000 A 低压开关柜                                                   |
+| 设备 | ats                  | 自定义 | 自动转换开关                                                        |
+| 设备 | ups-module           | 自定义 | 500 kVA 模块化 UPS                                                  |
+| 设备 | battery-cabinet      | 自定义 | 电池柜（15 min 后备）                                               |
+| 设备 | busway               | `@ocp-pdk` | 密集型母线槽（基于 `ocp-busway-tap-ac` 重建，保留 31.35 m 跨距） |
+| 设备 | rack-pdu             | `@ocp-pdk` | 机柜 PDU（基于 `orv3-power-shelf-33kw` 与 `orv3-busbar-48v-hpr` 重建） |
+| 设备 | diesel-generator     | 自定义 | 3000 kW 柴油发电机组                                                |
+| 设备 | water-cooled-chiller | 自定义 | 1200 kW 水冷冷水机组                                                |
+| 设备 | cooling-tower        | 自定义 | 1500 kW 闭式冷却塔                                                  |
+| 设备 | circulation-pump     | 自定义 | 端吸冷冻循环泵                                                      |
+| 设备 | condenser-water-pump | 自定义 | 冷却水循环泵                                                        |
+| 设备 | raised-access-floor  | 自定义（材料） | 防静电活动地板                                                      |
+| 单元 | it-container         | `@hvac-equipment` / `@ocp-pdk` | IT 方舱：8 柜 + 2N CDU（经由 `hvac-equipment` 继承 `ocp-pdk`）+ 2N 精密空调 + 气体灭火 |
+| 单元 | power-container      | 自定义 | 配电方舱：变压器→开关柜→ATS→5×500 kVA UPS→输出，每模块 120 kWh 电池 |
+| 单元 | cooling-container    | 自定义 | 冷却方舱：冷机 + 2 冷冻泵（1 用 1 备），对外 FWS 接口               |
+| 单元 | generator-container  | 自定义 | 发电机方舱：2×3000 kW N+1 + 9000 L 储油                             |
+| 构造 | steel-frame-bay      | 自定义（土建） | 8.0 × 9.5 m 钢框架标准跨（组合 structure 库）                       |
+| 构造 | fire-partition-wall  | 自定义（土建） | 2.0 h 防火隔墙（组合 architecture 库）                              |
 
 每个模块含 SDL 接口（端口、行为参数）、`module.toml` 资产绑定与四类资产：`geometry.usda`（包络）、`symbol.svg`（符号）、`specification.json`（接口、防火/耐候属性）、`behavior.json`（模型与适用边界）。方舱另含 `boundary` 边界映射，声明外部端口对应的内部实例端口。
 

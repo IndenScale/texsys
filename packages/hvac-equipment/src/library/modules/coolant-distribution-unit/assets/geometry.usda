@@ -13,8 +13,8 @@ def Xform "Module"
         {
             color3f[] primvars:displayColor = [(0.57, 0.68, 0.72)]
             double size = 1
-            double3 xformOp:scale = (0.6, 0.8, 1.5)
-            double3 xformOp:translate = (0.3, 0.4, 0.75)
+            double3 xformOp:scale = (0.6, 0.745, 1.5)
+            double3 xformOp:translate = (0.3, 0.42750000000000005, 0.75)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
@@ -23,7 +23,7 @@ def Xform "Module"
             color3f[] primvars:displayColor = [(0.22, 0.36, 0.44)]
             double size = 1
             double3 xformOp:scale = (0.52, 0.03, 1.2)
-            double3 xformOp:translate = (0.3, 0.015, 0.71)
+            double3 xformOp:translate = (0.30000000000000004, 0.04, 0.7100000000000001)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
@@ -31,8 +31,8 @@ def Xform "Module"
         {
             color3f[] primvars:displayColor = [(0.16, 0.65, 0.64)]
             double size = 1
-            double3 xformOp:scale = (0.26, 0.018, 0.16)
-            double3 xformOp:translate = (0.25, 0.009, 1.12)
+            double3 xformOp:scale = (0.26, 0.018000000000000002, 0.15999999999999992)
+            double3 xformOp:translate = (0.25, 0.016, 1.12)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }
 
@@ -40,7 +40,7 @@ def Xform "Module"
         {
             color3f[] primvars:displayColor = [(0.33, 0.53, 0.58)]
             double size = 1
-            double3 xformOp:scale = (0.46, 0.025, 0.34)
+            double3 xformOp:scale = (0.46, 0.025, 0.3400000000000001)
             double3 xformOp:translate = (0.30000000000000004, 0.0125, 0.75)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
         }

@@ -1,39 +1,27 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "root": "Busway",
+  "imports": {
+    "OcpBusway": "@ocp-pdk/library/modules/ocp-busway-tap-ac/ocp-busway-tap-ac.sdl.json"
+  },
   "components": {
     "Busway": {
       "ports": {
-        "in": {
-          "direction": "in",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "tap_1": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "tap_2": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "tap_3": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        },
-        "tap_4": {
-          "direction": "out",
-          "kind": "ac-power",
-          "max_connections": 1
-        }
+        "in": {"direction": "in", "kind": "ac-power", "max_connections": 1},
+        "tap_1": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "tap_2": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "tap_3": {"direction": "out", "kind": "ac-power", "max_connections": 1},
+        "tap_4": {"direction": "out", "kind": "ac-power", "max_connections": 1}
       },
+      "instances": {
+        "OcpSegment": {"component": "OcpBusway"}
+      },
+      "connections": [],
+      "nets": {},
       "behavior": {
         "reference": "assets/behavior.json",
         "state": "assumed",
-        "source": "Texsys 数据中心参考设计库概念假设（公开产品水平脱敏）",
+        "source": "Texsys 数据中心参考设计库概念假设（基于 @ocp-pdk ocp-busway-tap-ac 重建，保留 31.35 m 概念跨距）",
         "parameters": {
           "rated_a": {
             "value": 800,

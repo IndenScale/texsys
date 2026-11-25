@@ -1,7 +1,17 @@
 {
   "schema_version": 1,
   "state": "assumed",
-  "basis": "Texsys 暖通专业库方案假设",
+  "ocp_base_unit": "@ocp-pdk/library/modules/orv3-hpr-frame-48ou",
+  "ocp_port_map": {
+    "air_in": "air_in_a",
+    "air_out": "air_out_a"
+  },
+  "ocp_sub_units": [
+    "@ocp-pdk/library/modules/orv3-busbar-48v-hpr",
+    "@ocp-pdk/library/modules/orv3-power-shelf-33kw",
+    "@ocp-pdk/library/modules/orv3-rack-manifold-bmqc"
+  ],
+  "basis": "基于 @ocp-pdk ORv3 HPR 机框、48V 母排、电源框与 BMQC 歧管重建；双回路等效冷板参数保留 Texsys 暖通专业库方案假设",
   "envelope_m": [0.8, 1.2, 2.2],
   "frame": {
     "origin": "cabinet-minimum-corner",

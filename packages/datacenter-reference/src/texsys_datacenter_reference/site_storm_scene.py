@@ -37,6 +37,7 @@ def _surface(stage, grade, preview, source):
     mesh.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
     identity = f"formation/{material}"
     mesh.GetPrim().CreateAttribute("texsys:identity", Sdf.ValueTypeNames.String).Set(identity)
+    mesh.GetPrim().SetCustomDataByKey("envelope", True)
     preview[identity] = {"file": source, "path": "survey"}
 
 
@@ -82,29 +83,71 @@ def _oil_enclosure(stage, oil, cutaway):
 
 
 def _draw_system(stage, model, grade, preview, storm_source, grade_source, cutaway):
-  for key, row in model["runs"].items():
-    tag = key.replace("-", "_")
-    _pipe_prim(stage, f"/AIDC/Storm/Pipes/{tag}", key, row["points_m"], row["pipe"]["outside_m"], DRAIN, sides=12)
-    preview[key] = {"file": storm_source, "path": f"runs.{key}"}
-  for key, row in model["roof_shoes"].items():
-    _pipe_prim(stage, f"/AIDC/Storm/Shoes/{key.replace('-', '_')}", f"{key}/shoe", row["points_m"],
-               row["outside_m"], DRAIN, sides=12)
-    preview[f"{key}/shoe"] = {"file": storm_source, "path": f"inlets.{key}"}
+  from ._scene_trim import trim_polyline_corners, trim_segment_to_boxes, trim_space
+
+  tank = model["detention"]
+  _vault(stage, "DETENTION", "/AIDC/Storm/Detention", tank, CONCRETE, cutaway=cutaway)
+  tx0, ty0, tx1, ty1 = tank["extent_m"]
+  det_box = Space((tx0 - .20, ty0 - .20, tank["bottom_m"] - .20), (tx1 + .20, ty1 + .20, tank["ceiling_m"]))
+  chamber_boxes: list[Space] = []
   for key, row in model["nodes"].items():
     if "access" not in row:
       continue
-    shape = space(row["access"])
-    _prim(stage, f"/AIDC/Storm/Chambers/{key.replace('-', '_')}", key, shape, CONCRETE)
+    raw_shape = space(row["access"])
+    trimmed = trim_space(raw_shape, [det_box])
+    if not trimmed:
+      trimmed = [raw_shape]
+    for c_idx, shape in enumerate(trimmed):
+      chamber_boxes.append(shape)
+      suffix = "" if c_idx == 0 else f"_{c_idx + 1}"
+      _prim(stage, f"/AIDC/Storm/Chambers/{key.replace('-', '_')}{suffix}", key, shape, CONCRETE)
+    shape = trimmed[0]
     if row["kind"] == "roof-and-surface-receiver" and not cutaway:
       x0, y0 = shape.minimum_m[:2]
       x1, y1, rim = shape.maximum_m
       _box(stage, f"{key}/grate", f"/AIDC/Storm/Grates/{key.replace('-', '_')}",
-           [x0, y0, rim-.007, x1, y1, rim+.020], DRAIN)
+           [x0, y0, rim, x1, y1, rim+.027], DRAIN)
       preview[f"{key}/grate"] = {"file": storm_source, "path": f"inlets.{key}"}
     preview[key] = {"file": storm_source, "path": f"inlets.{key}" if key in model["roof_shoes"] else "junctions"}
-  tank = model["detention"]
-  _vault(stage, "DETENTION", "/AIDC/Storm/Detention", tank, CONCRETE, cutaway=cutaway)
-  _pipe_prim(stage, "/AIDC/Storm/FlowControl", "DETENTION/ORIFICE", tank["orifice_points_m"], tank["outlet_diameter_m"], DRAIN, sides=12)
+  pipe_blockers = [*chamber_boxes, det_box]
+  rw_root = stage.GetPrimAtPath("/AIDC/Roof/Rainwater")
+  if rw_root and rw_root.IsValid():
+    xf = UsdGeom.XformCache()
+    for prim in Usd.PrimRange(rw_root):
+      if prim.GetTypeName() == "Mesh" and prim.GetName() == "Leader":
+        pts = UsdGeom.Mesh(prim).GetPointsAttr().Get() or ()
+        if pts:
+          tf = xf.GetLocalToWorldTransform(prim)
+          ws = [tf.Transform(Gf.Vec3d(*p)) for p in pts]
+          pipe_blockers.append(Space((min(p[0] for p in ws), min(p[1] for p in ws), min(p[2] for p in ws)),
+                                     (max(p[0] for p in ws), max(p[1] for p in ws), max(p[2] for p in ws))))
+  for key, row in model["runs"].items():
+    tag = key.replace("-", "_")
+    od = row["pipe"]["outside_m"]
+    segs = trim_polyline_corners(row["points_m"], od / 2.0, extra_blockers=pipe_blockers)
+    for idx, (a, b) in enumerate(segs):
+      suffix = "" if idx == 0 else f"_{idx + 1}"
+      _pipe_prim(stage, f"/AIDC/Storm/Pipes/{tag}{suffix}", key, [a, b], od, DRAIN, sides=12)
+    preview[key] = {"file": storm_source, "path": f"runs.{key}"}
+  for key, row in model["roof_shoes"].items():
+    od = row["outside_m"]
+    r = od / 2.0
+    shoe_blockers = list(pipe_blockers)
+    segs = trim_polyline_corners(row["points_m"], r * 1.5, extra_blockers=shoe_blockers)
+    for idx, (a, b) in enumerate(segs):
+      sub = trim_segment_to_boxes(a, b, shoe_blockers[len(pipe_blockers):], pad=r)
+      for s_idx, (sa, sb) in enumerate(sub):
+        suffix = "" if (idx == 0 and s_idx == 0) else f"_{idx + 1}_{s_idx + 1}" if s_idx else f"_{idx + 1}"
+        _pipe_prim(stage, f"/AIDC/Storm/Shoes/{key.replace('-', '_')}{suffix}", f"{key}/shoe", [sa, sb],
+                   od, DRAIN, sides=12)
+        shoe_blockers.append(Space((min(sa[0], sb[0]) - r, min(sa[1], sb[1]) - r, min(sa[2], sb[2]) - r),
+                                   (max(sa[0], sb[0]) + r, max(sa[1], sb[1]) + r, max(sa[2], sb[2]) + r)))
+    preview[f"{key}/shoe"] = {"file": storm_source, "path": f"inlets.{key}"}
+  orifice_segs = trim_segment_to_boxes(tuple(tank["orifice_points_m"][0]), tuple(tank["orifice_points_m"][-1]),
+                                       pipe_blockers, pad=tank["outlet_diameter_m"] / 2.0)
+  for idx, (a, b) in enumerate(orifice_segs):
+    suffix = "" if idx == 0 else f"_{idx + 1}"
+    _pipe_prim(stage, f"/AIDC/Storm/FlowControl{suffix}", "DETENTION/ORIFICE", [a, b], tank["outlet_diameter_m"], DRAIN, sides=12)
   preview["DETENTION"] = {"file": storm_source, "path": "detention"}
   preview["DETENTION/ORIFICE"] = {"file": storm_source, "path": "detention.outlet_diameter_m"}
   _oil_enclosure(stage, grade["oil_yard"], cutaway)

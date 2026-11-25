@@ -30,13 +30,21 @@ def build_emergency_lighting_scene(context):
     stage = Usd.Stage.Open(str(context.build_path/previous))
     if stage is None:
       raise ValueError(f"{previous}: candidate exit geometry could not be read.")
+    from ._scene_trim import trim_space
     source_map = dict(base_map)
     for key, row in sorted(model["fixtures"].items()):
-      for part, volume in shapes(row).items():
+      parts = shapes(row)
+      placed = []
+      ordered = sorted(parts.items(), key=lambda kv: (0 if kv[0] == "Body" else (1 if kv[0] == "Pedestal" else 2), kv[0]))
+      for part, volume in ordered:
         semantic_ref = key if part == "Body" else f"{key}/{part}"
-        path = "/AIDC/EmergencyLighting/"+key.replace("-","_")+"/"+part
         color = _COLORS["sign" if row["sign"] else row["group"]] if part == "Body" else _COLORS[part]
-        _prim(stage,path,semantic_ref,volume,color)
+        pieces = [volume] if part == "Body" else trim_space(volume, placed)
+        for idx, piece in enumerate(pieces):
+          placed.append(piece)
+          suffix = "" if idx == 0 else f"_{idx + 1}"
+          path = "/AIDC/EmergencyLighting/"+key.replace("-","_")+"/"+part+suffix
+          _prim(stage,path,semantic_ref,piece,color)
         source_map[semantic_ref] = {"file":source, "path":"mounting"}
     output = context.build_path/name
     if not stage.Flatten(False).Export(str(output)):

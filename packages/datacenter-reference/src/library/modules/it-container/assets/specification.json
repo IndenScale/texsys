@@ -303,6 +303,11 @@
       "ip": "IP54"
     },
     "racks_per_container": 8,
-    "rack_load_kw": 15
+    "rack_load_kw": 15,
+    "ocp_dcf_profile": "OCP-DCF-Modular-IT-Pod",
+    "ocp_derived_children": [
+      "Rack",
+      "CDU"
+    ]
   }
 }

@@ -259,42 +259,89 @@ def build_generator_yard_scene(context):
   mesh.CreateSubdivisionSchemeAttr(UsdGeom.Tokens.none)
   mesh.CreateDisplayColorAttr([Gf.Vec3f(.75,.70,.55)])
   mesh.GetPrim().CreateAttribute("texsys:identity",Sdf.ValueTypeNames.String).Set("YARD")
+  mesh.GetPrim().SetCustomDataByKey("envelope", True)
   source_map["YARD"] = {"file":source,"path":"yard"}
-  def draw(identity,group,record,color,path):
-    _prim(stage,f"/AIDC/GeneratorYard/{group}",identity,space(record),color)
+  from ._scene_trim import trim_polyline_corners
+  blockers: list[Space] = []
+  def draw(identity,group,record,color,path,*,envelope=False):
+    sp = space(record)
+    _prim(stage,f"/AIDC/GeneratorYard/{group}",identity,sp,color)
+    if envelope:
+      stage.GetPrimAtPath(f"/AIDC/GeneratorYard/{group}").SetCustomDataByKey("envelope", True)
+    else:
+      blockers.append(sp)
     source_map[identity] = {"file":source,"path":path}
   height = yard["bund_crest_m"]
   for index,(lo,hi) in enumerate((((a,b,z),(c,b+.10,height)),((a,d-.10,z),(c,d,height)),
                                  ((a,b+.10,z),(a+.10,d-.10,height)),((c-.10,b+.10,z),(c,d-.10,height))),1):
-    _prim(stage,f"/AIDC/GeneratorYard/Bund_{index}","YARD",Space(lo,hi),(.49,.42,.32))
+    sp = Space(lo, hi)
+    blockers.append(sp)
+    _prim(stage,f"/AIDC/GeneratorYard/Bund_{index}","YARD",sp,(.49,.42,.32))
   for key,row in sorted(model["equipment"].items()):
     parent = f"Equipment/{Tf.MakeValidIdentifier(key)}"
     for field,color in (("pad",(.69,.71,.71)),("indicative_skid",(.27,.47,.53)),("radiator_reservation",(.40,.60,.50))):
-      draw(key,f"{parent}/{field}",row[field],color,"equipment.origins_m")
+      draw(key,f"{parent}/{field}",row[field],color,"equipment.origins_m",envelope=(field == "radiator_reservation"))
   for side,row in sorted(model["tanks"].items()):
     identity = f"TK-{side}"
-    _pipe_prim(stage,f"/AIDC/GeneratorYard/Fuel/Tank_{side}",identity,row["centerline_m"],
+    c_pts = row["centerline_m"]
+    radius = row["centerline_diameter_m"] / 2.0
+    shell_bot = c_pts[0][2] - radius
+    shell_top = c_pts[0][2] + radius
+    _pipe_prim(stage,f"/AIDC/GeneratorYard/Fuel/Tank_{side}",identity,c_pts,
                row["centerline_diameter_m"],(.78,.59,.29),sides=24)
+    xs, ys = [pt[0] for pt in c_pts], [pt[1] for pt in c_pts]
+    blockers.append(Space((min(xs) - radius, min(ys) - radius, shell_bot),
+                          (max(xs) + radius, max(ys) + radius, shell_top)))
     source_map[identity] = {"file":source,"path":f"fuel.tanks.{side}"}
-    for name,base in (("Pad",row["pad"]),*((f"Saddle_{i}",box) for i,box in enumerate(row["saddles"],1))):
-      draw(identity,f"Fuel/Tank{side}_{name}",base,(.62,.63,.58),f"fuel.tanks.{side}")
-    draw(f"PB-{side}",f"Fuel/Pump_{side}",row["pump"],(.57,.55,.39),f"fuel.tanks.{side}")
-    for key,box in sorted(row["pumps"].items()):
-      draw(key,f"Fuel/Pump_{side}/{Tf.MakeValidIdentifier(key)}",box,(.39,.52,.36),f"fuel.tanks.{side}")
+    draw(identity,f"Fuel/Tank{side}_Pad",row["pad"],(.62,.63,.58),f"fuel.tanks.{side}")
+    for i,box in enumerate(row["saddles"],1):
+      sp = space(box)
+      hi = list(sp.maximum_m)
+      hi[2] = min(hi[2], shell_bot)
+      if hi[2] - sp.minimum_m[2] >= 6e-3:
+        sp_c = Space(sp.minimum_m, tuple(hi))
+        blockers.append(sp_c)
+        _prim(stage,f"/AIDC/GeneratorYard/Fuel/Tank{side}_Saddle_{i}",identity,sp_c,(.62,.63,.58))
+    pump_spaces = {key: space(box) for key, box in sorted(row["pumps"].items())}
+    skid_sp = space(row["pump"])
+    if pump_spaces:
+      min_pump_z = min(sp.minimum_m[2] for sp in pump_spaces.values())
+      if min_pump_z > skid_sp.minimum_m[2] + 6e-3:
+        skid_sp = Space(skid_sp.minimum_m, (*skid_sp.maximum_m[:2], min_pump_z))
+    blockers.append(skid_sp)
+    _prim(stage,f"/AIDC/GeneratorYard/Fuel/Pump_{side}",f"PB-{side}",skid_sp,(.57,.55,.39))
+    source_map[f"PB-{side}"] = {"file":source,"path":f"fuel.tanks.{side}"}
+    for key,p_sp in pump_spaces.items():
+      blockers.append(p_sp)
+      _prim(stage,f"/AIDC/GeneratorYard/Fuel/Pump_{side}/{Tf.MakeValidIdentifier(key)}",key,p_sp,(.39,.52,.36))
+      source_map[key] = {"file":source,"path":f"fuel.tanks.{side}"}
     for key,box in sorted(row["day_tanks"].items()):
       draw(f"DT-{key}",f"Fuel/Day_{Tf.MakeValidIdentifier(key)}",box,(.83,.59,.33),"fuel")
-  for key,row in sorted(model["routes"].items()):
-    color = {"RET":(.53,.40,.64),"SU":(.67,.51,.28)}.get(key.split("-")[0],(.78,.32,.17))
-    _pipe_prim(stage,f"/AIDC/GeneratorYard/Pipes/{Tf.MakeValidIdentifier(key)}",key,row["points_m"],
-               row["pipe"]["outside_m"],color,sides=10)
-    source_map[key] = {"file":source,"path":"fuel.tanks"}
-  collector = model["collector"]
-  _pipe_prim(stage,"/AIDC/GeneratorYard/Pipes/Collector","OIL-I",collector["points_m"],
-             collector["pipe"]["inside_m"]+.025,(.55,.37,.66),sides=12)
-  source_map["OIL-I"] = {"file":source,"path":"yard.collector_xy_m"}
   basin = {"extent_m":yard["basin_inner_extent_m"],"bottom_m":yard["basin_bottom_m"],"ceiling_m":yard["basin_ceiling_m"]}
   _vault(stage,"OIL-SEALED","/AIDC/GeneratorYard/AccidentBasin",basin,(.59,.49,.45),cutaway=True)
+  bx0, by0, bx1, by1 = basin["extent_m"]
+  blockers.append(Space((bx0 - .20, by0 - .20, basin["bottom_m"] - .20), (bx1 + .20, by1 + .20, basin["ceiling_m"])))
   source_map["OIL-SEALED"] = {"file":source,"path":"yard.basin_inner_extent_m"}
+  for key,row in sorted(model["routes"].items()):
+    color = {"RET":(.53,.40,.64),"SU":(.67,.51,.28)}.get(key.split("-")[0],(.78,.32,.17))
+    od = row["pipe"]["outside_m"]
+    segs = trim_polyline_corners(row["points_m"], od / 2.0, extra_blockers=blockers)
+    for idx, (pa, pb) in enumerate(segs):
+      suffix = "" if idx == 0 else f"_{idx + 1}"
+      _pipe_prim(stage,f"/AIDC/GeneratorYard/Pipes/{Tf.MakeValidIdentifier(key)}{suffix}",key,[pa, pb],
+                 od,color,sides=10)
+      r = od / 2.0
+      blockers.append(Space((min(pa[0], pb[0]) - r, min(pa[1], pb[1]) - r, min(pa[2], pb[2]) - r),
+                            (max(pa[0], pb[0]) + r, max(pa[1], pb[1]) + r, max(pa[2], pb[2]) + r)))
+    source_map[key] = {"file":source,"path":"fuel.tanks"}
+  collector = model["collector"]
+  col_od = collector["pipe"]["inside_m"] + .025
+  col_segs = trim_polyline_corners(collector["points_m"], col_od / 2.0, extra_blockers=blockers)
+  for idx, (pa, pb) in enumerate(col_segs):
+    suffix = "" if idx == 0 else f"_{idx + 1}"
+    _pipe_prim(stage,f"/AIDC/GeneratorYard/Pipes/Collector{suffix}","OIL-I",[pa, pb],
+               col_od,(.55,.37,.66),sides=12)
+  source_map["OIL-I"] = {"file":source,"path":"yard.collector_xy_m"}
   output = context.build_path/"scenes/aidc-generator-yard-alternative.usda"
   output.parent.mkdir(parents=True,exist_ok=True)
   if not stage.Flatten(False).Export(str(output)):

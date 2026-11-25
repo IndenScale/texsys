@@ -35,11 +35,17 @@ def build_facility_power_scene(context):
   for stage, name, identity in ((combined, SCENE, "facility-power-coordinated-scene"),
                                 (solitary, SPECIALTY, "facility-power-specialty-scene")):
     preview = dict(layout["source_map"])
+    from ._scene_trim import trim_space
+    placed = []
     for key, row in model["segments"].items():
       role = key.split("-")[0]
-      path = f"/AIDC/FacilityPower/{role}/{key.replace('-', '_')}"
-      _prim(stage, path, key, space(row["envelope"]), COLORS[role])
-      stage.GetPrimAtPath(path).CreateAttribute("texsys:sdlLinks", Sdf.ValueTypeNames.StringArray).Set(row["links"])
+      pieces = trim_space(space(row["envelope"]), placed)
+      for p_idx, piece in enumerate(pieces):
+        placed.append(piece)
+        suffix = "" if p_idx == 0 else f"_{p_idx + 1}"
+        path = f"/AIDC/FacilityPower/{role}/{key.replace('-', '_')}{suffix}"
+        _prim(stage, path, key, piece, COLORS[role])
+        stage.GetPrimAtPath(path).CreateAttribute("texsys:sdlLinks", Sdf.ValueTypeNames.StringArray).Set(row["links"])
       preview[key] = ({"file": sdl, "path": f"connections/{row['links'][0]}"} if len(row["links"]) == 1 else
                       {"file": source, "path": f"trains.{role}"})
     file = context.build_path/name

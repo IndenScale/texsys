@@ -14,6 +14,9 @@ Tex Studio 界面插件另通过 `texsys.studio` 入口发现。`studio-hvac/`�
 | `fire-protection/`                | `texsys-fire-protection` | `fire-protection` | 防火边界、贯穿封堵、疏散路径与共享通行容量                 |
 | `plumbing/`                       | `texsys-plumbing`        | `plumbing`        | 排液、集液、补水处理、储水与共享排放校核                   |
 | `datacenter/`                     | `texsys-datacenter`      | `datacenter`      | 数据中心单元的配电、风液冷及结构跨联合方案分析             |
+| [ocp-pdk/](ocp-pdk/README.md)     | `texsys-ocp-pdk`         | `ocp-pdk`         | OCP（ORv3 / ACS 液冷 / DCF）12 族多视图 PDK 标准单元库（标准参考族底座） |
+| [ocp-standards/](ocp-standards/README.md) | `texsys-ocp-standards` | `ocp-standards` | OCP 可执行规范库（17 条规则与 `ocp:compliance-report` 合规报告） |
+| [aidc-vendor-pdk/](aidc-vendor-pdk/README.md) | `texsys-aidc-vendor-pdk` | `aidc-vendor-pdk` | 基于厂商公开资料标定的 AIDC 全链路多视图 PDK 标准单元库（12 族：NVIDIA / Vertiv / YORK / BAC / Grundfos / Schneider / Cummins） |
 | `spatial/`                        | `texsys-spatial`         | `spatial`         | 通用轴网、命名水平基准面和轴交点定位                       |
 | `structure/`                      | `texsys-structure`       | `structure`       | 结构专业的钢框架、钢筋混凝土典型构造与模块目录             |
 | `hvac-equipment/`                 | `texsys-hvac-equipment`  | `hvac-equipment`  | 设备族、USD BRep 投影、几何事件                            |
@@ -27,6 +30,17 @@ Tex Studio 界面插件另通过 `texsys.studio` 入口发现。`studio-hvac/`�
 | `hvac-diagram/`                   | `texsys-hvac-diagram`    | `hvac-diagram`    | 暖通投影、概念符号与系统图／原理图目标                     |
 
 依赖方向保持单向：通用 BOM 只依赖核心协议，专业适配器依赖通用内核和相应专业包；核心与通用 BOM 均不反向导入专业规则。新增领域包时，应同时提供独立版本、适用边界、测试和设计包清单，而不是将领域概念加入 SDL 核心。
+
+## OCP 标准底座与自定义模块边界
+
+`ocp-pdk` 与 `ocp-standards` 分别提供 OCP 标准单元族（ORv3 机框/母排/电源框/BBU、ACS 液冷歧管/UQD/1OU 托盘/1 MW CDU、DCF 母线槽与 Pod）和 17 条可执行规范校核。存量库按以下边界区分重建与自定义：
+
+| 类别 | 基于 `@ocp-pdk` 重建 | 保持自定义（未定义/非 OCP 机械土建） |
+| :--- | :--- | :--- |
+| **`hvac-equipment`** | `liquid-cooled-rack`、`coolant-distribution-unit` | `precision-air-unit`（风冷精密空调） |
+| **`aidc-vendor-pdk`** | `nvidia-gb300-nvl72-rack`、`nvidia-gb300-dual-su-pod`、`vertiv-liebert-xdu1350-cdu`、`schneider-canalis-ktc1600-busway` | `york-yz-600rt-chiller`、`bac-fxv-1218-cooling-tower`、`grundfos-nk150-250-pump`、`schneider-galaxy-vl-500kw-ups`、`schneider-trihal-2500kva-transformer`、`cummins-c2750d5-genset`、`nvidia-sn5610-switch`、`nvidia-sn2201-oob-switch` |
+| **`datacenter-reference`** | `busway`、`rack-pdu`、`it-container`（经由 `hvac-equipment` 继承） | 变压器/开关柜/ATS/UPS/柴发/冷机/冷却塔/水泵、配电/冷却/柴发方舱、钢框架/防火墙/活动地板 |
+| **土建/材料/基础控制** | — | `architecture`、`structure`、`electrical`（接地扁钢与压接件）、`controls` |
 
 ## 空间基础库与结构专业库
 

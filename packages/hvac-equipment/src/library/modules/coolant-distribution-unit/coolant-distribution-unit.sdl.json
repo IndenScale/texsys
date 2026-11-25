@@ -1,39 +1,27 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "root": "CoolantDistributionUnit",
+  "imports": {
+    "OcpCdu": "@ocp-pdk/library/modules/ocp-cdu-inrow-1mw/ocp-cdu-inrow-1mw.sdl.json"
+  },
   "components": {
     "CoolantDistributionUnit": {
       "ports": {
-        "facility_in": {
-          "kind": "fws",
-          "direction": "in",
-          "max_connections": 1
-        },
-        "facility_out": {
-          "kind": "fws",
-          "direction": "out",
-          "max_connections": 1
-        },
-        "power": {
-          "kind": "ac-power",
-          "direction": "in",
-          "max_connections": 1
-        },
-        "tcs_return": {
-          "kind": "tcs",
-          "direction": "in",
-          "max_connections": 1
-        },
-        "tcs_supply": {
-          "kind": "tcs",
-          "direction": "out",
-          "max_connections": 1
-        }
+        "facility_in": {"kind": "fws", "direction": "in", "max_connections": 1},
+        "facility_out": {"kind": "fws", "direction": "out", "max_connections": 1},
+        "power": {"kind": "ac-power", "direction": "in", "max_connections": 1},
+        "tcs_return": {"kind": "tcs", "direction": "in", "max_connections": 1},
+        "tcs_supply": {"kind": "tcs", "direction": "out", "max_connections": 1}
       },
+      "instances": {
+        "CoreCdu": {"component": "OcpCdu"}
+      },
+      "connections": [],
+      "nets": {},
       "behavior": {
         "reference": "assets/behavior.json",
         "state": "assumed",
-        "source": "Texsys 暖通专业库方案假设",
+        "source": "基于 @ocp-pdk ocp-cdu-inrow-1mw 重建；额定点保持 Texsys 暖通专业库方案假设",
         "parameters": {
           "nameplate_capacity": {
             "value": 350,

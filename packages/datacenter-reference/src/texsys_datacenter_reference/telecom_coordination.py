@@ -85,13 +85,23 @@ def _add_scene(context, runs, cabinets, walls, openings):
       pieces.remove(host)
       pieces.extend(_cut_wall(host, aperture, axis))
     path = f"/AIDC/Architecture/{wall.replace('-', '_')}"
+    was_envelope = bool(stage.GetPrimAtPath(path) and stage.GetPrimAtPath(path).GetCustomDataByKey("envelope"))
     stage.RemovePrim(path)
     UsdGeom.Xform.Define(stage, path).GetPrim().CreateAttribute("texsys:identity", Sdf.ValueTypeNames.String).Set(wall)
     for i, cut in enumerate(pieces, 1):
-      _prim(stage, f"{path}/Pier_{i:02}", wall, cut, (.72, .73, .71))
+      pier_path = f"{path}/Pier_{i:02}"
+      _prim(stage, pier_path, wall, cut, (.72, .73, .71))
+      if was_envelope:
+        stage.GetPrimAtPath(pier_path).SetCustomDataByKey("envelope", True)
+  from ._scene_trim import trim_space
+  placed_trays: list[Space] = []
   for label, record in runs.items():
     tone = (.45, .24, .74) if record["plane"] == "A" else (.24, .58, .36)
-    _prim(stage, f"/AIDC/Telecom/{label.replace('-', '_')}", label, tray_space(record), tone)
+    pieces = trim_space(tray_space(record), placed_trays)
+    for p_idx, piece in enumerate(pieces):
+      placed_trays.append(piece)
+      suffix = "" if p_idx == 0 else f"_{p_idx + 1}"
+      _prim(stage, f"/AIDC/Telecom/{label.replace('-', '_')}{suffix}", label, piece, tone)
   for label, cabinet in cabinets.items():
     _prim(stage, f"/AIDC/Telecom/Cabinet_{label}", cabinet["id"], space(cabinet), (.33, .39, .44))
   output = context.build_path / SCENE

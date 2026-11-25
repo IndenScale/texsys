@@ -122,7 +122,9 @@ def build_equipment_foundation_scene(context):
         _prim(stage,f"/AIDC/Equipment/{row['equipment'].replace('-','_')}",row["equipment"],
               space(row["equipment_bounds"]),(.82,.87,.89))
       for name,bolt in row["anchors"].items():
-        _pipe_prim(stage,path+"/Anchors/"+name,key+"/"+name,bolt["points_m"],bolt["diameter_m"],(.79,.40,.19),sides=8)
+        anchor_path = path+"/Anchors/"+name
+        _pipe_prim(stage,anchor_path,key+"/"+name,bolt["points_m"],bolt["diameter_m"],(.79,.40,.19),sides=8)
+        stage.GetPrimAtPath(anchor_path).SetCustomDataByKey("envelope", True)
       reinforcement = UsdGeom.Scope.Define(stage,path+"/Reinforcement").GetPrim()
       scene_tags(reinforcement,material="钢筋",role="配筋")
       for name,bar in row["bars"].items():
@@ -132,6 +134,7 @@ def build_equipment_foundation_scene(context):
         b[axis] += bar["length_m"]/2
         bar_path = path+"/Reinforcement/"+name
         _pipe_prim(stage,bar_path,key+"/"+name,(a,b),bar["diameter_m"],(.30,.44,.55),sides=6)
+        stage.GetPrimAtPath(bar_path).SetCustomDataByKey("envelope", True)
         scene_quantity(stage.GetPrimAtPath(bar_path),"diameter",bar["diameter_m"]*1000,"mm")
         preview[key+"/"+name] = {"file":source,"path":f"families.{row['family']}"}
       preview[key] = {"file":source,"path":f"families.{row['family']}"}

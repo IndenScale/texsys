@@ -122,7 +122,14 @@
       ]
     }
   },
+  "boundary": {
+    "in": ["Shelf.ac_in_a"]
+  },
   "properties": {
+    "ocp_base_unit": "@ocp-pdk/library/modules/orv3-power-shelf-33kw",
+    "ocp_port_map": {
+      "ac_in_a": "in"
+    },
     "geometry_parts": {
       "Envelope": {
         "origin_m": [

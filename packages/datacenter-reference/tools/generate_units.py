@@ -198,6 +198,8 @@ def it_container() -> dict:
       "weathering": {"installation": "indoor", "ip": "IP54"},
       "racks_per_container": 8,
       "rack_load_kw": 15,
+      "ocp_dcf_profile": "OCP-DCF-Modular-IT-Pod",
+      "ocp_derived_children": ["Rack", "CDU"],
     },
     "model": "containerized-liquid-cooled-it-module",
     "method": "8 台 15 kW 液冷机柜，液侧 75% 由 2N CDU 承担，风侧 25% 由 2N 精密空调承担；A/B 双路配电。",

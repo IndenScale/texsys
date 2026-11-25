@@ -284,11 +284,22 @@ def build_wet_coordination(context):
   stage = Usd.Stage.Open(str(context.build_path / BASE_SCENE))
   if stage is None:
     raise ValueError("Cannot open the cooling-water coordination scene.")
+  from ._scene_trim import trim_polyline_corners
+  placed_wet: list[Space] = []
+  for row in structures:
+    sp = space(row)
+    placed_wet.append(sp)
+    _prim(stage, f"/AIDC/WetUtilities/{row['id'].replace('-', '_')}", row["id"], sp, (.37, .53, .55))
   for key, row in model["runs"].items():
     path = f"/AIDC/WetUtilities/{key.replace('-', '_')}"
-    _pipe_prim(stage, path, key, row["points_m"], row["pipe"]["outside_m"], COLORS[row["service"]])
-  for row in structures:
-    _prim(stage, f"/AIDC/WetUtilities/{row['id'].replace('-', '_')}", row["id"], space(row), (.37, .53, .55))
+    od = row["pipe"]["outside_m"]
+    r = od / 2.0
+    segs = trim_polyline_corners(row["points_m"], r, extra_blockers=placed_wet)
+    for idx, (pa, pb) in enumerate(segs):
+      suffix = "" if idx == 0 else f"_{idx + 1}"
+      _pipe_prim(stage, f"{path}{suffix}", key, [pa, pb], od, COLORS[row["service"]])
+      placed_wet.append(Space((min(pa[0], pb[0]) - r, min(pa[1], pb[1]) - r, min(pa[2], pb[2]) - r),
+                              (max(pa[0], pb[0]) + r, max(pa[1], pb[1]) + r, max(pa[2], pb[2]) + r)))
   output = context.build_path / SCENE
   if not stage.Flatten(False).Export(str(output)):
     raise OSError(f"Could not export {output.name}.")
