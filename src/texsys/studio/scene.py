@@ -81,6 +81,156 @@ def _cylinder(radius: float, height: float, axis: str, segments: int = 12):
   return points, faces
 
 
+def _is_axis_aligned_box(pts: list[tuple[float, float, float]], faces: list, lo: tuple[float, float, float], hi: tuple[float, float, float]) -> bool:
+  if len(pts) != 8 or len(faces) != 6:
+    return False
+  tol = 1e-4
+  for x, y, z in pts:
+    if (min(abs(x - lo[0]), abs(x - hi[0])) > tol
+        or min(abs(y - lo[1]), abs(y - hi[1])) > tol
+        or min(abs(z - lo[2]), abs(z - hi[2])) > tol):
+      return False
+  return True
+
+
+def _triangulate(pts: list[tuple[float, float, float]], faces: list):
+  tris = []
+  for face in faces:
+    if len(face) < 3:
+      continue
+    v0 = pts[face[0]]
+    for k in range(1, len(face) - 1):
+      v1, v2 = pts[face[k]], pts[face[k + 1]]
+      e1x, e1y, e1z = v1[0] - v0[0], v1[1] - v0[1], v1[2] - v0[2]
+      e2x, e2y, e2z = v2[0] - v0[0], v2[1] - v0[1], v2[2] - v0[2]
+      nx = e1y * e2z - e1z * e2y
+      ny = e1z * e2x - e1x * e2z
+      nz = e1x * e2y - e1y * e2x
+      nlen = math.sqrt(nx * nx + ny * ny + nz * nz)
+      if nlen <= 1e-12:
+        continue
+      nx /= nlen
+      ny /= nlen
+      nz /= nlen
+      d = nx * v0[0] + ny * v0[1] + nz * v0[2]
+      tlo = (min(v0[0], v1[0], v2[0]), min(v0[1], v1[1], v2[1]), min(v0[2], v1[2], v2[2]))
+      thi = (max(v0[0], v1[0], v2[0]), max(v0[1], v1[1], v2[1]), max(v0[2], v1[2], v2[2]))
+      tris.append((v0, v1, v2, (nx, ny, nz), d, tlo, thi))
+  return tris
+
+
+def _seg_pierces_tri(p, q, v0, v1, v2, n, d, margin: float) -> bool:
+  dp = n[0] * p[0] + n[1] * p[1] + n[2] * p[2] - d
+  dq = n[0] * q[0] + n[1] * q[1] + n[2] * q[2] - d
+  if not ((dp > margin and dq < -margin) or (dp < -margin and dq > margin)):
+    return False
+  t = dp / (dp - dq)
+  ix = p[0] + t * (q[0] - p[0])
+  iy = p[1] + t * (q[1] - p[1])
+  iz = p[2] + t * (q[2] - p[2])
+  # Point-in-triangle check via edge cross products along normal n (strict interior with margin)
+  for a, b in ((v0, v1), (v1, v2), (v2, v0)):
+    ex, ey, ez = b[0] - a[0], b[1] - a[1], b[2] - a[2]
+    px, py, pz = ix - a[0], iy - a[1], iz - a[2]
+    cx = ey * pz - ez * py
+    cy = ez * px - ex * pz
+    cz = ex * py - ey * px
+    elen = math.sqrt(ex * ex + ey * ey + ez * ez)
+    if elen <= 1e-12:
+      return False
+    if (cx * n[0] + cy * n[1] + cz * n[2]) <= margin * elen:
+      return False
+  return True
+
+
+def _point_strictly_in_box(pt, lo, hi, margin: float) -> bool:
+  return (lo[0] + margin < pt[0] < hi[0] - margin
+          and lo[1] + margin < pt[1] < hi[1] - margin
+          and lo[2] + margin < pt[2] < hi[2] - margin)
+
+
+def _point_strictly_in_mesh(pt, tris, lo, hi, margin: float) -> bool:
+  if not _point_strictly_in_box(pt, lo, hi, margin):
+    return False
+  # Cast ray along +X with tiny irrational-like tilt in Y/Z to avoid hitting shared edges/vertices
+  dx, dy, dz = 1.0, 1.37e-5, 2.71e-5
+  hits = 0
+  ox, oy, oz = pt
+  for v0, v1, v2, n, d, tlo, thi in tris:
+    if thi[0] < ox or tlo[1] > oy + 1e-2 or thi[1] < oy - 1e-2 or tlo[2] > oz + 1e-2 or thi[2] < oz - 1e-2:
+      continue
+    e1x, e1y, e1z = v1[0] - v0[0], v1[1] - v0[1], v1[2] - v0[2]
+    e2x, e2y, e2z = v2[0] - v0[0], v2[1] - v0[1], v2[2] - v0[2]
+    hx, hy, hz = dy * e2z - dz * e2y, dz * e2x - dx * e2z, dx * e2y - dy * e2x
+    a = e1x * hx + e1y * hy + e1z * hz
+    if abs(a) < 1e-12:
+      continue
+    f = 1.0 / a
+    sx, sy, sz = ox - v0[0], oy - v0[1], oz - v0[2]
+    u = f * (sx * hx + sy * hy + sz * hz)
+    if u < 0.0 or u > 1.0:
+      continue
+    qx, qy, qz = sy * e1z - sz * e1y, sz * e1x - sx * e1z, sx * e1y - sy * e1x
+    v = f * (dx * qx + dy * qy + dz * qz)
+    if v < 0.0 or u + v > 1.0:
+      continue
+    t = f * (e2x * qx + e2y * qy + e2z * qz)
+    if t > margin:
+      hits += 1
+  return (hits % 2) == 1
+
+
+def _meshes_strictly_intersect(obj1, obj2, lo1, hi1, lo2, hi2, is_box1: bool, is_box2: bool,
+                               tri_cache: dict, margin: float) -> bool:
+  id1, id2 = obj1["prim_path"], obj2["prim_path"]
+  if is_box1 and any(_point_strictly_in_box(pt, lo1, hi1, margin) for pt in obj2["points"]):
+    return True
+  if is_box2 and any(_point_strictly_in_box(pt, lo2, hi2, margin) for pt in obj1["points"]):
+    return True
+  t1 = tri_cache.get(id1)
+  if t1 is None:
+    t1 = _triangulate(obj1["points"], obj1["faces"])
+    tri_cache[id1] = t1
+  t2 = tri_cache.get(id2)
+  if t2 is None:
+    t2 = _triangulate(obj2["points"], obj2["faces"])
+    tri_cache[id2] = t2
+  # Filter triangles to the AABB intersection region
+  ilo = (max(lo1[0], lo2[0]) - margin, max(lo1[1], lo2[1]) - margin, max(lo1[2], lo2[2]) - margin)
+  ihi = (min(hi1[0], hi2[0]) + margin, min(hi1[1], hi2[1]) + margin, min(hi1[2], hi2[2]) + margin)
+  sub1 = [t for t in t1 if t[6][0] >= ilo[0] and t[5][0] <= ihi[0] and t[6][1] >= ilo[1] and t[5][1] <= ihi[1] and t[6][2] >= ilo[2] and t[5][2] <= ihi[2]]
+  sub2 = [t for t in t2 if t[6][0] >= ilo[0] and t[5][0] <= ihi[0] and t[6][1] >= ilo[1] and t[5][1] <= ihi[1] and t[6][2] >= ilo[2] and t[5][2] <= ihi[2]]
+  if not sub1 or not sub2:
+    # Still check full containment when one solid is strictly inside the other
+    if not is_box2 and t2 and _point_strictly_in_mesh(obj1["points"][0], t2, lo2, hi2, margin):
+      return True
+    if not is_box1 and t1 and _point_strictly_in_mesh(obj2["points"][0], t1, lo1, hi1, margin):
+      return True
+    return False
+  for a0, a1, a2, na, da, alo, ahi in sub1:
+    for b0, b1, b2, nb, db, blo, bhi in sub2:
+      if (ahi[0] < blo[0] or alo[0] > bhi[0]
+          or ahi[1] < blo[1] or alo[1] > bhi[1]
+          or ahi[2] < blo[2] or alo[2] > bhi[2]):
+        continue
+      for p, q in ((a0, a1), (a1, a2), (a2, a0)):
+        if _seg_pierces_tri(p, q, b0, b1, b2, nb, db, margin):
+          return True
+      for p, q in ((b0, b1), (b1, b2), (b2, b0)):
+        if _seg_pierces_tri(p, q, a0, a1, a2, na, da, margin):
+          return True
+  # Check full containment (one solid completely inside another without crossing faces)
+  if not is_box2 and t2:
+    for pt in obj1["points"][:4]:
+      if _point_strictly_in_mesh(pt, t2, lo2, hi2, margin):
+        return True
+  if not is_box1 and t1:
+    for pt in obj2["points"][:4]:
+      if _point_strictly_in_mesh(pt, t1, lo1, hi1, margin):
+        return True
+  return False
+
+
 def _validate_scene_geometry(objects: list[dict]) -> None:
   """Reject scenes with 3D solid clashes or near-coplanar Z-fighting faces instead of rendering broken geometry."""
   solids = []
@@ -95,7 +245,8 @@ def _validate_scene_geometry(objects: list[dict]) -> None:
     zs = [p[2] for p in pts]
     lo = (min(xs), min(ys), min(zs))
     hi = (max(xs), max(ys), max(zs))
-    solids.append((lo[0], hi[0], lo, hi, obj["prim_path"]))
+    is_box = _is_axis_aligned_box(pts, obj.get("faces") or (), lo, hi)
+    solids.append((lo[0], hi[0], lo, hi, obj["prim_path"], is_box, obj))
   if len(solids) < 2 or len(solids) > 5000:
     return
   solids.sort(key=lambda item: item[0])
@@ -103,14 +254,16 @@ def _validate_scene_geometry(objects: list[dict]) -> None:
   clash_tol = 1e-3      # > 1 mm 3D volume intersection
   zfight_gap = 4e-3     # <= 4 mm gap between parallel faces on a thin overlay or same-side face
   min_face_span = 5e-3  # >= 5 mm overlap on the other 2 axes
-  thin_limit = 0.025    # slabs/strips thinner than 25 mm are highly prone to depth-buffer Z-fighting
+  thin_limit = 6e-3     # ultra-thin overlays/decals (< 6 mm) are prone to depth-buffer Z-fighting;
+                        # solid opposite-facing flush butt joints (>= 6 mm, zero overlap) are permitted.
 
+  tri_cache: dict = {}
   defects: list[str] = []
   n = len(solids)
   for i in range(n):
-    x1_lo, x1_hi, lo1, hi1, p1 = solids[i]
+    x1_lo, x1_hi, lo1, hi1, p1, is_box1, obj1 = solids[i]
     for j in range(i + 1, n):
-      x2_lo, x2_hi, lo2, hi2, p2 = solids[j]
+      x2_lo, x2_hi, lo2, hi2, p2, is_box2, obj2 = solids[j]
       if x2_lo > x1_hi + zfight_gap:
         break
       ox = min(hi1[0], hi2[0]) - max(lo1[0], lo2[0])
@@ -118,11 +271,18 @@ def _validate_scene_geometry(objects: list[dict]) -> None:
       oz = min(hi1[2], hi2[2]) - max(lo1[2], lo2[2])
       # 1. Hard 3D solid volume intersection (穿模)
       if ox > clash_tol and oy > clash_tol and oz > clash_tol:
-        defects.append(f"[穿模/Clash] {p1} <-> {p2} (重叠 {ox*1000:.1f}×{oy*1000:.1f}×{oz*1000:.1f} mm)")
-        if len(defects) >= 8:
-          break
+        if is_box1 and is_box2:
+          clashes = True
+        else:
+          clashes = _meshes_strictly_intersect(obj1, obj2, lo1, hi1, lo2, hi2, is_box1, is_box2, tri_cache, clash_tol)
+        if clashes:
+          defects.append(f"[穿模/Clash] {p1} <-> {p2} (重叠 {ox*1000:.1f}×{oy*1000:.1f}×{oz*1000:.1f} mm)")
+          if len(defects) >= 8:
+            break
+          continue
+      # 2. Same-side coplanar or ultra-thin overlay Z-fighting faces (共面闪烁, axis-aligned boxes)
+      if not (is_box1 and is_box2):
         continue
-      # 2. Same-side coplanar or thin-overlay Z-fighting faces (共面闪烁)
       overlaps = (ox, oy, oz)
       for axis in range(3):
         a, b = (axis + 1) % 3, (axis + 2) % 3
@@ -133,10 +293,10 @@ def _validate_scene_geometry(objects: list[dict]) -> None:
           if overlaps[axis] > -zfight_gap:
             defects.append(f"[共面闪烁/Z-Fighting] {p1} <-> {p2} (轴{axis}同向面距 <= 4 mm)")
             break
-        # Thin overlay resting within 4mm of a parallel face (e.g. 2mm floor strip or 0mm bezel on cabinet)
+        # Ultra-thin overlay (< 6 mm) resting within 4mm of a parallel face (e.g. 2mm floor strip or 3mm veneer)
         t1 = hi1[axis] - lo1[axis]
         t2 = hi2[axis] - lo2[axis]
-        if (t1 <= thin_limit or t2 <= thin_limit) and -zfight_gap <= overlaps[axis] <= clash_tol:
+        if (t1 < thin_limit - 1e-6 or t2 < thin_limit - 1e-6) and -zfight_gap <= overlaps[axis] <= clash_tol:
           defects.append(f"[薄层贴面闪烁/Thin-Face Z-Fighting] {p1} <-> {p2} (轴{axis}净缝 {-overlaps[axis]*1000:.1f} mm)")
           break
       if len(defects) >= 8:

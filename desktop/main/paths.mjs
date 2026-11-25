@@ -15,15 +15,46 @@ export const sharedAssets = existsSync(packagedAssets)
   : path.join(repo, "src", "texsys", "assets");
 export const assets = path.join(sharedAssets, "studio");
 
+function bundledPythonCandidates() {
+  return process.platform === "win32"
+    ? ["python-runtime/python.exe", "python-runtime/Scripts/python.exe"]
+    : ["python-runtime/bin/python3", "python-runtime/bin/python"];
+}
+
+function resolvePackagedCandidate(relativePath) {
+  if (typeof relativePath !== "string" || !relativePath || path.isAbsolute(relativePath)) {
+    return null;
+  }
+  const candidate = path.resolve(desktop, relativePath);
+  const rootWithSep = desktop.endsWith(path.sep) ? desktop : desktop + path.sep;
+  if (!candidate.startsWith(rootWithSep)) return null;
+  return existsSync(candidate) ? candidate : null;
+}
+
 function packagedPython() {
   const manifest = path.join(desktop, "runtime-python.json");
-  if (!existsSync(manifest)) return null;
-  try {
-    const parsed = JSON.parse(readFileSync(manifest, "utf8"));
-    if (typeof parsed?.python === "string" && path.isAbsolute(parsed.python) && existsSync(parsed.python))
-      return parsed.python;
-  } catch {
-    // Ignore malformed runtime metadata and fall back to PATH lookup.
+  if (existsSync(manifest)) {
+    try {
+      const parsed = JSON.parse(readFileSync(manifest, "utf8"));
+      const bundled = resolvePackagedCandidate(parsed?.bundledPython);
+      if (bundled) return bundled;
+      for (const fallback of bundledPythonCandidates()) {
+        const resolved = resolvePackagedCandidate(fallback);
+        if (resolved) return resolved;
+      }
+      if (
+        typeof parsed?.python === "string" &&
+        path.isAbsolute(parsed.python) &&
+        existsSync(parsed.python)
+      )
+        return parsed.python;
+    } catch {
+      // Ignore malformed runtime metadata and fall back to bundled default or PATH lookup.
+    }
+  }
+  for (const fallback of bundledPythonCandidates()) {
+    const resolved = resolvePackagedCandidate(fallback);
+    if (resolved) return resolved;
   }
   return null;
 }
@@ -48,11 +79,18 @@ export function pythonExecutable() {
 export function withPythonPath(python, env = process.env) {
   if (!path.isAbsolute(python)) return { ...env };
   const bin = path.dirname(python);
+  const dirs = [bin];
+  if (process.platform === "win32") {
+    const scriptsDir = path.join(bin, "Scripts");
+    if (existsSync(scriptsDir)) dirs.unshift(scriptsDir);
+  }
   const key =
     process.platform === "win32"
       ? (Object.keys(env).find((name) => name.toUpperCase() === "PATH") ?? "PATH")
       : "PATH";
   const previous = env[key] ?? (process.platform === "win32" ? "" : "/usr/bin:/bin");
-  if (previous.split(path.delimiter)[0] === bin) return { ...env };
-  return { ...env, [key]: previous ? bin + path.delimiter + previous : bin };
+  const currentEntries = previous ? previous.split(path.delimiter).filter(Boolean) : [];
+  const missing = dirs.filter((dir) => !currentEntries.includes(dir));
+  if (missing.length === 0) return { ...env };
+  return { ...env, [key]: [...missing, ...currentEntries].join(path.delimiter) };
 }

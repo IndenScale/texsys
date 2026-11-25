@@ -231,3 +231,40 @@ test("parseTasksJson and resolveRunItems support zero-extension VS Code tasks.js
   assert.equal(roundTrip.error, undefined);
   assert.ok(roundTrip.tasks.length >= 2);
 });
+
+test("resolveRunItems deduplicates auto-discovered entries already covered by tasks.json or launch.json", () => {
+  const tasksDoc = model.parseTasksJson(
+    JSON.stringify({
+      version: "2.0.0",
+      tasks: [
+        { label: "Texsys: Formal Check", type: "shell", command: "texsys", args: ["check"] },
+        {
+          label: "Texsys: PEX Extract",
+          type: "shell",
+          command: "texsys",
+          args: ["pex", "extract", "--scene"],
+        },
+      ],
+    }),
+  );
+  const autoItems = model.discoverAutomaticConfigs(
+    ["texsys.toml", "src/system.sdl.json", "src/aidc.intent.json"],
+    "",
+  );
+  const merged = model.resolveRunItems(tasksDoc, undefined, autoItems);
+
+  assert.equal(
+    merged.filter((item) => item.command === "texsys check").length,
+    1,
+    "texsys check should not be duplicated between tasks.json and autoItems",
+  );
+  assert.equal(
+    merged.filter((item) => item.command === "texsys pex extract --scene").length,
+    1,
+    "texsys pex extract --scene should not be duplicated between tasks.json and autoItems",
+  );
+  assert.ok(
+    merged.some((item) => item.source === "auto" && item.command === "texsys pex status"),
+    "uncovered auto-discovered items should remain visible",
+  );
+});

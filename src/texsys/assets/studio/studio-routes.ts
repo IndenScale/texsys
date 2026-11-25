@@ -1,6 +1,7 @@
 /** v1 plugin routes mapped to transport-independent operations. Domain operations run in Python. */
 export const studioRoutes = {
   "domain.state": ["GET", "/api/state"],
+  "domain.tasks": ["GET", "/api/tasks"],
   "domain.designIndex": ["GET", "/api/design-index"],
   "domain.preview": ["GET", "/api/preview"],
   "domain.previewArtifact": ["GET", "/api/preview/artifact"],

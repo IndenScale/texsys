@@ -680,7 +680,15 @@ export function resolveRunItems(
     };
   });
 
-  return [...fromTasks, ...fromLaunch, ...autoItems];
+  const normalizeCommand = (cmd: string) => cmd.trim().replace(/\s+/g, " ");
+  const explicitCommands = new Set(
+    [...fromTasks, ...fromLaunch].map((item) => normalizeCommand(item.command)),
+  );
+  const remainingAuto = autoItems.filter(
+    (item) => !explicitCommands.has(normalizeCommand(item.command)),
+  );
+
+  return [...fromTasks, ...fromLaunch, ...remainingAuto];
 }
 
 export function generateDefaultTasksJson(

@@ -60,7 +60,7 @@ async function personalFiles() {
 export async function workspacePath(
   ctx,
   relative,
-  { missing = false, artifact = false, privatePath } = {},
+  { missing = false, artifact = false, allowBuildRoot = false, privatePath } = {},
 ) {
   if (
     !ctx.root ||
@@ -77,7 +77,8 @@ export async function workspacePath(
   if (
     !artifact &&
     ctx.build &&
-    (target === path.resolve(ctx.root, ctx.build) || privateOutput(ctx, target))
+    ((!allowBuildRoot && target === path.resolve(ctx.root, ctx.build)) ||
+      privateOutput(ctx, target))
   )
     throw new Error("Project file not found.");
   let current = ctx.root;
@@ -211,7 +212,10 @@ export async function listDirectories(ctx, dirs, { compact = false, metadata = t
         if (state.privatePath(folder)) continue;
       } else {
         try {
-          folder = await workspacePath(ctx, parent, { privatePath: state.privatePath });
+          folder = await workspacePath(ctx, parent, {
+            allowBuildRoot: true,
+            privatePath: state.privatePath,
+          });
         } catch {
           continue;
         }

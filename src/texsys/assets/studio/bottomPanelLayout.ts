@@ -147,3 +147,64 @@ export function computeBottomPanelHeaderLayout({
     hiddenActionIds: collapseOrder.filter((id) => hidden.has(id)),
   };
 }
+
+export type TerminalHoverCardPosition = {
+  left: number;
+  top: number;
+  arrowLeft: number;
+  placement: "below" | "above";
+};
+
+/**
+ * Compute viewport-clamped fixed coordinates for the portaled terminal session
+ * hover card so it is never clipped by the narrow terminal sessions sidebar or
+ * window edges.
+ */
+export function computeTerminalHoverCardPosition({
+  anchor,
+  card,
+  viewport,
+  variant,
+  edge = 8,
+  gap = 6,
+}: {
+  anchor: { left: number; right: number; top: number; bottom: number; width: number; height: number };
+  card: { width: number; height: number };
+  viewport: { width: number; height: number };
+  variant: "header" | "sidebar";
+  edge?: number;
+  gap?: number;
+}): TerminalHoverCardPosition {
+  const maxLeft = Math.max(edge, viewport.width - card.width - edge);
+  const rawLeft = variant === "sidebar" ? anchor.right - 4 - card.width : anchor.left;
+  const left = Math.round(Math.max(edge, Math.min(rawLeft, maxLeft)));
+
+  const belowTop = anchor.bottom + gap;
+  const aboveTop = anchor.top - gap - card.height;
+  const belowSpace = viewport.height - anchor.bottom - gap - edge;
+  const aboveSpace = anchor.top - gap - edge;
+
+  let placement: "below" | "above";
+  let rawTop: number;
+  if (belowTop + card.height <= viewport.height - edge) {
+    placement = "below";
+    rawTop = belowTop;
+  } else if (aboveTop >= edge) {
+    placement = "above";
+    rawTop = aboveTop;
+  } else if (aboveSpace > belowSpace) {
+    placement = "above";
+    rawTop = aboveTop;
+  } else {
+    placement = "below";
+    rawTop = belowTop;
+  }
+
+  const maxTop = Math.max(edge, viewport.height - card.height - edge);
+  const top = Math.round(Math.max(edge, Math.min(rawTop, maxTop)));
+
+  const targetX = anchor.left + anchor.width / 2;
+  const arrowLeft = Math.round(Math.max(12, Math.min(targetX - left - 4, card.width - 20)));
+
+  return { left, top, arrowLeft, placement };
+}

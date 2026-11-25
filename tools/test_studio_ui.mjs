@@ -3441,3 +3441,42 @@ test("WorkbenchBottomPanel uses three-dot tab overflow and collapses right contr
     globalThis.cancelAnimationFrame = prevCAF;
   }
 });
+
+test("terminal hover card position clamps to viewport, flips above near bottom, and avoids sidebar clipping", () => {
+  const { computeTerminalHoverCardPosition } = load("src/texsys/assets/studio/bottomPanelLayout.ts");
+
+  // Sidebar row on right edge of 1200x800 window (180px wide sidebar, 260px wide card)
+  const sidebarBelow = computeTerminalHoverCardPosition({
+    anchor: { left: 1026, right: 1194, top: 610, bottom: 638, width: 168, height: 28 },
+    card: { width: 260, height: 92 },
+    viewport: { width: 1200, height: 800 },
+    variant: "sidebar",
+  });
+  assert.equal(sidebarBelow.placement, "below");
+  assert.equal(sidebarBelow.left, 930);
+  assert.equal(sidebarBelow.top, 644);
+  assert.ok(sidebarBelow.left >= 8);
+  assert.ok(sidebarBelow.left + 260 <= 1200 - 8);
+  assert.ok(sidebarBelow.arrowLeft >= 12 && sidebarBelow.arrowLeft <= 240);
+
+  // Sidebar row near bottom edge flips card above the row
+  const sidebarAbove = computeTerminalHoverCardPosition({
+    anchor: { left: 1026, right: 1194, top: 750, bottom: 778, width: 168, height: 28 },
+    card: { width: 260, height: 92 },
+    viewport: { width: 1200, height: 800 },
+    variant: "sidebar",
+  });
+  assert.equal(sidebarAbove.placement, "above");
+  assert.equal(sidebarAbove.top, 750 - 6 - 92);
+
+  // Single-terminal header pill near right edge clamps cleanly inside viewport
+  const headerClamped = computeTerminalHoverCardPosition({
+    anchor: { left: 1040, right: 1110, top: 560, bottom: 584, width: 70, height: 24 },
+    card: { width: 260, height: 92 },
+    viewport: { width: 1200, height: 800 },
+    variant: "header",
+  });
+  assert.equal(headerClamped.placement, "below");
+  assert.equal(headerClamped.left, 1200 - 260 - 8);
+  assert.ok(headerClamped.arrowLeft >= 12 && headerClamped.arrowLeft <= 240);
+});

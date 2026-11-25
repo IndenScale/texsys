@@ -245,6 +245,10 @@ export function RunAndVerify({
     }
   }, [api, autoItems, creatingLaunch, launchPath, notify, openFile, projectName, refreshFiles]);
 
+  const remainingAutoItems = useMemo(
+    () => allItems.filter((item) => item.source === "auto"),
+    [allItems],
+  );
   const verifyItems = useMemo(
     () => allItems.filter((item) => item.category === "physical-verification"),
     [allItems],
@@ -523,9 +527,9 @@ export function RunAndVerify({
                 ))}
             </optgroup>
           )}
-          {autoItems.length > 0 && (
+          {remainingAutoItems.length > 0 && (
             <optgroup label={t("自动发现的工程验证")}>
-              {autoItems.map((item) => (
+              {remainingAutoItems.map((item) => (
                 <option key={item.id} value={item.id}>
                   {item.name}
                 </option>

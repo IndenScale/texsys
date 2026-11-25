@@ -7,11 +7,17 @@ import React, {
   useState,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "./ui";
 import { useCoreWorkspace } from "./CoreWorkspace";
 import { NavigatorMenu, type NavigatorMenuItem } from "./NavigatorMenu";
 import { formatBadgeCount, InlineTabStrip } from "./atomstudio/WorkspaceTabs";
-import { computeBottomPanelHeaderLayout, type BottomPanelHeaderLayout } from "./bottomPanelLayout";
+import {
+  computeBottomPanelHeaderLayout,
+  computeTerminalHoverCardPosition,
+  type BottomPanelHeaderLayout,
+  type TerminalHoverCardPosition,
+} from "./bottomPanelLayout";
 import { t } from "./i18n";
 import type { StudioLayout } from "./sdk";
 import {
@@ -80,6 +86,96 @@ export type BottomPanelContextMenu =
   | { type: "session"; sessionId: string; point: { x: number; y: number } }
   | { type: "terminal-viewport"; sessionId: string; point: { x: number; y: number } }
   | { type: "actions-toolbar"; actionId?: string; point: { x: number; y: number } };
+
+type HoveredTerminalSession = {
+  id: string;
+  anchor: HTMLElement;
+  variant: "header" | "sidebar";
+};
+
+function TerminalHoverCard({
+  session,
+  anchor,
+  variant,
+  onMouseEnter,
+  onMouseLeave,
+  onDismiss,
+}: {
+  session: TerminalSession;
+  anchor: HTMLElement;
+  variant: "header" | "sidebar";
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
+  onDismiss: () => void;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState<TerminalHoverCardPosition | null>(null);
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const cardEl = cardRef.current;
+      if (!cardEl || !anchor.isConnected) {
+        onDismiss();
+        return;
+      }
+      const anchorRect = anchor.getBoundingClientRect();
+      if (anchorRect.width <= 0 && anchorRect.height <= 0) {
+        onDismiss();
+        return;
+      }
+      const cardRect = cardEl.getBoundingClientRect();
+      setPosition(
+        computeTerminalHoverCardPosition({
+          anchor: anchorRect,
+          card: { width: cardRect.width, height: cardRect.height },
+          viewport: { width: window.innerWidth, height: window.innerHeight },
+          variant,
+        }),
+      );
+    };
+    place();
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, true);
+    return () => {
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place, true);
+    };
+  }, [anchor, onDismiss, session.id, session.info?.commandLine, session.info?.pid, variant]);
+
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
+    <div
+      ref={cardRef}
+      className={`terminal-hover-card${position?.placement === "above" ? " is-above" : ""}`}
+      role="tooltip"
+      style={
+        {
+          left: position ? `${position.left}px` : "0px",
+          top: position ? `${position.top}px` : "0px",
+          visibility: position ? "visible" : "hidden",
+          "--terminal-hover-arrow-left": position ? `${position.arrowLeft}px` : "20px",
+        } as React.CSSProperties
+      }
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+    >
+      <div className="terminal-hover-title">{sessionName(session)}</div>
+      <div className="terminal-hover-divider" />
+      {session.info && (
+        <div className="terminal-hover-meta">
+          <div className="terminal-hover-row">
+            <span>{t("进程 ID (PID)：{pid}", { pid: session.info.pid })}</span>
+          </div>
+          <div className="terminal-hover-row">
+            <span>{t("命令行：{command}", { command: session.info.commandLine })}</span>
+          </div>
+        </div>
+      )}
+    </div>,
+    document.body,
+  );
+}
 
 export function WorkbenchBottomPanel({
   layout,
@@ -190,20 +286,31 @@ export function WorkbenchBottomPanel({
 
   const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
 
-  const [hoveredSessionId, setHoveredSessionId] = useState<string | null>(null);
+  const [hoveredSession, setHoveredSession] = useState<HoveredTerminalSession | null>(null);
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const handleSessionMouseEnter = (id: string) => {
+  const clearHoverImmediately = useCallback(() => {
+    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+    hoverTimeoutRef.current = null;
+    setHoveredSession(null);
+  }, []);
+
+  const handleSessionMouseEnter = (
+    id: string,
+    anchor: HTMLElement,
+    variant: "header" | "sidebar",
+  ) => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     hoverTimeoutRef.current = setTimeout(() => {
-      setHoveredSessionId(id);
+      if (!anchor.isConnected) return;
+      setHoveredSession({ id, anchor, variant });
     }, 200);
   };
 
   const handleSessionMouseLeave = () => {
     if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
     hoverTimeoutRef.current = setTimeout(() => {
-      setHoveredSessionId(null);
+      setHoveredSession(null);
     }, 150);
   };
 
@@ -213,30 +320,15 @@ export function WorkbenchBottomPanel({
     };
   }, []);
 
-  const renderHoverDetails = (sess: TerminalSession) => (
-    <div
-      className="terminal-hover-card"
-      role="tooltip"
-      onMouseEnter={() => {
-        if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
-        setHoveredSessionId(sess.id);
-      }}
-      onMouseLeave={handleSessionMouseLeave}
-    >
-      <div className="terminal-hover-title">{sessionName(sess)}</div>
-      <div className="terminal-hover-divider" />
-      {sess.info && (
-        <div className="terminal-hover-meta">
-          <div className="terminal-hover-row">
-            <span>{t("进程 ID (PID)：{pid}", { pid: sess.info.pid })}</span>
-          </div>
-          <div className="terminal-hover-row">
-            <span>{t("命令行：{command}", { command: sess.info.commandLine })}</span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
+  useEffect(() => {
+    if (!layout.bottomOpen || layout.bottomTab !== "terminal") {
+      clearHoverImmediately();
+    }
+  }, [clearHoverImmediately, layout.bottomOpen, layout.bottomTab]);
+
+  const hoveredSessionData = hoveredSession
+    ? (sessions.find((sess) => sess.id === hoveredSession.id) ?? null)
+    : null;
 
   const addSession = useCallback((profile: TerminalProfile = "default", command?: string) => {
     const next = createSession(profile, command);
@@ -1202,9 +1294,13 @@ export function WorkbenchBottomPanel({
               <div
                 className="terminal-header-session-wrapper"
                 data-action-id="terminal:session"
-                onMouseEnter={() => handleSessionMouseEnter(activeSession.id)}
+                onMouseEnter={(e) =>
+                  handleSessionMouseEnter(activeSession.id, e.currentTarget, "header")
+                }
                 onMouseLeave={handleSessionMouseLeave}
+                onMouseDown={clearHoverImmediately}
                 onContextMenu={(e) => {
+                  clearHoverImmediately();
                   e.preventDefault();
                   e.stopPropagation();
                   setContextMenu({
@@ -1234,7 +1330,6 @@ export function WorkbenchBottomPanel({
                     </>
                   }
                 />
-                {hoveredSessionId === activeSession.id && renderHoverDetails(activeSession)}
               </div>
             )}
 
@@ -1661,9 +1756,10 @@ export function WorkbenchBottomPanel({
                     role="tab"
                     aria-selected={isActive}
                     tabIndex={0}
-                    onMouseEnter={() => handleSessionMouseEnter(sess.id)}
+                    onMouseEnter={(e) => handleSessionMouseEnter(sess.id, e.currentTarget, "sidebar")}
                     onMouseLeave={handleSessionMouseLeave}
                     onContextMenu={(e) => {
+                      clearHoverImmediately();
                       e.preventDefault();
                       e.stopPropagation();
                       setContextMenu({
@@ -1672,7 +1768,10 @@ export function WorkbenchBottomPanel({
                         point: { x: e.clientX, y: e.clientY },
                       });
                     }}
-                    onClick={() => selectSession(sess.id)}
+                    onClick={() => {
+                      clearHoverImmediately();
+                      selectSession(sess.id);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
                         e.preventDefault();
@@ -1704,6 +1803,7 @@ export function WorkbenchBottomPanel({
                         aria-label={t("拆分终端")}
                         onClick={(e) => {
                           e.stopPropagation();
+                          clearHoverImmediately();
                           toggleSplit();
                         }}
                       >
@@ -1716,13 +1816,13 @@ export function WorkbenchBottomPanel({
                         aria-label={t("终止终端")}
                         onClick={(e) => {
                           e.stopPropagation();
+                          clearHoverImmediately();
                           closeSession(sess.id);
                         }}
                       >
                         <Icon name="trash" size={15} strokeWidth={1.5} />
                       </button>
                     </div>
-                    {hoveredSessionId === sess.id && renderHoverDetails(sess)}
                   </div>
                 );
               })}
@@ -1730,6 +1830,19 @@ export function WorkbenchBottomPanel({
           )}
         </div>
       </div>
+
+      {hoveredSession && hoveredSessionData && (
+        <TerminalHoverCard
+          session={hoveredSessionData}
+          anchor={hoveredSession.anchor}
+          variant={hoveredSession.variant}
+          onMouseEnter={() => {
+            if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current);
+          }}
+          onMouseLeave={handleSessionMouseLeave}
+          onDismiss={clearHoverImmediately}
+        />
+      )}
     </>
   );
 }

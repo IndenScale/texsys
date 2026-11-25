@@ -106,6 +106,10 @@ class DomainContext:
     if method == "domain.state":
       return runtime.state(summary=query.get("summary") == "1", plugin_id=query.get("plugin"),
                            known=query.get("revision", ""), branch=params.get("branch"))
+    if method == "domain.tasks":
+      from texsys.runner import RUNNER_SCHEMA_VERSION, discover_project_tasks
+      tasks = discover_project_tasks(runtime.root, active_file=str(query.get("activeFile") or ""))
+      return {"schema_version": RUNNER_SCHEMA_VERSION, "count": len(tasks), "tasks": [t.as_dict() for t in tasks]}
     if method == "domain.edit":
       return runtime.edit(body)
     if method == "domain.submitJob":

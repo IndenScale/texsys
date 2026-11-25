@@ -319,14 +319,12 @@ button.navigator-button.panel-header-action.is-active {
   margin-right: 2px;
 }
 
-/* Terminal Process Hover Details Card (Matching VS Code Image 2) */
+/* Terminal Process Hover Details Card (Portaled to body so narrow sidebars never clip it) */
 .terminal-hover-card {
-  position: absolute;
-  top: calc(100% + 5px);
-  left: 0;
-  z-index: 1000;
+  position: fixed;
+  z-index: 2000;
   min-width: 250px;
-  max-width: 320px;
+  max-width: min(340px, calc(100vw - 16px));
   background: var(--ui-canvas, #ffffff);
   border: 1px solid var(--border, #d5dfe5);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
@@ -357,7 +355,7 @@ button.navigator-button.panel-header-action.is-active {
   content: "";
   position: absolute;
   top: -5px;
-  left: 20px;
+  left: var(--terminal-hover-arrow-left, 20px);
   width: 8px;
   height: 8px;
   background: var(--ui-canvas, #ffffff);
@@ -366,15 +364,13 @@ button.navigator-button.panel-header-action.is-active {
   transform: rotate(45deg);
 }
 
-.terminal-sessions-sidebar .terminal-hover-card {
-  top: calc(100% + 4px);
-  right: 4px;
-  left: auto;
-}
-
-.terminal-sessions-sidebar .terminal-hover-card::before {
-  right: 40px;
-  left: auto;
+.terminal-hover-card.is-above::before {
+  top: auto;
+  bottom: -5px;
+  border-top: none;
+  border-left: none;
+  border-right: 1px solid var(--border, #d5dfe5);
+  border-bottom: 1px solid var(--border, #d5dfe5);
 }
 
 .terminal-hover-title {
@@ -398,6 +394,8 @@ button.navigator-button.panel-header-action.is-active {
 
 .terminal-hover-meta span {
   display: block;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .bottom-panel-actions .terminal-header-session,

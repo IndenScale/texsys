@@ -554,6 +554,51 @@ test("file listing returns all entries beyond 5000 without truncation and suppor
   assert(full.files.some((item) => item.path === "src/nested/deep.txt"));
 });
 
+test("on-demand directory listing expands the build root while keeping private build outputs hidden and protected", async (t) => {
+  const ctx = await workspace(t);
+  for (const name of [
+    `${ctx.build}/build.json`,
+    `${ctx.build}/report-a/summary.json`,
+    `${ctx.build}/studio/state.json`,
+    `${ctx.build}/runs/r1/out.json`,
+    `${ctx.build}/dependencies/pkg/index.json`,
+    `${ctx.build}/.cache/hidden.json`,
+  ])
+    await put(ctx, name, "{}");
+
+  const buildDir = await handleFiles(ctx, "files.list", { compact: "1", dir: ctx.build });
+  assert.deepEqual(buildDir.directories, [`${ctx.build}/report-a`]);
+  assert.deepEqual(
+    buildDir.files.map((item) => ({ path: item.path, generated: item.generated })),
+    [{ path: `${ctx.build}/build.json`, generated: true }],
+  );
+
+  const combined = await handleFiles(ctx, "files.list", {
+    compact: "1",
+    dirs: JSON.stringify(["", ctx.build, `${ctx.build}/report-a`]),
+  });
+  assert(combined.directories.includes(`${ctx.build}/report-a`));
+  assert(combined.files.some((item) => item.path === `${ctx.build}/report-a/summary.json`));
+  assert(
+    !combined.directories.some((dir) =>
+      [
+        `${ctx.build}/studio`,
+        `${ctx.build}/runs`,
+        `${ctx.build}/dependencies`,
+        `${ctx.build}/.cache`,
+      ].includes(dir),
+    ),
+  );
+
+  for (const privateDir of [`${ctx.build}/studio`, `${ctx.build}/runs`, `${ctx.build}/.cache`]) {
+    const privateListing = await handleFiles(ctx, "files.list", { compact: "1", dir: privateDir });
+    assert.deepEqual(privateListing.directories, []);
+    assert.deepEqual(privateListing.files, []);
+  }
+
+  await assert.rejects(changeFile(ctx, { action: "delete", path: ctx.build }));
+});
+
 test("replacement reports a partial disk failure and preserves untouched documents", async (t) => {
   const ctx = await workspace(t);
   await put(ctx, "a.txt", "test");
@@ -575,3 +620,57 @@ test("replacement reports a partial disk failure and preserves untouched documen
   assert.equal(await disk(ctx, "a.txt"), "new");
   assert.equal(await disk(ctx, "b.txt"), "test");
 });
+
+test(
+  "openPty and handleTerminal prefer the workspace .venv/bin over inherited PATH",
+  { timeout: 10000, skip: !["linux", "darwin"].includes(process.platform) },
+  async (t) => {
+    const ctx = await workspace(t);
+    const venvBin = path.join(ctx.root, ".venv", "bin");
+    await fs.mkdir(venvBin, { recursive: true });
+    const fakeTool = path.join(venvBin, "texsys-venv-probe");
+    await fs.writeFile(fakeTool, "#!/bin/sh\necho WORKSPACE_VENV_OK\n", { mode: 0o755 });
+
+    const nonInteractive = await handleTerminal(
+      ctx,
+      "terminal.run",
+      {},
+      { command: 'command -v texsys-venv-probe && texsys-venv-probe && echo "VENV=$VIRTUAL_ENV"' },
+    );
+    assert.equal(nonInteractive.code, 0);
+    assert.match(nonInteractive.stdout, /WORKSPACE_VENV_OK/);
+    assert.ok(nonInteractive.stdout.includes(path.join(ctx.root, ".venv")));
+
+    for (const shell of ["zsh", "bash"]) {
+      let finish,
+        output = "",
+        terminal;
+      const done = new Promise((resolve) => {
+        finish = resolve;
+      });
+      terminal = await openPty(
+        ctx,
+        {
+          shell,
+          cols: 80,
+          rows: 24,
+          command: 'texsys-venv-probe && echo "VENV=$VIRTUAL_ENV"; exit 0',
+        },
+        (event) => {
+          if (event.type === "data") {
+            output += Buffer.from(event.bytes).toString();
+            terminal.ack(event.bytes.length);
+          }
+          if (event.type === "exit") finish(event.code);
+        },
+      );
+      t.after(() => terminal.close());
+      assert.equal(await done, 0, `${shell} PTY command should succeed`);
+      assert.match(output, /WORKSPACE_VENV_OK/, `${shell} should find workspace .venv/bin tool`);
+      assert.ok(
+        output.includes(path.join(ctx.root, ".venv")),
+        `${shell} should export workspace VIRTUAL_ENV`,
+      );
+    }
+  },
+);

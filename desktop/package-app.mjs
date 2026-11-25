@@ -1,9 +1,10 @@
 // Assemble the current platform's Electron distribution with only locked runtime dependencies.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { desktop, pythonExecutable, renderer, sharedAssets } from "./main/paths.mjs";
+import { desktop, pythonExecutable, renderer, repo, sharedAssets } from "./main/paths.mjs";
 import { managedRuntime } from "./main/agent/common.mjs";
 
 const require = createRequire(import.meta.url);
@@ -12,11 +13,21 @@ const { packages } = require("./package-lock.json");
 const { platform, arch } = process;
 const args = process.argv.slice(2);
 let withAgent = false;
+let withPython = false;
+let pythonRuntimeDir = null;
 let debug = true;
 let debugPort = "9229";
 for (const arg of args) {
   if (arg === "--with-agent") {
     withAgent = true;
+  } else if (arg === "--with-python") {
+    withPython = true;
+  } else if (arg === "--standalone") {
+    debug = false;
+    withPython = true;
+  } else if (arg.startsWith("--python-runtime=")) {
+    withPython = true;
+    pythonRuntimeDir = path.resolve(arg.slice("--python-runtime=".length));
   } else if (arg === "--debug") {
     debug = true;
   } else if (arg === "--no-debug" || arg === "--release") {
@@ -33,9 +44,12 @@ for (const arg of args) {
     }
   } else {
     throw new Error(
-      "Usage: npm run package:app -- [--with-agent] [--debug|--no-debug|--release] [--debug-port=<port>]",
+      "Usage: npm run package:app -- [--with-agent] [--with-python|--standalone] [--python-runtime=<dir>] [--debug|--no-debug|--release] [--debug-port=<port>]",
     );
   }
+}
+if (pythonRuntimeDir && !fs.existsSync(pythonRuntimeDir)) {
+  throw new Error("Portable Python runtime directory not found: " + pythonRuntimeDir);
 }
 const agent = withAgent && managedRuntime();
 if (withAgent && !agent) throw new Error("Run npm run setup:agent first.");
@@ -138,6 +152,7 @@ if (mac && fs.existsSync(buildDirectory)) {
 execFileSync(process.execPath, [path.join(desktop, "build.mjs")], { stdio: "inherit" });
 fs.mkdirSync(buildDirectory, { recursive: true });
 const staging = fs.mkdtempSync(path.join(buildDirectory, ".package-"));
+let tempPythonStaging = null;
 function copy(from, to, filter) {
   fs.mkdirSync(path.dirname(to), { recursive: true });
   fs.cpSync(from, to, {
@@ -148,6 +163,16 @@ function copy(from, to, filter) {
   });
 }
 try {
+  let portablePythonSource = pythonRuntimeDir;
+  if (withPython && !portablePythonSource) {
+    tempPythonStaging = fs.mkdtempSync(path.join(os.tmpdir(), "texsys-portable-py-"));
+    execFileSync(
+      "uv",
+      ["run", "--locked", "tools/build_portable_python.py", "--output", tempPythonStaging],
+      { cwd: repo, stdio: "inherit" },
+    );
+    portablePythonSource = tempPythonStaging;
+  }
   const distribution = path.join(path.dirname(require.resolve("electron/package.json")), "dist");
   let resources, executable;
   if (mac) {
@@ -206,12 +231,30 @@ try {
     path.join(app, "debug-config.json"),
     JSON.stringify({ enabled: debug, port: debug ? debugPort : null }, null, 2) + "\n",
   );
-  const buildPython = pythonExecutable();
-  if (path.isAbsolute(buildPython) && fs.existsSync(buildPython)) {
+  if (withPython && portablePythonSource) {
+    const destRuntime = path.join(app, "python-runtime");
+    copy(portablePythonSource, destRuntime);
+    let relativePython =
+      platform === "win32" ? "python-runtime/python.exe" : "python-runtime/bin/python3";
+    const rtManifestPath = path.join(destRuntime, "python-runtime-manifest.json");
+    if (fs.existsSync(rtManifestPath)) {
+      const rtManifest = JSON.parse(fs.readFileSync(rtManifestPath, "utf8"));
+      if (typeof rtManifest?.python_executable === "string") {
+        relativePython = "python-runtime/" + rtManifest.python_executable;
+      }
+    }
     fs.writeFileSync(
       path.join(app, "runtime-python.json"),
-      JSON.stringify({ python: buildPython }, null, 2) + "\n",
+      JSON.stringify({ bundledPython: relativePython }, null, 2) + "\n",
     );
+  } else {
+    const buildPython = pythonExecutable();
+    if (path.isAbsolute(buildPython) && fs.existsSync(buildPython)) {
+      fs.writeFileSync(
+        path.join(app, "runtime-python.json"),
+        JSON.stringify({ python: buildPython }, null, 2) + "\n",
+      );
+    }
   }
   for (const [name, info] of Object.entries(packages)) {
     if (!name || info.dev) continue;
@@ -242,12 +285,13 @@ try {
     copy(license, path.join(runtime, "LICENSE.node"));
   }
   if (mac) {
-    // Local ad hoc Mach-O signature for Apple Silicon. This uses no distribution identity.
-    execFileSync(
-      "/usr/bin/codesign",
-      ["--force", "--sign", "-", path.join(staging, appBundleName)],
-      { stdio: "inherit" },
-    );
+    const signingIdentity = process.env.APPLE_SIGNING_IDENTITY?.trim() || "-";
+    const signArgs = ["--force", "--sign", signingIdentity];
+    if (signingIdentity !== "-") {
+      signArgs.push("--options", "runtime", "--deep");
+    }
+    signArgs.push(path.join(staging, appBundleName));
+    execFileSync("/usr/bin/codesign", signArgs, { stdio: "inherit" });
   }
   fs.writeFileSync(
     path.join(staging, marker),
@@ -256,6 +300,7 @@ try {
       arch,
       executable,
       managedAgent: Boolean(agent),
+      bundledPython: Boolean(withPython),
       debug,
       debugPort: debug ? debugPort : null,
     }) + "\n",
@@ -273,4 +318,7 @@ try {
   console.log(path.join(output, executable));
 } finally {
   fs.rmSync(staging, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
+  if (tempPythonStaging) {
+    fs.rmSync(tempPythonStaging, { recursive: true, force: true, maxRetries: 5, retryDelay: 150 });
+  }
 }

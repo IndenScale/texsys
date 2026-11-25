@@ -27,7 +27,11 @@ try {
     mode: fs.constants.COPYFILE_FICLONE,
   });
   fs.mkdirSync(home);
-  const python = pythonExecutable();
+  const app = path.join(
+    copy,
+    process.platform === "darwin" ? "Tex Studio.app/Contents/Resources/app" : "resources/app",
+  );
+  let python = pythonExecutable();
   const env = {
     ...process.env,
     HOME: home,
@@ -35,8 +39,42 @@ try {
     XDG_STATE_HOME: path.join(home, "state"),
     XDG_CACHE_HOME: path.join(home, "cache"),
     DSH_HOME: path.join(home, "dsh"),
-    TEXSYS_PYTHON: python,
   };
+  if (meta.bundledPython) {
+    delete env.TEXSYS_PYTHON;
+    const runtimeManifest = JSON.parse(
+      fs.readFileSync(path.join(app, "runtime-python.json"), "utf8"),
+    );
+    assert.equal(typeof runtimeManifest.bundledPython, "string");
+    assert.equal("python" in runtimeManifest, false);
+    python = path.resolve(app, runtimeManifest.bundledPython);
+    assert.ok(fs.existsSync(python), `Bundled Python executable missing at ${python}`);
+    const bundledTexsys = path.join(
+      app,
+      process.platform === "win32"
+        ? "python-runtime/Scripts/texsys.exe"
+        : "python-runtime/bin/texsys",
+    );
+    assert.ok(fs.existsSync(bundledTexsys), `Bundled texsys CLI missing at ${bundledTexsys}`);
+    const cliVersion = execFileSync(bundledTexsys, ["--version"], {
+      cwd: isolated,
+      env,
+      encoding: "utf8",
+    });
+    assert.match(cliVersion, /texsys\s+\d+\.\d+\.\d+/);
+    const pluginCheck = execFileSync(
+      python,
+      [
+        "-I",
+        "-c",
+        "from importlib.metadata import entry_points; eps = sorted(ep.name for ep in entry_points(group='texsys.studio')); assert 'hvac' in eps and 'rack-planner' in eps, eps",
+      ],
+      { cwd: isolated, env, encoding: "utf8" },
+    );
+    assert.equal(pluginCheck, "");
+  } else {
+    env.TEXSYS_PYTHON = python;
+  }
   execFileSync(
     python,
     [
@@ -48,11 +86,16 @@ try {
     ],
     { cwd: isolated, env },
   );
+  if (meta.bundledPython) {
+    const bundledTexsys = path.join(
+      app,
+      process.platform === "win32"
+        ? "python-runtime/Scripts/texsys.exe"
+        : "python-runtime/bin/texsys",
+    );
+    execFileSync(bundledTexsys, ["check", "-p", project], { cwd: isolated, env });
+  }
   const executable = path.join(copy, meta.executable);
-  const app = path.join(
-    copy,
-    process.platform === "darwin" ? "Tex Studio.app/Contents/Resources/app" : "resources/app",
-  );
   // Verify that the runtime, worker dependencies and native addon resolve inside this app.
   const test = `const imports = await Promise.all(["files","git","search"].map((n) => import("./main/" + n + ".mjs")));
     const ctx = { root:process.argv[1], build:"build" };

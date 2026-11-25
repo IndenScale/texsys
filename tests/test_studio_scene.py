@@ -35,7 +35,9 @@ def test_inspection_reads_inherited_facets_materials_and_assembly_from_composed_
   slab = UsdGeom.Cube.Define(geometry, "/Bridge/Deck/Slab").GetPrim()
   shell = UsdShade.Material.Define(geometry, "/Materials/Concrete")
   UsdShade.MaterialBindingAPI.Apply(slab).Bind(shell)
-  bar = UsdGeom.Cube.Define(geometry, "/Bridge/Deck/Bar").GetPrim()
+  bar_geom = UsdGeom.Cube.Define(geometry, "/Bridge/Deck/Bar")
+  bar_geom.AddTranslateOp().Set(Gf.Vec3d(4, 0, 0))
+  bar = bar_geom.GetPrim()
   bar.SetCustomDataByKey("texsys:material", "Reinforcement")
   quantity = bar.CreateAttribute("diameter", Sdf.ValueTypeNames.Double)
   quantity.Set(20)
@@ -306,3 +308,54 @@ def test_cached_scene_reloads_when_only_a_sublayer_changes(tmp_path, monkeypatch
   layer.unlink()
   with pytest.raises(ProjectError):
     preview.read_file("build/root.usda", updated["revision"])
+
+
+def test_geometry_gate_enforces_clashes_coplanar_and_thin_overlays_while_allowing_solid_butt_joints(tmp_path):
+  initialize_project(tmp_path)
+  preview = ScenePreview(tmp_path, "build")
+
+  def write_boxes(name: str, boxes: list[tuple[str, tuple[float, float, float], tuple[float, float, float], bool]]):
+    path = tmp_path / "build" / name
+    path.parent.mkdir(parents=True, exist_ok=True)
+    stage = Usd.Stage.CreateNew(str(path))
+    UsdGeom.SetStageMetersPerUnit(stage, 1)
+    UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
+    for prim_name, lo, hi, env in boxes:
+      cube = UsdGeom.Cube.Define(stage, f"/{prim_name}")
+      cube.CreateSizeAttr(1)
+      cube.AddTranslateOp().Set(Gf.Vec3d(*((a + b) / 2 for a, b in zip(lo, hi, strict=True))))
+      cube.AddScaleOp(UsdGeom.XformOp.PrecisionDouble).Set(Gf.Vec3d(*(b - a for a, b in zip(lo, hi, strict=True))))
+      if env:
+        cube.GetPrim().SetCustomDataByKey("envelope", True)
+    stage.Save()
+    return f"build/{name}"
+
+  # 1. Opposite-facing flush solid butt joint (>= 6mm thick, zero overlap) passes.
+  rel = write_boxes("butt_ok.usda", [
+    ("Body", (0, 0.012, 0), (0.6, 1.1, 2.0), False),
+    ("Bezel", (0, 0.0, 0), (0.6, 0.012, 2.0), False),
+  ])
+  assert len(preview.read_file(rel)["objects"]) == 2
+
+  # 2. Envelope containing an internal solid passes.
+  rel = write_boxes("env_ok.usda", [
+    ("Room", (0, 0, 0), (8, 5, 4), True),
+    ("Rack", (1, 1, 0), (1.6, 2.2, 2.0), False),
+  ])
+  assert len(preview.read_file(rel)["objects"]) == 2
+
+  # 3. 3D volume overlap (> 1mm) is rejected.
+  rel = write_boxes("clash_fail.usda", [
+    ("A", (0, 0, 0), (1, 1, 1), False),
+    ("B", (0.95, 0, 0), (2, 1, 1), False),
+  ])
+  with pytest.raises(ProjectError, match="穿模/Clash"):
+    preview.read_file(rel)
+
+  # 4. Ultra-thin (< 6mm) overlay resting flush on backing face is rejected.
+  rel = write_boxes("thin_fail.usda", [
+    ("Floor", (0, 0, 0), (2, 2, 0.05), False),
+    ("Strip", (0.2, 0.2, 0.05), (1.8, 1.8, 0.052), False),
+  ])
+  with pytest.raises(ProjectError, match="Z-Fighting"):
+    preview.read_file(rel)

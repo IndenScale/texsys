@@ -53,13 +53,51 @@ async function shellFor(profile) {
   throw new Error("The requested terminal shell is unavailable.");
 }
 
-async function shellStartup(shell, directory, env) {
+async function findWorkspaceVenv(root) {
+  if (!root) return null;
+  const binName = process.platform === "win32" ? "Scripts" : "bin";
+  for (const dirName of [".venv", "venv"]) {
+    const venvDir = path.join(root, dirName);
+    const binDir = path.join(venvDir, binName);
+    const exists = await fs
+      .stat(binDir)
+      .then((stat) => stat.isDirectory())
+      .catch(() => false);
+    if (exists) return { venvDir, binDir };
+  }
+  return null;
+}
+
+function applyWorkspaceVenv(env, venv) {
+  if (!venv) return;
+  const previous = env.PATH ?? "/usr/bin:/bin";
+  const parts = previous.split(path.delimiter).filter((entry) => entry && entry !== venv.binDir);
+  env.PATH = [venv.binDir, ...parts].join(path.delimiter);
+  env.VIRTUAL_ENV = venv.venvDir;
+  delete env.PYTHONHOME;
+}
+
+async function shellStartup(shell, directory, env, projectVenv) {
+  if (projectVenv) {
+    env.TEXSYS_PROJECT_VENV_BIN = projectVenv.binDir;
+    env.TEXSYS_PROJECT_VENV_DIR = projectVenv.venvDir;
+  }
+  const restoreVenv = projectVenv
+    ? [
+        'if [[ -n "$TEXSYS_PROJECT_VENV_BIN" ]]; then',
+        '  export VIRTUAL_ENV="$TEXSYS_PROJECT_VENV_DIR"',
+        '  export PATH="$TEXSYS_PROJECT_VENV_BIN${PATH:+:$PATH}"',
+        "  unset PYTHONHOME TEXSYS_PROJECT_VENV_BIN TEXSYS_PROJECT_VENV_DIR",
+        "fi",
+      ]
+    : [];
   if (path.basename(shell) === "bash") {
     const rc = path.join(directory, "bashrc");
     await fs.writeFile(
       rc,
       [
         "[[ ! -r ~/.bashrc ]] || source ~/.bashrc",
+        ...restoreVenv,
         "_texsys_command_done() { printf '\\033]7777;texsys-command-done\\007'; }",
         "if [[ $(declare -p PROMPT_COMMAND 2>/dev/null) == 'declare -a '* ]]; then",
         "  PROMPT_COMMAND+=(_texsys_command_done)",
@@ -88,6 +126,7 @@ async function shellStartup(shell, directory, env) {
       'ZDOTDIR="$TEXSYS_ZSH_CONFIG"',
       "unset TEXSYS_ZSH_CONFIG TEXSYS_ZSH_WRAPPER",
       '[[ ! -r "$ZDOTDIR/.zshrc" ]] || source "$ZDOTDIR/.zshrc"',
+      ...restoreVenv,
       "autoload -Uz add-zsh-hook",
       "_texsys_command_done() { printf '\\033]7777;texsys-command-done\\007'; }",
       "add-zsh-hook precmd _texsys_command_done",
@@ -168,7 +207,10 @@ export async function openPty(ctx, start, emit) {
     };
     delete env.TEX_STUDIO_TOKEN;
     delete env.ELECTRON_RUN_AS_NODE;
-    const args = await shellStartup(shell, directory, env);
+    const projectVenv =
+      (await findWorkspaceVenv(ctx.root)) ?? (cwd !== ctx.root ? await findWorkspaceVenv(cwd) : null);
+    applyWorkspaceVenv(env, projectVenv);
+    const args = await shellStartup(shell, directory, env, projectVenv);
     if (start.command) args.push("-c", start.command);
     terminal = api.spawn(shell, args, {
       name: env.TERM,
@@ -224,7 +266,7 @@ export async function openPty(ctx, start, emit) {
       type: "ready",
       pid: terminal.pid,
       shell: path.basename(shell),
-      commandLine: shell + " -i",
+      commandLine: start.command ? `${shell} -i -c ${start.command}` : `${shell} -i`,
       cwd,
     });
     return {
@@ -287,6 +329,7 @@ export async function handleTerminal(ctx, method, _query, body = {}) {
       LC_ALL: "en_US.UTF-8",
       TEXSYS_TERMINAL_CWD_FILE: path.join(temporary, "cwd"),
     };
+    applyWorkspaceVenv(env, await findWorkspaceVenv(root));
     delete env.TEXSYS_TERMINAL_PREVIOUS_CWD;
     if (body.previousCwd) {
       const previous = await fs.realpath(path.resolve(root, body.previousCwd)).catch(() => null);

@@ -9,6 +9,7 @@
     "build": "node build.mjs",
     "package:app": "node package-app.mjs",
     "package:release": "node package-app.mjs --release",
+    "package:standalone": "node package-app.mjs --standalone",
     "test:package": "node test/package-smoke.mjs",
     "start": "electron .",
     "test": "node --test test/*.test.mjs",
