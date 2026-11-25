@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "project_name": "nvidia-gb300-nvl72-32su-factory",
+  "liquid_rack_count": 32,
+  "rack_power_kw": 142.0,
+  "liquid_cooling_fraction": 0.9,
+  "air_rack_count": 16,
+  "air_rack_power_kw": 15.0,
+  "rack": {
+    "width_m": 0.6,
+    "depth_m": 1.068,
+    "mass_kg": 1497.0
+  },
+  "site": {
+    "max_length_m": 32.0,
+    "max_width_m": 26.0,
+    "max_floor_load_kpa": 18.0,
+    "wet_bulb_c": 24.0,
+    "obstacles": [
+      {"id": "COL-A1", "kind": "column", "origin_m": [9.0, 7.5, 0.0], "size_m": [0.8, 0.8, 4.5], "clearance_m": 0.15},
+      {"id": "COL-A2", "kind": "column", "origin_m": [18.5, 7.5, 0.0], "size_m": [0.8, 0.8, 4.5], "clearance_m": 0.15},
+      {"id": "COL-B1", "kind": "column", "origin_m": [9.0, 16.5, 0.0], "size_m": [0.8, 0.8, 4.5], "clearance_m": 0.15},
+      {"id": "COL-B2", "kind": "column", "origin_m": [18.5, 16.5, 0.0], "size_m": [0.8, 0.8, 4.5], "clearance_m": 0.15}
+    ]
+  },
+  "interconnect": {
+    "pod_size_racks": 2,
+    "links_per_rack_to_spine": 16,
+    "copper_max_reach_m": 4.5,
+    "copper_link_cost_usd": 220.0,
+    "copper_link_power_w": 1.5,
+    "optical_link_cost_usd": 1650.0,
+    "optical_link_power_w": 16.0
+  },
+  "limits": {
+    "max_pue": 1.24,
+    "max_tcs_dp_kpa": 240.0,
+    "max_busway_vdrop_pct": 2.5
+  },
+  "thermal": {
+    "tcs_supply_setpoint_c": 35.0,
+    "max_tcs_supply_c": 45.0,
+    "max_rack_c": 65.0,
+    "cdu_rated_kw": 1368.0,
+    "chiller_unit_kw": 2110.0
+  },
+  "pdk": {
+    "rack": "packages/aidc-vendor-pdk/src/library/modules/nvidia-gb300-nvl72-rack",
+    "cdu": "packages/aidc-vendor-pdk/src/library/modules/vertiv-liebert-xdu1350-cdu",
+    "chiller": "packages/aidc-vendor-pdk/src/library/modules/york-yz-600rt-chiller",
+    "ups": "packages/aidc-vendor-pdk/src/library/modules/schneider-galaxy-vl-500kw-ups"
+  },
+  "design_space": {
+    "row_counts": [2, 4],
+    "aisle_widths_m": [1.4, 1.8],
+    "cdu_topologies": ["end-of-row", "in-row-distributed"],
+    "tcs_header_dn_mm": [200, 250],
+    "buffer_tank_volumes_m3": [10.0, 55.0],
+    "fws_supply_temps_c": [22.0, 26.0, 30.0],
+    "pid_profiles": ["balanced", "aggressive"]
+  }
+}

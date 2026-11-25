@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "model": "nvidia-gb300-nvl72-tray-hotswap-geometry",
+  "state": "calibrated-reference",
+  "source": "OCP ORv3 / NVIDIA GB300 NVL72 Rack Scale Mechanical & Liquid Cooling Reference + Vertiv XDU 1350 CDU Envelope",
+  "units": {
+    "length": "m",
+    "pressure": "kPa",
+    "temperature": "degC",
+    "flow": "L/min",
+    "power": "kW"
+  },
+  "rack": {
+    "id": "RACK-NVL72-01",
+    "width_m": 0.600,
+    "depth_m": 1.068,
+    "height_m": 2.495,
+    "u_height_m": 0.04445,
+    "base_z_m": 0.120,
+    "compute_tray_count": 18,
+    "nvswitch_tray_count": 9,
+    "lower_compute_u_start": 6,
+    "nvswitch_u_start": 16,
+    "upper_compute_u_start": 26,
+    "tray": {
+      "width_m": 0.538,
+      "depth_m": 0.860,
+      "height_m": 0.042,
+      "mass_kg": 38.0,
+      "slide_stroke_m": 0.650,
+      "rated_it_kw": 6.50,
+      "liquid_heat_fraction": 0.90,
+      "nominal_flow_lpm": 8.5,
+      "cold_plate": {
+        "channel_length_m": 1.60,
+        "hydraulic_diameter_m": 0.0024,
+        "internal_volume_l": 0.42,
+        "metal_mass_kg": 4.8,
+        "metal_cp_j_kgk": 385.0,
+        "gpu_silicon_thermal_cap_j_k": 180.0,
+        "r_jc_k_w": 0.0030,
+        "nominal_h_w_k": 580.0,
+        "max_junction_c": 85.0,
+        "throttle_junction_c": 78.0,
+        "max_working_pressure_kpa_g": 450.0,
+        "nominal_dp_kpa": 48.0
+      }
+    },
+    "bmqc": {
+      "model": "UQD04-BMQC-BlindMate",
+      "bore_diameter_m": 0.0080,
+      "valve_stroke_m": 0.012,
+      "engagement_offset_m": 0.004,
+      "full_open_cv_lpm_bar05": 14.5,
+      "seat_leak_cv_lpm_bar05": 0.0005,
+      "branch_hose_length_m": 0.35,
+      "branch_hose_id_m": 0.010,
+      "branch_hose_wave_speed_m_s": 420.0,
+      "max_dynamic_pressure_kpa_g": 450.0,
+      "min_safe_pressure_kpa_g": 20.0
+    },
+    "manifold": {
+      "material": "316L-Stainless-Steel",
+      "youngs_modulus_gpa": 193.0,
+      "poisson_ratio": 0.29,
+      "inner_diameter_m": 0.0348,
+      "wall_thickness_m": 0.00277,
+      "length_m": 2.20,
+      "bottom_z_m": 0.150,
+      "top_z_m": 2.350,
+      "supply_x_m": 0.485,
+      "return_x_m": 0.545,
+      "y_m": 0.995,
+      "roughness_m": 0.000015,
+      "discretization_nodes": 22
+    }
+  },
+  "cdu": {
+    "id": "CDU-XDU1350-01",
+    "nominal_supply_pressure_kpa_g": 220.0,
+    "nominal_return_pressure_kpa_g": 115.0,
+    "target_dp_kpa": 105.0,
+    "nominal_supply_temp_c": 32.0,
+    "pump_rated_head_kpa": 260.0,
+    "pump_max_flow_lpm": 1200.0,
+    "pump_inertia_tau_s": 0.35,
+    "whip_hose": {
+      "length_m": 3.50,
+      "inner_diameter_m": 0.038,
+      "wave_speed_m_s": 380.0,
+      "minor_loss_k": 2.8
+    }
+  },
+  "coolant": {
+    "name": "PG25-Treated-Water",
+    "density_kg_m3": 1024.0,
+    "cp_j_kgk": 3920.0,
+    "viscosity_pa_s": 0.00165,
+    "bulk_modulus_gpa": 2.25,
+    "vapor_pressure_kpa_abs": 4.8,
+    "atmospheric_pressure_kpa_abs": 101.325,
+    "nominal_gas_fraction": 0.00015
+  },
+  "limits": {
+    "max_pressure_kpa_g": 450.0,
+    "min_pressure_kpa_g": 20.0,
+    "cavitation_pressure_kpa_g": -96.5,
+    "max_neighbor_gpu_tj_c": 85.0,
+    "warn_neighbor_gpu_tj_c": 78.0,
+    "max_extracted_gpu_tj_c": 95.0,
+    "max_neighbor_flow_drop_pct": 18.0,
+    "max_dp_oscillation_kpa": 12.0,
+    "safe_drain_power_kw": 0.45,
+    "safe_drain_temp_c": 48.0
+  }
+}

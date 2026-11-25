@@ -1,0 +1,125 @@
+{
+  "schema_version": 2,
+  "root": "TrayHotSwapTestbed",
+  "imports": {
+    "CduUnit": "@ocp-pdk/library/modules/ocp-cdu-inrow-1mw/ocp-cdu-inrow-1mw.sdl.json",
+    "RackManifold": "@ocp-pdk/library/modules/orv3-rack-manifold-bmqc/orv3-rack-manifold-bmqc.sdl.json",
+    "ComputeTray": "@ocp-pdk/library/modules/ocp-compute-tray-1ou-lc/ocp-compute-tray-1ou-lc.sdl.json"
+  },
+  "components": {
+    "SafetyInterlockSupervisor": {
+      "ports": {
+        "cdu_link": {"kind": "control-signal", "direction": "inout", "max_connections": 2},
+        "manifold_sense": {"kind": "control-signal", "direction": "in", "max_connections": 2},
+        "tray_bus": {"kind": "control-signal", "direction": "inout", "max_connections": 20}
+      },
+      "behavior": {
+        "reference": "src/rack_geometry.json",
+        "state": "known",
+        "source": "Hard safety interlock (drain-before-unlatch, leak rope trip, overpressure/cavitation guard) + Ops SOP supervisor",
+        "parameters": {
+          "max_pressure_kpa_g": {"value": 450.0, "unit": "kPa", "state": "known", "source": "UQD04 & cold-plate dynamic pressure rating"}
+        }
+      }
+    },
+    "TrayHotSwapTestbed": {
+      "instances": {
+        "cdu-01": {"component": "CduUnit"},
+        "manifold-01": {"component": "RackManifold"},
+        "supervisor-01": {"component": "SafetyInterlockSupervisor"},
+        "tray-01": {"component": "ComputeTray"},
+        "tray-02": {"component": "ComputeTray"},
+        "tray-03": {"component": "ComputeTray"},
+        "tray-04": {"component": "ComputeTray"},
+        "tray-05": {"component": "ComputeTray"},
+        "tray-06": {"component": "ComputeTray"},
+        "tray-07": {"component": "ComputeTray"},
+        "tray-08": {"component": "ComputeTray"},
+        "tray-09": {"component": "ComputeTray"},
+        "tray-10": {"component": "ComputeTray"},
+        "tray-11": {"component": "ComputeTray"},
+        "tray-12": {"component": "ComputeTray"},
+        "tray-13": {"component": "ComputeTray"},
+        "tray-14": {"component": "ComputeTray"},
+        "tray-15": {"component": "ComputeTray"},
+        "tray-16": {"component": "ComputeTray"},
+        "tray-17": {"component": "ComputeTray"},
+        "tray-18": {"component": "ComputeTray"}
+      },
+      "connections": [
+        {"id": "tcs-sup-main", "from": "cdu-01.tcs_supply", "to": "manifold-01.supply_in"},
+        {"id": "tcs-ret-main", "from": "manifold-01.return_out", "to": "cdu-01.tcs_return"},
+        {"id": "ctrl-cdu", "from": "supervisor-01.cdu_link", "to": "cdu-01.dp_ctrl"},
+        {"id": "ctrl-man", "from": "manifold-01.pressure_sense", "to": "supervisor-01.manifold_sense"},
+        {"id": "sup-t01", "from": "manifold-01.branch_supply", "to": "tray-01.bmqc_supply"},
+        {"id": "ret-t01", "from": "tray-01.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t02", "from": "manifold-01.branch_supply", "to": "tray-02.bmqc_supply"},
+        {"id": "ret-t02", "from": "tray-02.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t03", "from": "manifold-01.branch_supply", "to": "tray-03.bmqc_supply"},
+        {"id": "ret-t03", "from": "tray-03.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t04", "from": "manifold-01.branch_supply", "to": "tray-04.bmqc_supply"},
+        {"id": "ret-t04", "from": "tray-04.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t05", "from": "manifold-01.branch_supply", "to": "tray-05.bmqc_supply"},
+        {"id": "ret-t05", "from": "tray-05.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t06", "from": "manifold-01.branch_supply", "to": "tray-06.bmqc_supply"},
+        {"id": "ret-t06", "from": "tray-06.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t07", "from": "manifold-01.branch_supply", "to": "tray-07.bmqc_supply"},
+        {"id": "ret-t07", "from": "tray-07.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t08", "from": "manifold-01.branch_supply", "to": "tray-08.bmqc_supply"},
+        {"id": "ret-t08", "from": "tray-08.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t09", "from": "manifold-01.branch_supply", "to": "tray-09.bmqc_supply"},
+        {"id": "ret-t09", "from": "tray-09.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t10", "from": "manifold-01.branch_supply", "to": "tray-10.bmqc_supply"},
+        {"id": "ret-t10", "from": "tray-10.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t11", "from": "manifold-01.branch_supply", "to": "tray-11.bmqc_supply"},
+        {"id": "ret-t11", "from": "tray-11.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t12", "from": "manifold-01.branch_supply", "to": "tray-12.bmqc_supply"},
+        {"id": "ret-t12", "from": "tray-12.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t13", "from": "manifold-01.branch_supply", "to": "tray-13.bmqc_supply"},
+        {"id": "ret-t13", "from": "tray-13.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t14", "from": "manifold-01.branch_supply", "to": "tray-14.bmqc_supply"},
+        {"id": "ret-t14", "from": "tray-14.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t15", "from": "manifold-01.branch_supply", "to": "tray-15.bmqc_supply"},
+        {"id": "ret-t15", "from": "tray-15.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t16", "from": "manifold-01.branch_supply", "to": "tray-16.bmqc_supply"},
+        {"id": "ret-t16", "from": "tray-16.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t17", "from": "manifold-01.branch_supply", "to": "tray-17.bmqc_supply"},
+        {"id": "ret-t17", "from": "tray-17.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "sup-t18", "from": "manifold-01.branch_supply", "to": "tray-18.bmqc_supply"},
+        {"id": "ret-t18", "from": "tray-18.bmqc_return", "to": "manifold-01.branch_return"},
+        {"id": "ctl-t09", "from": "supervisor-01.tray_bus", "to": "tray-09.bmc_interlock"},
+        {"id": "ctl-t10", "from": "supervisor-01.tray_bus", "to": "tray-10.bmc_interlock"}
+      ],
+      "nets": {
+        "TCS_MAIN_SUPPLY": {
+          "kind": "tcs",
+          "connections": ["tcs-sup-main"]
+        },
+        "TCS_MAIN_RETURN": {
+          "kind": "tcs",
+          "connections": ["tcs-ret-main"]
+        },
+        "TCS_BRANCH_SUPPLY": {
+          "kind": "tcs-bmqc",
+          "connections": [
+            "sup-t01", "sup-t02", "sup-t03", "sup-t04", "sup-t05", "sup-t06",
+            "sup-t07", "sup-t08", "sup-t09", "sup-t10", "sup-t11", "sup-t12",
+            "sup-t13", "sup-t14", "sup-t15", "sup-t16", "sup-t17", "sup-t18"
+          ]
+        },
+        "TCS_BRANCH_RETURN": {
+          "kind": "tcs-bmqc",
+          "connections": [
+            "ret-t01", "ret-t02", "ret-t03", "ret-t04", "ret-t05", "ret-t06",
+            "ret-t07", "ret-t08", "ret-t09", "ret-t10", "ret-t11", "ret-t12",
+            "ret-t13", "ret-t14", "ret-t15", "ret-t16", "ret-t17", "ret-t18"
+          ]
+        },
+        "INTERLOCK_CTRL": {
+          "kind": "control-signal",
+          "connections": ["ctrl-cdu", "ctrl-man", "ctl-t09", "ctl-t10"]
+        }
+      }
+    }
+  }
+}
