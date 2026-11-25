@@ -1,0 +1,166 @@
+{
+  "version": "0.1.1",
+  "channel": "v0.1 Preview",
+  "releaseDate": "2026-11-21",
+  "repository": "https://github.com/IndenScale/texsys",
+  "releaseUrl": "https://github.com/IndenScale/texsys/releases/tag/v0.1.1",
+  "releaseDownloadBase": "https://github.com/IndenScale/texsys/releases/download/v0.1.1",
+  "sourceArchives": {
+    "tag": "v0.1.1",
+    "cloneCommand": "git clone --branch v0.1.1 https://github.com/IndenScale/texsys.git",
+    "releasesPage": "https://github.com/IndenScale/texsys/releases"
+  },
+  "tracks": {
+    "studio": {
+      "id": "studio",
+      "name": "Tex Studio 桌面端",
+      "badge": "独立安装包 · 免装 Python",
+      "summary": "开箱即用的本地工程桌面工作台，内置独立 Python 3.12 运行环境，直接打开工程进行源码编辑、Git 差异审查、3D 机房预览、布局拖拽与运行验证。",
+      "availability": "standalone-installer",
+      "platforms": [
+        {
+          "id": "macos-arm64",
+          "label": "macOS (Apple Silicon · .dmg)",
+          "filename": "Tex-Studio-0.1.1-darwin-arm64.dmg",
+          "href": "https://github.com/IndenScale/texsys/releases/download/v0.1.1/Tex-Studio-0.1.1-darwin-arm64.dmg",
+          "status": "verified-local",
+          "sizeBytes": 378758815,
+          "sizeLabel": "361.2 MB",
+          "sha256": "36de542aea00242d3bcf8a8298751328df09d944f84b2cff0f69cdb093499caa",
+          "note": "已内置独立 Python 3.12 与全套官方工程能力包；预览版尚未启用 Apple 公证签名，首次打开前如遇系统拦截可执行下方解除隔离命令。"
+        },
+        {
+          "id": "linux-x64",
+          "label": "Linux (x86_64 · .tar.gz)",
+          "filename": "Tex-Studio-0.1.1-linux-x64.tar.gz",
+          "href": "https://github.com/IndenScale/texsys/releases/download/v0.1.1/Tex-Studio-0.1.1-linux-x64.tar.gz",
+          "status": "ci-release",
+          "sizeBytes": null,
+          "sizeLabel": "随 GitHub Release 同步发布",
+          "sha256": "",
+          "note": "含独立便携式 Python 3.12 运行时；运行需要图形桌面会话与基础 GTK 运行库。"
+        },
+        {
+          "id": "windows-x64",
+          "label": "Windows (x64 · .zip)",
+          "filename": "Tex-Studio-0.1.1-win32-x64.zip",
+          "href": "https://github.com/IndenScale/texsys/releases/download/v0.1.1/Tex-Studio-0.1.1-win32-x64.zip",
+          "status": "ci-release",
+          "sizeBytes": null,
+          "sizeLabel": "随 GitHub Release 同步发布",
+          "sha256": "",
+          "note": "含独立便携式 Python 3.12 与 tex-studio.exe 便携目录，解压即可运行。"
+        }
+      ],
+      "macosQuarantineCommand": "xattr -dr com.apple.quarantine \"/Applications/Tex Studio.app\"",
+      "requirements": [
+        "独立安装包已内置 Python 3.12 运行环境，无需本机预装 Python",
+        "macOS Apple Silicon（arm64）、Linux x86_64（GTK）或 Windows x64",
+        "仅当需要从源码自行编译打包时，才需 Git、uv（0.12.19）与 Node.js >= 24.9"
+      ],
+      "installCommands": [
+        "# macOS 拖入「应用程序」后，如首次打开提示无法验证开发者，执行一次：",
+        "xattr -dr com.apple.quarantine \"/Applications/Tex Studio.app\"",
+        "open -a \"Tex Studio\"",
+        "",
+        "# Windows 解压后直接双击 tex-studio.exe；Linux 解压后在图形桌面运行主程序"
+      ],
+      "packageCommand": "uv run --locked tools/package_release.py",
+      "verifyCommand": "open -a \"Tex Studio\"   # 启动后点击左上角「项目」打开本地工程目录",
+      "trackBNote": "macOS .dmg 安装包已内置可重定位 Python 3.12，搬移到任意路径均可独立运行；Apple Developer 公证签名将在后续正式版启用。"
+    },
+    "vscode": {
+      "id": "vscode",
+      "name": "VS Code / Antigravity 扩展",
+      "badge": "VSIX · v0.1.1 可直接下载",
+      "summary": "轻量化编辑器扩展 texsys-vscode：在 VS Code、Antigravity IDE 及兼容编辑器中直接启用实时报错定位、标准任务面板、AI MCP 接入与 3D / 图纸预览。",
+      "availability": "direct-vsix",
+      "vsix": {
+        "filename": "texsys-vscode-0.1.1.vsix",
+        "href": "/downloads/texsys-vscode-0.1.1.vsix",
+        "sourceRelPath": "integrations/vscode/build/texsys-vscode-0.1.1.vsix",
+        "sizeBytes": 675168,
+        "sizeLabel": "659 KB",
+        "sha256": "a775337939e931356c7eb4738d6e1d08911bd722a76a3603ba843af69526fbe9",
+        "engine": "vscode ^1.90.0"
+      },
+      "requirements": [
+        "VS Code >= 1.90.0 或 Antigravity IDE",
+        "本机已通过单行脚本安装 texsys CLI（或在源码工程中使用 .venv/bin/texsys）"
+      ],
+      "installCommands": [
+        "code --install-extension texsys-vscode-0.1.1.vsix",
+        "# 或不安装扩展，直接为项目生成标准任务与 MCP 配置：",
+        "texsys ide sync --vscode --mcp -p <你的项目目录>"
+      ],
+      "verifyCommand": "texsys --version && texsys check -p <你的项目目录>",
+      "trackBNote": "VSIX 扩展随每次版本发布同步至本站 /downloads/ 与 GitHub Releases，支持一键本地安装。"
+    },
+    "cli": {
+      "id": "cli",
+      "name": "texsys CLI 与静态包源（TPM）",
+      "badge": "单行安装 · 免克隆仓库",
+      "summary": "无需克隆源码仓库即可独立安装的命令行内核，并可直连本站托管的只读工程能力包源（含 23 个官方能力包与 12 族厂商参考 PDK）：支持单行安装、离线归档与容器运行。",
+      "availability": "installer-and-container",
+      "bundle": {
+        "filename": "texsys-cli-0.1.1-wheels.tar.gz",
+        "href": "https://github.com/IndenScale/texsys/releases/download/v0.1.1/texsys-cli-0.1.1-wheels.tar.gz",
+        "sizeBytes": 1744664,
+        "sizeLabel": "1.66 MB",
+        "sha256": "97db558015bf6bb7e4b797cef7fe0aef0222736a42373d9b9ff19aec67339db3"
+      },
+      "scripts": {
+        "shHref": "/install.sh",
+        "ps1Href": "/install.ps1"
+      },
+      "registry": {
+        "indexHref": "/registry/index.json",
+        "packageCount": 23,
+        "sampleCommand": "texsys add aidc-vendor-pdk --version 0.1.0 --registry https://<你的文档站域名>/registry"
+      },
+      "requirements": [
+        "已安装 uv（未安装可执行：curl -LsSf https://astral.sh/uv/install.sh | sh）",
+        "无需预先克隆源码仓库；Windows 支持 PowerShell 5.1+ / 7+"
+      ],
+      "installCommands": [
+        "# macOS / Linux 单行安装（默认安装至 ~/.local/bin/texsys）：",
+        "curl -fsSL https://github.com/IndenScale/texsys/releases/download/v0.1.1/install.sh | sh",
+        "",
+        "# 内网或离线环境使用本地轮子归档安装：",
+        "sh install.sh --from-local texsys-cli-0.1.1-wheels.tar.gz"
+      ],
+      "windowsCommands": [
+        "# Windows PowerShell 单行安装：",
+        "irm https://github.com/IndenScale/texsys/releases/download/v0.1.1/install.ps1 | iex",
+        "",
+        "# 离线安装本地轮子归档：",
+        ".\\install.ps1 -FromLocal .\\texsys-cli-0.1.1-wheels.tar.gz"
+      ],
+      "containerCommands": [
+        "docker build -f integrations/ci/Containerfile -t texsys-headless:local .",
+        "docker run --rm -v \"$PWD:/workspace\" texsys-headless:local check"
+      ],
+      "verifyCommand": "texsys --version && mkdir my-first-station && cd my-first-station && texsys init",
+      "trackBNote": "本站已同步托管只读静态工程能力包源（/registry/index.json），独立项目无需克隆主仓库即可按版本号拉取并锁定包依赖。"
+    },
+    "mcp": {
+      "id": "mcp",
+      "name": "AI 智能体与 MCP Server",
+      "badge": "JSON-RPC 2.0 stdio",
+      "summary": "内置标准 Model Context Protocol（MCP）服务端：向 Antigravity IDE、VS Code 与 Claude Code 暴露 11 个确定性工程工具与 4 项只读资源，确保 AI 改图先预览再留痕落盘。",
+      "availability": "built-in-kernel",
+      "requirements": [
+        "本机已安装 texsys CLI（单行安装或源码环境均可）",
+        "支持 stdio MCP 的客户端（Antigravity IDE / VS Code / Claude Code）"
+      ],
+      "installCommands": [
+        "texsys ide sync --vscode --mcp -p <你的项目目录>",
+        "# 或直接手动运行标准 stdio MCP 服务端：",
+        "texsys mcp -p <你的项目目录>"
+      ],
+      "mcpConfigJson": "{\n  \"servers\": {\n    \"texsys\": {\n      \"type\": \"stdio\",\n      \"command\": \"texsys\",\n      \"args\": [\"mcp\", \"-p\", \"${workspaceFolder}\"]\n    }\n  }\n}",
+      "verifyCommand": "texsys run --list --json -p <你的项目目录>",
+      "trackBNote": "智能体调用工具产生的任何修改都保存在普通文本源文件中，受 Git Diff 与确定性校核约束，不替代人工工程签核。"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indenscale.github.io/texsys/schemas/ir.schema.json",
+  "title": "Texsys Facility Scene IR (.ir.json)",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer"
+    },
+    "project": {
+      "type": "object"
+    },
+    "room": {
+      "type": "object"
+    },
+    "racks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "aisles": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "columns": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "ac_units": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "cdus": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  }
+}

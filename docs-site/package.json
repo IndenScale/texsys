@@ -1,0 +1,16 @@
+{
+  "name": "texsys-docs-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "uv run --locked --directory .. docs-site/scripts/generate_references.py",
+    "sync:assets": "node scripts/sync-release-assets.mjs",
+    "dev": "npm run generate && vitepress dev",
+    "build": "npm run generate && vitepress build && node scripts/sync-release-assets.mjs && node scripts/export-ai-markdown.mjs",
+    "preview": "vitepress preview --host 127.0.0.1 --port 4189",
+    "check": "node scripts/check-docs-site.mjs"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}

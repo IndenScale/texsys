@@ -1,0 +1,160 @@
+:root {
+  /* Architectural paper surfaces */
+  --tx-surface-paper: #ffffff;
+  --tx-surface-chrome: #fbfcfc;
+  --tx-surface-subtle: #f7f9fa;
+  --tx-surface-workspace: #f4f6f7;
+  --tx-surface-backdrop: #edf0f2;
+  --tx-surface-dark: #0d1117;
+  --tx-surface-obsidian: #080b10;
+
+  /* Engineering inks */
+  --tx-ink-primary: #223946;
+  --tx-ink-editorial: #141416;
+  --tx-ink-body: #263b46;
+  --tx-ink-muted: #5e7380;
+  --tx-ink-editorial-muted: #6b6d74;
+  --tx-ink-weak: #8b9aa3;
+
+  /* Fine borders & dividers */
+  --tx-line-divider: #e6ebed;
+  --tx-line-editorial: #e1e2e6;
+  --tx-line-border: #dce3e7;
+  --tx-line-strong: #c3cfd6;
+
+  /* Dual-layer brand accents */
+  --tx-teal-accent: #087f72;
+  --tx-teal-hover: #066e63;
+  --tx-teal-proof: #15796e;
+  --tx-teal-dark: #2ec4b6;
+  --tx-teal-soft: #e6f3ef;
+  --tx-teal-active: #dfede9;
+  --tx-movement-blue: #2457e7;
+  --tx-movement-blue-soft: #dce5ff;
+
+  /* Semantic engineering states */
+  --tx-pass: #15796e;
+  --tx-pass-soft: #e6f4ea;
+  --tx-attention: #be7d26;
+  --tx-attention-text: #8f5c16;
+  --tx-attention-soft: #fdf5e6;
+  --tx-danger: #c2413b;
+  --tx-danger-soft: #fbe9e7;
+
+  /* Signal channels for technical diagrams */
+  --tx-signal-supply: #2574b8;
+  --tx-signal-return: #d97706;
+
+  /* Typography */
+  --tx-weight-regular: 400;
+  --tx-weight-medium: 500;
+  --tx-weight-semibold: 600;
+  --tx-font-sans:
+    system-ui, -apple-system, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", sans-serif;
+  --tx-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+
+  /* Radii & motion */
+  --tx-radius-control: 4px;
+  --tx-radius-card: 8px;
+  --tx-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Theme-adaptive surface, control & diagram tokens (light-first default) */
+  --tx-hero-bg: linear-gradient(180deg, #f7f9fa 0%, #ffffff 100%);
+  --tx-btn-primary-ink: #ffffff;
+  --tx-control-bg: #ffffff;
+  --tx-control-border: #cfd8de;
+  --tx-brand-border: rgba(8, 127, 114, 0.32);
+  --tx-brand-badge-border: rgba(8, 127, 114, 0.25);
+  --tx-movement-accent: #2457e7;
+  --tx-movement-border: rgba(36, 87, 231, 0.24);
+  --tx-frame-shadow: 0 18px 44px rgba(20, 35, 45, 0.08);
+  --tx-panel-shadow: 0 16px 36px rgba(13, 17, 23, 0.08);
+  --tx-sidebar-hover-bg: rgba(20, 35, 45, 0.04);
+  --tx-sidebar-active-bg: #e9eef1;
+  --tx-sidebar-active-border: rgba(20, 35, 45, 0.08);
+  --tx-sidebar-rail: rgba(20, 35, 45, 0.14);
+
+  --tx-svg-surface: #ffffff;
+  --tx-svg-card-bg: #ffffff;
+  --tx-svg-card-stroke: #c3cfd6;
+  --tx-svg-accent-bg: #e6f3ef;
+  --tx-svg-accent-stroke: #087f72;
+  --tx-svg-accent-text: #087f72;
+  --tx-svg-text-1: #223946;
+  --tx-svg-text-2: #5e7380;
+  --tx-svg-amber: #d97706;
+  --tx-svg-amber-bg: #fdf5e6;
+  --tx-svg-amber-text: #8f5c16;
+
+  /* Annotated screenshot pins & surface cards */
+  --tx-pin-bg: #087f72;
+  --tx-pin-ink: #ffffff;
+  --tx-pin-ring: rgba(8, 127, 114, 0.22);
+  --tx-pin-active-bg: #2457e7;
+  --tx-pin-active-ring: rgba(36, 87, 231, 0.28);
+  --tx-surface-elevated: #ffffff;
+  --tx-kbd-bg: #eef2f5;
+  --tx-kbd-border: #cfd8de;
+
+  /* Product console & subheader tokens */
+  --tx-subnav-bg: rgba(255, 255, 255, 0.96);
+  --tx-subnav-pill-bg: #eef2f5;
+  --tx-subnav-pill-border: rgba(20, 35, 45, 0.14);
+  --tx-console-bar-bg: #f3f6f8;
+  --tx-console-card-bg: #fbfcfc;
+  --tx-card-active-bg: #f5fbf9;
+  --tx-card-active-border: #087f72;
+  --tx-card-active-bar: #087f72;
+  --tx-step-circle-bg: #e9eef1;
+  --tx-step-circle-ink: #223946;
+}
+
+.dark {
+  --tx-hero-bg: linear-gradient(180deg, #0b1017 0%, #0d1117 100%);
+  --tx-btn-primary-ink: #080b10;
+  --tx-control-bg: #161d27;
+  --tx-control-border: rgba(208, 224, 234, 0.22);
+  --tx-brand-border: rgba(46, 196, 182, 0.36);
+  --tx-brand-badge-border: rgba(46, 196, 182, 0.3);
+  --tx-movement-accent: #6b93ff;
+  --tx-movement-border: rgba(107, 147, 255, 0.34);
+  --tx-frame-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
+  --tx-panel-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+  --tx-sidebar-hover-bg: rgba(255, 255, 255, 0.04);
+  --tx-sidebar-active-bg: rgba(255, 255, 255, 0.08);
+  --tx-sidebar-active-border: rgba(255, 255, 255, 0.1);
+  --tx-sidebar-rail: rgba(255, 255, 255, 0.14);
+
+  --tx-svg-surface: #11161f;
+  --tx-svg-card-bg: #161d27;
+  --tx-svg-card-stroke: rgba(208, 224, 234, 0.22);
+  --tx-svg-accent-bg: rgba(46, 196, 182, 0.14);
+  --tx-svg-accent-stroke: #2ec4b6;
+  --tx-svg-accent-text: #2ec4b6;
+  --tx-svg-text-1: #edf2f5;
+  --tx-svg-text-2: #9fb0bc;
+  --tx-svg-amber: #e5a94c;
+  --tx-svg-amber-bg: rgba(217, 148, 41, 0.16);
+  --tx-svg-amber-text: #f3c476;
+
+  --tx-pin-bg: #2ec4b6;
+  --tx-pin-ink: #080b10;
+  --tx-pin-ring: rgba(46, 196, 182, 0.32);
+  --tx-pin-active-bg: #6b93ff;
+  --tx-pin-active-ring: rgba(107, 147, 255, 0.36);
+  --tx-surface-elevated: #161d27;
+  --tx-kbd-bg: #1a2330;
+  --tx-kbd-border: rgba(208, 224, 234, 0.22);
+
+  --tx-subnav-bg: rgba(13, 17, 23, 0.96);
+  --tx-subnav-pill-bg: #1b2432;
+  --tx-subnav-pill-border: rgba(208, 224, 234, 0.22);
+  --tx-console-bar-bg: #111722;
+  --tx-console-card-bg: #141b26;
+  --tx-card-active-bg: #18212f;
+  --tx-card-active-border: rgba(237, 242, 245, 0.52);
+  --tx-card-active-bar: #2ec4b6;
+  --tx-step-circle-bg: #1d2635;
+  --tx-step-circle-ink: #d5e0e8;
+}
