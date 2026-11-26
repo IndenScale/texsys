@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AIDC multi-domain safety input and study v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "domain", "scope", "baseline", "frame"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "domain": { "const": "multi" },
+    "scope": { "$ref": "#/definitions/text" },
+    "baseline": { "$ref": "#/definitions/text" },
+    "frame": { "$ref": "#/definitions/text" }
+  },
+  "oneOf": [
+    {
+      "required": ["complete"],
+      "properties": {
+        "kind": { "const": "aidc-safety-input" },
+        "complete": { "type": "boolean" },
+        "liquid_zones": { "type": "array" },
+        "isolated_liquid_segments": { "type": "array" },
+        "electrical_nodes": { "type": "array" },
+        "battery_zones": { "type": "array" },
+        "gas_suppression_zones": { "type": "array" },
+        "heavy_rack_transits": { "type": "array" }
+      }
+    },
+    {
+      "required": ["status", "input_digest", "checks", "violations", "unresolved"],
+      "properties": {
+        "kind": { "const": "aidc-safety-study" },
+        "status": { "enum": ["pass", "fail", "indeterminate"] },
+        "input_digest": { "$ref": "#/definitions/text" },
+        "checks": { "type": "object" },
+        "violations": {
+          "type": "array",
+          "items": { "type": "object", "required": ["rule", "domain", "target", "message"] }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": { "type": "object", "required": ["reason", "target", "message"] }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 }
+  }
+}

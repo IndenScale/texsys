@@ -32,7 +32,7 @@ COMMAND_ZH: dict[str, str] = {
   "test": "执行声明的行为与容量测试工况（激励、求解与断言），可选输出 JUnit XML 报告。",
   "sim": "执行几何安装事件与独立碰撞断言验证。",
   "studio": "启动本地 Electron 桌面工作台 Tex Studio，可选直接绑定指定项目目录。",
-  "diagnostics": "汇总 Tier 1（形式检查）、Tier 2（领域规则）与 Tier 3（构建/DRC/EERC/PEX）双锚定诊断，支持导出 SARIF 2.1.0。",
+  "diagnostics": "汇总 Tier 1（形式检查）、Tier 2（领域规则）与 Tier 3（构建/PV：DRC/LVS/PEX）双锚定诊断，支持导出 SARIF 2.1.0。",
   "diff": "计算工程语义差异（SDL、IR、布局移动/脱离、依赖与活动诊断对比），支持 Markdown 与 JSON。",
   "run": "发现并无界面执行项目验证、构建、PEX、SysDA 与工作区 `.vscode/tasks.json` 任务。",
   "mcp": "通过标准 stdio 启动 Model Context Protocol（MCP）服务端，为外部智能体提供确定性工程工具与只读资源。",

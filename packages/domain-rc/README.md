@@ -1,48 +1,51 @@
 # 领域规则检查
 
-五个 Python 模块分别提供正交几何净宽、电源质量、水路连通性、热量守恒及蓄冷、新风量及夏季换气计算。领域算法使用显式工程单位。规范条号、适用条件、限值、引用及签核状态由使用方绑定。
+本包提供涵盖六大基础检查域（几何 GRC、电子电气光学 EEO-RC、结构 SRC、流体 FRC、热学 TRC 与时序 TSRC）及 LVS 的独立计算模块。领域算法使用显式工程单位；规范条号、适用条件、限值、引用及签核状态由使用方绑定。
 
 ## 构建入口
 
 在项目中锁定 domain-rc 后，用命名目标声明 scope、上游依赖和输出。源文件位于项目源或资产目录；消费构建结果时显式写入 dependencies。示例在[机柜液冷接管](../../examples/domain-rc/texsys.toml)。
 
-| 目标                           | scope 输入                                                                             | 结果                                                         |
-| ------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| domain-rc:schematic-netlist    | schematic，领域原理接续 JSON                                                           | 原理网表                                                     |
-| domain-rc:diagram-netlist      | drawing，Texsys 原理图 JSON；selection，模型摘要、专业接口种类映射及范围               | 原理图中所选端口的网表                                       |
-| domain-rc:air-filtration-paths | network，按工况声明的送风网络及过滤器清单 | 末端可达路径的过滤级数范围、代表路径及可能成为末级的过滤器 |
-| domain-rc:airflow-boundaries   | scene，带分区和已标注开口的米制静态 USD                                                | 分区、共墙、已定位开口的两侧区域、面积及未决项               |
-| domain-rc:airflow-netlist      | boundaries，实施侧开口清单                                                             | 每区一个集总端口、每个开口一条接续的 HVAC 物理网表           |
-| domain-rc:zonal-pressure       | boundaries，实施侧开口清单；schedule，独立运行工况表                                   | 各区压力、逐开口流量、逐区残差及指定压差的净送风量           |
-| domain-rc:drainage-paths       | installation，安装中心线、地漏坐标、候选排放段序列及阀门端口                           | 逐地漏核实的管段与接入里程、阀端里程、未决路径               |
-| domain-rc:tailwater-study      | paths，已安装排水路径和阀端位置；schedule，回水工况与阀门额定资料                      | 每个地漏的静态水位裕量、逐阀承受水头与额定裕量、未决观测     |
-| domain-rc:equipment-clearances | scene，米制正交设备布置；selection，设备、空间、障碍、可选拆装任务及源修订 | 设备六面的世界坐标净距、控制对象、碰撞和指定任务的拆装包络 |
-| domain-rc:cooling-service-netlist | scene，米制正交布置；selection，设备、房间和有序服务中心线的图元清单 | 从设备和房间包络提取的 HVAC 服务网表、端点坐标、候选对象及未决接续 |
-| domain-rc:cooling-dispatch | network，实施侧服务网表；plan，独立设计接续；schedule，设备分配和停运工况 | 可用路线，逐笔已核实、未决及未送达的计划 kW，逐机和逐房合计 |
-| domain-rc:cooling-redistribution | network、plan，同版服务网络与设计接续；performance，工况产品性能；study，分区需求、停运对象及路线容量 | 给定独立路线及可调分配条件下的最大同时供冷量、分配方案和最小割证据 |
-| domain-rc:cooling-performance | catalog，按型号和出处登记设备性能点；conditions，各工况的室外温度 | 每台设备的可用冷量、COP、插值区间和缺少依据的工况 |
-| domain-rc:clearance-profile    | scene，米制 Z 向上的静态 USD；route，运输路线标识                                      | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性   |
-| domain-rc:physical-netlist     | layout，端口布置 JSON 或展平的静态米制 USD                                             | 物理网表、来源摘要和未决端点                                 |
-| domain-rc:physical-federation  | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                   | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口 |
-| domain-rc:dew-margin-history | plan，管段、测点及必验时窗；observations，独立记录及其温度与时钟误差 | 各共同观测时段的表温、露点、温差区间及未覆盖时段 |
-| domain-rc:project-lvs | spec，已签发的端口清单；schematics 与 netlists，各成员的原理与实施网表 | 按资产和成员归集指定端口的一致、差异、未决数量及接续证据 |
-| domain-rc:fuel-endurance | inventory，与实施场景绑定的油箱有效升数及供油机组；schedule，必验工况及各运行机组的 L/h | 各油箱的控制工况、储油时长、已知耗油给出的时长上界、缺失的工况或机组耗油 |
-| domain-rc:ups-discharge-curves | scene，实际 UPS 图元；catalog，产品交流输出放电曲线；selection，逐台选型及电池运行条件 | 按 UPS 交付适用的曲线点、工况、安装及产品依据，另列未决设备 |
-| domain-rc:generator-ratings | scene，机组实施布置；catalog，产品额定资料、现场降额系数及来源 | 逐机组现场可用 kW、kVA、额定类别和所绑定的产品资料摘要 |
-| domain-rc:generator-load-study | ratings，已定位机组的现场额定；schedule，各机组分摊的有功负荷时序和平均时窗 | 每个工况已见的最大滑动平均 kW、对应时段、证据来源和覆盖完整性 |
-| domain-rc:distribution-loading | network，配电线路及端点依据；schedule，扩容前后各负荷的路径、相别及同期 kVA | 各段现状和新增 kVA、分相分布、偏差率及未决线路 |
-| domain-rc:power-dispatch | network，同版配电网络；schedule，按馈线标识指定供电份额和退出对象 | 各末端实际收到、各设备和线路承载的 kW 与 kVA，以及未送达的份额 |
-| domain-rc:feeder-conductors    | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表                   | 各馈线具备的导体、功能冲突和标注未决的芯线                   |
-| domain-rc:cable-netlist        | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表             | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元         |
-| domain-rc:chilled-water-network | scene、water_netlist，同版布置及端口级水力物理网表 | 设备清单、供回水接续、场景与网表摘要 |
-| domain-rc:winter-water-protection | scene，设备与冷却水分段 USD；schedule，按冬季工况提供的措施和区间依据 | 分段对应机组、各工况温度裕量或排空结果及未决项 |
-| domain-rc:water-pressure | network、schedule，选定的安装管网和项目同时流量工况 | 正常及阀门关闭工况的管段流量、压降、节点残差、末端压差及裕量 |
-| domain-rc:terminal-pressure-check | study、requirements，研究及项目必验工况；可选 observations 为现场稳态读数 | 项目验收结果与退出码，可追踪模型压差、现场对照、测量不确定度及实测服务裕量 |
-| domain-rc:storage-network      | scene，米制静态 USD；water_netlist，同场景的水力物理网表                               | 每条水箱至末端热传递连接及其供回水路径                       |
-| domain-rc:storage-transient    | network，已提取热传递网表；inventory，水箱选型；schedule，失冷和恢复时序               | 分工况的逐段能量收支、首次供冷缺口和已确认时间范围           |
-| domain-rc:lvs                  | schematic_netlist、physical_netlist                                                    | 缺接、多接、端口身份差异和无法判定项                         |
-| domain-rc:rack-heat-allocation | power，逐设备运行功率表；rejection，逐设备散热分配表                                   | 同一工况下各设备的功率、空气侧与液侧等散热量、残差和缺项     |
-| domain-rc:rack-heat-coupling   | federation，项目物理网表；power，逐端口输入功率；calorimetry，逐回路量热及其他散热记录 | 逐设备热量分配、已核对的安装端口、热量差额与未决观测         |
+| 目标                              | scope 输入                                                                                            | 结果                                                                                   |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| domain-rc:schematic-netlist       | schematic，领域原理接续 JSON                                                                          | 原理网表                                                                               |
+| domain-rc:diagram-netlist         | drawing，Texsys 原理图 JSON；selection，模型摘要、专业接口种类映射及范围                              | 原理图中所选端口的网表                                                                 |
+| domain-rc:air-filtration-paths    | network，按工况声明的送风网络及过滤器清单                                                             | 末端可达路径的过滤级数范围、代表路径及可能成为末级的过滤器                             |
+| domain-rc:airflow-boundaries      | scene，带分区和已标注开口的米制静态 USD                                                               | 分区、共墙、已定位开口的两侧区域、面积及未决项                                         |
+| domain-rc:airflow-netlist         | boundaries，实施侧开口清单                                                                            | 每区一个集总端口、每个开口一条接续的 HVAC 物理网表                                     |
+| domain-rc:zonal-pressure          | boundaries，实施侧开口清单；schedule，独立运行工况表                                                  | 各区压力、逐开口流量、逐区残差及指定压差的净送风量                                     |
+| domain-rc:drainage-paths          | installation，安装中心线、地漏坐标、候选排放段序列及阀门端口                                          | 逐地漏核实的管段与接入里程、阀端里程、未决路径                                         |
+| domain-rc:tailwater-study         | paths，已安装排水路径和阀端位置；schedule，回水工况与阀门额定资料                                     | 每个地漏的静态水位裕量、逐阀承受水头与额定裕量、未决观测                               |
+| domain-rc:equipment-clearances    | scene，米制正交设备布置；selection，设备、空间、障碍、可选拆装任务及源修订                            | 设备六面的世界坐标净距、控制对象、碰撞和指定任务的拆装包络                             |
+| domain-rc:cooling-service-netlist | scene，米制正交布置；selection，设备、房间和有序服务中心线的图元清单                                  | 从设备和房间包络提取的 HVAC 服务网表、端点坐标、候选对象及未决接续                     |
+| domain-rc:cooling-dispatch        | network，实施侧服务网表；plan，独立设计接续；schedule，设备分配和停运工况                             | 可用路线，逐笔已核实、未决及未送达的计划 kW，逐机和逐房合计                            |
+| domain-rc:cooling-redistribution  | network、plan，同版服务网络与设计接续；performance，工况产品性能；study，分区需求、停运对象及路线容量 | 给定独立路线及可调分配条件下的最大同时供冷量、分配方案和最小割证据                     |
+| domain-rc:cooling-performance     | catalog，按型号和出处登记设备性能点；conditions，各工况的室外温度                                     | 每台设备的可用冷量、COP、插值区间和缺少依据的工况                                      |
+| domain-rc:clearance-profile       | scene，米制 Z 向上的静态 USD；route，运输路线标识                                                     | 直线路线的站位断面、可通行横向区间、门洞、障碍及清单完整性                             |
+| domain-rc:physical-netlist        | layout，端口布置 JSON 或展平的静态米制 USD                                                            | 物理网表、来源摘要和未决端点                                                           |
+| domain-rc:physical-federation     | spec，项目发图与设备对照清单；netlists，各成员名到物理网表路径的映射                                  | 保留各域连接、端口和来源的项目物理网表，逐设备核对跨专业接口                           |
+| domain-rc:dew-margin-history      | plan，管段、测点及必验时窗；observations，独立记录及其温度与时钟误差                                  | 各共同观测时段的表温、露点、温差区间及未覆盖时段                                       |
+| domain-rc:project-lvs             | spec，已签发的端口清单；schematics 与 netlists，各成员的原理与实施网表                                | 按资产和成员归集指定端口的一致、差异、未决数量及接续证据                               |
+| domain-rc:fuel-endurance          | inventory，与实施场景绑定的油箱有效升数及供油机组；schedule，必验工况及各运行机组的 L/h               | 各油箱的控制工况、储油时长、已知耗油给出的时长上界、缺失的工况或机组耗油               |
+| domain-rc:ups-discharge-curves    | scene，实际 UPS 图元；catalog，产品交流输出放电曲线；selection，逐台选型及电池运行条件                | 按 UPS 交付适用的曲线点、工况、安装及产品依据，另列未决设备                            |
+| domain-rc:generator-ratings       | scene，机组实施布置；catalog，产品额定资料、现场降额系数及来源                                        | 逐机组现场可用 kW、kVA、额定类别和所绑定的产品资料摘要                                 |
+| domain-rc:generator-load-study    | ratings，已定位机组的现场额定；schedule，各机组分摊的有功负荷时序和平均时窗                           | 每个工况已见的最大滑动平均 kW、对应时段、证据来源和覆盖完整性                          |
+| domain-rc:distribution-loading    | network，配电线路及端点依据；schedule，扩容前后各负荷的路径、相别及同期 kVA                           | 各段现状和新增 kVA、分相分布、偏差率及未决线路                                         |
+| domain-rc:power-dispatch          | network，同版配电网络；schedule，按馈线标识指定供电份额和退出对象                                     | 各末端实际收到、各设备和线路承载的 kW 与 kVA，以及未送达的份额                         |
+| domain-rc:eeo-interconnect-study  | catalog，端口/光模块/铜缆标定包络；topology，三层链路分段与 SRLG 清单                                 | Scale-Up/Out/Across 互连合规判定、DWDM/SRLG 报告及向 TRC/GRC 导出的功耗与线束量        |
+| domain-rc:tsrc-sequence-study     | system，启动图/执行器安全位/禁态；procedures，启动批次/恢复工况/运维步序                              | 冷启动无环与涌流、失效恢复时间窗与联锁偏序、运维 LOTO/旁路防呆与热插拔步序结论         |
+| domain-rc:aidc-safety-study       | study，AIDC 漏液/封闭膨胀/弧闪与直流/锂电与气体灭火/重载运输联合输入                                  | 跨领域红队盲区规则（`FRC-LEAK`、`THERMEXP`、`EEO-ARC/DCINT`、`FIRE`、`TRANSIT/WHEEL`） |
+| domain-rc:feeder-conductors       | physical_netlist，已安装芯线的电气网表；designations，独立端子功能表                                  | 各馈线具备的导体、功能冲突和标注未决的芯线                                             |
+| domain-rc:cable-netlist           | layout，带设备端子和馈线中心线的实施布置；terminations，独立安装芯线端接表                            | 按芯线交付的电气物理网表，可追溯至安装记录及馈线图元                                   |
+| domain-rc:chilled-water-network   | scene、water_netlist，同版布置及端口级水力物理网表                                                    | 设备清单、供回水接续、场景与网表摘要                                                   |
+| domain-rc:winter-water-protection | scene，设备与冷却水分段 USD；schedule，按冬季工况提供的措施和区间依据                                 | 分段对应机组、各工况温度裕量或排空结果及未决项                                         |
+| domain-rc:water-pressure          | network、schedule，选定的安装管网和项目同时流量工况                                                   | 正常及阀门关闭工况的管段流量、压降、节点残差、末端压差及裕量                           |
+| domain-rc:terminal-pressure-check | study、requirements，研究及项目必验工况；可选 observations 为现场稳态读数                             | 项目验收结果与退出码，可追踪模型压差、现场对照、测量不确定度及实测服务裕量             |
+| domain-rc:storage-network         | scene，米制静态 USD；water_netlist，同场景的水力物理网表                                              | 每条水箱至末端热传递连接及其供回水路径                                                 |
+| domain-rc:storage-transient       | network，已提取热传递网表；inventory，水箱选型；schedule，失冷和恢复时序                              | 分工况的逐段能量收支、首次供冷缺口和已确认时间范围                                     |
+| domain-rc:lvs                     | schematic_netlist、physical_netlist                                                                   | 缺接、多接、端口身份差异和无法判定项                                                   |
+| domain-rc:rack-heat-allocation    | power，逐设备运行功率表；rejection，逐设备散热分配表                                                  | 同一工况下各设备的功率、空气侧与液侧等散热量、残差和缺项                               |
+| domain-rc:rack-heat-coupling      | federation，项目物理网表；power，逐端口输入功率；calorimetry，逐回路量热及其他散热记录                | 逐设备热量分配、已核对的安装端口、热量差额与未决观测                                   |
 
 同一设备的 A、B 端口分别记录工况输入功率，备用端口以显式零值表示。每条单相液路以有向质量流量（kg/s）、定压比热（kJ/(kg·K)）及两端温度（°C）计算显热功率。房间和其他边界的散热量独立给出，因而可以发现未闭合的热量。按机柜标识及已安装端口核对各输入，未决观测保留原因。运行 `texsys build -p examples/domain-rc --target rack-heat` 可复算 40 kW 输入、32 kW 液冷、8 kW 入室的合成案例。[输入与输出契约](assets/rack-coupling.schema.json)
 
@@ -126,7 +129,6 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 选择文件可指定 `contact_mode = "partitioned"`。当多个同标高分区的水平矩形接触面完整拼合支座底面时，`contacts[支座].patches` 按分区记录各自的角点和面积。提取器逐条检查底面上的矩形带，确认每处均有且仅有一个承接分区。标高接触容差为 1 µm，水平拼缝仅容许世界坐标浮点舍入。缝隙、重复覆盖及不完整接触保留为未决。各分区反力需取自同一工况的结构专业依据。
 
-
 ### 平壁内表面温度
 
 `domain-rc:planar-surface-study` 接受米制场景 `scene`、版本 1 的断面资料 `sections`（`kind=planar-sections`）和工况表 `schedule`（`kind=surface-boundaries`）。断面资料用 `scene_digest`、`frame` 绑定场景。`faces` 以构件 ID 索引，每项提供房间 `room`、场景路径 `prim`、确认整块面片适用一维稳态近似的 `one_dimensional_basis`，以及材料层 `layers`。每层记录 `material`、`source`、`thickness_m` 和 `conductivity_w_mk`。实际构造层厚度取项目断面资料。
@@ -143,9 +145,7 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 `domain-rc:airflow-capacity` 以 `scope.network` 读取版本 1 的 `airflow-capacity-network`。交付物包含 `frame`、`scene_digest`、`case`、`zone`、供风节点 `inlet`、接收节点 `delivery`，以及有向通路表 `arcs`。各通路给出 `from`、`to` 和非负容量 `capacity_m3_s`。并行通路分别计量。输出所选网络的内容摘要、最大可分配风量、各通路的一组可行流量和最小割的通路序号。成果用于复核容量约束及节点流量守恒；运行压差和风机工况由相应专业模型计算。
 
-
 在电气计算模块中，`electrical.interruption_bounds(window_ms, segments, edge_error_ms)` 从负载端连续受电状态记录求最长单次断电时长范围（ms）。区间按时序输入，只接受有记录的 `powered` 和 `interrupted`；间隙保留未知。函数按每个边沿的绝对计时误差缩小已确认的状态区间，并返回上下界、各已确认时段及观测窗口起止是否已确认供电。测点归属、切换场景和产品耐受限值由消费方核对。
-
 
 几何模块 `quarter_turn.overlap_angles(length, width, local_bounds, tolerance)` 计算矩形货物绕底面中心旋转四分之一圈时，与固定正交矩形重叠的角段。坐标原点为转轴，第一、第二轴分别指向运动的进向和出向，单位为米。结果按度给出临界角和可复核的内部姿态。调用方提供竖向交叠、所在层、货物包络和净空清单。由四个分离轴上的投影等式求出临界角，可识别两个整数角度之间的短碰撞。[多边形裁剪对照算例](tests/test_quarter_turn.py)
 
@@ -162,3 +162,17 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 竖直矩形窗洞可调用 `texsys_domain_rc.sunlight.opening_exposure` 计算单一太阳位置下的直射可见面积。输入为窗面世界轴与朝向、窗洞横向及高度范围、指向太阳的向量，以及有标识的正交遮挡体包络和阻光属性。计算会裁去构件位于窗面室内一侧的部分，在窗洞坐标系合并投影，报告每个投影多边形及可见面积上下界。调用方负责工况选择、玻璃直射特性和外部遮挡清单完整性。[几何反例](tests/test_sunlight.py)
 
 整窗气密性可调用 `texsys_domain_rc.air_permeability.check_permeability` 核对指定压差下的流量记录。计算先比对总流量和夹具本底试验的压力区间、配对容差及空气体积换算基准，再求净流量上下界和单位面积、单位开启缝长的空气渗透量。项目提供选定工况及限值，整窗样本识别、等级证据和尺寸适用性由调用方核对。[流量及压力反例](tests/test_air_permeability.py)
+
+### 高速与光互连（EEO-RC）
+
+`domain-rc:eeo-interconnect-study` 面向现代 AIDC 的 Scale-Up（无源铜 DAC、有源铜 ACC/AEC、背板、CPO）、Scale-Out（可插拔 SR/DR/FR/LR/LPO 光模块、光跳线与配线箱、光路交换 OCS、Rail 隔离）与 Scale-Across（相干 ZR/ZR+、DWDM 波道间隔、色散 CD/PMD、级联光放 OSNR、光速传播与 FEC 往返时延 RTT、以及进线室与管沟 SRLG 真双路由）执行确定性校核。[互连契约草案](../../docs/rfc/0004-eeo-interconnect-rc.md) · [互连交换格式](assets/eeo-interconnect.schema.json)
+
+算子严格区分“确证违例（`fail`）”与“缺少标定/缺少路由调查（`indeterminate`）”，不外推未标定的高速铜缆规格或缺失长度的线路；同时通过 `cross_domain_exports` 按宿主设备汇总端口与有源线缆功耗（W）供 TRC 消费，并按桥架段汇总线束横截面积（mm²）及最大控制弯曲半径（m）供 GRC 消费。[三层互连正反例与构建回放](tests/test_eeo_interconnect.py)
+
+### 时序规则检查（TSRC：冷启动、失效恢复与运维操作）
+
+`domain-rc:tsrc-sequence-study` 将冷启动（黑启动有向无环图、总启动时限、分批上电涌流阶跃）、失效恢复（缓冲支撑下界 vs 恢复链路时长、执行器失电/失信安全位 `FO/FC/FL`、应急联动因果偏序）与运维操作（LOTO 挂牌、旁路切换/双路全断禁止状态、在线热插拔步序与并发度）纳入统一确定性校核。[TSRC 领域契约](../../docs/rfc/0005-tsrc-timing-sequence-rc.md) · [时序交换格式](assets/tsrc-sequence.schema.json) · [正反例与构建测试](tests/test_tsrc_sequence.py)
+
+### AIDC 跨域安全与结构防线（红队盲区增补）
+
+`domain-rc:aidc-safety-study` 面向高密液冷与智算基础设施补充八项高危安全门禁：`FRC-LEAK-001`（漏液滞留容积与 Wet-over-Dry 投影）、`FRC-THERMEXP-002`（双阀封闭液段热膨胀超压）、`EEO-ARC-001`（弧闪入射能量与 PPE 边界）、`EEO-DCINT-002`（直流无过零点分断与 $\tau=L/R$ 耐受及 TCC 选择性）、`FIRE-BAT-001`（锂电 UL 9540A 产气排风）、`FIRE-ROOM-002`（气体灭火泄压口面积与 HDD 声压）以及 `GRC-TRANSIT-001` / `SRC-WHEEL-002`（满液重柜运输与窄轮冲切）。[交换格式](assets/aidc-safety-rc.schema.json) · [正反例与构建测试](tests/test_aidc_safety_rc.py)

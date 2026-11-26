@@ -18,9 +18,9 @@ def _runtime_root() -> Path:
 
 
 def _invoke(operation: str, document: dict, results=None) -> dict:
-  node = shutil.which("node")
-  if not node:
-    raise BackendUnavailable("Node.js is required for parameterized engineering graphics.")
+  runtime = shutil.which("bun") or shutil.which("node")
+  if not runtime:
+    raise BackendUnavailable("Bun or Node.js is required for parameterized engineering graphics.")
   root = _runtime_root()
   backend = resolve_backend()
   assets = Path(__file__).parent / "assets"
@@ -31,7 +31,7 @@ def _invoke(operation: str, document: dict, results=None) -> dict:
   payload = {"schema_version": 1, "operation": operation, "document": document,
              "layout_options": {**OPTIONS, "elk.layered.spacing.nodeNodeBetweenLayers": "110", "elk.spacing.nodeNode": "65"}, "results": results}
   try:
-    result = subprocess.run([node, str(assets / "worker.mjs"), str(root), str(backend / "lib/elk.bundled.js")],
+    result = subprocess.run([runtime, str(assets / "worker.mjs"), str(root), str(backend / "lib/elk.bundled.js")],
                             input=json.dumps(payload, ensure_ascii=False, allow_nan=False),
                             text=True, capture_output=True, timeout=90, check=False)
   except subprocess.TimeoutExpired as error:

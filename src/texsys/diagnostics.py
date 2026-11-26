@@ -680,7 +680,7 @@ def collect_tier1_diagnostics(
 
 
 def collect_tier2_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
-  """Tier 2: Lightweight static capability package rules (e.g. hvac-linter, static DRC/EERC)."""
+  """Tier 2: Lightweight static capability package rules (e.g. hvac-linter, static GRC/EEO-RC/DRC)."""
   root = root.expanduser().resolve()
   try:
     project = inspect_project(root)
@@ -764,7 +764,7 @@ def _candidate_source_files(root: Path, source_dir: str) -> list[tuple[str, Json
 
 
 def _extract_violation_anchor(violation: Any) -> tuple[str | None, str | None, str | None]:
-  """Return (entity_id, prim_path, object_path) from a DRC/EERC violation dict."""
+  """Return (entity_id, prim_path, object_path) from a PV/DRC violation dict."""
   if not isinstance(violation, dict):
     return None, None, None
   entity_id: str | None = None
@@ -1346,7 +1346,7 @@ def _parse_requirements_diagnostics(
 
 
 def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
-  """Tier 3: Project build-derived heavy DRC/EERC/PEX/simulation evidence back into source files."""
+  """Tier 3: Project build-derived heavy PV/DRC (GRC/EEO-RC/SRC/FRC/TRC/TSRC), PEX, and simulation evidence back into source files."""
   root = root.expanduser().resolve()
   try:
     project = inspect_project(root)
@@ -1375,7 +1375,7 @@ def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
   # 1c. build/tests/scenarios/**/results.json (Pre-Layout / Post-Layout simulation assertions)
   collected.extend(_parse_simulation_diagnostics(root, build_root, candidates))
 
-  # 2. build/checks/*.json (DRC / EERC sign-off reports)
+  # 2. build/checks/*.json (PV / DRC sign-off reports)
   checks_dir = build_root / "checks"
   if checks_dir.is_dir():
     for check_file in sorted(checks_dir.glob("*.json")):

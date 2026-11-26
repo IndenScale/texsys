@@ -233,6 +233,37 @@ def _tool_definitions() -> list[dict[str, Any]]:
         "additionalProperties": False,
       },
     },
+    {
+      "name": "texsys_signoff_pack",
+      "description": "Execute or verify declarative Sign-Off Deck gates and seal an immutable .txdeck attestation bundle.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "deck_id": {"type": "string", "description": "Optional Sign-Off Deck ID when multiple .deck.json specs exist."},
+          "mode": {"type": "string", "enum": ["full", "manifest-only"], "description": "Packaging mode (default: full)."},
+          "archive": {"type": "boolean", "description": "Also emit deterministic .txdeck.tar.gz archive (default: false)."},
+          "execute": {"type": "boolean", "description": "Run missing/stale verifiers before sealing (default: true)."},
+          "allow_draft": {"type": "boolean", "description": "Allow diagnostic-draft bundle when gate fails (default: false)."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_signoff_verify",
+      "description": "Offline verification of a sealed .txdeck directory or .txdeck.tar.gz archive (digests, files, cryptographic signatures, and deliverable provenance).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "deck_path": {"type": "string", "description": "Workspace-relative or absolute path to .txdeck or .txdeck.tar.gz."},
+          "require_attestations": {"type": "boolean", "description": "Require valid approvals for all required principal roles."},
+          "require_crypto": {"type": "boolean", "description": "Require asymmetric cryptographic signatures on required roles."},
+          "artifact": {"type": "string", "description": "Optional external deliverable path to verify against sealed digests."},
+        },
+        "required": ["deck_path"],
+        "additionalProperties": False,
+      },
+    },
   ]
 
 
@@ -420,6 +451,37 @@ class TexsysMcpServer:
       if str(arguments.get("format") or "json").lower() == "markdown":
         return {"status": report["status"], "markdown": format_requirements_markdown(report), "summary": report["summary"]}
       return report
+
+    if name == "texsys_signoff_pack":
+      from texsys.signoff import pack_signoff_deck
+
+      deck_id = arguments.get("deck_id")
+      mode = str(arguments.get("mode") or "full").strip().lower()
+      result = pack_signoff_deck(
+        target_root,
+        deck_id=str(deck_id) if isinstance(deck_id, str) and deck_id else None,
+        archive=bool(arguments.get("archive", False)),
+        mode=mode,
+        execute=bool(arguments.get("execute", True)),
+        allow_draft=bool(arguments.get("allow_draft", False)),
+      )
+      return {k: v for k, v in result.items() if k != "deck"}
+
+    if name == "texsys_signoff_verify":
+      from texsys.signoff import verify_signoff_deck
+
+      raw_deck = str(arguments.get("deck_path") or "").strip()
+      if not raw_deck:
+        raise ProjectError("deck_path is required.")
+      resolved_deck = self._resolve_root({"path": raw_deck})
+      raw_art = arguments.get("artifact")
+      resolved_art = self._resolve_root({"path": str(raw_art)}) if isinstance(raw_art, str) and raw_art.strip() else None
+      return verify_signoff_deck(
+        resolved_deck,
+        require_attestations=bool(arguments.get("require_attestations", False)),
+        require_crypto=bool(arguments.get("require_crypto", False)),
+        artifact_path=resolved_art,
+      )
 
     raise KeyError(f"Unknown MCP tool: {name}")
 

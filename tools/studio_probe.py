@@ -4,6 +4,7 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -14,10 +15,17 @@ class ProbeError(RuntimeError):
     self.status = status
 
 
+def _js_runtime() -> str:
+  runtime = shutil.which("bun") or shutil.which("node")
+  if not runtime:
+    raise RuntimeError("A JavaScript runtime (bun or node) is required for studio_probe.")
+  return runtime
+
+
 @contextmanager
 def studio_probe():
   script = Path(__file__).with_suffix(".mjs")
-  with subprocess.Popen(["node", str(script)], env={**os.environ, "TEXSYS_PYTHON": sys.executable}, stdin=subprocess.PIPE,
+  with subprocess.Popen([_js_runtime(), str(script)], env={**os.environ, "TEXSYS_PYTHON": sys.executable}, stdin=subprocess.PIPE,
                         stdout=subprocess.PIPE, text=True, encoding="utf-8") as probe:
     def request(root, method, *, build=None, query=None, body=None, **params):
       frame = {"root": str(root.resolve()), "method": method, "build": build, "query": query or {}, "body": body or {}}

@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "EEO-RC high-speed copper and optical interconnect catalog, topology and study v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "domain", "baseline", "frame"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "domain": { "const": "eeo" },
+    "baseline": { "$ref": "#/definitions/text" },
+    "frame": { "$ref": "#/definitions/text" }
+  },
+  "oneOf": [
+    {
+      "required": ["ports", "transceivers", "copper_profiles"],
+      "properties": {
+        "kind": { "const": "eeo-interconnect-catalog" },
+        "ports": { "type": "object", "additionalProperties": { "$ref": "#/definitions/port" } },
+        "transceivers": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/transceiver" }
+        },
+        "copper_profiles": { "type": "array", "items": { "$ref": "#/definitions/copperProfile" } }
+      }
+    },
+    {
+      "required": ["scope", "complete", "links"],
+      "properties": {
+        "kind": { "const": "eeo-interconnect-topology" },
+        "scope": { "$ref": "#/definitions/text" },
+        "complete": { "type": "boolean" },
+        "links": { "type": "array", "items": { "$ref": "#/definitions/link" } },
+        "skew_group_limits_ns": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0 }
+        },
+        "rail_isolation_groups": {
+          "type": "array",
+          "items": { "type": "object", "required": ["id", "links"] }
+        },
+        "srlg_diverse_pairs": {
+          "type": "array",
+          "items": { "type": "object", "required": ["id", "link_a", "link_b"] }
+        }
+      }
+    },
+    {
+      "required": [
+        "scope",
+        "status",
+        "catalog_digest",
+        "topology_digest",
+        "links",
+        "cross_domain_exports",
+        "violations",
+        "unresolved"
+      ],
+      "properties": {
+        "kind": { "const": "eeo-interconnect-study" },
+        "scope": { "$ref": "#/definitions/text" },
+        "status": { "enum": ["pass", "fail", "indeterminate"] },
+        "catalog_digest": { "$ref": "#/definitions/text" },
+        "topology_digest": { "$ref": "#/definitions/text" },
+        "links": { "type": "object" },
+        "dwdm_fibers": { "type": "object" },
+        "srlg_groups": { "type": "object" },
+        "cross_domain_exports": {
+          "type": "object",
+          "required": ["trc_equipment_power_w", "grc_pathway_bundles"]
+        },
+        "violations": {
+          "type": "array",
+          "items": { "type": "object", "required": ["rule", "target", "message"] }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": { "type": "object", "required": ["reason", "target", "message"] }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "polish": { "enum": ["UPC", "APC"] },
+    "port": {
+      "type": "object",
+      "required": ["device_id", "allowed_cages"],
+      "properties": {
+        "device_id": { "$ref": "#/definitions/text" },
+        "allowed_cages": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+        "max_port_power_w": { "type": "number", "minimum": 0 },
+        "lpo_capable": { "type": "boolean" },
+        "host_pcb_il_db": { "type": "number", "minimum": 0 }
+      }
+    },
+    "transceiver": {
+      "type": "object",
+      "required": ["form_factor", "power_w"],
+      "properties": {
+        "form_factor": { "$ref": "#/definitions/text" },
+        "power_w": { "type": "number", "minimum": 0 },
+        "dsp_mode": { "enum": ["dsp", "lpo", "coherent", "passive"] },
+        "max_lpo_host_il_db": { "type": "number", "minimum": 0 },
+        "fiber_media": { "enum": ["OM4", "OM5", "OS2"] },
+        "polish": { "$ref": "#/definitions/polish" },
+        "tx_min_dbm": { "type": "number" },
+        "tx_max_dbm": { "type": "number" },
+        "rx_sensitivity_dbm": { "type": "number" },
+        "rx_overload_dbm": { "type": "number" },
+        "min_rx_margin_db": { "type": "number", "minimum": 0 },
+        "overload_guard_db": { "type": "number", "minimum": 0 },
+        "min_osnr_db": { "type": "number" },
+        "max_cd_tolerance_ps_nm": { "type": "number", "minimum": 0 },
+        "max_pmd_ps": { "type": "number", "minimum": 0 },
+        "dsp_latency_us": { "type": "number", "minimum": 0 }
+      }
+    },
+    "copperProfile": {
+      "type": "object",
+      "required": [
+        "media_type",
+        "lane_rate_gbps",
+        "max_reach_m",
+        "il_db_per_m",
+        "max_channel_il_db"
+      ],
+      "properties": {
+        "media_type": { "enum": ["dac", "acc", "aec", "backplane", "cpo"] },
+        "lane_rate_gbps": { "type": "number", "exclusiveMinimum": 0 },
+        "awg": { "type": ["integer", "null"] },
+        "max_reach_m": { "type": "number", "exclusiveMinimum": 0 },
+        "il_db_per_m": { "type": "number", "minimum": 0 },
+        "connector_il_db": { "type": "number", "minimum": 0 },
+        "max_channel_il_db": { "type": "number", "exclusiveMinimum": 0 },
+        "end_power_w": { "type": "number", "minimum": 0 },
+        "latency_ns": { "type": "number", "minimum": 0 },
+        "prop_ns_per_m": { "type": "number", "minimum": 0 },
+        "outer_diameter_mm": { "type": "number", "minimum": 0 },
+        "min_bend_radius_m": { "type": "number", "minimum": 0 }
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "required": ["port_id"],
+      "properties": {
+        "device_id": { "$ref": "#/definitions/text" },
+        "port_id": { "$ref": "#/definitions/text" },
+        "transceiver_id": { "type": ["string", "null"] }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "properties": {
+        "kind": { "enum": ["patch_cord", "cassette", "trunk", "ocs", "roadm", "fiber"] },
+        "fiber_media": { "enum": ["OM4", "OM5", "OS2"] },
+        "polish": { "$ref": "#/definitions/polish" },
+        "polish_in": { "$ref": "#/definitions/polish" },
+        "polish_out": { "$ref": "#/definitions/polish" },
+        "polarity_flip": { "type": "boolean" },
+        "length_m": { "type": "number", "minimum": 0 },
+        "attenuation_db_per_km": { "type": "number", "minimum": 0 },
+        "connector_loss_db": { "type": "number", "minimum": 0 },
+        "splice_loss_db": { "type": "number", "minimum": 0 },
+        "insertion_loss_db": { "type": "number", "minimum": 0 },
+        "reconfig_ms": { "type": "number", "minimum": 0 },
+        "span_osnr_db": { "type": "number" },
+        "cd_compensation_ps_nm": { "type": "number" },
+        "pmd_ps": { "type": "number", "minimum": 0 },
+        "processing_delay_us": { "type": "number", "minimum": 0 },
+        "outer_diameter_mm": { "type": "number", "minimum": 0 },
+        "min_bend_radius_m": { "type": "number", "minimum": 0 },
+        "tray_ids": { "type": "array", "items": { "$ref": "#/definitions/text" } }
+      }
+    },
+    "link": {
+      "type": "object",
+      "required": ["id", "tier", "src", "dst"],
+      "properties": {
+        "id": { "$ref": "#/definitions/text" },
+        "tier": { "enum": ["scale-up", "scale-out", "scale-across"] },
+        "src": { "$ref": "#/definitions/endpoint" },
+        "dst": { "$ref": "#/definitions/endpoint" },
+        "media_type": { "enum": ["dac", "acc", "aec", "backplane", "cpo"] },
+        "lane_rate_gbps": { "type": "number", "exclusiveMinimum": 0 },
+        "awg": { "type": ["integer", "null"] },
+        "routed_length_m": { "type": ["number", "null"], "minimum": 0 },
+        "service_loop_m": { "type": ["number", "null"], "minimum": 0 },
+        "skew_group": { "$ref": "#/definitions/text" },
+        "tray_ids": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+        "segments": { "type": "array", "items": { "$ref": "#/definitions/segment" } },
+        "check_polarity": { "type": "boolean" },
+        "aging_margin_db": { "type": "number", "minimum": 0 },
+        "max_reconfig_ms": { "type": "number", "minimum": 0 },
+        "shared_fiber_id": { "$ref": "#/definitions/text" },
+        "channel_freq_thz": { "type": "number", "exclusiveMinimum": 0 },
+        "slot_width_ghz": { "type": "number", "exclusiveMinimum": 0 },
+        "max_rtt_us": { "type": "number", "exclusiveMinimum": 0 },
+        "srlg_ids": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+        "srlg_complete": { "type": "boolean" }
+      }
+    }
+  }
+}

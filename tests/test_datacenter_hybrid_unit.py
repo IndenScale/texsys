@@ -1,14 +1,12 @@
 import json
 import math
 from pathlib import Path
-import shutil
 
 from pxr import Gf, Usd, UsdGeom
 import pytest
 
 from cli_process import ProjectCliRunner
-from project_process import build_project as build, check_project
-from texsys.dependencies import lock_project
+from project_process import build_project as build, check_project, checkout_cached_example
 from texsys.usd_brep import _prim_name
 from texsys_electrical.protection import Breaker, CircuitSection, FaultSource, Impedance, SourceCondition, check_radial_fault
 from texsys_hvac_dynamics.facility_hydraulics import FacilityWaterHydraulics
@@ -22,13 +20,7 @@ OUTPUT = Path("build/datacenter")
 
 @pytest.fixture
 def hybrid_unit(tmp_path):
-  root = tmp_path / "hybrid"
-  shutil.copytree(REPO / "examples/datacenter-hybrid-unit", root,
-                  ignore=shutil.ignore_patterns("build", ".texsys-write.lock"))
-  manifest = root / "texsys.toml"
-  manifest.write_text(manifest.read_text().replace("../../packages/", f"{REPO}/packages/"))
-  lock_project(root)
-  return root
+  return checkout_cached_example(tmp_path, REPO / "examples/datacenter-hybrid-unit", REPO, "hybrid")
 
 
 def test_hybrid_unit_closes_power_cooling_and_floor_on_same_racks(hybrid_unit):

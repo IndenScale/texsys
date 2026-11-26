@@ -10,8 +10,7 @@ import ifcopenshell
 import ifcopenshell.util.element
 import pytest
 
-from project_process import build_project
-from texsys.dependencies import lock_project
+from project_process import build_project, checkout_cached_example
 from texsys.evidence import file_digest, write_json
 from texsys_datacenter_reference.ifc_backend import IfcWriter, validate_exchange
 from texsys_datacenter_reference.ifc_delivery import build_ifc_coordination
@@ -26,12 +25,13 @@ def _read(path):
 
 
 def _checkout(tmp_path, name="aidc"):
-  root = tmp_path/name
-  shutil.copytree(REPO/"examples/datacenter-reference-design", root, ignore=shutil.ignore_patterns("build"))
-  manifest = root/"texsys.toml"
-  manifest.write_text(manifest.read_text().replace("../../packages/", f"{REPO}/packages/"))
-  lock_project(root)
-  return root
+  return checkout_cached_example(
+    tmp_path,
+    REPO / "examples/datacenter-reference-design",
+    REPO,
+    name,
+    warm_targets=("ifc-coordination",),
+  )
 
 
 def _build(root):

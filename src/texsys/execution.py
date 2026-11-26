@@ -186,7 +186,8 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
     stage = staging / str(index)
     context = BuildContext(root=root, target=definition.id, profile=resolved.profile, scope=resolved.scope,
                            build_path=stage, scratch_path=build_root / ".scratch" / safe_name,
-                           inputs=tuple(input_records), instance_id=resolved.instance_id, output=output)
+                           inputs=tuple(input_records), instance_id=resolved.instance_id, output=output,
+                           public_build_path=build_root)
     cache_key = None
     status = "pass"
     diagnostics: list[dict[str, Any]] = []

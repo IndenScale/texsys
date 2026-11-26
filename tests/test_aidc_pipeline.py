@@ -4,14 +4,12 @@ import csv
 import json
 from math import dist, exp, log10, pi, sqrt
 from pathlib import Path
-import shutil
 import xml.etree.ElementTree as ET
 
 from pxr import Usd, UsdGeom
 import pytest
 
-from project_process import build_project
-from texsys.dependencies import lock_project
+from project_process import build_project, checkout_cached_example
 from texsys.evidence import file_digest, write_json
 from texsys_datacenter_reference.fws_transient import Circuit
 
@@ -26,13 +24,7 @@ def _read(path):
 
 
 def _checkout(tmp_path):
-  sample = REPO / "examples/datacenter-reference-design"
-  root = tmp_path / "aidc"
-  shutil.copytree(sample, root, ignore=shutil.ignore_patterns("build"))
-  manifest = root / "texsys.toml"
-  manifest.write_text(manifest.read_text().replace("../../packages/", f"{REPO}/packages/"))
-  lock_project(root)
-  return root
+  return checkout_cached_example(tmp_path, REPO / "examples/datacenter-reference-design", REPO, "aidc")
 
 
 def _run(root, *targets):

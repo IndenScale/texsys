@@ -421,6 +421,113 @@ def mpc_schema() -> dict[str, Any]:
   }
 
 
+def signoff_deck_schema() -> dict[str, Any]:
+  discipline_item = {
+    "type": "object",
+    "required": ["name"],
+    "properties": {
+      "id": {"type": "string", "minLength": 1},
+      "name": {"type": "string", "minLength": 1},
+      "current_stage": {"type": "string"},
+      "lead_role": {"type": "string"},
+      "required_artifacts": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "open_items": {"type": "array", "items": {"type": "string"}},
+    },
+  }
+  return {
+    "$schema": SCHEMA_DRAFT,
+    "$id": "https://indenscale.github.io/texsys/schemas/signoff-deck.schema.json",
+    "title": "Texsys Declarative Sign-Off Deck Specification (.deck.json)",
+    "type": "object",
+    "required": ["schema_version", "deck_id", "title", "milestone", "scope", "verification_plan"],
+    "properties": {
+      "$schema": {"type": "string"},
+      "schema_version": {"type": "integer", "const": 1},
+      "deck_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"},
+      "title": {"type": "string", "minLength": 1},
+      "milestone": {"type": "string", "minLength": 1},
+      "commitment_level": {"type": "string"},
+      "previous_deck_digest": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+      "scope": {
+        "type": "object",
+        "required": ["summary"],
+        "properties": {
+          "summary": {"type": "string", "minLength": 1},
+          "boundaries": {"type": "object"},
+          "operating_corners": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "exclusions": {"type": "array", "items": {"type": "string"}},
+          "approved_open_items": {"type": "array", "items": {"type": "string"}},
+        },
+      },
+      "disciplines": {
+        "oneOf": [
+          {"type": "object", "additionalProperties": discipline_item},
+          {"type": "array", "items": {**discipline_item, "required": ["id", "name"]}},
+        ],
+      },
+      "principals": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["role", "title"],
+          "properties": {
+            "role": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"},
+            "title": {"type": "string", "minLength": 1},
+            "organization": {"type": "string"},
+            "discipline": {"type": "string"},
+            "required": {"type": "boolean"},
+            "expected_principal": {"type": "string"},
+            "expected_key_fingerprint": {"type": "string", "pattern": "^sha256:[0-9a-f]{64}$"},
+          },
+        },
+      },
+      "verification_plan": {
+        "type": "object",
+        "properties": {
+          "formal_check": {"type": "boolean"},
+          "build_targets": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "engineering_adapters": {"type": "array", "items": {"type": "string", "minLength": 1}},
+          "requirements_profile": {"type": "string", "minLength": 1},
+          "scenarios": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["scenario"],
+              "properties": {
+                "scenario": {"type": "string", "minLength": 1},
+                "backend": {"type": "string", "enum": ["scipy", "openmodelica"]},
+              },
+            },
+          },
+          "rule_reports": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        },
+      },
+      "interface_bindings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["contract", "provider_discipline", "consumer_discipline", "artifact"],
+          "properties": {
+            "contract": {"type": "string", "minLength": 1},
+            "provider_discipline": {"type": "string", "minLength": 1},
+            "consumer_discipline": {"type": "string", "minLength": 1},
+            "artifact": {"type": "string", "minLength": 1},
+            "description": {"type": "string"},
+          },
+        },
+      },
+      "deliverables": {"type": "array", "items": {"type": "string", "minLength": 1}},
+      "policy": {
+        "type": "object",
+        "properties": {
+          "require_clean_git": {"type": "boolean"},
+          "allow_assumed_parameters": {"type": "boolean"},
+        },
+      },
+    },
+  }
+
+
 def all_schemas() -> dict[str, dict[str, Any]]:
   return {
     "sdl.schema.json": sdl_schema(),
@@ -429,6 +536,7 @@ def all_schemas() -> dict[str, dict[str, Any]]:
     "intent.schema.json": intent_schema(),
     "ir.schema.json": ir_schema(),
     "requirements.schema.json": requirements_schema(),
+    "signoff-deck.schema.json": signoff_deck_schema(),
     "fsm.schema.json": fsm_schema(),
     "control-graph.schema.json": control_graph_schema(),
     "mpc.schema.json": mpc_schema(),

@@ -9,6 +9,7 @@ from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
 from .planar_surface import planar_surface_study
+from .aidc_safety_rc import aidc_safety_study
 from .annual_energy import annual_energy
 from .bearing_contacts import bearing_contacts
 from .clearance import read_clearance_profile
@@ -17,6 +18,7 @@ from .cooling_redistribution import cooling_redistribution
 from .cooling_service import cooling_dispatch, cooling_service_netlist
 from .dew_history import dew_margin_history
 from .distribution_loading import distribution_loading, power_dispatch
+from .eeo_interconnect import eeo_interconnect_study
 from .equipment_clearance import equipment_clearances
 from .federation import physical_federation
 from .filtration import filtration_study
@@ -29,6 +31,7 @@ from .rack_coupling import rack_heat_coupling
 from .storage_transient import storage_network, storage_transient
 from .tailwater import extract_drainage_paths, tailwater_study
 from .thermal import rack_heat_allocation
+from .tsrc_sequence import tsrc_sequence_study
 from .ups_discharge import ups_discharge_curves
 from .water_network import chilled_water_network
 from .water_pressure import pressure_check, water_pressure
@@ -55,6 +58,7 @@ OPERATIONS = {
   "domain-rc:equipment-clearances": (equipment_clearances, ("scene", "selection")),
   "domain-rc:cooling-performance": (cooling_performance, ("catalog", "conditions")),
   "domain-rc:power-dispatch": (power_dispatch, ("network", "schedule")),
+  "domain-rc:eeo-interconnect-study": (eeo_interconnect_study, ("catalog", "topology")),
   "domain-rc:distribution-loading": (distribution_loading, ("network", "schedule")),
   "domain-rc:drainage-paths": (extract_drainage_paths, ("installation",)),
   "domain-rc:tailwater-study": (tailwater_study, ("paths", "schedule")),
@@ -74,6 +78,8 @@ OPERATIONS = {
   "domain-rc:cable-netlist": (cable_netlist, ("layout", "terminations")),
   "domain-rc:physical-netlist": (physical_netlist, ("layout",)),
   "domain-rc:rack-heat-allocation": (rack_heat_allocation, ("power", "rejection")),
+  "domain-rc:tsrc-sequence-study": (tsrc_sequence_study, ("system", "procedures")),
+  "domain-rc:aidc-safety-study": (aidc_safety_study, ("study",)),
   "domain-rc:lvs": (compare_netlists, ("schematic_netlist", "physical_netlist")),
 }
 

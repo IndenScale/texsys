@@ -132,8 +132,28 @@ def builder_identity(builder):
           "defaults": _simple(getattr(function, "__defaults__", None)), "bindings": bindings}
 
 
+def _top_package_root(file: Path) -> Path | None:
+  if not (file.parent / "__init__.py").is_file():
+    return None
+  current = file.parent
+  while (current.parent / "__init__.py").is_file():
+    current = current.parent
+  return current
+
+
+def _portable_source_entry(file: Path, texsys_dir: Path, fallback_module: str = "") -> tuple[str, str]:
+  if file.is_relative_to(texsys_dir):
+    return "texsys", file.relative_to(texsys_dir).as_posix()
+  pkg_root = _top_package_root(file)
+  if pkg_root is not None:
+    return pkg_root.name, file.relative_to(pkg_root).as_posix()
+  top_mod = fallback_module.split(".")[0].strip() if fallback_module else ""
+  return (top_mod or file.stem), file.name
+
+
 def toolchain(packages, definitions):
-  files = set(Path(__file__).parent.rglob("*.py"))
+  texsys_dir = Path(__file__).parent.resolve()
+  discovered: dict[Path, str] = {path.resolve(): "texsys" for path in texsys_dir.rglob("*.py")}
   for owner in [*(type(package) for package in packages), *(item.builder for item in definitions),
                 *(item.input_patterns for item in definitions if callable(item.input_patterns)),
                 *(item.cache for item in definitions if callable(item.cache))]:
@@ -141,16 +161,29 @@ def toolchain(packages, definitions):
       file = Path(inspect.getfile(owner)).resolve()
     except (OSError, TypeError):
       continue
-    files.update(file.parent.rglob("*.py") if file.name == "__init__.py" else (file,))
-  sources = []
+    mod_hint = getattr(owner, "__module__", "") or ""
+    if file.name == "__init__.py":
+      pkg_root = _top_package_root(file) or file.parent
+      for sub in pkg_root.rglob("*.py"):
+        discovered.setdefault(sub.resolve(), pkg_root.name)
+    else:
+      pkg_root = _top_package_root(file)
+      if pkg_root is not None:
+        for sub in pkg_root.rglob("*.py"):
+          discovered.setdefault(sub.resolve(), pkg_root.name)
+      else:
+        discovered.setdefault(file, mod_hint)
+  sources_by_key: dict[tuple[str, str], dict[str, str]] = {}
   loaded = getattr(sys, "_texsys_loaded_sources", {})
-  for file in sorted(files):
+  for file in sorted(discovered):
     if not file.is_file():
       continue
     digest = file_digest(file)
     if str(file) in loaded and loaded[str(file)] != digest:
       raise ProjectError(f"Executing Python source changed after loading: {file.name}; retry in a fresh worker.")
-    sources.append({"path": str(file), "digest": digest})
+    module_name, rel_path = _portable_source_entry(file, texsys_dir, discovered[file])
+    sources_by_key[(module_name, rel_path)] = {"module": module_name, "path": rel_path, "digest": digest}
+  sources = [sources_by_key[key] for key in sorted(sources_by_key)]
   return {"python": platform.python_version(), "platform": platform.platform(),
           "sources": sources,
           "packages": [{"name": p.name, "version": p.version} for p in packages],
@@ -373,6 +406,57 @@ def store_cache(root, build_root, key, target, artifacts, run_id):
       shutil.rmtree(temporary)
 
 
+def _resolve_toolchain_source(root: Path, record: dict, locked_modules: dict[str, Path]) -> Path | None:
+  raw_path = record.get("path")
+  if not isinstance(raw_path, str) or not raw_path:
+    return None
+  module = record.get("module")
+  if not isinstance(module, str) or not module:
+    candidate = Path(raw_path)
+    return candidate if candidate.is_absolute() else (root / candidate)
+  if module == "texsys":
+    return Path(__file__).parent.resolve() / raw_path
+  if module in locked_modules:
+    pkg_source = locked_modules[module]
+    pkg_dir = pkg_source / module
+    if pkg_dir.is_dir():
+      return pkg_dir / raw_path
+    single = pkg_source / raw_path
+    if single.is_file():
+      return single
+  loaded_mod = sys.modules.get(module)
+  if loaded_mod is not None:
+    mod_paths = getattr(loaded_mod, "__path__", None)
+    if mod_paths:
+      for base in mod_paths:
+        cand = Path(base).resolve() / raw_path
+        if cand.is_file():
+          return cand
+    mod_file = getattr(loaded_mod, "__file__", None)
+    if mod_file:
+      f_resolved = Path(mod_file).resolve()
+      cand = (f_resolved.parent / raw_path) if f_resolved.name == "__init__.py" else (f_resolved.parent / raw_path)
+      if cand.is_file():
+        return cand
+  from importlib.machinery import PathFinder
+
+  spec = PathFinder.find_spec(module)
+  if spec is not None:
+    if spec.submodule_search_locations:
+      for loc in spec.submodule_search_locations:
+        cand = Path(loc).resolve() / raw_path
+        if cand.is_file():
+          return cand
+    if spec.origin and spec.origin not in {"built-in", "frozen"}:
+      origin = Path(spec.origin).resolve()
+      if origin.name == raw_path and origin.is_file():
+        return origin
+      cand = origin.parent / raw_path
+      if cand.is_file():
+        return cand
+  return None
+
+
 def build_freshness(root, report):
   """Check source/tool applicability without importing project execution plugins."""
   root = Path(root).resolve()
@@ -386,8 +470,20 @@ def build_freshness(root, report):
     project = inspect_project(root)
     if project is None or input_records(root, project.source, project.assets) != report["inputs"]:
       return {"current": False, "freshness": "inputs-changed"}
+    locked_modules: dict[str, Path] = {}
+    if (root / "texsys.lock").exists():
+      try:
+        from texsys.package_runtime import _inspect as inspect_runtime
+
+        _, declarations, _, _ = inspect_runtime(root)
+        for decl in declarations:
+          for mod_name in decl.modules:
+            locked_modules[mod_name] = decl.source
+      except Exception:
+        pass
     for record in report["toolchain"]["sources"]:
-      if file_digest(Path(record["path"])) != record["digest"]:
+      resolved_source = _resolve_toolchain_source(root, record, locked_modules)
+      if resolved_source is None or not resolved_source.is_file() or file_digest(resolved_source) != record["digest"]:
         return {"current": False, "freshness": "tools-changed"}
     if (report["toolchain"].get("python") != platform.python_version()
         or report["toolchain"].get("platform") != platform.platform()

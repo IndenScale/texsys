@@ -174,6 +174,8 @@ def _classify_command(command: str, label: str) -> tuple[str, str]:
     return "DRC", "physical-verification"
   if "diagnostics" in joined:
     return "DIAG", "physical-verification"
+  if "signoff" in joined:
+    return "SEAL", "physical-verification"
   if "requirements" in joined:
     return "REQ", "physical-verification"
   if "texsys build" in joined:
@@ -506,6 +508,20 @@ def _discover_auto_tasks(root: Path) -> list[RunTask]:
         ("texsys", "requirements", "verify", "--profile", "nightly"),
         "执行全量需求与瞬态/故障工况夜间回归测试",
         (f"{project.build}/reports/requirements-trace.json", f"{project.build}/reports/requirements-trace.md"),
+      )
+
+    has_signoff_decks = src_check_dir.is_dir() and (
+      (src_check_dir / "signoff.deck.json").is_file() or any(src_check_dir.rglob("*.deck.json"))
+    )
+    if has_signoff_decks:
+      add(
+        "auto:signoff:pack",
+        "Sign-Off Deck Pack & Seal",
+        "physical-verification",
+        "SEAL",
+        ("texsys", "signoff", "pack", "--archive"),
+        "执行声明范围门禁并导出不可变签核卷宗（.txdeck 与确定性归档包）",
+        (f"{project.build}/signoff",),
       )
 
     for target in _extract_manifest_targets(root):

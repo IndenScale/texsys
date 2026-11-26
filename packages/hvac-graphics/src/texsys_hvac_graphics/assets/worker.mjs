@@ -9,6 +9,16 @@ const elkPath = process.argv[3];
 const require = createRequire(path.join(root, "package.json"));
 const esbuild = require("esbuild-wasm");
 const ELK = require(elkPath);
+function createElk() {
+  if (typeof Bun === "undefined") return new ELK();
+  const savedSelf = globalThis.self;
+  try {
+    delete globalThis.self;
+    return new ELK();
+  } finally {
+    if (savedSelf !== undefined) globalThis.self = savedSelf;
+  }
+}
 const assets = path.dirname(fileURLToPath(import.meta.url));
 const request = JSON.parse(fs.readFileSync(0, "utf8"));
 if (request.schema_version !== 1) throw new Error("Unsupported graphics worker protocol.");
@@ -30,31 +40,47 @@ const sourceDigest = hash.digest("hex");
 const cache = path.join(root, "build", ".graphics-cache", sourceDigest);
 fs.mkdirSync(cache, { recursive: true });
 
-function compile(entry, platform, filename) {
+async function compile(entry, platform, filename) {
   const destination = path.join(cache, filename);
   if (!fs.existsSync(destination)) {
-    const result = esbuild.buildSync({
-      entryPoints: [path.join(assets, entry)],
-      absWorkingDir: assets,
-      bundle: true,
-      platform,
-      format: platform === "node" ? "cjs" : "iife",
-      target: "es2022",
-      jsx: "automatic",
-      nodePaths: [path.join(root, "node_modules")],
-      write: false,
-      minify: true,
-      define: { "process.env.NODE_ENV": '"production"' },
-      legalComments: "inline",
-    });
+    let contents;
+    if (typeof Bun !== "undefined") {
+      const built = await Bun.build({
+        entrypoints: [path.join(assets, entry)],
+        target: platform === "node" ? "node" : "browser",
+        format: platform === "node" ? "cjs" : "iife",
+        minify: true,
+        define: { "process.env.NODE_ENV": '"production"' },
+      });
+      if (!built.success) {
+        throw new Error(built.logs.map((item) => item.message).join("\n") || "Bun.build failed");
+      }
+      contents = Buffer.from(await built.outputs[0].arrayBuffer());
+    } else {
+      const result = esbuild.buildSync({
+        entryPoints: [path.join(assets, entry)],
+        absWorkingDir: assets,
+        bundle: true,
+        platform,
+        format: platform === "node" ? "cjs" : "iife",
+        target: "es2022",
+        jsx: "automatic",
+        nodePaths: [path.join(root, "node_modules")],
+        write: false,
+        minify: true,
+        define: { "process.env.NODE_ENV": '"production"' },
+        legalComments: "inline",
+      });
+      contents = result.outputFiles[0].contents;
+    }
     const temporary = destination + "." + process.pid;
-    fs.writeFileSync(temporary, result.outputFiles[0].contents);
+    fs.writeFileSync(temporary, contents);
     fs.renameSync(temporary, destination);
   }
   return destination;
 }
 
-const serverFile = compile("server.tsx", "node", "server.cjs");
+const serverFile = await compile("server.tsx", "node", "server.cjs");
 const server = require(serverFile);
 const document = request.document;
 const metadata = {
@@ -93,7 +119,7 @@ if (request.operation === "prepare") {
       targets: [edge.target],
     })),
   };
-  const result = await new ELK().layout(graph);
+  const result = await createElk().layout(graph);
   const nodes = new Map(result.children.map((node) => [node.id, node]));
   const edges = new Map(result.edges.map((edge) => [edge.id, edge]));
   const round = (value) => Math.round(value * 1000) / 1000;
@@ -124,7 +150,7 @@ if (request.operation === "prepare") {
   }
   process.stdout.write(JSON.stringify({ schema_version: 1, document, metadata }));
 } else if (request.operation === "render") {
-  const browser = fs.readFileSync(compile("viewer.tsx", "browser", "viewer.js"), "utf8");
+  const browser = fs.readFileSync(await compile("viewer.tsx", "browser", "viewer.js"), "utf8");
   const style = fs.readFileSync(path.join(assets, "style.css"), "utf8");
   process.stdout.write(
     JSON.stringify({

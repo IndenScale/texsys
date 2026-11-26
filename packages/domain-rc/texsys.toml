@@ -11,7 +11,7 @@ build = "build"
 
 [package]
 kind = "capability"
-description = "几何、电力、传热、水力与暖通领域规则检查"
+description = "几何（GRC）、电子电气光学（EEO-RC）、结构（SRC）、流体（FRC）、热学（TRC）与时序（TSRC）领域规则检查"
 capabilities = ["rules", "geometry"]
 include = ["README.md", "tests"]
 tests = ["tests"]

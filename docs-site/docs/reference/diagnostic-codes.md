@@ -66,7 +66,7 @@ related:
 | **`PEX201`**           | `texsys:pex`          | `fail`                    | 三维提取出的真实管长/压降/阻力已**超过原理图预设预算上限**（同时附带关联路由位置，需优化绕柱或调宽选型） |
 | **`SIM301`**           | `texsys:sim`          | `fail`                    | 动态/后仿工况中某个监测通道实算极值击穿约束（会联动附带至多 3 条相关 PEX 反注条目帮助定因）              |
 | **`B001`**             | `texsys:build`        | `fail`/`error`            | 构建产物生成、依赖 DAG 或交付步骤报错                                                                    |
-| **`DRC` / 自定义包码** | `texsys:drc` / 规范包 | `fail` / `warning`        | 由空间 DRC 或国标能力包（例如 GB 50174）报告的具体条文违规与超限实体明细（附带 `standard_clause`）       |
+| **`DRC` / 自定义包码** | `texsys:drc` / 规范包 | `fail` / `warning`        | 由几何规则检查（GRC）、专业物理检查（EEO-RC/SRC/FRC/TRC）或国标能力包（例如 GB 50174）报告的广义 DRC 违规与超限实体明细（附带 `standard_clause`） |
 
 ## 常用过滤与定位命令示例
 

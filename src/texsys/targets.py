@@ -43,6 +43,14 @@ class BuildContext:
   inputs: tuple[dict[str, str], ...] = ()
   instance_id: str | None = None
   output: str | None = None
+  public_build_path: Path | None = None
+
+  def public_path(self, artifact_file: Path) -> Path:
+    """Map a staged build file to its public build destination path."""
+    public_root = self.public_build_path or self.build_path
+    if artifact_file.is_relative_to(self.build_path):
+      return public_root / artifact_file.relative_to(self.build_path)
+    return artifact_file
 
 
 @dataclass(frozen=True)

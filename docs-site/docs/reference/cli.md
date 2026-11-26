@@ -26,7 +26,7 @@ description: 由 texsys.cli 内核自动导出的完整命令行参考（v0.1.1�
 | `texsys test`        | 顶层命令 | 执行声明的行为与容量测试工况（激励、求解与断言），可选输出 JUnit XML 报告。                                    |
 | `texsys sim`         | 顶层命令 | 执行几何安装事件与独立碰撞断言验证。                                                                           |
 | `texsys studio`      | 顶层命令 | 启动本地 Electron 桌面工作台 Tex Studio，可选直接绑定指定项目目录。                                            |
-| `texsys diagnostics` | 顶层命令 | 汇总 Tier 1（形式检查）、Tier 2（领域规则）与 Tier 3（构建/DRC/EERC/PEX）双锚定诊断，支持导出 SARIF 2.1.0。    |
+| `texsys diagnostics` | 顶层命令 | 汇总 Tier 1（形式检查）、Tier 2（领域规则）与 Tier 3（构建/PV：DRC/LVS/PEX）双锚定诊断，支持导出 SARIF 2.1.0。 |
 | `texsys diff`        | 顶层命令 | 计算工程语义差异（SDL、IR、布局移动/脱离、依赖与活动诊断对比），支持 Markdown 与 JSON。                        |
 | `texsys run`         | 顶层命令 | 发现并无界面执行项目验证、构建、PEX、SysDA 与工作区 `.vscode/tasks.json` 任务。                                |
 | `texsys mcp`         | 顶层命令 | 通过标准 stdio 启动 Model Context Protocol（MCP）服务端，为外部智能体提供确定性工程工具与只读资源。            |
@@ -218,7 +218,7 @@ uv run --locked texsys studio [选项]
 
 ### `texsys diagnostics`
 
-汇总 Tier 1（形式检查）、Tier 2（领域规则）与 Tier 3（构建/DRC/EERC/PEX）双锚定诊断，支持导出 SARIF 2.1.0。
+汇总 Tier 1（形式检查）、Tier 2（领域规则）与 Tier 3（构建/PV：DRC/LVS/PEX）双锚定诊断，支持导出 SARIF 2.1.0。
 
 ```bash
 uv run --locked texsys diagnostics [选项]

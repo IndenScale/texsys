@@ -1,0 +1,109 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TSRC timing and sequence rule check system, procedures and study v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "domain", "baseline", "frame"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "domain": { "const": "tsrc" },
+    "baseline": { "$ref": "#/definitions/text" },
+    "frame": { "$ref": "#/definitions/text" }
+  },
+  "oneOf": [
+    {
+      "required": ["boot_nodes", "buses", "actuators", "forbidden_states"],
+      "properties": {
+        "kind": { "const": "tsrc-system" },
+        "boot_nodes": { "type": "array", "items": { "$ref": "#/definitions/bootNode" } },
+        "buses": { "type": "object", "additionalProperties": { "$ref": "#/definitions/bus" } },
+        "actuators": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/actuator" }
+        },
+        "forbidden_states": { "type": "array", "items": { "$ref": "#/definitions/forbiddenState" } }
+      }
+    },
+    {
+      "required": ["scope", "complete", "boot_batches", "recovery_cases", "op_sequences"],
+      "properties": {
+        "kind": { "const": "tsrc-procedures" },
+        "scope": { "$ref": "#/definitions/text" },
+        "complete": { "type": "boolean" },
+        "max_cold_start_s": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "boot_batches": { "type": "array" },
+        "recovery_cases": { "type": "array" },
+        "op_sequences": { "type": "array" }
+      }
+    },
+    {
+      "required": [
+        "scope",
+        "status",
+        "system_digest",
+        "procedures_digest",
+        "cold_start",
+        "fault_recovery",
+        "operations",
+        "violations",
+        "unresolved"
+      ],
+      "properties": {
+        "kind": { "const": "tsrc-sequence-study" },
+        "scope": { "$ref": "#/definitions/text" },
+        "status": { "enum": ["pass", "fail", "indeterminate"] },
+        "system_digest": { "$ref": "#/definitions/text" },
+        "procedures_digest": { "$ref": "#/definitions/text" },
+        "cold_start": { "type": "object" },
+        "fault_recovery": { "type": "object" },
+        "operations": { "type": "object" },
+        "violations": {
+          "type": "array",
+          "items": { "type": "object", "required": ["rule", "target", "message"] }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": { "type": "object", "required": ["reason", "target", "message"] }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "failPos": { "enum": ["FO", "FC", "FL"] },
+    "bootNode": {
+      "type": "object",
+      "required": ["id", "prerequisites"],
+      "properties": {
+        "id": { "$ref": "#/definitions/text" },
+        "prerequisites": { "type": "array", "items": { "$ref": "#/definitions/text" } },
+        "startup_s": { "type": ["number", "null"], "minimum": 0 },
+        "peak_inrush_kw": { "type": ["number", "null"], "minimum": 0 },
+        "steady_kw": { "type": ["number", "null"], "minimum": 0 },
+        "power_bus": { "$ref": "#/definitions/text" }
+      }
+    },
+    "bus": {
+      "type": "object",
+      "properties": {
+        "max_step_kw": { "type": "number", "exclusiveMinimum": 0 },
+        "max_total_kw": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "actuator": {
+      "type": "object",
+      "properties": {
+        "fail_position": { "anyOf": [{ "$ref": "#/definitions/failPos" }, { "type": "null" }] },
+        "required_fail_positions": { "type": "array", "items": { "$ref": "#/definitions/failPos" } }
+      }
+    },
+    "forbiddenState": {
+      "type": "object",
+      "required": ["id", "match"],
+      "properties": {
+        "id": { "$ref": "#/definitions/text" },
+        "match": { "type": "object" },
+        "message": { "type": "string" }
+      }
+    }
+  }
+}

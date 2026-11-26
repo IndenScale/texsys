@@ -51,6 +51,11 @@ scene_app = typer.Typer(help="Inspect OpenUSD (.usda/.usd) scenes headlessly for
 app.add_typer(scene_app, name="scene")
 requirements_app = typer.Typer(help="Trace and verify declarative requirements and performance budgets.", no_args_is_help=True)
 app.add_typer(requirements_app, name="requirements")
+signoff_app = typer.Typer(
+  help="Pack, attest, verify, and diff immutable engineering Sign-Off Decks (.txdeck).",
+  no_args_is_help=True,
+)
+app.add_typer(signoff_app, name="signoff")
 
 PathOption = Annotated[
   Path,
@@ -728,7 +733,7 @@ def diagnostics_command(
     typer.Option("--json", help="Emit canonical dual-anchored diagnostics JSON (alias for --format json)."),
   ] = False,
 ) -> None:
-  """Collect unified dual-anchored diagnostics across Tier 1 (formal), Tier 2 (rules) and Tier 3 (build/DRC/EERC)."""
+  """Collect unified dual-anchored diagnostics across Tier 1 (formal), Tier 2 (rules) and Tier 3 (build/PV/DRC)."""
   from texsys.diagnostics import (
     DIAGNOSTICS_SCHEMA_VERSION,
     collect_project_diagnostics,
@@ -1470,6 +1475,241 @@ def requirements_verify_command(
     _print_error(error, code=2)
     return
   _emit_requirements_result(path, report, output_format=fmt, output_file=output_file, junit=junit)
+
+
+def _exit_for_status(status: str) -> None:
+  if status == "fail":
+    raise typer.Exit(code=1)
+  if status == "indeterminate":
+    raise typer.Exit(code=3)
+  if status == "error":
+    raise typer.Exit(code=2)
+
+
+@signoff_app.command("init")
+def signoff_init_command(
+  path: PathOption = Path("."),
+  deck_id: Annotated[str | None, typer.Option("--deck", help="Explicit Sign-Off Deck identifier.")] = None,
+  milestone: Annotated[str, typer.Option("--milestone", help="Milestone identifier (e.g. preliminary-greybox, construction).")] = "engineering-baseline",
+  output: Annotated[str | None, typer.Option("--output", "-o", help="Project-relative path inside src/ (default: src/signoff.deck.json).")] = None,
+  force: Annotated[bool, typer.Option("--force", help="Overwrite existing deck spec file.")] = False,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Initialize a declarative Sign-Off Deck specification in `src/`."""
+  from texsys.signoff import init_signoff_deck_spec
+
+  try:
+    written = init_signoff_deck_spec(path, deck_id=deck_id, milestone=milestone, output_rel=output, force=force)
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+  if json_output:
+    typer.echo(json.dumps({"written": str(written)}, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"Initialized Sign-Off Deck spec: {written}")
+
+
+@signoff_app.command("list")
+def signoff_list_command(
+  path: PathOption = Path("."),
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """List and validate declarative Sign-Off Deck specs in `src/`."""
+  from texsys.signoff import load_signoff_decks
+
+  try:
+    decks = load_signoff_decks(path)
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+  if json_output:
+    typer.echo(json.dumps({"count": len(decks), "decks": list(decks)}, ensure_ascii=False, indent=2))
+    return
+  for d in decks:
+    typer.echo(f"{d['deck_id']}  [{d['milestone']}]  {d['source_file']}  —  {d['title']}")
+
+
+@signoff_app.command("pack")
+def signoff_pack_command(
+  path: PathOption = Path("."),
+  deck: Annotated[str | None, typer.Option("--deck", help="Deck ID to pack when multiple specs exist.")] = None,
+  output: Annotated[Path | None, typer.Option("--output", "-o", help="Output .txdeck directory or .txdeck.tar.gz archive path.")] = None,
+  archive: Annotated[bool, typer.Option("--archive", help="Also emit deterministic .txdeck.tar.gz archive.")] = False,
+  mode: Annotated[str, typer.Option("--mode", help="Packaging mode: full or manifest-only.")] = "full",
+  execute: Annotated[bool, typer.Option("--execute/--no-execute", help="Run missing/stale builds, checks, and adapters before sealing.")] = True,
+  allow_draft: Annotated[bool, typer.Option("--allow-draft", help="Allow sealing a diagnostic-draft bundle when gate is fail/indeterminate.")] = False,
+  require_clean_git: Annotated[bool | None, typer.Option("--require-clean-git/--allow-dirty-git", help="Override policy.require_clean_git.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON result.")] = False,
+) -> None:
+  """Execute or verify verification gates and seal an immutable Sign-Off Deck bundle."""
+  from texsys.signoff import SignoffGateError, pack_signoff_deck
+
+  try:
+    result = pack_signoff_deck(
+      path,
+      deck_id=deck,
+      output=output,
+      archive=archive,
+      mode=mode.strip().lower(),
+      execute=execute,
+      allow_draft=allow_draft,
+      require_clean_git=require_clean_git,
+    )
+  except SignoffGateError as gate_error:
+    typer.echo(f"Error: {gate_error}", err=True)
+    _exit_for_status(gate_error.status)
+    return
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+
+  summary = {k: v for k, v in result.items() if k != "deck"}
+  if json_output:
+    typer.echo(json.dumps(summary, ensure_ascii=False, indent=2))
+  else:
+    loc = result["bundle_path"] or result["archive_path"]
+    typer.echo(
+      f"[{result['release_state']}/{result['status']}] {result['deck_id']} -> {loc}\n"
+      f"  deck_digest: {result['deck_digest']}\n"
+      f"  mode={result['pack_mode']} deliverables={result['deliverables_count']} bundled_files={result['bundled_files_count']}"
+    )
+    if result["archive_path"] and result["bundle_path"]:
+      typer.echo(f"  archive: {result['archive_path']}")
+  _exit_for_status(result["status"])
+
+
+@signoff_app.command("keygen")
+def signoff_keygen_command(
+  output: Annotated[Path, typer.Option("--output", "-o", help="Directory to write Ed25519 PEM keypair.")] = Path("."),
+  name: Annotated[str, typer.Option("--name", help="Key filename prefix.")] = "signoff-ed25519",
+  force: Annotated[bool, typer.Option("--force", help="Overwrite existing keypair.")] = False,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Generate an Ed25519 PEM signing keypair and SPKI SHA-256 fingerprint."""
+  from texsys.signoff import generate_signoff_keypair
+
+  try:
+    info = generate_signoff_keypair(output, name=name, force=force)
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+  if json_output:
+    typer.echo(json.dumps(info, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"Generated {info['algorithm']} keypair:\n"
+      f"  private_key:     {info['private_key']}\n"
+      f"  public_key:      {info['public_key']}\n"
+      f"  key_fingerprint: {info['key_fingerprint']}"
+    )
+
+
+@signoff_app.command("attest")
+def signoff_attest_command(
+  deck_path: Annotated[Path, typer.Argument(help="Path to a .txdeck directory or .txdeck.tar.gz archive.")],
+  role: Annotated[str, typer.Option("--role", "-r", help="Principal role slug (e.g. chief-engineer, discipline-lead).")],
+  principal: Annotated[str, typer.Option("--principal", help="Signer full name or runner identity.")],
+  decision: Annotated[str, typer.Option("--decision", help="Decision: approved, approved-with-waivers, or rejected.")] = "approved",
+  organization: Annotated[str | None, typer.Option("--org", help="Organization or institute name.")] = None,
+  discipline: Annotated[str | None, typer.Option("--discipline", help="Associated discipline identifier.")] = None,
+  qualification_id: Annotated[str | None, typer.Option("--qualification-id", help="Professional license or seal number.")] = None,
+  comment: Annotated[str, typer.Option("--comment", "-m", help="Sign-off review statement.")] = "",
+  key: Annotated[Path | None, typer.Option("--key", "-k", help="Private key PEM file for asymmetric cryptographic signing.")] = None,
+  secret_env: Annotated[str | None, typer.Option("--secret-env", help="Environment variable holding HMAC-SHA256 shared secret.")] = None,
+  timestamp_token: Annotated[Path | None, typer.Option("--timestamp-token", help="Optional RFC 3161 .tsr timestamp token file.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Attach a detached attestation or cryptographic signature to a sealed Sign-Off Deck."""
+  from texsys.signoff import attest_signoff_deck
+
+  try:
+    res = attest_signoff_deck(
+      deck_path,
+      role=role,
+      principal=principal,
+      decision=decision.strip().lower(),
+      organization=organization,
+      discipline=discipline,
+      qualification_id=qualification_id,
+      comment=comment,
+      private_key_path=key,
+      secret_env=secret_env,
+      timestamp_token_path=timestamp_token,
+    )
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+  if json_output:
+    typer.echo(json.dumps(res, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[attested] {res['deck_id']} ({res['verification_level']}) -> {res['attestation_file']}\n"
+      f"  deck_digest: {res['deck_digest']}\n"
+      f"  principal:   {res['principal']} ({res['role']}) => {res['decision']}"
+    )
+
+
+@signoff_app.command("verify")
+def signoff_verify_command(
+  deck_path: Annotated[Path, typer.Argument(help="Path to a .txdeck directory or .txdeck.tar.gz archive.")],
+  require_attestations: Annotated[bool, typer.Option("--require-attestations", help="Require valid approvals for all required principal roles.")] = False,
+  require_crypto: Annotated[bool, typer.Option("--require-crypto", help="Require asymmetric cryptographic signatures on required roles.")] = False,
+  artifact: Annotated[Path | None, typer.Option("--artifact", help="Verify an external deliverable file against the sealed deck digests.")] = None,
+  hmac_secret_env: Annotated[str | None, typer.Option("--hmac-secret-env", help="Environment variable for verifying HMAC attestations.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON verification report.")] = False,
+) -> None:
+  """Verify a Sign-Off Deck offline (digests, bundled files, signatures, and deliverable provenance)."""
+  from texsys.signoff import verify_signoff_deck
+
+  report = verify_signoff_deck(
+    deck_path,
+    require_attestations=require_attestations,
+    require_crypto=require_crypto,
+    artifact_path=artifact,
+    hmac_secret_env=hmac_secret_env,
+  )
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] Sign-Off Deck {report.get('deck_id') or deck_path.name}: "
+      f"digest={report.get('deck_digest')} files={report.get('bundled_files_verified', 0)} "
+      f"attestations={len(report.get('attestations', []))}"
+    )
+    if report.get("artifact_match"):
+      am = report["artifact_match"]
+      typer.echo(f"  artifact_match: matched={am['matched']} digest={am['digest']}")
+    for issue in report.get("issues", []):
+      typer.echo(f"  [{issue['status']}] {issue['code']}: {issue['message']}", err=(issue["status"] != "pass"))
+  _exit_for_status(report["status"])
+
+
+@signoff_app.command("diff")
+def signoff_diff_command(
+  base_deck: Annotated[Path, typer.Argument(help="Base .txdeck directory or .txdeck.tar.gz archive.")],
+  target_deck: Annotated[Path, typer.Argument(help="Target .txdeck directory or .txdeck.tar.gz archive.")],
+  output_format: Annotated[str, typer.Option("--format", help="Output format: markdown or json.")] = "markdown",
+  output_file: Annotated[Path | None, typer.Option("--output", "-o", help="Optional file path to write the diff report.")] = None,
+) -> None:
+  """Compare two Sign-Off Decks and emit a structured ECN / baseline diff."""
+  from texsys.signoff import diff_signoff_decks, format_signoff_diff_markdown
+
+  fmt = output_format.strip().lower()
+  if fmt not in {"markdown", "json"}:
+    _print_error(ProjectError(f"Invalid --format value: {output_format!r}. Use markdown or json."), code=2)
+    return
+  try:
+    diff = diff_signoff_decks(base_deck, target_deck)
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+  rendered = json.dumps(diff, ensure_ascii=False, indent=2) if fmt == "json" else format_signoff_diff_markdown(diff)
+  if output_file is not None:
+    output_file.parent.mkdir(parents=True, exist_ok=True)
+    output_file.write_text(rendered + "\n", encoding="utf-8")
+    typer.echo(f"Wrote Sign-Off Deck diff ({fmt}) to {output_file}")
+  else:
+    typer.echo(rendered)
 
 
 def run() -> None:
