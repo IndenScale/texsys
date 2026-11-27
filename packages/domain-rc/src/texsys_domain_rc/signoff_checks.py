@@ -6,6 +6,7 @@ from collections import deque
 from typing import Any
 import math
 
+from texsys.derivation import audit_self_reported_fields
 from texsys.evidence import canonical_digest
 
 from .netlist import _text
@@ -391,7 +392,21 @@ def _check_topology_redundancy(
   return reports
 
 
-def signoff_readiness_study(study: dict[str, Any]) -> dict[str, Any]:
+_SIGNOFF_PROTECTED_FIELDS = (
+  "dilution_factor",
+  "transport_time_s",
+  "peak_positive_pressure_pa",
+  "peak_negative_pressure_pa",
+  "hold_time_min",
+)
+
+
+def signoff_readiness_study(
+  study: dict[str, Any],
+  *,
+  derivation_manifest: dict[str, Any] | None = None,
+  strict_derived: bool = False,
+) -> dict[str, Any]:
   """Run cross-cutting fire safety, IST coverage, and Tier III/IV topology CCF verification."""
   if not isinstance(study, dict) or study.get("schema_version") != 1 or study.get("kind") != "signoff-readiness-input":
     raise ValueError("Expected schema_version=1 kind='signoff-readiness-input'.")
@@ -405,6 +420,15 @@ def signoff_readiness_study(study: dict[str, Any]) -> dict[str, Any]:
 
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
+
+  trust_audit = audit_self_reported_fields(
+    study,
+    _SIGNOFF_PROTECTED_FIELDS,
+    derivation_manifest,
+    strict=strict_derived,
+  )
+  violations.extend(trust_audit["violations"])
+  unresolved.extend(trust_audit["unresolved"])
 
   vesda = study.get("vesda_zones") or []
   enclosures = study.get("clean_agent_enclosures") or []

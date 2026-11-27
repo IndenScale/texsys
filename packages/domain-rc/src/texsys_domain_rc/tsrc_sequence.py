@@ -6,6 +6,7 @@ from collections import deque
 import math
 from typing import Any
 
+from texsys.derivation import audit_self_reported_fields
 from texsys.evidence import canonical_digest
 
 from .netlist import _text
@@ -534,7 +535,20 @@ def _evaluate_operations(
   return {"sequences": seq_reports}
 
 
-def tsrc_sequence_study(system: dict[str, Any], procedures: dict[str, Any]) -> dict[str, Any]:
+_TSRC_PROTECTED_FIELDS = (
+  "startup_s",
+  "recovery_time_s",
+  "valve_fail_position",
+)
+
+
+def tsrc_sequence_study(
+  system: dict[str, Any],
+  procedures: dict[str, Any],
+  *,
+  derivation_manifest: dict[str, Any] | None = None,
+  strict_derived: bool = False,
+) -> dict[str, Any]:
   """Verify cold-start/black-start, ISO 8528-5 genset steps, fault-recovery and maintenance-operation TSRC rules."""
   frame, baseline = _validate_header(system, "tsrc-system")
   proc_frame, proc_baseline = _validate_header(procedures, "tsrc-procedures")
@@ -546,6 +560,24 @@ def tsrc_sequence_study(system: dict[str, Any], procedures: dict[str, Any]) -> d
   scope = _text(procedures.get("scope"))
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
+
+  if strict_derived:
+    sys_audit = audit_self_reported_fields(
+      system,
+      _TSRC_PROTECTED_FIELDS,
+      derivation_manifest,
+      strict=True,
+    )
+    proc_audit = audit_self_reported_fields(
+      procedures,
+      _TSRC_PROTECTED_FIELDS,
+      derivation_manifest,
+      strict=True,
+    )
+    violations.extend(sys_audit["violations"])
+    violations.extend(proc_audit["violations"])
+    unresolved.extend(sys_audit["unresolved"])
+    unresolved.extend(proc_audit["unresolved"])
 
   cold_start = _evaluate_cold_start(system, procedures, violations, unresolved)
   genset_steps = _evaluate_genset_steps(procedures, violations, unresolved)

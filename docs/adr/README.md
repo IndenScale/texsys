@@ -79,3 +79,4 @@ adr/NNNN-short-title.md
 | [0039](0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md) | 面向所有大型工业综合体的通用 SysDA 范式与近期 AIDC 聚焦边界           | 已接受；补充 0008、0010、0024 与 0025                 |
 | [0040](0040-declarative-fsm-and-hierarchical-control-contracts.md)          | 声明式设备状态机、分层控制策略契约与多速率混合联仿                    | 已接受；补充 0002、0020 与 0039                       |
 | [0041](0041-declarative-signoff-decks-and-immutable-attestation-bundles.md) | 声明式签核规约与不可变签核卷宗契约                                    | 已接受；修订 OQ-9，补充 0011、0012、0014、0018、0026  |
+| [0042](0042-strict-ssot-derivation-and-anti-self-report-verification.md)    | 严格单一事实来源派生与防自报输入校验契约                              | 已接受；补充 0039 与 0041                             |

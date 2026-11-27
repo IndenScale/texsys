@@ -1,0 +1,110 @@
+schema_version = 1
+manifest_digest = "sha256:7c4dc0f37fb6b5b82133c6d9b4d64191b07cc14dd25e29f4b7a6ef2fcf3600ff"
+
+[[packages]]
+name = "architecture"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/architecture"
+digest = "sha256:1e3366c533e422c521bf8418bbfe0e72277498055716ad0ef15e490f97bef9af"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "controls"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/controls"
+digest = "sha256:5e47943f6436fe7729bceb1acfa4919d1509526a3a0474019ed29a034d1de280"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "datacenter"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/datacenter"
+digest = "sha256:37a1668ff82b3b733ef55c283b4a08ce820bf0e590518f616cf862a3f87f1af7"
+direct = true
+dependencies = ["architecture", "controls", "electrical", "fire-protection", "hvac-dynamics", "hvac-equipment", "plumbing", "spatial", "structure"]
+
+[[packages]]
+name = "domain-rc"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/domain-rc"
+digest = "sha256:3901a5452b16bd30a408906fa4a2baa39c2e8e28335113def664303c77d20be8"
+direct = true
+dependencies = []
+
+[[packages]]
+name = "electrical"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/electrical"
+digest = "sha256:86dad8cb7672be945062362a8e8967eead9c3225d8425455f27e7830b8106e46"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "fire-protection"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/fire-protection"
+digest = "sha256:1c9007dd7c1dfb140b5204064a3469eda7448c5b8befbcf87541321c061bf3c2"
+direct = false
+dependencies = ["spatial"]
+
+[[packages]]
+name = "hvac-dynamics"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/hvac-dynamics"
+digest = "sha256:c3426bf2934911657ce613b75a98382b0094ad1502bfdc82b0d5a4dfb7ce92bf"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "hvac-equipment"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/hvac-equipment"
+digest = "sha256:6322ecebc902eecf3984425754b32a83b66d0efbba5b295c39c9d976d5680282"
+direct = false
+dependencies = ["ocp-pdk", "spatial", "structure"]
+
+[[packages]]
+name = "ocp-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/ocp-pdk"
+digest = "sha256:f7841c27abd230dd75811dd768b6eabbd705cecd42685cbd6511b5892b42465d"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "plumbing"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/plumbing"
+digest = "sha256:aee57efac6116d522a01490375b87d4a17cea2945f63477d8f2f2014beef768f"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "spatial"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/spatial"
+digest = "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "structure"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/structure"
+digest = "sha256:369b63956ff45c7671c8a5c02bcf277fb26ce8619b0b6148a727f836df52e5f0"
+direct = false
+dependencies = ["spatial"]

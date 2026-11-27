@@ -42,6 +42,10 @@ class TexsysPackage:
     """Evaluate an explicit behavior scenario; None means this package does not own it."""
     return None
 
+  def judge_provider(self) -> Any | None:
+    """Contribute a domain verification/valuation adapter for `texsys judge`."""
+    return None
+
 
 def installed_packages() -> tuple[TexsysPackage, ...]:
   packages: list[TexsysPackage] = []

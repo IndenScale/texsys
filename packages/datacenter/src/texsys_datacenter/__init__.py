@@ -32,6 +32,7 @@ from .slab_openings import evaluate_slab_openings, write_slab_openings_usd
 from .standby import evaluate_standby
 from .tcs_study import evaluate_tcs
 from .unit import evaluate_unit
+from .valuation_aidc import build_aidc_valuation_target
 from .water import evaluate_water
 
 
@@ -46,6 +47,10 @@ class DatacenterPackage(TexsysPackage):
   def layout_generators(self):
     from .bay_layout import rack_bay_generator
     return (rack_bay_generator(),)
+
+  def judge_provider(self):
+    from .judge_adapter import DatacenterJudgeProvider
+    return DatacenterJudgeProvider()
 
   def targets(self):
     return (
@@ -125,6 +130,8 @@ class DatacenterPackage(TexsysPackage):
       TargetDefinition("datacenter:water-study", self.name, self.version, self.build_water,
                        profiles=("concept",), default_profile="concept",
                        dependencies=("datacenter:building-study",)),
+      TargetDefinition("datacenter:aidc-valuation", self.name, self.version, build_aidc_valuation_target,
+                       named_output=True),
     )
 
   def build_unit(self, context):

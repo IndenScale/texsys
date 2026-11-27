@@ -1712,5 +1712,56 @@ def signoff_diff_command(
     typer.echo(rendered)
 
 
+@app.command("judge")
+def judge_command(
+  project: Annotated[Path, typer.Argument(help="Project root directory.")] = Path("."),
+  mode: Annotated[str, typer.Option("--mode", help="Verification mode: fast | full | strict-derived.")] = "strict-derived",
+  pdk_overlay: Annotated[Path | None, typer.Option("--pdk-overlay", help="Optional private PDK overlay directory.")] = None,
+  rule_profile: Annotated[Path | None, typer.Option("--rule-profile", help="Optional enterprise monotonic rule profile JSON.")] = None,
+  cost_quota: Annotated[Path | None, typer.Option("--cost-quota", help="Optional private cost/quota JSON.")] = None,
+  weights: Annotated[str | None, typer.Option("--weights", help="Preset weight profile name or JSON path.")] = None,
+  weather_epw: Annotated[Path | None, typer.Option("--weather-epw", help="Optional EnergyPlus .epw weather file.")] = None,
+  climate_profile: Annotated[str, typer.Option("--climate-profile", help="Synthetic TMY profile: cold-dry|temperate|hot-humid|high-altitude.")] = "temperate",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON judge report.")] = False,
+  report_md: Annotated[Path | None, typer.Option("--report-md", help="Optional output path for chief-engineer review markdown.")] = None,
+) -> None:
+  """Run deterministic constraint-grounded verification, anti-self-report audit, and 5D valuation."""
+  from texsys.judge_engine import format_chief_engineer_review_markdown, run_judge
+
+  try:
+    report = run_judge(
+      project,
+      mode=mode,
+      pdk_overlay=pdk_overlay,
+      rule_profile=rule_profile,
+      cost_quota=cost_quota,
+      weights=weights,
+      weather_epw=weather_epw,
+      climate_profile=climate_profile,
+      write_outputs=True,
+    )
+  except (ProjectError, ValueError, FileNotFoundError) as error:
+    _print_error(ProjectError(str(error)), code=2)
+    return
+
+  if report_md is not None:
+    report_md.parent.mkdir(parents=True, exist_ok=True)
+    report_md.write_text(format_chief_engineer_review_markdown(report), encoding="utf-8")
+
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['verdict']}] {report['project_name']} (mode={report['mode']}) "
+      f"hard_gate={report['hard_gate']} score_100={report['score_100']:.2f} "
+      f"cache_hits={report['incremental_cache_hits']}"
+    )
+    if report.get("report_json_path"):
+      typer.echo(f"  report_json: {report['report_json_path']}")
+    if report.get("review_md_path"):
+      typer.echo(f"  review_md:   {report['review_md_path']}")
+  _exit_for_status(report["verdict"])
+
+
 def run() -> None:
   app()

@@ -16,6 +16,7 @@ from .clearance import read_clearance_profile
 from .cooling_performance import cooling_performance
 from .cooling_redistribution import cooling_redistribution
 from .cooling_service import cooling_dispatch, cooling_service_netlist
+from .derived_pipeline import compile_and_verify_derived_design
 from .dew_history import dew_margin_history
 from .distribution_loading import distribution_loading, power_dispatch
 from .eeo_interconnect import eeo_interconnect_study
@@ -92,6 +93,7 @@ OPERATIONS = {
   "domain-rc:signoff-readiness-study": (signoff_readiness_study, ("study",)),
   "domain-rc:tsrc-sequence-study": (tsrc_sequence_study, ("system", "procedures")),
   "domain-rc:aidc-safety-study": (aidc_safety_study, ("study",)),
+  "domain-rc:derived-6domain-verify": (compile_and_verify_derived_design, ("design",)),
   "domain-rc:lvs": (compare_netlists, ("schematic_netlist", "physical_netlist")),
 }
 

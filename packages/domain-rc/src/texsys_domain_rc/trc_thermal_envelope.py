@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from texsys.derivation import audit_self_reported_fields
 from texsys.evidence import canonical_digest
 
 from .netlist import _text
@@ -308,7 +309,25 @@ def _check_energy_balance(
   return reports
 
 
-def trc_thermal_envelope_study(study: dict[str, Any], frc_study: dict[str, Any] | None = None) -> dict[str, Any]:
+_TRC_PROTECTED_FIELDS = (
+  "case_temp_c",
+  "local_fluid_temp_c",
+  "r_jc_k_w",
+  "r_tim_k_w",
+  "r_plate_k_w",
+  "it_inlet_air_c",
+  "shi",
+  "rhi",
+)
+
+
+def trc_thermal_envelope_study(
+  study: dict[str, Any],
+  frc_study: dict[str, Any] | None = None,
+  *,
+  derivation_manifest: dict[str, Any] | None = None,
+  strict_derived: bool = False,
+) -> dict[str, Any]:
   """Run deterministic TRC hotspot, two-phase CHF, ASHRAE altitude/plume, ROM, and energy balance checks."""
   if not isinstance(study, dict) or study.get("schema_version") != 1 or study.get("kind") != "trc-thermal-envelope-input":
     raise ValueError("Expected schema_version=1 kind='trc-thermal-envelope-input'.")
@@ -322,6 +341,15 @@ def trc_thermal_envelope_study(study: dict[str, Any], frc_study: dict[str, Any] 
 
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
+
+  trust_audit = audit_self_reported_fields(
+    study,
+    _TRC_PROTECTED_FIELDS,
+    derivation_manifest,
+    strict=strict_derived,
+  )
+  violations.extend(trust_audit["violations"])
+  unresolved.extend(trust_audit["unresolved"])
 
   devs = study.get("hotspot_devices") or []
   plates = study.get("two_phase_plates") or []

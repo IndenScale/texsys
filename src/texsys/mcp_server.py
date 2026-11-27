@@ -264,6 +264,24 @@ def _tool_definitions() -> list[dict[str, Any]]:
         "additionalProperties": False,
       },
     },
+    {
+      "name": "texsys_judge",
+      "description": "Run incremental constraint-grounded verification, anti-self-report audit, 5D valuation, and diagnostic gradient reporting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "mode": {"type": "string", "enum": ["fast", "full", "strict-derived"], "description": "Verification mode (default: strict-derived)."},
+          "pdk_overlay": {"type": "string", "description": "Optional private PDK overlay directory path."},
+          "rule_profile": {"type": "string", "description": "Optional enterprise monotonic rule profile JSON path."},
+          "cost_quota": {"type": "string", "description": "Optional private cost quota JSON path."},
+          "weights": {"type": "string", "description": "Optional preset weight profile name or JSON path."},
+          "weather_epw": {"type": "string", "description": "Optional EnergyPlus .epw weather file path."},
+          "climate_profile": {"type": "string", "description": "Synthetic TMY climate profile (cold-dry|temperate|hot-humid|high-altitude)."},
+        },
+        "additionalProperties": False,
+      },
+    },
   ]
 
 
@@ -481,6 +499,28 @@ class TexsysMcpServer:
         require_attestations=bool(arguments.get("require_attestations", False)),
         require_crypto=bool(arguments.get("require_crypto", False)),
         artifact_path=resolved_art,
+      )
+
+    if name == "texsys_judge":
+      from texsys.judge_engine import run_judge
+
+      def _opt_path(key: str) -> Path | None:
+        raw = arguments.get(key)
+        if not isinstance(raw, str) or not raw.strip():
+          return None
+        cand = Path(raw).expanduser()
+        return cand if cand.is_absolute() else (target_root / cand).resolve()
+
+      return run_judge(
+        target_root,
+        mode=str(arguments.get("mode") or "strict-derived"),
+        pdk_overlay=_opt_path("pdk_overlay"),
+        rule_profile=_opt_path("rule_profile"),
+        cost_quota=_opt_path("cost_quota"),
+        weights=arguments.get("weights"),
+        weather_epw=_opt_path("weather_epw"),
+        climate_profile=str(arguments.get("climate_profile") or "temperate"),
+        write_outputs=True,
       )
 
     raise KeyError(f"Unknown MCP tool: {name}")
