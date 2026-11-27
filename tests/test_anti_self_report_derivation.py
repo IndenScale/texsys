@@ -203,3 +203,175 @@ def test_attack_6_relaxing_mandatory_rule_via_overlay_rejected():
 
   with pytest.raises(OverlayError, match="OVERLAY-MANDATORY-RELAXATION"):
     merge_rule_profile(base, {"schema_version": 1, "thresholds": {"min_aisle_width_m": 0.9}})
+
+
+def test_attack_7_and_8_all_six_domains_reject_forged_or_unproven_fields():
+  from texsys_domain_rc.aidc_safety_rc import aidc_safety_study
+  from texsys_domain_rc.eeo_interconnect import eeo_interconnect_study
+  from texsys_domain_rc.eeo_power_integrity import eeo_power_integrity_study
+  from texsys_domain_rc.grc_extended import grc_routing_and_service_study
+  from texsys_domain_rc.src_dynamics_and_piping import src_dynamics_and_piping_study
+
+  manifest = DerivationManifest(design_digest="sha256:d1", upstream_digests={"solver": "sha256:s1"})
+  manifest.record("water_hammer_events[EV-1].moc_peak_surge_kpa", 185.0, unit="kPa", producer="solver:1d-moc", upstream_digests=["sha256:s1"], trust_level="derived")
+  manifest.record("pi_buses[BUS-1].v_nominal_v", 800.0, unit="V", producer="solver:electrical", upstream_digests=["sha256:s1"], trust_level="derived")
+  manifest.record("pi_buses[BUS-1].branch_resistance_ohm", 0.002, unit="Ohm", producer="solver:electrical", upstream_digests=["sha256:s1"], trust_level="derived")
+  manifest.record("pi_buses[BUS-1].branch_inductance_h", 1e-6, unit="H", producer="solver:electrical", upstream_digests=["sha256:s1"], trust_level="derived")
+  manifest.record("electrical_nodes[ARC-1].incident_energy_cal_cm2", 7.5, unit="cal/cm2", producer="solver:arcflash", upstream_digests=["sha256:s1"], trust_level="derived")
+  mdict = manifest.to_dict()
+
+  # Forged SRC water-hammer surge (agent lies 40 kPa vs derived 185 kPa)
+  src_out = src_dynamics_and_piping_study(
+    {
+      "schema_version": 1,
+      "kind": "src-dynamics-piping-input",
+      "domain": "src",
+      "scope": "s",
+      "baseline": "b",
+      "frame": "f",
+      "complete": True,
+      "water_hammer_events": [
+        {"id": "EV-1", "moc_peak_surge_kpa": 40.0, "pipe_cross_area_m2": 0.0314, "support_dynamic_rating_kn": 5.0}
+      ],
+    },
+    derivation_manifest=mdict,
+    strict_derived=True,
+  )
+  assert src_out["status"] == "fail"
+  assert any(v["rule"] == "TRUST-SELF-REPORT-001" for v in src_out["violations"])
+
+  # Forged EEO-PI resistance
+  pi_out = eeo_power_integrity_study(
+    {
+      "schema_version": 1,
+      "kind": "eeo-power-integrity-input",
+      "domain": "eeo",
+      "scope": "s",
+      "baseline": "b",
+      "frame": "f",
+      "complete": True,
+      "pi_buses": [
+        {
+          "id": "BUS-1",
+          "v_nominal_v": 800.0,
+          "v_min_allowed_v": 720.0,
+          "branch_resistance_ohm": 0.0001,  # forged!
+          "branch_inductance_h": 1e-6,
+          "step_current_a": 100.0,
+          "di_dt_a_per_s": 10000.0,
+        }
+      ],
+    },
+    derivation_manifest=mdict,
+    strict_derived=True,
+  )
+  assert pi_out["status"] == "fail"
+  assert any(v["rule"] == "TRUST-SELF-REPORT-001" for v in pi_out["violations"])
+
+  # GRC missing manifest under strict_derived -> indeterminate
+  grc_doc = json.loads((ROOT / "examples" / "aidc-6domain-signoff" / "src" / "grc-study.json").read_text(encoding="utf-8"))
+  grc_out = grc_routing_and_service_study(grc_doc, derivation_manifest=None, strict_derived=True)
+  assert grc_out["status"] == "indeterminate"
+  assert any(u["reason"] == "MISSING-DERIVATION-CHAIN" for u in grc_out["unresolved"])
+
+  # EEO interconnect missing manifest under strict_derived -> indeterminate
+  cat = json.loads((ROOT / "examples" / "aidc-6domain-signoff" / "src" / "eeo-catalog.json").read_text(encoding="utf-8"))
+  topo = json.loads((ROOT / "examples" / "aidc-6domain-signoff" / "src" / "eeo-topology.json").read_text(encoding="utf-8"))
+  ic_out = eeo_interconnect_study(cat, topo, derivation_manifest=None, strict_derived=True)
+  assert ic_out["status"] == "indeterminate"
+  assert any(u["reason"] == "MISSING-DERIVATION-CHAIN" for u in ic_out["unresolved"])
+
+  # AIDC safety forged incident energy rejected
+  saf_out = aidc_safety_study(
+    {
+      "schema_version": 1,
+      "kind": "aidc-safety-input",
+      "domain": "multi",
+      "scope": "s",
+      "baseline": "b",
+      "frame": "f",
+      "complete": True,
+      "electrical_nodes": [
+        {
+          "id": "ARC-1",
+          "current_kind": "ac",
+          "incident_energy_cal_cm2": 1.2,  # forged vs 7.5
+          "ppe_rating_cal_cm2": 8.0,
+        }
+      ],
+    },
+    derivation_manifest=mdict,
+    strict_derived=True,
+  )
+  assert saf_out["status"] == "fail"
+  assert any(v["rule"] == "TRUST-SELF-REPORT-001" for v in saf_out["violations"])
+
+
+def test_moc_to_src_coupling_in_strict_derived_pipeline():
+  compile_and_verify_derived_design, _, _, _, _ = _domain_rc()
+  design = _load_s2_design()
+  design["moc_hotswap"] = {
+    "concurrency": 1,
+    "dripless_uqd": True,
+    "tank_precharge_kpa": 185.0,
+    "header_dn_mm": 200,
+    "support_dynamic_rating_kn": 25.0,
+  }
+  res_pass = compile_and_verify_derived_design(design, base_dir=ROOT, strict_derived=True)
+  assert res_pass["status"] == "pass", res_pass["violations"]
+  assert "moc_hotswap" in res_pass["domain_results"]
+  assert "src" in res_pass["domain_results"]
+  assert "water_hammer_events[TCS-HEADER-MOC-SURGE].moc_peak_surge_kpa" in res_pass["derivation_manifest"]["records"]
+
+  # Undersized pipe support rating must fail SRC-FSI-HAMMER-001 driven by real 1D MOC surge
+  weak = copy.deepcopy(design)
+  weak["moc_hotswap"]["support_dynamic_rating_kn"] = 0.5
+  res_fail = compile_and_verify_derived_design(weak, base_dir=ROOT, strict_derived=True)
+  assert res_fail["status"] == "fail"
+  assert any(v["rule"] == "SRC-FSI-HAMMER-001" for v in res_fail["violations"])
+
+
+def test_tsrc_to_cosim_coupling_propagates_delays_and_rejects_tsrc_violations():
+  from texsys_datacenter.cosim import AidcPlantConfig, DynamicScenario, run_aidc_cosim_scenario
+
+  plant = AidcPlantConfig(name="tsrc-coupled-plant", design_it_liquid_kw=1600.0, buffer_tank_volume_m3=55.0)
+  sc = DynamicScenario(
+    name="outage-tsrc",
+    description="TSRC coupled outage",
+    duration_s=240.0,
+    step_s=1.0,
+    outage_start_s=20.0,
+    outage_duration_s=10.0,
+    genset_sync_s=5.0,
+    chiller_restart_delay_s=10.0,
+    chiller_ramp_s=30.0,
+  )
+  tsrc_ok = {
+    "status": "pass",
+    "scope": "hall-blackstart",
+    "system_digest": "sha256:sys",
+    "procedures_digest": "sha256:proc",
+    "cold_start": {
+      "cycle_nodes": [],
+      "total_ready_s": 50.0,
+      "batches": [{"id": "chiller_restart_batch", "scheduled_start_s": 35.0}],
+    },
+    "genset_steps": {"G1": {"freq_recovery_s": 12.0, "voltage_recovery_s": 10.0}},
+    "fault_recovery": {"actuators": {"V-ISO-1": {"status": "pass", "fail_position": "FO"}}},
+    "violations": [],
+  }
+  rep_ok = run_aidc_cosim_scenario(plant, sc, tsrc_report=tsrc_ok)
+  assert rep_ok["tsrc_coupling"]["coupled"] is True
+  assert rep_ok["tsrc_coupling"]["safety_critical"] is True
+  assert rep_ok["tsrc_coupling"]["derived_genset_sync_s"] == 12.0
+  assert rep_ok["tsrc_coupling"]["derived_chiller_restart_delay_s"] == 38.0
+  assert rep_ok["outage_fsm"]["verification"]["status"] == "pass"
+
+  tsrc_bad = copy.deepcopy(tsrc_ok)
+  tsrc_bad["status"] = "fail"
+  tsrc_bad["cold_start"]["cycle_nodes"] = ["GEN-1", "CH-1"]
+  tsrc_bad["violations"] = [{"rule": "TSRC-FAILSAFE-MISCONFIG", "target": "V-ISO-1"}]
+  rep_bad = run_aidc_cosim_scenario(plant, sc, tsrc_report=tsrc_bad)
+  assert rep_bad["status"] == "fail"
+  assert any("tsrc-blackstart-cycle" in f for f in rep_bad["failures"])
+  assert any("TSRC-FAILSAFE-MISCONFIG" in f for f in rep_bad["failures"])

@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from texsys.derivation import audit_self_reported_fields
 from texsys.evidence import canonical_digest
 
 from .netlist import _text
@@ -276,7 +277,19 @@ def _check_fsi_water_hammer(
   return reports
 
 
-def src_dynamics_and_piping_study(study: dict[str, Any]) -> dict[str, Any]:
+_SRC_PROTECTED_FIELDS = (
+  "moc_peak_surge_kpa",
+  "anchor_shear_demand_kn",
+  "delta_t_k",
+)
+
+
+def src_dynamics_and_piping_study(
+  study: dict[str, Any],
+  *,
+  derivation_manifest: dict[str, Any] | None = None,
+  strict_derived: bool = False,
+) -> dict[str, Any]:
   """Run deterministic SRC vibration isolation, ASCE 7-22 seismic/anchor, ASME B31.3 thermal thrust, and FSI hammer checks."""
   if not isinstance(study, dict) or study.get("schema_version") != 1 or study.get("kind") != "src-dynamics-piping-input":
     raise ValueError("Expected schema_version=1 kind='src-dynamics-piping-input'.")
@@ -290,6 +303,15 @@ def src_dynamics_and_piping_study(study: dict[str, Any]) -> dict[str, Any]:
 
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
+
+  trust_audit = audit_self_reported_fields(
+    study,
+    _SRC_PROTECTED_FIELDS,
+    derivation_manifest,
+    strict=strict_derived,
+  )
+  violations.extend(trust_audit["violations"])
+  unresolved.extend(trust_audit["unresolved"])
 
   vib = study.get("rotating_equipment") or []
   seismic = study.get("seismic_anchors") or []

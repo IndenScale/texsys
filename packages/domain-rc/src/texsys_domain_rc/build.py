@@ -178,7 +178,10 @@ def build_netlist(context):
     operation, documents, sources = _inputs(context)
   except FileNotFoundError as error:
     return TargetResult("indeterminate", diagnostics=({"rule": context.target, "message": str(error)},))
-  result = operation(*documents)
+  if context.target == "domain-rc:derived-6domain-verify":
+    result = operation(*documents, base_dir=context.root)
+  else:
+    result = operation(*documents)
   result["sources"] = sources
   output = context.build_path / (context.output or f"rc/{context.target.split(':')[1]}.json")
   write_json(output, result)

@@ -11,7 +11,7 @@ Integrates:
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import math
 from pathlib import Path
 from typing import Any
@@ -180,15 +180,95 @@ def _load_fraction_at(t: float, sc: DynamicScenario) -> float:
   return sc.initial_load_fraction + (sc.target_load_fraction - sc.initial_load_fraction) * frac
 
 
-def build_outage_recovery_fsm(scenario: DynamicScenario) -> FsmSpec:
+def derive_scenario_from_tsrc(
+  scenario: DynamicScenario,
+  tsrc_report: dict[str, Any],
+) -> tuple[DynamicScenario, dict[str, Any]]:
+  """Propagate verified TSRC cold-start DAG timings and fail-safe findings into a DynamicScenario.
+
+  Guarantees cosim outage delays are never optimistically shorter than the TSRC black-start schedule,
+  and marks the outage FSM provenance as ``derived`` + ``safety_critical=True``.
+  """
+  cold_start = tsrc_report.get("cold_start") or {}
+  genset_steps = tsrc_report.get("genset_steps") or {}
+  fault_recovery = tsrc_report.get("fault_recovery") or {}
+  tsrc_status = str(tsrc_report.get("status") or "indeterminate")
+  tsrc_violations = list(tsrc_report.get("violations") or [])
+  cycle_nodes = list(cold_start.get("cycle_nodes") or [])
+
+  derived_genset_sync_s = scenario.genset_sync_s
+  for g_rep in genset_steps.values():
+    if isinstance(g_rep, dict):
+      f_rec = g_rep.get("freq_recovery_s")
+      v_rec = g_rep.get("voltage_recovery_s")
+      if isinstance(f_rec, (int, float)) and isinstance(v_rec, (int, float)):
+        derived_genset_sync_s = max(derived_genset_sync_s, float(max(f_rec, v_rec)))
+
+  total_ready_s = cold_start.get("total_ready_s")
+  derived_chiller_restart_s = scenario.chiller_restart_delay_s
+  if isinstance(total_ready_s, (int, float)) and total_ready_s > 0:
+    # Cold-start DAG total_ready_s covers genset sync + chiller restart lockout
+    implied_restart_s = max(0.0, float(total_ready_s) - derived_genset_sync_s)
+    derived_chiller_restart_s = max(derived_chiller_restart_s, implied_restart_s)
+
+  for batch in cold_start.get("batches") or []:
+    if isinstance(batch, dict):
+      bid = str(batch.get("id") or "").lower()
+      start_s = batch.get("scheduled_start_s")
+      if ("chiller" in bid or "cooling" in bid) and isinstance(start_s, (int, float)):
+        derived_chiller_restart_s = max(derived_chiller_restart_s, float(start_s))
+
+  derived_failures: list[str] = []
+  if cycle_nodes:
+    derived_failures.append(f"tsrc-blackstart-cycle:{','.join(str(n) for n in cycle_nodes)}")
+  if tsrc_status != "pass":
+    for v in tsrc_violations:
+      rule = v.get("rule", "TSRC-FAIL")
+      target = v.get("target", "tsrc")
+      derived_failures.append(f"tsrc-coupled-violation:{rule}:{target}")
+    if not tsrc_violations:
+      derived_failures.append(f"tsrc-not-passed:{tsrc_status}")
+
+  updated = replace(
+    scenario,
+    genset_sync_s=round(derived_genset_sync_s, 3),
+    chiller_restart_delay_s=round(derived_chiller_restart_s, 3),
+  )
+  provenance = {
+    "coupled": True,
+    "state": "known",
+    "safety_critical": True,
+    "fail_safe_state": "ups-battery-outage",
+    "source": f"tsrc-sequence-study:{tsrc_report.get('scope', 'tsrc')}",
+    "tsrc_status": tsrc_status,
+    "tsrc_system_digest": tsrc_report.get("system_digest"),
+    "tsrc_procedures_digest": tsrc_report.get("procedures_digest"),
+    "derived_genset_sync_s": updated.genset_sync_s,
+    "derived_chiller_restart_delay_s": updated.chiller_restart_delay_s,
+    "cold_start_total_ready_s": total_ready_s,
+    "actuator_count": len((fault_recovery.get("actuators") or {}) if isinstance(fault_recovery, dict) else {}),
+    "failures": derived_failures,
+  }
+  return updated, provenance
+
+
+def build_outage_recovery_fsm(
+  scenario: DynamicScenario,
+  *,
+  tsrc_provenance: dict[str, Any] | None = None,
+) -> FsmSpec:
   """Construct and verify a declarative outage-ride-through recovery FSM for a scenario."""
+  param_state = str(tsrc_provenance.get("state", "known")) if tsrc_provenance else "assumed"
+  param_source = str(tsrc_provenance.get("source", "tsrc-sequence-study")) if tsrc_provenance else "DynamicScenario"
+  safety_critical = bool(tsrc_provenance.get("safety_critical", True)) if tsrc_provenance else False
   payload = {
     "schema_version": 1,
     "kind": "fsm",
     "model": f"aidc-outage-recovery-{scenario.name}",
-    "state": "assumed",
-    "source": "AIDC 市电闪断 -> UPS -> 柴发并机 -> 冷机锁定重启声明式恢复状态机",
-    "safety_critical": False,
+    "state": param_state,
+    "source": param_source if tsrc_provenance else "AIDC 市电闪断 -> UPS -> 柴发并机 -> 冷机锁定重启声明式恢复状态机",
+    "safety_critical": safety_critical,
+    **({"fail_safe_state": str(tsrc_provenance.get("fail_safe_state", "ups-battery-outage"))} if safety_critical else {}),
     "initial_state": "utility-normal",
     "inputs": [
       {"name": "outage_trip", "unit": "1", "type": "boolean", "default": False},
@@ -198,10 +278,10 @@ def build_outage_recovery_fsm(scenario: DynamicScenario) -> FsmSpec:
       {"name": "chiller_permitted", "unit": "1", "type": "boolean", "default": True},
     ],
     "parameters": {
-      "outage_duration_s": {"value": max(0.0, scenario.outage_duration_s), "unit": "s", "state": "assumed", "source": "DynamicScenario"},
-      "genset_sync_s": {"value": max(0.0, scenario.genset_sync_s), "unit": "s", "state": "assumed", "source": "DynamicScenario"},
-      "chiller_restart_delay_s": {"value": max(0.0, scenario.chiller_restart_delay_s), "unit": "s", "state": "assumed", "source": "DynamicScenario"},
-      "chiller_ramp_s": {"value": max(0.0, scenario.chiller_ramp_s), "unit": "s", "state": "assumed", "source": "DynamicScenario"},
+      "outage_duration_s": {"value": max(0.0, scenario.outage_duration_s), "unit": "s", "state": param_state, "source": param_source},
+      "genset_sync_s": {"value": max(0.0, scenario.genset_sync_s), "unit": "s", "state": param_state, "source": param_source},
+      "chiller_restart_delay_s": {"value": max(0.0, scenario.chiller_restart_delay_s), "unit": "s", "state": param_state, "source": param_source},
+      "chiller_ramp_s": {"value": max(0.0, scenario.chiller_ramp_s), "unit": "s", "state": param_state, "source": param_source},
     },
     "states": {
       "utility-normal": {"index": 0, "outputs": {"chiller_permitted": True}},
@@ -288,8 +368,14 @@ def _chiller_availability_at(t: float, sc: DynamicScenario) -> tuple[float, str]
 def run_aidc_cosim_scenario(
   plant: AidcPlantConfig,
   scenario: DynamicScenario,
+  *,
+  tsrc_report: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
   """Execute one coupled multi-grey-box dynamic scenario and return structured sign-off evidence."""
+  tsrc_provenance: dict[str, Any] | None = None
+  if tsrc_report is not None:
+    scenario, tsrc_provenance = derive_scenario_from_tsrc(scenario, tsrc_report)
+
   if not plant.cdus or plant.design_it_liquid_kw <= 0 or scenario.step_s <= 0 or scenario.duration_s <= 0:
     return {
       "scenario": scenario.name,
@@ -343,7 +429,7 @@ def run_aidc_cosim_scenario(
     plant.chiller_staging,
     initial_active=max(1, min(plant.chiller_count, math.ceil(q_it0 / max(1.0, 0.75 * plant.chiller_unit_kw)))),
   )
-  outage_fsm_spec = build_outage_recovery_fsm(scenario)
+  outage_fsm_spec = build_outage_recovery_fsm(scenario, tsrc_provenance=tsrc_provenance)
   outage_fsm_report = verify_fsm(outage_fsm_spec)
   outage_fsm = DeclarativeFsmRuntime(outage_fsm_spec)
 
@@ -574,6 +660,8 @@ def run_aidc_cosim_scenario(
     failures.append(f"chiller-short-cycling:{staging.stage_transitions}>{scenario.max_staging_transitions}")
   if energy_error_pct > 0.5:
     failures.append(f"energy-conservation-error:{energy_error_pct:.4f}%")
+  if tsrc_provenance is not None and tsrc_provenance.get("failures"):
+    failures.extend(tsrc_provenance["failures"])
 
   status = "fail" if failures else "pass"
   summary = {
@@ -608,6 +696,7 @@ def run_aidc_cosim_scenario(
       "final_state": outage_fsm.current_state,
       "transitions": outage_fsm.trace,
     },
+    **({"tsrc_coupling": tsrc_provenance} if tsrc_provenance is not None else {}),
     **({
       "mpc_summary": {
         "model": mpc_solver.spec.model,

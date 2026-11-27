@@ -291,7 +291,7 @@ def test_schema_export_and_mcp_ide_sync(tmp_path: Path) -> None:
   res = runner.invoke(app, ["schema", "export", "-o", str(out_dir), "--json"])
   assert res.exit_code == 0, res.output
   payload = json.loads(res.output)
-  assert len(payload["written"]) == 9
+  assert len(payload["written"]) == 10
   for name in (
     "sdl.schema.json",
     "placement.schema.json",
@@ -299,6 +299,7 @@ def test_schema_export_and_mcp_ide_sync(tmp_path: Path) -> None:
     "intent.schema.json",
     "ir.schema.json",
     "requirements.schema.json",
+    "signoff-deck.schema.json",
     "fsm.schema.json",
     "control-graph.schema.json",
     "mpc.schema.json",

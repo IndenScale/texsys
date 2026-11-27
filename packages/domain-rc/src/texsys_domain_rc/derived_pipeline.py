@@ -449,12 +449,17 @@ def compile_and_verify_derived_design(
     pi_buses = []
     for bid, b_res in elec_sol["buses"].items():
       base_v = float(b_res["base_kv"]) * 1000.0
+      r_ohm = 0.002
+      l_h = 1.0e-6
+      manifest.record(f"pi_buses[{bid}].v_nominal_v", base_v, unit="V", producer="solver:electrical", upstream_digests=[elec_digest, design_digest], trust_level="derived")
+      manifest.record(f"pi_buses[{bid}].branch_resistance_ohm", r_ohm, unit="Ohm", producer="solver:electrical", upstream_digests=[elec_digest, design_digest], trust_level="derived")
+      manifest.record(f"pi_buses[{bid}].branch_inductance_h", l_h, unit="H", producer="solver:electrical", upstream_digests=[elec_digest, design_digest], trust_level="derived")
       pi_buses.append({
         "id": bid,
         "v_nominal_v": base_v,
         "v_min_allowed_v": base_v * 0.90,
-        "branch_resistance_ohm": 0.002,
-        "branch_inductance_h": 1.0e-6,
+        "branch_resistance_ohm": r_ohm,
+        "branch_inductance_h": l_h,
         "step_current_a": 120.0,
         "di_dt_a_per_s": 24000.0,
       })
@@ -471,7 +476,12 @@ def compile_and_verify_derived_design(
       "hpr_v2_shelves": [],
       "eol_bonding_grids": [],
     }
-    domain_results["eeo_power_integrity"] = eeo_power_integrity_study(eeo_pi_input)
+    manifest_dict = manifest.to_dict()
+    domain_results["eeo_power_integrity"] = eeo_power_integrity_study(
+      eeo_pi_input,
+      derivation_manifest=manifest_dict,
+      strict_derived=strict_derived,
+    )
 
   # TSRC derived from PDK startup_s
   tsrc_design = design_doc.get("tsrc_design")
@@ -496,8 +506,99 @@ def compile_and_verify_derived_design(
 
   if isinstance(design_doc.get("grc_study"), dict):
     domain_results["grc"] = grc_routing_and_service_study(design_doc["grc_study"])
+
+  # FRC(1D MOC) -> SRC FSI water-hammer thrust coupling
+  moc_cfg = design_doc.get("moc_hotswap")
+  moc_res: dict[str, Any] | None = None
+  moc_digest: str | None = None
+  if isinstance(moc_cfg, dict):
+    from texsys_datacenter.moc_hotswap import run_hotswap_moc
+
+    moc_res = run_hotswap_moc(
+      concurrency=int(moc_cfg.get("concurrency", 1)),
+      dripless_uqd=bool(moc_cfg.get("dripless_uqd", True)),
+      tank_precharge_kpa=float(moc_cfg.get("tank_precharge_kpa", 185.0)),
+      header_length_m=float(moc_cfg["header_length_m"]) if moc_cfg.get("header_length_m") is not None else None,
+      header_dn_mm=int(moc_cfg["header_dn_mm"]) if moc_cfg.get("header_dn_mm") is not None else None,
+      private_mode=bool(moc_cfg.get("private_mode", False)),
+    )
+    moc_digest = canonical_digest(moc_res)
+    manifest.upstream_digests["moc_hotswap"] = moc_digest
+    domain_results["moc_hotswap"] = {
+      "status": "pass" if moc_res["passed"] else "fail",
+      **moc_res,
+      "violations": [
+        {"rule": "FRC-MOC-SURGE-001", "domain": "FRC", "target": "moc_hotswap", "message": str(f)}
+        for f in (moc_res.get("failures") or [])
+      ],
+      "unresolved": [],
+    }
+
   if isinstance(design_doc.get("src_study"), dict):
-    domain_results["src"] = src_dynamics_and_piping_study(design_doc["src_study"])
+    import copy
+
+    src_doc = copy.deepcopy(design_doc["src_study"])
+    src_strict = False
+    if moc_res is not None and moc_digest is not None:
+      nominal_kpa = float((moc_cfg or {}).get("nominal_supply_pressure_kpa_g", 220.0))
+      surge_kpa = round(max(0.0, float(moc_res["max_pressure_kpa"]) - nominal_kpa), 3)
+      for ev in src_doc.get("water_hammer_events") or []:
+        if isinstance(ev, dict) and ev.get("derive_from_moc", True):
+          eid = str(ev.get("id") or "MOC-EVENT")
+          ev["moc_peak_surge_kpa"] = surge_kpa
+          manifest.record(
+            f"water_hammer_events[{eid}].moc_peak_surge_kpa",
+            surge_kpa,
+            unit="kPa",
+            producer="solver:1d-moc",
+            upstream_digests=[moc_digest, design_digest],
+            trust_level="derived",
+          )
+          src_strict = strict_derived
+    manifest_dict = manifest.to_dict()
+    domain_results["src"] = src_dynamics_and_piping_study(
+      src_doc,
+      derivation_manifest=manifest_dict if src_strict else None,
+      strict_derived=src_strict,
+    )
+  elif moc_res is not None and moc_digest is not None and isinstance(moc_cfg, dict) and moc_cfg.get("support_dynamic_rating_kn") is not None:
+    nominal_kpa = float(moc_cfg.get("nominal_supply_pressure_kpa_g", 220.0))
+    surge_kpa = round(max(0.0, float(moc_res["max_pressure_kpa"]) - nominal_kpa), 3)
+    dn_m = float(moc_cfg.get("header_dn_mm", 200)) / 1000.0
+    area_m2 = round(math.pi * (0.5 * dn_m) ** 2, 6)
+    eid = str(moc_cfg.get("event_id") or "TCS-HEADER-MOC-SURGE")
+    manifest.record(
+      f"water_hammer_events[{eid}].moc_peak_surge_kpa",
+      surge_kpa,
+      unit="kPa",
+      producer="solver:1d-moc",
+      upstream_digests=[moc_digest, design_digest],
+      trust_level="derived",
+    )
+    src_auto = {
+      "schema_version": 1,
+      "kind": "src-dynamics-piping-input",
+      "domain": "src",
+      "scope": scope,
+      "baseline": baseline,
+      "frame": frame,
+      "complete": True,
+      "water_hammer_events": [
+        {
+          "id": eid,
+          "moc_peak_surge_kpa": surge_kpa,
+          "pipe_cross_area_m2": area_m2,
+          "support_dynamic_rating_kn": float(moc_cfg["support_dynamic_rating_kn"]),
+          "elbow_factor": float(moc_cfg.get("elbow_factor", 1.414)),
+        }
+      ],
+    }
+    manifest_dict = manifest.to_dict()
+    domain_results["src"] = src_dynamics_and_piping_study(
+      src_auto,
+      derivation_manifest=manifest_dict,
+      strict_derived=strict_derived,
+    )
   if isinstance(design_doc.get("eeo_interconnect"), dict):
     ic = design_doc["eeo_interconnect"]
     domain_results["eeo_interconnect"] = eeo_interconnect_study(ic["catalog"], ic["topology"])

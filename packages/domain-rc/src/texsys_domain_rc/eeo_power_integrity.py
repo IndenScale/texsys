@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from texsys.derivation import audit_self_reported_fields
 from texsys.evidence import canonical_digest
 
 from .netlist import _text
@@ -229,7 +230,20 @@ def _check_bonding_eol(
   return reports
 
 
-def eeo_power_integrity_study(study: dict[str, Any]) -> dict[str, Any]:
+_EEO_PI_PROTECTED_FIELDS = (
+  "v_nominal_v",
+  "branch_resistance_ohm",
+  "branch_inductance_h",
+  "z_eol_ohm",
+)
+
+
+def eeo_power_integrity_study(
+  study: dict[str, Any],
+  *,
+  derivation_manifest: dict[str, Any] | None = None,
+  strict_derived: bool = False,
+) -> dict[str, Any]:
   """Run deterministic EEO-RC Power Integrity, 800V Mt. Diablo, HPR V2 ripple, and EOL bonding checks."""
   if not isinstance(study, dict) or study.get("schema_version") != 1 or study.get("kind") != "eeo-power-integrity-input":
     raise ValueError("Expected schema_version=1 kind='eeo-power-integrity-input'.")
@@ -243,6 +257,15 @@ def eeo_power_integrity_study(study: dict[str, Any]) -> dict[str, Any]:
 
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
+
+  trust_audit = audit_self_reported_fields(
+    study,
+    _EEO_PI_PROTECTED_FIELDS,
+    derivation_manifest,
+    strict=strict_derived,
+  )
+  violations.extend(trust_audit["violations"])
+  unresolved.extend(trust_audit["unresolved"])
 
   pi_nodes = study.get("pi_buses") or []
   hvdc_racks = study.get("hvdc_800v_racks") or []

@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from texsys.derivation import audit_self_reported_fields
 from texsys.evidence import canonical_digest
 
 from .netlist import _text
@@ -298,7 +299,19 @@ def _check_rotated_transits(
   return reports
 
 
-def grc_routing_and_service_study(study: dict[str, Any]) -> dict[str, Any]:
+_GRC_PROTECTED_FIELDS = (
+  "min_bend_radius_m",
+  "pathway_fill_ratio",
+  "actual_clearance_m",
+)
+
+
+def grc_routing_and_service_study(
+  study: dict[str, Any],
+  *,
+  derivation_manifest: dict[str, Any] | None = None,
+  strict_derived: bool = False,
+) -> dict[str, Any]:
   """Run deterministic extended GRC checks for routing, tray fill, service envelopes, live expansion, and rotation."""
   if not isinstance(study, dict) or study.get("schema_version") != 1 or study.get("kind") != "grc-routing-and-service-input":
     raise ValueError("Expected schema_version=1 kind='grc-routing-and-service-input'.")
@@ -312,6 +325,15 @@ def grc_routing_and_service_study(study: dict[str, Any]) -> dict[str, Any]:
 
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
+
+  trust_audit = audit_self_reported_fields(
+    study,
+    _GRC_PROTECTED_FIELDS,
+    derivation_manifest,
+    strict=strict_derived,
+  )
+  violations.extend(trust_audit["violations"])
+  unresolved.extend(trust_audit["unresolved"])
 
   cable_routes = study.get("cable_routes") or []
   trays = study.get("pathway_trays") or []

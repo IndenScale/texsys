@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from texsys.derivation import audit_self_reported_fields
 from texsys.evidence import canonical_digest
 
 from .netlist import _text
@@ -730,7 +731,20 @@ def _check_laser_safety_and_ber(
   return out
 
 
-def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) -> dict[str, Any]:
+_EEO_IC_PROTECTED_FIELDS = (
+  "length_m",
+  "insertion_loss_db",
+  "measured_pre_fec_ber",
+)
+
+
+def eeo_interconnect_study(
+  catalog: dict[str, Any],
+  topology: dict[str, Any],
+  *,
+  derivation_manifest: dict[str, Any] | None = None,
+  strict_derived: bool = False,
+) -> dict[str, Any]:
   """Verify Scale-Up, Scale-Out and Scale-Across EEO-RC rules and compute TRC/GRC exports."""
   frame, baseline = _validate_header(catalog, "eeo-interconnect-catalog")
   topo_frame, topo_baseline = _validate_header(topology, "eeo-interconnect-topology")
@@ -748,6 +762,15 @@ def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) ->
 
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
+  if strict_derived:
+    trust_audit = audit_self_reported_fields(
+      topology,
+      _EEO_IC_PROTECTED_FIELDS,
+      derivation_manifest,
+      strict=True,
+    )
+    violations.extend(trust_audit["violations"])
+    unresolved.extend(trust_audit["unresolved"])
   trc_power_w: dict[str, float] = {}
   grc_bundles: dict[str, dict[str, Any]] = {}
   skew_groups: dict[str, list[tuple[str, float]]] = {}

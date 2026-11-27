@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from texsys.derivation import audit_self_reported_fields
 from texsys.evidence import canonical_digest
 
 from .netlist import _text
@@ -412,7 +413,19 @@ def _check_heavy_transit_and_wheel_loads(
   return reports
 
 
-def aidc_safety_study(study: dict[str, Any]) -> dict[str, Any]:
+_SAFETY_PROTECTED_FIELDS = (
+  "incident_energy_cal_cm2",
+  "prospective_isc_ka",
+  "installed_vent_area_m2",
+)
+
+
+def aidc_safety_study(
+  study: dict[str, Any],
+  *,
+  derivation_manifest: dict[str, Any] | None = None,
+  strict_derived: bool = False,
+) -> dict[str, Any]:
   """Run deterministic multi-domain AIDC red-team safety checks."""
   if not isinstance(study, dict) or study.get("schema_version") != 1 or study.get("kind") != "aidc-safety-input":
     raise ValueError("Expected schema_version=1 kind='aidc-safety-input'.")
@@ -426,6 +439,15 @@ def aidc_safety_study(study: dict[str, Any]) -> dict[str, Any]:
 
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
+
+  trust_audit = audit_self_reported_fields(
+    study,
+    _SAFETY_PROTECTED_FIELDS,
+    derivation_manifest,
+    strict=strict_derived,
+  )
+  violations.extend(trust_audit["violations"])
+  unresolved.extend(trust_audit["unresolved"])
 
   checks = {
     "liquid_containment": _check_liquid_containment(study.get("liquid_zones") or [], violations, unresolved),
