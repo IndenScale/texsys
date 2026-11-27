@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "tsrc-system",
+  "domain": "tsrc",
+  "baseline": "AIDC-6D-R1",
+  "frame": "Hall1",
+  "buses": {
+    "GEN-BUS-A": { "max_step_kw": 650.0, "max_total_kw": 2500.0 }
+  },
+  "boot_nodes": [
+    { "id": "GENSET-1", "prerequisites": [], "startup_s": 10.0, "peak_inrush_kw": 0.0, "steady_kw": 0.0, "power_bus": "GEN-BUS-A" },
+    { "id": "PLC-CTRL", "prerequisites": ["GENSET-1"], "startup_s": 4.0, "peak_inrush_kw": 8.0, "steady_kw": 5.0, "power_bus": "GEN-BUS-A" },
+    { "id": "CDU-PUMP-1", "prerequisites": ["PLC-CTRL"], "startup_s": 8.0, "peak_inrush_kw": 220.0, "steady_kw": 85.0, "power_bus": "GEN-BUS-A" }
+  ],
+  "actuators": {
+    "TCS-ISOL-VALVE": { "fail_position": "FO", "required_fail_positions": ["FO", "FL"] },
+    "BRANCH-BYPASS-VALVE": { "fail_position": "FL", "previous_position": "open", "required_fail_positions": ["FL"] }
+  },
+  "forbidden_states": [
+    { "id": "UNSAFE-LOTO", "match": { "valve_open": true, "loto_engaged": true }, "message": "Isolation valve opened under LOTO." }
+  ]
+}

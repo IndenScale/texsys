@@ -14,13 +14,17 @@ MODULES_ROOT = PACKAGE_ROOT / "src" / "library" / "modules"
 OCP_PORT_KINDS: dict[str, str] = {
   "ac-power": "三相或单相交流供电接口（OCP 设施母线/机柜 PDU/UPS 端口）",
   "dc-48v-busbar": "OCP ORv3 48V/50V 直流盲插母排汇流接口",
+  "dc-800v-bipolar": "OCP Mt. Diablo ±400V / 800V 直流双极母排与解耦配电接口",
   "tcs": "OCP ACS 技术冷却水（TCS）一次/机柜级供回液接口",
   "tcs-bmqc": "OCP ACS UQD/BMQC 盲插快接支路液冷接口",
+  "tcs-uqd04": "OCP UQD Design Spec v2.0.0 04 号通用快换液冷接头接口",
   "fws": "OCP DCF 设施冷却水（FWS）供回水接口",
   "room-air": "机房冷热通道残余风冷换气接口",
   "rack-mount-ou": "OCP ORv3 21英寸（538 mm）/ 48 mm OU 导轨装配接口",
   "ethernet-400g-plane": "AI 算力东西向高速互联平面端口",
   "ethernet-800g-spine": "上行 Spine 交换网络端口",
+  "optical-cpo-800g": "CPO 共封装光学 800G 硅光引擎互连端口",
+  "els-laser-supply": "CPO 外部光源模块（ELSFP）保偏光纤供光接口",
   "ethernet-100g-oob": "带外管理上行接口",
   "signal": "电源框/BBU 管理与告警遥测信号接口",
   "control-signal": "CDU/歧管/托盘压差闭环与安全联锁控制信号接口",
@@ -86,6 +90,26 @@ OCP_SPEC_CATALOG: dict[str, dict[str, str]] = {
     "spec": "OCP Data Center Facility (DCF) Liquid-Cooled Modular IT Pod Reference",
     "revision": "Rev 1.0",
     "category": "Data Center Facility / Composite Pod",
+  },
+  "ocp-uqd04-v2-coupler": {
+    "spec": "OCP Design Specification Universal Quick Disconnect (UQD) v2.0.0",
+    "revision": "v2.0.0 (2026-10)",
+    "category": "Cooling Environments / Fluid Coupler",
+  },
+  "orv3-bmqc-blind-mate-coupler": {
+    "spec": "OCP ORv3 Blind Mate Quick Connector Specification",
+    "revision": "Rev 1.0 (2024-06)",
+    "category": "Cooling Environments / Blind-Mate Coupler",
+  },
+  "orv3-hpr-v2-power-shelf-72kw": {
+    "spec": "OCP Open Rack v3 HPR V2 72 kW Power Shelf Specification",
+    "revision": "v1.0.0 (2026-06)",
+    "category": "Rack & Power / High-Density AC-DC Rectifier",
+  },
+  "ocp-mt-diablo-power-rack-800vdc": {
+    "spec": "OCP Mt. Diablo Disaggregated Power Rack Specification",
+    "revision": "v1.0.0 (2026-10)",
+    "category": "Rack & Power / ±400V / 800V HVDC Sidecar",
   },
 }
 

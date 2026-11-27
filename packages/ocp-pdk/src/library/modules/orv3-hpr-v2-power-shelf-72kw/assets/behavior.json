@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "ocp-orv3-hpr-v2-72kw-rectifier",
+  "parameters": {
+    "rated_dc_kw": "kW",
+    "output_voltage_v": "V",
+    "psu_count": "count"
+  },
+  "method": "三相交流整流至 50V DC (最大 2000A)，输出效率与热耗。",
+  "limitations": "瞬态脉动与纹波带宽须结合母排寄生电感与 PI 模型校验。"
+}

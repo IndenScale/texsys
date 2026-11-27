@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "domain": "orv3-hpr-v2-and-hvdc",
+  "spec": "OCP ORv3 HPR V2, Mt. Diablo ±400V/800V DC & NVIDIA AI Factory EDPp",
+  "revision": "2026-10",
+  "rules": {
+    "OCP-HPRV2-PWR-001": {
+      "clause": "OCP ORv3 HPR V2 72 kW Power Shelf §5.2 Output Voltage & Ripple",
+      "title": "ORv3 HPR V2 72 kW 电源框稳态输出纹波（<500 mVpp @ 20 MHz 带宽）",
+      "limits": {
+        "nominal_dc_v": 50.0,
+        "max_ripple_mvpp_exclusive": 500.0,
+        "min_measurement_bandwidth_mhz": 20.0
+      },
+      "quote": "ORv3 HPR V2 72 kW power shelf shall maintain <500 mV peak-to-peak output ripple under steady resistive load measured with >=20 MHz bandwidth."
+    },
+    "OCP-MTDIABLO-001": {
+      "clause": "OCP Mt. Diablo v1.0.0 Table 4 & §8.1 Bipolar ±400V/800V DC & Grounding",
+      "title": "Mt. Diablo ±400V/800V 直流空满载电压窗口与 COM/PE 接地配置",
+      "limits": {
+        "no_load_rail_to_com_v": 410.0,
+        "no_load_diff_v": 820.0,
+        "full_load_rail_to_com_v": 400.0,
+        "full_load_diff_v": 800.0,
+        "voltage_tolerance_pct": 0.5
+      },
+      "quote": "Mt. Diablo disaggregated power rack operates at +410/-410 V (820 V diff) no-load and +400/-400 V (800 V diff) full-load to COM within +/-0.5% steady-state band (Table 4)."
+    },
+    "OCP-MTDIABLO-002": {
+      "clause": "OCP Mt. Diablo v1.0.0 §7.3.3 3 ms Transient Settling & Hold-Up",
+      "title": "Mt. Diablo 3 ms 暂态电压整定与电容/BBU 维持能力",
+      "limits": {
+        "max_settling_time_ms": 3.0,
+        "min_hold_up_ratio": 1.0
+      },
+      "quote": "Output rails shall settle within the defined transient band in <= 3.0 ms under specified load-step test conditions."
+    },
+    "OCP-NV-EDPP-001": {
+      "clause": "NVIDIA AI Factory RA & OCP DCF EDPp Provisioning",
+      "title": "NVIDIA 集群峰值功耗（EDPp）母线裕度与功率平滑（Power Smoothing）",
+      "limits": {
+        "min_busway_to_edpp_ratio": 1.0
+      },
+      "quote": "Busway provisioning shall cover rack EDPp peak demand and power-smoothing firmware/telemetry provenance shall be explicitly verified."
+    }
+  }
+}

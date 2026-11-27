@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "kind": "eeo-interconnect-topology",
+  "domain": "eeo",
+  "baseline": "AIDC-6D-R1",
+  "frame": "Hall1",
+  "scope": "hall1-fabric",
+  "complete": true,
+  "links": [
+    {
+      "id": "cpo-link-1",
+      "tier": "scale-up",
+      "media_type": "cpo",
+      "src": { "device_id": "RACK-01", "port_id": "rubin-cpo-lane", "transceiver_id": "800G-CPO-OE" },
+      "dst": { "device_id": "SW-CPO-01", "port_id": "sn6800-cpo-lane", "transceiver_id": "800G-CPO-OE" },
+      "cpo_engine": {
+        "optical_engine_id": "OE-N01",
+        "engine_power_w": 18.0,
+        "els_id": "ELS-RACK-01A",
+        "els_power_w": 24.0,
+        "host_electrical_il_db": 4.2,
+        "max_host_electrical_il_db": 6.5
+      },
+      "laser_safety": {
+        "laser_class": "1M",
+        "accessible_location": true,
+        "open_connector_state": true,
+        "apr_enabled": true,
+        "max_accessible_power_mw": 20.0,
+        "post_apr_accessible_power_mw": 8.0,
+        "ael_mw": 10.0
+      },
+      "ber_test": {
+        "fec_threshold": 2.4e-4,
+        "tested_bits_n": 1.0e11,
+        "errors_observed": 0,
+        "correlated_burst_detected": false
+      },
+      "segments": [
+        { "kind": "patch_cord", "fiber_media": "OS2", "polish": "APC", "length_m": 15.0, "attenuation_db_per_km": 0.35, "connector_loss_db": 0.5 }
+      ]
+    },
+    {
+      "id": "cpo-link-2",
+      "tier": "scale-up",
+      "media_type": "cpo",
+      "src": { "device_id": "RACK-01", "port_id": "rubin-cpo-lane", "transceiver_id": "800G-CPO-OE" },
+      "dst": { "device_id": "SW-CPO-01", "port_id": "sn6800-cpo-lane", "transceiver_id": "800G-CPO-OE" },
+      "cpo_engine": {
+        "optical_engine_id": "OE-N01",
+        "engine_power_w": 18.0,
+        "els_id": "ELS-RACK-01A",
+        "els_power_w": 24.0,
+        "host_electrical_il_db": 4.4,
+        "max_host_electrical_il_db": 6.5
+      },
+      "segments": [
+        { "kind": "patch_cord", "fiber_media": "OS2", "polish": "APC", "length_m": 15.0, "attenuation_db_per_km": 0.35, "connector_loss_db": 0.5 }
+      ]
+    },
+    {
+      "id": "dci-across-1",
+      "tier": "scale-across",
+      "src": { "device_id": "DCI-01", "port_id": "dci-port-a", "transceiver_id": "400G-ZR-PLUS" },
+      "dst": { "device_id": "DCI-02", "port_id": "dci-port-b", "transceiver_id": "400G-ZR-PLUS" },
+      "bidirectional": true,
+      "channel_freq_thz": 193.1,
+      "slot_width_ghz": 75.0,
+      "max_rtt_us": 600.0,
+      "srlg_ids": ["MMR-A"],
+      "srlg_complete": true,
+      "segments": [
+        { "kind": "fiber", "fiber_media": "OS2", "polish": "APC", "length_m": 40000.0, "attenuation_db_per_km": 0.22, "span_osnr_db": 26.0, "cd_compensation_ps_nm": 0.0, "pmd_ps": 1.0 }
+      ]
+    }
+  ]
+}

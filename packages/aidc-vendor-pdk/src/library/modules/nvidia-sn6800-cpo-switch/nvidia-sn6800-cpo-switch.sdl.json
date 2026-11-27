@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "root": "NvidiaSn6800CpoSwitch",
+  "components": {
+    "NvidiaSn6800CpoSwitch": {
+      "ports": {
+        "dc_48v_in": {
+          "direction": "in",
+          "kind": "dc-48v-busbar",
+          "max_connections": 1
+        },
+        "tcs_supply": {
+          "direction": "in",
+          "kind": "tcs",
+          "max_connections": 1
+        },
+        "tcs_return": {
+          "direction": "out",
+          "kind": "tcs",
+          "max_connections": 1
+        },
+        "cpo_ports_800g": {
+          "direction": "inout",
+          "kind": "optical-cpo-800g",
+          "max_connections": 512
+        },
+        "els_laser_in": {
+          "direction": "in",
+          "kind": "els-laser-supply",
+          "max_connections": 64
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "NVIDIA Spectrum-X Photonics SN6800-LD Public Architecture (2025-2026)",
+        "parameters": {
+          "total_800g_ports": {
+            "value": 512,
+            "unit": "count",
+            "state": "known",
+            "source": "NVIDIA Spectrum-X SN6800-LD"
+          },
+          "optical_engine_count": {
+            "value": 16,
+            "unit": "count",
+            "state": "known",
+            "source": "NVIDIA Spectrum-X Photonics"
+          },
+          "els_module_count": {
+            "value": 64,
+            "unit": "count",
+            "state": "known",
+            "source": "NVIDIA Spectrum-X SN6800-LD"
+          },
+          "typical_power_kw": {
+            "value": 6.4,
+            "unit": "kW",
+            "state": "known",
+            "source": "NVIDIA Spectrum-X Photonics 3.5x power saving vs pluggable"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+schema_version = 1
+name = "NVIDIA Quantum-X800 Q3450-LD 144x800G InfiniBand 交换机"
+version = "0.1.0"
+entry = "nvidia-quantum-x800-q3450-switch.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "NVIDIA Quantum-X800 Silicon Photonics Public Product Spec (2025-2026)"
+fidelity = "4OU 液冷 Quantum-X800 InfiniBand 交换机包络"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "NVIDIA Quantum-X800 Silicon Photonics Public Product Spec (2025-2026)"
+fidelity = "Q3450-LD 144x800G IB 交换机符号"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "NVIDIA Quantum-X800 Silicon Photonics Public Product Spec (2025-2026)"
+fidelity = "144x800G InfiniBand (115.2 Tbps)、独立 IB 协议剖面与 25-45 degC 液冷"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "NVIDIA Quantum-X800 Silicon Photonics Public Product Spec (2025-2026)"
+fidelity = "Quantum-X800 功耗与液冷排热模型"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "NVIDIA Quantum-X800 Silicon Photonics Public Product Spec (2025-2026)"
+fidelity = "(active_port_fraction, tcs_supply_c) 功耗与液冷流量曲线"
+
+[port_bindings.dc_48v_in]
+geometry = "/Module/Ports/dc_48v_in"
+symbol = "port-dc_48v_in"
+
+[port_bindings.tcs_supply]
+geometry = "/Module/Ports/tcs_supply"
+symbol = "port-tcs_supply"
+
+[port_bindings.tcs_return]
+geometry = "/Module/Ports/tcs_return"
+symbol = "port-tcs_return"
+
+[port_bindings.ib_ports_800g]
+geometry = "/Module/Ports/ib_ports_800g"
+symbol = "port-ib_ports_800g"
+
+[port_bindings.els_laser_in]
+geometry = "/Module/Ports/els_laser_in"
+symbol = "port-els_laser_in"

@@ -1,0 +1,29 @@
+schema_version = 1
+manifest_digest = "sha256:9deddfcb251a60294f0e23719b903fc126a0b555dd41310f511f84d8801e54ef"
+
+[[packages]]
+name = "domain-rc"
+version = "0.1.0"
+source = "path"
+path = "../../packages/domain-rc"
+digest = "sha256:d19dc1919852dd132086ce2e73be49694d06bbd48acdb3fca5624123a2f7e993"
+direct = true
+dependencies = []
+
+[[packages]]
+name = "ocp-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../packages/ocp-pdk"
+digest = "sha256:f7841c27abd230dd75811dd768b6eabbd705cecd42685cbd6511b5892b42465d"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "ocp-standards"
+version = "0.1.0"
+source = "path"
+path = "../../packages/ocp-standards"
+digest = "sha256:e2a727591fdb9086d60e30d7bc27247960bc244be9aa1f3023fa416cab5ebc0a"
+direct = true
+dependencies = ["domain-rc", "ocp-pdk"]

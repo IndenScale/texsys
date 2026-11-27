@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -39,12 +40,16 @@ def test_ocp_pdk_loads_all_12_multi_view_modules_and_rejects_out_of_range():
     "ocp-cdu-inrow-1mw",
     "ocp-compute-tray-1ou-lc",
     "ocp-dcf-modular-it-pod",
+    "ocp-mt-diablo-power-rack-800vdc",
     "ocp-orv3-liquid-rack-assembly",
     "ocp-uqd-bmqc-coupler",
+    "ocp-uqd04-v2-coupler",
     "orv3-bbu-shelf-15kw",
+    "orv3-bmqc-blind-mate-coupler",
     "orv3-busbar-48v-hpr",
     "orv3-frame-48ou",
     "orv3-hpr-frame-48ou",
+    "orv3-hpr-v2-power-shelf-72kw",
     "orv3-power-shelf-33kw",
     "orv3-rack-manifold-bmqc",
   )
@@ -59,6 +64,15 @@ def test_ocp_pdk_loads_all_12_multi_view_modules_and_rejects_out_of_range():
     assert mod.liberty.state == "calibrated-reference"
     assert mod.specification is not None
     assert mod.specification["state"] == "calibrated-reference"
+    svg_path = OCP_PDK_ROOT / "src" / "library" / "modules" / slug / "assets" / "symbol.svg"
+    ET.fromstring(svg_path.read_text(encoding="utf-8"))
+
+  hpr_v2 = load_ocp_module("orv3-hpr-v2-power-shelf-72kw")
+  assert hpr_v2.specification is not None
+  assert hpr_v2.specification["envelope_m"][2] == pytest.approx(0.048)
+  assert hpr_v2.specification["properties"]["installed_dc_kw"] == 72.0
+  assert hpr_v2.specification["properties"]["n_plus_1_dc_kw"] == 60.0
+  assert "measured_ripple_mvpp" not in hpr_v2.specification["properties"]
 
   rack = load_ocp_module("ocp-orv3-liquid-rack-assembly")
   ev_35 = rack.liberty.evaluate({"load_fraction": 1.0, "tcs_supply_c": 35.0})
@@ -137,7 +151,7 @@ def test_ocp_standards_positive_negative_indeterminate_and_perturbation(tmp_path
   from texsys_ocp_standards import evaluate_project_ocp_compliance, load_ruleset
 
   rules, digest = load_ruleset()
-  assert len(rules) == 17 and digest.startswith("sha256:")
+  assert len(rules) == 26 and digest.startswith("sha256:")
 
   # 1. Positive: build compliance report on copied nvidia-gb300-ai-factory
   pos_proj = tmp_path / "gb300-pos"

@@ -5,6 +5,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+import pytest
+
 from texsys_domain_rc.eeo_interconnect import eeo_interconnect_study
 
 
@@ -278,3 +280,102 @@ def test_build_target_integration(tmp_path: Path):
   topology["links"][0]["awg"] = 30
   (project / "src" / "topology.json").write_text(json.dumps(topology, indent=2), encoding="utf-8")
   assert _cli("build").returncode == 3
+
+
+def test_cpo_power_dedup_laser_safety_bidirectional_cd_and_large_n_ber():
+  import math
+  catalog, topology = _sample_inputs()
+  catalog["ports"]["cpo-sw-port"] = {"device_id": "SW-CPO-01", "allowed_cages": ["CPO-OE"], "max_port_power_w": 55.0}
+  catalog["ports"]["cpo-gpu-port"] = {"device_id": "GPU-CPO-01", "allowed_cages": ["CPO-OE"], "max_port_power_w": 55.0}
+  catalog["transceivers"]["800G-CPO-OE"] = {
+    "form_factor": "CPO-OE", "power_w": 0.0, "dsp_mode": "dsp",
+    "fiber_media": "OS2", "polish": "APC",
+    "tx_min_dbm": -1.5, "tx_max_dbm": 3.5, "rx_sensitivity_dbm": -7.5, "rx_overload_dbm": 3.5, "min_rx_margin_db": 1.0,
+  }
+  # Asymmetric dst transceiver with tight CD limit (500 ps/nm) catches receiver-bound CD on across-a
+  catalog["transceivers"]["400G-ZR-TIGHT"] = {
+    **catalog["transceivers"]["400G-ZR-PLUS"],
+    "max_cd_tolerance_ps_nm": 500.0,
+  }
+  topo = deepcopy(topology)
+  topo["links"].append({
+    "id": "cpo-a", "tier": "scale-up", "media_type": "cpo",
+    "src": {"device_id": "GPU-CPO-01", "port_id": "cpo-gpu-port", "transceiver_id": "800G-CPO-OE"},
+    "dst": {"device_id": "SW-CPO-01", "port_id": "cpo-sw-port", "transceiver_id": "800G-CPO-OE"},
+    "cpo_engine": {
+      "optical_engine_id": "OE-01", "engine_power_w": 18.0, "power_owner_device_id": "GPU-CPO-01",
+      "els_id": "ELS-01", "els_power_w": 24.0, "els_owner_device_id": "GPU-CPO-01",
+      "host_electrical_il_db": 4.0, "max_host_electrical_il_db": 6.0,
+    },
+    "ber_test": {"fec_threshold": 1e-12, "tested_bits_n": 1.0e15, "errors_observed": 0},
+    "segments": [{"kind": "patch_cord", "fiber_media": "OS2", "polish": "APC", "length_m": 10.0, "attenuation_db_per_km": 0.35, "connector_loss_db": 0.4}],
+  })
+  topo["links"].append({
+    "id": "cpo-b", "tier": "scale-up", "media_type": "cpo",
+    "src": {"device_id": "GPU-CPO-01", "port_id": "cpo-gpu-port", "transceiver_id": "800G-CPO-OE"},
+    "dst": {"device_id": "SW-CPO-01", "port_id": "cpo-sw-port", "transceiver_id": "800G-CPO-OE"},
+    "cpo_engine": {
+      "optical_engine_id": "OE-01", "engine_power_w": 18.0, "power_owner_device_id": "GPU-CPO-01",
+      "els_id": "ELS-01", "els_power_w": 24.0, "els_owner_device_id": "GPU-CPO-01",
+      "host_electrical_il_db": 4.2, "max_host_electrical_il_db": 6.0,
+    },
+    "segments": [{"kind": "patch_cord", "fiber_media": "OS2", "polish": "APC", "length_m": 10.0, "attenuation_db_per_km": 0.35, "connector_loss_db": 0.4}],
+  })
+  res = eeo_interconnect_study(catalog, topo)
+  assert res["status"] == "pass"
+  # OE-01 (18W) + ELS-01 (24W) counted exactly once across cpo-a & cpo-b -> 42.0W total
+  assert res["cross_domain_exports"]["trc_equipment_power_w"]["GPU-CPO-01"] == 42.0
+  # Precision check at N=1e15: -expm1(log(0.05)/1e15) must remain positive finite ~ 2.9957e-15 (not float64 0.0)
+  ucb = res["links"]["cpo-a"]["metrics"]["ber_95_ucb"]
+  assert math.isclose(ucb, -math.expm1(math.log(0.05) / 1.0e15), rel_tol=1e-9)
+  assert ucb > 0.0
+
+  # Negative: dst tight receiver triggers EEO-CD-EXCEEDED, open APR-off connector triggers EEO-OPT-SAFETY-001, burst triggers EEO-PREFEC-BER-001
+  bad = deepcopy(topo)
+  bad["links"][3]["dst"]["transceiver_id"] = "400G-ZR-TIGHT"
+  bad["links"][-1]["cpo_engine"]["host_electrical_il_db"] = 7.5
+  bad["links"][-2]["laser_safety"] = {
+    "laser_class": "3B", "accessible_location": True, "open_connector_state": True,
+    "apr_enabled": False, "max_accessible_power_mw": 25.0, "ael_mw": 10.0,
+  }
+  bad["links"][-2]["ber_test"]["correlated_burst_detected"] = True
+  res_bad = eeo_interconnect_study(catalog, bad)
+  rules = {v["rule"] for v in res_bad["violations"]}
+  assert {"EEO-CD-EXCEEDED", "EEO-SERDES-IL-BUDGET", "EEO-OPT-SAFETY-001", "EEO-PREFEC-BER-001"} <= rules
+
+  # Regressions: APR without post_apr_accessible_power_mw -> indeterminate; post_apr > AEL -> fail
+  apr_unv = deepcopy(topo)
+  apr_unv["links"][-1]["laser_safety"] = {
+    "laser_class": "3B", "accessible_location": True, "open_connector_state": True,
+    "apr_enabled": True, "max_accessible_power_mw": 25.0, "ael_mw": 10.0,
+  }
+  assert any(u["reason"] == "unverified-post-apr-emission" for u in eeo_interconnect_study(catalog, apr_unv)["unresolved"])
+
+  apr_unv["links"][-1]["laser_safety"]["post_apr_accessible_power_mw"] = 12.0
+  assert any(v["rule"] == "EEO-OPT-SAFETY-001" for v in eeo_interconnect_study(catalog, apr_unv)["violations"])
+
+  # Missing receiver CD tolerance -> indeterminate; explicit 0.0 dispersion coefficient preserved
+  no_cd = deepcopy(topo)
+  no_cd_cat = deepcopy(catalog)
+  del no_cd_cat["transceivers"]["400G-ZR-PLUS"]["max_cd_tolerance_ps_nm"]
+  assert any(u["reason"] == "missing-receiver-cd-limit" for u in eeo_interconnect_study(no_cd_cat, no_cd)["unresolved"])
+
+  zero_cd = deepcopy(topo)
+  zero_cd["links"][3]["segments"][0]["cd_ps_nm_km"] = 0.0
+  res_z = eeo_interconnect_study(catalog, zero_cd)
+  assert res_z["status"] == "pass"
+
+  # Missing errors_observed -> indeterminate; errors_observed > n_bits -> ValueError
+  miss_err = deepcopy(topo)
+  del miss_err["links"][-2]["ber_test"]["errors_observed"]
+  assert any(u["reason"] == "missing-ber-test-basis" for u in eeo_interconnect_study(catalog, miss_err)["unresolved"])
+
+  bad_err = deepcopy(topo)
+  bad_err["links"][-2]["ber_test"]["errors_observed"] = 2.0e15
+  with pytest.raises(ValueError):
+    eeo_interconnect_study(catalog, bad_err)
+
+  # Shared ELS source across rail_isolation_groups -> EEO-ELS-SHARED-CCF
+  ccf_els = deepcopy(topo)
+  ccf_els["rail_isolation_groups"] = [{"id": "RAIL-CCF", "links": ["cpo-a", "cpo-b"]}]
+  assert any(v["rule"] == "EEO-ELS-SHARED-CCF" for v in eeo_interconnect_study(catalog, ccf_els)["violations"])

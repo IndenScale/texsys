@@ -70,6 +70,17 @@ def _evaluate_cold_start(
         adj[pre].append(nid)
         indegree[nid] += 1
 
+  batches = procedures.get("boot_batches") or []
+  node_to_batch_idx: dict[str, int] = {}
+  node_scheduled_start: dict[str, float] = {}
+  for b_idx, batch in enumerate(batches):
+    bid_pre = _text(batch.get("id"))
+    sched_pre = _number(batch.get("scheduled_start_s"), f"{bid_pre}.scheduled_start_s")
+    for nid in batch.get("nodes") or []:
+      node_to_batch_idx[nid] = b_idx
+      if sched_pre is not None:
+        node_scheduled_start[nid] = max(node_scheduled_start.get(nid, 0.0), sched_pre)
+
   queue = deque(sorted(nid for nid, deg in indegree.items() if deg == 0))
   order: list[str] = []
   earliest_start: dict[str, float | None] = {nid: 0.0 for nid in by_id}
@@ -89,7 +100,8 @@ def _evaluate_cold_start(
           f"Boot node {cur!r} missing startup_s.",
         )
     else:
-      ready_s[cur] = round(st + dur, 4)
+      actual_start = max(st, node_scheduled_start.get(cur, 0.0))
+      ready_s[cur] = round(actual_start + dur, 4)
 
     for nxt in sorted(adj[cur]):
       if ready_s[cur] is None:
@@ -108,15 +120,24 @@ def _evaluate_cold_start(
       cycle_nodes=cycle_nodes,
     )
 
+  max_cold_start_s = _number(procedures.get("max_cold_start_s"), "max_cold_start_s", positive=True)
+  total_ready_exact: float | None = None
   total_ready_s: float | None = None
   if not cycle_nodes and not missing_prereqs:
     if by_id and all(ready_s.get(nid) is not None for nid in by_id):
-      total_ready_s = round(max(float(ready_s[nid]) for nid in by_id), 4)
+      total_ready_exact = max(float(ready_s[nid]) for nid in by_id)
+      total_ready_s = round(total_ready_exact, 4)
     elif not by_id:
-      total_ready_s = 0.0
+      if max_cold_start_s is not None:
+        _add_unresolved(
+          unresolved, "empty-boot-graph", "cold-start-dag",
+          "Cold-start max_cold_start_s is set, but boot_nodes is empty.",
+        )
+      else:
+        total_ready_exact = 0.0
+        total_ready_s = 0.0
 
-  max_cold_start_s = _number(procedures.get("max_cold_start_s"), "max_cold_start_s", positive=True)
-  if max_cold_start_s is not None and total_ready_s is not None and total_ready_s > max_cold_start_s + 1e-9:
+  if max_cold_start_s is not None and total_ready_exact is not None and total_ready_exact > max_cold_start_s + 1e-9:
     _add_violation(
       violations, "TSRC-COLDSTART-DEADLINE", "cold-start-dag",
       f"Total cold-start ready time {total_ready_s:.2f}s > deadline {max_cold_start_s:.2f}s.",
@@ -126,9 +147,10 @@ def _evaluate_cold_start(
   buses = system.get("buses") or {}
   running_steady_kw: dict[str, float] = {}
   batch_reports = []
-  for batch in procedures.get("boot_batches") or []:
+  for b_idx, batch in enumerate(batches):
     bid = _text(batch.get("id"))
     bus_id = _text(batch.get("bus_id"))
+    scheduled_start_s = _number(batch.get("scheduled_start_s"), f"{bid}.scheduled_start_s")
     bus_spec = buses.get(bus_id)
     if bus_spec is None:
       _add_unresolved(unresolved, "missing-bus-spec", bid, f"Batch {bid!r} references unknown bus {bus_id!r}.")
@@ -144,6 +166,21 @@ def _evaluate_cold_start(
         missing_kw = True
         _add_unresolved(unresolved, "unknown-batch-node", bid, f"Batch {bid!r} references unknown node {nid!r}.")
         continue
+      for pre in node.get("prerequisites") or []:
+        if scheduled_start_s is not None:
+          pre_ready = ready_s.get(pre)
+          if pre_ready is not None and pre_ready > scheduled_start_s + 1e-9:
+            _add_violation(
+              violations, "TSRC-BATCH-PRECEDENCE", bid,
+              f"Batch {bid!r} node {nid!r} scheduled_start_s={scheduled_start_s:.2f}s < prerequisite {pre!r} ready_s={pre_ready:.2f}s.",
+              node=nid, prerequisite=pre, scheduled_start_s=scheduled_start_s, prerequisite_ready_s=pre_ready,
+            )
+        elif pre in node_to_batch_idx and node_to_batch_idx[pre] >= b_idx:
+          _add_violation(
+            violations, "TSRC-BATCH-PRECEDENCE", bid,
+            f"Batch {bid!r} (#{b_idx}) energizes {nid!r} before prerequisite {pre!r} in batch #{node_to_batch_idx[pre]}.",
+            node=nid, prerequisite=pre,
+          )
       inrush = _number(node.get("peak_inrush_kw"), f"{nid}.peak_inrush_kw")
       steady = _number(node.get("steady_kw"), f"{nid}.steady_kw")
       if inrush is None or steady is None:
@@ -169,7 +206,13 @@ def _evaluate_cold_start(
           bus_id=bus_id, peak_total_kw=peak_total_kw, max_total_kw=max_total_kw,
         )
       running_steady_kw[bus_id] = round(prior_kw + batch_steady, 4)
-    batch_reports.append({"id": bid, "bus_id": bus_id, "step_inrush_kw": round(step_inrush, 3), "peak_total_kw": peak_total_kw})
+    batch_reports.append({
+      "id": bid,
+      "bus_id": bus_id,
+      "scheduled_start_s": scheduled_start_s,
+      "step_inrush_kw": round(step_inrush, 3),
+      "peak_total_kw": peak_total_kw,
+    })
 
   return {
     "topological_order": order,
@@ -177,6 +220,103 @@ def _evaluate_cold_start(
     "total_ready_s": total_ready_s,
     "batches": batch_reports,
   }
+
+
+_ISO8528_5_LIMITS = {
+  "G1": {
+    "max_freq_drop_pct": 15.0,
+    "max_freq_overshoot_pct": 18.0,
+    "max_voltage_dip_pct": 25.0,
+    "max_freq_recovery_s": 10.0,
+    "max_voltage_recovery_s": 10.0,
+  },
+  "G2": {
+    "max_freq_drop_pct": 10.0,
+    "max_freq_overshoot_pct": 12.0,
+    "max_voltage_dip_pct": 20.0,
+    "max_freq_recovery_s": 5.0,
+    "max_voltage_recovery_s": 6.0,
+  },
+  "G3": {
+    "max_freq_drop_pct": 7.0,
+    "max_freq_overshoot_pct": 10.0,
+    "max_voltage_dip_pct": 15.0,
+    "max_freq_recovery_s": 3.0,
+    "max_voltage_recovery_s": 4.0,
+  },
+}
+
+
+def _tighten_limit(class_max: float, override: float | None) -> float:
+  return min(class_max, override) if override is not None else class_max
+
+
+def _evaluate_genset_steps(
+  procedures: dict[str, Any],
+  violations: list[dict[str, Any]],
+  unresolved: list[dict[str, Any]],
+) -> dict[str, Any]:
+  reports: dict[str, Any] = {}
+  for gcase in procedures.get("genset_step_cases") or []:
+    gid = _text(gcase.get("id"))
+    cls = str(gcase.get("performance_class", "G2")).upper()
+    defaults = _ISO8528_5_LIMITS.get(cls)
+    if defaults is None:
+      raise ValueError(f"{gid}: unknown ISO 8528-5 performance_class {cls!r}; expected G1/G2/G3.")
+    f_drop = _number(gcase.get("freq_drop_pct"), f"{gid}.freq_drop_pct")
+    f_over = _number(gcase.get("freq_overshoot_pct"), f"{gid}.freq_overshoot_pct")
+    v_dip = _number(gcase.get("voltage_dip_pct"), f"{gid}.voltage_dip_pct")
+    rec_common = _number(gcase.get("recovery_s"), f"{gid}.recovery_s")
+    f_rec = _number(gcase.get("freq_recovery_s"), f"{gid}.freq_recovery_s")
+    v_rec = _number(gcase.get("voltage_recovery_s"), f"{gid}.voltage_recovery_s")
+    if f_rec is None:
+      f_rec = rec_common
+    if v_rec is None:
+      v_rec = rec_common
+
+    if None in (f_drop, f_over, v_dip, f_rec, v_rec):
+      _add_unresolved(unresolved, "missing-genset-step-metrics", gid, f"{gid}: incomplete ISO 8528-5 step response metrics.")
+      reports[gid] = {"performance_class": cls, "status": "indeterminate"}
+      continue
+
+    lim_drop = _tighten_limit(defaults["max_freq_drop_pct"], _number(gcase.get("max_freq_drop_pct"), f"{gid}.max_freq_drop_pct", positive=True))
+    lim_over = _tighten_limit(defaults["max_freq_overshoot_pct"], _number(gcase.get("max_freq_overshoot_pct"), f"{gid}.max_freq_overshoot_pct", positive=True))
+    lim_vdip = _tighten_limit(defaults["max_voltage_dip_pct"], _number(gcase.get("max_voltage_dip_pct"), f"{gid}.max_voltage_dip_pct", positive=True))
+    lim_rec_common = _number(gcase.get("max_recovery_s"), f"{gid}.max_recovery_s", positive=True)
+    lim_f_rec = _tighten_limit(defaults["max_freq_recovery_s"], _number(gcase.get("max_freq_recovery_s"), f"{gid}.max_freq_recovery_s", positive=True) or lim_rec_common)
+    lim_v_rec = _tighten_limit(defaults["max_voltage_recovery_s"], _number(gcase.get("max_voltage_recovery_s"), f"{gid}.max_voltage_recovery_s", positive=True) or lim_rec_common)
+
+    exceeded: list[str] = []
+    if f_drop > lim_drop + 1e-9:
+      exceeded.append(f"freq_drop={f_drop:.2f}%>{lim_drop:.2f}%")
+    if f_over > lim_over + 1e-9:
+      exceeded.append(f"freq_overshoot={f_over:.2f}%>{lim_over:.2f}%")
+    if v_dip > lim_vdip + 1e-9:
+      exceeded.append(f"voltage_dip={v_dip:.2f}%>{lim_vdip:.2f}%")
+    if f_rec > lim_f_rec + 1e-9:
+      exceeded.append(f"freq_recovery={f_rec:.2f}s>{lim_f_rec:.2f}s")
+    if v_rec > lim_v_rec + 1e-9:
+      exceeded.append(f"voltage_recovery={v_rec:.2f}s>{lim_v_rec:.2f}s")
+    step_pct = _number(gcase.get("step_load_pct"), f"{gid}.step_load_pct")
+    rated_step = _number(gcase.get("rated_step_acceptance_pct"), f"{gid}.rated_step_acceptance_pct", positive=True)
+    if step_pct is not None and rated_step is not None and step_pct > rated_step + 1e-9:
+      exceeded.append(f"step_load={step_pct:.1f}%>rated={rated_step:.1f}%")
+
+    if exceeded:
+      _add_violation(
+        violations, "TSRC-GENSET-STEP-001", gid,
+        f"Genset step {gid!r} (ISO 8528-5 Class {cls}) exceeded limits: {', '.join(exceeded)}.",
+        performance_class=cls, exceeded=exceeded,
+      )
+    reports[gid] = {
+      "performance_class": cls,
+      "freq_drop_pct": f_drop,
+      "freq_overshoot_pct": f_over,
+      "voltage_dip_pct": v_dip,
+      "freq_recovery_s": f_rec,
+      "voltage_recovery_s": v_rec,
+    }
+  return reports
 
 
 def _evaluate_fault_recovery(
@@ -202,6 +342,24 @@ def _evaluate_fault_recovery(
         fail_position=fp, required_fail_positions=req,
       )
       actuator_reports[aid] = {"status": "fail", "fail_position": fp, "required": req}
+    elif fp == "FL":
+      prev_pos = act.get("previous_position")
+      exp_prev = act.get("expected_previous_position")
+      if not isinstance(prev_pos, str) or not prev_pos.strip():
+        _add_unresolved(
+          unresolved, "missing-fl-previous-position", aid,
+          f"Actuator {aid!r} fail_position='FL' (fail-last) requires explicit previous_position.",
+        )
+        actuator_reports[aid] = {"status": "indeterminate", "fail_position": fp, "required": req}
+      elif exp_prev is not None and prev_pos != exp_prev:
+        _add_violation(
+          violations, "TSRC-FAILSAFE-MISCONFIG", aid,
+          f"Actuator {aid!r} fail-last previous_position={prev_pos!r} != expected {exp_prev!r}.",
+          fail_position=fp, previous_position=prev_pos, expected_previous_position=exp_prev,
+        )
+        actuator_reports[aid] = {"status": "fail", "fail_position": fp, "previous_position": prev_pos}
+      else:
+        actuator_reports[aid] = {"status": "pass", "fail_position": fp, "previous_position": prev_pos, "required": req}
     else:
       actuator_reports[aid] = {"status": "pass", "fail_position": fp, "required": req}
 
@@ -227,6 +385,14 @@ def _evaluate_fault_recovery(
         )
 
     events = case.get("events") or {}
+    case_unc_raw = case.get("clock_uncertainty_s")
+    event_unc_map = case.get("events_uncertainty_s") or {}
+    if isinstance(case_unc_raw, dict):
+      event_unc_map = {**case_unc_raw, **event_unc_map}
+      default_unc = 0.0
+    else:
+      default_unc = _number(case_unc_raw, f"{cid}.clock_uncertainty_s") or 0.0
+
     for rule in case.get("ordering_rules") or []:
       before = _text(rule.get("before"))
       after = _text(rule.get("after"))
@@ -239,12 +405,33 @@ def _evaluate_fault_recovery(
           f"Recovery {cid!r}: missing timestamp for {before!r} or {after!r}.",
           before=before, after=after,
         )
-      elif (t_after - t_before) < min_gap - 1e-9:
+        continue
+      rule_unc = _number(rule.get("clock_uncertainty_s"), f"{cid}.rule.clock_uncertainty_s")
+      u_before = _number(event_unc_map.get(before), f"{cid}.unc.{before}") if before in event_unc_map else (rule_unc if rule_unc is not None else default_unc)
+      u_after = _number(event_unc_map.get(after), f"{cid}.unc.{after}") if after in event_unc_map else (rule_unc if rule_unc is not None else default_unc)
+      u_before = u_before or 0.0
+      u_after = u_after or 0.0
+      nominal_gap = t_after - t_before
+      worst_gap = (t_after - u_after) - (t_before + u_before)
+      if nominal_gap < min_gap - 1e-9:
         _add_violation(
           violations, "TSRC-INTERLOCK-ORDER", cid,
           f"Recovery {cid!r}: {after!r} ({t_after}s) - {before!r} ({t_before}s) < required {min_gap}s.",
-          before=before, after=after, observed_gap_s=round(t_after - t_before, 4), min_gap_s=min_gap,
+          before=before, after=after, observed_gap_s=round(nominal_gap, 4), min_gap_s=min_gap,
         )
+      elif worst_gap < min_gap - 1e-9:
+        if worst_gap < -1e-9:
+          _add_violation(
+            violations, "TSRC-INTERLOCK-CLOCK-AMBIGUITY", cid,
+            f"Recovery {cid!r}: clock skew allows causality inversion between {before!r} and {after!r} (worst_gap={worst_gap:.4f}s < 0).",
+            before=before, after=after, nominal_gap_s=round(nominal_gap, 4), worst_case_gap_s=round(worst_gap, 4), min_gap_s=min_gap,
+          )
+        else:
+          _add_unresolved(
+            unresolved, "TSRC-INTERLOCK-CLOCK-AMBIGUITY", cid,
+            f"Recovery {cid!r}: clock uncertainty leaves {before!r}->{after!r} worst-case gap {worst_gap:.4f}s < required {min_gap}s.",
+            before=before, after=after, nominal_gap_s=round(nominal_gap, 4), worst_case_gap_s=round(worst_gap, 4), min_gap_s=min_gap,
+          )
     case_reports[cid] = {"hold_up_s": hold_up, "required_s": required_s}
 
   return {"actuators": actuator_reports, "cases": case_reports}
@@ -263,18 +450,50 @@ def _evaluate_operations(
     sid = _text(seq.get("id"))
     state = dict(seq.get("initial_state") or {})
     max_conc = seq.get("max_concurrency")
+    seq_zero_req = bool(seq.get("require_zero_energy_check", False))
     step_indices: dict[str, int] = {}
     steps = seq.get("steps") or []
 
     for idx, step in enumerate(steps):
       step_id = _text(step.get("id"))
       step_indices.setdefault(step_id, idx)
-      if bool(step.get("requires_loto", False)) and not bool(state.get("loto_engaged", False)):
-        _add_violation(
-          violations, "TSRC-LOTO-VIOLATION", f"{sid}:{step_id}",
-          f"Operation {sid!r} step {step_id!r} requires loto_engaged=true.",
-          sequence_id=sid, step_id=step_id,
-        )
+      req_loto = bool(step.get("requires_loto", False))
+      step_zero_req = step.get("require_zero_energy_check")
+      if step_zero_req is not None and type(step_zero_req) is not bool:
+        raise ValueError(f"{sid}:{step_id}: require_zero_energy_check must be boolean.")
+      check_zero = (req_loto and seq_zero_req) or bool(step_zero_req)
+      if req_loto:
+        loto_state = state.get("loto_engaged")
+        if loto_state is not None and type(loto_state) is not bool:
+          raise ValueError(f"{sid}:{step_id}: loto_engaged state must be boolean, got {loto_state!r}.")
+        if loto_state is False:
+          _add_violation(
+            violations, "TSRC-LOTO-VIOLATION", f"{sid}:{step_id}",
+            f"Operation {sid!r} step {step_id!r} requires loto_engaged=true.",
+            sequence_id=sid, step_id=step_id,
+          )
+        elif loto_state is None:
+          _add_unresolved(
+            unresolved, "missing-loto-state", f"{sid}:{step_id}",
+            f"Operation {sid!r} step {step_id!r} requires explicit boolean loto_engaged state.",
+            sequence_id=sid, step_id=step_id,
+          )
+      if check_zero:
+        zv = state.get("zero_energy_verified")
+        if zv is not None and type(zv) is not bool:
+          raise ValueError(f"{sid}:{step_id}: zero_energy_verified state must be boolean, got {zv!r}.")
+        if zv is False:
+          _add_violation(
+            violations, "TSRC-LOTO-VIOLATION", f"{sid}:{step_id}",
+            f"Operation {sid!r} step {step_id!r}: LOTO zero_energy_verified=false before hazardous work.",
+            sequence_id=sid, step_id=step_id,
+          )
+        elif zv is None:
+          _add_unresolved(
+            unresolved, "missing-zero-energy-verification", f"{sid}:{step_id}",
+            f"Operation {sid!r} step {step_id!r}: requires LOTO zero-energy verification (zero_energy_verified missing).",
+            sequence_id=sid, step_id=step_id,
+          )
       conc = step.get("active_concurrent_units")
       if conc is not None and max_conc is not None and int(conc) > int(max_conc):
         _add_violation(
@@ -316,7 +535,7 @@ def _evaluate_operations(
 
 
 def tsrc_sequence_study(system: dict[str, Any], procedures: dict[str, Any]) -> dict[str, Any]:
-  """Verify cold-start/black-start, fault-recovery and maintenance-operation TSRC rules."""
+  """Verify cold-start/black-start, ISO 8528-5 genset steps, fault-recovery and maintenance-operation TSRC rules."""
   frame, baseline = _validate_header(system, "tsrc-system")
   proc_frame, proc_baseline = _validate_header(procedures, "tsrc-procedures")
   if proc_frame != frame or proc_baseline != baseline:
@@ -329,6 +548,7 @@ def tsrc_sequence_study(system: dict[str, Any], procedures: dict[str, Any]) -> d
   unresolved: list[dict[str, Any]] = []
 
   cold_start = _evaluate_cold_start(system, procedures, violations, unresolved)
+  genset_steps = _evaluate_genset_steps(procedures, violations, unresolved)
   fault_recovery = _evaluate_fault_recovery(system, procedures, violations, unresolved)
   operations = _evaluate_operations(system, procedures, violations, unresolved)
 
@@ -350,6 +570,7 @@ def tsrc_sequence_study(system: dict[str, Any], procedures: dict[str, Any]) -> d
     "system_digest": canonical_digest(system),
     "procedures_digest": canonical_digest(procedures),
     "cold_start": cold_start,
+    "genset_steps": genset_steps,
     "fault_recovery": fault_recovery,
     "operations": operations,
     "violations": violations,

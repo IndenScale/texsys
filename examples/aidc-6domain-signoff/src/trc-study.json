@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "kind": "trc-thermal-envelope-input",
+  "domain": "trc",
+  "scope": "hall1-rack01-thermal",
+  "baseline": "AIDC-6D-R1",
+  "frame": "Hall1",
+  "complete": true,
+  "hotspot_devices": [
+    {
+      "id": "RUBIN-GPU-PKG",
+      "kind": "silicon",
+      "metric_kind": "r_theta_jc",
+      "heat_load_w": 1800.0,
+      "local_fluid_temp_c": 42.0,
+      "r_jc_k_w": 0.012,
+      "r_tim_k_w": 0.005,
+      "r_plate_k_w": 0.006,
+      "tj_max_c": 95.0
+    },
+    {
+      "id": "CPO-ELS-MOD",
+      "kind": "transceiver",
+      "case_temp_c": 58.0,
+      "max_case_temp_c": 70.0
+    }
+  ],
+  "two_phase_plates": [
+    {
+      "id": "FUTURE-2P-EVAP",
+      "chf_map_covered": true,
+      "heat_flux_w_cm2": 95.0,
+      "qualified_chf_w_cm2": 140.0,
+      "required_reserve_fraction": 0.20,
+      "enthalpy_kj_kg": 210.0,
+      "sat_liquid_enthalpy_kj_kg": 180.0,
+      "latent_heat_kj_kg": 150.0,
+      "max_exit_quality": 0.70
+    }
+  ],
+  "thermal_zones": [
+    {
+      "id": "HALL1-A1-H1",
+      "ashrae_air_class": "A1",
+      "ashrae_w_class": "W32",
+      "elevation_m": 450.0,
+      "it_inlet_air_c": 23.0,
+      "plume_recirculation_rise_c": 2.0,
+      "fws_supply_c": 26.0,
+      "shi": 0.11,
+      "rhi": 0.89,
+      "max_shi": 0.20,
+      "inlet_uncertainty_c": 1.0,
+      "cfd_surface_field_attached": true
+    }
+  ],
+  "energy_boundaries": [
+    {
+      "id": "RACK01-120KW-BALANCE",
+      "frc_manifold_id": "RACK01-BMQC-MANIFOLD",
+      "electrical_input_kw": 120.0,
+      "liquid_heat_kw": 108.0,
+      "air_heat_kw": 12.0,
+      "exported_heat_kw": 0.0,
+      "storage_rate_kw": 0.0,
+      "tolerance_kw": 0.5
+    }
+  ]
+}

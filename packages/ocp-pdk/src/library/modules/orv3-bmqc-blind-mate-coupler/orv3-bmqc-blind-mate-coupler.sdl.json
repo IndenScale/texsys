@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "root": "Orv3BmqcBlindMateCoupler",
+  "components": {
+    "Orv3BmqcBlindMateCoupler": {
+      "ports": {
+        "inlet": {
+          "direction": "in",
+          "kind": "tcs-bmqc",
+          "max_connections": 1
+        },
+        "outlet": {
+          "direction": "out",
+          "kind": "tcs-bmqc",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "OCP ORv3 Blind Mate Quick Connector Specification Rev 1.0 (2024-06) Table 9.8 & §9.8.1",
+        "parameters": {
+          "max_flow_lpm": {
+            "value": 9.0,
+            "unit": "L/min",
+            "state": "known",
+            "source": "ORv3 BMQC Rev 1.0 Table 9.8"
+          },
+          "max_working_pressure_kpa_g": {
+            "value": 344.7,
+            "unit": "kPa",
+            "state": "known",
+            "source": "ORv3 BMQC Rev 1.0 Table 9.8 (50 psig)"
+          }
+        }
+      }
+    }
+  }
+}

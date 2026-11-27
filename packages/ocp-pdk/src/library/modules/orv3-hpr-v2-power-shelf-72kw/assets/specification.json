@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "OCP",
+  "model_number": "ORV3-HPR-V2-POWER-SHELF-72KW",
+  "ocp_spec": "OCP Open Rack v3 HPR V2 72 kW Power Shelf Specification",
+  "ocp_revision": "v1.0.0 (2026-06)",
+  "basis": "OCP ORv3 HPR V2 72kW Power Shelf Spec v1.0.0 (June 2026): 1OU shelf with 6x12 kW PSUs (72 kW installed / 60 kW N+1), 50V DC nominal, <500 mVpp diff ripple @ 20 MHz limiter resistive load, 2000 A output connector",
+  "envelope_m": [
+    0.538,
+    0.78,
+    0.048
+  ],
+  "mass_kg": 34.0,
+  "clearances_m": {
+    "front_hot_swap_m": 0.9
+  },
+  "frame": {
+    "origin": "cabinet-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "ac_in_a": {
+      "position_m": [
+        0.14,
+        0.78,
+        0.024
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "spec": "3-phase AC feed A"
+    },
+    "ac_in_b": {
+      "position_m": [
+        0.4,
+        0.78,
+        0.024
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "spec": "3-phase AC feed B"
+    },
+    "dc_out": {
+      "position_m": [
+        0.269,
+        0.78,
+        0.024
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "spec": "2000A blind-mate 50V DC output clip"
+    },
+    "mgmt": {
+      "position_m": [
+        0.08,
+        0.0,
+        0.024
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "spec": "PMM/PMI Redfish Modbus telemetry"
+    }
+  },
+  "properties": {
+    "form_factor": "OCP ORv3 HPR V2 1OU / 21-inch",
+    "psu_count": 6,
+    "psu_rated_kw": 12.0,
+    "installed_dc_kw": 72.0,
+    "n_plus_1_dc_kw": 60.0,
+    "rated_dc_kw": 72.0,
+    "output_voltage_v": 50.0,
+    "max_output_current_a": 2000.0,
+    "max_ripple_mvpp_exclusive": 500.0
+  },
+  "limitations": "<500 mVpp 纹波限值仅在 20 MHz 带宽与稳态阻性负载试验条件下成立；1 Hz 遥测无法证明该条款。"
+}

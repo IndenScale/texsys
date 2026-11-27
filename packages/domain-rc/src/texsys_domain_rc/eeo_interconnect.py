@@ -11,7 +11,7 @@ from .netlist import _text
 
 C_KM_PER_US = 0.299792458
 DEFAULT_QUARTZ_GROUP_INDEX = 1.4682
-COPPER_MEDIA_TYPES = ("dac", "acc", "aec", "backplane", "cpo")
+COPPER_MEDIA_TYPES = ("dac", "acc", "aec", "backplane")
 
 
 def _number(value: Any, name: str, *, positive: bool = False, signed: bool = False) -> float | None:
@@ -481,26 +481,64 @@ def _evaluate_scale_across(
       {"link_id": link_id, "freq_thz": freq_thz, "slot_ghz": slot_ghz}
     )
 
-  # 2. Chromatic dispersion & PMD
-  cd_coef = _number(link.get("cd_ps_nm_km", 17.0), f"{link_id}.cd_ps_nm_km") or 17.0
+  # 2. Chromatic dispersion & PMD (bind receiver tolerance to receiving transceiver)
+  cd_raw = _number(link.get("cd_ps_nm_km"), f"{link_id}.cd_ps_nm_km")
+  cd_coef = 17.0 if cd_raw is None else cd_raw
   residual_cd = abs(length_km * cd_coef - float(optical_info.get("cd_comp_ps_nm", 0.0)))
-  max_cd = _number(src_tx.get("max_cd_tolerance_ps_nm") if src_tx else link.get("max_cd_tolerance_ps_nm"), "max_cd_tolerance_ps_nm")
-  if max_cd is not None and residual_cd > max_cd + 1e-9:
+  rx_cd_tol = _number(dst_tx.get("max_cd_tolerance_ps_nm") if dst_tx else link.get("max_cd_tolerance_ps_nm"), "max_cd_tolerance_ps_nm")
+  if rx_cd_tol is None:
+    _add_unresolved(
+      unresolved, link_unresolved, "missing-receiver-cd-limit", link_id,
+      f"{link_id}: missing receiver max_cd_tolerance_ps_nm.",
+    )
+  elif residual_cd > rx_cd_tol + 1e-9:
     _add_violation(
       violations, link_violations, "EEO-CD-EXCEEDED", link_id,
-      f"{link_id}: residual CD {residual_cd:.1f}ps/nm > limit {max_cd:.1f}ps/nm.",
-      residual_cd_ps_nm=round(residual_cd, 2), max_cd_tolerance_ps_nm=max_cd,
+      f"{link_id}: residual CD {residual_cd:.1f}ps/nm > Rx limit {rx_cd_tol:.1f}ps/nm.",
+      residual_cd_ps_nm=round(residual_cd, 2), max_cd_tolerance_ps_nm=rx_cd_tol,
     )
+  if bool(link.get("bidirectional", False)) and src_tx:
+    rev_cd_tol = _number(src_tx.get("max_cd_tolerance_ps_nm"), "src.max_cd_tolerance_ps_nm")
+    if rev_cd_tol is None:
+      _add_unresolved(
+        unresolved, link_unresolved, "missing-receiver-cd-limit", link_id,
+        f"{link_id} (reverse): missing src receiver max_cd_tolerance_ps_nm.",
+      )
+    elif residual_cd > rev_cd_tol + 1e-9:
+      _add_violation(
+        violations, link_violations, "EEO-CD-EXCEEDED", link_id,
+        f"{link_id} (reverse): residual CD {residual_cd:.1f}ps/nm > src Rx limit {rev_cd_tol:.1f}ps/nm.",
+        residual_cd_ps_nm=round(residual_cd, 2), max_cd_tolerance_ps_nm=rev_cd_tol,
+      )
 
-  pmd_coef = _number(link.get("pmd_ps_sqrt_km", 0.1), f"{link_id}.pmd_ps_sqrt_km") or 0.1
+  pmd_raw = _number(link.get("pmd_ps_sqrt_km"), f"{link_id}.pmd_ps_sqrt_km")
+  pmd_coef = 0.1 if pmd_raw is None else pmd_raw
   total_pmd = math.sqrt((pmd_coef ** 2) * length_km + float(optical_info.get("extra_pmd_sq", 0.0)))
-  max_pmd = _number(src_tx.get("max_pmd_ps") if src_tx else link.get("max_pmd_ps"), "max_pmd_ps")
-  if max_pmd is not None and total_pmd > max_pmd + 1e-9:
+  rx_pmd_tol = _number(dst_tx.get("max_pmd_ps") if dst_tx else link.get("max_pmd_ps"), "max_pmd_ps")
+  if rx_pmd_tol is None:
+    _add_unresolved(
+      unresolved, link_unresolved, "missing-receiver-pmd-limit", link_id,
+      f"{link_id}: missing receiver max_pmd_ps.",
+    )
+  elif total_pmd > rx_pmd_tol + 1e-9:
     _add_violation(
       violations, link_violations, "EEO-PMD-EXCEEDED", link_id,
-      f"{link_id}: total PMD {total_pmd:.2f}ps > limit {max_pmd:.2f}ps.",
-      total_pmd_ps=round(total_pmd, 3), max_pmd_ps=max_pmd,
+      f"{link_id}: total PMD {total_pmd:.2f}ps > Rx limit {rx_pmd_tol:.2f}ps.",
+      total_pmd_ps=round(total_pmd, 3), max_pmd_ps=rx_pmd_tol,
     )
+  if bool(link.get("bidirectional", False)) and src_tx:
+    rev_pmd_tol = _number(src_tx.get("max_pmd_ps"), "src.max_pmd_ps")
+    if rev_pmd_tol is None:
+      _add_unresolved(
+        unresolved, link_unresolved, "missing-receiver-pmd-limit", link_id,
+        f"{link_id} (reverse): missing src receiver max_pmd_ps.",
+      )
+    elif total_pmd > rev_pmd_tol + 1e-9:
+      _add_violation(
+        violations, link_violations, "EEO-PMD-EXCEEDED", link_id,
+        f"{link_id} (reverse): total PMD {total_pmd:.2f}ps > src Rx limit {rev_pmd_tol:.2f}ps.",
+        total_pmd_ps=round(total_pmd, 3), max_pmd_ps=rev_pmd_tol,
+      )
 
   # 3. Cascaded EDFA OSNR
   span_osnrs = optical_info.get("span_osnrs") or []
@@ -546,6 +584,152 @@ def _evaluate_scale_across(
   }
 
 
+def _evaluate_cpo_link(
+  link: dict[str, Any],
+  src_ep: dict[str, Any],
+  dst_ep: dict[str, Any],
+  src_tx: dict[str, Any] | None,
+  dst_tx: dict[str, Any] | None,
+  violations: list[dict[str, Any]],
+  link_v: list[dict[str, Any]],
+  unresolved: list[dict[str, Any]],
+  link_u: list[dict[str, Any]],
+  trc_power_w: dict[str, float],
+  grc_bundles: dict[str, dict[str, Any]],
+  seen_cpo_engines: set[str],
+  seen_els_sources: set[str],
+  els_failure_groups: dict[str, set[str]],
+) -> dict[str, Any]:
+  link_id = link["id"]
+  cpo = link.get("cpo_engine") or {}
+  host_il = _number(cpo.get("host_electrical_il_db"), f"{link_id}.cpo_engine.host_electrical_il_db")
+  max_host_il = _number(cpo.get("max_host_electrical_il_db"), f"{link_id}.cpo_engine.max_host_electrical_il_db", positive=True)
+  if host_il is not None and max_host_il is not None and host_il > max_host_il + 1e-9:
+    _add_violation(
+      violations, link_v, "EEO-SERDES-IL-BUDGET", link_id,
+      f"{link_id}: CPO host electrical trace IL {host_il:.2f}dB > limit {max_host_il:.2f}dB.",
+      host_electrical_il_db=host_il, max_host_electrical_il_db=max_host_il,
+    )
+
+  # Deduplicate physical optical engine & external laser source (ELS) power ownership
+  eng_id = cpo.get("optical_engine_id")
+  eng_power = _number(cpo.get("engine_power_w"), f"{link_id}.cpo_engine.engine_power_w")
+  eng_owner = cpo.get("power_owner_device_id") or src_ep.get("device_id")
+  if isinstance(eng_id, str) and eng_id and eng_power is not None and isinstance(eng_owner, str) and eng_owner:
+    if eng_id not in seen_cpo_engines:
+      seen_cpo_engines.add(eng_id)
+      trc_power_w[eng_owner] = round(trc_power_w.get(eng_owner, 0.0) + eng_power, 4)
+
+  els_id = cpo.get("els_id")
+  els_power = _number(cpo.get("els_power_w"), f"{link_id}.cpo_engine.els_power_w")
+  els_owner = cpo.get("els_owner_device_id") or eng_owner
+  if isinstance(els_id, str) and els_id:
+    els_failure_groups.setdefault(els_id, set()).add(link_id)
+    if els_power is not None and isinstance(els_owner, str) and els_owner and els_id not in seen_els_sources:
+      seen_els_sources.add(els_id)
+      trc_power_w[els_owner] = round(trc_power_w.get(els_owner, 0.0) + els_power, 4)
+
+  opt_metrics: dict[str, Any] = {}
+  if link.get("segments"):
+    opt_metrics = _evaluate_optical_segments(
+      link, src_tx, dst_tx, violations, link_v, unresolved, link_u, grc_bundles,
+    )
+  return {"cpo_engine_id": eng_id, "els_id": els_id, **opt_metrics}
+
+
+def _check_laser_safety_and_ber(
+  link: dict[str, Any],
+  violations: list[dict[str, Any]],
+  link_v: list[dict[str, Any]],
+  unresolved: list[dict[str, Any]],
+  link_u: list[dict[str, Any]],
+) -> dict[str, Any]:
+  link_id = link["id"]
+  out: dict[str, Any] = {}
+
+  ls = link.get("laser_safety")
+  if isinstance(ls, dict):
+    l_class = str(ls.get("laser_class", "")).strip()
+    accessible = bool(ls.get("accessible_location", False))
+    open_conn = bool(ls.get("open_connector_state", False))
+    apr = ls.get("apr_enabled")
+    p_mw = _number(ls.get("max_accessible_power_mw"), f"{link_id}.laser_safety.max_accessible_power_mw")
+    post_apr_mw = _number(ls.get("post_apr_accessible_power_mw"), f"{link_id}.laser_safety.post_apr_accessible_power_mw")
+    ael_mw = _number(ls.get("ael_mw"), f"{link_id}.laser_safety.ael_mw", positive=True)
+    if not l_class or p_mw is None or ael_mw is None:
+      _add_unresolved(
+        unresolved, link_u, "missing-laser-safety-basis", link_id,
+        f"{link_id}: laser_safety requires laser_class, max_accessible_power_mw, and ael_mw.",
+      )
+    elif accessible and open_conn:
+      if apr is True:
+        if post_apr_mw is not None:
+          if post_apr_mw > ael_mw + 1e-9:
+            _add_violation(
+              violations, link_v, "EEO-OPT-SAFETY-001", link_id,
+              f"{link_id}: IEC 60825-1/-2 post-APR accessible emission {post_apr_mw:.2f} mW > AEL {ael_mw:.2f} mW.",
+              post_apr_accessible_power_mw=post_apr_mw, ael_mw=ael_mw, laser_class=l_class,
+            )
+        elif p_mw > ael_mw + 1e-9:
+          _add_unresolved(
+            unresolved, link_u, "unverified-post-apr-emission", link_id,
+            f"{link_id}: apr_enabled=true cannot certify open-connector safety while pre-APR power {p_mw:.2f} mW > AEL {ael_mw:.2f} mW without post_apr_accessible_power_mw.",
+            max_accessible_power_mw=p_mw, ael_mw=ael_mw, laser_class=l_class,
+          )
+      elif p_mw > ael_mw + 1e-9:
+        _add_violation(
+          violations, link_v, "EEO-OPT-SAFETY-001", link_id,
+          f"{link_id}: IEC 60825-1/-2 accessible power {p_mw:.2f} mW > AEL {ael_mw:.2f} mW on open connector without APR.",
+          max_accessible_power_mw=p_mw, ael_mw=ael_mw, laser_class=l_class,
+        )
+    elif not accessible and p_mw > ael_mw + 1e-9 and l_class.upper() not in {"1", "1M"} and ls.get("interlocked_enclosure") is not True:
+      _add_violation(
+        violations, link_v, "EEO-OPT-SAFETY-001", link_id,
+        f"{link_id}: Class {l_class} optical circuit exceeds AEL without interlocked_enclosure=true.",
+      )
+    out["laser_class"] = l_class
+
+  ber = link.get("ber_test")
+  if isinstance(ber, dict):
+    fec_thr = _number(ber.get("fec_threshold"), f"{link_id}.ber_test.fec_threshold", positive=True)
+    n_bits = _number(ber.get("tested_bits_n"), f"{link_id}.ber_test.tested_bits_n", positive=True)
+    raw_err = ber.get("errors_observed")
+    errors_obs = _int_value(raw_err, f"{link_id}.ber_test.errors_observed")
+    meas_ber = _number(ber.get("measured_pre_fec_ber"), f"{link_id}.ber_test.measured_pre_fec_ber")
+    burst = bool(ber.get("correlated_burst_detected", False))
+
+    if burst:
+      _add_violation(
+        violations, link_v, "EEO-PREFEC-BER-001", link_id,
+        f"{link_id}: correlated error bursts invalidate independent-bit Pre-FEC BER qualification.",
+      )
+    elif fec_thr is None or n_bits is None or (errors_obs is None and meas_ber is None):
+      _add_unresolved(
+        unresolved, link_u, "missing-ber-test-basis", link_id,
+        f"{link_id}: ber_test requires fec_threshold, tested_bits_n, and integer errors_observed (or measured_pre_fec_ber).",
+      )
+    else:
+      if errors_obs is not None and errors_obs > n_bits:
+        raise ValueError(f"{link_id}.ber_test.errors_observed ({errors_obs}) cannot exceed tested_bits_n ({n_bits}).")
+      if errors_obs == 0:
+        ber_95_ucb = -math.expm1(math.log(0.05) / n_bits)
+        out["ber_95_ucb"] = ber_95_ucb
+        if ber_95_ucb > fec_thr + 1e-18:
+          _add_unresolved(
+            unresolved, link_u, "insufficient-ber-test-exposure", link_id,
+            f"{link_id}: zero errors in N={n_bits:.2e} bits gives 95% UCB {ber_95_ucb:.3e} > FEC threshold {fec_thr:.3e}.",
+            ber_95_ucb=ber_95_ucb, fec_threshold=fec_thr,
+          )
+      eff_ber = meas_ber if meas_ber is not None else ((errors_obs / n_bits) if errors_obs is not None else None)
+      if eff_ber is not None and eff_ber > fec_thr + 1e-18:
+        _add_violation(
+          violations, link_v, "EEO-PREFEC-BER-001", link_id,
+          f"{link_id}: Pre-FEC BER {eff_ber:.3e} > FEC threshold {fec_thr:.3e}.",
+          measured_pre_fec_ber=eff_ber, fec_threshold=fec_thr,
+        )
+  return out
+
+
 def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) -> dict[str, Any]:
   """Verify Scale-Up, Scale-Out and Scale-Across EEO-RC rules and compute TRC/GRC exports."""
   frame, baseline = _validate_header(catalog, "eeo-interconnect-catalog")
@@ -568,6 +752,9 @@ def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) ->
   grc_bundles: dict[str, dict[str, Any]] = {}
   skew_groups: dict[str, list[tuple[str, float]]] = {}
   dwdm_allocs: dict[str, list[dict[str, Any]]] = {}
+  seen_cpo_engines: set[str] = set()
+  seen_els_sources: set[str] = set()
+  els_failure_groups: dict[str, set[str]] = {}
   link_reports: dict[str, dict[str, Any]] = {}
   link_by_id: dict[str, dict[str, Any]] = {}
 
@@ -607,15 +794,29 @@ def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) ->
 
     metrics: dict[str, Any] = {}
     if tier == "scale-up":
-      metrics = _evaluate_scale_up(
-        link, catalog, src_ep, dst_ep, violations, link_v, unresolved, link_u,
-        trc_power_w, grc_bundles, skew_groups,
-      )
+      if link.get("media_type") == "cpo" or link.get("cpo_engine"):
+        metrics = _evaluate_cpo_link(
+          link, src_ep, dst_ep, src_tx, dst_tx,
+          violations, link_v, unresolved, link_u,
+          trc_power_w, grc_bundles, seen_cpo_engines, seen_els_sources, els_failure_groups,
+        )
+      else:
+        metrics = _evaluate_scale_up(
+          link, catalog, src_ep, dst_ep, violations, link_v, unresolved, link_u,
+          trc_power_w, grc_bundles, skew_groups,
+        )
     elif tier == "scale-out":
       _check_scale_out_lpo(link, src_ep, dst_ep, src_port, dst_port, src_tx, dst_tx, violations, link_v)
-      metrics = _evaluate_optical_segments(
-        link, src_tx, dst_tx, violations, link_v, unresolved, link_u, grc_bundles,
-      )
+      if link.get("cpo_engine"):
+        metrics = _evaluate_cpo_link(
+          link, src_ep, dst_ep, src_tx, dst_tx,
+          violations, link_v, unresolved, link_u,
+          trc_power_w, grc_bundles, seen_cpo_engines, seen_els_sources, els_failure_groups,
+        )
+      else:
+        metrics = _evaluate_optical_segments(
+          link, src_tx, dst_tx, violations, link_v, unresolved, link_u, grc_bundles,
+        )
     elif tier == "scale-across":
       optical_info = _evaluate_optical_segments(
         link, src_tx, dst_tx, violations, link_v, unresolved, link_u, grc_bundles,
@@ -626,6 +827,10 @@ def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) ->
       metrics = {**optical_info, **across_info}
     else:
       raise ValueError(f"{link_id}: unknown tier {tier!r}.")
+
+    safety_ber = _check_laser_safety_and_ber(link, violations, link_v, unresolved, link_u)
+    if safety_ber:
+      metrics.update(safety_ber)
 
     link_status = "fail" if link_v else ("indeterminate" if link_u else "pass")
     link_reports[link_id] = {
@@ -651,16 +856,31 @@ def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) ->
         skew_ns=skew_ns, max_skew_ns=limit_ns, links=[lid for lid, _ in entries],
       )
 
-  # Scale-Out rail tray isolation (CCF)
+  # Scale-Out rail tray isolation & shared ELS CCF
+  link_to_els: dict[str, str] = {}
+  for eid, lset in els_failure_groups.items():
+    for lid in lset:
+      link_to_els[lid] = eid
+
   for group in topology.get("rail_isolation_groups", []):
     gid = _text(group.get("id"))
     group_links = group.get("links", [])
     seen_trays: dict[str, str] = {}
+    seen_els_in_group: dict[str, str] = {}
     for lid in group_links:
       lobj = link_by_id.get(lid)
       if not lobj:
         _add_unresolved(unresolved, None, "missing-rail-link", gid, f"{gid}: unknown link {lid!r}.")
         continue
+      els_id = link_to_els.get(lid)
+      if els_id:
+        if els_id in seen_els_in_group and seen_els_in_group[els_id] != lid:
+          _add_violation(
+            violations, None, "EEO-ELS-SHARED-CCF", gid,
+            f"Rail isolation {gid}: links {seen_els_in_group[els_id]} and {lid} share External Laser Source {els_id!r}.",
+            els_id=els_id, links=[seen_els_in_group[els_id], lid],
+          )
+        seen_els_in_group[els_id] = lid
       trays = set(lobj.get("tray_ids") or [])
       for seg in lobj.get("segments") or []:
         trays.update(seg.get("tray_ids") or [])
@@ -691,7 +911,7 @@ def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) ->
         )
     dwdm_reports[fiber_id] = {"channels": ordered, "collisions": collisions}
 
-  # Scale-Across SRLG path diversity
+  # Scale-Across SRLG & shared ELS path diversity
   srlg_reports: dict[str, dict[str, Any]] = {}
   for pair in topology.get("srlg_diverse_pairs", []):
     pid = _text(pair.get("id"))
@@ -703,13 +923,24 @@ def eeo_interconnect_study(catalog: dict[str, Any], topology: dict[str, Any]) ->
       continue
     srlg_a = set(la.get("srlg_ids") or [])
     srlg_b = set(lb.get("srlg_ids") or [])
+    if la_id in link_to_els:
+      srlg_a.add(f"els:{link_to_els[la_id]}")
+    if lb_id in link_to_els:
+      srlg_b.add(f"els:{link_to_els[lb_id]}")
     shared = sorted(srlg_a & srlg_b)
     if shared:
-      _add_violation(
-        violations, None, "EEO-SRLG-VIOLATION", pid,
-        f"SRLG pair {pid}: {la_id} & {lb_id} share physical risk groups {shared}.",
-        shared_srlg=shared, links=[la_id, lb_id],
-      )
+      if any(item.startswith("els:") for item in shared):
+        _add_violation(
+          violations, None, "EEO-ELS-SHARED-CCF", pid,
+          f"Diverse pair {pid}: {la_id} & {lb_id} share External Laser Source groups {[x for x in shared if x.startswith('els:')]}.",
+          shared_srlg=shared, links=[la_id, lb_id],
+        )
+      if any(not item.startswith("els:") for item in shared):
+        _add_violation(
+          violations, None, "EEO-SRLG-VIOLATION", pid,
+          f"SRLG pair {pid}: {la_id} & {lb_id} share physical risk groups {[x for x in shared if not x.startswith('els:')]}.",
+          shared_srlg=shared, links=[la_id, lb_id],
+        )
       srlg_reports[pid] = {"status": "fail", "shared_srlg": shared}
     elif not bool(la.get("srlg_complete", False)) or not bool(lb.get("srlg_complete", False)):
       _add_unresolved(

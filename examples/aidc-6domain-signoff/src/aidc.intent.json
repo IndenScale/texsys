@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "project_name": "aidc-6domain-vera-rubin-hall1",
+  "liquid_rack_count": 32,
+  "rack_power_kw": 120.0,
+  "liquid_cooling_fraction": 0.9,
+  "air_rack_count": 8,
+  "air_rack_power_kw": 12.0,
+  "compliance_profiles": [
+    "orv3-hpr-v2",
+    "mt-diablo-hvdc",
+    "nvidia-edpp",
+    "acs-liquid-cooling-v2",
+    "ocp-ready-dcf"
+  ],
+  "rack": {
+    "width_m": 0.6,
+    "depth_m": 1.068,
+    "mass_kg": 1520.0
+  },
+  "site": {
+    "max_length_m": 32.0,
+    "max_width_m": 26.0,
+    "max_floor_load_kpa": 18.0,
+    "wet_bulb_c": 24.0
+  },
+  "limits": {
+    "max_pue": 1.22,
+    "max_tcs_dp_kpa": 220.0,
+    "max_busway_vdrop_pct": 2.2
+  },
+  "thermal": {
+    "tcs_supply_setpoint_c": 32.0,
+    "max_tcs_supply_c": 42.0,
+    "max_rack_c": 65.0,
+    "cdu_rated_kw": 1350.0,
+    "cdu_count": 4
+  },
+  "pdk": {
+    "rack": "packages/aidc-vendor-pdk/src/library/modules/nvidia-vera-rubin-nvl72-rack",
+    "power_shelf": "packages/ocp-pdk/src/library/modules/orv3-hpr-v2-power-shelf-72kw",
+    "hvdc_rack": "packages/ocp-pdk/src/library/modules/ocp-mt-diablo-power-rack-800vdc"
+  },
+  "power_shelf_hpr_v2": {
+    "measured_ripple_mvpp": 420.0,
+    "measurement_bandwidth_mhz": 20.0,
+    "bw_limiter_20mhz_enabled": true,
+    "differential_probe": true,
+    "steady_resistive_load": true
+  },
+  "mt_diablo_hvdc": {
+    "no_load_rail_to_com_v": 410.0,
+    "full_load_rail_to_com_v": 400.0,
+    "no_load_diff_v": 820.0,
+    "full_load_diff_v": 800.0,
+    "grounding_scheme": "center-tapped-high-impedance",
+    "settling_time_ms": 1.8,
+    "capacitive_holdup_ratio": 1.15
+  },
+  "nvidia_edpp": {
+    "peak_edpp_power_kw": 265.0,
+    "busway_provision_kw": 300.0,
+    "smoothing_firmware": "nv-fw-575.10",
+    "observed_ramp_verified": true
+  },
+  "couplers": [
+    {
+      "id": "RACK01-BMQC-MANIFOLD",
+      "family": "orv3-bmqc",
+      "operating_flow_lpm": 8.82,
+      "operating_pressure_kpa_g": 210.0,
+      "component_max_working_kpa_g": 344.7,
+      "mate_qualified": true
+    }
+  ],
+  "coolant_chemistry": {
+    "fluid": "pg25-water",
+    "pg_vol_pct": 26.5,
+    "ph": 8.9,
+    "chloride_ppm": 8.0,
+    "conductivity_us_cm": 950.0
+  },
+  "commissioning_flush": {
+    "circulation_volumes": 12.0,
+    "turbidity_ntu": 1.8,
+    "sampled_after_last_rework": true
+  },
+  "two_phase_cooling": {
+    "map_covered": true,
+    "heat_flux_w_cm2": 95.0,
+    "qualified_chf_w_cm2": 140.0,
+    "required_reserve_fraction": 0.2
+  },
+  "ocp_ready": {
+    "door_clear_height_m": 2.7,
+    "door_clear_width_m": 1.4,
+    "dock_capacity_kg": 3000.0,
+    "meter_boundary_aligned": true
+  }
+}

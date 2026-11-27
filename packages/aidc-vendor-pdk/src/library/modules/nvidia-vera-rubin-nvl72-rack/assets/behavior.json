@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "nvidia-vera-rubin-nvl72-thermal-power",
+  "parameters": {
+    "nominal_rack_power_kw": "kW",
+    "peak_edpp_power_kw": "kW",
+    "liquid_cooling_fraction": "1"
+  },
+  "method": "98% 温水直接液冷 + 800 VDC 配电 + EDPp 功率平滑边界模型。",
+  "limitations": "超出 25-45 degC 供液或超过 265 kW EDPp 返回 indeterminate。"
+}

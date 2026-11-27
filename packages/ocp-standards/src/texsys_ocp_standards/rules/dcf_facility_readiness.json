@@ -27,6 +27,16 @@
         "allowed_states": ["known", "calibrated-reference", "assumed"]
       },
       "quote": "All specifications and Liberty tables must declare explicit provenance state; missing or out-of-envelope values yield indeterminate."
+    },
+    "OCP-DCF-004": {
+      "clause": "OCP Ready v1/v2 Facility Assessment & Aligned PUE Boundary",
+      "title": "OCP Ready 装卸/通道/层高/荷载就绪性与同口径 PUE 计量",
+      "limits": {
+        "min_door_clear_height_m": 2.6,
+        "min_door_clear_width_m": 1.2,
+        "min_dock_capacity_kg": 2500.0
+      },
+      "quote": "OCP Ready facilities require verified logistics/access dimensions, floor bearing, and aligned facility/IT energy meter boundaries."
     }
   }
 }

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "frc-liquid-cooling-input",
+  "domain": "frc",
+  "scope": "hall1-tcs-rack01-18to17-isolated",
+  "baseline": "AIDC-6D-R1",
+  "frame": "Hall1",
+  "complete": true,
+  "branch_manifolds": [
+    {
+      "id": "RACK01-BMQC-MANIFOLD",
+      "coupler_family": "orv3-bmqc",
+      "mate_qualified": true,
+      "total_branches": 18,
+      "isolated_branches": 1,
+      "controller_caps_branch_flow": true,
+      "liquid_heat_kw": 108.0,
+      "cp_kj_kg_k": 4.0,
+      "rho_kg_l": 1.02,
+      "delta_t_k": 10.0,
+      "operating_pressure_kpa_g": 210.0
+    }
+  ]
+}

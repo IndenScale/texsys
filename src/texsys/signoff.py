@@ -623,15 +623,39 @@ def _collect_pdk_and_packages(root: Path, project_assets: str, project_source: s
   return packages_info, pdk_assets
 
 
+def _normalize_rule_status(raw_status: Any, severity: str = "MANDATORY") -> tuple[str, str]:
+  raw_st = str(raw_status or "").strip().lower()
+  sev = str(severity or "MANDATORY").strip().upper()
+  if raw_st == "error":
+    return "error", "error"
+  if raw_st in {"pass", "passed", "ok"}:
+    return "pass", "pass"
+  if raw_st in {"warn", "warning", "advisory_degraded"}:
+    return "warning", "warning"
+  if raw_st in {"fail", "failed", "blocked"}:
+    bucket = "fail" if sev in {"MANDATORY", "ERROR", "CRITICAL"} else "warning"
+    return "fail", bucket
+  return "indeterminate", "indeterminate"
+
+
+def _has_evaluated_items(val: Any) -> bool:
+  if isinstance(val, dict):
+    return any(_has_evaluated_items(v) for v in val.values()) if val else False
+  if isinstance(val, list):
+    return len(val) > 0
+  return val is not None
+
+
 def _parse_rule_report(root: Path, rel_path: str) -> dict[str, Any]:
   target = root / rel_path
+  empty_summary = {"total_rules": 0, "passed": 0, "failed": 0, "warnings": 0, "indeterminate": 0}
   if not target.is_file() or target.is_symlink():
     return {
       "path": rel_path,
       "status": "indeterminate",
       "digest": None,
       "message": f"Declared rule report is missing: {rel_path}",
-      "summary": {"total_rules": 0, "passed": 0, "failed": 0, "warnings": 0, "indeterminate": 0},
+      "summary": empty_summary,
       "rules": [],
     }
   digest = file_digest(target)
@@ -643,34 +667,204 @@ def _parse_rule_report(root: Path, rel_path: str) -> dict[str, Any]:
       "status": "error",
       "digest": digest,
       "message": f"Invalid JSON in rule report {rel_path}: {error}",
-      "summary": {"total_rules": 0, "passed": 0, "failed": 0, "warnings": 0, "indeterminate": 0},
+      "summary": empty_summary,
       "rules": [],
     }
-  raw_rules = doc.get("rules") if isinstance(doc, dict) else None
-  if not isinstance(raw_rules, list) and isinstance(doc, dict):
-    raw_rules = doc.get("pv_rules") or doc.get("checks") or []
+  if not isinstance(doc, dict):
+    return {
+      "path": rel_path,
+      "status": "error",
+      "digest": digest,
+      "message": f"Unsupported non-object rule report in {rel_path}.",
+      "summary": empty_summary,
+      "rules": [],
+    }
+
+  def _error_result(msg: str) -> dict[str, Any]:
+    return {
+      "path": rel_path,
+      "status": "error",
+      "producer_status": producer_status,
+      "digest": digest,
+      "message": msg,
+      "summary": empty_summary,
+      "rules": [],
+    }
+
   rules_out: list[dict[str, Any]] = []
-  passed = failed = warnings = indeterminate = 0
-  for entry in raw_rules if isinstance(raw_rules, list) else []:
-    if not isinstance(entry, dict):
-      continue
-    r_id = str(entry.get("rule_id") or entry.get("id") or "RULE")
-    raw_st = str(entry.get("status") or "").strip().lower()
-    severity = str(entry.get("severity") or "MANDATORY").strip().upper()
-    if raw_st in {"pass", "passed", "ok"}:
-      norm_st = "pass"
-      passed += 1
-    elif raw_st in {"warn", "warning", "advisory_degraded"}:
-      norm_st = "warning"
-      warnings += 1
-    elif raw_st in {"fail", "failed", "blocked", "error"}:
-      norm_st = "fail"
-      if severity in {"MANDATORY", "ERROR", "CRITICAL"}:
-        failed += 1
-      else:
-        warnings += 1
+  passed = failed = warnings = indeterminate = errors = 0
+  producer_status: str | None = None
+  raw_top_status = doc.get("status")
+  if isinstance(raw_top_status, str) and raw_top_status.strip():
+    norm_top = raw_top_status.strip().lower()
+    if norm_top in {"pass", "fail", "indeterminate", "error"}:
+      producer_status = norm_top
     else:
-      norm_st = "indeterminate"
+      return _error_result(f"Unsupported top-level rule report status {raw_top_status!r} in {rel_path}.")
+  elif raw_top_status is not None:
+    return _error_result(f"Non-string top-level rule report status in {rel_path}.")
+
+  # 1. OCP Standards compliance report (`standard_package == "ocp-standards"` or `findings` list)
+  if doc.get("standard_package") == "ocp-standards" or "findings" in doc:
+    findings = doc.get("findings")
+    if not isinstance(findings, list):
+      return _error_result(f"Malformed OCP findings in {rel_path}.")
+    for idx, entry in enumerate(findings):
+      if not isinstance(entry, dict):
+        return _error_result(f"Malformed non-object finding at index {idx} in {rel_path}.")
+      r_id = str(entry.get("rule_id") or entry.get("clause") or "OCP-RULE")
+      severity = str(entry.get("severity") or "MANDATORY").strip().upper()
+      norm_st, bucket = _normalize_rule_status(entry.get("status"), severity)
+      if bucket == "error":
+        errors += 1
+      elif bucket == "pass":
+        passed += 1
+      elif bucket == "fail":
+        failed += 1
+      elif bucket == "warning":
+        warnings += 1
+      else:
+        indeterminate += 1
+      rules_out.append(
+        {
+          "rule_id": r_id,
+          "category": str(entry.get("spec") or entry.get("domain") or "ocp"),
+          "severity": severity,
+          "status": norm_st,
+          "summary": str(entry.get("message") or entry.get("title") or ""),
+        }
+      )
+    derived = (
+      "error" if errors > 0
+      else ("fail" if failed > 0 else ("indeterminate" if indeterminate > 0 else "pass"))
+    )
+    overall = _combined_status({derived, producer_status} if producer_status else {derived})
+    if not rules_out and overall == "pass":
+      overall = "indeterminate"
+    return {
+      "path": rel_path,
+      "status": overall,
+      "producer_status": producer_status,
+      "digest": digest,
+      "summary": {
+        "total_rules": len(rules_out),
+        "passed": passed,
+        "failed": failed,
+        "warnings": warnings,
+        "indeterminate": indeterminate,
+      },
+      "rules": rules_out,
+    }
+
+  # 2. domain-rc study reports (`violations` / `unresolved` lists with `kind` or `status`)
+  if "violations" in doc or "unresolved" in doc:
+    viols = doc.get("violations")
+    unres = doc.get("unresolved")
+    if not isinstance(viols, list) or not isinstance(unres, list):
+      return _error_result(f"Malformed domain-rc violations/unresolved arrays in {rel_path}.")
+    for idx, entry in enumerate(viols):
+      if not isinstance(entry, dict):
+        return _error_result(f"Malformed non-object violation at index {idx} in {rel_path}.")
+      failed += 1
+      rules_out.append(
+        {
+          "rule_id": str(entry.get("rule") or entry.get("rule_id") or "VIOLATION"),
+          "category": str(entry.get("domain") or doc.get("domain") or ""),
+          "severity": "MANDATORY",
+          "status": "fail",
+          "summary": str(entry.get("message") or entry.get("target") or ""),
+        }
+      )
+    for idx, entry in enumerate(unres):
+      if not isinstance(entry, dict):
+        return _error_result(f"Malformed non-object unresolved entry at index {idx} in {rel_path}.")
+      indeterminate += 1
+      rules_out.append(
+        {
+          "rule_id": str(entry.get("reason") or entry.get("id") or "UNRESOLVED"),
+          "category": str(doc.get("domain") or ""),
+          "severity": "MANDATORY",
+          "status": "indeterminate",
+          "summary": str(entry.get("message") or entry.get("target") or ""),
+        }
+      )
+    if producer_status is None:
+      return _error_result(f"Domain-rc study report missing valid status in {rel_path}.")
+
+    checks_obj = doc.get("checks")
+    if checks_obj is not None and not isinstance(checks_obj, dict):
+      return _error_result(f"Malformed non-object 'checks' container in {rel_path}.")
+
+    if producer_status == "pass" and not rules_out:
+      if isinstance(checks_obj, dict):
+        for check_key, check_val in sorted(checks_obj.items()):
+          if isinstance(check_val, dict) and check_val:
+            passed += 1
+            rules_out.append(
+              {
+                "rule_id": str(check_key),
+                "category": str(doc.get("domain") or ""),
+                "severity": "MANDATORY",
+                "status": "pass",
+                "summary": f"{doc.get('kind', 'study')} {check_key} passed ({len(check_val)} item(s))",
+              }
+            )
+      else:
+        for section_key in ("links", "cold_start", "genset_steps", "fault_recovery", "operations"):
+          section_val = doc.get(section_key)
+          if isinstance(section_val, dict) and _has_evaluated_items(section_val):
+            passed += 1
+            rules_out.append(
+              {
+                "rule_id": f"{doc.get('kind', 'study')}:{section_key}",
+                "category": str(doc.get("domain") or ""),
+                "severity": "MANDATORY",
+                "status": "pass",
+                "summary": f"{doc.get('kind', 'study')} {section_key} passed",
+              }
+            )
+    derived = "fail" if failed > 0 else ("indeterminate" if indeterminate > 0 else "pass")
+    overall = _combined_status({derived, producer_status})
+    if not rules_out and overall == "pass":
+      overall = "indeterminate"
+    return {
+      "path": rel_path,
+      "status": overall,
+      "producer_status": producer_status,
+      "digest": digest,
+      "summary": {
+        "total_rules": len(rules_out),
+        "passed": passed,
+        "failed": failed,
+        "warnings": warnings,
+        "indeterminate": indeterminate,
+      },
+      "rules": rules_out,
+    }
+
+  # 3. Generic list-valued rule reports (`rules` / `pv_rules` / `checks`)
+  raw_rules = doc.get("rules")
+  if not isinstance(raw_rules, list):
+    raw_rules = doc.get("pv_rules")
+  if not isinstance(raw_rules, list):
+    raw_rules = doc.get("checks")
+  if not isinstance(raw_rules, list):
+    return _error_result(f"Unsupported rule report schema in {rel_path}: missing recognized rules/findings/violations.")
+  for idx, entry in enumerate(raw_rules):
+    if not isinstance(entry, dict):
+      return _error_result(f"Malformed non-object rule entry at index {idx} in {rel_path}.")
+    r_id = str(entry.get("rule_id") or entry.get("id") or "RULE")
+    severity = str(entry.get("severity") or "MANDATORY").strip().upper()
+    norm_st, bucket = _normalize_rule_status(entry.get("status"), severity)
+    if bucket == "error":
+      errors += 1
+    elif bucket == "pass":
+      passed += 1
+    elif bucket == "fail":
+      failed += 1
+    elif bucket == "warning":
+      warnings += 1
+    else:
       indeterminate += 1
     rules_out.append(
       {
@@ -681,10 +875,17 @@ def _parse_rule_report(root: Path, rel_path: str) -> dict[str, Any]:
         "summary": str(entry.get("summary") or entry.get("message") or ""),
       }
     )
-  overall = "fail" if failed > 0 else ("indeterminate" if indeterminate > 0 else "pass")
+  derived = (
+    "error" if errors > 0
+    else ("fail" if failed > 0 else ("indeterminate" if indeterminate > 0 else "pass"))
+  )
+  overall = _combined_status({derived, producer_status} if producer_status else {derived})
+  if not rules_out and overall == "pass":
+    overall = "indeterminate"
   return {
     "path": rel_path,
     "status": overall,
+    "producer_status": producer_status,
     "digest": digest,
     "summary": {
       "total_rules": len(rules_out),

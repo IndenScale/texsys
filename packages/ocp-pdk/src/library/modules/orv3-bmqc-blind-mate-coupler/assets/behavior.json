@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "orv3-bmqc-rev1-hydraulic",
+  "parameters": {
+    "max_flow_lpm": "L/min",
+    "max_working_pressure_kpa_g": "kPa"
+  },
+  "method": "依据 ORv3 BMQC Rev 1.0 §9.8.1 标定正反向流阻曲线。",
+  "limitations": "仅在 1.0-9.0 L/min 与 25-45 degC 范围有效。"
+}

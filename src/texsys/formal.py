@@ -118,6 +118,29 @@ def _valid_identifier(value: object) -> bool:
   return isinstance(value, str) and _IDENTIFIER.fullmatch(value) is not None
 
 
+def _check_geometry_budget(budget: Any, parent_path: str, fail: Any) -> None:
+  b_path = f"{parent_path}.geometry_budget"
+  if not isinstance(budget, dict):
+    fail("geometry_budget must be an object.", b_path)
+    return
+  for metric, bounds in budget.items():
+    m_path = f"{b_path}.{metric}"
+    if not isinstance(metric, str) or not metric.strip():
+      fail("geometry_budget metric name must be a non-empty string.", b_path)
+      continue
+    if not isinstance(bounds, dict):
+      fail("geometry_budget entry must be an object.", m_path)
+      continue
+    unknown = set(bounds) - {"min", "max"}
+    if unknown:
+      fail(f"Unknown geometry_budget bound fields: {', '.join(sorted(unknown))}.", m_path)
+    for bkey in ("min", "max"):
+      if bkey in bounds:
+        val = bounds[bkey]
+        if type(val) not in (int, float) or not math.isfinite(float(val)):
+          fail(f"geometry_budget.{bkey} must be a finite number.", f"{m_path}.{bkey}")
+
+
 def _check_schema(data: Any, file: str) -> tuple[Diagnostic, ...]:
   diagnostics: list[Diagnostic] = []
 
@@ -160,12 +183,14 @@ def _check_schema(data: Any, file: str) -> tuple[Diagnostic, ...]:
     if not isinstance(component, dict):
       fail("Component must be an object.", component_path)
       continue
-    fields = {"ports", "instances", "connections", "behavior"}
+    fields = {"ports", "instances", "connections", "behavior", "geometry_budget"}
     if version == 2 and component_name == data.get("root"):
       fields.add("nets")
     unknown = set(component) - fields
     if unknown:
       fail(f"Unknown component fields: {', '.join(sorted(unknown))}.", component_path)
+    if "geometry_budget" in component:
+      _check_geometry_budget(component["geometry_budget"], component_path, fail)
 
     if "behavior" in component:
       behavior = component["behavior"]
@@ -215,13 +240,15 @@ def _check_schema(data: Any, file: str) -> tuple[Diagnostic, ...]:
         if not isinstance(instance, dict):
           fail("Instance must be an object.", instance_path)
           continue
-        unknown = set(instance) - {"component", "parameters"}
+        unknown = set(instance) - {"component", "parameters", "geometry_budget"}
         if unknown:
           fail(f"Unknown instance fields: {', '.join(sorted(unknown))}.", instance_path)
         if not _valid_identifier(instance.get("component")):
           fail("Instance component must be a valid identifier.", f"{instance_path}.component")
         if "parameters" in instance:
           _check_parameters(instance["parameters"], instance_path, fail)
+        if "geometry_budget" in instance:
+          _check_geometry_budget(instance["geometry_budget"], instance_path, fail)
 
     connections = component.get("connections", [])
     if not isinstance(connections, list):

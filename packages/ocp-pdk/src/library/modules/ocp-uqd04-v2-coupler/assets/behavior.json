@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "ocp-uqd04-v2-hydraulic",
+  "parameters": {
+    "nominal_cv": "1",
+    "rated_flow_lpm": "L/min",
+    "max_operating_pressure_kpa_g": "kPa"
+  },
+  "method": "按 UQD v2.0.0 Table 6 合格 Cv 区间 (1.1-1.6) 计算稳态局部压降。",
+  "limitations": "仅适用于 <= 6.44 L/min 额定流量与 <= 689 kPa(g) 工况。"
+}

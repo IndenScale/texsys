@@ -400,6 +400,13 @@ def extract_pex(
     if isinstance(data, dict) and _is_routable_sdl_instance(name, data, components)
   }
   matched_instances: set[str] = set()
+  for _disc_entries in grouped_routes.values():
+    for _, _r_idx, _rt, _ in _disc_entries:
+      _net_id = str(_rt.get("net_id") or _rt.get("id") or f"route-{_r_idx}")
+      _target_inst = str(_rt.get("target") or _rt.get("instance") or _net_id)
+      _short_inst = _target_inst.split(".", 1)[1] if _target_inst.startswith(f"{root_name}.") else _target_inst
+      if _short_inst in instances:
+        matched_instances.add(_short_inst)
 
   pex_dir = root / project.build / "pex"
   pex_dir.mkdir(parents=True, exist_ok=True)

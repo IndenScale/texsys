@@ -57,6 +57,49 @@
         "allowed_coolants": ["pg25-water", "pg25", "treated-water", "water"]
       },
       "quote": "Secondary TCS loop must declare qualified coolant chemistry (PG25 or treated water) and integrated rack/tray leak detection."
+    },
+    "OCP-LC-COUPLER-001": {
+      "clause": "OCP UQD v2.0.0 §8 Table 6 & ORv3 BMQC Rev 1.0 Table 9.8",
+      "title": "UQD04 v2 / ORv3 BMQC 分族额定流量、工作压力与合格插合校验",
+      "limits": {
+        "uqd04_v2_rated_flow_lpm": 6.44,
+        "uqd04_v2_max_operating_kpa_g": 689.0,
+        "uqd04_v2_min_burst_kpa_g": 2068.0,
+        "bmqc_max_flow_lpm": 9.0,
+        "bmqc_max_working_kpa_g": 344.7
+      },
+      "quote": "Coupler operating flow and pressure shall remain within family-specific qualification limits and only qualified mating pairs may be credited."
+    },
+    "OCP-LC-CHEM-001": {
+      "clause": "OCP Glycol & Water-Based Transfer Fluids Guidance Table 4 & §4.4",
+      "title": "PG25 工质浓度（24.5–29.5 vol%）、pH（8.0–10.5）与氯离子（<25 ppm）控制",
+      "limits": {
+        "pg25_min_vol_pct": 24.5,
+        "pg25_max_vol_pct": 29.5,
+        "min_ph": 8.0,
+        "max_ph": 10.5,
+        "max_chloride_ppm_exclusive": 25.0,
+        "max_conductivity_us_cm_water": 100.0,
+        "max_conductivity_us_cm_glycol": 2500.0
+      },
+      "quote": "Inhibited PG25 loops shall maintain 24.5–29.5 vol% glycol, pH 8.0–10.5, and chloride <25 ppm per OCP fluid guidelines."
+    },
+    "OCP-LC-FLUSH-001": {
+      "clause": "OCP 2025 Pre-Commissioning TCS Flushing Table 8 & §4.4.1",
+      "title": "投运前循环冲洗倍率（>=8 倍容积）、浊度（<5 NTU）与复工后样本时效",
+      "limits": {
+        "min_circulation_volumes": 8.0,
+        "max_turbidity_ntu_exclusive": 5.0
+      },
+      "quote": "Pre-commissioning recirculation shall achieve at least 8 system volumes, turbidity <5 NTU, and final sampling after any pipe rework."
+    },
+    "OCP-LC-TWOPHASE-001": {
+      "clause": "OCP Two-Phase Dielectric Cooling Guidance Rev 1.1 (2026-03)",
+      "title": "两相冷板干烧/临界热流密度（CHF）裕度与标定图谱覆盖",
+      "limits": {
+        "default_min_chf_reserve_fraction": 0.2
+      },
+      "quote": "Two-phase cold plates must remain below the qualified CHF/dryout boundary with required reserve margin across actual mass flux and pressure."
     }
   }
 }

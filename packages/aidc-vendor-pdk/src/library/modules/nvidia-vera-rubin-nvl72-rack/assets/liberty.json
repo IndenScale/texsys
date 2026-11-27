@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "nvidia-vera-rubin-nvl72-220kw-rack",
+  "state": "calibrated-reference",
+  "source": "NVIDIA Vera Rubin NVL72 (2026) Public Reference Envelope",
+  "uncertainty_pct": 5.0,
+  "operating_envelope": {
+    "nominal_rack_power_kw": 220.0,
+    "peak_edpp_power_kw": 265.0,
+    "busway_provision_kw": 300.0,
+    "liquid_cooling_fraction": 0.98,
+    "air_cooling_fraction": 0.02,
+    "coolant": "PG25-water",
+    "tcs_supply_range_c": [
+      25.0,
+      45.0
+    ]
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "name": "tcs_supply_c",
+      "unit": "degC",
+      "values": [
+        25.0,
+        35.0,
+        45.0
+      ]
+    }
+  ],
+  "outputs": {
+    "required_flow_lpm": {
+      "unit": "L/min",
+      "min_bound": 30.0,
+      "values": [
+        [
+          38.0,
+          56.0,
+          110.0
+        ],
+        [
+          54.0,
+          80.0,
+          158.0
+        ],
+        [
+          76.0,
+          112.0,
+          222.0
+        ],
+        [
+          98.0,
+          145.0,
+          285.0
+        ]
+      ]
+    },
+    "rack_dp_kpa": {
+      "unit": "kPa",
+      "min_bound": 2.0,
+      "values": [
+        [
+          4.2,
+          8.5,
+          31.0
+        ],
+        [
+          8.5,
+          17.2,
+          62.0
+        ],
+        [
+          16.8,
+          34.0,
+          118.0
+        ],
+        [
+          28.0,
+          56.0,
+          178.0
+        ]
+      ]
+    },
+    "liquid_heat_kw": {
+      "unit": "kW",
+      "min_bound": 0.0,
+      "values": [
+        [
+          64.68,
+          64.68,
+          64.68
+        ],
+        [
+          116.62,
+          116.62,
+          116.62
+        ],
+        [
+          166.11,
+          166.11,
+          166.11
+        ],
+        [
+          215.6,
+          215.6,
+          215.6
+        ]
+      ]
+    },
+    "air_heat_kw": {
+      "unit": "kW",
+      "min_bound": 0.0,
+      "values": [
+        [
+          1.32,
+          1.32,
+          1.32
+        ],
+        [
+          2.38,
+          2.38,
+          2.38
+        ],
+        [
+          3.39,
+          3.39,
+          3.39
+        ],
+        [
+          4.4,
+          4.4,
+          4.4
+        ]
+      ]
+    },
+    "total_power_kw": {
+      "unit": "kW",
+      "min_bound": 0.0,
+      "values": [
+        [
+          66.0,
+          66.0,
+          66.0
+        ],
+        [
+          119.0,
+          119.0,
+          119.0
+        ],
+        [
+          169.5,
+          169.5,
+          169.5
+        ],
+        [
+          220.0,
+          220.0,
+          220.0
+        ]
+      ]
+    }
+  },
+  "limitations": "供液高于 45 degC 或低于 25 degC 返回 indeterminate。"
+}

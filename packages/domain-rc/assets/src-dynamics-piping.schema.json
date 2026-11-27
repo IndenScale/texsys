@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SRC vibration isolation, ASCE 7-22 seismic/anchors, ASME B31.3 thermal thrust, and FSI hammer v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "domain", "scope", "baseline", "frame"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "domain": { "const": "src" },
+    "scope": { "$ref": "#/definitions/text" },
+    "baseline": { "$ref": "#/definitions/text" },
+    "frame": { "$ref": "#/definitions/text" }
+  },
+  "oneOf": [
+    {
+      "required": ["complete"],
+      "properties": {
+        "kind": { "const": "src-dynamics-piping-input" },
+        "complete": { "type": "boolean" },
+        "rotating_equipment": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
+        "seismic_anchors": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
+        "pipe_thermal_runs": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
+        "water_hammer_events": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } }
+      }
+    },
+    {
+      "required": ["status", "input_digest", "checks", "violations", "unresolved"],
+      "properties": {
+        "kind": { "const": "src-dynamics-piping-study" },
+        "status": { "enum": ["pass", "fail", "indeterminate"] },
+        "input_digest": { "$ref": "#/definitions/text" },
+        "checks": { "type": "object" },
+        "violations": { "type": "array", "items": { "type": "object", "required": ["rule", "domain", "target", "message"] } },
+        "unresolved": { "type": "array", "items": { "type": "object", "required": ["reason", "target", "message"] } }
+      }
+    }
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "itemRecord": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/definitions/text" } } }
+  }
+}

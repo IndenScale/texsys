@@ -69,6 +69,18 @@
 
 ## 证据记录
 
+### 2026-11-27：OCP / NVIDIA 参考架构扩展与六域联合签核（含 Codex GPT 6.2 Astra 对抗复审收敛）
+
+本轮围绕 [六大基础验证域与专项签核路线图](pv-domains-roadmap.md) 扩展了 `ocp-pdk`（16 族多视图单元，新增 HPR V2 72 kW 电源框、Mt. Diablo ±400V/800V DC 分体电源柜、UQD04 v2 与 ORv3 BMQC 快接头）、`aidc-vendor-pdk`（15 个标准单元，新增 Vera Rubin `DGX-VR200-NVL72`、`SN6800-LD` CPO 与 `Quantum-X800 Q3450-LD`）、`ocp-standards`（26 条可执行规则，启用 `compliance_profiles` 与 `pdk` 关联校核）以及 `domain-rc` 六域深度算子与 Sign-Off 就绪度门禁，并依据 Codex GPT 6.2 Astra 对抗复审清单完成严格 4 态（`pass`/`fail`/`error`/`indeterminate`）与非自证约束收敛。
+
+- **单元测试回归（独立进程执行 `uv run --locked pytest`）**：`packages/domain-rc/tests/` **184 passed**，`packages/ocp-standards/tests/` **5 passed**，`tests/test_ocp_packages.py` **11 passed**，`tests/test_aidc_vendor_pdk.py` **7 passed**，`tests/test_signoff.py` **4 passed**。
+- **锁定清单一致**：`packages/` 与 `examples/` 下共 **17** 份 `texsys.lock` 通过 `texsys lock --check`。
+- **六域与 OCP 端到端闭环（`examples/aidc-6domain-signoff` 与 `examples/nvidia-gb300-ai-factory`）**：
+  - `nvidia-gb300-ai-factory` 通过 `texsys check` 与 `ocp:compliance-report`；
+  - `aidc-6domain-signoff` 通过 `texsys check`、9 个默认构建目标及 `texsys signoff pack`（`[sealed/pass] hall1-6domain-aidc-signoff`，10 件交付物、38 个打包文件，`deck_digest: sha256:605907c1de001b56b42c6d2b8b219b6db8c598ec35fb2103bf0ccb0c4bb13ccf`）；
+  - 跨领域 18→17 支路隔离扰动 目标 `frc-branch-isolation-case` 与 `trc-branch-isolation-case` 均确定性退出 `1`（`fail`），自动耦合传播测得机柜热平衡缺冷余差 `residual_kw = 3.96`。
+- **适用边界**：标准单元参数均标为 `calibrated-reference` 并保留公开出处，超出包络或缺失实测凭据（如 HPR V2 20 MHz 差分探头纹波测试、高海拔热环境表面温度场 CFD 证据、ASCE 7-22/7-16 支反力依据、`compliance_profiles` 未举证条目）统一判为 `indeterminate`；所有分析算子与示例输入用于方案与施工图前序定量门禁，不替代中标厂商施工图或现场实测验收。
+
 ### 2026-11-18 桌面宿主迁移
 
 实施基线为 `c120bc4`。本轮验收覆盖 G04 通用文件与 Git、G06 工程检查和 G14 智能体在多工作区中的实际入口。第一个验证节点是通过同一前端适配层运行现有 Web 工程，核对专业插件、任务日志和产物导出。[宿主接口清单](../spec/studio/03-host-adapters.md)

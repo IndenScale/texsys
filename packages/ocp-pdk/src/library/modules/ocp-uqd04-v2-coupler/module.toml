@@ -1,0 +1,42 @@
+schema_version = 1
+name = "OCP UQD04 v2.0.0 通用干断快接头"
+version = "0.1.0"
+entry = "ocp-uqd04-v2-coupler.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "OCP Design Specification Universal Quick Disconnect (UQD) v2.0.0 (2026-10) §8 Table 6"
+fidelity = "UQD04 v2 包络与公母插合接口"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "OCP Design Specification Universal Quick Disconnect (UQD) v2.0.0 (2026-10) §8 Table 6"
+fidelity = "UQD04 v2 工程符号与进出口锚点"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "OCP Design Specification Universal Quick Disconnect (UQD) v2.0.0 (2026-10) §8 Table 6"
+fidelity = "Cv 1.1-1.6、额定 6.44 L/min、工作压力 6.89 bar(g)、爆破 20.68 bar(g)"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "OCP Design Specification Universal Quick Disconnect (UQD) v2.0.0 (2026-10) §8 Table 6"
+fidelity = "UQD04 v2 流量-压降模型"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "OCP Design Specification Universal Quick Disconnect (UQD) v2.0.0 (2026-10) §8 Table 6"
+fidelity = "(flow_lpm, coolant_temp_c) 1.0-6.44 L/min 标定压降曲面"
+
+[port_bindings.inlet]
+geometry = "/Module/Ports/inlet"
+symbol = "port-inlet"
+
+[port_bindings.outlet]
+geometry = "/Module/Ports/outlet"
+symbol = "port-outlet"

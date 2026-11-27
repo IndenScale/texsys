@@ -1,0 +1,54 @@
+schema_version = 1
+name = "OCP Mt. Diablo ±400V / 800V DC 解耦电源柜"
+version = "0.1.0"
+entry = "ocp-mt-diablo-power-rack-800vdc.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "OCP Mt. Diablo Disaggregated Power Rack Specification v1.0.0 (2026-10-08) Tables 4-7, §7.3.3, §8.1"
+fidelity = "Mt. Diablo 独立侧边电源柜包络与 ±400V/800V 直流输出端口"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "OCP Mt. Diablo Disaggregated Power Rack Specification v1.0.0 (2026-10-08) Tables 4-7, §7.3.3, §8.1"
+fidelity = "Mt. Diablo 800V DC 双极配电柜符号"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "OCP Mt. Diablo Disaggregated Power Rack Specification v1.0.0 (2026-10-08) Tables 4-7, §7.3.3, §8.1"
+fidelity = "空载 ±410V (820V diff)、满载 ±400V (800V diff)、3 ms 瞬态整定与 COM/PE 接地选项"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "OCP Mt. Diablo Disaggregated Power Rack Specification v1.0.0 (2026-10-08) Tables 4-7, §7.3.3, §8.1"
+fidelity = "±400V/800V DC 功率转换与备电保持模型"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "OCP Mt. Diablo Disaggregated Power Rack Specification v1.0.0 (2026-10-08) Tables 4-7, §7.3.3, §8.1"
+fidelity = "(load_fraction, ambient_c) 二维效率与损耗曲线"
+
+[port_bindings.mv_or_ac_in_a]
+geometry = "/Module/Ports/mv_or_ac_in_a"
+symbol = "port-mv_or_ac_in_a"
+
+[port_bindings.mv_or_ac_in_b]
+geometry = "/Module/Ports/mv_or_ac_in_b"
+symbol = "port-mv_or_ac_in_b"
+
+[port_bindings.dc_800v_out_a]
+geometry = "/Module/Ports/dc_800v_out_a"
+symbol = "port-dc_800v_out_a"
+
+[port_bindings.dc_800v_out_b]
+geometry = "/Module/Ports/dc_800v_out_b"
+symbol = "port-dc_800v_out_b"
+
+[port_bindings.mgmt]
+geometry = "/Module/Ports/mgmt"
+symbol = "port-mgmt"

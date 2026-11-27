@@ -14,9 +14,9 @@ Tex Studio 界面插件另通过 `texsys.studio` 入口发现。`studio-hvac/`�
 | `fire-protection/`                | `texsys-fire-protection` | `fire-protection` | 防火边界、贯穿封堵、疏散路径与共享通行容量                 |
 | `plumbing/`                       | `texsys-plumbing`        | `plumbing`        | 排液、集液、补水处理、储水与共享排放校核                   |
 | `datacenter/`                     | `texsys-datacenter`      | `datacenter`      | 数据中心单元的配电、风液冷及结构跨联合方案分析             |
-| [ocp-pdk/](ocp-pdk/README.md)     | `texsys-ocp-pdk`         | `ocp-pdk`         | OCP（ORv3 / ACS 液冷 / DCF）12 族多视图 PDK 标准单元库（标准参考族底座） |
-| [ocp-standards/](ocp-standards/README.md) | `texsys-ocp-standards` | `ocp-standards` | OCP 可执行规范库（17 条规则与 `ocp:compliance-report` 合规报告） |
-| [aidc-vendor-pdk/](aidc-vendor-pdk/README.md) | `texsys-aidc-vendor-pdk` | `aidc-vendor-pdk` | 基于厂商公开资料标定的 AIDC 全链路多视图 PDK 标准单元库（12 族：NVIDIA / Vertiv / YORK / BAC / Grundfos / Schneider / Cummins） |
+| [ocp-pdk/](ocp-pdk/README.md)     | `texsys-ocp-pdk`         | `ocp-pdk`         | OCP（ORv3 / HPR V2 / Mt. Diablo 800VDC / ACS 液冷 / DCF）16 族多视图 PDK 标准单元库（标准参考族底座） |
+| [ocp-standards/](ocp-standards/README.md) | `texsys-ocp-standards` | `ocp-standards` | OCP 可执行规范库（26 条规则与 `ocp:compliance-report` 合规报告） |
+| [aidc-vendor-pdk/](aidc-vendor-pdk/README.md) | `texsys-aidc-vendor-pdk` | `aidc-vendor-pdk` | 基于厂商公开资料标定的 AIDC 全链路多视图 PDK 标准单元库（15 个标准单元：NVIDIA GB300 / Vera Rubin NVL72 / SN6800-LD CPO / Q3450-LD / Vertiv / YORK / BAC / Grundfos / Schneider / Cummins） |
 | `spatial/`                        | `texsys-spatial`         | `spatial`         | 通用轴网、命名水平基准面和轴交点定位                       |
 | `structure/`                      | `texsys-structure`       | `structure`       | 结构专业的钢框架、钢筋混凝土典型构造与模块目录             |
 | `hvac-equipment/`                 | `texsys-hvac-equipment`  | `hvac-equipment`  | 设备族、USD BRep 投影、几何事件                            |
@@ -33,7 +33,7 @@ Tex Studio 界面插件另通过 `texsys.studio` 入口发现。`studio-hvac/`�
 
 ## OCP 标准底座与自定义模块边界
 
-`ocp-pdk` 与 `ocp-standards` 分别提供 OCP 标准单元族（ORv3 机框/母排/电源框/BBU、ACS 液冷歧管/UQD/1OU 托盘/1 MW CDU、DCF 母线槽与 Pod）和 17 条可执行规范校核。存量库按以下边界区分重建与自定义：
+`ocp-pdk` 与 `ocp-standards` 分别提供 OCP 标准单元族（ORv3 机框/母排/电源框/HPR V2 72 kW/Mt. Diablo 800 VDC/BBU、ACS 液冷歧管/BMQC/UQD04 v2/1OU 托盘/1 MW CDU、DCF 母线槽与 Pod）和 26 条可执行规范校核。存量库按以下边界区分重建与自定义：
 
 | 类别 | 基于 `@ocp-pdk` 重建 | 保持自定义（未定义/非 OCP 机械土建） |
 | :--- | :--- | :--- |

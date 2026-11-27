@@ -100,6 +100,28 @@ def _check_thermal_expansion(
       _add_unresolved(unresolved, "missing-component-pressure-rating", sid, f"{sid}: missing weakest_component_max_kpa_g.")
     elif has_relief:
       relief_p = _number(seg.get("relief_set_pressure_kpa_g"), f"{sid}.relief_set_pressure_kpa_g", positive=True)
+      discharge_ok = seg.get("relief_discharge_path_verified")
+      capacity_ok = seg.get("relief_capacity_verified")
+      if discharge_ok is False:
+        _add_violation(
+          violations, "FRC-THERMEXP-002", "FRC", sid,
+          f"{sid}: relief valve declared but discharge path is blocked/unverified (relief_discharge_path_verified=false).",
+        )
+      elif discharge_ok is not True:
+        _add_unresolved(
+          unresolved, "missing-relief-discharge-verification", sid,
+          f"{sid}: relief valve requires relief_discharge_path_verified=true.",
+        )
+      if capacity_ok is False:
+        _add_violation(
+          violations, "FRC-THERMEXP-002", "FRC", sid,
+          f"{sid}: relief valve capacity insufficient for blocked-in thermal expansion.",
+        )
+      elif capacity_ok is not True:
+        _add_unresolved(
+          unresolved, "missing-relief-capacity-verification", sid,
+          f"{sid}: relief valve requires relief_capacity_verified=true.",
+        )
       if relief_p is None:
         _add_unresolved(unresolved, "missing-relief-setpoint", sid, f"{sid}: relief declared without setpoint.")
       else:
@@ -107,12 +129,14 @@ def _check_thermal_expansion(
     else:
       p0 = _number(seg.get("initial_pressure_kpa_g"), f"{sid}.initial_pressure_kpa_g")
       beta = _number(seg.get("beta_1_k"), f"{sid}.beta_1_k", positive=True)
+      c_beta = _number(seg.get("container_beta_1_k", 0.0), f"{sid}.container_beta_1_k") or 0.0
       dt = _number(seg.get("delta_t_k"), f"{sid}.delta_t_k")
       comp = _number(seg.get("effective_compressibility_1_kpa"), f"{sid}.effective_compressibility_1_kpa", positive=True)
       if None in (p0, beta, dt, comp):
         _add_unresolved(unresolved, "missing-thermal-expansion-params", sid, f"{sid}: missing beta/delta_t/compressibility.")
       else:
-        peak_kpa = round(p0 + (beta * dt) / comp, 3)
+        eff_beta = max(0.0, beta - c_beta)
+        peak_kpa = round(p0 + (eff_beta * dt) / comp, 3)
 
     if peak_kpa is not None and weakest is not None and peak_kpa > weakest + 1e-9:
       _add_violation(
@@ -132,35 +156,96 @@ def _check_electrical_arc_and_dc(
   reports: dict[str, Any] = {}
   for node in nodes:
     nid = _text(node.get("id"))
+    kind = node.get("current_kind")
+    if kind is None:
+      _add_unresolved(unresolved, "missing-current-kind", nid, f"{nid}: electrical node requires current_kind ('ac' or 'dc').")
+      reports[nid] = {"current_kind": None, "incident_energy_cal_cm2": None, "tau_ms": None}
+      continue
+    if kind not in {"ac", "dc"}:
+      raise ValueError(f"{nid}: invalid current_kind {kind!r}; expected 'ac' or 'dc'.")
+
     ie = _number(node.get("incident_energy_cal_cm2"), f"{nid}.incident_energy_cal_cm2")
     ppe = _number(node.get("ppe_rating_cal_cm2"), f"{nid}.ppe_rating_cal_cm2", positive=True)
     if ie is None or ppe is None:
       _add_unresolved(unresolved, "missing-arc-flash-basis", nid, f"{nid}: missing incident_energy_cal_cm2 or ppe_rating.")
-    elif ie > ppe + 1e-9:
-      _add_violation(
-        violations, "EEO-ARC-001", "EEO-RC", nid,
-        f"{nid}: arc-flash incident energy {ie:.2f} cal/cm2 > PPE rating {ppe:.2f} cal/cm2.",
-        incident_energy_cal_cm2=ie, ppe_rating_cal_cm2=ppe,
-      )
+    else:
+      if kind == "dc":
+        dc_method = node.get("dc_arc_method")
+        if not isinstance(dc_method, str) or not dc_method.strip():
+          _add_unresolved(
+            unresolved, "missing-dc-arc-method", nid,
+            f"{nid}: DC arc-flash calculation requires explicit dc_arc_method (IEEE 1584 is AC-only).",
+          )
+        elif "1584" in dc_method.lower():
+          _add_violation(
+            violations, "EEO-ARC-001", "EEO-RC", nid,
+            f"{nid}: IEEE 1584 ({dc_method!r}) is three-phase AC-only and invalid for DC arc-flash qualification.",
+            dc_arc_method=dc_method,
+          )
+      else:
+        ac_v = _number(node.get("ac_voltage_v"), f"{nid}.ac_voltage_v", positive=True)
+        phases = node.get("phases", 3)
+        if ac_v is None:
+          _add_unresolved(
+            unresolved, "missing-ac-voltage", nid,
+            f"{nid}: AC arc-flash check requires ac_voltage_v for IEEE 1584-2018 scope verification.",
+          )
+        elif not (208.0 <= ac_v <= 15000.0):
+          _add_unresolved(
+            unresolved, "ieee1584-voltage-out-of-scope", nid,
+            f"{nid}: AC voltage {ac_v}V outside IEEE 1584-2018 §4.2 scope [208, 15000] V.",
+          )
+        if phases != 3:
+          _add_unresolved(
+            unresolved, "ieee1584-not-three-phase", nid,
+            f"{nid}: IEEE 1584-2018 applies only to three-phase AC systems (phases={phases!r}).",
+          )
+      if ie > ppe + 1e-9:
+        _add_violation(
+          violations, "EEO-ARC-001", "EEO-RC", nid,
+          f"{nid}: arc-flash incident energy {ie:.2f} cal/cm2 > PPE rating {ppe:.2f} cal/cm2.",
+          incident_energy_cal_cm2=ie, ppe_rating_cal_cm2=ppe,
+        )
 
-    if node.get("current_kind") == "dc":
+    tau_ms: float | None = None
+    if kind == "dc":
       isc = _number(node.get("prospective_isc_ka"), f"{nid}.prospective_isc_ka", positive=True)
-      dc_int = _number(node.get("dc_interrupt_ka"), f"{nid}.dc_interrupt_ka", positive=True)
+      require_ics = bool(node.get("require_service_breaking", False))
+      dc_icu = _number(node.get("dc_interrupt_ka", node.get("dc_icu_ka")), f"{nid}.dc_interrupt_ka", positive=True)
+      dc_ics = _number(node.get("dc_ics_ka"), f"{nid}.dc_ics_ka", positive=True)
+      dc_cap = dc_ics if require_ics else (dc_icu if dc_icu is not None else dc_ics)
+
       ind_mh = _number(node.get("inductance_mh"), f"{nid}.inductance_mh")
       res_mohm = _number(node.get("resistance_mohm"), f"{nid}.resistance_mohm", positive=True)
+      ind_h = _number(node.get("inductance_h"), f"{nid}.inductance_h")
+      res_ohm = _number(node.get("resistance_ohm"), f"{nid}.resistance_ohm", positive=True)
+
+      if ind_mh is not None and ind_h is not None and not math.isclose(ind_mh * 1e-3, ind_h, rel_tol=1e-6, abs_tol=1e-9):
+        raise ValueError(f"{nid}: conflicting inductance_mh ({ind_mh}) and inductance_h ({ind_h}).")
+      if res_mohm is not None and res_ohm is not None and not math.isclose(res_mohm * 1e-3, res_ohm, rel_tol=1e-6, abs_tol=1e-9):
+        raise ValueError(f"{nid}: conflicting resistance_mohm ({res_mohm}) and resistance_ohm ({res_ohm}).")
+
+      eff_ind_h = ind_h if ind_h is not None else (ind_mh * 1e-3 if ind_mh is not None else None)
+      eff_res_ohm = res_ohm if res_ohm is not None else (res_mohm * 1e-3 if res_mohm is not None else None)
       rated_tau = _number(node.get("rated_tau_ms"), f"{nid}.rated_tau_ms", positive=True)
-      if None in (isc, dc_int, ind_mh, res_mohm, rated_tau):
+
+      if require_ics and dc_ics is None:
+        _add_unresolved(
+          unresolved, "missing-dc-ics-rating", nid,
+          f"{nid}: service breaking duty requires dc_ics_ka (IEC 60947-2 §9.3.5).",
+        )
+      if None in (isc, dc_cap, eff_ind_h, eff_res_ohm, rated_tau):
         _add_unresolved(
           unresolved, "missing-dc-interrupt-rating", nid,
           f"{nid}: DC node missing dc_interrupt_ka or L/R time-constant rating (AC ratings are invalid).",
         )
       else:
-        tau_ms = round(ind_mh / res_mohm, 4)
-        if isc > dc_int + 1e-9:
+        tau_ms = round(1000.0 * eff_ind_h / eff_res_ohm, 4)
+        if isc > dc_cap + 1e-9:
           _add_violation(
             violations, "EEO-DCINT-002", "EEO-RC", nid,
-            f"{nid}: DC fault current {isc:.2f}kA > DC breaker rating {dc_int:.2f}kA.",
-            prospective_isc_ka=isc, dc_interrupt_ka=dc_int,
+            f"{nid}: DC fault current {isc:.2f}kA > DC breaker rating {dc_cap:.2f}kA.",
+            prospective_isc_ka=isc, dc_interrupt_ka=dc_cap,
           )
         if tau_ms > rated_tau + 1e-9:
           _add_violation(
@@ -168,6 +253,40 @@ def _check_electrical_arc_and_dc(
             f"{nid}: DC circuit time constant {tau_ms:.2f}ms > breaker rated {rated_tau:.2f}ms.",
             tau_ms=tau_ms, rated_tau_ms=rated_tau,
           )
+
+      max_sys_v = _number(node.get("max_system_voltage_v"), f"{nid}.max_system_voltage_v", positive=True)
+      dc_rated_v = _number(node.get("dc_rated_voltage_v"), f"{nid}.dc_rated_voltage_v", positive=True)
+      if max_sys_v is None or dc_rated_v is None:
+        _add_unresolved(unresolved, "missing-dc-voltage-rating", nid, f"{nid}: missing max_system_voltage_v or dc_rated_voltage_v for IEC 60947-2 check.")
+      elif dc_rated_v < max_sys_v - 1e-9:
+        _add_violation(
+          violations, "EEO-DCINT-002", "EEO-RC", nid,
+          f"{nid}: DC rated voltage {dc_rated_v:.1f}V < max system voltage {max_sys_v:.1f}V.",
+          dc_rated_voltage_v=dc_rated_v, max_system_voltage_v=max_sys_v,
+        )
+
+      pole_ok = node.get("pole_arrangement_qualified")
+      pol_ok = node.get("polarity_qualified")
+      if pole_ok is False:
+        _add_violation(
+          violations, "EEO-DCINT-002", "EEO-RC", nid,
+          f"{nid}: DC breaker pole arrangement not qualified for system grounding/voltage.",
+        )
+      elif pole_ok is None:
+        _add_unresolved(
+          unresolved, "missing-dc-pole-qualification", nid,
+          f"{nid}: DC node missing pole_arrangement_qualified.",
+        )
+      if pol_ok is False:
+        _add_violation(
+          violations, "EEO-DCINT-002", "EEO-RC", nid,
+          f"{nid}: DC breaker polarity not qualified for bidirectional/fault current direction.",
+        )
+      elif pol_ok is None:
+        _add_unresolved(
+          unresolved, "missing-dc-polarity-qualification", nid,
+          f"{nid}: DC node missing polarity_qualified.",
+        )
 
     up_t = _number(node.get("upstream_min_time_s"), f"{nid}.upstream_min_time_s")
     dn_t = _number(node.get("downstream_max_clear_s"), f"{nid}.downstream_max_clear_s")
@@ -179,7 +298,7 @@ def _check_electrical_arc_and_dc(
           f"{nid}: TCC selectivity margin {up_t - dn_t:.3f}s < required {margin:.3f}s.",
           selectivity_margin_s=round(up_t - dn_t, 4), min_selectivity_margin_s=margin,
         )
-    reports[nid] = {"incident_energy_cal_cm2": ie, "current_kind": node.get("current_kind")}
+    reports[nid] = {"incident_energy_cal_cm2": ie, "current_kind": kind, "tau_ms": tau_ms}
   return reports
 
 
@@ -325,6 +444,21 @@ def aidc_safety_study(study: dict[str, Any]) -> dict[str, Any]:
 
   if not study["complete"]:
     _add_unresolved(unresolved, "incomplete-safety-inventory", scope, "Safety study inventory marked complete=false.")
+  if not any(
+    len(study.get(key) or []) > 0
+    for key in (
+      "liquid_zones",
+      "isolated_liquid_segments",
+      "electrical_nodes",
+      "battery_zones",
+      "gas_suppression_zones",
+      "heavy_rack_transits",
+    )
+  ):
+    _add_unresolved(
+      unresolved, "empty-safety-inventory", scope,
+      "Safety study inventory contains no zones, segments, nodes, or transits.",
+    )
 
   status = "fail" if violations else ("indeterminate" if unresolved else "pass")
   return {

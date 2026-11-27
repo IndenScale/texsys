@@ -33,6 +33,8 @@ def _sample_safety_input():
         "id": "CDU-LOOP-ISO",
         "has_relief_or_expansion": True,
         "relief_set_pressure_kpa_g": 400.0,
+        "relief_discharge_path_verified": True,
+        "relief_capacity_verified": True,
         "weakest_component_max_kpa_g": 450.0,
       },
     ],
@@ -40,12 +42,17 @@ def _sample_safety_input():
       {
         "id": "BUSWAY-48V",
         "current_kind": "dc",
+        "dc_arc_method": "Stokes-Oppenlander-DC-2024",
         "incident_energy_cal_cm2": 3.2,
         "ppe_rating_cal_cm2": 8.0,
+        "max_system_voltage_v": 51.0,
+        "dc_rated_voltage_v": 60.0,
         "prospective_isc_ka": 22.0,
         "dc_interrupt_ka": 35.0,
+        "pole_arrangement_qualified": True,
+        "polarity_qualified": True,
         "inductance_mh": 0.04,
-        "resistance_mohm": 0.01,
+        "resistance_mohm": 10.0,
         "rated_tau_ms": 10.0,
         "upstream_min_time_s": 0.25,
         "downstream_max_clear_s": 0.05,
@@ -102,6 +109,104 @@ def test_aidc_safety_pass_baseline():
   assert res["status"] == "pass"
   assert res["violations"] == []
   assert res["unresolved"] == []
+  assert res["checks"]["electrical_arc_dc"]["BUSWAY-48V"]["tau_ms"] == 4.0
+
+
+def test_aidc_safety_dc_unit_regression_and_si_equivalence():
+  # Regression for the 1000x unit bug: 0.04 mH / 0.01 mOhm = 4000.0 ms > 10.0 ms rating -> FAIL
+  legacy_buggy = _sample_safety_input()
+  legacy_buggy["electrical_nodes"][0]["resistance_mohm"] = 0.01
+  res_bug = aidc_safety_study(legacy_buggy)
+  assert res_bug["status"] == "fail"
+  assert res_bug["checks"]["electrical_arc_dc"]["BUSWAY-48V"]["tau_ms"] == 4000.0
+  assert any(v["rule"] == "EEO-DCINT-002" and v.get("tau_ms") == 4000.0 for v in res_bug["violations"])
+
+  # Metamorphic SI equivalence: 0.04 mH / 10 mOhm == 4e-5 H / 0.01 Ohm == 4.0 ms
+  si_equiv = _sample_safety_input()
+  node = si_equiv["electrical_nodes"][0]
+  del node["inductance_mh"]
+  del node["resistance_mohm"]
+  node["inductance_h"] = 4.0e-5
+  node["resistance_ohm"] = 0.01
+  res_si = aidc_safety_study(si_equiv)
+  assert res_si["status"] == "pass"
+  assert res_si["checks"]["electrical_arc_dc"]["BUSWAY-48V"]["tau_ms"] == 4.0
+
+
+def test_aidc_safety_empty_inventory_relief_and_iec60947_gates():
+  empty_study = {
+    "schema_version": 1,
+    "kind": "aidc-safety-input",
+    "domain": "multi",
+    "scope": "empty",
+    "baseline": "AIDC-R2",
+    "frame": "Hall1",
+    "complete": True,
+  }
+  res_empty = aidc_safety_study(empty_study)
+  assert res_empty["status"] == "indeterminate"
+  assert any(u["reason"] == "empty-safety-inventory" for u in res_empty["unresolved"])
+
+  blocked_relief = _sample_safety_input()
+  blocked_relief["isolated_liquid_segments"][0]["relief_discharge_path_verified"] = False
+  res_rel = aidc_safety_study(blocked_relief)
+  assert res_rel["status"] == "fail"
+  assert any(v["rule"] == "FRC-THERMEXP-002" for v in res_rel["violations"])
+
+  bad_dc_qual = _sample_safety_input()
+  bad_dc_qual["electrical_nodes"][0]["pole_arrangement_qualified"] = False
+  bad_dc_qual["electrical_nodes"][0]["dc_rated_voltage_v"] = 48.0
+  res_qual = aidc_safety_study(bad_dc_qual)
+  assert res_qual["status"] == "fail"
+  assert sum(1 for v in res_qual["violations"] if v["rule"] == "EEO-DCINT-002") >= 2
+
+  ics_missing = _sample_safety_input()
+  ics_missing["electrical_nodes"][0]["require_service_breaking"] = True
+  res_ics = aidc_safety_study(ics_missing)
+  assert res_ics["status"] == "indeterminate"
+  assert any(u["reason"] == "missing-dc-ics-rating" for u in res_ics["unresolved"])
+
+  ac_oos = _sample_safety_input()
+  ac_oos["electrical_nodes"] = [
+    {
+      "id": "MV-SWGR",
+      "current_kind": "ac",
+      "ac_voltage_v": 20000.0,
+      "incident_energy_cal_cm2": 4.0,
+      "ppe_rating_cal_cm2": 8.0,
+    }
+  ]
+  res_ac = aidc_safety_study(ac_oos)
+  assert res_ac["status"] == "indeterminate"
+  assert any(u["reason"] == "ieee1584-voltage-out-of-scope" for u in res_ac["unresolved"])
+
+  # Regression: IEEE 1584 inside dc_arc_method triggers EEO-ARC-001 fail
+  dc_1584 = _sample_safety_input()
+  dc_1584["electrical_nodes"][0]["dc_arc_method"] = "IEEE 1584-2018"
+  res_1584 = aidc_safety_study(dc_1584)
+  assert res_1584["status"] == "fail"
+  assert any(v["rule"] == "EEO-ARC-001" for v in res_1584["violations"])
+
+  # Regression: missing current_kind, missing AC voltage, or missing DC max_system_voltage -> indeterminate
+  no_kind = _sample_safety_input()
+  del no_kind["electrical_nodes"][0]["current_kind"]
+  assert any(u["reason"] == "missing-current-kind" for u in aidc_safety_study(no_kind)["unresolved"])
+
+  no_ac_v = _sample_safety_input()
+  no_ac_v["electrical_nodes"] = [{"id": "AC-1", "current_kind": "ac", "incident_energy_cal_cm2": 3.0, "ppe_rating_cal_cm2": 8.0}]
+  assert any(u["reason"] == "missing-ac-voltage" for u in aidc_safety_study(no_ac_v)["unresolved"])
+
+  no_sys_v = _sample_safety_input()
+  del no_sys_v["electrical_nodes"][0]["max_system_voltage_v"]
+  assert any(u["reason"] == "missing-dc-voltage-rating" for u in aidc_safety_study(no_sys_v)["unresolved"])
+
+  # Regression: ultimate duty (require_service_breaking=False) checks dc_icu rather than dc_ics
+  icu_fail = _sample_safety_input()
+  del icu_fail["electrical_nodes"][0]["dc_interrupt_ka"]
+  icu_fail["electrical_nodes"][0]["dc_rated_voltage_v"] = 60.0
+  icu_fail["electrical_nodes"][0]["dc_ics_ka"] = 200.0
+  icu_fail["electrical_nodes"][0]["dc_icu_ka"] = 20.0
+  assert any(v["rule"] == "EEO-DCINT-002" for v in aidc_safety_study(icu_fail)["violations"])
 
 
 def test_aidc_safety_all_red_team_failures():

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "root": "OcpUqd04V2Coupler",
+  "components": {
+    "OcpUqd04V2Coupler": {
+      "ports": {
+        "inlet": {
+          "direction": "in",
+          "kind": "tcs-uqd04",
+          "max_connections": 1
+        },
+        "outlet": {
+          "direction": "out",
+          "kind": "tcs-uqd04",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "OCP Design Specification Universal Quick Disconnect (UQD) v2.0.0 (2026-10) §8 Table 6",
+        "parameters": {
+          "nominal_cv": {
+            "value": 1.3,
+            "unit": "1",
+            "state": "known",
+            "source": "OCP UQD v2.0.0 Table 6"
+          },
+          "rated_flow_lpm": {
+            "value": 6.44,
+            "unit": "L/min",
+            "state": "known",
+            "source": "OCP UQD v2.0.0 Table 6"
+          },
+          "max_operating_pressure_kpa_g": {
+            "value": 689.0,
+            "unit": "kPa",
+            "state": "known",
+            "source": "OCP UQD v2.0.0 Table 6 (6.89 bar)"
+          }
+        }
+      }
+    }
+  }
+}

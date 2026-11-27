@@ -1,0 +1,42 @@
+schema_version = 1
+name = "OCP ORv3 BMQC 盲插快接头 (Rev 1.0)"
+version = "0.1.0"
+entry = "orv3-bmqc-blind-mate-coupler.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "OCP ORv3 Blind Mate Quick Connector Specification Rev 1.0 (2024-06) Table 9.8 & §9.8.1"
+fidelity = "ORv3 BMQC 盲插浮动公差与包络"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "OCP ORv3 Blind Mate Quick Connector Specification Rev 1.0 (2024-06) Table 9.8 & §9.8.1"
+fidelity = "ORv3 BMQC 盲插接口符号"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "OCP ORv3 Blind Mate Quick Connector Specification Rev 1.0 (2024-06) Table 9.8 & §9.8.1"
+fidelity = "50 psig (344.7 kPa(g)) 工作压力、9.0 L/min 最大流量、0.025/0.05 cm3 滴漏"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "OCP ORv3 Blind Mate Quick Connector Specification Rev 1.0 (2024-06) Table 9.8 & §9.8.1"
+fidelity = "ORv3 BMQC 双向流量-压降曲线"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "OCP ORv3 Blind Mate Quick Connector Specification Rev 1.0 (2024-06) Table 9.8 & §9.8.1"
+fidelity = "(flow_lpm, coolant_temp_c) 1.0-9.0 L/min 标定压降曲面"
+
+[port_bindings.inlet]
+geometry = "/Module/Ports/inlet"
+symbol = "port-inlet"
+
+[port_bindings.outlet]
+geometry = "/Module/Ports/outlet"
+symbol = "port-outlet"

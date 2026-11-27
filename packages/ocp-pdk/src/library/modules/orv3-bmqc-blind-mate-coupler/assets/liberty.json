@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "orv3-bmqc-rev1-dp",
+  "state": "calibrated-reference",
+  "source": "OCP ORv3 BMQC Rev 1.0 (2024-06) Table 9.8 & §9.8.1",
+  "uncertainty_pct": 3.5,
+  "operating_envelope": {
+    "ocp_spec": "ORv3 BMQC Spec",
+    "ocp_revision": "Rev 1.0",
+    "flow_lpm_range": [
+      1.0,
+      9.0
+    ],
+    "coolant_temp_c_range": [
+      25.0,
+      45.0
+    ],
+    "coolant": "PG25-water"
+  },
+  "axes": [
+    {
+      "name": "flow_lpm",
+      "unit": "L/min",
+      "values": [
+        1.0,
+        3.0,
+        6.0,
+        9.0
+      ]
+    },
+    {
+      "name": "coolant_temp_c",
+      "unit": "degC",
+      "values": [
+        25.0,
+        35.0,
+        45.0
+      ]
+    }
+  ],
+  "outputs": {
+    "coupler_dp_kpa": {
+      "unit": "kPa",
+      "min_bound": 0.1,
+      "values": [
+        [
+          0.32,
+          0.3,
+          0.28
+        ],
+        [
+          2.88,
+          2.7,
+          2.52
+        ],
+        [
+          11.5,
+          10.8,
+          10.1
+        ],
+        [
+          25.9,
+          24.3,
+          22.7
+        ]
+      ]
+    }
+  },
+  "limitations": "9.0 L/min 以上严格返回 indeterminate，禁止外推。"
+}

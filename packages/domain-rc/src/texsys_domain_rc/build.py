@@ -19,18 +19,24 @@ from .cooling_service import cooling_dispatch, cooling_service_netlist
 from .dew_history import dew_margin_history
 from .distribution_loading import distribution_loading, power_dispatch
 from .eeo_interconnect import eeo_interconnect_study
+from .eeo_power_integrity import eeo_power_integrity_study
 from .equipment_clearance import equipment_clearances
 from .federation import physical_federation
 from .filtration import filtration_study
 from .flow_capacity import airflow_capacity
+from .frc_liquid_cooling import frc_liquid_cooling_study
 from .fuel_endurance import fuel_endurance
 from .generator_duty import generator_load_study, generator_ratings
+from .grc_extended import grc_routing_and_service_study
 from .netlist import cable_netlist, compare_netlists, diagram_netlist, feeder_conductors, physical_netlist, schematic_netlist
 from .project_lvs import project_lvs
 from .rack_coupling import rack_heat_coupling
+from .signoff_checks import signoff_readiness_study
+from .src_dynamics_and_piping import src_dynamics_and_piping_study
 from .storage_transient import storage_network, storage_transient
 from .tailwater import extract_drainage_paths, tailwater_study
 from .thermal import rack_heat_allocation
+from .trc_thermal_envelope import trc_thermal_envelope_study
 from .tsrc_sequence import tsrc_sequence_study
 from .ups_discharge import ups_discharge_curves
 from .water_network import chilled_water_network
@@ -78,6 +84,12 @@ OPERATIONS = {
   "domain-rc:cable-netlist": (cable_netlist, ("layout", "terminations")),
   "domain-rc:physical-netlist": (physical_netlist, ("layout",)),
   "domain-rc:rack-heat-allocation": (rack_heat_allocation, ("power", "rejection")),
+  "domain-rc:grc-routing-and-service-study": (grc_routing_and_service_study, ("study",)),
+  "domain-rc:eeo-power-integrity-study": (eeo_power_integrity_study, ("study",)),
+  "domain-rc:src-dynamics-piping-study": (src_dynamics_and_piping_study, ("study",)),
+  "domain-rc:frc-liquid-cooling-study": (frc_liquid_cooling_study, ("study",)),
+  "domain-rc:trc-thermal-envelope-study": (trc_thermal_envelope_study, ("study",)),
+  "domain-rc:signoff-readiness-study": (signoff_readiness_study, ("study",)),
   "domain-rc:tsrc-sequence-study": (tsrc_sequence_study, ("system", "procedures")),
   "domain-rc:aidc-safety-study": (aidc_safety_study, ("study",)),
   "domain-rc:lvs": (compare_netlists, ("schematic_netlist", "physical_netlist")),
@@ -101,7 +113,10 @@ def _read_input(context, project, key, value):
   if relative.is_absolute() or ".." in relative.parts or relative.suffix not in suffixes:
     raise ValueError(f"{key} requires a supported project-relative input path.")
   if relative.is_relative_to(project.build):
-    path = context.build_path / relative.relative_to(project.build)
+    rel_build = relative.relative_to(project.build)
+    staged = context.build_path / rel_build
+    public = (context.public_build_path or (context.root / project.build)) / rel_build
+    path = staged if staged.is_file() else public
   elif any(relative.is_relative_to(prefix) for prefix in (project.source, project.assets)):
     path = context.root / relative
   else:
@@ -124,6 +139,8 @@ def _inputs(context):
   operation, keys = OPERATIONS[context.target]
   if context.target == "domain-rc:terminal-pressure-check" and "observations" in context.scope:
     keys = (*keys, "observations")
+  elif context.target == "domain-rc:trc-thermal-envelope-study" and "frc_study" in context.scope:
+    keys = (*keys, "frc_study")
   if context.scope.keys() != set(keys):
     raise ValueError(f"{context.target} requires scope {keys}.")
   project = inspect_project(context.root)

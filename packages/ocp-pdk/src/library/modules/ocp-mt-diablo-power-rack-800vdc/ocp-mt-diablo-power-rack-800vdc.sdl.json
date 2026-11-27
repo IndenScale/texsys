@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "root": "OcpMtDiabloPowerRack800Vdc",
+  "components": {
+    "OcpMtDiabloPowerRack800Vdc": {
+      "ports": {
+        "mv_or_ac_in_a": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "mv_or_ac_in_b": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "dc_800v_out_a": {
+          "direction": "out",
+          "kind": "dc-800v-bipolar",
+          "max_connections": 4
+        },
+        "dc_800v_out_b": {
+          "direction": "out",
+          "kind": "dc-800v-bipolar",
+          "max_connections": 4
+        },
+        "mgmt": {
+          "direction": "inout",
+          "kind": "signal",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "OCP Mt. Diablo Disaggregated Power Rack Specification v1.0.0 (2026-10-08) Tables 4-7, §7.3.3, §8.1",
+        "parameters": {
+          "rated_dc_kw": {
+            "value": 800.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "OCP Mt. Diablo v1.0.0"
+          },
+          "nominal_diff_voltage_v": {
+            "value": 800.0,
+            "unit": "V",
+            "state": "known",
+            "source": "OCP Mt. Diablo v1.0.0 Table 4"
+          },
+          "settling_time_ms": {
+            "value": 3.0,
+            "unit": "ms",
+            "state": "known",
+            "source": "OCP Mt. Diablo v1.0.0 §7.3.3"
+          }
+        }
+      }
+    }
+  }
+}

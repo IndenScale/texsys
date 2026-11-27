@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "nvidia-quantum-x800-q3450",
+  "parameters": {
+    "total_800g_ports": "count",
+    "switching_capacity_tbps": "Tbps",
+    "typical_power_kw": "kW"
+  },
+  "method": "按端口激活率与供液温度计算 Quantum-X800 功耗与液冷流量。",
+  "limitations": "仅适用于 25-45 degC TCS 液冷包络。"
+}

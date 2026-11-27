@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "kind": "eeo-interconnect-catalog",
+  "domain": "eeo",
+  "baseline": "AIDC-6D-R1",
+  "frame": "Hall1",
+  "ports": {
+    "rubin-cpo-lane": { "device_id": "RACK-01", "allowed_cages": ["CPO-OE"], "max_port_power_w": 55.0 },
+    "sn6800-cpo-lane": { "device_id": "SW-CPO-01", "allowed_cages": ["CPO-OE"], "max_port_power_w": 55.0 },
+    "dci-port-a": { "device_id": "DCI-01", "allowed_cages": ["QSFP-DD"], "max_port_power_w": 24.0 },
+    "dci-port-b": { "device_id": "DCI-02", "allowed_cages": ["QSFP-DD"], "max_port_power_w": 24.0 }
+  },
+  "transceivers": {
+    "800G-CPO-OE": {
+      "form_factor": "CPO-OE",
+      "power_w": 0.0,
+      "dsp_mode": "dsp",
+      "fiber_media": "OS2",
+      "polish": "APC",
+      "tx_min_dbm": -1.5,
+      "tx_max_dbm": 3.5,
+      "rx_sensitivity_dbm": -7.5,
+      "rx_overload_dbm": 3.5,
+      "min_rx_margin_db": 1.0
+    },
+    "400G-ZR-PLUS": {
+      "form_factor": "QSFP-DD",
+      "power_w": 20.0,
+      "dsp_mode": "coherent",
+      "fiber_media": "OS2",
+      "polish": "APC",
+      "tx_min_dbm": -1.0,
+      "tx_max_dbm": 2.0,
+      "rx_sensitivity_dbm": -18.0,
+      "rx_overload_dbm": 0.0,
+      "min_rx_margin_db": 1.5,
+      "min_osnr_db": 21.0,
+      "max_cd_tolerance_ps_nm": 2400.0,
+      "max_pmd_ps": 12.0,
+      "dsp_latency_us": 6.0
+    }
+  },
+  "copper_profiles": [
+    {
+      "media_type": "dac",
+      "lane_rate_gbps": 224,
+      "awg": 26,
+      "max_reach_m": 2.0,
+      "il_db_per_m": 8.5,
+      "connector_il_db": 4.0,
+      "max_channel_il_db": 22.0,
+      "end_power_w": 0.0,
+      "latency_ns": 1.0,
+      "prop_ns_per_m": 5.0
+    }
+  ]
+}

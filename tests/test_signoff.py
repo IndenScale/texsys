@@ -365,3 +365,109 @@ def test_gate_blocking_waiver_recovery_manifest_only_and_ecn_diff(tmp_path: Path
   )
   assert ver_mcp["result"]["isError"] is False, ver_mcp
   assert json.loads(ver_mcp["result"]["content"][0]["text"])["valid"] is True
+
+
+def test_parse_rule_report_supports_ocp_domain_rc_and_rejects_unknown_shapes(tmp_path: Path) -> None:
+  from texsys.signoff import _parse_rule_report
+
+  (tmp_path / "build" / "checks").mkdir(parents=True)
+
+  # 1. OCP compliance report with a failing finding must report fail (never 0-rule pass)
+  (tmp_path / "build" / "checks" / "ocp-fail.json").write_text(
+    json.dumps({
+      "schema_version": 1,
+      "standard_package": "ocp-standards",
+      "status": "fail",
+      "findings": [
+        {"rule_id": "OCP-LC-CDU-001", "spec": "OCP ACS", "status": "fail", "message": "Installed CDUs < N+1"}
+      ],
+    }),
+    encoding="utf-8",
+  )
+  ocp_parsed = _parse_rule_report(tmp_path, "build/checks/ocp-fail.json")
+  assert ocp_parsed["status"] == "fail"
+  assert ocp_parsed["summary"]["failed"] == 1
+
+  # 2. domain-rc aidc-safety-study with dict checks + violation -> fail
+  (tmp_path / "build" / "checks" / "aidc-fail.json").write_text(
+    json.dumps({
+      "schema_version": 1,
+      "kind": "aidc-safety-study",
+      "domain": "multi",
+      "status": "fail",
+      "checks": {"electrical_arc_dc": {"BUSWAY": {"tau_ms": 4000.0}}},
+      "violations": [{"rule": "EEO-DCINT-002", "domain": "EEO-RC", "target": "BUSWAY", "message": "4000 ms > 10 ms"}],
+      "unresolved": [],
+    }),
+    encoding="utf-8",
+  )
+  aidc_parsed = _parse_rule_report(tmp_path, "build/checks/aidc-fail.json")
+  assert aidc_parsed["status"] == "fail"
+  assert aidc_parsed["summary"]["failed"] == 1
+
+  # 3. domain-rc eeo-interconnect-study with unresolved item -> indeterminate
+  (tmp_path / "build" / "checks" / "eeo-ind.json").write_text(
+    json.dumps({
+      "schema_version": 1,
+      "kind": "eeo-interconnect-study",
+      "domain": "eeo",
+      "status": "indeterminate",
+      "violations": [],
+      "unresolved": [{"reason": "uncalibrated-copper-profile", "target": "up-1", "message": "Missing AWG 30"}],
+    }),
+    encoding="utf-8",
+  )
+  eeo_parsed = _parse_rule_report(tmp_path, "build/checks/eeo-ind.json")
+  assert eeo_parsed["status"] == "indeterminate"
+  assert eeo_parsed["summary"]["indeterminate"] == 1
+
+  # 4. Unrecognized JSON report shape must return error (never silent pass!)
+  (tmp_path / "build" / "checks" / "alien.json").write_text(
+    json.dumps({"unexpected": [1, 2, 3], "status": "pass"}),
+    encoding="utf-8",
+  )
+  alien_parsed = _parse_rule_report(tmp_path, "build/checks/alien.json")
+  assert alien_parsed["status"] == "error"
+
+  # 5. Malformed non-dict entries inside violations/findings must yield error
+  (tmp_path / "build" / "checks" / "malformed-item.json").write_text(
+    json.dumps({
+      "schema_version": 1,
+      "kind": "aidc-safety-study",
+      "domain": "multi",
+      "status": "fail",
+      "checks": {"electrical_arc_dc": {"BUS-1": {"tau_ms": 1.0}}},
+      "violations": [None],
+      "unresolved": [],
+    }),
+    encoding="utf-8",
+  )
+  malformed_parsed = _parse_rule_report(tmp_path, "build/checks/malformed-item.json")
+  assert malformed_parsed["status"] == "error"
+
+  # 6. Empty study report claiming status="pass" must downgrade to indeterminate
+  (tmp_path / "build" / "checks" / "empty-pass.json").write_text(
+    json.dumps({
+      "schema_version": 1,
+      "kind": "aidc-safety-study",
+      "domain": "multi",
+      "status": "pass",
+      "checks": {},
+      "violations": [],
+      "unresolved": [],
+    }),
+    encoding="utf-8",
+  )
+  empty_parsed = _parse_rule_report(tmp_path, "build/checks/empty-pass.json")
+  assert empty_parsed["status"] == "indeterminate"
+
+  # 7. Advisory-severity rule with status="error" must propagate as error
+  (tmp_path / "build" / "checks" / "advisory-err.json").write_text(
+    json.dumps({
+      "schema_version": 1,
+      "rules": [{"id": "ADV-1", "severity": "advisory", "status": "error"}],
+    }),
+    encoding="utf-8",
+  )
+  adv_err_parsed = _parse_rule_report(tmp_path, "build/checks/advisory-err.json")
+  assert adv_err_parsed["status"] == "error"

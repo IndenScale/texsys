@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "root": "NvidiaVeraRubinNvl72Rack",
+  "components": {
+    "NvidiaVeraRubinNvl72Rack": {
+      "ports": {
+        "ac_in_a": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "ac_in_b": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "tcs_supply": {
+          "direction": "in",
+          "kind": "tcs",
+          "max_connections": 1
+        },
+        "tcs_return": {
+          "direction": "out",
+          "kind": "tcs",
+          "max_connections": 1
+        },
+        "fabric_ew_p1": {
+          "direction": "inout",
+          "kind": "ethernet-800g-spine",
+          "max_connections": 72
+        },
+        "oob_mgmt": {
+          "direction": "inout",
+          "kind": "ethernet-100g-oob",
+          "max_connections": 2
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "NVIDIA Vera Rubin Pod & NVL72 Architecture (2026) & 800 VDC AI Factory Reference",
+        "parameters": {
+          "nominal_rack_power_kw": {
+            "value": 220.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "NVIDIA Vera Rubin NVL72 (2026)"
+          },
+          "peak_edpp_power_kw": {
+            "value": 265.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "NVIDIA Vera Rubin NVL72 EDPp"
+          },
+          "busway_provision_kw": {
+            "value": 300.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "NVIDIA 800 VDC AI Factory"
+          },
+          "liquid_cooling_fraction": {
+            "value": 0.98,
+            "unit": "1",
+            "state": "known",
+            "source": "NVIDIA Vera Rubin 100% warm-water LC"
+          },
+          "min_tcs_supply_c": {
+            "value": 25.0,
+            "unit": "degC",
+            "state": "known",
+            "source": "ASHRAE W45 / NVIDIA RA"
+          },
+          "max_tcs_supply_c": {
+            "value": 45.0,
+            "unit": "degC",
+            "state": "known",
+            "source": "ASHRAE W45 / NVIDIA RA"
+          }
+        }
+      }
+    }
+  }
+}

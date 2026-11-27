@@ -31,6 +31,7 @@
         "complete": { "type": "boolean" },
         "max_cold_start_s": { "type": ["number", "null"], "exclusiveMinimum": 0 },
         "boot_batches": { "type": "array" },
+        "genset_step_cases": { "type": "array" },
         "recovery_cases": { "type": "array" },
         "op_sequences": { "type": "array" }
       }
@@ -93,6 +94,8 @@
       "type": "object",
       "properties": {
         "fail_position": { "anyOf": [{ "$ref": "#/definitions/failPos" }, { "type": "null" }] },
+        "previous_position": { "type": ["string", "null"] },
+        "expected_previous_position": { "type": ["string", "null"] },
         "required_fail_positions": { "type": "array", "items": { "$ref": "#/definitions/failPos" } }
       }
     },

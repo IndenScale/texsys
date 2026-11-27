@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "NVIDIA",
+  "model_number": "DGX-VR200-NVL72",
+  "architecture_revision": "vera-rubin-nvl72-2026",
+  "ocp_compliance_profile": "OCP-ORv3-HPR-54V",
+  "basis": "NVIDIA DGX Vera Rubin NVL72 Hardware User Guide (2026): AC-fed ORv3 HPR shelves with 54 V internal rack DC bus and 100% liquid cooling (W45); 800 VDC architecture is a separate disaggregated facility power profile.",
+  "envelope_m": [
+    0.6,
+    1.2,
+    2.495
+  ],
+  "mass_kg": 1680.0,
+  "clearances_m": {
+    "front_service_m": 1.2,
+    "rear_manifold_and_backplane_m": 1.2,
+    "top_cable_and_busway_m": 0.6
+  },
+  "frame": {
+    "origin": "cabinet-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "ac_in_a": {
+      "position_m": [
+        0.16,
+        0.9,
+        2.495
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "spec": "3-phase AC feed A to internal ORv3 HPR 54 V power shelves"
+    },
+    "ac_in_b": {
+      "position_m": [
+        0.44,
+        0.9,
+        2.495
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "spec": "3-phase AC feed B to internal ORv3 HPR 54 V power shelves"
+    },
+    "tcs_supply": {
+      "position_m": [
+        0.46,
+        1.2,
+        2.35
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "spec": "Rear manifold supply (up to 45 degC W45)"
+    },
+    "tcs_return": {
+      "position_m": [
+        0.54,
+        1.2,
+        2.35
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "spec": "Rear manifold return"
+    },
+    "fabric_ew_p1": {
+      "position_m": [
+        0.25,
+        0.24,
+        2.495
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "spec": "800G/1.6T Spectrum-X / Quantum-X800 uplinks"
+    },
+    "oob_mgmt": {
+      "position_m": [
+        0.55,
+        0.24,
+        2.495
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "spec": "2x100G OOB management"
+    }
+  },
+  "properties": {
+    "form_factor": "OCP ORv3 HPR / NVIDIA MGX Vera Rubin",
+    "architecture_revision": "vera-rubin-nvl72-2026",
+    "gpus_per_tray": 4,
+    "compute_trays": 18,
+    "gpus_per_rack": 72,
+    "racks_per_nvlink_domain": 1,
+    "internal_dc_bus_v": 54.0,
+    "ac_input_nominal_vac": 415.0,
+    "edpp_smoothing_profile": {
+      "edpp_to_tgp_ratio": 1.205,
+      "peak_duration_ms": 10.0,
+      "ramp_up_kw_per_ms": 25.0,
+      "ramp_down_kw_per_ms": 20.0,
+      "smoothing_mode": "supercap-shelf-enabled"
+    },
+    "leak_detection": "Integrated tray-level and rack-manifold optical/rope leak detection"
+  },
+  "limitations": "Vera Rubin NVL72 (2026 公开架构) 参数与早期 Kyber NVL144 / Rubin Ultra 8x72 NVL576 须按 architecture_revision 严格区分。"
+}

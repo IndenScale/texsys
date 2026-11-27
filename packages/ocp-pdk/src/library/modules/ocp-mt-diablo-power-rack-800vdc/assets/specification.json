@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "OCP",
+  "model_number": "OCP-MT-DIABLO-800VDC-V1",
+  "ocp_spec": "OCP Mt. Diablo Disaggregated Power Rack Specification",
+  "ocp_revision": "v1.0.0 (2026-10-08)",
+  "basis": "OCP Mt. Diablo v1.0.0 (Oct 8, 2026) Tables 4-7, §7.3.3, §8.1: +/-410V (820V diff) no-load, +/-400V (800V diff) full-load, 3 ms transient settling, COM + PE grounding",
+  "envelope_m": [
+    0.8,
+    1.2,
+    2.3
+  ],
+  "mass_kg": 1350.0,
+  "clearances_m": {
+    "front_service_m": 1.2,
+    "rear_bus_access_m": 1.2,
+    "top_cable_and_busway_m": 0.6
+  },
+  "frame": {
+    "origin": "cabinet-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "mv_or_ac_in_a": {
+      "position_m": [
+        0.2,
+        0.6,
+        2.3
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "spec": "Primary AC/MV feed A"
+    },
+    "mv_or_ac_in_b": {
+      "position_m": [
+        0.6,
+        0.6,
+        2.3
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "spec": "Redundant AC/MV feed B"
+    },
+    "dc_800v_out_a": {
+      "position_m": [
+        0.25,
+        1.2,
+        2.1
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "spec": "+400V / COM / -400V / PE bus A"
+    },
+    "dc_800v_out_b": {
+      "position_m": [
+        0.55,
+        1.2,
+        2.1
+      ],
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "spec": "+400V / COM / -400V / PE bus B"
+    },
+    "mgmt": {
+      "position_m": [
+        0.4,
+        0.0,
+        1.8
+      ],
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "spec": "Mt. Diablo PMM & DC breaker trip interlock"
+    }
+  },
+  "properties": {
+    "form_factor": "OCP Mt. Diablo Disaggregated Power Rack",
+    "rated_dc_kw": 800.0,
+    "no_load_rail_to_com_v": 410.0,
+    "no_load_diff_v": 820.0,
+    "full_load_rail_to_com_v": 400.0,
+    "full_load_diff_v": 800.0,
+    "settling_time_ms": 3.0,
+    "grounding_scheme": "bipolar-midpoint-com-pe-selectable",
+    "supports_800v_hvdc": true
+  },
+  "limitations": "±400V/800V 直流接地方式（COM 高阻/直接接地）与保护分断曲线须与下游 MGX 算力柜逐项核对，额定差分电压相同不自动证明兼容。"
+}

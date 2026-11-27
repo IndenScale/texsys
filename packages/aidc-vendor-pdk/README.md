@@ -1,15 +1,18 @@
 # `aidc-vendor-pdk`：基于厂商公开资料标定的 AIDC 全链路多视图 PDK 标准单元库
 
-本能力包落实 [ADR-0039](../../docs/adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md) 的近期聚焦策略，依据各厂商公开发布的参考架构、产品目录、工程指南与能源认证数据（严格遵守公开资料使用边界，不纳入受保密限制的闭源源码或私有选型软件逆向数据），建成覆盖 **“中压备电 → 干式变 → UPS → 母线槽 → 液冷超节点与 AI 交换机 → CDU → 磁悬浮冷机 → 变频水泵 → 闭式冷却塔”** 全链路的 **12 个**多视图标准单元（`calibrated-reference`）。
+本能力包落实 [ADR-0039](../../docs/adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md) 的近期聚焦策略，依据各厂商公开发布的参考架构、产品目录、工程指南与能源认证数据（严格遵守公开资料使用边界，不纳入受保密限制的闭源源码或私有选型软件逆向数据），建成覆盖 **“中压备电 → 干式变 → UPS → 母线槽 → 液冷超节点与 AI 交换机（含 Vera Rubin NVL72 / SN6800-LD CPO / Q3450-LD）→ CDU → 磁悬浮冷机 → 变频水泵 → 闭式冷却塔”** 全链路的 **15 个**多视图标准单元（`calibrated-reference`）。
 
-## 厂商公开资料标准单元清单（12 个）
+## 厂商公开资料标准单元清单（15 个）
 
 ### 一、 算力与高速网络层（IT / Interconnect）
 
 | 模块目录 | 设备 / 宏单元名称 | 公开资料出处 | 关键标定参数 |
 | :--- | :--- | :--- | :--- |
 | `nvidia-gb300-nvl72-rack` | NVIDIA GB300 NVL72 液冷超节点整机柜（1 SU） | `NVIDIA NVL72 AI Factory Enterprise RA`（2026-03）公开参考架构、`DGX GB` 用户指南及 OEM 公开直冷选型表 | 600×1068×2495 mm，1,497 kg，标称 142 kW（EDPp 155 kW / 母排建议 192 kW），90% 液冷 / 10% 风冷，25–45 °C 供液 59–177 L/min 与 15.86–126.86 kPa 压降曲线 |
+| `nvidia-vera-rubin-nvl72-rack` | NVIDIA DGX Vera Rubin NVL72 机柜（`DGX-VR200-NVL72`） | `NVIDIA DGX Vera Rubin NVL72 Hardware User Guide`（2026）与 NVIDIA EDPp 公开参考架构 | 600×1200×2495 mm，1,680 kg，三相交流双路馈入机柜内 `OCP-ORv3-HPR-54V`（54 V 内部母排），220 kW 稳态 / 265 kW EDPp（300 kW 母线配置），100% 温水液冷（ASHRAE W45） |
 | `nvidia-sn5610-switch` | NVIDIA Spectrum-4 SN5610 64口 800GbE 交换机 | NVIDIA SN5610 公开硬件手册与 Enterprise RA（2026-03） | 2U（438×775×88 mm），24.5 kg，64×800G OSFP（128×400G breakout），无源典型 920 W、满插有源光模块 1.944 kW |
+| `nvidia-sn6800-cpo-switch` | NVIDIA Spectrum-X Photonics SN6800-LD CPO 交换机 | NVIDIA Spectrum-X Photonics 公开规格（2026） | 409.6 Tbps 总带宽（128×1.6T / 512×800G，MMC-16 保偏接插件，64 路外置光源 ELSFP 模块，液冷直驱） |
+| `nvidia-quantum-x800-q3450-switch` | NVIDIA Quantum-X800 Q3450-LD 液冷 InfiniBand 交换机 | NVIDIA Quantum-X800 Q3450-LD 公开规格手册 | 4U（438×840×175 mm），57.2 kg，115.2 Tbps，144×800G OSFP，约 3.1 kW 液冷散热 |
 | `nvidia-sn2201-oob-switch` | NVIDIA Spectrum SN2201 48口 1GbE 带外交换机 | NVIDIA SN2201 公开硬件手册与 Enterprise RA（2026-03） | 1U（428×432×43.9 mm），7.41 kg，48×1GbE + 4×100G，94–100 W ATIS，1+1 冗余电源 |
 | `nvidia-gb300-dual-su-pod` | NVIDIA GB300 NVL72 双机柜算力宏单元 Pod | NVIDIA Enterprise RA（2026-03）§2 Racks 144 GPUs | 2× GB300 NVL72 + 10× SN5610 + 2× SN2201（144 GPUs，34 条双平面 SDL 拓扑连接，约 298.5 kW） |
 

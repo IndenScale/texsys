@@ -33,7 +33,7 @@ def _load_vendor_module(slug: str):
   return load_pdk_module(MODULES_ROOT / slug)
 
 
-def test_vendor_pdk_catalog_loads_all_12_multi_view_modules():
+def test_vendor_pdk_catalog_loads_all_15_multi_view_modules():
   slugs = _list_vendor_modules()
   assert slugs == (
     "bac-fxv-1218-cooling-tower",
@@ -41,8 +41,11 @@ def test_vendor_pdk_catalog_loads_all_12_multi_view_modules():
     "grundfos-nk150-250-pump",
     "nvidia-gb300-dual-su-pod",
     "nvidia-gb300-nvl72-rack",
+    "nvidia-quantum-x800-q3450-switch",
     "nvidia-sn2201-oob-switch",
     "nvidia-sn5610-switch",
+    "nvidia-sn6800-cpo-switch",
+    "nvidia-vera-rubin-nvl72-rack",
     "schneider-canalis-ktc1600-busway",
     "schneider-galaxy-vl-500kw-ups",
     "schneider-trihal-2500kva-transformer",
@@ -239,3 +242,36 @@ def test_dual_loop_synthesis_consumes_all_4_vendor_pdk_roles_and_enforces_envelo
   bad_report = json.loads((bad_out / "dual-loop-report.json").read_text(encoding="utf-8"))
   assert bad_report["status"] == "indeterminate"
   assert bad_report["fast_loop"]["indeterminate_count"] == bad_report["fast_loop"]["evaluated_count"]
+
+
+def test_nextgen_vera_rubin_sn6800_cpo_and_quantum_x800_modules():
+  import xml.etree.ElementTree as ET
+
+  for svg in (ROOT / "packages/aidc-vendor-pdk/src/library/modules").glob("*/assets/symbol.svg"):
+    ET.fromstring(svg.read_text(encoding="utf-8"))
+
+  vr = _load_vendor_module("nvidia-vera-rubin-nvl72-rack")
+  assert vr.specification is not None
+  assert vr.specification["model_number"] == "DGX-VR200-NVL72"
+  assert vr.specification["architecture_revision"] == "vera-rubin-nvl72-2026"
+  assert vr.specification["properties"]["internal_dc_bus_v"] == 54.0
+  assert vr.specification["ocp_compliance_profile"] == "OCP-ORv3-HPR-54V"
+  assert {"ac_in_a", "ac_in_b"} <= set(vr.specification["interfaces"])
+  ev = vr.liberty.evaluate({"load_fraction": 1.0, "tcs_supply_c": 45.0})
+  assert ev.status == "calibrated-reference"
+  assert math.isclose(ev.value("total_power_kw"), 220.0, rel_tol=1e-6)
+  assert vr.liberty.evaluate({"load_fraction": 1.0, "tcs_supply_c": 48.0}).status == "indeterminate"
+
+  sn6800 = _load_vendor_module("nvidia-sn6800-cpo-switch")
+  assert sn6800.specification["model_number"] == "SN6800-LD"
+  assert sn6800.specification["properties"]["ports_800g"] == 512
+  assert sn6800.specification["properties"]["optical_connector_type"] == "MMC-16"
+  assert sn6800.specification["properties"]["els_modules"] == 64
+  assert sn6800.liberty.evaluate({"active_port_fraction": 1.0, "tcs_supply_c": 35.0}).value("chassis_power_kw") > 6.0
+
+  qx = _load_vendor_module("nvidia-quantum-x800-q3450-switch")
+  assert qx.specification["model_number"] == "Q3450-LD"
+  assert qx.specification["properties"]["protocol_family"] == "infiniband-xdr"
+  assert qx.specification["properties"]["ports_800g"] == 144
+  assert qx.specification["envelope_m"] == [0.438, 0.84, 0.175]
+  assert qx.specification["mass_kg"] == 57.2

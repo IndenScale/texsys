@@ -1,0 +1,64 @@
+{
+  "$schema": "https://indenscale.github.io/texsys/schemas/signoff-deck.schema.json",
+  "schema_version": 1,
+  "deck_id": "ist-commissioning-signoff-template",
+  "title": "AIDC Level 5 IST 联合调试与黑启动签核卷宗模板",
+  "milestone": "l5-ist-readiness",
+  "commitment_level": "engineering",
+  "scope": {
+    "summary": "覆盖 ASHRAE Guideline 0 五级集成系统测试（OPR x 工况 x 测点 100% 覆盖与 EDPp 瞬态必测）、ISO 8528-5:2025 柴发阶跃加载、Uptime Tier III/IV / EN 50600-2-2 共因故障拓扑可达性、在线热插拔换盘与 LOTO 运维安全。",
+    "boundaries": {
+      "standards": ["ASHRAE Guideline 0", "ISO 8528-5:2025", "Uptime Tier III/IV", "EN 50600-2-2", "TIA-942-C"]
+    },
+    "operating_corners": ["black-start-dag", "edpp-transient-step", "single-fault-plus-maint", "uqd-live-branch-isolation"],
+    "exclusions": ["业主最终移交后 12 个月季候调优除外"],
+    "approved_open_items": []
+  },
+  "disciplines": {
+    "commissioning": {
+      "name": "综合调试与验证 (CxA)",
+      "current_stage": "cxa:ist-l5",
+      "lead_role": "cxa-lead",
+      "required_artifacts": [
+        "build/checks/signoff-readiness-study.json",
+        "build/checks/tsrc-sequence-study.json"
+      ],
+      "open_items": []
+    },
+    "fluid_thermal": {
+      "name": "液冷与热环境",
+      "current_stage": "ft:ist-l5",
+      "lead_role": "thermal-fluid-lead",
+      "required_artifacts": [
+        "build/checks/frc-liquid-cooling-study.json",
+        "build/checks/trc-thermal-envelope-study.json"
+      ],
+      "open_items": []
+    }
+  },
+  "principals": [
+    { "role": "cxa-lead", "title": "独立第三方调试主管 (CxA)", "discipline": "commissioning", "required": true },
+    { "role": "thermal-fluid-lead", "title": "液冷与热工程负责人", "discipline": "fluid_thermal", "required": true },
+    { "role": "facility-owner", "title": "业主设施代表", "required": true }
+  ],
+  "verification_plan": {
+    "formal_check": true,
+    "build_targets": [
+      "domain-rc:signoff-readiness-study",
+      "domain-rc:tsrc-sequence-study",
+      "domain-rc:frc-liquid-cooling-study",
+      "domain-rc:trc-thermal-envelope-study"
+    ],
+    "engineering_adapters": [],
+    "rule_reports": [
+      "build/checks/signoff-readiness-study.json",
+      "build/checks/tsrc-sequence-study.json",
+      "build/checks/frc-liquid-cooling-study.json",
+      "build/checks/trc-thermal-envelope-study.json"
+    ]
+  },
+  "policy": {
+    "require_clean_git": false,
+    "allow_assumed_parameters": false
+  }
+}

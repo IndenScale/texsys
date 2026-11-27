@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "FRC liquid-cooling chemistry, filtration, flushing, subcooling, NPSH, couplers, and dew margin v1",
+  "type": "object",
+  "required": ["schema_version", "kind", "domain", "scope", "baseline", "frame"],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "domain": { "const": "frc" },
+    "scope": { "$ref": "#/definitions/text" },
+    "baseline": { "$ref": "#/definitions/text" },
+    "frame": { "$ref": "#/definitions/text" }
+  },
+  "oneOf": [
+    {
+      "required": ["complete"],
+      "properties": {
+        "kind": { "const": "frc-liquid-cooling-input" },
+        "complete": { "type": "boolean" },
+        "coolant_loops": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
+        "coldplates_and_pumps": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
+        "branch_manifolds": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
+        "exposed_surfaces": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } }
+      }
+    },
+    {
+      "required": ["status", "input_digest", "checks", "cross_domain_exports", "violations", "unresolved"],
+      "properties": {
+        "kind": { "const": "frc-liquid-cooling-study" },
+        "status": { "enum": ["pass", "fail", "indeterminate"] },
+        "input_digest": { "$ref": "#/definitions/text" },
+        "checks": { "type": "object" },
+        "cross_domain_exports": { "type": "object" },
+        "violations": { "type": "array", "items": { "type": "object", "required": ["rule", "domain", "target", "message"] } },
+        "unresolved": { "type": "array", "items": { "type": "object", "required": ["reason", "target", "message"] } }
+      }
+    }
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1 },
+    "itemRecord": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/definitions/text" } } }
+  }
+}

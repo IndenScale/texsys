@@ -175,4 +175,17 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 ### AIDC 跨域安全与结构防线（红队盲区增补）
 
-`domain-rc:aidc-safety-study` 面向高密液冷与智算基础设施补充八项高危安全门禁：`FRC-LEAK-001`（漏液滞留容积与 Wet-over-Dry 投影）、`FRC-THERMEXP-002`（双阀封闭液段热膨胀超压）、`EEO-ARC-001`（弧闪入射能量与 PPE 边界）、`EEO-DCINT-002`（直流无过零点分断与 $\tau=L/R$ 耐受及 TCC 选择性）、`FIRE-BAT-001`（锂电 UL 9540A 产气排风）、`FIRE-ROOM-002`（气体灭火泄压口面积与 HDD 声压）以及 `GRC-TRANSIT-001` / `SRC-WHEEL-002`（满液重柜运输与窄轮冲切）。[交换格式](assets/aidc-safety-rc.schema.json) · [正反例与构建测试](tests/test_aidc_safety_rc.py)
+`domain-rc:aidc-safety-study` 面向高密液冷与智算基础设施补充八项高危安全门禁：`FRC-LEAK-001`（漏液滞留容积与 Wet-over-Dry 投影）、`FRC-THERMEXP-002`（双阀封闭液段热膨胀超压）、`EEO-ARC-001`（交流 IEEE 1584 适用范围与直流弧闪核算，禁止将 IEEE 1584 误用于直流）、`EEO-DCINT-002`（直流无过零点分断，区分极限分断 `dc_icu` 与运行分断 `dc_ics`、$\tau=L/R$ 耐受及 TCC 选择性）、`FIRE-BAT-001`（锂电 UL 9540A 产气排风）、`FIRE-ROOM-002`（气体灭火泄压口面积与 HDD 声压）以及 `GRC-TRANSIT-001` / `SRC-WHEEL-002`（满液重柜运输与窄轮冲切）。[交换格式](assets/aidc-safety-rc.schema.json) · [正反例与构建测试](tests/test_aidc_safety_rc.py)
+
+### 六大基础域深度扩展算子与 Sign-Off 就绪度门禁
+
+为打通 OCP 2026（ORv3 HPR V2、Mt. Diablo ±400V/800V DC、UQD04 v2 / BMQC、ACS 水化学与两相冷却）与 NVIDIA AI Factory 6 域联合签核，新增六类独立算子与对应 JSON Schema：
+
+1. **几何扩展（`domain-rc:grc-extended-study`）**：Menger 曲率与布线最小弯曲半径（区分安装态/牵引态）、桥架占积与 `EEO` 线束交叉绑定、带测量与安装容差的运维抽出包络、带载扩建隔离及连续角度旋转扫掠（未声明 `obstacles_complete=true` 或缺电缆外径时返回 `indeterminate`）。[格式](assets/grc-extended.schema.json) · [测试](tests/test_grc_extended.py)
+2. **电能质量与寿命末期接地（`domain-rc:eeo-power-integrity-study`）**：GPU 同步脉动跌落与电容 ESR/老化保持能量、Mt. Diablo v1.0.0 Table 4 稳态 ±0.5%（820/800 V 差分与 ±410/±400 V 对地）及 ≤ 3 ms 暂态、HPR V2 严格 `< 500 mVpp`（需开启 20 MHz 限带宽、差分探头与稳态阻性负载）、以及考虑逐年腐蚀阻抗增长的寿命末期接触电压 `EEO-BONDAGE-002`。[格式](assets/eeo-power-integrity.schema.json) · [测试](tests/test_eeo_power_integrity.py)
+3. **结构动力与配管初筛（`domain-rc:src-dynamics-piping-study`）**：旋转设备隔振传递率与楼板模态避让、ASCE 7-22 §13.3.1 原生参数（`hf`/`r_mu`/`c_ar`/`r_po`，同时显式支持 `asce7-16`）、ACI 318 锚栓 ω0 拉剪耦合（要求荷载分摊或支反力依据已验证）、ASME B31.3 轴向热膨胀与内压盲板推力初筛（`check_scope="axial-thrust-screen"`），以及 Joukowsky / 1D MOC 水锤冲量推力。[格式](assets/src-dynamics-piping.schema.json) · [测试](tests/test_src_dynamics_piping.py)
+4. **液冷工质、微沸腾与支路隔离（`domain-rc:frc-liquid-cooling-study`）**：工质水化学与电偶/弹性体兼容、微流道绝对精度过滤与返工后冲洗时序（含分段 NIST Antoine 饱和蒸气压曲线）、冷板过冷度防微沸腾与泵 NPSH 气蚀裕量、ORv3 BMQC（9.0 L/min / 344.7 kPa(g)）与 UQD04 v2（6.44 L/min 额定 / 689 kPa(g)）支路隔离过流缺冷计算（向 `TRC` 导出 `trc_branch_heat_deficits`），以及 `FRC×TRC` 表面防结露耦合。[格式](assets/frc-liquid-cooling.schema.json) · [测试](tests/test_frc_liquid_cooling.py)
+5. **热包络、JEDEC 判据与能量闭合（`domain-rc:trc-thermal-envelope-study`）**：允许芯片结温采用 `r_theta_jc`/`r_theta_jb`，严格拒绝将 `psi_jt`/`psi_jb` 误作串联热阻；两相冷板 CHF 地图与出口干度边界；ASHRAE H1/A1–A4 分类高海拔降额与 SHI/RHI 进风不确定度（缺表面温度场 CFD 证据时判为 `indeterminate`）；以及消费 `frc_study` 支路缺冷输出 `trc_branch_heat_deficits` 的机柜级电-液-风能量闭合校验（例如 18→17 支路隔离导出 3.96 kW 缺冷违例）。[格式](assets/trc-thermal-envelope.schema.json) · [测试](tests/test_trc_thermal_envelope.py)
+6. **专项签核就绪度（`domain-rc:signoff-readiness-study`）**：VESDA 高风速稀释等效灵敏度与见证烟测、洁净气体灭火房间正/负压泄压口与结构耐压、投运 IST（OPR×工况×测点）覆盖充分性（含重复单元校验与强制瞬态存在性）、以及 Tier III/IV 拓扑在共享控制电源故障与全负荷并发最大流（Edmonds-Karp）下的可用性。[格式](assets/signoff-readiness.schema.json) · [测试](tests/test_signoff_readiness.py)
+
+完整六域端到端示例与跨领域守恒/单调变质测试见 `examples/aidc-6domain-signoff` 与 [跨领域守恒验收测试](tests/test_cross_domain_conservation_and_metamorphic.py)。

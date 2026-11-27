@@ -49,10 +49,12 @@
     }
   },
   "properties": {
-    "coupler_family": "UQD04 / BMQC",
+    "legacy_concept": true,
+    "superseded_by": ["ocp-uqd04-v2-coupler", "orv3-bmqc-blind-mate-coupler"],
+    "coupler_family": "UQD04 / BMQC (Legacy Concept)",
     "nominal_cv": 2.6,
     "max_dynamic_pressure_kpa_g": 450.0,
     "spillage_ml_per_disconnect": 0.05
   },
-  "limitations": "仅覆盖完全锁紧导通态稳态流阻，热插拔瞬态阀芯闭合特征由动态子模型处理。"
+  "limitations": "历史概念合并单元（legacy_concept=true），已被独立的 ocp-uqd04-v2-coupler（UQD v2.0.0 Table 6）与 orv3-bmqc-blind-mate-coupler（BMQC Rev 1.0 Table 9.8）取代；仅保留向后兼容。"
 }

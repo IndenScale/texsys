@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "ocp-mt-diablo-800vdc-rack",
+  "parameters": {
+    "rated_dc_kw": "kW",
+    "nominal_diff_voltage_v": "V",
+    "settling_time_ms": "ms"
+  },
+  "method": "解耦电源柜 AC/DC 与 BBU 800V 直流输出效率与 3 ms 暂态整定边界。",
+  "limitations": "不含下游直流固态断路器器件级电弧模型。"
+}

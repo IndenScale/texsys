@@ -1,0 +1,58 @@
+schema_version = 1
+name = "NVIDIA Vera Rubin NVL72 全液冷超节点机柜 (2026)"
+version = "0.1.0"
+entry = "nvidia-vera-rubin-nvl72-rack.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "NVIDIA Vera Rubin Pod & NVL72 Architecture (2026) & 800 VDC AI Factory Reference"
+fidelity = "MGX/ORv3 HPR 机柜包络与 800VDC/45°C 全液冷接口"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "NVIDIA Vera Rubin Pod & NVL72 Architecture (2026) & 800 VDC AI Factory Reference"
+fidelity = "Vera Rubin NVL72 超节点工程符号"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "NVIDIA Vera Rubin Pod & NVL72 Architecture (2026) & 800 VDC AI Factory Reference"
+fidelity = "2026 架构版次、72 GPU/柜、100% 温水液冷 (W45)、800VDC、EDPp 平滑参数"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "NVIDIA Vera Rubin Pod & NVL72 Architecture (2026) & 800 VDC AI Factory Reference"
+fidelity = "220 kW 标称 / 265 kW EDPp / 45°C 温水液冷热力水力模型"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "NVIDIA Vera Rubin Pod & NVL72 Architecture (2026) & 800 VDC AI Factory Reference"
+fidelity = "(load_fraction, tcs_supply_c) 25-45 degC 全液冷曲线"
+
+[port_bindings.ac_in_a]
+geometry = "/Module/Ports/ac_in_a"
+symbol = "port-ac_in_a"
+
+[port_bindings.ac_in_b]
+geometry = "/Module/Ports/ac_in_b"
+symbol = "port-ac_in_b"
+
+[port_bindings.tcs_supply]
+geometry = "/Module/Ports/tcs_supply"
+symbol = "port-tcs_supply"
+
+[port_bindings.tcs_return]
+geometry = "/Module/Ports/tcs_return"
+symbol = "port-tcs_return"
+
+[port_bindings.fabric_ew_p1]
+geometry = "/Module/Ports/fabric_ew_p1"
+symbol = "port-fabric_ew_p1"
+
+[port_bindings.oob_mgmt]
+geometry = "/Module/Ports/oob_mgmt"
+symbol = "port-oob_mgmt"

@@ -1,0 +1,50 @@
+schema_version = 1
+name = "OCP ORv3 HPR V2 72 kW 电源框 (6x12 kW)"
+version = "0.1.0"
+entry = "orv3-hpr-v2-power-shelf-72kw.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "OCP ORv3 HPR V2 72 kW Power Shelf Specification v1.0.0 (2026-06) §5.2"
+fidelity = "21英寸 2OU 72 kW HPR V2 电源框与 2000 A 输出盲插接口"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "OCP ORv3 HPR V2 72 kW Power Shelf Specification v1.0.0 (2026-06) §5.2"
+fidelity = "HPR V2 72 kW AC-DC 电源框符号"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "OCP ORv3 HPR V2 72 kW Power Shelf Specification v1.0.0 (2026-06) §5.2"
+fidelity = "6x12 kW PSU、可调 50V DC、<500 mVpp (20 MHz 带宽)、2000A 输出端子"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "OCP ORv3 HPR V2 72 kW Power Shelf Specification v1.0.0 (2026-06) §5.2"
+fidelity = "HPR V2 整流效率、热损与纹波规范"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "OCP ORv3 HPR V2 72 kW Power Shelf Specification v1.0.0 (2026-06) §5.2"
+fidelity = "(load_fraction, input_voltage_v) 二维效率与热耗曲线"
+
+[port_bindings.ac_in_a]
+geometry = "/Module/Ports/ac_in_a"
+symbol = "port-ac_in_a"
+
+[port_bindings.ac_in_b]
+geometry = "/Module/Ports/ac_in_b"
+symbol = "port-ac_in_b"
+
+[port_bindings.dc_out]
+geometry = "/Module/Ports/dc_out"
+symbol = "port-dc_out"
+
+[port_bindings.mgmt]
+geometry = "/Module/Ports/mgmt"
+symbol = "port-mgmt"
