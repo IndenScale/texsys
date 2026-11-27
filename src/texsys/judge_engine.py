@@ -208,11 +208,14 @@ def run_judge(
   if (resolved_root / project.source / "system.sdl.json").is_file():
     chk = check_project(resolved_root)
     for d in chk.diagnostics:
-      entry = {"rule": d.code, "domain": "FORMAL", "target": d.path, "message": d.message}
-      if d.severity == "error":
+      d_rule = getattr(d, "rule", getattr(d, "code", "FORMAL-CHECK"))
+      d_file = getattr(d, "file", getattr(d, "path", "src/system.sdl.json"))
+      d_status = str(getattr(d, "status", getattr(d, "severity", "fail"))).lower()
+      entry = {"rule": d_rule, "domain": "FORMAL", "target": d_file, "message": d.message}
+      if d_status in {"fail", "error"}:
         formal_violations.append(entry)
-      else:
-        formal_unresolved.append({"reason": d.code, "target": d.path, "message": d.message})
+      elif d_status != "pass":
+        formal_unresolved.append({"reason": d_rule, "target": d_file, "message": d.message})
 
   # 2. Run domain judge provider if design document exists
   verification: dict[str, Any] = {"status": "pass", "violations": [], "unresolved": [], "waived_violations": []}
