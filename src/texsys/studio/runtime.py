@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 import shutil
 import signal
-from stat import S_ISLNK, S_ISREG
 import subprocess
 import sys
 import threading
@@ -17,6 +16,8 @@ import tomlkit
 from texsys.dependencies import _dependency_specs, _lock_text, lock_project
 from texsys.evidence import canonical_digest, file_digest, write_json
 from texsys.project import ProjectError, inspect_project
+from texsys.snapshots import studio_input_records as _studio_input_records
+from texsys.snapshots import summarize_studio_inputs
 from . import discover_plugins
 
 
@@ -25,61 +26,11 @@ class Conflict(ProjectError):
 
 
 def input_records(root: Path) -> list[dict]:
-  project = inspect_project(root)
-  if project is None:
-    raise ProjectError("Initialize a texsys project before opening Studio.")
-  files = [root / "texsys.toml", root / "texsys.lock"]
-  for name in (project.source, project.assets):
-    files.extend(sorted((root / name).rglob("*")))
-  records = []
-  for file in files:
-    if not file.is_file() or file.name == ".gitkeep":
-      continue
-    if not file.resolve().is_relative_to(root):
-      raise ProjectError("Studio inputs must remain inside the project.")
-    records.append({"path": file.relative_to(root).as_posix(), "digest": file_digest(file)})
-  return sorted(records, key=lambda item: item["path"])
+  return _studio_input_records(root)
 
 
 def _summary_inputs(root: Path, previous):
-  project = inspect_project(root)
-  if project is None:
-    raise ProjectError("Initialize a texsys project before opening Studio.")
-  updated, records = {}, []
-
-  def add(file):
-    if file.name == ".gitkeep":
-      return
-    try:
-      info = file.lstat()
-      if S_ISLNK(info.st_mode):
-        if not file.resolve().is_relative_to(root):
-          if file.is_file():
-            raise ProjectError("Studio inputs must remain inside the project.")
-          return
-        info = file.stat()
-    except FileNotFoundError:
-      return
-    if not S_ISREG(info.st_mode):
-      return
-    stamp = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
-    entry = previous.get(file)
-    digest = entry[1] if entry and entry[0] == stamp else file_digest(file)
-    updated[file] = stamp, digest
-    records.append({"path": file.relative_to(root).as_posix(), "digest": digest})
-
-  add(root / "texsys.toml")
-  add(root / "texsys.lock")
-  for name in (project.source, project.assets):
-    for parent, _, names in os.walk(root / name, followlinks=False):
-      directory = Path(parent)
-      # A single check covers the regular entries of this directory. File
-      # symlinks still have their targets checked individually by add().
-      if not directory.resolve().is_relative_to(root):
-        raise ProjectError("Studio inputs must remain inside the project.")
-      for filename in names:
-        add(directory / filename)
-  return canonical_digest(sorted(records, key=lambda item: item["path"])), updated
+  return summarize_studio_inputs(root, previous)
 
 
 def revision(root: Path) -> str:

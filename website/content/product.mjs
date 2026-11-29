@@ -11,7 +11,7 @@ export const productPages = [
 <p>你可以先阅读<a href="/ideas/feedback/">实现信息如何更新设计模型</a>，再查看<a href="/lab/pipe-change/">管路变更实验</a>，最后通过<a href="/docs/quick-start/">快速开始</a>在本地重跑同一类操作。</p>
 <h2 id="tools">三个入口，共享工程对象与操作</h2>
 <table><thead><tr><th>组成</th><th>用于什么</th></tr></thead><tbody>
-<tr><td>Tex Studio</td><td>本地网页工作区。查看和编辑项目，运行专业操作，理解诊断与证据。</td></tr>
+<tr><td>Tex Studio</td><td>Electron 桌面工作区。查看和编辑项目，运行专业操作，理解诊断与证据。</td></tr>
 <tr><td><code>texsys</code> CLI</td><td>可脚本化工具链。检查项目、管理依赖，执行构建、工程检查与重跑。</td></tr>
 <tr><td>领域包</td><td>提供专业对象、接口、模型、规则和工具适配；共享核心组织修订、执行与证据。</td></tr>
 </tbody></table>
@@ -44,7 +44,7 @@ export const productPages = [
 </tbody></table>
 <h2 id="source-reference">需要更完整的契约时</h2>
 <p>源码中的 <code>README.md</code> 提供整体入口，<code>spec/engineering/01-change-evidence.md</code> 定义当前工程变更子集，<code>docs/engineering-poc.md</code> 记录逐项验证与未完成范围。以这些随源码版本维护的文件核对具体行为。</p>
-<p>文档中的命令使用 <code>texsys</code>；产品名为 TexSys，本地网页工作区名为 Tex Studio。Movement 的思想与术语页面讨论更广的方法，当前工具的完成状态以具体实现和实验依据为准。</p>`,
+<p>文档中的命令使用 <code>texsys</code>；产品名为 TexSys，本地 Electron 桌面工作区名为 Tex Studio。Movement 的思想与术语页面讨论更广的方法，当前工具的完成状态以具体实现和实验依据为准。</p>`,
     related: [
       { href: "/docs/quick-start/", label: "下一步：快速开始" },
       { href: "/texsys/", label: "了解工具：TexSys" },

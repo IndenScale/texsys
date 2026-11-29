@@ -3,7 +3,7 @@ title: 跨宿主互操作协议总览
 description: 面向工具扩展开发者与平台集成者，详解 LSP 3.17、Tasks/debugpy、SARIF/JUnit、MCP 与 ViewBridge v1 五组开放协议边界与自检方式。
 related:
   - title: MCP Server 与智能体协作
-    desc: 深入查看 AI 工具平面暴露的 11 个工程工具、4 项只读资源与安全预览机制。
+    desc: 深入查看 AI 工具平面暴露的 17 个工程工具、6 项只读资源与安全预览机制。
     cta: 查看 MCP 指南 →
     href: /docs/ai-agents/mcp
   - title: VS Code / Antigravity 集成指南

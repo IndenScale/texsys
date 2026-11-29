@@ -1,12 +1,12 @@
 """Discipline-neutral diagram contracts, validation and deterministic exports."""
 
 from dataclasses import dataclass
-import hashlib
-import json
 import math
 from typing import Protocol
 from urllib.parse import quote
 import xml.etree.ElementTree as ET
+
+from texsys.evidence import canonical_digest as digest
 
 FONT = "Arial"
 
@@ -36,11 +36,6 @@ class DiagramContract:
   projection: DisciplineProjection
   symbols: SymbolCatalog
   layout: LayoutEngine
-
-
-def digest(value: object) -> str:
-  return "sha256:" + hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False,
-                                             allow_nan=False).encode()).hexdigest()
 
 
 def resolve_symbol(request: dict, catalog: dict, version: str) -> dict:

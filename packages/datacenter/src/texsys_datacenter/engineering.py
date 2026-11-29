@@ -6,6 +6,7 @@ from pathlib import Path
 
 from texsys.evidence import file_digest
 from texsys.project import ProjectError, inspect_project
+from texsys.results import assess_checks
 
 
 TARGET = "datacenter:fws-branches"
@@ -251,8 +252,7 @@ class FwsChangeAdapter:
                             "max_velocity_m_s": pipe["max_velocity_m_s"], "capacity_kg_s": pipe["capacity_kg_s"],
                             "minor_loss_coefficient": pipe["minor_loss_coefficient"]
                             + config["elbow_loss_coefficient"] * (len(route["points_m"]) - 2)}})
-    verdicts = {item["status"] for item in checks}
-    assessment = "fail" if "fail" in verdicts else "indeterminate" if "indeterminate" in verdicts else "pass"
+    assessment = assess_checks(checks)
     verification = "fail" if any(item["details"].get("verification") == "fail"
                                   for item in build_report["targets"]) else "pass"
     scope_verified = all(item["status"] == "pass" for item in scenario_definitions)

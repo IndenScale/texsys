@@ -10,7 +10,7 @@ const require = createRequire(path.join(root, "package.json"));
 const esbuild = require("esbuild-wasm");
 const ELK = require(elkPath);
 function createElk() {
-  if (typeof Bun === "undefined") return new ELK();
+  if (typeof globalThis.Bun === "undefined") return new ELK();
   const savedSelf = globalThis.self;
   try {
     delete globalThis.self;
@@ -44,8 +44,8 @@ async function compile(entry, platform, filename) {
   const destination = path.join(cache, filename);
   if (!fs.existsSync(destination)) {
     let contents;
-    if (typeof Bun !== "undefined") {
-      const built = await Bun.build({
+    if (typeof globalThis.Bun !== "undefined") {
+      const built = await globalThis.Bun.build({
         entrypoints: [path.join(assets, entry)],
         target: platform === "node" ? "node" : "browser",
         format: platform === "node" ? "cjs" : "iife",

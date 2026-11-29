@@ -54,7 +54,7 @@ adr/NNNN-short-title.md
 | [0014](0014-target-bom-and-configuration-baselines.md)                      | 采用目标 BOM 与配置事实快照                                           | 已接受（0016 补充）                                   |
 | [0015](0015-contract-bound-hook-runner.md)                                  | 采用受构建契约约束的钩子执行器                                        | 已接受                                                |
 | [0016](0016-compose-bom-from-neutral-kernel-and-discipline-contracts.md)    | 以通用 BOM 内核和专业契约组合替代继承                                 | 已接受                                                |
-| [0017](0017-schematic-projection-symbol-resolution-and-rendering.md)        | 采用契约组合的系统原理图投影、图元解析与渲染                          | 已接受（待冷站探索性验证；0018 补充）                 |
+| [0017](0017-schematic-projection-symbol-resolution-and-rendering.md)        | 采用契约组合的系统原理图投影、图元解析与渲染                          | 已接受（正文状态；0018 补充）                         |
 | [0018](0018-deliverable-semantics-and-baseline-gates.md)                    | 以组成、拓扑、行为与空间界定工程交付物并采用基线准出门禁              | 已接受                                                |
 | [0019](0019-first-executable-hvac-schematic-slice.md)                       | 以单页根网络启动暖通原理图可执行切片                                  | 已接受；0017／0018 的首个实现子集                     |
 | [0020](0020-python-physics-and-typescript-engineering-graphics.md)          | Python 物理行为与 TypeScript/React 工程图元；清除旧草稿实现           | 已接受                                                |
@@ -80,3 +80,4 @@ adr/NNNN-short-title.md
 | [0040](0040-declarative-fsm-and-hierarchical-control-contracts.md)          | 声明式设备状态机、分层控制策略契约与多速率混合联仿                    | 已接受；补充 0002、0020 与 0039                       |
 | [0041](0041-declarative-signoff-decks-and-immutable-attestation-bundles.md) | 声明式签核规约与不可变签核卷宗契约                                    | 已接受；修订 OQ-9，补充 0011、0012、0014、0018、0026  |
 | [0042](0042-strict-ssot-derivation-and-anti-self-report-verification.md)    | 严格单一事实来源派生与防自报输入校验契约                              | 已接受；补充 0039 与 0041                             |
+| [0043](0043-canonical-runtime-contracts.md)                                 | 统一 SDL、输入快照、诊断、状态、摘要与工程结果运行时契约              | 已接受；落实 0025、0027 与 0042 的跨入口一致性        |

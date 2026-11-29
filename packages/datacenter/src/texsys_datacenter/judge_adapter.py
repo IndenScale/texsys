@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from texsys.evidence import canonical_digest
 from texsys.formal import _load_json
 from texsys.overlays import OverlayBundle
 
@@ -40,6 +42,15 @@ DEFAULT_AIDC_RULE_THRESHOLDS: dict[str, dict[str, Any]] = {
 }
 
 
+@dataclass(frozen=True)
+class DesignDocumentSource:
+  """Selected design input plus explicit authority/provenance metadata."""
+
+  path: Path
+  document: dict[str, Any]
+  metadata: dict[str, Any]
+
+
 class DatacenterJudgeProvider:
   """Domain judge adapter registered via DatacenterPackage.judge_provider()."""
 
@@ -54,12 +65,42 @@ class DatacenterJudgeProvider:
   def preset_weight_profiles(self) -> dict[str, dict[str, float]]:
     return {k: dict(v) for k, v in AIDC_WEIGHT_PROFILES.items()}
 
-  def find_design_document(self, root: Path, source_dir: str) -> tuple[Path, dict[str, Any]] | None:
+  def find_design_document(self, root: Path, source_dir: str) -> DesignDocumentSource | None:
+    """Select by explicit priority; intent is never relabeled as derived evidence."""
     src = root / source_dir
-    for name in ("derived-design.json", "aidc.design.json", "aidc.intent.json"):
+    candidates = (
+      ("derived-design.json", 1, "derived-design"),
+      ("aidc.design.json", 2, "derived-design"),
+      ("aidc.intent.json", 3, "design-intent"),
+    )
+    present = [name for name, _, _ in candidates if (src / name).is_file()]
+    for name, priority, source_kind in candidates:
       cand = src / name
-      if cand.is_file():
-        return cand, _load_json(cand.read_text(encoding="utf-8"))
+      if not cand.is_file():
+        continue
+      document = _load_json(cand.read_text(encoding="utf-8"))
+      if not isinstance(document, dict):
+        raise ValueError(f"Judge design input must be a JSON object: {cand}")
+      authoritative = source_kind == "derived-design" and document.get("kind") == "aidc-derived-design"
+      metadata = {
+        "path": cand.relative_to(root).as_posix(),
+        "filename": name,
+        "priority": priority,
+        "source_kind": source_kind,
+        "authority": "authoritative-derived-input" if authoritative else "non-authoritative-design-input",
+        "document_digest": canonical_digest(document),
+        "selected_by_priority": True,
+        "lower_priority_inputs_present": present[present.index(name) + 1:],
+      }
+      if source_kind == "design-intent":
+        metadata["diagnostic"] = (
+          "aidc.intent.json expresses design intent only; it is not derived physics evidence."
+        )
+      elif not authoritative:
+        metadata["diagnostic"] = (
+          f"{name} does not declare kind='aidc-derived-design'; strict derivation rejects it."
+        )
+      return DesignDocumentSource(cand, document, metadata)
     return None
 
   def verify(
@@ -70,9 +111,52 @@ class DatacenterJudgeProvider:
     *,
     mode: str = "strict-derived",
     external_solver_bundles: dict[str, dict[str, Any]] | None = None,
+    design_source: dict[str, Any] | None = None,
   ) -> dict[str, Any]:
     strict = mode == "strict-derived"
-    # Normalize intent-only documents into derived-design envelope if needed
+    source_metadata = dict(design_source or {})
+    authoritative = source_metadata.get("authority") == "authoritative-derived-input"
+    if design_source is None:
+      authoritative = design_doc.get("kind") == "aidc-derived-design"
+      source_metadata = {
+        "source_kind": "derived-design" if authoritative else "unclassified-design-input",
+        "authority": "authoritative-derived-input" if authoritative else "non-authoritative-design-input",
+        "document_digest": canonical_digest(design_doc),
+      }
+    compatibility_warnings: list[dict[str, Any]] = []
+    if strict and not authoritative:
+      diagnostic = source_metadata.get("diagnostic", "No authoritative derived-design source chain.")
+      return {
+        "schema_version": 1,
+        "kind": "derived-6domain-verification",
+        "raw_status": "indeterminate",
+        "status": "indeterminate",
+        "strict_derived": True,
+        "design_digest": source_metadata.get("document_digest", canonical_digest(design_doc)),
+        "derivation_manifest": None,
+        "domain_results": {},
+        "violations": [],
+        "unresolved": [{
+          "reason": "MISSING-AUTHORITATIVE-DERIVED-SOURCE",
+          "target": source_metadata.get("path", "design_document"),
+          "message": diagnostic,
+        }],
+        "design_source": source_metadata,
+        "policy_warnings": [{
+          "rule": "JUDGE-SOURCE-AUTHORITY-001", "domain": "TRUST",
+          "target": source_metadata.get("path", "design_document"), "message": diagnostic,
+        }],
+      }
+
+    # Non-strict compatibility may normalize intent, but the report retains the
+    # original source and labels the result as intent-derived rather than evidence.
+    original_document_digest = canonical_digest(design_doc)
+    if not authoritative:
+      compatibility_warnings.append({
+        "rule": "JUDGE-SOURCE-AUTHORITY-001", "domain": "TRUST",
+        "target": source_metadata.get("path", "design_document"),
+        "message": "Non-strict compatibility input is not authoritative derived evidence.",
+      })
     if design_doc.get("kind") != "aidc-derived-design" and "liquid_rack_count" in design_doc and "racks" not in design_doc:
       n_liq = int(design_doc.get("liquid_rack_count", 16))
       p_kw = float(design_doc.get("rack_power_kw", 120.0))
@@ -104,6 +188,12 @@ class DatacenterJudgeProvider:
     if "min_3d_clearance_m" in rules and "min_3d_clearance_m" not in design_doc:
       design_doc = {**design_doc, "min_3d_clearance_m": float(rules["min_3d_clearance_m"]["value"])}
 
+    source_metadata = {
+      **source_metadata,
+      "document_digest": original_document_digest,
+      "normalized_document_digest": canonical_digest(design_doc),
+      "compatibility_mode": "intent-normalized-legacy" if not authoritative else "authoritative-derived-input",
+    }
     compile_and_verify_derived_design = _get_compile_and_verify()
     res = compile_and_verify_derived_design(
       design_doc,
@@ -136,6 +226,8 @@ class DatacenterJudgeProvider:
       "violations": active_violations,
       "waived_violations": waived_violations,
       "applied_rules": rules,
+      "design_source": source_metadata,
+      "policy_warnings": compatibility_warnings + list(res.get("policy_warnings") or []),
     }
 
   def valuate(

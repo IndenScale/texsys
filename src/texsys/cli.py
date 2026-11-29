@@ -1478,12 +1478,9 @@ def requirements_verify_command(
 
 
 def _exit_for_status(status: str) -> None:
-  if status == "fail":
-    raise typer.Exit(code=1)
-  if status == "indeterminate":
-    raise typer.Exit(code=3)
-  if status == "error":
-    raise typer.Exit(code=2)
+  from texsys.status import status_exit_code
+
+  raise typer.Exit(code=status_exit_code(status))
 
 
 @signoff_app.command("init")

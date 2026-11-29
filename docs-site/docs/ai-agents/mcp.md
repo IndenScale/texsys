@@ -1,6 +1,6 @@
 ---
 title: MCP Server 与智能体协作
-description: 在 Antigravity IDE、VS Code、Claude Code 与 Tex Studio 中启用标准 stdio MCP 服务，让 AI 通过 11 项确定性工程工具安全协作改图。
+description: 在 Antigravity IDE、VS Code、Claude Code 与 Tex Studio 中启用标准 stdio MCP 服务，让 AI 通过 17 项确定性工程工具安全协作改图。
 related:
   - title: 快速入门：AI 智能体（MCP）
     desc: 几步完成配置，并直接复制 3 条安全有效的工程问答指令上手试用。
@@ -31,7 +31,7 @@ related:
 - 本机已安装 `texsys` 命令行内核（独立单行安装或源码环境均可），且运行 `texsys --version` 正常；
 - 待操作目录是一个包含 `texsys.toml` 的有效工程根目录。
 
-> **安全边界提示**：本地 `texsys mcp` 进程以你当前系统用户权限运行，但服务本身严格锁定在启动参数 `-p <项目目录>` 显式指定的工程根目录内，拒绝路径逃逸读写工程外的任意文件，且**所有模型修改必须先预览计划摘要后再落盘**。
+> **安全边界提示**：本地 `texsys mcp` 进程以你当前系统用户权限运行。工程路径默认限制在启动参数 `-p <项目目录>` 指定的根目录内，结构化设计修改提供计划／应用或 `dry_run` 预览能力；`texsys_design_apply_and_check` 在 `dry_run=false`（默认）时会原子写入，因此应先预览再执行。工具成功不代表工程通过，最终修改仍须通过 Git diff 和工程检查审查。
 
 ## 三种宿主接入方式
 
@@ -78,35 +78,49 @@ uv run --locked texsys ide sync --vscode --mcp -p <项目目录>
 3. **确认无误后落盘写入**：在对话框回复确认应用。智能体调用 `texsys_design_apply` 时，内核会自动校验目标文件在你审阅期间没有被其他人改过，确认无漂移才写入 `src/` 源文件。
 4. **立刻重检并看语义差异**：智能体继续调用 `texsys_run_task` 与 `texsys_semantic_diff`，让你在 `git diff` 之上核对最终指标变化。
 
-## 暴露的 11 个确定性工程工具
+## 暴露的 17 个确定性工程工具
 
-| 工具名称                | 核心职责                | 典型用途                                                      |
-| :---------------------- | :---------------------- | :------------------------------------------------------------ |
-| `texsys_project_info`   | 读取项目清单与布局      | 检查 `texsys.toml`、依赖锁与目录健康状态                      |
-| `texsys_diagnostics`    | 获取双锚定诊断          | 汇总 Tier 1 / 2 / 3 源码行列与工程实体报错                    |
-| `texsys_list_tasks`     | 列出可执行工程任务      | 返回与 `texsys run --list --json` 一致的任务目录              |
-| `texsys_run_task`       | 无界面执行工程任务      | 触发校验、构建、PEX 或综合并返回真实退出码与摘要              |
-| `texsys_design_inspect` | 检视 SDL 或布局文档     | 读取当前源文件及输入修订标识                                  |
-| `texsys_design_plan`    | 预览设计修改计划        | 校验修改请求并返回绑定修订摘要（`plan` digest），**不改磁盘** |
-| `texsys_design_apply`   | 应用已预览的修改        | 仅当文件未在预览后发生外部漂移时才允许落盘写入                |
-| `texsys_design_index`   | 读取模块与实例索引      | 获取部件库清单与递归实例层级                                  |
-| `texsys_pex_status`     | 查询 PEX 与 LVS 状态    | 查看寄生提取产物、LVS 对账与预算裕量                          |
-| `texsys_scene_inspect`  | 无界面检视 OpenUSD 场景 | 读取 `.usda` 对象、源码映射与 CAE 后处理场                    |
-| `texsys_semantic_diff`  | 计算工程语义差异        | 对比当前工作区与指定 Git 基线的工程变化                       |
+以下名称与用途按当前 `src/texsys/mcp_server.py` 的 `_tool_definitions` 与 `_call_tool` 注册实现核对：
 
-## 暴露的 4 项只读上下文资源
+| 工具名称                        | 核心职责                | 典型用途                                                                                                   |
+| :------------------------------ | :---------------------- | :--------------------------------------------------------------------------------------------------------- |
+| `texsys_project_info`           | 读取项目清单与布局      | 检查工程初始化、名称、source／assets／build 目录和锁文件是否存在                                           |
+| `texsys_diagnostics`            | 获取双锚定诊断          | 按 Tier 1／2／3 汇总源码行列与工程实体诊断，可输出 JSON、SARIF 2.1.0 或智能体修复反馈                      |
+| `texsys_list_tasks`             | 列出可执行工程任务      | 返回 `tasks.json`／`la.json` 或自动发现的项目验证、构建、PEX、SysDA 与工作区任务                           |
+| `texsys_run_task`               | 无界面执行工程任务      | 按任务 ID 运行已发现任务，返回实际退出码、状态和输出                                                       |
+| `texsys_design_inspect`         | 检视 SDL 或布局文档     | 读取源文件内容及当前输入修订摘要                                                                           |
+| `texsys_design_plan`            | 预览结构化设计修改      | 校验 SDL／布局编辑请求并返回绑定修订的 `plan` 摘要，不写磁盘                                               |
+| `texsys_design_apply`           | 应用已预览的结构化修改  | 携带原请求和精确 `plan` 摘要，校验未漂移后落盘                                                             |
+| `texsys_pex_status`             | 查询 PEX 与 LVS 状态    | 读取寄生提取产物、专业、LVS 对账和网络数量                                                                 |
+| `texsys_scene_inspect`          | 无界面检视 OpenUSD 场景 | 读取 `.usda` 的对象摘要、Prim Path、语义引用、类型和 CAE 叠加元数据，最多返回 200 个对象                   |
+| `texsys_design_index`           | 读取模块与实例索引      | 获取母版库、模块清单、实例树与布局源                                                                       |
+| `texsys_semantic_diff`          | 计算工程语义差异        | 对比 Git 基线或快照目录中的 SDL、IR、布局、依赖和诊断变化                                                  |
+| `texsys_design_capabilities`    | 查询语义编辑能力        | 列出可编辑源文件、当前修订及准确的操作 schema                                                              |
+| `texsys_design_apply_and_check` | 执行语义修改并复核诊断  | 按操作顺序校验 SDL／布局修改，可原子应用并返回诊断差异；`dry_run=true` 只预览，默认 `dry_run=false` 会写入 |
+| `texsys_requirements_verify`    | 追踪或验证需求与预算    | 按 fast／pr／nightly 或自定义 profile 追踪，可执行缺失或过期验证器                                         |
+| `texsys_signoff_pack`           | 执行签核门禁并封存卷宗  | 按 `.deck.json` 执行验证，生成不可变 `.txdeck`，可选归档和失败诊断草稿                                     |
+| `texsys_signoff_verify`         | 离线验证签核卷宗        | 校验 `.txdeck` 目录或归档的摘要、文件、密码学签名和交付物来源                                              |
+| `texsys_judge`                  | 运行约束落地验证与估值  | 执行增量验证、防自报审计、5D 估值和诊断梯度报告，默认 `strict-derived` 模式                                |
 
-支持 MCP Resource 订阅的客户端可直接挂载以下四项只读上下文，省去反复贴文件的麻烦：
+`texsys_design_plan`／`texsys_design_apply` 与 `texsys_design_apply_and_check` 是两类编辑入口：前者要求计划摘要，后者用 `dry_run` 控制预览或写入。实际使用时应先预览，再执行写入，避免把工具调用成功误当作工程通过。
 
-- `texsys://project/manifest` — 当前项目的 `texsys.toml` 清单
-- `texsys://project/diagnostics` — 最新汇总的双锚定诊断快照
-- `texsys://project/tasks` — 项目与工作区发现的验证任务清单
-- `texsys://project/design-index` — 母版库定义与项目实例层级树
+## 暴露的 6 项只读上下文资源
+
+有效工程根目录（存在 `texsys.toml`）下注册 6 项只读资源；非工程目录不注册 `manifest`，其余 5 项仍可列出：
+
+| 资源 URI                             | 内容                                                    |
+| :----------------------------------- | :------------------------------------------------------ |
+| `texsys://project/manifest`          | 权威项目配置与依赖清单 `texsys.toml`（TOML）            |
+| `texsys://project/diagnostics`       | 当前 Tier 1／2／3 双锚定诊断快照（JSON）                |
+| `texsys://project/tasks`             | 已发现的验证、构建、PEX、SysDA 与工作区任务目录（JSON） |
+| `texsys://project/design-index`      | SDL 定义、母版库、实例与布局索引（JSON）                |
+| `texsys://project/edit-capabilities` | 可编辑源文件、修订与语义操作 schema（JSON）             |
+| `texsys://project/requirements`      | 当前需求追踪矩阵与性能预算裕量（JSON）                  |
 
 ## 智能体协作工程红线
 
-1. **所有改图先预览再落盘**：智能体应先通过 `texsys_design_plan` 生成计划摘要，再经 `texsys_design_apply` 写入普通源文件，所有变更最终落在 `git diff` 中接受审查。
-2. **禁止绕过项目锁与路径边界**：`texsys mcp` 严格限制在显式声明的工程根目录内运行，不越界读写未授权路径。
+1. **所有改图先预览再落盘**：智能体应通过 `texsys_design_plan` 生成计划摘要，再经 `texsys_design_apply` 写入；或对 `texsys_design_apply_and_check` 先设 `dry_run=true`，核对后再写入。所有变更最终落在 `git diff` 中接受审查。
+2. **禁止绕过项目锁与授权路径**：工程读写和路径参数应限制在显式声明且已授权的工程根目录内；验证器、PDK overlay、规则、成本或天气文件等显式外部输入只按调用目的读取，不因工具成功而扩大授权范围。
 3. **工具调用成功不等于工程签核**：智能体批量搜索、改参并跑通 `texsys_run_task` 后，仍须由承担工程责任的工程师审阅证据适用性与签核边界。
 
 ## 常见问题排查

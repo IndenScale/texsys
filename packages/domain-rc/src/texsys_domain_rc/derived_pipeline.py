@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 from typing import Any
 
-from texsys.derivation import DerivationManifest
+from texsys.derivation import DerivationManifest, external_solver_attestation_record
 from texsys.evidence import canonical_digest
 from texsys.pdk import load_pdk_module
 from texsys.spatial_bvh import BvhIndex, CylinderSegmentPrimitive, ObbPrimitive, SweptPolygonPrimitive, extract_usd_primitives
@@ -54,6 +54,120 @@ def _load_pdk_registry(
       mod_dir = cand
     loaded[role] = load_pdk_module(mod_dir)
   return loaded
+
+
+def _resolve_locked_material(
+  design_doc: dict[str, Any],
+  *,
+  field: str,
+  legacy_field: str,
+  pdk_value: Any,
+  default: list[str],
+  strict: bool,
+  manifest: DerivationManifest,
+  design_digest: str,
+  pdk_digest: str,
+  violations: list[dict[str, Any]],
+  unresolved: list[dict[str, Any]],
+  policy_warnings: list[dict[str, Any]],
+) -> list[str]:
+  """Resolve materials without allowing design input to masquerade as PDK truth."""
+  overrides = design_doc.get("design_input_overrides") or {}
+  if not isinstance(overrides, dict):
+    violations.append({
+      "rule": "TRUST-DESIGN-INPUT-001", "domain": "TRUST", "target": "design_input_overrides",
+      "message": "design_input_overrides must be an object.",
+    })
+    overrides = {}
+  attempted = overrides.get(field)
+  legacy = design_doc.get(legacy_field)
+  source = ""
+  if attempted is not None:
+    source = "design-input:explicit-override"
+    if not isinstance(attempted, dict) or not isinstance(attempted.get("value"), list) or not all(
+      isinstance(item, str) and item.strip() for item in attempted.get("value", [])
+    ):
+      violations.append({
+        "rule": "TRUST-DESIGN-INPUT-001", "domain": "TRUST", "target": f"design_input_overrides.{field}",
+        "message": "Explicit material override requires a non-empty string list in value.",
+      })
+      attempted = None
+    elif not isinstance(attempted.get("source"), str) or not attempted["source"].strip():
+      violations.append({
+        "rule": "TRUST-DESIGN-INPUT-001", "domain": "TRUST", "target": f"design_input_overrides.{field}",
+        "message": "Explicit material override requires a non-empty source.",
+      })
+      attempted = None
+  elif legacy is not None:
+    source = f"design-input:legacy-{legacy_field}"
+    policy_warnings.append({
+      "rule": "TRUST-LEGACY-OVERRIDE-001", "domain": "TRUST", "target": legacy_field,
+      "message": f"Legacy {legacy_field} is compatibility-only and is never PDK-locked evidence.",
+    })
+
+  if attempted is not None or legacy is not None:
+    raw_value = attempted["value"] if attempted is not None else legacy
+    manifest.record(
+      f"design_input_overrides.{field}", raw_value, producer=source,
+      upstream_digests=[design_digest], trust_level="self-reported",
+    )
+    if strict:
+      violations.append({
+        "rule": "TRUST-PDK-LOCK-001", "domain": "TRUST", "target": field,
+        "message": (
+          f"Strict derivation prohibits overriding PDK-locked {field}; "
+          f"use an explicit PDK overlay instead (attempted source={source})."
+        ),
+        "attempted_value": raw_value,
+        "source": source,
+      })
+    else:
+      if attempted is not None:
+        policy_warnings.append({
+          "rule": "TRUST-EXPLICIT-OVERRIDE-001", "domain": "TRUST", "target": field,
+          "message": "Explicit design-input material override is compatibility-only and is not PDK-locked evidence.",
+          "source": source,
+        })
+      if isinstance(raw_value, list) and all(isinstance(item, str) and item.strip() for item in raw_value):
+        return sorted(set(raw_value))
+      violations.append({
+        "rule": "TRUST-DESIGN-INPUT-001", "domain": "TRUST", "target": field,
+        "message": "Compatibility material override must be a string list.",
+      })
+
+  if isinstance(pdk_value, list) and pdk_value and all(isinstance(item, str) and item.strip() for item in pdk_value):
+    return sorted(set(pdk_value))
+  if strict:
+    unresolved.append({
+      "reason": "MISSING-PDK-LOCKED-VALUE", "target": field,
+      "message": f"Locked PDK does not declare {field}; compatibility defaults are not accepted as PDK evidence.",
+    })
+  else:
+    policy_warnings.append({
+      "rule": "TRUST-COMPATIBILITY-DEFAULT-001", "domain": "TRUST", "target": field,
+      "message": f"Using compatibility default for {field}; it is self-reported, not PDK-locked.",
+    })
+  return sorted(default)
+
+
+def _locked_pdk_scalar(
+  properties: dict[str, Any], field: str, default: float, *, strict: bool,
+  unresolved: list[dict[str, Any]], policy_warnings: list[dict[str, Any]],
+) -> tuple[float, bool]:
+  value = properties.get(field)
+  if type(value) in (int, float) and math.isfinite(float(value)):
+    return float(value), True
+  if strict:
+    unresolved.append({
+      "reason": "MISSING-PDK-LOCKED-VALUE", "target": field,
+      "message": f"Locked PDK does not declare finite {field}; compatibility defaults are not PDK evidence.",
+    })
+  else:
+    policy_warnings.append({
+      "rule": "TRUST-COMPATIBILITY-DEFAULT-001", "domain": "TRUST", "target": field,
+      "message": f"Using compatibility default for {field}; it is self-reported, not PDK-locked.",
+    })
+  return default, False
 
 
 def _build_primitives_from_design(design_doc: dict[str, Any], base_dir: Path | None = None) -> list[Any]:
@@ -154,6 +268,10 @@ def compile_and_verify_derived_design(
     design_digest=design_digest,
     upstream_digests={"design": design_digest, "pdk": pdk_digest},
   )
+  trust_violations: list[dict[str, Any]] = []
+  trust_unresolved: list[dict[str, Any]] = []
+  policy_warnings: list[dict[str, Any]] = []
+  attestations = external_solver_bundles or {}
 
   # 2. 3D BVH geometry extraction & collision audit
   primitives = _build_primitives_from_design(design_doc, base_dir=base_dir)
@@ -205,17 +323,42 @@ def compile_and_verify_derived_design(
   # Extract PDK-locked materials & thermal properties
   rack_spec_props = (rack_pdk.specification or {}).get("properties", {}) if rack_pdk else {}
   cdu_spec_props = (cdu_pdk.specification or {}).get("properties", {}) if cdu_pdk else {}
-  derived_metals = sorted(
-    set(design_doc.get("pdk_wetted_metals_override") or rack_spec_props.get("wetted_metals") or ["copper", "stainless_steel"])
+  # Resolve locked materials; explicit design-input overrides remain visible but
+  # can never acquire pdk-locked trust. Strict mode only accepts the PDK/overlay.
+  derived_metals = _resolve_locked_material(
+    design_doc, field="pdk_wetted_metals", legacy_field="pdk_wetted_metals_override",
+    pdk_value=rack_spec_props.get("wetted_metals"), default=["copper", "stainless_steel"],
+    strict=strict_derived, manifest=manifest, design_digest=design_digest, pdk_digest=pdk_digest,
+    violations=trust_violations, unresolved=trust_unresolved, policy_warnings=policy_warnings,
   )
-  derived_elastomers = sorted(
-    set(design_doc.get("pdk_elastomers_override") or rack_spec_props.get("elastomers") or ["epdm"])
+  derived_elastomers = _resolve_locked_material(
+    design_doc, field="pdk_elastomers", legacy_field="pdk_elastomers_override",
+    pdk_value=rack_spec_props.get("elastomers"), default=["epdm"],
+    strict=strict_derived, manifest=manifest, design_digest=design_digest, pdk_digest=pdk_digest,
+    violations=trust_violations, unresolved=trust_unresolved, policy_warnings=policy_warnings,
   )
   fluid_kind = str((hyd_spec or {}).get("fluid", {}).get("kind", "pg25_water"))
 
   loop_id = "TCS-LOOP-1"
-  manifest.record(f"coolant_loops[{loop_id}].wetted_metals", derived_metals, producer="pdk:specification", upstream_digests=[pdk_digest], trust_level="pdk-locked")
-  manifest.record(f"coolant_loops[{loop_id}].elastomers", derived_elastomers, producer="pdk:specification", upstream_digests=[pdk_digest], trust_level="pdk-locked")
+  explicit_overrides = design_doc.get("design_input_overrides") or {}
+  if not isinstance(explicit_overrides, dict):
+    explicit_overrides = {}
+  for field_name, canonical, legacy, value in (
+    ("wetted_metals", "pdk_wetted_metals", "pdk_wetted_metals_override", derived_metals),
+    ("elastomers", "pdk_elastomers", "pdk_elastomers_override", derived_elastomers),
+  ):
+    is_override = canonical in explicit_overrides or legacy in design_doc
+    pdk_material = rack_spec_props.get(field_name)
+    has_pdk_material = isinstance(pdk_material, list) and bool(pdk_material) and all(
+      isinstance(item, str) and item.strip() for item in pdk_material
+    )
+    trust_level = "pdk-locked" if has_pdk_material and not is_override else "self-reported"
+    producer = "pdk:specification" if trust_level == "pdk-locked" else "design-input:compatibility-material"
+    manifest.record(
+      f"coolant_loops[{loop_id}].{field_name}", value, producer=producer,
+      upstream_digests=[pdk_digest, design_digest] if trust_level != "pdk-locked" else [pdk_digest],
+      trust_level=trust_level,
+    )
 
   # Derive branch flows and pump NPSH from hydraulic solution
   racks_cfg = design_doc.get("racks") or []
@@ -224,10 +367,22 @@ def compile_and_verify_derived_design(
   hotspot_devices = []
   energy_boundaries = []
 
-  r_jc = float(rack_spec_props.get("r_jc_k_w", 0.012))
-  r_tim = float(rack_spec_props.get("r_tim_k_w", 0.005))
-  r_plate = float(rack_spec_props.get("r_plate_k_w", 0.006))
-  tj_max_c = float(rack_spec_props.get("tj_max_c", 95.0))
+  r_jc, r_jc_locked = _locked_pdk_scalar(
+    rack_spec_props, "r_jc_k_w", 0.012, strict=strict_derived,
+    unresolved=trust_unresolved, policy_warnings=policy_warnings,
+  )
+  r_tim, r_tim_locked = _locked_pdk_scalar(
+    rack_spec_props, "r_tim_k_w", 0.005, strict=strict_derived,
+    unresolved=trust_unresolved, policy_warnings=policy_warnings,
+  )
+  r_plate, r_plate_locked = _locked_pdk_scalar(
+    rack_spec_props, "r_plate_k_w", 0.006, strict=strict_derived,
+    unresolved=trust_unresolved, policy_warnings=policy_warnings,
+  )
+  tj_max_c, _ = _locked_pdk_scalar(
+    rack_spec_props, "tj_max_c", 95.0, strict=strict_derived,
+    unresolved=trust_unresolved, policy_warnings=policy_warnings,
+  )
 
   # Compute pump suction & NPSH from hydraulic solution
   pumps_hyd = hyd_sol.get("pumps") or {}
@@ -309,9 +464,17 @@ def compile_and_verify_derived_design(
     gpu_id = f"{rk_id}-GPU"
     pkg_w = float(rk.get("package_heat_w", 1400.0))
     manifest.record(f"hotspot_devices[{gpu_id}].local_fluid_temp_c", t_out_c, unit="degC", producer="solver:thermal", upstream_digests=[hyd_digest, design_digest], trust_level="derived")
-    manifest.record(f"hotspot_devices[{gpu_id}].r_jc_k_w", r_jc, unit="K/W", producer="pdk:specification", upstream_digests=[pdk_digest], trust_level="pdk-locked")
-    manifest.record(f"hotspot_devices[{gpu_id}].r_tim_k_w", r_tim, unit="K/W", producer="pdk:specification", upstream_digests=[pdk_digest], trust_level="pdk-locked")
-    manifest.record(f"hotspot_devices[{gpu_id}].r_plate_k_w", r_plate, unit="K/W", producer="pdk:specification", upstream_digests=[pdk_digest], trust_level="pdk-locked")
+    for field_name, field_value, locked in (
+      ("r_jc_k_w", r_jc, r_jc_locked),
+      ("r_tim_k_w", r_tim, r_tim_locked),
+      ("r_plate_k_w", r_plate, r_plate_locked),
+    ):
+      manifest.record(
+        f"hotspot_devices[{gpu_id}].{field_name}", field_value, unit="K/W",
+        producer="pdk:specification" if locked else "design-input:compatibility-default",
+        upstream_digests=[pdk_digest] if locked else [design_digest],
+        trust_level="pdk-locked" if locked else "self-reported",
+      )
 
     hotspot_devices.append({
       "id": gpu_id,
@@ -444,44 +607,123 @@ def compile_and_verify_derived_design(
     "trc": trc_result,
   }
 
-  # EEO power integrity derived from electrical solver
+  # EEO power integrity: only solver outputs or validated external attestations
+  # may supply protected impedances. Legacy constants remain non-strict only.
   if isinstance(elec_spec, dict) and elec_sol.get("buses"):
     pi_buses = []
+    pi_can_run = True
     for bid, b_res in elec_sol["buses"].items():
       base_v = float(b_res["base_kv"]) * 1000.0
-      r_ohm = 0.002
-      l_h = 1.0e-6
-      manifest.record(f"pi_buses[{bid}].v_nominal_v", base_v, unit="V", producer="solver:electrical", upstream_digests=[elec_digest, design_digest], trust_level="derived")
-      manifest.record(f"pi_buses[{bid}].branch_resistance_ohm", r_ohm, unit="Ohm", producer="solver:electrical", upstream_digests=[elec_digest, design_digest], trust_level="derived")
-      manifest.record(f"pi_buses[{bid}].branch_inductance_h", l_h, unit="H", producer="solver:electrical", upstream_digests=[elec_digest, design_digest], trust_level="derived")
+      incident = [br for br in (elec_spec.get("branches") or []) if str(br.get("to_bus")) == str(bid)]
+      branch = incident[0] if len(incident) == 1 else {}
+      design_r = float(branch["r_ohm"]) if "r_ohm" in branch else None
+      design_l = float(branch["l_h"]) if "l_h" in branch else None
+      values: dict[str, float | None] = {}
+      for field_name, unit, legacy_value in (
+        ("v_nominal_v", "V", base_v),
+        ("branch_resistance_ohm", "Ohm", design_r if design_r is not None else 0.002),
+        ("branch_inductance_h", "H", design_l if design_l is not None else 1.0e-6),
+      ):
+        record_path = f"pi_buses[{bid}].{field_name}"
+        attestation = attestations.get(record_path)
+        if attestation is not None:
+          attestation_document = attestation if isinstance(attestation, dict) else {}
+          try:
+            if not isinstance(attestation, dict):
+              raise ValueError("External solver attestation must be an object.")
+            record = external_solver_attestation_record(
+              record_path, attestation.get("value"), attestation,
+              expected_input_digest=design_digest, unit=unit, base_dir=base_dir,
+            )
+          except ValueError as error:
+            trust_violations.append({
+              "rule": "TRUST-EXTERNAL-ATTESTATION-001", "domain": "TRUST", "target": record_path,
+              "message": str(error), "source": attestation_document.get("source"),
+            })
+            value = attestation_document.get("value")
+            if type(value) not in (int, float):
+              value = None
+            manifest.record(
+              record_path, value, unit=unit,
+              producer="external-solver:rejected-attestation", upstream_digests=[design_digest],
+              trust_level="self-reported",
+            )
+            value = None
+            # A rejected attestation never supplies a protected impedance, even
+            # when its unverified numeric value happens to look plausible.
+            pi_can_run = False
+          else:
+            manifest.records[record_path] = record
+            value = record.value
+        elif field_name == "v_nominal_v":
+          value = legacy_value
+          manifest.record(
+            record_path, value, unit=unit, producer="derived:voltage-unit-conversion",
+            upstream_digests=[elec_digest, design_digest], trust_level="derived",
+          )
+        elif strict_derived:
+          value = None
+          manifest.record(
+            record_path, None, unit=unit, producer="unresolved:electrical-network",
+            upstream_digests=[elec_digest, design_digest], trust_level="self-reported",
+          )
+          trust_unresolved.append({
+            "reason": "MISSING-DERIVATION-CHAIN", "target": record_path,
+            "message": (
+              f"Electrical solver did not derive {field_name} for bus {bid}; "
+              "provide a validated external solver attestation."
+            ),
+            "source": "electrical_network",
+          })
+          pi_can_run = False
+        else:
+          value = legacy_value
+          manifest.record(
+            record_path, value, unit=unit, producer="design-input:electrical-network",
+            upstream_digests=[elec_digest, design_digest], trust_level="self-reported",
+          )
+          policy_warnings.append({
+            "rule": "TRUST-COMPATIBILITY-INPUT-001", "domain": "TRUST", "target": record_path,
+            "message": "Non-strict compatibility uses electrical network design input; it is not solver-derived evidence.",
+          })
+        values[field_name] = float(value) if type(value) in (int, float) else None
+      if any(value is None for value in values.values()):
+        pi_can_run = False
+        continue
       pi_buses.append({
         "id": bid,
-        "v_nominal_v": base_v,
-        "v_min_allowed_v": base_v * 0.90,
-        "branch_resistance_ohm": r_ohm,
-        "branch_inductance_h": l_h,
+        "v_nominal_v": values["v_nominal_v"],
+        "v_min_allowed_v": values["v_nominal_v"] * 0.90,
+        "branch_resistance_ohm": values["branch_resistance_ohm"],
+        "branch_inductance_h": values["branch_inductance_h"],
         "step_current_a": 120.0,
         "di_dt_a_per_s": 24000.0,
       })
-    eeo_pi_input = {
-      "schema_version": 1,
-      "kind": "eeo-power-integrity-input",
-      "domain": "eeo",
-      "scope": scope,
-      "baseline": baseline,
-      "frame": frame,
-      "complete": True,
-      "pi_buses": pi_buses,
-      "hvdc_800v_racks": [],
-      "hpr_v2_shelves": [],
-      "eol_bonding_grids": [],
-    }
-    manifest_dict = manifest.to_dict()
-    domain_results["eeo_power_integrity"] = eeo_power_integrity_study(
-      eeo_pi_input,
-      derivation_manifest=manifest_dict,
-      strict_derived=strict_derived,
-    )
+    if pi_can_run and pi_buses:
+      eeo_pi_input = {
+        "schema_version": 1,
+        "kind": "eeo-power-integrity-input",
+        "domain": "eeo",
+        "scope": scope,
+        "baseline": baseline,
+        "frame": frame,
+        "complete": True,
+        "pi_buses": pi_buses,
+        "hvdc_800v_racks": [],
+        "hpr_v2_shelves": [],
+        "eol_bonding_grids": [],
+      }
+      manifest_dict = manifest.to_dict()
+      domain_results["eeo_power_integrity"] = eeo_power_integrity_study(
+        eeo_pi_input,
+        derivation_manifest=manifest_dict,
+        strict_derived=strict_derived,
+      )
+    else:
+      domain_results["eeo_power_integrity"] = {
+        "status": "indeterminate", "pi_buses": pi_buses, "violations": [],
+        "unresolved": [],
+      }
 
   # TSRC derived from PDK startup_s
   tsrc_design = design_doc.get("tsrc_design")
@@ -489,13 +731,52 @@ def compile_and_verify_derived_design(
     import copy
     sys_doc = copy.deepcopy(tsrc_design["system"])
     proc_doc = copy.deepcopy(tsrc_design["procedures"])
-    cdu_startup_s = float(cdu_spec_props.get("startup_s", 15.0))
+    cdu_startup_s, cdu_startup_locked = _locked_pdk_scalar(
+      cdu_spec_props, "startup_s", 15.0, strict=strict_derived,
+      unresolved=trust_unresolved, policy_warnings=policy_warnings,
+    )
     chiller_startup_s = float(tsrc_design.get("chiller_startup_s", 35.0))
+    if not strict_derived:
+      policy_warnings.append({
+        "rule": "TRUST-COMPATIBILITY-INPUT-001", "domain": "TRUST", "target": "tsrc_design.chiller_startup_s",
+        "message": "Chiller startup is a design input, not PDK-locked behavior.",
+      })
     for nd in sys_doc.get("boot_nodes") or []:
       nid = str(nd["id"])
-      st_val = cdu_startup_s if "cdu" in nid.lower() else chiller_startup_s
+      is_cdu = "cdu" in nid.lower()
+      st_val = cdu_startup_s if is_cdu else chiller_startup_s
+      locked = is_cdu and cdu_startup_locked
       nd["startup_s"] = st_val
-      manifest.record(f"boot_nodes[{nid}].startup_s", st_val, unit="s", producer="pdk:behavior", upstream_digests=[pdk_digest, design_digest], trust_level="pdk-locked")
+      record_path = f"boot_nodes[{nid}].startup_s"
+      attestation = attestations.get(record_path)
+      if attestation is not None:
+        try:
+          if not isinstance(attestation, dict):
+            raise ValueError("External solver attestation must be an object.")
+          record = external_solver_attestation_record(
+            record_path, attestation.get("value"), attestation,
+            expected_input_digest=design_digest, unit="s", base_dir=base_dir,
+          )
+        except ValueError as error:
+          trust_violations.append({
+            "rule": "TRUST-EXTERNAL-ATTESTATION-001", "domain": "TRUST", "target": record_path,
+            "message": str(error), "source": attestation.get("source") if isinstance(attestation, dict) else None,
+          })
+          manifest.record(
+            record_path, st_val, unit="s", producer="external-solver:rejected-attestation",
+            upstream_digests=[design_digest], trust_level="self-reported",
+          )
+        else:
+          manifest.records[record_path] = record
+          st_val = float(record.value)
+          nd["startup_s"] = st_val
+      else:
+        manifest.record(
+          record_path, st_val, unit="s",
+          producer="pdk:behavior" if locked else "design-input:tsrc",
+          upstream_digests=[pdk_digest] if locked else [design_digest],
+          trust_level="pdk-locked" if locked else "self-reported",
+        )
     manifest_dict = manifest.to_dict()
     domain_results["tsrc"] = tsrc_sequence_study(
       sys_doc,
@@ -607,12 +888,12 @@ def compile_and_verify_derived_design(
   if isinstance(design_doc.get("signoff_readiness"), dict):
     domain_results["signoff_readiness"] = signoff_readiness_study(
       design_doc["signoff_readiness"],
-      derivation_manifest=manifest_dict,
-      strict_derived=False,
+      derivation_manifest=manifest.to_dict(),
+      strict_derived=strict_derived,
     )
 
-  all_violations: list[dict[str, Any]] = []
-  all_unresolved: list[dict[str, Any]] = []
+  all_violations: list[dict[str, Any]] = list(trust_violations)
+  all_unresolved: list[dict[str, Any]] = list(trust_unresolved)
   for col in collisions_3d:
     all_violations.append({
       "rule": "GRC-BVH-3D-CLASH",
@@ -642,4 +923,5 @@ def compile_and_verify_derived_design(
     "domain_results": domain_results,
     "violations": all_violations,
     "unresolved": all_unresolved,
+    "policy_warnings": policy_warnings,
   }

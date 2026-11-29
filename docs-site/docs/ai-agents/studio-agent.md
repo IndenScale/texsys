@@ -6,8 +6,8 @@ related:
     desc: 配合设计计划预览（plan）与防漂移写入（apply），把智能体操作牢牢锁在安全护栏内。
     cta: 查看安全改图指南 →
     href: /docs/ai-agents/plan-and-apply
-  - title: MCP Server 接入与 11 项工具
-    desc: 查看智能体与外部 IDE 共用的 11 项确定性检查与读取工具清单。
+  - title: MCP Server 接入与 17 项工具
+    desc: 查看智能体与外部 IDE 共用的 17 项确定性检查与读取工具清单。
     cta: 查阅工具参考 →
     href: /docs/ai-agents/mcp
 ---
@@ -74,5 +74,5 @@ approval_policy = "ask"            # 可选："ask" | "never"
 ## 下一步
 
 - 掌握“先预览、再落盘”的标准改图护栏：[计划式安全改图指南](/docs/ai-agents/plan-and-apply)
-- 查看外部编辑器如何分享同套工程工具：[MCP Server 接入与 11 项工具](/docs/ai-agents/mcp)
+- 查看外部编辑器如何分享同套工程工具：[MCP Server 接入与 17 项工具](/docs/ai-agents/mcp)
 - 查看每处修改后的 Git 逐行审批流程：[源代码管理（Git）与语义 Diff](/docs/studio/source-control)

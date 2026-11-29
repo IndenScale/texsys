@@ -3,9 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
+from pathlib import Path
+import re
 from typing import Any
 
-from texsys.evidence import canonical_digest
+from texsys.evidence import canonical_digest, file_digest
 
 DERIVATION_SCHEMA_VERSION = 1
 VALID_TRUST_LEVELS = frozenset({"pdk-locked", "derived", "external-solver-attested", "self-reported"})
@@ -55,9 +58,64 @@ class DerivationRecord:
     )
 
 
+def external_solver_value_digest(field_path: str, value: Any, unit: str = "") -> str:
+  return canonical_digest({"field_path": field_path, "value": value, "unit": unit})
+
+
+def external_solver_attestation_record(
+  field_path: str,
+  value: Any,
+  attestation: dict[str, Any],
+  *,
+  expected_input_digest: str,
+  unit: str = "",
+  max_residual: float = 1e-6,
+  base_dir: Path | None = None,
+) -> DerivationRecord:
+  """Validate an external solver result before admitting it as derived evidence."""
+  if not isinstance(attestation, dict):
+    raise ValueError("external solver attestation must be an object")
+  for name in ("producer", "source", "source_path", "source_digest", "input_digest", "value_digest"):
+    if not isinstance(attestation.get(name), str) or not attestation[name].strip():
+      raise ValueError(f"external solver attestation requires {name}")
+  if not re.fullmatch(r"sha256:[0-9a-f]{64}", attestation["source_digest"]):
+    raise ValueError("external solver attestation source_digest must be sha256:<64 hex>")
+  source_path = Path(attestation["source_path"]).expanduser()
+  if not source_path.is_absolute():
+    source_path = (base_dir or Path.cwd()) / source_path
+  try:
+    actual_source_digest = file_digest(source_path)
+  except OSError as error:
+    raise ValueError("external solver attestation source_path must be a readable file") from error
+  if attestation["source_digest"] != actual_source_digest:
+    raise ValueError("external solver attestation source_digest does not match source_path")
+  if not re.fullmatch(r"sha256:[0-9a-f]{64}", attestation["value_digest"]):
+    raise ValueError("external solver attestation value_digest must be sha256:<64 hex>")
+  if attestation["value_digest"] != external_solver_value_digest(field_path, value, unit):
+    raise ValueError("external solver attestation value_digest does not match the admitted field value")
+  if attestation["input_digest"] != expected_input_digest:
+    raise ValueError("external solver attestation input_digest does not match the authoritative design")
+  if attestation.get("converged") is not True:
+    raise ValueError("external solver attestation must report converged=true")
+  residual = attestation.get("residual")
+  if isinstance(residual, bool) or not isinstance(residual, (int, float)) or not math.isfinite(float(residual)):
+    raise ValueError("external solver attestation requires a finite residual")
+  if not 0.0 <= float(residual) <= max_residual:
+    raise ValueError(f"external solver attestation residual {residual} is outside [0, {max_residual}]")
+  if attestation.get("trust_level", "external-solver-attested") != "external-solver-attested":
+    raise ValueError("external solver attestation cannot declare another trust level")
+  return DerivationRecord(
+    field_path=field_path,
+    value=value,
+    unit=unit,
+    producer=f"{attestation['producer']} ({attestation['source']}; {attestation['source_digest']})",
+    upstream_digests=(expected_input_digest, attestation["source_digest"]),
+    trust_level="external-solver-attested",
+  )
+
+
 class DerivationManifest:
   """Immutable collection of derived observables protected against self-reported tampering."""
-
   def __init__(
     self,
     *,

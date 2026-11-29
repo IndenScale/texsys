@@ -4,10 +4,11 @@ from pathlib import Path
 import time
 import tomllib
 
-from texsys.build_records import BuildBusy, build_input_paths
+from texsys.build_records import BuildBusy
 from texsys.formal import _load_json
 from texsys.project import ProjectError, inspect_project
 from texsys.project_operations import run_project_operation
+from texsys.snapshots import build_input_paths
 
 InputSignature = tuple[tuple[Path, int, int, int, int], ...]
 

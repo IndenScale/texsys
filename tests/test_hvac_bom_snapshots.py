@@ -1,8 +1,6 @@
 import json
 from pathlib import Path
 
-import pytest
-
 from test_hvac_bom import acceptance_equipment, build, copied_project, specification, write_v2
 
 

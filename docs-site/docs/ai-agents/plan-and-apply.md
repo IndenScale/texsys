@@ -2,7 +2,7 @@
 title: 计划式安全改图指南
 description: 使用 texsys design inspect / plan / apply（及 MCP 同名工具）建立“先读后改、先预览计划摘要、防漂移落盘、立刻重检与语义对比”的工程安全更改闭环。
 related:
-  - title: MCP Server 接入与 11 项工具
+  - title: MCP Server 接入与 17 项工具
     desc: 查看暴露给外部大模型的 texsys_design_inspect / plan / apply 具体工具参数。
     cta: 查看 MCP 工具集 →
     href: /docs/ai-agents/mcp
@@ -104,5 +104,5 @@ texsys design generate <package>:<generator> --apply <digest> -p .
 
 ## 下一步
 
-- 查阅全部 11 个 MCP 工具和 4 项只读资源说明：[MCP Server 接入与 11 项工具](/docs/ai-agents/mcp)
+- 查阅全部 17 个 MCP 工具和 6 项只读资源说明：[MCP Server 接入与 17 项工具](/docs/ai-agents/mcp)
 - 了解依赖包版本升级也有完全对称的 `package plan` / `package apply` 护栏：[依赖管理与版本锁定](/docs/packages/dependencies)

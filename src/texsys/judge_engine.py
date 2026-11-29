@@ -9,47 +9,37 @@ from typing import Any
 from texsys.evidence import canonical_digest, file_digest, write_json
 from texsys.formal import check_project
 from texsys.overlays import OverlayBundle, load_overlay_bundle
-from texsys.packages import installed_packages, project_packages
+from texsys.packages import project_packages
 from texsys.project import ProjectError, inspect_project
+from texsys.snapshots import input_records
+from texsys.status import STATUSES, combine_statuses, status_exit_code
 
-STATUS_TO_EXIT_CODE = {
-  "pass": 0,
-  "fail": 1,
-  "error": 2,
-  "indeterminate": 3,
-}
+STATUS_TO_EXIT_CODE = {status: status_exit_code(status) for status in STATUSES}
 
 
 def _collect_project_input_digests(root: Path, source_dir: str, assets_dir: str) -> dict[str, str]:
-  digests: dict[str, str] = {}
-  for static_name in ("texsys.toml", "texsys.lock"):
-    p = root / static_name
-    if p.is_file():
-      digests[static_name] = file_digest(p)
-  for sub in (source_dir, assets_dir):
-    base = root / sub
-    if not base.is_dir():
-      continue
-    for fp in sorted(base.rglob("*")):
-      if fp.is_file() and not fp.name.startswith("."):
-        digests[fp.relative_to(root).as_posix()] = file_digest(fp)
-  return digests
+  return {record["path"]: record["digest"] for record in input_records(root, source_dir, assets_dir)}
 
 
 def _discover_judge_provider(root: Path) -> Any | None:
+  """Load judges exclusively from the project's locked dependency closure."""
   try:
     pkgs = project_packages(root)
-  except Exception:
-    pkgs = ()
+  except Exception as error:
+    raise ProjectError(f"JUDGE-PROVIDER-LOAD: cannot load locked project dependencies: {error}") from error
   for pkg in pkgs:
-    provider = pkg.judge_provider()
+    try:
+      provider = pkg.judge_provider()
+    except Exception as error:
+      raise ProjectError(
+        f"JUDGE-PROVIDER-LOAD: package {pkg.name!r} failed to load its judge provider: {error}"
+      ) from error
     if provider is not None:
       return provider
-  for pkg in installed_packages():
-    provider = pkg.judge_provider()
-    if provider is not None:
-      return provider
-  return None
+  raise ProjectError(
+    "JUDGE-PROVIDER-MISSING: no judge provider is declared by the locked project dependencies; "
+    "host-installed packages are never used."
+  )
 
 
 def format_chief_engineer_review_markdown(report: dict[str, Any]) -> str:
@@ -230,19 +220,35 @@ def run_judge(
     "unsat_core": {"conflict_count": 0, "rules": [], "coupled_variables": [], "minimal_relaxation_hints": []},
   }
   derivation_digest = ""
+  design_source: dict[str, Any] = {}
 
   if provider is not None:
     found = provider.find_design_document(resolved_root, project.source)
     if found is not None:
-      _doc_path, design_doc = found
-      verification = provider.verify(resolved_root, design_doc, overlays, mode=mode)
+      if hasattr(found, "document") and hasattr(found, "metadata"):
+        _doc_path, design_doc = found.path, found.document
+        design_source = dict(found.metadata)
+        verify_kwargs = {"design_source": design_source}
+      else:
+        _doc_path, design_doc = found
+        design_source = {
+          "path": _doc_path.relative_to(resolved_root).as_posix(),
+          "source_kind": "provider-design-input",
+          "authority": "unclassified-design-input",
+          "document_digest": canonical_digest(design_doc),
+        }
+        verify_kwargs = {}
+      verification = provider.verify(resolved_root, design_doc, overlays, mode=mode, **verify_kwargs)
       derivation_digest = (verification.get("derivation_manifest") or {}).get("manifest_digest", "")
       # Combine formal + domain verdicts before valuation hard_gate
       all_v = formal_violations + list(verification.get("violations") or [])
       all_u = formal_unresolved + list(verification.get("unresolved") or [])
       verification["violations"] = all_v
       verification["unresolved"] = all_u
-      verification["status"] = "fail" if all_v else ("indeterminate" if all_u else "pass")
+      verification["status"] = combine_statuses([
+        "fail" if all_v else "pass",
+        "indeterminate" if all_u else "pass",
+      ])
       valuation = provider.valuate(
         resolved_root,
         design_doc,
@@ -264,7 +270,7 @@ def run_judge(
     "project_name": project.name,
     "mode": mode,
     "verdict": verdict,
-    "exit_code": STATUS_TO_EXIT_CODE.get(verdict, 2),
+    "exit_code": STATUS_TO_EXIT_CODE[verdict],
     "hard_gate": hard_gate,
     "score_100": float(valuation.get("total_score_100", 0.0)) if hard_gate else 0.0,
     "diagnostic_score_100": float(valuation.get("diagnostic_score_100", 0.0)),
@@ -274,11 +280,12 @@ def run_judge(
     "violations": verification.get("violations", []),
     "unresolved": verification.get("unresolved", []),
     "waived_violations": verification.get("waived_violations", []),
-    "policy_warnings": valuation.get("policy_warnings", []),
+    "policy_warnings": list(verification.get("policy_warnings") or []) + list(valuation.get("policy_warnings") or []),
     "top_bottlenecks": valuation.get("top_bottlenecks", []),
     "sensitivity_hints": valuation.get("sensitivity_hints", []),
     "unsat_core": valuation.get("unsat_core", {}),
     "derivation_digest": derivation_digest,
+    "design_source": design_source,
     "overlay_digest": overlays.digest(),
     "cache_key": cache_key,
     "incremental_cache_hits": 0,

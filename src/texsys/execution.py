@@ -21,6 +21,7 @@ from texsys.hooks import load_hooks, run_hook
 from texsys.packages import project_packages
 from texsys.project import ProjectError, inspect_project
 from texsys.solver import TestResult
+from texsys.status import combine_statuses
 from texsys.targets import BuildContext, ResolvedTarget, TargetResult, resolve_targets
 
 
@@ -229,7 +230,7 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
           diagnostics.extend(run.diagnostics)
           open_items.extend(run.open_items)
           if run.affects_target:
-            status = _combined_status({status, run.status})
+            status = combine_statuses({status, run.status})
             if run.status != "pass":
               break
         if status == "pass":
@@ -249,7 +250,7 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
             open_items.extend(run.open_items)
             current_artifacts.extend(_artifact_records(root, build_root, stage, identifier, run.artifacts, artifact_ids))
             if run.affects_target:
-              status = _combined_status({status, run.status})
+              status = combine_statuses({status, run.status})
               if run.status != "pass":
                 break
       source_paths = {}
@@ -350,7 +351,7 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
       except (OSError, ProjectError, ValueError) as error:
         # A cache write is an optimization failure, not a new engineering result.
         build_diagnostics.append({"rule": "W_CACHE_WRITE", "status": "warning", "message": str(error)})
-  status = _combined_status(statuses)
+  status = combine_statuses(statuses)
   selected_packages = {(item.definition.package_name, item.definition.package_version) for item in selection.resolved}
   report = root / project.build / "build.json"
   payload = {
@@ -383,18 +384,6 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
   return ExecutionResult(status, report, tuple(unique), selection.resolved)
 
 
-def _combined_status(statuses: set[str], empty: str = "indeterminate") -> str:
-  if not statuses:
-    return empty
-  if "error" in statuses:
-    return "error"
-  if "fail" in statuses:
-    return "fail"
-  if "indeterminate" in statuses:
-    return "indeterminate"
-  return "pass"
-
-
 def test_project(path: Path) -> ExecutionResult:
   root = path.expanduser().resolve()
   project = _project(root)
@@ -407,7 +396,7 @@ def test_project(path: Path) -> ExecutionResult:
         results.append(result)
   except (OSError, TypeError, ValueError) as error:
     raise ProjectError(f"Test execution failed: {error}") from error
-  status = _combined_status({item.status for item in results})
+  status = combine_statuses({item.status for item in results})
   report = root / project.build / "tests" / "results.json"
   write_json(
     report,
@@ -475,7 +464,7 @@ def simulate_project(path: Path, kind: str) -> ExecutionResult:
         results.append(result)
   except (OSError, TypeError, ValueError) as error:
     raise ProjectError(f"Simulation execution failed: {error}") from error
-  status = _combined_status({str(item.get("status")) for item in results})
+  status = combine_statuses({str(item.get("status")) for item in results})
   report = root / project.build / "simulations" / f"{kind}.json"
   write_json(
     report,

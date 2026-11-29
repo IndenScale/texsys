@@ -7,13 +7,15 @@ Every diagnostic carries both:
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
 import tomllib
 from typing import Any
 
+from texsys.diagnostic_types import (
+  EngineeringDiagnostic, EntityAnchor, RelatedLocation, SourceSpan, severity_from_status,
+)
 from texsys.evidence import write_json
 from texsys.formal import (
   Diagnostic as FormalDiagnostic,
@@ -28,173 +30,6 @@ from texsys.project import ProjectError, inspect_project
 from texsys.sdl_catalog import read_sdl_catalog
 
 DIAGNOSTICS_SCHEMA_VERSION = 1
-
-_LSP_SEVERITY = {
-  "error": 1,
-  "warning": 2,
-  "info": 3,
-  "hint": 4,
-}
-
-
-@dataclass(frozen=True)
-class SourceSpan:
-  """1-based inclusive start / exclusive end source span."""
-
-  line: int
-  column: int
-  end_line: int
-  end_column: int
-  json_pointer: str | None = None
-
-  def as_dict(self) -> dict[str, Any]:
-    data: dict[str, Any] = {
-      "line": self.line,
-      "column": self.column,
-      "end_line": self.end_line,
-      "end_column": self.end_column,
-    }
-    if self.json_pointer:
-      data["json_pointer"] = self.json_pointer
-    return data
-
-  def to_lsp_range(self) -> dict[str, Any]:
-    start_line = max(0, self.line - 1)
-    start_char = max(0, self.column - 1)
-    end_line = max(start_line, self.end_line - 1)
-    end_char = max(start_char + 1 if end_line == start_line else 0, self.end_column - 1)
-    return {
-      "start": {"line": start_line, "character": start_char},
-      "end": {"line": end_line, "character": end_char},
-    }
-
-
-@dataclass(frozen=True)
-class EntityAnchor:
-  """Model-level anchor for 2D layouts, 3D OpenUSD scenes and engineering agents."""
-
-  entity_id: str | None = None
-  object_path: str | None = None
-  prim_path: str | None = None
-
-  def as_dict(self) -> dict[str, Any]:
-    data: dict[str, Any] = {}
-    if self.entity_id:
-      data["entity_id"] = self.entity_id
-    if self.object_path:
-      data["object_path"] = self.object_path
-    if self.prim_path:
-      data["prim_path"] = self.prim_path
-    return data
-
-
-@dataclass(frozen=True)
-class RelatedLocation:
-  """Secondary cross-file location (e.g. schematic budget <-> spatial routing segment)."""
-
-  file: str
-  span: SourceSpan
-  message: str
-
-  def as_dict(self) -> dict[str, Any]:
-    return {
-      "file": self.file,
-      "span": self.span.as_dict(),
-      "message": self.message,
-    }
-
-
-@dataclass(frozen=True)
-class EngineeringDiagnostic:
-  """Canonical dual-anchored diagnostic shared by CLI, CI, Agents, Studio and LSP."""
-
-  rule_id: str
-  tier: str  # "tier1" | "tier2" | "tier3"
-  severity: str  # "error" | "warning" | "info" | "hint"
-  status: str  # "fail" | "error" | "indeterminate" | "warning" | "pass"
-  file: str
-  message: str
-  source: str = "texsys"
-  span: SourceSpan | None = None
-  anchor: EntityAnchor | None = None
-  standard_clause: str | None = None
-  category: str | None = None
-  evidence_ref: str | None = None
-  suggested_fix: str | None = None
-  related: tuple[RelatedLocation, ...] = ()
-
-  def as_dict(self) -> dict[str, Any]:
-    data: dict[str, Any] = {
-      "rule_id": self.rule_id,
-      "tier": self.tier,
-      "severity": self.severity,
-      "status": self.status,
-      "file": self.file,
-      "message": self.message,
-      "source": self.source,
-    }
-    if self.span is not None:
-      data["span"] = self.span.as_dict()
-    if self.anchor is not None:
-      anchor_dict = self.anchor.as_dict()
-      if anchor_dict:
-        data["anchor"] = anchor_dict
-    if self.standard_clause:
-      data["standard_clause"] = self.standard_clause
-    if self.category:
-      data["category"] = self.category
-    if self.evidence_ref:
-      data["evidence_ref"] = self.evidence_ref
-    if self.suggested_fix:
-      data["suggested_fix"] = self.suggested_fix
-    if self.related:
-      data["related"] = [item.as_dict() for item in self.related]
-    return data
-
-  def to_lsp_diagnostic(self, *, uri_resolver: Any = None) -> dict[str, Any]:
-    span = self.span or SourceSpan(1, 1, 1, 2)
-    extra: dict[str, Any] = {
-      "rule_id": self.rule_id,
-      "tier": self.tier,
-      "status": self.status,
-    }
-    if self.anchor is not None:
-      extra.update(self.anchor.as_dict())
-    if self.standard_clause:
-      extra["standard_clause"] = self.standard_clause
-    if self.category:
-      extra["category"] = self.category
-    if self.evidence_ref:
-      extra["evidence_ref"] = self.evidence_ref
-    if self.suggested_fix:
-      extra["suggested_fix"] = self.suggested_fix
-    message = self.message
-    if self.suggested_fix and self.suggested_fix not in message:
-      message = f"{message}\n建议修复：{self.suggested_fix}"
-    diag_dict: dict[str, Any] = {
-      "range": span.to_lsp_range(),
-      "severity": _LSP_SEVERITY.get(self.severity, 1),
-      "code": self.rule_id,
-      "source": self.source,
-      "message": message,
-      "data": extra,
-    }
-    if self.related:
-      related_info = []
-      for item in self.related:
-        uri = uri_resolver(item.file) if callable(uri_resolver) else item.file
-        related_info.append(
-          {
-            "location": {
-              "uri": uri,
-              "range": item.span.to_lsp_range(),
-            },
-            "message": item.message,
-          }
-        )
-      diag_dict["relatedInformation"] = related_info
-    return diag_dict
-
 
 def _line_offsets(text: str) -> list[int]:
   offsets = [0]
@@ -464,17 +299,6 @@ def resolve_toml_span(text: str, key: str | None) -> SourceSpan | None:
   return None
 
 
-def _severity_from_status(status: str) -> str:
-  lowered = status.lower()
-  if lowered in {"fail", "error", "mandatory"}:
-    return "error"
-  if lowered in {"indeterminate", "warning", "warn", "project_rule", "advisory"}:
-    return "warning"
-  if lowered == "info":
-    return "info"
-  return "warning"
-
-
 def from_formal_diagnostic(
   diag: FormalDiagnostic,
   *,
@@ -502,7 +326,7 @@ def from_formal_diagnostic(
   return EngineeringDiagnostic(
     rule_id=diag.rule,
     tier=tier,
-    severity=_severity_from_status(diag.status),
+    severity=severity_from_status(diag.status),
     status=diag.status,
     file=diag.file,
     message=diag.message,
@@ -840,7 +664,7 @@ def _parse_drc_check_report(
         if m:
           clause = m.group(1)
       raw_sev = str(rule.get("severity", "MANDATORY"))
-      severity = _severity_from_status(raw_sev if raw_sev else status)
+      severity = severity_from_status(raw_sev if raw_sev else status)
       summary = str(rule.get("summary") or rule.get("message") or f"Rule {rule_id} failed.")
       suggested_fix = rule.get("suggested_fix") if isinstance(rule.get("suggested_fix"), str) and rule.get("suggested_fix") else None
       violations = rule.get("violations")
@@ -1401,7 +1225,7 @@ def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
           EngineeringDiagnostic(
             rule_id=str(diag.get("rule", "B001")),
             tier="tier3",
-            severity=_severity_from_status(status),
+            severity=severity_from_status(status),
             status=status,
             file=str(diag.get("file", "texsys.toml")),
             message=str(diag.get("message", "Build diagnostic")),
@@ -1433,7 +1257,7 @@ def collect_tier3_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
             EngineeringDiagnostic(
               rule_id=str(diag.get("rule", target_id)),
               tier="tier3",
-              severity=_severity_from_status(status),
+              severity=severity_from_status(status),
               status=status,
               file=target_file,
               message=f"[{target_id}] {diag.get('message', 'Target check failed')}",

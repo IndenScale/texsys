@@ -1,18 +1,24 @@
 # 项目进度审查
 
 > 当前工作流以 [ADR-0026](adr/0026-git-build-workflow-and-devops-boundary.md) 和 [范围契约](scope.md) 为准。专用工程变更 GUI、事务与本地接受流程已删除；本页早期功能和验收数据仅作历史记录。
+>
+> 本地实现与执行证据，不代表已发布产品或真实工程接受。当前范围见 [范围契约](scope.md)，完整目标与新增闭环验收见 [工程 POC 仪表盘](engineering-poc.md)。历史验证保留原日期，不自动覆盖后续版本。
 
-> 本地实现与执行证据，不代表已发布产品或真实工程接受。当前范围见 [范围契约](scope.md)，完整目标与新增闭环验收见 [工程 POC 台账](engineering-poc.md)。历史验证保留原日期，不自动覆盖后续版本。
+## 公共运行契约与严格派生收敛（2026-11-29）
+
+依据 [ADR-0043](adr/0043-canonical-runtime-contracts.md)，统一 SDL 交换 Schema、输入快照、诊断值对象、状态优先级、退出码和领域结果聚合，并保持既有摘要字节格式可复现。Judge 只消费项目锁定依赖闭包；严格派生不得以设计输入冒充 PDK 锁定值或外部求解器输出，外部证明须同时绑定输入、数值与可读取源文件。
+
+现行 POC 状态拆分为仪表盘与历史证据档案；历史进度仍保留在下方，不代表当前完成度。本轮聚焦契约正确性与信任边界，尚未完成跨专业诊断迁移、精确结论依赖和 AIDC 端到端工程接受。
 
 ## 厂商公开资料 PDK 建族与架构边界确立（2026-11-21）
 
 依据 [ADR-0039](adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md)，正式确立“**通用内核面向所有大型工业综合体、近期全力聚焦 AIDC、远期再探索晶圆厂等其他工业综合体**”的演进策略，并完成首批基于厂商公开技术资料标定的多视图 PDK 标准单元包落地与双循环综合实测：
 
-| 能力 | 本轮实现证据 | 适用边界与未完成项 |
-| :--- | :--- | :--- |
-| 通用范式与近期聚焦 ADR | 新增 [ADR-0039](adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md) 并更新 [ADR 索引](adr/README.md)，明确内核领域中立红线、近期 AIDC 聚焦顺序、Foundry 远期延后原则及厂商公开资料建族溯源纪律 | 远期工业综合体验证（如 Foundry）待 AIDC 端到端闭环打穿后复审 |
-| 厂商公开资料 PDK 标准单元包 | 新增独立组件包 [aidc-vendor-pdk](../packages/aidc-vendor-pdk/README.md)，交付覆盖“中压备电→干式变→UPS→母线槽→液冷超节点与 AI 交换机→CDU→磁悬浮冷机→变频水泵→闭式冷却塔”全链路的 **12 个**全视图（LEF + Symbol + Behavior + Liberty `.lib`）标准单元：`nvidia-gb300-nvl72-rack`、`nvidia-sn5610-switch`、`nvidia-sn2201-oob-switch`、`nvidia-gb300-dual-su-pod`、`vertiv-liebert-xdu1350-cdu`、`york-yz-600rt-chiller`、`bac-fxv-1218-cooling-tower`、`grundfos-nk150-250-pump`、`schneider-galaxy-vl-500kw-ups`、`schneider-trihal-2500kva-transformer`、`schneider-canalis-ktc1600-busway`、`cummins-c2750d5-genset` | 数据全部取自公开发布的厂商参考架构、技术目录、ENERGY STAR 认证与 EU 2019/1783 / IEC 60076-11 / AHRI 550/590 / CTI STD-201 / EN 733 公开标准（`calibrated-reference`）；真实 OpenModelica 导出复杂 `.fmu` 与项目实测校准待续建 |
-| 带立柱障碍的自由 P&R 布局与正交 A\* 路由 | 新增 [pnr.py](../packages/datacenter/src/texsys_datacenter/pnr.py) 并接入 [synthesis.py](../packages/datacenter/src/texsys_datacenter/synthesis.py)，支持在真实带柱/井道/禁区场地中自动切片避柱排布机柜与 CDU、强制 0 碰撞 AABB DRC 门禁、执行避障正交 A\* 三维管线/母排路由并导出 `recommended-layout.usda`（含混凝土立柱与三维路由实体）及标准 PEX `recommended-routing.json`；完成 GB300 4 柱场地（192 组评估、签核 `CAND-0143`、PUE 1.1577）与韶关 407 真实 4 柱 132 柜机房（648 组评估、慢循环淘汰 5 组、签核 `CAND-0101`）双项目实测 | 当前支持任意矩形障碍与多行正交走廊路由；斜向异形边界（L/U 型机房多边形）与多楼层跨层竖井路由待扩展 |
+| 能力                                     | 本轮实现证据                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 适用边界与未完成项                                                                                                                                                                                                            |
+| :--------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 通用范式与近期聚焦 ADR                   | 新增 [ADR-0039](adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md) 并更新 [ADR 索引](adr/README.md)，明确内核领域中立红线、近期 AIDC 聚焦顺序、Foundry 远期延后原则及厂商公开资料建族溯源纪律                                                                                                                                                                                                                                                                                                                                                                                                   | 远期工业综合体验证（如 Foundry）待 AIDC 端到端闭环打穿后复审                                                                                                                                                                  |
+| 厂商公开资料 PDK 标准单元包              | 新增独立组件包 [aidc-vendor-pdk](../packages/aidc-vendor-pdk/README.md)，交付覆盖“中压备电→干式变→UPS→母线槽→液冷超节点与 AI 交换机→CDU→磁悬浮冷机→变频水泵→闭式冷却塔”全链路的 **12 个**全视图（LEF + Symbol + Behavior + Liberty `.lib`）标准单元：`nvidia-gb300-nvl72-rack`、`nvidia-sn5610-switch`、`nvidia-sn2201-oob-switch`、`nvidia-gb300-dual-su-pod`、`vertiv-liebert-xdu1350-cdu`、`york-yz-600rt-chiller`、`bac-fxv-1218-cooling-tower`、`grundfos-nk150-250-pump`、`schneider-galaxy-vl-500kw-ups`、`schneider-trihal-2500kva-transformer`、`schneider-canalis-ktc1600-busway`、`cummins-c2750d5-genset` | 数据全部取自公开发布的厂商参考架构、技术目录、ENERGY STAR 认证与 EU 2019/1783 / IEC 60076-11 / AHRI 550/590 / CTI STD-201 / EN 733 公开标准（`calibrated-reference`）；真实 OpenModelica 导出复杂 `.fmu` 与项目实测校准待续建 |
+| 带立柱障碍的自由 P&R 布局与正交 A\* 路由 | 新增 [pnr.py](../packages/datacenter/src/texsys_datacenter/pnr.py) 并接入 [synthesis.py](../packages/datacenter/src/texsys_datacenter/synthesis.py)，支持在真实带柱/井道/禁区场地中自动切片避柱排布机柜与 CDU、强制 0 碰撞 AABB DRC 门禁、执行避障正交 A\* 三维管线/母排路由并导出 `recommended-layout.usda`（含混凝土立柱与三维路由实体）及标准 PEX `recommended-routing.json`；完成 GB300 4 柱场地（192 组评估、签核 `CAND-0143`、PUE 1.1577）与韶关 407 真实 4 柱 132 柜机房（648 组评估、慢循环淘汰 5 组、签核 `CAND-0101`）双项目实测                                                                            | 当前支持任意矩形障碍与多行正交走廊路由；斜向异形边界（L/U 型机房多边形）与多楼层跨层竖井路由待扩展                                                                                                                            |
 
 ## 多视图灰盒 PDK、闭环 PID 协同仿真与 AIDC 双循环综合（2026-11-21）
 
@@ -69,7 +75,9 @@ TexSys 已具备一条同源冷站链路：SDL 中的实例、端口、连接、
 
 ## 暖通可重跑入口
 
-macOS 上的标准暖通工作台由常驻 Podman 容器运行。使用现有 Google Chrome 访问唯一的 `127.0.0.1:8710` 实例，首次安装及维护见[常驻开发容器](development-container.md)。宿主与 HVAC 插件采用[工作台契约 v1](../spec/studio/01-workbench.md)和 [ADR-0021](adr/0021-tex-studio-plugin-based-disciplinary-workbenches.md)。
+当前 Tex Studio 入口是 **Electron 桌面工作台**：主进程管理窗口和本机 IDE 服务，Python 领域 Sidecar 通过私有 stdio 交换工程数据，桌面业务接口不监听端口。启动与打包见[桌面开发与 Linux 容器](development-container.md)，宿主契约见[工作台契约 v1](../spec/studio/01-workbench.md#桌面宿主与工作区)和 [ADR-0037](adr/0037-electron-studio-host-and-python-sidecar.md)。
+
+历史入口曾由常驻 Podman 容器提供，并通过 Google Chrome 访问 `127.0.0.1:8710`；相关截图和 2026-11-11 验收记录仍保留为历史证据，**不是当前启动方式**。需要复现 Linux 工具链时可使用按需 Podman 开发容器，但桌面工作区仍由本机 Electron 管理。
 
 下列命令用于单独运行 CLI 构建和回归测试。
 

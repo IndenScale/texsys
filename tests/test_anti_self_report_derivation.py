@@ -6,6 +6,7 @@ import copy
 import json
 from pathlib import Path
 import sys
+from types import SimpleNamespace
 
 import pytest
 
@@ -51,15 +52,52 @@ def _load_s2_design() -> dict:
   return json.loads(path.read_text(encoding="utf-8"))
 
 
-def test_strict_derived_pipeline_passes_clean_authoritative_design():
+def _complete_strict_evidence(design: dict, monkeypatch) -> dict:
+  """Supply the locked/attested evidence absent from the historical benchmark."""
+  from texsys.evidence import canonical_digest, file_digest
+  from texsys.derivation import external_solver_value_digest
+  import texsys_domain_rc.derived_pipeline as pipeline
+
+  properties = {
+    "wetted_metals": ["copper", "stainless_steel"], "elastomers": ["epdm"],
+    "r_jc_k_w": 0.012, "r_tim_k_w": 0.005, "r_plate_k_w": 0.006, "tj_max_c": 95.0,
+  }
+  rack = SimpleNamespace(specification={"properties": properties}, digests={"specification": "sha256:" + "c" * 64})
+  cdu = SimpleNamespace(specification={"properties": {"startup_s": 15.0}}, digests={"specification": "sha256:" + "d" * 64})
+  monkeypatch.setattr(pipeline, "_load_pdk_registry", lambda refs, **kwargs: {"rack": rack, "cdu": cdu})
+  design["electrical_network"]["branches"][0]["l_h"] = 1e-6
+  digest = canonical_digest(design)
+
+  def attestation(field_path: str, value: float, unit: str) -> dict:
+    return {
+      "value": value, "value_digest": external_solver_value_digest(field_path, value, unit),
+      "producer": "openmodelica:transient", "source": "external/bus-impedance.json",
+      "source_path": "src/texsys/derivation.py", "source_digest": file_digest(ROOT / "src/texsys/derivation.py"),
+      "input_digest": digest,
+      "converged": True, "residual": 1e-9, "trust_level": "external-solver-attested",
+    }
+
+  bundles = {}
+  for bus in design["electrical_network"]["buses"]:
+    bid = str(bus["id"])
+    for field, value, unit in (
+      ("branch_resistance_ohm", 0.001, "Ohm"),
+      ("branch_inductance_h", 1e-6, "H"),
+    ):
+      path = f"pi_buses[{bid}].{field}"
+      bundles[path] = attestation(path, value, unit)
+  return bundles
+
+
+def test_strict_derived_pipeline_rejects_unproven_historical_defaults():
   compile_and_verify_derived_design, _, _, _, _ = _domain_rc()
   design = _load_s2_design()
   res = compile_and_verify_derived_design(design, base_dir=ROOT, strict_derived=True)
-  assert res["status"] == "pass"
-  assert res["violations"] == []
-  assert res["unresolved"] == []
-  manifest = DerivationManifest.from_dict(res["derivation_manifest"])
-  assert manifest.verify_integrity() == []
+  assert res["status"] == "fail"
+  assert any(item["reason"] == "MISSING-PDK-LOCKED-VALUE" for item in res["unresolved"])
+  records = res["derivation_manifest"]["records"]
+  assert records["pi_buses[HVDC-SRC].branch_resistance_ohm"]["trust_level"] == "self-reported"
+  assert records["pi_buses[HVDC-SRC].branch_resistance_ohm"]["value"] is None
 
 
 def test_attack_1_tamper_trc_case_temp_or_local_fluid_rejected():
@@ -307,7 +345,7 @@ def test_attack_7_and_8_all_six_domains_reject_forged_or_unproven_fields():
   assert any(v["rule"] == "TRUST-SELF-REPORT-001" for v in saf_out["violations"])
 
 
-def test_moc_to_src_coupling_in_strict_derived_pipeline():
+def test_moc_to_src_coupling_in_strict_derived_pipeline(monkeypatch):
   compile_and_verify_derived_design, _, _, _, _ = _domain_rc()
   design = _load_s2_design()
   design["moc_hotswap"] = {
@@ -317,7 +355,10 @@ def test_moc_to_src_coupling_in_strict_derived_pipeline():
     "header_dn_mm": 200,
     "support_dynamic_rating_kn": 25.0,
   }
-  res_pass = compile_and_verify_derived_design(design, base_dir=ROOT, strict_derived=True)
+  evidence = _complete_strict_evidence(design, monkeypatch)
+  res_pass = compile_and_verify_derived_design(
+    design, base_dir=ROOT, strict_derived=True, external_solver_bundles=evidence,
+  )
   assert res_pass["status"] == "pass", res_pass["violations"]
   assert "moc_hotswap" in res_pass["domain_results"]
   assert "src" in res_pass["domain_results"]
@@ -326,7 +367,10 @@ def test_moc_to_src_coupling_in_strict_derived_pipeline():
   # Undersized pipe support rating must fail SRC-FSI-HAMMER-001 driven by real 1D MOC surge
   weak = copy.deepcopy(design)
   weak["moc_hotswap"]["support_dynamic_rating_kn"] = 0.5
-  res_fail = compile_and_verify_derived_design(weak, base_dir=ROOT, strict_derived=True)
+  weak_evidence = _complete_strict_evidence(weak, monkeypatch)
+  res_fail = compile_and_verify_derived_design(
+    weak, base_dir=ROOT, strict_derived=True, external_solver_bundles=weak_evidence,
+  )
   assert res_fail["status"] == "fail"
   assert any(v["rule"] == "SRC-FSI-HAMMER-001" for v in res_fail["violations"])
 

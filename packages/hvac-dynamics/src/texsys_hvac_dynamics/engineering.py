@@ -7,6 +7,7 @@ from pathlib import Path
 from texsys.evidence import file_digest
 from texsys.execution import evaluate_project
 from texsys.project import ProjectError, inspect_project
+from texsys.results import assess_checks
 
 from .domain import PhysicsUnresolved, compile_model
 from .scenario import load_scenario
@@ -218,8 +219,7 @@ class HvacCapacityChangeAdapter:
                    "status": initialization["status"] if initial_residual is not None else "indeterminate",
                    "actual": initial_residual, "limit": scenario.solver["initial_residual_tolerance_w"],
                    "unit": "W", "operator": "<=", "evidence": initialization})
-    verdicts = {item["status"] for item in checks} | {report["status"]}
-    assessment = "fail" if "fail" in verdicts else "indeterminate" if "indeterminate" in verdicts else "pass"
+    assessment = assess_checks(checks, execution_status=report["status"])
     return {**base, "assessment": assessment, "solver_execution": "completed", "scope_verified": not errors,
             "scope": SCOPE if not errors else "工况范围未成立：实际条件与正常负荷阶跃声明不一致，不能据此接受原范围。",
             "checks": checks, "extraction": extraction, "model_digest": report["model_digest"],

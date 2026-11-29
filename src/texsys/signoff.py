@@ -39,6 +39,7 @@ from texsys.execution import build_project, evaluate_project
 from texsys.formal import VALUE_STATES, DuplicateKeyError, _load_json, check_project
 from texsys.project import MANIFEST_NAME, ProjectError, inspect_project
 from texsys.requirements import discover_requirements_files, trace_requirements, verify_requirements
+from texsys.status import PASS, combine_statuses
 
 SIGNOFF_SPEC_SCHEMA_VERSION = 1
 SIGNOFF_DECK_SCHEMA_VERSION = 1
@@ -59,18 +60,6 @@ def _texsys_version() -> str:
     return metadata.version("texsys")
   except metadata.PackageNotFoundError:
     return "0.1.1"
-
-
-def _combined_status(statuses: set[str], empty: str = "pass") -> str:
-  if not statuses:
-    return empty
-  if "error" in statuses:
-    return "error"
-  if "fail" in statuses:
-    return "fail"
-  if "indeterminate" in statuses:
-    return "indeterminate"
-  return "pass"
 
 
 def _safe_rel_posix(raw: Any, label: str) -> str:
@@ -738,7 +727,7 @@ def _parse_rule_report(root: Path, rel_path: str) -> dict[str, Any]:
       "error" if errors > 0
       else ("fail" if failed > 0 else ("indeterminate" if indeterminate > 0 else "pass"))
     )
-    overall = _combined_status({derived, producer_status} if producer_status else {derived})
+    overall = combine_statuses({derived, producer_status} if producer_status else {derived})
     if not rules_out and overall == "pass":
       overall = "indeterminate"
     return {
@@ -824,7 +813,7 @@ def _parse_rule_report(root: Path, rel_path: str) -> dict[str, Any]:
               }
             )
     derived = "fail" if failed > 0 else ("indeterminate" if indeterminate > 0 else "pass")
-    overall = _combined_status({derived, producer_status})
+    overall = combine_statuses({derived, producer_status})
     if not rules_out and overall == "pass":
       overall = "indeterminate"
     return {
@@ -879,7 +868,7 @@ def _parse_rule_report(root: Path, rel_path: str) -> dict[str, Any]:
     "error" if errors > 0
     else ("fail" if failed > 0 else ("indeterminate" if indeterminate > 0 else "pass"))
   )
-  overall = _combined_status({derived, producer_status} if producer_status else {derived})
+  overall = combine_statuses({derived, producer_status} if producer_status else {derived})
   if not rules_out and overall == "pass":
     overall = "indeterminate"
   return {
@@ -1202,7 +1191,7 @@ def pack_signoff_deck(
             }
           )
           t_statuses.add(st)
-      b_status = _combined_status(t_statuses) if fresh["current"] else "indeterminate"
+      b_status = combine_statuses(t_statuses, empty=PASS) if fresh["current"] else "indeterminate"
       build_summary = {
         "status": b_status,
         "freshness": fresh["freshness"],
@@ -1417,7 +1406,7 @@ def pack_signoff_deck(
       formatted_oi = f"[{disc['id']}] {oi}"
       if formatted_oi not in all_open_items:
         all_open_items.append(formatted_oi)
-    d_status = _combined_status(d_statuses, empty="pass")
+    d_status = combine_statuses(d_statuses, empty=PASS)
     if d_status != "pass":
       gate_statuses.add(d_status)
       gate_reasons.append(f"discipline:{disc['id']}={d_status}")
@@ -1469,7 +1458,7 @@ def pack_signoff_deck(
     diag_by_severity[d.severity] = diag_by_severity.get(d.severity, 0) + 1
     diag_by_tier[d.tier] = diag_by_tier.get(d.tier, 0) + 1
 
-  overall_status = _combined_status(gate_statuses, empty="pass")
+  overall_status = combine_statuses(gate_statuses, empty=PASS)
   if overall_status != "pass" and not allow_draft:
     reasons = ", ".join(gate_reasons) or overall_status
     raise SignoffGateError(
@@ -2217,7 +2206,7 @@ def verify_signoff_deck(
             "deliverables": matches,
           }
 
-      final_status = _combined_status(statuses)
+      final_status = combine_statuses(statuses)
       return {
         "status": final_status,
         "valid": final_status == "pass",

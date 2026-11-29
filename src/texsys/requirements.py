@@ -22,6 +22,7 @@ from texsys.execution import build_project, evaluate_project, test_project
 from texsys.formal import DuplicateKeyError, _load_json, check_project
 from texsys.pex import extract_pex, load_pex_artifacts
 from texsys.project import ProjectError, inspect_project
+from texsys.status import PASS, combine_statuses
 
 REQUIREMENTS_SCHEMA_VERSION = 1
 REQUIREMENTS_TRACE_SCHEMA_VERSION = 1
@@ -695,18 +696,6 @@ def _build_is_fresh_for_targets(
   return True, payload
 
 
-def _combined_status(statuses: set[str], empty: str = "pass") -> str:
-  if not statuses:
-    return empty
-  if "error" in statuses:
-    return "error"
-  if "fail" in statuses:
-    return "fail"
-  if "indeterminate" in statuses:
-    return "indeterminate"
-  return "pass"
-
-
 def _resolve_requirement_evidence(
   req: dict[str, Any],
   *,
@@ -1162,7 +1151,7 @@ def _compute_report(
     if r["priority"] == "mandatory" and r["effective_status"] != "waived"
   }
   # Any invalid/expired waiver on a failing/indeterminate requirement keeps raw_status
-  overall_status = _combined_status(mandatory_statuses, empty="pass")
+  overall_status = combine_statuses(mandatory_statuses, empty=PASS)
 
   passed = sum(1 for r in req_records if r["effective_status"] == "pass")
   failed = sum(1 for r in req_records if r["effective_status"] == "fail")

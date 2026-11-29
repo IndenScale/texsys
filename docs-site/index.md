@@ -7,7 +7,7 @@ aiSummary: |
   - Tex Studio 桌面端：独立本地桌面工作台（免装 Python）
   - texsys-vscode 扩展：面向 VS Code 与 Antigravity IDE 的诊断、调试与 3D 预览扩展
   - texsys CLI：无界面编译、依赖锁定、PEX 提取、双循环综合与 SARIF 输出
-  - MCP 服务端：通过标准 stdio 向智能体暴露 11 个工程工具与 4 项只读资源
+  - MCP 服务端：通过标准 stdio 向智能体暴露 17 个工程工具与 6 项只读资源（有效工程根目录）
 ---
 
 <ProductHome />

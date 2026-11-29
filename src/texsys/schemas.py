@@ -10,82 +10,14 @@ import json
 from pathlib import Path
 from typing import Any
 
-from texsys.formal import VALUE_STATES
+from texsys.formal import sdl_exchange_schema
 
 SCHEMA_DRAFT = "https://json-schema.org/draft/2020-12/schema"
 
 
 def sdl_schema() -> dict[str, Any]:
-  return {
-    "$schema": SCHEMA_DRAFT,
-    "$id": "https://indenscale.github.io/texsys/schemas/sdl.schema.json",
-    "title": "Texsys SDL JSON Exchange Document",
-    "type": "object",
-    "required": ["schema_version", "root", "components"],
-    "properties": {
-      "$schema": {"type": "string"},
-      "schema_version": {"type": "integer", "const": 1},
-      "root": {"type": "string", "minLength": 1, "description": "Root component name."},
-      "imports": {
-        "type": "object",
-        "additionalProperties": {"type": "string"},
-        "description": "Map from alias to relative .sdl.json or @package/module path.",
-      },
-      "components": {
-        "type": "object",
-        "minProperties": 1,
-        "additionalProperties": {
-          "type": "object",
-          "properties": {
-            "ports": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "object",
-                "required": ["kind", "direction"],
-                "properties": {
-                  "kind": {"type": "string"},
-                  "direction": {"type": "string", "enum": ["in", "out", "inout"]},
-                  "media": {"type": "string"},
-                  "description": {"type": "string"},
-                },
-              },
-            },
-            "instances": {
-              "type": "object",
-              "additionalProperties": {
-                "type": "object",
-                "required": ["component"],
-                "properties": {
-                  "component": {"type": "string"},
-                  "parameters": {"type": "object"},
-                },
-              },
-            },
-            "connections": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "from": {"type": "string"},
-                  "to": {"type": "string"},
-                  "net": {"type": "string"},
-                  "kind": {"type": "string"},
-                },
-              },
-            },
-            "nets": {"type": "object"},
-            "behavior": {
-              "type": "object",
-              "properties": {
-                "reference": {"type": "string"},
-                "state": {"type": "string", "enum": sorted(VALUE_STATES)},
-              },
-            },
-          },
-        },
-      },
-    },
-  }
+  """Export the same versioned SDL contract enforced by formal checking."""
+  return sdl_exchange_schema()
 
 
 def placement_schema() -> dict[str, Any]:

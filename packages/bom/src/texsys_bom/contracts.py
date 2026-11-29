@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass
-import hashlib
-import json
 from typing import Any
+
+from texsys.evidence import legacy_bom_digest
 
 PROFILES = ("feasibility", "engineering", "as-purchased", "as-built", "as-maintained")
 PARAMETER_STATUSES = {"known", "assumed", "pending"}
@@ -28,8 +28,8 @@ class BomContract:
 
 
 def canonical_digest(value: Any) -> str:
-  content = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-  return f"sha256:{hashlib.sha256(content.encode('utf-8')).hexdigest()}"
+  """Thin compatibility wrapper for the historical BOM v1 digest bytes."""
+  return legacy_bom_digest(value)
 
 
 def finite_number(value: Any, label: str, *, positive: bool = False) -> float:

@@ -22,27 +22,7 @@ from types import CodeType
 from texsys.dependencies import lock_project
 from texsys.evidence import canonical_digest, file_digest, write_json
 from texsys.project import ProjectError, inspect_project
-
-
-def build_input_paths(root, source, assets):
-  """Enumerate authoritative input files in the order used by build records."""
-  for name in ("texsys.toml", "texsys.lock"):
-    path = root / name
-    if path.is_file():
-      if path.resolve() != path:
-        raise ProjectError(f"Build inputs cannot use symlinks: {name}")
-      yield path
-  for directory in (source, assets):
-    for path in sorted((root / directory).rglob("*")):
-      if path.is_file() and path.name != ".gitkeep":
-        if path.resolve() != path:
-          raise ProjectError(f"Build inputs cannot use symlinks: {path.relative_to(root)}")
-        yield path
-
-
-def input_records(root, source, assets):
-  return [{"path": path.relative_to(root).as_posix(), "digest": file_digest(path)}
-          for path in build_input_paths(root, source, assets)]
+from texsys.snapshots import input_records
 
 
 def _safe(root, relative):

@@ -12,10 +12,12 @@ import re
 import tempfile
 from typing import Any, NoReturn
 
+from texsys.diagnostic_types import Diagnostic
 from texsys.library import LibraryEntry, can_import, import_path, library_entries
 from texsys.project import ProjectError, inspect_project
 
 _IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9_-]*")
+_IDENTIFIER_PATTERN = rf"^{_IDENTIFIER.pattern}$"
 _DIRECTIONS = {"in", "out", "inout"}
 VALUE_STATES = {"known", "assumed", "unknown", "missing", "not-applicable", "failed"}
 _ALLOWED_DIRECTION_PAIRS = {
@@ -25,31 +27,6 @@ _ALLOWED_DIRECTION_PAIRS = {
   ("inout", "out"),
   ("inout", "inout"),
 }
-
-
-@dataclass(frozen=True)
-class Diagnostic:
-  rule: str
-  status: str
-  file: str
-  message: str
-  object: str | None = None
-  line: int | None = None
-  column: int | None = None
-
-  def as_dict(self) -> dict[str, Any]:
-    result: dict[str, Any] = {
-      "rule": self.rule,
-      "status": self.status,
-      "file": self.file,
-      "object": self.object,
-      "message": self.message,
-    }
-    if self.line is not None:
-      result["line"] = self.line
-    if self.column is not None:
-      result["column"] = self.column
-    return result
 
 
 @dataclass(frozen=True)
@@ -118,198 +95,278 @@ def _valid_identifier(value: object) -> bool:
   return isinstance(value, str) and _IDENTIFIER.fullmatch(value) is not None
 
 
-def _check_geometry_budget(budget: Any, parent_path: str, fail: Any) -> None:
-  b_path = f"{parent_path}.geometry_budget"
-  if not isinstance(budget, dict):
-    fail("geometry_budget must be an object.", b_path)
-    return
-  for metric, bounds in budget.items():
-    m_path = f"{b_path}.{metric}"
-    if not isinstance(metric, str) or not metric.strip():
-      fail("geometry_budget metric name must be a non-empty string.", b_path)
-      continue
-    if not isinstance(bounds, dict):
-      fail("geometry_budget entry must be an object.", m_path)
-      continue
-    unknown = set(bounds) - {"min", "max"}
-    if unknown:
-      fail(f"Unknown geometry_budget bound fields: {', '.join(sorted(unknown))}.", m_path)
-    for bkey in ("min", "max"):
-      if bkey in bounds:
-        val = bounds[bkey]
-        if type(val) not in (int, float) or not math.isfinite(float(val)):
-          fail(f"geometry_budget.{bkey} must be a finite number.", f"{m_path}.{bkey}")
+def _sdl_parameter_binding_schema() -> dict[str, Any]:
+  return {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["state", "unit", "source"],
+    "properties": {
+      "value": {"type": "number"},
+      "unit": {"type": "string", "minLength": 1, "pattern": r"\S"},
+      "state": {"type": "string", "enum": sorted(VALUE_STATES)},
+      "source": {"type": "string", "minLength": 1, "pattern": r"\S"},
+    },
+    "allOf": [{
+      "if": {"properties": {"state": {"enum": ["known", "assumed"]}}, "required": ["state"]},
+      "then": {"required": ["value"]},
+      "else": {"not": {"required": ["value"]}},
+    }],
+  }
+
+
+def _sdl_geometry_budget_schema() -> dict[str, Any]:
+  return {
+    "type": "object",
+    "propertyNames": {"type": "string", "minLength": 1, "pattern": r"\S"},
+    "additionalProperties": {
+      "type": "object",
+      "additionalProperties": False,
+      "properties": {"min": {"type": "number"}, "max": {"type": "number"}},
+    },
+  }
+
+
+def _sdl_component_schema(*, version: int) -> dict[str, Any]:
+  behavior = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["reference", "state", "source", "parameters"],
+    "properties": {
+      "reference": {"type": "string", "minLength": 1, "pattern": r"\S"},
+      "state": {"type": "string", "enum": sorted(VALUE_STATES)},
+      "source": {"type": "string", "minLength": 1, "pattern": r"\S"},
+      "parameters": {"$ref": "#/$defs/parameters"},
+    },
+  }
+  connection = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["from", "to"],
+    "properties": {
+      "from": {"type": "string", "pattern": rf"^{_IDENTIFIER.pattern}\.{_IDENTIFIER.pattern}$"},
+      "to": {"type": "string", "pattern": rf"^{_IDENTIFIER.pattern}\.{_IDENTIFIER.pattern}$"},
+      **({"id": {"type": "string", "pattern": _IDENTIFIER_PATTERN}} if version == 2 else {}),
+    },
+  }
+  return {
+    "type": "object",
+    "additionalProperties": False,
+    "properties": {
+      "ports": {
+        "type": "object",
+        "propertyNames": {"type": "string", "pattern": _IDENTIFIER_PATTERN},
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": False,
+          "required": ["kind", "direction"],
+          "properties": {
+            "kind": {"type": "string", "minLength": 1},
+            "direction": {"type": "string", "enum": sorted(_DIRECTIONS)},
+            "max_connections": {"type": "integer", "minimum": 1},
+          },
+        },
+      },
+      "instances": {
+        "type": "object",
+        "propertyNames": {"type": "string", "pattern": _IDENTIFIER_PATTERN},
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": False,
+          "required": ["component"],
+          "properties": {
+            "component": {"type": "string", "pattern": _IDENTIFIER_PATTERN},
+            "parameters": {"$ref": "#/$defs/parameters"},
+            "geometry_budget": {"$ref": "#/$defs/geometry_budget"},
+          },
+        },
+      },
+      "connections": {"type": "array", "items": connection},
+      "behavior": behavior,
+      "geometry_budget": {"$ref": "#/$defs/geometry_budget"},
+      **({"nets": {"$ref": "#/$defs/nets"}} if version == 2 else {}),
+    },
+  }
+
+
+def sdl_exchange_schema() -> dict[str, Any]:
+  """Return the single SDL exchange contract used by export and formal checking.
+
+  v1 keeps identifier-free connections. v2 optionally adds connection identifiers
+  and named nets; behavior source and parameters are required in both versions.
+  """
+  identifier = {"type": "string", "pattern": _IDENTIFIER_PATTERN}
+  import_path = {
+    "type": "string",
+    "minLength": 1,
+    "allOf": [
+      {"pattern": r"\.sdl\.json$"},
+      {"not": {"pattern": r"\\|\x00"}},
+      {"not": {"pattern": r"^/"}},
+      {"not": {"pattern": r"//|(?:^|/)\.{1,2}(?:/|$)"}},
+      {
+        "if": {"pattern": "^@"},
+        "then": {"pattern": r"^@[A-Za-z0-9][A-Za-z0-9._-]*/library/.+"},
+      },
+    ],
+  }
+  document = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["schema_version", "root", "components"],
+    "properties": {
+      "$schema": {"type": "string"},
+      "schema_version": {"const": 1},
+      "root": identifier,
+      "imports": {
+        "type": "object",
+        "propertyNames": identifier,
+        "additionalProperties": import_path,
+      },
+      "components": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": identifier,
+        "additionalProperties": {"$ref": "#/$defs/component_v1"},
+      },
+    },
+  }
+  document_v2 = {
+    **document,
+    "properties": {
+      **document["properties"],
+      "schema_version": {"const": 2},
+      "components": {
+        "type": "object",
+        "minProperties": 1,
+        "propertyNames": identifier,
+        "additionalProperties": {"$ref": "#/$defs/component_v2"},
+      },
+    },
+  }
+  return {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://indenscale.github.io/texsys/schemas/sdl.schema.json",
+    "title": "Texsys SDL JSON Exchange Document",
+    "description": "Single v1/v2 exchange contract. v2 optionally adds connection ids and root-level named nets.",
+    "oneOf": [document, document_v2],
+    "$defs": {
+      "parameters": {
+        "type": "object",
+        "propertyNames": identifier,
+        "additionalProperties": {"$ref": "#/$defs/parameter_binding"},
+      },
+      "parameter_binding": _sdl_parameter_binding_schema(),
+      "geometry_budget": _sdl_geometry_budget_schema(),
+      "nets": {
+        "type": "object",
+        "propertyNames": identifier,
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": False,
+          "required": ["kind", "connections"],
+          "properties": {
+            "kind": {"type": "string", "minLength": 1, "pattern": r"\S"},
+            "connections": {"type": "array", "items": identifier},
+          },
+        },
+      },
+      "component_v1": _sdl_component_schema(version=1),
+      "component_v2": _sdl_component_schema(version=2),
+    },
+  }
+
+
+def _json_type_matches(value: Any, expected: str) -> bool:
+  if expected == "object":
+    return isinstance(value, dict)
+  if expected == "array":
+    return isinstance(value, list)
+  if expected == "string":
+    return isinstance(value, str)
+  if expected == "integer":
+    return type(value) is int or (
+      type(value) is float and math.isfinite(float(value)) and value.is_integer()
+    )
+  if expected == "number":
+    return type(value) in (int, float) and math.isfinite(float(value))
+  if expected == "boolean":
+    return type(value) is bool
+  if expected == "null":
+    return value is None
+  raise ValueError(f"Unsupported SDL schema type: {expected}")
+
+
+def _validate_sdl_schema(value: Any, schema: dict[str, Any], path: str = "") -> list[tuple[str, str]]:
+  """Evaluate the standard JSON Schema subset emitted by sdl_exchange_schema.
+
+  Keeping the runtime evaluator on the exported schema prevents formal checking
+  and editor/CI validation from maintaining separate field allowlists.
+  """
+  errors: list[tuple[str, str]] = []
+  if "$ref" in schema:
+    target: Any = sdl_exchange_schema()
+    for part in schema["$ref"].removeprefix("#/").split("/"):
+      target = target[part]
+    return _validate_sdl_schema(value, target, path)
+  if "type" in schema:
+    expected = schema["type"]
+    alternatives = expected if isinstance(expected, list) else [expected]
+    if not any(_json_type_matches(value, item) for item in alternatives):
+      return [(path, f"Expected {' or '.join(alternatives)}.")]
+  if "const" in schema and (type(value) is bool or value != schema["const"]):
+    errors.append((path, f"schema_version must be {schema['const']}."))
+  if "enum" in schema and value not in schema["enum"]:
+    errors.append((path, f"Value must be one of {schema['enum']}."))
+  if isinstance(value, str):
+    if len(value) < schema.get("minLength", 0):
+      errors.append((path, "String must not be empty."))
+    if "pattern" in schema and re.search(schema["pattern"], value) is None:
+      errors.append((path, f"String does not match {schema['pattern']}."))
+  if type(value) in (int, float) and "minimum" in schema and value < schema["minimum"]:
+    errors.append((path, f"Value must be at least {schema['minimum']}."))
+  if isinstance(value, dict):
+    for name in schema.get("required", []):
+      if name not in value:
+        errors.append((f"{path}.{name}" if path else name, "Required field is missing."))
+    if len(value) < schema.get("minProperties", 0):
+      errors.append((path, "Object must not be empty."))
+    properties = schema.get("properties", {})
+    for name, item in value.items():
+      item_path = f"{path}.{name}" if path else str(name)
+      if "propertyNames" in schema:
+        errors.extend(_validate_sdl_schema(name, schema["propertyNames"], item_path))
+      if name in properties:
+        errors.extend(_validate_sdl_schema(item, properties[name], item_path))
+      elif schema.get("additionalProperties") is False:
+        errors.append((item_path, "Unknown field."))
+      elif isinstance(schema.get("additionalProperties"), dict):
+        errors.extend(_validate_sdl_schema(item, schema["additionalProperties"], item_path))
+  if isinstance(value, list) and "items" in schema:
+    for index, item in enumerate(value):
+      errors.extend(_validate_sdl_schema(item, schema["items"], f"{path}[{index}]"))
+  for subschema in schema.get("allOf", []):
+    errors.extend(_validate_sdl_schema(value, subschema, path))
+  if "oneOf" in schema:
+    candidates = [_validate_sdl_schema(value, candidate, path) for candidate in schema["oneOf"]]
+    matches = sum(not candidate for candidate in candidates)
+    if matches == 0:
+      errors.extend(min(candidates, key=len))
+    elif matches > 1:
+      errors.append((path, "Value matches multiple mutually exclusive SDL forms."))
+  if "if" in schema:
+    branch = "then" if not _validate_sdl_schema(value, schema["if"], path) else "else"
+    if branch in schema:
+      errors.extend(_validate_sdl_schema(value, schema[branch], path))
+  if "not" in schema and not _validate_sdl_schema(value, schema["not"], path):
+    errors.append((path, "Value matches a prohibited SDL form."))
+  return errors
 
 
 def _check_schema(data: Any, file: str) -> tuple[Diagnostic, ...]:
-  diagnostics: list[Diagnostic] = []
-
-  def fail(message: str, object_path: str | None = None) -> None:
-    diagnostics.append(Diagnostic("S002", "fail", file, message, object_path))
-
-  if not isinstance(data, dict):
-    fail("SDL document must be a JSON object.")
-    return tuple(diagnostics)
-  unknown = set(data) - {"schema_version", "root", "components", "imports"}
-  if unknown:
-    fail(f"Unknown document fields: {', '.join(sorted(unknown))}.")
-  version = data.get("schema_version")
-  if type(version) is not int or version not in (1, 2):
-    fail("schema_version must be 1 or 2.", "schema_version")
-  if not _valid_identifier(data.get("root")):
-    fail("root must be a valid component identifier.", "root")
-  components = data.get("components")
-  if not isinstance(components, dict):
-    fail("components must be an object.", "components")
-    return tuple(diagnostics)
-
-  imports = data.get("imports", {})
-  if not isinstance(imports, dict):
-    fail("imports must map aliases to source-relative SDL paths.", "imports")
-  else:
-    for alias, target in imports.items():
-      if not _valid_identifier(alias) or alias in components:
-        fail("Import alias must be a valid identifier distinct from local Components.", f"imports.{alias}")
-      if (not isinstance(target, str) or not target.endswith(".sdl.json") or "\\" in target
-          or "\0" in target or any(part in {"", ".", ".."} for part in target.split("/"))):
-        fail("Import must be a canonical, source-relative .sdl.json path.", f"imports.{alias}")
-      elif target.startswith("@") and not re.fullmatch(r"@[A-Za-z0-9][A-Za-z0-9._-]*/library/.+", target):
-        fail("Locked import must have the form @package/library/… .sdl.json.", f"imports.{alias}")
-
-  for component_name, component in components.items():
-    component_path = f"components.{component_name}"
-    if not _valid_identifier(component_name):
-      fail("Component name is not a valid identifier.", component_path)
-    if not isinstance(component, dict):
-      fail("Component must be an object.", component_path)
-      continue
-    fields = {"ports", "instances", "connections", "behavior", "geometry_budget"}
-    if version == 2 and component_name == data.get("root"):
-      fields.add("nets")
-    unknown = set(component) - fields
-    if unknown:
-      fail(f"Unknown component fields: {', '.join(sorted(unknown))}.", component_path)
-    if "geometry_budget" in component:
-      _check_geometry_budget(component["geometry_budget"], component_path, fail)
-
-    if "behavior" in component:
-      behavior = component["behavior"]
-      behavior_path = f"{component_path}.behavior"
-      if not isinstance(behavior, dict):
-        fail("behavior must be an object.", behavior_path)
-      else:
-        if set(behavior) != {"reference", "state", "source", "parameters"}:
-          fail("behavior requires exactly reference, state, source and parameters.", behavior_path)
-        for name in ("reference", "source"):
-          if not isinstance(behavior.get(name), str) or not behavior[name].strip():
-            fail(f"behavior.{name} must be a non-empty string.", behavior_path)
-        if not isinstance(behavior.get("state"), str) or behavior["state"] not in VALUE_STATES:
-          fail("Invalid behavior state.", behavior_path)
-        _check_parameters(behavior.get("parameters"), behavior_path, fail)
-
-    ports = component.get("ports", {})
-    if not isinstance(ports, dict):
-      fail("ports must be an object.", f"{component_path}.ports")
-    else:
-      for port_name, port in ports.items():
-        port_path = f"{component_path}.ports.{port_name}"
-        if not _valid_identifier(port_name):
-          fail("Port name is not a valid identifier.", port_path)
-        if not isinstance(port, dict):
-          fail("Port must be an object.", port_path)
-          continue
-        unknown = set(port) - {"kind", "direction", "max_connections"}
-        if unknown:
-          fail(f"Unknown port fields: {', '.join(sorted(unknown))}.", port_path)
-        if not isinstance(port.get("kind"), str) or not port.get("kind"):
-          fail("Port kind must be a non-empty string.", f"{port_path}.kind")
-        if not isinstance(port.get("direction"), str) or port["direction"] not in _DIRECTIONS:
-          fail("Port direction must be in, out or inout.", f"{port_path}.direction")
-        maximum = port.get("max_connections", 1)
-        if type(maximum) is not int or maximum < 1:
-          fail("max_connections must be a positive integer.", f"{port_path}.max_connections")
-
-    instances = component.get("instances", {})
-    if not isinstance(instances, dict):
-      fail("instances must be an object.", f"{component_path}.instances")
-    else:
-      for instance_name, instance in instances.items():
-        instance_path = f"{component_path}.instances.{instance_name}"
-        if not _valid_identifier(instance_name):
-          fail("Instance name is not a valid identifier.", instance_path)
-        if not isinstance(instance, dict):
-          fail("Instance must be an object.", instance_path)
-          continue
-        unknown = set(instance) - {"component", "parameters", "geometry_budget"}
-        if unknown:
-          fail(f"Unknown instance fields: {', '.join(sorted(unknown))}.", instance_path)
-        if not _valid_identifier(instance.get("component")):
-          fail("Instance component must be a valid identifier.", f"{instance_path}.component")
-        if "parameters" in instance:
-          _check_parameters(instance["parameters"], instance_path, fail)
-        if "geometry_budget" in instance:
-          _check_geometry_budget(instance["geometry_budget"], instance_path, fail)
-
-    connections = component.get("connections", [])
-    if not isinstance(connections, list):
-      fail("connections must be an array.", f"{component_path}.connections")
-    else:
-      for index, connection in enumerate(connections):
-        connection_path = f"{component_path}.connections[{index}]"
-        if not isinstance(connection, dict):
-          fail("Connection must be an object.", connection_path)
-          continue
-        unknown = set(connection) - ({"from", "to", "id"} if version == 2 else {"from", "to"})
-        if unknown:
-          fail(f"Unknown connection fields: {', '.join(sorted(unknown))}.", connection_path)
-        if "id" in connection and not _valid_identifier(connection["id"]):
-          fail("Connection id must be a valid identifier.", f"{connection_path}.id")
-        for endpoint in ("from", "to"):
-          value = connection.get(endpoint)
-          if not isinstance(value, str) or len(value.split(".")) != 2:
-            fail("Endpoint must have the form instance.port.", f"{connection_path}.{endpoint}")
-    if "nets" in fields:
-      nets = component.get("nets", {})
-      if not isinstance(nets, dict):
-        fail("nets must be an object.", f"{component_path}.nets")
-        continue
-      for name, net in sorted(nets.items()):
-        path = f"{component_path}.nets.{name}"
-        if not _valid_identifier(name) or not isinstance(net, dict) or set(net) != {"kind", "connections"}:
-          fail("A named Net requires a valid identifier, kind and connections.", path)
-          continue
-        if not isinstance(net["kind"], str) or not net["kind"].strip():
-          fail("Net kind must be a non-empty string.", f"{path}.kind")
-        if not isinstance(net["connections"], list) or not all(map(_valid_identifier, net["connections"])):
-          fail("Net connections must be an array of connection identifiers.", f"{path}.connections")
-  return tuple(diagnostics)
-
-
-def _check_parameters(parameters: Any, path: str, fail) -> None:
-  """Validate explicit parameter bindings; unresolved states never get defaults."""
-  if not isinstance(parameters, dict):
-    fail("parameters must be an object.", path)
-    return
-  for name, value in parameters.items():
-    parameter_path = f"{path}.parameters.{name}"
-    if not _valid_identifier(name) or not isinstance(value, dict):
-      fail("Parameter requires a valid name and an object binding.", parameter_path)
-      continue
-    if set(value) - {"value", "unit", "state", "source"}:
-      fail("Unknown parameter binding fields.", parameter_path)
-    state = value.get("state")
-    if not isinstance(state, str) or state not in VALUE_STATES:
-      fail("Invalid parameter state.", parameter_path)
-      continue
-    for field in ("unit", "source"):
-      if not isinstance(value.get(field), str) or not value[field].strip():
-        fail(f"Parameter {field} must be a non-empty string.", parameter_path)
-    if state in {"known", "assumed"}:
-      number = value.get("value")
-      if isinstance(number, bool) or not isinstance(number, (int, float)) or not math.isfinite(number):
-        fail("Known/assumed parameter value must be a finite number.", parameter_path)
-    elif "value" in value:
-      fail("Unresolved/not-applicable parameter must omit value.", parameter_path)
+  return tuple(
+    Diagnostic("S002", "fail", file, message, object_path or None)
+    for object_path, message in _validate_sdl_schema(data, sdl_exchange_schema())
+  )
 
 
 def _check_semantics(data: Any, file: str, imported: dict | None = None) -> tuple[Diagnostic, ...]:
@@ -317,6 +374,13 @@ def _check_semantics(data: Any, file: str, imported: dict | None = None) -> tupl
     return ()
   diagnostics: list[Diagnostic] = []
   local = data["components"]
+  imports = data.get("imports", {})
+  if isinstance(imports, dict):
+    for alias in imports:
+      if alias in local:
+        diagnostics.append(Diagnostic(
+          "S002", "fail", file, "Import alias must be distinct from local Components.", f"imports.{alias}"
+        ))
   components = {**local, **(imported or {})}
   root = data.get("root")
   if isinstance(root, str) and root not in local:
@@ -330,6 +394,11 @@ def _check_semantics(data: Any, file: str, imported: dict | None = None) -> tupl
     ports = component.get("ports", {})
     instances = component.get("instances", {})
     connections = component.get("connections", [])
+    if data.get("schema_version") == 2 and component_name != root and "nets" in component:
+      diagnostics.append(Diagnostic(
+        "S002", "fail", file, "Named nets are only valid on the root Component.",
+        f"components.{component_name}.nets",
+      ))
     if not isinstance(ports, dict) or not isinstance(instances, dict):
       continue
     for instance_name, instance in instances.items():
