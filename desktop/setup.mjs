@@ -17,19 +17,26 @@ const prebuilt = path.join(ptyRoot, "prebuilds", `${process.platform}-${process.
 if (existsSync(path.join(prebuilt, "spawn-helper")))
   chmodSync(path.join(prebuilt, "spawn-helper"), 0o755);
 if (!existsSync(path.join(prebuilt, process.platform === "win32" ? "conpty.node" : "pty.node"))) {
-  run(
-    process.platform === "win32" ? "npm.cmd" : "npm",
-    ["rebuild", "node-pty", "--build-from-source"],
-    {
-      cwd: path.resolve(ptyRoot, "../.."),
-      env: {
-        ...process.env,
-        npm_config_runtime: "electron",
-        npm_config_target: require("electron/package.json").version,
-        npm_config_disturl: "https://electronjs.org/headers",
-      },
-    },
-  );
+  const electronVersion = require("electron/package.json").version;
+  const rebuildEnv = {
+    ...process.env,
+    npm_config_runtime: "electron",
+    npm_config_target: electronVersion,
+    npm_config_disturl: "https://electronjs.org/headers",
+  };
+  if (typeof process.versions?.bun === "string") {
+    run(
+      process.platform === "win32" ? "bunx.exe" : "bunx",
+      ["node-gyp", "rebuild", `--target=${electronVersion}`, "--dist-url=https://electronjs.org/headers"],
+      { cwd: ptyRoot, env: rebuildEnv },
+    );
+  } else {
+    run(
+      process.platform === "win32" ? "npm.cmd" : "npm",
+      ["rebuild", "node-pty", "--build-from-source"],
+      { cwd: path.resolve(ptyRoot, "../.."), env: rebuildEnv },
+    );
+  }
 }
 // Load the addon with Electron's own Node runtime so a binary mismatch fails during setup.
 run(require("electron"), ["-e", 'require("node-pty")'], {

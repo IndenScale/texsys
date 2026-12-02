@@ -1,11 +1,20 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { handleExtensions } from "../main/extensions.mjs";
+
+const venvPython = path.join(
+  fileURLToPath(new URL("../..", import.meta.url)),
+  ".venv",
+  process.platform === "win32" ? "Scripts" : "bin",
+  process.platform === "win32" ? "python.exe" : "python",
+);
 
 function archive(files) {
   const source = [
@@ -15,7 +24,8 @@ function archive(files) {
     "  for name, content in json.load(sys.stdin).items(): out.writestr(name, content)",
     "sys.stdout.buffer.write(buf.getvalue())",
   ].join("\n");
-  return execFileSync(process.env.TEXSYS_PYTHON ?? "python3", ["-I", "-c", source], {
+  const pythonBin = process.env.TEXSYS_PYTHON ?? (existsSync(venvPython) ? venvPython : "python3");
+  return execFileSync(pythonBin, ["-I", "-c", source], {
     input: JSON.stringify(files),
   });
 }

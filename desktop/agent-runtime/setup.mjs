@@ -5,9 +5,18 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
-const args = ["ci", "--ignore-scripts", "--no-audit", "--no-fund"];
+const isBun = typeof process.versions?.bun === "string";
+const hasBunLock = fs.existsSync(path.join(root, "bun.lock"));
+const bunArgs = hasBunLock
+  ? ["install", "--frozen-lockfile", "--ignore-scripts"]
+  : ["install", "--ignore-scripts"];
+const npmArgs = ["ci", "--ignore-scripts", "--no-audit", "--no-fund"];
 const npmScript = process.env.npm_execpath;
-const launch = npmScript ? [process.execPath, [npmScript, ...args]] : ["npm", args];
+const launch = isBun
+  ? [process.execPath, bunArgs]
+  : npmScript
+    ? [process.execPath, [npmScript, ...npmArgs]]
+    : ["bun", bunArgs];
 const result = spawnSync(...launch, { cwd: root, stdio: "inherit" });
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);

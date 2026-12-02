@@ -3,21 +3,21 @@ repos:
     hooks:
       - id: private-reference-files
         name: Reject private files in Git
-        entry: python3 src/texsys/distribution.py --staged
+        entry: uv run --locked src/texsys/distribution.py --staged
         language: system
         stages: [pre-commit]
         always_run: true
         pass_filenames: false
       - id: private-reference-history
         name: Reject private files before pushing Git history
-        entry: python3 src/texsys/distribution.py --push
+        entry: uv run --locked src/texsys/distribution.py --push
         language: system
         stages: [pre-push]
         always_run: true
         pass_filenames: false
       - id: markdownlint
         name: markdownlint with uv command policy
-        entry: node node_modules/markdownlint-cli2/markdownlint-cli2.mjs
+        entry: bun node_modules/markdownlint-cli2/markdownlint-cli2.mjs
         language: system
         types: [markdown]
         pass_filenames: true
@@ -37,18 +37,18 @@ repos:
         pass_filenames: true
       - id: eslint
         name: eslint
-        entry: node node_modules/eslint/bin/eslint.js --no-warn-ignored
+        entry: bun node_modules/eslint/bin/eslint.js --no-warn-ignored
         language: system
         types_or: [javascript, jsx, ts, tsx]
         pass_filenames: true
       - id: studio-no-bold
         name: Reject bold typography in Tex Studio
-        entry: node tools/check_studio_typography.mjs
+        entry: bun tools/check_studio_typography.mjs
         language: system
         files: ^(src/texsys/assets/studio/|packages/(studio-[^/]+|[^/]+-graphics)/src/[^/]+/assets/).+\.(css|[cm]?js|jsx|ts|tsx)$
       - id: studio-i18n
         name: Review Tex Studio interface localization
-        entry: node tools/check_studio_i18n.mjs
+        entry: bun tools/check_studio_i18n.mjs
         language: system
         pass_filenames: false
         files: ^((src/texsys/assets/studio/|packages/(studio-[^/]+|[^/]+-graphics)/src/[^/]+/assets/).+\.(ts|tsx)|tools/(check|test)_studio_i18n\.mjs)$

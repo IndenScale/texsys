@@ -119,6 +119,7 @@ def main() -> int:
   args = parser.parse_args()
 
   uv_bin = shutil.which("uv")
+  bun_bin = shutil.which("bun")
   node_bin = shutil.which("node")
   npm_bin = shutil.which("npm")
   if not uv_bin:
@@ -159,10 +160,11 @@ def main() -> int:
 
     # 2. Build & copy VS Code VSIX extension.
     if not args.skip_vsix:
-      if not node_bin:
-        raise RuntimeError("'node' is required to build the VS Code VSIX extension.")
-      subprocess.run([node_bin, "integrations/vscode/build.mjs"], cwd=REPO_ROOT, check=True)
-      subprocess.run([node_bin, "integrations/vscode/package-vsix.mjs"], cwd=REPO_ROOT, check=True)
+      js_bin = bun_bin or node_bin
+      if not js_bin:
+        raise RuntimeError("'bun' or 'node' is required to build the VS Code VSIX extension.")
+      subprocess.run([js_bin, "integrations/vscode/build.mjs"], cwd=REPO_ROOT, check=True)
+      subprocess.run([js_bin, "integrations/vscode/package-vsix.mjs"], cwd=REPO_ROOT, check=True)
       vsix_src = REPO_ROOT / "integrations" / "vscode" / "build" / f"texsys-vscode-{version}.vsix"
       if not vsix_src.is_file():
         raise RuntimeError(f"Expected VSIX at {vsix_src}")
@@ -172,20 +174,17 @@ def main() -> int:
 
     # 3. Build standalone Tex Studio desktop bundle with embedded portable Python.
     if not args.skip_desktop:
-      if not npm_bin:
-        raise RuntimeError("'npm' is required to package Tex Studio.")
+      if not bun_bin and not npm_bin:
+        raise RuntimeError("'bun' or 'npm' is required to package Tex Studio.")
       portable_py_dir = work_dir / "python-runtime"
       build_portable_python(portable_py_dir, wheelhouse_dir, skip_wheels=True)
+      pkg_cmd = (
+        [bun_bin, "run", "--cwd", "desktop", "package:standalone", "--"]
+        if bun_bin
+        else [npm_bin, "--prefix", "desktop", "run", "package:standalone", "--"]
+      )
       subprocess.run(
-        [
-          npm_bin,
-          "--prefix",
-          "desktop",
-          "run",
-          "package:standalone",
-          "--",
-          f"--python-runtime={portable_py_dir}",
-        ],
+        [*pkg_cmd, f"--python-runtime={portable_py_dir}"],
         cwd=REPO_ROOT,
         check=True,
       )

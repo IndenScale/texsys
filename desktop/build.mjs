@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { copyFile, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import {
   assets,
   desktop,
@@ -13,7 +13,8 @@ import {
 const devIndex = process.argv.indexOf("--dev-output");
 const watching = devIndex !== -1;
 const renderer = watching ? path.resolve(process.argv[devIndex + 1]) : productionRenderer;
-const require = createRequire(path.join(repo, "package.json"));
+const { loadEsbuild } = await import(pathToFileURL(path.join(assets, "esbuild.mjs")).href);
+const esbuild = loadEsbuild(path.join(repo, "package.json"));
 function capture(bin, args, input) {
   const result = spawnSync(bin, args, {
     cwd: repo,
@@ -40,7 +41,7 @@ capture(
     plugins: discovered.plugins.map((plugin) => plugin.frontend),
   }),
 );
-const preload = await require("esbuild-wasm").build({
+const preload = await esbuild.build({
   entryPoints: [path.join(desktop, "preload.ts")],
   bundle: true,
   format: "cjs",
@@ -50,7 +51,7 @@ const preload = await require("esbuild-wasm").build({
   absWorkingDir: repo,
   outfile: path.join(renderer, "preload.cjs"),
 });
-const routes = await require("esbuild-wasm").build({
+const routes = await esbuild.build({
   entryPoints: [path.join(assets, "studio-routes.ts")],
   format: "esm",
   write: false,

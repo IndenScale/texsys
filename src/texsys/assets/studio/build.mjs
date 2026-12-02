@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { loadEsbuild } from "./esbuild.mjs";
 
 const input = JSON.parse(fs.readFileSync(0, "utf8"));
 const require = createRequire(path.join(input.root, "package.json"));
-const esbuild = require("esbuild-wasm");
+const esbuild = loadEsbuild(path.join(input.root, "package.json"));
 fs.mkdirSync(input.output, { recursive: true });
 const code = [
   `import { startStudio } from ${JSON.stringify(input.host)};`,

@@ -4,12 +4,12 @@
   "description": "texsys: reference implementation, toolchain and ecosystem for SDL",
   "type": "module",
   "scripts": {
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "lint": "markdownlint-cli2 \"**/*.md\" && eslint .",
-    "lint:es": "eslint .",
-    "lint:md": "markdownlint-cli2 \"**/*.md\"",
-    "test:md-rule": "node --test tools/markdownlint-rules/no-python-pip-commands.test.cjs"
+    "format": "bun node_modules/prettier/bin/prettier.cjs --write .",
+    "format:check": "bun node_modules/prettier/bin/prettier.cjs --check .",
+    "lint": "bun node_modules/markdownlint-cli2/markdownlint-cli2.mjs \"**/*.md\" && bun node_modules/eslint/bin/eslint.js .",
+    "lint:es": "bun node_modules/eslint/bin/eslint.js .",
+    "lint:md": "bun node_modules/markdownlint-cli2/markdownlint-cli2.mjs \"**/*.md\"",
+    "test:md-rule": "bun tools/run-node-tests.mjs tools/markdownlint-rules/no-python-pip-commands.test.cjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

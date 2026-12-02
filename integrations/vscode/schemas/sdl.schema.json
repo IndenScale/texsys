@@ -2,126 +2,529 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://indenscale.github.io/texsys/schemas/sdl.schema.json",
   "title": "Texsys SDL JSON Exchange Document",
-  "type": "object",
-  "required": [
-    "schema_version",
-    "root",
-    "components"
+  "description": "Single v1/v2 exchange contract. v2 optionally adds connection ids and root-level named nets.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "root",
+        "components"
+      ],
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 1
+        },
+        "root": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "imports": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "allOf": [
+              {
+                "pattern": "\\.sdl\\.json$"
+              },
+              {
+                "not": {
+                  "pattern": "\\\\|\\x00"
+                }
+              },
+              {
+                "not": {
+                  "pattern": "^/"
+                }
+              },
+              {
+                "not": {
+                  "pattern": "//|(?:^|/)\\.{1,2}(?:/|$)"
+                }
+              },
+              {
+                "if": {
+                  "pattern": "^@"
+                },
+                "then": {
+                  "pattern": "^@[A-Za-z0-9][A-Za-z0-9._-]*/library/.+"
+                }
+              }
+            ]
+          }
+        },
+        "components": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/component_v1"
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "root",
+        "components"
+      ],
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": 2
+        },
+        "root": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "imports": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1,
+            "allOf": [
+              {
+                "pattern": "\\.sdl\\.json$"
+              },
+              {
+                "not": {
+                  "pattern": "\\\\|\\x00"
+                }
+              },
+              {
+                "not": {
+                  "pattern": "^/"
+                }
+              },
+              {
+                "not": {
+                  "pattern": "//|(?:^|/)\\.{1,2}(?:/|$)"
+                }
+              },
+              {
+                "if": {
+                  "pattern": "^@"
+                },
+                "then": {
+                  "pattern": "^@[A-Za-z0-9][A-Za-z0-9._-]*/library/.+"
+                }
+              }
+            ]
+          }
+        },
+        "components": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/component_v2"
+          }
+        }
+      }
+    }
   ],
-  "properties": {
-    "$schema": {
-      "type": "string"
-    },
-    "schema_version": {
-      "type": "integer",
-      "const": 1
-    },
-    "root": {
-      "type": "string",
-      "minLength": 1,
-      "description": "Root component name."
-    },
-    "imports": {
+  "$defs": {
+    "parameters": {
       "type": "object",
-      "additionalProperties": {
-        "type": "string"
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
       },
-      "description": "Map from alias to relative .sdl.json or @package/module path."
+      "additionalProperties": {
+        "$ref": "#/$defs/parameter_binding"
+      }
     },
-    "components": {
+    "parameter_binding": {
       "type": "object",
-      "minProperties": 1,
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "unit",
+        "source"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "assumed",
+            "failed",
+            "known",
+            "missing",
+            "not-applicable",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "enum": [
+                  "known",
+                  "assumed"
+                ]
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "geometry_budget": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      },
       "additionalProperties": {
         "type": "object",
+        "additionalProperties": false,
         "properties": {
-          "ports": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "object",
-              "required": [
-                "kind",
-                "direction"
-              ],
-              "properties": {
-                "kind": {
-                  "type": "string"
-                },
-                "direction": {
-                  "type": "string",
-                  "enum": [
-                    "in",
-                    "out",
-                    "inout"
-                  ]
-                },
-                "media": {
-                  "type": "string"
-                },
-                "description": {
-                  "type": "string"
-                }
-              }
-            }
+          "min": {
+            "type": "number"
           },
-          "instances": {
-            "type": "object",
-            "additionalProperties": {
-              "type": "object",
-              "required": [
-                "component"
-              ],
-              "properties": {
-                "component": {
-                  "type": "string"
-                },
-                "parameters": {
-                  "type": "object"
-                }
-              }
-            }
+          "max": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "nets": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "connections"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
           },
           "connections": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "from": {
-                  "type": "string"
-                },
-                "to": {
-                  "type": "string"
-                },
-                "net": {
-                  "type": "string"
-                },
-                "kind": {
-                  "type": "string"
-                }
-              }
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
             }
+          }
+        }
+      }
+    },
+    "component_v1": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ports": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
           },
-          "nets": {
-            "type": "object"
-          },
-          "behavior": {
+          "additionalProperties": {
             "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "direction"
+            ],
             "properties": {
-              "reference": {
-                "type": "string"
+              "kind": {
+                "type": "string",
+                "minLength": 1
               },
-              "state": {
+              "direction": {
                 "type": "string",
                 "enum": [
-                  "assumed",
-                  "failed",
-                  "known",
-                  "missing",
-                  "not-applicable",
-                  "unknown"
+                  "in",
+                  "inout",
+                  "out"
                 ]
+              },
+              "max_connections": {
+                "type": "integer",
+                "minimum": 1
               }
             }
           }
+        },
+        "instances": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component"
+            ],
+            "properties": {
+              "component": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+              },
+              "parameters": {
+                "$ref": "#/$defs/parameters"
+              },
+              "geometry_budget": {
+                "$ref": "#/$defs/geometry_budget"
+              }
+            }
+          }
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*\\.[A-Za-z][A-Za-z0-9_-]*$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*\\.[A-Za-z][A-Za-z0-9_-]*$"
+              }
+            }
+          }
+        },
+        "behavior": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reference",
+            "state",
+            "source",
+            "parameters"
+          ],
+          "properties": {
+            "reference": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "assumed",
+                "failed",
+                "known",
+                "missing",
+                "not-applicable",
+                "unknown"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "parameters": {
+              "$ref": "#/$defs/parameters"
+            }
+          }
+        },
+        "geometry_budget": {
+          "$ref": "#/$defs/geometry_budget"
+        }
+      }
+    },
+    "component_v2": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ports": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "direction"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "minLength": 1
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "in",
+                  "inout",
+                  "out"
+                ]
+              },
+              "max_connections": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "instances": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component"
+            ],
+            "properties": {
+              "component": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+              },
+              "parameters": {
+                "$ref": "#/$defs/parameters"
+              },
+              "geometry_budget": {
+                "$ref": "#/$defs/geometry_budget"
+              }
+            }
+          }
+        },
+        "connections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to"
+            ],
+            "properties": {
+              "from": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*\\.[A-Za-z][A-Za-z0-9_-]*$"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*\\.[A-Za-z][A-Za-z0-9_-]*$"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+              }
+            }
+          }
+        },
+        "behavior": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reference",
+            "state",
+            "source",
+            "parameters"
+          ],
+          "properties": {
+            "reference": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "assumed",
+                "failed",
+                "known",
+                "missing",
+                "not-applicable",
+                "unknown"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "parameters": {
+              "$ref": "#/$defs/parameters"
+            }
+          }
+        },
+        "geometry_budget": {
+          "$ref": "#/$defs/geometry_budget"
+        },
+        "nets": {
+          "$ref": "#/$defs/nets"
         }
       }
     }
