@@ -56,8 +56,8 @@ adr/NNNN-short-title.md
 | [0016](0016-compose-bom-from-neutral-kernel-and-discipline-contracts.md)    | 以通用 BOM 内核和专业契约组合替代继承                                 | 已接受                                                |
 | [0017](0017-schematic-projection-symbol-resolution-and-rendering.md)        | 采用契约组合的系统原理图投影、图元解析与渲染                          | 已接受（正文状态；0018 补充）                         |
 | [0018](0018-deliverable-semantics-and-baseline-gates.md)                    | 以组成、拓扑、行为与空间界定工程交付物并采用基线准出门禁              | 已接受                                                |
-| [0019](0019-first-executable-hvac-schematic-slice.md)                       | 以单页根网络启动暖通原理图可执行切片                                  | 已接受；0017／0018 的首个实现子集                     |
-| [0020](0020-python-physics-and-typescript-engineering-graphics.md)          | Python 物理行为与 TypeScript/React 工程图元；清除旧草稿实现           | 已接受                                                |
+| [0019](0019-first-executable-hvac-schematic-slice.md)                       | 以单页根网络启动暖通原理图可执行切片                                  | 已接受；0017／0018 的首个实现子集；0044 收敛包边界    |
+| [0020](0020-python-physics-and-typescript-engineering-graphics.md)          | Python 物理行为与 TypeScript/React 工程图元；清除旧草稿实现           | 已接受（0044 收敛包拓扑）                             |
 | [0021](0021-tex-studio-plugin-based-disciplinary-workbenches.md)            | Tex Studio 采用插件式多专业工作台架构                                 | 已接受                                                |
 | [0022](0022-separate-project-check-and-style-lint.md)                       | 区分项目检查与源文件风格检查                                          | 已接受                                                |
 | [0023](0023-design-commitments-and-professional-activities.md)              | 区分设计承诺层级与专业活动并统一容量归属                              | 已接受                                                |
@@ -67,7 +67,7 @@ adr/NNNN-short-title.md
 | [0027](0027-incremental-build-and-project-preview.md)                       | 增量构建、独立分支失败隔离与只读项目预览                              | 已接受；补充 0011、0013、0021、0026                   |
 | [0028](0028-file-based-artifact-preview.md)                                 | 独立文件文档与预览渲染契约，预览不依赖 Activity                       | 已接受；修订 0027 的文档入口；0036 修订布局源编辑边界 |
 | [0029](0029-named-build-targets-and-file-refresh.md)                        | 命名构建目标、自动重建与文件视口                                      | 已接受；补充 0027 与 0028                             |
-| [0030](0030-independent-sheet-components-and-content.md)                    | 独立维护图页设计组件与项目内容，通过构建链组合                        | 已接受；补充 0017、0025 与 0029                       |
+| [0030](0030-independent-sheet-components-and-content.md)                    | 独立维护图页设计组件与项目内容，通过构建链组合                        | 已接受；补充 0017、0025 与 0029；0044 并入 `diagram`  |
 | [0031](0031-read-only-http-package-registry.md)                             | 只读 HTTP 工程包源，官方包 CI 可复现拉取                              | 已接受；修订 0024 与 0025 的分发边界                  |
 | [0032](0032-independent-local-tpm-registry.md)                              | 由独立 TPM 仓库部署本机只读工程包源                                   | 已接受；本机部署已验收                                |
 | [0033](0033-calibrated-sheet-views.md)                                      | 按显式工程比例组合已校准的图纸视图                                    | 已接受，补充 0030                                     |
@@ -81,3 +81,4 @@ adr/NNNN-short-title.md
 | [0041](0041-declarative-signoff-decks-and-immutable-attestation-bundles.md) | 声明式签核规约与不可变签核卷宗契约                                    | 已接受；修订 OQ-9，补充 0011、0012、0014、0018、0026  |
 | [0042](0042-strict-ssot-derivation-and-anti-self-report-verification.md)    | 严格单一事实来源派生与防自报输入校验契约                              | 已接受；补充 0039 与 0041                             |
 | [0043](0043-canonical-runtime-contracts.md)                                 | 统一 SDL、输入快照、诊断、状态、摘要与工程结果运行时契约              | 已接受；落实 0025、0027 与 0042 的跨入口一致性        |
+| [0044](0044-package-topology-consolidation.md)                              | 工程能力包拓扑收敛（`diagram` 三合一、`hvac` 七合一）与标准单元归位   | 已接受；补充 0017、0020、0025、0030 与 0039           |
