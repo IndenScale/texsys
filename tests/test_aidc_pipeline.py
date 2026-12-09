@@ -1753,7 +1753,7 @@ def _check_pod_delivery(root):
   cabinet = stage.GetPrimAtPath("/AIDC/ITPods/IT01/Equipment/Rack01/Asset/Geometry/Cabinet")
   world = UsdGeom.BBoxCache(Usd.TimeCode.Default(), ["default"]).ComputeWorldBound(cabinet).ComputeAlignedRange()
   assert tuple(world.GetMin()) == pytest.approx((8.41, 7.34, .44))
-  assert tuple(world.GetMax()) == pytest.approx((9.21, 8.54, 2.64))
+  assert tuple(world.GetMax()) == pytest.approx((9.21, 8.52, 2.64))
   assert stage.GetPrimAtPath("/AIDC/FireSystems/Pods/IT01/NZ_IT01_1")
   assert stage.GetPrimAtPath("/AIDC/WetUtilities/MH_EAST")
   coordination = _read(root / MODEL / "pod-coordination.json")

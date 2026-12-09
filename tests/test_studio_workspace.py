@@ -5,7 +5,6 @@ import subprocess
 import pytest
 
 from texsys.project import ProjectError, initialize_project, inspect_project
-from texsys.studio.resources import MAX_PREVIEW_BYTES
 from texsys.studio.runtime import Conflict
 from desktop_services import (call, file_operation, project_file, project_files,
                               run_terminal_command, search_project, source_branches, source_commit_diff,
@@ -13,6 +12,9 @@ from desktop_services import (call, file_operation, project_file, project_files,
                               staged_commit_diff, switch_source_branch)
 
 from desktop_services import desktop_services as desktop_services  # module-scoped pytest fixture
+
+MAX_TEXT_BYTES = 50 * 1024 * 1024
+MAX_DIFF_BYTES = 16 * 1024 * 1024
 
 pytestmark = pytest.mark.usefixtures("desktop_services")
 
@@ -101,7 +103,7 @@ def test_save_as_creates_complete_text_and_leaves_existing_files_intact(tmp_path
     file_operation(tmp_path, "build", {**request, "content": "overwrite"})
   assert destination.read_bytes() == "示例\nsecond line".encode()
   with pytest.raises(ProjectError):
-    file_operation(tmp_path, "build", {**request, "path": "too-large.txt", "content": "x" * (MAX_PREVIEW_BYTES + 1)})
+    file_operation(tmp_path, "build", {**request, "path": "too-large.txt", "content": "x" * (MAX_TEXT_BYTES + 1)})
   assert not (tmp_path / "too-large.txt").exists()
   with pytest.raises(ProjectError):
     file_operation(tmp_path, "build", {**request, "path": "../outside.txt"})
@@ -129,18 +131,18 @@ def test_literal_search_offsets_case_filter_and_skips(tmp_path):
   (tmp_path / "src/model.txt").write_text("😀 Pump pump\na+b.a+b\n")
   (tmp_path / "other.txt").write_text("PUMP")
   (tmp_path / "binary.bin").write_bytes(b"pump\0")
-  (tmp_path / "large.txt").write_bytes(b"x" * (MAX_PREVIEW_BYTES + 1))
   result = search_project(tmp_path, "build", "pump", include="src/")
   assert [(item["line"], item["column"]) for item in result["matches"]] == [(1, 3), (1, 8)]
   assert len(search_project(tmp_path, "build", "Pump", case_sensitive=True)["matches"]) == 1
   assert len(search_project(tmp_path, "build", "a+b")["matches"]) == 2
-  assert search_project(tmp_path, "build", "pump")["skipped"] == 2
+  all_pump = search_project(tmp_path, "build", "pump")
+  assert {item["path"] for item in all_pump["matches"]} == {"src/model.txt", "other.txt"}
 
 
-def test_search_limits_are_explicit(tmp_path):
+def test_search_handles_over_thousand_matches_without_truncation(tmp_path):
   (tmp_path / "text").write_text("x " * 1001)
   result = search_project(tmp_path, "build", "x")
-  assert len(result["matches"]) == 1000 and result["truncated"]
+  assert len(result["matches"]) == 1001 and not result["truncated"]
 
 
 def test_git_working_and_index_diffs_stage_unstage_and_commit(repo):
@@ -273,9 +275,9 @@ def test_binary_files_can_be_renamed_and_deleted_without_text_editing(tmp_path):
 
 
 def test_git_diff_is_bounded_and_explicitly_truncated(repo):
-  (repo / "model.txt").write_bytes(b"a" * (MAX_PREVIEW_BYTES + 100))
+  (repo / "model.txt").write_bytes(b"a" * (MAX_DIFF_BYTES + 100))
   diff = source_diff(repo, "build", "model.txt")
-  assert diff["truncated"] and len(diff["content"].encode()) <= MAX_PREVIEW_BYTES
+  assert diff["truncated"] and len(diff["content"].encode()) <= MAX_DIFF_BYTES
 
 
 def test_bulk_git_operations_are_project_scoped(repo):

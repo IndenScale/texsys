@@ -248,6 +248,7 @@ def sdl_exchange_schema() -> dict[str, Any]:
     "$id": "https://indenscale.github.io/texsys/schemas/sdl.schema.json",
     "title": "Texsys SDL JSON Exchange Document",
     "description": "Single v1/v2 exchange contract. v2 optionally adds connection ids and root-level named nets.",
+    "type": "object",
     "oneOf": [document, document_v2],
     "$defs": {
       "parameters": {

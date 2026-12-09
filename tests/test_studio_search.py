@@ -115,12 +115,15 @@ def test_empty_replacement_and_file_scope_are_supported(tmp_path):
   assert (tmp_path / "b").read_text() == "test"
 
 
-def test_truncated_results_cannot_silently_replace_subset(tmp_path):
+def test_large_match_batch_replaces_completely_without_partial_truncation(tmp_path):
   content = "test " * 1001
   (tmp_path / "model").write_text(content)
-  with pytest.raises(ProjectError, match="超过上限"):
-    replacement(tmp_path, "build", {"query": "test", "replacement": "x"})
+  plan = replacement(tmp_path, "build", {"query": "test", "replacement": "x"})
+  assert plan["count"] == 1001
   assert (tmp_path / "model").read_text() == content
+  applied = replacement(tmp_path, "build", {"query": "test", "replacement": "x", "snapshot": plan["snapshot"], "apply": True})
+  assert applied["complete"] and applied["count"] == 1001
+  assert (tmp_path / "model").read_text() == "x " * 1001
 
 
 def test_noop_replacement_does_not_create_changes(tmp_path):
