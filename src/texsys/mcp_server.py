@@ -49,6 +49,18 @@ def _tool_definitions() -> list[dict[str, Any]]:
       },
     },
     {
+      "name": "texsys_project_init",
+      "description": "Initialize a new TexSys project directory (texsys.toml, src/, assets/, build/) inside the MCP server root.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Relative target project directory inside server root."},
+        },
+        "required": ["path"],
+        "additionalProperties": False,
+      },
+    },
+    {
       "name": "texsys_diagnostics",
       "description": "Collect unified dual-anchored Tier 1/2/3 engineering diagnostics as JSON or SARIF 2.1.0.",
       "inputSchema": {
@@ -282,6 +294,103 @@ def _tool_definitions() -> list[dict[str, Any]]:
         "additionalProperties": False,
       },
     },
+    {
+      "name": "texsys_pdk_catalog",
+      "description": "Discover and search standard Registry, locked dependency, and project-overlay multi-view PDK equipment families.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "query": {"type": "string", "description": "Optional keyword filter matching slug, name, vendor, or package."},
+          "include_builtin_registry": {"type": "boolean", "description": "Include built-in TexSys registry packages (default: true)."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_pdk_scaffold",
+      "description": "Create and validate a complete multi-view Novel PDK equipment module (module.toml, SDL, specification, Liberty .lib, behavior, geometry, symbol).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "spec": {
+            "type": "object",
+            "description": "Structured PDK specification (slug, name, category, vendor, dimensions_mm, mass_kg, rated_capacity_kw, properties, optional liberty).",
+          },
+          "target_parent": {"type": "string", "description": "Relative parent directory inside project (default: pdk-overlays)."},
+          "overwrite": {"type": "boolean", "description": "Overwrite existing module directory (default: false)."},
+        },
+        "required": ["spec"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_pdk_inspect",
+      "description": "Inspect a multi-view PDK module by path or @package/slug ref, optionally evaluating a Liberty (.lib) operating point.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "module_ref": {"type": "string", "description": "Relative/absolute module path or portable @package/slug ref."},
+          "evaluate_inputs": {
+            "type": "object",
+            "description": "Optional axis values for Liberty table interpolation (e.g. {load_fraction: 0.8, fws_supply_c: 26.0}).",
+          },
+        },
+        "required": ["module_ref"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_package_add",
+      "description": "Add a capability/PDK package dependency to texsys.toml and deterministically update texsys.lock.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "package_path": {"type": "string", "description": "Filesystem path to a local capability/PDK package directory."},
+          "name": {"type": "string", "description": "Optional package name (for registry packages)."},
+          "version": {"type": "string", "description": "Optional package version (for registry packages)."},
+          "registry": {"type": "string", "description": "Optional registry directory or HTTP origin."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_spec_read",
+      "description": "Read a project JSON specification file (derived-design, cost-quota, rule-profile, requirements, signoff-deck) with its sha256 digest.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "file": {"type": "string", "description": "Project-relative JSON file path (e.g. src/derived-design.json)."},
+        },
+        "required": ["file"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_spec_write",
+      "description": "Schema-validated, digest-guarded atomic write for project JSON specs (derived-design, cost-quota, rule-profile, requirements, signoff-deck).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "file": {"type": "string", "description": "Project-relative JSON file path."},
+          "kind": {
+            "type": "string",
+            "enum": ["derived-design", "cost-quota", "rule-profile", "requirements", "signoff-deck"],
+            "description": "Canonical specification schema kind to validate against before writing.",
+          },
+          "content": {"type": "object", "description": "JSON object payload to validate and write."},
+          "expected_digest": {"type": "string", "description": "Optional expected sha256 file digest for optimistic concurrency."},
+          "dry_run": {"type": "boolean", "description": "Validate and preview digest without writing to disk (default: false)."},
+        },
+        "required": ["file", "kind", "content"],
+        "additionalProperties": False,
+      },
+    },
   ]
 
 
@@ -305,6 +414,18 @@ class TexsysMcpServer:
 
   def _call_tool(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
     target_root = self._resolve_root(arguments)
+
+    if name == "texsys_project_init":
+      from texsys.project import initialize_project
+
+      target_root.mkdir(parents=True, exist_ok=True)
+      result = initialize_project(target_root)
+      return {
+        "status": "initialized",
+        "name": result.project.name,
+        "root": str(result.project.root),
+        "created": list(result.created),
+      }
 
     if name == "texsys_project_info":
       project = inspect_project(target_root)
@@ -521,6 +642,88 @@ class TexsysMcpServer:
         weather_epw=_opt_path("weather_epw"),
         climate_profile=str(arguments.get("climate_profile") or "temperate"),
         write_outputs=True,
+      )
+
+    if name == "texsys_pdk_catalog":
+      from texsys.pdk_authoring import discover_pdk_catalog
+
+      return discover_pdk_catalog(
+        target_root,
+        query=str(arguments["query"]) if arguments.get("query") else None,
+        include_builtin_registry=bool(arguments.get("include_builtin_registry", True)),
+      )
+
+    if name == "texsys_pdk_scaffold":
+      from texsys.pdk_authoring import scaffold_pdk_module
+
+      spec = arguments.get("spec")
+      if not isinstance(spec, dict):
+        raise ProjectError("spec must be a JSON object.")
+      return scaffold_pdk_module(
+        target_root,
+        spec,
+        target_parent=str(arguments.get("target_parent") or "pdk-overlays"),
+        overwrite=bool(arguments.get("overwrite", False)),
+      )
+
+    if name == "texsys_pdk_inspect":
+      from texsys.pdk_authoring import inspect_pdk_module
+
+      module_ref = str(arguments.get("module_ref") or "").strip()
+      if not module_ref:
+        raise ProjectError("module_ref is required.")
+      eval_inputs = arguments.get("evaluate_inputs")
+      if eval_inputs is not None and not isinstance(eval_inputs, dict):
+        raise ProjectError("evaluate_inputs must be an object of axis values.")
+      return inspect_pdk_module(target_root, module_ref, evaluate_inputs=eval_inputs)
+
+    if name == "texsys_package_add":
+      from texsys.dependencies import add_dependency, add_registry_dependency
+
+      raw_pkg_path = arguments.get("package_path")
+      if isinstance(raw_pkg_path, str) and raw_pkg_path.strip():
+        result = add_dependency(target_root, Path(raw_pkg_path).expanduser().resolve())
+      else:
+        pkg_name = str(arguments.get("name") or "").strip()
+        pkg_ver = str(arguments.get("version") or "").strip()
+        reg = str(arguments.get("registry") or "").strip()
+        if not pkg_name or not pkg_ver or not reg:
+          raise ProjectError("Provide package_path or (name, version, registry).")
+        result = add_registry_dependency(target_root, pkg_name, pkg_ver, reg)
+      return {
+        "status": "locked",
+        "project": str(target_root),
+        "locked_count": len(result.packages),
+        "packages": [
+          {"name": p.name, "version": p.version, "digest": p.digest}
+          for p in result.packages
+        ],
+      }
+
+    if name == "texsys_spec_read":
+      from texsys.pdk_authoring import read_project_spec
+
+      rel_file = str(arguments.get("file") or "").strip()
+      if not rel_file:
+        raise ProjectError("file is required.")
+      return read_project_spec(target_root, rel_file)
+
+    if name == "texsys_spec_write":
+      from texsys.pdk_authoring import write_project_spec
+
+      rel_file = str(arguments.get("file") or "").strip()
+      kind = str(arguments.get("kind") or "").strip()
+      content = arguments.get("content")
+      if not rel_file or not kind or not isinstance(content, dict):
+        raise ProjectError("file, kind, and content object are required.")
+      exp_digest = arguments.get("expected_digest")
+      return write_project_spec(
+        target_root,
+        rel_file,
+        content,
+        kind=kind,
+        expected_digest=str(exp_digest) if isinstance(exp_digest, str) and exp_digest.strip() else None,
+        dry_run=bool(arguments.get("dry_run", False)),
       )
 
     raise KeyError(f"Unknown MCP tool: {name}")

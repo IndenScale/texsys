@@ -23,13 +23,62 @@ from .trc_thermal_envelope import trc_thermal_envelope_study
 from .tsrc_sequence import tsrc_sequence_study
 
 
+def _resolve_pdk_path(raw_path: str, base_dir: Path | None) -> Path:
+  """Resolve a PDK ref (local path, @package/slug, or packages/<pkg>/...) deterministically."""
+  builtin_packages = Path(__file__).resolve().parents[3]
+
+  if raw_path.startswith("@") and "/" in raw_path:
+    pkg_name, remainder = raw_path[1:].split("/", 1)
+    candidates: list[Path] = []
+    if base_dir is not None:
+      for pkg_root in (
+        base_dir / ".texsys" / "packages" / pkg_name,
+        base_dir / "packages" / pkg_name,
+      ):
+        candidates.append(pkg_root / "src" / "library" / "modules" / remainder)
+        candidates.append(pkg_root / remainder)
+    candidates.append(builtin_packages / pkg_name / "src" / "library" / "modules" / remainder)
+    candidates.append(builtin_packages / pkg_name / remainder)
+    for cand in candidates:
+      if cand.is_dir():
+        return cand.resolve()
+
+  cand = Path(raw_path)
+  if cand.is_absolute():
+    return cand
+
+  if base_dir is not None:
+    rel_cand = (base_dir / cand).resolve()
+    if rel_cand.exists():
+      return rel_cand
+    for parent in [base_dir, *base_dir.parents]:
+      probe = (parent / cand).resolve()
+      if probe.exists():
+        return probe
+
+  # Support portable packages/<pkg>/... refs even when project is outside the TexSys repo
+  parts = cand.parts
+  if len(parts) >= 2 and parts[0] == "packages":
+    pkg_name = parts[1]
+    sub_rel = Path(*parts[2:]) if len(parts) > 2 else Path()
+    if base_dir is not None:
+      locked_probe = (base_dir / ".texsys" / "packages" / pkg_name / sub_rel).resolve()
+      if locked_probe.exists():
+        return locked_probe
+    builtin_probe = (builtin_packages / pkg_name / sub_rel).resolve()
+    if builtin_probe.exists():
+      return builtin_probe
+
+  return cand
+
+
 def _load_pdk_registry(
   pdk_refs: dict[str, str],
   *,
   pdk_overlays: dict[str, Path] | None = None,
   base_dir: Path | None = None,
 ) -> dict[str, Any]:
-  """Load locked PDK modules, applying enterprise PDK overlays by module slug."""
+  """Load locked PDK modules, applying enterprise PDK overlays by module slug or role."""
   overlays = pdk_overlays or {}
   loaded: dict[str, Any] = {}
   for role, raw_path in sorted(pdk_refs.items()):
@@ -39,19 +88,7 @@ def _load_pdk_registry(
     elif role in overlays:
       mod_dir = overlays[role]
     else:
-      cand = Path(raw_path)
-      if not cand.is_absolute() and base_dir is not None:
-        rel_cand = (base_dir / cand).resolve()
-        if rel_cand.exists():
-          cand = rel_cand
-        else:
-          # Resolve workspace-relative packages/<pkg>/... cleanly via repo root or parent search
-          for parent in [base_dir, *base_dir.parents]:
-            probe = (parent / cand).resolve()
-            if probe.exists():
-              cand = probe
-              break
-      mod_dir = cand
+      mod_dir = _resolve_pdk_path(raw_path, base_dir)
     loaded[role] = load_pdk_module(mod_dir)
   return loaded
 

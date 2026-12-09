@@ -181,16 +181,17 @@ def run_judge(
   cache_file = cache_dir / f"{cache_key}.json"
   if cache_file.is_file():
     cached = json.loads(cache_file.read_text(encoding="utf-8"))
-    cached["incremental_cache_hits"] = int(cached.get("incremental_cache_hits", 0)) + 1
-    if write_outputs:
-      report_json = resolved_root / project.build / "judge" / "judge-report.json"
-      review_md = resolved_root / project.build / "judge" / "chief-engineer-review.md"
-      write_json(report_json, cached)
-      review_md.parent.mkdir(parents=True, exist_ok=True)
-      review_md.write_text(format_chief_engineer_review_markdown(cached), encoding="utf-8")
-      cached["report_json_path"] = report_json.relative_to(resolved_root).as_posix()
-      cached["review_md_path"] = review_md.relative_to(resolved_root).as_posix()
-    return cached
+    if "derived_bom" in cached:
+      cached["incremental_cache_hits"] = int(cached.get("incremental_cache_hits", 0)) + 1
+      if write_outputs:
+        report_json = resolved_root / project.build / "judge" / "judge-report.json"
+        review_md = resolved_root / project.build / "judge" / "chief-engineer-review.md"
+        write_json(report_json, cached)
+        review_md.parent.mkdir(parents=True, exist_ok=True)
+        review_md.write_text(format_chief_engineer_review_markdown(cached), encoding="utf-8")
+        cached["report_json_path"] = report_json.relative_to(resolved_root).as_posix()
+        cached["review_md_path"] = review_md.relative_to(resolved_root).as_posix()
+      return cached
 
   # 1. Run formal SDL check if src/system.sdl.json exists
   formal_violations: list[dict[str, Any]] = []
@@ -284,6 +285,8 @@ def run_judge(
     "top_bottlenecks": valuation.get("top_bottlenecks", []),
     "sensitivity_hints": valuation.get("sensitivity_hints", []),
     "unsat_core": valuation.get("unsat_core", {}),
+    "derived_bom": valuation.get("derived_bom", []),
+    "applied_cost_quota": overlays.cost_quota,
     "derivation_digest": derivation_digest,
     "design_source": design_source,
     "overlay_digest": overlays.digest(),

@@ -206,6 +206,46 @@ class DatacenterJudgeProvider:
     # Apply enterprise threshold overrides & controlled waivers (preserving raw_status)
     violations = list(res.get("violations") or [])
     unresolved = list(res.get("unresolved") or [])
+    extra_rule_warnings: list[dict[str, Any]] = []
+
+    site = design_doc.get("site_conditions") or design_doc.get("site") or {}
+    domain_res = res.get("domain_results") or {}
+    hyd_pipes = ((domain_res.get("hydraulic_network") or {}).get("pipes") or {}).values()
+    max_dp = max((float(p.get("dp_kpa", 0.0)) for p in hyd_pipes), default=None)
+    elec_buses = ((domain_res.get("electrical_network") or {}).get("buses") or {}).values()
+    max_vdrop = max((float(b.get("v_drop_pct", 0.0)) for b in elec_buses), default=None)
+
+    threshold_observations: list[tuple[str, str, str, float | None, str]] = [
+      ("max_tcs_supply_c", "TRC", "site_conditions.tcs_supply_c",
+       float(site["tcs_supply_c"]) if "tcs_supply_c" in site else None, "degC"),
+      ("max_floor_load_kpa", "SRC", "site_conditions.floor_load_kpa",
+       float(site["floor_load_kpa"]) if "floor_load_kpa" in site else None, "kPa"),
+      ("max_tcs_dp_kpa", "FRC", "hydraulic_network.max_dp_kpa", max_dp, "kPa"),
+      ("max_busway_vdrop_pct", "EEO", "electrical_network.max_vdrop_pct", max_vdrop, "%"),
+    ]
+    for rule_key, domain_name, target_name, observed, unit in threshold_observations:
+      if observed is None or rule_key not in rules:
+        continue
+      spec = rules[rule_key]
+      limit = float(spec["value"])
+      if observed > limit + 1e-9:
+        severity = str(spec.get("severity") or "MANDATORY").upper()
+        rule_id = f"RULE-PROFILE-{rule_key.upper()}"
+        entry = {
+          "rule": rule_id,
+          "domain": domain_name,
+          "target": target_name,
+          "observed": round(observed, 4),
+          "limit": round(limit, 4),
+          "unit": unit,
+          "severity": severity,
+          "message": f"Enterprise rule {rule_key} exceeded: observed {observed:.3f} {unit} > limit {limit:.3f} {unit}.",
+        }
+        if severity == "MANDATORY":
+          violations.append(entry)
+        else:
+          extra_rule_warnings.append(entry)
+
     waiver_map = {w["rule_id"]: w for w in overlays.waivers}
     active_violations = []
     waived_violations = []
@@ -227,7 +267,7 @@ class DatacenterJudgeProvider:
       "waived_violations": waived_violations,
       "applied_rules": rules,
       "design_source": source_metadata,
-      "policy_warnings": compatibility_warnings + list(res.get("policy_warnings") or []),
+      "policy_warnings": compatibility_warnings + extra_rule_warnings + list(res.get("policy_warnings") or []),
     }
 
   def valuate(
@@ -312,4 +352,178 @@ class DatacenterJudgeProvider:
           "message": f"8760h Annual PUE {ann_pue:.4f} > threshold {lim:.4f}.",
         })
     val_res["policy_warnings"] = extra_warnings
+    val_res["derived_bom"] = self._derive_structured_bom(design_doc, overlays, val_input)
     return val_res
+
+  def _derive_structured_bom(
+    self,
+    design_doc: dict[str, Any],
+    overlays: OverlayBundle,
+    val_input: dict[str, Any],
+  ) -> list[dict[str, Any]]:
+    """Derive itemized, provenance-backed BOM lines for downstream quota binding & costing."""
+    import math
+
+    pdk_refs = design_doc.get("pdk_refs") or {}
+    pdk_overlays = overlays.pdk_overlays or {}
+
+    def _pdk_meta(role: str, default_slug: str) -> tuple[str, str]:
+      raw = str(pdk_refs.get(role) or "")
+      ref_slug = Path(raw).name if raw else default_slug
+      if ref_slug in pdk_overlays:
+        return pdk_overlays[ref_slug].name, "novel_overlay"
+      if role in pdk_overlays:
+        return pdk_overlays[role].name, "novel_overlay"
+      if raw and ("pdk-overlays" in raw or "novel" in ref_slug):
+        return ref_slug, "novel_overlay"
+      return ref_slug, "registry"
+
+    it_kw = float(val_input["it_power_kw"])
+    liq_frac = float(val_input["liquid_cooling_fraction"])
+    liq_racks = int(val_input["liquid_racks"])
+    air_racks = int(val_input["air_racks"])
+    total_racks = int(val_input["total_racks"])
+    rack_slug, rack_src = _pdk_meta("rack", "nvidia-gb300-nvl72-rack")
+    cdu_slug, cdu_src = _pdk_meta("cdu", "vertiv-liebert-xdu1350-cdu")
+    chiller_slug, chiller_src = _pdk_meta("chiller", "york-yz-600rt-chiller")
+    tower_slug, tower_src = _pdk_meta("cooling_tower", "bac-fxv-1218-cooling-tower")
+    ups_slug, ups_src = _pdk_meta("ups", "schneider-galaxy-vl-500kw-ups")
+    genset_slug, genset_src = _pdk_meta("genset", "cummins-c2750d5-genset")
+    busway_slug, busway_src = _pdk_meta("busway", "schneider-canalis-ktc1600-busway")
+
+    placements = design_doc.get("placements") or []
+    explicit_cdus = [p for p in placements if str(p.get("category") or "").lower() == "cdu"]
+    cdu_rated_kw = float((design_doc.get("thermal") or {}).get("cdu_rated_kw", 1350.0))
+    if cdu_slug in pdk_overlays or "cdu" in pdk_overlays:
+      cdu_dir = pdk_overlays.get(cdu_slug) or pdk_overlays.get("cdu")
+      if cdu_dir is not None and (cdu_dir / "assets" / "specification.json").is_file():
+        spec = _load_json((cdu_dir / "assets" / "specification.json").read_text(encoding="utf-8"))
+        cdu_rated_kw = float((spec.get("properties") or {}).get("rated_capacity_kw", cdu_rated_kw))
+    cdu_count = len(explicit_cdus) if explicit_cdus else max(2, math.ceil((it_kw * liq_frac) / max(cdu_rated_kw, 1.0)) + 1)
+
+    hyd_pipes = (design_doc.get("hydraulic_network") or {}).get("pipes") or []
+    pipe_len_m = sum(float(p.get("length_m", 0.0)) for p in hyd_pipes)
+    if pipe_len_m <= 0.0:
+      for seg in design_doc.get("pipe_segments_3d") or []:
+        p0 = seg.get("p0_m") or [0.0, 0.0, 0.0]
+        p1 = seg.get("p1_m") or [0.0, 0.0, 0.0]
+        pipe_len_m += math.sqrt(sum((float(a) - float(b)) ** 2 for a, b in zip(p0, p1)))
+    if pipe_len_m <= 0.0:
+      pipe_len_m = round(max(40.0, total_racks * 3.5), 2)
+
+    busway_len_m = round(max(18.0, total_racks * 1.8), 2)
+    pwr_factor = 2.0 if str(val_input.get("power_redundancy", "2N")) == "2N" else 1.25
+
+    bom: list[dict[str, Any]] = [
+      {
+        "item_id": "BOM-RACK-LIQ",
+        "category": "liquid_rack",
+        "name": f"液冷高密算力机柜 ({rack_slug})",
+        "pdk_slug": rack_slug,
+        "pdk_source": rack_src,
+        "quantity": liq_racks,
+        "unit": "台",
+        "rated_power_kw": round(it_kw / max(liq_racks, 1), 2),
+        "source_locator": "derived-design.json#racks",
+      },
+      {
+        "item_id": "BOM-CDU",
+        "category": "cdu_unit",
+        "name": f"液冷冷却分配单元 CDU ({cdu_slug})",
+        "pdk_slug": cdu_slug,
+        "pdk_source": cdu_src,
+        "quantity": cdu_count,
+        "unit": "台",
+        "rated_power_kw": round(cdu_rated_kw, 2),
+        "source_locator": "derived-design.json#placements[category=cdu]",
+      },
+      {
+        "item_id": "BOM-CHILLER",
+        "category": "chiller_plant",
+        "name": f"磁悬浮变频冷水机组 ({chiller_slug})",
+        "pdk_slug": chiller_slug,
+        "pdk_source": chiller_src,
+        "quantity": round(it_kw * 1.15, 2),
+        "unit": "kW",
+        "source_locator": "derived-design.json#racks(total_it_kw*1.15)",
+      },
+      {
+        "item_id": "BOM-TOWER",
+        "category": "cooling_tower",
+        "name": f"闭式冷却塔 ({tower_slug})",
+        "pdk_slug": tower_slug,
+        "pdk_source": tower_src,
+        "quantity": round(it_kw * 1.25, 2),
+        "unit": "kW",
+        "source_locator": "derived-design.json#racks(total_it_kw*1.25)",
+      },
+      {
+        "item_id": "BOM-UPS",
+        "category": "ups_system",
+        "name": f"模块化 UPS / 直流供电系统 ({ups_slug})",
+        "pdk_slug": ups_slug,
+        "pdk_source": ups_src,
+        "quantity": round(it_kw * pwr_factor, 2),
+        "unit": "kW",
+        "source_locator": "derived-design.json#electrical_network",
+      },
+      {
+        "item_id": "BOM-GENSET",
+        "category": "genset_backup",
+        "name": f"备用柴油发电机组 ({genset_slug})",
+        "pdk_slug": genset_slug,
+        "pdk_source": genset_src,
+        "quantity": round(it_kw * 1.35, 2),
+        "unit": "kW",
+        "source_locator": "derived-design.json#racks(total_it_kw*1.35)",
+      },
+      {
+        "item_id": "BOM-PIPE-TCS",
+        "category": "pipe_dn200",
+        "name": "TCS 液冷环网主管道 (DN200/DN125)",
+        "pdk_slug": "tcs-stainless-piping",
+        "pdk_source": "registry",
+        "quantity": round(pipe_len_m, 2),
+        "unit": "m",
+        "source_locator": "derived-design.json#hydraulic_network.pipes",
+      },
+      {
+        "item_id": "BOM-BUSWAY",
+        "category": "busway_distribution",
+        "name": f"铜导体密集型母线槽 ({busway_slug})",
+        "pdk_slug": busway_slug,
+        "pdk_source": busway_src,
+        "quantity": busway_len_m,
+        "unit": "m",
+        "source_locator": "derived-design.json#electrical_network.branches",
+      },
+    ]
+    if air_racks > 0:
+      bom.append({
+        "item_id": "BOM-RACK-AIR",
+        "category": "air_rack",
+        "name": "风冷通用/网络机柜",
+        "pdk_slug": "standard-air-rack",
+        "pdk_source": "registry",
+        "quantity": air_racks,
+        "unit": "台",
+        "source_locator": "derived-design.json#air_rack_count",
+      })
+    for key, cat, label in (
+      ("copper_links", "copper_link", "高速铜缆直连 DAC"),
+      ("aoc_links", "aoc_link", "有源光缆 AOC"),
+      ("optical_links", "optical_link", "高速光模块/光纤链路"),
+    ):
+      qty = int(val_input.get(key, 0))
+      if qty > 0:
+        bom.append({
+          "item_id": f"BOM-IC-{cat.upper()}",
+          "category": cat,
+          "name": label,
+          "pdk_slug": cat,
+          "pdk_source": "registry",
+          "quantity": qty,
+          "unit": "条",
+          "source_locator": f"derived-design.json#interconnect_summary.{key}",
+        })
+    return bom
