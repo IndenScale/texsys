@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 export const studioPath = "src/texsys/assets/studio";
 const catalogPath = `${studioPath}/messages.ts`;
 const bundledContributions = readdirSync(resolve(root, "packages"))
-  .filter((name) => /^(?:studio-.+|.+-graphics)$/.test(name))
+  .filter((name) => /^(?:studio-.+|hvac)$/.test(name))
   .map((name) => `packages/${name}/src/*/assets/**/*`);
 const sourcePatterns = [`${studioPath}/**/*`, ...bundledContributions];
 const displayFields = new Set([
@@ -57,9 +57,9 @@ const technicalCopy = new Map([
     ],
   ],
   ["packages/studio-hvac/src/texsys_studio_hvac/assets/workbench.tsx", ["s ·"]],
-  ["packages/hvac-graphics/src/texsys_hvac_graphics/assets/graphics.tsx", ["°C"]],
-  ["packages/hvac-graphics/src/texsys_hvac_graphics/assets/simulation.tsx", ["°C", "s"]],
-  ["packages/hvac-graphics/src/texsys_hvac_graphics/assets/viewer.tsx", ["TexSys"]],
+  ["packages/hvac/src/texsys_hvac/assets/graphics.tsx", ["°C"]],
+  ["packages/hvac/src/texsys_hvac/assets/simulation.tsx", ["°C", "s"]],
+  ["packages/hvac/src/texsys_hvac/assets/viewer.tsx", ["TexSys"]],
 ]);
 
 function sourceFile(file, text = readFileSync(resolve(root, file), "utf8")) {

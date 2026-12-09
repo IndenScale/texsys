@@ -63,24 +63,23 @@ def main():
 
   # Only public capability code is published. Each project's physical inputs stay local.
   shutil.copytree(REPO / "packages", author, ignore=shutil.ignore_patterns("build", "__pycache__", "*.egg-info", "node_modules"))
-  cli("package", "publish", author / "hvac-checks", "--registry", registry)
-  cli("package", "publish", author / "hvac-dynamics", "--registry", registry)
+  cli("package", "publish", author / "hvac", "--registry", registry)
   releases = cli("package", "list", "--registry", registry, json_result=True)
   for release in releases["packages"]:
     detail = cli("package", "show", release["name"], "--version", release["version"], "--registry", registry, json_result=True)
     assert not any(item["path"].startswith(("reviews/", "build/", "refs/")) for item in detail["files"])
 
   # Prepare a second version only in the disposable author's copy, then remove the author.
-  v2 = author / "hvac-dynamics"
+  v2 = author / "hvac"
   manifest = tomlkit.parse((v2 / "texsys.toml").read_text())
-  manifest["project"]["version"] = "0.1.1"
+  manifest["project"]["version"] = "0.2.1"
   manifest["package"]["description"] += "（包升级机制验收版本；物理方程保持相同）"
   (v2 / "texsys.toml").write_text(tomlkit.dumps(manifest))
   pyproject = tomlkit.parse((v2 / "pyproject.toml").read_text())
-  pyproject["project"]["version"] = "0.1.1"
+  pyproject["project"]["version"] = "0.2.1"
   (v2 / "pyproject.toml").write_text(tomlkit.dumps(pyproject))
-  entry = v2 / "src/texsys_hvac_dynamics/__init__.py"
-  entry.write_text(entry.read_text().replace('version = "0.1.0"', 'version = "0.1.1"'))
+  entry = v2 / "src/texsys_hvac/__init__.py"
+  entry.write_text(entry.read_text().replace('version = "0.2.0"', 'version = "0.2.1"'))
   cli("package", "publish", v2, "--registry", registry)
   shutil.rmtree(author)
   assert not author.exists()
@@ -90,8 +89,7 @@ def main():
     cli("init", project=project)
     for directory in ("src", "assets"):
       shutil.copytree(REPO / "examples/hvac-dynamic-station" / directory, project / directory, dirs_exist_ok=True)
-    cli("add", "hvac-checks", "--version", "0.1.0", "--registry", registry, project=project)
-    cli("add", "hvac-dynamics", "--version", "0.1.0", "--registry", registry, project=project)
+    cli("add", "hvac", "--version", "0.2.0", "--registry", registry, project=project)
     # Prove a clean build can be restored after author removal.
     shutil.rmtree(project / "build")
     cli("sync", project=project)
@@ -106,14 +104,14 @@ def main():
   failed = cli("engineering", "run", "hvac:capacity-change", project=b, expected=1, json_result=True)
   assert baseline["result"]["assessment"] == "pass" and failed["result"]["assessment"] == "fail"
   assert baseline["toolchain_digest"] == failed["toolchain_digest"]
-  test_a = cli("package", "test", "hvac-dynamics", project=a, json_result=True)
-  test_b = cli("package", "test", "hvac-checks", project=b, json_result=True)
+  test_a = cli("package", "test", "hvac", project=a, json_result=True)
+  test_b = cli("package", "test", "hvac", project=b, json_result=True)
   assert test_a["status"] == test_b["status"] == "pass"
   before_a = (a / "texsys.lock").read_bytes()
   before_b = (b / "texsys.lock").read_bytes()
   cli("sync", project=a)
-  assert (a / "texsys.lock").read_bytes() == before_a  # v0.1.1 exists, sync keeps v0.1.0.
-  cli("add", "hvac-dynamics", "--version", "0.1.1", "--registry", registry, project=a)
+  assert (a / "texsys.lock").read_bytes() == before_a  # v0.2.1 exists, sync keeps v0.2.0.
+  cli("add", "hvac", "--version", "0.2.1", "--registry", registry, project=a)
   stale = inspect(a)
   assert stale["latest"]["run_id"] == baseline["run_id"]
   assert stale["latest"]["freshness"] != "current" and not stale["latest"]["current"]
@@ -127,7 +125,7 @@ def main():
   # its private implementation dependencies into the engineering process.
   studio_checks = []
   with studio_probe() as studio:
-    for project, expected_version in ((a, "0.1.1"), (b, "0.1.0")):
+    for project, expected_version in ((a, "0.2.1"), (b, "0.2.0")):
       state = studio(project, "domain.state", query={"summary": "1"})
       job = studio(project, "domain.submitJob", body={"plugin": "texsys:hvac", "action": "check", "options": {},
                                                      "revision": state["project"]["revision"]})
@@ -140,7 +138,7 @@ def main():
         time.sleep(.05)
       assert current["state"] == "completed", current
       response = current["result"]
-      runtime = next(item for item in response["runtime"] if item["name"] == "hvac-dynamics")
+      runtime = next(item for item in response["runtime"] if item["name"] == "hvac")
       assert runtime["version"] == expected_version
       assert response["status"] == "pass"
       studio_checks.append({"project": project.name, "job_id": job["id"], "status": response["status"],
@@ -154,7 +152,7 @@ def main():
     cli("check", project=b)
   finally:
     offline_registry.rename(registry)
-  cli("add", "hvac-dynamics", "--version", "0.1.0", "--registry", registry, project=a)
+  cli("add", "hvac", "--version", "0.2.0", "--registry", registry, project=a)
   restored = cli("engineering", "run", "hvac:capacity-change", project=a, json_result=True)
   assert restored["result"]["assessment"] == "pass"
   assert restored["toolchain_digest"] == baseline["toolchain_digest"]

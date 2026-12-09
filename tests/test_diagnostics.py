@@ -198,13 +198,13 @@ def test_tier3_drc_signoff_projects_dual_anchored_diagnostics_to_ir(tmp_path: Pa
 def test_tier2_hvac_linter_diagnostics_on_invalid_hvac_json(tmp_path: Path) -> None:
   _init_minimal_project(tmp_path)
   repo_root = Path(__file__).resolve().parents[1]
-  linter_pkg = repo_root / "packages" / "hvac-linter"
+  hvac_pkg = repo_root / "packages" / "hvac"
   (tmp_path / "texsys.toml").write_text(
     'schema_version = 1\n\n[project]\nname = "hvac-diag"\n\n[layout]\nsource = "src"\nassets = "assets"\nbuild = "build"\n\n'
-    f'[dependencies]\nhvac-linter = {{ path = "{linter_pkg.as_posix()}", version = "0.1.0" }}\n',
+    f'[dependencies]\nhvac = {{ path = "{hvac_pkg.as_posix()}", version = "0.2.0" }}\n',
     encoding="utf-8",
   )
-  # Sync lock so project_packages loads hvac-linter cleanly.
+  # Sync lock so project_packages loads hvac cleanly.
   lock_res = runner.invoke(app, ["lock", "-p", str(tmp_path)])
   assert lock_res.exit_code == 0, lock_res.stdout + lock_res.stderr
   sync_res = runner.invoke(app, ["sync", "-p", str(tmp_path)])

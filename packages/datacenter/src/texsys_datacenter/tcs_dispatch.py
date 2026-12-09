@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from texsys_hvac_dynamics.facility_hydraulics import dispatch_heat, retain_dispatch
+from texsys_hvac.dynamics.facility_hydraulics import dispatch_heat, retain_dispatch
 
 
 @dataclass(frozen=True)

@@ -11,9 +11,9 @@ from texsys_bom.contracts import PROFILES, select_scope, validate_item
 from texsys_bom.contracts import BomContract
 from texsys_bom.projection import project_bom
 from texsys_hvac_equipment.domain import domain_path, equipment_families, load_system
-from texsys_hvac_bom.rules import HVAC_CONTRACT
-from texsys_hvac_dynamics import has_physics
-from texsys_hvac_dynamics.domain import PhysicsUnresolved, compile_model
+from texsys_hvac.bom.rules import HVAC_CONTRACT
+from texsys_hvac.dynamics import has_physics
+from texsys_hvac.dynamics.domain import PhysicsUnresolved, compile_model
 
 
 def _validate_v2(document: Any) -> dict[str, Any]:

@@ -6,7 +6,7 @@ from math import dist, isclose
 from pxr import Gf, Sdf, Usd, UsdGeom
 
 from texsys.usd_brep import _prim_name
-from texsys_hvac_dynamics.air_ducts import DuctSection, duct_record
+from texsys_hvac.dynamics.air_ducts import DuctSection, duct_record
 
 from .fws_branches import _box_gap
 from .tcs import _read

@@ -10,7 +10,7 @@ from texsys.layouts import load_project_layout
 from texsys.library import library_entries
 from texsys.sdl_catalog import read_sdl_catalog
 from texsys_electrical import evaluate_power
-from texsys_hvac_dynamics.hybrid import CduRating, LiquidLoop, split_it_heat
+from texsys_hvac.dynamics.hybrid import CduRating, LiquidLoop, split_it_heat
 
 from .tcs import prepare_tcs, tcs_solver
 

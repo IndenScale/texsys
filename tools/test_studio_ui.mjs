@@ -27,9 +27,7 @@ function load(source, dependencies = {}, fixture) {
   module._compile(result.outputFiles[0].text, filename);
   return module.exports;
 }
-const { assertionLocation } = load(
-  "packages/hvac-graphics/src/texsys_hvac_graphics/assets/analysis.ts",
-);
+const { assertionLocation } = load("packages/hvac/src/texsys_hvac/assets/analysis.ts");
 const { bindingValue, instanceFromRef, issuesFor, modelObjects, sourceObjectLine } = load(
   "packages/studio-hvac/src/texsys_studio_hvac/assets/model.ts",
 );
@@ -2976,7 +2974,10 @@ test("DesignExplorer defaults to Macro/Cell/Device sections, switches via card t
   const prevEvent = globalThis.Event;
   globalThis.window = dom.window;
   globalThis.document = dom.window.document;
-  Object.defineProperty(globalThis, "navigator", { value: dom.window.navigator, configurable: true });
+  Object.defineProperty(globalThis, "navigator", {
+    value: dom.window.navigator,
+    configurable: true,
+  });
   globalThis.HTMLElement = dom.window.HTMLElement;
   globalThis.SVGElement = dom.window.SVGElement;
   globalThis.Event = dom.window.Event;
@@ -3009,7 +3010,12 @@ test("DesignExplorer defaults to Macro/Cell/Device sections, switches via card t
           name: "Pod",
           file: "src/system.sdl.json",
           instances: [
-            { name: "SRV-1", type: "Server", definition: "src/system.sdl.json#Server", parameters: {} },
+            {
+              name: "SRV-1",
+              type: "Server",
+              definition: "src/system.sdl.json#Server",
+              parameters: {},
+            },
           ],
           ports: {},
           behavior: null,
@@ -3033,8 +3039,20 @@ test("DesignExplorer defaults to Macro/Cell/Device sections, switches via card t
         },
       },
       library: [
-        { definition: "src/system.sdl.json#Pod", kind: "cells", owner: null, folder: null, tags: {} },
-        { definition: "src/system.sdl.json#Cdu", kind: "devices", owner: null, folder: null, tags: {} },
+        {
+          definition: "src/system.sdl.json#Pod",
+          kind: "cells",
+          owner: null,
+          folder: null,
+          tags: {},
+        },
+        {
+          definition: "src/system.sdl.json#Cdu",
+          kind: "devices",
+          owner: null,
+          folder: null,
+          tags: {},
+        },
       ],
       diagnostics: [],
       tag_errors: [],
@@ -3129,7 +3147,10 @@ test("DesignExplorer defaults to Macro/Cell/Device sections, switches via card t
     ];
     const total = 400 + 3 * SIDE_PANE_HEADER_HEIGHT;
     assert.deepEqual(distributePaneHeights(panes, total, {}), [100, 0, 300]);
-    assert.deepEqual(distributePaneHeights(panes, total, { macro: 200, device: 200 }), [200, 0, 200]);
+    assert.deepEqual(
+      distributePaneHeights(panes, total, { macro: 200, device: 200 }),
+      [200, 0, 200],
+    );
 
     // Fixed-height + preferred-height + flexible pane distribution (Explorer / SCM contract)
     const mixedPanes = [
@@ -3422,7 +3443,10 @@ test("WorkbenchBottomPanel uses three-dot tab overflow and collapses right contr
     const problemsItem = [...document.querySelectorAll('[role^="menuitem"]')].find((el) =>
       el.textContent.includes("问题"),
     );
-    assert.ok(problemsItem, "left three-dot menu should list all panel tabs when all tabs overflow");
+    assert.ok(
+      problemsItem,
+      "left three-dot menu should list all panel tabs when all tabs overflow",
+    );
     await act(async () => problemsItem.click());
     assert.equal(currentTab, "problems");
 
@@ -3443,7 +3467,9 @@ test("WorkbenchBottomPanel uses three-dot tab overflow and collapses right contr
 });
 
 test("terminal hover card position clamps to viewport, flips above near bottom, and avoids sidebar clipping", () => {
-  const { computeTerminalHoverCardPosition } = load("src/texsys/assets/studio/bottomPanelLayout.ts");
+  const { computeTerminalHoverCardPosition } = load(
+    "src/texsys/assets/studio/bottomPanelLayout.ts",
+  );
 
   // Sidebar row on right edge of 1200x800 window (180px wide sidebar, 260px wide card)
   const sidebarBelow = computeTerminalHoverCardPosition({

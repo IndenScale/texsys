@@ -264,14 +264,14 @@ def test_same_ide_executes_two_project_solver_versions_without_host_imports(tmp_
   monkeypatch.setenv("TEXSYS_CACHE_DIR", str(tmp_path / "cache"))
   registry = tmp_path / "registry"
   projects = []
-  for version in ("0.1.0", "0.1.1"):
+  for version in ("0.2.0", "0.2.1"):
     author = tmp_path / f"author-{version}"
-    shutil.copytree(ROOT / "packages/hvac-dynamics", author,
-                    ignore=shutil.ignore_patterns("build", "__pycache__", "*.egg-info"))
-    for relative in ("texsys.toml", "pyproject.toml", "src/texsys_hvac_dynamics/__init__.py"):
+    shutil.copytree(ROOT / "packages", author,
+                    ignore=shutil.ignore_patterns("build", "__pycache__", "*.egg-info", "node_modules"))
+    for relative in ("hvac/texsys.toml", "hvac/pyproject.toml", "hvac/src/texsys_hvac/__init__.py"):
       file = author / relative
-      file.write_text(file.read_text().replace('version = "0.1.0"', f'version = "{version}"'))
-    publish_package(author, registry)
+      file.write_text(file.read_text().replace('version = "0.2.0"', f'version = "{version}"', 1))
+    publish_package(author / "hvac", registry)
     shutil.rmtree(author)
     root = tmp_path / f"project-{version}"
     shutil.copytree(ROOT / "examples/hvac-dynamic-station", root,
@@ -284,10 +284,10 @@ source = "src"
 assets = "assets"
 build = "build"
 ''')
-    add_registry_dependency(root, "hvac-dynamics", version, registry)
+    add_registry_dependency(root, "hvac", version, registry)
     projects.append(root)
   snapshots = []
-  for root, version in zip(projects, ("0.1.0", "0.1.1")):
+  for root, version in zip(projects, ("0.2.0", "0.2.1")):
     runtime = StudioRuntime(root)
     try:
       assert {item["id"] for item in runtime.state()["plugins"]} == {"texsys:hvac", "texsys:rack-planner"}
@@ -298,8 +298,9 @@ build = "build"
       assert finished["state"] == "completed", finished
       assert finished["result"]["status"] == "pass", finished
       executed = finished["result"]["runtime"]
-      assert [(item["name"], item["version"]) for item in executed] == [("hvac-dynamics", version)]
-      snapshots.append(executed[0]["digest"])
+      hvac_runtime = next(item for item in executed if item["name"] == "hvac")
+      assert hvac_runtime["version"] == version
+      snapshots.append(hvac_runtime["digest"])
     finally:
       runtime.close()
   assert snapshots[0] != snapshots[1]

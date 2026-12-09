@@ -6,7 +6,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from texsys.formal import _load_json
-from texsys_hvac_dynamics.ride_through import RoomRideThrough, ThermalInterval, ThermalNode
+from texsys_hvac.dynamics.ride_through import RoomRideThrough, ThermalInterval, ThermalNode
 
 from .fws import BuildingWater
 from .unit import _number

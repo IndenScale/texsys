@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texsys-hvac"
+version = "0.2.0"
+description = "Unified HVAC engineering capability package: static rules, formatting, checks, target BOM, schematics, and coupled thermal-hydraulic dynamics"
+requires-python = ">=3.11"
+dependencies = [
+  "scipy>=1.15,<2",
+  "texsys",
+  "texsys-bom",
+  "texsys-diagram",
+  "texsys-hvac-equipment",
+]
+
+[project.scripts]
+hvac-check-bom = "texsys_hvac.bom.checker:main"
+
+[project.entry-points."texsys.packages"]
+hvac = "texsys_hvac:package"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+texsys_hvac = ["assets/*"]
+
+[tool.uv.sources]
+texsys = { workspace = true }
+texsys-bom = { workspace = true }
+texsys-diagram = { workspace = true }
+texsys-hvac-equipment = { workspace = true }

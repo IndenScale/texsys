@@ -7,7 +7,7 @@ from pathlib import Path
 
 from texsys.formal import _load_json
 from texsys.usd_brep import _prim_name
-from texsys_hvac_dynamics.facility_distribution import FacilityDistribution
+from texsys_hvac.dynamics.facility_distribution import FacilityDistribution
 
 from .architecture import read_architecture
 from .fire import _drain_routes, _water_routes

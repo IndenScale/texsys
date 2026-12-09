@@ -4,8 +4,8 @@ import csv
 
 from texsys.evidence import file_digest
 from texsys.targets import TargetResult
-from texsys_hvac_dynamics.hydraulics import pipe_loss
-from texsys_hvac_dynamics.tower_water import TowerWater
+from texsys_hvac.dynamics.hydraulics import pipe_loss
+from texsys_hvac.dynamics.tower_water import TowerWater
 
 from .cw_study import MODEL as CW
 from .spatial_design import MODELS, artifact, missing_input, model_report, number, read_versioned, source_path, staged_json

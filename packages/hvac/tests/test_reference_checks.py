@@ -3,7 +3,7 @@
 import pytest
 
 from texsys.solver import Stimulus
-from texsys_hvac_checks import DesignCheckSolver
+from texsys_hvac.checks import DesignCheckSolver
 from texsys_hvac_equipment.domain import Equipment, HvacSystem
 
 

@@ -5,7 +5,7 @@ from math import dist, hypot, pi, sqrt
 
 from texsys.evidence import file_digest
 from texsys.targets import TargetResult
-from texsys_hvac_dynamics.hydraulics import pump_head_m
+from texsys_hvac.dynamics.hydraulics import pump_head_m
 
 from .electrical import MODEL as POWER
 from .facility_power_study import STUDY as FACILITY

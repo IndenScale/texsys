@@ -504,7 +504,7 @@ def collect_tier1_diagnostics(
 
 
 def collect_tier2_diagnostics(root: Path) -> list[EngineeringDiagnostic]:
-  """Tier 2: Lightweight static capability package rules (e.g. hvac-linter, static GRC/EEO-RC/DRC)."""
+  """Tier 2: Lightweight static capability package rules (e.g. hvac, static GRC/EEO-RC/DRC)."""
   root = root.expanduser().resolve()
   try:
     project = inspect_project(root)

@@ -8,7 +8,7 @@ from scipy.optimize import brentq
 
 from texsys.evidence import file_digest
 from texsys.targets import TargetResult
-from texsys_hvac_dynamics.hydraulics import pipe_loss
+from texsys_hvac.dynamics.hydraulics import pipe_loss
 
 from .checks import load_design
 from .fws_network_study import _rated

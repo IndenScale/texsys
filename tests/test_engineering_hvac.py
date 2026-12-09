@@ -107,9 +107,9 @@ def test_actual_scenario_cannot_silently_change_declared_review_scope(station, c
   elif change == "different-control":
     scenario["signals"]["ColdStation.CH-01.setpoint_c"]["points"][0][1] = 6
   else:
-    from texsys_hvac_dynamics.domain import compile_model
-    from texsys_hvac_dynamics.scenario import load_scenario
-    from texsys_hvac_dynamics.thermal import ThermalNetwork
+    from texsys_hvac.dynamics.domain import compile_model
+    from texsys_hvac.dynamics.scenario import load_scenario
+    from texsys_hvac.dynamics.thermal import ThermalNetwork
     model = compile_model(station)
     network = ThermalNetwork(model, load_scenario(path, model))
     initial, _ = network.initialize()

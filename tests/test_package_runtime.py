@@ -259,7 +259,7 @@ plugins,errors=discover_plugins()
 after=project_packages(Path(sys.argv[1]), installed=unexpected, locked_only=False)
 print(json.dumps({"before":[p.name for p in before],"after":[p.name for p in after],
                   "plugins":list(plugins),"errors":errors,
-                  "solver_imported":any(name.startswith("texsys_hvac_dynamics") for name in sys.modules)}))
+                  "solver_imported":any(name.startswith("texsys_hvac.dynamics") for name in sys.modules)}))
 '''
   result = json.loads(_python(script, root).stdout)
   assert result == {"before": [], "after": [], "plugins": ["texsys:hvac", "texsys:rack-planner"], "errors": [], "solver_imported": False}

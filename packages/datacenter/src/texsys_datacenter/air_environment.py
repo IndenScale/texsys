@@ -6,7 +6,7 @@ from pathlib import Path
 from texsys.evidence import canonical_digest
 from texsys.formal import _load_json
 from texsys.usd_brep import _prim_name
-from texsys_hvac_dynamics.room_airflow import RackAirflow, SharedAirBranch, SupplyAirflow, room_airflow
+from texsys_hvac.dynamics.room_airflow import RackAirflow, SharedAirBranch, SupplyAirflow, room_airflow
 from texsys_structure.openings import PlanRect
 
 from .unit import _identifiers, _number

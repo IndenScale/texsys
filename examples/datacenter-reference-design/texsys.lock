@@ -24,9 +24,9 @@ name = "datacenter-reference"
 version = "0.32.0"
 source = "path"
 path = "../../packages/datacenter-reference"
-digest = "sha256:a8fc73f7e31664a0ba106eeab6a1403e0ffc2403849b58e96fd8b84d658ebe1b"
+digest = "sha256:4610a1ad41f16d1649434298cef078cc1f9c07cab0b34c4f34315cecf737eac6"
 direct = true
-dependencies = ["architecture", "bom", "electrical", "hvac-dynamics", "hvac-equipment", "ocp-pdk", "spatial", "structure"]
+dependencies = ["architecture", "bom", "electrical", "hvac", "hvac-equipment", "ocp-pdk", "spatial", "structure"]
 
 [[packages]]
 name = "diagram"
@@ -47,13 +47,13 @@ direct = false
 dependencies = []
 
 [[packages]]
-name = "hvac-dynamics"
-version = "0.1.0"
+name = "hvac"
+version = "0.2.0"
 source = "path"
-path = "../../packages/hvac-dynamics"
-digest = "sha256:f126490de5954a7d0037c61cc6300bc7ec2e3484f5a22ac47f9c1e03b0ad4db8"
+path = "../../packages/hvac"
+digest = "sha256:15ff454f8e88b662e69d6a737fc6c894ac28832f3aa4a26ae3d8c231252fce89"
 direct = false
-dependencies = []
+dependencies = ["bom", "diagram", "hvac-equipment"]
 
 [[packages]]
 name = "hvac-equipment"

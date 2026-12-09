@@ -5,10 +5,10 @@ import math
 
 import pytest
 
-from texsys_hvac_dynamics.domain import Branch, Component, Parameter, PhysicalModel
-from texsys_hvac_dynamics.hydraulics import HydraulicNetwork, pipe_loss
-from texsys_hvac_dynamics.scenario import Scenario, Signal
-from texsys_hvac_dynamics.thermal import ThermalNetwork
+from texsys_hvac.dynamics.domain import Branch, Component, Parameter, PhysicalModel
+from texsys_hvac.dynamics.hydraulics import HydraulicNetwork, pipe_loss
+from texsys_hvac.dynamics.scenario import Scenario, Signal
+from texsys_hvac.dynamics.thermal import ThermalNetwork
 
 
 def params(values):

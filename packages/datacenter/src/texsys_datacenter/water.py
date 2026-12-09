@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from texsys.formal import _load_json
-from texsys_hvac_dynamics.tower_water import TowerWater
+from texsys_hvac.dynamics.tower_water import TowerWater
 from texsys_plumbing.makeup import MakeupNetwork, Treatment, WaterSource
 
 from .fws import BuildingWater

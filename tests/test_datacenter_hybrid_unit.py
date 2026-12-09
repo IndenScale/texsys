@@ -9,8 +9,8 @@ from cli_process import ProjectCliRunner
 from project_process import build_project as build, check_project, checkout_cached_example
 from texsys.usd_brep import _prim_name
 from texsys_electrical.protection import Breaker, CircuitSection, FaultSource, Impedance, SourceCondition, check_radial_fault
-from texsys_hvac_dynamics.facility_hydraulics import FacilityWaterHydraulics
-from texsys_hvac_dynamics.facility_water import FacilityWaterNetwork
+from texsys_hvac.dynamics.facility_hydraulics import FacilityWaterHydraulics
+from texsys_hvac.dynamics.facility_water import FacilityWaterNetwork
 from texsys_structure.beam import simple_beam
 
 
@@ -1408,7 +1408,7 @@ def test_fws_branch_failures_redispatch_without_masking_local_shortages(hybrid_u
 
 
 def test_room_airflow_conserves_heat_with_bypass_and_hot_recirculation():
-  from texsys_hvac_dynamics.room_airflow import RackAirflow, SupplyAirflow, room_airflow
+  from texsys_hvac.dynamics.room_airflow import RackAirflow, SupplyAirflow, room_airflow
 
   racks = {"Rack-A": RackAirflow(2, 8), "Rack-B": RackAirflow(2, 8)}
   basis = {"density_kg_m3": 1, "cp_kj_kgk": 1, "supply_c": 20, "other_room_kw": 0, "dew_point_c": 10}

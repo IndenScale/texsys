@@ -11,7 +11,7 @@ dependencies = [
     "texsys",
     "texsys-bom",
     "texsys-electrical",
-    "texsys-hvac-dynamics",
+    "texsys-hvac",
     "texsys-spatial",
     "texsys-structure",
     "numpy>=1.26,<3",
@@ -30,6 +30,6 @@ where = ["src"]
 texsys = { workspace = true }
 texsys-bom = { workspace = true }
 texsys-electrical = { workspace = true }
-texsys-hvac-dynamics = { workspace = true }
+texsys-hvac = { workspace = true }
 texsys-spatial = { workspace = true }
 texsys-structure = { workspace = true }

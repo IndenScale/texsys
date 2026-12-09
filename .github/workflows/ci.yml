@@ -72,7 +72,7 @@ jobs:
 
       - name: Check TypeScript
         run: |
-          node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck packages/hvac-graphics/src/texsys_hvac_graphics/assets/*.ts packages/hvac-graphics/src/texsys_hvac_graphics/assets/*.tsx
+          node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck packages/hvac/src/texsys_hvac/assets/*.ts packages/hvac/src/texsys_hvac/assets/*.tsx
           node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck src/texsys/assets/studio/*.ts src/texsys/assets/studio/*.tsx src/texsys/assets/studio/agent/*.tsx desktop/renderer/init.ts desktop/preload.ts packages/studio-*/src/*/assets/*.tsx
 
       - name: Verify public examples

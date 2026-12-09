@@ -4,8 +4,8 @@ from collections import defaultdict
 from pathlib import Path
 
 from texsys.formal import _load_json
-from texsys_hvac_dynamics.facility_hydraulics import FacilityWaterHydraulics
-from texsys_hvac_dynamics.facility_water import FacilityWaterNetwork
+from texsys_hvac.dynamics.facility_hydraulics import FacilityWaterHydraulics
+from texsys_hvac.dynamics.facility_water import FacilityWaterNetwork
 
 from .fws_branches import FwsBranches
 from .unit import _identifiers

@@ -5,7 +5,7 @@ from cli_process import ProjectCliRunner
 
 from test_hvac_bom import copied_project
 from texsys.cli import app
-from texsys_hvac_bom.compare import compare_documents
+from texsys_hvac.bom.compare import compare_documents
 
 runner = ProjectCliRunner()
 

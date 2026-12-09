@@ -7,8 +7,8 @@ from scipy.optimize import brentq
 
 from texsys.evidence import file_digest
 from texsys.targets import TargetResult
-from texsys_hvac_dynamics.facility_hydraulics import EquipmentLoss, PipeHydraulics
-from texsys_hvac_dynamics.hydraulics import pipe_loss, pump_head_m
+from texsys_hvac.dynamics.facility_hydraulics import EquipmentLoss, PipeHydraulics
+from texsys_hvac.dynamics.hydraulics import pipe_loss, pump_head_m
 
 from .checks import load_design
 from .fws_buffers import buffer_schedule

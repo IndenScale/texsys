@@ -352,9 +352,9 @@ def test_compile_sdl_hybrid_system_end_to_end_and_parameter_change(tmp_path: Pat
 
 
 def test_hvac_dynamics_closed_loop_pid_and_mpc_conserve_energy():
-  from texsys_hvac_dynamics.domain import compile_model
-  from texsys_hvac_dynamics.scenario import load_scenario
-  from texsys_hvac_dynamics.thermal import ThermalNetwork
+  from texsys_hvac.dynamics.domain import compile_model
+  from texsys_hvac.dynamics.scenario import load_scenario
+  from texsys_hvac.dynamics.thermal import ThermalNetwork
   example = ROOT / "examples/hvac-dynamic-station"
   model = compile_model(example)
   for sc_name in ("closed-loop-pid", "closed-loop-mpc"):
@@ -367,7 +367,7 @@ def test_hvac_dynamics_closed_loop_pid_and_mpc_conserve_energy():
 
 
 def test_hvac_dynamics_accepts_sdl_control_components(tmp_path: Path):
-  from texsys_hvac_dynamics.domain import compile_model
+  from texsys_hvac.dynamics.domain import compile_model
   root = tmp_path / "station"
   shutil.copytree(ROOT / "examples/hvac-dynamic-station", root, ignore=shutil.ignore_patterns("build"))
   (root / "build").mkdir()

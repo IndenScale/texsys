@@ -4,7 +4,7 @@ import fs from "node:fs";
 import Module from "node:module";
 import esbuild from "esbuild-wasm";
 
-const source = "packages/hvac-graphics/src/texsys_hvac_graphics/assets/symbols.ts";
+const source = "packages/hvac/src/texsys_hvac/assets/symbols.ts";
 const compiled = esbuild.transformSync(fs.readFileSync(source, "utf8"), {
   loader: "ts",
   format: "cjs",

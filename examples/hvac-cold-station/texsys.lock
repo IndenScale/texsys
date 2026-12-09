@@ -1,5 +1,5 @@
 schema_version = 1
-manifest_digest = "sha256:814a7a5b29306dd73cd87d6575fe1e7baeea8b52dae4eb0e2127e5576e6cab75"
+manifest_digest = "sha256:1bc6acaa1649c78596efd90b237fe87aaa59542b8528c2e92e756fdc896161ea"
 
 [[packages]]
 name = "bom"
@@ -11,31 +11,22 @@ direct = false
 dependencies = []
 
 [[packages]]
-name = "hvac-bom"
-version = "0.1.0"
+name = "diagram"
+version = "0.2.0"
 source = "path"
-path = "../../packages/hvac-bom"
-digest = "sha256:0d973101dfd9648a5db704116839b064a5e9d18d3bf7d2512b3ff99b773d5d8c"
-direct = true
-dependencies = ["bom", "hvac-dynamics", "hvac-equipment"]
-
-[[packages]]
-name = "hvac-checks"
-version = "0.1.0"
-source = "path"
-path = "../../packages/hvac-checks"
-digest = "sha256:978c6ac7d927564433d14c3c43f89451d061638053df31528041a18f73ab3080"
-direct = true
-dependencies = ["hvac-equipment"]
-
-[[packages]]
-name = "hvac-dynamics"
-version = "0.1.0"
-source = "path"
-path = "../../packages/hvac-dynamics"
-digest = "sha256:f126490de5954a7d0037c61cc6300bc7ec2e3484f5a22ac47f9c1e03b0ad4db8"
+path = "../../packages/diagram"
+digest = "sha256:e234ca66be26d1292815788bdcb01f7f46d9a6d15dabf552938cccf4a047e83d"
 direct = false
 dependencies = []
+
+[[packages]]
+name = "hvac"
+version = "0.2.0"
+source = "path"
+path = "../../packages/hvac"
+digest = "sha256:15ff454f8e88b662e69d6a737fc6c894ac28832f3aa4a26ae3d8c231252fce89"
+direct = true
+dependencies = ["bom", "diagram", "hvac-equipment"]
 
 [[packages]]
 name = "hvac-equipment"
@@ -45,24 +36,6 @@ path = "../../packages/hvac-equipment"
 digest = "sha256:6322ecebc902eecf3984425754b32a83b66d0efbba5b295c39c9d976d5680282"
 direct = true
 dependencies = ["ocp-pdk", "spatial", "structure"]
-
-[[packages]]
-name = "hvac-formatter"
-version = "0.1.0"
-source = "path"
-path = "../../packages/hvac-formatter"
-digest = "sha256:e0375b2df2297a91d3051cd52023f48bc4f945fe6d3370407579aacf913bf2de"
-direct = true
-dependencies = ["hvac-equipment"]
-
-[[packages]]
-name = "hvac-linter"
-version = "0.1.0"
-source = "path"
-path = "../../packages/hvac-linter"
-digest = "sha256:c0422479bb843f8aadc5a41b6a61a60b8ab5bab68b8165774e81b054f199f7b6"
-direct = true
-dependencies = ["hvac-equipment"]
 
 [[packages]]
 name = "ocp-pdk"

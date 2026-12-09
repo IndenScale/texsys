@@ -1,5 +1,5 @@
 schema_version = 1
-manifest_digest = "sha256:09401cfcaaca04ecc800b1d3d1d66f36dd760c4367119a951a7bcad32d216a1b"
+manifest_digest = "sha256:950b96319b480c63d1e577d4fceb0a8df8e4abac4b418d10ba4caf9e785d9cee"
 
 [[packages]]
 name = "bom"
@@ -20,31 +20,13 @@ direct = true
 dependencies = []
 
 [[packages]]
-name = "hvac-bom"
-version = "0.1.0"
+name = "hvac"
+version = "0.2.0"
 source = "path"
-path = "../../packages/hvac-bom"
-digest = "sha256:0d973101dfd9648a5db704116839b064a5e9d18d3bf7d2512b3ff99b773d5d8c"
+path = "../../packages/hvac"
+digest = "sha256:15ff454f8e88b662e69d6a737fc6c894ac28832f3aa4a26ae3d8c231252fce89"
 direct = true
-dependencies = ["bom", "hvac-dynamics", "hvac-equipment"]
-
-[[packages]]
-name = "hvac-diagram"
-version = "0.1.0"
-source = "path"
-path = "../../packages/hvac-diagram"
-digest = "sha256:366d4e7d47cfb558133ddb3561692d2a5dafa30570c46831de1d70da2ce3d33a"
-direct = true
-dependencies = ["diagram", "hvac-dynamics", "hvac-graphics"]
-
-[[packages]]
-name = "hvac-dynamics"
-version = "0.1.0"
-source = "path"
-path = "../../packages/hvac-dynamics"
-digest = "sha256:f126490de5954a7d0037c61cc6300bc7ec2e3484f5a22ac47f9c1e03b0ad4db8"
-direct = true
-dependencies = []
+dependencies = ["bom", "diagram", "hvac-equipment"]
 
 [[packages]]
 name = "hvac-equipment"
@@ -54,15 +36,6 @@ path = "../../packages/hvac-equipment"
 digest = "sha256:6322ecebc902eecf3984425754b32a83b66d0efbba5b295c39c9d976d5680282"
 direct = true
 dependencies = ["ocp-pdk", "spatial", "structure"]
-
-[[packages]]
-name = "hvac-graphics"
-version = "0.1.0"
-source = "path"
-path = "../../packages/hvac-graphics"
-digest = "sha256:f53d43c5ebec1eb4ce37a0b26adce011c1e67b383407c62484f3eebd587bac76"
-direct = false
-dependencies = ["diagram"]
 
 [[packages]]
 name = "ocp-pdk"

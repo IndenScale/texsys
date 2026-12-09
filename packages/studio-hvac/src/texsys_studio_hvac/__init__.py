@@ -186,7 +186,7 @@ class HvacWorkbench(StudioPlugin):
       write_json(candidate / info.source / "system.sdl.json", data)
       # The IDE contributes editing; the project's locked checker owns domain
       # validation. Its existing check contract permits unresolved design input.
-      checked = run_project_operation(candidate, "package-check", {"packages": ["hvac-dynamics"]})
+      checked = run_project_operation(candidate, "package-check", {"packages": ["hvac"]})
       if checked["status"] not in {"pass", "indeterminate"}:
         raise ProjectError("; ".join(item["message"] for item in checked["diagnostics"]))
     if file_digest(file) != before_digest:

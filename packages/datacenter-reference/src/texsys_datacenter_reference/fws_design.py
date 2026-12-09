@@ -8,8 +8,8 @@ from pxr import Gf, Sdf, Usd, UsdGeom
 
 from texsys.evidence import file_digest
 from texsys.targets import TargetResult
-from texsys_hvac_dynamics.facility_hydraulics import PipeHydraulics
-from texsys_hvac_dynamics.hydraulics import pipe_loss
+from texsys_hvac.dynamics.facility_hydraulics import PipeHydraulics
+from texsys_hvac.dynamics.hydraulics import pipe_loss
 
 from .spatial_design import (
   MODELS,

@@ -8,7 +8,7 @@ from texsys.formal import _load_json, resolve_sdl_imports
 from texsys.library import library_entries
 from texsys.sdl_catalog import read_sdl_catalog
 from texsys_controls.changeover import ConfirmedChangeover, Observation
-from texsys_hvac_dynamics.ride_through import RoomRideThrough, ThermalInterval, ThermalNode
+from texsys_hvac.dynamics.ride_through import RoomRideThrough, ThermalInterval, ThermalNode
 
 from .tcs import _read
 from .tcs_study import _evaluate_cases

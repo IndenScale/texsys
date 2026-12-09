@@ -1,5 +1,14 @@
 schema_version = 1
-manifest_digest = "sha256:7a6b15130bde3be1cfd9da3d11ecbbd03cca5bd4794fa0cf9183533ecabbd7ca"
+manifest_digest = "sha256:1db6606d5921f4e35ccd989e55171e14bc15ce5bdc5594ac0ebe45f390d7822b"
+
+[[packages]]
+name = "bom"
+version = "0.1.0"
+source = "path"
+path = "../../packages/bom"
+digest = "sha256:228ea296e39fe9c7c6e6bd4c3d8913deed23b4cec1cddf0c39e3d0f84f40fb57"
+direct = false
+dependencies = []
 
 [[packages]]
 name = "diagram"
@@ -11,28 +20,46 @@ direct = false
 dependencies = []
 
 [[packages]]
-name = "hvac-diagram"
-version = "0.1.0"
+name = "hvac"
+version = "0.2.0"
 source = "path"
-path = "../../packages/hvac-diagram"
-digest = "sha256:366d4e7d47cfb558133ddb3561692d2a5dafa30570c46831de1d70da2ce3d33a"
+path = "../../packages/hvac"
+digest = "sha256:15ff454f8e88b662e69d6a737fc6c894ac28832f3aa4a26ae3d8c231252fce89"
 direct = true
-dependencies = ["diagram", "hvac-dynamics", "hvac-graphics"]
+dependencies = ["bom", "diagram", "hvac-equipment"]
 
 [[packages]]
-name = "hvac-dynamics"
+name = "hvac-equipment"
 version = "0.1.0"
 source = "path"
-path = "../../packages/hvac-dynamics"
-digest = "sha256:f126490de5954a7d0037c61cc6300bc7ec2e3484f5a22ac47f9c1e03b0ad4db8"
+path = "../../packages/hvac-equipment"
+digest = "sha256:6322ecebc902eecf3984425754b32a83b66d0efbba5b295c39c9d976d5680282"
+direct = false
+dependencies = ["ocp-pdk", "spatial", "structure"]
+
+[[packages]]
+name = "ocp-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../packages/ocp-pdk"
+digest = "sha256:f7841c27abd230dd75811dd768b6eabbd705cecd42685cbd6511b5892b42465d"
 direct = false
 dependencies = []
 
 [[packages]]
-name = "hvac-graphics"
+name = "spatial"
 version = "0.1.0"
 source = "path"
-path = "../../packages/hvac-graphics"
-digest = "sha256:f53d43c5ebec1eb4ce37a0b26adce011c1e67b383407c62484f3eebd587bac76"
+path = "../../packages/spatial"
+digest = "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f"
 direct = false
-dependencies = ["diagram"]
+dependencies = []
+
+[[packages]]
+name = "structure"
+version = "0.1.0"
+source = "path"
+path = "../../packages/structure"
+digest = "sha256:369b63956ff45c7671c8a5c02bcf277fb26ce8619b0b6148a727f836df52e5f0"
+direct = false
+dependencies = ["spatial"]

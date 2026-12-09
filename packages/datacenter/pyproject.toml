@@ -7,7 +7,7 @@ name = "texsys-datacenter"
 version = "0.1.0"
 description = "Data center multidisciplinary concept studies for texsys"
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26,<3", "texsys", "texsys-architecture", "texsys-controls", "texsys-electrical", "texsys-fire-protection", "texsys-hvac-dynamics", "texsys-hvac-equipment", "texsys-plumbing", "texsys-spatial", "texsys-structure"]
+dependencies = ["numpy>=1.26,<3", "texsys", "texsys-architecture", "texsys-controls", "texsys-electrical", "texsys-fire-protection", "texsys-hvac", "texsys-hvac-equipment", "texsys-plumbing", "texsys-spatial", "texsys-structure"]
 
 [project.entry-points."texsys.packages"]
 datacenter = "texsys_datacenter:package"
@@ -21,7 +21,7 @@ texsys-architecture = { workspace = true }
 texsys-controls = { workspace = true }
 texsys-electrical = { workspace = true }
 texsys-fire-protection = { workspace = true }
-texsys-hvac-dynamics = { workspace = true }
+texsys-hvac = { workspace = true }
 texsys-hvac-equipment = { workspace = true }
 texsys-plumbing = { workspace = true }
 texsys-spatial = { workspace = true }

@@ -10,10 +10,10 @@ from texsys.project import inspect_project
 from texsys.targets import Artifact, BuildContext, TargetDefinition, TargetResult
 from texsys_diagram import DiagramContract, compose, digest, render_drawio
 from texsys_diagram.elk import BackendUnavailable
-from texsys_hvac_graphics import prepare_layout, render
-from texsys_hvac_dynamics import has_physics
-from texsys_hvac_dynamics.domain import PhysicsUnresolved, compile_model
-from texsys_hvac_dynamics.inputs import physical_projection_inputs, projection_cacheable
+from texsys_hvac.graphics import prepare_layout, render
+from texsys_hvac.dynamics import has_physics
+from texsys_hvac.dynamics.domain import PhysicsUnresolved, compile_model
+from texsys_hvac.dynamics.inputs import physical_projection_inputs, projection_cacheable
 
 def symbols(request: dict) -> dict:
   """Geometry and compatible family resolution belong to the TypeScript catalog."""

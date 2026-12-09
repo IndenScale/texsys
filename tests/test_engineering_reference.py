@@ -30,7 +30,7 @@ def _binding(value, unit="1"):
 def reference(tmp_path):
   root = tmp_path / "reference"
   initialize_project(root)
-  added = ProjectCliRunner().invoke(None, ["add", REPO / "packages/hvac-checks", "-p", root])
+  added = ProjectCliRunner().invoke(None, ["add", REPO / "packages/hvac", "-p", root])
   assert added.exit_code == 0, added.output
   values = {"chiller_count": (2, "1"), "per_chiller_capacity_kw": (90, "kW"),
             "air_load_count": (6, "1"), "per_air_load_kw": (20, "kW"),

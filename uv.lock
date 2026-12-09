@@ -19,14 +19,8 @@ members = [
     "texsys-domain-rc",
     "texsys-electrical",
     "texsys-fire-protection",
-    "texsys-hvac-bom",
-    "texsys-hvac-checks",
-    "texsys-hvac-diagram",
-    "texsys-hvac-dynamics",
+    "texsys-hvac",
     "texsys-hvac-equipment",
-    "texsys-hvac-formatter",
-    "texsys-hvac-graphics",
-    "texsys-hvac-linter",
     "texsys-ocp-pdk",
     "texsys-ocp-standards",
     "texsys-plumbing",
@@ -1030,14 +1024,8 @@ dev = [
     { name = "texsys-datacenter" },
     { name = "texsys-datacenter-reference" },
     { name = "texsys-diagram" },
-    { name = "texsys-hvac-bom" },
-    { name = "texsys-hvac-checks" },
-    { name = "texsys-hvac-diagram" },
-    { name = "texsys-hvac-dynamics" },
+    { name = "texsys-hvac" },
     { name = "texsys-hvac-equipment" },
-    { name = "texsys-hvac-formatter" },
-    { name = "texsys-hvac-graphics" },
-    { name = "texsys-hvac-linter" },
     { name = "texsys-ocp-pdk" },
     { name = "texsys-ocp-standards" },
     { name = "texsys-studio-hvac" },
@@ -1069,14 +1057,8 @@ dev = [
     { name = "texsys-datacenter", editable = "packages/datacenter" },
     { name = "texsys-datacenter-reference", editable = "packages/datacenter-reference" },
     { name = "texsys-diagram", editable = "packages/diagram" },
-    { name = "texsys-hvac-bom", editable = "packages/hvac-bom" },
-    { name = "texsys-hvac-checks", editable = "packages/hvac-checks" },
-    { name = "texsys-hvac-diagram", editable = "packages/hvac-diagram" },
-    { name = "texsys-hvac-dynamics", editable = "packages/hvac-dynamics" },
+    { name = "texsys-hvac", editable = "packages/hvac" },
     { name = "texsys-hvac-equipment", editable = "packages/hvac-equipment" },
-    { name = "texsys-hvac-formatter", editable = "packages/hvac-formatter" },
-    { name = "texsys-hvac-graphics", editable = "packages/hvac-graphics" },
-    { name = "texsys-hvac-linter", editable = "packages/hvac-linter" },
     { name = "texsys-ocp-pdk", editable = "packages/ocp-pdk" },
     { name = "texsys-ocp-standards", editable = "packages/ocp-standards" },
     { name = "texsys-studio-hvac", editable = "packages/studio-hvac" },
@@ -1131,7 +1113,7 @@ dependencies = [
     { name = "texsys-controls" },
     { name = "texsys-electrical" },
     { name = "texsys-fire-protection" },
-    { name = "texsys-hvac-dynamics" },
+    { name = "texsys-hvac" },
     { name = "texsys-hvac-equipment" },
     { name = "texsys-plumbing" },
     { name = "texsys-spatial" },
@@ -1146,7 +1128,7 @@ requires-dist = [
     { name = "texsys-controls", editable = "packages/controls" },
     { name = "texsys-electrical", editable = "packages/electrical" },
     { name = "texsys-fire-protection", editable = "packages/fire-protection" },
-    { name = "texsys-hvac-dynamics", editable = "packages/hvac-dynamics" },
+    { name = "texsys-hvac", editable = "packages/hvac" },
     { name = "texsys-hvac-equipment", editable = "packages/hvac-equipment" },
     { name = "texsys-plumbing", editable = "packages/plumbing" },
     { name = "texsys-spatial", editable = "packages/spatial" },
@@ -1167,7 +1149,7 @@ dependencies = [
     { name = "texsys" },
     { name = "texsys-bom" },
     { name = "texsys-electrical" },
-    { name = "texsys-hvac-dynamics" },
+    { name = "texsys-hvac" },
     { name = "texsys-spatial" },
     { name = "texsys-structure" },
 ]
@@ -1181,7 +1163,7 @@ requires-dist = [
     { name = "texsys", editable = "." },
     { name = "texsys-bom", editable = "packages/bom" },
     { name = "texsys-electrical", editable = "packages/electrical" },
-    { name = "texsys-hvac-dynamics", editable = "packages/hvac-dynamics" },
+    { name = "texsys-hvac", editable = "packages/hvac" },
     { name = "texsys-spatial", editable = "packages/spatial" },
     { name = "texsys-structure", editable = "packages/structure" },
 ]
@@ -1224,72 +1206,25 @@ requires-dist = [
 ]
 
 [[package]]
-name = "texsys-hvac-bom"
-version = "0.1.0"
-source = { editable = "packages/hvac-bom" }
-dependencies = [
-    { name = "texsys" },
-    { name = "texsys-bom" },
-    { name = "texsys-hvac-dynamics" },
-    { name = "texsys-hvac-equipment" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "texsys", editable = "." },
-    { name = "texsys-bom", editable = "packages/bom" },
-    { name = "texsys-hvac-dynamics", editable = "packages/hvac-dynamics" },
-    { name = "texsys-hvac-equipment", editable = "packages/hvac-equipment" },
-]
-
-[[package]]
-name = "texsys-hvac-checks"
-version = "0.1.0"
-source = { editable = "packages/hvac-checks" }
-dependencies = [
-    { name = "texsys" },
-    { name = "texsys-hvac-equipment" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "texsys", editable = "." },
-    { name = "texsys-hvac-equipment", editable = "packages/hvac-equipment" },
-]
-
-[[package]]
-name = "texsys-hvac-diagram"
-version = "0.1.0"
-source = { editable = "packages/hvac-diagram" }
-dependencies = [
-    { name = "texsys" },
-    { name = "texsys-diagram" },
-    { name = "texsys-hvac-dynamics" },
-    { name = "texsys-hvac-graphics" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "texsys", editable = "." },
-    { name = "texsys-diagram", editable = "packages/diagram" },
-    { name = "texsys-hvac-dynamics", editable = "packages/hvac-dynamics" },
-    { name = "texsys-hvac-graphics", editable = "packages/hvac-graphics" },
-]
-
-[[package]]
-name = "texsys-hvac-dynamics"
-version = "0.1.0"
-source = { editable = "packages/hvac-dynamics" }
+name = "texsys-hvac"
+version = "0.2.0"
+source = { editable = "packages/hvac" }
 dependencies = [
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "texsys" },
+    { name = "texsys-bom" },
+    { name = "texsys-diagram" },
+    { name = "texsys-hvac-equipment" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "scipy", specifier = ">=1.15,<2" },
     { name = "texsys", editable = "." },
+    { name = "texsys-bom", editable = "packages/bom" },
+    { name = "texsys-diagram", editable = "packages/diagram" },
+    { name = "texsys-hvac-equipment", editable = "packages/hvac-equipment" },
 ]
 
 [[package]]
@@ -1307,51 +1242,6 @@ requires-dist = [
     { name = "texsys", editable = "." },
     { name = "texsys-spatial", editable = "packages/spatial" },
     { name = "texsys-structure", editable = "packages/structure" },
-]
-
-[[package]]
-name = "texsys-hvac-formatter"
-version = "0.1.0"
-source = { editable = "packages/hvac-formatter" }
-dependencies = [
-    { name = "texsys" },
-    { name = "texsys-hvac-equipment" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "texsys", editable = "." },
-    { name = "texsys-hvac-equipment", editable = "packages/hvac-equipment" },
-]
-
-[[package]]
-name = "texsys-hvac-graphics"
-version = "0.1.0"
-source = { editable = "packages/hvac-graphics" }
-dependencies = [
-    { name = "texsys" },
-    { name = "texsys-diagram" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "texsys", editable = "." },
-    { name = "texsys-diagram", editable = "packages/diagram" },
-]
-
-[[package]]
-name = "texsys-hvac-linter"
-version = "0.1.0"
-source = { editable = "packages/hvac-linter" }
-dependencies = [
-    { name = "texsys" },
-    { name = "texsys-hvac-equipment" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "texsys", editable = "." },
-    { name = "texsys-hvac-equipment", editable = "packages/hvac-equipment" },
 ]
 
 [[package]]
@@ -1421,13 +1311,13 @@ version = "0.1.0"
 source = { editable = "packages/studio-hvac" }
 dependencies = [
     { name = "texsys" },
-    { name = "texsys-hvac-graphics" },
+    { name = "texsys-hvac" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "texsys", editable = "." },
-    { name = "texsys-hvac-graphics", editable = "packages/hvac-graphics" },
+    { name = "texsys-hvac", editable = "packages/hvac" },
 ]
 
 [[package]]

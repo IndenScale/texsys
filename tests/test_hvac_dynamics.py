@@ -8,16 +8,16 @@ import numpy as np
 import pytest
 
 from texsys.evidence import canonical_digest
-from texsys_hvac_dynamics.domain import PhysicsInputError, compile_model
-from texsys_hvac_dynamics.scenario import load_scenario
-from texsys_hvac_dynamics.thermal import ThermalNetwork
+from texsys_hvac.dynamics.domain import PhysicsInputError, compile_model
+from texsys_hvac.dynamics.scenario import load_scenario
+from texsys_hvac.dynamics.thermal import ThermalNetwork
 
 EXAMPLE = Path(__file__).parents[1] / "examples/hvac-dynamic-station"
 
 
 # The capability package owns these portable reference tests; the repository
 # collects the same definitions instead of maintaining a second copy.
-_reference_path = Path(__file__).parents[1] / "packages/hvac-dynamics/tests/test_reference_physics.py"
+_reference_path = Path(__file__).parents[1] / "packages/hvac/tests/test_reference_physics.py"
 _reference_spec = importlib.util.spec_from_file_location("hvac_reference_physics", _reference_path)
 _reference_module = importlib.util.module_from_spec(_reference_spec)
 _reference_spec.loader.exec_module(_reference_module)
@@ -98,7 +98,7 @@ def test_invalid_scenario_assertion_and_signal_container_are_reported(tmp_path):
 
 
 def test_inconsistent_steady_initialization_is_not_a_solved_run():
-  from texsys_hvac_dynamics.thermal import TransientFailure
+  from texsys_hvac.dynamics.thermal import TransientFailure
   model = compile_model(EXAMPLE)
   scenario = load_scenario(EXAMPLE / 'assets/scenarios/load-step.json', model)
   signals = {**scenario.signals, 'ColdStation.P-CHW-01.speed_ratio': test_signal(0)}
@@ -108,8 +108,8 @@ def test_inconsistent_steady_initialization_is_not_a_solved_run():
 
 
 def test_unavailable_modelica_exports_equations_but_does_not_claim_execution(tmp_path, monkeypatch):
-  from texsys_hvac_dynamics.domain import PhysicsUnresolved
-  from texsys_hvac_dynamics.modelica_backend import run_modelica
+  from texsys_hvac.dynamics.domain import PhysicsUnresolved
+  from texsys_hvac.dynamics.modelica_backend import run_modelica
   model = compile_model(EXAMPLE)
   scenario = load_scenario(EXAMPLE / 'assets/scenarios/load-step.json', model)
   monkeypatch.setenv('TEXSYS_OMC', str(tmp_path / 'no-compiler'))
@@ -121,7 +121,7 @@ def test_unavailable_modelica_exports_equations_but_does_not_claim_execution(tmp
 
 
 def test_failed_behavior_is_invalid_and_not_an_unresolved_draft(tmp_path):
-  from texsys_hvac_dynamics.domain import PhysicsUnresolved
+  from texsys_hvac.dynamics.domain import PhysicsUnresolved
   root = tmp_path / 'model'
   shutil.copytree(EXAMPLE, root, ignore=shutil.ignore_patterns('build'))
   (root / 'build').mkdir()

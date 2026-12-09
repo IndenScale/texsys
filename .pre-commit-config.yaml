@@ -45,10 +45,10 @@ repos:
         name: Reject bold typography in Tex Studio
         entry: bun tools/check_studio_typography.mjs
         language: system
-        files: ^(src/texsys/assets/studio/|packages/(studio-[^/]+|[^/]+-graphics)/src/[^/]+/assets/).+\.(css|[cm]?js|jsx|ts|tsx)$
+        files: ^(src/texsys/assets/studio/|packages/(studio-[^/]+|hvac)/src/[^/]+/assets/).+\.(css|[cm]?js|jsx|ts|tsx)$
       - id: studio-i18n
         name: Review Tex Studio interface localization
         entry: bun tools/check_studio_i18n.mjs
         language: system
         pass_filenames: false
-        files: ^((src/texsys/assets/studio/|packages/(studio-[^/]+|[^/]+-graphics)/src/[^/]+/assets/).+\.(ts|tsx)|tools/(check|test)_studio_i18n\.mjs)$
+        files: ^((src/texsys/assets/studio/|packages/(studio-[^/]+|hvac)/src/[^/]+/assets/).+\.(ts|tsx)|tools/(check|test)_studio_i18n\.mjs)$

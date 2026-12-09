@@ -6,8 +6,8 @@ from math import dist
 from pathlib import Path
 
 from texsys.formal import _load_json
-from texsys_hvac_dynamics.hybrid import LiquidLoop
-from texsys_hvac_dynamics.technology_cooling import RackCircuit, TechnologyCooling
+from texsys_hvac.dynamics.hybrid import LiquidLoop
+from texsys_hvac.dynamics.technology_cooling import RackCircuit, TechnologyCooling
 
 from .bay_layout import rack_plan
 

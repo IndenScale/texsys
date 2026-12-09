@@ -4,7 +4,7 @@ import csv
 
 from texsys.evidence import file_digest
 from texsys.targets import TargetResult
-from texsys_hvac_dynamics.room_airflow import RackAirflow, SupplyAirflow, room_airflow
+from texsys_hvac.dynamics.room_airflow import RackAirflow, SupplyAirflow, room_airflow
 
 from .air_routing import MODEL as AIR
 from .checks import load_design

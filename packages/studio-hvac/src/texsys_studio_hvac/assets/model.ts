@@ -1,16 +1,12 @@
 import { t, getLocale } from "../../../../../src/texsys/assets/studio/i18n";
-import type {
-  Binding,
-  Diagram,
-  Simulation,
-} from "../../../../hvac-graphics/src/texsys_hvac_graphics/assets/types";
+import type { Binding, Diagram, Simulation } from "../../../../hvac/src/texsys_hvac/assets/types";
 import type { WorkbenchObject } from "../../../../../src/texsys/assets/studio/sdk";
 import { labels } from "../../../../../src/texsys/assets/studio/sdk";
 import {
   backendName,
   scenarioNames,
   variableName,
-} from "../../../../hvac-graphics/src/texsys_hvac_graphics/assets/simulation";
+} from "../../../../hvac/src/texsys_hvac/assets/simulation";
 
 export type Definition = {
   ports?: Record<string, { kind: string; direction: string }>;

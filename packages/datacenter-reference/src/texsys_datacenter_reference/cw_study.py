@@ -5,8 +5,8 @@ from math import pi, sqrt
 
 from texsys.evidence import file_digest
 from texsys.targets import TargetResult
-from texsys_hvac_dynamics.facility_hydraulics import EquipmentLoss
-from texsys_hvac_dynamics.hydraulics import pipe_loss, pump_head_m
+from texsys_hvac.dynamics.facility_hydraulics import EquipmentLoss
+from texsys_hvac.dynamics.hydraulics import pipe_loss, pump_head_m
 
 from .checks import load_design
 from .cw_network import MODEL as NETWORK

@@ -12,14 +12,14 @@ import { EditorActionButton } from "../../../../../src/texsys/assets/studio/Edit
 import {
   EngineeringSymbol,
   parameterTitles,
-} from "../../../../hvac-graphics/src/texsys_hvac_graphics/assets/graphics";
+} from "../../../../hvac/src/texsys_hvac/assets/graphics";
 import {
   RunPanel,
   backendName,
   scenarioNames,
-} from "../../../../hvac-graphics/src/texsys_hvac_graphics/assets/simulation";
-import { assertionLocation } from "../../../../hvac-graphics/src/texsys_hvac_graphics/assets/analysis";
-import { resolveGraphic } from "../../../../hvac-graphics/src/texsys_hvac_graphics/assets/symbols";
+} from "../../../../hvac/src/texsys_hvac/assets/simulation";
+import { assertionLocation } from "../../../../hvac/src/texsys_hvac/assets/analysis";
+import { resolveGraphic } from "../../../../hvac/src/texsys_hvac/assets/symbols";
 import {
   bindingValue,
   download,

@@ -7,12 +7,12 @@ from texsys.evidence import write_json
 from texsys.formal import Diagnostic
 from texsys.packages import TexsysPackage
 from texsys.project import inspect_project
-from texsys_hvac_dynamics.inputs import physical_projection_inputs
+from texsys_hvac.dynamics.inputs import physical_projection_inputs
 from texsys.targets import Artifact, BuildContext, TargetDefinition, TargetResult
 from texsys_hvac_equipment.domain import domain_path
 
-from texsys_hvac_bom.bom import PROFILES, build_bom, load_document
-from texsys_hvac_bom.compare import build_comparison
+from texsys_hvac.bom.bom import PROFILES, build_bom, load_document
+from texsys_hvac.bom.compare import build_comparison
 
 
 class HvacBomPackage(TexsysPackage):

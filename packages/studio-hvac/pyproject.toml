@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "texsys-studio-hvac"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["texsys", "texsys-hvac-graphics"]
+dependencies = ["texsys", "texsys-hvac"]
 
 [project.entry-points."texsys.studio"]
 hvac = "texsys_studio_hvac:plugin"
@@ -19,4 +19,4 @@ texsys_studio_hvac = ["assets/*"]
 
 [tool.uv.sources]
 texsys = { workspace = true }
-texsys-hvac-graphics = { workspace = true }
+texsys-hvac = { workspace = true }
