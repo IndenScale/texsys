@@ -14,10 +14,7 @@
           "minLength": 1
         }
       },
-      "required": [
-        "instance",
-        "interface"
-      ]
+      "required": ["instance", "interface"]
     },
     "end": {
       "type": "object",
@@ -47,17 +44,10 @@
         }
       },
       "dependentRequired": {
-        "joint": [
-          "interface",
-          "xyz_m",
-          "tolerance_m"
-        ]
+        "joint": ["interface", "xyz_m", "tolerance_m"]
       },
       "not": {
-        "required": [
-          "port",
-          "joint"
-        ]
+        "required": ["port", "joint"]
       }
     },
     "pair": {
@@ -78,13 +68,7 @@
           "const": 1
         },
         "domain": {
-          "enum": [
-            "electrical",
-            "thermal",
-            "hydraulic",
-            "hvac",
-            "spatial"
-          ]
+          "enum": ["electrical", "thermal", "hydraulic", "hvac", "spatial"]
         },
         "scope": {
           "type": "string",
@@ -137,13 +121,7 @@
           "const": 1
         },
         "domain": {
-          "enum": [
-            "electrical",
-            "thermal",
-            "hydraulic",
-            "hvac",
-            "spatial"
-          ]
+          "enum": ["electrical", "thermal", "hydraulic", "hvac", "spatial"]
         },
         "scope": {
           "type": "string",
@@ -192,13 +170,7 @@
           "const": 1
         },
         "domain": {
-          "enum": [
-            "electrical",
-            "thermal",
-            "hydraulic",
-            "hvac",
-            "spatial"
-          ]
+          "enum": ["electrical", "thermal", "hydraulic", "hvac", "spatial"]
         },
         "scope": {
           "type": "string",
@@ -243,10 +215,7 @@
                 }
               }
             },
-            "required": [
-              "instance",
-              "interface"
-            ]
+            "required": ["instance", "interface"]
           }
         },
         "routes": {
@@ -266,9 +235,7 @@
                 "maxItems": 2
               }
             },
-            "required": [
-              "ends"
-            ]
+            "required": ["ends"]
           }
         }
       },
@@ -291,13 +258,7 @@
           "const": 1
         },
         "domain": {
-          "enum": [
-            "electrical",
-            "thermal",
-            "hydraulic",
-            "hvac",
-            "spatial"
-          ]
+          "enum": ["electrical", "thermal", "hydraulic", "hvac", "spatial"]
         },
         "scope": {
           "type": "string",
@@ -338,10 +299,7 @@
                 "minLength": 1
               }
             },
-            "required": [
-              "ports",
-              "evidence"
-            ]
+            "required": ["ports", "evidence"]
           }
         },
         "granularity": {
@@ -352,10 +310,7 @@
           "minLength": 1
         },
         "origin": {
-          "enum": [
-            "schematic",
-            "physical"
-          ]
+          "enum": ["schematic", "physical"]
         },
         "unresolved": {
           "type": "array",
@@ -420,11 +375,7 @@
             "type": "object",
             "properties": {
               "feed_end": {
-                "enum": [
-                  0,
-                  1,
-                  null
-                ]
+                "enum": [0, 1, null]
               },
               "cores": {
                 "type": "object",
@@ -450,9 +401,7 @@
                 }
               }
             },
-            "required": [
-              "cores"
-            ]
+            "required": ["cores"]
           }
         }
       },

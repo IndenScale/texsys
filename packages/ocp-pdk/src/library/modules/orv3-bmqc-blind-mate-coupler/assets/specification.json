@@ -6,11 +6,7 @@
   "ocp_spec": "OCP ORv3 Blind Mate Quick Connector Specification",
   "ocp_revision": "Rev 1.0 (2024-06)",
   "basis": "ORv3 BMQC Rev 1.0 Table 9.8 & §9.8.1: 50 psig (344.7 kPa(g)) working, 9.0 L/min max flow, 0.025 cm3 @ 0 psig / 0.05 cm3 @ 50 psig spillage",
-  "envelope_m": [
-    0.04,
-    0.085,
-    0.04
-  ],
+  "envelope_m": [0.04, 0.085, 0.04],
   "mass_kg": 0.36,
   "clearances_m": {
     "blind_mate_radial_float_mm": 2.0,
@@ -23,40 +19,21 @@
   },
   "interfaces": {
     "inlet": {
-      "position_m": [
-        0.02,
-        0.0,
-        0.02
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.02, 0.0, 0.02],
+      "normal": [0, -1, 0],
       "spec": "BMQC manifold socket",
       "mate_role": "socket"
     },
     "outlet": {
-      "position_m": [
-        0.02,
-        0.085,
-        0.02
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.02, 0.085, 0.02],
+      "normal": [0, 1, 0],
       "spec": "BMQC tray plug",
       "mate_role": "plug"
     }
   },
   "properties": {
     "coupler_family": "orv3-bmqc",
-    "qualified_mates": [
-      "orv3-bmqc-plug",
-      "orv3-bmqc-socket"
-    ],
+    "qualified_mates": ["orv3-bmqc-plug", "orv3-bmqc-socket"],
     "max_flow_lpm": 9.0,
     "max_working_pressure_kpa_g": 344.7,
     "spillage_0psig_ml": 0.025,

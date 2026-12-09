@@ -6,11 +6,7 @@
   "ocp_spec": "OCP Open Rack v3 HPR V2 72 kW Power Shelf Specification",
   "ocp_revision": "v1.0.0 (2026-06)",
   "basis": "OCP ORv3 HPR V2 72kW Power Shelf Spec v1.0.0 (June 2026): 1OU shelf with 6x12 kW PSUs (72 kW installed / 60 kW N+1), 50V DC nominal, <500 mVpp diff ripple @ 20 MHz limiter resistive load, 2000 A output connector",
-  "envelope_m": [
-    0.538,
-    0.78,
-    0.048
-  ],
+  "envelope_m": [0.538, 0.78, 0.048],
   "mass_kg": 34.0,
   "clearances_m": {
     "front_hot_swap_m": 0.9
@@ -22,55 +18,23 @@
   },
   "interfaces": {
     "ac_in_a": {
-      "position_m": [
-        0.14,
-        0.78,
-        0.024
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.14, 0.78, 0.024],
+      "normal": [0, 1, 0],
       "spec": "3-phase AC feed A"
     },
     "ac_in_b": {
-      "position_m": [
-        0.4,
-        0.78,
-        0.024
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.4, 0.78, 0.024],
+      "normal": [0, 1, 0],
       "spec": "3-phase AC feed B"
     },
     "dc_out": {
-      "position_m": [
-        0.269,
-        0.78,
-        0.024
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.269, 0.78, 0.024],
+      "normal": [0, 1, 0],
       "spec": "2000A blind-mate 50V DC output clip"
     },
     "mgmt": {
-      "position_m": [
-        0.08,
-        0.0,
-        0.024
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.08, 0.0, 0.024],
+      "normal": [0, -1, 0],
       "spec": "PMM/PMI Redfish Modbus telemetry"
     }
   },

@@ -2,11 +2,7 @@
   "schema_version": 1,
   "state": "assumed",
   "basis": "Texsys 数据中心参考设计库概念假设（公开产品水平脱敏）",
-  "envelope_m": [
-    0.72,
-    1.0,
-    2.1
-  ],
+  "envelope_m": [0.72, 1.0, 2.1],
   "frame": {
     "origin": "module-minimum-corner",
     "units": "m",
@@ -14,72 +10,28 @@
   },
   "interfaces": {
     "in_a": {
-      "position_m": [
-        0.14,
-        0,
-        1.0
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ]
+      "position_m": [0.14, 0, 1.0],
+      "normal": [0, -1, 0]
     },
     "in_b": {
-      "position_m": [
-        0.58,
-        0,
-        1.0
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ]
+      "position_m": [0.58, 0, 1.0],
+      "normal": [0, -1, 0]
     },
     "out_4": {
-      "position_m": [
-        0.36,
-        1.0,
-        1.25
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ]
+      "position_m": [0.36, 1.0, 1.25],
+      "normal": [0, 1, 0]
     },
     "out_lighting": {
-      "position_m": [
-        0.72,
-        0.52,
-        1.25
-      ],
-      "normal": [
-        1,
-        0,
-        0
-      ]
+      "position_m": [0.72, 0.52, 1.25],
+      "normal": [1, 0, 0]
     }
   },
   "properties": {
     "geometry_parts": {
       "Envelope": {
-        "origin_m": [
-          0,
-          0,
-          0
-        ],
-        "size_m": [
-          0.72,
-          1.0,
-          2.1
-        ],
-        "color": [
-          0.49,
-          0.51,
-          0.55
-        ]
+        "origin_m": [0, 0, 0],
+        "size_m": [0.72, 1.0, 2.1],
+        "color": [0.49, 0.51, 0.55]
       }
     },
     "weathering": {

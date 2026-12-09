@@ -13,12 +13,54 @@
     "approved_open_items": []
   },
   "disciplines": {
-    "geometry": { "name": "空间与工艺路径", "current_stage": "grc:cd", "lead_role": "grc-lead", "required_artifacts": ["build/checks/grc-routing-and-service-study.json"], "open_items": [] },
-    "eeo": { "name": "电气与高速互连", "current_stage": "eeo:cd", "lead_role": "eeo-lead", "required_artifacts": ["build/checks/eeo-interconnect-study.json", "build/checks/eeo-power-integrity-study.json"], "open_items": [] },
-    "structural": { "name": "结构动力与管路应力", "current_stage": "src:cd", "lead_role": "src-lead", "required_artifacts": ["build/checks/src-dynamics-piping-study.json"], "open_items": [] },
-    "fluid": { "name": "液冷与厂务介质", "current_stage": "frc:cd", "lead_role": "frc-lead", "required_artifacts": ["build/checks/frc-liquid-cooling-study.json"], "open_items": [] },
-    "thermal": { "name": "热工包络与能量守恒", "current_stage": "trc:cd", "lead_role": "trc-lead", "required_artifacts": ["build/checks/trc-thermal-envelope-study.json"], "open_items": [] },
-    "tsrc": { "name": "时序与运维安全", "current_stage": "tsrc:cd", "lead_role": "tsrc-lead", "required_artifacts": ["build/checks/tsrc-sequence-study.json", "build/checks/signoff-readiness-study.json"], "open_items": [] }
+    "geometry": {
+      "name": "空间与工艺路径",
+      "current_stage": "grc:cd",
+      "lead_role": "grc-lead",
+      "required_artifacts": ["build/checks/grc-routing-and-service-study.json"],
+      "open_items": []
+    },
+    "eeo": {
+      "name": "电气与高速互连",
+      "current_stage": "eeo:cd",
+      "lead_role": "eeo-lead",
+      "required_artifacts": [
+        "build/checks/eeo-interconnect-study.json",
+        "build/checks/eeo-power-integrity-study.json"
+      ],
+      "open_items": []
+    },
+    "structural": {
+      "name": "结构动力与管路应力",
+      "current_stage": "src:cd",
+      "lead_role": "src-lead",
+      "required_artifacts": ["build/checks/src-dynamics-piping-study.json"],
+      "open_items": []
+    },
+    "fluid": {
+      "name": "液冷与厂务介质",
+      "current_stage": "frc:cd",
+      "lead_role": "frc-lead",
+      "required_artifacts": ["build/checks/frc-liquid-cooling-study.json"],
+      "open_items": []
+    },
+    "thermal": {
+      "name": "热工包络与能量守恒",
+      "current_stage": "trc:cd",
+      "lead_role": "trc-lead",
+      "required_artifacts": ["build/checks/trc-thermal-envelope-study.json"],
+      "open_items": []
+    },
+    "tsrc": {
+      "name": "时序与运维安全",
+      "current_stage": "tsrc:cd",
+      "lead_role": "tsrc-lead",
+      "required_artifacts": [
+        "build/checks/tsrc-sequence-study.json",
+        "build/checks/signoff-readiness-study.json"
+      ],
+      "open_items": []
+    }
   },
   "principals": [
     { "role": "grc-lead", "title": "GRC 负责人", "discipline": "geometry", "required": true },

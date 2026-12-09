@@ -443,7 +443,7 @@ export function missingDeviceLinks(
   } else if (device.kind === "data" && inputs.management) {
     if (!ports.some((p) => p.cable.kind === "management")) missing.push("management");
   }
-  const expectedPower = inputs.dualPower ? 2 : 1;
+  const expectedPower = inputs.dualPower ? Math.min(2, inputs.feeds) : 1;
   const actualPower = ports.filter((p) => p.cable.kind === "power").length;
   if (actualPower < expectedPower) missing.push("power");
   return missing;
@@ -577,9 +577,16 @@ export function planSummary(inputs: Inputs, result: Plan) {
     }
   }
 
-  // Compute peak utilization per check category for visual capacity bars.
+  // Compute peak utilization per check category for visual capacity bars (including gapU clearance envelope).
   const usableRackU = Math.max(1, inputs.rackUnits - (result.racks[0]?.reservedU ?? 0));
-  const peakUsedU = result.racks.reduce((max, r) => Math.max(max, r.usedU), 0);
+  const peakUsedU = result.racks.reduce((max, r) => {
+    const switchEnvelope = inputs.rackUnits - r.reserveTopU;
+    const serverTopU = r.devices.reduce(
+      (top, d) => (isServer(d) ? Math.max(top, d.u + d.height - 1) : top),
+      0,
+    );
+    return Math.max(max, r.usedU, switchEnvelope + serverTopU);
+  }, 0);
   const spaceRatio =
     result.missing.length > 0 ? 1.05 : Math.min(1.2, peakUsedU / Math.max(1, usableRackU));
 

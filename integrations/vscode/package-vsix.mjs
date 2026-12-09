@@ -15,7 +15,12 @@ fs.mkdirSync(outDir, { recursive: true });
 const vsixPath = path.join(outDir, `${pkg.name}-${pkg.version}.vsix`);
 
 const pythonCandidates = [
-  path.join(repoRoot, ".venv", process.platform === "win32" ? "Scripts" : "bin", process.platform === "win32" ? "python.exe" : "python"),
+  path.join(
+    repoRoot,
+    ".venv",
+    process.platform === "win32" ? "Scripts" : "bin",
+    process.platform === "win32" ? "python.exe" : "python",
+  ),
   "python3",
 ];
 const py = pythonCandidates.find((c) => c === "python3" || fs.existsSync(c)) ?? "python3";

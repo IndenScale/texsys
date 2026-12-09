@@ -19,9 +19,9 @@
 从作者工作区发布可复用的校核能力：
 
 ```bash
-uv run --locked texsys package publish packages/hvac-checks --registry build/package-registry
+uv run --locked texsys package publish packages/hvac --registry build/package-registry
 uv run --locked texsys package list --registry build/package-registry
-uv run --locked texsys package show hvac-checks --version 0.1.0 --registry build/package-registry
+uv run --locked texsys package show hvac --version 0.2.0 --registry build/package-registry
 ```
 
 发布会准备依赖闭包。同名同版内容不允许覆盖；改动能力后需发布新版本。也可以先 `package pack` 得到 `.texpkg` 归档，再交给共享仓库。
@@ -30,10 +30,10 @@ uv run --locked texsys package show hvac-checks --version 0.1.0 --registry build
 
 ```bash
 uv run --locked texsys init -p build/package-consumer
-uv run --locked texsys add hvac-checks --version 0.1.0 --registry build/package-registry -p build/package-consumer
+uv run --locked texsys add hvac --version 0.2.0 --registry build/package-registry -p build/package-consumer
 uv run --locked texsys sync -p build/package-consumer
 uv run --locked texsys package status -p build/package-consumer
-uv run --locked texsys package test hvac-checks -p build/package-consumer
+uv run --locked texsys package test hvac -p build/package-consumer
 ```
 
 `add` 声明、锁定并同步。`sync` 恢复已锁内容，不更新版本。包测试可在没有项目冷站输入时验证能力本身；执行 `hvac:design-checks` 则需要项目提供合法的 `src/hvac.json`。缺少项目输入不能通过复制另一项目的检查结果解决。
@@ -47,8 +47,8 @@ uv run --locked texsys package test hvac-checks -p build/package-consumer
 ```json
 {
   "action": "update",
-  "name": "hvac-checks",
-  "version": "0.1.1",
+  "name": "hvac",
+  "version": "0.2.1",
   "registry": "/共享目录/工程包仓库"
 }
 ```
@@ -67,17 +67,17 @@ uv run --locked texsys package apply /tmp/package-change.json --plan '替换为�
 ```toml
 [package]
 kind = "capability"
-description = "暖通设计校核"
-capabilities = ["rules", "solver"]
-scope = "声明输入下的概念容量与环境检查"
+description = "暖通专业规则、格式化、清单、图纸投影、图元与动态求解统一能力包"
+capabilities = ["rules", "formatter", "projection", "graphics", "solver", "engineering"]
+scope = "声明输入下的暖通静态规则、BOM/原理图投影与单相集总水力热力动态分析"
 include = ["README.md", "tests"]
 tests = ["tests"]
 
 [package.runtime]
 api_version = 1
-modules = ["texsys_hvac_checks"]
-entry_point = "texsys_hvac_checks:package"
-requires = ["texsys>=0.1,<0.2"]
+modules = ["texsys_hvac"]
+entry_point = "texsys_hvac:package"
+requires = ["texsys>=0.1,<0.2", "numpy>=2.2", "scipy>=1.15"]
 ```
 
 依赖的其他能力包进入 `[dependencies]`；第三方 Python 运行要求进入 `requires`。仅提供公共导入代码的库可以省略 `entry_point`，但仍声明模块和环境要求。`modules` 是入口所属的顶层 Python 模块白名单。
@@ -113,7 +113,7 @@ components = ["src/library"]
 在已准备好仓库开发环境的情况下执行：
 
 ```bash
-uv run --locked python tools/verify_package_platform.py
+uv run --locked tools/verify_package_platform.py
 ```
 
 脚本创建隔离的作者副本、文件仓库和两个消费项目，验证发布、移除作者目录后的恢复、不同项目输入下的实际计算、包测试、升级后的旧运行结果失效以及回退。输入与结果写入新的 `build/package-platform-poc/` 子目录；其中 `summary.json` 和逐命令记录供复核。可使用 CLI 将该目录中的 `registry` 引入其他项目，再在 Studio 的文本编辑器查看清单，在部件库浏览部件。示范新版只用于检验升级机制，未改变物理方程。

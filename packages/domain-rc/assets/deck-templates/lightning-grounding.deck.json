@@ -8,9 +8,18 @@
   "scope": {
     "summary": "覆盖机柜液冷管路 EOL 等电位联结与腐蚀抑制（OCP / IEC 62305 / IEEE 1100）、直流断路器 L/R 与 IEC 60947-2 DC 分断校核、IEEE 1584-2018 弧闪包络与安全净距。",
     "boundaries": {
-      "standards": ["IEC 62305", "IEEE 1584-2018", "IEC 60947-2:2024", "OCP HPR V2 / Mt. Diablo HVDC"]
+      "standards": [
+        "IEC 62305",
+        "IEEE 1584-2018",
+        "IEC 60947-2:2024",
+        "OCP HPR V2 / Mt. Diablo HVDC"
+      ]
     },
-    "operating_corners": ["bolted-fault-max-isc", "hvdc-800v-bipolar-ground-fault", "bonding-eol-year10"],
+    "operating_corners": [
+      "bolted-fault-max-isc",
+      "hvdc-800v-bipolar-ground-fault",
+      "bonding-eol-year10"
+    ],
     "exclusions": ["现场土壤电阻率复测由岩土勘察报告另附"],
     "approved_open_items": []
   },
@@ -27,15 +36,17 @@
     }
   },
   "principals": [
-    { "role": "ee-principal", "title": "电气与防雷接地负责人", "discipline": "electrical", "required": true },
+    {
+      "role": "ee-principal",
+      "title": "电气与防雷接地负责人",
+      "discipline": "electrical",
+      "required": true
+    },
     { "role": "chief-engineer", "title": "项目总工程师", "required": true }
   ],
   "verification_plan": {
     "formal_check": true,
-    "build_targets": [
-      "domain-rc:eeo-power-integrity-study",
-      "domain-rc:aidc-safety-study"
-    ],
+    "build_targets": ["domain-rc:eeo-power-integrity-study", "domain-rc:aidc-safety-study"],
     "engineering_adapters": [],
     "rule_reports": [
       "build/checks/eeo-power-integrity-study.json",

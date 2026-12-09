@@ -85,13 +85,7 @@
           }
         }
       },
-      "required": [
-        "run_id",
-        "steady_state",
-        "observed_at",
-        "source",
-        "rooms"
-      ]
+      "required": ["run_id", "steady_state", "observed_at", "source", "rooms"]
     }
   },
   "type": "object",
@@ -127,13 +121,5 @@
       }
     }
   },
-  "required": [
-    "kind",
-    "schema_version",
-    "domain",
-    "baseline",
-    "frame",
-    "scene_digest",
-    "cases"
-  ]
+  "required": ["kind", "schema_version", "domain", "baseline", "frame", "scene_digest", "cases"]
 }

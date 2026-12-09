@@ -14,14 +14,8 @@
       "functional_zone": "host",
       "level": "L01",
       "ceiling": "RF",
-      "minimum_axes": [
-        "1",
-        "A"
-      ],
-      "maximum_axes": [
-        "5",
-        "C"
-      ]
+      "minimum_axes": ["1", "A"],
+      "maximum_axes": ["5", "C"]
     },
     "POWER-ROOF": {
       "name": "主机房屋面母线布置区",
@@ -36,42 +30,24 @@
       "functional_zone": "power",
       "level": "YARD",
       "ceiling": "YARD-LIMIT",
-      "minimum_axes": [
-        "1",
-        "D"
-      ],
-      "maximum_axes": [
-        "3",
-        "F"
-      ]
+      "minimum_axes": ["1", "D"],
+      "maximum_axes": ["3", "F"]
     },
     "COOLING": {
       "name": "冷源区",
       "functional_zone": "cooling",
       "level": "YARD",
       "ceiling": "YARD-LIMIT",
-      "minimum_axes": [
-        "3",
-        "D"
-      ],
-      "maximum_axes": [
-        "7",
-        "F"
-      ]
+      "minimum_axes": ["3", "D"],
+      "maximum_axes": ["7", "F"]
     },
     "STANDBY": {
       "name": "备用电源区",
       "functional_zone": "standby",
       "level": "YARD",
       "ceiling": "YARD-LIMIT",
-      "minimum_axes": [
-        "7",
-        "D"
-      ],
-      "maximum_axes": [
-        "9",
-        "F"
-      ]
+      "minimum_axes": ["7", "D"],
+      "maximum_axes": ["9", "F"]
     }
   }
 }

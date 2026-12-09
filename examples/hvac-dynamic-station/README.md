@@ -35,7 +35,7 @@ uv run --locked texsys build -p examples/hvac-dynamic-station
 
 文件使用统一的“预览 / 源代码”布局，Markdown、图纸和场景在预览区域渲染；JSON 保持代码编辑体验。生成文件可以直接编辑和保存，预览使用当前文件内容。重新构建可能覆盖生成文件的手工修改；要持续保留设计变化，应修改声明式源文件。图形预览暂不反向写回声明式设计。重复构建复用有效目标缓存；只修改 `assets/layout.json` 中的位置或包络时，图纸、BOM 和物理模型不需要重建。构建失败保留独立分支的产物，执行信息保存在 `build/build.json`，各次清单与输入／输出快照位于 `build/runs/`；这些信息不占据文件预览布局。
 
-从仓库根目录运行 `uv run --locked python tools/verify_project_preview.py`，可在隔离的两个项目副本中回放首次构建、缓存命中、布局变化、失败回退、修复及产物恢复，证据写入 `build/project-preview-poc/`。这是开发机制与概念模型的验证，不替代真实工程校准。
+从仓库根目录运行 `uv run --locked tools/verify_project_preview.py`，可在隔离的两个项目副本中回放首次构建、缓存命中、布局变化、失败回退、修复及产物恢复，证据写入 `build/project-preview-poc/`。这是开发机制与概念模型的验证，不替代真实工程校准。
 
 运行 `examples/build-deliverables/run.py all` 的独立工程演示时，包注册目标生成 `build/hvac/system/system.html`、`build/hvac/schematic/system.html` 和各工况目录。浏览器中可选择设备、查看参数依据、切换工况、播放时序、跳至下一事件、查看曲线与守恒／性能检查。工程图元页支持横向比例与标注层次变化；图形比例不修改物理性能参数。
 
@@ -47,7 +47,7 @@ uv run --locked texsys build -p examples/hvac-dynamic-station
 
 | 维护内容         | 源文件                                                                                                   | 修改作用                                                     |
 | ---------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| 图框与排版规则   | `sheet` 包中的 `sheet:a3-landscape`、`sheet:a3-notes`                                                    | 定义纸幅、线宽、文字样式及内容区域；可改为项目内的模板路径   |
+| 图框与排版规则   | `diagram` 包中的 `sheet:a3-landscape`、`sheet:a3-notes`                                                  | 定义纸幅、线宽、文字样式及内容区域；可改为项目内的模板路径   |
 | 项目、图名与修订 | [原理图标题栏](assets/sheets/title.json)、[总说明标题栏](assets/sheets/notes-title.json)                 | 每张图独立的图号、图名和修订字段                             |
 | 工程说明         | [general-notes.txt](assets/sheets/general-notes.txt)                                                     | 由工程师直接维护的总说明，保留段落与显式编号                 |
 | 页脚文字         | [footer.txt](assets/sheets/footer.txt)                                                                   | 维护草稿标识和适用范围，使用 `{{drawing_number}}` 等字段绑定 |

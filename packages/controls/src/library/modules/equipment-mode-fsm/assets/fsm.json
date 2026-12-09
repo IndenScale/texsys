@@ -8,18 +8,18 @@
   "initial_state": "OFF",
   "fail_safe_state": "FAULT_LOCKOUT",
   "inputs": [
-    {"name": "start_cmd", "unit": "1", "type": "boolean", "default": false},
-    {"name": "permissive_ok", "unit": "1", "type": "boolean", "default": true},
-    {"name": "proved", "unit": "1", "type": "boolean", "default": false},
-    {"name": "derate_req", "unit": "1", "type": "boolean", "default": false},
-    {"name": "fault_trip", "unit": "1", "type": "boolean", "default": false},
-    {"name": "reset_cmd", "unit": "1", "type": "boolean", "default": false}
+    { "name": "start_cmd", "unit": "1", "type": "boolean", "default": false },
+    { "name": "permissive_ok", "unit": "1", "type": "boolean", "default": true },
+    { "name": "proved", "unit": "1", "type": "boolean", "default": false },
+    { "name": "derate_req", "unit": "1", "type": "boolean", "default": false },
+    { "name": "fault_trip", "unit": "1", "type": "boolean", "default": false },
+    { "name": "reset_cmd", "unit": "1", "type": "boolean", "default": false }
   ],
   "outputs": [
-    {"name": "run_enable", "unit": "1", "type": "boolean", "default": false},
-    {"name": "capacity_limit", "unit": "1", "type": "real", "default": 0.0},
-    {"name": "alarm_active", "unit": "1", "type": "boolean", "default": false},
-    {"name": "mode_code", "unit": "1", "type": "integer", "default": 0}
+    { "name": "run_enable", "unit": "1", "type": "boolean", "default": false },
+    { "name": "capacity_limit", "unit": "1", "type": "real", "default": 0.0 },
+    { "name": "alarm_active", "unit": "1", "type": "boolean", "default": false },
+    { "name": "mode_code", "unit": "1", "type": "integer", "default": 0 }
   ],
   "parameters": {
     "start_timeout_s": {
@@ -45,41 +45,76 @@
     "OFF": {
       "index": 0,
       "min_dwell_s": 0.0,
-      "outputs": {"run_enable": false, "capacity_limit": 0.0, "alarm_active": false, "mode_code": 0}
+      "outputs": {
+        "run_enable": false,
+        "capacity_limit": 0.0,
+        "alarm_active": false,
+        "mode_code": 0
+      }
     },
     "PRECHECK": {
       "index": 1,
       "min_dwell_s": 1.0,
       "max_dwell_s": 20.0,
-      "outputs": {"run_enable": false, "capacity_limit": 0.0, "alarm_active": false, "mode_code": 1}
+      "outputs": {
+        "run_enable": false,
+        "capacity_limit": 0.0,
+        "alarm_active": false,
+        "mode_code": 1
+      }
     },
     "STARTING": {
       "index": 2,
       "min_dwell_s": 2.0,
       "max_dwell_s": 30.0,
-      "outputs": {"run_enable": true, "capacity_limit": 0.5, "alarm_active": false, "mode_code": 2}
+      "outputs": {
+        "run_enable": true,
+        "capacity_limit": 0.5,
+        "alarm_active": false,
+        "mode_code": 2
+      }
     },
     "RUNNING": {
       "index": 3,
       "min_dwell_s": 10.0,
-      "outputs": {"run_enable": true, "capacity_limit": 1.0, "alarm_active": false, "mode_code": 3}
+      "outputs": {
+        "run_enable": true,
+        "capacity_limit": 1.0,
+        "alarm_active": false,
+        "mode_code": 3
+      }
     },
     "DERATED": {
       "index": 4,
       "min_dwell_s": 5.0,
-      "outputs": {"run_enable": true, "capacity_limit": 0.65, "alarm_active": false, "mode_code": 4}
+      "outputs": {
+        "run_enable": true,
+        "capacity_limit": 0.65,
+        "alarm_active": false,
+        "mode_code": 4
+      }
     },
     "COOLDOWN": {
       "index": 5,
       "min_dwell_s": 5.0,
       "max_dwell_s": 20.0,
-      "outputs": {"run_enable": false, "capacity_limit": 0.0, "alarm_active": false, "mode_code": 5}
+      "outputs": {
+        "run_enable": false,
+        "capacity_limit": 0.0,
+        "alarm_active": false,
+        "mode_code": 5
+      }
     },
     "FAULT_LOCKOUT": {
       "index": 6,
       "min_dwell_s": 5.0,
       "is_fail_safe": true,
-      "outputs": {"run_enable": false, "capacity_limit": 0.0, "alarm_active": true, "mode_code": 6}
+      "outputs": {
+        "run_enable": false,
+        "capacity_limit": 0.0,
+        "alarm_active": true,
+        "mode_code": 6
+      }
     }
   },
   "transitions": [
@@ -91,8 +126,8 @@
       "preemptive": true,
       "guard": {
         "any": [
-          {"var": "fault_trip", "op": "==", "value": true},
-          {"quality": "fault_trip", "op": "!=", "value": "good"}
+          { "var": "fault_trip", "op": "==", "value": true },
+          { "quality": "fault_trip", "op": "!=", "value": "good" }
         ]
       },
       "reason": "Hardware trip or fault sensor invalidation forces immediate fail-safe lockout."
@@ -102,7 +137,7 @@
       "from": "OFF",
       "to": "PRECHECK",
       "priority": 10,
-      "guard": {"var": "start_cmd", "op": "==", "value": true},
+      "guard": { "var": "start_cmd", "op": "==", "value": true },
       "reason": "Start command initiates permissive check."
     },
     {
@@ -112,8 +147,8 @@
       "priority": 20,
       "guard": {
         "all": [
-          {"var": "start_cmd", "op": "==", "value": true},
-          {"var": "permissive_ok", "op": "==", "value": true}
+          { "var": "start_cmd", "op": "==", "value": true },
+          { "var": "permissive_ok", "op": "==", "value": true }
         ]
       },
       "reason": "Permissives confirmed."
@@ -123,7 +158,7 @@
       "from": "PRECHECK",
       "to": "OFF",
       "priority": 15,
-      "guard": {"var": "start_cmd", "op": "==", "value": false},
+      "guard": { "var": "start_cmd", "op": "==", "value": false },
       "reason": "Start request withdrawn during precheck."
     },
     {
@@ -141,8 +176,8 @@
       "priority": 20,
       "guard": {
         "all": [
-          {"var": "proved", "op": "==", "value": true},
-          {"var": "start_cmd", "op": "==", "value": true}
+          { "var": "proved", "op": "==", "value": true },
+          { "var": "start_cmd", "op": "==", "value": true }
         ]
       },
       "reason": "Start proof confirmed."
@@ -152,7 +187,7 @@
       "from": "STARTING",
       "to": "COOLDOWN",
       "priority": 15,
-      "guard": {"var": "start_cmd", "op": "==", "value": false},
+      "guard": { "var": "start_cmd", "op": "==", "value": false },
       "reason": "Stop requested during startup."
     },
     {
@@ -169,7 +204,7 @@
       "to": "DERATED",
       "priority": 20,
       "debounce_s": 2.0,
-      "guard": {"var": "derate_req", "op": "==", "value": true},
+      "guard": { "var": "derate_req", "op": "==", "value": true },
       "reason": "Derate requested."
     },
     {
@@ -180,8 +215,8 @@
       "debounce_s": 2.0,
       "guard": {
         "all": [
-          {"var": "derate_req", "op": "==", "value": false},
-          {"var": "start_cmd", "op": "==", "value": true}
+          { "var": "derate_req", "op": "==", "value": false },
+          { "var": "start_cmd", "op": "==", "value": true }
         ]
       },
       "reason": "Derate cleared."
@@ -191,7 +226,7 @@
       "from": ["RUNNING", "DERATED"],
       "to": "COOLDOWN",
       "priority": 25,
-      "guard": {"var": "start_cmd", "op": "==", "value": false},
+      "guard": { "var": "start_cmd", "op": "==", "value": false },
       "reason": "Normal stop transitions to post-run cooldown."
     },
     {
@@ -209,9 +244,9 @@
       "priority": 10,
       "guard": {
         "all": [
-          {"var": "reset_cmd", "op": "==", "value": true},
-          {"var": "fault_trip", "op": "==", "value": false},
-          {"var": "start_cmd", "op": "==", "value": false}
+          { "var": "reset_cmd", "op": "==", "value": true },
+          { "var": "fault_trip", "op": "==", "value": false },
+          { "var": "start_cmd", "op": "==", "value": false }
         ]
       },
       "reason": "Manual reset after fault cleared."
@@ -223,8 +258,8 @@
       "description": "Equipment must never hold run_enable active while fault alarm is raised.",
       "condition": {
         "any": [
-          {"var": "run_enable", "op": "==", "value": false},
-          {"var": "alarm_active", "op": "==", "value": false}
+          { "var": "run_enable", "op": "==", "value": false },
+          { "var": "alarm_active", "op": "==", "value": false }
         ]
       }
     }

@@ -17,7 +17,10 @@
         "kind": { "const": "signoff-readiness-input" },
         "complete": { "type": "boolean" },
         "vesda_zones": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
-        "clean_agent_enclosures": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
+        "clean_agent_enclosures": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/itemRecord" }
+        },
         "ist_matrices": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } },
         "topology_redundancy": { "type": "array", "items": { "$ref": "#/definitions/itemRecord" } }
       }
@@ -29,13 +32,23 @@
         "status": { "enum": ["pass", "fail", "indeterminate"] },
         "input_digest": { "$ref": "#/definitions/text" },
         "checks": { "type": "object" },
-        "violations": { "type": "array", "items": { "type": "object", "required": ["rule", "domain", "target", "message"] } },
-        "unresolved": { "type": "array", "items": { "type": "object", "required": ["reason", "target", "message"] } }
+        "violations": {
+          "type": "array",
+          "items": { "type": "object", "required": ["rule", "domain", "target", "message"] }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": { "type": "object", "required": ["reason", "target", "message"] }
+        }
       }
     }
   ],
   "definitions": {
     "text": { "type": "string", "minLength": 1 },
-    "itemRecord": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/definitions/text" } } }
+    "itemRecord": {
+      "type": "object",
+      "required": ["id"],
+      "properties": { "id": { "$ref": "#/definitions/text" } }
+    }
   }
 }

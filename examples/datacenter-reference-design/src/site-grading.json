@@ -10,20 +10,25 @@
       [0.07, 0.11, 0.17, 0.22, 0.24],
       [0.05, 0.12, 0.15, 0.17, 0.21],
       [-0.01, 0.02, 0.05, 0.12, 0.18],
-      [-0.05, -0.02, 0.02, 0.07, 0.10]
+      [-0.05, -0.02, 0.02, 0.07, 0.1]
     ]
   },
   "platforms": {
-    "POWER": {"extent_m": [8, 29.2, 24, 33.4], "grade_m": 0},
-    "COOLING": {"extent_m": [24.4, 29.2, 48, 42], "grade_m": 0},
-    "STANDBY": {"extent_m": [56.5, 29, 69.5, 41], "grade_m": 0}
+    "POWER": { "extent_m": [8, 29.2, 24, 33.4], "grade_m": 0 },
+    "COOLING": { "extent_m": [24.4, 29.2, 48, 42], "grade_m": 0 },
+    "STANDBY": { "extent_m": [56.5, 29, 69.5, 41], "grade_m": 0 }
   },
-  "pavement": [[0, 4, 76, 9], [0, 9, 7.8, 24], [40.2, 9, 76, 29], [4, 26, 56, 46]],
-  "runoff_coefficients": {"hardstand": 0.90, "landscape": 0.43},
+  "pavement": [
+    [0, 4, 76, 9],
+    [0, 9, 7.8, 24],
+    [40.2, 9, 76, 29],
+    [4, 26, 56, 46]
+  ],
+  "runoff_coefficients": { "hardstand": 0.9, "landscape": 0.43 },
   "design_fall": 0.0045,
   "minimum_formation_fall": 0.001,
   "platform_transition_grade": 0.1,
-  "maximum_ground_grade": 0.30,
+  "maximum_ground_grade": 0.3,
   "door_landing_tolerance_m": 0.015,
   "oil_yard": {
     "extent_m": [56, 28, 72, 42],
@@ -35,7 +40,7 @@
       "extent_m": [69.8, 35, 72, 41.7],
       "bottom_m": -3.08,
       "ceiling_m": -0.75,
-      "working_depth_m": 1.90
+      "working_depth_m": 1.9
     },
     "credible_spill_m3": 10.0
   }

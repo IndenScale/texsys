@@ -6,11 +6,7 @@
   "ocp_spec": "OCP Universal Quick Disconnect (UQD) Specification",
   "ocp_revision": "v2.0.0 (2026-10)",
   "basis": "OCP Design Specification UQD v2.0.0 §8 Table 6 (Cv 1.1-1.6, 6.44 L/min rated, 6.89 bar(g) max operating, 20.68 bar(g) min burst, 0.03 mL spillage)",
-  "envelope_m": [
-    0.032,
-    0.075,
-    0.032
-  ],
+  "envelope_m": [0.032, 0.075, 0.032],
   "mass_kg": 0.24,
   "clearances_m": {
     "manual_latch_access_m": 0.08
@@ -22,30 +18,14 @@
   },
   "interfaces": {
     "inlet": {
-      "position_m": [
-        0.016,
-        0.0,
-        0.016
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.016, 0.0, 0.016],
+      "normal": [0, -1, 0],
       "spec": "UQD04 v2 socket (manifold side)",
       "mate_role": "socket"
     },
     "outlet": {
-      "position_m": [
-        0.016,
-        0.075,
-        0.016
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.016, 0.075, 0.016],
+      "normal": [0, 1, 0],
       "spec": "UQD04 v2 plug (tray hose side)",
       "mate_role": "plug"
     }
@@ -53,14 +33,8 @@
   "properties": {
     "coupler_family": "uqd04-v2",
     "size_code": "UQD04",
-    "qualified_mates": [
-      "uqd04-v2-plug",
-      "uqd04-v2-socket"
-    ],
-    "cv_range": [
-      1.1,
-      1.6
-    ],
+    "qualified_mates": ["uqd04-v2-plug", "uqd04-v2-socket"],
+    "cv_range": [1.1, 1.6],
     "nominal_cv": 1.3,
     "rated_flow_lpm": 6.44,
     "max_operating_pressure_kpa_g": 689.0,

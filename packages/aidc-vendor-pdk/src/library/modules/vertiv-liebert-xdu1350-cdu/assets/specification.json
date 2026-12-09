@@ -28,12 +28,36 @@
     "up_axis": "Z"
   },
   "interfaces": {
-    "fws_supply": {"position_m": [0.2, 0.96, 2.069], "normal": [0, 0, 1], "spec": "4-inch (DN100) primary facility water supply (top/bottom option)"},
-    "fws_return": {"position_m": [0.38, 0.96, 2.069], "normal": [0, 0, 1], "spec": "4-inch (DN100) primary facility water return"},
-    "tcs_supply": {"position_m": [0.56, 0.96, 2.069], "normal": [0, 0, 1], "spec": "4-inch (DN100) secondary TCS coolant supply (1200 L/min N+1)"},
-    "tcs_return": {"position_m": [0.74, 0.96, 2.069], "normal": [0, 0, 1], "spec": "4-inch (DN100) secondary TCS coolant return"},
-    "power_a": {"position_m": [0.24, 0.3, 2.069], "normal": [0, 0, 1], "spec": "400V/480V 3-phase 50/60Hz feed A (ATS redundant)"},
-    "power_b": {"position_m": [0.66, 0.3, 2.069], "normal": [0, 0, 1], "spec": "400V/480V 3-phase 50/60Hz feed B"}
+    "fws_supply": {
+      "position_m": [0.2, 0.96, 2.069],
+      "normal": [0, 0, 1],
+      "spec": "4-inch (DN100) primary facility water supply (top/bottom option)"
+    },
+    "fws_return": {
+      "position_m": [0.38, 0.96, 2.069],
+      "normal": [0, 0, 1],
+      "spec": "4-inch (DN100) primary facility water return"
+    },
+    "tcs_supply": {
+      "position_m": [0.56, 0.96, 2.069],
+      "normal": [0, 0, 1],
+      "spec": "4-inch (DN100) secondary TCS coolant supply (1200 L/min N+1)"
+    },
+    "tcs_return": {
+      "position_m": [0.74, 0.96, 2.069],
+      "normal": [0, 0, 1],
+      "spec": "4-inch (DN100) secondary TCS coolant return"
+    },
+    "power_a": {
+      "position_m": [0.24, 0.3, 2.069],
+      "normal": [0, 0, 1],
+      "spec": "400V/480V 3-phase 50/60Hz feed A (ATS redundant)"
+    },
+    "power_b": {
+      "position_m": [0.66, 0.3, 2.069],
+      "normal": [0, 0, 1],
+      "spec": "400V/480V 3-phase 50/60Hz feed B"
+    }
   },
   "properties": {
     "pump_configuration": "3x VFD pumps (2 active N+1 nominal / 3 active N peak)",

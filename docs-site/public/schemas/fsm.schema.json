@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indenscale.github.io/texsys/schemas/fsm.schema.json",
+  "title": "Texsys Declarative Hybrid FSM (.fsm.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "model",
+    "state",
+    "source",
+    "initial_state",
+    "states",
+    "transitions"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "kind": {
+      "type": "string",
+      "const": "fsm"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "known",
+        "calibrated-reference",
+        "assumed"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "safety_critical": {
+      "type": "boolean"
+    },
+    "initial_state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fail_safe_state": {
+      "type": "string",
+      "minLength": 1
+    },
+    "inputs": {
+      "type": "array"
+    },
+    "outputs": {
+      "type": "array"
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "states": {
+      "type": "object",
+      "minProperties": 1
+    },
+    "transitions": {
+      "type": "array"
+    },
+    "safety_invariants": {
+      "type": "array"
+    }
+  }
+}

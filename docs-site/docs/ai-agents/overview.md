@@ -6,7 +6,7 @@ related:
     desc: 在桌面端配置 ACP / DSH 运行时、沙盒权限预设与 BYOK / BYOA 连接。
     cta: 配置桌面智能体 →
     href: /docs/ai-agents/studio-agent
-  - title: 模型上下文协议接入与 17 项工具
+  - title: 模型上下文协议接入与 24 项工具
     desc: 将 texsys mcp 接给 Antigravity IDE、VS Code 或 Claude Code。
     cta: 接入 MCP 工具 →
     href: /docs/ai-agents/mcp
@@ -29,7 +29,7 @@ TexSys 把 AI 在工程流程中的角色重新定义为“**读同一套真实�
     },
     {
       tag: '外部宿主通用',
-      title: 'MCP Server 与 17 项工具',
+      title: 'MCP Server 与 24 项工具',
       desc: '用标准 stdio 协议让 Antigravity IDE、VS Code 等调用检查、Diff 与场景读取工具。',
       href: '/docs/ai-agents/mcp',
     },
@@ -47,7 +47,7 @@ TexSys 把 AI 在工程流程中的角色重新定义为“**读同一套真实�
 | 使用场景                                    | 推荐接入路径                           | 为什么选这一条                                                          |
 | :------------------------------------------ | :------------------------------------- | :---------------------------------------------------------------------- |
 | **在 Tex Studio 桌面端边看 3D/Git 边协作**  | **内置智能体面板（ACP / DSH / BYOK）** | 按 `Option+Cmd+B` 即可对话；支持按会话设定 `read-only` / `ask` 权限预设 |
-| **在 Antigravity IDE / VS Code / CLI 协同** | **标准 MCP 服务（`texsys mcp`）**      | 直接暴露 17 个确定性工程工具与 6 项工程资源上下文，不依赖特定界面皮肤   |
+| **在 Antigravity IDE / VS Code / CLI 协同** | **标准 MCP 服务（`texsys mcp`）**      | 直接暴露 24 个确定性工程工具与 6 项工程资源上下文，不依赖特定界面皮肤   |
 | **编写自动化辅助脚本批量生成建议方案**      | **`texsys design plan` / `apply` CLI** | 命令行原生支持修订摘要锁定校验与非破坏预演，适合并入批量工程助手脚本    |
 
 ## 为什么工程场景不能让 AI 直接“全量盲写文件”？
@@ -67,5 +67,5 @@ TexSys 把 AI 在工程流程中的角色重新定义为“**读同一套真实�
 ## 下一步
 
 - 立即配置桌面内置智能体、DSH 运行时与隐私安全存储：[Tex Studio 内置智能体与权限配置](/docs/ai-agents/studio-agent)
-- 把同样的工具组接进你现有的 Antigravity / VS Code / Claude Code：[MCP Server 接入与 17 项工具](/docs/ai-agents/mcp)
+- 把同样的工具组接进你现有的 Antigravity / VS Code / Claude Code：[MCP Server 接入与 24 项工具](/docs/ai-agents/mcp)
 - 演练一次 `inspect → plan → apply` 防漂移操作闭环：[计划式安全改图指南](/docs/ai-agents/plan-and-apply)

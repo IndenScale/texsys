@@ -10,7 +10,12 @@ const esbuild = loadEsbuild(path.join(repoRoot, "package.json"));
 
 // 1. Export authoritative JSON Schemas from Python kernel
 const pythonCandidates = [
-  path.join(repoRoot, ".venv", process.platform === "win32" ? "Scripts" : "bin", process.platform === "win32" ? "python.exe" : "python"),
+  path.join(
+    repoRoot,
+    ".venv",
+    process.platform === "win32" ? "Scripts" : "bin",
+    process.platform === "win32" ? "python.exe" : "python",
+  ),
   "python3",
 ];
 const py = pythonCandidates.find((c) => c === "python3" || fs.existsSync(c)) ?? "python3";
@@ -71,4 +76,6 @@ await esbuild.build({
   nodePaths: [path.join(repoRoot, "node_modules")],
 });
 
-console.log(`Built texsys-vscode extension + ViewBridge webviews into ${path.relative(repoRoot, distDir)}`);
+console.log(
+  `Built texsys-vscode extension + ViewBridge webviews into ${path.relative(repoRoot, distDir)}`,
+);

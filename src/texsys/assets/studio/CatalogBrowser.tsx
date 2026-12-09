@@ -174,13 +174,13 @@ export function CatalogControls({
             label={t("按标签分组")}
             title={activeTagLabel ?? t("按标签分组")}
             placement="start"
-            triggerClassName={
-              activeTag ? "core-catalog-grouping active" : "core-catalog-grouping"
-            }
+            triggerClassName={activeTag ? "core-catalog-grouping active" : "core-catalog-grouping"}
             triggerIcon={
               <>
                 <Icon name="tag" size={13} />
-                <span>{activeTagLabel ? t("标签：{0}", { 0: activeTagLabel }) : t("标签分组")}</span>
+                <span>
+                  {activeTagLabel ? t("标签：{0}", { 0: activeTagLabel }) : t("标签分组")}
+                </span>
                 <Icon name="chevron" size={12} />
               </>
             }
@@ -288,9 +288,7 @@ export function CatalogSections<T extends CatalogRow>({
             }}
           />
         ) : (
-          <p className="core-tier-section-empty">
-            {section.emptyHint ?? t("当前层级暂无对象。")}
-          </p>
+          <p className="core-tier-section-empty">{section.emptyHint ?? t("当前层级暂无对象。")}</p>
         ),
     };
   });

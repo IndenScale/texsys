@@ -97,7 +97,8 @@ export function startStudio(plugins: WorkbenchPlugin[]) {
     cloneRepository: (url) =>
       action<{ canceled: boolean; path?: string }>("cloneRepository", { url }),
     closeProject: () => action("closeFolder"),
-    selectProject: (relativePath) => action<{ path: string }>("selectProject", { path: relativePath }),
+    selectProject: (relativePath) =>
+      action<{ path: string }>("selectProject", { path: relativePath }),
     openSubproject: (relativePath, newWindow) =>
       action("openSubproject", { path: relativePath, newWindow }),
     initProject: (relativePath) =>

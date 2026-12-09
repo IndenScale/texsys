@@ -571,11 +571,7 @@ export function DesignExplorer({
   ) {
     const selection = { occurrence };
     const children = key ? (index.definitions[key]?.instances ?? []) : [];
-    const tier = resolveDesignTier(
-      index,
-      key,
-      key ? libraryKindByDef.get(key) : undefined,
-    );
+    const tier = resolveDesignTier(index, key, key ? libraryKindByDef.get(key) : undefined);
     if (!key || ancestors.has(key) || !children.length) {
       append(path, name, tierIcon(tier), undefined, { selection }, detail);
       return;
@@ -604,7 +600,8 @@ export function DesignExplorer({
     );
   }
 
-  const showTree = !resolvedTag && !hasQuery && (resolvedView === "sources" || resolvedView === "hierarchy");
+  const showTree =
+    !resolvedTag && !hasQuery && (resolvedView === "sources" || resolvedView === "hierarchy");
   if (libraryMode && showTree) {
     if (index.library.some((item) => !item.source && item.owner === null)) {
       appendSource("library", t("项目部件库"));

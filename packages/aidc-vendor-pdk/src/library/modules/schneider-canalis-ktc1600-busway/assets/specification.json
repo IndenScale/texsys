@@ -26,11 +26,31 @@
     "up_axis": "Z"
   },
   "interfaces": {
-    "bus_in": {"position_m": [0.0, 0.122, 0.082], "normal": [-1, 0, 0], "spec": "1600A 3L+N+PE copper feeder joint input"},
-    "bus_out": {"position_m": [3.0, 0.122, 0.082], "normal": [1, 0, 0], "spec": "1600A 3L+N+PE copper continuation joint"},
-    "tap_off_1": {"position_m": [1.0, 0.122, 0.0], "normal": [0, 0, -1], "spec": "Plug-in tap-off box outlet 1 (to GB300/rack power whips)"},
-    "tap_off_2": {"position_m": [2.0, 0.122, 0.0], "normal": [0, 0, -1], "spec": "Plug-in tap-off box outlet 2"},
-    "pe_ground": {"position_m": [0.25, 0.122, 0.164], "normal": [0, 0, 1], "spec": "Integral PE housing earth bond"}
+    "bus_in": {
+      "position_m": [0.0, 0.122, 0.082],
+      "normal": [-1, 0, 0],
+      "spec": "1600A 3L+N+PE copper feeder joint input"
+    },
+    "bus_out": {
+      "position_m": [3.0, 0.122, 0.082],
+      "normal": [1, 0, 0],
+      "spec": "1600A 3L+N+PE copper continuation joint"
+    },
+    "tap_off_1": {
+      "position_m": [1.0, 0.122, 0.0],
+      "normal": [0, 0, -1],
+      "spec": "Plug-in tap-off box outlet 1 (to GB300/rack power whips)"
+    },
+    "tap_off_2": {
+      "position_m": [2.0, 0.122, 0.0],
+      "normal": [0, 0, -1],
+      "spec": "Plug-in tap-off box outlet 2"
+    },
+    "pe_ground": {
+      "position_m": [0.25, 0.122, 0.164],
+      "normal": [0, 0, 1],
+      "spec": "Integral PE housing earth bond"
+    }
   },
   "properties": {
     "conductor_material": "Copper (Cu)",

@@ -16,22 +16,71 @@
         "ASHRAE TC 9.9 / ASCE 7-22 / ASME B31.3 / HI 9.6.1 / JEDEC JESD51"
       ]
     },
-    "operating_corners": ["edpp-peak", "alt-high-ambient", "18-to-17-branch-isolation", "black-start-recovery"],
+    "operating_corners": [
+      "edpp-peak",
+      "alt-high-ambient",
+      "18-to-17-branch-isolation",
+      "black-start-recovery"
+    ],
     "exclusions": [],
     "approved_open_items": []
   },
   "disciplines": {
-    "geometry": { "name": "空间几何与工艺路径 (GRC)", "current_stage": "grc:cd", "lead_role": "grc-lead", "required_artifacts": ["build/checks/grc-routing-and-service-study.json"], "open_items": [] },
-    "eeo": { "name": "电子电气光学 (EEO-RC)", "current_stage": "eeo:cd", "lead_role": "eeo-lead", "required_artifacts": ["build/checks/eeo-interconnect-study.json", "build/checks/eeo-power-integrity-study.json"], "open_items": [] },
-    "structural": { "name": "结构动力与管道应力 (SRC)", "current_stage": "src:cd", "lead_role": "src-lead", "required_artifacts": ["build/checks/src-dynamics-piping-study.json"], "open_items": [] },
-    "fluid": { "name": "液冷与厂务介质 (FRC)", "current_stage": "frc:cd", "lead_role": "frc-lead", "required_artifacts": ["build/checks/frc-liquid-cooling-study.json"], "open_items": [] },
-    "thermal": { "name": "热工包络与能量守恒 (TRC)", "current_stage": "trc:cd", "lead_role": "trc-lead", "required_artifacts": ["build/checks/trc-thermal-envelope-study.json"], "open_items": [] },
-    "tsrc": { "name": "时序与运维安全 (TSRC)", "current_stage": "tsrc:cd", "lead_role": "tsrc-lead", "required_artifacts": ["build/checks/tsrc-sequence-study.json"], "open_items": [] }
+    "geometry": {
+      "name": "空间几何与工艺路径 (GRC)",
+      "current_stage": "grc:cd",
+      "lead_role": "grc-lead",
+      "required_artifacts": ["build/checks/grc-routing-and-service-study.json"],
+      "open_items": []
+    },
+    "eeo": {
+      "name": "电子电气光学 (EEO-RC)",
+      "current_stage": "eeo:cd",
+      "lead_role": "eeo-lead",
+      "required_artifacts": [
+        "build/checks/eeo-interconnect-study.json",
+        "build/checks/eeo-power-integrity-study.json"
+      ],
+      "open_items": []
+    },
+    "structural": {
+      "name": "结构动力与管道应力 (SRC)",
+      "current_stage": "src:cd",
+      "lead_role": "src-lead",
+      "required_artifacts": ["build/checks/src-dynamics-piping-study.json"],
+      "open_items": []
+    },
+    "fluid": {
+      "name": "液冷与厂务介质 (FRC)",
+      "current_stage": "frc:cd",
+      "lead_role": "frc-lead",
+      "required_artifacts": ["build/checks/frc-liquid-cooling-study.json"],
+      "open_items": []
+    },
+    "thermal": {
+      "name": "热工包络与能量守恒 (TRC)",
+      "current_stage": "trc:cd",
+      "lead_role": "trc-lead",
+      "required_artifacts": ["build/checks/trc-thermal-envelope-study.json"],
+      "open_items": []
+    },
+    "tsrc": {
+      "name": "时序与运维安全 (TSRC)",
+      "current_stage": "tsrc:cd",
+      "lead_role": "tsrc-lead",
+      "required_artifacts": ["build/checks/tsrc-sequence-study.json"],
+      "open_items": []
+    }
   },
   "principals": [
     { "role": "grc-lead", "title": "空间工艺负责人", "discipline": "geometry", "required": true },
     { "role": "eeo-lead", "title": "电气与高速互连负责人", "discipline": "eeo", "required": true },
-    { "role": "src-lead", "title": "结构与管路应力负责人", "discipline": "structural", "required": true },
+    {
+      "role": "src-lead",
+      "title": "结构与管路应力负责人",
+      "discipline": "structural",
+      "required": true
+    },
     { "role": "frc-lead", "title": "液冷与厂务负责人", "discipline": "fluid", "required": true },
     { "role": "trc-lead", "title": "热管理负责人", "discipline": "thermal", "required": true },
     { "role": "tsrc-lead", "title": "时序与调试负责人", "discipline": "tsrc", "required": true },

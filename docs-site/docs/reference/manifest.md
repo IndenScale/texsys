@@ -39,7 +39,8 @@ assets = "assets"
 build = "build"
 
 [dependencies]
-sheet = { path = "../../packages/sheet", version = "0.2.0" }
+diagram = { path = "../../packages/diagram", version = "0.2.0" }
+hvac = { path = "../../packages/hvac", version = "0.2.0" }
 aidc-vendor-pdk = { version = "0.1.0", registry = "https://docs.example.invalid/registry" }
 
 [build]

@@ -19,13 +19,41 @@
     "up_axis": "Z"
   },
   "interfaces": {
-    "power_out": {"position_m": [4.85, 1.1525, 1.97], "normal": [0, 0, 1], "spec": "10.5 kV / 11 kV MV or 400V LV generator breaker output (2,750 kVA Standby)"},
-    "fuel_supply": {"position_m": [2.4, 0.0, 0.35], "normal": [0, -1, 0], "spec": "Day-tank diesel supply line (up to 524 L/h standby burn)"},
-    "fuel_return": {"position_m": [2.75, 0.0, 0.35], "normal": [0, -1, 0], "spec": "Fuel return line to day tank"},
-    "exhaust_out": {"position_m": [2.55, 1.1525, 2.708], "normal": [0, 0, 1], "spec": "Dual/combined flue-gas exhaust outlet to silencer"},
-    "air_in": {"position_m": [5.67, 1.1525, 1.4], "normal": [1, 0, 0], "spec": "Combustion and room ventilation air intake"},
-    "air_out": {"position_m": [0.0, 1.1525, 1.56], "normal": [-1, 0, 0], "spec": "Radiator hot-air discharge"},
-    "start_cmd": {"position_m": [4.45, 2.305, 1.35], "normal": [0, 1, 0], "spec": "ATS / paralleling switchgear auto-start & sync command"}
+    "power_out": {
+      "position_m": [4.85, 1.1525, 1.97],
+      "normal": [0, 0, 1],
+      "spec": "10.5 kV / 11 kV MV or 400V LV generator breaker output (2,750 kVA Standby)"
+    },
+    "fuel_supply": {
+      "position_m": [2.4, 0.0, 0.35],
+      "normal": [0, -1, 0],
+      "spec": "Day-tank diesel supply line (up to 524 L/h standby burn)"
+    },
+    "fuel_return": {
+      "position_m": [2.75, 0.0, 0.35],
+      "normal": [0, -1, 0],
+      "spec": "Fuel return line to day tank"
+    },
+    "exhaust_out": {
+      "position_m": [2.55, 1.1525, 2.708],
+      "normal": [0, 0, 1],
+      "spec": "Dual/combined flue-gas exhaust outlet to silencer"
+    },
+    "air_in": {
+      "position_m": [5.67, 1.1525, 1.4],
+      "normal": [1, 0, 0],
+      "spec": "Combustion and room ventilation air intake"
+    },
+    "air_out": {
+      "position_m": [0.0, 1.1525, 1.56],
+      "normal": [-1, 0, 0],
+      "spec": "Radiator hot-air discharge"
+    },
+    "start_cmd": {
+      "position_m": [4.45, 2.305, 1.35],
+      "normal": [0, 1, 0],
+      "spec": "ATS / paralleling switchgear auto-start & sync command"
+    }
   },
   "properties": {
     "engine": "Cummins QSK78-G9 (V18-cylinder, 4-stroke diesel)",

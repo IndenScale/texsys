@@ -6,10 +6,7 @@
       "type": "object",
       "properties": {
         "axis": {
-          "enum": [
-            "x",
-            "y"
-          ]
+          "enum": ["x", "y"]
         },
         "station_m": {
           "type": "number"
@@ -35,13 +32,7 @@
           "minimum": 0
         }
       },
-      "required": [
-        "axis",
-        "station_m",
-        "span_m",
-        "elevation_m",
-        "area_m2"
-      ]
+      "required": ["axis", "station_m", "span_m", "elevation_m", "area_m2"]
     },
     "zone": {
       "type": "object",
@@ -77,12 +68,7 @@
           }
         }
       },
-      "required": [
-        "prim",
-        "use",
-        "bounds_m",
-        "neighbors"
-      ]
+      "required": ["prim", "use", "bounds_m", "neighbors"]
     },
     "opening": {
       "type": "object",
@@ -101,10 +87,7 @@
           "minLength": 1
         },
         "axis": {
-          "enum": [
-            "x",
-            "y"
-          ]
+          "enum": ["x", "y"]
         },
         "station_m": {
           "type": "number"
@@ -130,15 +113,7 @@
           "minimum": 0
         }
       },
-      "required": [
-        "ends",
-        "prim",
-        "axis",
-        "station_m",
-        "span_m",
-        "elevation_m",
-        "area_m2"
-      ]
+      "required": ["ends", "prim", "axis", "station_m", "span_m", "elevation_m", "area_m2"]
     },
     "characteristic": {
       "type": "object",
@@ -161,12 +136,7 @@
           "maximum": 1
         }
       },
-      "required": [
-        "source",
-        "state",
-        "coefficient_m3_h_pa_n",
-        "exponent"
-      ]
+      "required": ["source", "state", "coefficient_m3_h_pa_n", "exponent"]
     },
     "duty": {
       "type": "object",
@@ -191,20 +161,13 @@
               "minimum": 0
             }
           },
-          "required": [
-            "supply",
-            "return",
-            "exhaust"
-          ]
+          "required": ["supply", "return", "exhaust"]
         },
         "target_outdoor_pa": {
           "type": "number"
         }
       },
-      "required": [
-        "source",
-        "flows_m3_h"
-      ]
+      "required": ["source", "flows_m3_h"]
     },
     "case": {
       "type": "object",
@@ -244,13 +207,7 @@
           }
         }
       },
-      "required": [
-        "source",
-        "complete",
-        "reference_pa",
-        "rooms",
-        "openings"
-      ]
+      "required": ["source", "complete", "reference_pa", "rooms", "openings"]
     },
     "roomResult": {
       "type": "object",
@@ -280,11 +237,7 @@
               "minimum": 0
             }
           },
-          "required": [
-            "supply",
-            "return",
-            "exhaust"
-          ]
+          "required": ["supply", "return", "exhaust"]
         },
         "schedule_source": {
           "type": "string",
@@ -535,13 +488,7 @@
           }
         }
       },
-      "required": [
-        "schema_version",
-        "frame",
-        "baseline",
-        "kind",
-        "cases"
-      ]
+      "required": ["schema_version", "frame", "baseline", "kind", "cases"]
     },
     {
       "type": "object",
@@ -608,9 +555,7 @@
                     "minItems": 1
                   }
                 },
-                "required": [
-                  "unresolved"
-                ]
+                "required": ["unresolved"]
               }
             ]
           }

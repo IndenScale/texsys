@@ -6,11 +6,7 @@
   "ocp_spec": "OCP Mt. Diablo Disaggregated Power Rack Specification",
   "ocp_revision": "v1.0.0 (2026-10-08)",
   "basis": "OCP Mt. Diablo v1.0.0 (Oct 8, 2026) Tables 4-7, §7.3.3, §8.1: +/-410V (820V diff) no-load, +/-400V (800V diff) full-load, 3 ms transient settling, COM + PE grounding",
-  "envelope_m": [
-    0.8,
-    1.2,
-    2.3
-  ],
+  "envelope_m": [0.8, 1.2, 2.3],
   "mass_kg": 1350.0,
   "clearances_m": {
     "front_service_m": 1.2,
@@ -24,68 +20,28 @@
   },
   "interfaces": {
     "mv_or_ac_in_a": {
-      "position_m": [
-        0.2,
-        0.6,
-        2.3
-      ],
-      "normal": [
-        0,
-        0,
-        1
-      ],
+      "position_m": [0.2, 0.6, 2.3],
+      "normal": [0, 0, 1],
       "spec": "Primary AC/MV feed A"
     },
     "mv_or_ac_in_b": {
-      "position_m": [
-        0.6,
-        0.6,
-        2.3
-      ],
-      "normal": [
-        0,
-        0,
-        1
-      ],
+      "position_m": [0.6, 0.6, 2.3],
+      "normal": [0, 0, 1],
       "spec": "Redundant AC/MV feed B"
     },
     "dc_800v_out_a": {
-      "position_m": [
-        0.25,
-        1.2,
-        2.1
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.25, 1.2, 2.1],
+      "normal": [0, 1, 0],
       "spec": "+400V / COM / -400V / PE bus A"
     },
     "dc_800v_out_b": {
-      "position_m": [
-        0.55,
-        1.2,
-        2.1
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.55, 1.2, 2.1],
+      "normal": [0, 1, 0],
       "spec": "+400V / COM / -400V / PE bus B"
     },
     "mgmt": {
-      "position_m": [
-        0.4,
-        0.0,
-        1.8
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.4, 0.0, 1.8],
+      "normal": [0, -1, 0],
       "spec": "Mt. Diablo PMM & DC breaker trip interlock"
     }
   },

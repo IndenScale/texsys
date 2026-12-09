@@ -1756,7 +1756,9 @@ export function WorkbenchBottomPanel({
                     role="tab"
                     aria-selected={isActive}
                     tabIndex={0}
-                    onMouseEnter={(e) => handleSessionMouseEnter(sess.id, e.currentTarget, "sidebar")}
+                    onMouseEnter={(e) =>
+                      handleSessionMouseEnter(sess.id, e.currentTarget, "sidebar")
+                    }
                     onMouseLeave={handleSessionMouseLeave}
                     onContextMenu={(e) => {
                       clearHoverImmediately();

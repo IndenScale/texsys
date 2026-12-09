@@ -27,7 +27,12 @@ if (!existsSync(path.join(prebuilt, process.platform === "win32" ? "conpty.node"
   if (typeof process.versions?.bun === "string") {
     run(
       process.platform === "win32" ? "bunx.exe" : "bunx",
-      ["node-gyp", "rebuild", `--target=${electronVersion}`, "--dist-url=https://electronjs.org/headers"],
+      [
+        "node-gyp",
+        "rebuild",
+        `--target=${electronVersion}`,
+        "--dist-url=https://electronjs.org/headers",
+      ],
       { cwd: ptyRoot, env: rebuildEnv },
     );
   } else {

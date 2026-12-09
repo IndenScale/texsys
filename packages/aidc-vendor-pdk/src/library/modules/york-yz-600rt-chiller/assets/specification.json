@@ -19,11 +19,31 @@
     "up_axis": "Z"
   },
   "interfaces": {
-    "chw_in": {"position_m": [0.0, 0.52, 0.45], "normal": [-1, 0, 0], "spec": "DN200 (8-inch) Victaulic/flanged falling-film evaporator return"},
-    "chw_out": {"position_m": [0.0, 0.52, 0.92], "normal": [-1, 0, 0], "spec": "DN200 (8-inch) evaporator chilled water supply (10-18 degC AIDC envelope)"},
-    "cw_in": {"position_m": [0.0, 1.54, 0.45], "normal": [-1, 0, 0], "spec": "DN250 (10-inch) condenser water inlet (relief down to 4.5 degC)"},
-    "cw_out": {"position_m": [0.0, 1.54, 0.92], "normal": [-1, 0, 0], "spec": "DN250 (10-inch) condenser water outlet"},
-    "power_in": {"position_m": [2.6, 1.025, 2.55], "normal": [0, 0, 1], "spec": "3-phase 400V/480V/MV factory-mounted VSD input"}
+    "chw_in": {
+      "position_m": [0.0, 0.52, 0.45],
+      "normal": [-1, 0, 0],
+      "spec": "DN200 (8-inch) Victaulic/flanged falling-film evaporator return"
+    },
+    "chw_out": {
+      "position_m": [0.0, 0.52, 0.92],
+      "normal": [-1, 0, 0],
+      "spec": "DN200 (8-inch) evaporator chilled water supply (10-18 degC AIDC envelope)"
+    },
+    "cw_in": {
+      "position_m": [0.0, 1.54, 0.45],
+      "normal": [-1, 0, 0],
+      "spec": "DN250 (10-inch) condenser water inlet (relief down to 4.5 degC)"
+    },
+    "cw_out": {
+      "position_m": [0.0, 1.54, 0.92],
+      "normal": [-1, 0, 0],
+      "spec": "DN250 (10-inch) condenser water outlet"
+    },
+    "power_in": {
+      "position_m": [2.6, 1.025, 2.55],
+      "normal": [0, 0, 1],
+      "spec": "3-phase 400V/480V/MV factory-mounted VSD input"
+    }
   },
   "properties": {
     "refrigerant": "R-1233zd(E) (GWP ~1, ASHRAE A1)",

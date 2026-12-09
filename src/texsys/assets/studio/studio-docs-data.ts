@@ -1,11 +1,5 @@
 export type DocsTopicId =
-  | "getting-started"
-  | "git"
-  | "architecture"
-  | "library"
-  | "composition"
-  | "build"
-  | "workbench";
+  "getting-started" | "git" | "architecture" | "library" | "composition" | "build" | "workbench";
 
 export type DocsSectionBlock = {
   sectionName: string;
@@ -267,9 +261,7 @@ export const STUDIO_DOCS_TOPICS: DocsTopic[] = [
       blocks: [
         {
           sectionName: "三张结构化视图卡片",
-          paragraphs: [
-            "项目组成侧栏内置三张领域无关的视图切换卡片，满足不同工程审阅任务：",
-          ],
+          paragraphs: ["项目组成侧栏内置三张领域无关的视图切换卡片，满足不同工程审阅任务："],
           bullets: [
             "分层（默认）：按 Macro / Cell / Device 三个可拖拽调高的面板展示实例，嵌套实例自动带紧凑父路径消歧。",
             "结构树：还原完整的系统包含层级（Root → 子系统 → 单元 → 器件）。",

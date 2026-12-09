@@ -18,11 +18,20 @@ test("discoverProjects finds root and nested projects while skipping ignored dir
   const root = makeTempDir();
   try {
     fs.mkdirSync(path.join(root, "alpha"));
-    fs.writeFileSync(path.join(root, "alpha", "texsys.toml"), 'schema = 1\nname = "Alpha Project"\n');
+    fs.writeFileSync(
+      path.join(root, "alpha", "texsys.toml"),
+      'schema = 1\nname = "Alpha Project"\n',
+    );
     fs.mkdirSync(path.join(root, "group", "beta"), { recursive: true });
-    fs.writeFileSync(path.join(root, "group", "beta", "texsys.toml"), 'schema = 1\nname = "Beta"\n');
+    fs.writeFileSync(
+      path.join(root, "group", "beta", "texsys.toml"),
+      'schema = 1\nname = "Beta"\n',
+    );
     fs.mkdirSync(path.join(root, ".venv", "ignored"), { recursive: true });
-    fs.writeFileSync(path.join(root, ".venv", "ignored", "texsys.toml"), 'schema = 1\nname = "No"\n');
+    fs.writeFileSync(
+      path.join(root, ".venv", "ignored", "texsys.toml"),
+      'schema = 1\nname = "No"\n',
+    );
     fs.mkdirSync(path.join(root, "node_modules", "ignored"), { recursive: true });
     fs.writeFileSync(
       path.join(root, "node_modules", "ignored", "texsys.toml"),

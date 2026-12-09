@@ -6,11 +6,7 @@
   "ocp_spec": "OCP DCF Overhead Busway Reference",
   "ocp_revision": "Rev 1.0",
   "basis": "OCP Data Center Facility (DCF) Overhead Busway Distribution Reference Rev 1.0",
-  "envelope_m": [
-    3.0,
-    0.24,
-    0.16
-  ],
+  "envelope_m": [3.0, 0.24, 0.16],
   "mass_kg": 102.0,
   "clearances_m": {
     "busway_tap_drop_clearance_m": 0.45
@@ -22,81 +18,33 @@
   },
   "interfaces": {
     "in": {
-      "position_m": [
-        0.0,
-        0.12,
-        0.08
-      ],
-      "normal": [
-        -1,
-        0,
-        0
-      ],
+      "position_m": [0.0, 0.12, 0.08],
+      "normal": [-1, 0, 0],
       "spec": "Busway feed-in joint (1600A 3L+N+PE)"
     },
     "out": {
-      "position_m": [
-        3.0,
-        0.12,
-        0.08
-      ],
-      "normal": [
-        1,
-        0,
-        0
-      ],
+      "position_m": [3.0, 0.12, 0.08],
+      "normal": [1, 0, 0],
       "spec": "Busway continuation splice"
     },
     "tap_1": {
-      "position_m": [
-        0.45,
-        0.12,
-        0.0
-      ],
-      "normal": [
-        0,
-        0,
-        -1
-      ],
+      "position_m": [0.45, 0.12, 0.0],
+      "normal": [0, 0, -1],
       "spec": "Plug-in tap-off box 1"
     },
     "tap_2": {
-      "position_m": [
-        1.15,
-        0.12,
-        0.0
-      ],
-      "normal": [
-        0,
-        0,
-        -1
-      ],
+      "position_m": [1.15, 0.12, 0.0],
+      "normal": [0, 0, -1],
       "spec": "Plug-in tap-off box 2"
     },
     "tap_3": {
-      "position_m": [
-        1.85,
-        0.12,
-        0.0
-      ],
-      "normal": [
-        0,
-        0,
-        -1
-      ],
+      "position_m": [1.85, 0.12, 0.0],
+      "normal": [0, 0, -1],
       "spec": "Plug-in tap-off box 3"
     },
     "tap_4": {
-      "position_m": [
-        2.55,
-        0.12,
-        0.0
-      ],
-      "normal": [
-        0,
-        0,
-        -1
-      ],
+      "position_m": [2.55, 0.12, 0.0],
+      "normal": [0, 0, -1],
       "spec": "Plug-in tap-off box 4"
     }
   },

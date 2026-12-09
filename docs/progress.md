@@ -4,6 +4,10 @@
 >
 > 本地实现与执行证据，不代表已发布产品或真实工程接受。当前范围见 [范围契约](scope.md)，完整目标与新增闭环验收见 [工程 POC 仪表盘](engineering-poc.md)。历史验证保留原日期，不自动覆盖后续版本。
 
+## 工作区包拓扑收敛与全仓验证门禁对齐（2026-12-09）
+
+依据 [ADR-0044](adr/0044-package-topology-consolidation.md)，将早期按验证切片拆散的 27 个子包按「独立工程复用与信任边界」收敛为 **19 个工作区包**（17 个工程能力／组件包 + 2 个 Tex Studio 界面插件）：`diagram-elk` 与 `sheet` 并入 `diagram` `v0.2.0`；7 个暖通微型能力包并入 `hvac` `v0.2.0`（保留 `hvac-equipment` 部件包独立）；通用公开标定标准单元 `water-cooled-chiller` 与 `ups-module` 分别归位至 `hvac-equipment` 与 `electrical`。根 `pyproject.toml`、`packages/README.md` 与 `docs-site` 包目录通过 `tests/test_package_topology.py` 建立强一致守护，同时扩展 MCP 确定性工具集至 24 项（新增 PDK 建族脚手架与受保护规范读写）并修复全套 Python／TypeScript／锁文件回归基线。
+
 ## 公共运行契约与严格派生收敛（2026-11-29）
 
 依据 [ADR-0043](adr/0043-canonical-runtime-contracts.md)，统一 SDL 交换 Schema、输入快照、诊断值对象、状态优先级、退出码和领域结果聚合，并保持既有摘要字节格式可复现。Judge 只消费项目锁定依赖闭包；严格派生不得以设计输入冒充 PDK 锁定值或外部求解器输出，外部证明须同时绑定输入、数值与可读取源文件。

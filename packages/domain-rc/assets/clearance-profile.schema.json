@@ -40,10 +40,7 @@
           "maxItems": 2
         }
       },
-      "required": [
-        "role",
-        "bounds_m"
-      ]
+      "required": ["role", "bounds_m"]
     },
     "section": {
       "type": "object",
@@ -108,16 +105,10 @@
       "minLength": 1
     },
     "frame": {
-      "type": [
-        "string",
-        "null"
-      ]
+      "type": ["string", "null"]
     },
     "axis": {
-      "enum": [
-        "x",
-        "y"
-      ]
+      "enum": ["x", "y"]
     },
     "route_prim": {
       "type": "string",
@@ -160,15 +151,10 @@
               "pattern": "^sha256:[0-9a-f]{64}$"
             }
           },
-          "required": [
-            "path",
-            "digest"
-          ]
+          "required": ["path", "digest"]
         }
       },
-      "required": [
-        "scene"
-      ]
+      "required": ["scene"]
     }
   },
   "required": [
@@ -193,10 +179,7 @@
         }
       },
       "then": {
-        "required": [
-          "axis",
-          "route_prim"
-        ],
+        "required": ["axis", "route_prim"],
         "properties": {
           "frame": {
             "type": "string",

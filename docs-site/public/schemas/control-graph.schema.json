@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indenscale.github.io/texsys/schemas/control-graph.schema.json",
+  "title": "Texsys Hybrid Control Graph Experiment (.control.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "duration_s",
+    "step_size_s"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "kind": {
+      "type": "string",
+      "const": "control-graph"
+    },
+    "duration_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "step_size_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "step_mode": {
+      "type": "string",
+      "enum": [
+        "jacobi",
+        "gauss-seidel"
+      ]
+    },
+    "sample_periods_s": {
+      "type": "object"
+    },
+    "delays": {
+      "type": "object"
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "signals": {
+      "type": "object"
+    },
+    "assertions": {
+      "type": "array"
+    }
+  }
+}

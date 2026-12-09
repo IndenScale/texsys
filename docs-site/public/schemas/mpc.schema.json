@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indenscale.github.io/texsys/schemas/mpc.schema.json",
+  "title": "Texsys Declarative Model Predictive Control Contract (.mpc.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "kind",
+    "model",
+    "state",
+    "source",
+    "sample_time_s",
+    "prediction_horizon",
+    "control_horizon",
+    "states",
+    "controls",
+    "prediction_model",
+    "fallback"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "kind": {
+      "type": "string",
+      "const": "mpc-spec"
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "known",
+        "calibrated-reference",
+        "assumed"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sample_time_s": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "prediction_horizon": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "control_horizon": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1
+    },
+    "disturbances": {
+      "type": "array"
+    },
+    "prediction_model": {
+      "type": "object"
+    },
+    "solver": {
+      "type": "object"
+    },
+    "fallback": {
+      "type": "object",
+      "required": [
+        "mode",
+        "safe_outputs"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "safe-nominal",
+            "hold-last"
+          ]
+        },
+        "safe_outputs": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

@@ -19,36 +19,36 @@
     "post_diameter_m": 0.06,
     "handrail_diameter_m": 0.044,
     "guardrail_diameter_m": 0.05,
-    "grip_heights_m": [0.70, 0.90],
-    "guardrail_height_m": 1.10,
+    "grip_heights_m": [0.7, 0.9],
+    "guardrail_height_m": 1.1,
     "maximum_post_spacing_m": 1.06,
-    "rail_lower_extension_m": 0.30,
-    "rail_start_offset_m": 0.10,
-    "edge_curb_height_m": 0.10,
-    "turn_space_m": 1.50
+    "rail_lower_extension_m": 0.3,
+    "rail_start_offset_m": 0.1,
+    "edge_curb_height_m": 0.1,
+    "turn_space_m": 1.5
   },
   "paving": {
-    "width_m": 1.20,
+    "width_m": 1.2,
     "thickness_m": 0.12,
     "crossfall": 0.012,
     "maximum_longitudinal_slope": 0.048,
-    "maximum_crossfall": 0.020,
+    "maximum_crossfall": 0.02,
     "maximum_joint_step_m": 0.012,
     "maximum_terrain_adjustment_m": 0.16
   },
   "criteria": {
     "people_per_pod": 2,
     "additional_staff": 8,
-    "area_per_person_m2": 0.50,
+    "area_per_person_m2": 0.5,
     "assembly_clearance_m": 10,
     "maximum_route_to_assembly_m": 82
   },
   "sides": {
-    "west": {"offset_from_ramp_foot_m": 0.97, "route_station_y_m": 48.0, "meeting": "AP-W"},
-    "east": {"offset_from_ramp_foot_m": 1.06, "route_station_y_m": 3.6, "meeting": "AP-E"}
+    "west": { "offset_from_ramp_foot_m": 0.97, "route_station_y_m": 48.0, "meeting": "AP-W" },
+    "east": { "offset_from_ramp_foot_m": 1.06, "route_station_y_m": 3.6, "meeting": "AP-E" }
   },
   "meeting_areas": {
-    "AP-W": {"extent_m": [1.55,45.5,6.75,51], "elevation_m": -0.034},
-    "AP-E": {"extent_m": [55,1.4,61,5.8], "elevation_m": -0.056}
+    "AP-W": { "extent_m": [1.55, 45.5, 6.75, 51], "elevation_m": -0.034 },
+    "AP-E": { "extent_m": [55, 1.4, 61, 5.8], "elevation_m": -0.056 }
   }
 }

@@ -1,14 +1,19 @@
 {
-  "schema_version": 1, "kind": "port-layout", "domain": "electrical",
-  "scope": "rack-feeds", "baseline": "switchboard-B", "frame": "room", "complete": true,
+  "schema_version": 1,
+  "kind": "port-layout",
+  "domain": "electrical",
+  "scope": "rack-feeds",
+  "baseline": "switchboard-B",
+  "frame": "room",
+  "complete": true,
   "ports": {
-    "panel-a.out": {"instance": "panel-a", "interface": "AC400V", "xyz_m": [0, 2, 1]},
-    "panel-b.out": {"instance": "panel-b", "interface": "AC400V", "xyz_m": [0, 3, 1]},
-    "R01.A": {"instance": "R01", "interface": "AC400V", "xyz_m": [4, 0, 1]},
-    "R01.B": {"instance": "R01", "interface": "AC400V", "xyz_m": [4, 1, 1]}
+    "panel-a.out": { "instance": "panel-a", "interface": "AC400V", "xyz_m": [0, 2, 1] },
+    "panel-b.out": { "instance": "panel-b", "interface": "AC400V", "xyz_m": [0, 3, 1] },
+    "R01.A": { "instance": "R01", "interface": "AC400V", "xyz_m": [4, 0, 1] },
+    "R01.B": { "instance": "R01", "interface": "AC400V", "xyz_m": [4, 1, 1] }
   },
   "routes": {
-    "cable-17": {"prim": "/Feeds/C17", "ends": [{"port": "panel-a.out"}, {"port": "R01.A"}]},
-    "cable-23": {"prim": "/Feeds/C23", "ends": [{"port": "panel-b.out"}, {"port": "R01.B"}]}
+    "cable-17": { "prim": "/Feeds/C17", "ends": [{ "port": "panel-a.out" }, { "port": "R01.A" }] },
+    "cable-23": { "prim": "/Feeds/C23", "ends": [{ "port": "panel-b.out" }, { "port": "R01.B" }] }
   }
 }

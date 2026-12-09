@@ -24,10 +24,7 @@
   "definitions": {
     "reference": { "type": "string", "pattern": "^(fact|parameter)\\..+$" },
     "operand": {
-      "anyOf": [
-        { "type": "number" }, { "type": "boolean" },
-        { "$ref": "#/definitions/reference" }
-      ]
+      "anyOf": [{ "type": "number" }, { "type": "boolean" }, { "$ref": "#/definitions/reference" }]
     },
     "comparison": {
       "type": "object",
@@ -35,11 +32,11 @@
       "properties": {
         "left": { "$ref": "#/definitions/operand" },
         "right": { "$ref": "#/definitions/operand" },
-        "relation": { "enum": ["equals", "one_of", "minimum", "maximum", "within", "between", "above", "below"] },
+        "relation": {
+          "enum": ["equals", "one_of", "minimum", "maximum", "within", "between", "above", "below"]
+        },
         "tolerance": {
-          "anyOf": [
-            { "type": "number", "minimum": 0 }, { "$ref": "#/definitions/reference" }
-          ]
+          "anyOf": [{ "type": "number", "minimum": 0 }, { "$ref": "#/definitions/reference" }]
         },
         "on_violation": { "enum": ["fail", "indeterminate"] }
       },

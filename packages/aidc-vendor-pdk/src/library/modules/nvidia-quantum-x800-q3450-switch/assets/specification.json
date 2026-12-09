@@ -4,11 +4,7 @@
   "vendor": "NVIDIA",
   "model_number": "Q3450-LD",
   "basis": "NVIDIA Quantum-X800 Q3450-LD Switch System Hardware User Manual p. 92 (2025-2026): 0.438 x 0.840 x 0.175 m (4U), 57.20 kg, 144x 800Gb/s XDR IB CPO",
-  "envelope_m": [
-    0.438,
-    0.84,
-    0.175
-  ],
+  "envelope_m": [0.438, 0.84, 0.175],
   "mass_kg": 57.2,
   "clearances_m": {
     "front_fiber_bend_m": 0.15,
@@ -21,68 +17,28 @@
   },
   "interfaces": {
     "dc_48v_in": {
-      "position_m": [
-        0.219,
-        0.84,
-        0.088
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.219, 0.84, 0.088],
+      "normal": [0, 1, 0],
       "spec": "50V DC ORv3 blind-mate busbar clip"
     },
     "tcs_supply": {
-      "position_m": [
-        0.34,
-        0.84,
-        0.088
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.34, 0.84, 0.088],
+      "normal": [0, 1, 0],
       "spec": "Liquid cold-plate supply"
     },
     "tcs_return": {
-      "position_m": [
-        0.39,
-        0.84,
-        0.088
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.39, 0.84, 0.088],
+      "normal": [0, 1, 0],
       "spec": "Liquid cold-plate return"
     },
     "ib_ports_800g": {
-      "position_m": [
-        0.219,
-        0.0,
-        0.1
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.219, 0.0, 0.1],
+      "normal": [0, -1, 0],
       "spec": "144x800Gb/s InfiniBand XDR CPO ports"
     },
     "els_laser_in": {
-      "position_m": [
-        0.12,
-        0.0,
-        0.05
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.12, 0.0, 0.05],
+      "normal": [0, -1, 0],
       "spec": "External laser source (ELSFP) feeds"
     }
   },

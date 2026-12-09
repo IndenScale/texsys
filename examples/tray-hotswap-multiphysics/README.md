@@ -25,6 +25,7 @@ uv run --locked --project ../.. python -m sim.run_all
 ```
 
 产物输出在 `build/`：
+
 - `build/pex/rack-pex.json`：几何提取寄生参数
 - `build/scenes/rack-hotswap.usda`：带 `timeSamples` 滑轨动画的 OpenUSD 场景
 - `build/cae/*.cae-overlay.json`：兼容 Tex Studio 的瞬态标量场叠加层

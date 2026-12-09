@@ -50,7 +50,7 @@ related:
    - `examples/hvac-dynamic-station/build/build.json`：完整记录输入哈希、使用包版本与全部产物校验摘要。
 
 3. **理解系统图与原理图的投影规则**：
-   由通用绘图内核（`diagram` / `diagram-elk` / `sheet`）与工程图元库（`hvac-graphics`）组合生成的图纸严格遵循“不伪造未定义数据”的原则：
+   由通用绘图内核（`diagram`，含 ELK 布局后端与图框编译）与暖通专业能力包（`hvac` 内置 TypeScript 工程图元库）组合生成的图纸严格遵循“不伪造未定义数据”的原则：
    - **系统图**突出设备组成与拓扑连接关系；
    - **原理图**在此基础上叠加关键物理参数与行为语义，缺行为或缺空间数据时自动降级并显式标注（如 `connectivity-only`），绝不在图面伪造未定义坐标。
 

@@ -5,8 +5,16 @@
   "baseline": "AIDC-6D-R1",
   "frame": "Hall1",
   "ports": {
-    "rubin-cpo-lane": { "device_id": "RACK-01", "allowed_cages": ["CPO-OE"], "max_port_power_w": 55.0 },
-    "sn6800-cpo-lane": { "device_id": "SW-CPO-01", "allowed_cages": ["CPO-OE"], "max_port_power_w": 55.0 },
+    "rubin-cpo-lane": {
+      "device_id": "RACK-01",
+      "allowed_cages": ["CPO-OE"],
+      "max_port_power_w": 55.0
+    },
+    "sn6800-cpo-lane": {
+      "device_id": "SW-CPO-01",
+      "allowed_cages": ["CPO-OE"],
+      "max_port_power_w": 55.0
+    },
     "dci-port-a": { "device_id": "DCI-01", "allowed_cages": ["QSFP-DD"], "max_port_power_w": 24.0 },
     "dci-port-b": { "device_id": "DCI-02", "allowed_cages": ["QSFP-DD"], "max_port_power_w": 24.0 }
   },

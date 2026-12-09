@@ -2,11 +2,7 @@
   "schema_version": 1,
   "state": "assumed",
   "basis": "AIDC 概念母线横向跨四个 8 m 轴跨。包络和接口为自建协调假设，额定电流另由项目声明。",
-  "envelope_m": [
-    31.35,
-    0.2,
-    0.15
-  ],
+  "envelope_m": [31.35, 0.2, 0.15],
   "frame": {
     "origin": "module-minimum-corner",
     "units": "m",
@@ -14,64 +10,24 @@
   },
   "interfaces": {
     "in": {
-      "position_m": [
-        0,
-        0.1,
-        0.075
-      ],
-      "normal": [
-        -1,
-        0,
-        0
-      ]
+      "position_m": [0, 0.1, 0.075],
+      "normal": [-1, 0, 0]
     },
     "tap_1": {
-      "position_m": [
-        7.02,
-        0.1,
-        0
-      ],
-      "normal": [
-        0,
-        0,
-        -1
-      ]
+      "position_m": [7.02, 0.1, 0],
+      "normal": [0, 0, -1]
     },
     "tap_2": {
-      "position_m": [
-        15.02,
-        0.1,
-        0
-      ],
-      "normal": [
-        0,
-        0,
-        -1
-      ]
+      "position_m": [15.02, 0.1, 0],
+      "normal": [0, 0, -1]
     },
     "tap_3": {
-      "position_m": [
-        23.02,
-        0.1,
-        0
-      ],
-      "normal": [
-        0,
-        0,
-        -1
-      ]
+      "position_m": [23.02, 0.1, 0],
+      "normal": [0, 0, -1]
     },
     "tap_4": {
-      "position_m": [
-        31.02,
-        0.1,
-        0
-      ],
-      "normal": [
-        0,
-        0,
-        -1
-      ]
+      "position_m": [31.02, 0.1, 0],
+      "normal": [0, 0, -1]
     }
   },
   "boundary": {
@@ -92,21 +48,9 @@
     },
     "geometry_parts": {
       "Envelope": {
-        "origin_m": [
-          0,
-          0,
-          0
-        ],
-        "size_m": [
-          31.35,
-          0.2,
-          0.15
-        ],
-        "color": [
-          0.55,
-          0.5,
-          0.35
-        ]
+        "origin_m": [0, 0, 0],
+        "size_m": [31.35, 0.2, 0.15],
+        "color": [0.55, 0.5, 0.35]
       }
     },
     "fire": {

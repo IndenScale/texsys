@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://indenscale.github.io/texsys/schemas/requirements.schema.json",
+  "title": "Texsys Requirements & Performance Budgets (.requirements.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "requirements"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "suite": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "string",
+          "enum": [
+            "fast",
+            "pr",
+            "nightly"
+          ]
+        }
+      }
+    },
+    "budgets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "operator",
+          "limit"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metric": {
+            "type": "string"
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "<=",
+              "<",
+              ">=",
+              ">",
+              "=="
+            ]
+          },
+          "limit": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "warn_margin_pct": {
+            "type": "number",
+            "minimum": 0
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "verification"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "source_ref": {
+            "type": "string"
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "fast",
+              "pr",
+              "nightly"
+            ]
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "mandatory",
+              "advisory"
+            ]
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "budget_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "budget": {
+            "type": "object",
+            "required": [
+              "operator",
+              "limit"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "metric": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "<=",
+                  "<",
+                  ">=",
+                  ">",
+                  "=="
+                ]
+              },
+              "limit": {
+                "type": "number"
+              },
+              "unit": {
+                "type": "string"
+              },
+              "warn_margin_pct": {
+                "type": "number",
+                "minimum": 0
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          },
+          "verification": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "formal-check",
+                  "build-target",
+                  "engineering-check",
+                  "scenario",
+                  "pex-budget",
+                  "package-test",
+                  "manual-signoff"
+                ]
+              },
+              "rule_id": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "adapter": {
+                "type": "string"
+              },
+              "check_id": {
+                "type": "string"
+              },
+              "scenario": {
+                "type": "string"
+              },
+              "backend": {
+                "type": "string",
+                "enum": [
+                  "scipy",
+                  "openmodelica"
+                ]
+              },
+              "variable": {
+                "type": "string"
+              },
+              "operator": {
+                "type": "string"
+              },
+              "assertion_index": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "discipline": {
+                "type": "string"
+              },
+              "entity_id": {
+                "type": "string"
+              },
+              "parameter": {
+                "type": "string"
+              },
+              "check": {
+                "type": "string",
+                "enum": [
+                  "budget",
+                  "lvs"
+                ]
+              },
+              "test_name": {
+                "type": "string"
+              },
+              "metric": {
+                "type": "string"
+              },
+              "artifact": {
+                "type": "string"
+              },
+              "reviewer": {
+                "type": "string"
+              },
+              "evidence_digest": {
+                "type": "string"
+              }
+            }
+          },
+          "waiver": {
+            "type": "object",
+            "required": [
+              "id",
+              "reason",
+              "approved_by"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "approved_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "expires_at": {
+                "type": "string"
+              },
+              "alternative_evidence": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

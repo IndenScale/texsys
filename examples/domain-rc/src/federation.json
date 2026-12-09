@@ -1,11 +1,29 @@
 {
-  "schema_version": 1, "kind": "federation-spec", "scope": "liquid-cooled-row", "baseline": "coordinated-01",
-  "source": "合成项目的协调发图清单", "lvs_inventory_complete": true,
+  "schema_version": 1,
+  "kind": "federation-spec",
+  "scope": "liquid-cooled-row",
+  "baseline": "coordinated-01",
+  "source": "合成项目的协调发图清单",
+  "lvs_inventory_complete": true,
   "members": {
-    "secondary": {"domain": "hydraulic", "scope": "secondary-cooling", "baseline": "design-A",
-      "lvs_basis": {"schematic_source": "合成水力原理端接表", "physical_source": "合成安装管口记录"}},
-    "distribution": {"domain": "electrical", "scope": "rack-feeds", "baseline": "switchboard-B",
-      "lvs_basis": {"schematic_source": "合成双回路设计端接表", "physical_source": "合成机柜安装端接记录"}}
+    "secondary": {
+      "domain": "hydraulic",
+      "scope": "secondary-cooling",
+      "baseline": "design-A",
+      "lvs_basis": {
+        "schematic_source": "合成水力原理端接表",
+        "physical_source": "合成安装管口记录"
+      }
+    },
+    "distribution": {
+      "domain": "electrical",
+      "scope": "rack-feeds",
+      "baseline": "switchboard-B",
+      "lvs_basis": {
+        "schematic_source": "合成双回路设计端接表",
+        "physical_source": "合成机柜安装端接记录"
+      }
+    }
   },
   "assets": {
     "IT-RACK-01": {
@@ -14,15 +32,15 @@
         "secondary": {
           "instance": "rack",
           "ports": {
-            "rack.inlet": {"interface": "DN25", "requires_connection": true},
-            "rack.outlet": {"interface": "DN25", "requires_connection": true}
+            "rack.inlet": { "interface": "DN25", "requires_connection": true },
+            "rack.outlet": { "interface": "DN25", "requires_connection": true }
           }
         },
         "distribution": {
           "instance": "R01",
           "ports": {
-            "R01.A": {"interface": "AC400V", "requires_connection": true},
-            "R01.B": {"interface": "AC400V", "requires_connection": true}
+            "R01.A": { "interface": "AC400V", "requires_connection": true },
+            "R01.B": { "interface": "AC400V", "requires_connection": true }
           }
         }
       }

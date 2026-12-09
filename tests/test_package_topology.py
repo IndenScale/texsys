@@ -41,6 +41,7 @@ def test_root_pyproject_and_packages_readme_cover_every_workspace_package() -> N
   }
   uv_sources = set(root_toml["tool"]["uv"]["sources"])
   readme_text = (PACKAGES_DIR / "README.md").read_text(encoding="utf-8")
+  catalog_text = (ROOT / "docs-site" / "docs" / "packages" / "catalog.md").read_text(encoding="utf-8")
 
   dist_names: set[str] = set()
   for pkg_dir in _workspace_package_dirs():
@@ -49,6 +50,10 @@ def test_root_pyproject_and_packages_readme_cover_every_workspace_package() -> N
     dist_names.add(dist_name)
     assert dist_name in readme_text, f"{dist_name} missing from packages/README.md"
     assert f"{pkg_dir.name}/" in readme_text, f"{pkg_dir.name}/ missing from packages/README.md"
+    assert f"`packages/{pkg_dir.name}`" in catalog_text, f"packages/{pkg_dir.name} missing from docs-site catalog.md"
+
+  for legacy in REMOVED_LEGACY_PACKAGES:
+    assert f"`packages/{legacy}`" not in catalog_text, f"removed {legacy} still in docs-site catalog.md"
 
   assert dist_names == uv_sources
   assert dist_names == dev_reqs

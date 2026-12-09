@@ -17,11 +17,31 @@
     "up_axis": "Z"
   },
   "interfaces": {
-    "mv_in": {"position_m": [0.0, 0.75, 1.85], "normal": [-1, 0, 0], "spec": "10/20 kV 3-phase MV cable entry (Um <= 24 kV, +/-2x2.5% tap)"},
-    "lv_out": {"position_m": [1.85, 0.75, 2.75], "normal": [0, 0, 1], "spec": "400V 3-phase 3,608 A LV busduct top flange (Dyn11)"},
-    "pe_ground": {"position_m": [0.35, 1.5, 0.15], "normal": [0, 1, 0], "spec": "Neutral and enclosure protective earthing lug"},
-    "air_in": {"position_m": [1.275, 0.0, 0.4], "normal": [0, -1, 0], "spec": "AN (Air Natural) lower louver intake"},
-    "air_out": {"position_m": [1.275, 0.75, 2.75], "normal": [0, 0, 1], "spec": "AN natural convection top exhaust"}
+    "mv_in": {
+      "position_m": [0.0, 0.75, 1.85],
+      "normal": [-1, 0, 0],
+      "spec": "10/20 kV 3-phase MV cable entry (Um <= 24 kV, +/-2x2.5% tap)"
+    },
+    "lv_out": {
+      "position_m": [1.85, 0.75, 2.75],
+      "normal": [0, 0, 1],
+      "spec": "400V 3-phase 3,608 A LV busduct top flange (Dyn11)"
+    },
+    "pe_ground": {
+      "position_m": [0.35, 1.5, 0.15],
+      "normal": [0, 1, 0],
+      "spec": "Neutral and enclosure protective earthing lug"
+    },
+    "air_in": {
+      "position_m": [1.275, 0.0, 0.4],
+      "normal": [0, -1, 0],
+      "spec": "AN (Air Natural) lower louver intake"
+    },
+    "air_out": {
+      "position_m": [1.275, 0.75, 2.75],
+      "normal": [0, 0, 1],
+      "spec": "AN natural convection top exhaust"
+    }
   },
   "properties": {
     "cooling_class": "AN (Air Natural, optional AF +25% forced air)",

@@ -168,7 +168,14 @@ export function computeTerminalHoverCardPosition({
   edge = 8,
   gap = 6,
 }: {
-  anchor: { left: number; right: number; top: number; bottom: number; width: number; height: number };
+  anchor: {
+    left: number;
+    right: number;
+    top: number;
+    bottom: number;
+    width: number;
+    height: number;
+  };
   card: { width: number; height: number };
   viewport: { width: number; height: number };
   variant: "header" | "sidebar";

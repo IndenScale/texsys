@@ -11,9 +11,14 @@
     {
       "id": "CPO-TRUNK-A1",
       "state": "installed",
-      "min_bend_radius_installed_m": 0.10,
-      "min_bend_radius_pulling_m": 0.20,
-      "waypoints_m": [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [2.0, 0.6, 0.0], [3.0, 1.4, 0.0]],
+      "min_bend_radius_installed_m": 0.1,
+      "min_bend_radius_pulling_m": 0.2,
+      "waypoints_m": [
+        [0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0],
+        [2.0, 0.6, 0.0],
+        [3.0, 1.4, 0.0]
+      ],
       "vertex_bend_radii_m": [0.16]
     }
   ],
@@ -21,11 +26,9 @@
     {
       "id": "TRAY-OPT-A1",
       "usable_area_mm2": 30000.0,
-      "max_fill_ratio": 0.40,
+      "max_fill_ratio": 0.4,
       "min_bend_radius_m": 0.15,
-      "cables": [
-        { "count": 40, "outer_diameter_mm": 8.0 }
-      ]
+      "cables": [{ "count": 40, "outer_diameter_mm": 8.0 }]
     }
   ],
   "service_envelopes": [
@@ -56,10 +59,10 @@
   "rotated_transits": [
     {
       "id": "RACK-DOOR-TRANSIT",
-      "width_m": 0.60,
+      "width_m": 0.6,
       "depth_m": 1.068,
       "continuous_sweep_max_deg": 30.0,
-      "opening_clear_width_m": 1.20
+      "opening_clear_width_m": 1.2
     }
   ]
 }

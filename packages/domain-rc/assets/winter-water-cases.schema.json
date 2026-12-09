@@ -22,7 +22,10 @@
         "duration_h": { "type": "number", "exclusiveMinimum": 0 },
         "outdoor_design_c": { "type": "number" },
         "source": { "$ref": "#/definitions/name" },
-        "sections": { "type": "object", "additionalProperties": { "$ref": "#/definitions/section" } }
+        "sections": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/section" }
+        }
       }
     },
     "section": {
@@ -31,7 +34,10 @@
       "properties": {
         "source": { "$ref": "#/definitions/name" },
         "complete": { "type": "boolean" },
-        "measures": { "type": "object", "additionalProperties": { "$ref": "#/definitions/measure" } }
+        "measures": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/definitions/measure" }
+        }
       }
     },
     "measure": {
@@ -48,8 +54,14 @@
         "residual_volume_l": { "$ref": "#/definitions/interval" }
       },
       "allOf": [
-        { "if": { "properties": { "method": { "const": "fluid-temperature" } } }, "then": { "required": ["minimum_fluid_c", "freezing_point_c", "fluid_source"] } },
-        { "if": { "properties": { "method": { "const": "drain-down" } } }, "then": { "required": ["residual_volume_l"] } }
+        {
+          "if": { "properties": { "method": { "const": "fluid-temperature" } } },
+          "then": { "required": ["minimum_fluid_c", "freezing_point_c", "fluid_source"] }
+        },
+        {
+          "if": { "properties": { "method": { "const": "drain-down" } } },
+          "then": { "required": ["residual_volume_l"] }
+        }
       ]
     }
   }

@@ -11,9 +11,7 @@
   "grade": {
     "value": "A",
     "clause": "3.1.2",
-    "rules": [
-      "3.1.2.grade-a"
-    ],
+    "rules": ["3.1.2.grade-a"],
     "basis": "电子信息系统中断造成重大经济损失，按 A 级设计",
     "state": "assumed",
     "citation": {
@@ -40,10 +38,7 @@
       "requirement": "基础设施按容错配置，任一组件退出不中断电子信息设备运行",
       "decision": "供电 2N，冷却 N+1，IT 方舱内 CDU 与精密空调 2N",
       "check": "power-redundancy",
-      "rules": [
-        "3.2.1.accident-power",
-        "3.2.1.maintenance-power"
-      ],
+      "rules": ["3.2.1.accident-power", "3.2.1.maintenance-power"],
       "citation": {
         "rule": "3.2.1.accident-power",
         "quote": "基础设施应在一次意外事故后",
@@ -60,9 +55,7 @@
       "requirement": "数据中心由主机房、辅助区、支持区组成",
       "decision": "主楼含主机房（IT 方舱）与辅助区（配电/UPS/电池间）；室外支持区含冷却方舱、发电机方舱与冷却塔",
       "check": "functional-zones",
-      "rules": [
-        "4.2.1.functional-zones"
-      ],
+      "rules": ["4.2.1.functional-zones"],
       "citation": {
         "rule": "4.2.1.functional-zones",
         "quote": "宜由主机房、辅助区、支持区、行政管理区等功能区组成",
@@ -84,10 +77,7 @@
         "inlet_max_c": 27,
         "design_inlet_c": 24
       },
-      "rules": [
-        "5.1.1.rack-environment",
-        "A.environment.inlet-temperature"
-      ],
+      "rules": ["5.1.1.rack-environment", "A.environment.inlet-temperature"],
       "citation": {
         "rule": "A.environment.inlet-temperature",
         "quote": "冷通道或机柜进风区域的温度",
@@ -108,9 +98,7 @@
         "min_clear_height_m": 3.0,
         "design_clear_height_m": 4.5
       },
-      "rules": [
-        "6.1.3.height"
-      ],
+      "rules": ["6.1.3.height"],
       "citation": {
         "rule": "6.1.3.height",
         "quote": "主机房净高不宜小于3.0m",
@@ -130,10 +118,7 @@
       "parameters": {
         "capacity_factor": 1.2
       },
-      "rules": [
-        "7.5.2.cooling-selection",
-        "A.hvac.central-plant-redundancy"
-      ],
+      "rules": ["7.5.2.cooling-selection", "A.hvac.central-plant-redundancy"],
       "citation": {
         "rule": "A.hvac.central-plant-redundancy",
         "quote": "冷冻机组、冷冻水泵、冷却水泵、冷却塔",
@@ -150,10 +135,7 @@
       "requirement": "A 级应由双重电源供电，备用电源满足全部负荷",
       "decision": "两路独立 10 kV 市电 + 柴油发电机 N+1 备用",
       "check": "dual-utility",
-      "rules": [
-        "8.1.1.graded-supply",
-        "A.power.normal-supply"
-      ],
+      "rules": ["8.1.1.graded-supply", "A.power.normal-supply"],
       "citation": {
         "rule": "A.power.normal-supply",
         "quote": "供电电源",
@@ -199,11 +181,7 @@
       "parameters": {
         "min_fuel_hours": 12
       },
-      "rules": [
-        "8.1.15.on-site-fuel",
-        "8.1.15.fuel-duration",
-        "A.power.fuel-duration"
-      ],
+      "rules": ["8.1.15.on-site-fuel", "8.1.15.fuel-duration", "A.power.fuel-duration"],
       "citation": {
         "rule": "A.power.fuel-duration",
         "quote": "柴油发电机燃料存储量",
@@ -220,10 +198,7 @@
       "requirement": "A 级主机房宜设置气体灭火系统，也可设置细水雾灭火系统；本项目按气体灭火验收",
       "decision": "每个 IT 方舱设全氟己酮气体灭火柜与极早期烟感；主楼设自动报警",
       "check": "fire-suppression",
-      "rules": [
-        "13.1.2.suppression",
-        "A.fire.main-gas"
-      ],
+      "rules": ["13.1.2.suppression", "A.fire.main-gas"],
       "citation": {
         "rule": "13.1.2.suppression",
         "quote": "A级数据中心的主机房宜设置气体灭火系统，也可设置细水雾灭火系统",
@@ -243,9 +218,7 @@
       "parameters": {
         "max_fire_resistance_grade": 2
       },
-      "rules": [
-        "13.2.1.fire-resistance-grade"
-      ],
+      "rules": ["13.2.1.fire-resistance-grade"],
       "citation": {
         "rule": "13.2.1.fire-resistance-grade",
         "quote": "数据中心的耐火等级不应低于二级",
@@ -266,10 +239,7 @@
         "min_wall_fire_hours": 2.0,
         "min_slab_fire_hours": 1.5
       },
-      "rules": [
-        "13.2.4.wall",
-        "13.2.4.slab"
-      ],
+      "rules": ["13.2.4.wall", "13.2.4.slab"],
       "citation": {
         "rule": "13.2.4.wall",
         "quote": "不低于2．0h的防火隔墙",
@@ -286,10 +256,7 @@
       "requirement": "变压器应满足容错要求；后备柴油发电机基本容量应包括 UPS 基本容量与空调制冷设备基本容量",
       "decision": "变压器 2×3150 kVA，发电机 2 组×（2×3000 kW N+1），UPS 2N；设施负荷约 2771 kW",
       "check": "power-capacity",
-      "rules": [
-        "A.power.transformer-configuration",
-        "A.power.generator-capacity"
-      ],
+      "rules": ["A.power.transformer-configuration", "A.power.generator-capacity"],
       "citation": {
         "rule": "A.power.generator-capacity",
         "quote": "后备柴油发电机的基本容量",

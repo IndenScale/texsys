@@ -7,20 +7,20 @@
   "buffers": {
     "zone": "COOLING",
     "setback_from_plant_port_m": 1.18,
-    "bore_m": 0.80,
+    "bore_m": 0.8,
     "wall_m": 0.012,
-    "insulation_m": 0.040,
+    "insulation_m": 0.04,
     "shell_height_m": 1.38,
-    "operating_fill_m": 1.20,
+    "operating_fill_m": 1.2,
     "shell_bottom_above_grade_m": 0.35,
-    "pad_width_m": 1.10,
+    "pad_width_m": 1.1,
     "pad_height_m": 0.15,
-    "east_service_clearance_m": 0.70,
+    "east_service_clearance_m": 0.7,
     "empty_mass_kg": 210,
     "rated_drop_kpa": 3.0,
     "reference_flow_l_s": 20,
     "max_flow_l_s": 24,
-    "minimum_working_volume_m3": 0.60
+    "minimum_working_volume_m3": 0.6
   },
   "opening_allowance_m": 0.025,
   "minor_k": {
@@ -38,35 +38,35 @@
       "inside_m": 0.16,
       "outside_m": 0.168,
       "insulation_m": 0.024,
-      "roughness_m": 4.5e-05,
+      "roughness_m": 4.5e-5,
       "max_velocity_m_s": 2
     },
     "spine": {
       "inside_m": 0.16,
       "outside_m": 0.168,
       "insulation_m": 0.024,
-      "roughness_m": 4.5e-05,
+      "roughness_m": 4.5e-5,
       "max_velocity_m_s": 2
     },
     "plant": {
       "inside_m": 0.12,
       "outside_m": 0.127,
       "insulation_m": 0.024,
-      "roughness_m": 4.5e-05,
+      "roughness_m": 4.5e-5,
       "max_velocity_m_s": 2
     },
     "row": {
       "inside_m": 0.085,
       "outside_m": 0.089,
       "insulation_m": 0.02,
-      "roughness_m": 4.5e-05,
+      "roughness_m": 4.5e-5,
       "max_velocity_m_s": 2
     },
     "terminal": {
       "inside_m": 0.05,
       "outside_m": 0.06,
       "insulation_m": 0.015,
-      "roughness_m": 4.5e-05,
+      "roughness_m": 4.5e-5,
       "max_velocity_m_s": 1.6
     }
   },
@@ -76,14 +76,14 @@
       "plant_header_y_m": 27.6,
       "tier_m": 5.8,
       "outlet_offset_m": 0.37,
-      "bypass": {"east_x_m": 49.0, "south_y_m": 5.25}
+      "bypass": { "east_x_m": 49.0, "south_y_m": 5.25 }
     },
     "return": {
       "spine_x_m": 6.65,
       "plant_header_y_m": 28.35,
       "tier_m": 6.3,
       "outlet_offset_m": 0.22,
-      "bypass": {"east_x_m": 50.3, "south_y_m": 4.55}
+      "bypass": { "east_x_m": 50.3, "south_y_m": 4.55 }
     }
   }
 }

@@ -503,7 +503,8 @@ export function ScenePreview({
     () => (caeOverlay ? Object.values(caeOverlay.fields) : []),
     [caeOverlay],
   );
-  const activeCaeField = overlayFieldId && caeOverlay ? caeOverlay.fields[overlayFieldId] : undefined;
+  const activeCaeField =
+    overlayFieldId && caeOverlay ? caeOverlay.fields[overlayFieldId] : undefined;
   const caeTimestamps = caeOverlay?.timestamps_s ?? [];
 
   useEffect(() => {
@@ -540,12 +541,16 @@ export function ScenePreview({
       if (!detail?.primPath || !objects?.length) return;
       const target = objects.find((obj) => obj.prim_path === detail.primPath);
       if (!target) return;
-      setInspection((prev) => ({ ...prev, selected: [target.id], following: [target.id] }));
+      changeInspection({
+        ...inspection,
+        selected: [target.id],
+        following: pinned.includes(target.id) ? [] : [target.id],
+      });
       renderer.current?.fit([target.id]);
     };
     window.addEventListener("texsys:scene-focus-prim", onFocusPrim);
     return () => window.removeEventListener("texsys:scene-focus-prim", onFocusPrim);
-  }, [objects]);
+  }, [objects, inspection, changeInspection, pinned]);
 
   useLayoutEffect(() => {
     renderer.current?.setState({
@@ -762,7 +767,7 @@ export function ScenePreview({
         <NavigatorMenu
           label={t("剖切")}
           editorActionIcon="scene-section"
-          triggerStyle={{ anchorName: sectionAnchor }}
+          triggerStyle={{ anchorName: sectionAnchor } as React.CSSProperties}
           placement="end"
           triggerDisabled={!hasObjects}
           items={([undefined, "x", "y", "z"] as const).map((next) => ({
@@ -776,7 +781,7 @@ export function ScenePreview({
             className="scene-section-control"
             popover="manual"
             ref={showSectionControl}
-            style={{ positionAnchor: sectionAnchor }}
+            style={{ positionAnchor: sectionAnchor } as React.CSSProperties}
           >
             <input
               aria-label={t("剖切位置")}

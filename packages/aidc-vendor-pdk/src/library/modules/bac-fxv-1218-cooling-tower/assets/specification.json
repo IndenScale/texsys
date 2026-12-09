@@ -18,11 +18,31 @@
     "up_axis": "Z"
   },
   "interfaces": {
-    "cw_in": {"position_m": [0.0, 1.83, 2.55], "normal": [-1, 0, 0], "spec": "DN200 (8-inch) closed-coil hot condenser water inlet"},
-    "cw_out": {"position_m": [0.0, 1.83, 1.1], "normal": [-1, 0, 0], "spec": "DN200 (8-inch) cooled condenser water outlet"},
-    "makeup_in": {"position_m": [1.1, 0.0, 0.55], "normal": [0, -1, 0], "spec": "DN40 (1.5-inch) float-controlled municipal makeup water"},
-    "drain_out": {"position_m": [4.4, 0.0, 0.2], "normal": [0, -1, 0], "spec": "DN50 (2-inch) basin blowdown/drain + DN80 overflow"},
-    "power_in": {"position_m": [5.49, 1.83, 1.6], "normal": [1, 0, 0], "spec": "400V 3-phase VFD fan motors (22.4 kW) + spray pump (5.5 kW)"}
+    "cw_in": {
+      "position_m": [0.0, 1.83, 2.55],
+      "normal": [-1, 0, 0],
+      "spec": "DN200 (8-inch) closed-coil hot condenser water inlet"
+    },
+    "cw_out": {
+      "position_m": [0.0, 1.83, 1.1],
+      "normal": [-1, 0, 0],
+      "spec": "DN200 (8-inch) cooled condenser water outlet"
+    },
+    "makeup_in": {
+      "position_m": [1.1, 0.0, 0.55],
+      "normal": [0, -1, 0],
+      "spec": "DN40 (1.5-inch) float-controlled municipal makeup water"
+    },
+    "drain_out": {
+      "position_m": [4.4, 0.0, 0.2],
+      "normal": [0, -1, 0],
+      "spec": "DN50 (2-inch) basin blowdown/drain + DN80 overflow"
+    },
+    "power_in": {
+      "position_m": [5.49, 1.83, 1.6],
+      "normal": [1, 0, 0],
+      "spec": "400V 3-phase VFD fan motors (22.4 kW) + spray pump (5.5 kW)"
+    }
   },
   "properties": {
     "flow_type": "Combined crossflow closed-circuit induced draft",

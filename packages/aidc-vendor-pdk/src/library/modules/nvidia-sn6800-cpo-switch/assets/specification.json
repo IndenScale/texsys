@@ -4,11 +4,7 @@
   "vendor": "NVIDIA",
   "model_number": "SN6800-LD",
   "basis": "NVIDIA Spectrum-X Photonics SN6800-LD Hardware User Guide / Datasheet (2025-2026): 512x 800Gb/s via MMC-16 optical connectors, 16 silicon photonics optical engines, 64 external laser sources (ELS)",
-  "envelope_m": [
-    0.538,
-    0.85,
-    0.192
-  ],
+  "envelope_m": [0.538, 0.85, 0.192],
   "mass_kg": 48.0,
   "clearances_m": {
     "front_fiber_bend_m": 0.15,
@@ -21,68 +17,28 @@
   },
   "interfaces": {
     "dc_48v_in": {
-      "position_m": [
-        0.27,
-        0.85,
-        0.096
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.27, 0.85, 0.096],
+      "normal": [0, 1, 0],
       "spec": "50V DC ORv3 blind-mate busbar clip"
     },
     "tcs_supply": {
-      "position_m": [
-        0.42,
-        0.85,
-        0.096
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.42, 0.85, 0.096],
+      "normal": [0, 1, 0],
       "spec": "Liquid cold-plate supply"
     },
     "tcs_return": {
-      "position_m": [
-        0.48,
-        0.85,
-        0.096
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.48, 0.85, 0.096],
+      "normal": [0, 1, 0],
       "spec": "Liquid cold-plate return"
     },
     "cpo_ports_800g": {
-      "position_m": [
-        0.27,
-        0.0,
-        0.11
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.27, 0.0, 0.11],
+      "normal": [0, -1, 0],
       "spec": "512x800GbE CPO MMC-16 optical connectors"
     },
     "els_laser_in": {
-      "position_m": [
-        0.12,
-        0.0,
-        0.05
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.12, 0.0, 0.05],
+      "normal": [0, -1, 0],
       "spec": "64x External laser source (ELSFP) PMF feeds"
     }
   },

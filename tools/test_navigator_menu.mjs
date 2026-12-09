@@ -17,9 +17,15 @@ for (const name of [
   "HTMLElement",
   "HTMLButtonElement",
   "Node",
+  "MutationObserver",
   "localStorage",
 ])
   globalThis[name] = dom.window[name];
+globalThis.ResizeObserver = class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { createRoot } = await import("react-dom/client");
 
@@ -392,7 +398,13 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   // The source editor uses browser workers. The fixture renders the real Explorer and menu
   // and uses the normal file-selection path without mounting the editor surface.
   const { CoreWorkspaceProvider, useCoreWorkspace } = loadStudioModule("CoreWorkspace.tsx", {
-    "./studio-host": { getStudioHost: () => ({ workspace: { receiveEditor: () => undefined } }) },
+    "./studio-host": {
+      getStudioHost: () => ({
+        workspace: { receiveEditor: () => undefined },
+        streams: { subscribeLsp: () => () => {} },
+        request: async () => ({ servers: [], diagnostics: [] }),
+      }),
+    },
     "./SourceEditor": {
       supportsSourceLineComments: () => false,
       watchSourceProblems: () => () => {},
@@ -400,6 +412,7 @@ test("Explorer and Source Control use view menus without moving file or scope ac
     },
     "./MarkdownEditor": {},
     "./extension-snippets": { useExtensionSnippets: () => {} },
+    "./lsp-monaco": { registerLspMonacoProviders: () => ({ dispose: () => {} }) },
     "./use-preview-size": {
       usePreviewSize: () => ({ setElement: () => {}, size: { width: 280, height: 480 } }),
     },
@@ -494,7 +507,14 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   }
   document.body.innerHTML = '<div id="app"></div>';
   const root = createRoot(document.getElementById("app"));
+  const origRect = dom.window.HTMLElement.prototype.getBoundingClientRect;
+  dom.window.HTMLElement.prototype.getBoundingClientRect = function () {
+    if (this.classList?.contains("side-pane-view"))
+      return { left: 0, top: 0, right: 280, bottom: 536, width: 280, height: 536 };
+    return origRect.call(this);
+  };
   t.after(async () => {
+    dom.window.HTMLElement.prototype.getBoundingClientRect = origRect;
     await act(async () => root.unmount());
     localStorage.clear();
     popovers.clear();
@@ -502,7 +522,7 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   await act(async () => root.render(React.createElement(Fixture)));
 
   const row = (path) => document.querySelector(`[data-tree-path="${path}"]`);
-  const workspace = document.querySelector(".core-workspace-toggle");
+  const workspace = document.querySelector('[data-pane="workspace"] .side-pane-toggle');
   const title = document.querySelector(".core-sidebar > .navigator-heading");
   const trigger = title.querySelector('[aria-haspopup="menu"]');
   const menuItems = () => [...popovers].flatMap((menu) => [...menu.querySelectorAll("button")]);
@@ -558,10 +578,7 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   assert.ok(document.querySelector(".welcome-outline-section"));
   const timelineSection = document.querySelector(".welcome-timeline-section");
   assert.ok(timelineSection);
-  await act(async () => {
-    timelineSection.open = true;
-    timelineSection.dispatchEvent(new dom.window.Event("toggle"));
-  });
+  await click(timelineSection.querySelector(".side-pane-toggle"));
   assert.match(timelineSection.textContent, /此文件暂无提交历史。/);
   await click(trigger);
   await click(item("大纲"));
@@ -587,10 +604,13 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   await act(async () => select("scm"));
   const scopeTrigger = () => document.querySelector('button[aria-label="源码管理范围"]');
   const sash = () => document.querySelector('.core-scm [role="separator"]');
+  const graphFrame = () => document.querySelector(".scm-graph .side-pane-body-frame");
   assert.equal(scopeTrigger(), null, "the repository card starts hidden");
+  assert.equal(graphFrame().style.height, "240px");
   assert.equal(sash().getAttribute("aria-valuenow"), "240");
   await key(sash(), "ArrowUp");
-  assert.equal(sash().getAttribute("aria-valuenow"), "248");
+  assert.equal(graphFrame().style.height, "248px");
+  assert.equal(sash().getAttribute("aria-valuenow"), "232");
 
   await context(title.querySelector("strong"));
   assert.deepEqual(
@@ -608,20 +628,18 @@ test("Explorer and Source Control use view menus without moving file or scope ac
   await click(scopeTrigger());
   await click(item("当前项目"));
   assert.equal(document.querySelector('button[aria-label="outside.txt"]'), null);
-  assert.equal(sash().getAttribute("aria-valuenow"), "248");
+  assert.equal(graphFrame().style.height, "248px");
   const graph = document.querySelector(".scm-graph .scm-section-toggle");
   await click(graph);
-  const foldedHeight = Number(sash().getAttribute("aria-valuenow"));
+  assert.equal(graph.getAttribute("aria-expanded"), "false");
   await key(sash(), "ArrowDown");
   assert.equal(graph.getAttribute("aria-expanded"), "false");
   await key(sash(), "ArrowUp");
   assert.equal(graph.getAttribute("aria-expanded"), "true");
-  assert.equal(Number(sash().getAttribute("aria-valuenow")), foldedHeight + 8);
-  await key(sash(), "ArrowDown", { shiftKey: true });
-  assert.equal(graph.getAttribute("aria-expanded"), "false");
-  assert.equal(Number(sash().getAttribute("aria-valuenow")), foldedHeight);
+  assert.equal(graphFrame().style.height, "52px");
   await click(graph);
-  assert.equal(Number(sash().getAttribute("aria-valuenow")), foldedHeight + 8);
+  assert.equal(graph.getAttribute("aria-expanded"), "false");
+  assert.equal(graphFrame().style.height, "0px");
 });
 
 test("editor tab rows route blank and tab context menus and return keyboard focus", async (t) => {
@@ -680,6 +698,8 @@ test("local workspace view actions and closing all editors preserve the workspac
       ActivityBar: () => null,
       WorkbenchLayout: ({ sidebar, children }) =>
         React.createElement("div", null, sidebar, children),
+      activityBarPositionMenuItem: () => ({ label: "活动栏位置" }),
+      sidebarLayoutMenuItems: () => [],
     },
     "./atomstudio/WorkspaceTabs": {
       WorkspaceTabStrip: ({ tabs }) =>
@@ -705,6 +725,8 @@ test("local workspace view actions and closing all editors preserve the workspac
     "./SourceEditor": { SourceEditor: () => null, revealSourceOutline: () => {} },
     "./MarkdownEditor": { MarkdownEditor: () => null },
     "./MarkdownPreview": { MarkdownPreview: () => null },
+    "./extension-snippets": { useExtensionSnippets: () => {} },
+    "./lsp-monaco": { registerLspMonacoProviders: () => ({ dispose: () => {} }) },
     "./studio-host": {
       getStudioHost: () => ({
         workspace: {
@@ -714,6 +736,8 @@ test("local workspace view actions and closing all editors preserve the workspac
             remember: async () => [],
           },
         },
+        streams: { subscribeLsp: () => () => {} },
+        request: async () => ({ servers: [], diagnostics: [] }),
       }),
     },
   });
@@ -738,7 +762,11 @@ test("local workspace view actions and closing all editors preserve the workspac
       openProject: () => {
         openedFolders++;
       },
-      api: async () => ({}),
+      api: async (url) => {
+        if (url === "/api/extensions") return { installed: [], autoUpdate: false, ignored: [] };
+        if (url === "/api/extensions/recommendations") return { ids: [], workspace: [] };
+        return {};
+      },
       titlebarSettings: { hidden: [], toggle: () => {}, reset: () => {} },
       notify: () => {},
       onEditorState: reportState,
@@ -777,17 +805,14 @@ test("local workspace view actions and closing all editors preserve the workspac
     ),
   );
   const outline = () => document.querySelector(".welcome-outline-section");
-  const timeline = () =>
-    [...document.querySelectorAll(".welcome-side-section")].find((node) =>
-      node.textContent.includes("时间线"),
-    );
-  const heading = () => document.querySelector(".core-workspace-heading");
+  const timeline = () => document.querySelector(".welcome-timeline-section");
+  const heading = () => document.querySelector('[data-pane="workspace"]');
 
   await click(items()[1]);
   assert.equal(outline(), null);
   assert.equal(items()[1].getAttribute("aria-checked"), "false");
   await click(items()[2]);
-  assert.equal(document.querySelector(".welcome-side-sections"), null);
+  assert.equal(timeline(), null);
   await click(items()[0]);
   assert.equal(heading(), null);
   await click(items()[0]);
@@ -807,7 +832,7 @@ test("local workspace view actions and closing all editors preserve the workspac
       span.textContent.includes("未命名-1.txt"),
     ),
   );
-  const openFolderButton = [...document.querySelectorAll(".welcome-explorer-actions button")].find(
+  const openFolderButton = [...document.querySelectorAll(".side-welcome-guide button")].find(
     (button) => button.textContent.trim() === "打开文件夹",
   );
   await click(openFolderButton);

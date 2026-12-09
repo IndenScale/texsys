@@ -166,7 +166,8 @@ import {
 } from "./editor-groups";
 export type { EditorGroupTab } from "./editor-groups";
 
-export type Activity = "explorer" | "search" | "scm" | "run" | "extensions" | "library" | "instances";
+export type Activity =
+  "explorer" | "search" | "scm" | "run" | "extensions" | "library" | "instances";
 export function isCoreActivity(id: string): id is Activity {
   return coreItems.some((item) => item.id === id);
 }
@@ -619,13 +620,7 @@ export function CoreWorkspaceProvider({
     if (autoSelectedWorkspaceRef.current === workspaceKey) return;
     autoSelectedWorkspaceRef.current = workspaceKey;
     void selectActiveProject(discoveredProjects[0].path, { silent: true });
-  }, [
-    discoveredProjects,
-    projectBusy,
-    projectStatus,
-    selectActiveProject,
-    state.project.path,
-  ]);
+  }, [discoveredProjects, projectBusy, projectStatus, selectActiveProject, state.project.path]);
   async function openSubprojectWindow(relativePath: string, newWindow = true) {
     const openSubproject = getStudioHost().workspace.openSubproject;
     if (!openSubproject) return;
@@ -2458,7 +2453,7 @@ export function CoreWorkspaceProvider({
     const number = ++untitledSequence.current;
     const path = `\0untitled:${number}`;
     const file: Document = { path, untitled: title, saved: content, content, version: "" };
-    const view: EditorView = { path, presentation: "source", permanent: true };
+    const view: EditorView = { path, presentation: "source", transient: false };
     openEditorWindow(
       "project",
       { document: file, view, project: state.project.path },
@@ -2922,7 +2917,9 @@ export function CoreWorkspaceProvider({
                       creation={creation}
                       creating={creating}
                       changeCreation={(value) =>
-                        setCreation((previous) => previous && { ...previous, value, error: undefined })
+                        setCreation(
+                          (previous) => previous && { ...previous, value, error: undefined },
+                        )
                       }
                       submitCreation={() => void submitCreation()}
                       cancelCreation={cancelCreation}
@@ -3127,7 +3124,9 @@ export function CoreWorkspaceProvider({
           notify={notify}
           runTerminalCommand={(command) => {
             changeLayout({ bottomOpen: true, bottomTab: "terminal" });
-            window.dispatchEvent(new CustomEvent("texsys:terminal:runCommand", { detail: { command } }));
+            window.dispatchEvent(
+              new CustomEvent("texsys:terminal:runCommand", { detail: { command } }),
+            );
           }}
         />
       </NavigatorPage>

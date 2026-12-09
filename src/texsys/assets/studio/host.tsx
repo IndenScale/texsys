@@ -1105,14 +1105,14 @@ function Studio({
                         : item.id === "view.output"
                           ? layout.bottomOpen && layout.bottomTab === "output"
                           : item.id === "view.agent"
-                          ? layout.inspectorOpen
-                          : item.id === "view.screenReader"
-                            ? editorScreenReader
-                            : item.id === "view.wordWrap"
-                              ? editorWordWrap !== "off"
-                              : item.id === "view.fullscreen"
-                                ? fullscreen
-                                : undefined,
+                            ? layout.inspectorOpen
+                            : item.id === "view.screenReader"
+                              ? editorScreenReader
+                              : item.id === "view.wordWrap"
+                                ? editorWordWrap !== "off"
+                                : item.id === "view.fullscreen"
+                                  ? fullscreen
+                                  : undefined,
     })),
   );
   const nativeMenu = workspaceHost.setMenu

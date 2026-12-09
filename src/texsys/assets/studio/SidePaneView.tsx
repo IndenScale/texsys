@@ -1,4 +1,11 @@
-import React, { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import React, {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { t } from "./i18n";
 import { NavigatorSash } from "./NavigatorSash";
 import { Icon } from "./ui";
@@ -102,7 +109,8 @@ export function distributePaneHeights(
     const flexMinSum = flexibleIndices.reduce((sum, index) => sum + (mins.get(index) ?? 0), 0);
     const maxForPreferred = Math.max(0, remaining - flexMinSum);
     const rawPreferredSum = preferredIndices.reduce(
-      (sum, index) => sum + Math.max(mins.get(index) ?? 0, Math.round(panes[index].preferredHeight!)),
+      (sum, index) =>
+        sum + Math.max(mins.get(index) ?? 0, Math.round(panes[index].preferredHeight!)),
       0,
     );
     const prefScale =
@@ -143,7 +151,10 @@ export function distributePaneHeights(
       let distributed = 0;
       flexIndices.forEach((index, pos) => {
         const pane = panes[index];
-        const w = Math.max(0.1, weights[pane.id] ?? pane.preferredHeight ?? pane.defaultWeight ?? 1);
+        const w = Math.max(
+          0.1,
+          weights[pane.id] ?? pane.preferredHeight ?? pane.defaultWeight ?? 1,
+        );
         const h =
           pos === flexIndices.length - 1
             ? Math.max(0, Math.round(remaining - distributed))
@@ -291,10 +302,7 @@ export function SideWelcomeGuide({
       <div className="side-welcome-guide">
         {blocks.map((block, index) =>
           block.kind === "text" ? (
-            <p
-              key={index}
-              className={block.muted ? "side-welcome-footer" : "side-welcome-summary"}
-            >
+            <p key={index} className={block.muted ? "side-welcome-footer" : "side-welcome-summary"}>
               {block.content}
             </p>
           ) : (
@@ -393,7 +401,8 @@ export function SidePaneContainer({
     return -1;
   }
   function findResizableOpenBelow(index: number) {
-    for (let i = index; i < panes.length; i += 1) if (panes[i].open && isResizable(panes[i])) return i;
+    for (let i = index; i < panes.length; i += 1)
+      if (panes[i].open && isResizable(panes[i])) return i;
     return -1;
   }
   function hasResizableAbove(index: number) {
@@ -512,11 +521,7 @@ export function SidePaneContainer({
     >
       {panes.map((pane, index) => {
         const fixedPane = pane.fixedBodyHeight !== undefined;
-        const paneHeight = fixedPane
-          ? pane.fixedBodyHeight
-          : measured
-            ? heights[index]
-            : undefined;
+        const paneHeight = fixedPane ? pane.fixedBodyHeight : measured ? heights[index] : undefined;
         const showSash =
           index > 0 &&
           !fixedPane &&

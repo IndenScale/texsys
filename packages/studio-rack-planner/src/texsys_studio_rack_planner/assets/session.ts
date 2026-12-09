@@ -32,6 +32,7 @@ type Session = {
   readFailed: boolean;
   canUndo: boolean;
   canRedo: boolean;
+  editEpoch: number;
 };
 type Draft = { inputs: Inputs; version?: string };
 const MAX_HISTORY = 50;
@@ -65,6 +66,7 @@ export function createSession(projectPath: string) {
     readFailed: false,
     canUndo: false,
     canRedo: false,
+    editEpoch: 0,
   };
   const listeners = new Set<() => void>();
   let surfaces = 0;
@@ -87,11 +89,14 @@ export function createSession(projectPath: string) {
     }
   }
   function applyInputs(inputs: Inputs, invalidFields: Session["invalidFields"]) {
+    const baseline = state.saved ?? writeSource(defaults);
     update({
       inputs,
       invalidFields,
       result: plan(inputs),
-      dirty: state.conflict || writeSource(inputs) !== state.saved,
+      dirty: state.conflict || writeSource(inputs) !== baseline,
+      ...(state.conflict || state.readFailed ? {} : { error: "", errorDetail: undefined }),
+      editEpoch: state.editEpoch + 1,
     });
     stash();
   }
@@ -123,6 +128,10 @@ export function createSession(projectPath: string) {
     if (!Object.keys(state.invalidFields).length) return;
     update({ invalidFields: {} });
   }
+  function dismissError() {
+    if (!state.error || state.conflict || state.readFailed) return;
+    update({ error: "", errorDetail: undefined });
+  }
   function revertToSaved() {
     if (state.status !== "ready" || !state.saved || state.conflict) return;
     edit(readSource(state.saved), {});
@@ -135,7 +144,7 @@ export function createSession(projectPath: string) {
     if (state.status !== "ready") return;
     const [min, max] = numericLimits[field];
     const value = Number(raw);
-    if (raw === "" || !Number.isInteger(value) || value < min || value > max) {
+    if (raw.trim() === "" || !Number.isInteger(value) || value < min || value > max) {
       update({ invalidFields: { ...state.invalidFields, [field]: raw } });
       return;
     }
@@ -165,7 +174,7 @@ export function createSession(projectPath: string) {
       const diskInputs = file ? readSource(file.content ?? "") : defaults;
       const inputs = draft?.inputs ?? diskInputs;
       const saved = file ? writeSource(diskInputs) : undefined;
-      const dirty = !!draft && writeSource(inputs) !== saved;
+      const dirty = !!draft && writeSource(inputs) !== (saved ?? writeSource(defaults));
       const conflict = dirty && draft?.version !== file?.version;
       if (discard || !draft) {
         past = [];
@@ -182,6 +191,7 @@ export function createSession(projectPath: string) {
         conflict,
         readFailed: false,
         error: conflict ? "rack-source-conflict" : "",
+        editEpoch: inputsEqual(inputs, state.inputs) ? state.editEpoch : state.editEpoch + 1,
       });
       if (discard || draft) stash();
     } catch (error) {
@@ -265,6 +275,7 @@ export function createSession(projectPath: string) {
     undo,
     redo,
     clearInvalidFields,
+    dismissError,
     revertToSaved,
     resetDefaults,
     changeNumber,
@@ -300,6 +311,7 @@ export function useSession({ projectPath, api }: ActivityProps) {
     undo: current.undo,
     redo: current.redo,
     clearInvalidFields: current.clearInvalidFields,
+    dismissError: current.dismissError,
     revertToSaved: current.revertToSaved,
     resetDefaults: current.resetDefaults,
     changeNumber: current.changeNumber,

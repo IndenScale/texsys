@@ -8,7 +8,11 @@
     {
       "type": "object",
       "additionalProperties": false,
-      "required": ["schema_version", "root", "components"],
+      "required": [
+        "schema_version",
+        "root",
+        "components"
+      ],
       "properties": {
         "$schema": {
           "type": "string"
@@ -75,7 +79,11 @@
     {
       "type": "object",
       "additionalProperties": false,
-      "required": ["schema_version", "root", "components"],
+      "required": [
+        "schema_version",
+        "root",
+        "components"
+      ],
       "properties": {
         "$schema": {
           "type": "string"
@@ -154,7 +162,11 @@
     "parameter_binding": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["state", "unit", "source"],
+      "required": [
+        "state",
+        "unit",
+        "source"
+      ],
       "properties": {
         "value": {
           "type": "number"
@@ -166,7 +178,14 @@
         },
         "state": {
           "type": "string",
-          "enum": ["assumed", "failed", "known", "missing", "not-applicable", "unknown"]
+          "enum": [
+            "assumed",
+            "failed",
+            "known",
+            "missing",
+            "not-applicable",
+            "unknown"
+          ]
         },
         "source": {
           "type": "string",
@@ -179,17 +198,26 @@
           "if": {
             "properties": {
               "state": {
-                "enum": ["known", "assumed"]
+                "enum": [
+                  "known",
+                  "assumed"
+                ]
               }
             },
-            "required": ["state"]
+            "required": [
+              "state"
+            ]
           },
           "then": {
-            "required": ["value"]
+            "required": [
+              "value"
+            ]
           },
           "else": {
             "not": {
-              "required": ["value"]
+              "required": [
+                "value"
+              ]
             }
           }
         }
@@ -224,7 +252,10 @@
       "additionalProperties": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["kind", "connections"],
+        "required": [
+          "kind",
+          "connections"
+        ],
         "properties": {
           "kind": {
             "type": "string",
@@ -254,7 +285,10 @@
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["kind", "direction"],
+            "required": [
+              "kind",
+              "direction"
+            ],
             "properties": {
               "kind": {
                 "type": "string",
@@ -262,7 +296,11 @@
               },
               "direction": {
                 "type": "string",
-                "enum": ["in", "inout", "out"]
+                "enum": [
+                  "in",
+                  "inout",
+                  "out"
+                ]
               },
               "max_connections": {
                 "type": "integer",
@@ -280,7 +318,9 @@
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["component"],
+            "required": [
+              "component"
+            ],
             "properties": {
               "component": {
                 "type": "string",
@@ -300,7 +340,10 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["from", "to"],
+            "required": [
+              "from",
+              "to"
+            ],
             "properties": {
               "from": {
                 "type": "string",
@@ -316,7 +359,12 @@
         "behavior": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["reference", "state", "source", "parameters"],
+          "required": [
+            "reference",
+            "state",
+            "source",
+            "parameters"
+          ],
           "properties": {
             "reference": {
               "type": "string",
@@ -325,7 +373,14 @@
             },
             "state": {
               "type": "string",
-              "enum": ["assumed", "failed", "known", "missing", "not-applicable", "unknown"]
+              "enum": [
+                "assumed",
+                "failed",
+                "known",
+                "missing",
+                "not-applicable",
+                "unknown"
+              ]
             },
             "source": {
               "type": "string",
@@ -355,7 +410,10 @@
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["kind", "direction"],
+            "required": [
+              "kind",
+              "direction"
+            ],
             "properties": {
               "kind": {
                 "type": "string",
@@ -363,7 +421,11 @@
               },
               "direction": {
                 "type": "string",
-                "enum": ["in", "inout", "out"]
+                "enum": [
+                  "in",
+                  "inout",
+                  "out"
+                ]
               },
               "max_connections": {
                 "type": "integer",
@@ -381,7 +443,9 @@
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["component"],
+            "required": [
+              "component"
+            ],
             "properties": {
               "component": {
                 "type": "string",
@@ -401,7 +465,10 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["from", "to"],
+            "required": [
+              "from",
+              "to"
+            ],
             "properties": {
               "from": {
                 "type": "string",
@@ -421,7 +488,12 @@
         "behavior": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["reference", "state", "source", "parameters"],
+          "required": [
+            "reference",
+            "state",
+            "source",
+            "parameters"
+          ],
           "properties": {
             "reference": {
               "type": "string",
@@ -430,7 +502,14 @@
             },
             "state": {
               "type": "string",
-              "enum": ["assumed", "failed", "known", "missing", "not-applicable", "unknown"]
+              "enum": [
+                "assumed",
+                "failed",
+                "known",
+                "missing",
+                "not-applicable",
+                "unknown"
+              ]
             },
             "source": {
               "type": "string",

@@ -76,8 +76,8 @@ export class ViewBridgeEndpoint {
         }
         return;
       }
-      if ("method" in raw && "id" in raw) {
-        void this.dispatchRequest(raw);
+      if ("method" in raw && "id" in raw && typeof raw.id === "number") {
+        void this.dispatchRequest(raw as ViewBridgeRequest);
         return;
       }
       if ("method" in raw) {

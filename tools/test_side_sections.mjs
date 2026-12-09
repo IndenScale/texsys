@@ -131,9 +131,17 @@ test("first sash uses available tree height and collapses the outline at zero", 
   assert.equal(isPaneOpen(outline), true);
   assert.equal(bodyHeight(container, ".outline-body"), "1px");
   await pointer(ctx, first, "pointerup", 4000);
-  assert.equal(isPaneOpen(outline), false, "release beyond the last move still collapses the panel");
+  assert.equal(
+    isPaneOpen(outline),
+    false,
+    "release beyond the last move still collapses the panel",
+  );
   assert.equal(first.getAttribute("aria-valuenow"), "0");
-  assert.equal(bodyHeight(container, ".outline-body"), "0px", "collapsed pane animates height to zero");
+  assert.equal(
+    bodyHeight(container, ".outline-body"),
+    "0px",
+    "collapsed pane animates height to zero",
+  );
   await ctx.act(() => root.unmount());
 });
 
@@ -207,7 +215,11 @@ test("a collapsed section follows the first pixel of movement and folds at the s
   assert.equal(bodyHeight(container, ".outline-body"), "2px");
   await pointer(ctx, first, "pointermove", 200);
   assert.equal(isPaneOpen(outline), false);
-  assert.equal(bodyHeight(container, ".outline-body"), "0px", "collapsed pane folds cleanly to zero");
+  assert.equal(
+    bodyHeight(container, ".outline-body"),
+    "0px",
+    "collapsed pane folds cleanly to zero",
+  );
   await pointer(ctx, first, "pointermove", 160);
   await pointer(ctx, first, "pointerup", 160);
   assert.deepEqual(commits, [{ outline: 40, timeline: 150 }]);

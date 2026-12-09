@@ -94,7 +94,10 @@ export function resolveWorkspaceProjectDir(root, relativePath = "") {
   if (!root) throw Object.assign(new Error("Open a workspace folder first."), { status: 400 });
   if (typeof relativePath !== "string")
     throw Object.assign(new Error("Invalid project path."), { status: 400 });
-  const cleaned = relativePath.trim().replace(/\\/g, "/").replace(/^\/+|\/+$/g, "");
+  const cleaned = relativePath
+    .trim()
+    .replace(/\\/g, "/")
+    .replace(/^\/+|\/+$/g, "");
   const realRoot = fs.realpathSync(root);
   const candidate = cleaned ? path.resolve(realRoot, cleaned) : realRoot;
   if (!inside(realRoot, candidate))

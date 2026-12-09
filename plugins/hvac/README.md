@@ -8,16 +8,14 @@
 
 ## 独立包
 
-| 包                         | 设计包名         | 职责                                                          |
-| -------------------------- | ---------------- | ------------------------------------------------------------- |
-| `packages/hvac-equipment/` | `hvac-equipment` | 设备族与概念型号、身份解析、USD BRep 场景、安装事件与碰撞结果 |
-| `packages/hvac-linter/`    | `hvac-linter`    | 领域字段、设备型号、安装顺序及 SDL 实例身份一致性检查         |
-| `packages/hvac-formatter/` | `hvac-formatter` | `hvac.json` 规范化、设备表与连接拓扑投影                      |
-| `packages/hvac-checks/`    | `hvac-checks`    | 容量、通风温升和 Magnus 露点近似的 Python 设计校核            |
-| `packages/hvac-bom/`       | `hvac-bom`       | 暖通来源适配、专业规则与视图，组合通用 `texsys-bom` 内核      |
-| `packages/hvac-diagram/`   | `hvac-diagram`   | 系统图／原理图投影、概念符号与行为标注，组合通用绘图／ELK 包  |
+按 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md) 与 [ADR-0044](../../docs/adr/0044-package-topology-consolidation.md)，暖通专业收敛为「部件包 + 统一能力包」的双包结构：
 
-六个包都有独立 Python 包配置和 `texsys.toml`，可被示例通过 `lock`／`sync` 固定。原冷站设备性能数据属于设备族包；独立出图示例的行为值是 SDL 中显式、带来源的概念绑定，不能视为厂商性能库。
+| 包                         | 设计包名         | 职责                                                                                                  |
+| -------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
+| `packages/hvac-equipment/` | `hvac-equipment` | 暖通设备族与通用多视图标准单元（如水冷冷机）、身份解析、USD BRep 场景、安装事件与碰撞结果             |
+| `packages/hvac/`           | `hvac`           | 静态规则、输入格式化、设计校核、BOM 适配、系统图／原理图投影、TypeScript 参数化工程图元与集总动态求解 |
+
+两个包都有独立 Python 包配置和 `texsys.toml`，可被示例通过 `lock`／`sync` 固定。冷站设备性能与多视图标准单元属于 `hvac-equipment` 部件包；独立出图示例的行为值是 SDL 中显式、带来源的概念绑定，不能视为厂商性能库。
 
 ## 闭环
 
@@ -51,4 +49,4 @@ USD 场景引用真实 `BrepArray` 单位资产，以平移和缩放表达设备
 - 当前示例参数是用于软件闭环的概念桩数据，不是实际项目选型或施工依据。
 - 不做运行期调度，见 [ADR-0002](../../docs/adr/0002-design-time-vs-operation-time.md)；客户原始资料仍不得入库。
 
-新增行为与呈现：`hvac-dynamics` 负责 Python 管网／集总动态，`hvac-graphics` 负责 TypeScript 参数化工程图元与 React/SVG。统一输入、命令行与 Python 接口见 [同源调用示例](../../examples/build-deliverables/README.md)。
+行为与呈现统一收敛于 `packages/hvac/`：`texsys_hvac.dynamics` 负责 Python 管网／集总动态，`texsys_hvac/assets/` 负责 TypeScript 参数化工程图元与 React/SVG。统一输入、命令行与 Python 接口见 [同源调用示例](../../examples/build-deliverables/README.md)。

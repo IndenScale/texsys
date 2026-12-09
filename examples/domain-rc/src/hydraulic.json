@@ -6,10 +6,10 @@
   "baseline": "design-A",
   "complete": true,
   "ports": {
-    "cdu.supply": {"instance": "cdu", "interface": "DN25"},
-    "cdu.return": {"instance": "cdu", "interface": "DN25"},
-    "rack.inlet": {"instance": "rack", "interface": "DN25"},
-    "rack.outlet": {"instance": "rack", "interface": "DN25"}
+    "cdu.supply": { "instance": "cdu", "interface": "DN25" },
+    "cdu.return": { "instance": "cdu", "interface": "DN25" },
+    "rack.inlet": { "instance": "rack", "interface": "DN25" },
+    "rack.outlet": { "instance": "rack", "interface": "DN25" }
   },
-  "connections": {"supply": ["cdu.supply", "rack.inlet"], "return": ["rack.outlet", "cdu.return"]}
+  "connections": { "supply": ["cdu.supply", "rack.inlet"], "return": ["rack.outlet", "cdu.return"] }
 }

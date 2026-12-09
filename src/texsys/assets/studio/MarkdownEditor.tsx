@@ -201,7 +201,11 @@ export function MarkdownEditor({
               run: menu.reference
                 ? () => {
                     menu.editor.focus({ preventScroll: true });
-                    if (!document.execCommand("copy") && menu.reference?.text) {
+                    if (
+                      !document.execCommand("copy") &&
+                      menu.reference?.kind === "selection" &&
+                      menu.reference.text
+                    ) {
                       void navigator.clipboard?.writeText(menu.reference.text);
                     }
                   }

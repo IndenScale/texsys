@@ -60,6 +60,9 @@ async function handle(method, p) {
         const terminal = await call("terminal/create", {
           command: process.execPath,
           args: ["-e", "console.log('terminal-ok')"],
+          ...(process.versions.electron
+            ? { env: [{ name: "ELECTRON_RUN_AS_NODE", value: "1" }] }
+            : {}),
         });
         let output;
         if (terminal.result) {

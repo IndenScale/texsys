@@ -6,11 +6,7 @@
   "ocp_spec": "OCP ACS Liquid-to-Liquid CDU Specification",
   "ocp_revision": "Rev 1.0",
   "basis": "OCP ACS Liquid-to-Liquid CDU Requirements Specification Rev 1.0",
-  "envelope_m": [
-    0.6,
-    1.2,
-    2.2
-  ],
+  "envelope_m": [0.6, 1.2, 2.2],
   "mass_kg": 720.0,
   "clearances_m": {
     "front_pump_and_hx_service_m": 1.2,
@@ -24,94 +20,38 @@
   },
   "interfaces": {
     "fws_supply": {
-      "position_m": [
-        0.16,
-        0.92,
-        2.2
-      ],
-      "normal": [
-        0,
-        0,
-        1
-      ],
+      "position_m": [0.16, 0.92, 2.2],
+      "normal": [0, 0, 1],
       "spec": "4-inch (DN100) primary FWS supply"
     },
     "fws_return": {
-      "position_m": [
-        0.44,
-        0.92,
-        2.2
-      ],
-      "normal": [
-        0,
-        0,
-        1
-      ],
+      "position_m": [0.44, 0.92, 2.2],
+      "normal": [0, 0, 1],
       "spec": "4-inch (DN100) primary FWS return"
     },
     "tcs_supply": {
-      "position_m": [
-        0.16,
-        0.25,
-        2.2
-      ],
-      "normal": [
-        0,
-        0,
-        1
-      ],
+      "position_m": [0.16, 0.25, 2.2],
+      "normal": [0, 0, 1],
       "spec": "4-inch (DN100) secondary TCS supply (1000 L/min N+1)"
     },
     "tcs_return": {
-      "position_m": [
-        0.44,
-        0.25,
-        2.2
-      ],
-      "normal": [
-        0,
-        0,
-        1
-      ],
+      "position_m": [0.44, 0.25, 2.2],
+      "normal": [0, 0, 1],
       "spec": "4-inch (DN100) secondary TCS return"
     },
     "power_a": {
-      "position_m": [
-        0.15,
-        0.6,
-        2.2
-      ],
-      "normal": [
-        0,
-        0,
-        1
-      ],
+      "position_m": [0.15, 0.6, 2.2],
+      "normal": [0, 0, 1],
       "spec": "400/480V 3-phase feed A"
     },
     "power_b": {
-      "position_m": [
-        0.45,
-        0.6,
-        2.2
-      ],
-      "normal": [
-        0,
-        0,
-        1
-      ],
+      "position_m": [0.45, 0.6, 2.2],
+      "normal": [0, 0, 1],
       "spec": "400/480V 3-phase feed B"
     },
     "dp_ctrl": {
-      "position_m": [
-        0.3,
-        0.0,
-        1.6
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.3, 0.0, 1.6],
+      "normal": [0, -1, 0],
       "spec": "Redundant differential-pressure PID controller interface"
     }
   },
@@ -124,38 +64,14 @@
     "pump_configuration": "2+1 N+1 VFD pumps",
     "geometry_parts": {
       "Cabinet": {
-        "origin_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "size_m": [
-          0.6,
-          1.2,
-          2.2
-        ],
-        "color": [
-          0.18,
-          0.28,
-          0.36
-        ]
+        "origin_m": [0.0, 0.0, 0.0],
+        "size_m": [0.6, 1.2, 2.2],
+        "color": [0.18, 0.28, 0.36]
       },
       "HmiPanel": {
-        "origin_m": [
-          0.1,
-          0.0,
-          1.45
-        ],
-        "size_m": [
-          0.4,
-          0.03,
-          0.25
-        ],
-        "color": [
-          0.16,
-          0.68,
-          0.72
-        ]
+        "origin_m": [0.1, 0.0, 1.45],
+        "size_m": [0.4, 0.03, 0.25],
+        "color": [0.16, 0.68, 0.72]
       }
     }
   },

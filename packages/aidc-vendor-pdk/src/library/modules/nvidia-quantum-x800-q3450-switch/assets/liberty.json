@@ -6,35 +6,20 @@
   "source": "NVIDIA Quantum-X800 Public Architecture",
   "uncertainty_pct": 8.0,
   "operating_envelope": {
-    "active_port_fraction_range": [
-      0.25,
-      1.0
-    ],
-    "tcs_supply_c_range": [
-      25.0,
-      45.0
-    ],
+    "active_port_fraction_range": [0.25, 1.0],
+    "tcs_supply_c_range": [25.0, 45.0],
     "coolant": "PG25-water"
   },
   "axes": [
     {
       "name": "active_port_fraction",
       "unit": "1",
-      "values": [
-        0.25,
-        0.5,
-        0.75,
-        1.0
-      ]
+      "values": [0.25, 0.5, 0.75, 1.0]
     },
     {
       "name": "tcs_supply_c",
       "unit": "degC",
-      "values": [
-        25.0,
-        35.0,
-        45.0
-      ]
+      "values": [25.0, 35.0, 45.0]
     }
   ],
   "outputs": {
@@ -42,52 +27,20 @@
       "unit": "kW",
       "min_bound": 0.8,
       "values": [
-        [
-          1.9,
-          1.98,
-          2.08
-        ],
-        [
-          2.55,
-          2.65,
-          2.78
-        ],
-        [
-          3.18,
-          3.3,
-          3.46
-        ],
-        [
-          3.8,
-          3.95,
-          4.15
-        ]
+        [1.9, 1.98, 2.08],
+        [2.55, 2.65, 2.78],
+        [3.18, 3.3, 3.46],
+        [3.8, 3.95, 4.15]
       ]
     },
     "required_flow_lpm": {
       "unit": "L/min",
       "min_bound": 1.5,
       "values": [
-        [
-          2.2,
-          3.0,
-          4.6
-        ],
-        [
-          2.9,
-          4.0,
-          6.2
-        ],
-        [
-          3.6,
-          5.0,
-          7.8
-        ],
-        [
-          4.3,
-          6.0,
-          9.4
-        ]
+        [2.2, 3.0, 4.6],
+        [2.9, 4.0, 6.2],
+        [3.6, 5.0, 7.8],
+        [4.3, 6.0, 9.4]
       ]
     }
   },

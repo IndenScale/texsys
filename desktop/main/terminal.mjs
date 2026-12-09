@@ -208,7 +208,8 @@ export async function openPty(ctx, start, emit) {
     delete env.TEX_STUDIO_TOKEN;
     delete env.ELECTRON_RUN_AS_NODE;
     const projectVenv =
-      (await findWorkspaceVenv(ctx.root)) ?? (cwd !== ctx.root ? await findWorkspaceVenv(cwd) : null);
+      (await findWorkspaceVenv(ctx.root)) ??
+      (cwd !== ctx.root ? await findWorkspaceVenv(cwd) : null);
     applyWorkspaceVenv(env, projectVenv);
     const args = await shellStartup(shell, directory, env, projectVenv);
     if (start.command) args.push("-c", start.command);

@@ -17,10 +17,26 @@
     "up_axis": "Z"
   },
   "interfaces": {
-    "water_in": {"position_m": [0.0, 0.325, 0.42], "normal": [-1, 0, 0], "spec": "EN 1092-2 PN16 DN200 horizontal end-suction inlet"},
-    "water_out": {"position_m": [0.24, 0.325, 0.82], "normal": [0, 0, 1], "spec": "EN 1092-2 PN16 DN150 vertical top discharge"},
-    "power_in": {"position_m": [1.12, 0.325, 0.6], "normal": [0, 0, 1], "spec": "400V 3-phase 50 Hz VFD-fed 22 kW 4-pole IE3 motor"},
-    "vfd_speed_cmd": {"position_m": [1.28, 0.65, 0.42], "normal": [0, 1, 0], "spec": "0-10V / Modbus VFD speed reference (60-100% envelope)"}
+    "water_in": {
+      "position_m": [0.0, 0.325, 0.42],
+      "normal": [-1, 0, 0],
+      "spec": "EN 1092-2 PN16 DN200 horizontal end-suction inlet"
+    },
+    "water_out": {
+      "position_m": [0.24, 0.325, 0.82],
+      "normal": [0, 0, 1],
+      "spec": "EN 1092-2 PN16 DN150 vertical top discharge"
+    },
+    "power_in": {
+      "position_m": [1.12, 0.325, 0.6],
+      "normal": [0, 0, 1],
+      "spec": "400V 3-phase 50 Hz VFD-fed 22 kW 4-pole IE3 motor"
+    },
+    "vfd_speed_cmd": {
+      "position_m": [1.28, 0.65, 0.42],
+      "normal": [0, 1, 0],
+      "spec": "0-10V / Modbus VFD speed reference (60-100% envelope)"
+    }
   },
   "properties": {
     "standard": "EN 733 / ISO 5199 back pull-out long-coupled centrifugal pump",

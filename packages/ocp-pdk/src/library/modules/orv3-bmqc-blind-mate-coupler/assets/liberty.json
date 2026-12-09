@@ -8,35 +8,20 @@
   "operating_envelope": {
     "ocp_spec": "ORv3 BMQC Spec",
     "ocp_revision": "Rev 1.0",
-    "flow_lpm_range": [
-      1.0,
-      9.0
-    ],
-    "coolant_temp_c_range": [
-      25.0,
-      45.0
-    ],
+    "flow_lpm_range": [1.0, 9.0],
+    "coolant_temp_c_range": [25.0, 45.0],
     "coolant": "PG25-water"
   },
   "axes": [
     {
       "name": "flow_lpm",
       "unit": "L/min",
-      "values": [
-        1.0,
-        3.0,
-        6.0,
-        9.0
-      ]
+      "values": [1.0, 3.0, 6.0, 9.0]
     },
     {
       "name": "coolant_temp_c",
       "unit": "degC",
-      "values": [
-        25.0,
-        35.0,
-        45.0
-      ]
+      "values": [25.0, 35.0, 45.0]
     }
   ],
   "outputs": {
@@ -44,26 +29,10 @@
       "unit": "kPa",
       "min_bound": 0.1,
       "values": [
-        [
-          0.32,
-          0.3,
-          0.28
-        ],
-        [
-          2.88,
-          2.7,
-          2.52
-        ],
-        [
-          11.5,
-          10.8,
-          10.1
-        ],
-        [
-          25.9,
-          24.3,
-          22.7
-        ]
+        [0.32, 0.3, 0.28],
+        [2.88, 2.7, 2.52],
+        [11.5, 10.8, 10.1],
+        [25.9, 24.3, 22.7]
       ]
     }
   },

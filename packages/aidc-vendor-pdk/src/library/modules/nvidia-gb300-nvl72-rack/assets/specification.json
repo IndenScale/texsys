@@ -19,17 +19,61 @@
     "up_axis": "Z"
   },
   "interfaces": {
-    "power_a": {"position_m": [0.16, 0.9, 2.495], "normal": [0, 0, 1], "spec": "IEC 60309 560P6W 3-phase feed A (4x33 kW shelves, N+N)"},
-    "power_b": {"position_m": [0.44, 0.9, 2.495], "normal": [0, 0, 1], "spec": "IEC 60309 560P6W 3-phase feed B (4x33 kW shelves, N+N)"},
-    "tcs_supply": {"position_m": [0.46, 1.068, 2.35], "normal": [0, 1, 0], "spec": "Rear rack manifold supply inlet (PG25/treated water, 25-45 degC)"},
-    "tcs_return": {"position_m": [0.54, 1.068, 2.35], "normal": [0, 1, 0], "spec": "Rear rack manifold return outlet"},
-    "air_in": {"position_m": [0.3, 0.0, 1.25], "normal": [0, -1, 0], "spec": "Front perforated cold-aisle intake (~10% residual air cooling)"},
-    "air_out": {"position_m": [0.3, 1.068, 1.25], "normal": [0, 1, 0], "spec": "Rear hot-aisle exhaust"},
-    "fabric_ew_p1": {"position_m": [0.14, 0.24, 2.495], "normal": [0, 0, 1], "spec": "72x400G Compute E-W Plane 1 (18 trays x 4 rails via ConnectX-8 2x400G breakout)"},
-    "fabric_ew_p2": {"position_m": [0.28, 0.24, 2.495], "normal": [0, 0, 1], "spec": "72x400G Compute E-W Plane 2 (mirrored rail-optimized Spectrum-X fabric)"},
-    "fabric_ns_a": {"position_m": [0.4, 0.24, 2.495], "normal": [0, 0, 1], "spec": "18x400G Converged N-S Storage/In-band rail A (BlueField-3 B3240)"},
-    "fabric_ns_b": {"position_m": [0.48, 0.24, 2.495], "normal": [0, 0, 1], "spec": "18x400G Converged N-S Storage/In-band rail B (BlueField-3 B3240)"},
-    "oob_mgmt": {"position_m": [0.55, 0.24, 2.495], "normal": [0, 0, 1], "spec": "2x100G HA uplinks from 2x in-rack DC-powered SN2201 OOB switches (54x1GbE in-rack)"}
+    "power_a": {
+      "position_m": [0.16, 0.9, 2.495],
+      "normal": [0, 0, 1],
+      "spec": "IEC 60309 560P6W 3-phase feed A (4x33 kW shelves, N+N)"
+    },
+    "power_b": {
+      "position_m": [0.44, 0.9, 2.495],
+      "normal": [0, 0, 1],
+      "spec": "IEC 60309 560P6W 3-phase feed B (4x33 kW shelves, N+N)"
+    },
+    "tcs_supply": {
+      "position_m": [0.46, 1.068, 2.35],
+      "normal": [0, 1, 0],
+      "spec": "Rear rack manifold supply inlet (PG25/treated water, 25-45 degC)"
+    },
+    "tcs_return": {
+      "position_m": [0.54, 1.068, 2.35],
+      "normal": [0, 1, 0],
+      "spec": "Rear rack manifold return outlet"
+    },
+    "air_in": {
+      "position_m": [0.3, 0.0, 1.25],
+      "normal": [0, -1, 0],
+      "spec": "Front perforated cold-aisle intake (~10% residual air cooling)"
+    },
+    "air_out": {
+      "position_m": [0.3, 1.068, 1.25],
+      "normal": [0, 1, 0],
+      "spec": "Rear hot-aisle exhaust"
+    },
+    "fabric_ew_p1": {
+      "position_m": [0.14, 0.24, 2.495],
+      "normal": [0, 0, 1],
+      "spec": "72x400G Compute E-W Plane 1 (18 trays x 4 rails via ConnectX-8 2x400G breakout)"
+    },
+    "fabric_ew_p2": {
+      "position_m": [0.28, 0.24, 2.495],
+      "normal": [0, 0, 1],
+      "spec": "72x400G Compute E-W Plane 2 (mirrored rail-optimized Spectrum-X fabric)"
+    },
+    "fabric_ns_a": {
+      "position_m": [0.4, 0.24, 2.495],
+      "normal": [0, 0, 1],
+      "spec": "18x400G Converged N-S Storage/In-band rail A (BlueField-3 B3240)"
+    },
+    "fabric_ns_b": {
+      "position_m": [0.48, 0.24, 2.495],
+      "normal": [0, 0, 1],
+      "spec": "18x400G Converged N-S Storage/In-band rail B (BlueField-3 B3240)"
+    },
+    "oob_mgmt": {
+      "position_m": [0.55, 0.24, 2.495],
+      "normal": [0, 0, 1],
+      "spec": "2x100G HA uplinks from 2x in-rack DC-powered SN2201 OOB switches (54x1GbE in-rack)"
+    }
   },
   "properties": {
     "form_factor": "OCP ORv3 / NVIDIA MGX Rack Scale",

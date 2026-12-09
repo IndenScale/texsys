@@ -19,7 +19,7 @@ related:
 <DocCallout
   eyebrow="先看现成模板"
   title="主仓 packages/ 目录共有多套现成官方包可作范本"
-  desc="你可以直接打开 packages/aidc-vendor-pdk 学习多视图设备族写法，或参考 packages/gb50174 与 packages/hvac-linter 的规则检查结构。"
+  desc="你可以直接打开 packages/aidc-vendor-pdk 学习多视图设备族写法，或参考 packages/gb50174 与 packages/hvac 的规则检查与能力组织结构。"
   ctaLabel="查看官方能力包清单 →"
   ctaHref="/docs/packages/catalog"
 />

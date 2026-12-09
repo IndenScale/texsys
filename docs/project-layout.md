@@ -70,7 +70,7 @@ build = "build"
 
 ```bash
 uv run texsys add ../package
-uv run texsys add hvac-checks --version 0.1.0 --registry /path/to/registry
+uv run texsys add hvac --version 0.2.0 --registry /path/to/registry
 uv run texsys lock --check
 uv run texsys sync
 uv run texsys remove package

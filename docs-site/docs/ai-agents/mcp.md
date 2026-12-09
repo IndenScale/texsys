@@ -1,6 +1,6 @@
 ---
 title: MCP Server 与智能体协作
-description: 在 Antigravity IDE、VS Code、Claude Code 与 Tex Studio 中启用标准 stdio MCP 服务，让 AI 通过 17 项确定性工程工具安全协作改图。
+description: 在 Antigravity IDE、VS Code、Claude Code 与 Tex Studio 中启用标准 stdio MCP 服务，让 AI 通过 24 项确定性工程工具安全协作改图。
 related:
   - title: 快速入门：AI 智能体（MCP）
     desc: 几步完成配置，并直接复制 3 条安全有效的工程问答指令上手试用。
@@ -78,13 +78,14 @@ uv run --locked texsys ide sync --vscode --mcp -p <项目目录>
 3. **确认无误后落盘写入**：在对话框回复确认应用。智能体调用 `texsys_design_apply` 时，内核会自动校验目标文件在你审阅期间没有被其他人改过，确认无漂移才写入 `src/` 源文件。
 4. **立刻重检并看语义差异**：智能体继续调用 `texsys_run_task` 与 `texsys_semantic_diff`，让你在 `git diff` 之上核对最终指标变化。
 
-## 暴露的 17 个确定性工程工具
+## 暴露的 24 个确定性工程工具
 
 以下名称与用途按当前 `src/texsys/mcp_server.py` 的 `_tool_definitions` 与 `_call_tool` 注册实现核对：
 
 | 工具名称                        | 核心职责                | 典型用途                                                                                                   |
 | :------------------------------ | :---------------------- | :--------------------------------------------------------------------------------------------------------- |
 | `texsys_project_info`           | 读取项目清单与布局      | 检查工程初始化、名称、source／assets／build 目录和锁文件是否存在                                           |
+| `texsys_project_init`           | 初始化工程目录结构      | 在 MCP 服务授权根内创建标准 `texsys.toml`、`src/`、`assets/`、`build/` 最小布局                            |
 | `texsys_diagnostics`            | 获取双锚定诊断          | 按 Tier 1／2／3 汇总源码行列与工程实体诊断，可输出 JSON、SARIF 2.1.0 或智能体修复反馈                      |
 | `texsys_list_tasks`             | 列出可执行工程任务      | 返回 `tasks.json`／`la.json` 或自动发现的项目验证、构建、PEX、SysDA 与工作区任务                           |
 | `texsys_run_task`               | 无界面执行工程任务      | 按任务 ID 运行已发现任务，返回实际退出码、状态和输出                                                       |
@@ -101,6 +102,12 @@ uv run --locked texsys ide sync --vscode --mcp -p <项目目录>
 | `texsys_signoff_pack`           | 执行签核门禁并封存卷宗  | 按 `.deck.json` 执行验证，生成不可变 `.txdeck`，可选归档和失败诊断草稿                                     |
 | `texsys_signoff_verify`         | 离线验证签核卷宗        | 校验 `.txdeck` 目录或归档的摘要、文件、密码学签名和交付物来源                                              |
 | `texsys_judge`                  | 运行约束落地验证与估值  | 执行增量验证、防自报审计、5D 估值和诊断梯度报告，默认 `strict-derived` 模式                                |
+| `texsys_pdk_catalog`            | 检索多视图 PDK 设备族   | 搜索内置包源、已锁定依赖与项目 `pdk-overlays` 中的多视图标准单元目录                                       |
+| `texsys_pdk_scaffold`           | 脚手架生成多视图 PDK    | 按结构化规格校验并生成完整五视图 PDK 模块（`module.toml`、SDL、Liberty `.lib`、行为、几何与符号）          |
+| `texsys_pdk_inspect`            | 检视并插值评估 PDK 单元 | 按目录路径或 `@package/slug` 读取 PDK 契约，可选传入工况角点计算 `.lib` 查表插值                           |
+| `texsys_package_add`            | 声明并锁定能力包依赖    | 向 `texsys.toml` 添加本地或包源依赖并确定性更新 `texsys.lock`                                              |
+| `texsys_spec_read`              | 读取受控工程规范 JSON   | 读取 `derived-design`、`cost-quota`、`rule-profile`、`requirements`、`signoff-deck` 及其 SHA-256 摘要      |
+| `texsys_spec_write`             | 受摘要与 Schema 保护写  | 校验规范 Schema 与 `expected_digest` 乐观锁后原子写入工程 JSON 规范（支持 `dry_run` 预览）                 |
 
 `texsys_design_plan`／`texsys_design_apply` 与 `texsys_design_apply_and_check` 是两类编辑入口：前者要求计划摘要，后者用 `dry_run` 控制预览或写入。实际使用时应先预览，再执行写入，避免把工具调用成功误当作工程通过。
 

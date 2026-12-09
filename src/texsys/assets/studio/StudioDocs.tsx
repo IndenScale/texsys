@@ -34,7 +34,12 @@ export function StudioDocs({
         doc.category,
         doc.name,
         doc.lead,
-        ...doc.blocks.flatMap((b) => [b.sectionName, ...b.paragraphs, ...(b.bullets ?? []), b.code ?? ""]),
+        ...doc.blocks.flatMap((b) => [
+          b.sectionName,
+          ...b.paragraphs,
+          ...(b.bullets ?? []),
+          b.code ?? "",
+        ]),
       ]
         .join(" ")
         .toLowerCase();

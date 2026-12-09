@@ -6,11 +6,7 @@
   "ocp_spec": "OCP ORv3 BBU Specification",
   "ocp_revision": "Rev 1.0",
   "basis": "OCP ORv3 Battery Backup Unit (BBU) Specification Rev 1.0",
-  "envelope_m": [
-    0.538,
-    0.75,
-    0.096
-  ],
+  "envelope_m": [0.538, 0.75, 0.096],
   "mass_kg": 48.0,
   "clearances_m": {
     "front_hot_swap_m": 0.9
@@ -22,29 +18,13 @@
   },
   "interfaces": {
     "dc_bus": {
-      "position_m": [
-        0.269,
-        0.75,
-        0.048
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.269, 0.75, 0.048],
+      "normal": [0, 1, 0],
       "spec": "Rear 48V-50V DC blind-mate busbar clip"
     },
     "mgmt": {
-      "position_m": [
-        0.08,
-        0.0,
-        0.048
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.08, 0.0, 0.048],
+      "normal": [0, -1, 0],
       "spec": "Front BMS state-of-health telemetry port"
     }
   },

@@ -31,7 +31,9 @@ function fingerprint(kernel) {
     "profiles/desktop/cordis.patch.yml",
   ].map((name) => {
     try {
-      return createHash("sha256").update(fs.readFileSync(path.join(home, name))).digest("hex");
+      return createHash("sha256")
+        .update(fs.readFileSync(path.join(home, name)))
+        .digest("hex");
     } catch {
       return "";
     }

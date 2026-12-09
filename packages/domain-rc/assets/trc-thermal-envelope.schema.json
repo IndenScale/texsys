@@ -29,13 +29,23 @@
         "status": { "enum": ["pass", "fail", "indeterminate"] },
         "input_digest": { "$ref": "#/definitions/text" },
         "checks": { "type": "object" },
-        "violations": { "type": "array", "items": { "type": "object", "required": ["rule", "domain", "target", "message"] } },
-        "unresolved": { "type": "array", "items": { "type": "object", "required": ["reason", "target", "message"] } }
+        "violations": {
+          "type": "array",
+          "items": { "type": "object", "required": ["rule", "domain", "target", "message"] }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": { "type": "object", "required": ["reason", "target", "message"] }
+        }
       }
     }
   ],
   "definitions": {
     "text": { "type": "string", "minLength": 1 },
-    "itemRecord": { "type": "object", "required": ["id"], "properties": { "id": { "$ref": "#/definitions/text" } } }
+    "itemRecord": {
+      "type": "object",
+      "required": ["id"],
+      "properties": { "id": { "$ref": "#/definitions/text" } }
+    }
   }
 }

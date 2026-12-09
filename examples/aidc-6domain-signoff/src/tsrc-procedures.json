@@ -45,8 +45,16 @@
       "initial_state": { "loto_engaged": false, "zero_energy_verified": false, "valve_open": true },
       "required_step_order": [["engage_loto", "swap_coupler"]],
       "steps": [
-        { "id": "engage_loto", "set_state": { "loto_engaged": true, "valve_open": false, "zero_energy_verified": true } },
-        { "id": "swap_coupler", "requires_loto": true, "active_concurrent_units": 1, "set_state": { "swapped": true } }
+        {
+          "id": "engage_loto",
+          "set_state": { "loto_engaged": true, "valve_open": false, "zero_energy_verified": true }
+        },
+        {
+          "id": "swap_coupler",
+          "requires_loto": true,
+          "active_concurrent_units": 1,
+          "set_state": { "swapped": true }
+        }
       ]
     }
   ]

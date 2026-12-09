@@ -7,7 +7,7 @@ related:
     cta: 查看扩展能力 →
     href: /docs/setup/vscode
   - title: MCP Server 与智能体协作
-    desc: 查阅 texsys mcp 暴露的 17 项确定性工程工具与 6 项只读上下文资源。
+    desc: 查阅 texsys mcp 暴露的 24 项确定性工程工具与 6 项只读上下文资源。
     cta: 深入 MCP 工具手册 →
     href: /docs/ai-agents/mcp
 ---
@@ -66,10 +66,10 @@ texsys ide sync --vscode --mcp -p .
 ## 常见问题排查
 
 - **扩展已安装但 `texsys_design_apply` 提示文件版本冲突被拒绝**：这是防漂移保护机制生效——说明在智能体生成 `plan` 与你点击确认之间，文件被编辑器自动保存或人为改动过。让智能体重新读取并重新生成一份 `plan` 即可，不会盲目覆盖你的修改。
-- **只需要纯 MCP 对话、不想装扩展可不可以**：完全可以。`texsys mcp` 独立运行于 Python/CLI 内核中，只要工作区配置了 `.vscode/mcp.json` 或在宿主的全局 MCP 设置里注册了 `texsys mcp -p <项目目录>` 即可使用全部 17 项确定性工程工具与 6 项只读上下文资源。
+- **只需要纯 MCP 对话、不想装扩展可不可以**：完全可以。`texsys mcp` 独立运行于 Python/CLI 内核中，只要工作区配置了 `.vscode/mcp.json` 或在宿主的全局 MCP 设置里注册了 `texsys mcp -p <项目目录>` 即可使用全部 24 项确定性工程工具与 6 项只读上下文资源。
 
 ## 下一步
 
-- 逐项了解 17 个 MCP 工具与 6 个只读资源：[MCP Server 与智能体协作](/docs/ai-agents/mcp)
+- 逐项了解 24 个 MCP 工具与 6 个只读资源：[MCP Server 与智能体协作](/docs/ai-agents/mcp)
 - 掌握安全修改的完整四步机制：[计划式安全改图指南](/docs/ai-agents/plan-and-apply)
 - 查看其它编辑器（Neovim / Helix / Zed 等）如何接入：[其他编辑器与 LSP / ACP](/docs/setup/other-editors)

@@ -8,9 +8,20 @@
   "scope": {
     "summary": "覆盖 VESDA 高风速稀释与传输时间（NFPA 76 / EN 54-20）、洁净气体抑爆保持时间与正负压泄压（NFPA 2001 / ISO 14520-1）、锂电热失控排气与阻火联动时序（NFPA 855:2026 / UL 9540A Ed.6）。",
     "boundaries": {
-      "standards": ["NFPA 76:2024", "EN 54-20", "NFPA 2001:2025", "ISO 14520-1:2023", "NFPA 855:2026", "UL 9540A Ed.6"]
+      "standards": [
+        "NFPA 76:2024",
+        "EN 54-20",
+        "NFPA 2001:2025",
+        "ISO 14520-1:2023",
+        "NFPA 855:2026",
+        "UL 9540A Ed.6"
+      ]
     },
-    "operating_corners": ["nominal-high-airflow", "clean-agent-discharge-pos-neg", "bess-thermal-runaway-egress"],
+    "operating_corners": [
+      "nominal-high-airflow",
+      "clean-agent-discharge-pos-neg",
+      "bess-thermal-runaway-egress"
+    ],
     "exclusions": ["现场竣工消防验收实测记录待施工阶段补齐"],
     "approved_open_items": []
   },
@@ -29,15 +40,23 @@
       "name": "消防联动与时序",
       "current_stage": "controls:ifc",
       "lead_role": "controls-lead",
-      "required_artifacts": [
-        "build/checks/tsrc-sequence-study.json"
-      ],
+      "required_artifacts": ["build/checks/tsrc-sequence-study.json"],
       "open_items": []
     }
   },
   "principals": [
-    { "role": "fire-protection-engineer", "title": "注册消防工程师", "discipline": "fire", "required": true },
-    { "role": "controls-lead", "title": "自控与联锁负责人", "discipline": "controls", "required": true },
+    {
+      "role": "fire-protection-engineer",
+      "title": "注册消防工程师",
+      "discipline": "fire",
+      "required": true
+    },
+    {
+      "role": "controls-lead",
+      "title": "自控与联锁负责人",
+      "discipline": "controls",
+      "required": true
+    },
     { "role": "chief-engineer", "title": "项目总工程师", "required": true }
   ],
   "verification_plan": {

@@ -6,11 +6,7 @@
   "ocp_spec": "OCP Open Rack v3 Base Specification",
   "ocp_revision": "Rev 1.0",
   "basis": "OCP Open Rack v3 Base Specification Rev 1.0",
-  "envelope_m": [
-    0.6,
-    1.068,
-    2.278
-  ],
+  "envelope_m": [0.6, 1.068, 2.278],
   "mass_kg": 1600.0,
   "clearances_m": {
     "front_service_m": 1.2,
@@ -24,68 +20,28 @@
   },
   "interfaces": {
     "rails_ou": {
-      "position_m": [
-        0.3,
-        0.0,
-        1.14
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.3, 0.0, 1.14],
+      "normal": [0, -1, 0],
       "spec": "21-inch (538 mm) EIA/ORv3 48OU rails, 48 mm pitch"
     },
     "busbar_slot": {
-      "position_m": [
-        0.3,
-        1.068,
-        1.14
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.3, 1.068, 1.14],
+      "normal": [0, 1, 0],
       "spec": "Rear central 48V/50V blind-mate busbar bay"
     },
     "manifold_slot": {
-      "position_m": [
-        0.52,
-        1.068,
-        1.14
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.52, 1.068, 1.14],
+      "normal": [0, 1, 0],
       "spec": "Rear right vertical BMQC rack manifold bay"
     },
     "air_in": {
-      "position_m": [
-        0.3,
-        0.0,
-        1.0
-      ],
-      "normal": [
-        0,
-        -1,
-        0
-      ],
+      "position_m": [0.3, 0.0, 1.0],
+      "normal": [0, -1, 0],
       "spec": "Front cold-aisle open perforated intake"
     },
     "air_out": {
-      "position_m": [
-        0.3,
-        1.068,
-        1.0
-      ],
-      "normal": [
-        0,
-        1,
-        0
-      ],
+      "position_m": [0.3, 1.068, 1.0],
+      "normal": [0, 1, 0],
       "spec": "Rear hot-aisle exhaust"
     }
   },
@@ -98,38 +54,14 @@
     "max_static_load_kg": 1600.0,
     "geometry_parts": {
       "Frame": {
-        "origin_m": [
-          0.0,
-          0.0,
-          0.0
-        ],
-        "size_m": [
-          0.6,
-          1.068,
-          2.278
-        ],
-        "color": [
-          0.16,
-          0.21,
-          0.27
-        ]
+        "origin_m": [0.0, 0.0, 0.0],
+        "size_m": [0.6, 1.068, 2.278],
+        "color": [0.16, 0.21, 0.27]
       },
       "FrontBezel": {
-        "origin_m": [
-          0.03,
-          0.0,
-          0.04
-        ],
-        "size_m": [
-          0.54,
-          0.025,
-          2.18
-        ],
-        "color": [
-          0.1,
-          0.14,
-          0.19
-        ]
+        "origin_m": [0.03, 0.0, 0.04],
+        "size_m": [0.54, 0.025, 2.18],
+        "color": [0.1, 0.14, 0.19]
       }
     }
   },
