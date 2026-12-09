@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "texsys-hvac-graphics"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["texsys", "texsys-diagram", "texsys-diagram-elk"]
+dependencies = ["texsys", "texsys-diagram"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -17,4 +17,3 @@ texsys_hvac_graphics = ["assets/*"]
 [tool.uv.sources]
 texsys = { workspace = true }
 texsys-diagram = { workspace = true }
-texsys-diagram-elk = { workspace = true }

@@ -261,3 +261,28 @@ def render_drawio(document: dict) -> str:
       ET.SubElement(array, "mxPoint", {"x": _number(point["x"]), "y": _number(point["y"]+header)})
   ET.indent(root)
   return ET.tostring(root, encoding="unicode") + "\n"
+
+
+from texsys.packages import TexsysPackage  # noqa: E402
+from texsys.targets import TargetDefinition  # noqa: E402
+from .sheet import build_sheet, sheet_inputs  # noqa: E402
+
+
+class DiagramPackage(TexsysPackage):
+  name = "diagram"
+  version = "0.2.0"
+
+  def targets(self):
+    return (
+      TargetDefinition(
+        "sheet:compose",
+        self.name,
+        self.version,
+        build_sheet,
+        input_patterns=sheet_inputs,
+        named_output=True,
+      ),
+    )
+
+
+package = DiagramPackage()

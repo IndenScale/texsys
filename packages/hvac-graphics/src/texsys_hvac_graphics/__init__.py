@@ -7,7 +7,7 @@ import subprocess
 
 from texsys.evidence import file_digest
 from texsys_diagram import digest
-from texsys_diagram_elk import BackendUnavailable, OPTIONS, resolve_backend
+from texsys_diagram.elk import BackendUnavailable, OPTIONS, resolve_backend
 
 
 def _runtime_root() -> Path:

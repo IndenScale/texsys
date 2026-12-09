@@ -9,7 +9,7 @@ from texsys.packages import TexsysPackage
 from texsys.project import inspect_project
 from texsys.targets import Artifact, BuildContext, TargetDefinition, TargetResult
 from texsys_diagram import DiagramContract, compose, digest, render_drawio
-from texsys_diagram_elk import BackendUnavailable
+from texsys_diagram.elk import BackendUnavailable
 from texsys_hvac_graphics import prepare_layout, render
 from texsys_hvac_dynamics import has_physics
 from texsys_hvac_dynamics.domain import PhysicsUnresolved, compile_model

@@ -1,5 +1,5 @@
 schema_version = 1
-manifest_digest = "sha256:2eb2d8e3cedf53099aa68ebd3e88b4137278438d4946e468d77df3764ffc9f4e"
+manifest_digest = "sha256:6de4563feca21a7ff89e85b04ef634e990a8c937361d245a3dac64675972c22a"
 
 [[packages]]
 name = "architecture"
@@ -27,6 +27,15 @@ path = "../../packages/datacenter-reference"
 digest = "sha256:a8fc73f7e31664a0ba106eeab6a1403e0ffc2403849b58e96fd8b84d658ebe1b"
 direct = true
 dependencies = ["architecture", "bom", "electrical", "hvac-dynamics", "hvac-equipment", "ocp-pdk", "spatial", "structure"]
+
+[[packages]]
+name = "diagram"
+version = "0.2.0"
+source = "path"
+path = "../../packages/diagram"
+digest = "sha256:e234ca66be26d1292815788bdcb01f7f46d9a6d15dabf552938cccf4a047e83d"
+direct = true
+dependencies = []
 
 [[packages]]
 name = "electrical"
@@ -62,15 +71,6 @@ source = "path"
 path = "../../packages/ocp-pdk"
 digest = "sha256:f7841c27abd230dd75811dd768b6eabbd705cecd42685cbd6511b5892b42465d"
 direct = false
-dependencies = []
-
-[[packages]]
-name = "sheet"
-version = "0.2.0"
-source = "path"
-path = "../../packages/sheet"
-digest = "sha256:0d1935ea170088f95953fdeda7c4da1ced16d1da65dcf7c2a2bf2f05d813d115"
-direct = true
 dependencies = []
 
 [[packages]]

@@ -1,5 +1,14 @@
 schema_version = 1
-manifest_digest = "sha256:5716945ea57bd793c2507afd1dd3173ef8c28a3d7981329ea87d326939c5c104"
+manifest_digest = "sha256:bf045adc8c585ba79dc111154092b9bc086eb38de9edd53e7e99c84c3d968d1f"
+
+[[packages]]
+name = "diagram"
+version = "0.2.0"
+source = "path"
+path = "../../packages/diagram"
+digest = "sha256:e234ca66be26d1292815788bdcb01f7f46d9a6d15dabf552938cccf4a047e83d"
+direct = true
+dependencies = []
 
 [[packages]]
 name = "hvac-equipment"
@@ -17,15 +26,6 @@ source = "path"
 path = "../../packages/ocp-pdk"
 digest = "sha256:f7841c27abd230dd75811dd768b6eabbd705cecd42685cbd6511b5892b42465d"
 direct = false
-dependencies = []
-
-[[packages]]
-name = "sheet"
-version = "0.2.0"
-source = "path"
-path = "../../packages/sheet"
-digest = "sha256:0d1935ea170088f95953fdeda7c4da1ced16d1da65dcf7c2a2bf2f05d813d115"
-direct = true
 dependencies = []
 
 [[packages]]

@@ -4,12 +4,19 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "texsys-diagram"
-version = "0.1.0"
+version = "0.2.0"
+description = "Discipline-neutral schematic projection contracts, ELK layout verification, and composable engineering sheets"
 requires-python = ">=3.11"
 dependencies = ["texsys"]
 
+[project.entry-points."texsys.packages"]
+diagram = "texsys_diagram:package"
+
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+texsys_diagram = ["backend-lock.json", "assets/*.json"]
 
 [tool.uv.sources]
 texsys = { workspace = true }

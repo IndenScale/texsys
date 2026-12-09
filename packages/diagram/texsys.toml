@@ -2,7 +2,7 @@ schema_version = 1
 
 [project]
 name = "diagram"
-version = "0.1.0"
+version = "0.2.0"
 
 [layout]
 source = "src"
@@ -13,12 +13,13 @@ build = "build"
 
 [package]
 kind = "capability"
-description = "专业无关的系统图投影契约"
+description = "专业无关的系统图投影契约、ELK 布局后端校验与工程图页编译"
 capabilities = ["projection"]
-scope = "可复用实现与概念参数；适用输入和近似以包内说明为准，不包含具体项目的工况、现场资料或接受记录。"
-include = []
+scope = "将专业拓扑投影、ELK 布局结果与独立维护的图框／标题栏／说明文字组合为自包含 SVG 或 draw.io 草稿；Node.js/Bun 及 React/ELK/esbuild 运行依赖仍需独立安装，排版检查通过不证明工程内容正确、比例尺签章效力或施工交付深度。"
+include = ["README.md"]
 
 [package.runtime]
 api_version = 1
 modules = ["texsys_diagram"]
 requires = ["texsys>=0.1,<0.2"]
+entry_point = "texsys_diagram:package"

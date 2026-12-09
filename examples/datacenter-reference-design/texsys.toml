@@ -18,7 +18,7 @@ output = "build/ifc/aidc-coordination.ifc"
 
 [dependencies]
 datacenter-reference = { path = "../../packages/datacenter-reference", version = "0.32.0" }
-sheet = { path = "../../packages/sheet", version = "0.2.0" }
+diagram = { path = "../../packages/diagram", version = "0.2.0" }
 
 [build.targets.review-package]
 using = "dcr:review"

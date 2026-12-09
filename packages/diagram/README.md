@@ -1,10 +1,14 @@
-# 工程图页组件包
+# 通用系统图投影与工程图页编译包（`diagram`）
 
-`sheet:compose` 将已构建视图、图框设计组件和项目文字编译为独立 SVG 图页。适用于原理图、空间示意图和总说明草稿；不证明工程内容满足、施工深度、责任审核或签章效力。
+本包按 [ADR-0044](../../docs/adr/0044-package-topology-consolidation.md) 统一承载三部分领域中立的二维投影底座能力：
 
-## 分开维护
+1. **通用系统图投影与完整性校验（`texsys_diagram`）**：提供专业无关的图元端口签名解析（`resolve_symbol`）、人工排版覆盖层合并（`apply_overlay`）、文档完整性检查（`check_document`）及 draw.io XML 导出（`render_drawio`）。
+2. **本地锁定 ELK 布局后端校验（`texsys_diagram.elk`）**：校验本地 `elkjs` 版本与 `backend-lock.json` 摘要，构建期间绝不联网下载。
+3. **工程图页组件编译（`texsys_diagram.sheet` / 构建目标 `sheet:compose`）**：将已构建视图、图框设计组件和项目文字编译为独立毫米纸面 SVG 图页，适用于原理图、空间示意图和总说明草稿；不证明工程内容满足、施工深度、责任审核或签章效力。
 
-- 本包 `src/texsys_sheet/assets/` 中的 JSON 是可复用设计组件：`frame` 图框、`title-block` 标题栏、`notes` 说明文字、`footer` 页脚文字和 `view` 视图。
+## 图页组件与项目内容分开维护
+
+- 本包 `src/texsys_diagram/assets/` 中的 JSON 是可复用图页设计组件：`frame` 图框、`title-block` 标题栏、`notes` 说明文字、`footer` 页脚文字和 `view` 视图。
 - `a3-landscape` 模板将上述组件放到 A3 横向纸面；`a3-notes` 模板用于独立总说明页。模板以 `components[].component` 引用组件，`box` 为纸面毫米坐标 `[x, y, width, height]`。组件与模板可以分别替换为项目 `source/assets` 下的 JSON 文件。
 - 项目的 `assets/sheets/` 保存图页装配 JSON、标题栏元数据 JSON 和 UTF-8 纯文本说明。内容与组件几何独立，编译不会回写手写文字。
 
@@ -16,7 +20,7 @@ scope = { source = "assets/sheets/system.sheet.json" }
 output = "build/drawings/sheets/system.svg"
 
 [dependencies]
-sheet = { path = "../../packages/sheet", version = "0.2.0" }
+diagram = { path = "../../packages/diagram", version = "0.2.0" }
 ```
 
 ```json
@@ -47,12 +51,8 @@ uv run --locked texsys build -p examples/hvac-dynamic-station --target drawing-s
 
 输出为自包含 SVG 和同名 `-sheet.json` 来源报告。报告记录图框组件、模板、元数据、文字及上游视图的路径／摘要、纸张尺寸、内容区域与字高。上游视图只从本次构建的依赖快照读取；缺少依赖声明时，即使公开目录已有旧图也会失败。缺少文字、未解析字段、重叠内容区域、越界、文字溢出和无效 SVG 均不能覆盖上次图页。
 
-项目文字或项目内模板变更只影响声明这些输入的图页目标。包模板属于锁定包内容；修改包后必须更新依赖锁，当前工具链身份采用保守失效，可能使其他目标重新构建。上游视图变化会使依赖图页重新组合。
-
 ## 适用边界
 
 纸面为毫米。视图可指定 `fit` 或统一的 `1:N`，在标题栏填相同的工程比例。工程比例要求上游 SVG 明示 `data-coordinate-unit="m"` 和正的 `data-units-per-meter`，用 `viewBox` 计算纸面宽高。排布越界会失败。工程比例按原纸幅 100% 打印。采用 `fit` 的视图在 `metadata.scale` 填 `示意，不按比例` 或 `NTS`，纯文字页还可填 `不适用`。视图字高随视图缩放，独立图页文字保持声明字高。
 
-文字使用固定字符进宽排版并以 SVG `textLength` 约束宽度；字体族为系统中文无衬线回退链，没有嵌入字体。字符外观和打印效果需人工核对，排版结果不证明跨主机字体一致。图框采用本包示例版式，可替换组件；不宣称符合某一制图标准。图号唯一性、跨页引用、工程尺寸／引线标注、正式电子签章及成套交付检查留待后续能力实现。
-
-完整合同见仓库 `spec/build/05-sheet-composition.md`，两个消费案例为 `examples/hvac-dynamic-station` 和 `examples/hvac-air-cooled-room`。
+文字使用固定字符进宽排版并以 SVG `textLength` 约束宽度；字体族为系统中文无衬线回退链，没有嵌入字体。字符外观和打印效果需人工核对，排版结果不证明跨主机字体一致。完整合同见仓库 `spec/build/03-system-schematic.md` 与 `spec/build/05-sheet-composition.md`。

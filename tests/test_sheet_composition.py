@@ -99,9 +99,9 @@ def test_cold_station_sheets_track_sources_and_only_recompose_changed_text_and_t
 
   # A project can maintain its layout separately without forking the renderer.
   template_path = root / "assets/sheets/layout.json"
-  template = read_json(REPO / "packages/sheet/src/texsys_sheet/assets/a3-landscape.json")
+  template = read_json(REPO / "packages/diagram/src/texsys_diagram/assets/a3-landscape.json")
   frame_path = root / "assets/sheets/frame.json"
-  frame = read_json(REPO / "packages/sheet/src/texsys_sheet/assets/frame.json")
+  frame = read_json(REPO / "packages/diagram/src/texsys_diagram/assets/frame.json")
   write_json(frame_path, frame)
   next(item for item in template["components"] if item["id"] == "frame")["component"] = "assets/sheets/frame.json"
   write_json(template_path, template)
@@ -197,7 +197,7 @@ def test_same_sheet_components_accept_an_independent_air_room_view_and_content(t
 def test_published_sheet_components_execute_after_author_removal_in_two_projects(tmp_path, monkeypatch):
   monkeypatch.setenv("TEXSYS_CACHE_DIR", str(tmp_path / "cache"))
   author = tmp_path / "author"
-  shutil.copytree(REPO / "packages/sheet", author, ignore=shutil.ignore_patterns("build", "__pycache__"))
+  shutil.copytree(REPO / "packages/diagram", author, ignore=shutil.ignore_patterns("build", "__pycache__", "*.egg-info"))
   registry = tmp_path / "registry"
   publish_package(author, registry)
   shutil.rmtree(author)
@@ -214,7 +214,7 @@ def test_published_sheet_components_execute_after_author_removal_in_two_projects
       stream.write('\n[build]\ndefault_targets = ["notes"]\n')
       stream.write('[build.targets.notes]\nusing = "sheet:compose"\n')
       stream.write('scope = { source = "assets/sheets/notes.sheet.json" }\noutput = "build/notes.svg"\n')
-      stream.write(f'\n[dependencies]\nsheet = {{ registry = {json.dumps(str(registry))}, version = "0.2.0" }}\n')
+      stream.write(f'\n[dependencies]\ndiagram = {{ registry = {json.dumps(str(registry))}, version = "0.2.0" }}\n')
     lock_project(root)
     sync_project(root)
     result, _ = run(root, "notes")

@@ -1,5 +1,5 @@
 schema_version = 1
-manifest_digest = "sha256:60e634ccba249ae13673e972108f2c612ec11281ac85fdf563f822a6f326964d"
+manifest_digest = "sha256:09401cfcaaca04ecc800b1d3d1d66f36dd760c4367119a951a7bcad32d216a1b"
 
 [[packages]]
 name = "bom"
@@ -12,21 +12,12 @@ dependencies = []
 
 [[packages]]
 name = "diagram"
-version = "0.1.0"
+version = "0.2.0"
 source = "path"
 path = "../../packages/diagram"
-digest = "sha256:81cafa65ee2da52774efa4d3e6b48d4899bdb6a794b50cf8292f33fbd1aa480d"
-direct = false
+digest = "sha256:e234ca66be26d1292815788bdcb01f7f46d9a6d15dabf552938cccf4a047e83d"
+direct = true
 dependencies = []
-
-[[packages]]
-name = "diagram-elk"
-version = "0.1.0"
-source = "path"
-path = "../../packages/diagram-elk"
-digest = "sha256:aad14882e8135140e0b9cba632b909e415959b4197f2d33933a0f137fdb95f29"
-direct = false
-dependencies = ["diagram"]
 
 [[packages]]
 name = "hvac-bom"
@@ -42,9 +33,9 @@ name = "hvac-diagram"
 version = "0.1.0"
 source = "path"
 path = "../../packages/hvac-diagram"
-digest = "sha256:f7f546a1f23f02386858d2d77057402d44b8cd1a007ec078cd032c8d2a523f20"
+digest = "sha256:366d4e7d47cfb558133ddb3561692d2a5dafa30570c46831de1d70da2ce3d33a"
 direct = true
-dependencies = ["diagram", "diagram-elk", "hvac-dynamics", "hvac-graphics"]
+dependencies = ["diagram", "hvac-dynamics", "hvac-graphics"]
 
 [[packages]]
 name = "hvac-dynamics"
@@ -69,9 +60,9 @@ name = "hvac-graphics"
 version = "0.1.0"
 source = "path"
 path = "../../packages/hvac-graphics"
-digest = "sha256:a05f1c3211e9a8183803c6ad222a62dc950250bc7f858b0bf40a4176b4904c45"
+digest = "sha256:f53d43c5ebec1eb4ce37a0b26adce011c1e67b383407c62484f3eebd587bac76"
 direct = false
-dependencies = ["diagram", "diagram-elk"]
+dependencies = ["diagram"]
 
 [[packages]]
 name = "ocp-pdk"
@@ -80,15 +71,6 @@ source = "path"
 path = "../../packages/ocp-pdk"
 digest = "sha256:f7841c27abd230dd75811dd768b6eabbd705cecd42685cbd6511b5892b42465d"
 direct = false
-dependencies = []
-
-[[packages]]
-name = "sheet"
-version = "0.2.0"
-source = "path"
-path = "../../packages/sheet"
-digest = "sha256:0d1935ea170088f95953fdeda7c4da1ced16d1da65dcf7c2a2bf2f05d813d115"
-direct = true
 dependencies = []
 
 [[packages]]

@@ -5,7 +5,7 @@ from xml.etree import ElementTree as ET
 
 import pytest
 
-from texsys_sheet.compiler import _lines, _svg, _text, compile_sheet
+from texsys_diagram.sheet import _lines, _svg, _text, compile_sheet
 
 
 SVG = "http://www.w3.org/2000/svg"
