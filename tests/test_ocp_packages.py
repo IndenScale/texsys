@@ -128,6 +128,7 @@ def test_rebuilt_libraries_preserve_ocp_port_compatibility():
   [
     "packages/ocp-pdk",
     "packages/ocp-standards",
+    "packages/electrical",
     "packages/hvac-equipment",
     "packages/aidc-vendor-pdk",
     "packages/datacenter-reference",

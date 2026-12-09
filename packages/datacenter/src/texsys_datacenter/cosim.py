@@ -821,8 +821,8 @@ def load_official_pdk_liberties(
   """Load calibrated reference Liberty tables from official or vendor PDK library modules."""
   paths: dict[str, Path] = {
     "cdu": repo_root / "packages/hvac-equipment/src/library/modules/coolant-distribution-unit",
-    "chiller": repo_root / "packages/datacenter-reference/src/library/modules/water-cooled-chiller",
-    "ups": repo_root / "packages/datacenter-reference/src/library/modules/ups-module",
+    "chiller": repo_root / "packages/hvac-equipment/src/library/modules/water-cooled-chiller",
+    "ups": repo_root / "packages/electrical/src/library/modules/ups-module",
   }
   if overrides:
     for role, raw_path in overrides.items():

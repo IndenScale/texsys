@@ -192,8 +192,8 @@ class _GainFeedbackBlock(GreyBoxComponent):
 
 def test_pdk_modules_load_all_views_and_evaluate_liberty():
   cdu_dir = ROOT / "packages/hvac-equipment/src/library/modules/coolant-distribution-unit"
-  chiller_dir = ROOT / "packages/datacenter-reference/src/library/modules/water-cooled-chiller"
-  ups_dir = ROOT / "packages/datacenter-reference/src/library/modules/ups-module"
+  chiller_dir = ROOT / "packages/hvac-equipment/src/library/modules/water-cooled-chiller"
+  ups_dir = ROOT / "packages/electrical/src/library/modules/ups-module"
 
   cdu = load_pdk_module(cdu_dir)
   assert cdu.views["lef"] is True
@@ -223,7 +223,7 @@ def test_pdk_modules_load_all_views_and_evaluate_liberty():
 
 
 def test_liberty_never_extrapolates_silently_and_rejects_missing_inputs():
-  chiller_dir = ROOT / "packages/datacenter-reference/src/library/modules/water-cooled-chiller"
+  chiller_dir = ROOT / "packages/hvac-equipment/src/library/modules/water-cooled-chiller"
   chiller = load_pdk_module(chiller_dir)
   assert chiller.liberty is not None
 

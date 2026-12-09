@@ -270,7 +270,7 @@ def power_container() -> dict:
       "Transformer": "library/modules/dry-type-transformer/dry-type-transformer.sdl.json",
       "Switchboard": "library/modules/lv-switchboard/lv-switchboard.sdl.json",
       "ATS": "library/modules/ats/ats.sdl.json",
-      "UpsModule": "library/modules/ups-module/ups-module.sdl.json",
+      "UpsModule": "@electrical/library/modules/ups-module/ups-module.sdl.json",
       "Battery": "library/modules/battery-cabinet/battery-cabinet.sdl.json",
     },
     "components": components,
@@ -338,7 +338,7 @@ def cooling_container() -> dict:
     "envelope": [6.0, 2.4, 2.9],
     "color": [0.28, 0.42, 0.5],
     "imports": {
-      "Chiller": "library/modules/water-cooled-chiller/water-cooled-chiller.sdl.json",
+      "Chiller": "@hvac-equipment/library/modules/water-cooled-chiller/water-cooled-chiller.sdl.json",
       "Pump": "library/modules/circulation-pump/circulation-pump.sdl.json",
     },
     "components": components,

@@ -26,15 +26,23 @@ dev = [
   "pytest>=8",
   "pytest-xdist>=3.6",
   "ruff>=0.8",
+  "texsys-aidc-vendor-pdk",
+  "texsys-architecture",
+  "texsys-bom",
+  "texsys-controls",
   "texsys-datacenter",
   "texsys-datacenter-reference",
-  "texsys-aidc-vendor-pdk",
-  "texsys-ocp-pdk",
-  "texsys-ocp-standards",
-  "texsys-bom",
   "texsys-diagram",
+  "texsys-domain-rc",
+  "texsys-electrical",
+  "texsys-fire-protection",
   "texsys-hvac",
   "texsys-hvac-equipment",
+  "texsys-ocp-pdk",
+  "texsys-ocp-standards",
+  "texsys-plumbing",
+  "texsys-spatial",
+  "texsys-structure",
   "texsys-studio-hvac",
   "texsys-studio-rack-planner",
 ]
@@ -52,15 +60,23 @@ texsys = ["assets/distribution-policy.json", "assets/*.usda", "assets/studio/*",
 members = ["packages/*"]
 
 [tool.uv.sources]
+texsys-aidc-vendor-pdk = { workspace = true }
+texsys-architecture = { workspace = true }
+texsys-bom = { workspace = true }
+texsys-controls = { workspace = true }
 texsys-datacenter = { workspace = true }
 texsys-datacenter-reference = { workspace = true }
-texsys-aidc-vendor-pdk = { workspace = true }
-texsys-ocp-pdk = { workspace = true }
-texsys-ocp-standards = { workspace = true }
-texsys-bom = { workspace = true }
 texsys-diagram = { workspace = true }
+texsys-domain-rc = { workspace = true }
+texsys-electrical = { workspace = true }
+texsys-fire-protection = { workspace = true }
 texsys-hvac = { workspace = true }
 texsys-hvac-equipment = { workspace = true }
+texsys-ocp-pdk = { workspace = true }
+texsys-ocp-standards = { workspace = true }
+texsys-plumbing = { workspace = true }
+texsys-spatial = { workspace = true }
+texsys-structure = { workspace = true }
 texsys-studio-hvac = { workspace = true }
 texsys-studio-rack-planner = { workspace = true }
 

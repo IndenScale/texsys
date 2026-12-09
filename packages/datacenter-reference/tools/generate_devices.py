@@ -120,29 +120,6 @@ SPECS: dict[str, dict] = {
     "method": "常用/备用两路输入一路输出；切换时间用于供电连续性筛查。",
     "limitations": "概念脱敏；实际 PC/CB 级选型、旁路隔离与发电机启动联锁由项目校核。",
   },
-  "ups-module": {
-    "title": "模块化 UPS 功率模块",
-    "envelope": [0.6, 0.8, 2.0],
-    "color": [0.2, 0.3, 0.5],
-    "ports": {
-      "ac_in": ("in", "ac-power", [0.15, 0.1, 2.0], [0, -1, 0]),
-      "ac_out": ("out", "ac-power", [0.45, 0.1, 2.0], [0, -1, 0]),
-      "battery": ("in", "dc-power", [0.3, 0.7, 2.0], [0, 1, 0]),
-    },
-    "parameters": {
-      "rated_kva": (500, "kVA"),
-      "efficiency": (0.96, None),
-      "overload_125_pct_min": (10, "min"),
-    },
-    "properties": {
-      "mass_kg": 300,
-      "fire": {"class": "金属外壳不燃", "fire_resistance_hours": None},
-      "weathering": {"installation": "indoor", "ip": "IP20"},
-    },
-    "model": "double-conversion-ups-module",
-    "method": "在线双变换；额定 kVA 与效率用于容量和热负荷计算，电池端口接电池柜。",
-    "limitations": "概念脱敏；实际并机环流、电池管理与切换瞬态由项目校核。",
-  },
   "battery-cabinet": {
     "title": "电池柜",
     "envelope": [0.8, 0.8, 2.0],
@@ -265,33 +242,6 @@ SPECS: dict[str, dict] = {
     "model": "containerized-diesel-genset",
     "method": "常用/备用功率与油耗用于备用容量和储油时长筛查。",
     "limitations": "概念脱敏；实际瞬态响应、并机与排放由项目校核。",
-  },
-  "water-cooled-chiller": {
-    "title": "水冷冷水机组",
-    "envelope": [4.0, 1.8, 2.2],
-    "color": [0.25, 0.4, 0.55],
-    "ports": {
-      "chw_return": ("in", "chw", [0.3, 0.2, 1.0], [-1, 0, 0]),
-      "chw_supply": ("out", "chw", [0.3, 1.6, 1.0], [-1, 0, 0]),
-      "cw_in": ("in", "cw", [3.7, 0.2, 1.0], [1, 0, 0]),
-      "cw_out": ("out", "cw", [3.7, 1.6, 1.0], [1, 0, 0]),
-      "power": ("in", "ac-power", [2.0, 0.9, 2.2], [0, 0, 1]),
-    },
-    "parameters": {
-      "cooling_kw": (1200, "kW"),
-      "cop": (5.5, None),
-      "chw_flow_m3h": (207, "m3/h"),
-      "cw_flow_m3h": (260, "m3/h"),
-    },
-    "properties": {
-      "mass_kg": 8500,
-      "fire": {"class": "不燃", "fire_resistance_hours": None},
-      "weathering": {"installation": "indoor", "ip": "IP54"},
-      "refrigerant": "R134a（概念）",
-    },
-    "model": "steady-water-cooled-chiller",
-    "method": "额定制冷量与 COP 用于冷源容量和排热计算；冷冻水 7/12 °C，冷却水 32/37 °C。",
-    "limitations": "概念脱敏；实际部分负荷性能、喘振与防冻由项目校核。",
   },
   "cooling-tower": {
     "title": "闭式冷却塔",
