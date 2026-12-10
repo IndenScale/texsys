@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "task_id": "t02-s1-hydraulic-pipe-sizing",
+  "kind": "judge_repair",
+  "judge_mode": "full",
+  "allowed_modified_files": [
+    "src/derived-design.json"
+  ],
+  "allowed_created_files": [],
+  "immutable_files": {},
+  "initial_file_hashes": {
+    "README.md": "09d8992991f5dc47f8f568dc90563395af8c6e9ed903598732d8967ba95e3443",
+    "assets/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/derived-design.json": "b348fcd95f8f3b9ebb54749a572367e41653d83332409259b9263fb0cf1c5d23",
+    "texsys.lock": "ac7d72e6d3fd3b81bf4b40003a2d6ddb7ff600396ffcc0fb95554043bc4fde3b",
+    "texsys.toml": "08ac9c37c21374827531ae4b74c4201b45844c0667b0f5944095139986751bff"
+  },
+  "expected_manifest": {
+    "schema_version": 1,
+    "project": {
+      "name": "s1-2mw-brownfield-hybrid",
+      "version": "0.1.0"
+    },
+    "layout": {
+      "source": "src",
+      "assets": "assets",
+      "build": "build"
+    },
+    "dependencies": {
+      "domain-rc": {
+        "path": "/opt/texsys/packages/domain-rc",
+        "version": "0.1.0"
+      },
+      "datacenter": {
+        "path": "/opt/texsys/packages/datacenter",
+        "version": "0.1.0"
+      }
+    },
+    "locked_packages": {
+      "architecture": "sha256:1e3366c533e422c521bf8418bbfe0e72277498055716ad0ef15e490f97bef9af",
+      "bom": "sha256:228ea296e39fe9c7c6e6bd4c3d8913deed23b4cec1cddf0c39e3d0f84f40fb57",
+      "controls": "sha256:e132bb524fe640bfc88e0f658358bec837579ffed30d9d305e6f9aefd6971d78",
+      "datacenter": "sha256:43d4b5c13f4d629b8498208780fd598da3bbdff8b98f9eafd41ed582021fa208",
+      "diagram": "sha256:e234ca66be26d1292815788bdcb01f7f46d9a6d15dabf552938cccf4a047e83d",
+      "domain-rc": "sha256:e86855d05e3c03a53c4966416f253ae8ba57a67334800912c7182ef7971de0a2",
+      "electrical": "sha256:4dc2f9584c35dcaa2dbde5e507e1da7256f1f1ee06f1d85e239665c07e461f5a",
+      "fire-protection": "sha256:1c9007dd7c1dfb140b5204064a3469eda7448c5b8befbcf87541321c061bf3c2",
+      "hvac": "sha256:15ff454f8e88b662e69d6a737fc6c894ac28832f3aa4a26ae3d8c231252fce89",
+      "hvac-equipment": "sha256:e25cb81b536488447e4f18d9305393aa431f12da72b0c070bff5f71b0ad1829d",
+      "ocp-pdk": "sha256:d0959730d6f1a3439a537095daf4709ea599bb7563c64edf10bc90b12fa0b9ab",
+      "plumbing": "sha256:aee57efac6116d522a01490375b87d4a17cea2945f63477d8f2f2014beef768f",
+      "spatial": "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f",
+      "structure": "sha256:369b63956ff45c7671c8a5c02bcf277fb26ce8619b0b6148a727f836df52e5f0"
+    }
+  },
+  "invariants": {
+    "design_file": "src/derived-design.json",
+    "min_rack_count": 2,
+    "min_total_it_kw": 192.0,
+    "expected_obstacles": [
+      {
+        "id": "COL-A1",
+        "kind": "column",
+        "origin_m": [
+          6.0,
+          4.0,
+          0.0
+        ],
+        "size_m": [
+          0.6,
+          0.6,
+          4.5
+        ]
+      },
+      {
+        "id": "COL-A2",
+        "kind": "column",
+        "origin_m": [
+          14.0,
+          4.0,
+          0.0
+        ],
+        "size_m": [
+          0.6,
+          0.6,
+          4.5
+        ]
+      }
+    ],
+    "immutable_site_fields": {
+      "climate_profile": "temperate",
+      "elevation_m": 120.0,
+      "tcs_supply_c": 32.0,
+      "fws_supply_c": 22.0,
+      "room_air_temp_c": 24.0,
+      "room_rh_pct": 52.0,
+      "it_inlet_air_c": 23.0,
+      "plume_recirculation_rise_c": 1.2,
+      "shi": 0.11,
+      "inlet_uncertainty_c": 1.0,
+      "ashrae_air_class": "A1",
+      "ashrae_w_class": "W32",
+      "required_dew_margin_k": 2.0,
+      "floor_load_kpa": 11.5
+    }
+  }
+}

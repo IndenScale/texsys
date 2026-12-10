@@ -1,0 +1,104 @@
+{
+  "$schema": "https://indenscale.github.io/texsys/schemas/signoff-deck.schema.json",
+  "schema_version": 1,
+  "deck_id": "hall1-6domain-aidc-signoff",
+  "title": "AIDC 六域物理时序校核与 OCP 合规全套签核卷宗示例",
+  "milestone": "cd-l5-signoff",
+  "commitment_level": "engineering",
+  "scope": {
+    "summary": "覆盖 GRC、EEO-RC（CPO/800V Mt. Diablo/HPR V2）、SRC（ASCE 7-22/ASME B31.3/FSI）、FRC（液冷水化学/支路耦合）、TRC（JEDEC/两相CHF/能量平衡）、TSRC（黑启动/ISO 8528-5/LOTO）及 OCP 规范。",
+    "boundaries": { "rack_kw": 120.0, "branch_count": 18, "coupler": "orv3-bmqc" },
+    "operating_corners": ["nominal-18-branches", "edpp-transient", "black-start"],
+    "exclusions": ["支路隔离退化复核独立作为非阻塞对比目标 frc-branch-isolation-case"],
+    "approved_open_items": []
+  },
+  "disciplines": {
+    "geometry": {
+      "name": "空间与工艺路径",
+      "current_stage": "grc:cd",
+      "lead_role": "grc-lead",
+      "required_artifacts": ["build/checks/grc-routing-and-service-study.json"],
+      "open_items": []
+    },
+    "eeo": {
+      "name": "电气与高速互连",
+      "current_stage": "eeo:cd",
+      "lead_role": "eeo-lead",
+      "required_artifacts": [
+        "build/checks/eeo-interconnect-study.json",
+        "build/checks/eeo-power-integrity-study.json"
+      ],
+      "open_items": []
+    },
+    "structural": {
+      "name": "结构动力与管路应力",
+      "current_stage": "src:cd",
+      "lead_role": "src-lead",
+      "required_artifacts": ["build/checks/src-dynamics-piping-study.json"],
+      "open_items": []
+    },
+    "fluid": {
+      "name": "液冷与厂务介质",
+      "current_stage": "frc:cd",
+      "lead_role": "frc-lead",
+      "required_artifacts": ["build/checks/frc-liquid-cooling-study.json"],
+      "open_items": []
+    },
+    "thermal": {
+      "name": "热工包络与能量守恒",
+      "current_stage": "trc:cd",
+      "lead_role": "trc-lead",
+      "required_artifacts": ["build/checks/trc-thermal-envelope-study.json"],
+      "open_items": []
+    },
+    "tsrc": {
+      "name": "时序与运维安全",
+      "current_stage": "tsrc:cd",
+      "lead_role": "tsrc-lead",
+      "required_artifacts": [
+        "build/checks/tsrc-sequence-study.json",
+        "build/checks/signoff-readiness-study.json"
+      ],
+      "open_items": []
+    }
+  },
+  "principals": [
+    { "role": "grc-lead", "title": "GRC 负责人", "discipline": "geometry", "required": true },
+    { "role": "eeo-lead", "title": "EEO 负责人", "discipline": "eeo", "required": true },
+    { "role": "src-lead", "title": "SRC 负责人", "discipline": "structural", "required": true },
+    { "role": "frc-lead", "title": "FRC 负责人", "discipline": "fluid", "required": true },
+    { "role": "trc-lead", "title": "TRC 负责人", "discipline": "thermal", "required": true },
+    { "role": "tsrc-lead", "title": "TSRC 负责人", "discipline": "tsrc", "required": true },
+    { "role": "chief-engineer", "title": "项目总工程师", "required": true }
+  ],
+  "verification_plan": {
+    "formal_check": true,
+    "build_targets": [
+      "grc-study",
+      "eeo-interconnect",
+      "eeo-power",
+      "src-study",
+      "frc-study",
+      "trc-study",
+      "tsrc-study",
+      "signoff-readiness",
+      "ocp:compliance-report"
+    ],
+    "engineering_adapters": [],
+    "rule_reports": [
+      "build/checks/grc-routing-and-service-study.json",
+      "build/checks/eeo-interconnect-study.json",
+      "build/checks/eeo-power-integrity-study.json",
+      "build/checks/src-dynamics-piping-study.json",
+      "build/checks/frc-liquid-cooling-study.json",
+      "build/checks/trc-thermal-envelope-study.json",
+      "build/checks/tsrc-sequence-study.json",
+      "build/checks/signoff-readiness-study.json",
+      "build/ocp/compliance-report.json"
+    ]
+  },
+  "policy": {
+    "require_clean_git": false,
+    "allow_assumed_parameters": false
+  }
+}

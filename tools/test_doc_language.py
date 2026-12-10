@@ -1,4 +1,3 @@
-import re
 from pathlib import Path
 import subprocess
 import sys
@@ -6,7 +5,7 @@ import tempfile
 import tomllib
 import unittest
 
-from check_doc_language import CONFIG, expected_language, prose_blocks
+from check_doc_language import CONFIG, compile_path_rules, expected_language, prose_blocks
 
 
 SCRIPT = CONFIG.with_name("check_doc_language.py")
@@ -17,7 +16,7 @@ ENGLISH = "Install the dependencies and run the local workbench. Open the exampl
 class PolicyTests(unittest.TestCase):
   def test_path_rules(self):
     config = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
-    patterns = [re.compile(rule["pattern"]) for rule in config["path_rules"]]
+    patterns = compile_path_rules(config)
     for path, language in {
       "README.md": "zh",
       "AGENTS.md": "zh",
@@ -28,6 +27,8 @@ class PolicyTests(unittest.TestCase):
       "CHANGELOG_EN.md": "en",
       "docs/en/subdir/setup.md": "en",
       "docs/adr/setup.md": "zh",
+      "benchmarks/harbor/tasks/t01/instruction.md": "en",
+      "benchmarks/harbor/README.md": "zh",
     }.items():
       with self.subTest(path=path):
         self.assertEqual(expected_language(path, config, patterns), language)

@@ -1,0 +1,82 @@
+schema_version = 1
+
+[project]
+name = "aidc-6domain-signoff"
+version = "0.1.0"
+
+[layout]
+source = "src"
+assets = "assets"
+build = "build"
+
+[dependencies.domain-rc]
+path = "/opt/texsys/packages/domain-rc"
+version = "0.1.0"
+
+[dependencies.ocp-standards]
+path = "/opt/texsys/packages/ocp-standards"
+version = "0.1.0"
+
+[build]
+default_targets = [
+  "grc-study",
+  "eeo-interconnect",
+  "eeo-power",
+  "src-study",
+  "frc-study",
+  "trc-study",
+  "tsrc-study",
+  "signoff-readiness",
+  "ocp:compliance-report",
+]
+
+[build.targets.grc-study]
+using = "domain-rc:grc-routing-and-service-study"
+scope = { study = "src/grc-study.json" }
+output = "build/checks/grc-routing-and-service-study.json"
+
+[build.targets.eeo-interconnect]
+using = "domain-rc:eeo-interconnect-study"
+scope = { catalog = "src/eeo-catalog.json", topology = "src/eeo-topology.json" }
+output = "build/checks/eeo-interconnect-study.json"
+
+[build.targets.eeo-power]
+using = "domain-rc:eeo-power-integrity-study"
+scope = { study = "src/eeo-power-integrity.json" }
+output = "build/checks/eeo-power-integrity-study.json"
+
+[build.targets.src-study]
+using = "domain-rc:src-dynamics-piping-study"
+scope = { study = "src/src-study.json" }
+output = "build/checks/src-dynamics-piping-study.json"
+
+[build.targets.frc-study]
+using = "domain-rc:frc-liquid-cooling-study"
+scope = { study = "src/frc-study.json" }
+output = "build/checks/frc-liquid-cooling-study.json"
+
+[build.targets.frc-branch-isolation-case]
+using = "domain-rc:frc-liquid-cooling-study"
+scope = { study = "src/frc-18to17-branch-deficit.json" }
+output = "build/checks/frc-18-to-17-branch-deficit.json"
+
+[build.targets.trc-study]
+using = "domain-rc:trc-thermal-envelope-study"
+dependencies = ["frc-study"]
+scope = { study = "src/trc-study.json", frc_study = "build/checks/frc-liquid-cooling-study.json" }
+output = "build/checks/trc-thermal-envelope-study.json"
+
+[build.targets.trc-branch-isolation-case]
+using = "domain-rc:trc-thermal-envelope-study"
+scope = { study = "src/trc-study.json", frc_study = "build/checks/frc-18-to-17-branch-deficit.json" }
+output = "build/checks/trc-18-to-17-branch-deficit.json"
+
+[build.targets.tsrc-study]
+using = "domain-rc:tsrc-sequence-study"
+scope = { system = "src/tsrc-system.json", procedures = "src/tsrc-procedures.json" }
+output = "build/checks/tsrc-sequence-study.json"
+
+[build.targets.signoff-readiness]
+using = "domain-rc:signoff-readiness-study"
+scope = { study = "src/signoff-readiness.json" }
+output = "build/checks/signoff-readiness-study.json"

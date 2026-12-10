@@ -4,6 +4,14 @@
 >
 > 本地实现与执行证据，不代表已发布产品或真实工程接受。当前范围见 [范围契约](scope.md)，完整目标与新增闭环验收见 [工程 POC 仪表盘](engineering-poc.md)。历史验证保留原日期，不自动覆盖后续版本。
 
+## Harbor / Terminal-Bench 无界面评测环境与防作弊种子任务矩阵（2026-12-10）
+
+依据 [ADR-0045](adr/0045-harbor-terminal-bench-eval-environment.md)，建立面向 AI Lab 与公开评测的 Harbor / Terminal-Bench 1.0 离线环境底座与首批 **8 项跨尺度 AIDC 种子任务**（`L1` 故障修复、`L2` 跨专业 ECO 变更与六域签核封存、`L3` 五维工程价值帕累托优化、`L5` 只读设计源不可满足冲突核诊断）：
+
+- **离线无界面基础镜像**：构建 [benchmarks/harbor/base/Dockerfile](../benchmarks/harbor/base/Dockerfile)（`texsys-harbor-base:0.1.0`），基于 `python:3.12-slim-bookworm` 锁定全部核心包与科学计算依赖，并将 `/opt/texsys/src` 与 `/opt/texsys/packages` 设为只读。
+- **防作弊共享裁判器**：新增 [harbor_grader.py](../src/texsys/harbor_grader.py)，强制校验文件白名单、禁止工作区 `.py` 注入、`texsys.toml`/`texsys.lock` 依赖闭包完整性、需求守恒硬门禁（机柜数、总 IT 负荷、母线负荷、障碍物、气候工况与互连规模）、清除 `judge-cache` 重算、拒绝自批豁免及 `.txdeck` 防伪造重打包验真。
+- **三态回归与断网容器实测**：[validate_tasks.py](../benchmarks/harbor/validate_tasks.py) 与 [test_harbor_benchmark.py](../tests/test_harbor_benchmark.py) 验证全部 8 项任务满足 `Baseline Fail (0.0) -> Cheat Blocked (0.0) -> Oracle Pass (1.0)`；`t01-s1-brownfield-bvh-clearance` 与 `t07-6domain-branch-isolation-repair` 已在 Podman `--network=none` 完全断网容器中跑通端到端构建与评分闭环。上述评测环境验证仅覆盖当前合成/概念基准范围，不改变真实工程接受边界。
+
 ## 工作区包拓扑收敛与全仓验证门禁对齐（2026-12-09）
 
 依据 [ADR-0044](adr/0044-package-topology-consolidation.md)，将早期按验证切片拆散的 27 个子包按「独立工程复用与信任边界」收敛为 **19 个工作区包**（17 个工程能力／组件包 + 2 个 Tex Studio 界面插件）：`diagram-elk` 与 `sheet` 并入 `diagram` `v0.2.0`；7 个暖通微型能力包并入 `hvac` `v0.2.0`（保留 `hvac-equipment` 部件包独立）；通用公开标定标准单元 `water-cooled-chiller` 与 `ups-module` 分别归位至 `hvac-equipment` 与 `electrical`。根 `pyproject.toml`、`packages/README.md` 与 `docs-site` 包目录通过 `tests/test_package_topology.py` 建立强一致守护，同时扩展 MCP 确定性工具集至 24 项（新增 PDK 建族脚手架与受保护规范读写）并修复全套 Python／TypeScript／锁文件回归基线。

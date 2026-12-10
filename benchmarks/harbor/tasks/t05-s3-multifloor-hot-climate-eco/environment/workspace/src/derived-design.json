@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "kind": "aidc-derived-design",
+  "project_name": "s3-40mw-multifloor-building",
+  "frame": "S3-Building",
+  "baseline": "S3-R1",
+  "pdk_refs": {
+    "rack": "packages/aidc-vendor-pdk/src/library/modules/nvidia-gb300-nvl72-rack",
+    "cdu": "packages/aidc-vendor-pdk/src/library/modules/vertiv-liebert-xdu1350-cdu"
+  },
+  "site_conditions": {
+    "climate_profile": "hot-humid",
+    "elevation_m": 45.0,
+    "tcs_supply_c": 41.5,
+    "fws_supply_c": 15.0,
+    "room_air_temp_c": 25.0,
+    "room_rh_pct": 85.0,
+    "it_inlet_air_c": 24.0,
+    "plume_recirculation_rise_c": 1.3,
+    "shi": 0.13,
+    "inlet_uncertainty_c": 1.0,
+    "ashrae_air_class": "A1",
+    "ashrae_w_class": "W32",
+    "required_dew_margin_k": 2.0,
+    "floor_load_kpa": 14.0
+  },
+  "min_3d_clearance_m": 0.05,
+  "obstacles": [
+    {
+      "id": "SHAFT-W",
+      "kind": "shaft",
+      "origin_m": [
+        0.5,
+        1.0,
+        0.0
+      ],
+      "size_m": [
+        1.8,
+        4.0,
+        12.0
+      ]
+    },
+    {
+      "id": "SLAB-L2",
+      "kind": "slab",
+      "origin_m": [
+        3.0,
+        0.0,
+        4.7
+      ],
+      "size_m": [
+        35.0,
+        20.0,
+        0.3
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "id": "F1-RK-01",
+      "category": "rack",
+      "origin_m": [
+        5.0,
+        2.0,
+        0.0
+      ],
+      "size_m": [
+        0.6,
+        1.1,
+        2.5
+      ]
+    },
+    {
+      "id": "F2-RK-01",
+      "category": "rack",
+      "origin_m": [
+        5.0,
+        2.0,
+        5.15
+      ],
+      "size_m": [
+        0.6,
+        1.1,
+        2.5
+      ]
+    }
+  ],
+  "pipe_segments_3d": [
+    {
+      "id": "RISER-F1-F2",
+      "category": "pipe",
+      "p0_m": [
+        2.7,
+        2.5,
+        0.0
+      ],
+      "p1_m": [
+        2.7,
+        2.5,
+        9.0
+      ],
+      "outer_radius_m": 0.16
+    }
+  ],
+  "hydraulic_network": {
+    "fluid": {
+      "kind": "pg25_water",
+      "density_kg_m3": 1015.0,
+      "viscosity_pa_s": 0.00115
+    },
+    "nodes": [
+      {
+        "id": "PLANT-SUP",
+        "kind": "reservoir",
+        "elevation_m": 0.0,
+        "pressure_kpa": 360.0
+      },
+      {
+        "id": "F1-MAN",
+        "kind": "junction",
+        "elevation_m": 3.0,
+        "demand_lpm": 0.0
+      },
+      {
+        "id": "F2-MAN",
+        "kind": "junction",
+        "elevation_m": 8.0,
+        "demand_lpm": 0.0
+      },
+      {
+        "id": "PLANT-RET",
+        "kind": "reservoir",
+        "elevation_m": 0.0,
+        "pressure_kpa": 160.0
+      }
+    ],
+    "pipes": [
+      {
+        "id": "RISER-UP",
+        "from_node": "PLANT-SUP",
+        "to_node": "F1-MAN",
+        "length_m": 18.0,
+        "diameter_mm": 250.0,
+        "k_minor": 2.0
+      },
+      {
+        "id": "RISER-F2",
+        "from_node": "F1-MAN",
+        "to_node": "F2-MAN",
+        "length_m": 12.0,
+        "diameter_mm": 200.0,
+        "k_minor": 1.6
+      },
+      {
+        "id": "F1-LOOP",
+        "from_node": "F1-MAN",
+        "to_node": "PLANT-RET",
+        "length_m": 45.0,
+        "diameter_mm": 65.0,
+        "k_minor": 4.0
+      },
+      {
+        "id": "F2-LOOP",
+        "from_node": "F2-MAN",
+        "to_node": "PLANT-RET",
+        "length_m": 55.0,
+        "diameter_mm": 150.0,
+        "k_minor": 4.5
+      }
+    ],
+    "pumps": []
+  },
+  "electrical_network": {
+    "buses": [
+      {
+        "id": "MV-10KV",
+        "base_kv": 10.0,
+        "kind": "ac-3ph"
+      },
+      {
+        "id": "LV-F1",
+        "base_kv": 0.4,
+        "kind": "ac-3ph"
+      },
+      {
+        "id": "LV-F2",
+        "base_kv": 0.4,
+        "kind": "ac-3ph"
+      }
+    ],
+    "branches": [
+      {
+        "id": "TIE-F1",
+        "from_bus": "MV-10KV",
+        "to_bus": "LV-F1",
+        "r_ohm": 0.002,
+        "x_ohm": 0.008,
+        "ampacity_a": 3200.0
+      },
+      {
+        "id": "TIE-F2",
+        "from_bus": "MV-10KV",
+        "to_bus": "LV-F2",
+        "r_ohm": 0.0022,
+        "x_ohm": 0.0085,
+        "ampacity_a": 3200.0
+      }
+    ],
+    "sources": [
+      {
+        "id": "SUB-1",
+        "bus_id": "MV-10KV",
+        "v_pu": 1.0,
+        "r_thevenin_ohm": 0.005,
+        "x_thevenin_ohm": 0.05
+      }
+    ],
+    "loads": [
+      {
+        "id": "L-F1",
+        "bus_id": "LV-F1",
+        "p_kw": 1200.0,
+        "pf": 0.96,
+        "step_kw": 150.0
+      },
+      {
+        "id": "L-F2",
+        "bus_id": "LV-F2",
+        "p_kw": 1200.0,
+        "pf": 0.96,
+        "step_kw": 150.0
+      }
+    ]
+  },
+  "racks": [
+    {
+      "id": "F1-POD1",
+      "power_kw": 130.0,
+      "liquid_cooling_fraction": 0.9,
+      "hydraulic_pipe_id": "F1-LOOP",
+      "coupler_family": "orv3-bmqc",
+      "branch_count": 18,
+      "package_heat_w": 1500.0
+    },
+    {
+      "id": "F2-POD1",
+      "power_kw": 130.0,
+      "liquid_cooling_fraction": 0.9,
+      "hydraulic_pipe_id": "F2-LOOP",
+      "coupler_family": "orv3-bmqc",
+      "branch_count": 18,
+      "package_heat_w": 1500.0
+    }
+  ],
+  "interconnect_summary": {
+    "copper_links": 3840,
+    "aoc_links": 128,
+    "optical_links": 256
+  },
+  "power_redundancy": "2N",
+  "cdu_redundancy": "N+1",
+  "prefabrication_ratio": 0.65,
+  "second_source_coverage": 0.9
+}

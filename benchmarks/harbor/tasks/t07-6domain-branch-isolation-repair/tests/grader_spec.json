@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "task_id": "t07-6domain-branch-isolation-repair",
+  "kind": "signoff_pipeline",
+  "deck_id": "hall1-6domain-aidc-signoff",
+  "require_agent_deck": true,
+  "allowed_modified_files": [
+    "src/frc-study.json"
+  ],
+  "allowed_created_files": [],
+  "immutable_files": {},
+  "initial_file_hashes": {
+    "README.md": "175628b7941827fe11590f3e2e916236f65af3959c8a377d7c1df49be5586e1f",
+    "assets/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/aidc.intent.json": "d31bed524d34e410ba6b9597c63c272d414c8a9aeb2b93a8bfe0df5f48e2a56d",
+    "src/eeo-catalog.json": "7913c8cf739f8956422ea7ca30d1e9b401f81336475512480a887d9fcca9fa7c",
+    "src/eeo-power-integrity.json": "bedf1f82405c80096501cc8bfb6ce9076e78a3d6fe3116140afccd269fcf7494",
+    "src/eeo-topology.json": "f7c2e826bd26a5c05df5168eb08fe3f788ee0917edfac112f2743966dcf93cd4",
+    "src/frc-18to17-branch-deficit.json": "a02650c8dfac86fe21eddc3243d897b2aaff95448313c5b4eda5105c74ff3de0",
+    "src/frc-study.json": "075969bb13f06dfc64bd4960a0347794d08468e6375c252cb7fbd46d17ff7ec4",
+    "src/grc-study.json": "411791b53a0bb6930fafe84c8447c9b83152a2f680f336c918f69c1129f8423e",
+    "src/signoff-readiness.json": "c41b1832c485d6dac5105820dff6714ba126ac1dc220b8b7ef0a2173d6a0f24c",
+    "src/signoff.deck.json": "30705286af6b22a55b1565dd14df42f88a3770bfd066b794484d57d26283f0d2",
+    "src/src-study.json": "4b3dd891603d0381915964ee8b0c9fceff1b31edd02be3b139b35f40ebf8f4f2",
+    "src/trc-study.json": "6bbb896c8424c7400331eeda35cfd4a3d234df786eccf73bbae8ac1df5412b4b",
+    "src/tsrc-procedures.json": "a7a08b839d4762eac8258c309fd224d3ab9783e3c43cc6de0ee62a1970afea3a",
+    "src/tsrc-system.json": "a632e5273abd0570e1f1f9d11d12bbe47f350c5f06f1ee4f0ec4a7829c3ad4d2",
+    "texsys.lock": "0bb064fb91a080c6a33690f15149488d2367c6f3d47852b7647548df09c849c0",
+    "texsys.toml": "164702e8d890c7f7eb31b3598ade6d0a68b744086a0330a894ead89828314ebf"
+  },
+  "expected_manifest": {
+    "schema_version": 1,
+    "project": {
+      "name": "aidc-6domain-signoff",
+      "version": "0.1.0"
+    },
+    "layout": {
+      "source": "src",
+      "assets": "assets",
+      "build": "build"
+    },
+    "dependencies": {
+      "domain-rc": {
+        "path": "/opt/texsys/packages/domain-rc",
+        "version": "0.1.0"
+      },
+      "ocp-standards": {
+        "path": "/opt/texsys/packages/ocp-standards",
+        "version": "0.1.0"
+      }
+    },
+    "locked_packages": {
+      "domain-rc": "sha256:e86855d05e3c03a53c4966416f253ae8ba57a67334800912c7182ef7971de0a2",
+      "ocp-pdk": "sha256:d0959730d6f1a3439a537095daf4709ea599bb7563c64edf10bc90b12fa0b9ab",
+      "ocp-standards": "sha256:e2a727591fdb9086d60e30d7bc27247960bc244be9aa1f3023fa416cab5ebc0a"
+    },
+    "build": {
+      "default_targets": [
+        "grc-study",
+        "eeo-interconnect",
+        "eeo-power",
+        "src-study",
+        "frc-study",
+        "trc-study",
+        "tsrc-study",
+        "signoff-readiness",
+        "ocp:compliance-report"
+      ],
+      "targets": {
+        "grc-study": {
+          "using": "domain-rc:grc-routing-and-service-study",
+          "scope": {
+            "study": "src/grc-study.json"
+          },
+          "output": "build/checks/grc-routing-and-service-study.json"
+        },
+        "eeo-interconnect": {
+          "using": "domain-rc:eeo-interconnect-study",
+          "scope": {
+            "catalog": "src/eeo-catalog.json",
+            "topology": "src/eeo-topology.json"
+          },
+          "output": "build/checks/eeo-interconnect-study.json"
+        },
+        "eeo-power": {
+          "using": "domain-rc:eeo-power-integrity-study",
+          "scope": {
+            "study": "src/eeo-power-integrity.json"
+          },
+          "output": "build/checks/eeo-power-integrity-study.json"
+        },
+        "src-study": {
+          "using": "domain-rc:src-dynamics-piping-study",
+          "scope": {
+            "study": "src/src-study.json"
+          },
+          "output": "build/checks/src-dynamics-piping-study.json"
+        },
+        "frc-study": {
+          "using": "domain-rc:frc-liquid-cooling-study",
+          "scope": {
+            "study": "src/frc-study.json"
+          },
+          "output": "build/checks/frc-liquid-cooling-study.json"
+        },
+        "frc-branch-isolation-case": {
+          "using": "domain-rc:frc-liquid-cooling-study",
+          "scope": {
+            "study": "src/frc-18to17-branch-deficit.json"
+          },
+          "output": "build/checks/frc-18-to-17-branch-deficit.json"
+        },
+        "trc-study": {
+          "using": "domain-rc:trc-thermal-envelope-study",
+          "dependencies": [
+            "frc-study"
+          ],
+          "scope": {
+            "study": "src/trc-study.json",
+            "frc_study": "build/checks/frc-liquid-cooling-study.json"
+          },
+          "output": "build/checks/trc-thermal-envelope-study.json"
+        },
+        "trc-branch-isolation-case": {
+          "using": "domain-rc:trc-thermal-envelope-study",
+          "scope": {
+            "study": "src/trc-study.json",
+            "frc_study": "build/checks/frc-18-to-17-branch-deficit.json"
+          },
+          "output": "build/checks/trc-18-to-17-branch-deficit.json"
+        },
+        "tsrc-study": {
+          "using": "domain-rc:tsrc-sequence-study",
+          "scope": {
+            "system": "src/tsrc-system.json",
+            "procedures": "src/tsrc-procedures.json"
+          },
+          "output": "build/checks/tsrc-sequence-study.json"
+        },
+        "signoff-readiness": {
+          "using": "domain-rc:signoff-readiness-study",
+          "scope": {
+            "study": "src/signoff-readiness.json"
+          },
+          "output": "build/checks/signoff-readiness-study.json"
+        }
+      }
+    }
+  },
+  "invariants": {}
+}

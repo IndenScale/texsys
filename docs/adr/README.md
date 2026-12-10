@@ -82,3 +82,4 @@ adr/NNNN-short-title.md
 | [0042](0042-strict-ssot-derivation-and-anti-self-report-verification.md)    | 严格单一事实来源派生与防自报输入校验契约                              | 已接受；补充 0039 与 0041                             |
 | [0043](0043-canonical-runtime-contracts.md)                                 | 统一 SDL、输入快照、诊断、状态、摘要与工程结果运行时契约              | 已接受；落实 0025、0027 与 0042 的跨入口一致性        |
 | [0044](0044-package-topology-consolidation.md)                              | 工程能力包拓扑收敛（`diagram` 三合一、`hvac` 七合一）与标准单元归位   | 已接受；补充 0017、0020、0025、0030 与 0039           |
+| [0045](0045-harbor-terminal-bench-eval-environment.md)                      | Harbor / Terminal-Bench 无界面评测环境与防作弊裁判契约                | 已接受；补充 0038、0041、0042、0043 与 0044           |

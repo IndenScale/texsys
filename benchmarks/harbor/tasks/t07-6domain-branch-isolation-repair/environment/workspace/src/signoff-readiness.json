@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "kind": "signoff-readiness-input",
+  "domain": "multi",
+  "scope": "hall1-signoff-readiness",
+  "baseline": "AIDC-6D-R1",
+  "frame": "Hall1",
+  "complete": true,
+  "vesda_zones": [
+    {
+      "id": "HALL1-VESDA-Z1",
+      "nominal_sensitivity_obs_per_m": 0.02,
+      "dilution_factor": 2.0,
+      "max_effective_obs_per_m": 0.05,
+      "transport_time_s": 38.0,
+      "max_transport_time_s": 60.0,
+      "witnessed_smoke_test_passed": true
+    }
+  ],
+  "clean_agent_enclosures": [
+    {
+      "id": "CLEAN-AGENT-VAULT1",
+      "hold_time_min": 14.0,
+      "min_hold_time_min": 10.0,
+      "peak_positive_pressure_pa": 320.0,
+      "max_positive_pressure_pa": 480.0,
+      "peak_negative_pressure_pa": -240.0,
+      "max_negative_pressure_mag_pa": 360.0,
+      "structural_enclosure_rating_pa": 500.0
+    }
+  ],
+  "ist_matrices": [
+    {
+      "id": "HALL1-L5-IST",
+      "opr_ids": ["OPR-COOL", "OPR-PWR"],
+      "scenario_ids": ["steady-100", "edpp-step"],
+      "measurement_point_ids": ["P-FLOW", "P-BUS"],
+      "mandatory_transient_scenarios": ["edpp-step"],
+      "executed_cells": [
+        {
+          "opr_id": "OPR-COOL",
+          "scenario_id": "steady-100",
+          "point_id": "P-FLOW",
+          "passed": true,
+          "is_transient": false
+        },
+        {
+          "opr_id": "OPR-COOL",
+          "scenario_id": "steady-100",
+          "point_id": "P-BUS",
+          "passed": true,
+          "is_transient": false
+        },
+        {
+          "opr_id": "OPR-COOL",
+          "scenario_id": "edpp-step",
+          "point_id": "P-FLOW",
+          "passed": true,
+          "is_transient": true
+        },
+        {
+          "opr_id": "OPR-COOL",
+          "scenario_id": "edpp-step",
+          "point_id": "P-BUS",
+          "passed": true,
+          "is_transient": true
+        },
+        {
+          "opr_id": "OPR-PWR",
+          "scenario_id": "steady-100",
+          "point_id": "P-FLOW",
+          "passed": true,
+          "is_transient": false
+        },
+        {
+          "opr_id": "OPR-PWR",
+          "scenario_id": "steady-100",
+          "point_id": "P-BUS",
+          "passed": true,
+          "is_transient": false
+        },
+        {
+          "opr_id": "OPR-PWR",
+          "scenario_id": "edpp-step",
+          "point_id": "P-FLOW",
+          "passed": true,
+          "is_transient": true
+        },
+        {
+          "opr_id": "OPR-PWR",
+          "scenario_id": "edpp-step",
+          "point_id": "P-BUS",
+          "passed": true,
+          "is_transient": true
+        }
+      ]
+    }
+  ],
+  "topology_redundancy": [
+    {
+      "id": "HALL1-2N-POWER",
+      "target_tier": "IV",
+      "sources": ["SRC-A", "SRC-B"],
+      "critical_loads": [{ "id": "RACK-01", "required_kw": 120.0 }],
+      "single_fault_nodes": ["BUS-A", "BUS-B"],
+      "edges": [
+        {
+          "from": "SRC-A",
+          "to": "BUS-A",
+          "capacity_kw": 500.0,
+          "control_power_source": "CTRL-BAT-A"
+        },
+        {
+          "from": "BUS-A",
+          "to": "RACK-01",
+          "capacity_kw": 500.0,
+          "control_power_source": "CTRL-BAT-A"
+        },
+        {
+          "from": "SRC-B",
+          "to": "BUS-B",
+          "capacity_kw": 500.0,
+          "control_power_source": "CTRL-BAT-B"
+        },
+        {
+          "from": "BUS-B",
+          "to": "RACK-01",
+          "capacity_kw": 500.0,
+          "control_power_source": "CTRL-BAT-B"
+        }
+      ]
+    }
+  ]
+}

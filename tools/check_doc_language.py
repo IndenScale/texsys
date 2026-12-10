@@ -37,14 +37,22 @@ def requires_chinese_prose(path, config):
   return re.fullmatch(config["chinese_only_paths"], path) is not None
 
 
+def compile_path_rules(config):
+  return [(re.compile(rule["pattern"]), rule.get("language")) for rule in config["path_rules"]]
+
+
 def expected_language(path, config, patterns):
   if requires_chinese_prose(path, config):
     return "zh"
 
   locales = set()
-  for pattern in patterns:
+  for entry in patterns:
+    pattern, fixed_language = entry if isinstance(entry, tuple) else (entry, None)
     if match := pattern.fullmatch(path):
-      locales.add(match["locale"].lower().replace("_", "-"))
+      if fixed_language is not None:
+        locales.add(fixed_language.lower().replace("_", "-"))
+      else:
+        locales.add(match["locale"].lower().replace("_", "-"))
   if len(locales) > 1:
     raise ValueError(f"conflicting locale markers ({', '.join(sorted(locales))})")
   if not locales:
@@ -131,7 +139,7 @@ def main():
       return 0
 
     config = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
-    patterns = [re.compile(rule["pattern"]) for rule in config["path_rules"]]
+    patterns = compile_path_rules(config)
     by_code = {language.iso_code_639_1.name.lower(): language for language in Language.all()}
     languages = [by_code[code] for code in config["detector_languages"]]
     detector = (

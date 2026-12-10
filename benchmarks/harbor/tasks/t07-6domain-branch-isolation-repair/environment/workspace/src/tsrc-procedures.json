@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "kind": "tsrc-procedures",
+  "domain": "tsrc",
+  "scope": "hall1-tsrc-suite",
+  "baseline": "AIDC-6D-R1",
+  "frame": "Hall1",
+  "complete": true,
+  "max_cold_start_s": 30.0,
+  "boot_batches": [
+    { "id": "B1", "bus_id": "GEN-BUS-A", "scheduled_start_s": 10.0, "nodes": ["PLC-CTRL"] },
+    { "id": "B2", "bus_id": "GEN-BUS-A", "scheduled_start_s": 15.0, "nodes": ["CDU-PUMP-1"] }
+  ],
+  "genset_step_cases": [
+    {
+      "id": "GENSET1-G2-STEP",
+      "performance_class": "G2",
+      "step_load_pct": 35.0,
+      "rated_step_acceptance_pct": 50.0,
+      "freq_drop_pct": 6.2,
+      "freq_overshoot_pct": 4.8,
+      "voltage_dip_pct": 11.5,
+      "recovery_s": 2.4
+    }
+  ],
+  "recovery_cases": [
+    {
+      "id": "BATT-RIDE-THROUGH",
+      "hold_up_s": 120.0,
+      "detection_s": 2.0,
+      "isolation_switch_s": 12.0,
+      "restart_lockout_s": 30.0,
+      "ramp_to_service_s": 35.0,
+      "min_margin_s": 10.0,
+      "clock_uncertainty_s": 0.25,
+      "events": { "damper_closed": 5.0, "agent_released": 9.0 },
+      "ordering_rules": [{ "before": "damper_closed", "after": "agent_released", "min_gap_s": 3.0 }]
+    }
+  ],
+  "op_sequences": [
+    {
+      "id": "BMQC-BRANCH-SWAP",
+      "max_concurrency": 1,
+      "require_zero_energy_check": true,
+      "initial_state": { "loto_engaged": false, "zero_energy_verified": false, "valve_open": true },
+      "required_step_order": [["engage_loto", "swap_coupler"]],
+      "steps": [
+        {
+          "id": "engage_loto",
+          "set_state": { "loto_engaged": true, "valve_open": false, "zero_energy_verified": true }
+        },
+        {
+          "id": "swap_coupler",
+          "requires_loto": true,
+          "active_concurrent_units": 1,
+          "set_state": { "swapped": true }
+        }
+      ]
+    }
+  ]
+}

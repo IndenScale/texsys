@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "kind": "aidc-derived-design",
+  "project_name": "s2-10mw-liquid-superpod",
+  "frame": "S2-Hall",
+  "baseline": "S2-R1",
+  "pdk_refs": {
+    "rack": "packages/aidc-vendor-pdk/src/library/modules/nvidia-gb300-nvl72-rack",
+    "cdu": "packages/aidc-vendor-pdk/src/library/modules/vertiv-liebert-xdu1350-cdu"
+  },
+  "site_conditions": {
+    "climate_profile": "cold-dry",
+    "elevation_m": 950.0,
+    "tcs_supply_c": 42.0,
+    "fws_supply_c": 12.0,
+    "room_air_temp_c": 25.0,
+    "room_rh_pct": 85.0,
+    "it_inlet_air_c": 23.0,
+    "plume_recirculation_rise_c": 1.0,
+    "shi": 0.1,
+    "inlet_uncertainty_c": 1.0,
+    "ashrae_air_class": "A1",
+    "ashrae_w_class": "W32",
+    "required_dew_margin_k": 2.0,
+    "floor_load_kpa": 13.5
+  },
+  "min_3d_clearance_m": 0.05,
+  "obstacles": [
+    {
+      "id": "COL-B1",
+      "kind": "column",
+      "origin_m": [
+        10.0,
+        8.0,
+        0.0
+      ],
+      "size_m": [
+        0.7,
+        0.7,
+        5.0
+      ]
+    },
+    {
+      "id": "COL-B2",
+      "kind": "column",
+      "origin_m": [
+        20.0,
+        8.0,
+        0.0
+      ],
+      "size_m": [
+        0.7,
+        0.7,
+        5.0
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "id": "NVL-ROW1-01",
+      "category": "rack",
+      "origin_m": [
+        3.0,
+        2.0,
+        0.0
+      ],
+      "size_m": [
+        0.6,
+        1.07,
+        2.5
+      ]
+    },
+    {
+      "id": "NVL-ROW1-02",
+      "category": "rack",
+      "origin_m": [
+        3.7,
+        2.0,
+        0.0
+      ],
+      "size_m": [
+        0.6,
+        1.07,
+        2.5
+      ]
+    },
+    {
+      "id": "XDU-01",
+      "category": "cdu",
+      "origin_m": [
+        24.0,
+        2.0,
+        0.0
+      ],
+      "size_m": [
+        0.9,
+        1.24,
+        2.07
+      ]
+    }
+  ],
+  "pipe_segments_3d": [
+    {
+      "id": "TCS-RING-N",
+      "category": "pipe",
+      "p0_m": [
+        3.0,
+        3.3,
+        3.4
+      ],
+      "p1_m": [
+        24.0,
+        3.3,
+        3.4
+      ],
+      "outer_radius_m": 0.11
+    },
+    {
+      "id": "TCS-RING-S",
+      "category": "pipe",
+      "p0_m": [
+        3.0,
+        6.0,
+        3.4
+      ],
+      "p1_m": [
+        24.0,
+        6.0,
+        3.4
+      ],
+      "outer_radius_m": 0.11
+    }
+  ],
+  "hydraulic_network": {
+    "fluid": {
+      "kind": "pg25_water",
+      "density_kg_m3": 1015.0,
+      "viscosity_pa_s": 0.00115
+    },
+    "nodes": [
+      {
+        "id": "CDU-OUT",
+        "kind": "reservoir",
+        "elevation_m": 0.0,
+        "pressure_kpa": 310.0
+      },
+      {
+        "id": "LOOP-N",
+        "kind": "junction",
+        "elevation_m": 3.2,
+        "demand_lpm": 0.0
+      },
+      {
+        "id": "LOOP-S",
+        "kind": "junction",
+        "elevation_m": 3.2,
+        "demand_lpm": 0.0
+      },
+      {
+        "id": "CDU-IN",
+        "kind": "reservoir",
+        "elevation_m": 0.0,
+        "pressure_kpa": 150.0
+      }
+    ],
+    "pipes": [
+      {
+        "id": "HDR-N",
+        "from_node": "CDU-OUT",
+        "to_node": "LOOP-N",
+        "length_m": 25.0,
+        "diameter_mm": 200.0,
+        "k_minor": 2.0
+      },
+      {
+        "id": "HDR-S",
+        "from_node": "CDU-OUT",
+        "to_node": "LOOP-S",
+        "length_m": 28.0,
+        "diameter_mm": 200.0,
+        "k_minor": 2.2
+      },
+      {
+        "id": "TIE-NS",
+        "from_node": "LOOP-N",
+        "to_node": "LOOP-S",
+        "length_m": 8.0,
+        "diameter_mm": 150.0,
+        "k_minor": 1.5
+      },
+      {
+        "id": "BR-POD1",
+        "from_node": "LOOP-N",
+        "to_node": "CDU-IN",
+        "length_m": 30.0,
+        "diameter_mm": 125.0,
+        "k_minor": 3.8
+      },
+      {
+        "id": "BR-POD2",
+        "from_node": "LOOP-S",
+        "to_node": "CDU-IN",
+        "length_m": 30.0,
+        "diameter_mm": 125.0,
+        "k_minor": 3.8
+      }
+    ],
+    "pumps": []
+  },
+  "electrical_network": {
+    "buses": [
+      {
+        "id": "HVDC-SRC",
+        "base_kv": 0.8,
+        "kind": "dc"
+      },
+      {
+        "id": "HVDC-POD1",
+        "base_kv": 0.8,
+        "kind": "dc"
+      }
+    ],
+    "branches": [
+      {
+        "id": "DC-BUS-1",
+        "from_bus": "HVDC-SRC",
+        "to_bus": "HVDC-POD1",
+        "r_ohm": 0.014,
+        "x_ohm": 0.0,
+        "ampacity_a": 2400.0
+      }
+    ],
+    "sources": [
+      {
+        "id": "SST-1",
+        "bus_id": "HVDC-SRC",
+        "v_pu": 1.0,
+        "r_thevenin_ohm": 0.001,
+        "x_thevenin_ohm": 0.0
+      }
+    ],
+    "loads": [
+      {
+        "id": "POD1-DC",
+        "bus_id": "HVDC-POD1",
+        "p_kw": 2500.0,
+        "step_kw": 350.0
+      }
+    ]
+  },
+  "racks": [
+    {
+      "id": "SU1-RK01",
+      "power_kw": 140.0,
+      "liquid_cooling_fraction": 0.9,
+      "hydraulic_pipe_id": "BR-POD1",
+      "coupler_family": "orv3-bmqc",
+      "branch_count": 18,
+      "package_heat_w": 1600.0
+    },
+    {
+      "id": "SU1-RK02",
+      "power_kw": 135.0,
+      "liquid_cooling_fraction": 0.9,
+      "hydraulic_pipe_id": "BR-POD2",
+      "coupler_family": "orv3-bmqc",
+      "branch_count": 18,
+      "package_heat_w": 1600.0
+    }
+  ],
+  "interconnect_summary": {
+    "copper_links": 1152,
+    "aoc_links": 0,
+    "optical_links": 64
+  },
+  "power_redundancy": "2N",
+  "cdu_redundancy": "N+1",
+  "prefabrication_ratio": 0.7,
+  "second_source_coverage": 0.8
+}

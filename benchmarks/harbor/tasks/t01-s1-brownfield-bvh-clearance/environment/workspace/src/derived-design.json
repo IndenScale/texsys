@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "kind": "aidc-derived-design",
+  "project_name": "s1-2mw-brownfield-hybrid",
+  "frame": "S1-Hall",
+  "baseline": "S1-R1",
+  "pdk_refs": {
+    "rack": "packages/ocp-pdk/src/library/modules/ocp-orv3-liquid-rack-assembly",
+    "cdu": "packages/ocp-pdk/src/library/modules/ocp-cdu-inrow-1mw"
+  },
+  "site_conditions": {
+    "climate_profile": "temperate",
+    "elevation_m": 120.0,
+    "tcs_supply_c": 32.0,
+    "fws_supply_c": 22.0,
+    "room_air_temp_c": 24.0,
+    "room_rh_pct": 52.0,
+    "it_inlet_air_c": 23.0,
+    "plume_recirculation_rise_c": 1.2,
+    "shi": 0.11,
+    "inlet_uncertainty_c": 1.0,
+    "ashrae_air_class": "A1",
+    "ashrae_w_class": "W32",
+    "required_dew_margin_k": 2.0,
+    "floor_load_kpa": 11.5
+  },
+  "min_3d_clearance_m": 0.05,
+  "obstacles": [
+    {
+      "id": "COL-A1",
+      "kind": "column",
+      "origin_m": [
+        6.0,
+        4.0,
+        0.0
+      ],
+      "size_m": [
+        0.6,
+        0.6,
+        4.5
+      ]
+    },
+    {
+      "id": "COL-A2",
+      "kind": "column",
+      "origin_m": [
+        14.0,
+        4.0,
+        0.0
+      ],
+      "size_m": [
+        0.6,
+        0.6,
+        4.5
+      ]
+    }
+  ],
+  "placements": [
+    {
+      "id": "RK-01",
+      "category": "rack",
+      "origin_m": [
+        5.8,
+        3.8,
+        0.0
+      ],
+      "size_m": [
+        0.6,
+        1.2,
+        2.4
+      ],
+      "door_swing_polygon": [
+        [
+          5.8,
+          2.7
+        ],
+        [
+          6.4,
+          2.7
+        ],
+        [
+          6.4,
+          3.6
+        ],
+        [
+          5.8,
+          3.6
+        ]
+      ]
+    },
+    {
+      "id": "RK-02",
+      "category": "rack",
+      "origin_m": [
+        2.8,
+        1.5,
+        0.0
+      ],
+      "size_m": [
+        0.6,
+        1.2,
+        2.4
+      ]
+    },
+    {
+      "id": "CDU-01",
+      "category": "cdu",
+      "origin_m": [
+        8.0,
+        1.5,
+        0.0
+      ],
+      "size_m": [
+        0.9,
+        1.25,
+        2.1
+      ]
+    }
+  ],
+  "pipe_segments_3d": [
+    {
+      "id": "TCS-HDR-1",
+      "category": "pipe",
+      "p0_m": [
+        2.0,
+        2.1,
+        3.2
+      ],
+      "p1_m": [
+        14.0,
+        2.1,
+        3.2
+      ],
+      "outer_radius_m": 0.08
+    }
+  ],
+  "hydraulic_network": {
+    "fluid": {
+      "kind": "pg25_water",
+      "density_kg_m3": 1015.0,
+      "viscosity_pa_s": 0.00115
+    },
+    "nodes": [
+      {
+        "id": "CDU-SUP",
+        "kind": "reservoir",
+        "elevation_m": 0.0,
+        "pressure_kpa": 280.0
+      },
+      {
+        "id": "HDR-J1",
+        "kind": "junction",
+        "elevation_m": 3.0,
+        "demand_lpm": 0.0
+      },
+      {
+        "id": "CDU-RET",
+        "kind": "reservoir",
+        "elevation_m": 0.0,
+        "pressure_kpa": 140.0
+      }
+    ],
+    "pipes": [
+      {
+        "id": "P-SUP",
+        "from_node": "CDU-SUP",
+        "to_node": "HDR-J1",
+        "length_m": 18.0,
+        "diameter_mm": 125.0,
+        "k_minor": 2.4
+      },
+      {
+        "id": "P-BR-1",
+        "from_node": "HDR-J1",
+        "to_node": "CDU-RET",
+        "length_m": 22.0,
+        "diameter_mm": 100.0,
+        "k_minor": 4.2
+      },
+      {
+        "id": "P-BR-2",
+        "from_node": "HDR-J1",
+        "to_node": "CDU-RET",
+        "length_m": 24.0,
+        "diameter_mm": 100.0,
+        "k_minor": 4.5
+      }
+    ],
+    "pumps": []
+  },
+  "electrical_network": {
+    "buses": [
+      {
+        "id": "LV-MAIN",
+        "base_kv": 0.4,
+        "kind": "ac-3ph"
+      },
+      {
+        "id": "PDU-A",
+        "base_kv": 0.4,
+        "kind": "ac-3ph"
+      }
+    ],
+    "branches": [
+      {
+        "id": "FDR-1",
+        "from_bus": "LV-MAIN",
+        "to_bus": "PDU-A",
+        "r_ohm": 0.0008,
+        "x_ohm": 0.0006,
+        "ampacity_a": 2500.0
+      }
+    ],
+    "sources": [
+      {
+        "id": "XFMR-1",
+        "bus_id": "LV-MAIN",
+        "v_pu": 1.0,
+        "r_thevenin_ohm": 0.0006,
+        "x_thevenin_ohm": 0.0022
+      }
+    ],
+    "loads": [
+      {
+        "id": "LOAD-A",
+        "bus_id": "PDU-A",
+        "p_kw": 1000.0,
+        "pf": 0.96,
+        "step_kw": 120.0
+      }
+    ]
+  },
+  "racks": [
+    {
+      "id": "POD1-RK01",
+      "power_kw": 96.0,
+      "liquid_cooling_fraction": 0.9,
+      "hydraulic_pipe_id": "P-BR-1",
+      "coupler_family": "orv3-bmqc",
+      "branch_count": 18,
+      "package_heat_w": 1200.0
+    },
+    {
+      "id": "POD1-RK02",
+      "power_kw": 96.0,
+      "liquid_cooling_fraction": 0.9,
+      "hydraulic_pipe_id": "P-BR-2",
+      "coupler_family": "orv3-bmqc",
+      "branch_count": 18,
+      "package_heat_w": 1200.0
+    }
+  ],
+  "interconnect_summary": {
+    "copper_links": 320,
+    "aoc_links": 0,
+    "optical_links": 0
+  },
+  "power_redundancy": "2N",
+  "cdu_redundancy": "N+1",
+  "prefabrication_ratio": 0.4,
+  "second_source_coverage": 0.85
+}

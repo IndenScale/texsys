@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "kind": "frc-liquid-cooling-input",
+  "domain": "frc",
+  "scope": "hall1-tcs-rack01-nominal",
+  "baseline": "AIDC-6D-R1",
+  "frame": "Hall1",
+  "complete": true,
+  "coolant_loops": [
+    {
+      "id": "TCS-LOOP-A",
+      "fluid_kind": "pg25",
+      "wetted_metals": [
+        "copper",
+        "stainless_steel"
+      ],
+      "elastomers": [
+        "epdm"
+      ],
+      "ph": 8.9,
+      "chloride_ppm": 8.0,
+      "conductivity_us_cm": 950.0,
+      "reserve_alkalinity_ratio": 0.92,
+      "pg_vol_pct": 26.5,
+      "microchannel_width_um": 120.0,
+      "filter_rating_um": 25.0,
+      "filter_rating_kind": "absolute",
+      "filter_beta_ratio": 500.0,
+      "fouled_filter_dp_kpa": 32.0,
+      "max_filter_dp_kpa": 50.0,
+      "flush_circulation_volumes": 12.0,
+      "flush_turbidity_ntu": 1.8,
+      "flush_sample_epoch_s": 1764001000,
+      "last_pipe_rework_epoch_s": 1763900000,
+      "passivation_verified": true
+    }
+  ],
+  "coldplates_and_pumps": [
+    {
+      "id": "RACK01-CP-PUMP",
+      "plate_outlet_temp_c": 52.0,
+      "plate_abs_pressure_kpa": 240.0,
+      "min_subcooling_k": 15.0,
+      "pg_boiling_elevation_k": 2.0,
+      "pump_suction_abs_kpa": 160.0,
+      "pump_fluid_temp_c": 42.0,
+      "fluid_density_kg_m3": 1020.0,
+      "suction_velocity_m_s": 1.8,
+      "npsh_r_m": 4.2,
+      "npsh_margin_m": 0.5
+    }
+  ],
+  "branch_manifolds": [
+    {
+      "id": "RACK01-BMQC-MANIFOLD",
+      "coupler_family": "orv3-bmqc",
+      "mate_qualified": true,
+      "total_branches": 18,
+      "isolated_branches": 1,
+      "liquid_heat_kw": 108.0,
+      "cp_kj_kg_k": 4.0,
+      "rho_kg_l": 1.02,
+      "delta_t_k": 10.0,
+      "operating_pressure_kpa_g": 210.0
+    }
+  ],
+  "exposed_surfaces": [
+    {
+      "id": "TCS-RETURN-PIPE",
+      "surface_temp_c": 26.0,
+      "room_air_temp_c": 24.0,
+      "room_rh_pct": 50.0,
+      "required_dew_margin_k": 3.0
+    }
+  ]
+}
