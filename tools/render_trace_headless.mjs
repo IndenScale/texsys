@@ -326,6 +326,10 @@ function buildTraceHtml(trace, opts) {
 <script type="module">
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { GTAOPass } from "three/addons/postprocessing/GTAOPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 
 const TRACE = ${JSON.stringify(trace)};
 const WIDTH = ${width};
@@ -384,7 +388,7 @@ pmrem.dispose();
 const hemi = new THREE.HemisphereLight(IS_DARK ? 0x93c5fd : 0xffffff, IS_DARK ? 0x1e293b : 0xcbd5e1, 0.58);
 scene.add(hemi);
 
-const sun = new THREE.DirectionalLight(0xfffbeb, 1.55);
+const sun = new THREE.DirectionalLight(0xfff5e4, 1.48);
 sun.position.set(span * 0.65, span * 1.15, span * 0.55);
 sun.castShadow = true;
 sun.shadow.mapSize.set(HAS_GROUND_TEX ? 4096 : 2048, HAS_GROUND_TEX ? 4096 : 2048);
@@ -401,6 +405,46 @@ scene.add(sun);
 const rim = new THREE.DirectionalLight(0xbae6fd, 0.42);
 rim.position.set(-span * 0.8, span * 0.55, -span * 0.75);
 scene.add(rim);
+
+function makeArchitecturalTileTexture(repeatX, repeatY, tileHex = "#eae7e0", groutHex = "#cbc7be") {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 256;
+  const g = c.getContext("2d");
+  g.fillStyle = tileHex;
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = groutHex;
+  g.lineWidth = 4;
+  for (let i = 0; i <= 256; i += 64) {
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke();
+    g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function makeRibbedPrecastTexture(repeatX, baseHex = "#eceae4", seamHex = "#d3cfc5") {
+  const c = document.createElement("canvas");
+  c.width = 256;
+  c.height = 128;
+  const g = c.getContext("2d");
+  g.fillStyle = baseHex;
+  g.fillRect(0, 0, 256, 128);
+  g.fillStyle = seamHex;
+  for (let x = 0; x < 256; x += 32) {
+    g.fillRect(x, 0, 3, 128);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, 1);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
 
 const groundMat = new THREE.MeshStandardMaterial({
   color: IS_DARK ? 0x0f172a : 0xe2e8f0,
@@ -507,14 +551,24 @@ const UNIT_BOX = new THREE.BoxGeometry(1, 1, 1);
 const UNIT_EDGES = new THREE.EdgesGeometry(UNIT_BOX);
 
 for (const sb of TRACE.static_boxes || []) {
-  const mat = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(sb.color || "#94a3b8"),
-    roughness: sb.roughness ?? 0.65,
-    metalness: sb.metalness ?? 0.15,
+  const sid = String(sb.id || "");
+  const isArchShell = /^HALL-WALL|^AUX-HALL|^INV-BLDG|^BAY-COL|^PIL-|^EXISTING-SHELL/.test(sid);
+  const isSlab = /SLAB/.test(sid);
+  const baseColor = sb.white_model ? "#eceae4" : (isArchShell ? "#eae8e2" : (sb.color || "#94a3b8"));
+  const matOpts = {
+    color: new THREE.Color(baseColor),
+    roughness: isArchShell || sb.white_model ? 0.84 : (sb.roughness ?? 0.65),
+    metalness: isArchShell || sb.white_model ? 0.04 : (sb.metalness ?? 0.15),
     transparent: (sb.opacity ?? 1.0) < 0.99,
     opacity: sb.opacity ?? 1.0,
     depthWrite: (sb.opacity ?? 1.0) >= 0.99,
-  });
+  };
+  if (isSlab) {
+    matOpts.map = makeArchitecturalTileTexture(Math.max(4, Math.round((sb.size?.[0] || 60) * 0.4)), Math.max(4, Math.round((sb.size?.[1] || 60) * 0.4)));
+  } else if (/^HALL-WALL|^EXISTING-SHELL/.test(sid)) {
+    matOpts.map = makeRibbedPrecastTexture(Math.max(2, Math.round(Math.max(sb.size?.[0] || 20, sb.size?.[1] || 20) / 16)));
+  }
+  const mat = new THREE.MeshStandardMaterial(matOpts);
   const mesh = new THREE.Mesh(UNIT_BOX, mat);
   mesh.position.copy(toThree(sb.pos));
   mesh.scale.set(...sizeToThree(sb.size));
@@ -1833,6 +1887,28 @@ function updateRoofCutaways(t) {
   }
 }
 
+let composer = null;
+try {
+  if (renderer.capabilities && renderer.capabilities.isWebGL2 && WIDTH >= 960) {
+    composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    const gtaoPass = new GTAOPass(scene, camera, WIDTH, HEIGHT);
+    gtaoPass.output = GTAOPass.OUTPUT.Default;
+    gtaoPass.updateGtaoMaterial({
+      radius: Math.max(0.8, span * 0.012),
+      distanceExponent: 1.5,
+      thickness: 1.0,
+      scale: 1.0,
+      samples: 10,
+      distanceFallOff: 1.0,
+    });
+    composer.addPass(gtaoPass);
+    composer.addPass(new OutputPass());
+  }
+} catch {
+  composer = null;
+}
+
 window.__TEXSYS_SET_TRACE_TIME = function(tSec) {
   updateCamera(tSec);
   updateMorphAndLinks(tSec);
@@ -1845,6 +1921,14 @@ window.__TEXSYS_SET_TRACE_TIME = function(tSec) {
   updateHud(tSec);
   camera.updateMatrixWorld();
   updateEvents(tSec);
+  if (composer) {
+    try {
+      composer.render();
+      return;
+    } catch {
+      composer = null;
+    }
+  }
   renderer.render(scene, camera);
 };
 

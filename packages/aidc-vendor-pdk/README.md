@@ -59,7 +59,13 @@ uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/mo
 uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/modules/schneider-trihal-2500kva-transformer
 uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/modules/schneider-canalis-ktc1600-busway
 uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/modules/cummins-c2750d5-genset
+uv run --locked python packages/aidc-vendor-pdk/tools/compile_scad_pdk.py
 ```
+
+## 高精度 OpenSCAD 参数化 CAD 与 PBR 管线
+
+- 共享机械 CAD 图元库位于 [cad/lib/](cad/lib/aidc_cad_primitives.scad)，包含倒角机箱、波纹集装箱壁板、倾角百叶、5 叶轴流风机+线网护罩、ANSI 法兰与蝶阀、无滴漏 UQD 快接头、半挂拖车轮轴与 H 型钢截面；
+- 13 个核心算力/网络/液冷/供配电单元已在 `assets/model.scad` 中提供按 `PART` 材质分区的水密 Manifold OpenSCAD 源码，可通过 [compile_scad_pdk.py](tools/compile_scad_pdk.py) 一键经 `openscad --backend=Manifold` + Blender 5.1 编织为多材质 PBR GLB 资产（缓存至 `build/cad-cache/`）并用于 Cycles Metal GPU 渲染。
 
 ## 适用边界
 
