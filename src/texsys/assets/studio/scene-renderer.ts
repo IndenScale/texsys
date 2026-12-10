@@ -1,4 +1,5 @@
 import {
+  ACESFilmicToneMapping,
   Box3,
   BufferAttribute,
   BufferGeometry,
@@ -11,18 +12,21 @@ import {
   Line,
   LineBasicMaterial,
   Mesh,
-  MeshLambertMaterial,
+  MeshStandardMaterial,
   OrthographicCamera,
   PerspectiveCamera,
   Plane,
+  PMREMGenerator,
   Raycaster,
   Scene,
   ShapeUtils,
+  SRGBColorSpace,
   Vector2,
   Vector3,
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import type { Point3, SceneViewport } from "./preview-viewport";
 import { defaultScenePreferences } from "./user-preferences";
 
@@ -109,8 +113,8 @@ export class SceneRenderer {
   private readonly grid = new GridHelper(2, 10, 0x9aaeb8, 0xc9d6dc);
   private readonly overlay = new Group();
   private readonly raycaster = new Raycaster();
-  private readonly meshes = new Map<string, Mesh<BufferGeometry, MeshLambertMaterial>>();
-  private readonly materials = new Map<string, MeshLambertMaterial>();
+  private readonly meshes = new Map<string, Mesh<BufferGeometry, MeshStandardMaterial>>();
+  private readonly materials = new Map<string, MeshStandardMaterial>();
   private readonly perspective = new PerspectiveCamera(52, 1, 0.01, 5000);
   private readonly orthographic = new OrthographicCamera(-1, 1, 1, -1, 0.01, 5000);
   private camera: PerspectiveCamera | OrthographicCamera = this.perspective;
@@ -123,7 +127,7 @@ export class SceneRenderer {
   private selected: ReadonlySet<string> = new Set();
   private hovered = "";
   private overlayColors: ReadonlyMap<string, Point3> | undefined = undefined;
-  private pickable: Mesh<BufferGeometry, MeshLambertMaterial>[] = [];
+  private pickable: Mesh<BufferGeometry, MeshStandardMaterial>[] = [];
   private keys = new Set<string>();
   private width = 0;
   private height = 0;
@@ -145,21 +149,36 @@ export class SceneRenderer {
   ) {
     this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    this.scene.background = new Color(0xe9eff2);
+    this.renderer.toneMapping = ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.04;
+    this.renderer.outputColorSpace = SRGBColorSpace;
+    this.scene.background = new Color(0xeef3f7);
+    try {
+      const pmrem = new PMREMGenerator(this.renderer);
+      const envScene = new RoomEnvironment();
+      this.scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      this.scene.environmentIntensity = 0.42;
+      pmrem.dispose();
+    } catch {
+      // Fallback safely when WebGL PMREM is unavailable
+    }
     this.perspective.up.copy(axes.z);
     this.orthographic.up.copy(axes.z);
     this.grid.rotation.x = Math.PI / 2;
     this.grid.material.transparent = true;
-    this.grid.material.opacity = 0.66;
+    this.grid.material.opacity = 0.45;
     this.scene.add(
       this.grid,
       this.model,
       this.overlay,
-      new HemisphereLight(0xf4f9fd, 0x84949e, 2.05),
+      new HemisphereLight(0xf8fbfe, 0x8a9aa6, 1.35),
     );
-    const sun = new DirectionalLight(0xffffff, 2.15);
-    sun.position.set(20, -14, 38);
+    const sun = new DirectionalLight(0xffffff, 1.65);
+    sun.position.set(24, -18, 42);
     this.scene.add(sun);
+    const rim = new DirectionalLight(0xe0f2fe, 0.55);
+    rim.position.set(-20, 22, 18);
+    this.scene.add(rim);
     this.attachOrbit();
   }
 
@@ -184,13 +203,15 @@ export class SceneRenderer {
     if (cached) return cached;
     const ghost = appearance === "ghost";
     const highlighted = appearance === "selected" || appearance === "hovered";
-    const material = new MeshLambertMaterial({
+    const material = new MeshStandardMaterial({
       color: highlighted ? (appearance === "selected" ? 0x137f76 : 0x38ab9c) : color,
+      roughness: ghost ? 0.85 : 0.42,
+      metalness: ghost ? 0.05 : 0.16,
       emissive: highlighted ? 0x154e46 : 0x000000,
       emissiveIntensity: 0.55,
       side: DoubleSide,
       transparent: ghost,
-      opacity: ghost ? 0.19 : 1,
+      opacity: ghost ? 0.16 : 1,
       depthWrite: !ghost,
     });
     this.materials.set(key, material);
@@ -218,9 +239,11 @@ export class SceneRenderer {
         positions[vertexIndex * 3 + 1] = y - this.offset.y;
         positions[vertexIndex * 3 + 2] = z - this.offset.z;
       }
-      const geometry = new BufferGeometry();
-      geometry.setAttribute("position", new BufferAttribute(positions, 3));
-      geometry.setIndex(triangles(object.points, object.faces));
+      const indexed = new BufferGeometry();
+      indexed.setAttribute("position", new BufferAttribute(positions, 3));
+      indexed.setIndex(triangles(object.points, object.faces));
+      const geometry = indexed.toNonIndexed();
+      indexed.dispose();
       geometry.computeVertexNormals();
       geometry.computeBoundingBox();
       const color = object.color
@@ -608,6 +631,7 @@ export class SceneRenderer {
     this.measureLine?.material.dispose();
     this.grid.geometry.dispose();
     this.grid.material.dispose();
+    this.scene.environment?.dispose();
     this.renderer.dispose();
   }
 }

@@ -16,6 +16,8 @@ from texsys.mcp_server import TexsysMcpServer
 from texsys.project import initialize_project
 from texsys.visual_diagnostics import (
   build_diagnostic_scene,
+  classify_usd_prim,
+  render_cinematic_video,
   render_diagnostic_svg,
   render_diagnostic_view,
   render_replay_video,
@@ -145,3 +147,95 @@ def test_cli_scene_render_svg(tmp_path: Path) -> None:
   payload = json.loads(proc.stdout)
   assert payload["format"] == "svg"
   assert svg_out.is_file()
+
+
+def test_classify_usd_prim_seven_layers() -> None:
+  cases = [
+    ("/AIDC/Architecture/Wall", 0, "site_arch", True),
+    ("/AIDC/EquipmentFoundations/FD1", 1, "structure", True),
+    ("/AIDC/ITPods/Pod01/Rack01", 2, "equipment", False),
+    ("/AIDC/TCS/IT01/SupplyManifold", 3, "cooling_liquid", False),
+    ("/AIDC/AirDistribution/CRAC01", 4, "hvac_air", False),
+    ("/AIDC/PowerRoutes/A/Busway01", 5, "power_electrical", False),
+    ("/AIDC/FireSystems/Pods/Sprinkler01", 6, "fire_telecom_fuel", False),
+    ("/AIDC/Telecom/Tray01", 6, "fire_telecom_fuel", False),
+  ]
+  for prim_path, expected_order, expected_id, expected_ghost in cases:
+    classified = classify_usd_prim(prim_path)
+    assert classified["layer_order"] == expected_order, prim_path
+    assert classified["layer_id"] == expected_id, prim_path
+    assert classified["ghost"] is expected_ghost, prim_path
+
+
+def test_render_showcase_views_and_cinematic_video(tmp_path: Path) -> None:
+  if not shutil.which("node"):
+    pytest.skip("node executable not available for headless WebGL render test")
+
+  ws = tmp_path / "aidc_showcase_ws"
+  initialize_project(ws)
+  scenes_dir = ws / "build" / "scenes"
+  scenes_dir.mkdir(parents=True, exist_ok=True)
+  usda = scenes_dir / "test-aidc.usda"
+
+  stage = Usd.Stage.CreateNew(str(usda))
+  UsdGeom.SetStageMetersPerUnit(stage, 1.0)
+  UsdGeom.SetStageUpAxis(stage, UsdGeom.Tokens.z)
+  for prim_path, center, size in (
+    ("/AIDC/Architecture/Wall", (0.0, -3.0, 1.5), 2.0),
+    ("/AIDC/TCS/Pipe01", (1.5, 1.0, 1.0), 0.6),
+    ("/AIDC/PowerRoutes/A/Bus01", (-1.5, 1.0, 2.0), 0.6),
+  ):
+    cube = UsdGeom.Cube.Define(stage, Sdf.Path(prim_path))
+    cube.CreateSizeAttr(size)
+    xform = UsdGeom.Xformable(cube.GetPrim())
+    xform.AddTranslateOp().Set(Gf.Vec3d(*center))
+  stage.GetRootLayer().Save()
+
+  out_hero = tmp_path / "showcase-hero.png"
+  res_hero = render_diagnostic_view(
+    ws,
+    output_path=out_hero,
+    fmt="png",
+    style="showcase",
+    view="hero",
+    scene_file="build/scenes/test-aidc.usda",
+    judge_mode="none",
+    width=640,
+    height=360,
+  )
+  assert out_hero.is_file() and out_hero.stat().st_size > 1000
+  assert res_hero["style"] == "showcase"
+  assert res_hero["view"] == "hero"
+
+  out_corridor = tmp_path / "showcase-corridor.png"
+  res_corridor = render_diagnostic_view(
+    ws,
+    output_path=out_corridor,
+    fmt="png",
+    style="showcase",
+    view="corridor",
+    scene_file="build/scenes/test-aidc.usda",
+    judge_mode="none",
+    width=640,
+    height=360,
+  )
+  assert out_corridor.is_file() and out_corridor.stat().st_size > 1000
+  assert res_corridor["view"] == "corridor"
+
+  if shutil.which("ffmpeg"):
+    out_mp4 = tmp_path / "showcase.mp4"
+    vid = render_cinematic_video(
+      ws,
+      out_mp4,
+      scene_file="build/scenes/test-aidc.usda",
+      style="showcase",
+      view="hero",
+      duration_sec=0.5,
+      fps=4,
+      width=640,
+      height=360,
+      judge_mode="none",
+    )
+    assert out_mp4.is_file()
+    assert vid["bytes"] > 1000
+    assert vid["frames"] >= 2

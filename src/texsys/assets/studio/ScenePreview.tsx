@@ -561,12 +561,44 @@ export function ScenePreview({
         }
         const disc = String(obj.facets?.discipline ?? "").toLowerCase();
         const role = String(obj.facets?.role ?? "").toLowerCase();
-        if (
+        const p = obj.prim_path.toLowerCase();
+        const isShell =
           disc === "architecture" ||
           disc === "structure" ||
-          ["wall", "slab", "roof", "floor", "ceiling", "column", "shell"].includes(role)
-        ) {
+          ["wall", "slab", "roof", "floor", "ceiling", "column", "shell"].includes(role) ||
+          [
+            "/site",
+            "/formation",
+            "/architecture",
+            "/exitaccess",
+            "/roof",
+            "/structure",
+            "/frame",
+            "/bracedframe",
+            "/lateral",
+            "/equipmentfoundations",
+          ].some((prefix) => p.includes(prefix));
+        if (isShell) {
           nextGhost.add(obj.id);
+          continue;
+        }
+        if (!activeCaeField) {
+          if (p.includes("/firesystems") || p.includes("/fuel")) {
+            hasColors = true;
+            colors.set(obj.id, [0.86, 0.15, 0.15]);
+          } else if (p.includes("/telecom")) {
+            hasColors = true;
+            colors.set(obj.id, [0.39, 0.4, 0.95]);
+          } else if (p.includes("/power") || p.includes("/earthing") || p.includes("/lightning") || p.includes("/lighting")) {
+            hasColors = true;
+            colors.set(obj.id, [0.85, 0.47, 0.02]);
+          } else if (p.includes("/tcs") || p.includes("/fws") || p.includes("/cwnetwork") || p.includes("/wetutilities")) {
+            hasColors = true;
+            colors.set(obj.id, [0.01, 0.52, 0.78]);
+          } else if (p.includes("/air") || disc === "hvac" || disc === "mechanical") {
+            hasColors = true;
+            colors.set(obj.id, [0.06, 0.65, 0.51]);
+          }
         }
       }
     }

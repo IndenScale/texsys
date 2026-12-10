@@ -1360,8 +1360,9 @@ def scene_inspect_command(
 def scene_render_command(
   target: Annotated[Path | None, typer.Argument(help="Optional project root (alternative to --path).")] = None,
   path: PathOption = Path("."),
-  view: Annotated[str, typer.Option("--view", help="Diagnostic view: iso, top, front, closeup, or composite.")] = "composite",
+  view: Annotated[str, typer.Option("--view", help="Diagnostic view: hero, iso, corridor, top, front, closeup, or composite.")] = "composite",
   theme: Annotated[str, typer.Option("--theme", help="Visual theme: light or dark.")] = "light",
+  style: Annotated[str, typer.Option("--style", help="Presentation style: diagnostic or showcase.")] = "diagnostic",
   fmt: Annotated[str, typer.Option("--format", "-f", help="Output format: png (WebGL 3D) or svg (offline vector).")] = "png",
   output: Annotated[Path | None, typer.Option("--output", "-o", help="Output file path (.png or .svg).")] = None,
   hud: Annotated[bool, typer.Option("--hud/--no-hud", help="Include engineering audit HUD card.")] = True,
@@ -1372,7 +1373,7 @@ def scene_render_command(
   step_label: Annotated[str | None, typer.Option("--step-label", help="Optional step banner text for replay frames.")] = None,
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON summary.")] = False,
 ) -> None:
-  """Render a headless 3D diagnostic scene + engineering audit HUD to PNG or SVG."""
+  """Render a headless 3D diagnostic or architectural showcase view to PNG or SVG."""
   from texsys.visual_diagnostics import render_diagnostic_view
 
   project_root = target if target is not None else path
@@ -1383,6 +1384,7 @@ def scene_render_command(
       view=view.strip().lower(),
       theme=theme.strip().lower(),
       fmt=fmt.strip().lower(),
+      style=style.strip().lower(),
       show_hud=hud,
       scene_file=scene_file,
       judge_mode=judge_mode.strip().lower(),
@@ -1400,8 +1402,50 @@ def scene_render_command(
   kpis = result.get("kpis") or {}
   typer.echo(
     f"[{result['verdict']}] {result['project_name']} -> {result['output_path']}\n"
-    f"  view={result['view']} format={result['format']} objects={kpis.get('objects', 0)} "
+    f"  view={result['view']} style={result['style']} format={result['format']} objects={kpis.get('objects', 0)} "
     f"violations={kpis.get('violations', 0)} score={result['score_100']:.2f}"
+  )
+
+
+@scene_app.command("animate")
+def scene_animate_command(
+  target: Annotated[Path | None, typer.Argument(help="Optional project root (alternative to --path).")] = None,
+  path: PathOption = Path("."),
+  output: Annotated[Path, typer.Option("--output", "-o", help="Output .mp4 path.")] = Path("showcase.mp4"),
+  view: Annotated[str, typer.Option("--view", help="Primary camera mode: hero, iso, or corridor.")] = "hero",
+  theme: Annotated[str, typer.Option("--theme", help="Visual theme: light or dark.")] = "light",
+  style: Annotated[str, typer.Option("--style", help="Presentation style: showcase or diagnostic.")] = "showcase",
+  hud: Annotated[bool, typer.Option("--hud/--no-hud", help="Fade in engineering audit HUD at finale.")] = True,
+  scene_file: Annotated[str | None, typer.Option("--scene-file", help="Optional explicit .usda/.usd scene path inside workspace.")] = None,
+  duration: Annotated[float, typer.Option("--duration", help="Video duration in seconds.")] = 12.0,
+  fps: Annotated[int, typer.Option("--fps", help="Frames per second.")] = 30,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON summary.")] = False,
+) -> None:
+  """Render a progressive multi-discipline growth + camera-orbit 1080p MP4 showcase."""
+  from texsys.visual_diagnostics import render_cinematic_video
+
+  project_root = target if target is not None else path
+  try:
+    result = render_cinematic_video(
+      project_root,
+      output,
+      scene_file=scene_file,
+      view=view.strip().lower(),
+      theme=theme.strip().lower(),
+      style=style.strip().lower(),
+      show_hud=hud,
+      duration_sec=duration,
+      fps=fps,
+    )
+  except ProjectError as error:
+    _print_error(error, code=2)
+    return
+
+  if json_output:
+    typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    return
+  typer.echo(
+    f"[animate] {result['project_name']} ({result['objects']} objects, {result['frames']} frames @ {result['fps']} fps) -> {result['output_path']}"
   )
 
 
