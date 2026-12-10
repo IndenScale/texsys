@@ -1412,6 +1412,10 @@ def scene_animate_command(
   target: Annotated[Path | None, typer.Argument(help="Optional project root (alternative to --path).")] = None,
   path: PathOption = Path("."),
   output: Annotated[Path, typer.Option("--output", "-o", help="Output .mp4 path.")] = Path("showcase.mp4"),
+  mode: Annotated[
+    str,
+    typer.Option("--mode", help="Animation mode: static, arch-search, detailed-design, construction-4d, or trilogy."),
+  ] = "static",
   view: Annotated[str, typer.Option("--view", help="Primary camera mode: hero, iso, or corridor.")] = "hero",
   theme: Annotated[str, typer.Option("--theme", help="Visual theme: light or dark.")] = "light",
   style: Annotated[str, typer.Option("--style", help="Presentation style: showcase or diagnostic.")] = "showcase",
@@ -1421,28 +1425,45 @@ def scene_animate_command(
   fps: Annotated[int, typer.Option("--fps", help="Frames per second.")] = 30,
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON summary.")] = False,
 ) -> None:
-  """Render a progressive multi-discipline growth + camera-orbit 1080p MP4 showcase."""
+  """Render a progressive multi-discipline growth or solver-driven lifecycle 1080p MP4."""
+  from texsys.trace_animation import render_act_animation
   from texsys.visual_diagnostics import render_cinematic_video
 
   project_root = target if target is not None else path
+  clean_mode = mode.strip().lower()
   try:
-    result = render_cinematic_video(
-      project_root,
-      output,
-      scene_file=scene_file,
-      view=view.strip().lower(),
-      theme=theme.strip().lower(),
-      style=style.strip().lower(),
-      show_hud=hud,
-      duration_sec=duration,
-      fps=fps,
-    )
+    if clean_mode != "static":
+      result = render_act_animation(
+        clean_mode,
+        project_root,
+        output,
+        scene_file=scene_file,
+        theme=theme.strip().lower(),
+        fps=fps,
+      )
+    else:
+      result = render_cinematic_video(
+        project_root,
+        output,
+        scene_file=scene_file,
+        view=view.strip().lower(),
+        theme=theme.strip().lower(),
+        style=style.strip().lower(),
+        show_hud=hud,
+        duration_sec=duration,
+        fps=fps,
+      )
   except ProjectError as error:
     _print_error(error, code=2)
     return
 
   if json_output:
     typer.echo(json.dumps(result, ensure_ascii=False, indent=2))
+    return
+  if clean_mode != "static":
+    typer.echo(
+      f"[animate:{clean_mode}] {result['frames']} frames @ {result['fps']} fps ({result['duration_sec']}s) -> {result['output_path']}"
+    )
     return
   typer.echo(
     f"[animate] {result['project_name']} ({result['objects']} objects, {result['frames']} frames @ {result['fps']} fps) -> {result['output_path']}"
