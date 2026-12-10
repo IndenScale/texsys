@@ -528,6 +528,52 @@ for (const sb of TRACE.static_boxes || []) {
 }
 
 // --- Action 1: Morph Entities ---
+function attachPdkRackDetails(mesh, pdkKind) {
+  if (!pdkKind) return;
+  const addBox = (x, y, z, sx, sy, sz, hex, rough = 0.42, metal = 0.35) => {
+    const m = new THREE.Mesh(
+      UNIT_BOX,
+      new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal }),
+    );
+    m.position.set(x, y, z);
+    m.scale.set(sx, sy, sz);
+    mesh.add(m);
+  };
+  const addCyl = (x, y, z, r, h, hex) => {
+    const m = new THREE.Mesh(
+      new THREE.CylinderGeometry(r, r, h, 10),
+      new THREE.MeshStandardMaterial({ color: hex, roughness: 0.35, metalness: 0.45 }),
+    );
+    m.position.set(x, y, z);
+    mesh.add(m);
+  };
+  if (pdkKind === "supermicro_h100_rack" || pdkKind === "supermicro_h200_rack" || pdkKind === "supermicro_b200_rack") {
+    const trimHex = pdkKind === "supermicro_b200_rack" ? 0xf59e0b : (pdkKind === "supermicro_h200_rack" ? 0x06b6d4 : 0x3b82f6);
+    addBox(0, -0.39, 0.505, 0.88, 0.10, 0.03, 0x0d9488, 0.38, 0.32); // 4U bottom In-Rack CDU
+    addBox(0, 0.43, 0.505, 0.88, 0.06, 0.03, 0x65a30d, 0.38, 0.35);  // Top power shelf
+    for (let i = 0; i < 8; i++) {
+      const yy = -0.27 + i * 0.088;
+      addBox(0, yy, 0.505, 0.86, 0.055, 0.025, trimHex, 0.32, 0.38); // 8 x 4U HGX server bezels
+    }
+    addCyl(-0.26, 0.0, -0.505, 0.05, 0.90, 0x0284c7); // Rear vertical Blue Supply CDM
+    addCyl(0.26, 0.0, -0.505, 0.05, 0.90, 0xdc2626);  // Rear vertical Red Return CDM
+  } else if (pdkKind === "nvl72_rack") {
+    addBox(0, 0.38, 0.505, 0.88, 0.11, 0.03, 0x76b900, 0.34, 0.36);  // Top NVIDIA green fascia
+    addBox(0, -0.37, 0.505, 0.88, 0.13, 0.03, 0x76b900, 0.34, 0.36); // Bottom NVIDIA green fascia
+    addCyl(-0.26, 0.0, -0.505, 0.055, 0.92, 0x0284c7);
+    addCyl(0.26, 0.0, -0.505, 0.055, 0.92, 0xdc2626);
+  } else if (pdkKind === "switch_rack") {
+    for (let i = 0; i < 4; i++) {
+      addBox(0, -0.26 + i * 0.20, 0.505, 0.88, 0.07, 0.03, 0x76b900, 0.35, 0.40);
+    }
+  } else if (pdkKind === "cdu") {
+    addBox(0, 0.42, 0.0, 0.92, 0.10, 0.92, 0x334155, 0.45, 0.40);
+    addCyl(-0.26, 0.54, -0.18, 0.075, 0.16, 0x0284c7);
+    addCyl(0.26, 0.54, -0.18, 0.075, 0.16, 0xdc2626);
+    addBox(0, 0.16, 0.505, 0.52, 0.24, 0.03, 0x38bdf8, 0.3, 0.2);
+  }
+}
+
 const morphActors = (TRACE.morph_entities || []).map((ent) => {
   const mat = new THREE.MeshStandardMaterial({
     color: 0x1e3a5f, roughness: 0.48, metalness: 0.18, transparent: true, opacity: 0.92,
@@ -538,6 +584,7 @@ const morphActors = (TRACE.morph_entities || []).map((ent) => {
   const edgeMat = new THREE.LineBasicMaterial({ color: 0x0f172a, transparent: true, opacity: 0.38 });
   const edges = new THREE.LineSegments(UNIT_EDGES, edgeMat);
   if (ent.edges !== false) mesh.add(edges);
+  if (ent.pdk_kind) attachPdkRackDetails(mesh, ent.pdk_kind);
   scene.add(mesh);
   return { ent, mesh, mat, edgeMat };
 });
@@ -801,6 +848,38 @@ function updateBatches(t) {
     const b = ba.batch;
     const t0 = b.t_start ?? 0;
     const t1 = b.t_end ?? t0 + 1;
+    const targetOp = b.opacity ?? 0.94;
+
+    if (b.action === "demolish") {
+      if (t > t1) {
+        ba.obj.visible = false;
+        for (const fb of ba.flowBeads) fb.mesh.visible = false;
+        continue;
+      }
+      ba.obj.visible = true;
+      if (t < t0) {
+        ba.obj.scale.set(1, 1, 1);
+        ba.obj.position.y = 0;
+        ba.mat.color.set(b.color || "#64748b");
+        ba.mat.emissive.set(0x000000);
+        ba.mat.emissiveIntensity = 0;
+        ba.mat.opacity = targetOp;
+        ba.mat.transparent = targetOp < 0.99;
+      } else {
+        const dp = clamp((t - t0) / Math.max(0.01, t1 - t0), 0, 1);
+        const s = Math.max(0.04, 1.0 - 0.96 * easeInOutCubic(dp));
+        ba.obj.scale.set(1, s, 1);
+        ba.obj.position.y = ba.zMin * (1 - s);
+        ba.mat.color.set(b.color || "#94a3b8");
+        ba.mat.emissive.set(0xef4444);
+        ba.mat.emissiveIntensity = 0.45 + 0.35 * Math.sin(t * 14);
+        ba.mat.opacity = targetOp * clamp(1 - dp * 1.15, 0, 1);
+        ba.mat.transparent = true;
+      }
+      for (const fb of ba.flowBeads) fb.mesh.visible = false;
+      continue;
+    }
+
     if (t < t0) {
       ba.obj.visible = false;
       for (const fb of ba.flowBeads) fb.mesh.visible = false;
@@ -808,7 +887,6 @@ function updateBatches(t) {
     }
     ba.obj.visible = true;
     const p = clamp((t - t0) / Math.max(0.01, t1 - t0), 0, 1);
-    const targetOp = b.opacity ?? 0.94;
 
     if (b.action === "pour_rise") {
       const s = 0.04 + 0.96 * easeInOutCubic(p);
@@ -1470,7 +1548,9 @@ function updateHud(t) {
 }
 
 // --- High-Density Instanced Industrial Arrays ---
-const UNIT_CYL = new THREE.CylinderGeometry(0.42, 0.44, 1, 12);
+const UNIT_CYL = new THREE.CylinderGeometry(0.44, 0.46, 1, 14);
+const UNIT_CYL_X = new THREE.CylinderGeometry(0.5, 0.5, 1, 14);
+UNIT_CYL_X.rotateZ(Math.PI / 2);
 
 const instancedArrayActors = (TRACE.instanced_arrays || []).map((arr) => {
   const items = arr.instances || [];
@@ -1496,19 +1576,79 @@ const instancedArrayActors = (TRACE.instanced_arrays || []).map((arr) => {
 
   const kind = arr.kind || "chiller";
   if (kind === "chiller") {
-    makePart(UNIT_BOX, arr.color || "#d8dee6", 0.45, 0.35, (s) => [0, s[1] * 0.48, 0], (s) => [s[0], s[1] * 0.78, s[2]]);
-    makePart(UNIT_BOX, arr.accent_color || "#334155", 0.65, 0.45, (s) => [0, s[1] * 0.92, 0], (s) => [s[0] * 0.94, s[1] * 0.14, s[2] * 0.92]);
-    makePart(UNIT_BOX, "#475569", 0.7, 0.4, (s) => [0, s[1] * 0.05, 0], (s) => [s[0] * 1.02, s[1] * 0.10, s[2] * 1.02]);
+    // Carrier AquaForce 30XV 500T air-cooled V-coil chiller (skid, V-coil bays, VFD cabinet, 16 top EC fans, red/blue nozzles)
+    makePart(UNIT_BOX, "#334155", 0.65, 0.45, (s) => [0, s[1] * 0.06, 0], (s) => [s[0] * 1.01, s[1] * 0.12, s[2] * 1.01]);
+    makePart(UNIT_BOX, arr.color || "#cbd5e1", 0.42, 0.35, (s) => [s[0] * 0.06, s[1] * 0.46, 0], (s) => [s[0] * 0.88, s[1] * 0.68, s[2] * 0.94]);
+    makePart(UNIT_BOX, "#f8fafc", 0.36, 0.22, (s) => [-s[0] * 0.44, s[1] * 0.52, 0], (s) => [s[0] * 0.11, s[1] * 0.82, s[2] * 0.96]);
+    makePart(UNIT_CYL_X, "#0284c7", 0.35, 0.45, (s) => [-s[0] * 0.50, s[1] * 0.22, s[2] * 0.22], (s) => [s[0] * 0.06, s[1] * 0.09, s[1] * 0.09]);
+    makePart(UNIT_CYL_X, "#dc2626", 0.35, 0.45, (s) => [-s[0] * 0.50, s[1] * 0.22, -s[2] * 0.22], (s) => [s[0] * 0.06, s[1] * 0.09, s[1] * 0.09]);
+    for (let fi = 0; fi < 8; fi++) {
+      const fx = -0.32 + fi * 0.105;
+      for (const fz of [-0.24, 0.24]) {
+        makePart(UNIT_CYL, "#1e293b", 0.42, 0.48, (s) => [s[0] * fx, s[1] * 0.90, s[2] * fz], (s) => [s[2] * 0.38, s[1] * 0.18, s[2] * 0.38]);
+      }
+    }
   } else if (kind === "megapack") {
-    makePart(UNIT_BOX, arr.color || "#f1f5f9", 0.36, 0.18, (s) => [0, s[1] * 0.54, 0], (s) => [s[0], s[1] * 0.88, s[2]]);
-    makePart(UNIT_BOX, arr.accent_color || "#1e293b", 0.6, 0.35, (s) => [0, s[1] * 0.98, 0], (s) => [s[0] * 0.90, s[1] * 0.08, s[2] * 0.86]);
-    makePart(UNIT_BOX, "#94a3b8", 0.85, 0.05, (s) => [0, s[1] * 0.05, 0], (s) => [s[0] * 1.04, s[1] * 0.10, s[2] * 1.04]);
+    // Tesla Megapack 2 XL (concrete plinth, white 4-bay doors, dark thermal roof, front seam ribs)
+    makePart(UNIT_BOX, "#94a3b8", 0.85, 0.06, (s) => [0, s[1] * 0.04, 0], (s) => [s[0] * 1.04, s[1] * 0.08, s[2] * 1.06]);
+    makePart(UNIT_BOX, arr.color || "#f8fafc", 0.34, 0.16, (s) => [0, s[1] * 0.47, 0], (s) => [s[0], s[1] * 0.78, s[2] * 0.96]);
+    makePart(UNIT_BOX, arr.accent_color || "#1e293b", 0.58, 0.35, (s) => [0, s[1] * 0.93, 0], (s) => [s[0] * 0.94, s[1] * 0.14, s[2] * 0.88]);
+    for (const sx of [-0.25, 0.0, 0.25]) {
+      makePart(UNIT_BOX, "#334155", 0.55, 0.3, (s) => [s[0] * sx, s[1] * 0.47, s[2] * 0.485], (s) => [s[0] * 0.018, s[1] * 0.74, s[2] * 0.03]);
+    }
+  } else if (kind === "solar_turbine") {
+    // Solar SMT-130 mobile gas turbine trailer (chassis, intake house, yellow turbine module, stack, gen, orange terminal box)
+    makePart(UNIT_BOX, "#1e293b", 0.65, 0.42, (s) => [0, s[1] * 0.09, 0], (s) => [s[0], s[1] * 0.18, s[2] * 0.96]);
+    makePart(UNIT_BOX, "#94a3b8", 0.48, 0.35, (s) => [-s[0] * 0.37, s[1] * 0.52, 0], (s) => [s[0] * 0.24, s[1] * 0.68, s[2] * 0.94]);
+    makePart(UNIT_BOX, "#eab308", 0.40, 0.30, (s) => [-s[0] * 0.05, s[1] * 0.46, 0], (s) => [s[0] * 0.36, s[1] * 0.56, s[2] * 0.90]);
+    makePart(UNIT_CYL, "#64748b", 0.38, 0.52, (s) => [-s[0] * 0.04, s[1] * 0.86, 0], (s) => [s[2] * 0.56, s[1] * 0.28, s[2] * 0.56]);
+    makePart(UNIT_BOX, "#334155", 0.50, 0.36, (s) => [s[0] * 0.28, s[1] * 0.41, 0], (s) => [s[0] * 0.28, s[1] * 0.46, s[2] * 0.88]);
+    makePart(UNIT_BOX, "#ea580c", 0.44, 0.25, (s) => [s[0] * 0.455, s[1] * 0.31, 0], (s) => [s[0] * 0.08, s[1] * 0.26, s[2] * 0.72]);
+  } else if (kind === "cat_genset") {
+    // CAT 3516E 3000kW containerized genset (black fuel base, yellow body, 4 black louvres, dual roof exhaust silencers)
+    makePart(UNIT_BOX, "#111827", 0.70, 0.40, (s) => [0, s[1] * 0.08, 0], (s) => [s[0], s[1] * 0.16, s[2]]);
+    makePart(UNIT_BOX, "#facc15", 0.38, 0.28, (s) => [0, s[1] * 0.49, 0], (s) => [s[0] * 0.98, s[1] * 0.66, s[2] * 0.96]);
+    for (const lx of [-0.30, -0.10, 0.10, 0.30]) {
+      makePart(UNIT_BOX, "#1e293b", 0.62, 0.35, (s) => [s[0] * lx, s[1] * 0.48, s[2] * 0.485], (s) => [s[0] * 0.13, s[1] * 0.46, s[2] * 0.04]);
+    }
+    makePart(UNIT_CYL_X, "#64748b", 0.35, 0.55, (s) => [-s[0] * 0.10, s[1] * 0.90, -s[2] * 0.18], (s) => [s[0] * 0.44, s[2] * 0.24, s[2] * 0.24]);
+    makePart(UNIT_CYL_X, "#64748b", 0.35, 0.55, (s) => [-s[0] * 0.10, s[1] * 0.90, s[2] * 0.18], (s) => [s[0] * 0.44, s[2] * 0.24, s[2] * 0.24]);
+  } else if (kind === "crah") {
+    // Vertiv Liebert CW 300kW CRAH
+    makePart(UNIT_BOX, "#334155", 0.50, 0.32, (s) => [0, s[1] * 0.42, 0], (s) => [s[0], s[1] * 0.84, s[2]]);
+    makePart(UNIT_BOX, "#cbd5e1", 0.44, 0.30, (s) => [0, s[1] * 0.92, 0], (s) => [s[0] * 0.98, s[1] * 0.16, s[2] * 0.98]);
+    makePart(UNIT_BOX, "#0284c7", 0.32, 0.22, (s) => [0, s[1] * 0.56, s[2] * 0.505], (s) => [s[0] * 0.16, s[1] * 0.18, s[2] * 0.04]);
+    makePart(UNIT_CYL, "#dc2626", 0.38, 0.45, (s) => [s[0] * 0.34, s[1] * 0.22, s[2] * 0.51], (s) => [s[2] * 0.12, s[1] * 0.28, s[2] * 0.12]);
+    makePart(UNIT_CYL, "#0284c7", 0.38, 0.45, (s) => [s[0] * 0.20, s[1] * 0.22, s[2] * 0.51], (s) => [s[2] * 0.12, s[1] * 0.28, s[2] * 0.12]);
+  } else if (kind === "supermicro_h100_rack" || kind === "supermicro_h200_rack" || kind === "supermicro_b200_rack") {
+    const trimHex = kind === "supermicro_b200_rack" ? "#f59e0b" : (kind === "supermicro_h200_rack" ? "#06b6d4" : "#3b82f6");
+    makePart(UNIT_BOX, "#1e293b", 0.48, 0.30, (s) => [0, s[1] * 0.50, 0], (s) => [s[0], s[1], s[2]]);
+    makePart(UNIT_BOX, "#0d9488", 0.36, 0.35, (s) => [0, s[1] * 0.11, s[2] * 0.505], (s) => [s[0] * 0.88, s[1] * 0.10, s[2] * 0.04]);
+    makePart(UNIT_BOX, "#65a30d", 0.36, 0.35, (s) => [0, s[1] * 0.93, s[2] * 0.505], (s) => [s[0] * 0.88, s[1] * 0.06, s[2] * 0.04]);
+    for (let ni = 0; ni < 4; ni++) {
+      makePart(UNIT_BOX, trimHex, 0.34, 0.36, (s) => [0, s[1] * (0.26 + ni * 0.17), s[2] * 0.505], (s) => [s[0] * 0.86, s[1] * 0.11, s[2] * 0.03]);
+    }
+    makePart(UNIT_CYL, "#0284c7", 0.35, 0.45, (s) => [-s[0] * 0.24, s[1] * 0.50, -s[2] * 0.505], (s) => [s[0] * 0.14, s[1] * 0.90, s[0] * 0.14]);
+    makePart(UNIT_CYL, "#dc2626", 0.35, 0.45, (s) => [s[0] * 0.24, s[1] * 0.50, -s[2] * 0.505], (s) => [s[0] * 0.14, s[1] * 0.90, s[0] * 0.14]);
+  } else if (kind === "nvl72_rack") {
+    makePart(UNIT_BOX, "#111827", 0.44, 0.32, (s) => [0, s[1] * 0.50, 0], (s) => [s[0], s[1], s[2]]);
+    makePart(UNIT_BOX, "#76b900", 0.32, 0.38, (s) => [0, s[1] * 0.86, s[2] * 0.505], (s) => [s[0] * 0.88, s[1] * 0.11, s[2] * 0.04]);
+    makePart(UNIT_BOX, "#76b900", 0.32, 0.38, (s) => [0, s[1] * 0.12, s[2] * 0.505], (s) => [s[0] * 0.88, s[1] * 0.12, s[2] * 0.04]);
+    makePart(UNIT_CYL, "#0284c7", 0.35, 0.45, (s) => [-s[0] * 0.24, s[1] * 0.50, -s[2] * 0.505], (s) => [s[0] * 0.14, s[1] * 0.92, s[0] * 0.14]);
+    makePart(UNIT_CYL, "#dc2626", 0.35, 0.45, (s) => [s[0] * 0.24, s[1] * 0.50, -s[2] * 0.505], (s) => [s[0] * 0.14, s[1] * 0.92, s[0] * 0.14]);
+  } else if (kind === "switch_rack") {
+    makePart(UNIT_BOX, "#1e293b", 0.50, 0.32, (s) => [0, s[1] * 0.50, 0], (s) => [s[0], s[1], s[2]]);
+    for (let si = 0; si < 4; si++) {
+      makePart(UNIT_BOX, "#76b900", 0.34, 0.40, (s) => [0, s[1] * (0.24 + si * 0.18), s[2] * 0.505], (s) => [s[0] * 0.88, s[1] * 0.07, s[2] * 0.04]);
+    }
   } else if (kind === "cooling_cell") {
     makePart(UNIT_BOX, arr.color || "#475569", 0.55, 0.32, (s) => [0, s[1] * 0.44, 0], (s) => [s[0], s[1] * 0.86, s[2]]);
     makePart(UNIT_CYL, "#1e293b", 0.45, 0.45, (s) => [0, s[1] * 0.92, 0], (s) => [Math.min(s[0], s[2]) * 0.85, s[1] * 0.16, Math.min(s[0], s[2]) * 0.85]);
   } else if (kind === "rack") {
     makePart(UNIT_BOX, arr.color || "#1e3a5f", 0.48, 0.25, (s) => [0, s[1] * 0.50, 0], (s) => [s[0], s[1], s[2]]);
     makePart(UNIT_BOX, arr.accent_color || "#06b6d4", 0.35, 0.4, (s) => [0, s[1] * 0.50, s[2] * 0.46], (s) => [s[0] * 0.72, s[1] * 0.88, Math.max(0.06, s[2] * 0.12)]);
+  } else if (kind === "legacy_rtu" || kind === "legacy_rack") {
+    makePart(UNIT_BOX, arr.color || (kind === "legacy_rtu" ? "#94a3b8" : "#78716c"), 0.75, 0.18, (s) => [0, s[1] * 0.50, 0], (s) => s);
   } else {
     makePart(UNIT_BOX, arr.color || "#cbd5e1", 0.82, 0.08, (s) => [0, s[1] * 0.50, 0], (s) => s);
   }
@@ -1549,13 +1689,30 @@ function updateInstancedArrays(t) {
       baseC.set(arr.color || "#475569");
       curedC.set(arr.cured_color);
       actor.parts[0].mat.color.lerpColors(baseC, curedC, clamp((avgP - 0.3) / 0.7, 0, 1));
+    } else if (action === "demolish" && actor.parts.length > 0) {
+      const actT1 = arr.t_end ?? actT0 + 1.5;
+      const inDemo = t >= actT0 && t <= actT1;
+      for (const pt of actor.parts) {
+        if (inDemo) {
+          pt.mat.emissive.set("#ef4444");
+          pt.mat.emissiveIntensity = 0.42 + 0.32 * Math.sin(t * 14);
+        } else {
+          pt.mat.emissive.set(0x000000);
+          pt.mat.emissiveIntensity = 0;
+        }
+      }
     }
 
     for (let i = 0; i < actor.items.length; i++) {
       const inst = actor.items[i];
       const t0 = inst.t_start ?? actT0;
       const t1 = inst.t_end ?? t0 + 0.5;
-      if (t < t0) {
+      if (action === "demolish") {
+        if (t > t1) {
+          for (const pt of actor.parts) pt.im.setMatrixAt(i, zeroMat);
+          continue;
+        }
+      } else if (t < t0) {
         for (const pt of actor.parts) pt.im.setMatrixAt(i, zeroMat);
         continue;
       }
@@ -1567,7 +1724,9 @@ function updateInstancedArrays(t) {
 
       let zOffset = 0;
       let yScale = 1;
-      if (action === "hoist_drop") {
+      if (action === "demolish") {
+        yScale = t < t0 ? 1.0 : Math.max(0.04, 1.0 - 0.96 * easeInOutCubic(p));
+      } else if (action === "hoist_drop") {
         zOffset = dropH * (1 - easeOutCubic(p));
       } else if (action === "pour_rise") {
         yScale = 0.06 + 0.94 * easeInOutCubic(p);
@@ -1575,7 +1734,8 @@ function updateInstancedArrays(t) {
       for (const pt of actor.parts) {
         const sc = pt.scaleFn(sz3);
         const of = pt.offFn(sz3);
-        posV.set(baseP.x + of[0], baseP.y + of[1] * yScale + zOffset, baseP.z + of[2]);
+        const offV = new THREE.Vector3(of[0], of[1] * yScale, of[2]).applyQuaternion(quat);
+        posV.set(baseP.x + offV.x, baseP.y + offV.y + zOffset, baseP.z + offV.z);
         sclV.set(sc[0], sc[1] * yScale, sc[2]);
         mat4.compose(posV, quat, sclV);
         pt.im.setMatrixAt(i, mat4);
