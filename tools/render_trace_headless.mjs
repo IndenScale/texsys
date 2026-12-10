@@ -320,7 +320,7 @@ function buildTraceHtml(trace, opts) {
       : ""
   }
 
-  <div id="brand-tag" class="glass">TEXSYS · PHYSICS-GROUNDED AIDC ENGINEERING SOLVER</div>
+  <div id="brand-tag" class="glass">${escapeHtml(trace.brand_tag || "TEXSYS · PHYSICS-GROUNDED AIDC ENGINEERING SOLVER")}</div>
 </div>
 
 <script type="module">
@@ -368,10 +368,11 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-const bgHex = IS_DARK ? 0x0b1120 : 0xeef2f6;
+const HAS_GROUND_TEX = Boolean(TRACE.ground_texture && TRACE.ground_texture.path);
+const bgHex = IS_DARK ? 0x0b1120 : (HAS_GROUND_TEX ? 0xdbe3ec : 0xeef2f6);
 scene.background = new THREE.Color(bgHex);
 const span = TRACE.world_span || 120;
-scene.fog = new THREE.FogExp2(bgHex, IS_DARK ? 0.0014 : 0.0011);
+scene.fog = new THREE.FogExp2(bgHex, HAS_GROUND_TEX ? 0.00028 : (IS_DARK ? 0.0014 : 0.0011));
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 const roomEnv = new RoomEnvironment();
@@ -386,11 +387,11 @@ scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfffbeb, 1.55);
 sun.position.set(span * 0.65, span * 1.15, span * 0.55);
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.bias = -0.0004;
+sun.shadow.mapSize.set(HAS_GROUND_TEX ? 4096 : 2048, HAS_GROUND_TEX ? 4096 : 2048);
+sun.shadow.bias = HAS_GROUND_TEX ? -0.00025 : -0.0004;
 sun.shadow.camera.near = 1;
 sun.shadow.camera.far = span * 4.5;
-const sd = span * 0.85;
+const sd = span * (HAS_GROUND_TEX ? 0.58 : 0.85);
 sun.shadow.camera.left = -sd;
 sun.shadow.camera.right = sd;
 sun.shadow.camera.top = sd;
@@ -408,15 +409,46 @@ const groundMat = new THREE.MeshStandardMaterial({
 });
 const groundMesh = new THREE.Mesh(new THREE.PlaneGeometry(span * 5, span * 5), groundMat);
 groundMesh.rotation.x = -Math.PI / 2;
-groundMesh.position.y = -0.04;
+groundMesh.position.y = -0.06;
 groundMesh.receiveShadow = true;
 scene.add(groundMesh);
 
-const grid = new THREE.GridHelper(span * 2.2, 44, IS_DARK ? 0x334155 : 0x94a3b8, IS_DARK ? 0x1e293b : 0xdbe3ee);
-grid.position.y = -0.02;
-scene.add(grid);
+let groundTexPromise = Promise.resolve();
+if (HAS_GROUND_TEX) {
+  const gt = TRACE.ground_texture;
+  groundTexPromise = new Promise((resolve) => {
+    const loader = new THREE.TextureLoader();
+    loader.load(
+      "/ground-texture",
+      (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 8;
+        const orthoMat = new THREE.MeshStandardMaterial({
+          map: tex,
+          roughness: 0.94,
+          metalness: 0.0,
+          color: 0xffffff,
+        });
+        const orthoPlane = new THREE.Mesh(new THREE.PlaneGeometry(gt.width_m, gt.height_m), orthoMat);
+        orthoPlane.rotation.x = -Math.PI / 2;
+        orthoPlane.position.copy(toThree([gt.center[0], gt.center[1], gt.z_offset ?? -0.02]));
+        orthoPlane.receiveShadow = true;
+        scene.add(orthoPlane);
+        resolve();
+      },
+      undefined,
+      () => resolve(),
+    );
+  });
+}
 
-const camera = new THREE.PerspectiveCamera(38, WIDTH / HEIGHT, 0.2, span * 12);
+if (!HAS_GROUND_TEX) {
+  const grid = new THREE.GridHelper(span * 2.2, 44, IS_DARK ? 0x334155 : 0x94a3b8, IS_DARK ? 0x1e293b : 0xdbe3ee);
+  grid.position.y = -0.02;
+  scene.add(grid);
+}
+
+const camera = new THREE.PerspectiveCamera(38, WIDTH / HEIGHT, Math.max(0.5, span * 0.004), span * 6);
 
 // --- Parcel (Act 1) ---
 if (TRACE.parcel) {
@@ -436,17 +468,19 @@ if (TRACE.parcel) {
     if (dashed) line.computeLineDistances();
     scene.add(line);
   };
-  const parcelW = o[2] - o[0];
-  const parcelD = o[3] - o[1];
-  const parcelPad = new THREE.Mesh(
-    new THREE.BoxGeometry(parcelW, 0.08, parcelD),
-    new THREE.MeshStandardMaterial({ color: IS_DARK ? 0x1e293b : 0xdce6f2, roughness: 0.9, metalness: 0.02 }),
-  );
-  parcelPad.position.copy(toThree([(o[0] + o[2]) * 0.5, (o[1] + o[3]) * 0.5, 0.02]));
-  parcelPad.receiveShadow = true;
-  scene.add(parcelPad);
-  makeRectLoop(o, 0.10, 0x334155, false);
-  if (sb) makeRectLoop(sb, 0.12, 0xdc2626, true);
+  if (!HAS_GROUND_TEX) {
+    const parcelW = o[2] - o[0];
+    const parcelD = o[3] - o[1];
+    const parcelPad = new THREE.Mesh(
+      new THREE.BoxGeometry(parcelW, 0.08, parcelD),
+      new THREE.MeshStandardMaterial({ color: IS_DARK ? 0x1e293b : 0xdce6f2, roughness: 0.9, metalness: 0.02 }),
+    );
+    parcelPad.position.copy(toThree([(o[0] + o[2]) * 0.5, (o[1] + o[3]) * 0.5, 0.02]));
+    parcelPad.receiveShadow = true;
+    scene.add(parcelPad);
+  }
+  makeRectLoop(o, HAS_GROUND_TEX ? 0.24 : 0.10, 0x334155, false);
+  if (sb) makeRectLoop(sb, HAS_GROUND_TEX ? 0.28 : 0.12, 0xdc2626, true);
 
   if (pc.substation_pos) {
     const sp = toThree([pc.substation_pos[0], pc.substation_pos[1], 1.8]);
@@ -1435,9 +1469,215 @@ function updateHud(t) {
   }
 }
 
+// --- High-Density Instanced Industrial Arrays ---
+const UNIT_CYL = new THREE.CylinderGeometry(0.42, 0.44, 1, 12);
+
+const instancedArrayActors = (TRACE.instanced_arrays || []).map((arr) => {
+  const items = arr.instances || [];
+  const count = items.length;
+  const parts = [];
+  if (count === 0) return { arr, items, parts };
+
+  const makePart = (geom, hex, rough, metal, offFn, scaleFn) => {
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(hex),
+      roughness: rough,
+      metalness: metal,
+      transparent: (arr.opacity ?? 0.98) < 0.99,
+      opacity: arr.opacity ?? 0.98,
+    });
+    const im = new THREE.InstancedMesh(geom, mat, count);
+    im.castShadow = true;
+    im.receiveShadow = true;
+    im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    scene.add(im);
+    parts.push({ im, mat, offFn, scaleFn });
+  };
+
+  const kind = arr.kind || "chiller";
+  if (kind === "chiller") {
+    makePart(UNIT_BOX, arr.color || "#d8dee6", 0.45, 0.35, (s) => [0, s[1] * 0.48, 0], (s) => [s[0], s[1] * 0.78, s[2]]);
+    makePart(UNIT_BOX, arr.accent_color || "#334155", 0.65, 0.45, (s) => [0, s[1] * 0.92, 0], (s) => [s[0] * 0.94, s[1] * 0.14, s[2] * 0.92]);
+    makePart(UNIT_BOX, "#475569", 0.7, 0.4, (s) => [0, s[1] * 0.05, 0], (s) => [s[0] * 1.02, s[1] * 0.10, s[2] * 1.02]);
+  } else if (kind === "megapack") {
+    makePart(UNIT_BOX, arr.color || "#f1f5f9", 0.36, 0.18, (s) => [0, s[1] * 0.54, 0], (s) => [s[0], s[1] * 0.88, s[2]]);
+    makePart(UNIT_BOX, arr.accent_color || "#1e293b", 0.6, 0.35, (s) => [0, s[1] * 0.98, 0], (s) => [s[0] * 0.90, s[1] * 0.08, s[2] * 0.86]);
+    makePart(UNIT_BOX, "#94a3b8", 0.85, 0.05, (s) => [0, s[1] * 0.05, 0], (s) => [s[0] * 1.04, s[1] * 0.10, s[2] * 1.04]);
+  } else if (kind === "cooling_cell") {
+    makePart(UNIT_BOX, arr.color || "#475569", 0.55, 0.32, (s) => [0, s[1] * 0.44, 0], (s) => [s[0], s[1] * 0.86, s[2]]);
+    makePart(UNIT_CYL, "#1e293b", 0.45, 0.45, (s) => [0, s[1] * 0.92, 0], (s) => [Math.min(s[0], s[2]) * 0.85, s[1] * 0.16, Math.min(s[0], s[2]) * 0.85]);
+  } else if (kind === "rack") {
+    makePart(UNIT_BOX, arr.color || "#1e3a5f", 0.48, 0.25, (s) => [0, s[1] * 0.50, 0], (s) => [s[0], s[1], s[2]]);
+    makePart(UNIT_BOX, arr.accent_color || "#06b6d4", 0.35, 0.4, (s) => [0, s[1] * 0.50, s[2] * 0.46], (s) => [s[0] * 0.72, s[1] * 0.88, Math.max(0.06, s[2] * 0.12)]);
+  } else {
+    makePart(UNIT_BOX, arr.color || "#cbd5e1", 0.82, 0.08, (s) => [0, s[1] * 0.50, 0], (s) => s);
+  }
+  return { arr, items, parts };
+});
+
+function updateInstancedArrays(t) {
+  const mat4 = new THREE.Matrix4();
+  const posV = new THREE.Vector3();
+  const quat = new THREE.Quaternion();
+  const sclV = new THREE.Vector3();
+  const zeroMat = new THREE.Matrix4().makeScale(0, 0, 0);
+  const baseC = new THREE.Color();
+  const curedC = new THREE.Color();
+  const commStart = TRACE.commissioning_start_t ?? 9999;
+  const inComm = t >= commStart;
+
+  for (const actor of instancedArrayActors) {
+    const arr = actor.arr;
+    const action = arr.action || "static";
+    const dropH = arr.drop_height ?? 18.0;
+    const actT0 = arr.t_start ?? 0;
+
+    if (arr.commission_glow && actor.parts.length > 0) {
+      for (const pt of actor.parts) {
+        if (inComm) {
+          pt.mat.emissive.set(arr.glow_color || "#f59e0b");
+          pt.mat.emissiveIntensity = 0.22 + 0.22 * Math.sin(t * 7.0);
+        } else {
+          pt.mat.emissive.set(0x000000);
+          pt.mat.emissiveIntensity = 0;
+        }
+      }
+    }
+
+    if (action === "pour_rise" && actor.parts.length > 0 && arr.cured_color) {
+      const avgP = clamp((t - actT0) / Math.max(0.2, (arr.t_end ?? actT0 + 1) - actT0), 0, 1);
+      baseC.set(arr.color || "#475569");
+      curedC.set(arr.cured_color);
+      actor.parts[0].mat.color.lerpColors(baseC, curedC, clamp((avgP - 0.3) / 0.7, 0, 1));
+    }
+
+    for (let i = 0; i < actor.items.length; i++) {
+      const inst = actor.items[i];
+      const t0 = inst.t_start ?? actT0;
+      const t1 = inst.t_end ?? t0 + 0.5;
+      if (t < t0) {
+        for (const pt of actor.parts) pt.im.setMatrixAt(i, zeroMat);
+        continue;
+      }
+      const p = clamp((t - t0) / Math.max(0.01, t1 - t0), 0, 1);
+      const baseP = toThree([inst.pos[0], inst.pos[1], inst.pos[2]]);
+      const sz3 = sizeToThree(inst.size);
+      const rotZ = inst.rot_z || 0;
+      quat.setFromAxisAngle(new THREE.Vector3(0, 1, 0), rotZ);
+
+      let zOffset = 0;
+      let yScale = 1;
+      if (action === "hoist_drop") {
+        zOffset = dropH * (1 - easeOutCubic(p));
+      } else if (action === "pour_rise") {
+        yScale = 0.06 + 0.94 * easeInOutCubic(p);
+      }
+      for (const pt of actor.parts) {
+        const sc = pt.scaleFn(sz3);
+        const of = pt.offFn(sz3);
+        posV.set(baseP.x + of[0], baseP.y + of[1] * yScale + zOffset, baseP.z + of[2]);
+        sclV.set(sc[0], sc[1] * yScale, sc[2]);
+        mat4.compose(posV, quat, sclV);
+        pt.im.setMatrixAt(i, mat4);
+      }
+    }
+    for (const pt of actor.parts) pt.im.instanceMatrix.needsUpdate = true;
+  }
+}
+
+// --- Animated Roof Cutaway Planes ---
+function makeRoofTexture(labelText) {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 1024;
+  const g = c.getContext("2d");
+  g.fillStyle = "#f4f6f8";
+  g.fillRect(0, 0, 512, 1024);
+  g.strokeStyle = "rgba(100, 116, 139, 0.25)";
+  g.lineWidth = 2;
+  for (let y = 0; y <= 1024; y += 64) {
+    g.beginPath();
+    g.moveTo(0, y);
+    g.lineTo(512, y);
+    g.stroke();
+  }
+  for (let x = 0; x <= 512; x += 64) {
+    g.beginPath();
+    g.moveTo(x, 0);
+    g.lineTo(x, 1024);
+    g.stroke();
+  }
+  if (labelText) {
+    g.save();
+    g.translate(256, 512);
+    g.rotate(-Math.PI / 2);
+    g.fillStyle = "rgba(30, 72, 54, 0.80)";
+    g.font = "900 84px Inter, Arial, sans-serif";
+    g.textAlign = "center";
+    g.textBaseline = "middle";
+    g.fillText(labelText, 0, 0);
+    g.restore();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const roofActors = (TRACE.roof_cutaways || []).map((rc) => {
+  const tex = makeRoofTexture(rc.label_text || "");
+  const mat = new THREE.MeshStandardMaterial({
+    map: tex,
+    roughness: 0.72,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.96,
+    side: THREE.DoubleSide,
+  });
+  const mesh = new THREE.Mesh(UNIT_BOX, mat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+  return { rc, mat, mesh };
+});
+
+function updateRoofCutaways(t) {
+  for (const ra of roofActors) {
+    const rc = ra.rc;
+    const kfs = rc.keyframes || [];
+    if (kfs.length === 0) continue;
+    let a = kfs[0];
+    let b = kfs[0];
+    let u = 0;
+    if (t >= kfs[kfs.length - 1].t) {
+      a = b = kfs[kfs.length - 1];
+      u = 1;
+    } else {
+      for (let i = 0; i < kfs.length - 1; i++) {
+        if (t >= kfs[i].t && t <= kfs[i + 1].t) {
+          a = kfs[i];
+          b = kfs[i + 1];
+          u = easeInOutCubic((t - a.t) / Math.max(1e-5, b.t - a.t));
+          break;
+        }
+      }
+    }
+    const op = lerp(a.opacity ?? 0.96, b.opacity ?? 0.96, u);
+    const liftZ = lerp(a.lift_z ?? 0, b.lift_z ?? 0, u);
+    ra.mesh.visible = op > 0.02;
+    const baseP = toThree([rc.pos[0], rc.pos[1], rc.pos[2] + liftZ]);
+    ra.mesh.position.copy(baseP);
+    ra.mesh.scale.set(...sizeToThree(rc.size));
+    ra.mat.opacity = op;
+    ra.mat.transparent = op < 0.99;
+    ra.mat.depthWrite = op >= 0.6;
+  }
+}
+
 window.__TEXSYS_SET_TRACE_TIME = function(tSec) {
   updateCamera(tSec);
   updateMorphAndLinks(tSec);
+  updateInstancedArrays(tSec);
+  updateRoofCutaways(tSec);
   for (const pa of pipeActors) updatePipeActor(pa, tSec);
   updateExcavation(tSec);
   updateBatches(tSec);
@@ -1448,8 +1688,10 @@ window.__TEXSYS_SET_TRACE_TIME = function(tSec) {
   renderer.render(scene, camera);
 };
 
-window.__TEXSYS_SET_TRACE_TIME(0);
-window.__TEXSYS_TRACE_READY = true;
+groundTexPromise.then(() => {
+  window.__TEXSYS_SET_TRACE_TIME(0);
+  window.__TEXSYS_TRACE_READY = true;
+});
 </script>
 </body>
 </html>`;
@@ -1479,6 +1721,16 @@ async function main() {
       res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
       res.end(html);
       return;
+    }
+    if (reqUrl === "/ground-texture" && trace.ground_texture && trace.ground_texture.path) {
+      const gfile = path.resolve(String(trace.ground_texture.path));
+      if (fs.existsSync(gfile)) {
+        const ext = path.extname(gfile).toLowerCase();
+        const ctype = ext === ".jpg" || ext === ".jpeg" ? "image/jpeg" : "image/png";
+        res.writeHead(200, { "Content-Type": ctype });
+        fs.createReadStream(gfile).pipe(res);
+        return;
+      }
     }
     if (reqUrl.startsWith("/three/")) {
       const rel = path.basename(reqUrl);

@@ -1414,7 +1414,10 @@ def scene_animate_command(
   output: Annotated[Path, typer.Option("--output", "-o", help="Output .mp4 path.")] = Path("showcase.mp4"),
   mode: Annotated[
     str,
-    typer.Option("--mode", help="Animation mode: static, arch-search, detailed-design, construction-4d, or trilogy."),
+    typer.Option(
+      "--mode",
+      help="Animation mode: static, arch-search, detailed-design, construction-4d, trilogy, or colossus2-act1|act2|act3|trilogy.",
+    ),
   ] = "static",
   view: Annotated[str, typer.Option("--view", help="Primary camera mode: hero, iso, or corridor.")] = "hero",
   theme: Annotated[str, typer.Option("--theme", help="Visual theme: light or dark.")] = "light",

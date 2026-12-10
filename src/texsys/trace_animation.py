@@ -43,7 +43,17 @@ from texsys_datacenter.valuation_aidc import (
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 TRACE_RENDER_SCRIPT = REPO_ROOT / "tools" / "render_trace_headless.mjs"
-VALID_TRACE_MODES = ("static", "arch-search", "detailed-design", "construction-4d", "trilogy")
+VALID_TRACE_MODES = (
+  "static",
+  "arch-search",
+  "detailed-design",
+  "construction-4d",
+  "trilogy",
+  "colossus2-act1",
+  "colossus2-act2",
+  "colossus2-act3",
+  "colossus2-trilogy",
+)
 
 
 def _round_pt(pt: tuple[float, float, float] | list[float], ndigits: int = 3) -> list[float]:
@@ -1493,12 +1503,29 @@ def render_act_animation(
 ) -> dict[str, Any]:
   """Build and render a selected solver-driven animation act or full stitched trilogy."""
   if mode not in VALID_TRACE_MODES or mode == "static":
-    raise ProjectError(f"Unsupported trace animation mode {mode!r}; expected arch-search, detailed-design, construction-4d, or trilogy.")
+    raise ProjectError(
+      f"Unsupported trace animation mode {mode!r}; expected one of {VALID_TRACE_MODES[1:]}."
+    )
   root = Path(project_root).expanduser().resolve()
   repo_root = REPO_ROOT if (REPO_ROOT / "packages" / "aidc-vendor-pdk").is_dir() else root
 
   if mode == "trilogy":
     return render_trilogy_video(root, output_path, scene_file=scene_file, theme=theme, width=width, height=height, fps=fps)
+  if mode.startswith("colossus2-"):
+    from texsys.satellite_twin import (
+      build_colossus2_act1_search_trace,
+      build_colossus2_act2_cutaway_trace,
+      build_colossus2_act3_construction_trace,
+    )
+    if mode == "colossus2-trilogy":
+      return render_colossus2_trilogy_video(repo_root, output_path, theme=theme, width=width, height=height, fps=fps)
+    if mode == "colossus2-act1":
+      trace = build_colossus2_act1_search_trace(repo_root, theme=theme, fps=fps)
+    elif mode == "colossus2-act2":
+      trace = build_colossus2_act2_cutaway_trace(repo_root, theme=theme, fps=fps)
+    else:
+      trace = build_colossus2_act3_construction_trace(repo_root, theme=theme, fps=fps)
+    return render_trace_video(trace, output_path, width=width, height=height, fps=fps)
   if mode == "arch-search":
     trace = build_architecture_search_trace(repo_root, theme=theme, fps=fps)
   elif mode == "detailed-design":
@@ -1506,6 +1533,60 @@ def render_act_animation(
   else:
     trace = build_construction_4d_trace(root, scene_file=scene_file, theme=theme, fps=fps)
   return render_trace_video(trace, output_path, width=width, height=height, fps=fps)
+
+
+def render_colossus2_trilogy_video(
+  repo_root: Path | str,
+  output_path: Path | str,
+  *,
+  theme: str = "light",
+  width: int = 1920,
+  height: int = 1080,
+  fps: int = 24,
+) -> dict[str, Any]:
+  """Render all 3 Colossus 2 Memphis satellite-grounded acts and stitch into one MP4."""
+  from texsys.satellite_twin import (
+    build_colossus2_act1_search_trace,
+    build_colossus2_act2_cutaway_trace,
+    build_colossus2_act3_construction_trace,
+  )
+
+  ffmpeg_bin = shutil.which("ffmpeg")
+  if not ffmpeg_bin:
+    raise ProjectError("ffmpeg executable not found on PATH.")
+  root = Path(repo_root).expanduser().resolve()
+  out = Path(output_path).expanduser().resolve()
+  out.parent.mkdir(parents=True, exist_ok=True)
+  with tempfile.TemporaryDirectory(prefix="texsys-colossus2-") as tmp_dir:
+    tmp = Path(tmp_dir)
+    a1 = tmp / "c2-act1.mp4"
+    a2 = tmp / "c2-act2.mp4"
+    a3 = tmp / "c2-act3.mp4"
+    r1 = render_trace_video(build_colossus2_act1_search_trace(root, theme=theme, fps=fps), a1, width=width, height=height, fps=fps)
+    r2 = render_trace_video(build_colossus2_act2_cutaway_trace(root, theme=theme, fps=fps), a2, width=width, height=height, fps=fps)
+    r3 = render_trace_video(build_colossus2_act3_construction_trace(root, theme=theme, fps=fps), a3, width=width, height=height, fps=fps)
+    concat_txt = tmp / "c2.txt"
+    concat_txt.write_text(f"file '{a1.as_posix()}'\nfile '{a2.as_posix()}'\nfile '{a3.as_posix()}'\n", encoding="utf-8")
+    proc = subprocess.run(
+      [
+        ffmpeg_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+        "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(out),
+      ],
+      capture_output=True, text=True, check=False, timeout=240,
+    )
+    if proc.returncode != 0 or not out.is_file():
+      raise ProjectError(f"ffmpeg colossus2 stitch failed: {proc.stderr.strip()}")
+  total_frames = int(r1["frames"]) + int(r2["frames"]) + int(r3["frames"])
+  return {
+    "schema_version": 1,
+    "mode": "colossus2-trilogy",
+    "frames": total_frames,
+    "fps": fps,
+    "duration_sec": round(total_frames / max(1, fps), 2),
+    "output_path": str(out),
+    "bytes": out.stat().st_size,
+    "acts": [r1, r2, r3],
+  }
 
 
 def render_trilogy_video(
