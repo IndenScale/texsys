@@ -4,6 +4,14 @@
 >
 > 本地实现与执行证据，不代表已发布产品或真实工程接受。当前范围见 [范围契约](scope.md)，完整目标与新增闭环验收见 [工程 POC 仪表盘](engineering-poc.md)。历史验证保留原日期，不自动覆盖后续版本。
 
+## 工程诊断可视化闭环与 Harbor 8 题多模型实测（2026-12-10）
+
+在 Harbor 评测底座之上，补齐「无头三维渲染 + 多模态智能体视觉通道 + Studio 诊断透视」与多模型实测榜单：
+
+- **无头工程诊断可视化与过程回放**：新增 [visual_diagnostics.py](../src/texsys/visual_diagnostics.py) 与 [render_scene_headless.mjs](../tools/render_scene_headless.mjs)，支持基于 `derived-design.json`、六域签核研究与 `.usda` 生成半透明建筑外壳、专业分色管综、红色碰撞/违例标注与工程审计 HUD 卡片（支持 `light`/`dark` 主题、`composite`/`iso`/`top`/`front`/`closeup` 视角及修复前后对比增量）；提供 `texsys scene render` / `texsys scene replay` CLI（H.264 MP4 回放）与第 25 项 MCP 工具 `texsys_render_diagnostic_view`（向多模态智能体同时返回 JSON 摘要与 PNG 图像附件）。
+- **Tex Studio 场景诊断透视模式**：在 [ScenePreview.tsx](../src/texsys/assets/studio/ScenePreview.tsx) 工具栏加入「诊断透视」与「下一处违例」跳转并完成 `desktop/build/darwin-arm64/Tex Studio.app` 重新打包（i18n 128 个源文件及 45 项桌面宿主测试全部通过）。
+- **Harbor 8 题多模型实测**：新增 [run_eval.py](../benchmarks/harbor/run_eval.py) 并完成跨后端实测（结果见 [2026-12-10 实测榜单](../benchmarks/harbor/results/2026-12-10-eval/leaderboard.md)）：`oracle` **8/8（100.0%）**、`baseline` **0/8（0.0%）**、`kimi` **8/8（100.0%，均分 85.05，且 `t06` 取得 84.62）**、`codex` **7/8（87.5%，`t05` 180s 超时）**、本地 `DSH + Qwen3.8-Flash-Next-NVFP4`（`http://127.0.0.1:8000/v1`）**4/8（50.0%，通过 `t01`、`t03`、`t07` 六域签核与 `t08` UNSAT 核诊断）**；宿主机 `claude`（`deepseek-v4-flash[1m]` 返回 `api_error`）与 `gemini`（个人版 Gemini Code Assist CLI 停服）受宿主环境限制未纳入有效得分。
+
 ## Harbor / Terminal-Bench 无界面评测环境与防作弊种子任务矩阵（2026-12-10）
 
 依据 [ADR-0045](adr/0045-harbor-terminal-bench-eval-environment.md)，建立面向 AI Lab 与公开评测的 Harbor / Terminal-Bench 1.0 离线环境底座与首批 **8 项跨尺度 AIDC 种子任务**（`L1` 故障修复、`L2` 跨专业 ECO 变更与六域签核封存、`L3` 五维工程价值帕累托优化、`L5` 只读设计源不可满足冲突核诊断）：

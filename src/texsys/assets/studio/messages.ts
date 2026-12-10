@@ -2657,4 +2657,6 @@ export const englishMessages: Record<string, string> = {
     "Open a folder containing a Texsys project or launch.json to run physical verification (DRC / LVS / RC), PEX extraction, and simulation.",
   "打开工程后将自动发现物理验证、PEX 与仿真配置，并兼容标准 .vscode/launch.json。":
     "Automatic verification, PEX, and simulation configs are discovered on open, with full .vscode/launch.json compatibility.",
+  诊断透视: "Diagnostic X-Ray",
+  "下一处违例 ({0})": "Next Violation ({0})",
 };

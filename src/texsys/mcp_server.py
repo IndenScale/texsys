@@ -7,6 +7,7 @@ and PEX status) to Antigravity IDE, VS Code, Claude Code, and Tex Studio agents.
 
 from __future__ import annotations
 
+import base64
 import json
 import os
 from pathlib import Path
@@ -391,6 +392,44 @@ def _tool_definitions() -> list[dict[str, Any]]:
         "additionalProperties": False,
       },
     },
+    {
+      "name": "texsys_render_diagnostic_view",
+      "description": "Render a headless 3D diagnostic scene with translucent architectural shell, discipline color-coding, clash/violation highlights, and engineering audit HUD to PNG or SVG; returns diagnostic JSON plus inline image attachment for multimodal inspection.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "view": {
+            "type": "string",
+            "enum": ["iso", "top", "front", "closeup", "composite"],
+            "description": "Camera/viewport layout (default: composite).",
+          },
+          "theme": {
+            "type": "string",
+            "enum": ["light", "dark"],
+            "description": "Visual theme (default: light).",
+          },
+          "format": {
+            "type": "string",
+            "enum": ["png", "svg"],
+            "description": "Output format (default: png).",
+          },
+          "include_image": {
+            "type": "boolean",
+            "description": "Attach base64 PNG image content block in MCP response when format=png (default: true).",
+          },
+          "scene_file": {
+            "type": "string",
+            "description": "Optional relative .usda/.usd scene path inside workspace.",
+          },
+          "output_path": {
+            "type": "string",
+            "description": "Optional project-relative output path inside the authorized workspace.",
+          },
+        },
+        "additionalProperties": False,
+      },
+    },
   ]
 
 
@@ -726,6 +765,46 @@ class TexsysMcpServer:
         dry_run=bool(arguments.get("dry_run", False)),
       )
 
+    if name == "texsys_render_diagnostic_view":
+      from texsys.visual_diagnostics import render_diagnostic_view
+
+      view = str(arguments.get("view") or "composite").strip().lower()
+      theme = str(arguments.get("theme") or "light").strip().lower()
+      fmt = str(arguments.get("format") or "png").strip().lower()
+      include_image = bool(arguments.get("include_image", True))
+      scene_file = arguments.get("scene_file")
+      raw_out = arguments.get("output_path")
+      resolved_out: Path | None = None
+      if isinstance(raw_out, str) and raw_out.strip():
+        cand = Path(raw_out.strip())
+        if cand.is_absolute():
+          cand = cand.resolve()
+        else:
+          cand = (target_root / cand).resolve()
+        if not cand.is_relative_to(target_root):
+          raise ProjectError("output_path must reside inside the authorized project root.")
+        resolved_out = cand
+
+      summary = render_diagnostic_view(
+        target_root,
+        output_path=resolved_out,
+        view=view,
+        theme=theme,
+        fmt=fmt,
+        scene_file=str(scene_file) if isinstance(scene_file, str) and scene_file.strip() else None,
+      )
+      if include_image and fmt == "png":
+        img_path = Path(summary["output_path"])
+        if img_path.is_file():
+          b64 = base64.b64encode(img_path.read_bytes()).decode("ascii")
+          return {
+            "_mcp_content": [
+              {"type": "text", "text": json.dumps(summary, ensure_ascii=False, indent=2)},
+              {"type": "image", "data": b64, "mimeType": "image/png"},
+            ]
+          }
+      return summary
+
     raise KeyError(f"Unknown MCP tool: {name}")
 
   def _list_resources(self) -> list[dict[str, Any]]:
@@ -898,8 +977,12 @@ class TexsysMcpServer:
         arguments = params.get("arguments") if isinstance(params.get("arguments"), dict) else {}
         try:
           payload = self._call_tool(tool_name, arguments)
+          if isinstance(payload, dict) and isinstance(payload.get("_mcp_content"), list):
+            content_blocks = payload["_mcp_content"]
+          else:
+            content_blocks = [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, indent=2)}]
           result = {
-            "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, indent=2)}],
+            "content": content_blocks,
             "isError": False,
           }
         except (ProjectError, ValueError, OSError) as tool_error:

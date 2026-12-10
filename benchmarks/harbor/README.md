@@ -73,3 +73,16 @@ podman run --rm --network=none \
   texsys-harbor-t01:test \
   bash -c "mkdir -p /logs/verifier && bash /solution/solve.sh && bash /tests/test.sh && cat /logs/verifier/reward.txt"
 ```
+
+### 4. 多模型实测与工程诊断可视化出图
+
+```bash
+# 运行基线、Oracle 与 DSH 本地模型（http://127.0.0.1:8000/v1 · Qwen3.8-Flash-Next-NVFP4）
+uv run --locked python benchmarks/harbor/run_eval.py --agent baseline --agent oracle --agent dsh --compile-replays
+
+# 单独渲染任意工程的 1080p 诊断视图与前后对比 MP4 回放
+uv run --locked texsys scene render . --view composite --format png
+uv run --locked texsys scene replay <frames_dir> -o replay.mp4
+```
+
+2026-12-10 首轮 8 题实测榜单与分题诊断结果归档于 [leaderboard.md](results/2026-12-10-eval/leaderboard.md)（`kimi` 8/8、`codex` 7/8、本地 `DSH + Qwen3.8-Flash-Next-NVFP4` 4/8、`oracle` 8/8、`baseline` 0/8）。

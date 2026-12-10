@@ -497,6 +497,8 @@ export function ScenePreview({
   const [overlayFieldId, setOverlayFieldId] = useState("");
   const [overlayTimeIndex, setOverlayTimeIndex] = useState(0);
   const [overlayPlaying, setOverlayPlaying] = useState(false);
+  const [diagnosticXray, setDiagnosticXray] = useState(false);
+  const [violationCursor, setViolationCursor] = useState(0);
 
   const caeOverlay = scene?.cae_overlay;
   const caeFieldList = useMemo(
@@ -507,6 +509,14 @@ export function ScenePreview({
     overlayFieldId && caeOverlay ? caeOverlay.fields[overlayFieldId] : undefined;
   const caeTimestamps = caeOverlay?.timestamps_s ?? [];
 
+  const violatingIds = useMemo(() => {
+    if (!objects || !caeOverlay?.diagnostics_by_prim) return [];
+    const byPrim = caeOverlay.diagnostics_by_prim;
+    return objects
+      .filter((obj) => (byPrim[obj.prim_path]?.length ?? 0) > 0)
+      .map((obj) => obj.id);
+  }, [objects, caeOverlay]);
+
   useEffect(() => {
     if (!overlayPlaying || !activeCaeField?.transient || caeTimestamps.length <= 1) return;
     const timer = window.setInterval(() => {
@@ -516,24 +526,67 @@ export function ScenePreview({
   }, [overlayPlaying, activeCaeField, caeTimestamps.length]);
 
   const { overlayColors, effectiveGhost } = useMemo(() => {
-    if (!activeCaeField || !caeOverlay || !objects) {
-      return { overlayColors: undefined, effectiveGhost: ghost };
-    }
-    const [lo, hi] = activeCaeField.range;
-    const span = hi - lo > 1e-12 ? hi - lo : 1;
-    const colors = new Map<string, Point3>();
+    if (!objects) return { overlayColors: undefined, effectiveGhost: ghost };
     const nextGhost = new Set(ghost);
-    for (const obj of objects) {
-      const binding = caeOverlay.bindings[obj.prim_path];
-      const val = bindingScalarAt(binding, activeCaeField.id, overlayTimeIndex);
-      if (val !== undefined) {
-        colors.set(obj.id, sampleColormap(activeCaeField.colormap, (val - lo) / span));
-      } else {
-        nextGhost.add(obj.id);
+    const colors = new Map<string, Point3>();
+    let hasColors = false;
+
+    if (activeCaeField && caeOverlay) {
+      const [lo, hi] = activeCaeField.range;
+      const span = hi - lo > 1e-12 ? hi - lo : 1;
+      hasColors = true;
+      for (const obj of objects) {
+        const binding = caeOverlay.bindings[obj.prim_path];
+        const val = bindingScalarAt(binding, activeCaeField.id, overlayTimeIndex);
+        if (val !== undefined) {
+          colors.set(obj.id, sampleColormap(activeCaeField.colormap, (val - lo) / span));
+        } else {
+          nextGhost.add(obj.id);
+        }
       }
     }
-    return { overlayColors: colors, effectiveGhost: nextGhost };
-  }, [activeCaeField, caeOverlay, objects, overlayTimeIndex, ghost]);
+
+    if (diagnosticXray) {
+      const byPrim = caeOverlay?.diagnostics_by_prim ?? {};
+      for (const obj of objects) {
+        const diags = byPrim[obj.prim_path] ?? [];
+        if (diags.length > 0) {
+          hasColors = true;
+          const isWarn = diags.every(
+            (d) => String(d.severity ?? "").toLowerCase() === "warning",
+          );
+          colors.set(obj.id, isWarn ? [0.92, 0.58, 0.08] : [0.89, 0.22, 0.24]);
+          nextGhost.delete(obj.id);
+          continue;
+        }
+        const disc = String(obj.facets?.discipline ?? "").toLowerCase();
+        const role = String(obj.facets?.role ?? "").toLowerCase();
+        if (
+          disc === "architecture" ||
+          disc === "structure" ||
+          ["wall", "slab", "roof", "floor", "ceiling", "column", "shell"].includes(role)
+        ) {
+          nextGhost.add(obj.id);
+        }
+      }
+    }
+
+    return { overlayColors: hasColors ? colors : undefined, effectiveGhost: nextGhost };
+  }, [activeCaeField, caeOverlay, objects, overlayTimeIndex, ghost, diagnosticXray]);
+
+  const focusNextViolation = useCallback(() => {
+    if (!violatingIds.length) return;
+    const idx = violationCursor % violatingIds.length;
+    const targetId = violatingIds[idx];
+    setViolationCursor((idx + 1) % violatingIds.length);
+    setDiagnosticXray(true);
+    changeInspection({
+      ...inspection,
+      selected: [targetId],
+      following: pinned.includes(targetId) ? [] : [targetId],
+    });
+    renderer.current?.fit([targetId]);
+  }, [violatingIds, violationCursor, changeInspection, inspection, pinned]);
 
   useEffect(() => {
     const onFocusPrim = (event: Event) => {
@@ -807,6 +860,23 @@ export function ScenePreview({
             focusViewport();
           }}
         />
+        <EditorActionButton
+          label={t("诊断透视")}
+          icon="layers"
+          disabled={!hasObjects}
+          aria-pressed={diagnosticXray}
+          onClick={() => {
+            setDiagnosticXray((prev) => !prev);
+            focusViewport();
+          }}
+        />
+        {violatingIds.length > 0 && (
+          <EditorActionButton
+            label={t("下一处违例 ({0})", String(violatingIds.length))}
+            icon="shield-alert"
+            onClick={focusNextViolation}
+          />
+        )}
         {toggleMaximized && (
           <EditorActionButton
             label={t(maximized ? "退出场景全屏" : "场景全屏")}

@@ -70,3 +70,10 @@ output/playwright/
 # TexSys VitePress 独立文档站缓存与构建输出
 docs-site/.vitepress/cache/
 docs-site/.vitepress/dist/
+
+# Harbor 本地评测原始日志、临时分片目录与 MP4/PNG 大文件（保留汇总榜单）
+benchmarks/harbor/results/*
+!benchmarks/harbor/results/2026-12-10-eval/
+benchmarks/harbor/results/2026-12-10-eval/*
+!benchmarks/harbor/results/2026-12-10-eval/leaderboard.json
+!benchmarks/harbor/results/2026-12-10-eval/leaderboard.md

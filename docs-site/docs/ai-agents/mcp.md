@@ -1,6 +1,6 @@
 ---
 title: MCP Server 与智能体协作
-description: 在 Antigravity IDE、VS Code、Claude Code 与 Tex Studio 中启用标准 stdio MCP 服务，让 AI 通过 24 项确定性工程工具安全协作改图。
+description: 在 Antigravity IDE、VS Code、Claude Code 与 Tex Studio 中启用标准 stdio MCP 服务，让 AI 通过 25 项确定性工程工具安全协作改图。
 related:
   - title: 快速入门：AI 智能体（MCP）
     desc: 几步完成配置，并直接复制 3 条安全有效的工程问答指令上手试用。
@@ -78,7 +78,7 @@ uv run --locked texsys ide sync --vscode --mcp -p <项目目录>
 3. **确认无误后落盘写入**：在对话框回复确认应用。智能体调用 `texsys_design_apply` 时，内核会自动校验目标文件在你审阅期间没有被其他人改过，确认无漂移才写入 `src/` 源文件。
 4. **立刻重检并看语义差异**：智能体继续调用 `texsys_run_task` 与 `texsys_semantic_diff`，让你在 `git diff` 之上核对最终指标变化。
 
-## 暴露的 24 个确定性工程工具
+## 暴露的 25 个确定性工程工具
 
 以下名称与用途按当前 `src/texsys/mcp_server.py` 的 `_tool_definitions` 与 `_call_tool` 注册实现核对：
 
@@ -108,6 +108,7 @@ uv run --locked texsys ide sync --vscode --mcp -p <项目目录>
 | `texsys_package_add`            | 声明并锁定能力包依赖    | 向 `texsys.toml` 添加本地或包源依赖并确定性更新 `texsys.lock`                                              |
 | `texsys_spec_read`              | 读取受控工程规范 JSON   | 读取 `derived-design`、`cost-quota`、`rule-profile`、`requirements`、`signoff-deck` 及其 SHA-256 摘要      |
 | `texsys_spec_write`             | 受摘要与 Schema 保护写  | 校验规范 Schema 与 `expected_digest` 乐观锁后原子写入工程 JSON 规范（支持 `dry_run` 预览）                 |
+| `texsys_render_diagnostic_view` | 无头渲染 3D 诊断视图    | 渲染半透明建筑壳 + 分色管综 + 违例高亮与 HUD 审计卡片（PNG/SVG），向多模态智能体返回结构化摘要与图像附件 |
 
 `texsys_design_plan`／`texsys_design_apply` 与 `texsys_design_apply_and_check` 是两类编辑入口：前者要求计划摘要，后者用 `dry_run` 控制预览或写入。实际使用时应先预览，再执行写入，避免把工具调用成功误当作工程通过。
 
