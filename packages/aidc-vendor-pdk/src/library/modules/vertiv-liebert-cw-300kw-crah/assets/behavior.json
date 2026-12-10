@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "vertiv-liebert-cw-300kw-crah",
+  "parameters": {
+    "sensible_cooling_kw": "kW",
+    "nominal_airflow_cfm": "CFM",
+    "operating_mass_kg": "kg"
+  },
+  "method": "依据三风机变频 EC 风量立方律与供水温度（10/14/18°C）建立风冷残热显冷量与水流量模型。",
+  "limitations": "回风按 32°C 干球、露点以下无凝结工况标定；超出 10–18°C 供水返回 indeterminate。"
+}

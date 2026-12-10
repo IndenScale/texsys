@@ -1,0 +1,54 @@
+schema_version = 1
+name = "Tesla Megapack 2 XL 电网级储能系统 (3.9 MWh / 1.9 MW 2h)"
+version = "0.1.0"
+entry = "tesla-megapack-2xl-bess.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "Tesla Megapack 2 XL Public Envelope"
+fidelity = "底座基台、4舱白色电池门板+逆变器舱与顶置一体热管理机罩"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Megapack 2 XL 功能符号"
+fidelity = "双向中压接口、辅助供电与 BMS 信号"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "Tesla Megapack 2 XL Spec Sheet"
+fidelity = "包络 8.80x1.65x2.79m、质量 38.1t"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Megapack 2 XL Performance Model"
+fidelity = "不同倍率与环境温度下输出降容及辅冷功耗"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "Megapack 2 XL RTE & Derate Curve"
+fidelity = "二维 (c_rate, ambient_c) 查表"
+
+[port_bindings.ac_bi_port]
+geometry = "/Module/Ports/ac_bi_port"
+symbol = "port-ac_bi_port"
+
+[port_bindings.aux_power_in]
+geometry = "/Module/Ports/aux_power_in"
+symbol = "port-aux_power_in"
+
+[port_bindings.air_in]
+geometry = "/Module/Ports/air_in"
+symbol = "port-air_in"
+
+[port_bindings.air_out]
+geometry = "/Module/Ports/air_out"
+symbol = "port-air_out"
+
+[port_bindings.bms_ctrl]
+geometry = "/Module/Ports/bms_ctrl"
+symbol = "port-bms_ctrl"

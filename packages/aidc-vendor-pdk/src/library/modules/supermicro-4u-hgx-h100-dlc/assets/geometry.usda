@@ -1,0 +1,226 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    def Scope "Geometry"
+    {
+        def Cube "Chassis4U"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.21, 0.26)]
+            double size = 1
+            double3 xformOp:scale = (0.449, 0.791, 0.174)
+            double3 xformOp:translate = (0.2245, 0.4195, 0.087)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "FrontAccentBezel"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.44, 0.72)]
+            double size = 1
+            double3 xformOp:scale = (0.425, 0.02, 0.018)
+            double3 xformOp:translate = (0.2245, 0.01, 0.155)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "RearOsfpIoCage"
+        {
+            color3f[] primvars:displayColor = [(0.26, 0.31, 0.38)]
+            double size = 1
+            double3 xformOp:scale = (0.287, 0.072, 0.06)
+            double3 xformOp:translate = (0.1615, 0.856, 0.132)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupplyPort"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.0720
+            double radius = 0.0180
+            double3 xformOp:translate = (0.352, 0.856, 0.125)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcReturnPort"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.0720
+            double radius = 0.0180
+            double3 xformOp:translate = (0.408, 0.856, 0.125)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "NvmeBay_0"
+        {
+            color3f[] primvars:displayColor = [(0.36, 0.41, 0.47)]
+            double size = 1
+            double3 xformOp:scale = (0.042, 0.016, 0.124)
+            double3 xformOp:translate = (0.045, 0.012, 0.076)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NvmeBay_1"
+        {
+            color3f[] primvars:displayColor = [(0.36, 0.41, 0.47)]
+            double size = 1
+            double3 xformOp:scale = (0.042, 0.016, 0.124)
+            double3 xformOp:translate = (0.095, 0.012, 0.076)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NvmeBay_2"
+        {
+            color3f[] primvars:displayColor = [(0.36, 0.41, 0.47)]
+            double size = 1
+            double3 xformOp:scale = (0.042, 0.016, 0.124)
+            double3 xformOp:translate = (0.145, 0.012, 0.076)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NvmeBay_3"
+        {
+            color3f[] primvars:displayColor = [(0.36, 0.41, 0.47)]
+            double size = 1
+            double3 xformOp:scale = (0.042, 0.016, 0.124)
+            double3 xformOp:translate = (0.195, 0.012, 0.076)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NvmeBay_4"
+        {
+            color3f[] primvars:displayColor = [(0.36, 0.41, 0.47)]
+            double size = 1
+            double3 xformOp:scale = (0.042, 0.016, 0.124)
+            double3 xformOp:translate = (0.245, 0.012, 0.076)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NvmeBay_5"
+        {
+            color3f[] primvars:displayColor = [(0.36, 0.41, 0.47)]
+            double size = 1
+            double3 xformOp:scale = (0.042, 0.016, 0.124)
+            double3 xformOp:translate = (0.295, 0.012, 0.076)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NvmeBay_6"
+        {
+            color3f[] primvars:displayColor = [(0.36, 0.41, 0.47)]
+            double size = 1
+            double3 xformOp:scale = (0.042, 0.016, 0.124)
+            double3 xformOp:translate = (0.345, 0.012, 0.076)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NvmeBay_7"
+        {
+            color3f[] primvars:displayColor = [(0.36, 0.41, 0.47)]
+            double size = 1
+            double3 xformOp:scale = (0.042, 0.016, 0.124)
+            double3 xformOp:translate = (0.395, 0.012, 0.076)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PsuHotSwap_0"
+        {
+            color3f[] primvars:displayColor = [(0.32, 0.36, 0.42)]
+            double size = 1
+            double3 xformOp:scale = (0.062, 0.075, 0.078)
+            double3 xformOp:translate = (0.051, 0.8575, 0.053)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PsuHotSwap_1"
+        {
+            color3f[] primvars:displayColor = [(0.32, 0.36, 0.42)]
+            double size = 1
+            double3 xformOp:scale = (0.062, 0.075, 0.078)
+            double3 xformOp:translate = (0.123, 0.8575, 0.053)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PsuHotSwap_2"
+        {
+            color3f[] primvars:displayColor = [(0.32, 0.36, 0.42)]
+            double size = 1
+            double3 xformOp:scale = (0.062, 0.075, 0.078)
+            double3 xformOp:translate = (0.195, 0.8575, 0.053)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PsuHotSwap_3"
+        {
+            color3f[] primvars:displayColor = [(0.32, 0.36, 0.42)]
+            double size = 1
+            double3 xformOp:scale = (0.062, 0.075, 0.078)
+            double3 xformOp:translate = (0.267, 0.8575, 0.053)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "power_a"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.09, 0.895, 0.053)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_b"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.24, 0.895, 0.053)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "tcs_supply"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.352, 0.895, 0.125)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "tcs_return"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.408, 0.895, 0.125)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_in"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (0.224, 0, 0.087)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.224, 0.895, 0.087)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fabric_ew"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.16, 0.895, 0.132)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "oob_mgmt"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.28, 0.895, 0.132)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

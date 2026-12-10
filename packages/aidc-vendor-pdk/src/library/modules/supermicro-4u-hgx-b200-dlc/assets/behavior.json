@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "supermicro-4u-hgx-b200-dlc",
+  "parameters": {
+    "rated_power_kw": "kW",
+    "liquid_capture_ratio": "1",
+    "net_mass_kg": "kg"
+  },
+  "method": "建立 4U 8-GPU 服务器在不同算力负荷与供液温度下的整机功耗、冷板/残余风冷热分配及支路 QDC 流量-压降模型。",
+  "limitations": "最高供液温度受限于 45°C；超温查表严格返回 indeterminate。"
+}

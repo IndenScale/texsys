@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "solar-smt130-16500kw-60hz",
+  "state": "calibrated-reference",
+  "source": "Solar Turbines Titan 130 / SMT-130 public datasheet (16.5 MWe, 35.8% LHV eff)",
+  "uncertainty_pct": 4.0,
+  "operating_envelope": {
+    "rated_kw": 16500.0,
+    "frequency_hz": 60.0,
+    "min_stable_load": 0.4
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ]
+    }
+  ],
+  "outputs": {
+    "electric_output_kw": {
+      "unit": "kW",
+      "min_bound": 6000.0,
+      "values": [
+        6600.0,
+        9900.0,
+        13200.0,
+        16500.0
+      ]
+    },
+    "natural_gas_mmbtu_h": {
+      "unit": "MMBtu/h",
+      "min_bound": 50.0,
+      "values": [
+        78.5,
+        106.8,
+        132.4,
+        157.1
+      ]
+    },
+    "heat_rate_kj_kwh": {
+      "unit": "kJ/kWh",
+      "min_bound": 9500.0,
+      "values": [
+        12540.0,
+        11380.0,
+        10580.0,
+        10050.0
+      ]
+    },
+    "exhaust_temp_c": {
+      "unit": "degC",
+      "min_bound": 380.0,
+      "values": [
+        438.0,
+        462.0,
+        486.0,
+        508.0
+      ]
+    }
+  },
+  "limitations": "仅限 40–100% 稳定发电区间；低于 40% 将触发部分负荷熄火保护并严格返回 indeterminate。"
+}

@@ -1,0 +1,54 @@
+schema_version = 1
+name = "Solar Turbines SMT-130 移动式燃气轮机发电机组 (16.5 MW)"
+version = "0.1.0"
+entry = "solar-smt130-mobile-turbine.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "Solar Turbines SMT-130 Dimension Sheet (27.74x3.05x5.75 m)"
+fidelity = "双半挂拖车底座、高耸进气滤室、Titan 130 黄色主机罩与排烟筒"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Solar SMT-130 功能符号"
+fidelity = "13.8kV 电能输出、天然气进气、排烟与启动信号锚点"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "Solar SMT-130 Public Spec Sheet"
+fidelity = "外形包络、108.5t 总重及检修净空"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Solar Titan 130 Performance Reference"
+fidelity = "40-100% 负荷热耗与耗气稳态行为契约"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "Solar Titan 130 Efficiency Curve"
+fidelity = "一维 load_fraction 稳态发热/发电/耗气查表"
+
+[port_bindings.power_out]
+geometry = "/Module/Ports/power_out"
+symbol = "port-power_out"
+
+[port_bindings.gas_in]
+geometry = "/Module/Ports/gas_in"
+symbol = "port-gas_in"
+
+[port_bindings.exhaust_out]
+geometry = "/Module/Ports/exhaust_out"
+symbol = "port-exhaust_out"
+
+[port_bindings.air_in]
+geometry = "/Module/Ports/air_in"
+symbol = "port-air_in"
+
+[port_bindings.start_cmd]
+geometry = "/Module/Ports/start_cmd"
+symbol = "port-start_cmd"

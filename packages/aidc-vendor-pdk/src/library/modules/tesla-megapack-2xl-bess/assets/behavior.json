@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "tesla-megapack-2xl-2h",
+  "parameters": {
+    "usable_energy_mwh": "MWh",
+    "rated_ac_power_kw": "kW",
+    "round_trip_eff_pct": "%",
+    "operating_mass_kg": "kg"
+  },
+  "method": "依据 2h/4h 充放电倍率与环境干球温度建立交流侧充放电功率、往返效率与热管理辅助功耗查表。",
+  "limitations": "45°C 以上高温段按逆变器热降容计算；不含 UL9540A 单元间距防火隔墙约束。"
+}

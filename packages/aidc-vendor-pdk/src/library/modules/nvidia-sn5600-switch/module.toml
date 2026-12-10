@@ -1,0 +1,62 @@
+schema_version = 1
+name = "NVIDIA Spectrum-4 SN5600 2U 64×800G 以太网交换机 (51.2 Tbps)"
+version = "0.1.0"
+entry = "nvidia-sn5600-switch.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "NVIDIA SN5600 2U Envelope (438x720x88mm)"
+fidelity = "前4组16口800G OSFP笼子、绿色前饰条与后置双电源+4热插拔风扇模块"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "NVIDIA SN5600 功能符号"
+fidelity = "64x800G 分组端口、双电口与 OOB"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "NVIDIA SN5600 Public Spec"
+fidelity = "精确 2U 包络 438x720x88mm 与 23.5 kg"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "NVIDIA SN5600 Power Behavior"
+fidelity = "无源铜缆 vs 800G 光模块散热增量模型"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "NVIDIA SN5600 Power Curve"
+fidelity = "二维 (active_port_fraction, optical_transceiver_ratio) 查表"
+
+[port_bindings.power_a]
+geometry = "/Module/Ports/power_a"
+symbol = "port-power_a"
+
+[port_bindings.power_b]
+geometry = "/Module/Ports/power_b"
+symbol = "port-power_b"
+
+[port_bindings.air_in]
+geometry = "/Module/Ports/air_in"
+symbol = "port-air_in"
+
+[port_bindings.air_out]
+geometry = "/Module/Ports/air_out"
+symbol = "port-air_out"
+
+[port_bindings.osfp_800g_bank_a]
+geometry = "/Module/Ports/osfp_800g_bank_a"
+symbol = "port-osfp_800g_bank_a"
+
+[port_bindings.osfp_800g_bank_b]
+geometry = "/Module/Ports/osfp_800g_bank_b"
+symbol = "port-osfp_800g_bank_b"
+
+[port_bindings.oob_mgmt]
+geometry = "/Module/Ports/oob_mgmt"
+symbol = "port-oob_mgmt"

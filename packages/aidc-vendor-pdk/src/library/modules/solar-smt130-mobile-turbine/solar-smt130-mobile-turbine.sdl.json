@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "root": "SolarSmt130Turbine",
+  "components": {
+    "SolarSmt130Turbine": {
+      "ports": {
+        "power_out": {
+          "direction": "out",
+          "kind": "mv-power",
+          "max_connections": 1
+        },
+        "gas_in": {
+          "direction": "in",
+          "kind": "natural-gas",
+          "max_connections": 1
+        },
+        "exhaust_out": {
+          "direction": "out",
+          "kind": "flue-gas",
+          "max_connections": 1
+        },
+        "air_in": {
+          "direction": "in",
+          "kind": "ambient-air",
+          "max_connections": 1
+        },
+        "start_cmd": {
+          "direction": "in",
+          "kind": "control-signal",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "Solar Turbines SMT-130 Mobile Turbomachinery Specification Sheet",
+        "parameters": {
+          "continuous_power_kw": {
+            "value": 16500.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "Solar Turbines SMT-130 (Titan 130): ~16.5 MWe ISO"
+          },
+          "heat_rate_100pct_kj_kwh": {
+            "value": 10050.0,
+            "unit": "kJ/kWh",
+            "state": "known",
+            "source": "Solar Titan 130 35.8% simple-cycle LHV electrical efficiency"
+          },
+          "fuel_gas_mmbtu_h": {
+            "value": 157.1,
+            "unit": "MMBtu/h",
+            "state": "known",
+            "source": "16,500 kW at ~10,050 kJ/kWh thermal input"
+          },
+          "operating_mass_kg": {
+            "value": 108500.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "SMT-130 dual trailer + air filter (48.5t + 55.5t + 4.5t)"
+          }
+        }
+      }
+    }
+  }
+}

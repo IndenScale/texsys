@@ -1,0 +1,176 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    def Scope "Geometry"
+    {
+        def Cube "ConcretePlinth"
+        {
+            color3f[] primvars:displayColor = [(0.62, 0.65, 0.7)]
+            double size = 1
+            double3 xformOp:scale = (8.8, 1.65, 0.2)
+            double3 xformOp:translate = (4.4, 0.825, 0.1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "StructuralCore"
+        {
+            color3f[] primvars:displayColor = [(0.14, 0.17, 0.21)]
+            double size = 1
+            double3 xformOp:scale = (8.64, 1.57, 2.13)
+            double3 xformOp:translate = (4.4, 0.825, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "TopThermalHood"
+        {
+            color3f[] primvars:displayColor = [(0.2, 0.24, 0.29)]
+            double size = 1
+            double3 xformOp:scale = (8.52, 1.49, 0.44)
+            double3 xformOp:translate = (4.4, 0.825, 2.57)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "MvTerminationBox"
+        {
+            color3f[] primvars:displayColor = [(0.3, 0.34, 0.4)]
+            double size = 1
+            double3 xformOp:scale = (0.075, 1.37, 1.98)
+            double3 xformOp:translate = (8.7625, 0.825, 1.27)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BatteryBayFront_0"
+        {
+            color3f[] primvars:displayColor = [(0.94, 0.96, 0.98)]
+            double size = 1
+            double3 xformOp:scale = (1.66, 0.036, 2.05)
+            double3 xformOp:translate = (0.99, 0.018, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BatteryBayRear_0"
+        {
+            color3f[] primvars:displayColor = [(0.94, 0.96, 0.98)]
+            double size = 1
+            double3 xformOp:scale = (1.66, 0.036, 2.05)
+            double3 xformOp:translate = (0.99, 1.632, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BatteryBayFront_1"
+        {
+            color3f[] primvars:displayColor = [(0.94, 0.96, 0.98)]
+            double size = 1
+            double3 xformOp:scale = (1.66, 0.036, 2.05)
+            double3 xformOp:translate = (2.71, 0.018, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BatteryBayRear_1"
+        {
+            color3f[] primvars:displayColor = [(0.94, 0.96, 0.98)]
+            double size = 1
+            double3 xformOp:scale = (1.66, 0.036, 2.05)
+            double3 xformOp:translate = (2.71, 1.632, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BatteryBayFront_2"
+        {
+            color3f[] primvars:displayColor = [(0.94, 0.96, 0.98)]
+            double size = 1
+            double3 xformOp:scale = (1.66, 0.036, 2.05)
+            double3 xformOp:translate = (4.43, 0.018, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BatteryBayRear_2"
+        {
+            color3f[] primvars:displayColor = [(0.94, 0.96, 0.98)]
+            double size = 1
+            double3 xformOp:scale = (1.66, 0.036, 2.05)
+            double3 xformOp:translate = (4.43, 1.632, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BatteryBayFront_3"
+        {
+            color3f[] primvars:displayColor = [(0.94, 0.96, 0.98)]
+            double size = 1
+            double3 xformOp:scale = (1.66, 0.036, 2.05)
+            double3 xformOp:translate = (6.15, 0.018, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BatteryBayRear_3"
+        {
+            color3f[] primvars:displayColor = [(0.94, 0.96, 0.98)]
+            double size = 1
+            double3 xformOp:scale = (1.66, 0.036, 2.05)
+            double3 xformOp:translate = (6.15, 1.632, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "InverterBayFront"
+        {
+            color3f[] primvars:displayColor = [(0.86, 0.89, 0.92)]
+            double size = 1
+            double3 xformOp:scale = (1.54, 0.036, 2.05)
+            double3 xformOp:translate = (7.87, 0.018, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "InverterBayRear"
+        {
+            color3f[] primvars:displayColor = [(0.86, 0.89, 0.92)]
+            double size = 1
+            double3 xformOp:scale = (1.54, 0.036, 2.05)
+            double3 xformOp:translate = (7.87, 1.632, 1.275)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "ac_bi_port"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (8.8, 0.825, 1.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "aux_power_in"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (7.8, 0, 0.55)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_in"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (4.4, 0, 2.55)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (4.4, 0.825, 2.79)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "bms_ctrl"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (8.4, 0, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

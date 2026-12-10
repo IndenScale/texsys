@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "root": "Supermicro4uNvidiaHgxH100Dlc",
+  "components": {
+    "Supermicro4uNvidiaHgxH100Dlc": {
+      "ports": {
+        "power_a": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "power_b": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "tcs_supply": {
+          "direction": "in",
+          "kind": "tcs-liquid",
+          "max_connections": 1
+        },
+        "tcs_return": {
+          "direction": "out",
+          "kind": "tcs-liquid",
+          "max_connections": 1
+        },
+        "air_in": {
+          "direction": "in",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "air_out": {
+          "direction": "out",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "fabric_ew": {
+          "direction": "inout",
+          "kind": "ethernet-400g-plane",
+          "max_connections": 8
+        },
+        "oob_mgmt": {
+          "direction": "inout",
+          "kind": "ethernet-1g-rj45",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "Supermicro CSE-GP403TS-H100 4U DLC Datasheet",
+        "parameters": {
+          "rated_power_kw": {
+            "value": 10.5,
+            "unit": "kW",
+            "state": "known",
+            "source": "Supermicro CSE-GP403TS-H100 4U 8-GPU DLC datasheet"
+          },
+          "liquid_capture_ratio": {
+            "value": 0.88,
+            "unit": "1",
+            "state": "known",
+            "source": "Supermicro DLC direct-to-chip cold-plate coverage"
+          },
+          "net_mass_kg": {
+            "value": 84.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "Supermicro CSE-GP403TS-H100 net weight"
+          }
+        }
+      }
+    }
+  }
+}

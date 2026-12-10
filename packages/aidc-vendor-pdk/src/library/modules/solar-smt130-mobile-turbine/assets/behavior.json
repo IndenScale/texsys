@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "solar-smt130-16500kw-60hz",
+  "parameters": {
+    "continuous_power_kw": "kW",
+    "heat_rate_100pct_kj_kwh": "kJ/kWh",
+    "fuel_gas_mmbtu_h": "MMBtu/h",
+    "operating_mass_kg": "kg"
+  },
+  "method": "依据 Solar Titan 130 简单循环热耗率曲线与 40–100% 负荷特性建立燃机出力与天然气耗量 Liberty 查表，支持表后供电调峰与微网容量校核。",
+  "limitations": "基准 ISO 15°C 海平面工况；高温降容与 NOx/CO SCR 尾气后处理边界须在环评施工阶段独立核算。"
+}

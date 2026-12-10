@@ -15,7 +15,7 @@ version = "0.1.0"
 
 [package]
 kind = "component"
-description = "基于厂商公开技术资料与参考架构标定的 AIDC 全链路多视图灰盒 PDK 标准单元库（15 个标准单元：NVIDIA GB300 NVL72 / Vera Rubin NVL72 / Spectrum-X / SN6800-LD CPO / Quantum-X800 Q3450-LD / Vertiv XDU 1350 / YORK YZ / BAC FXV-1218 / Grundfos NK / Schneider Galaxy VL, Trihal, Canalis KTC / Cummins C2750 D5）"
+description = "基于厂商公开技术资料与参考架构标定的 AIDC 全链路多视图灰盒 PDK 标准单元库（26 个标准单元：NVIDIA GB200/GB300/Vera Rubin NVL72、Supermicro 4U HGX H100/H200/B200 DLC 与 48U DLC-2 整机柜、SN5600/SN5610/SN6800-LD/Q3450-LD、Vertiv XDU 1350 & Liebert CW CRAH、Carrier 30XV 500T、YORK YZ、BAC FXV-1218、Grundfos NK、Schneider UPS/变压器/母线槽、Solar SMT-130 燃机、CAT 3516E/Cummins C2750 柴发与 Tesla Megapack 2 XL）"
 capabilities = ["models", "geometry", "liberty"]
 scope = "依据厂商公开参考架构、用户指南与公开产品规格书构建多视图标准单元（LEF 几何与端口、Symbol 符号、多维 Liberty 性能曲线与行为契约）；参数标注 calibrated-reference 及文档出处，不替代具体项目的现场实测或商务承诺。"
 include = ["README.md"]

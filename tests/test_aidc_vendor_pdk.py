@@ -33,22 +33,33 @@ def _load_vendor_module(slug: str):
   return load_pdk_module(MODULES_ROOT / slug)
 
 
-def test_vendor_pdk_catalog_loads_all_15_multi_view_modules():
+def test_vendor_pdk_catalog_loads_all_26_multi_view_modules():
   slugs = _list_vendor_modules()
   assert slugs == (
     "bac-fxv-1218-cooling-tower",
+    "carrier-30xv-500t-air-chiller",
+    "cat-3516e-3000kw-genset",
     "cummins-c2750d5-genset",
     "grundfos-nk150-250-pump",
+    "nvidia-gb200-nvl72-rack",
     "nvidia-gb300-dual-su-pod",
     "nvidia-gb300-nvl72-rack",
     "nvidia-quantum-x800-q3450-switch",
     "nvidia-sn2201-oob-switch",
+    "nvidia-sn5600-switch",
     "nvidia-sn5610-switch",
     "nvidia-sn6800-cpo-switch",
     "nvidia-vera-rubin-nvl72-rack",
     "schneider-canalis-ktc1600-busway",
     "schneider-galaxy-vl-500kw-ups",
     "schneider-trihal-2500kva-transformer",
+    "solar-smt130-mobile-turbine",
+    "supermicro-48u-dlc2-rack",
+    "supermicro-4u-hgx-b200-dlc",
+    "supermicro-4u-hgx-h100-dlc",
+    "supermicro-4u-hgx-h200-dlc",
+    "tesla-megapack-2xl-bess",
+    "vertiv-liebert-cw-300kw-crah",
     "vertiv-liebert-xdu1350-cdu",
     "york-yz-600rt-chiller",
   )
@@ -275,3 +286,63 @@ def test_nextgen_vera_rubin_sn6800_cpo_and_quantum_x800_modules():
   assert qx.specification["properties"]["ports_800g"] == 144
   assert qx.specification["envelope_m"] == [0.438, 0.84, 0.175]
   assert qx.specification["mass_kg"] == 57.2
+
+
+def test_colossus_equipment_pdk_liberties_and_zero_clash_geometry():
+  from texsys.studio.scene import ScenePreview
+
+  preview = ScenePreview(PACKAGE_ROOT, "build")
+  colossus_slugs = (
+    "solar-smt130-mobile-turbine",
+    "cat-3516e-3000kw-genset",
+    "tesla-megapack-2xl-bess",
+    "supermicro-4u-hgx-h100-dlc",
+    "supermicro-4u-hgx-h200-dlc",
+    "supermicro-4u-hgx-b200-dlc",
+    "supermicro-48u-dlc2-rack",
+    "nvidia-gb200-nvl72-rack",
+    "nvidia-sn5600-switch",
+    "carrier-30xv-500t-air-chiller",
+    "vertiv-liebert-cw-300kw-crah",
+  )
+  for slug in colossus_slugs:
+    payload = preview.read_file(f"src/library/modules/{slug}/assets/geometry.usda", geometry_only=True)
+    assert len(payload.get("objects") or []) >= 10, slug
+
+  smt = _load_vendor_module("solar-smt130-mobile-turbine")
+  assert math.isclose(smt.liberty.evaluate({"load_fraction": 1.0}).value("electric_output_kw"), 16500.0, rel_tol=1e-6)
+  assert smt.liberty.evaluate({"load_fraction": 0.2}).status == "indeterminate"
+
+  cat = _load_vendor_module("cat-3516e-3000kw-genset")
+  assert math.isclose(cat.liberty.evaluate({"load_fraction": 1.0}).value("electric_output_kw"), 3000.0, rel_tol=1e-6)
+  assert math.isclose(cat.liberty.evaluate({"load_fraction": 1.0}).value("fuel_rate_lph"), 785.0, rel_tol=1e-6)
+
+  bess = _load_vendor_module("tesla-megapack-2xl-bess")
+  ev_bess = bess.liberty.evaluate({"c_rate": 0.5, "ambient_c": 25.0})
+  assert math.isclose(ev_bess.value("discharge_power_kw"), 1927.0, rel_tol=1e-6)
+  assert math.isclose(ev_bess.value("round_trip_eff"), 0.92, rel_tol=1e-6)
+  assert bess.liberty.evaluate({"c_rate": 0.5, "ambient_c": 52.0}).status == "indeterminate"
+
+  sm_b200 = _load_vendor_module("supermicro-4u-hgx-b200-dlc")
+  assert sm_b200.specification["envelope_m"] == [0.449, 0.895, 0.174]
+  assert math.isclose(sm_b200.liberty.evaluate({"load_fraction": 1.0, "tcs_supply_c": 45.0}).value("total_power_kw"), 14.2, rel_tol=1e-6)
+  assert _load_vendor_module("supermicro-4u-hgx-h100-dlc").liberty.evaluate({"load_fraction": 1.0, "tcs_supply_c": 45.0}).status == "indeterminate"
+  assert _load_vendor_module("supermicro-4u-hgx-h200-dlc").liberty.evaluate({"load_fraction": 1.0, "tcs_supply_c": 45.0}).status == "calibrated-reference"
+
+  sm_rack = _load_vendor_module("supermicro-48u-dlc2-rack")
+  assert sm_rack.specification["properties"]["nodes_4u"] == 8
+  assert math.isclose(sm_rack.liberty.evaluate({"load_fraction": 1.0, "fws_supply_c": 25.0}).value("total_power_kw"), 125.0, rel_tol=1e-6)
+
+  gb200 = _load_vendor_module("nvidia-gb200-nvl72-rack")
+  assert math.isclose(gb200.liberty.evaluate({"load_fraction": 1.0, "tcs_supply_c": 25.0}).value("total_power_kw"), 120.0, rel_tol=1e-6)
+
+  sn5600 = _load_vendor_module("nvidia-sn5600-switch")
+  assert math.isclose(sn5600.liberty.evaluate({"active_port_fraction": 1.0, "optical_transceiver_ratio": 0.0}).value("chassis_power_kw"), 0.94, rel_tol=1e-6)
+
+  c30xv = _load_vendor_module("carrier-30xv-500t-air-chiller")
+  assert math.isclose(c30xv.liberty.evaluate({"load_fraction": 1.0, "ambient_dry_bulb_c": 35.0}).value("cooling_capacity_kw"), 1760.0, rel_tol=1e-6)
+  assert c30xv.liberty.evaluate({"load_fraction": 1.0, "ambient_dry_bulb_c": 50.0}).status == "indeterminate"
+
+  crah = _load_vendor_module("vertiv-liebert-cw-300kw-crah")
+  assert math.isclose(crah.liberty.evaluate({"load_fraction": 1.0, "chw_supply_c": 14.0}).value("sensible_cooling_kw"), 300.0, rel_tol=1e-6)
+  assert crah.liberty.evaluate({"load_fraction": 1.0, "chw_supply_c": 22.0}).status == "indeterminate"

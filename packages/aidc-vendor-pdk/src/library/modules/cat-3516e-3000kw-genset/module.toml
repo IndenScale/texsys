@@ -1,0 +1,62 @@
+schema_version = 1
+name = "Caterpillar 3516E 集装箱式柴油发电机组 (3000 kW / 60 Hz)"
+version = "0.1.0"
+entry = "cat-3516e-3000kw-genset.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "CAT 3516E 40ft Container Enclosure"
+fidelity = "底置油箱、40尺黄黑隔音箱、侧检修门与双顶置圆柱消声排烟筒"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "CAT 3516E 功能符号"
+fidelity = "13.8kV 供电、双油路、排烟与黑启动信号接口"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "Caterpillar 3516E 3000 ekW Spec"
+fidelity = "包络尺寸、湿重 36.8t 及检修净空"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "CAT 3516E Fuel Curve Reference"
+fidelity = "备用四点油耗及 24h 储油核算契约"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "CAT 3516E Standby Curve"
+fidelity = "25-100% 负荷率稳态油耗与输出查表"
+
+[port_bindings.power_out]
+geometry = "/Module/Ports/power_out"
+symbol = "port-power_out"
+
+[port_bindings.fuel_supply]
+geometry = "/Module/Ports/fuel_supply"
+symbol = "port-fuel_supply"
+
+[port_bindings.fuel_return]
+geometry = "/Module/Ports/fuel_return"
+symbol = "port-fuel_return"
+
+[port_bindings.exhaust_out]
+geometry = "/Module/Ports/exhaust_out"
+symbol = "port-exhaust_out"
+
+[port_bindings.air_in]
+geometry = "/Module/Ports/air_in"
+symbol = "port-air_in"
+
+[port_bindings.air_out]
+geometry = "/Module/Ports/air_out"
+symbol = "port-air_out"
+
+[port_bindings.start_cmd]
+geometry = "/Module/Ports/start_cmd"
+symbol = "port-start_cmd"

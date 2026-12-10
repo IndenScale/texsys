@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "nvidia-gb200-nvl72-120kw-rack",
+  "parameters": {
+    "nominal_power_kw": "kW",
+    "liquid_capture_ratio": "1",
+    "loaded_mass_kg": "kg"
+  },
+  "method": "标定 120 kW GB200 NVL72 在 25–45°C 供液区间的电热分配与机柜内部液冷压降查表。",
+  "limitations": "tcs_supply_c 超过 45°C 返回 indeterminate。"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "nvidia-sn5600-64x800g-2u",
+  "parameters": {
+    "switching_tbps": "Tbps",
+    "typical_power_kw": "kW",
+    "chassis_mass_kg": "kg"
+  },
+  "method": "建立 64 口 800G OSFP 交换机在不同端口激活率与有源光模块比例下的整机功耗与风量模型。",
+  "limitations": "进风上限 35°C；高功率 LRO/Coherent 模块须叠加额外温控降额。"
+}

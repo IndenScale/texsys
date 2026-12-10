@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "nvidia-sn5600-64x800g-2u",
+  "state": "calibrated-reference",
+  "source": "NVIDIA SN5600 public power table (0.67-0.94 kW passive + 16W/800G optics)",
+  "uncertainty_pct": 5.0,
+  "operating_envelope": {
+    "max_ports_800g": 64,
+    "passive_typical_kw": 0.94
+  },
+  "axes": [
+    {
+      "name": "active_port_fraction",
+      "unit": "1",
+      "values": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "name": "optical_transceiver_ratio",
+      "unit": "1",
+      "values": [
+        0.0,
+        0.5,
+        1.0
+      ]
+    }
+  ],
+  "outputs": {
+    "chassis_power_kw": {
+      "unit": "kW",
+      "min_bound": 0.4,
+      "values": [
+        [
+          0.67,
+          0.798,
+          0.926
+        ],
+        [
+          0.76,
+          1.016,
+          1.272
+        ],
+        [
+          0.85,
+          1.234,
+          1.618
+        ],
+        [
+          0.94,
+          1.452,
+          1.964
+        ]
+      ]
+    },
+    "heat_rejection_kw": {
+      "unit": "kW",
+      "min_bound": 0.4,
+      "values": [
+        [
+          0.67,
+          0.798,
+          0.926
+        ],
+        [
+          0.76,
+          1.016,
+          1.272
+        ],
+        [
+          0.85,
+          1.234,
+          1.618
+        ],
+        [
+          0.94,
+          1.452,
+          1.964
+        ]
+      ]
+    },
+    "airflow_cfm": {
+      "unit": "CFM",
+      "min_bound": 80.0,
+      "values": [
+        [
+          140.0,
+          165.0,
+          190.0
+        ],
+        [
+          165.0,
+          215.0,
+          265.0
+        ],
+        [
+          190.0,
+          265.0,
+          340.0
+        ],
+        [
+          220.0,
+          320.0,
+          420.0
+        ]
+      ]
+    }
+  },
+  "limitations": "假设 25°C 进风，超出端口比例或光模块系数返回 indeterminate。"
+}

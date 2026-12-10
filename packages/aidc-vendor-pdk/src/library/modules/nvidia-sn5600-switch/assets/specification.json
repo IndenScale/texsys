@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "NVIDIA",
+  "model_number": "SN5600",
+  "basis": "NVIDIA Spectrum-4 SN5600 Hardware Manual (438 x 720 x 88 mm, 23.5 kg, 64x800G OSFP)",
+  "envelope_m": [
+    0.438,
+    0.72,
+    0.088
+  ],
+  "mass_kg": 23.5,
+  "clearances_m": {
+    "front_cable_m": 0.15,
+    "rear_psu_fan_m": 0.35
+  },
+  "frame": {
+    "origin": "chassis-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "power_a": {
+      "position_m": [
+        0.075,
+        0.72,
+        0.044
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "power_a"
+    },
+    "power_b": {
+      "position_m": [
+        0.363,
+        0.72,
+        0.044
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "power_b"
+    },
+    "air_in": {
+      "position_m": [
+        0.219,
+        0.0,
+        0.044
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "spec": "air_in"
+    },
+    "air_out": {
+      "position_m": [
+        0.219,
+        0.72,
+        0.044
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "air_out"
+    },
+    "osfp_800g_bank_a": {
+      "position_m": [
+        0.11,
+        0.0,
+        0.038
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "spec": "osfp_800g_bank_a"
+    },
+    "osfp_800g_bank_b": {
+      "position_m": [
+        0.32,
+        0.0,
+        0.038
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "spec": "osfp_800g_bank_b"
+    },
+    "oob_mgmt": {
+      "position_m": [
+        0.219,
+        0.72,
+        0.022
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "oob_mgmt"
+    }
+  },
+  "properties": {
+    "rack_units": 2,
+    "ports_800g": 64,
+    "switching_capacity_tbps": 51.2
+  },
+  "limitations": "标准 720mm 深度风冷 2U 机箱，广泛用于 Colossus 叶片/脊柱高速 RoCEv2 无损以太组网。"
+}

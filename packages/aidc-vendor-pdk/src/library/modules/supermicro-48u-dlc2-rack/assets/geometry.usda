@@ -1,0 +1,503 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    def Scope "Geometry"
+    {
+        def Cube "BasePlinth"
+        {
+            color3f[] primvars:displayColor = [(0.14, 0.16, 0.2)]
+            double size = 1
+            double3 xformOp:scale = (0.8, 1.47, 0.09)
+            double3 xformOp:translate = (0.4, 0.735, 0.045)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "TopHeader"
+        {
+            color3f[] primvars:displayColor = [(0.14, 0.16, 0.2)]
+            double size = 1
+            double3 xformOp:scale = (0.8, 1.47, 0.07)
+            double3 xformOp:translate = (0.4, 0.735, 2.225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PostFL"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.25, 0.3)]
+            double size = 1
+            double3 xformOp:scale = (0.068, 0.068, 2.09)
+            double3 xformOp:translate = (0.034, 0.034, 1.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PostFR"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.25, 0.3)]
+            double size = 1
+            double3 xformOp:scale = (0.068, 0.068, 2.09)
+            double3 xformOp:translate = (0.766, 0.034, 1.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PostRL"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.25, 0.3)]
+            double size = 1
+            double3 xformOp:scale = (0.068, 0.068, 2.09)
+            double3 xformOp:translate = (0.034, 1.436, 1.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PostRR"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.25, 0.3)]
+            double size = 1
+            double3 xformOp:scale = (0.068, 0.068, 2.09)
+            double3 xformOp:translate = (0.766, 1.436, 1.14)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "InRackCdu250kw"
+        {
+            color3f[] primvars:displayColor = [(0.06, 0.46, 0.44)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.2)
+            double3 xformOp:translate = (0.4, 0.63, 0.205)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "InRackCduPumpL"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.75, 0.8, 0.86)]
+            double height = 0.0400
+            double radius = 0.0550
+            double3 xformOp:translate = (0.26, 0.058, 0.205)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "InRackCduPumpR"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.75, 0.8, 0.86)]
+            double height = 0.0400
+            double radius = 0.0550
+            double3 xformOp:translate = (0.54, 0.058, 0.205)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "TopSwitch2U"
+        {
+            color3f[] primvars:displayColor = [(0.16, 0.21, 0.27)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.095)
+            double3 xformOp:translate = (0.4, 0.63, 2.0075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "PowerShelf4U"
+        {
+            color3f[] primvars:displayColor = [(0.42, 0.56, 0.12)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.105)
+            double3 xformOp:translate = (0.4, 0.63, 2.1225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "RearSupplyCdm"
+        {
+            uniform token axis = "Z"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 2.0400
+            double radius = 0.0420
+            double3 xformOp:translate = (0.24, 1.32, 1.14)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "RearReturnCdm"
+        {
+            uniform token axis = "Z"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 2.0400
+            double radius = 0.0420
+            double3 xformOp:translate = (0.56, 1.32, 1.14)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Node4U_0"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.28)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.174)
+            double3 xformOp:translate = (0.4, 0.63, 0.427)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NodeFrontBezel_0"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.62, 0.84)]
+            double size = 1
+            double3 xformOp:scale = (0.6, 0.018, 0.143)
+            double3 xformOp:translate = (0.4, 0.065, 0.4265)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupBranch_0"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.24, 1.25, 0.427)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcRetBranch_0"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.56, 1.25, 0.427)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Node4U_1"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.28)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.174)
+            double3 xformOp:translate = (0.4, 0.63, 0.627)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NodeFrontBezel_1"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.62, 0.84)]
+            double size = 1
+            double3 xformOp:scale = (0.6, 0.018, 0.143)
+            double3 xformOp:translate = (0.4, 0.065, 0.6265)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupBranch_1"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.24, 1.25, 0.627)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcRetBranch_1"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.56, 1.25, 0.627)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Node4U_2"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.28)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.174)
+            double3 xformOp:translate = (0.4, 0.63, 0.827)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NodeFrontBezel_2"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.62, 0.84)]
+            double size = 1
+            double3 xformOp:scale = (0.6, 0.018, 0.143)
+            double3 xformOp:translate = (0.4, 0.065, 0.8265)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupBranch_2"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.24, 1.25, 0.827)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcRetBranch_2"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.56, 1.25, 0.827)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Node4U_3"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.28)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.174)
+            double3 xformOp:translate = (0.4, 0.63, 1.027)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NodeFrontBezel_3"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.62, 0.84)]
+            double size = 1
+            double3 xformOp:scale = (0.6, 0.018, 0.143)
+            double3 xformOp:translate = (0.4, 0.065, 1.0265)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupBranch_3"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.24, 1.25, 1.027)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcRetBranch_3"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.56, 1.25, 1.027)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Node4U_4"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.28)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.174)
+            double3 xformOp:translate = (0.4, 0.63, 1.227)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NodeFrontBezel_4"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.62, 0.84)]
+            double size = 1
+            double3 xformOp:scale = (0.6, 0.018, 0.143)
+            double3 xformOp:translate = (0.4, 0.065, 1.2265)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupBranch_4"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.24, 1.25, 1.227)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcRetBranch_4"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.56, 1.25, 1.227)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Node4U_5"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.28)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.174)
+            double3 xformOp:translate = (0.4, 0.63, 1.427)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NodeFrontBezel_5"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.62, 0.84)]
+            double size = 1
+            double3 xformOp:scale = (0.6, 0.018, 0.143)
+            double3 xformOp:translate = (0.4, 0.065, 1.4265)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupBranch_5"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.24, 1.25, 1.427)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcRetBranch_5"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.56, 1.25, 1.427)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Node4U_6"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.28)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.174)
+            double3 xformOp:translate = (0.4, 0.63, 1.627)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NodeFrontBezel_6"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.62, 0.84)]
+            double size = 1
+            double3 xformOp:scale = (0.6, 0.018, 0.143)
+            double3 xformOp:translate = (0.4, 0.065, 1.6265)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupBranch_6"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.24, 1.25, 1.627)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcRetBranch_6"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.56, 1.25, 1.627)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "Node4U_7"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.22, 0.28)]
+            double size = 1
+            double3 xformOp:scale = (0.63, 1.1, 0.174)
+            double3 xformOp:translate = (0.4, 0.63, 1.827)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NodeFrontBezel_7"
+        {
+            color3f[] primvars:displayColor = [(0.22, 0.62, 0.84)]
+            double size = 1
+            double3 xformOp:scale = (0.6, 0.018, 0.143)
+            double3 xformOp:translate = (0.4, 0.065, 1.8265)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "QdcSupBranch_7"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.24, 1.25, 1.827)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "QdcRetBranch_7"
+        {
+            uniform token axis = "Y"
+            color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+            double height = 0.1400
+            double radius = 0.0160
+            double3 xformOp:translate = (0.56, 1.25, 1.827)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "power_a"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.22, 1, 2.26)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_b"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.58, 1, 2.26)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fws_supply"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.24, 1.47, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fws_return"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.56, 1.47, 0.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_in"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (0.4, 0, 1.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.4, 1.47, 1.13)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fabric_ew_p1"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.2, 0.3, 2.26)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fabric_ew_p2"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.4, 0.3, 2.26)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "oob_mgmt"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.62, 0.3, 2.26)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}

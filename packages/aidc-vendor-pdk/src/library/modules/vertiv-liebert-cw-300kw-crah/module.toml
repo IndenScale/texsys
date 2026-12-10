@@ -1,0 +1,58 @@
+schema_version = 1
+name = "Vertiv Liebert CW 300 kW 冷冻水大型精密空调 CRAH"
+version = "0.1.0"
+entry = "vertiv-liebert-cw-300kw-crah.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "Vertiv Liebert CW 300kW Frame"
+fidelity = "3门检修面板、iCOM彩屏面板、上回风顶箱与双侧冷水接口"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Vertiv Liebert CW 符号"
+fidelity = "供回水、上下送回风与控制接口锚点"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "Vertiv Liebert CW Spec"
+fidelity = "2960x1120x2540mm 外形包络与 1,260 kg 质量"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Vertiv Liebert CW Fan & Coil"
+fidelity = "EC 风机立方律功耗与显冷热量耦合模型"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "Vertiv Liebert CW Performance"
+fidelity = "二维 (load_fraction, chw_supply_c) 查表"
+
+[port_bindings.power_in]
+geometry = "/Module/Ports/power_in"
+symbol = "port-power_in"
+
+[port_bindings.chw_supply]
+geometry = "/Module/Ports/chw_supply"
+symbol = "port-chw_supply"
+
+[port_bindings.chw_return]
+geometry = "/Module/Ports/chw_return"
+symbol = "port-chw_return"
+
+[port_bindings.air_in]
+geometry = "/Module/Ports/air_in"
+symbol = "port-air_in"
+
+[port_bindings.air_out]
+geometry = "/Module/Ports/air_out"
+symbol = "port-air_out"
+
+[port_bindings.bms_ctrl]
+geometry = "/Module/Ports/bms_ctrl"
+symbol = "port-bms_ctrl"

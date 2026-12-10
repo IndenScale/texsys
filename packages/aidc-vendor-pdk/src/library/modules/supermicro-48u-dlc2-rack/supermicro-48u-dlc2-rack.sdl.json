@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "root": "Supermicro48uDlc2Rack",
+  "components": {
+    "Supermicro48uDlc2Rack": {
+      "ports": {
+        "power_a": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "power_b": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "fws_supply": {
+          "direction": "in",
+          "kind": "fws-water",
+          "max_connections": 1
+        },
+        "fws_return": {
+          "direction": "out",
+          "kind": "fws-water",
+          "max_connections": 1
+        },
+        "air_in": {
+          "direction": "in",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "air_out": {
+          "direction": "out",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "fabric_ew_p1": {
+          "direction": "inout",
+          "kind": "ethernet-400g-plane",
+          "max_connections": 64
+        },
+        "fabric_ew_p2": {
+          "direction": "inout",
+          "kind": "ethernet-400g-plane",
+          "max_connections": 64
+        },
+        "oob_mgmt": {
+          "direction": "inout",
+          "kind": "ethernet-100g-oob",
+          "max_connections": 2
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "Supermicro 48U Liquid-Cooled AI Rack Reference Architecture",
+        "parameters": {
+          "nominal_power_kw": {
+            "value": 125.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "Supermicro 48U DLC-2 Rack with 8x 4U HGX nodes (~125 kW nominal / 250 kW CDU cap)"
+          },
+          "liquid_capture_ratio": {
+            "value": 0.93,
+            "unit": "1",
+            "state": "known",
+            "source": "Supermicro DLC-2 reference architecture"
+          },
+          "wet_mass_kg": {
+            "value": 1480.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "Loaded 48U rack + 8x 4U servers + 4U CDU + coolant"
+          }
+        }
+      }
+    }
+  }
+}

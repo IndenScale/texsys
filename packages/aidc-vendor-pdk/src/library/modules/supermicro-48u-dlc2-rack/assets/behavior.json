@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "supermicro-48u-dlc2-125kw-rack",
+  "parameters": {
+    "nominal_power_kw": "kW",
+    "liquid_capture_ratio": "1",
+    "wet_mass_kg": "kg"
+  },
+  "method": "聚合 8 台 4U 液冷节点与底部 4U 250kW 机柜内置 CDU，计算一次侧/二次侧热分配与整柜压降。",
+  "limitations": "内置 CDU 上限 250 kW，一次侧最高进水 45°C；超出范围返回 indeterminate。"
+}

@@ -1,0 +1,58 @@
+schema_version = 1
+name = "Carrier AquaForce 30XV 500冷吨变频风冷螺杆冷机 (1760 kW)"
+version = "0.1.0"
+entry = "carrier-30xv-500t-air-chiller.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "Carrier 30XV 500T Modular Chassis"
+fidelity = "13.4m 重型底座、白色VFD启动柜、水平满液蒸发筒、双列微通道翅片与20座顶置轴流风机圈"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Carrier 30XV 功能符号"
+fidelity = "电源接入、冷冻水供回与风机排风锚点"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "Carrier 30XV Public Spec Sheet"
+fidelity = "13.4x2.26x2.52m 尺寸与 15.8t 运行重量"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Carrier 30XV IPLV Model"
+fidelity = "变频部分负荷高能效与高温降容契约"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "Carrier 30XV Performance Curve"
+fidelity = "二维 (load_fraction, ambient_dry_bulb_c) 查表"
+
+[port_bindings.power_in]
+geometry = "/Module/Ports/power_in"
+symbol = "port-power_in"
+
+[port_bindings.chw_supply]
+geometry = "/Module/Ports/chw_supply"
+symbol = "port-chw_supply"
+
+[port_bindings.chw_return]
+geometry = "/Module/Ports/chw_return"
+symbol = "port-chw_return"
+
+[port_bindings.air_in]
+geometry = "/Module/Ports/air_in"
+symbol = "port-air_in"
+
+[port_bindings.air_out]
+geometry = "/Module/Ports/air_out"
+symbol = "port-air_out"
+
+[port_bindings.bms_ctrl]
+geometry = "/Module/Ports/bms_ctrl"
+symbol = "port-bms_ctrl"

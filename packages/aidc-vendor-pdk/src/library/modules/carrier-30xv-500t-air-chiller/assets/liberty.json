@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "carrier-30xv-500t-air-chiller",
+  "state": "calibrated-reference",
+  "source": "Carrier 30XV 500T AHRI-calibrated public part-load & high-ambient derate curve",
+  "uncertainty_pct": 4.5,
+  "operating_envelope": {
+    "rated_kw": 1760.0,
+    "ambient_range_c": [
+      15.0,
+      45.0
+    ]
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "name": "ambient_dry_bulb_c",
+      "unit": "degC",
+      "values": [
+        15.0,
+        25.0,
+        35.0,
+        45.0
+      ]
+    }
+  ],
+  "outputs": {
+    "cop": {
+      "unit": "1",
+      "min_bound": 1.6,
+      "values": [
+        [
+          4.468,
+          3.663,
+          2.857,
+          2.051
+        ],
+        [
+          5.104,
+          4.184,
+          3.263,
+          2.343
+        ],
+        [
+          4.723,
+          3.871,
+          3.019,
+          2.168
+        ],
+        [
+          4.087,
+          3.35,
+          2.613,
+          1.876
+        ]
+      ]
+    },
+    "electric_input_kw": {
+      "unit": "kW",
+      "min_bound": 40.0,
+      "values": [
+        [
+          98.48,
+          120.12,
+          154.01,
+          214.53
+        ],
+        [
+          172.41,
+          210.33,
+          269.69,
+          375.59
+        ],
+        [
+          279.48,
+          341.0,
+          437.23,
+          608.86
+        ],
+        [
+          430.63,
+          525.37,
+          673.56,
+          938.17
+        ]
+      ]
+    },
+    "cooling_capacity_kw": {
+      "unit": "kW",
+      "min_bound": 200.0,
+      "values": [
+        [
+          440.0,
+          440.0,
+          440.0,
+          440.0
+        ],
+        [
+          880.0,
+          880.0,
+          880.0,
+          880.0
+        ],
+        [
+          1320.0,
+          1320.0,
+          1320.0,
+          1320.0
+        ],
+        [
+          1760.0,
+          1760.0,
+          1760.0,
+          1760.0
+        ]
+      ]
+    }
+  },
+  "limitations": "假设 12/18°C 中温冷冻水工况；超出环温区间严格返回 indeterminate。"
+}

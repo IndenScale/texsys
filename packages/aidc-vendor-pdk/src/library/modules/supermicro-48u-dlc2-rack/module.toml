@@ -1,0 +1,70 @@
+schema_version = 1
+name = "Supermicro 48U 液冷整机柜 (8×4U HGX 节点 + 250kW 内置 CDU)"
+version = "0.1.0"
+entry = "supermicro-48u-dlc2-rack.sdl.json"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "Supermicro 48U DLC-2 Rack Reference (800x1470x2260mm)"
+fidelity = "机架立柱、8层4U节点、底部4U内置CDU及后置红蓝立管CDM"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Supermicro 48U DLC-2 符号"
+fidelity = "顶部双供电+网络、背部温水进出口锚点"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "Supermicro 48U Rack Public Spec"
+fidelity = "800x1470x2260mm包络、1,480kg重量与净空"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Supermicro DLC-2 Thermal Reference"
+fidelity = "93% 液冷捕获率与 CDU 二次侧压降模型"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "Supermicro 48U DLC-2 Liberty"
+fidelity = "二维 (load_fraction, fws_supply_c) 查表"
+
+[port_bindings.power_a]
+geometry = "/Module/Ports/power_a"
+symbol = "port-power_a"
+
+[port_bindings.power_b]
+geometry = "/Module/Ports/power_b"
+symbol = "port-power_b"
+
+[port_bindings.fws_supply]
+geometry = "/Module/Ports/fws_supply"
+symbol = "port-fws_supply"
+
+[port_bindings.fws_return]
+geometry = "/Module/Ports/fws_return"
+symbol = "port-fws_return"
+
+[port_bindings.air_in]
+geometry = "/Module/Ports/air_in"
+symbol = "port-air_in"
+
+[port_bindings.air_out]
+geometry = "/Module/Ports/air_out"
+symbol = "port-air_out"
+
+[port_bindings.fabric_ew_p1]
+geometry = "/Module/Ports/fabric_ew_p1"
+symbol = "port-fabric_ew_p1"
+
+[port_bindings.fabric_ew_p2]
+geometry = "/Module/Ports/fabric_ew_p2"
+symbol = "port-fabric_ew_p2"
+
+[port_bindings.oob_mgmt]
+geometry = "/Module/Ports/oob_mgmt"
+symbol = "port-oob_mgmt"

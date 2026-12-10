@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "root": "Carrier30xvChiller",
+  "components": {
+    "Carrier30xvChiller": {
+      "ports": {
+        "power_in": {
+          "direction": "in",
+          "kind": "mv-power",
+          "max_connections": 1
+        },
+        "chw_supply": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "chw_return": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "air_in": {
+          "direction": "in",
+          "kind": "ambient-air",
+          "max_connections": 1
+        },
+        "air_out": {
+          "direction": "out",
+          "kind": "ambient-air",
+          "max_connections": 1
+        },
+        "bms_ctrl": {
+          "direction": "inout",
+          "kind": "control-signal",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "Carrier 30XV 500T Public IOM & IPLV Data",
+        "parameters": {
+          "rated_cooling_kw": {
+            "value": 1760.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "Carrier 30XV 500-ton nominal rating (~1,760 kW)"
+          },
+          "operating_mass_kg": {
+            "value": 15800.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "Carrier 30XV 500T multi-module operating weight"
+          },
+          "condenser_fans": {
+            "value": 20,
+            "unit": "count",
+            "state": "known",
+            "source": "10x V-coil modules x 2 EC axial fans/bay"
+          }
+        }
+      }
+    }
+  }
+}

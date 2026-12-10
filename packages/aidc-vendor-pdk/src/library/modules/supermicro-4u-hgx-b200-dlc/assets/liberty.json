@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "supermicro-4u-hgx-b200-dlc",
+  "state": "calibrated-reference",
+  "source": "Supermicro SYS-421GE-NBRT-LCC 4U 8-GPU DLC public thermal/power curve",
+  "uncertainty_pct": 4.5,
+  "operating_envelope": {
+    "rated_kw": 14.2,
+    "max_tcs_supply_c": 45.0,
+    "liquid_share": 0.95
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ]
+    },
+    {
+      "name": "tcs_supply_c",
+      "unit": "degC",
+      "values": [
+        25.0,
+        35.0,
+        45.0
+      ]
+    }
+  ],
+  "outputs": {
+    "total_power_kw": {
+      "unit": "kW",
+      "min_bound": 1.5,
+      "values": [
+        [
+          5.68,
+          5.68,
+          5.68
+        ],
+        [
+          8.52,
+          8.52,
+          8.52
+        ],
+        [
+          11.36,
+          11.36,
+          11.36
+        ],
+        [
+          14.2,
+          14.2,
+          14.2
+        ]
+      ]
+    },
+    "liquid_heat_kw": {
+      "unit": "kW",
+      "min_bound": 1.0,
+      "values": [
+        [
+          5.396,
+          5.396,
+          5.396
+        ],
+        [
+          8.094,
+          8.094,
+          8.094
+        ],
+        [
+          10.792,
+          10.792,
+          10.792
+        ],
+        [
+          13.49,
+          13.49,
+          13.49
+        ]
+      ]
+    },
+    "air_heat_kw": {
+      "unit": "kW",
+      "min_bound": 0.1,
+      "values": [
+        [
+          0.284,
+          0.284,
+          0.284
+        ],
+        [
+          0.426,
+          0.426,
+          0.426
+        ],
+        [
+          0.568,
+          0.568,
+          0.568
+        ],
+        [
+          0.71,
+          0.71,
+          0.71
+        ]
+      ]
+    },
+    "required_flow_lpm": {
+      "unit": "L/min",
+      "min_bound": 1.5,
+      "values": [
+        [
+          2.66,
+          3.93,
+          7.51
+        ],
+        [
+          4.0,
+          5.9,
+          11.26
+        ],
+        [
+          5.33,
+          7.87,
+          15.02
+        ],
+        [
+          6.66,
+          9.83,
+          18.77
+        ]
+      ]
+    },
+    "node_dp_kpa": {
+      "unit": "kPa",
+      "min_bound": 10.0,
+      "values": [
+        [
+          19.99,
+          21.95,
+          30.27
+        ],
+        [
+          22.07,
+          26.04,
+          42.92
+        ],
+        [
+          24.73,
+          31.31,
+          59.25
+        ],
+        [
+          27.94,
+          37.65,
+          78.93
+        ]
+      ]
+    }
+  },
+  "limitations": "tcs_supply_c 限定 25–45°C；越界返回 indeterminate。"
+}

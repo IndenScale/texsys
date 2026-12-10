@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "Solar Turbines (Caterpillar)",
+  "model_number": "SMT-130",
+  "basis": "Solar Turbines SMT-130 (Titan 130 16.5 MW mobile trailer package) public dimensions (91 ft x 10 ft x 19 ft) & weights",
+  "envelope_m": [
+    27.74,
+    3.05,
+    5.75
+  ],
+  "mass_kg": 108500.0,
+  "clearances_m": {
+    "exhaust_plume_m": 6.0,
+    "intake_service_m": 3.0,
+    "trailer_side_m": 2.5
+  },
+  "frame": {
+    "origin": "trailer-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "power_out": {
+      "position_m": [
+        25.2,
+        3.05,
+        2.6
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "power_out"
+    },
+    "gas_in": {
+      "position_m": [
+        27.74,
+        1.525,
+        1.9
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "spec": "gas_in"
+    },
+    "exhaust_out": {
+      "position_m": [
+        11.6,
+        1.525,
+        5.75
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "spec": "exhaust_out"
+    },
+    "air_in": {
+      "position_m": [
+        0.4,
+        1.525,
+        4.2
+      ],
+      "normal": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "spec": "air_in"
+    },
+    "start_cmd": {
+      "position_m": [
+        24.5,
+        0.24,
+        2.1
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "spec": "start_cmd"
+    }
+  },
+  "properties": {
+    "engine": "Titan 130",
+    "voltage_kv": 13.8,
+    "frequency_hz": 60.0,
+    "fuel": "Natural Gas"
+  },
+  "limitations": "移动双拖车单元需配合外部升压变及防沙过滤围护布局；不包含进气喷雾冷却增益。"
+}

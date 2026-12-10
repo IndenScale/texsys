@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "root": "VertivLiebertCw300",
+  "components": {
+    "VertivLiebertCw300": {
+      "ports": {
+        "power_in": {
+          "direction": "in",
+          "kind": "lv-power",
+          "max_connections": 1
+        },
+        "chw_supply": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "chw_return": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "air_in": {
+          "direction": "in",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "air_out": {
+          "direction": "out",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "bms_ctrl": {
+          "direction": "inout",
+          "kind": "control-signal",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "Vertiv Liebert CW Chilled-Water CRAH Public Catalog",
+        "parameters": {
+          "sensible_cooling_kw": {
+            "value": 300.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "Vertiv Liebert CW 300 kW chilled-water perimeter CRAH datasheet"
+          },
+          "nominal_airflow_cfm": {
+            "value": 39500.0,
+            "unit": "CFM",
+            "state": "known",
+            "source": "Vertiv Liebert CW 3x EC plug-fan bay airflow"
+          },
+          "operating_mass_kg": {
+            "value": 1260.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "Vertiv Liebert CW large-frame CRAH operating weight"
+          }
+        }
+      }
+    }
+  }
+}

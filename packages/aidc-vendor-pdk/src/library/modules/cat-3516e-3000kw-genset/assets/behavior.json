@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "cat-3516e-3000kw-60hz",
+  "parameters": {
+    "standby_power_kw": "kW",
+    "prime_power_kw": "kW",
+    "fuel_rate_100pct_lph": "L/h",
+    "wet_mass_kg": "kg"
+  },
+  "method": "依据 CAT 3516E 4 点柴油负荷耗油曲线构建备用发电稳态模型与底置油箱续航校核。",
+  "limitations": "不含冷机 10s 突加步进负荷及 Tier 4F 尿素补给消耗。"
+}

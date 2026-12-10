@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "root": "TeslaMegapack2Xl",
+  "components": {
+    "TeslaMegapack2Xl": {
+      "ports": {
+        "ac_bi_port": {
+          "direction": "inout",
+          "kind": "mv-power",
+          "max_connections": 1
+        },
+        "aux_power_in": {
+          "direction": "in",
+          "kind": "lv-power",
+          "max_connections": 1
+        },
+        "air_in": {
+          "direction": "in",
+          "kind": "ambient-air",
+          "max_connections": 1
+        },
+        "air_out": {
+          "direction": "out",
+          "kind": "ambient-air",
+          "max_connections": 1
+        },
+        "bms_ctrl": {
+          "direction": "inout",
+          "kind": "control-signal",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "Tesla Megapack 2 XL Public Specification",
+        "parameters": {
+          "usable_energy_mwh": {
+            "value": 3.9,
+            "unit": "MWh",
+            "state": "known",
+            "source": "Tesla Megapack 2 XL public spec (3.9 MWh AC)"
+          },
+          "rated_ac_power_kw": {
+            "value": 1927.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "Megapack 2 XL 2-hour configuration (~1.927 MW)"
+          },
+          "round_trip_eff_pct": {
+            "value": 92.0,
+            "unit": "%",
+            "state": "known",
+            "source": "Tesla Megapack 2 XL public round-trip efficiency at 25C"
+          },
+          "operating_mass_kg": {
+            "value": 38100.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "Tesla Megapack 2 XL spec (~38,100 kg / 84,000 lbs)"
+          }
+        }
+      }
+    }
+  }
+}

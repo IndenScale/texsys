@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "Supermicro",
+  "model_number": "SRS-48U-DLC2-8N",
+  "basis": "Supermicro 48U Liquid-Cooled Rack Reference (800 x 1470 x 2260 mm, 8x 4U HGX servers, 4U 250kW In-Rack CDU, vertical CDMs)",
+  "envelope_m": [
+    0.8,
+    1.47,
+    2.26
+  ],
+  "mass_kg": 1480.0,
+  "clearances_m": {
+    "front_service_m": 1.2,
+    "rear_manifold_m": 1.2
+  },
+  "frame": {
+    "origin": "cabinet-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "power_a": {
+      "position_m": [
+        0.22,
+        1.0,
+        2.26
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "spec": "power_a"
+    },
+    "power_b": {
+      "position_m": [
+        0.58,
+        1.0,
+        2.26
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "spec": "power_b"
+    },
+    "fws_supply": {
+      "position_m": [
+        0.24,
+        1.47,
+        0.2
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "fws_supply"
+    },
+    "fws_return": {
+      "position_m": [
+        0.56,
+        1.47,
+        0.2
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "fws_return"
+    },
+    "air_in": {
+      "position_m": [
+        0.4,
+        0.0,
+        1.13
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "spec": "air_in"
+    },
+    "air_out": {
+      "position_m": [
+        0.4,
+        1.47,
+        1.13
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "air_out"
+    },
+    "fabric_ew_p1": {
+      "position_m": [
+        0.2,
+        0.3,
+        2.26
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "spec": "fabric_ew_p1"
+    },
+    "fabric_ew_p2": {
+      "position_m": [
+        0.4,
+        0.3,
+        2.26
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "spec": "fabric_ew_p2"
+    },
+    "oob_mgmt": {
+      "position_m": [
+        0.62,
+        0.3,
+        2.26
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "spec": "oob_mgmt"
+    }
+  },
+  "properties": {
+    "rack_units": 48,
+    "nodes_4u": 8,
+    "gpus_per_rack": 64,
+    "in_rack_cdu_kw": 250.0
+  },
+  "limitations": "标定配置含 8×4U 节点 + 4U 机柜式 CDU，可用于复刻 Colossus 超算集群机柜阵。"
+}

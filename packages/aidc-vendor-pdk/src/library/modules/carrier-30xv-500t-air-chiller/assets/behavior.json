@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "model": "carrier-30xv-500t-air-chiller",
+  "parameters": {
+    "rated_cooling_kw": "kW",
+    "operating_mass_kg": "kg",
+    "condenser_fans": "count"
+  },
+  "method": "依据变频双螺杆机 IPLV 部分负荷效率峰与环境干球温度 15–45°C 曲线建立制冷量、COP 与电耗查表。",
+  "limitations": "设定冷水供水 12°C；超出 15–45°C 环温返回 indeterminate。"
+}

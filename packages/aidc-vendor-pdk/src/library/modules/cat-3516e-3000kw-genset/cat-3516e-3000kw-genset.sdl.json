@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "root": "Cat3516eGenset",
+  "components": {
+    "Cat3516eGenset": {
+      "ports": {
+        "power_out": {
+          "direction": "out",
+          "kind": "mv-power",
+          "max_connections": 1
+        },
+        "fuel_supply": {
+          "direction": "in",
+          "kind": "diesel-fuel",
+          "max_connections": 1
+        },
+        "fuel_return": {
+          "direction": "out",
+          "kind": "diesel-fuel",
+          "max_connections": 1
+        },
+        "exhaust_out": {
+          "direction": "out",
+          "kind": "flue-gas",
+          "max_connections": 1
+        },
+        "air_in": {
+          "direction": "in",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "air_out": {
+          "direction": "out",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "start_cmd": {
+          "direction": "in",
+          "kind": "control-signal",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "Caterpillar 3516E 60 Hz 3000 ekW Standby Spec Sheet",
+        "parameters": {
+          "standby_power_kw": {
+            "value": 3000.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "Caterpillar 3516E 60 Hz Data Center Standby 3,000 ekW"
+          },
+          "prime_power_kw": {
+            "value": 2725.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "Caterpillar 3516E 60 Hz Prime rating"
+          },
+          "fuel_rate_100pct_lph": {
+            "value": 785.0,
+            "unit": "L/h",
+            "state": "known",
+            "source": "CAT 3516E 3000 ekW standby datasheet fuel consumption"
+          },
+          "wet_mass_kg": {
+            "value": 36800.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "40ft acoustic container + belly tank wet mass"
+          }
+        }
+      }
+    }
+  }
+}

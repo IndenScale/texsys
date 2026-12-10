@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "Vertiv",
+  "model_number": "Liebert-CW-300",
+  "basis": "Vertiv Liebert CW 300 kW downflow EC-fan CRAH public spec (2960 x 1120 x 2540 mm, 1,260 kg)",
+  "envelope_m": [
+    2.96,
+    1.12,
+    2.54
+  ],
+  "mass_kg": 1260.0,
+  "clearances_m": {
+    "front_service_m": 1.1,
+    "right_piping_m": 0.6,
+    "bottom_plenum_m": 0.9
+  },
+  "frame": {
+    "origin": "cabinet-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "power_in": {
+      "position_m": [
+        0.3,
+        1.12,
+        1.9
+      ],
+      "normal": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "spec": "power_in"
+    },
+    "chw_supply": {
+      "position_m": [
+        2.96,
+        0.38,
+        0.55
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "spec": "chw_supply"
+    },
+    "chw_return": {
+      "position_m": [
+        2.96,
+        0.74,
+        0.55
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "spec": "chw_return"
+    },
+    "air_in": {
+      "position_m": [
+        1.48,
+        0.56,
+        2.54
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "spec": "air_in"
+    },
+    "air_out": {
+      "position_m": [
+        1.48,
+        0.56,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "spec": "air_out"
+    },
+    "bms_ctrl": {
+      "position_m": [
+        1.48,
+        0.0,
+        1.48
+      ],
+      "normal": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "spec": "bms_ctrl"
+    }
+  },
+  "properties": {
+    "ec_fans": 3,
+    "controller": "Liebert iCOM",
+    "airflow_direction": "Downflow"
+  },
+  "limitations": "承担 5–13% 风冷残热及网络机柜（SN5600/OOB）散热需求。"
+}

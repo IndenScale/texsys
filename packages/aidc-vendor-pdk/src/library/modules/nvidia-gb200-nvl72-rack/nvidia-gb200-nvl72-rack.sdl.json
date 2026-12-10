@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "root": "NvidiaGb200Nvl72Rack",
+  "components": {
+    "NvidiaGb200Nvl72Rack": {
+      "ports": {
+        "power_a": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "power_b": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "tcs_supply": {
+          "direction": "in",
+          "kind": "tcs-liquid",
+          "max_connections": 1
+        },
+        "tcs_return": {
+          "direction": "out",
+          "kind": "tcs-liquid",
+          "max_connections": 1
+        },
+        "air_in": {
+          "direction": "in",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "air_out": {
+          "direction": "out",
+          "kind": "room-air",
+          "max_connections": 1
+        },
+        "fabric_ew_p1": {
+          "direction": "inout",
+          "kind": "ethernet-400g-plane",
+          "max_connections": 72
+        },
+        "fabric_ew_p2": {
+          "direction": "inout",
+          "kind": "ethernet-400g-plane",
+          "max_connections": 72
+        },
+        "fabric_ns_a": {
+          "direction": "inout",
+          "kind": "ethernet-400g-converged",
+          "max_connections": 18
+        },
+        "fabric_ns_b": {
+          "direction": "inout",
+          "kind": "ethernet-400g-converged",
+          "max_connections": 18
+        },
+        "oob_mgmt": {
+          "direction": "inout",
+          "kind": "ethernet-100g-oob",
+          "max_connections": 2
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "NVIDIA GB200 NVL72 MGX Reference Specification",
+        "parameters": {
+          "nominal_power_kw": {
+            "value": 120.0,
+            "unit": "kW",
+            "state": "known",
+            "source": "NVIDIA GB200 NVL72 MGX specification (~120 kW TDP)"
+          },
+          "liquid_capture_ratio": {
+            "value": 0.9,
+            "unit": "1",
+            "state": "known",
+            "source": "NVIDIA GB200 NVL72 MGX cooling distribution (~90% liquid / 10% air)"
+          },
+          "loaded_mass_kg": {
+            "value": 1360.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "Fully loaded GB200 NVL72 MGX rack (~1,360 kg)"
+          }
+        }
+      }
+    }
+  }
+}
