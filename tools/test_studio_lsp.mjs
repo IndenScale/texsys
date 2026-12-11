@@ -19,8 +19,8 @@ async function bundleStudioModule(relPath) {
 }
 
 test("StudioLspClient synchronizes documents, URI mapping, workspace problems and logs", async () => {
-  const hostMod = await bundleStudioModule("src/texsys/assets/studio/studio-host.ts");
-  const lspMod = await bundleStudioModule("src/texsys/assets/studio/lsp-client.ts");
+  const hostMod = await bundleStudioModule("studio/studio-host.ts");
+  const lspMod = await bundleStudioModule("studio/lsp-client.ts");
 
   const calls = [];
   let streamListener;
@@ -81,8 +81,8 @@ test("StudioLspClient synchronizes documents, URI mapping, workspace problems an
   const combined = await esbuild.build({
     stdin: {
       contents: `
-        export * from "./src/texsys/assets/studio/studio-host.ts";
-        export * from "./src/texsys/assets/studio/lsp-client.ts";
+        export * from "./studio/studio-host.ts";
+        export * from "./studio/lsp-client.ts";
       `,
       resolveDir: process.cwd(),
       loader: "ts",
@@ -200,7 +200,7 @@ test("StudioLspClient synchronizes documents, URI mapping, workspace problems an
 });
 
 test("outlineFromLspSymbols converts hierarchical DocumentSymbols and flat SymbolInformation", async () => {
-  const mod = await bundleStudioModule("src/texsys/assets/studio/outline-model.ts");
+  const mod = await bundleStudioModule("studio/outline-model.ts");
   const symbols = mod.outlineFromLspSymbols([
     {
       name: "CoolingStation",

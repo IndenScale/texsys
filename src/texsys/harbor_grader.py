@@ -21,7 +21,6 @@ from texsys.evidence import write_json
 from texsys.execution import build_project
 from texsys.formal import check_project
 from texsys.judge_engine import run_judge
-from texsys.packages import project_packages
 from texsys.project import ProjectError, inspect_project
 from texsys.signoff import SignoffGateError, pack_signoff_deck, verify_signoff_deck
 
@@ -454,23 +453,10 @@ def _grade_judge_task(
 
 
 def _load_datacenter_cosim(workspace: Path) -> tuple[Any, Any]:
-  """Import texsys_datacenter.cosim and texsys_controls.pid from locked project or repo packages."""
-  try:
-    project_packages(workspace)
-  except Exception:
-    pass
-  repo_root = Path(__file__).resolve().parents[2]
-  for pkg_src in (
-    repo_root / "packages" / "datacenter" / "src",
-    repo_root / "packages" / "controls" / "src",
-    repo_root / "packages" / "domain-rc" / "src",
-  ):
-    if pkg_src.is_dir() and str(pkg_src) not in sys.path:
-      sys.path.insert(0, str(pkg_src))
-  from texsys_controls.pid import PidTuning, StagingConfig  # noqa: PLC0415
-  from texsys_datacenter import cosim  # noqa: PLC0415
+  """Load co-simulation provider via locked project closure or SPI entry point (ADR-0025)."""
+  from texsys.providers import load_cosim_provider
 
-  return cosim, (PidTuning, StagingConfig)
+  return load_cosim_provider(workspace)
 
 
 def _climate_default_wet_bulb_c(climate_profile: str) -> float:

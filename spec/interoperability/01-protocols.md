@@ -54,6 +54,6 @@
 
 ## 5. 宿主无关视图桥（ViewBridge）
 
-- 实现模块：[view-bridge.ts](../../src/texsys/assets/studio/view-bridge.ts)（`VIEW_BRIDGE_PROTOCOL = 1`，JSON-RPC 2.0 over `postMessage`）。
+- 实现模块：[view-bridge.ts](../../studio/view-bridge.ts)（`VIEW_BRIDGE_PROTOCOL = 1`，JSON-RPC 2.0 over `postMessage`）。
 - 视图层仅依赖 `ViewTransport`（`postMessage` / `onMessage`）与具名 RPC 方法（`view.init`、`view.reload`、`view.openSource`、`view.revealEntity`、`layout.init`、`layout.applyEdit`、`workbench.init`、`workbench.api`、`workbench.exportText`），不直接引用 Electron Preload 或 VS Code Extension API。
 - 已在同一视图契约下跨宿主复用：3D OpenUSD+CAE `SceneRenderer`、`DrawioPreview`、可编辑 `.placement.json` 布局编辑器与 `Tex Studio Rack Planner` 专业工作台。

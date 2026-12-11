@@ -24,9 +24,9 @@ import {
   WebGLRenderer,
 } from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { t } from "../../../../../src/texsys/assets/studio/i18n";
-import { Icon } from "../../../../../src/texsys/assets/studio/ui";
-import { usePreviewSize } from "../../../../../src/texsys/assets/studio/use-preview-size";
+import { t } from "../../../../../studio/i18n";
+import { Icon } from "../../../../../studio/ui";
+import { usePreviewSize } from "../../../../../studio/use-preview-size";
 import {
   parsePduId,
   type Inputs,

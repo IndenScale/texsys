@@ -70,7 +70,7 @@ document.addEventListener("pointerdown", (event) => {
       menu.hidePopover();
 });
 function loadStudioModule(source, mocks = {}) {
-  const filename = path.resolve("src/texsys/assets/studio", source);
+  const filename = path.resolve("studio", source);
   const result = esbuild.buildSync({
     entryPoints: [filename],
     bundle: true,

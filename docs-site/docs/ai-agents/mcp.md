@@ -108,7 +108,7 @@ uv run --locked texsys ide sync --vscode --mcp -p <项目目录>
 | `texsys_package_add`            | 声明并锁定能力包依赖    | 向 `texsys.toml` 添加本地或包源依赖并确定性更新 `texsys.lock`                                              |
 | `texsys_spec_read`              | 读取受控工程规范 JSON   | 读取 `derived-design`、`cost-quota`、`rule-profile`、`requirements`、`signoff-deck` 及其 SHA-256 摘要      |
 | `texsys_spec_write`             | 受摘要与 Schema 保护写  | 校验规范 Schema 与 `expected_digest` 乐观锁后原子写入工程 JSON 规范（支持 `dry_run` 预览）                 |
-| `texsys_render_diagnostic_view` | 无头渲染 3D 诊断视图    | 渲染半透明建筑壳 + 分色管综 + 违例高亮与 HUD 审计卡片（PNG/SVG），向多模态智能体返回结构化摘要与图像附件 |
+| `texsys_render_diagnostic_view` | 无头渲染 3D 诊断视图    | 渲染半透明建筑壳 + 分色管综 + 违例高亮与 HUD 审计卡片（PNG/SVG），向多模态智能体返回结构化摘要与图像附件   |
 
 `texsys_design_plan`／`texsys_design_apply` 与 `texsys_design_apply_and_check` 是两类编辑入口：前者要求计划摘要，后者用 `dry_run` 控制预览或写入。实际使用时应先预览，再执行写入，避免把工具调用成功误当作工程通过。
 

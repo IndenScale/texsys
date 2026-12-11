@@ -49,7 +49,7 @@ dom.window.HTMLDialogElement.prototype.showModal = function () {
 const { createRoot } = await import("react-dom/client");
 
 function loadStudioModule(source) {
-  const filename = path.resolve("src/texsys/assets/studio", source);
+  const filename = path.resolve("studio", source);
   const result = esbuild.buildSync({
     stdin: {
       contents: `export * from "./${source}"; export { setStudioHost } from "./studio-host";`,
@@ -903,7 +903,7 @@ test("texsys:agent-new-session event opens a fresh draft session when current ta
 test("hero empty state centers the block optically and horizontally while left-aligning text", async () => {
   const { readFileSync } = await import("node:fs");
   const { parse } = Module.createRequire(import.meta.resolve("vite"))("postcss");
-  const root = parse(readFileSync("src/texsys/assets/studio/agent/agent-ds.css", "utf8"));
+  const root = parse(readFileSync("studio/agent/agent-ds.css", "utf8"));
   const rules = new Map();
   root.walkRules((rule) => {
     const declarations = {};

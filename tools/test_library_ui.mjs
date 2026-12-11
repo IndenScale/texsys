@@ -33,10 +33,8 @@ async function load(source) {
   loaded._compile(output.outputFiles[0].text, filename);
   return loaded.exports;
 }
-const { DesignDocument, DesignExplorer } = await load(
-  "src/texsys/assets/studio/DesignNavigation.tsx",
-);
-const { requestedLibrarySource } = await load("src/texsys/assets/studio/LibraryFolders.tsx");
+const { DesignDocument, DesignExplorer } = await load("studio/DesignNavigation.tsx");
+const { requestedLibrarySource } = await load("studio/LibraryFolders.tsx");
 
 test("adding an external directory selects its validated mapping after installed sources", () => {
   const installed = {
@@ -156,7 +154,7 @@ test("model documents retain their object information without project artifact t
   assert.match(html, /inlet/);
   assert.doesNotMatch(html, /role="tab"|拓扑图|原理图|物料清单|三维布置|交付物/);
 });
-const { FilePreviewContent } = await load("src/texsys/assets/studio/ProjectPreview.tsx");
+const { FilePreviewContent } = await load("studio/ProjectPreview.tsx");
 function renderFilePreview(content, kind = "diagram") {
   return renderToStaticMarkup(
     React.createElement(FilePreviewContent, {
@@ -493,7 +491,7 @@ test("template and instance search rows provide the same layout drag identities 
 
 test("instantiation uses the configured source directory and only imports visible entries", async () => {
   const { canInstantiateTemplate, instantiateTemplateRequest } = await load(
-    "src/texsys/assets/studio/design-instantiation.ts",
+    "studio/design-instantiation.ts",
   );
   for (const source of [".", "design/sources"]) {
     const prefix = source === "." ? "" : source + "/";

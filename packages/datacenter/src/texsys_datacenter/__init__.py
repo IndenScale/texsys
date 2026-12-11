@@ -52,6 +52,9 @@ class DatacenterPackage(TexsysPackage):
     from .judge_adapter import DatacenterJudgeProvider
     return DatacenterJudgeProvider()
 
+  def cosim_provider(self):
+    return get_cosim_provider()
+
   def targets(self):
     return (
       TargetDefinition("datacenter:unit-study", self.name, self.version, self.build_unit,
@@ -629,6 +632,13 @@ class DatacenterPackage(TexsysPackage):
                         diagnostics=tuple({"scenario": name, "message": "Water case differs from its expectation."}
                                           for name, case in report["cases"].items()
                                           if case["status"] != case["expected"]))
+
+
+def get_cosim_provider():
+  from texsys_controls.pid import PidTuning, StagingConfig
+  from . import cosim
+
+  return cosim, (PidTuning, StagingConfig)
 
 
 package = DatacenterPackage()

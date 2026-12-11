@@ -838,7 +838,9 @@ class TexsysMcpServer:
       return summary
 
     if name == "texsys_sysda_evaluate_candidate":
-      from texsys_datacenter.synthesis import evaluate_candidate
+      from texsys.providers import load_synthesis_provider
+
+      synthesis_provider = load_synthesis_provider()
 
       topology_spec = arguments.get("topology_spec")
       if not isinstance(topology_spec, dict):
@@ -880,7 +882,7 @@ class TexsysMcpServer:
         if (builtin_repo / "packages" / "hvac-equipment").is_dir():
           resolved_pdk_root = builtin_repo
 
-      return evaluate_candidate(
+      return synthesis_provider.evaluate_candidate(
         topology_spec,
         intent_payload,
         run_slow_loop=bool(arguments.get("run_slow_loop", True)),

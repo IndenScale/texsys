@@ -51,7 +51,7 @@ related:
 
 ## 2. ViewBridge v1 跨宿主视图桥
 
-工程可视化界面（三维场景渲染 `SceneRenderer`、矢量图纸预览 `DrawioPreview`、可视化布局编辑器与机柜规划工作台）通过协议层（`src/texsys/assets/studio/view-bridge.ts`，`VIEW_BRIDGE_PROTOCOL = 1`）与具体桌面或编辑器宿主完全解耦：
+工程可视化界面（三维场景渲染 `SceneRenderer`、矢量图纸预览 `DrawioPreview`、可视化布局编辑器与机柜规划工作台）通过协议层（`studio/view-bridge.ts`，`VIEW_BRIDGE_PROTOCOL = 1`）与具体桌面或编辑器宿主完全解耦：
 
 - 视图组件只依赖标准 `postMessage` / `onMessage` 通道与具名 RPC 方法（`view.init`、`view.reload`、`view.openSource`、`view.revealEntity`、`layout.init`、`layout.applyEdit`、`workbench.init`、`workbench.api`、`workbench.exportText`）；
 - 因此同一套三维与布局交互组件无需改写核心业务逻辑，即可同时稳定运行在 **Tex Studio** 与 **VS Code / Antigravity Custom Editor Webview** 中。

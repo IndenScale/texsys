@@ -1,4 +1,4 @@
-import { t, useLocale } from "../../../../../src/texsys/assets/studio/i18n";
+import { t, useLocale } from "../../../../../studio/i18n";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { DiagramSvg, EngineeringSymbol, parameterTitles } from "./graphics";

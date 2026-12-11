@@ -5,19 +5,19 @@ import {
   colormapGradientCss,
   sampleColormap,
   type CaeOverlay,
-} from "../../../src/texsys/assets/studio/cae-colormap";
-import { DrawioPreview } from "../../../src/texsys/assets/studio/DrawioPreview";
-import type { DrawingViewport, Point3 } from "../../../src/texsys/assets/studio/preview-viewport";
+} from "../../../studio/cae-colormap";
+import { DrawioPreview } from "../../../studio/DrawioPreview";
+import type { DrawingViewport, Point3 } from "../../../studio/preview-viewport";
 import {
   SceneRenderer,
   type ModelObject,
   type ViewDirection,
-} from "../../../src/texsys/assets/studio/scene-renderer";
+} from "../../../studio/scene-renderer";
 import {
   VIEW_BRIDGE_PROTOCOL,
   ViewBridgeEndpoint,
   type ViewTransport,
-} from "../../../src/texsys/assets/studio/view-bridge";
+} from "../../../studio/view-bridge";
 import "./artifact-viewer.css";
 
 declare function acquireVsCodeApi(): {

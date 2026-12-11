@@ -24,6 +24,7 @@ members = [
     "texsys-ocp-pdk",
     "texsys-ocp-standards",
     "texsys-plumbing",
+    "texsys-showcase",
     "texsys-spatial",
     "texsys-structure",
     "texsys-studio-hvac",
@@ -1034,6 +1035,7 @@ dev = [
     { name = "texsys-ocp-pdk" },
     { name = "texsys-ocp-standards" },
     { name = "texsys-plumbing" },
+    { name = "texsys-showcase" },
     { name = "texsys-spatial" },
     { name = "texsys-structure" },
     { name = "texsys-studio-hvac" },
@@ -1075,6 +1077,7 @@ dev = [
     { name = "texsys-ocp-pdk", editable = "packages/ocp-pdk" },
     { name = "texsys-ocp-standards", editable = "packages/ocp-standards" },
     { name = "texsys-plumbing", editable = "packages/plumbing" },
+    { name = "texsys-showcase", editable = "showcase" },
     { name = "texsys-spatial", editable = "packages/spatial" },
     { name = "texsys-structure", editable = "packages/structure" },
     { name = "texsys-studio-hvac", editable = "packages/studio-hvac" },
@@ -1297,6 +1300,21 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [{ name = "scipy", specifier = ">=1.15,<2" }]
+
+[[package]]
+name = "texsys-showcase"
+version = "0.1.0"
+source = { editable = "showcase" }
+dependencies = [
+    { name = "texsys" },
+    { name = "texsys-datacenter" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "texsys", editable = "." },
+    { name = "texsys-datacenter", editable = "packages/datacenter" },
+]
 
 [[package]]
 name = "texsys-spatial"

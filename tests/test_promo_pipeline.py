@@ -5,7 +5,7 @@ import importlib.util
 from pathlib import Path
 import re
 
-from texsys.promo_renderer import build_colossus2_promo_spec
+from texsys_showcase.promo_renderer import build_colossus2_promo_spec
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PDK_MODULES = REPO_ROOT / "packages" / "aidc-vendor-pdk" / "src" / "library" / "modules"

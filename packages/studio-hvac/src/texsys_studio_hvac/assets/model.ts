@@ -1,7 +1,7 @@
-import { t, getLocale } from "../../../../../src/texsys/assets/studio/i18n";
+import { t, getLocale } from "../../../../../studio/i18n";
 import type { Binding, Diagram, Simulation } from "../../../../hvac/src/texsys_hvac/assets/types";
-import type { WorkbenchObject } from "../../../../../src/texsys/assets/studio/sdk";
-import { labels } from "../../../../../src/texsys/assets/studio/sdk";
+import type { WorkbenchObject } from "../../../../../studio/sdk";
+import { labels } from "../../../../../studio/sdk";
 import {
   backendName,
   scenarioNames,

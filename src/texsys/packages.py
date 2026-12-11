@@ -46,6 +46,10 @@ class TexsysPackage:
     """Contribute a domain verification/valuation adapter for `texsys judge`."""
     return None
 
+  def cosim_provider(self) -> Any | None:
+    """Contribute a co-simulation adapter `(cosim_module, (PidTuning, StagingConfig))`."""
+    return None
+
 
 def installed_packages() -> tuple[TexsysPackage, ...]:
   packages: list[TexsysPackage] = []

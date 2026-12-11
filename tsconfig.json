@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "jsx": "react-jsx",
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "target": "es2022",
+    "lib": ["es2022", "dom"],
+    "skipLibCheck": true
+  },
+  "include": [
+    "studio/**/*.ts",
+    "studio/**/*.tsx",
+    "desktop/renderer/init.ts",
+    "desktop/preload.ts",
+    "packages/studio-*/src/*/assets/**/*.ts",
+    "packages/studio-*/src/*/assets/**/*.tsx",
+    "packages/hvac/src/texsys_hvac/assets/**/*.ts",
+    "packages/hvac/src/texsys_hvac/assets/**/*.tsx"
+  ],
+  "exclude": ["**/node_modules/**", "**/dist/**", "**/build/**", "**/.venv/**"]
+}

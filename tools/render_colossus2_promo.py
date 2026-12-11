@@ -14,13 +14,14 @@ from pathlib import Path
 import sys
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "showcase" / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-from texsys.blender_scene_utils import (
+from texsys_showcase.blender_scene_utils import (
   build_flanged_elbow_pipe,
   configure_cycles_metal,
   hex_to_rgba,

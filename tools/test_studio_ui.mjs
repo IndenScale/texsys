@@ -202,13 +202,11 @@ test("text-only diagnostics do not fabricate an object location; incomplete repo
   );
 });
 
-const { tabNavigationIndex } = load("src/texsys/assets/studio/atomstudio/WorkspaceTabs.tsx");
+const { tabNavigationIndex } = load("studio/atomstudio/WorkspaceTabs.tsx");
 const { panelSizeFromContainerPointer, panelSizeFromPointer } = load(
-  "src/texsys/assets/studio/atomstudio/layoutSizing.ts",
+  "studio/atomstudio/layoutSizing.ts",
 );
-const { hasResizeIntent, snapPanelDrag } = load(
-  "src/texsys/assets/studio/atomstudio/ResizeHandle.tsx",
-);
+const { hasResizeIntent, snapPanelDrag } = load("studio/atomstudio/ResizeHandle.tsx");
 test("imported tabs wrap keyboard focus and tolerate empty groups", () => {
   assert.equal(tabNavigationIndex(0, "ArrowLeft", 3), 2);
   assert.equal(tabNavigationIndex(2, "ArrowRight", 3), 0);
@@ -237,9 +235,7 @@ test("imported resizing respects panel edges, clamp and dismissal intent", () =>
   assert.equal(hasResizeIntent(100, 120), true);
 });
 
-const { readLayoutPreferences, writeLayoutPreferences } = load(
-  "src/texsys/assets/studio/layout-preferences.ts",
-);
+const { readLayoutPreferences, writeLayoutPreferences } = load("studio/layout-preferences.ts");
 test("layout preferences keep project and discipline state separate and tolerate invalid storage", (t) => {
   const descriptor = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
   t.after(() => {
@@ -307,9 +303,7 @@ test("layout preferences keep project and discipline state separate and tolerate
   assert.deepEqual(readLayoutPreferences("/example/a", defaults), { discipline: "", layouts: {} });
 });
 
-const { visitDocument, stepDocument, closeDocumentFromList } = load(
-  "src/texsys/assets/studio/navigation.ts",
-);
+const { visitDocument, stepDocument, closeDocumentFromList } = load("studio/navigation.ts");
 test("closing document focuses right then left neighbor and permits an empty list", () => {
   assert.deepEqual(closeDocumentFromList(["overview"], "overview"), {
     remaining: [],
@@ -331,7 +325,7 @@ const {
   isCloseDocumentShortcut,
   isNewAgentSessionShortcut,
   newAgentSessionKeys,
-} = load("src/texsys/assets/studio/menus.ts");
+} = load("studio/menus.ts");
 test("close editor uses the VS Code key without an extra modifier", () => {
   const commandW = { key: "w", metaKey: true, ctrlKey: false, altKey: false, shiftKey: false };
   assert.equal(isCloseDocumentShortcut(commandW, true), true);
@@ -358,9 +352,7 @@ test("new agent session shortcut matches Command+L on macOS and Ctrl+L elsewhere
   );
 });
 test("Agent shortcut uses only the selection in the editor that received the key", () => {
-  const { addAgentSelectionAt, registerAgentSelectionAction } = load(
-    "src/texsys/assets/studio/agent-context.ts",
-  );
+  const { addAgentSelectionAt, registerAgentSelectionAction } = load("studio/agent-context.ts");
   const first = { parentElement: null };
   const second = { parentElement: null };
   const input = { parentElement: first };
@@ -384,7 +376,7 @@ test("Agent shortcut uses only the selection in the editor that received the key
     true,
   );
 });
-const { visibleMenuCount } = load("src/texsys/assets/studio/menuLayout.ts");
+const { visibleMenuCount } = load("studio/menuLayout.ts");
 test("titlebar menu overflow reserves More and keeps an ordered visible prefix", () => {
   const widths = [40, 40, 40, 40, 40];
   assert.equal(visibleMenuCount(208, widths, 40), 5);
@@ -486,7 +478,7 @@ test("HVAC opens views on demand and closes the last tab without reopening the l
     activateCore: t.mock.fn(),
     setDomainTabsOpen: t.mock.fn(),
   };
-  const studio = "../../../../../src/texsys/assets/studio";
+  const studio = "../../../../../studio";
   const { default: plugin } = load(
     "packages/studio-hvac/src/texsys_studio_hvac/assets/workbench.tsx",
     {
@@ -539,7 +531,7 @@ test("HVAC opens views on demand and closes the last tab without reopening the l
   }
 });
 
-const { filterFiles, parseFileQuery } = load("src/texsys/assets/studio/search.ts");
+const { filterFiles, parseFileQuery } = load("studio/search.ts");
 test("file search ranks exact names and filters case-insensitive path terms", () => {
   const files = [
     { name: "system.json", path: "src/system.json" },
@@ -579,7 +571,7 @@ const {
   gitPathInProject,
   sourceOffset,
   commitGraph,
-} = load("src/texsys/assets/studio/workspace-model.ts");
+} = load("studio/workspace-model.ts");
 test("Explorer preserves empty directories and expands ancestors without duplicating them", () => {
   const listing = {
     files: [
@@ -673,7 +665,7 @@ const {
   mergeSearchResults,
   replaceInOpenDocument,
   previewSearchReplacement,
-} = load("src/texsys/assets/studio/code-search-model.ts");
+} = load("studio/code-search-model.ts");
 test("Code Search groups same-line occurrences and retains occurrence counts", () => {
   const results = {
     matches: [1, 2, 3, 4],
@@ -821,8 +813,8 @@ test("in-memory replacement supports single-line replace, regex groups, and pres
   );
 });
 
-const { parseLocale, translate, t } = load("src/texsys/assets/studio/i18n.ts");
-const { englishMessages } = load("src/texsys/assets/studio/messages.ts");
+const { parseLocale, translate, t } = load("studio/i18n.ts");
+const { englishMessages } = load("studio/messages.ts");
 
 test("locale selection accepts supported values and defaults malformed preferences to Chinese", () => {
   assert.equal(parseLocale(null), "zh-CN");
@@ -1159,7 +1151,7 @@ test("editor, terminal and scene preferences persist independently and tolerate 
   });
   try {
     const { updateUserPreferences, defaultEditorPreferences, defaultScenePreferences } = load(
-      "src/texsys/assets/studio/user-preferences.ts",
+      "studio/user-preferences.ts",
     );
     assert.equal(defaultEditorPreferences.editorWordWrap, "on");
     updateUserPreferences({ editorLineNumbers: false, editorScreenReader: true });
@@ -1193,7 +1185,7 @@ test("editor, terminal and scene preferences persist independently and tolerate 
       storageKey,
       '{"editorWordWrap":"bounded","sceneMoveSpeed":0,"sceneBoost":6,"sceneMouseSensitivity":"2"}',
     );
-    const reloaded = load("src/texsys/assets/studio/user-preferences.ts");
+    const reloaded = load("studio/user-preferences.ts");
     reloaded.updateUserPreferences({});
     const restored = JSON.parse(values.get(storageKey));
     assert.equal(restored.editorWordWrap, "on");
@@ -1207,9 +1199,7 @@ test("editor, terminal and scene preferences persist independently and tolerate 
 });
 
 test("file opening defaults only select renderers supported by the current file", () => {
-  const { fileEditorDefault, fileEditorExtension } = load(
-    "src/texsys/assets/studio/user-preferences.ts",
-  );
+  const { fileEditorDefault, fileEditorExtension } = load("studio/user-preferences.ts");
   assert.equal(fileEditorExtension("docs/Guide.MD"), "md");
   assert.equal(fileEditorExtension("folder.md/README"), "");
   assert.equal(fileEditorExtension("texsys.lock"), "lock");
@@ -1272,7 +1262,7 @@ test("file opening defaults validate storage, persist across reloads and follow 
     },
   });
   try {
-    const first = load("src/texsys/assets/studio/user-preferences.ts");
+    const first = load("studio/user-preferences.ts");
     first.updateUserPreferences({});
     assert.deepEqual(JSON.parse(values.get(storageKey)).fileAssociations, {
       md: "preview",
@@ -1287,7 +1277,7 @@ test("file opening defaults validate storage, persist across reloads and follow 
     assert.equal(first.setFileEditorDefault("README.MD", "markdown", "markdown-editor"), true);
     assert.equal(first.setFileEditorDefault("data.json", undefined, "source"), true);
 
-    const reloaded = load("src/texsys/assets/studio/user-preferences.ts");
+    const reloaded = load("studio/user-preferences.ts");
     reloaded.updateUserPreferences({ editorLineNumbers: false });
     const restored = JSON.parse(values.get(storageKey));
     assert.equal(restored.editorFontSize, 16);
@@ -1322,7 +1312,7 @@ test("file opening defaults validate storage, persist across reloads and follow 
 });
 
 const { sourceReference, sceneFileRequest, safePrimitive, pickedFace } = load(
-  "src/texsys/assets/studio/project-preview-model.ts",
+  "studio/project-preview-model.ts",
 );
 test("preview source navigation uses mapped files, never declaration paths or inferred object names", () => {
   const source = { file: "src/system.sdl.json", path: "components.Station.instances.P1", line: 15 };
@@ -1414,7 +1404,7 @@ const {
   refreshedFileDocument,
   savedFileDocument,
   FileReadRequests,
-} = load("src/texsys/assets/studio/workspace-model.ts");
+} = load("studio/workspace-model.ts");
 test("background file reads wait for the first open or explicit reload to finish", () => {
   const path = "build/drawings/schematics/system-check.json";
   const reads = new FileReadRequests();
@@ -1464,7 +1454,7 @@ async function workspaceEffect(marker, scope) {
   const ts = await import("typescript");
   const source = ts.createSourceFile(
     "CoreWorkspace.tsx",
-    readFileSync("src/texsys/assets/studio/CoreWorkspace.tsx", "utf8"),
+    readFileSync("studio/CoreWorkspace.tsx", "utf8"),
     ts.ScriptTarget.Latest,
     true,
     ts.ScriptKind.TSX,
@@ -1817,10 +1807,10 @@ test("mounted artifact previews preserve their viewport when file geometry chang
     }
   }
   const { FilePreviewContent, EditorControlTarget } = load(
-    "src/texsys/assets/studio/ProjectPreview.tsx",
+    "studio/ProjectPreview.tsx",
     { three: { ...three, WebGLRenderer } },
-    'export { FilePreviewContent } from "./src/texsys/assets/studio/ProjectPreview"; ' +
-      'export { EditorControlTarget } from "./src/texsys/assets/studio/EditorControlSlot";',
+    'export { FilePreviewContent } from "./studio/ProjectPreview"; ' +
+      'export { EditorControlTarget } from "./studio/EditorControlSlot";',
   );
   t.mock.timers.enable({ apis: ["setTimeout"] });
   const dom = new JSDOM("<main></main>", { pretendToBeVisual: true });
@@ -2412,7 +2402,7 @@ const {
   filterOutlineSymbols,
   outlineSymbolAt,
   supportsOutline,
-} = load("src/texsys/assets/studio/outline-model.ts");
+} = load("studio/outline-model.ts");
 
 test("markdown outline nests headings, skips fences and spans sections", () => {
   const text = [
@@ -2528,7 +2518,7 @@ test("outline view renders symbols, navigates, collapses and filters on type", a
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   globalThis.requestAnimationFrame = (callback) => setTimeout(callback, 0);
   dom.window.HTMLElement.prototype.scrollIntoView = function () {};
-  const { OutlineView } = load("src/texsys/assets/studio/OutlineView.tsx");
+  const { OutlineView } = load("studio/OutlineView.tsx");
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
@@ -2628,7 +2618,7 @@ test("outline body survives filtering to zero matches", async () => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   globalThis.requestAnimationFrame = (callback) => setTimeout(callback, 0);
   dom.window.HTMLElement.prototype.scrollIntoView = function () {};
-  const { OutlineView } = load("src/texsys/assets/studio/OutlineView.tsx");
+  const { OutlineView } = load("studio/OutlineView.tsx");
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
@@ -2665,7 +2655,7 @@ test("timeline view lists per-file commits, opens diffs and reports empty states
   for (const name of ["window", "document", "HTMLElement", "Node", "localStorage"])
     globalThis[name] = dom.window[name];
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  const { TimelineView } = load("src/texsys/assets/studio/TimelineView.tsx");
+  const { TimelineView } = load("studio/TimelineView.tsx");
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
@@ -2733,7 +2723,7 @@ test("status bar omits project and discipline selectors and hides empty task cou
   dom.window.HTMLElement.prototype.showPopover = function () {};
   dom.window.HTMLElement.prototype.hidePopover = function () {};
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
-  const { StatusBar, createSourceStatusStore } = load("src/texsys/assets/studio/StatusBar.tsx");
+  const { StatusBar, createSourceStatusStore } = load("studio/StatusBar.tsx");
   const container = document.createElement("div");
   document.body.appendChild(container);
   const root = createRoot(container);
@@ -2793,7 +2783,7 @@ test("status bar omits project and discipline selectors and hides empty task cou
 
 test("output model parses log levels, filters include/exclude terms, merges compound logs and exports bundles", () => {
   const { buildCompoundLines, filterOutputLines, formatExportBundle, outputStore, parseLogLine } =
-    load("src/texsys/assets/studio/output-model.ts");
+    load("studio/output-model.ts");
 
   outputStore.resetForTest();
   const parsedError = parseLogLine(
@@ -2877,9 +2867,8 @@ test("output panel toolbar and viewport match VS Code channel picker, filter, lo
   globalThis.requestAnimationFrame = (fn) => setTimeout(fn, 0);
   globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
 
-  const { OutputToolbar, OutputViewport, useOutputPanelState, outputStore } = load(
-    "src/texsys/assets/studio/OutputPanel.tsx",
-  );
+  const { OutputToolbar, OutputViewport, useOutputPanelState, outputStore } =
+    load("studio/OutputPanel.tsx");
   outputStore.resetForTest();
   outputStore.append(
     "tasks",
@@ -2987,9 +2976,7 @@ test("DesignExplorer defaults to Macro/Cell/Device sections, switches via card t
     const React = await import("react");
     const { act } = React;
     const { createRoot } = await import("react-dom/client");
-    const { DesignExplorer, resolveDesignTier } = load(
-      "src/texsys/assets/studio/DesignNavigation.tsx",
-    );
+    const { DesignExplorer, resolveDesignTier } = load("studio/DesignNavigation.tsx");
 
     const sampleIndex = {
       source_directory: "src",
@@ -3137,9 +3124,7 @@ test("DesignExplorer defaults to Macro/Cell/Device sections, switches via card t
     assert.match(container.textContent, /标签分组/);
 
     // 7. SplitView pane height distribution gives collapsed panes 0 and balances open panes with min height
-    const { distributePaneHeights, SIDE_PANE_HEADER_HEIGHT } = load(
-      "src/texsys/assets/studio/SidePaneView.tsx",
-    );
+    const { distributePaneHeights, SIDE_PANE_HEADER_HEIGHT } = load("studio/SidePaneView.tsx");
     const panes = [
       { id: "macro", open: true, defaultWeight: 1, minBodyHeight: 48 },
       { id: "cell", open: false, defaultWeight: 1, minBodyHeight: 48 },
@@ -3174,7 +3159,7 @@ test("DesignExplorer defaults to Macro/Cell/Device sections, switches via card t
 
 test("bottom panel header layout collapses overflowing tabs into three dots and hides right actions without squeezing", () => {
   const { computeBottomPanelTabsLayout, computeBottomPanelHeaderLayout } = load(
-    "src/texsys/assets/studio/bottomPanelLayout.ts",
+    "studio/bottomPanelLayout.ts",
   );
 
   const tabs = [
@@ -3372,7 +3357,7 @@ test("WorkbenchBottomPanel uses three-dot tab overflow and collapses right contr
       },
     });
 
-    const { WorkbenchBottomPanel } = load("src/texsys/assets/studio/BottomPanel.tsx", {
+    const { WorkbenchBottomPanel } = load("studio/BottomPanel.tsx", {
       "./CoreWorkspace": {
         useCoreWorkspace: () => null,
       },
@@ -3467,9 +3452,7 @@ test("WorkbenchBottomPanel uses three-dot tab overflow and collapses right contr
 });
 
 test("terminal hover card position clamps to viewport, flips above near bottom, and avoids sidebar clipping", () => {
-  const { computeTerminalHoverCardPosition } = load(
-    "src/texsys/assets/studio/bottomPanelLayout.ts",
-  );
+  const { computeTerminalHoverCardPosition } = load("studio/bottomPanelLayout.ts");
 
   // Sidebar row on right edge of 1200x800 window (180px wide sidebar, 260px wide card)
   const sidebarBelow = computeTerminalHoverCardPosition({

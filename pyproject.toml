@@ -41,6 +41,7 @@ dev = [
   "texsys-ocp-pdk",
   "texsys-ocp-standards",
   "texsys-plumbing",
+  "texsys-showcase",
   "texsys-spatial",
   "texsys-structure",
   "texsys-studio-hvac",
@@ -54,10 +55,10 @@ texsys = "texsys.cli:run"
 where = ["src"]
 
 [tool.setuptools.package-data]
-texsys = ["assets/distribution-policy.json", "assets/*.usda", "assets/studio/*", "assets/studio/agent/*", "assets/studio/atomstudio/*"]
+texsys = ["assets/distribution-policy.json", "assets/*.usda"]
 
 [tool.uv.workspace]
-members = ["packages/*"]
+members = ["packages/*", "showcase"]
 
 [tool.uv.sources]
 texsys-aidc-vendor-pdk = { workspace = true }
@@ -75,16 +76,24 @@ texsys-hvac-equipment = { workspace = true }
 texsys-ocp-pdk = { workspace = true }
 texsys-ocp-standards = { workspace = true }
 texsys-plumbing = { workspace = true }
+texsys-showcase = { workspace = true }
 texsys-spatial = { workspace = true }
 texsys-structure = { workspace = true }
 texsys-studio-hvac = { workspace = true }
 texsys-studio-rack-planner = { workspace = true }
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-q"
+testpaths = ["tests", "packages"]
+pythonpath = ["tests"]
+addopts = "-q --import-mode=importlib -m 'not studio'"
 markers = [
+  "unit: fast isolated unit tests",
+  "integration: multi-module or CLI integration tests",
+  "e2e: heavy multi-target project pipeline end-to-end tests",
+  "harbor: Harbor Terminal-Bench end-to-end verification tests",
+  "visual: headless browser / 3D PNG / MP4 rendering tests requiring Playwright/Chromium",
   "slow: large deterministic end-to-end fixture",
+  "studio: isolated Tex Studio and desktop UI/sidecar tests (excluded by default)",
 ]
 
 [tool.ruff]

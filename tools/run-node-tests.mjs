@@ -8,9 +8,7 @@ import { fileURLToPath } from "node:url";
 import { pathToFileURL } from "node:url";
 
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
-const esbuildPreload = pathToFileURL(
-  path.join(repoRoot, "src", "texsys", "assets", "studio", "esbuild.mjs"),
-).href;
+const esbuildPreload = pathToFileURL(path.join(repoRoot, "studio", "esbuild.mjs")).href;
 const desktopPkg = path.join(repoRoot, "desktop", "package.json");
 let electronBin = null;
 if (fs.existsSync(desktopPkg)) {

@@ -1013,14 +1013,12 @@ def sysda_synthesize_command(
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON summary.")] = False,
 ) -> None:
   """Run fast-loop AIDC Pareto synthesis and slow-loop multi-grey-box dynamic sign-off."""
+  from texsys.providers import load_synthesis_provider
+
   try:
-    from texsys_datacenter.synthesis import (
-      parse_synthesis_intent,
-      run_dual_loop_synthesis,
-      write_dual_loop_deliverables,
-    )
-  except ImportError as error:
-    typer.echo(f"Error: texsys-datacenter package is required for synthesis: {error}", err=True)
+    synthesis_provider = load_synthesis_provider()
+  except ProjectError as error:
+    typer.echo(f"Error: {error}", err=True)
     raise typer.Exit(code=1) from error
 
   intent_path = intent_file.expanduser().resolve()
@@ -1040,9 +1038,9 @@ def sysda_synthesize_command(
   )
   try:
     payload = _load_json(intent_path.read_text(encoding="utf-8"))
-    intent = parse_synthesis_intent(payload)
-    report = run_dual_loop_synthesis(intent, repo_root=repo_root, top_k=top_k, fmu_path=fmu)
-    artifacts = write_dual_loop_deliverables(intent, report, out_dir)
+    intent = synthesis_provider.parse_synthesis_intent(payload)
+    report = synthesis_provider.run_dual_loop_synthesis(intent, repo_root=repo_root, top_k=top_k, fmu_path=fmu)
+    artifacts = synthesis_provider.write_dual_loop_deliverables(intent, report, out_dir)
   except (ValueError, OSError, RuntimeError) as error:
     typer.echo(f"Error: {error}", err=True)
     raise typer.Exit(code=1) from error
@@ -1149,12 +1147,9 @@ def sysda_hybrid_sim_command(
 ) -> None:
   """Compile an SDL + PDK hybrid control graph and run multi-rate co-simulation."""
   from texsys.hybrid_sim import HybridSimError, compile_sdl_hybrid_system
+  from texsys.providers import load_control_factories
 
-  try:
-    from texsys_controls.strategies import register_control_factories
-    register_control_factories()
-  except ImportError:
-    pass
+  load_control_factories()
 
   resolved = target.expanduser().resolve()
   control_cfg: Path | None = None
@@ -1429,14 +1424,15 @@ def scene_animate_command(
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON summary.")] = False,
 ) -> None:
   """Render a progressive multi-discipline growth or solver-driven lifecycle 1080p MP4."""
-  from texsys.trace_animation import render_act_animation
+  from texsys.providers import load_showcase_provider
   from texsys.visual_diagnostics import render_cinematic_video
 
   project_root = target if target is not None else path
   clean_mode = mode.strip().lower()
   try:
     if clean_mode != "static":
-      result = render_act_animation(
+      showcase = load_showcase_provider()
+      result = showcase.render_act_animation(
         clean_mode,
         project_root,
         output,

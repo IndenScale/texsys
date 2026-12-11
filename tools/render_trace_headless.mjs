@@ -2020,7 +2020,9 @@ async function main() {
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
     await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
-    await page.waitForFunction(() => window.__TEXSYS_TRACE_READY === true, null, { timeout: 30000 });
+    await page.waitForFunction(() => window.__TEXSYS_TRACE_READY === true, null, {
+      timeout: 30000,
+    });
 
     fs.mkdirSync(opts["frames-dir"], { recursive: true });
     for (let i = 0; i < totalFrames; i++) {

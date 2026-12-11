@@ -1,5 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { studioRoutes } from "../src/texsys/assets/studio/studio-routes";
+import { studioRoutes } from "../studio/studio-routes";
 
 if (process.isMainFrame) {
   const info = ipcRenderer.sendSync("studio:bootstrap");

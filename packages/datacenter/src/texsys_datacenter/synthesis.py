@@ -2218,3 +2218,14 @@ def write_dual_loop_deliverables(
   if routing_path is not None and routing_path.is_file():
     artifacts["routing_json"] = routing_path
   return artifacts
+
+
+def get_synthesis_provider() -> Any:
+  from texsys.providers import make_provider_namespace
+
+  return make_provider_namespace(
+    parse_synthesis_intent=parse_synthesis_intent,
+    run_dual_loop_synthesis=run_dual_loop_synthesis,
+    write_dual_loop_deliverables=write_dual_loop_deliverables,
+    evaluate_candidate=evaluate_candidate,
+  )

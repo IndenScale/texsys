@@ -25,7 +25,7 @@ import tempfile
 from typing import Any
 import urllib.request
 
-from texsys.trace_animation import (
+from texsys_showcase.trace_animation import (
   REPO_ROOT,
   _aabb_overlap_2d,
   _run_real_parcel_slow_loop,

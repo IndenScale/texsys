@@ -49,7 +49,7 @@ async function setup() {
 }
 
 function mount(ctx, props) {
-  const { ExplorerSideSections } = load("src/texsys/assets/studio/ExplorerSideSections.tsx");
+  const { ExplorerSideSections } = load("studio/ExplorerSideSections.tsx");
   const container = document.createElement("div");
   ctx.wrapper.appendChild(container);
   const root = ctx.createRoot(container);

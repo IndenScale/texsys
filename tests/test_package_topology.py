@@ -9,6 +9,7 @@ from packaging.requirements import Requirement
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGES_DIR = ROOT / "packages"
+NON_CAPABILITY_WORKSPACE_DISTS = {"texsys-showcase"}
 
 REMOVED_LEGACY_PACKAGES = {
   "diagram-elk",
@@ -55,8 +56,8 @@ def test_root_pyproject_and_packages_readme_cover_every_workspace_package() -> N
   for legacy in REMOVED_LEGACY_PACKAGES:
     assert f"`packages/{legacy}`" not in catalog_text, f"removed {legacy} still in docs-site catalog.md"
 
-  assert dist_names == uv_sources
-  assert dist_names == dev_reqs
+  assert dist_names == (uv_sources - NON_CAPABILITY_WORKSPACE_DISTS)
+  assert dist_names == (dev_reqs - NON_CAPABILITY_WORKSPACE_DISTS)
 
 
 def test_ide_plugins_and_design_packages_preserve_adr0025_boundaries() -> None:

@@ -14,6 +14,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -41,7 +42,7 @@ from texsys_datacenter.valuation_aidc import (
   generate_synthetic_tmy_8760,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 TRACE_RENDER_SCRIPT = REPO_ROOT / "tools" / "render_trace_headless.mjs"
 VALID_TRACE_MODES = (
   "static",
@@ -1512,7 +1513,7 @@ def render_act_animation(
   if mode == "trilogy":
     return render_trilogy_video(root, output_path, scene_file=scene_file, theme=theme, width=width, height=height, fps=fps)
   if mode.startswith("colossus2-"):
-    from texsys.satellite_twin import (
+    from texsys_showcase.satellite_twin import (
       build_colossus2_act1_search_trace,
       build_colossus2_act2_cutaway_trace,
       build_colossus2_act3_construction_trace,
@@ -1545,7 +1546,7 @@ def render_colossus2_trilogy_video(
   fps: int = 24,
 ) -> dict[str, Any]:
   """Render all 3 Colossus 2 Memphis satellite-grounded acts and stitch into one MP4."""
-  from texsys.satellite_twin import (
+  from texsys_showcase.satellite_twin import (
     build_colossus2_act1_search_trace,
     build_colossus2_act2_cutaway_trace,
     build_colossus2_act3_construction_trace,
@@ -1669,10 +1670,15 @@ def render_trace_video(
   """Render an EngineeringTrace dict into an H.264 yuv420p MP4 via WebGL + ffmpeg."""
   if not TRACE_RENDER_SCRIPT.is_file():
     raise ProjectError(f"Missing trace renderer helper: {TRACE_RENDER_SCRIPT}")
-  node_bin = shutil.which("node")
+  override = os.environ.get("TEXSYS_JS_RUNTIME", "").strip()
+  node_bin = (
+    (shutil.which(override) or (override if Path(override).is_file() else None))
+    if override
+    else (shutil.which("bun") or shutil.which("node"))
+  )
   ffmpeg_bin = shutil.which("ffmpeg")
   if not node_bin:
-    raise ProjectError("node executable not found on PATH.")
+    raise ProjectError("bun or node executable not found on PATH.")
   if not ffmpeg_bin:
     raise ProjectError("ffmpeg executable not found on PATH.")
 
@@ -1742,3 +1748,12 @@ def render_trace_video(
     "bytes": out.stat().st_size,
     "meta": trace.get("meta") or {},
   }
+
+
+def get_showcase_provider() -> Any:
+  from texsys.providers import make_provider_namespace
+
+  return make_provider_namespace(
+    render_act_animation=render_act_animation,
+    render_trace_video=render_trace_video,
+  )

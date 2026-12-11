@@ -23,7 +23,7 @@ function loadTs(source) {
   return mod.exports;
 }
 
-const { ViewBridgeEndpoint } = loadTs("src/texsys/assets/studio/view-bridge.ts");
+const { ViewBridgeEndpoint } = loadTs("studio/view-bridge.ts");
 const { buildInstancesTree, buildLibraryTree } = loadTs("integrations/vscode/src/designTree.ts");
 const { resolveTexsysCommand } = loadTs("integrations/vscode/src/executable.ts");
 const { StdioLspClient } = loadTs("integrations/vscode/src/lspTransport.ts");

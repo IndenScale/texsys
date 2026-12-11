@@ -124,7 +124,7 @@ function buildDiagnosticHudHtml(scene, opts) {
 
       <div class="kpi-grid">
         <div class="kpi"><div class="kv">${kpis.objects ?? 0}</div><div class="kl">OBJECTS</div></div>
-        <div class="kpi"><div class="kv">${kpis.it_kw ? kpis.it_kw + " kW" : kpis.mep_elements ?? 0}</div><div class="kl">${kpis.it_kw ? "IT LOAD" : "MEP PRIMS"}</div></div>
+        <div class="kpi"><div class="kv">${kpis.it_kw ? kpis.it_kw + " kW" : (kpis.mep_elements ?? 0)}</div><div class="kl">${kpis.it_kw ? "IT LOAD" : "MEP PRIMS"}</div></div>
         <div class="kpi"><div class="kv" style="color:${(kpis.violations ?? 0) > 0 ? "#dc2626" : "#059669"}">${kpis.violations ?? 0}</div><div class="kl">VIOLATIONS</div></div>
         <div class="kpi"><div class="kv">${Number(scene.score_100 ?? 0).toFixed(2)}</div><div class="kl">SCORE</div></div>
       </div>
@@ -252,9 +252,7 @@ function buildShowcaseHudHtml(scene, opts) {
     </div>`;
 
   const animPillHtml =
-    opts.animate === "1"
-      ? `<div class="anim-pill" id="anim-pill">INITIALIZING SCENE…</div>`
-      : "";
+    opts.animate === "1" ? `<div class="anim-pill" id="anim-pill">INITIALIZING SCENE…</div>` : "";
 
   return cardHtml + legendHtml + animPillHtml;
 }
@@ -264,9 +262,10 @@ function buildHtml(scene, opts) {
   const isShowcase = opts.style === "showcase";
   const view = opts.view;
 
-  const stepBanner = scene.step_label && !isShowcase
-    ? `<div class="step-banner">${escapeHtml(scene.step_label)}</div>`
-    : "";
+  const stepBanner =
+    scene.step_label && !isShowcase
+      ? `<div class="step-banner">${escapeHtml(scene.step_label)}</div>`
+      : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -1056,7 +1055,9 @@ async function main() {
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));
     await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "load" });
-    await page.waitForFunction(() => window.__TEXSYS_RENDER_DONE === true, null, { timeout: 30000 });
+    await page.waitForFunction(() => window.__TEXSYS_RENDER_DONE === true, null, {
+      timeout: 30000,
+    });
 
     if (isAnim) {
       fs.mkdirSync(opts.output, { recursive: true });

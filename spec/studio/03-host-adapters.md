@@ -40,7 +40,7 @@
 | `studio/agent.py`、`dsh_bridge.mjs`                                                           | 已删除。`desktop/main/agent/` 在 Node 中运行 ACP 客户端、权限和历史，直接拉起 DSH。                                                                                       |
 | `studio/extensions.py`、`jsonc.py`                                                            | 已删除。`desktop/main/extensions.mjs` 管理 Open VSX、VSIX 声明式 snippets、全局启停和目录覆盖。                                                                           |
 | `studio/runtime.py`、`preview.py`、`scene.py`、`design.py`、`library_sources.py`、`worker.py` | 保留 Python 领域实现。`studio/sidecar.py` 将显式工程上下文交给这些服务，`resources.py` 为场景和产物校验范围与版本。                                                       |
-| `assets/studio/host.tsx`、专业插件的 `WorkbenchProps.api`                                     | 保留工作台和插件契约。`studio-host.ts`、`studio-routes.ts` 适配现有调用。`desktop/renderer/init.ts` 注入桌面宿主。                                                        |
+| `studio/host.tsx`、专业插件的 `WorkbenchProps.api`                                            | 保留工作台和插件契约。`studio-host.ts`、`studio-routes.ts` 适配现有调用。`desktop/renderer/init.ts` 注入桌面宿主。                                                        |
 
 ## 通信与进程生命周期
 

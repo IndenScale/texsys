@@ -7,14 +7,14 @@ import shutil
 
 import pytest
 
-from texsys.satellite_twin import (
+from texsys_showcase.satellite_twin import (
   COLOSSUS2_BRAND_TAG,
   build_colossus2_act1_search_trace,
   build_colossus2_act2_cutaway_trace,
   build_colossus2_act3_construction_trace,
   fetch_colossus2_orthophoto,
 )
-from texsys.trace_animation import render_trace_video
+from texsys_showcase.trace_animation import render_trace_video
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -83,6 +83,7 @@ def test_colossus2_act2_cutaway_and_ubend_detour(tmp_path: Path) -> None:
   assert z_hi > z_lo + 1.0
 
 
+@pytest.mark.visual
 def test_colossus2_act3_construction_and_smoke_render(tmp_path: Path) -> None:
   trace = build_colossus2_act3_construction_trace(REPO_ROOT, ortho_path=tmp_path / "none.png", offline=True)
   assert trace["mode"] == "colossus2-act3"

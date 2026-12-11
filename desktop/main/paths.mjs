@@ -13,7 +13,9 @@ const packagedAssets = path.join(desktop, "app-assets");
 export const sharedAssets = existsSync(packagedAssets)
   ? packagedAssets
   : path.join(repo, "src", "texsys", "assets");
-export const assets = path.join(sharedAssets, "studio");
+export const assets = existsSync(packagedAssets)
+  ? path.join(packagedAssets, "studio")
+  : path.join(repo, "studio");
 
 function bundledPythonCandidates() {
   return process.platform === "win32"

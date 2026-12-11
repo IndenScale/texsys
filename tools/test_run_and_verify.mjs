@@ -22,10 +22,10 @@ function load(source) {
   return module.exports;
 }
 
-const model = load("src/texsys/assets/studio/run-and-verify-model.ts");
-const menus = load("src/texsys/assets/studio/menus.ts");
+const model = load("studio/run-and-verify-model.ts");
+const menus = load("studio/menus.ts");
 const coreWorkspaceSource = await import("node:fs").then((fs) =>
-  fs.readFileSync(path.resolve("src/texsys/assets/studio/CoreWorkspace.tsx"), "utf8"),
+  fs.readFileSync(path.resolve("studio/CoreWorkspace.tsx"), "utf8"),
 );
 
 test("activity bar places Run and Verify strictly after Source Control and before Extensions", () => {

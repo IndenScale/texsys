@@ -3,7 +3,7 @@ import test from "node:test";
 import esbuild from "esbuild-wasm";
 
 const { outputFiles } = esbuild.buildSync({
-  entryPoints: ["src/texsys/assets/studio/studio-host.ts"],
+  entryPoints: ["studio/studio-host.ts"],
   bundle: true,
   write: false,
   platform: "browser",

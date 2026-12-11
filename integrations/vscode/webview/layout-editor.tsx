@@ -9,12 +9,12 @@ import {
   updatePlacement,
   type LayoutDocument,
   type Pose,
-} from "../../../src/texsys/assets/studio/layout-model";
+} from "../../../studio/layout-model";
 import {
   VIEW_BRIDGE_PROTOCOL,
   ViewBridgeEndpoint,
   type ViewTransport,
-} from "../../../src/texsys/assets/studio/view-bridge";
+} from "../../../studio/view-bridge";
 import "./artifact-viewer.css";
 
 declare function acquireVsCodeApi(): {

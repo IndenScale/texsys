@@ -6,7 +6,7 @@ import esbuild from "esbuild-wasm";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-const filename = path.resolve("src/texsys/assets/studio/MarkdownPreview.tsx");
+const filename = path.resolve("studio/MarkdownPreview.tsx");
 const output = esbuild.buildSync({
   entryPoints: [filename],
   bundle: true,

@@ -32,8 +32,8 @@ function load(relative) {
   loaded._compile(result.outputFiles[0].text, filename);
   return loaded.exports;
 }
-const { ExplorerTree } = load("src/texsys/assets/studio/ExplorerTree.tsx");
-const { visibleFileTree } = load("src/texsys/assets/studio/workspace-model.ts");
+const { ExplorerTree } = load("studio/ExplorerTree.tsx");
+const { visibleFileTree } = load("studio/workspace-model.ts");
 const listing = {
   directories: ["src", "src/nested"],
   files: [{ path: "src/nested/model.json" }, { path: "README.md" }],

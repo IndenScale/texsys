@@ -32,10 +32,10 @@ function load(relative) {
   return loaded.exports;
 }
 
-const layoutModel = load("src/texsys/assets/studio/layout-model.ts");
-const { LayoutEditor } = load("src/texsys/assets/studio/LayoutEditor.tsx");
-const { filePreviewKind } = load("src/texsys/assets/studio/workspace-model.ts");
-const { fileOpeners } = load("src/texsys/assets/studio/FileEditorActions.tsx");
+const layoutModel = load("studio/layout-model.ts");
+const { LayoutEditor } = load("studio/LayoutEditor.tsx");
+const { filePreviewKind } = load("studio/workspace-model.ts");
+const { fileOpeners } = load("studio/FileEditorActions.tsx");
 
 const ownership = {
   generator: "datacenter:rack-bay",

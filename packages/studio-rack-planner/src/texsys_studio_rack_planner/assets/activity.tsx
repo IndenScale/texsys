@@ -9,8 +9,8 @@ import React, {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
-import { t, localizeError } from "../../../../../src/texsys/assets/studio/i18n";
-import { Icon } from "../../../../../src/texsys/assets/studio/ui";
+import { t, localizeError } from "../../../../../studio/i18n";
+import { Icon } from "../../../../../studio/ui";
 import manifest from "./manifest.json";
 import {
   defaults,

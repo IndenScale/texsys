@@ -4,7 +4,7 @@ import Module from "node:module";
 import path from "node:path";
 import esbuild from "esbuild-wasm";
 
-const filename = path.resolve("src/texsys/assets/studio/editor-groups.ts");
+const filename = path.resolve("studio/editor-groups.ts");
 const result = esbuild.buildSync({
   entryPoints: [filename],
   bundle: true,

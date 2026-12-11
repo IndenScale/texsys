@@ -1,6 +1,6 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { t } from "../../../../../src/texsys/assets/studio/i18n";
-import type { FilePreview, StudioActivityProps } from "../../../../../src/texsys/assets/studio/sdk";
+import { t } from "../../../../../studio/i18n";
+import type { FilePreview, StudioActivityProps } from "../../../../../studio/sdk";
 import {
   defaults,
   inputsEqual,

@@ -1,18 +1,10 @@
-import { startStudio as startWorkbench } from "../../src/texsys/assets/studio/host";
-import { StudioRequestError, type StudioHost } from "../../src/texsys/assets/studio/studio-host";
-import { localizeError } from "../../src/texsys/assets/studio/i18n";
-import type { WorkbenchPlugin } from "../../src/texsys/assets/studio/sdk";
-import type {
-  LocalEntry,
-  RecentLocalEntry,
-  WorkspaceKind,
-} from "../../src/texsys/assets/studio/workspace-host";
-import type {
-  LspStreamEvent,
-  TerminalEvents,
-  TerminalStart,
-} from "../../src/texsys/assets/studio/studio-streams";
-import type { StudioMethod } from "../../src/texsys/assets/studio/studio-routes";
+import { startStudio as startWorkbench } from "../../studio/host";
+import { StudioRequestError, type StudioHost } from "../../studio/studio-host";
+import { localizeError } from "../../studio/i18n";
+import type { WorkbenchPlugin } from "../../studio/sdk";
+import type { LocalEntry, RecentLocalEntry, WorkspaceKind } from "../../studio/workspace-host";
+import type { LspStreamEvent, TerminalEvents, TerminalStart } from "../../studio/studio-streams";
+import type { StudioMethod } from "../../studio/studio-routes";
 
 type Ref = LocalEntry & { id?: string };
 type Reply = { ok: true; value: unknown } | { ok: false; status: number; error: string };

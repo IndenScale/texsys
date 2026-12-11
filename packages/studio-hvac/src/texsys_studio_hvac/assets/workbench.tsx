@@ -1,14 +1,14 @@
-import { t, getLocale, useLocale } from "../../../../../src/texsys/assets/studio/i18n";
+import { t, getLocale, useLocale } from "../../../../../studio/i18n";
 import {
   WorkbenchSurface,
   useCoreWorkspace,
   type EditorGroupTab,
-} from "../../../../../src/texsys/assets/studio/CoreWorkspace";
+} from "../../../../../studio/CoreWorkspace";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { WorkbenchPlugin, WorkbenchProps } from "../../../../../src/texsys/assets/studio/sdk";
-import { labels } from "../../../../../src/texsys/assets/studio/sdk";
-import { Empty, Icon } from "../../../../../src/texsys/assets/studio/ui";
-import { EditorActionButton } from "../../../../../src/texsys/assets/studio/EditorActionButton";
+import type { WorkbenchPlugin, WorkbenchProps } from "../../../../../studio/sdk";
+import { labels } from "../../../../../studio/sdk";
+import { Empty, Icon } from "../../../../../studio/ui";
+import { EditorActionButton } from "../../../../../studio/EditorActionButton";
 import {
   EngineeringSymbol,
   parameterTitles,
@@ -33,16 +33,16 @@ import {
   type Issue,
   type Selection,
 } from "./model";
-import { EditorArea } from "../../../../../src/texsys/assets/studio/atomstudio/EditorArea";
-import { WorkspaceTabStrip } from "../../../../../src/texsys/assets/studio/atomstudio/WorkspaceTabs";
+import { EditorArea } from "../../../../../studio/atomstudio/EditorArea";
+import { WorkspaceTabStrip } from "../../../../../studio/atomstudio/WorkspaceTabs";
 import {
   visitDocument,
   stepDocument,
   closeDocumentFromList,
   type DocumentHistory,
-} from "../../../../../src/texsys/assets/studio/navigation";
-import { FileDocument } from "../../../../../src/texsys/assets/studio/FileDocument";
-import { WorkbenchBottomPanel } from "../../../../../src/texsys/assets/studio/BottomPanel";
+} from "../../../../../studio/navigation";
+import { FileDocument } from "../../../../../studio/FileDocument";
+import { WorkbenchBottomPanel } from "../../../../../studio/BottomPanel";
 import "./workbench.css";
 
 type View =

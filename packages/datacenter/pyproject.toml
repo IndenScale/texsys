@@ -12,6 +12,15 @@ dependencies = ["numpy>=1.26,<3", "texsys", "texsys-architecture", "texsys-contr
 [project.entry-points."texsys.packages"]
 datacenter = "texsys_datacenter:package"
 
+[project.entry-points."texsys.synthesis"]
+datacenter = "texsys_datacenter.synthesis:get_synthesis_provider"
+
+[project.entry-points."texsys.cosim_providers"]
+datacenter = "texsys_datacenter:get_cosim_provider"
+
+[project.entry-points."texsys.rl_envs"]
+aidc = "texsys_datacenter.rl_env:get_rl_env_provider"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

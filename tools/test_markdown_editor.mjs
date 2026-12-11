@@ -26,7 +26,7 @@ for (const name of [
 for (const name of ["addEventListener", "removeEventListener", "dispatchEvent"])
   globalThis[name] = dom.window[name].bind(dom.window);
 test.after(() => dom.window.close());
-const { createMarkdownEditor } = await import("../src/texsys/assets/studio/markdown-editor.ts");
+const { createMarkdownEditor } = await import("../studio/markdown-editor.ts");
 const { editorViewCtx } = await import("@milkdown/kit/core");
 const { undo } = await import("@milkdown/kit/prose/history");
 const { TextSelection } = await import("@milkdown/kit/prose/state");

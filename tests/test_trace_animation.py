@@ -12,7 +12,7 @@ import pytest
 from pxr import Gf, Sdf, Usd, UsdGeom
 
 from texsys.project import initialize_project
-from texsys.trace_animation import (
+from texsys_showcase.trace_animation import (
   build_architecture_search_trace,
   build_construction_4d_trace,
   build_detailed_design_trace,
@@ -89,6 +89,7 @@ def test_construction_4d_trace_covers_wbs_and_cosim(tmp_path: Path) -> None:
   assert len(trace["cosim_dataset"]["times_s"]) >= 10
 
 
+@pytest.mark.visual
 def test_render_trace_video_and_cli_smoke(tmp_path: Path) -> None:
   if not shutil.which("node") or not shutil.which("ffmpeg"):
     pytest.skip("node or ffmpeg executable not available for WebGL trace video smoke test")

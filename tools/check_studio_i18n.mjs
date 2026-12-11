@@ -4,7 +4,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-export const studioPath = "src/texsys/assets/studio";
+export const studioPath = "studio";
 const catalogPath = `${studioPath}/messages.ts`;
 const bundledContributions = readdirSync(resolve(root, "packages"))
   .filter((name) => /^(?:studio-.+|hvac)$/.test(name))

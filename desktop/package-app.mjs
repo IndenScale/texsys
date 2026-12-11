@@ -4,7 +4,14 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createRequire } from "node:module";
-import { desktop, pythonExecutable, renderer, repo, sharedAssets } from "./main/paths.mjs";
+import {
+  assets as studioAssets,
+  desktop,
+  pythonExecutable,
+  renderer,
+  repo,
+  sharedAssets,
+} from "./main/paths.mjs";
 import { managedRuntime } from "./main/agent/common.mjs";
 
 const require = createRequire(import.meta.url);
@@ -216,8 +223,14 @@ try {
     path.join(app, "dist"),
     (file) => !["watch-inputs.json", "plugins.json"].includes(path.basename(file)),
   );
-  for (const name of ["distribution-policy.json", "studio/file-visibility.mjs"])
-    copy(path.join(sharedAssets, name), path.join(app, "app-assets", name));
+  copy(
+    path.join(sharedAssets, "distribution-policy.json"),
+    path.join(app, "app-assets", "distribution-policy.json"),
+  );
+  copy(
+    path.join(studioAssets, "file-visibility.mjs"),
+    path.join(app, "app-assets", "studio/file-visibility.mjs"),
+  );
   const packageInfo = {
     name: manifest.name,
     productName: manifest.productName,

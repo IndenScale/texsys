@@ -5,6 +5,7 @@ from __future__ import annotations
 from html import escape
 import json
 import math
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -24,6 +25,13 @@ VALID_VIEWS = ("hero", "iso", "corridor", "top", "front", "closeup", "composite"
 VALID_THEMES = ("light", "dark")
 VALID_FORMATS = ("png", "svg")
 VALID_STYLES = ("diagnostic", "showcase")
+
+
+def _find_js_runtime() -> str | None:
+  override = os.environ.get("TEXSYS_JS_RUNTIME", "").strip()
+  if override:
+    return shutil.which(override) or (override if Path(override).is_file() else None)
+  return shutil.which("bun") or shutil.which("node")
 
 _LAYER_SPECS: tuple[dict[str, Any], ...] = (
   {"order": 0, "id": "site_arch", "label": "Site & Architecture Shell", "color": "#cbd5e1", "ghost": True, "opacity": 0.14},
@@ -1482,9 +1490,9 @@ def render_diagnostic_png(
   out.parent.mkdir(parents=True, exist_ok=True)
   if not HEADLESS_RENDER_SCRIPT.is_file():
     raise ProjectError(f"Missing headless renderer helper: {HEADLESS_RENDER_SCRIPT}")
-  node_bin = shutil.which("node")
+  node_bin = _find_js_runtime()
   if not node_bin:
-    raise ProjectError("Node.js is required for PNG WebGL rendering; pass --format svg instead.")
+    raise ProjectError("Bun or Node.js is required for PNG WebGL rendering; pass --format svg instead.")
 
   with tempfile.TemporaryDirectory(prefix="texsys-vis-") as tmp_dir:
     scene_json = Path(tmp_dir) / "diagnostic-scene.json"
@@ -1615,10 +1623,10 @@ def render_cinematic_video(
     raise ProjectError(f"Unsupported style {style!r}; expected {VALID_STYLES}.")
   if not HEADLESS_RENDER_SCRIPT.is_file():
     raise ProjectError(f"Missing headless renderer helper: {HEADLESS_RENDER_SCRIPT}")
-  node_bin = shutil.which("node")
+  node_bin = _find_js_runtime()
   ffmpeg_bin = shutil.which("ffmpeg")
   if not node_bin:
-    raise ProjectError("Node.js is required for cinematic video rendering.")
+    raise ProjectError("Bun or Node.js is required for cinematic video rendering.")
   if not ffmpeg_bin:
     raise ProjectError("ffmpeg executable not found on PATH.")
 

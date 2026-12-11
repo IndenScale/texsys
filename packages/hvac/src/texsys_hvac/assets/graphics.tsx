@@ -1,4 +1,4 @@
-import { t } from "../../../../../src/texsys/assets/studio/i18n";
+import { t } from "../../../../../studio/i18n";
 import React from "react";
 import type { Diagram, DiagramNode, Point, Primitive } from "./types";
 import { engineeringLabels } from "./symbols";

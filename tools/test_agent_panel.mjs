@@ -39,7 +39,7 @@ const {
   presentTool,
   projectPath,
   reasoningConfigOption,
-} = load("src/texsys/assets/studio/agent-model.ts");
+} = load("studio/agent-model.ts");
 
 const root = "/workspace/project";
 const update = (seq, payload) => ({ seq, type: "update", update: payload });
@@ -521,7 +521,7 @@ test("modelCatalog preserves stacked Provider groups, strips verbose harness suf
 });
 
 test("resumed sessions show replayed events followed by a history divider", () => {
-  const model = load("src/texsys/assets/studio/agent-model.ts");
+  const model = load("studio/agent-model.ts");
   const transcript = model.applyAgentEvents(
     model.emptyTranscript(),
     [
@@ -546,7 +546,7 @@ test("resumed sessions show replayed events followed by a history divider", () =
 });
 
 test("history groups by local day and formats compact relative times", () => {
-  const { groupHistory, relativeTime } = load("src/texsys/assets/studio/agent-model.ts");
+  const { groupHistory, relativeTime } = load("studio/agent-model.ts");
   const now = new Date(2026, 10, 18, 10, 0, 0);
   const at = (days, hours = 9) => new Date(2026, 10, 18 - days, hours, 30).getTime() / 1000;
   const entries = [
@@ -579,7 +579,7 @@ test("history groups by local day and formats compact relative times", () => {
 });
 
 test("modelCatalog attaches modelMeta and disambiguates duplicate names within a group only", () => {
-  const { modelCatalog } = load("src/texsys/assets/studio/agent-model.ts");
+  const { modelCatalog } = load("studio/agent-model.ts");
   const routingId = JSON.stringify(["magpie-responses", "routing/deepseek-v4-pro"]);
   const directId = JSON.stringify(["magpie-responses", "deepseek/deepseek-v4-pro"]);
   const uniqueId = JSON.stringify(["magpie-responses", "glm-5"]);

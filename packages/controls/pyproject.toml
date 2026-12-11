@@ -8,6 +8,9 @@ version = "0.1.0"
 description = "Deterministic monitored isolation and changeover for Texsys"
 requires-python = ">=3.11"
 
+[project.entry-points."texsys.control_factories"]
+controls = "texsys_controls.strategies:register_control_factories"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["texsys_controls*"]

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { compileExcludes, DEFAULT_EXCLUDES } from "../src/texsys/assets/studio/file-visibility.mjs";
+import { compileExcludes, DEFAULT_EXCLUDES } from "../studio/file-visibility.mjs";
 
 test("client exclude contract matches the server defaults", () => {
   const excluded = compileExcludes();

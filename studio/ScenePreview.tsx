@@ -512,9 +512,7 @@ export function ScenePreview({
   const violatingIds = useMemo(() => {
     if (!objects || !caeOverlay?.diagnostics_by_prim) return [];
     const byPrim = caeOverlay.diagnostics_by_prim;
-    return objects
-      .filter((obj) => (byPrim[obj.prim_path]?.length ?? 0) > 0)
-      .map((obj) => obj.id);
+    return objects.filter((obj) => (byPrim[obj.prim_path]?.length ?? 0) > 0).map((obj) => obj.id);
   }, [objects, caeOverlay]);
 
   useEffect(() => {
@@ -552,9 +550,7 @@ export function ScenePreview({
         const diags = byPrim[obj.prim_path] ?? [];
         if (diags.length > 0) {
           hasColors = true;
-          const isWarn = diags.every(
-            (d) => String(d.severity ?? "").toLowerCase() === "warning",
-          );
+          const isWarn = diags.every((d) => String(d.severity ?? "").toLowerCase() === "warning");
           colors.set(obj.id, isWarn ? [0.92, 0.58, 0.08] : [0.89, 0.22, 0.24]);
           nextGhost.delete(obj.id);
           continue;
@@ -589,10 +585,20 @@ export function ScenePreview({
           } else if (p.includes("/telecom")) {
             hasColors = true;
             colors.set(obj.id, [0.39, 0.4, 0.95]);
-          } else if (p.includes("/power") || p.includes("/earthing") || p.includes("/lightning") || p.includes("/lighting")) {
+          } else if (
+            p.includes("/power") ||
+            p.includes("/earthing") ||
+            p.includes("/lightning") ||
+            p.includes("/lighting")
+          ) {
             hasColors = true;
             colors.set(obj.id, [0.85, 0.47, 0.02]);
-          } else if (p.includes("/tcs") || p.includes("/fws") || p.includes("/cwnetwork") || p.includes("/wetutilities")) {
+          } else if (
+            p.includes("/tcs") ||
+            p.includes("/fws") ||
+            p.includes("/cwnetwork") ||
+            p.includes("/wetutilities")
+          ) {
             hasColors = true;
             colors.set(obj.id, [0.01, 0.52, 0.78]);
           } else if (p.includes("/air") || disc === "hvac" || disc === "mechanical") {
@@ -904,7 +910,7 @@ export function ScenePreview({
         />
         {violatingIds.length > 0 && (
           <EditorActionButton
-            label={t("下一处违例 ({0})", String(violatingIds.length))}
+            label={t("下一处违例 ({0})", { 0: violatingIds.length })}
             icon="shield-alert"
             onClick={focusNextViolation}
           />

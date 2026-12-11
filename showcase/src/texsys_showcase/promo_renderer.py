@@ -8,7 +8,7 @@ import shutil
 import subprocess
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_CAD_GLB_DIR = REPO_ROOT / "build" / "cad-cache" / "glb"
 DEFAULT_PROMO_DIR = REPO_ROOT / "output" / "showcase-promo-2026-12-10"
 BLENDER_STILLS_SCRIPT = REPO_ROOT / "tools" / "render_blender_promo.py"
@@ -62,7 +62,7 @@ def ensure_compiled_pdk_glbs(
 
 def build_colossus2_promo_spec(repo_root: Path | str = REPO_ROOT) -> dict[str, Any]:
   """Build authoritative hero-PBR + white-model scene manifest for Colossus 2 promotional film."""
-  from texsys.satellite_twin import (
+  from texsys_showcase.satellite_twin import (
     DEFAULT_COLOSSUS2_ORTHO,
     HALL_CX,
     HALL_CY,
@@ -133,7 +133,7 @@ def render_pdk_hero_stills(
   rep_json = out / "stills_report.json"
 
   env = dict(os.environ)
-  src_dir = str((REPO_ROOT / "src").resolve())
+  src_dir = f"{(REPO_ROOT / 'showcase' / 'src').resolve()}:{(REPO_ROOT / 'src').resolve()}"
   env["PYTHONPATH"] = f"{src_dir}:{env.get('PYTHONPATH', '')}".rstrip(":")
   proc = subprocess.run(
     [
@@ -188,7 +188,7 @@ def render_colossus2_promo(
   spec_json.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
 
   env = dict(os.environ)
-  src_dir = str((REPO_ROOT / "src").resolve())
+  src_dir = f"{(REPO_ROOT / 'showcase' / 'src').resolve()}:{(REPO_ROOT / 'src').resolve()}"
   env["PYTHONPATH"] = f"{src_dir}:{env.get('PYTHONPATH', '')}".rstrip(":")
   proc = subprocess.run(
     [
