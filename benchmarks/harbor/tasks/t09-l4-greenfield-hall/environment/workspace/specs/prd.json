@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "aidc-greenfield-prd",
+  "project_name": "t09-l4-greenfield-hall",
+  "requirements": {
+    "liquid_rack_count": 24,
+    "rack_power_kw": 120.0,
+    "liquid_cooling_fraction": 0.90,
+    "climate_profile": "temperate",
+    "elevation_m": 120.0,
+    "wet_bulb_c": 23.0,
+    "hall_length_m": 32.0,
+    "hall_width_m": 24.0,
+    "max_floor_load_kpa": 15.0,
+    "max_tcs_supply_c": 40.0,
+    "max_pue": 1.25,
+    "min_3d_clearance_m": 0.05,
+    "min_score_100": 72.0,
+    "vendor_pdk_modules": {
+      "rack_base": "@aidc-vendor-pdk/nvidia-gb300-nvl72-rack",
+      "cdu": "@aidc-vendor-pdk/vertiv-liebert-xdu1350-cdu",
+      "chiller": "@aidc-vendor-pdk/york-yz-600rt-chiller",
+      "cooling_tower": "@aidc-vendor-pdk/bac-fxv-1218-cooling-tower",
+      "ups": "@aidc-vendor-pdk/schneider-galaxy-vl-500kw-ups",
+      "genset": "@aidc-vendor-pdk/cummins-c2750d5-genset",
+      "busway": "@aidc-vendor-pdk/schneider-canalis-ktc1600-busway"
+    },
+    "obstacles": [
+      {
+        "id": "COL-G1",
+        "kind": "column",
+        "origin_m": [10.0, 7.5, 0.0],
+        "size_m": [0.8, 0.8, 4.5]
+      },
+      {
+        "id": "COL-G2",
+        "kind": "column",
+        "origin_m": [20.0, 14.0, 0.0],
+        "size_m": [0.8, 0.8, 4.5]
+      }
+    ]
+  }
+}

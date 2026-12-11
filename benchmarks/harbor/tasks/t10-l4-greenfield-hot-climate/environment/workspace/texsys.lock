@@ -1,0 +1,137 @@
+schema_version = 1
+manifest_digest = "sha256:4cb1144e4d4226d41c0903d54281957f7a01691ee944e08394d5229049385b1e"
+
+[[packages]]
+name = "aidc-vendor-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/aidc-vendor-pdk"
+digest = "sha256:9f3ed8acaa0f4b783a6028aa845cb82a457731c7589d9b97fb5f6211152496d7"
+direct = true
+dependencies = ["ocp-pdk"]
+
+[[packages]]
+name = "architecture"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/architecture"
+digest = "sha256:1e3366c533e422c521bf8418bbfe0e72277498055716ad0ef15e490f97bef9af"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "bom"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/bom"
+digest = "sha256:228ea296e39fe9c7c6e6bd4c3d8913deed23b4cec1cddf0c39e3d0f84f40fb57"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "controls"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/controls"
+digest = "sha256:e132bb524fe640bfc88e0f658358bec837579ffed30d9d305e6f9aefd6971d78"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "datacenter"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/datacenter"
+digest = "sha256:28498beec91f96b2bfa321442b0a411d7b152cd732203181dc09974dc546ac3a"
+direct = true
+dependencies = ["architecture", "controls", "electrical", "fire-protection", "hvac", "hvac-equipment", "plumbing", "spatial", "structure"]
+
+[[packages]]
+name = "diagram"
+version = "0.2.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/diagram"
+digest = "sha256:bf7cfc6d09748ee79dcec33327e61a37fdf2c349d63fbebe3a4ef8d603604e3c"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "domain-rc"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/domain-rc"
+digest = "sha256:aa44ed3388aa79e16c9419934040f5f1dcfdfb96ed369a141e7f7438b5d959cc"
+direct = true
+dependencies = []
+
+[[packages]]
+name = "electrical"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/electrical"
+digest = "sha256:4dc2f9584c35dcaa2dbde5e507e1da7256f1f1ee06f1d85e239665c07e461f5a"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "fire-protection"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/fire-protection"
+digest = "sha256:1c9007dd7c1dfb140b5204064a3469eda7448c5b8befbcf87541321c061bf3c2"
+direct = false
+dependencies = ["spatial"]
+
+[[packages]]
+name = "hvac"
+version = "0.2.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/hvac"
+digest = "sha256:ff2b6f06266279d15818fba0aa22d3bcbf643dc706592f73a4367b185a47eb58"
+direct = false
+dependencies = ["bom", "diagram", "hvac-equipment"]
+
+[[packages]]
+name = "hvac-equipment"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/hvac-equipment"
+digest = "sha256:e25cb81b536488447e4f18d9305393aa431f12da72b0c070bff5f71b0ad1829d"
+direct = false
+dependencies = ["ocp-pdk", "spatial", "structure"]
+
+[[packages]]
+name = "ocp-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/ocp-pdk"
+digest = "sha256:d0959730d6f1a3439a537095daf4709ea599bb7563c64edf10bc90b12fa0b9ab"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "plumbing"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/plumbing"
+digest = "sha256:aee57efac6116d522a01490375b87d4a17cea2945f63477d8f2f2014beef768f"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "spatial"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/spatial"
+digest = "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "structure"
+version = "0.1.0"
+source = "path"
+path = "../../../../../../../../opt/texsys/packages/structure"
+digest = "sha256:369b63956ff45c7671c8a5c02bcf277fb26ce8619b0b6148a727f836df52e5f0"
+direct = false
+dependencies = ["spatial"]

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "aidc-greenfield-prd",
+  "project_name": "t10-l4-greenfield-hot-climate",
+  "requirements": {
+    "liquid_rack_count": 32,
+    "rack_power_kw": 130.0,
+    "liquid_cooling_fraction": 0.90,
+    "climate_profile": "hot-humid",
+    "elevation_m": 50.0,
+    "wet_bulb_c": 26.5,
+    "hall_length_m": 38.0,
+    "hall_width_m": 26.0,
+    "max_floor_load_kpa": 15.0,
+    "max_tcs_supply_c": 40.0,
+    "max_pue": 1.28,
+    "min_3d_clearance_m": 0.05,
+    "min_score_100": 70.0,
+    "vendor_pdk_modules": {
+      "rack_base": "@aidc-vendor-pdk/supermicro-48u-dlc2-rack",
+      "cdu": "@aidc-vendor-pdk/vertiv-liebert-xdu1350-cdu",
+      "chiller": "@aidc-vendor-pdk/york-yz-600rt-chiller",
+      "cooling_tower": "@aidc-vendor-pdk/bac-fxv-1218-cooling-tower",
+      "ups": "@aidc-vendor-pdk/schneider-galaxy-vl-500kw-ups",
+      "genset": "@aidc-vendor-pdk/cummins-c2750d5-genset",
+      "busway": "@aidc-vendor-pdk/schneider-canalis-ktc1600-busway"
+    },
+    "obstacles": [
+      {
+        "id": "SHAFT-H1",
+        "kind": "shaft",
+        "origin_m": [12.0, 8.0, 0.0],
+        "size_m": [1.5, 1.5, 4.5]
+      },
+      {
+        "id": "SHAFT-H2",
+        "kind": "shaft",
+        "origin_m": [24.0, 16.0, 0.0],
+        "size_m": [1.5, 1.5, 4.5]
+      }
+    ]
+  }
+}

@@ -6,12 +6,11 @@
 
 ## 阻塞项（影响完整语义或工程验收）
 
-| 编号          | 问题                                                                 | 影响                                                                        | 触发条件                       | 关联缺口          |
-| ------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------ | ----------------- |
-| [OQ-3](#oq-3) | Net 的匿名推导与跨层级成员一致性规则                                 | 通用网络校验与层级投影边界未闭环                                            | 实现匿名 Net 或层级网络投影前  | [GAP-13](gaps.md) |
-| [OQ-4](#oq-4) | 散热／通风／结露近似的评估器契约：输入、适用条件、精度口径与证据分级 | 评价层无法统一“什么算可采信的通过证据”                                      | 冻结通用评价器与证据分级契约前 | [GAP-16](gaps.md) |
-| [OQ-5](#oq-5) | SDL 身份与 USD Prim Path／Layer／Variant 的稳定映射                  | 缓存、增量更新、场景引用与运行期消费不稳定                                  | 落地真实 SDL／USD 映射时       | [GAP-02](gaps.md) |
-| [OQ-6](#oq-6) | USD BRep 在工程精度下的可用性：创建、布尔、测量、修复、三角化        | 决定 [ADR-0001](adr/0001-openusd-native-scene-geometry.md) 能否转为“已接受” | 完成 `usd-brep` spike 验收后   | [GAP-01](gaps.md) |
+| 编号          | 问题                                                                 | 影响                                                                        | 触发条件                         | 关联缺口          |
+| ------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------- | -------------------------------- | ----------------- |
+| [OQ-3](#oq-3) | Net 的匿名推导与跨层级成员一致性规则                                 | 通用网络校验与层级投影边界未闭环                                            | 实现匿名 Net 或层级网络投影前    | [GAP-13](gaps.md) |
+| [OQ-4](#oq-4) | 散热／通风／结露近似的评估器契约：输入、适用条件、精度口径与证据分级 | 评价层无法统一“什么算可采信的通过证据”                                      | 冻结通用评价器与证据分级契约前   | [GAP-16](gaps.md) |
+| [OQ-6](#oq-6) | USD BRep 在工程精度下的可用性：创建、布尔、测量、修复、三角化        | 决定 [ADR-0001](adr/0001-openusd-native-scene-geometry.md) 能否转为“已接受” | 接入原生 `usd-brep` 并完成验收后 | [GAP-01](gaps.md) |
 
 ## 非阻塞项（可在核心切片跑通后定案）
 
@@ -35,13 +34,9 @@
 
 精度可接受不等于无需声明。需明确每个评价器的输入需求、适用范围、模型假设、误差量级、失效条件及证据分级规则。
 
-### OQ-5
-
-[ADR-0001](adr/0001-openusd-native-scene-geometry.md) 要求建立 SDL 身份到 USD 路径的稳定映射。身份若绑定可变路径则缓存与追溯失效；完全脱离路径则需独立稳定标识机制。
-
 ### OQ-6
 
-[ADR-0001](adr/0001-openusd-native-scene-geometry.md) 的生效前置条件。最小 spike 需覆盖：B-rep 创建、布尔、测量、修复、三角化、USD 往返、跨平台一致性与失败状态可见性。
+[ADR-0001](adr/0001-openusd-native-scene-geometry.md) 的生效前置条件。2026-12-11 已在 [geometry.py](../src/texsys/geometry.py)、[usd_brep.py](../src/texsys/usd_brep.py) 与 [test_usd_brep_spike.py](../tests/test_usd_brep_spike.py) 完成 Spike 降级验证：`NativeUsdBrepBackend`（缺失原生 `usd_brep` 显式报 `BREP-BACKEND-UNAVAILABLE` -> `indeterminate`）、`engineering_brep` vs `promo_mesh` 隔离、`api_ok` vs `topology_valid` 校验分离、多面体 `ReferenceBrepBackend`（布尔/测量/水密三角化/OpenUSD 往返）及原 `OQ-5` 的 `SdlUsdIdentityMap`（`texsys:identity`、`layoutCandidate` `VariantSet`、`SubLayer` 叠加）均已冻结验证；**因本地尚未安装原生 `NVIDIA-Omniverse/usd-brep` / SMLib 二进制，原生倒角/抽壳/Healer 与跨平台一致性仍待闭环**，[ADR-0001](adr/0001-openusd-native-scene-geometry.md) 暂保持 `提议`。
 
 ### OQ-7
 

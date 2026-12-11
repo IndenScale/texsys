@@ -430,6 +430,38 @@ def _tool_definitions() -> list[dict[str, Any]]:
         "additionalProperties": False,
       },
     },
+    {
+      "name": "texsys_sysda_evaluate_candidate",
+      "description": "Evaluate a single open-topology AIDC candidate (fast-loop DRC/PEX/PPA + optional slow-loop dynamic co-simulation) and return strict 4-state status, top bottlenecks, UNSAT core, and sensitivity gradients.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path."},
+          "topology_spec": {
+            "type": "object",
+            "description": "Candidate topology specification (7-knob parameters and/or open-topology rack_groups, cdu_redundancy, power_topology, liquid_cooling_fraction).",
+          },
+          "intent": {
+            "type": "object",
+            "description": "Optional inline aidc.intent.json document (defaults to reading intent_file or project src/aidc.intent.json).",
+          },
+          "intent_file": {
+            "type": "string",
+            "description": "Optional project-relative path to aidc.intent.json (default: src/aidc.intent.json).",
+          },
+          "run_slow_loop": {
+            "type": "boolean",
+            "description": "Execute coupled slow-loop dynamic co-simulation sign-off matrix (default: true).",
+          },
+          "pdk_root": {
+            "type": "string",
+            "description": "Optional PDK root directory inside workspace containing packages/hvac-equipment and packages/electrical.",
+          },
+        },
+        "required": ["topology_spec"],
+        "additionalProperties": False,
+      },
+    },
   ]
 
 
@@ -804,6 +836,56 @@ class TexsysMcpServer:
             ]
           }
       return summary
+
+    if name == "texsys_sysda_evaluate_candidate":
+      from texsys_datacenter.synthesis import evaluate_candidate
+
+      topology_spec = arguments.get("topology_spec")
+      if not isinstance(topology_spec, dict):
+        raise ProjectError("topology_spec must be a JSON object.")
+
+      raw_intent = arguments.get("intent")
+      if raw_intent is not None:
+        if not isinstance(raw_intent, dict):
+          raise ProjectError("intent must be a JSON object.")
+        intent_payload = raw_intent
+      else:
+        raw_intent_file = arguments.get("intent_file")
+        if isinstance(raw_intent_file, str) and raw_intent_file.strip():
+          cand_file = Path(raw_intent_file.strip())
+          resolved_file = cand_file.resolve() if cand_file.is_absolute() else (target_root / cand_file).resolve()
+          if not resolved_file.is_relative_to(target_root):
+            raise ProjectError("intent_file must reside inside the authorized project root.")
+          if not resolved_file.is_file():
+            raise ProjectError(f"Intent file not found: {raw_intent_file}")
+          intent_payload = json.loads(resolved_file.read_text(encoding="utf-8"))
+        else:
+          default_candidates = [target_root / "src" / "aidc.intent.json", target_root / "aidc.intent.json"]
+          found_file = next((p for p in default_candidates if p.is_file()), None)
+          if found_file is None:
+            raise ProjectError("No inline intent provided and src/aidc.intent.json not found in project.")
+          intent_payload = json.loads(found_file.read_text(encoding="utf-8"))
+
+      raw_pdk_root = arguments.get("pdk_root")
+      resolved_pdk_root: Path | None = None
+      if isinstance(raw_pdk_root, str) and raw_pdk_root.strip():
+        cand_pdk = Path(raw_pdk_root.strip())
+        resolved_pdk_root = cand_pdk.resolve() if cand_pdk.is_absolute() else (target_root / cand_pdk).resolve()
+        if not resolved_pdk_root.is_relative_to(self.root):
+          raise ProjectError("pdk_root must reside inside the MCP server workspace root.")
+      elif (target_root / "packages" / "hvac-equipment").is_dir():
+        resolved_pdk_root = target_root
+      else:
+        builtin_repo = Path(__file__).resolve().parents[2]
+        if (builtin_repo / "packages" / "hvac-equipment").is_dir():
+          resolved_pdk_root = builtin_repo
+
+      return evaluate_candidate(
+        topology_spec,
+        intent_payload,
+        run_slow_loop=bool(arguments.get("run_slow_loop", True)),
+        repo_root=resolved_pdk_root,
+      )
 
     raise KeyError(f"Unknown MCP tool: {name}")
 

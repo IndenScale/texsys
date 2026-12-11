@@ -96,3 +96,25 @@ SDL 与场景几何仍有不同职责：SDL 表达设计意图、Port、Connecti
 - [NVIDIA-Omniverse/usd-brep](https://github.com/NVIDIA-Omniverse/usd-brep)
 - [USD BRep 已知问题](https://github.com/NVIDIA-Omniverse/usd-brep/blob/main/KNOWN_ISSUES.md)
 - [USD BRep 变更记录](https://github.com/NVIDIA-Omniverse/usd-brep/blob/main/CHANGELOG.md)
+
+## Spike 复审记录（2026-12-11）
+
+### 运行环境探测结论
+
+本次复审在工作区执行 `probe_brep_runtime()` 实测：
+
+- `pxr`（`usd-core`）可用，支持真实 `Usd.Stage`、`BrepArray` Prim、自定义属性、`VariantSet` 与 `SubLayer` 合成读写；
+- 原生 `NVIDIA-Omniverse/usd-brep`（`usd_brep` / `smlib` / `omniSolid BrepArray` Schema 插件）当前尚未在本地或目标构建环境中安装注册；
+- 因此，**生效前置条件第 4 条（目标开发平台二进制分发与版本锁定）尚未满足**，本 ADR 继续保持**提议（Proposed）**状态，不越级转为已接受。
+
+### 已落地的薄适配边界与 Spike 验证证据
+
+1. **薄适配边界与禁止静默回退**：在 [geometry.py](../../src/texsys/geometry.py) 与 [usd_brep.py](../../src/texsys/usd_brep.py) 建立 `BrepBackend`、`NativeUsdBrepBackend` 与 `ReferenceBrepBackend`。当原生 `usd_brep` 缺失时，`select_brep_backend()` 默认返回 `NativeUsdBrepBackend` 并以严格 4 态确定性返回 `status="indeterminate"` 与 `error_code="BREP-BACKEND-UNAVAILABLE"`，严禁静默回退为拉伸 `unit_brep_cube.usda`。
+2. **宣传网格与工程精确 B-rep 隔离**：所有工程接口强制校验 `representation == "engineering_brep"`（USD 属性 `texsys:representation`）；遇到 OpenSCAD／Cycles 离散宣传网格（`representation="promo_mesh"`）一律拒绝并报告 `BREP-PROVENANCE-MISMATCH`（`status="error"`），未标记来源一律返回 `status="indeterminate"`。
+3. **API 成功与几何拓扑合法显式分离**：`BrepOperationResult` 严格区分 `status`（`pass` / `fail` / `error` / `indeterminate`）、`api_ok` 与 `topology_valid`。`validate_brep_solid_topology()` 独立核验水密性、2-流形半边配对、法向一致绕序与严格正体积，并在 [test_usd_brep_spike.py](../../tests/test_usd_brep_spike.py) 中验证了开壳、反绕序、非流形边、空布尔交集及磁盘截断 `.usda` 等 `api_ok=True, topology_valid=False` 反例（`BREP-TOPOLOGY-INVALID`）。
+4. **可重跑精确多面体 B-rep + OpenUSD 往返 Spike**：`ReferenceBrepBackend` 覆盖长方体／圆柱／开孔实体创建、3D BSP 布尔（并／差／交，含 T-junction 缝合）、精确体积与三维最小欧氏距离测量、水密三角化及真实 `pxr.Usd` `.usda` 往返导入导出。
+5. **OQ-5 身份映射规范冻结**：实现 `SdlUsdIdentityMap`、`encode_sdl_token` / `decode_sdl_token`、`texsys:identity` 稳定锚点、`layoutCandidate` `VariantSet` 多候选切换以及 `author_override_sublayer()` 非破坏性 USD `SubLayer` 叠加，并在测试中证明 USD Prim 重命名与层级移动下 SDL 身份追溯不漂移，重复身份冲突报 `BREP-IDENTITY-DRIFT`。
+
+### 后续转正门槛
+
+待在目标开发平台完成 `usd_brep` / `smlib` 二进制构建、锁文件固化与原生端到端 Spike 实测通过后，再另附复审记录将本 ADR 状态更新为已接受。

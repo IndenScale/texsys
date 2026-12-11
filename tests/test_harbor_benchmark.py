@@ -1,4 +1,4 @@
-"""Tests for anti-cheat Harbor grader and the 8 Harbor Terminal-Bench tasks."""
+"""Tests for anti-cheat Harbor grader and the 11 Harbor Terminal-Bench tasks."""
 
 from __future__ import annotations
 
@@ -24,12 +24,14 @@ from benchmarks.harbor.validate_tasks import (  # noqa: E402
 from texsys.harbor_grader import grade_harbor_task, sha256_file  # noqa: E402
 
 ALL_TASKS = tuple(t.name for t in discover_tasks(TASKS_DIR))
+pytestmark = pytest.mark.harbor
 
 
 def test_discovered_eight_harbor_tasks() -> None:
-  assert len(ALL_TASKS) == 8
+  assert len(ALL_TASKS) == 11
   assert ALL_TASKS[0] == "t01-s1-brownfield-bvh-clearance"
-  assert ALL_TASKS[-1] == "t08-unsat-conflict-diagnosis"
+  assert "t08-unsat-conflict-diagnosis" in ALL_TASKS
+  assert ALL_TASKS[-1] == "t11-l4-greenfield-dense-eco"
 
 
 def test_harbor_grader_blocks_self_waiver_and_disallowed_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
