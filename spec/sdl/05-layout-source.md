@@ -1,6 +1,6 @@
 # 布局源
 
-> 状态：草案。本文定义 SDL Layout 与 Placement 的最小可执行交换表示 v1。决策依据见 [ADR-0036](../../docs/adr/0036-manual-first-design-sources-and-generated-layouts.md)。
+> 状态：草案。本文定义 SDL Layout 与 Placement 的最小可执行交换表示 v1。决策依据见 [ADR-0036](../../docs/adr/0026-git-build-workflow-and-devops-boundary.md)。
 
 布局源描述一个 Component 的内部实例在共同空间上下文中的摆放。它与 SDL 组成文件分开存放：组成文件说明“有哪些实例、如何连接”，布局源说明“这些实例放在哪里”。一个 Component 可以拥有多份候选布局。语义依据见 [核心模型：Layout 与 Placement](01-core-model.md#layout)。
 

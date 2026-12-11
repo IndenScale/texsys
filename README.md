@@ -84,4 +84,4 @@ node node_modules/markdownlint-cli2/markdownlint-cli2.mjs "**/*.md"
 
 - **使用工具：** [项目目录](docs/project-layout.md) · [工程能力包](docs/package-management.md) · [Studio 工作台](spec/studio/01-workbench.md)
 - **阅读契约：** [SDL](spec/sdl/00-overview.md) · [构建](spec/build/00-overview.md) · [工程变更与证据](spec/engineering/01-change-evidence.md)
-- **了解项目：** [范围](docs/scope.md) · [进度](docs/progress.md) · [设计自动化原理](设计自动化原理/00-前言与导读.md) · [决策与开放问题](MEMO.md)
+- **了解项目：** [范围](docs/scope.md) · [进度](docs/progress.md) · [缺口清单](docs/gaps.md) · [开放问题](docs/open-questions.md) · [设计自动化原理](设计自动化原理/00-前言与导读.md) · [决策与导航](MEMO.md)

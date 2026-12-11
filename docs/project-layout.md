@@ -66,7 +66,7 @@ build = "build"
 | 实现环境锁文件 | `uv.lock`、`package-lock.json`   |
 | 设计依赖锁     | `texsys.lock`                    |
 
-这些文件不是 `texsys.toml` 的替代品。Python／Node 文件描述实现环境；`texsys.toml` 的 `[dependencies]` 声明设计依赖，`texsys.lock` 固定完整解析结果。支持本地开发路径包和本机／共享目录 registry 中的不可变版本包；前者规则见 [ADR-0006](adr/0006-design-dependency-management.md)，可迁移能力包由 [ADR-0024](adr/0024-portable-capability-packages.md) 扩展，CLI 导入、部件分类及 IDE 隔离遵循 [ADR-0025](adr/0025-package-component-ide-boundaries.md)。
+这些文件不是 `texsys.toml` 的替代品。Python／Node 文件描述实现环境；`texsys.toml` 的 `[dependencies]` 声明设计依赖，`texsys.lock` 固定完整解析结果。支持本地开发路径包和本机／共享目录 registry 中的不可变版本包；前者规则见 [ADR-0006](adr/0025-package-component-ide-boundaries.md)，可迁移能力包由 [ADR-0024](adr/0025-package-component-ide-boundaries.md) 扩展，CLI 导入、部件分类及 IDE 隔离遵循 [ADR-0025](adr/0025-package-component-ide-boundaries.md)。
 
 ```bash
 uv run texsys add ../package

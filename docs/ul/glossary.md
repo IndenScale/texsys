@@ -9,7 +9,7 @@
 | 设计自动化（SysDA） | 方法论。英文全称按 [OQ-10](../open-questions.md#oq-10) 保留未决。           | [SDL 概述](../../spec/sdl/00-overview.md#定位)                                                                               |
 | 系统描述语言（SDL） | 描述工程系统的声明式语言与语义标准。当前实现使用 `.sdl.json` 交换子集。     | [SDL 概述](../../spec/sdl/00-overview.md)、[JSON 交换子集](../../spec/sdl/02-json-exchange.md)                               |
 | texsys              | SDL 的参考实现、工具链与生态。                                              | [项目 README](../../README.md)                                                                                               |
-| texsys CLI          | texsys 的命令行接口。命令名为 `texsys`，仓库文档通过 `uv run texsys` 调用。 | [ADR-0003](../adr/0003-python-and-typer-toolchain.md)、[ADR-0004](../adr/0004-uv-only-python-workflow.md)                    |
+| texsys CLI          | texsys 的命令行接口。命令名为 `texsys`，仓库文档通过 `uv run texsys` 调用。 | [ADR-0003](../adr/README.md)、[ADR-0004](../adr/README.md)                    |
 | Tex Studio          | texsys 的插件式图形工作台。当前提供本地 Web 宿主和 HVAC 工作台。            | [工作台契约](../../spec/studio/01-workbench.md)、[ADR-0021](../adr/0021-tex-studio-plugin-based-disciplinary-workbenches.md) |
 
 ## 专业设计流程
@@ -91,7 +91,7 @@
 | 图元（Graphic Element）       | 视图中可绘制或可独立操作的元素，例如轮廓、端口标记、名称、箭头和连线。图元可分组，也可直接属于视图。三维视图中使用「场景对象」（Scene Object）。                                   |
 | 端口绑定（Port Binding）      | 将稳定的 SDL 端口标识关联到图上的接线锚点、实体接管或求解器连接器。同一个端口的标记、名称和箭头可以分别交互，共同引用该端口。接线锚点给出图面坐标，工程连接由 SDL 端口和拓扑确定。 |
 
-「表示」（Representation）是二维图纸、三维几何或外观等表达形式的统称。模块包按具体资源类型编目。 [原理图符号解析](../adr/0017-schematic-projection-symbol-resolution-and-rendering.md#原理图符号采用有限且可审计的回退链) · [系统图与原理图](../../spec/build/03-system-schematic.md#语义与降级)
+「表示」（Representation）是二维图纸、三维几何或外观等表达形式的统称。模块包按具体资源类型编目。 [原理图符号解析](../adr/0018-deliverable-semantics-and-baseline-gates.md) · [系统图与原理图](../../spec/build/03-system-schematic.md#语义与降级)
 
 ## 包与 IDE 插件
 
@@ -109,12 +109,12 @@
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | 部件库（Library）                                  | Tex Studio 左侧入口。浏览项目维护的定义和各库来源发布的条目。                                                          | [部件库](../../spec/studio/01-workbench.md#部件库)                                    |
 | 库来源（Library Source）／库目录（Library Folder） | 库来源是具有身份和版本的内容来源。库目录是本机承载该来源的目录。添加库目录使其可浏览。                                 | [部件库](../../spec/studio/01-workbench.md#部件库)                                    |
-| 族（Family）                                       | 按功能、接口和能力范围归类。族可包含可复用的类型和来自多个厂家的型号。                                                 | [设备表达层级](../adr/0009-equipment-and-topology-refinement.md#设备表达层级)         |
+| 族（Family）                                       | 按功能、接口和能力范围归类。族可包含可复用的类型和来自多个厂家的型号。                                                 | [设备表达层级](../adr/0008-six-stage-sysda-model.md)         |
 | 类型（Type）                                       | 库内可复用的设计定义。定义端口、参数及行为，供项目实例化。SDL 用部件定义（`Component`）表达。                          | [Component](../../spec/sdl/01-core-model.md#component)                                |
-| 型号（Model）                                      | 目录中可独立选用的具体产品或标准规格。产品型号随厂家、型号标识和资料版本追溯。                                         | [设备表达层级](../adr/0009-equipment-and-topology-refinement.md#设备表达层级)         |
+| 型号（Model）                                      | 目录中可独立选用的具体产品或标准规格。产品型号随厂家、型号标识和资料版本追溯。                                         | [设备表达层级](../adr/0008-six-stage-sysda-model.md)         |
 | 项目引用（Project Reference）                      | 项目对库中具体条目的版本化引用。记录库、条目、版本和内容摘要。                                                         | [部件库](../../spec/studio/01-workbench.md#部件库)                                    |
-| 项目短名单（Project Shortlist）                    | 用于具体项目、对象和工况的候选型号集合。记录提名、技术校核及项目确认；最终采用单独记录。                               | [候选引用与批准选型](../adr/0009-equipment-and-topology-refinement.md#引用不等于选定) |
-| 加工规格（Fabrication Specification）              | 按项目实例配置确定的制作要求，例如下料长度和端部做法。按批次分配的加工码随加工记录管理，目录内的标准规格码随型号管理。 | [设备与外部实现映射](../adr/0009-equipment-and-topology-refinement.md#设备映射)       |
+| 项目短名单（Project Shortlist）                    | 用于具体项目、对象和工况的候选型号集合。记录提名、技术校核及项目确认；最终采用单独记录。                               | [候选引用与批准选型](../adr/0008-six-stage-sysda-model.md) |
+| 加工规格（Fabrication Specification）              | 按项目实例配置确定的制作要求，例如下料长度和端部做法。按批次分配的加工码随加工记录管理，目录内的标准规格码随型号管理。 | [设备与外部实现映射](../adr/0008-six-stage-sysda-model.md)       |
 
 ## 项目目录布局
 
@@ -159,7 +159,7 @@ project/
 | 项目检查（check）                                 | 汇总项目结构、SDL 解析与模型校验以及项目已声明工程包提供的检查，输出诊断。                 | [诊断契约](../../spec/sdl/02-json-exchange.md#诊断与格式化)                  |
 | 解析（parsing）                                   | 将源文本读成结构化表示，报告语法错误，例如 JSON 缺少逗号。                                 | [诊断契约](../../spec/sdl/02-json-exchange.md#诊断与格式化)                  |
 | 模型校验（validation）                            | 检查模型是否满足模式、引用完整性与静态语义约束，例如端口引用是否存在。                     | [SDL 交换子集](../../spec/sdl/02-json-exchange.md)                           |
-| 静态分析（static analysis）                       | 直接从设计表示推理其性质，例如从网络拓扑判断可达性，无需执行或仿真被分析的系统。           | [构建、测试与仿真边界](../adr/0010-build-test-sim-and-package-boundaries.md) |
+| 静态分析（static analysis）                       | 直接从设计表示推理其性质，例如从网络拓扑判断可达性，无需执行或仿真被分析的系统。           | [构建、测试与仿真边界](../adr/0025-package-component-ide-boundaries.md) |
 | 风格检查（linting）／风格检查器（Linter）         | 检查可读取的源文件是否符合书写或表达约定。语法错误归入解析诊断，悬空引用归入模型校验诊断。 | [诊断与格式化](../../spec/sdl/02-json-exchange.md#诊断与格式化)              |
 | 源文件格式化（formatting）／格式化器（Formatter） | 统一缩进、键顺序等文本表示，保留数据值与设计语义。由模型生成图纸或设备表属于投影。         | [诊断与格式化](../../spec/sdl/02-json-exchange.md#诊断与格式化)              |
 
@@ -195,7 +195,7 @@ project/
 
 物理网表保留对几何的引用。两个法兰端面接近时可以列为候选接头；若多个端口均在容差内且缺少配接依据，该处记为待判定。阀门关闭影响当前工况的流路，阀门两侧的安装接续仍可用于 LVS。自由回流的空气可用流体域及其边界描述，采用分区气流网时应注明分区和混合假设。
 
-多域网表联邦（Multi-Domain Netlist Federation）通过共享的实例身份、端口或空间边界关联各领域网表。项目物理网表可以作为一份联邦交付物，按发图清单引用各专业的具体修订，并按设备对照表关联同一物理资产的专业编号。例如，同一台带板式换热器的液冷分配单元（CDU）在水力域有彼此隔离的一次侧与二次侧流路，两侧通过换热面在热域耦合。 [跨专业接口契约](../adr/0012-multidisciplinary-interface-contracts.md#跨专业依赖使用接口契约)
+多域网表联邦（Multi-Domain Netlist Federation）通过共享的实例身份、端口或空间边界关联各领域网表。项目物理网表可以作为一份联邦交付物，按发图清单引用各专业的具体修订，并按设备对照表关联同一物理资产的专业编号。例如，同一台带板式换热器的液冷分配单元（CDU）在水力域有彼此隔离的一次侧与二次侧流路，两侧通过换热面在热域耦合。 [跨专业接口契约](../adr/0023-design-commitments-and-professional-activities.md)
 
 | 检查用语                                                       | 液冷机柜示例                                                                                                         |
 | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -262,14 +262,14 @@ project/
 
 | 首选用语                     | 使用边界                                                                                                           | 定义来源                                                                                                                                             |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 动态分析（dynamic analysis） | 通过执行模型，观察其随时间或事件演进的响应。响应可作为测试断言的输入。                                             | [行为测试与仿真边界](../adr/0010-build-test-sim-and-package-boundaries.md#命令语义)、[暖通动态行为](../../spec/build/04-hvac-dynamics.md#入口与结果) |
-| 测试（test）                 | 在给定条件下取得观测结果，并依据明确判据判断设计是否满足要求。稳态计算、瞬态仿真和离散事件仿真都可以提供测试证据。 | [激励—求解—断言](../adr/0010-build-test-sim-and-package-boundaries.md#激励求解断言)                                                                  |
-| 测试用例（test case）        | 一次可执行测试的定义，包含激励、求解器和断言。                                                                     | [测试用例契约](../adr/0010-build-test-sim-and-package-boundaries.md#抽象适配边界)                                                                    |
+| 动态分析（dynamic analysis） | 通过执行模型，观察其随时间或事件演进的响应。响应可作为测试断言的输入。                                             | [行为测试与仿真边界](../adr/0025-package-component-ide-boundaries.md)、[暖通动态行为](../../spec/build/04-hvac-dynamics.md#入口与结果) |
+| 测试（test）                 | 在给定条件下取得观测结果，并依据明确判据判断设计是否满足要求。稳态计算、瞬态仿真和离散事件仿真都可以提供测试证据。 | [激励—求解—断言](../adr/0025-package-component-ide-boundaries.md)                                                                  |
+| 测试用例（test case）        | 一次可执行测试的定义，包含激励、求解器和断言。                                                                     | [测试用例契约](../adr/0025-package-component-ide-boundaries.md)                                                                    |
 | 测试运行器（test runner）    | 执行测试用例的工具，调用指定求解器、评估断言，并汇总执行状态与证据。                                               | [单用例执行入口](../../src/texsys/solver.py#L101)                                                                                                    |
 | 工况（scenario）             | 描述一次求解适用的运行条件，可包括初始状态、边界条件、输入信号和事件时序。                                         | [暖通工况参数](../../spec/build/04-hvac-dynamics.md#工况参数)                                                                                        |
-| 激励（stimulus）             | 交给求解器的输入，指定模型和工况，并给出施加的参数、信号或事件。                                                   | [激励—求解—断言](../adr/0010-build-test-sim-and-package-boundaries.md#激励求解断言)                                                                  |
-| 求解（solve）                | 根据激励计算模型响应，产生结构化结果、求解状态和诊断。                                                             | [激励—求解—断言](../adr/0010-build-test-sim-and-package-boundaries.md#激励求解断言)                                                                  |
-| 断言（assertion）            | 对观测结果预先声明的判据，例如带单位和容差的指标限值。断言根据求解结果独立给出结论。                               | [激励—求解—断言](../adr/0010-build-test-sim-and-package-boundaries.md#激励求解断言)、[暖通工况参数](../../spec/build/04-hvac-dynamics.md#工况参数)   |
+| 激励（stimulus）             | 交给求解器的输入，指定模型和工况，并给出施加的参数、信号或事件。                                                   | [激励—求解—断言](../adr/0025-package-component-ide-boundaries.md)                                                                  |
+| 求解（solve）                | 根据激励计算模型响应，产生结构化结果、求解状态和诊断。                                                             | [激励—求解—断言](../adr/0025-package-component-ide-boundaries.md)                                                                  |
+| 断言（assertion）            | 对观测结果预先声明的判据，例如带单位和容差的指标限值。断言根据求解结果独立给出结论。                               | [激励—求解—断言](../adr/0025-package-component-ide-boundaries.md)、[暖通工况参数](../../spec/build/04-hvac-dynamics.md#工况参数)   |
 
 「激励—求解—断言」是测试执行顺序，适用于稳态用例和动态用例。构建、求解、断言和人工审核分别记录结果。 [Profile 与人工审核](../../spec/build/03-system-schematic.md#profile-与人工审核)
 

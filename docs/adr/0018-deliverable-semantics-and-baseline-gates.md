@@ -131,10 +131,10 @@ ADR-0017 的首个 target `hvac:system-diagram` 更名为 **`hvac:system-schemat
 ## 参考资料
 
 - [ADR-0008：采用六阶段 SysDA 模型并区分三类仿真](0008-six-stage-sysda-model.md)
-- [ADR-0011：采用按阶段解析目标的分阶段构建](0011-stage-scoped-build-targets.md)
-- [ADR-0013：采用目标特定的构建推导与交付视图](0013-target-specific-build-derivations.md)
-- [ADR-0014：采用目标 BOM 与配置事实快照](0014-target-bom-and-configuration-baselines.md)
-- [ADR-0016：以通用 BOM 内核和专业契约组合替代继承](0016-compose-bom-from-neutral-kernel-and-discipline-contracts.md)
-- [ADR-0017：采用契约组合的系统原理图投影、图元解析与渲染](0017-schematic-projection-symbol-resolution-and-rendering.md)
+- [ADR-0011：采用按阶段解析目标的分阶段构建](0018-deliverable-semantics-and-baseline-gates.md)
+- [ADR-0013：采用目标特定的构建推导与交付视图](0018-deliverable-semantics-and-baseline-gates.md)
+- [ADR-0014：采用目标 BOM 与配置事实快照](0018-deliverable-semantics-and-baseline-gates.md)
+- [ADR-0016：以通用 BOM 内核和专业契约组合替代继承](0018-deliverable-semantics-and-baseline-gates.md)
+- [ADR-0017：采用契约组合的系统原理图投影、图元解析与渲染](0018-deliverable-semantics-and-baseline-gates.md)
 - [SDL 核心模型 · 交付物与视图](../../spec/sdl/01-core-model.md#交付物与视图)
 - [Target BOM 交换契约](../../spec/build/01-target-bom.md)

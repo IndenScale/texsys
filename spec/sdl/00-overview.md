@@ -27,7 +27,7 @@ SDL 规范包括：
 
 SDL 的关键目标不是只统一字段和文件格式，而是使不同符合规范的实现对同一份描述产生一致的对象身份、引用关系、单位、约束和未知状态解释。
 
-可执行 JSON 交换子集只有一份 Schema，Schema 导出、编辑器校验与形式检查共用该定义；跨字段语义检查在同一入口补充，不维护第二套结构契约。运行时契约见 [ADR-0043](../../docs/adr/0043-canonical-runtime-contracts.md)。
+可执行 JSON 交换子集只有一份 Schema，Schema 导出、编辑器校验与形式检查共用该定义；跨字段语义检查在同一入口补充，不维护第二套结构契约。运行时契约见 [ADR-0043](../../docs/adr/0042-strict-ssot-derivation-and-anti-self-report-verification.md)。
 
 ## 规范完成度
 

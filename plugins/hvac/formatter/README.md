@@ -17,8 +17,8 @@
 3. **文本优先**：能用文本表达的产物用文本表达，便于版本比较；二进制格式仅用于交付。
 4. **单位显式**：所有数值带单位，不依赖表头约定。
 5. **不写客户信息**：产物中不含客户名称、内部地址、人员信息。
-6. **标注单列**：人工注记与自动生成内容分区存放，重新生成不覆盖人工区（[ADR-0017](../../../docs/adr/0017-schematic-projection-symbol-resolution-and-rendering.md)）。
+6. **标注单列**：人工注记与自动生成内容分区存放，重新生成不覆盖人工区（[ADR-0017](../../../docs/adr/0018-deliverable-semantics-and-baseline-gates.md)）。
 
 ## 当前状态
 
-`hvac` 能力包中的 `texsys_hvac.formatter` 负责输入格式化、设备表和连接 JSON；`hvac:system-schematic` 由同包内的 `texsys_hvac.diagram` 实现，组合通用 `diagram` 包（含 ELK 布局后端与图页编译），输出 SVG、非压缩 draw.io、绘图 JSON 和检查报告。首版范围见 [ADR-0019](../../../docs/adr/0019-first-executable-hvac-schematic-slice.md)，包收敛决策见 [ADR-0044](../../../docs/adr/0044-package-topology-consolidation.md)，字段、降级与验收见 [构建契约](../../../spec/build/03-system-schematic.md)。设计说明片段仍为规划，不计作已实现产物。
+`hvac` 能力包中的 `texsys_hvac.formatter` 负责输入格式化、设备表和连接 JSON；`hvac:system-schematic` 由同包内的 `texsys_hvac.diagram` 实现，组合通用 `diagram` 包（含 ELK 布局后端与图页编译），输出 SVG、非压缩 draw.io、绘图 JSON 和检查报告。首版范围见 [ADR-0019](../../../docs/adr/0018-deliverable-semantics-and-baseline-gates.md)，包收敛决策见 [ADR-0044](../../../docs/adr/0025-package-component-ide-boundaries.md)，字段、降级与验收见 [构建契约](../../../spec/build/03-system-schematic.md)。设计说明片段仍为规划，不计作已实现产物。

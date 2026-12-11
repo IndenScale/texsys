@@ -4,11 +4,11 @@
 
 ## 定位
 
-这是 SDL 的第一个领域扩展。设备族、规则、输出投影和行为模型都在核心之外，通过 `TexsysPackage` 协议和 Python 入口接入；核心不包含冷机、水泵、露点或暖通容量判据。架构边界见 [ADR-0010](../../docs/adr/0010-build-test-sim-and-package-boundaries.md)。
+这是 SDL 的第一个领域扩展。设备族、规则、输出投影和行为模型都在核心之外，通过 `TexsysPackage` 协议和 Python 入口接入；核心不包含冷机、水泵、露点或暖通容量判据。架构边界见 [ADR-0010](../../docs/adr/0025-package-component-ide-boundaries.md)。
 
 ## 独立包
 
-按 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md) 与 [ADR-0044](../../docs/adr/0044-package-topology-consolidation.md)，暖通专业收敛为「部件包 + 统一能力包」的双包结构：
+按 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md) 与 [ADR-0044](../../docs/adr/0025-package-component-ide-boundaries.md)，暖通专业收敛为「部件包 + 统一能力包」的双包结构：
 
 | 包                         | 设计包名         | 职责                                                                                                  |
 | -------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |

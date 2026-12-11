@@ -1,6 +1,6 @@
 # 工程能力包：发布、同步与跨项目复用
 
-包管理将可复用的工程能力交给多个项目使用。项目依赖通过命令行导入和同步，仓库支持本地／共享目录与只读 HTTP(S) 包源；Tex Studio 复用通用文本编辑器和终端，不提供专用依赖页面。部件包是包的一种，IDE 插件拥有独立生命周期。当前契约见 [ADR-0025](adr/0025-package-component-ide-boundaries.md)，归档和锁机制沿用 ADR-0024，HTTP 分发边界见 [ADR-0031](adr/0031-read-only-http-package-registry.md)。
+包管理将可复用的工程能力交给多个项目使用。项目依赖通过命令行导入和同步，仓库支持本地／共享目录与只读 HTTP(S) 包源；Tex Studio 复用通用文本编辑器和终端，不提供专用依赖页面。部件包是包的一种，IDE 插件拥有独立生命周期。当前契约见 [ADR-0025](adr/0025-package-component-ide-boundaries.md)，归档和锁机制沿用 ADR-0024，HTTP 分发边界见 [ADR-0031](adr/0025-package-component-ide-boundaries.md)。
 
 ## 包与项目的边界
 
@@ -120,7 +120,7 @@ uv run --locked tools/verify_package_platform.py
 
 ## 只读 HTTP 包源
 
-文件 registry 目录可以原样作为静态 HTTP 源提供。按 `texsys-package-manager` 的 README 安装本机服务后，`127.0.0.1:8711` 提供 `~/Library/Application Support/TexSys/TPM/registry`（见 [ADR-0032](adr/0032-independent-local-tpm-registry.md)）。从本仓库发布官方闭包并逐包校验：
+文件 registry 目录可以原样作为静态 HTTP 源提供。按 `texsys-package-manager` 的 README 安装本机服务后，`127.0.0.1:8711` 提供 `~/Library/Application Support/TexSys/TPM/registry`（见 [ADR-0032](adr/0025-package-component-ide-boundaries.md)）。从本仓库发布官方闭包并逐包校验：
 
 ```bash
 uv run --locked python tools/publish_official_registry.py \

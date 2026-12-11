@@ -3,7 +3,7 @@
 - 状态：已接受
 - 日期：2026-11-12
 - 修订：[DDR-0015](0015-studio-explorer-workspace-section-and-project-root.md) 补充面板和分区菜单；[DDR-0003](0003-studio-interaction-design.md) 补充活动栏和主侧栏位置选项
-- 关联：[资源管理器对照](../studio-explorer-context-analysis.md)、[工作台契约](../../spec/studio/01-workbench.md)
+- 关联：[工作台契约](../../spec/studio/01-workbench.md)
 
 ## 背景
 

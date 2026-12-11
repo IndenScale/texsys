@@ -4,7 +4,7 @@
 - 日期：2026-11-25
 - 取代：无
 - 被取代：无
-- 关联决策：补充 [ADR-0002](0002-design-time-vs-operation-time.md)、[ADR-0020](0020-python-physics-and-typescript-engineering-graphics.md)、[ADR-0039](0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md)
+- 关联决策：补充 [ADR-0002](0002-design-time-vs-operation-time.md)、[ADR-0020](0018-deliverable-semantics-and-baseline-gates.md)、[ADR-0039](0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md)
 - 关联交互决策：无
 - 受影响规范：[SDL 核心模型](../../spec/sdl/01-core-model.md)、[模块包目录与资产清单](../../spec/sdl/04-module-package.md)、[混合行为、状态机与分层控制契约](../../spec/sdl/06-hybrid-behavior-and-controls.md)
 

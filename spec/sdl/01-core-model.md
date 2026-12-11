@@ -116,7 +116,7 @@ BOM、系统图、原理图、布置图以及设备表、计算书等交付物�
 
 BOM 描述**组成与数量**：在明确统计范围内记录对象、数量、当前规格及其状态。BOM 中的层级与分类不是本质，而是对同一条目集合的不同聚合视图，聚合规则由显式视图规格定义。
 
-BOM 条目允许聚合多个实例；条目身份的强度随 profile 递进，可研设备组、工程设计实例、采购项与物理资产通过显式映射关联（见 [ADR-0014](../../docs/adr/0014-target-bom-and-configuration-baselines.md)）。相对地，图类交付物的节点保持实例身份，同一语义对象的重复 occurrence 不得被统计为多个设备。
+BOM 条目允许聚合多个实例；条目身份的强度随 profile 递进，可研设备组、工程设计实例、采购项与物理资产通过显式映射关联（见 [ADR-0014](../../docs/adr/0018-deliverable-semantics-and-baseline-gates.md)）。相对地，图类交付物的节点保持实例身份，同一语义对象的重复 occurrence 不得被统计为多个设备。
 
 ### 系统图
 
@@ -141,8 +141,8 @@ BOM 条目允许聚合多个实例；条目身份的强度随 profile 递进，�
 
 1. **不需要"保持一致"。** 原理图由模型生成，模型与图之间的漂移在构造上被排除，因此不需要一致性检查。
 2. **图面不是第二事实源。** 原理图编辑器可以直接充当模型编辑器（这对习惯于画图的使用者是低摩擦入口），但任何图面编辑都必须落在模型上。
-3. **人工编辑必须归属明确。** 专业注记、现场确认标记等一旦由人编辑，重新生成会覆盖判断，其所有权与合并规则见 [ADR-0017](../../docs/adr/0017-schematic-projection-symbol-resolution-and-rendering.md)。
-4. **投影允许降级。** Layout 不完整时，缺少 Placement 只影响空间类信息，不得阻塞连接类表达；行为不完整同理，只降级行为承诺，不得伪装完整。降级规则见 [ADR-0017](../../docs/adr/0017-schematic-projection-symbol-resolution-and-rendering.md) 与 [ADR-0018](../../docs/adr/0018-deliverable-semantics-and-baseline-gates.md)。
+3. **人工编辑必须归属明确。** 专业注记、现场确认标记等一旦由人编辑，重新生成会覆盖判断，其所有权与合并规则见 [ADR-0017](../../docs/adr/0018-deliverable-semantics-and-baseline-gates.md)。
+4. **投影允许降级。** Layout 不完整时，缺少 Placement 只影响空间类信息，不得阻塞连接类表达；行为不完整同理，只降级行为承诺，不得伪装完整。降级规则见 [ADR-0017](../../docs/adr/0018-deliverable-semantics-and-baseline-gates.md) 与 [ADR-0018](../../docs/adr/0018-deliverable-semantics-and-baseline-gates.md)。
 
 图与模型之间的可逆性属于界面层问题，不构成语言契约。设备表、材料表、计算书的组织方式与此同理：均为同一模型的不同投影（方法论依据见《设计自动化原理》第七章 7.5）。
 
@@ -175,4 +175,4 @@ BOM 条目允许聚合多个实例；条目身份的强度随 profile 递进，�
 - 同一实例可以在不同候选 Layout 中拥有不同 Placement；
 - 根实例没有父实例，也不被放置到自身 Layout 中。
 
-最小可执行交换格式与生成器写回归属见 [布局源](05-layout-source.md) 与 [ADR-0036](../../docs/adr/0036-manual-first-design-sources-and-generated-layouts.md)。
+最小可执行交换格式与生成器写回归属见 [布局源](05-layout-source.md) 与 [ADR-0036](../../docs/adr/0026-git-build-workflow-and-devops-boundary.md)。

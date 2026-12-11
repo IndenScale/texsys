@@ -36,7 +36,7 @@ Main 使用选定的 Python 解释器按需启动 `texsys.studio.sidecar`，通�
 
 作用域文档提供模型属性、局部组成与端口连接。点击项目实例树的根名称打开对象文档，折叠箭头只控制展开状态。对象文档不内嵌 BOM、拓扑、原理图或场景子标签，实例树不提供虚拟“交付物”套娃入口。工程产物通过真实文件路径独立打开。
 
-文件预览遵循 [DDR-0012](../../docs/ddr/0012-studio-file-preview-and-source.md)、后继交互决策 [DDR-0013](../../docs/ddr/0013-studio-editor-actions-and-open-with.md)、[DDR-0014](../../docs/ddr/0014-studio-editor-group-actions-and-disk-comparison-removal.md) 与 [ADR-0028](../../docs/adr/0028-file-based-artifact-preview.md)。文件共享标签、路径、工具栏、编辑和保存布局；路径导航右侧使用打开方式选择器，显示当前方式并只列出实际可用的文本编辑器和预览器，替代「预览 / 源代码」双按钮。只有一种方式时不显示选择器；有多种方式时，菜单支持键盘操作、Escape 和点击外部关闭。专业能力仅替换预览区域的渲染实现，不增加专用文档布局、产物标题、运行 ID、目标判定、缓存或只读状态条。
+文件预览遵循 [DDR-0012](../../docs/ddr/0012-studio-file-preview-and-source.md)、后继交互决策 [DDR-0013](../../docs/ddr/0013-studio-editor-actions-and-open-with.md)、[DDR-0014](../../docs/ddr/0014-studio-editor-group-actions-and-disk-comparison-removal.md) 与 [ADR-0028](../../docs/adr/0026-git-build-workflow-and-devops-boundary.md)。文件共享标签、路径、工具栏、编辑和保存布局；路径导航右侧使用打开方式选择器，显示当前方式并只列出实际可用的文本编辑器和预览器，替代「预览 / 源代码」双按钮。只有一种方式时不显示选择器；有多种方式时，菜单支持键盘操作、Escape 和点击外部关闭。专业能力仅替换预览区域的渲染实现，不增加专用文档布局、产物标题、运行 ID、目标判定、缓存或只读状态条。
 
 删除专用磁盘比较入口、弹窗与更新保存基准流程；普通文件仍保留共享草稿、未保存标记、保存版本保护及文件菜单的保存、另存为、还原，Git diff 继续表达版本变化。内容区域不重复展示已保存状态页脚。标签栏更多操作管理当前组，提供显示打开的编辑器、全部关闭、关闭已保存、启用预览标签页、锁定／解锁组和配置编辑器；批量关闭逐项处理未保存文件，取消即停止，其他组的视图和草稿继续保留。预览标签复用与锁定组均已实现：设置项 `editorPreviewTabs` 控制是否复用同组内未修改的临时预览标签，**默认关闭**；启用后新打开文件可替换该临时标签，编辑、双击、固定或执行「保持编辑器打开」后转为常驻标签。锁定组阻止新文件替换当前活动标签，默认不锁定，由编辑器组更多菜单显式切换。Markdown 首次打开使用文本编辑器，操作图标依次为「预览、分栏预览、分栏、更多操作」：预览在当前组使用预览器打开，分栏预览在相邻组打开同文件预览，分栏在相邻组打开当前文件及其打开方式；预览模式提供「源代码、分栏、更多操作」。各编辑器组独立切换文档、打开方式和关闭标签；同一路径共享内容、保存基准与未保存状态，保存后同步所有视图。关闭其中一组的文件视图保留其他视图和共享草稿；关闭最后一个视图时才处理未保存内容，空组随之收起。不同打开方式仍使用相同文件组件。
 
@@ -50,7 +50,7 @@ HTML 和 HTM 默认使用文本编辑器，可通过「打开方式」「预览�
 
 Markdown 的打开方式包含文本编辑器、Markdown 预览和真实可编辑的 Markdown Editor。Markdown Editor 只替换通用文件组件的内容编辑实现，编辑同一 Markdown 源文本并共享保存、未保存状态和其他组的预览。打开方式菜单提供按当前扩展名设置默认值的子菜单；默认值保存在本机 Tex Studio 偏好的 `fileAssociations` 中，以小写扩展名区分 `md`、`markdown` 等类型，跨页面重载保留。默认值只在新视图建立时应用，修改偏好不会切换已有视图。未设置时 Markdown 使用文本编辑器、图纸与场景使用预览；不适用或非法偏好回退到该文件的格式默认值，普通 JSON 始终只使用其实际支持的文本编辑器。
 
-对象选择与源码定位使用可用的稳定对象 ID 与源映射；图纸渲染仅允许受支持的 SVG 图元和属性。派生产物（SVG、Draw.io、USD 与原理图 JSON）预览中的图形交互仍不反向写回声明式设计，源代码编辑只保存所选文件，重新构建可能覆盖生成产物的手工修改。权威 `.placement.json` 布局源在通用文件组件中提供「布局编辑器」打开方式，与文本编辑器共享缓冲区和保存流程；拖动或修改由生成器产生的记录时显式写入脱离标记（`detached_from`），相关契约见 [ADR-0036](../../docs/adr/0036-manual-first-design-sources-and-generated-layouts.md)。
+对象选择与源码定位使用可用的稳定对象 ID 与源映射；图纸渲染仅允许受支持的 SVG 图元和属性。派生产物（SVG、Draw.io、USD 与原理图 JSON）预览中的图形交互仍不反向写回声明式设计，源代码编辑只保存所选文件，重新构建可能覆盖生成产物的手工修改。权威 `.placement.json` 布局源在通用文件组件中提供「布局编辑器」打开方式，与文本编辑器共享缓冲区和保存流程；拖动或修改由生成器产生的记录时显式写入脱离标记（`detached_from`），相关契约见 [ADR-0036](../../docs/adr/0026-git-build-workflow-and-devops-boundary.md)。
 
 母版库按来源直接列出可浏览的定义；项目组成按层级列出已有实例。两种视图均可跨折叠层级搜索，并支持从默认树、搜索和标签分组的结果拖放。侧栏底部可打开布局源，项目尚无布局时可从这里进入创建表单。项目实例默认按组合层级浏览，可按楼层（`floor`）、专业（`discipline`）、标段（`lot`）或自定义标签分组。依赖声明通过通用文本编辑器修改，安装与同步通过 CLI 执行，见 [依赖与锁文件](../../docs/project-layout.md#依赖与锁文件)。
 
@@ -198,7 +198,7 @@ POC 输出明确的退出码、诊断与结果文件；失败展示、合并门�
 
 ## 智能体面板
 
-右侧面板专用于「智能体」，不再承载属性面板，支持面板最大化与还原。面板以 DeepSeek Harness（DSH）为唯一智能体内核，Node 宿主通过 DSH 自带的 ACP profile 驱动它，ACP 只是内部线协议；Studio 不内置模型循环，空白工作区与项目工作区均可直接对话。决策见 [ADR-0034](../../docs/adr/0034-acp-agent-client.md) 与 [ADR-0035](../../docs/adr/0035-deepseek-harness-as-agent-kernel.md)，交互见 [DDR-0033](../../docs/ddr/0033-studio-agent-panel-qoder-redesign.md)。
+右侧面板专用于「智能体」，不再承载属性面板，支持面板最大化与还原。面板以 DeepSeek Harness（DSH）为唯一智能体内核，Node 宿主通过 DSH 自带的 ACP profile 驱动它，ACP 只是内部线协议；Studio 不内置模型循环，空白工作区与项目工作区均可直接对话。决策见 [ADR-0034](../../docs/adr/0038-protocol-decoupling-and-headless-interoperability.md) 与 [ADR-0035](../../docs/adr/0038-protocol-decoupling-and-headless-interoperability.md)，交互见 [DDR-0033](../../docs/ddr/0033-studio-agent-panel-qoder-redesign.md)。
 
 - Node 宿主先读取显式配置的 command，其次选择受管 DSH，最后在桌面 PATH 中查找 DeepSeek Harness。ACP 入口为 `dsh --profile acp`。宿主直接读取 DSH 的 `settings.yaml`、`desktop` 与 `acp` profile，按可用凭据筛选提供方，为 `agent`、`ask` 和 `team` 生成 `--patch` 并启动 ACP 子进程。缺少 DSH 时显示不可用诊断。
 - `~/.config/texsys/studio-agents.json` 只读取 `agents.deepseek-harness` 的 `command` 与 `env`，其余条目忽略。文件不得位于项目或仓库内，文件 API 与智能体代办拒绝访问，API 不回传环境变量或 `~/.dsh` 中的任何密钥。

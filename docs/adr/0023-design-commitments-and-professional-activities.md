@@ -44,7 +44,7 @@
 
 ### 工程操作与数据兼容
 
-本决策澄清设计活动和承诺归属，不自动迁移已有 `current_stage`、target ID 或历史证据。专业阶段仍按 [ADR-0012](0012-multidisciplinary-interface-contracts.md)独立记录；既有记录通过明确映射解释。
+本决策澄清设计活动和承诺归属，不自动迁移已有 `current_stage`、target ID 或历史证据。专业阶段仍按 [ADR-0012](0023-design-commitments-and-professional-activities.md)独立记录；既有记录通过明确映射解释。
 
 输入状态、执行状态、回归符合性、工程判定、证据适用性和人工接受分别表达。有限模型、实物试验、现场验证等证据仍受各自适用范围约束，高保真不自动意味着高可信。
 

@@ -51,4 +51,4 @@
 
 - [DDR-0031：对标 VS Code 开源实现的智能体面板与双层输入区](0031-studio-agent-panel-vscode-parity.md)
 - [DDR-0030：右侧智能体面板](0030-studio-agent-panel.md)
-- [ADR-0034：Studio 作为 ACP 客户端接入外部智能体](../adr/0034-acp-agent-client.md)
+- [ADR-0034：Studio 作为 ACP 客户端接入外部智能体](../adr/0038-protocol-decoupling-and-headless-interoperability.md)

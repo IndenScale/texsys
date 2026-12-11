@@ -9,7 +9,7 @@
 
 ## 背景
 
-随着 [ADR-0042](0042-strict-ssot-derivation-and-anti-self-report-verification.md)、[ADR-0043](0043-canonical-runtime-contracts.md) 与 [ADR-0044](0044-package-topology-consolidation.md) 完成运行时契约、严格派生防自报与 19 个工作区包拓扑收敛，TexSys 已具备向外部 AI Lab 交付可复现强化学习（RL）环境及公开模型评测 Benchmark 的技术底座。
+随着 [ADR-0042](0042-strict-ssot-derivation-and-anti-self-report-verification.md)、[ADR-0043](0042-strict-ssot-derivation-and-anti-self-report-verification.md) 与 [ADR-0044](0025-package-component-ide-boundaries.md) 完成运行时契约、严格派生防自报与 19 个工作区包拓扑收敛，TexSys 已具备向外部 AI Lab 交付可复现强化学习（RL）环境及公开模型评测 Benchmark 的技术底座。
 
 然而，既有的 `examples/aidc-judge-benchmarks` 仅提供静态正例工程与回归测试，直接将其交付给 Agent 评测存在四类工程缺口：
 
@@ -53,5 +53,5 @@
 - [ADR-0038](0038-protocol-decoupling-and-headless-interoperability.md)
 - [ADR-0041](0041-declarative-signoff-decks-and-immutable-attestation-bundles.md)
 - [ADR-0042](0042-strict-ssot-derivation-and-anti-self-report-verification.md)
-- [ADR-0043](0043-canonical-runtime-contracts.md)
-- [ADR-0044](0044-package-topology-consolidation.md)
+- [ADR-0043](0042-strict-ssot-derivation-and-anti-self-report-verification.md)
+- [ADR-0044](0025-package-component-ide-boundaries.md)

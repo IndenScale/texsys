@@ -1,6 +1,6 @@
 # SDL 批量编辑契约
 
-语义编辑入口供 Agent、Studio 和本地工具使用。它把操作应用到一个 `.sdl.json` 或 `.placement.json` 候选文件，通过与 `texsys check` 共用的模式和语义校验后才写入。手工逐条编辑是基础能力，生成器写回是在此之上的高级能力，见 [ADR-0036](../../docs/adr/0036-manual-first-design-sources-and-generated-layouts.md)。设计仍保存在项目源文件中，任一编辑器都能修改这些文件。领域检查、出图和工程交付条件由 `texsys check` 和 `texsys build` 按各自契约处理。
+语义编辑入口供 Agent、Studio 和本地工具使用。它把操作应用到一个 `.sdl.json` 或 `.placement.json` 候选文件，通过与 `texsys check` 共用的模式和语义校验后才写入。手工逐条编辑是基础能力，生成器写回是在此之上的高级能力，见 [ADR-0036](../../docs/adr/0026-git-build-workflow-and-devops-boundary.md)。设计仍保存在项目源文件中，任一编辑器都能修改这些文件。领域检查、出图和工程交付条件由 `texsys check` 和 `texsys build` 按各自契约处理。
 
 ## 命令与 API
 

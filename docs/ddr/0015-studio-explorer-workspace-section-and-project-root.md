@@ -4,7 +4,7 @@
 - 日期：2026-11-12
 - 取代：部分修订 [DDR-0005](0005-studio-core-editor.md) 中项目根兼任分区标题并承载工具栏的设计，以及资源树折叠操作的归属
 - 被取代：无
-- 关联：[Explorer 对照分析](../studio-explorer-context-analysis.md)、[工作台契约](../../spec/studio/01-workbench.md)
+- 关联：[工作台契约](../../spec/studio/01-workbench.md)
 
 ## 背景与观察
 

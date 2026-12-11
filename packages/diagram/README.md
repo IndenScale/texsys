@@ -1,6 +1,6 @@
 # 通用系统图投影与工程图页编译包（`diagram`）
 
-本包按 [ADR-0044](../../docs/adr/0044-package-topology-consolidation.md) 统一承载三部分领域中立的二维投影底座能力：
+本包按 [ADR-0044](../../docs/adr/0025-package-component-ide-boundaries.md) 统一承载三部分领域中立的二维投影底座能力：
 
 1. **通用系统图投影与完整性校验（`texsys_diagram`）**：提供专业无关的图元端口签名解析（`resolve_symbol`）、人工排版覆盖层合并（`apply_overlay`）、文档完整性检查（`check_document`）及 draw.io XML 导出（`render_drawio`）。
 2. **本地锁定 ELK 布局后端校验（`texsys_diagram.elk`）**：校验本地 `elkjs` 版本与 `backend-lock.json` 摘要，构建期间绝不联网下载。

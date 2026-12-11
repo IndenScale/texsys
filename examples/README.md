@@ -1,6 +1,6 @@
 # 可执行示例
 
-本目录供用户参考，也用于命令行与持续集成的端到端测试，契约见 [ADR-0005](../docs/adr/0005-executable-examples.md)。
+本目录供用户参考，也用于命令行与持续集成的端到端测试，契约见 [ADR-0005](../docs/adr/README.md)。
 
 ## 目录分层索引
 
@@ -81,4 +81,4 @@ uv run texsys build -p examples/hvac-system-schematic --scope '{"view":"system"}
 
 ## 同源物理冷站
 
-默认推荐从 `hvac-dynamic-station` 开始：相同实例、连接和参数贯通 BOM、系统图、原理图、物理快照与动态运行；`build-deliverables/run.py all` 可以一次重跑。Python 权威行为与 TypeScript 图元的决策见 [ADR-0020](../docs/adr/0020-python-physics-and-typescript-engineering-graphics.md)。
+默认推荐从 `hvac-dynamic-station` 开始：相同实例、连接和参数贯通 BOM、系统图、原理图、物理快照与动态运行；`build-deliverables/run.py all` 可以一次重跑。Python 权威行为与 TypeScript 图元的决策见 [ADR-0020](../docs/adr/0018-deliverable-semantics-and-baseline-gates.md)。

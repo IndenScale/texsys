@@ -62,6 +62,6 @@
 
 ## 参考资料
 
-- [ADR-0034：Studio 作为 ACP 客户端接入外部智能体](../adr/0034-acp-agent-client.md)
+- [ADR-0034：Studio 作为 ACP 客户端接入外部智能体](../adr/0038-protocol-decoupling-and-headless-interoperability.md)
 - VS Code 辅助侧栏聊天视图
 - [Agent Client Protocol](https://agentclientprotocol.com)

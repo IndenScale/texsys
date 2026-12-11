@@ -5,11 +5,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_adr_index_matches_immutable_adr_status() -> None:
-  index = (ROOT / "docs/adr/README.md").read_text(encoding="utf-8")
+  adr_dir = ROOT / "docs/adr"
+  index = (adr_dir / "README.md").read_text(encoding="utf-8")
   rows = re.findall(r"^\| \[(\d{4})\]\(([^)]+)\)\s*\|[^\n]*$", index, re.MULTILINE)
-  assert len(rows) >= 43
+  assert len(rows) >= 10
+  indexed_files = {relative for _, relative in rows}
+  actual_files = {path.name for path in adr_dir.glob("[0-9][0-9][0-9][0-9]-*.md")}
+  assert indexed_files == actual_files
   for number, relative in rows:
-    source = (ROOT / "docs/adr" / relative).read_text(encoding="utf-8")
+    source = (adr_dir / relative).read_text(encoding="utf-8")
     status = re.search(r"^- 状态：(.+)$", source, re.MULTILINE)
     assert status is not None, relative
     row = next(line for line in index.splitlines() if line.startswith(f"| [{number}]("))

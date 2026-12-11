@@ -1,6 +1,6 @@
 # SDL JSON 交换子集
 
-> 状态：草案。本文定义当前可执行的最小交换表示，不定义最终面向人的 SDL 文本语法。决策边界见 [ADR-0007](../../docs/adr/0007-formal-checking-and-formatting.md)。
+> 状态：草案。本文定义当前可执行的最小交换表示，不定义最终面向人的 SDL 文本语法。决策边界见 [ADR-0007](../../docs/adr/0042-strict-ssot-derivation-and-anti-self-report-verification.md)。
 
 ## 文件与文档
 

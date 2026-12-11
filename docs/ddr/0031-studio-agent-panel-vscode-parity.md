@@ -61,4 +61,4 @@
 - VS Code 开源代码：`src/vs/workbench/contrib/chat/browser/`
 - [DDR-0030：右侧智能体面板](0030-studio-agent-panel.md)
 - [DDR-0008：对标 VS Code 的底部终端模块、面板控制与下拉菜单交互系统](0008-studio-integrated-terminal-and-panel-system.md)
-- [ADR-0034：Studio 作为 ACP 客户端接入外部智能体](../adr/0034-acp-agent-client.md)
+- [ADR-0034：Studio 作为 ACP 客户端接入外部智能体](../adr/0038-protocol-decoupling-and-headless-interoperability.md)

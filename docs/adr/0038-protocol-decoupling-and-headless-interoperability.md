@@ -2,12 +2,12 @@
 
 - 状态：已接受
 - 日期：2026-11-21
-- 关联决策：补充 [ADR-0021](0021-tex-studio-plugin-based-disciplinary-workbenches.md)、[ADR-0025](0025-package-component-ide-boundaries.md)、[ADR-0026](0026-git-build-workflow-and-devops-boundary.md)、[ADR-0037](0037-electron-studio-host-and-python-sidecar.md)
+- 关联决策：补充 [ADR-0021](0021-tex-studio-plugin-based-disciplinary-workbenches.md)、[ADR-0025](0025-package-component-ide-boundaries.md)、[ADR-0026](0026-git-build-workflow-and-devops-boundary.md)、[ADR-0037](0038-protocol-decoupling-and-headless-interoperability.md)
 - 关联交互决策：[DDR-0037](../ddr/0037-cross-ide-interoperability-and-run-parity.md)
 
 ## 背景
 
-Tex Studio 作为面向复杂物理系统工程师的一体化桌面工作台，已经通过 Electron 主进程与 Python 领域 Sidecar（[ADR-0037](0037-electron-studio-host-and-python-sidecar.md)）实现了工程计算与桌面宿主的初步拆分。但从 System Design Automation（SysDA）的长期演进来看，如果核心能力只能在 Tex Studio 内获得，工程团队在接入 VS Code、Antigravity IDE、Cursor 等通用开发环境或无界面 CI/CD 流水线时会面临以下障碍：
+Tex Studio 作为面向复杂物理系统工程师的一体化桌面工作台，已经通过 Electron 主进程与 Python 领域 Sidecar（[ADR-0037](0038-protocol-decoupling-and-headless-interoperability.md)）实现了工程计算与桌面宿主的初步拆分。但从 System Design Automation（SysDA）的长期演进来看，如果核心能力只能在 Tex Studio 内获得，工程团队在接入 VS Code、Antigravity IDE、Cursor 等通用开发环境或无界面 CI/CD 流水线时会面临以下障碍：
 
 1. **任务发现与运行配置耦合在 Studio 前端**：任务自动发现与命令行编译逻辑位于前端模块，且 `.vscode/launch.json` 中的私有类型在无专用调试扩展的 VS Code / Antigravity 中无法直接运行，容易产生前端与 CLI 命令的漂移。
 2. **诊断与测试产物缺少 DevOps 标准格式**：双锚定诊断（源码位置 + 模型实体/OpenUSD Prim）目前仅以私有 JSON 和终端文本输出，无法直接接入 GitHub Code Scanning、GitLab Code Quality、Jenkins 测试面板或 VS Code SARIF Viewer。

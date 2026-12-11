@@ -93,9 +93,9 @@
 
 ## 参考资料
 
-- [ADR-0011：采用按阶段解析目标的分阶段构建](0011-stage-scoped-build-targets.md)
-- [ADR-0012：采用接口契约支持多专业协同构建](0012-multidisciplinary-interface-contracts.md)
-- [ADR-0014：采用目标 BOM 与配置事实快照](0014-target-bom-and-configuration-baselines.md)
+- [ADR-0011：采用按阶段解析目标的分阶段构建](0018-deliverable-semantics-and-baseline-gates.md)
+- [ADR-0012：采用接口契约支持多专业协同构建](0023-design-commitments-and-professional-activities.md)
+- [ADR-0014：采用目标 BOM 与配置事实快照](0018-deliverable-semantics-and-baseline-gates.md)
 - [ADR-0018：以组成、拓扑、行为与空间界定工程交付物并采用基线准出门禁](0018-deliverable-semantics-and-baseline-gates.md)
 - [ADR-0023：区分设计承诺层级与专业活动并统一容量归属](0023-design-commitments-and-professional-activities.md)
 - [ADR-0026：工程变更使用 Git 与构建，DevOps 集成在 POC 之外](0026-git-build-workflow-and-devops-boundary.md)

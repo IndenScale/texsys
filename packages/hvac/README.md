@@ -1,6 +1,6 @@
 # 暖通工程能力包（`hvac`）
 
-本包按 [ADR-0044](../../docs/adr/0044-package-topology-consolidation.md) 将暖通专业的静态规则、格式化、设计校核、目标 BOM、TypeScript/React 工程图元、系统图／原理图投影以及准稳态水力与集总热动态求解收敛为单一能力包（`kind = "capability"`）。暖通标准器件族与三维几何保留在独立部件包 `hvac-equipment`（`kind = "component"`）中，遵守 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md) 的部件包与能力包分离边界。
+本包按 [ADR-0044](../../docs/adr/0025-package-component-ide-boundaries.md) 将暖通专业的静态规则、格式化、设计校核、目标 BOM、TypeScript/React 工程图元、系统图／原理图投影以及准稳态水力与集总热动态求解收敛为单一能力包（`kind = "capability"`）。暖通标准器件族与三维几何保留在独立部件包 `hvac-equipment`（`kind = "component"`）中，遵守 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md) 的部件包与能力包分离边界。
 
 ## 子模块与构建目标
 

@@ -1,6 +1,6 @@
 # texsys 领域包与工作台扩展
 
-本目录是 uv 工作区，包含 **17 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**，包拓扑收敛边界见 [ADR-0044](../docs/adr/0044-package-topology-consolidation.md)。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境（[ADR-0025](../docs/adr/0025-package-component-ide-boundaries.md)、[ADR-0043](../docs/adr/0043-canonical-runtime-contracts.md)）。
+本目录是 uv 工作区，包含 **17 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**，包拓扑收敛边界见 [ADR-0044](../docs/adr/0025-package-component-ide-boundaries.md)。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境（[ADR-0025](../docs/adr/0025-package-component-ide-boundaries.md)、[ADR-0043](../docs/adr/0042-strict-ssot-derivation-and-anti-self-report-verification.md)）。
 
 ## 工程设计与能力包（17 个）
 
@@ -98,4 +98,4 @@ uv run --locked -m texsys_structure.concrete \
 
 `hvac-equipment` 的 `coolant-distribution-unit`、`water-cooled-chiller` 与 `electrical` 的 `ups-module` 已升级为多视图 PDK 标准单元，通过 `module.toml` 的 `[assets.liberty]` 绑定多维非线性稳态性能表（`.lib` 等价物，越界严格返回 `indeterminate` 且不静默外推）。`texsys-datacenter` 的 `cosim` 与 `synthesis` 模块在此基础上串联起“快循环帕累托 P&R 综合（铜/光互连超距 + 液冷/母排 PEX + `.lib` PPA）→ 慢循环多灰盒动态协同仿真（GPU 阶跃负载 + 10 s 市电闪断穿越 + 并联 CDU 共管网 PID 振荡检测 + 原生 FMI 2.0 `.fmu` 挂载）”双循环签核链路。[双循环综合示例](../examples/aidc-sysda-synthesis/README.md)
 
-旧有序 Modelica 解释器与 `hvac-modelica` 包已删除；早期拆分的 `diagram-elk`、`sheet` 与七个 `hvac-*` 子能力包已按 [ADR-0044](../docs/adr/0044-package-topology-consolidation.md) 分别收敛入 `diagram` 和 `hvac`，不提供旧包名兼容入口。
+旧有序 Modelica 解释器与 `hvac-modelica` 包已删除；早期拆分的 `diagram-elk`、`sheet` 与七个 `hvac-*` 子能力包已按 [ADR-0044](../docs/adr/0025-package-component-ide-boundaries.md) 分别收敛入 `diagram` 和 `hvac`，不提供旧包名兼容入口。

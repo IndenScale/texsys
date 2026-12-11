@@ -17,7 +17,7 @@ DDR-0031／0032 以 VS Code 开源聊天视图为参照，结果把工程实现�
 4. **模型选择可搜索、细节侧挂。** 模型列表宽 `268px`，顶部内嵌与分组标题、列表项共享 `12px` 左对齐轴线的搜索框；行内只列模型短名（仅同组重名时保留通道后缀），当前模型或悬停／焦点可配置行末尾显示无原生 `title` 提示的编辑图标 `✎`；左侧（空间不足时右侧）浮出说明卡或设置卡，设置卡按 `14px` 左右对齐并以通栏分隔线区隔分组，按模型能力显示思考档位及「默认」标记。
 5. **历史是一个可搜索的快速选择器**，而不是常驻侧栏。
 
-与此同时，[ADR-0035](../adr/0035-deepseek-harness-as-agent-kernel.md) 把 DeepSeek Harness 定为唯一内核，Harness 选择器、登录、多来源模型合并都不再需要；后端通过 `dsh_bridge.mjs` 预加载本机与容器中已配置凭据的全部模型目录，并通过模式 `--patch` 覆盖实现「专家团／智能体／智能问答」切换。Qoder 中与订阅计费相关的元素（模型倍率、错峰折扣横幅、用量百分比、Credit 消耗、添加自定义模型）不属于本产品，全部不引入。
+与此同时，[ADR-0035](../adr/0038-protocol-decoupling-and-headless-interoperability.md) 把 DeepSeek Harness 定为唯一内核，Harness 选择器、登录、多来源模型合并都不再需要；后端通过 `dsh_bridge.mjs` 预加载本机与容器中已配置凭据的全部模型目录，并通过模式 `--patch` 覆盖实现「专家团／智能体／智能问答」切换。Qoder 中与订阅计费相关的元素（模型倍率、错峰折扣横幅、用量百分比、Credit 消耗、添加自定义模型）不属于本产品，全部不引入。
 
 ## 设计决策与规范约束
 
@@ -96,5 +96,5 @@ DDR-0031／0032 以 VS Code 开源聊天视图为参照，结果把工程实现�
 
 - Qoder IDE 智能体面板截图走查（2026-11-18）：会话标签、对话历史快速选择、空态标语、模式与模型菜单、模型说明与设置侧挂浮层
 - [智能体面板设计系统](../../spec/studio/02-agent-panel-design-system.md)
-- [ADR-0035：以 DeepSeek Harness 作为唯一智能体内核](../adr/0035-deepseek-harness-as-agent-kernel.md)
+- [ADR-0035：以 DeepSeek Harness 作为唯一智能体内核](../adr/0038-protocol-decoupling-and-headless-interoperability.md)
 - [DDR-0030：右侧智能体面板](0030-studio-agent-panel.md)

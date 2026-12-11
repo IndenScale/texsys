@@ -123,8 +123,8 @@ Electron 与 Web 的共享 SDK、宿主适配以及任务／协作交换协议�
 
 ## 参考资料
 
-- [ADR-0010：划分 build、test、sim 与领域包边界](0010-build-test-sim-and-package-boundaries.md)
-- [ADR-0012：采用接口契约支持多专业协同构建](0012-multidisciplinary-interface-contracts.md)
-- [ADR-0014：采用目标 BOM 与配置事实快照](0014-target-bom-and-configuration-baselines.md)
-- [ADR-0016：以通用 BOM 内核和专业契约组合替代继承](0016-compose-bom-from-neutral-kernel-and-discipline-contracts.md)
-- [ADR-0020：Python 物理行为与 TypeScript 工程图元](0020-python-physics-and-typescript-engineering-graphics.md)
+- [ADR-0010：划分 build、test、sim 与领域包边界](0025-package-component-ide-boundaries.md)
+- [ADR-0012：采用接口契约支持多专业协同构建](0023-design-commitments-and-professional-activities.md)
+- [ADR-0014：采用目标 BOM 与配置事实快照](0018-deliverable-semantics-and-baseline-gates.md)
+- [ADR-0016：以通用 BOM 内核和专业契约组合替代继承](0018-deliverable-semantics-and-baseline-gates.md)
+- [ADR-0020：Python 物理行为与 TypeScript 工程图元](0018-deliverable-semantics-and-baseline-gates.md)

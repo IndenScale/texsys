@@ -2,7 +2,7 @@
 
 - 状态：已接受
 - 日期：2026-11-21
-- 关联决策：[ADR-0026](../adr/0026-git-build-workflow-and-devops-boundary.md)、[ADR-0028](../adr/0028-file-based-artifact-preview.md)、[DDR-0008](0008-studio-integrated-terminal-and-panel-system.md)
+- 关联决策：[ADR-0026](../adr/0026-git-build-workflow-and-devops-boundary.md)、[ADR-0028](../adr/0026-git-build-workflow-and-devops-boundary.md)、[DDR-0008](0008-studio-integrated-terminal-and-panel-system.md)
 
 ## 背景
 

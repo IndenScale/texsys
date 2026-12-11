@@ -4,7 +4,7 @@
 - 日期：2026-11-21
 - 取代：无
 - 被取代：无
-- 关联决策：补充 [ADR-0008](0008-six-stage-sysda-model.md)、[ADR-0010](0010-build-test-sim-and-package-boundaries.md)、[ADR-0024](0024-portable-capability-packages.md)、[ADR-0025](0025-package-component-ide-boundaries.md)
+- 关联决策：补充 [ADR-0008](0008-six-stage-sysda-model.md)、[ADR-0010](0025-package-component-ide-boundaries.md)、[ADR-0024](0025-package-component-ide-boundaries.md)、[ADR-0025](0025-package-component-ide-boundaries.md)
 - 关联交互决策：无
 - 受影响规范：[当前范围](../scope.md)、[SDL 核心模型](../../spec/sdl/01-core-model.md)、[模块包规范](../../spec/sdl/04-module-package.md)
 
@@ -90,7 +90,7 @@
 ## 参考资料
 
 - [ADR-0008：采用六阶段 SysDA 模型并区分三类仿真](0008-six-stage-sysda-model.md)
-- [ADR-0024：可移动工程能力包与项目锁定执行](0024-portable-capability-packages.md)
+- [ADR-0024：可移动工程能力包与项目锁定执行](0025-package-component-ide-boundaries.md)
 - [ADR-0025：明确 CLI 项目依赖、部件包与 IDE 插件独立边界](0025-package-component-ide-boundaries.md)
 - [当前范围：从数据中心出发的工程开发 POC](../scope.md)
 - [项目进度审查](../progress.md)

@@ -43,4 +43,4 @@
 
 - vscode.dev 实测（用户截图：原生目录选择器、资源管理器可见集合）。
 - [DDR-0020](0020-studio-empty-workspace-full-shell-and-bare-entry.md)、[DDR-0021](0021-studio-statusbar-flush-and-empty-workbench-parity.md)：空白工作区完整外壳。
-- [docs/studio-explorer-context-analysis.md](../studio-explorer-context-analysis.md)：参照能力受宿主文件系统影响的既有结论。
+- 宿主文件系统对文件可见性与原生选择器的既有约束。
