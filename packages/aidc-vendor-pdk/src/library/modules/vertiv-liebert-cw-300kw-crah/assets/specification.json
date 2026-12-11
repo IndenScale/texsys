@@ -4,11 +4,7 @@
   "vendor": "Vertiv",
   "model_number": "Liebert-CW-300",
   "basis": "Vertiv Liebert CW 300 kW downflow EC-fan CRAH public spec (2960 x 1120 x 2540 mm, 1,260 kg)",
-  "envelope_m": [
-    2.96,
-    1.12,
-    2.54
-  ],
+  "envelope_m": [2.96, 1.12, 2.54],
   "mass_kg": 1260.0,
   "clearances_m": {
     "front_service_m": 1.1,
@@ -22,81 +18,33 @@
   },
   "interfaces": {
     "power_in": {
-      "position_m": [
-        0.3,
-        1.12,
-        1.9
-      ],
-      "normal": [
-        0.0,
-        1.0,
-        0.0
-      ],
+      "position_m": [0.3, 1.12, 1.9],
+      "normal": [0.0, 1.0, 0.0],
       "spec": "power_in"
     },
     "chw_supply": {
-      "position_m": [
-        2.96,
-        0.38,
-        0.55
-      ],
-      "normal": [
-        1.0,
-        0.0,
-        0.0
-      ],
+      "position_m": [2.96, 0.38, 0.55],
+      "normal": [1.0, 0.0, 0.0],
       "spec": "chw_supply"
     },
     "chw_return": {
-      "position_m": [
-        2.96,
-        0.74,
-        0.55
-      ],
-      "normal": [
-        1.0,
-        0.0,
-        0.0
-      ],
+      "position_m": [2.96, 0.74, 0.55],
+      "normal": [1.0, 0.0, 0.0],
       "spec": "chw_return"
     },
     "air_in": {
-      "position_m": [
-        1.48,
-        0.56,
-        2.54
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [1.48, 0.56, 2.54],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "air_in"
     },
     "air_out": {
-      "position_m": [
-        1.48,
-        0.56,
-        0.0
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        -1.0
-      ],
+      "position_m": [1.48, 0.56, 0.0],
+      "normal": [0.0, 0.0, -1.0],
       "spec": "air_out"
     },
     "bms_ctrl": {
-      "position_m": [
-        1.48,
-        0.0,
-        1.48
-      ],
-      "normal": [
-        0.0,
-        -1.0,
-        0.0
-      ],
+      "position_m": [1.48, 0.0, 1.48],
+      "normal": [0.0, -1.0, 0.0],
       "spec": "bms_ctrl"
     }
   },

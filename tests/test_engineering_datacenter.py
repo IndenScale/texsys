@@ -13,6 +13,8 @@ from texsys.engineering import (
 )
 from texsys_datacenter.engineering import DESIGN_SCENARIOS
 
+pytestmark = pytest.mark.e2e
+
 
 REPO = Path(__file__).parents[1]
 ADAPTER = "datacenter:fws-change"

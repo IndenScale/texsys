@@ -11,6 +11,8 @@ from texsys.studio.design import design_index
 from texsys.studio.library_sources import library_index, reference_library_entry
 from texsys.studio.sidecar import RpcError
 
+pytestmark = pytest.mark.studio
+
 
 def write_manifest(root, text):
   with (root / "texsys.toml").open("a", encoding="utf-8") as stream:

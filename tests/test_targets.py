@@ -17,6 +17,12 @@ runner = CliRunner()
 EXAMPLE = Path(__file__).parents[1] / "examples" / "minimal"
 
 
+@pytest.fixture(autouse=True)
+def _serial_target_call_order(monkeypatch: pytest.MonkeyPatch) -> None:
+  """Keep mock builder call-order assertions deterministic when run without xdist."""
+  monkeypatch.setenv("TEXSYS_BUILD_JOBS", "1")
+
+
 class FakePackage(TexsysPackage):
   name = "fake"
   version = "1.2.3"

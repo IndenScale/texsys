@@ -2,10 +2,23 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import sys
 
 import pytest
+
+if os.environ.get("PYTEST_XDIST_WORKER"):
+  # Prevent TBB/BLAS/internal build thread oversubscription across xdist workers.
+  for _var in (
+    "OMP_NUM_THREADS",
+    "OPENBLAS_NUM_THREADS",
+    "MKL_NUM_THREADS",
+    "VECLIB_MAXIMUM_THREADS",
+    "NUMEXPR_NUM_THREADS",
+    "TEXSYS_BUILD_JOBS",
+  ):
+    os.environ.setdefault(_var, "1")
 
 ROOT = Path(__file__).resolve().parents[1]
 

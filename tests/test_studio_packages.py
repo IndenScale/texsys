@@ -9,6 +9,8 @@ from texsys.cli import app
 from texsys.project import initialize_project
 from texsys.studio.sidecar import RpcError
 
+pytestmark = pytest.mark.studio
+
 
 @pytest.mark.parametrize("installed", [False, True])
 def test_retired_package_method_is_unknown_and_preserves_project(tmp_path, installed):

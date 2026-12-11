@@ -11,12 +11,18 @@ import tempfile
 from types import SimpleNamespace
 
 from texsys.dependencies import lock_project
-from texsys.project_operations import run_project_operation
+from texsys.project_operations import get_worker_pool, run_project_operation
+
+
+def _run_operation(root: Path, action: str, options: dict | None = None) -> dict:
+  if os.environ.get("TEXSYS_PERSISTENT_WORKER", "1") == "0":
+    return run_project_operation(root, action, options)
+  return get_worker_pool().run(root, action, options)
 
 
 def build_project(root, **options):
   root = Path(root).resolve()
-  result = run_project_operation(root, "build", options)
+  result = _run_operation(root, "build", options)
   report = Path(result.pop("report"))
   document = json.loads(report.read_text())
   artifacts = {root / item["path"] for item in document["artifacts"]}
@@ -29,7 +35,7 @@ def build_project(root, **options):
 
 
 def check_project(root):
-  return SimpleNamespace(**run_project_operation(Path(root), "check"))
+  return SimpleNamespace(**_run_operation(Path(root), "check"))
 
 
 def _clone_tree(src: Path, dst: Path) -> None:

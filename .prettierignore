@@ -2,6 +2,8 @@
 node_modules/
 package-lock.json
 uv.lock
+bun.lock
+desktop/bun.lock
 
 # Canonical design inputs are formatted by texsys format.
 **/*.sdl.json
@@ -11,16 +13,23 @@ uv.lock
 # The reference study binds this snapshot by byte digest.
 examples/hvac-cold-station/assets/reference/cold-station-acceptance.json
 
-# Build outputs
+# Harbor task workspaces and specs bind SHA-256 byte digests for anti-cheat grading.
+benchmarks/harbor/tasks/**/environment/workspace/**
+benchmarks/harbor/tasks/**/tests/grader_spec.json
+
+# Build and generated outputs
 build/
 !spec/build/
 dist/
+output/
 
-# Python & virtual environments
+# Python & virtual environments & caches
 .venv/
 __pycache__/
 *.pyc
 .uv/
+.ruff_cache/
+.pytest_cache/
 
 # Local references and sensitive/external assets
 refs/

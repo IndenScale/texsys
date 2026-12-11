@@ -93,6 +93,7 @@ def test_visual_diagnostics_usd_scene_with_cae_diagnostics(tmp_path: Path) -> No
   assert "<svg" in svg
 
 
+@pytest.mark.visual
 def test_visual_diagnostics_png_and_replay_and_mcp(tmp_path: Path) -> None:
   if not shutil.which("node"):
     pytest.skip("Node.js unavailable")
@@ -167,6 +168,7 @@ def test_classify_usd_prim_seven_layers() -> None:
     assert classified["ghost"] is expected_ghost, prim_path
 
 
+@pytest.mark.visual
 def test_render_showcase_views_and_cinematic_video(tmp_path: Path) -> None:
   if not shutil.which("node"):
     pytest.skip("node executable not available for headless WebGL render test")

@@ -29,19 +29,21 @@
 
 - **Python**：统一使用 `uv run --locked ...`（禁止直接调用 `python` / `pip`）。
 - **JS / TS**：统一使用 `bun` / `bunx`（禁止直接调用 `node` / `npm` / `npx`）。
-- **核心验证**：
+- **核心验证**（本地多核并行编排优先使用 `tools/ci.py`）：
 
 ```bash
-uv run --locked pytest
+uv run --locked tools/ci.py --tier fast
+uv run --locked tools/ci.py --tier pr
+uv run --locked tools/sync_locks.py --include-harbor --check
+uv run --locked pytest -n 16 --dist=worksteal
 uv run --locked python benchmarks/harbor/validate_tasks.py
 bun node_modules/prettier/bin/prettier.cjs --check .
 bun node_modules/markdownlint-cli2/markdownlint-cli2.mjs "**/*.md"
 ```
 
+- **锁同步**：修改 `packages/` 或 Harbor 任务引用文件后，执行 `uv run --locked tools/sync_locks.py --include-harbor --write` 同步项目与 Harbor 任务 `texsys.lock`。
 - **文档语言**：各级 `README.md`、`AGENTS.md` 与常规中文文档统一使用中文（命令、路径、代码标识及 `benchmarks/harbor/tasks/*/instruction.md` 除外，规则见 `tools/doc-language.toml`）。
-- **Tex Studio 变更必做**：
-  - 界面文案以简体中文为源键经 `t()` 渲染并补齐英文译文，提交前运行 `bun tools/check_studio_i18n.mjs`；
-  - 任何修改前端、Electron 主进程、Preload 或内建插件代码后，必须执行 `bun --cwd desktop run package:app` 重新打包 `desktop/build/darwin-<arch>/Tex Studio.app`。
+- **Tex Studio（已冻结隔离）**：`studio/`、`desktop/`、`integrations/vscode/` 与 `tests/test_studio*.py` 已标记为 `@pytest.mark.studio` 并默认从回归与 CI 中排除，常规开发不改动代码也不运行其测试。
 
 ## 权威文档入口
 

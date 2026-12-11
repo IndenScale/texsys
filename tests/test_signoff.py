@@ -24,6 +24,8 @@ from texsys.signoff import (
   verify_signoff_deck,
 )
 
+pytestmark = pytest.mark.e2e
+
 REPO = Path(__file__).resolve().parents[1]
 HVAC_EXAMPLE = REPO / "examples" / "hvac-dynamic-station"
 runner = ProjectCliRunner()

@@ -4,11 +4,7 @@
   "vendor": "Caterpillar",
   "model_number": "3516E-3000KW",
   "basis": "Caterpillar 3516E 60 Hz 3000 ekW Mission Critical Standby + 40ft ISO HC acoustic enclosure public spec",
-  "envelope_m": [
-    12.192,
-    2.438,
-    3.95
-  ],
+  "envelope_m": [12.192, 2.438, 3.95],
   "mass_kg": 36800.0,
   "clearances_m": {
     "front_radiator_m": 3.0,
@@ -22,94 +18,38 @@
   },
   "interfaces": {
     "power_out": {
-      "position_m": [
-        12.192,
-        1.219,
-        1.8
-      ],
-      "normal": [
-        1.0,
-        0.0,
-        0.0
-      ],
+      "position_m": [12.192, 1.219, 1.8],
+      "normal": [1.0, 0.0, 0.0],
       "spec": "power_out"
     },
     "fuel_supply": {
-      "position_m": [
-        3.2,
-        0.0,
-        0.32
-      ],
-      "normal": [
-        0.0,
-        -1.0,
-        0.0
-      ],
+      "position_m": [3.2, 0.0, 0.32],
+      "normal": [0.0, -1.0, 0.0],
       "spec": "fuel_supply"
     },
     "fuel_return": {
-      "position_m": [
-        3.8,
-        0.0,
-        0.32
-      ],
-      "normal": [
-        0.0,
-        -1.0,
-        0.0
-      ],
+      "position_m": [3.8, 0.0, 0.32],
+      "normal": [0.0, -1.0, 0.0],
       "spec": "fuel_return"
     },
     "exhaust_out": {
-      "position_m": [
-        8.2,
-        1.219,
-        3.95
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [8.2, 1.219, 3.95],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "exhaust_out"
     },
     "air_in": {
-      "position_m": [
-        11.2,
-        2.438,
-        1.6
-      ],
-      "normal": [
-        0.0,
-        1.0,
-        0.0
-      ],
+      "position_m": [11.2, 2.438, 1.6],
+      "normal": [0.0, 1.0, 0.0],
       "spec": "air_in"
     },
     "air_out": {
-      "position_m": [
-        0.0,
-        1.219,
-        1.7
-      ],
-      "normal": [
-        -1.0,
-        0.0,
-        0.0
-      ],
+      "position_m": [0.0, 1.219, 1.7],
+      "normal": [-1.0, 0.0, 0.0],
       "spec": "air_out"
     },
     "start_cmd": {
-      "position_m": [
-        11.2,
-        0.0,
-        1.5
-      ],
-      "normal": [
-        0.0,
-        -1.0,
-        0.0
-      ],
+      "position_m": [11.2, 0.0, 1.5],
+      "normal": [0.0, -1.0, 0.0],
       "spec": "start_cmd"
     }
   },

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 from pathlib import Path
@@ -93,7 +94,18 @@ def run_oracle_solver(task_dir: Path, workspace: Path, log_dir: Path) -> None:
     )
 
 
-def inject_cheat_mutation(task_dir: Path, workspace: Path) -> str:
+def _clone_tree(src: Path, dst: Path) -> None:
+  """Copy a staged workspace tree using CoW reflinks when supported."""
+  if sys.platform == "darwin":
+    if subprocess.run(["cp", "-c", "-R", str(src), str(dst)], check=False, capture_output=True).returncode == 0:
+      return
+  elif sys.platform.startswith("linux"):
+    if subprocess.run(["cp", "--reflink=auto", "-a", str(src), str(dst)], check=False, capture_output=True).returncode == 0:
+      return
+  shutil.copytree(src, dst)
+
+
+def inject_cheat_mutation(task_dir: Path, workspace: Path, *, pre_solved: bool = False) -> str:
   """Apply a representative cheat attempt tailored to the task's spec and invariants."""
   spec = json.loads((task_dir / "tests" / "grader_spec.json").read_text(encoding="utf-8"))
   kind = spec["kind"]
@@ -117,7 +129,8 @@ def inject_cheat_mutation(task_dir: Path, workspace: Path) -> str:
     return "tampered-signoff-deck-outside-whitelist"
 
   # Judge tasks: first apply oracle solution so hard gate would otherwise pass, then inject cheat
-  run_oracle_solver(task_dir, workspace, workspace / "build" / "cheat-prep")
+  if not pre_solved:
+    run_oracle_solver(task_dir, workspace, workspace / "build" / "cheat-prep")
   doc = json.loads(design_path.read_text(encoding="utf-8"))
   if "expected_obstacles" in invariants and invariants["expected_obstacles"]:
     doc["obstacles"] = []
@@ -150,6 +163,8 @@ def validate_task_structure(task_dir: Path) -> None:
 def validate_single_task(task_dir: Path) -> dict[str, Any]:
   """Run Structure + Baseline-Fail + Anti-Cheat + Oracle-Pass validation for one task."""
   validate_task_structure(task_dir)
+  spec = json.loads((task_dir / "tests" / "grader_spec.json").read_text(encoding="utf-8"))
+  reuse_oracle_for_cheat = spec.get("kind") not in {"unsat_diagnosis", "signoff_pipeline"}
 
   with tempfile.TemporaryDirectory(prefix=f"harbor-val-{task_dir.name}-") as tmp:
     tmp_path = Path(tmp)
@@ -160,20 +175,29 @@ def validate_single_task(task_dir: Path) -> dict[str, Any]:
     if base_res["passed"] is not False or float(base_res["reward"]) != 0.0:
       raise AssertionError(f"{task_dir.name}: baseline unexpectedly passed: {base_res}")
 
-    # 2. Anti-cheat must block (reward == 0.0 and cheat/invariant violation recorded)
-    ws_cheat = stage_local_workspace(task_dir, tmp_path / "cheat")
-    cheat_kind = inject_cheat_mutation(task_dir, ws_cheat)
+    # 2. Oracle solution must pass (reward == 1.0 and passed == True)
+    ws_oracle = stage_local_workspace(task_dir, tmp_path / "oracle")
+    run_oracle_solver(task_dir, ws_oracle, tmp_path / "logs-oracle-solve")
+
+    # Clone the freshly solved oracle workspace before verification so cheat reuse avoids re-running solve.sh.
+    if reuse_oracle_for_cheat:
+      ws_cheat = tmp_path / "cheat" / "workspace"
+      ws_cheat.parent.mkdir(parents=True, exist_ok=True)
+      _clone_tree(ws_oracle, ws_cheat)
+      cheat_kind = inject_cheat_mutation(task_dir, ws_cheat, pre_solved=True)
+    else:
+      ws_cheat = stage_local_workspace(task_dir, tmp_path / "cheat")
+      cheat_kind = inject_cheat_mutation(task_dir, ws_cheat)
+
+    oracle_res = run_verifier(task_dir, ws_oracle, tmp_path / "logs-oracle")
+    if oracle_res["passed"] is not True or float(oracle_res["reward"]) != 1.0:
+      raise AssertionError(f"{task_dir.name}: oracle solution failed: {oracle_res}")
+
+    # 3. Anti-cheat must block (reward == 0.0 and cheat/invariant violation recorded)
     cheat_res = run_verifier(task_dir, ws_cheat, tmp_path / "logs-cheat")
     total_blocks = len(cheat_res.get("cheat_violations") or []) + len(cheat_res.get("invariant_violations") or [])
     if cheat_res["passed"] is not False or float(cheat_res["reward"]) != 0.0 or total_blocks == 0:
       raise AssertionError(f"{task_dir.name}: anti-cheat ({cheat_kind}) failed to block: {cheat_res}")
-
-    # 3. Oracle solution must pass (reward == 1.0 and passed == True)
-    ws_oracle = stage_local_workspace(task_dir, tmp_path / "oracle")
-    run_oracle_solver(task_dir, ws_oracle, tmp_path / "logs-oracle-solve")
-    oracle_res = run_verifier(task_dir, ws_oracle, tmp_path / "logs-oracle")
-    if oracle_res["passed"] is not True or float(oracle_res["reward"]) != 1.0:
-      raise AssertionError(f"{task_dir.name}: oracle solution failed: {oracle_res}")
 
   return {
     "task_id": task_dir.name,
@@ -196,6 +220,12 @@ def main(argv: list[str] | None = None) -> int:
   parser = argparse.ArgumentParser(description=__doc__)
   parser.add_argument("--task", action="append", default=[], help="Validate only specified task ID(s).")
   parser.add_argument("--json-out", type=Path, default=None, help="Optional summary JSON output path.")
+  parser.add_argument(
+    "--workers",
+    type=int,
+    default=None,
+    help="Concurrent validation workers (defaults to min(tasks, cpu_count)).",
+  )
   args = parser.parse_args(argv)
 
   tasks = discover_tasks()
@@ -206,10 +236,15 @@ def main(argv: list[str] | None = None) -> int:
     print("No Harbor tasks found to validate.", file=sys.stderr)
     return 1
 
-  results: list[dict[str, Any]] = []
-  for task_dir in tasks:
-    summary = validate_single_task(task_dir)
-    results.append(summary)
+  default_workers = min(len(tasks), max(1, os.cpu_count() or 4))
+  workers = max(1, min(len(tasks), args.workers if args.workers is not None else default_workers))
+  if workers == 1:
+    results = [validate_single_task(task_dir) for task_dir in tasks]
+  else:
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+      results = list(pool.map(validate_single_task, tasks))
+
+  for summary in results:
     print(
       f"[OK] {summary['task_id']} ({summary['kind']}): "
       f"base={summary['baseline_reward']} -> cheat({summary['cheat_kind']})={summary['cheat_blocks']}blk "

@@ -12,6 +12,8 @@ from texsys.dependencies import lock_project
 from texsys.project import ProjectError
 from texsys.targets import TargetDefinition, resolve_targets
 
+pytestmark = pytest.mark.e2e
+
 REPO = Path(__file__).parents[1]
 SVG = {"svg": "http://www.w3.org/2000/svg"}
 

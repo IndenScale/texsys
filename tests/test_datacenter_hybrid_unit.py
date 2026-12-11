@@ -13,6 +13,8 @@ from texsys_hvac.dynamics.facility_hydraulics import FacilityWaterHydraulics
 from texsys_hvac.dynamics.facility_water import FacilityWaterNetwork
 from texsys_structure.beam import simple_beam
 
+pytestmark = pytest.mark.e2e
+
 
 REPO = Path(__file__).parents[1]
 OUTPUT = Path("build/datacenter")

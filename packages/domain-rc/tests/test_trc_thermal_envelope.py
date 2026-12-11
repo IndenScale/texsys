@@ -135,9 +135,17 @@ def test_trc_altitude_derating_uncertainty_cfd_and_energy_double_count():
   assert res_a4["checks"]["altitude_and_ashrae"]["HALL-A1"]["derated_air_ceiling_c"] == pytest.approx(35.4)
 
   # Cross-domain frc_study coupling propagates branch deficit into energy boundary automatically
+  import importlib.util
+  from pathlib import Path
+
   from texsys_domain_rc.frc_liquid_cooling import frc_liquid_cooling_study
-  from test_frc_liquid_cooling import _sample_frc_input
-  frc_17 = _sample_frc_input()
+
+  _frc_test_path = Path(__file__).with_name("test_frc_liquid_cooling.py")
+  _frc_spec = importlib.util.spec_from_file_location("_domain_rc_test_frc", _frc_test_path)
+  assert _frc_spec is not None and _frc_spec.loader is not None
+  _frc_mod = importlib.util.module_from_spec(_frc_spec)
+  _frc_spec.loader.exec_module(_frc_mod)
+  frc_17 = _frc_mod._sample_frc_input()
   frc_17["branch_manifolds"][0]["isolated_branches"] = 1
   frc_report = frc_liquid_cooling_study(frc_17)
   coupled = _sample_trc_input()

@@ -15,6 +15,8 @@ from texsys.evidence import file_digest, write_json
 from texsys_datacenter_reference.ifc_backend import IfcWriter, validate_exchange
 from texsys_datacenter_reference.ifc_delivery import build_ifc_coordination
 
+pytestmark = pytest.mark.e2e
+
 
 REPO = Path(__file__).resolve().parents[1]
 OUTPUT = Path("build/ifc/aidc-coordination.ifc")

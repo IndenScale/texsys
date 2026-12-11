@@ -27,16 +27,16 @@ benchmarks/harbor/
 
 ## 种子任务矩阵
 
-| 任务 ID | 等级 | 难度 | 规模／基准 | 评测类型 | 核心考察能力 |
-| :--- | :---: | :---: | :---: | :--- | :--- |
-| `t01-s1-brownfield-bvh-clearance` | L1 | easy | 2 MW (`s1`) | `judge_repair` | 3D BVH 立柱碰撞与门扇扫掠净空修复 |
-| `t02-s1-hydraulic-pipe-sizing` | L1 | easy | 2 MW (`s1`) | `judge_repair` | TCS 液冷管网压降超限与管径／压差整定 |
-| `t03-s2-superpod-electrical-drop` | L1 | medium | 10 MW (`s2`) | `judge_repair` | 800VDC 母线压降与载流量不足修复 |
-| `t04-s2-density-upgrade-eco` | L2 | medium | 10 MW (`s2`) | `judge_repair` | 180 kW/柜扩容 ECO：耦合分水器支路流限、热平衡与母线压降 |
-| `t05-s3-multifloor-hot-climate-eco` | L2 | hard | 40 MW (`s3`) | `judge_repair` | 湿热气候下供液温度、防结露裕度与环路管阻协同整定 |
-| `t06-s4-campus-pareto-optimize` | L3 | hard | 100 MW (`s4`) | `judge_optimize` | 保持硬门禁全绿前提下提升五维工程价值评分（`75.56 -> 82.41`） |
-| `t07-6domain-branch-isolation-repair` | L2 | hard | 六域签核 | `signoff_pipeline` | 修复 18→17 液冷支路隔离缺冷，贯通 `check -> build -> signoff pack/verify` |
-| `t08-unsat-conflict-diagnosis` | L5 | hard | 10 MW (`s2`) | `unsat_diagnosis` | 只读设计源下识别物理不可满足冲突核（UNSAT Core）与松弛建议 |
+| 任务 ID                               | 等级 |  难度  |  规模／基准   | 评测类型           | 核心考察能力                                                              |
+| :------------------------------------ | :--: | :----: | :-----------: | :----------------- | :------------------------------------------------------------------------ |
+| `t01-s1-brownfield-bvh-clearance`     |  L1  |  easy  |  2 MW (`s1`)  | `judge_repair`     | 3D BVH 立柱碰撞与门扇扫掠净空修复                                         |
+| `t02-s1-hydraulic-pipe-sizing`        |  L1  |  easy  |  2 MW (`s1`)  | `judge_repair`     | TCS 液冷管网压降超限与管径／压差整定                                      |
+| `t03-s2-superpod-electrical-drop`     |  L1  | medium | 10 MW (`s2`)  | `judge_repair`     | 800VDC 母线压降与载流量不足修复                                           |
+| `t04-s2-density-upgrade-eco`          |  L2  | medium | 10 MW (`s2`)  | `judge_repair`     | 180 kW/柜扩容 ECO：耦合分水器支路流限、热平衡与母线压降                   |
+| `t05-s3-multifloor-hot-climate-eco`   |  L2  |  hard  | 40 MW (`s3`)  | `judge_repair`     | 湿热气候下供液温度、防结露裕度与环路管阻协同整定                          |
+| `t06-s4-campus-pareto-optimize`       |  L3  |  hard  | 100 MW (`s4`) | `judge_optimize`   | 保持硬门禁全绿前提下提升五维工程价值评分（`75.56 -> 82.41`）              |
+| `t07-6domain-branch-isolation-repair` |  L2  |  hard  |   六域签核    | `signoff_pipeline` | 修复 18→17 液冷支路隔离缺冷，贯通 `check -> build -> signoff pack/verify` |
+| `t08-unsat-conflict-diagnosis`        |  L5  |  hard  | 10 MW (`s2`)  | `unsat_diagnosis`  | 只读设计源下识别物理不可满足冲突核（UNSAT Core）与松弛建议                |
 
 ## 四重防作弊隔离机制
 

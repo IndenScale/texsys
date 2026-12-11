@@ -13,44 +13,24 @@
     {
       "name": "load_fraction",
       "unit": "1",
-      "values": [
-        0.25,
-        0.5,
-        0.75,
-        1.0
-      ]
+      "values": [0.25, 0.5, 0.75, 1.0]
     }
   ],
   "outputs": {
     "electric_output_kw": {
       "unit": "kW",
       "min_bound": 0.0,
-      "values": [
-        750.0,
-        1500.0,
-        2250.0,
-        3000.0
-      ]
+      "values": [750.0, 1500.0, 2250.0, 3000.0]
     },
     "fuel_rate_lph": {
       "unit": "L/h",
       "min_bound": 150.0,
-      "values": [
-        222.0,
-        405.0,
-        592.0,
-        785.0
-      ]
+      "values": [222.0, 405.0, 592.0, 785.0]
     },
     "specific_fuel_l_per_kwh": {
       "unit": "L/kWh",
       "min_bound": 0.2,
-      "values": [
-        0.296,
-        0.27,
-        0.263,
-        0.262
-      ]
+      "values": [0.296, 0.27, 0.263, 0.262]
     }
   },
   "limitations": "25–100% ISO 8528 工况区间，低于 0.25 返回 indeterminate。"

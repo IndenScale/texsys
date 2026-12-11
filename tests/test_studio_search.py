@@ -8,7 +8,7 @@ from desktop_services import replacement, search_project
 from texsys.studio.runtime import Conflict
 from desktop_services import desktop_services as desktop_services  # module-scoped pytest fixture
 
-pytestmark = pytest.mark.usefixtures("desktop_services")
+pytestmark = [pytest.mark.studio, pytest.mark.usefixtures("desktop_services")]
 
 
 def test_multiple_occurrences_share_one_result_line_and_keep_columns(tmp_path):

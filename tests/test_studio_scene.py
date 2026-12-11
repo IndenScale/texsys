@@ -12,6 +12,8 @@ from texsys.studio.runtime import Conflict
 from texsys.studio.scene import ScenePreview
 from texsys.usd_brep import write_box_scene
 
+pytestmark = pytest.mark.studio
+
 
 def _cube(path: Path, size: float) -> None:
   path.parent.mkdir(parents=True, exist_ok=True)

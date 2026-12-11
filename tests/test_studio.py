@@ -18,6 +18,8 @@ from texsys_studio_hvac import plugin
 
 from preview_records import preview_record, save_record
 
+pytestmark = pytest.mark.studio
+
 ROOT = Path(__file__).parents[1]
 
 

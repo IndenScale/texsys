@@ -5,11 +5,7 @@
   "model_number": "GB200-NVL72",
   "ocp_compliance_profile": "OCP-ORv3-HPR",
   "basis": "NVIDIA GB200 NVL72 MGX Reference Spec (600 x 1200 x 2260 mm, 1,360 kg, 120 kW TDP)",
-  "envelope_m": [
-    0.6,
-    1.2,
-    2.26
-  ],
+  "envelope_m": [0.6, 1.2, 2.26],
   "mass_kg": 1360.0,
   "clearances_m": {
     "front_service_m": 1.2,
@@ -22,146 +18,58 @@
   },
   "interfaces": {
     "power_a": {
-      "position_m": [
-        0.16,
-        0.9,
-        2.26
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [0.16, 0.9, 2.26],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "power_a"
     },
     "power_b": {
-      "position_m": [
-        0.44,
-        0.9,
-        2.26
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [0.44, 0.9, 2.26],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "power_b"
     },
     "tcs_supply": {
-      "position_m": [
-        0.085,
-        1.2,
-        2.1
-      ],
-      "normal": [
-        0.0,
-        1.0,
-        0.0
-      ],
+      "position_m": [0.085, 1.2, 2.1],
+      "normal": [0.0, 1.0, 0.0],
       "spec": "tcs_supply"
     },
     "tcs_return": {
-      "position_m": [
-        0.515,
-        1.2,
-        2.1
-      ],
-      "normal": [
-        0.0,
-        1.0,
-        0.0
-      ],
+      "position_m": [0.515, 1.2, 2.1],
+      "normal": [0.0, 1.0, 0.0],
       "spec": "tcs_return"
     },
     "air_in": {
-      "position_m": [
-        0.3,
-        0.0,
-        1.13
-      ],
-      "normal": [
-        0.0,
-        -1.0,
-        0.0
-      ],
+      "position_m": [0.3, 0.0, 1.13],
+      "normal": [0.0, -1.0, 0.0],
       "spec": "air_in"
     },
     "air_out": {
-      "position_m": [
-        0.3,
-        1.2,
-        1.13
-      ],
-      "normal": [
-        0.0,
-        1.0,
-        0.0
-      ],
+      "position_m": [0.3, 1.2, 1.13],
+      "normal": [0.0, 1.0, 0.0],
       "spec": "air_out"
     },
     "fabric_ew_p1": {
-      "position_m": [
-        0.14,
-        0.24,
-        2.26
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [0.14, 0.24, 2.26],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "fabric_ew_p1"
     },
     "fabric_ew_p2": {
-      "position_m": [
-        0.28,
-        0.24,
-        2.26
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [0.28, 0.24, 2.26],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "fabric_ew_p2"
     },
     "fabric_ns_a": {
-      "position_m": [
-        0.4,
-        0.24,
-        2.26
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [0.4, 0.24, 2.26],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "fabric_ns_a"
     },
     "fabric_ns_b": {
-      "position_m": [
-        0.48,
-        0.24,
-        2.26
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [0.48, 0.24, 2.26],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "fabric_ns_b"
     },
     "oob_mgmt": {
-      "position_m": [
-        0.55,
-        0.24,
-        2.26
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [0.55, 0.24, 2.26],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "oob_mgmt"
     }
   },

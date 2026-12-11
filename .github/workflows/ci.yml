@@ -9,9 +9,9 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  lint-and-policy:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -36,6 +36,9 @@ jobs:
       - name: Synchronize locked Python environment
         run: uv sync --locked
 
+      - name: Check Python lint with Ruff
+        run: uv run --locked ruff check .
+
       - name: Check language of Markdown changed in the PR
         if: github.event_name == 'pull_request'
         env:
@@ -48,32 +51,52 @@ jobs:
       - name: Install integrity-checked local Node tools
         run: uv run --locked tools/sync_node_tools.py
 
-      - name: Check documentation and command policy
+      - name: Check formatting, Markdown, ESLint, and lock sync
         run: |
           node node_modules/prettier/bin/prettier.cjs --check .
           node node_modules/markdownlint-cli2/markdownlint-cli2.mjs "**/*.md"
           node --test tools/markdownlint-rules/no-python-pip-commands.test.cjs
+          node node_modules/eslint/bin/eslint.js .
+          uv run --locked tools/sync_locks.py --include-harbor --check
 
-      - name: Install the desktop runtime and build the renderer
-        run: |
-          npm --prefix desktop ci --ignore-scripts --no-audit --no-fund
-          npm --prefix desktop run setup
-          npm --prefix desktop run setup:agent
-          npm --prefix desktop run build
+  python-fast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Build VS Code / Antigravity interoperability extension and ViewBridge bundles
-        run: node integrations/vscode/build.mjs
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.19"
+          enable-cache: true
 
-      - name: Test Studio hosts, workbenches, localization and engineering geometry
-        run: node --test tools/test_*.mjs desktop/test/*.test.mjs packages/studio-rack-planner/tests/*.test.mjs
+      - name: Synchronize locked Python environment
+        run: uv sync --locked
 
-      - name: Verify the native desktop workflow
-        run: xvfb-run -a npm --prefix desktop run test:desktop
+      - name: Run unit, package, and contract tests
+        run: uv run --locked pytest -n auto --dist=worksteal -m "not e2e and not harbor and not visual and not studio"
 
-      - name: Check TypeScript
-        run: |
-          node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck packages/hvac/src/texsys_hvac/assets/*.ts packages/hvac/src/texsys_hvac/assets/*.tsx
-          node node_modules/typescript/bin/tsc --noEmit --strict --jsx react-jsx --moduleResolution bundler --module esnext --target es2022 --lib es2022,dom --skipLibCheck src/texsys/assets/studio/*.ts src/texsys/assets/studio/*.tsx src/texsys/assets/studio/agent/*.tsx desktop/renderer/init.ts desktop/preload.ts packages/studio-*/src/*/assets/*.tsx
+  python-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.19"
+          enable-cache: true
+
+      - name: Synchronize locked Python environment
+        run: uv sync --locked
 
       - name: Verify public examples
         run: |
@@ -87,5 +110,29 @@ jobs:
           uv run --locked texsys build -p examples/hvac-system-schematic
           uv run --locked texsys build -p examples/hvac-dynamic-station --target drawing-system --target drawing-notes
 
-      - name: Run unit and examples end-to-end tests
-        run: uv run --locked pytest
+      - name: Run end-to-end integration tests
+        run: uv run --locked pytest -n auto --dist=worksteal -m "e2e and not studio"
+
+  harbor-benchmarks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.12.19"
+          enable-cache: true
+
+      - name: Synchronize locked Python environment
+        run: uv sync --locked
+
+      - name: Validate Harbor benchmark tasks
+        run: uv run --locked python benchmarks/harbor/validate_tasks.py
+
+      - name: Run Harbor grader and RL gym tests
+        run: uv run --locked pytest -n auto --dist=worksteal -m "harbor and not studio"

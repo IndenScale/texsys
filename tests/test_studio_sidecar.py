@@ -2,8 +2,12 @@ import base64
 import io
 import json
 
+import pytest
+
 from texsys.project import initialize_project
 from texsys.studio.sidecar import CHUNK, DomainService, _send_result, serve
+
+pytestmark = pytest.mark.studio
 
 
 def test_stdio_contexts_are_explicit_and_can_be_released(tmp_path):

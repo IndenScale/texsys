@@ -4,11 +4,7 @@
   "vendor": "Tesla Energy",
   "model_number": "MEGAPACK-2-XL",
   "basis": "Tesla Megapack 2 XL public specification (8.80 x 1.65 x 2.79 m, 3.9 MWh, 38,100 kg)",
-  "envelope_m": [
-    8.8,
-    1.65,
-    2.79
-  ],
+  "envelope_m": [8.8, 1.65, 2.79],
   "mass_kg": 38100.0,
   "clearances_m": {
     "front_door_swing_m": 1.6,
@@ -22,68 +18,28 @@
   },
   "interfaces": {
     "ac_bi_port": {
-      "position_m": [
-        8.8,
-        0.825,
-        1.25
-      ],
-      "normal": [
-        1.0,
-        0.0,
-        0.0
-      ],
+      "position_m": [8.8, 0.825, 1.25],
+      "normal": [1.0, 0.0, 0.0],
       "spec": "ac_bi_port"
     },
     "aux_power_in": {
-      "position_m": [
-        7.8,
-        0.0,
-        0.55
-      ],
-      "normal": [
-        0.0,
-        -1.0,
-        0.0
-      ],
+      "position_m": [7.8, 0.0, 0.55],
+      "normal": [0.0, -1.0, 0.0],
       "spec": "aux_power_in"
     },
     "air_in": {
-      "position_m": [
-        4.4,
-        0.0,
-        2.55
-      ],
-      "normal": [
-        0.0,
-        -1.0,
-        0.0
-      ],
+      "position_m": [4.4, 0.0, 2.55],
+      "normal": [0.0, -1.0, 0.0],
       "spec": "air_in"
     },
     "air_out": {
-      "position_m": [
-        4.4,
-        0.825,
-        2.79
-      ],
-      "normal": [
-        0.0,
-        0.0,
-        1.0
-      ],
+      "position_m": [4.4, 0.825, 2.79],
+      "normal": [0.0, 0.0, 1.0],
       "spec": "air_out"
     },
     "bms_ctrl": {
-      "position_m": [
-        8.4,
-        0.0,
-        1.5
-      ],
-      "normal": [
-        0.0,
-        -1.0,
-        0.0
-      ],
+      "position_m": [8.4, 0.0, 1.5],
+      "normal": [0.0, -1.0, 0.0],
       "spec": "bms_ctrl"
     }
   },

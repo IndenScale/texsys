@@ -16,7 +16,7 @@ from desktop_services import desktop_services as desktop_services  # module-scop
 MAX_TEXT_BYTES = 50 * 1024 * 1024
 MAX_DIFF_BYTES = 16 * 1024 * 1024
 
-pytestmark = pytest.mark.usefixtures("desktop_services")
+pytestmark = [pytest.mark.studio, pytest.mark.usefixtures("desktop_services")]
 
 
 def git(root, *args):

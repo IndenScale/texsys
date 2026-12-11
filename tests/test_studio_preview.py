@@ -13,6 +13,8 @@ from texsys.studio.sidecar import RpcError
 from texsys.targets import BuildContext
 from texsys_hvac_equipment.project_layout import build_project_layout
 
+pytestmark = pytest.mark.studio
+
 
 @pytest.fixture
 def project(tmp_path):

@@ -1,11 +1,17 @@
 """Deterministic artifact and evidence helpers."""
 
+from collections import OrderedDict
 import hashlib
 import json
 import os
 from pathlib import Path
 import tempfile
+import threading
 from typing import Any
+
+_DIGEST_CACHE_MAX = 4096
+_DIGEST_CACHE_LOCK = threading.Lock()
+_DIGEST_CACHE: OrderedDict[tuple[str, int, int, int, int], str] = OrderedDict()
 
 
 def _json_digest(value: Any, *, compact: bool, allow_nan: bool) -> str:
@@ -32,7 +38,21 @@ def legacy_bom_digest(value: Any) -> str:
 
 
 def file_digest(path: Path) -> str:
-  return f"sha256:{hashlib.sha256(path.read_bytes()).hexdigest()}"
+  resolved = path.resolve()
+  stat = resolved.stat()
+  key = (str(resolved), stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
+  with _DIGEST_CACHE_LOCK:
+    cached = _DIGEST_CACHE.get(key)
+    if cached is not None:
+      _DIGEST_CACHE.move_to_end(key)
+      return cached
+  digest = f"sha256:{hashlib.sha256(resolved.read_bytes()).hexdigest()}"
+  with _DIGEST_CACHE_LOCK:
+    _DIGEST_CACHE[key] = digest
+    _DIGEST_CACHE.move_to_end(key)
+    while len(_DIGEST_CACHE) > _DIGEST_CACHE_MAX:
+      _DIGEST_CACHE.popitem(last=False)
+  return digest
 
 
 def write_json(path: Path, value: Any) -> None:

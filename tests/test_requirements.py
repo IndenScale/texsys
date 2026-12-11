@@ -24,6 +24,8 @@ from texsys.requirements import (
 )
 from texsys.runner import discover_project_tasks, sync_ide_configs
 
+pytestmark = pytest.mark.e2e
+
 REPO = Path(__file__).resolve().parents[1]
 HVAC_EXAMPLE = REPO / "examples" / "hvac-dynamic-station"
 runner = ProjectCliRunner()

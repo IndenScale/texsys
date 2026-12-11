@@ -14,7 +14,7 @@ from desktop_services import file_operation, project_file, project_files, replac
 
 from desktop_services import desktop_services as desktop_services  # module-scoped pytest fixture
 
-pytestmark = pytest.mark.usefixtures("desktop_services")
+pytestmark = [pytest.mark.studio, pytest.mark.usefixtures("desktop_services")]
 
 
 @pytest.fixture
