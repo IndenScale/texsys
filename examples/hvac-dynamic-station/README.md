@@ -60,4 +60,4 @@ uv run --locked texsys build -p examples/hvac-dynamic-station --target drawing-s
 uv run --locked texsys build -p examples/hvac-dynamic-station --target drawing-notes
 ```
 
-`drawing-system` 显式依赖 `system-schematic`，先生成原理图，再编排图页；`drawing-notes` 只依赖自己的声明式内容。修改说明、标题栏或模板后重新构建，原始工程源不因此改变。原理图按图页区域适配，标注为“示意，不按比例”。标题栏的设计、校核和批准字段是普通文字，当前均为示例或待复核状态，不构成签章或工程接受。完整输入、失败处理与缓存边界见 [图页组合契约](../../spec/build/05-sheet-composition.md)。
+`drawing-system` 显式依赖 `system-schematic`，先生成原理图，再编排图页；`drawing-notes` 只依赖自己的声明式内容。修改说明、标题栏或模板后重新构建，原始工程源不因此改变。原理图按图页区域适配，标注为“示意，不按比例”。标题栏的设计、校核和批准字段是普通文字，当前均为示例或待复核状态，不构成签章或工程接受。完整输入、失败处理与缓存边界见 [图页组合契约](../../spec/build/06-sheet-composition.md)。

@@ -55,4 +55,4 @@ uv run --locked texsys build -p examples/hvac-dynamic-station --target drawing-s
 
 纸面为毫米。视图可指定 `fit` 或统一的 `1:N`，在标题栏填相同的工程比例。工程比例要求上游 SVG 明示 `data-coordinate-unit="m"` 和正的 `data-units-per-meter`，用 `viewBox` 计算纸面宽高。排布越界会失败。工程比例按原纸幅 100% 打印。采用 `fit` 的视图在 `metadata.scale` 填 `示意，不按比例` 或 `NTS`，纯文字页还可填 `不适用`。视图字高随视图缩放，独立图页文字保持声明字高。
 
-文字使用固定字符进宽排版并以 SVG `textLength` 约束宽度；字体族为系统中文无衬线回退链，没有嵌入字体。字符外观和打印效果需人工核对，排版结果不证明跨主机字体一致。完整合同见仓库 `spec/build/03-system-schematic.md` 与 `spec/build/05-sheet-composition.md`。
+文字使用固定字符进宽排版并以 SVG `textLength` 约束宽度；字体族为系统中文无衬线回退链，没有嵌入字体。字符外观和打印效果需人工核对，排版结果不证明跨主机字体一致。完整合同见仓库 `spec/build/03-system-schematic.md` 与 `spec/build/06-sheet-composition.md`。

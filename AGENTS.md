@@ -1,74 +1,50 @@
 # 仓库约定
 
-## 使命与长期目标
+## 使命与定位
 
-**让复杂系统像软件一样被持续开发、验证和演化。** 从数据中心开始，建设服务于复杂物理系统的工程开发环境。
+**让复杂物理系统像软件一样被持续开发、验证和演化。**
 
-首要用户是承担工程判断责任的工程师。产品帮助他们理解系统、探索方案、识别变更影响，并依据明确的模型、条件和证据接受设计决定。
+- **当前主线**：聚焦 **AIDC（智算中心）跨专业工程闭环**（PDK 标准库、布局布线／寄生提取、快慢双循环签核、Harbor 离线评测与 RL Gym Env）；核心引擎保持大型工业综合体领域中立（[ADR-0039](docs/adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md)）。暖通冷站保留为物理求解与出图回归基线。
+- **一致开发入口**：工程师与 AI 智能体共用同一源文件、Git、CLI 与 MCP 工具链；Tex Studio（Electron + Python Sidecar）复用通用编辑器、Source Control、终端与文件预览器，不建设专用工程变更 GUI 或本地审批流程（[ADR-0026](docs/adr/0026-git-build-workflow-and-devops-boundary.md)、[ADR-0038](docs/adr/0038-protocol-decoupling-and-headless-interoperability.md)）。
 
-1. **Tex Studio 提供开放、可扩展的工程工作区。** 贯通设计修改、影响分析、工程诊断、计算、方案比较与设计审查。保留通用软件开发能力，服务于工作区使用、专业扩展和工程自动化。
-2. **texsys CLI 提供可脚本化、可重跑的工程工具链。** 组织工程依赖、模型转换、专业求解器、规则和交付物构建，使相同工程操作能够交互执行或自动运行。
-3. **官方库提供可复用的工程能力。** 包括工程对象、接口、行为、规则、几何提取方法与验证案例，逐步形成有真实依据和适用范围的工程能力包。
+## 不可让渡的工程红线
 
-Studio、CLI 和自动化代理共享同一套工程对象、操作接口与证据机制。当前范围以 [范围契约](docs/scope.md) 为准，完整目标及证明要求见 [工程 POC 台账](docs/engineering-poc.md)。
+1. **严格四态语义**：`pass` / `fail` / `error` / `indeterminate` 必须清晰分离；未知、缺失、越界、执行失败或反例检出成功绝不得当作设计通过。
+2. **方案与证据同生，严禁自报**：结论必须绑定输入快照、模型版本、适用条件与误差口径；严格派生模式下禁止用设计输入冒充 PDK 锁定值或求解器输出（[ADR-0042](docs/adr/0042-strict-ssot-derivation-and-anti-self-report-verification.md)）。
+3. **自动化不转移责任**：测试通过、`.txdeck` 封存或工具返回成功均不替代正式工程责任签核（[ADR-0041](docs/adr/0041-declarative-signoff-decks-and-immutable-attestation-bundles.md)）。
+4. **单一事实源（SSOT）投影**：BOM、系统图、原理图、计算书与 3D 场景均为源模型投影，预览交互不得反向写回；仅权威 `.placement.json` 通过 Studio 布局编辑器经具名 IPC `domain.design` 写回同一源文件。
+5. **项目依赖与 IDE 插件严格隔离**：项目检查、构建、裁判与仿真**只消费项目锁定依赖闭包（`texsys.lock`）**，严禁回退宿主环境或把 IDE 插件注入项目（[ADR-0025](docs/adr/0025-package-component-ide-boundaries.md)）。
+6. **变更靠 Git，DevOps 归外部平台**：文本冲突由 Git 处理，工程约束失败返回非零退出码；分支保护、合并队列与消息通知不在内核范围。
 
-## 产品与架构原则
+## 每轮工作与验收标准
 
-- **优先推进工程决策闭环。** 修改设计 → 解释影响 → 检查与求解 → 理解结果 → 修正或接受 → 保存对应版本与证据。
-- **工程变更使用源文件、Git diff 和构建检查。** 禁止为工程变更新增专用 GUI、activity、预览／确认／接受页面。文本合并冲突由 Git 处理，已声明的工程约束由构建或测试检验；必需检查不满足、执行错误或无法判定应返回非零退出码。不能把预设反例检出成功当作设计满足。
-- **POC 与 DevOps 分工。** POC 提供可重跑命令、退出码、诊断和结果文件。主线合并门禁、失败可视化及 Slack、Linear、飞书、钉钉等通知由现有 DevOps／协作平台承接，不在当前 POC 内实现。专用变更事务和本地接受流程已删除，当前约束见 [ADR-0026](docs/adr/0026-git-build-workflow-and-devops-boundary.md)。
-- **围绕稳定的对象和接口组织设计。** BOM、图纸、表格和三维场景通过显式映射关联权威源；派生产物不得成为脱离源模型的第二事实源。
-- **项目预览消费构建产物。** 构建按目标复用有效缓存并继续可独立执行的分支，必需检查失败仍返回失败。构建记录分别保存完整性、工程判定和输入适用性。Studio 按普通文件打开 BOM、拓扑、原理图与场景；专业预览只替换通用文件组件的预览实现，不新增标题、构建状态条或专用布局。派生产物预览中的图形交互不反向写回设计；权威 `.placement.json` 布局源通过通用文件组件的「布局编辑器」打开，渲染进程经 `StudioHost` 调用具名 IPC 操作 `domain.design`，由桌面主进程校验并转交 Python Sidecar 写回同一源文件，再通过 Git diff 与构建检查审查。`POST /api/design` 仅为 v1 插件兼容路由，不是桌面网络接口。构建约束见 [ADR-0027](docs/adr/0026-git-build-workflow-and-devops-boundary.md)，文件交互与布局写回分别由 [ADR-0028](docs/adr/0026-git-build-workflow-and-devops-boundary.md) 与 [ADR-0036](docs/adr/0026-git-build-workflow-and-devops-boundary.md) 规范。
-- **产物以独立文件使用。** 原理图、拓扑、BOM 和场景通过文件资源管理器或快速打开进入自己的文档标签，按真实路径识别和渲染，不依赖项目实例 Activity 或根对象子视图。所有普通文本文件，包括生成文件，使用统一的可编辑源代码与保存能力；通过打开方式选择器切换实际可用的编辑器与预览器，分栏使用共享同一文件内容和保存状态的通用编辑器组。普通 JSON 直接使用代码编辑器，不因属于构建结果而增加专用页面。架构见 [ADR-0028](docs/adr/0026-git-build-workflow-and-devops-boundary.md)，交互约束见 [DDR-0012](docs/ddr/0012-studio-file-preview-and-source.md)、[DDR-0013](docs/ddr/0013-studio-editor-actions-and-open-with.md) 及其后继 [DDR-0014](docs/ddr/0014-studio-editor-group-actions-and-disk-comparison-removal.md)。标签栏更多操作管理当前编辑器组；删除专用磁盘比较流程，保留普通保存保护与 Git diff。只有一个可用打开方式时不显示选择器。
-- **允许探索和显式回退。** 支持不完整设计、假设、备选方案和撤回承诺。专业活动可以并行和迭代；正式基线与交付按声明的条件验收。六个承诺层级与七项专业活动的分工见 [ADR-0023](docs/adr/0023-design-commitments-and-professional-activities.md)。
-- **共享机制与专业知识分工。** 核心提供身份、修订、依赖、执行、诊断与结果产物的公共契约；领域包提供专业对象、物理模型、规则、提取器与工具适配器。变更和合并使用 Git，不另建专用变更事务与接受记录系统。
-- **影响分析声明覆盖范围。** 变更关联受影响对象、计算和结论。无法确定影响范围时明确说明并保守重算，不得把依赖关系缺失解释为结果仍然有效。
-- **分别表达状态。** 输入状态、运行状态、工程判定和证据适用性分别记录。测试通过、仿真完成、概念算例满足不得自动提升为真实工程接受；正式责任审查属于对应的既有流程。
-- **反注保留来源与条件。** 记录源修订、原预算、提取值、单位、精度和适用范围，通过模型更新派生视图。从概念几何提取出确定数值，不自动使其成为实测事实。
-- **AI 使用同一套开发工具。** 工程师与代理编辑同一源文件，使用 Git diff、构建和检查，支持候选探索、批量操作、差异审查和恢复；不增加专用变更确认或接受步骤。
+1. **基线先行**：每轮改动前先确认当前工作区与 `git status`，保留其他会话成果；不制造空提交。
+2. **新增或扩展工程能力必须齐备**：明确工程问题与边界、可执行**正例 / 反例 / 缺失或越界输入**回归测试、参考校核或守恒依据、输入变更后的失效重算验证、可重跑 CLI 入口。
+3. **文档分流（严禁重复造事实源）**：
+   - **ADR**（[docs/adr/README.md](docs/adr/README.md)）：仅记录对无界面内核、领域模型、跨宿主协议、几何底座、安全与评测契约有长期约束的核心架构决策（最小必要集）。
+   - **`spec/`**：维护内核、SDL、构建、签核与 Tex Studio（`spec/studio/`）的**现行唯一规范**；常规实现与 UI/UX 演进直接更新 `spec/`，不再另建微补丁决策流水账。
+   - **[缺口清单](docs/gaps.md) / [开放问题](docs/open-questions.md)**：分别跟踪战略能力缺口与未定规范语义。
 
-## 每轮工作与完成标准
+## 工具链与验证命令
 
-每次代理工作运行先整理工作区并完成 commit，再开始新增实现。先识别既有变更、相互依赖和验证边界，保留其他会话成果；提交说明区分既有工作与本轮新增工作。工作区已干净时记录当前基线，不制造空提交。不能提交时说明具体阻碍，保留成果。这项工作纪律不要求每次求解器运行或普通界面操作自动提交设计。
+- **Python**：统一使用 `uv run --locked ...`（禁止直接调用 `python` / `pip`）。
+- **JS / TS**：统一使用 `bun` / `bunx`（禁止直接调用 `node` / `npm` / `npx`）。
+- **核心验证**：
 
-实施前及每个可交付节点都检查：**这项工作是否使完整 POC 更接近可运行、可解释和可审查，还是只在优化一个局部环节？** 把结果写入工程 POC 台账；不能用增加页面、模型种类或测试数量代替闭环进展。
+```bash
+uv run --locked pytest
+uv run --locked python benchmarks/harbor/validate_tasks.py
+bun node_modules/prettier/bin/prettier.cjs --check .
+bun node_modules/markdownlint-cli2/markdownlint-cli2.mjs "**/*.md"
+```
 
-新增或扩展工程能力应具备：
+- **文档语言**：各级 `README.md`、`AGENTS.md` 与常规中文文档统一使用中文（命令、路径、代码标识及 `benchmarks/harbor/tasks/*/instruction.md` 除外，规则见 `tools/doc-language.toml`）。
+- **Tex Studio 变更必做**：
+  - 界面文案以简体中文为源键经 `t()` 渲染并补齐英文译文，提交前运行 `bun tools/check_studio_i18n.mjs`；
+  - 任何修改前端、Electron 主进程、Preload 或内建插件代码后，必须执行 `bun --cwd desktop run package:app` 重新打包 `desktop/build/darwin-<arch>/Tex Studio.app`。
 
-1. 明确的工程问题、使用对象和适用范围。
-2. 可执行的正例、反例，以及必要的缺失输入和失败处理。
-3. 与能力相称的参考校核、守恒检查或独立验证依据。
-4. 一次输入变化后的影响、重算和证据适用性检查。
-5. 可重跑入口，以及用户能够定位、理解和处理结果的方式。
+## 权威文档入口
 
-面向工程师的能力还应贯通实际使用入口，优先复用通用编辑器、Git 与终端，不据此新增专用 GUI。通过第二个相近案例检验复用边界，再提升为公共抽象。范围与语义变化同步更新权威文档，既有 ADR 通过后继 ADR 修订。完整目标仅在逐项证据成立后完成；概念 POC、真实资料验证、第二项目复用与正式工程接受分别验收。
-
-## 工程能力包
-
-- 可复用的族、接口、物理行为、求解器适配、规则、提取器和包自身验证由能力包提供；实例、拓扑、负载、项目阈值、现场资料和计算结果保留在消费项目。发布前显式检查归档内容和适用范围，不因打包扩大模型可信度。
-- 项目依赖声明使用原始配置文件，由通用文本编辑器直接编辑；安装与同步通过 CLI 执行。`add` 声明并锁定依赖，`sync` 还原精确锁定内容；升级、回退和移除显式进行。Studio 不设置项目依赖 activity、专用页面或表单，直接复用文件资源管理器、文本编辑器和终端；部件引用不得隐式改写依赖。发布版本不可覆盖，开发路径与发布身份不得混用。
-- 部件包是包的一种，与规则、求解器、测试等一般能力包共享身份、版本、依赖和锁机制。部件库只消费明确声明的部件导出，不能把所有项目包都列为部件。部件选用、实例化与包导入分别处理。
-- 插件专指 IDE 扩展。IDE 插件的安装、启用和实现依赖独立于项目依赖；不能把宿主安装的工程包自动注入项目。项目检查、构建、求解、测试和编辑前工程验证只使用项目声明的依赖闭包，在与 IDE 插件隔离的执行进程中运行。
-- 发布验收至少覆盖作者目录移除后的恢复与实际执行、第二项目输入隔离、依赖变更后的证据适用性。分别记录内容同步、运行环境就绪、包测试和项目工程判定；源码同步不证明外部工具环境已完整还原。
-- 包格式、运行契约与首期平台边界遵循 [ADR-0025](docs/adr/0025-package-component-ide-boundaries.md) 和 [工程能力包](docs/package-management.md)；ADR-0024 中的 GUI 安装和无差别部件发现由后继决策修订。
-
-## 决策记录与规范分流
-
-- **ADR（[架构决策记录](docs/adr/README.md)）**记录对无界面内核、领域模型（SDL／IR／SysDA）、文件格式、跨宿主协议（CLI／LSP／MCP／SARIF／`tasks.json`）、安全与进程边界及包治理有长期影响的决策。凡“关掉 Tex Studio 后对 CLI、其他 IDE 或 CI 仍生效”的约束一律归 ADR，即使由界面需求触发。
-- **DDR（[设计决策记录](docs/ddr/README.md)）**专指产品界面与人机交互（UI／UX）决策，仅记录 Tex Studio 工作台与可视化视图在信息架构、空间布局、交互心智模型或视觉系统上的重大取舍；常规像素、文案、图标与小控件微调直接更新 `spec/studio/` 并留在 Git 提交说明中，不再单开微补丁 DDR。
-- **跨界主次单写与历史不可变**：同时涉及底层协议与界面交互的变更可成对链接 ADR 与 DDR，但不得在 DDR 中重复定义 ADR 的协议契约，也不得在 ADR 中堆砌 UI 排版细节。已接受的 ADR／DDR 保持不可变，需要持续演进的现行细则统一维护在 `spec/`。
-
-## 文档语言
-
-各级目录中的 README 和 `AGENTS.md` 正文统一使用中文。命令、路径、代码标识和专有名称保留原拼写。
-
-Tex Studio 使用简体中文作为界面文案源键。新增或修改菜单、空态、提示、错误文案及无障碍标签时，通过 `t()` 渲染，并为 `messages.ts` 补齐英文译文与插值参数。第三方组件接入工作台选定语言。提交前运行 `node tools/check_studio_i18n.mjs`，桌面界面验收在实际 Electron 窗口检查中文和英文两套文案。
-
-## Tex Studio 开发与验证
-
-- **修改后直接重新打包。** 每次修改 Tex Studio 前端界面、桌面主进程、Preload 或内建插件代码后，不得只停留在 `npm --prefix desktop run build`，必须直接执行 `npm --prefix desktop run package:app` 重新打包 `desktop/build/darwin-<arch>/Tex Studio.app`，确保用户直接启动应用包即可看到最新改动。
-- Tex Studio 使用 Electron 主进程管理本机窗口和目录。同一系统用户的各启动入口和 Electron 用户数据目录共用一个实例锁。再次执行 `uv run --locked texsys studio` 由已运行的主进程打开新窗口，`-p DIR` 为该窗口选择目录。工程根目录和用户设置属于不同的生命周期。
-- 在实际 Electron 应用验收桌面操作。生产和开发渲染器共用 `StudioHost`、安全 Preload、原生菜单及私有 stdio Sidecar。桌面业务接口没有监听端口。浏览外部网页时只使用现有 Google Chrome。
-- 在源码树运行生产构建 `npm --prefix desktop run build`，开发自动重载使用 `npm --prefix desktop run dev -- --workspace examples/hvac-dynamic-station`。两个入口共享实例锁，切换开发模式前先保存窗口再退出应用。
-- 工程检查、构建和场景计算在 Python 中维护。验收专业插件时保留清单、修订、取消、作业和产物语义。Node 与 Python 的接口和资源归属见[宿主接口清单](spec/studio/03-host-adapters.md)。
-- 桌面集成测试使用临时用户配置和工程副本，包括多窗口、工程检查、HTML 预览与原生 PTY。先保存工作并退出运行中的应用，再运行需要启动主进程的测试。macOS 应用包统一发布到 `desktop/build/darwin-<arch>/Tex Studio.app`，版本回退使用 Git 和重新打包。源码安装、打包、DSH 与独立 Linux 环境见[桌面开发与 Linux 容器](docs/development-container.md)。
+- [范围契约](docs/scope.md) · [缺口清单](docs/gaps.md) · [开放问题](docs/open-questions.md) · [进度与能力矩阵](docs/progress.md)
+- [工程 POC 仪表盘](docs/engineering-poc.md) · [核心 ADR 索引](docs/adr/README.md) · [Harbor 评测环境](benchmarks/harbor/README.md)
+- [SDL 规范](spec/sdl/00-overview.md) · [构建规范](spec/build/00-overview.md) · [Studio 工作台规范](spec/studio/01-workbench.md) · [宿主接口清单](spec/studio/03-host-adapters.md)

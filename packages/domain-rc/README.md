@@ -165,13 +165,13 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 ### 高速与光互连（EEO-RC）
 
-`domain-rc:eeo-interconnect-study` 面向现代 AIDC 的 Scale-Up（无源铜 DAC、有源铜 ACC/AEC、背板、CPO）、Scale-Out（可插拔 SR/DR/FR/LR/LPO 光模块、光跳线与配线箱、光路交换 OCS、Rail 隔离）与 Scale-Across（相干 ZR/ZR+、DWDM 波道间隔、色散 CD/PMD、级联光放 OSNR、光速传播与 FEC 往返时延 RTT、以及进线室与管沟 SRLG 真双路由）执行确定性校核。[互连契约草案](../../docs/rfc/0004-eeo-interconnect-rc.md) · [互连交换格式](assets/eeo-interconnect.schema.json)
+`domain-rc:eeo-interconnect-study` 面向现代 AIDC 的 Scale-Up（无源铜 DAC、有源铜 ACC/AEC、背板、CPO）、Scale-Out（可插拔 SR/DR/FR/LR/LPO 光模块、光跳线与配线箱、光路交换 OCS、Rail 隔离）与 Scale-Across（相干 ZR/ZR+、DWDM 波道间隔、色散 CD/PMD、级联光放 OSNR、光速传播与 FEC 往返时延 RTT、以及进线室与管沟 SRLG 真双路由）执行确定性校核。[互连契约草案](../../docs/pv-domains-roadmap.md) · [互连交换格式](assets/eeo-interconnect.schema.json)
 
 算子严格区分“确证违例（`fail`）”与“缺少标定/缺少路由调查（`indeterminate`）”，不外推未标定的高速铜缆规格或缺失长度的线路；同时通过 `cross_domain_exports` 按宿主设备汇总端口与有源线缆功耗（W）供 TRC 消费，并按桥架段汇总线束横截面积（mm²）及最大控制弯曲半径（m）供 GRC 消费。[三层互连正反例与构建回放](tests/test_eeo_interconnect.py)
 
 ### 时序规则检查（TSRC：冷启动、失效恢复与运维操作）
 
-`domain-rc:tsrc-sequence-study` 将冷启动（黑启动有向无环图、总启动时限、分批上电涌流阶跃）、失效恢复（缓冲支撑下界 vs 恢复链路时长、执行器失电/失信安全位 `FO/FC/FL`、应急联动因果偏序）与运维操作（LOTO 挂牌、旁路切换/双路全断禁止状态、在线热插拔步序与并发度）纳入统一确定性校核。[TSRC 领域契约](../../docs/rfc/0005-tsrc-timing-sequence-rc.md) · [时序交换格式](assets/tsrc-sequence.schema.json) · [正反例与构建测试](tests/test_tsrc_sequence.py)
+`domain-rc:tsrc-sequence-study` 将冷启动（黑启动有向无环图、总启动时限、分批上电涌流阶跃）、失效恢复（缓冲支撑下界 vs 恢复链路时长、执行器失电/失信安全位 `FO/FC/FL`、应急联动因果偏序）与运维操作（LOTO 挂牌、旁路切换/双路全断禁止状态、在线热插拔步序与并发度）纳入统一确定性校核。[TSRC 领域契约](../../docs/pv-domains-roadmap.md) · [时序交换格式](assets/tsrc-sequence.schema.json) · [正反例与构建测试](tests/test_tsrc_sequence.py)
 
 ### AIDC 跨域安全与结构防线（红队盲区增补）
 

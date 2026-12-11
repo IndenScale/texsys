@@ -68,4 +68,4 @@ uv run --locked texsys build -p examples/hvac-air-cooled-room
 uv run --locked texsys build -p examples/hvac-air-cooled-room --target drawing-room
 ```
 
-命名目标显式依赖 `hvac:air-room`，从当前构建链消费平面。生成的 `build/drawings/sheets/room-sheet.json` 记录图页来源；SVG 可直接在 Studio 普通文件预览中打开。平面在图页中采用 `fit`，标题栏明确“示意，不按比例”；已有尺寸文字和源模型仍是尺寸依据，不能从缩放后的图面量取。标题栏“待复核”只是文本，不代表校核、批准或签章。合同与限制见 [图页组合](../../spec/build/05-sheet-composition.md)。
+命名目标显式依赖 `hvac:air-room`，从当前构建链消费平面。生成的 `build/drawings/sheets/room-sheet.json` 记录图页来源；SVG 可直接在 Studio 普通文件预览中打开。平面在图页中采用 `fit`，标题栏明确“示意，不按比例”；已有尺寸文字和源模型仍是尺寸依据，不能从缩放后的图面量取。标题栏“待复核”只是文本，不代表校核、批准或签章。合同与限制见 [图页组合](../../spec/build/06-sheet-composition.md)。

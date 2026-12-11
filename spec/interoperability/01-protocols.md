@@ -1,6 +1,6 @@
 # Texsys 跨宿主互操作协议规范 v1
 
-> 本规范落实 [ADR-0038](../../docs/adr/0038-protocol-decoupling-and-headless-interoperability.md) 与 [DDR-0037](../../docs/ddr/0037-cross-ide-interoperability-and-run-parity.md)，定义 `texsys` 内核面向 Tex Studio、VS Code、Antigravity IDE、Headless CI 与外部 AI 智能体的五组标准协议边界。
+> 本规范落实 [ADR-0038](../../docs/adr/0038-protocol-decoupling-and-headless-interoperability.md) 与 [DDR-0037](../studio/01-workbench.md)，定义 `texsys` 内核面向 Tex Studio、VS Code、Antigravity IDE、Headless CI 与外部 AI 智能体的五组标准协议边界。
 
 ## 1. 语言与诊断平面（LSP 3.17 + JSON Schema）
 

@@ -1,6 +1,6 @@
 # 智能体面板设计系统
 
-本文落实 [DDR-0033](../../docs/ddr/0033-studio-agent-panel-qoder-redesign.md) 与 [DDR-0034](../../docs/ddr/0034-studio-agent-composer.md)，记录智能体面板的设计令牌、组件与状态。实现位于 `src/texsys/assets/studio/agent/`：令牌与组件样式在 `agent-ds.css`，组件在 `primitives.tsx`，面板组合在 `AgentPanel.tsx`。新增面板界面优先复用这里的组件，不在面板内另写一次性样式。
+本文落实 [DDR-0033](02-agent-panel-design-system.md) 与 [DDR-0034](02-agent-panel-design-system.md)，记录智能体面板的设计令牌、组件与状态。实现位于 `src/texsys/assets/studio/agent/`：令牌与组件样式在 `agent-ds.css`，组件在 `primitives.tsx`，面板组合在 `AgentPanel.tsx`。新增面板界面优先复用这里的组件，不在面板内另写一次性样式。
 
 ## 设计原则
 
