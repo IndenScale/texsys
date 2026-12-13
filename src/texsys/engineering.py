@@ -23,10 +23,10 @@ import uuid
 
 from texsys.dependencies import lock_project
 from texsys.evidence import canonical_digest, file_digest
-from texsys.execution import _input_digests
 from texsys.formal import VALUE_STATES, _atomic_write, _load_json
 from texsys.packages import project_packages
 from texsys.project import ProjectError, inspect_project, project_write_lock
+from texsys.snapshots import input_records
 
 ASSESSMENTS = {"pass", "fail", "indeterminate"}
 COVERAGE = "declared-adapter-with-project-wide-invalidation"
@@ -46,7 +46,7 @@ def _project(path):
 
 
 def _records(root, project):
-  records = _input_digests(root, project.source, project.assets)
+  records = input_records(root, project.source, project.assets)
   for record in records:
     path = root / record["path"]
     if path.resolve() != path:

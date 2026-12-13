@@ -6,8 +6,7 @@ import re
 from typing import Any, Callable, Mapping
 
 from texsys.project import ProjectError
-
-STATUSES = ("pass", "fail", "indeterminate", "error")
+from texsys.status import STATUSES
 
 
 @dataclass(frozen=True)
@@ -62,11 +61,18 @@ class TargetResult:
   details: dict[str, Any] = field(default_factory=dict)
 
   def __post_init__(self) -> None:
-    if self.status not in STATUSES:
+    if not isinstance(self.status, str) or self.status not in STATUSES:
       raise ValueError(f"Unsupported target status: {self.status}")
 
 
 TargetBuilder = Callable[[BuildContext], TargetResult]
+
+
+def _valid_patterns(patterns: object) -> bool:
+  return patterns is None or (isinstance(patterns, tuple) and all(
+    isinstance(pattern, str) and pattern and not pattern.startswith("/") and ".." not in pattern.split("/")
+    for pattern in patterns
+  ))
 
 
 @dataclass(frozen=True)
@@ -89,15 +95,20 @@ class TargetDefinition:
       raise ValueError("Target id must be non-empty.")
     if self.default_profile is not None and self.profiles and self.default_profile not in self.profiles:
       raise ValueError(f"Default profile is not supported by target {self.id}.")
-    if self.input_patterns is not None and not callable(self.input_patterns) and any(
-      not isinstance(pattern, str) or not pattern or pattern.startswith("/") or ".." in pattern.split("/")
-      for pattern in self.input_patterns
-    ):
+    if not callable(self.input_patterns) and not _valid_patterns(self.input_patterns):
       raise ValueError("Target input patterns must be non-empty project-relative glob patterns.")
     if any(not isinstance(name, str) or not name for name in self.cache_environment):
       raise ValueError("Cache environment variables must have non-empty names.")
     if not isinstance(self.cache, bool) and not callable(self.cache):
       raise ValueError("Target cache must be a boolean or a context predicate.")
+
+  def select_inputs(self, context: BuildContext) -> tuple[str, ...] | None:
+    if not callable(self.input_patterns):
+      return self.input_patterns
+    patterns = self.input_patterns(context)
+    if not _valid_patterns(patterns):
+      raise ProjectError(f"Target {context.instance_id or self.id} returned invalid input patterns.")
+    return patterns
 
 
 @dataclass(frozen=True)
@@ -124,6 +135,41 @@ class TargetSelection:
   requested: tuple[str, ...]
   resolved: tuple[ResolvedTarget, ...]
   named_outputs: Mapping[str, str] = field(default_factory=dict)
+
+
+def is_public_output(path: PurePosixPath) -> bool:
+  """The same private build locations are reserved for named and generated files."""
+  if not path.parts or path.parts[0].casefold() in {"runs", "dependencies", "studio", "build.json"}:
+    return False
+  return not any(part.startswith(".") for part in path.parts)
+
+
+class OutputPaths:
+  """Index build-relative files and their parent directories by case-folded path."""
+
+  def __init__(self):
+    self._files: dict[str, str] = {}
+    self._directories: dict[str, str] = {}
+
+  def conflict(self, path: str, *, reserved_for: str | None = None) -> str | None:
+    key = path.casefold()
+    if key in self._directories:
+      return self._directories[key]
+    owner = self._files.get(key)
+    if owner != reserved_for and owner is not None:
+      return owner
+    while "/" in key:
+      key = key.rsplit("/", 1)[0]
+      if key in self._files:
+        return self._files[key]
+    return None
+
+  def add(self, path: str, owner: str) -> None:
+    key = path.casefold()
+    self._files[key] = owner
+    while "/" in key:
+      key = key.rsplit("/", 1)[0]
+      self._directories.setdefault(key, owner)
 
 
 def _string_list(value: Any, label: str) -> tuple[str, ...]:
@@ -183,7 +229,7 @@ def _named_targets(manifest, build, definitions):
   layout = manifest.get("layout", {})
   directory = PurePosixPath(layout.get("build", "build"))
   result = {}
-  outputs: dict[PurePosixPath, str] = {}
+  outputs = OutputPaths()
   for identifier, entry in entries.items():
     label = f"build.targets.{identifier}"
     if identifier in definitions or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", identifier):
@@ -203,14 +249,12 @@ def _named_targets(manifest, build, definitions):
     if path.is_absolute() or ".." in path.parts or path.as_posix() != value or not path.is_relative_to(directory):
       raise ProjectError(f"{label}.output must be a project-relative path inside the public build directory.")
     output = path.relative_to(directory)
-    if (not output.parts or output.parts[0].casefold() in {"runs", "dependencies", "studio", "build.json"}
-        or any(part.startswith(".") for part in output.parts)):
+    if not is_public_output(output):
       raise ProjectError(f"{label}.output must identify a public build file.")
-    normalized = PurePosixPath(output.as_posix().casefold())
-    for existing, owner in outputs.items():
-      if normalized.is_relative_to(existing) or existing.is_relative_to(normalized):
-        raise ProjectError(f"{label}.output overlaps the declared output of {owner}.")
-    outputs[normalized] = identifier
+    owner = outputs.conflict(output.as_posix())
+    if owner is not None:
+      raise ProjectError(f"{label}.output overlaps the declared output of {owner}.")
+    outputs.add(output.as_posix(), identifier)
     result[identifier] = (definitions[generator], entry, output.as_posix())
   return result
 
@@ -236,26 +280,11 @@ def resolve_targets(
   if not isinstance(profiles, dict) or not isinstance(scopes, dict):
     raise ProjectError("build.profiles and build.scopes must be TOML tables.")
 
-  resolved: list[ResolvedTarget] = []
-  visiting: list[str] = []
-  visited: set[str] = set()
-
-  def visit(identifier: str, target_source: str) -> None:
-    if identifier in visited:
-      return
-    if identifier in visiting:
-      cycle = " -> ".join((*visiting, identifier))
-      raise ProjectError(f"Target dependency cycle: {cycle}")
+  def configure(identifier: str, target_source: str) -> ResolvedTarget:
     instance = named.get(identifier)
     definition, config, output = instance if instance else (definitions.get(identifier), {}, None)
     if definition is None:
       raise ProjectError(f"Unknown build target: {identifier}")
-    additional_dependencies = tuple(config.get("dependencies", ()))
-    dependencies = tuple(dict.fromkeys((*definition.dependencies, *additional_dependencies)))
-    visiting.append(identifier)
-    for dependency in dependencies:
-      visit(dependency, f"dependency of {identifier}")
-    visiting.pop()
 
     configured_profile = config.get("profile", profiles.get(identifier))
     if configured_profile is not None and not isinstance(configured_profile, str):
@@ -271,12 +300,25 @@ def resolve_targets(
     if not isinstance(configured_scope, dict):
       raise ProjectError(f"Scope for target {identifier} must be a TOML table.")
     selected_scope = dict(scope if scope is not None else configured_scope)
-    resolved.append(ResolvedTarget(definition, selected_profile, selected_scope, target_source,
-                                   instance_id=identifier if instance else None, output=output,
-                                   additional_dependencies=additional_dependencies))
-    visited.add(identifier)
+    return ResolvedTarget(definition, selected_profile, selected_scope, target_source,
+                          instance_id=identifier if instance else None, output=output,
+                          additional_dependencies=tuple(config.get("dependencies", ())))
 
-  for item in requested_items:
-    visit(item, source)
-  return TargetSelection(requested_items, tuple(resolved),
+  # A return frame (source=None) finishes a target after all its dependencies.
+  # Keep depth-first declaration order even for graphs deeper than Python's stack.
+  stack: list[tuple[str, str | None]] = [(name, source) for name in reversed(requested_items)]
+  visiting: dict[str, ResolvedTarget] = {}
+  resolved: dict[str, ResolvedTarget] = {}
+  while stack:
+    identifier, target_source = stack.pop()
+    if target_source is None:
+      resolved[identifier] = visiting.pop(identifier)
+    elif identifier in visiting:
+      cycle = " -> ".join((*visiting, identifier))
+      raise ProjectError(f"Target dependency cycle: {cycle}")
+    elif identifier not in resolved:
+      target = visiting[identifier] = configure(identifier, target_source)
+      stack.append((identifier, None))
+      stack.extend((name, f"dependency of {identifier}") for name in reversed(target.dependencies))
+  return TargetSelection(requested_items, tuple(resolved.values()),
                          named_outputs={output: identifier for identifier, (_, _, output) in named.items()})

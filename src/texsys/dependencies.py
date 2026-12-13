@@ -124,32 +124,38 @@ def _manifest_digest(specs: tuple[DependencySpec, ...], root: Path) -> str:
   return f"sha256:{hashlib.sha256(payload).hexdigest()}"
 
 
-def _package_files(root: Path) -> tuple[Path, ...]:
+def _package_members(root: Path) -> list[str]:
+  """Canonical POSIX names shared by locking, copying and archive generation."""
   project = inspect_project(root)
   if project is None:
     raise ProjectError(f"Dependency is not a texsys project: {root}")
 
-  files = [root / MANIFEST_NAME]
-  if files[0].is_symlink():
+  root = project.root
+  files = {MANIFEST_NAME}
+  if (root / MANIFEST_NAME).is_symlink():
     raise ProjectError("Package manifest cannot use a symlink.")
-  for relative_directory in (project.source, project.assets):
-    directory = root / relative_directory
-    if directory.is_symlink() or not directory.is_dir():
+  pending = [project.source, project.assets]
+  for name in pending:
+    directory = root / name
+    if directory.resolve() != directory or not directory.is_dir():
       raise ProjectError(f"Dependency layout is not a directory: {directory}")
-    for path in directory.rglob("*"):
-      relative = path.relative_to(root)
-      if (
-        "__pycache__" in relative.parts
-        or path.suffix == ".pyc"
-        or any(part.endswith(".egg-info") for part in relative.parts)
-      ):
-        continue
-      if path.is_symlink():
-        raise ProjectError(f"Dependency content cannot contain symlinks: {path}")
-      if path.is_file():
-        files.append(path)
-      elif not path.is_dir():
-        raise ProjectError(f"Dependency content is not a regular file: {path}")
+  while pending:
+    parent = pending.pop()
+    with os.scandir(root / parent) as entries:
+      for entry in entries:
+        if entry.name == "__pycache__" or entry.name.endswith(".egg-info"):
+          continue
+        relative = f"{parent}/{entry.name}"
+        if entry.is_dir(follow_symlinks=False):
+          pending.append(relative)
+        elif entry.name.endswith(".pyc") and entry.name != ".pyc":
+          continue
+        elif entry.is_symlink():
+          raise ProjectError(f"Dependency content cannot contain symlinks: {entry.path}")
+        elif entry.is_file(follow_symlinks=False):
+          files.add(relative)
+        else:
+          raise ProjectError(f"Dependency content is not a regular file: {entry.path}")
   package = _read_manifest(root).get("package", {})
   if not isinstance(package, dict):
     raise ProjectError("[package] must be a table.")
@@ -174,19 +180,27 @@ def _package_files(root: Path) -> tuple[Path, ...]:
         if any(part in {".git", "refs", "reviews", ".env", ".venv", "node_modules"} for part in file.relative_to(root).parts):
           raise ProjectError(f"Package include contains private or generated content: {file}")
         if file.is_file() and "__pycache__" not in file.parts and file.suffix != ".pyc":
-          files.append(file)
-  return tuple(sorted(set(files), key=lambda path: path.relative_to(root).as_posix()))
+          files.add(file.relative_to(root).as_posix())
+  return sorted(files)
+
+
+def _package_files(root: Path) -> tuple[Path, ...]:
+  return tuple(root / name for name in _package_members(root))
 
 
 def _package_digest(root: Path) -> str:
   digest = hashlib.sha256()
-  for path in _package_files(root):
-    relative = path.relative_to(root).as_posix().encode("utf-8")
-    content = path.read_bytes()
+  for name in _package_members(root):
+    relative = name.encode("utf-8")
     digest.update(len(relative).to_bytes(8, "big"))
     digest.update(relative)
-    digest.update(len(content).to_bytes(8, "big"))
-    digest.update(content)
+    with (root / name).open("rb") as stream:
+      size = os.fstat(stream.fileno()).st_size
+      digest.update(size.to_bytes(8, "big"))
+      while chunk := stream.read(256 * 1024):
+        digest.update(chunk)
+      if stream.tell() != size:
+        raise ProjectError(f"Dependency content changed while reading: {name}")
   return f"sha256:{digest.hexdigest()}"
 
 
@@ -254,6 +268,15 @@ def resolve_dependencies(
     if spec.name in visiting:
       cycle = " -> ".join([*visiting, spec.name])
       raise ProjectError(f"Dependency cycle detected: {cycle}")
+    # Reuse only within this traversal. Every new lock check reads the bytes again.
+    existing = packages.get(spec.name)
+    if existing is not None:
+      if existing.registry != spec.registry or (spec.registry is None and spec.root != existing.root):
+        raise ProjectError(f"Conflicting dependency sources for '{spec.name}'.")
+      if spec.version is not None and spec.version != existing.version:
+        raise ProjectError(f"Dependency '{spec.name}' requires version {spec.version}, found {existing.version}.")
+      existing.direct = existing.direct or direct
+      return
     if spec.registry is not None:
       from texsys.registry import package_details, materialize_package
       fixed = pinned.get(spec.name) if pinned is not None else None
@@ -277,14 +300,6 @@ def resolve_dependencies(
       raise ProjectError(f"Dependency path has multiple names: {materialized}")
 
     version, package_data = _read_package(DependencySpec(spec.name, materialized, spec.version))
-    existing = packages.get(spec.name)
-    if existing is not None:
-      if (existing.version != version or existing.source != source or existing.registry != spec.registry
-          or existing.digest != digest or (source == "path" and existing.root != materialized)):
-        raise ProjectError(f"Conflicting dependency versions for '{spec.name}'.")
-      existing.direct = existing.direct or direct
-      return
-
     package_roots[materialized] = spec.name
     package = LockedPackage(
       name=spec.name,

@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import os
 from pathlib import Path
 
-from texsys.evidence import canonical_digest, file_digest
+from texsys.evidence import canonical_digest, file_digest, file_stamp
 from texsys.project import ProjectError, inspect_project
 
 
@@ -22,8 +22,6 @@ def build_input_paths(root: Path, source: str, assets: str, policy: InputPolicy 
   for name in ("texsys.toml", "texsys.lock"):
     path = root / name
     if path.is_file():
-      if path.is_symlink() and not policy.allow_internal_symlinks:
-        raise ProjectError(f"Build inputs cannot use symlinks: {name}")
       _check_input(root, path, policy)
       yield path
   for directory in (source, assets):
@@ -52,7 +50,8 @@ def _check_input(root: Path, path: Path, policy: InputPolicy) -> None:
 
 def input_records(root: Path, source: str, assets: str,
                   policy: InputPolicy = STRICT_INPUTS) -> list[dict[str, str]]:
-  return [{"path": path.relative_to(root.resolve()).as_posix(), "digest": file_digest(path)}
+  root = root.resolve()
+  return [{"path": path.relative_to(root).as_posix(), "digest": file_digest(path)}
           for path in build_input_paths(root, source, assets, policy)]
 
 
@@ -73,8 +72,7 @@ def summarize_studio_inputs(root: Path, previous: dict[Path, tuple[tuple, str]])
   records = []
   for path in build_input_paths(root, project.source, project.assets, STUDIO_INPUTS):
     try:
-      info = path.stat()
-      stamp = (info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns)
+      stamp = file_stamp(path.stat())
       entry = previous.get(path)
       digest = entry[1] if entry and entry[0] == stamp else file_digest(path)
     except FileNotFoundError:

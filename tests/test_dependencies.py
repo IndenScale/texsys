@@ -1,9 +1,12 @@
+import hashlib
 from pathlib import Path
 
+import pytest
 from typer.testing import CliRunner
 
+from texsys import dependencies
 from texsys.cli import app
-from texsys.project import initialize_project
+from texsys.project import ProjectError, initialize_project
 
 runner = CliRunner()
 
@@ -166,3 +169,73 @@ def test_sync_requires_an_existing_lock(tmp_path: Path) -> None:
   assert result.exit_code == 1
   assert "Cannot read" in result.output
   assert not (root / "build" / "dependencies").exists()
+
+
+def test_shared_dependency_is_verified_once_per_traversal_and_rechecked_on_edit(tmp_path, monkeypatch):
+  root = make_project(tmp_path / "root", "root")
+  shared = make_project(tmp_path / "shared", "shared", "1")
+  for name in ("left", "right"):
+    child = make_project(tmp_path / name, name, "1")
+    add_declaration(child, "shared", shared, "1")
+    add_declaration(root, name, child, "1")
+  add_declaration(root, "shared", shared, "1")
+  original = dependencies._package_digest
+  scanned = []
+
+  def scan(path):
+    scanned.append(path.name)
+    return original(path)
+
+  monkeypatch.setattr(dependencies, "_package_digest", scan)
+  locked = dependencies.lock_project(root)
+  assert scanned == ["left", "shared", "right"]
+  assert all(package.direct for package in locked.packages)
+  (shared / "assets/asset.txt").write_text("modified")
+  with pytest.raises(ProjectError, match="out of date"):
+    dependencies.lock_project(root, check=True)
+  assert scanned.count("shared") == 2
+
+
+@pytest.mark.parametrize(("path", "version", "message"), [
+  ("../shared", "2", "requires version"),
+  ("../other/shared", "1", "Conflicting dependency"),
+])
+def test_repeated_dependency_must_match_both_version_and_source(tmp_path, path, version, message):
+  root = make_project(tmp_path / "root", "root")
+  child = make_project(tmp_path / "child", "child", "1")
+  shared = make_project(tmp_path / "shared", "shared", "1")
+  make_project(tmp_path / "other/shared", "shared", "1")
+  add_declaration(child, "shared", shared, "1")
+  add_declaration(root, "child", child, "1")
+  with (root / "texsys.toml").open("a") as stream:
+    stream.write(f'shared = {{path = "{path}", version = "{version}"}}\n')
+  with pytest.raises(ProjectError, match=message):
+    dependencies.resolve_dependencies(root)
+
+
+def test_package_inventory_matches_lock_bytes_and_rejects_linked_directories(tmp_path):
+  root = make_project(tmp_path / "lib", "lib", "1")
+  with (root / "texsys.toml").open("a") as stream:
+    stream.write('\n[package]\ninclude = ["manual", "src/component.txt"]\n')
+  (root / "manual").write_bytes(b"")
+  (root / "src/a").mkdir()
+  (root / "src/a/模型").write_bytes(b"a" * 600_000)
+  (root / "src/a-b").write_bytes(b"b")
+  (root / "assets/.hidden").write_bytes(b"c")
+  for ignored in ("__pycache__/module.pyc", "lib.egg-info/PKG-INFO", "local.pyc"):
+    path = root / "src" / ignored
+    path.parent.mkdir(exist_ok=True)
+    path.write_bytes(b"ignored")
+
+  names = sorted(["texsys.toml", "src/component.txt", "assets/asset.txt", "manual",
+                  "src/a/模型", "src/a-b", "assets/.hidden"])
+  digest = hashlib.sha256()
+  for name in names:
+    for value in (name.encode("utf-8"), (root / name).read_bytes()):
+      digest.update(len(value).to_bytes(8, "big"))
+      digest.update(value)
+  assert dependencies._package_files(root) == tuple(root / name for name in names)
+  assert dependencies._package_digest(root) == "sha256:" + digest.hexdigest()
+  (root / "src/link").symlink_to(root / "assets", target_is_directory=True)
+  with pytest.raises(ProjectError, match="symlinks"):
+    dependencies._package_digest(root)

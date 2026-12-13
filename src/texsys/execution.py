@@ -1,7 +1,7 @@
 """Backend-neutral build, behavior-test and simulation orchestration."""
 
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
 import json
 import os
@@ -12,19 +12,20 @@ from typing import Any
 from uuid import uuid4
 
 from texsys.build_records import (
-  artifact_path, build_lock, cache_environment, input_records, previous_run_id, publish_artifacts, restore_cache,
+  artifact_path, build_lock, cache_environment, previous_run_id, publish_artifacts, restore_cache,
   seed_stage, snapshot, store_cache, target_cache_key, timestamp, toolchain,
 )
 
 from texsys.dependencies import LOCK_NAME, lock_project
 from texsys.evidence import canonical_digest, file_digest, write_json
 from texsys.formal import check_project
-from texsys.hooks import load_hooks, run_hook
+from texsys.hooks import HookDeclaration, load_hooks, run_hook
 from texsys.packages import project_packages
 from texsys.project import ProjectError, inspect_project
+from texsys.snapshots import input_records
 from texsys.solver import TestResult
 from texsys.status import combine_statuses
-from texsys.targets import BuildContext, ResolvedTarget, TargetResult, resolve_targets
+from texsys.targets import BuildContext, OutputPaths, ResolvedTarget, TargetResult, resolve_targets
 
 
 @dataclass(frozen=True)
@@ -48,10 +49,6 @@ def _manifest(root: Path) -> dict[str, Any]:
       return tomllib.load(stream)
   except (OSError, tomllib.TOMLDecodeError) as error:
     raise ProjectError(f"Cannot read texsys.toml: {error}") from error
-
-
-def _input_digests(root: Path, source: str, assets: str) -> list[dict[str, str]]:
-  return input_records(root, source, assets)
 
 
 def _artifact_records(
@@ -120,123 +117,255 @@ def _resolve_build_jobs() -> int:
   return 1 if value <= 0 else value
 
 
-def _prepare_and_execute_target(
-  *,
-  root: Path,
-  build_root: Path,
-  resolved: ResolvedTarget,
-  context: BuildContext,
-  input_records: list[dict[str, str]],
-  tools_digest: str,
-  upstream: list[dict[str, Any]],
-  dependency_artifacts: list[dict[str, Any]],
-  declarations: tuple[Any, ...],
-  authority_paths: tuple[Path, ...],
-  stage: Path,
-  identifier: str,
-) -> dict[str, Any]:
-  """Execute or restore cache for one target inside its isolated stage directory."""
-  definition = resolved.definition
-  cache_key = None
-  status = "pass"
-  diagnostics: list[dict[str, Any]] = []
-  open_items: list[dict[str, Any]] = []
-  details: dict[str, Any] = {}
-  hook_records: list[dict[str, Any]] = []
-  current_artifacts: list[dict[str, Any]] = []
-  artifact_ids: set[str] = set()
-  cache_enabled = False
-  cached = None
-  input_patterns_list: list[str] | None = None
-  try:
-    patterns = definition.input_patterns(context) if callable(definition.input_patterns) else definition.input_patterns
-    if patterns is not None and (not isinstance(patterns, tuple) or any(
-      not isinstance(pattern, str) or not pattern or pattern.startswith("/") or ".." in pattern.split("/")
-      for pattern in patterns
-    )):
-      raise ProjectError(f"Target {identifier} returned invalid input patterns.")
-    input_patterns_list = list(patterns) if patterns is not None else None
-    cache_key = target_cache_key(resolved, input_records, tools_digest, upstream, patterns)
-    cache_policy = definition.cache(context) if callable(definition.cache) else definition.cache
-    if not isinstance(cache_policy, bool):
-      raise ProjectError(f"Target {definition.id} returned an invalid cache policy.")
-    cache_enabled = cache_policy and not declarations
-    cached = restore_cache(root, build_root, stage, cache_key) if cache_enabled else None
-    if cached:
-      previous = cached["target"]
-      status = previous["status"]
-      diagnostics = list(previous["diagnostics"])
-      open_items = list(previous["open_items"])
-      details = dict(previous["details"])
-      current_artifacts = [dict(item) for item in cached["artifacts"]]
-    else:
-      stage.mkdir(exist_ok=True)
-      seed_stage(root, build_root, stage, dependency_artifacts)
-      for declaration in (item for item in declarations if item.phase == "pre"):
-        run = run_hook(declaration, context, current_artifacts, authority_paths, public_build=build_root)
-        hook_records.append(run.evidence)
-        diagnostics.extend(run.diagnostics)
-        open_items.extend(run.open_items)
-        if run.affects_target:
-          status = combine_statuses({status, run.status})
-          if run.status != "pass":
-            break
-      if status == "pass":
-        result = definition.builder(context)
-        if not isinstance(result, TargetResult):
-          raise TypeError(f"Target {definition.id} returned an invalid result.")
-        status = result.status
-        diagnostics.extend(result.diagnostics)
-        open_items.extend(result.open_items)
-        details = result.details
-        current_artifacts.extend(_artifact_records(root, build_root, stage, identifier, result.artifacts, artifact_ids))
-      if status == "pass":
-        for declaration in (item for item in declarations if item.phase == "post"):
-          run = run_hook(declaration, context, current_artifacts, authority_paths, public_build=build_root)
-          hook_records.append(run.evidence)
-          diagnostics.extend(run.diagnostics)
-          open_items.extend(run.open_items)
-          current_artifacts.extend(_artifact_records(root, build_root, stage, identifier, run.artifacts, artifact_ids))
-          if run.affects_target:
-            status = combine_statuses({status, run.status})
-            if run.status != "pass":
-              break
-    return {
-      "ok": True,
-      "input_patterns": input_patterns_list,
-      "cache_key": cache_key,
-      "cache_enabled": cache_enabled,
-      "cached": cached,
-      "status": status,
-      "diagnostics": diagnostics,
-      "open_items": open_items,
-      "details": details,
-      "hook_records": hook_records,
-      "current_artifacts": current_artifacts,
+@dataclass
+class _TargetRun:
+  """One target owns its result from scheduling through publication."""
+
+  target: ResolvedTarget
+  context: BuildContext
+  parents: tuple["_TargetRun", ...]
+  declarations: tuple[HookDeclaration, ...] = ()
+  blocked_by: list[str] = field(default_factory=list)
+  status: str = "pass"
+  patterns: tuple[str, ...] | None = None
+  cache_key: str | None = None
+  cache_enabled: bool = False
+  reused_from: str | None = None
+  diagnostics: list[dict[str, Any]] = field(default_factory=list)
+  open_items: list[dict[str, Any]] = field(default_factory=list)
+  details: dict[str, Any] = field(default_factory=dict)
+  hooks: list[dict[str, Any]] = field(default_factory=list)
+  artifacts: list[dict[str, Any]] = field(default_factory=list)
+
+  def resolution(self):
+    target = self.target
+    record = {"id": target.id, "profile": target.profile, "scope": dict(target.scope),
+              "resolution_source": target.resolution_source, "dependencies": list(target.dependencies)}
+    if target.output is not None:
+      public = self.context.public_build_path / target.output
+      record.update(using=target.definition.id, output=public.relative_to(self.context.root).as_posix())
+    return record
+
+  def record(self):
+    definition = self.target.definition
+    record = {
+      **self.resolution(), "package": {"name": definition.package_name, "version": definition.package_version},
+      "status": self.status, "execution": "blocked" if self.blocked_by else "executed",
+      "cache_key": self.cache_key, "blocked_by": self.blocked_by, "diagnostics": self.diagnostics,
+      "open_items": self.open_items, "details": self.details, "hooks": self.hooks,
     }
-  except Exception as error:
-    return {
-      "ok": False,
-      "error": error,
-      "input_patterns": input_patterns_list,
-      "cache_key": cache_key,
-      "cache_enabled": cache_enabled,
-      "cached": cached,
-      "status": "error",
-      "diagnostics": diagnostics,
-      "open_items": open_items,
-      "details": details,
-      "hook_records": hook_records,
-      "current_artifacts": current_artifacts,
-    }
+    if not self.blocked_by:
+      record["cache_enabled"] = self.cache_enabled
+    if self.patterns is not None or self.cache_key is not None:
+      record["input_patterns"] = list(self.patterns) if self.patterns is not None else None
+    if self.reused_from is not None:
+      record.update(execution="cached", reused_from=self.reused_from)
+    return record
+
+  def dependency_key(self):
+    return {"id": self.target.id, "cache_key": self.cache_key, "status": self.status,
+            "artifacts": [{"id": a["id"], "digest": a["digest"], "complete": a["complete"]}
+                          for a in self.artifacts]}
+
+  def dependency_artifacts(self):
+    """Visit each ancestor once, and only when a cache miss needs its files."""
+    pending = list(reversed(self.parents))
+    seen = set()
+    while pending:
+      parent = pending.pop()
+      if parent.target.id not in seen:
+        seen.add(parent.target.id)
+        yield from parent.artifacts
+        pending.extend(reversed(parent.parents))
+
+  def fail(self, error: Exception) -> None:
+    self.status = "error"
+    self.diagnostics.append({"rule": "E001", "status": "error", "message": str(error)})
+    # Exceptions leave no verified snapshot to publish or pass downstream.
+    self.artifacts.clear()
+
+  def execute(self, tools_digest: str, authority_paths: tuple[Path, ...]) -> None:
+    definition = self.target.definition
+    ctx = self.context
+    try:
+      self.patterns = definition.select_inputs(ctx)
+      upstream = [parent.dependency_key() for parent in self.parents]
+      self.cache_key = target_cache_key(self.target, ctx.inputs, tools_digest, upstream, self.patterns)
+      policy = definition.cache(ctx) if callable(definition.cache) else definition.cache
+      if not isinstance(policy, bool):
+        raise ProjectError(f"Target {definition.id} returned an invalid cache policy.")
+      self.cache_enabled = policy and not self.declarations
+      if self.cache_enabled:
+        cached = restore_cache(ctx.root, ctx.public_build_path, ctx.build_path, self.cache_key)
+        if cached:
+          previous = cached["target"]
+          self.status = previous["status"]
+          self.diagnostics = previous["diagnostics"]
+          self.open_items = previous["open_items"]
+          self.details = previous["details"]
+          self.artifacts = cached["artifacts"]
+          self.reused_from = cached["run_id"]
+          return
+      ctx.build_path.mkdir(exist_ok=True)
+      seed_stage(ctx.root, ctx.public_build_path, ctx.build_path, self.dependency_artifacts())
+      self._build(authority_paths)
+    except Exception as error:
+      self.fail(error)
+
+  def _build(self, authority_paths: tuple[Path, ...]) -> None:
+    ctx = self.context
+    artifact_ids: set[str] = set()
+
+    def collect(result):
+      self.diagnostics.extend(result.diagnostics)
+      self.open_items.extend(result.open_items)
+      self.artifacts.extend(_artifact_records(ctx.root, ctx.public_build_path, ctx.build_path,
+                                              self.target.id, result.artifacts, artifact_ids))
+
+    def hooks(phase):
+      for declaration in self.declarations:
+        if declaration.phase != phase:
+          continue
+        run = run_hook(declaration, ctx, self.artifacts, authority_paths, public_build=ctx.public_build_path)
+        self.hooks.append(run.evidence)
+        collect(run)
+        if run.affects_target and run.status != "pass":
+          self.status = run.status
+          break
+
+    hooks("pre")
+    if self.status != "pass":
+      return
+    result = self.target.definition.builder(ctx)
+    if not isinstance(result, TargetResult):
+      raise TypeError(f"Target {ctx.target} returned an invalid result.")
+    self.status, self.details = result.status, result.details
+    collect(result)
+    if self.status == "pass":
+      hooks("post")
+
+  def preserve(self, run_root: Path, claimed: OutputPaths) -> None:
+    """Claim paths only after the entire target has a verified snapshot."""
+    ctx = self.context
+    pending = OutputPaths()
+    sources = {}
+    try:
+      for record in self.artifacts:
+        public = ctx.root / record["path"]
+        relative = public.relative_to(ctx.public_build_path).as_posix()
+        if pending.conflict(relative) or claimed.conflict(relative, reserved_for=self.target.id):
+          raise ProjectError(f"Target {self.target.id} conflicts with another artifact at {record['path']}.")
+        pending.add(relative, self.target.id)
+        sources[record["path"]] = ctx.build_path / relative
+        # A failed engineering check can still produce a complete report.
+        if self.status == "error":
+          record["complete"] = False
+        if self.status != "pass":
+          record.pop("publish_partial", None)
+        record.update(partial=not record["complete"], published=False)
+      output = self.target.output
+      if output is not None and self.status == "pass" and ctx.build_path / output not in sources.values():
+        raise ProjectError(f"Target {self.target.id} did not declare its configured output: {output}")
+      self.artifacts = snapshot(ctx.root, run_root, self.artifacts, sources)
+      for path in sources.values():
+        claimed.add(path.relative_to(ctx.build_path).as_posix(), self.target.id)
+    except Exception as error:
+      self.fail(error)
+
+
+def _execute_targets(project, selection, manifest, build_root, staging, run_root, inputs, tools_digest):
+  root = project.root
+  authority_paths = (root / project.source, root / project.assets, root / "texsys.toml", root / LOCK_NAME)
+  claimed = OutputPaths()
+  for output, owner in selection.named_outputs.items():
+    claimed.add(output, owner)
+
+  # Resolution order determines reports and publication. Depth determines parallelism only.
+  runs: dict[str, _TargetRun] = {}
+  depths: dict[str, int] = {}
+  waves: list[list[_TargetRun]] = []
+  for index, target in enumerate(selection.resolved):
+    parents = tuple(runs[name] for name in target.dependencies)
+    depth = 1 + max((depths[name] for name in target.dependencies), default=-1)
+    depths[target.id] = depth
+    if depth == len(waves):
+      waves.append([])
+    safe_name = target.id.replace(":", "-").replace("/", "-")
+    ctx = BuildContext(root=root, target=target.definition.id, profile=target.profile, scope=target.scope,
+                       build_path=staging / str(index), scratch_path=build_root / ".scratch" / safe_name,
+                       inputs=inputs, instance_id=target.instance_id, output=target.output, public_build_path=build_root)
+    runs[target.id] = _TargetRun(target, ctx, parents)
+    waves[depth].append(runs[target.id])
+
+  def execute(run: _TargetRun) -> None:
+    run.execute(tools_digest, authority_paths)
+
+  jobs = _resolve_build_jobs()
+  with ThreadPoolExecutor(max_workers=jobs) as pool:
+    for wave in waves:
+      parallel, hooked = [], []
+      for run in wave:
+        run.blocked_by = [parent.target.id for parent in run.parents if parent.status != "pass"]
+        if run.blocked_by:
+          run.status = "indeterminate"
+          run.diagnostics.append({"rule": "E_DEPENDENCY_BLOCKED", "status": "indeterminate",
+                                  "message": "Required build dependencies did not pass: " + ", ".join(run.blocked_by)})
+          continue
+        run.declarations = load_hooks(manifest, run.target.id)
+        (hooked if run.declarations else parallel).append(run)
+
+      # Hooks inspect authoritative inputs and must run alone, after all workers finish.
+      dispatch = pool.map if jobs > 1 and len(parallel) > 1 else map
+      list(dispatch(execute, parallel))
+      for run in hooked:
+        execute(run)
+      for run in wave:
+        if not run.blocked_by:
+          run.preserve(run_root, claimed)
+  return tuple(runs.values())
+
+
+def _publish_targets(runs, root, build_root, staging, previous_run, run_id, diagnostics):
+  generated = set()
+  withheld = set()
+  publication_error = False
+  for index, run in enumerate(runs):
+    if run.status == "error":
+      continue
+    unavailable = withheld.intersection(run.target.dependencies)
+    if unavailable:
+      publication_error = True
+      withheld.add(run.target.id)
+      run.diagnostics.append({"rule": "E_PUBLISH_BLOCKED", "status": "error",
+                              "message": "Required outputs could not be published: " + ", ".join(sorted(unavailable))})
+      continue
+    try:
+      published = publish_artifacts(root, build_root, staging / "publish" / str(index), run.artifacts, previous_run)
+      generated.update(root / path for path in published)
+      for artifact in run.artifacts:
+        artifact["published"] = artifact["path"] in published
+      if len(published) < len(run.artifacts):
+        withheld.add(run.target.id)
+        continue
+    except (OSError, ProjectError) as error:
+      publication_error = True
+      withheld.add(run.target.id)
+      run.diagnostics.append({"rule": "E_PUBLISH", "status": "error", "message": str(error)})
+      continue
+    if run.cache_enabled and run.reused_from is None and all(a["complete"] for a in run.artifacts):
+      try:
+        store_cache(root, build_root, run.cache_key, run.record(), run.artifacts, run_id)
+      except (OSError, ProjectError, ValueError) as error:
+        diagnostics.append({"rule": "W_CACHE_WRITE", "status": "warning", "message": str(error)})
+  return generated, publication_error
 
 
 def _build_project(root, project, build_root, staging, targets, profile, scope):
   manifest_path = root / "texsys.toml"
   manifest_digest = file_digest(manifest_path)
-  input_records = _input_digests(root, project.source, project.assets)
+  inputs = input_records(root, project.source, project.assets)
   manifest = _manifest(root)
-  if (input_records[:1] != [{"path": "texsys.toml", "digest": manifest_digest}]
+  if (inputs[:1] != [{"path": "texsys.toml", "digest": manifest_digest}]
       or _project(root) != project or file_digest(manifest_path) != manifest_digest):
     raise ProjectError("texsys.toml changed while preparing the build. Retry with a stable input revision.")
   packages = project_packages(root)
@@ -252,7 +381,7 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
   verify_lock = declared_dependencies != {} or lock_path.exists() or lock_path.is_symlink()
   if verify_lock:
     lock_project(root, check=True)
-  if _input_digests(root, project.source, project.assets) != input_records:
+  if input_records(root, project.source, project.assets) != inputs:
     raise ProjectError("Project inputs changed while preparing the build. Retry with a stable input revision.")
 
   previous_run = previous_run_id(root, build_root)
@@ -262,233 +391,15 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
   started_at = timestamp()
   # Preserve inputs alongside outputs so historical relative asset references
   # never resolve against a later edit of the source project.
-  snapshot(root, run_root, input_records)
-  artifact_records: list[dict[str, Any]] = []
-  target_records: list[dict[str, Any]] = []
+  snapshot(root, run_root, inputs)
+  runs = _execute_targets(project, selection, manifest, build_root, staging, run_root, tuple(inputs), tools_digest)
+  artifact_records = [artifact for run in runs for artifact in run.artifacts]
+  statuses = {check.status, *(run.status for run in runs)}
   generated: set[Path] = set()
-  statuses: set[str] = {check.status}
-  completed: dict[str, dict[str, Any]] = {}
-  pending_cache: list[tuple[str | None, dict[str, Any], list[dict[str, Any]]]] = []
-  artifacts_by_target: dict[str, list[dict[str, Any]]] = {}
-  records_by_index: dict[int, dict[str, Any]] = {}
-  artifacts_by_index: dict[int, list[dict[str, Any]]] = {}
-  pending_cache_by_index: dict[int, tuple[str | None, dict[str, Any], list[dict[str, Any]]]] = {}
-  claimed_paths = {Path((build_root / output).as_posix().casefold()): owner
-                   for output, owner in selection.named_outputs.items()}
-  transitive_dependencies = {}
-  authority_paths = (
-    root / project.source, root / project.assets, root / "texsys.toml", root / "texsys.lock",
-  )
-
-  build_jobs = _resolve_build_jobs()
-  depth_of: dict[str, int] = {}
-  waves: dict[int, list[tuple[int, ResolvedTarget]]] = {}
-  for index, resolved in enumerate(selection.resolved):
-    depth = 0 if not resolved.dependencies else 1 + max(depth_of[name] for name in resolved.dependencies)
-    depth_of[resolved.id] = depth
-    waves.setdefault(depth, []).append((index, resolved))
-
-  for wave_depth in sorted(waves):
-    wave_items = waves[wave_depth]
-    runnable: list[dict[str, Any]] = []
-    for index, resolved in wave_items:
-      definition = resolved.definition
-      identifier = resolved.id
-      dependencies = resolved.dependencies
-      output = resolved.output
-      target_fields = {"using": definition.id, "output": (build_root / output).relative_to(root).as_posix()} if output else {}
-      base = {
-        "id": identifier, **target_fields,
-        "package": {"name": definition.package_name, "version": definition.package_version},
-        "profile": resolved.profile, "scope": dict(resolved.scope),
-        "resolution_source": resolved.resolution_source,
-        "dependencies": list(dependencies),
-      }
-      blocked_by = [name for name in dependencies if completed[name]["status"] != "pass"]
-      if blocked_by:
-        record = {**base, "execution": "blocked", "status": "indeterminate", "blocked_by": blocked_by,
-                  "cache_key": None, "diagnostics": [{"rule": "E_DEPENDENCY_BLOCKED", "status": "indeterminate",
-                    "message": "Required build dependencies did not pass: " + ", ".join(blocked_by)}],
-                  "open_items": [], "details": {}, "hooks": []}
-        records_by_index[index] = record
-        artifacts_by_index[index] = []
-        artifacts_by_target[identifier] = []
-        completed[identifier] = record
-        statuses.add("indeterminate")
-        continue
-      upstream = [{"id": name, "cache_key": completed[name]["cache_key"],
-                   "status": completed[name]["status"],
-                   "artifacts": [{"id": a["id"], "digest": a["digest"], "complete": a["complete"]}
-                                 for a in artifacts_by_target[name]]}
-                  for name in dependencies]
-      dependency_ids = set(dependencies)
-      for name in dependencies:
-        dependency_ids.update(transitive_dependencies[name])
-      transitive_dependencies[identifier] = dependency_ids
-      safe_name = identifier.replace(":", "-").replace("/", "-")
-      stage = staging / str(index)
-      context = BuildContext(root=root, target=definition.id, profile=resolved.profile, scope=resolved.scope,
-                             build_path=stage, scratch_path=build_root / ".scratch" / safe_name,
-                             inputs=tuple(input_records), instance_id=resolved.instance_id, output=output,
-                             public_build_path=build_root)
-      declarations = load_hooks(manifest, identifier)
-      dependency_artifacts = [a for dep_id in dependency_ids for a in artifacts_by_target.get(dep_id, ())]
-      runnable.append({
-        "index": index,
-        "resolved": resolved,
-        "identifier": identifier,
-        "output": output,
-        "base": base,
-        "stage": stage,
-        "context": context,
-        "upstream": upstream,
-        "dependency_artifacts": dependency_artifacts,
-        "declarations": declarations,
-      })
-
-    parallel_items = [item for item in runnable if not item["declarations"]]
-    hooked_items = [item for item in runnable if item["declarations"]]
-    outcomes: dict[int, dict[str, Any]] = {}
-
-    if build_jobs > 1 and len(parallel_items) > 1:
-      with ThreadPoolExecutor(max_workers=min(build_jobs, len(parallel_items))) as pool:
-        futures = {
-          item["index"]: pool.submit(
-            _prepare_and_execute_target,
-            root=root,
-            build_root=build_root,
-            resolved=item["resolved"],
-            context=item["context"],
-            input_records=input_records,
-            tools_digest=tools_digest,
-            upstream=item["upstream"],
-            dependency_artifacts=item["dependency_artifacts"],
-            declarations=item["declarations"],
-            authority_paths=authority_paths,
-            stage=item["stage"],
-            identifier=item["identifier"],
-          )
-          for item in parallel_items
-        }
-        for idx, future in futures.items():
-          outcomes[idx] = future.result()
-    else:
-      for item in parallel_items:
-        outcomes[item["index"]] = _prepare_and_execute_target(
-          root=root,
-          build_root=build_root,
-          resolved=item["resolved"],
-          context=item["context"],
-          input_records=input_records,
-          tools_digest=tools_digest,
-          upstream=item["upstream"],
-          dependency_artifacts=item["dependency_artifacts"],
-          declarations=item["declarations"],
-          authority_paths=authority_paths,
-          stage=item["stage"],
-          identifier=item["identifier"],
-        )
-
-    for item in hooked_items:
-      outcomes[item["index"]] = _prepare_and_execute_target(
-        root=root,
-        build_root=build_root,
-        resolved=item["resolved"],
-        context=item["context"],
-        input_records=input_records,
-        tools_digest=tools_digest,
-        upstream=item["upstream"],
-        dependency_artifacts=item["dependency_artifacts"],
-        declarations=item["declarations"],
-        authority_paths=authority_paths,
-        stage=item["stage"],
-        identifier=item["identifier"],
-      )
-
-    # Merge wave results deterministically in selection.resolved index order.
-    for item in runnable:
-      index = item["index"]
-      identifier = item["identifier"]
-      output = item["output"]
-      stage = item["stage"]
-      base = dict(item["base"])
-      outcome = outcomes[index]
-      if outcome["input_patterns"] is not None or (
-        outcome["ok"] and outcome["cache_key"] is not None
-      ):
-        base["input_patterns"] = outcome["input_patterns"]
-      cache_key = outcome["cache_key"]
-      cache_enabled = outcome["cache_enabled"]
-      cached = outcome["cached"]
-      status = outcome["status"]
-      diagnostics = outcome["diagnostics"]
-      open_items = outcome["open_items"]
-      details = outcome["details"]
-      hook_records = outcome["hook_records"]
-      current_artifacts = outcome["current_artifacts"]
-      try:
-        if not outcome["ok"]:
-          raise outcome["error"]
-        source_paths = {}
-        produced_paths = set()
-        for record in current_artifacts:
-          public = root / record["path"]
-          key = Path(public.as_posix().casefold())
-          if any(key.is_relative_to(path) or path.is_relative_to(key) for path in produced_paths) or any(
-            key.is_relative_to(path) or path.is_relative_to(key)
-            for path, owner in claimed_paths.items() if owner != identifier or path != key
-          ):
-            raise ProjectError(f"Target {identifier} conflicts with another artifact at {record['path']}.")
-          artifact = stage / public.relative_to(build_root)
-          source_paths[public] = artifact
-          produced_paths.add(key)
-          record["digest"] = file_digest(artifact)
-          # Execution errors cannot certify output completeness; an engineering
-          # fail/indeterminate result can still have a fully formed report/scene.
-          if status == "error":
-            record["complete"] = False
-          if status != "pass":
-            record.pop("publish_partial", None)
-          record["partial"] = not record["complete"]
-        if output is not None and status == "pass" and build_root / output not in source_paths:
-          raise ProjectError(f"Target {identifier} did not declare its configured output: {output}")
-        current_artifacts = snapshot(root, run_root, current_artifacts, {
-          public.relative_to(root).as_posix(): artifact for public, artifact in source_paths.items()
-        })
-        claimed_paths.update(dict.fromkeys(produced_paths, identifier))
-      except Exception as error:
-        status = "error"
-        diagnostics.append({"rule": "E001", "status": "error", "message": str(error)})
-        # Only artifacts already preserved with verified bytes are publishable.
-        current_artifacts = [entry for entry in current_artifacts if "stored_path" in entry]
-        for entry in current_artifacts:
-          entry.update(complete=False, partial=True)
-
-      for record in current_artifacts:
-        record["published"] = False
-      statuses.add(status)
-      record = {**base, "status": status, "execution": "cached" if cached else "executed",
-                "cache_key": cache_key, "cache_enabled": cache_enabled, "blocked_by": [],
-                "diagnostics": diagnostics, "open_items": open_items, "details": details, "hooks": hook_records}
-      if cached:
-        record["reused_from"] = cached["run_id"]
-      records_by_index[index] = record
-      artifacts_by_index[index] = current_artifacts
-      artifacts_by_target[identifier] = current_artifacts
-      completed[identifier] = record
-      if not cached and cache_enabled and status != "error" and all(entry["complete"] for entry in current_artifacts):
-        pending_cache_by_index[index] = (cache_key, record, current_artifacts)
-
-  for index in range(len(selection.resolved)):
-    target_records.append(records_by_index[index])
-    artifact_records.extend(artifacts_by_index[index])
-    if index in pending_cache_by_index:
-      pending_cache.append(pending_cache_by_index[index])
-
   build_diagnostics = []
   consistent = True
   try:
-    if _input_digests(root, project.source, project.assets) != input_records:
+    if input_records(root, project.source, project.assets) != inputs:
       raise ProjectError("Project inputs changed during the build.")
     if canonical_digest(toolchain(packages, definitions)) != tools_digest:
       raise ProjectError("Build tools or execution environment changed during the build.")
@@ -503,37 +414,9 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
     for record in artifact_records:
       record["complete"], record["partial"] = False, True
   if consistent:
-    publication_failed = set()
-    for index, target in enumerate(target_records):
-      if target["status"] == "error":
-        continue
-      artifacts = [record for record in artifact_records if record["target"] == target["id"]]
-      unavailable = publication_failed.intersection(target["dependencies"])
-      if unavailable:
-        statuses.add("error")
-        publication_failed.add(target["id"])
-        target["diagnostics"].append({"rule": "E_PUBLISH_BLOCKED", "status": "error",
-                                      "message": "Required outputs could not be published: " + ", ".join(sorted(unavailable))})
-        continue
-      try:
-        published = publish_artifacts(root, build_root, staging / "publish" / str(index), artifacts, previous_run)
-        generated.update(root / path for path in published)
-        for record in artifacts:
-          record["published"] = record["path"] in published
-        if len(published) < len(artifacts):
-          publication_failed.add(target["id"])
-      except (OSError, ProjectError) as error:
-        statuses.add("error")
-        publication_failed.add(target["id"])
-        target["diagnostics"].append({"rule": "E_PUBLISH", "status": "error", "message": str(error)})
-    for key, record, artifacts in pending_cache:
-      if record["id"] in publication_failed:
-        continue
-      try:
-        store_cache(root, build_root, key, record, artifacts, run_id)
-      except (OSError, ProjectError, ValueError) as error:
-        # A cache write is an optimization failure, not a new engineering result.
-        build_diagnostics.append({"rule": "W_CACHE_WRITE", "status": "warning", "message": str(error)})
+    generated, publication_error = _publish_targets(runs, root, build_root, staging, previous_run, run_id, build_diagnostics)
+    if publication_error:
+      statuses.add("error")
   status = combine_statuses(statuses)
   selected_packages = {(item.definition.package_name, item.definition.package_version) for item in selection.resolved}
   report = root / project.build / "build.json"
@@ -541,17 +424,13 @@ def _build_project(root, project, build_root, staging, targets, profile, scope):
     "schema_version": 3, "command": "build", "run_id": run_id, "previous_run_id": previous_run,
     "started_at": started_at,
     "created_at": timestamp(), "status": status, "inputs_consistent": consistent,
-    "input_digest": canonical_digest(input_records), "toolchain": tools, "toolchain_digest": tools_digest,
+    "input_digest": canonical_digest(inputs), "toolchain": tools, "toolchain_digest": tools_digest,
     "cache_environment": environment,
     "requested_targets": list(selection.requested),
-    "resolved_targets": [{"id": item.id, "profile": item.profile, "scope": dict(item.scope),
-                          "resolution_source": item.resolution_source,
-                          "dependencies": list(item.dependencies),
-                          **({"using": item.definition.id, "output": (build_root / item.output).relative_to(root).as_posix()}
-                             if item.output is not None else {})} for item in selection.resolved],
+    "resolved_targets": [run.resolution() for run in runs],
     "packages": [{"name": name, "version": version} for name, version in sorted(selected_packages)],
-    "inputs": input_records, "preflight": check.as_dict(), "diagnostics": build_diagnostics,
-    "targets": target_records,
+    "inputs": inputs, "preflight": check.as_dict(), "diagnostics": build_diagnostics,
+    "targets": [run.record() for run in runs],
     "artifacts": sorted(artifact_records, key=lambda item: (item["path"], item["target"], item["id"])),
   }
   payload["record_digest"] = canonical_digest(payload)

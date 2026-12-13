@@ -30,7 +30,7 @@ import tempfile
 import tomllib
 from typing import Any, Iterator
 
-from texsys.build_records import build_freshness, distribution_versions, input_records, timestamp
+from texsys.build_records import build_freshness, distribution_versions, timestamp
 from texsys.dependencies import LOCK_NAME, lock_project
 from texsys.diagnostics import collect_project_diagnostics, diagnostics_to_sarif
 from texsys.engineering import _discover as discover_engineering_adapters, inspect_engineering, run_engineering
@@ -39,6 +39,7 @@ from texsys.execution import build_project, evaluate_project
 from texsys.formal import VALUE_STATES, DuplicateKeyError, _load_json, check_project
 from texsys.project import MANIFEST_NAME, ProjectError, inspect_project
 from texsys.requirements import discover_requirements_files, trace_requirements, verify_requirements
+from texsys.snapshots import input_records
 from texsys.status import PASS, combine_statuses
 
 SIGNOFF_SPEC_SCHEMA_VERSION = 1

@@ -15,13 +15,14 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 import xml.etree.ElementTree as ET
 
-from texsys.build_records import input_records, timestamp
+from texsys.build_records import timestamp
 from texsys.engineering import inspect_engineering, run_engineering
 from texsys.evidence import canonical_digest, file_digest, write_json
 from texsys.execution import build_project, evaluate_project, test_project
 from texsys.formal import DuplicateKeyError, _load_json, check_project
 from texsys.pex import extract_pex, load_pex_artifacts
 from texsys.project import ProjectError, inspect_project
+from texsys.snapshots import input_records
 from texsys.status import PASS, combine_statuses
 
 REQUIREMENTS_SCHEMA_VERSION = 1

@@ -5,7 +5,6 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from texsys.evidence import canonical_digest
-from texsys.execution import _input_digests
 from texsys.formal import (
   Diagnostic,
   _atomic_write,
@@ -33,6 +32,7 @@ from texsys.layouts import (
 )
 from texsys.project import ProjectError, inspect_project, project_write_lock
 from texsys.sdl_catalog import read_sdl_catalog
+from texsys.snapshots import input_records
 
 _OPERATIONS = {
   "create-design": {"id"},
@@ -62,7 +62,7 @@ def _inputs(path: Path, source: str) -> tuple[Path, Path, str]:
   if (not target.is_relative_to(source_root) or target != target.resolve()
       or not target.parent.is_dir() or (target.exists() and not target.is_file())):
     raise ProjectError("Design path must identify a regular file in an existing source directory, without symlinks.")
-  return root, target, canonical_digest(_input_digests(root, project.source, project.assets))
+  return root, target, canonical_digest(input_records(root, project.source, project.assets))
 
 
 def read_design(path: Path, source: str = "system.sdl.json") -> dict[str, Any]:
@@ -366,7 +366,7 @@ def apply_generation(path: Path, generator: str, plan: str) -> dict[str, Any]:
       _atomic_write(target, after, create_only=not target.exists())
     project = inspect_project(root)
     result.update(applied=after is not None,
-                  revision=canonical_digest(_input_digests(root, project.source, project.assets)))
+                  revision=canonical_digest(input_records(root, project.source, project.assets)))
     return result
 
 
@@ -404,7 +404,7 @@ def list_editable_sources(path: Path) -> dict[str, Any]:
     if p.is_file() and p == p.resolve()
   ) if source_root.is_dir() else []
   placements = list(layout_files(root, project.source)) if source_root.is_dir() else []
-  revision = canonical_digest(_input_digests(root, project.source, project.assets))
+  revision = canonical_digest(input_records(root, project.source, project.assets))
   sources = [
     {"source": p.relative_to(source_root).as_posix(), "file": p.relative_to(root).as_posix(), "kind": "sdl"}
     for p in sdl_files

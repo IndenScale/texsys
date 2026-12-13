@@ -1,17 +1,12 @@
 """Deterministic artifact and evidence helpers."""
 
-from collections import OrderedDict
+from functools import lru_cache
 import hashlib
 import json
 import os
 from pathlib import Path
 import tempfile
-import threading
 from typing import Any
-
-_DIGEST_CACHE_MAX = 4096
-_DIGEST_CACHE_LOCK = threading.Lock()
-_DIGEST_CACHE: OrderedDict[tuple[str, int, int, int, int], str] = OrderedDict()
 
 
 def _json_digest(value: Any, *, compact: bool, allow_nan: bool) -> str:
@@ -37,22 +32,22 @@ def legacy_bom_digest(value: Any) -> str:
   return _json_digest(value, compact=True, allow_nan=True)
 
 
+def file_stamp(info: os.stat_result) -> tuple[int, ...]:
+  return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
+
+
+@lru_cache(maxsize=4096)
+def _file_digest(path: Path, stamp: tuple[int, ...]) -> str:
+  with path.open("rb") as stream:
+    digest = hashlib.file_digest(stream, "sha256")
+    if file_stamp(os.fstat(stream.fileno())) != stamp:
+      raise OSError(f"File changed while computing digest: {path}")
+  return "sha256:" + digest.hexdigest()
+
+
 def file_digest(path: Path) -> str:
-  resolved = path.resolve()
-  stat = resolved.stat()
-  key = (str(resolved), stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns)
-  with _DIGEST_CACHE_LOCK:
-    cached = _DIGEST_CACHE.get(key)
-    if cached is not None:
-      _DIGEST_CACHE.move_to_end(key)
-      return cached
-  digest = f"sha256:{hashlib.sha256(resolved.read_bytes()).hexdigest()}"
-  with _DIGEST_CACHE_LOCK:
-    _DIGEST_CACHE[key] = digest
-    _DIGEST_CACHE.move_to_end(key)
-    while len(_DIGEST_CACHE) > _DIGEST_CACHE_MAX:
-      _DIGEST_CACHE.popitem(last=False)
-  return digest
+  path = path.absolute()
+  return _file_digest(path, file_stamp(path.stat()))
 
 
 def write_json(path: Path, value: Any) -> None:
