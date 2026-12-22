@@ -1,5 +1,6 @@
 {
   "schema_version": 1,
+  "topology_source": "system.sdl.json",
   "project_name": "aidc-power-substation",
   "ambient_c": 35.0,
   "utility_grid": {
@@ -48,9 +49,6 @@
   "transformers": [
     {
       "id": "TX_OIL_2500",
-      "module_slug": "elec-oil-transformer-2500kva",
-      "hv_bus": "BUS_MV_10KV",
-      "lv_bus": "BUS_LV_400V",
       "sn_kva": 2500.0,
       "vn_hv_kv": 10.0,
       "vn_lv_kv": 0.4,
@@ -61,9 +59,6 @@
     },
     {
       "id": "TX_DRY_2500",
-      "module_slug": "schneider-trihal-2500kva-transformer",
-      "hv_bus": "BUS_MV_10KV",
-      "lv_bus": "BUS_LV_DRY_400V",
       "sn_kva": 2500.0,
       "vn_hv_kv": 10.0,
       "vn_lv_kv": 0.4,
@@ -85,22 +80,13 @@
     {
       "id": "FEEDER_CABLE_1",
       "kind": "cable",
-      "module_slug": "elec-power-cable-xlpe",
-      "from_bus": "BUS_LV_400V",
-      "to_bus": "BUS_PDU_400V",
-      "length_m": 20.0,
       "parallel_runs": 4,
       "actual_bend_radius_mm": 620.0,
-      "tray_id": "TRAY_LADDER_1",
       "fault_clear_s": 0.05
     },
     {
       "id": "BUSBAR_FEEDER_1",
       "kind": "busbar",
-      "module_slug": "elec-shaped-copper-busbar",
-      "from_bus": "BUS_LV_DRY_400V",
-      "to_bus": "BUS_RACK_400V",
-      "length_m": 10.0,
       "parallel_runs": 1,
       "lap_joint_slug": "elec-busbar-lap-joint",
       "lap_joint_count": 2,
@@ -112,13 +98,11 @@
   "loads": [
     {
       "id": "LOAD_AI_POD_A",
-      "bus": "BUS_PDU_400V",
       "p_kw": 900.0,
       "pf": 0.98
     },
     {
       "id": "LOAD_AI_POD_B",
-      "bus": "BUS_RACK_400V",
       "p_kw": 1100.0,
       "pf": 0.98
     }

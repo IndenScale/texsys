@@ -14,6 +14,9 @@ import pandapower.shortcircuit as sc
 from texsys.asset_tiers import evaluate_tolerance_chain, inspect_three_tier_module
 from texsys.evidence import canonical_digest, write_json
 from texsys.formal import _load_json
+from texsys.dependencies import lock_project
+from texsys.project import ProjectError
+from .power_projection import load_study
 from texsys.geometry import REPRESENTATION_ENGINEERING_BREP, validate_engineering_provenance
 from texsys.providers import make_provider_namespace
 from texsys.simready_adapter import export_simready_scene_bundle
@@ -30,7 +33,6 @@ from texsys_electrical.protection import (
   check_radial_fault,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
 
 ELECTRICAL_CATEGORY_TO_IFC: dict[str, tuple[str, str | None, str]] = {
   "mv-switchgear": ("IfcElectricDistributionBoard", "SWITCHBOARD", "Pset_DistributionBoardOccurrence"),
@@ -94,19 +96,18 @@ def _guid(seed: str) -> str:
 
 
 def _discover_pdk_catalog(project_root: Path) -> dict[str, Path]:
-  """Discover PDK modules ordered from built-in packages to project-local overlays."""
+  """Resolve the project's verified PDK closure plus project-owned overlays."""
   catalog: dict[str, Path] = {}
-  search_roots = [
-    REPO_ROOT / "packages" / "electrical" / "src" / "library" / "modules",
-    REPO_ROOT / "packages" / "aidc-vendor-pdk" / "src" / "library" / "modules",
-    REPO_ROOT / "packages" / "ocp-pdk" / "src" / "library" / "modules",
-    project_root / "pdk-overlays",
-  ]
+  locked = lock_project(project_root, check=True)
+  search_roots = [pkg.root / "src/library/modules" for pkg in locked.packages]
+  search_roots.append(project_root / "pdk-overlays")
   for base in search_roots:
     if not base.is_dir():
       continue
     for mod_dir in sorted(base.iterdir()):
       if mod_dir.is_dir() and (mod_dir / "module.toml").is_file():
+        if mod_dir.name in catalog and base != project_root / "pdk-overlays":
+          raise ProjectError(f"Ambiguous PDK slug {mod_dir.name}")
         catalog[mod_dir.name] = mod_dir
   return catalog
 
@@ -180,6 +181,30 @@ def _bilinear_interp(axes: list[dict[str, Any]], values: list[list[float]], x_va
   return (1 - tx) * ((1 - ty) * q11 + ty * q12) + tx * ((1 - ty) * q21 + ty * q22)
 
 
+def network_input_issues(study: dict) -> list[str]:
+  problems = []
+  inventory = {}
+  for section in ("cable_trays", "branches", "buses", "transformers", "loads"):
+    keys = [row.get("id") for row in study.get(section, [])]
+    if any(not isinstance(key, str) or not key.strip() for key in keys) or len(set(keys)) != len(keys):
+      problems.append(f"{section}: invalid or duplicate identity")
+    inventory[section] = set(keys)
+  for br in study.get("branches", []):
+    key = br.get("id")
+    n = br.get("parallel_runs", 1)
+    if type(n) is not int or n < 1 or not _is_finite_num(br.get("length_m")) or br["length_m"] <= 0:
+      problems.append(f"{key}: require positive length_m and integer parallel_runs")
+    if br.get("kind", "cable") == "cable" and (study.get("cable_trays") or "tray_id" in br):
+      if br.get("tray_id") not in inventory["cable_trays"]:
+        problems.append(f"{key}: missing or unknown tray_id {br.get('tray_id')}")
+  for tray in study.get("cable_trays", []):
+    area = tray.get("usable_area_mm2", 84000)
+    limit = tray.get("max_fill_ratio", 0.40)
+    if not _is_finite_num(area) or area <= 0 or not _is_finite_num(limit) or not 0 < limit <= 1:
+      problems.append(f"{tray.get('id')}: invalid tray area or fill limit")
+  return problems
+
+
 def _evaluate_pandapower_network(
   study: dict[str, Any],
   pdk: dict[str, dict[str, Any]],
@@ -187,6 +212,10 @@ def _evaluate_pandapower_network(
   unresolved: list[dict[str, Any]],
 ) -> dict[str, Any]:
   """Build and run pandapower AC load flow + IEC 60909 max/min short-circuit checks."""
+  issues = network_input_issues(study)
+  if issues:
+    unresolved.extend({"reason": "invalid-network-reference", "target": "network", "message": m} for m in issues)
+    return {"status": "indeterminate"}
   grid_cfg = study.get("utility_grid")
   buses_cfg = study.get("buses") or []
   trafos_cfg = study.get("transformers") or []
@@ -480,9 +509,10 @@ def _evaluate_pandapower_network(
     tprops = (tmod.get("specification") or {}).get("properties", {})
     usable_mm2 = float(tray.get("usable_area_mm2", tprops.get("usable_area_mm2", 84000.0)))
     max_fill = float(tray.get("max_fill_ratio", tprops.get("max_fill_ratio", 0.40)))
-    fill_ratio = round(tray_fill_mm2[tid] / max(usable_mm2, 1.0), 4)
+    raw_fill = tray_fill_mm2[tid] / usable_mm2
+    fill_ratio = round(raw_fill, 4)
     tray_results[tid] = {"cable_area_mm2": round(tray_fill_mm2[tid], 1), "usable_area_mm2": usable_mm2, "fill_ratio": fill_ratio, "max_fill_ratio": max_fill}
-    if fill_ratio > max_fill + 1e-6:
+    if raw_fill > max_fill:
       _add_violation(
         violations,
         "PWR-TRAY-FILL-001",
@@ -924,8 +954,18 @@ def _evaluate_power_internal(
       "unresolved": [{"reason": "missing-study-file", "target": study_file, "message": f"Study file not found: {study_file}"}],
     }, None, {}, {}
 
-  study = _load_json(study_path.read_text(encoding="utf-8"))
-  catalog = _discover_pdk_catalog(root)
+  try:
+    catalog = _discover_pdk_catalog(root)
+    study = load_study(root, study_file)
+    issues = network_input_issues(study)
+    if issues:
+      raise ValueError("; ".join(issues))
+  except (ValueError, KeyError, TypeError, ProjectError, OSError) as error:
+    return {
+      "schema_version": 1, "engineering_gate_status": "indeterminate",
+      "l3_em_fem_status": "indeterminate", "violations": [],
+      "unresolved": [{"reason": "inconsistent-power-input", "target": study_file, "message": str(error)}],
+    }, None, {}, {}
   referenced = _collect_referenced_slugs(study)
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
@@ -955,6 +995,27 @@ def _evaluate_power_internal(
       "liberty": bundle["liberty"],
     }
 
+  if "sdl_digest" in study:
+    # A valid instance reference can still denote the wrong type of equipment.
+    for section in ("transformers", "branches", "cable_trays"):
+      for row in study.get(section, []):
+        bundle = pdk_bundles.get(row["module_slug"], {})
+        properties = bundle.get("specification", {}).get("properties", {})
+        behavior = bundle.get("behavior", {})
+        category = properties.get("category", behavior.get("category"))
+        if section == "transformers":
+          valid = category in {"oil-transformer", "dry-transformer"} or "rated_apparent_kva" in behavior.get("parameters", {})
+        elif section == "cable_trays":
+          valid = category == "cable-tray"
+        else:
+          expected = {"cable": "power-cable", "busbar": "busbar"}.get(row["kind"])
+          valid = expected is not None and category == expected
+        if not valid:
+          unresolved.append({"target": row["id"], "reason": "invalid-equipment-binding", "message": row["module_slug"]})
+  if unresolved:
+    return {"schema_version": 1, "engineering_gate_status": "indeterminate",
+            "l3_em_fem_status": "indeterminate", "violations": violations, "unresolved": unresolved}, None, {}, {}
+
   input_digest = canonical_digest({"study": study, "pdk": pdk_digest_payload})
   net_res = _evaluate_pandapower_network(study, pdk_bundles, violations, unresolved)
   tcc_res = _evaluate_tcc_protection(study, pdk_bundles, violations, unresolved)
@@ -982,6 +1043,7 @@ def _evaluate_power_internal(
     "schema_version": 1,
     "project_name": str(study.get("project_name", root.name)),
     "study_file": study_file,
+    "study_digest": canonical_digest(study),
     "input_digest": input_digest,
     "engineering_gate_status": gate,
     "l3_em_fem_status": l3_status,
@@ -1022,13 +1084,19 @@ def evaluate_power_project(
 
 def _build_power_bom(study: dict[str, Any], pdk: dict[str, dict[str, Any]]) -> dict[str, Any]:
   """Aggregate substation equipment and electrical ancillary BOM strictly from SSOT + study."""
+  issues = network_input_issues(study)
+  if issues:
+    raise ValueError("; ".join(issues))
   counts: dict[str, int] = {}
+  metres: dict[str, float] = {}
   for section in ("transformers", "branches", "cable_trays"):
     for row in study.get(section, []) or []:
       slug = str(row.get("module_slug", ""))
       if slug:
         qty = int(row.get("parallel_runs", 1))
         counts[slug] = counts.get(slug, 0) + qty
+        if section == "branches":
+          metres[slug] = metres.get(slug, 0.0) + qty * row["length_m"]
       if row.get("lap_joint_slug") and int(row.get("lap_joint_count", 0)) > 0:
         ls = str(row["lap_joint_slug"])
         counts[ls] = counts.get(ls, 0) + int(row["lap_joint_count"])
@@ -1064,7 +1132,19 @@ def _build_power_bom(study: dict[str, Any], pdk: dict[str, dict[str, Any]]) -> d
   for slug, qty in sorted(counts.items()):
     spec = (pdk.get(slug, {}) or {}).get("specification", {})
     unit_mass = float(spec.get("mass_kg", 0.0))
-    line_mass = round(unit_mass * qty, 2)
+    dimensions = {}
+    multiplier = qty
+    if slug in metres:
+      dimensions.update(total_length_m=metres[slug])
+      basis = (spec.get("properties") or {}).get("mass_reference_length_m")
+      if basis is not None:
+        if not _is_finite_num(basis) or basis <= 0:
+          raise ValueError(f"{slug}: invalid mass reference length")
+        multiplier = metres[slug] / basis
+        dimensions.update(mass_reference_length_m=basis, mass_basis="length")
+      else:
+        dimensions.update(mass_basis="module")
+    line_mass = round(unit_mass * multiplier, 2)
     total_mass_kg += line_mass
     oil_v = float((spec.get("properties") or {}).get("oil_volume_m3", 0.0))
     total_oil_m3 += oil_v * qty
@@ -1074,6 +1154,7 @@ def _build_power_bom(study: dict[str, Any], pdk: dict[str, dict[str, Any]]) -> d
         "vendor": str(spec.get("vendor", "")),
         "model_number": str(spec.get("model_number", "")),
         "quantity": qty,
+        **dimensions,
         "unit_mass_kg": unit_mass,
         "total_mass_kg": line_mass,
       }
@@ -1102,7 +1183,9 @@ def build_power_project(
   if report.get("engineering_gate_status") == "error" or ifc_file is None:
     return report
 
-  study = _load_json((root / study_file).read_text(encoding="utf-8"))
+  study = load_study(root, study_file)
+  if canonical_digest(study) != report["study_digest"]:
+    raise ProjectError("Power study changed between analysis and export.")
   out_path.mkdir(parents=True, exist_ok=True)
 
   ifc_path = out_path / "power.ifc"
@@ -1180,6 +1263,7 @@ def build_power_project(
   )
 
   bom = _build_power_bom(study, pdk_bundles)
+  bom["input_digest"] = report["input_digest"]
   l3_check = report["checks"]["l3_em_thermal_fem"]
   vtk_rel = None
   if (out_path / "em_thermal_fields.vtu").is_file():

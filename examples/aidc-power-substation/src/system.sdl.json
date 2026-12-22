@@ -14,9 +14,6 @@
         "BusbarLap": {
           "component": "ElecBusbarLapJoint"
         },
-        "CableTray": {
-          "component": "ElecCableTrayLadder"
-        },
         "DryTransformer": {
           "component": "SchneiderTrihal2500KvaTransformer"
         },
@@ -49,6 +46,108 @@
         },
         "QuickTap": {
           "component": "ElecQuickConnectorTap"
+        },
+        "BUS_MV_10KV": {
+          "component": "PowerBus"
+        },
+        "BUS_LV_400V": {
+          "component": "PowerBus"
+        },
+        "BUS_LV_DRY_400V": {
+          "component": "PowerBus"
+        },
+        "BUS_PDU_400V": {
+          "component": "PowerBus"
+        },
+        "BUS_RACK_400V": {
+          "component": "PowerBus"
+        },
+        "TRAY_LADDER_1": {
+          "component": "ElecCableTrayLadder"
+        },
+        "LOAD_AI_POD_A": {
+          "component": "PodLoad"
+        },
+        "LOAD_AI_POD_B": {
+          "component": "PodLoad"
+        }
+      },
+      "connections": [
+        {
+          "id": "TX_OIL_2500",
+          "from": "BUS_MV_10KV.bar",
+          "to": "BUS_LV_400V.bar",
+          "bindings": {
+            "equipment": "OilTransformer"
+          }
+        },
+        {
+          "id": "TX_DRY_2500",
+          "from": "BUS_MV_10KV.bar",
+          "to": "BUS_LV_DRY_400V.bar",
+          "bindings": {
+            "equipment": "DryTransformer"
+          }
+        },
+        {
+          "id": "FEEDER_CABLE_1",
+          "from": "BUS_LV_400V.bar",
+          "to": "BUS_PDU_400V.bar",
+          "bindings": {
+            "equipment": "PowerCable",
+            "tray": "TRAY_LADDER_1"
+          },
+          "parameters": {
+            "length": {
+              "value": 20.0,
+              "unit": "m",
+              "state": "known",
+              "source": "aidc-power-substation / FEEDER_CABLE_1"
+            }
+          }
+        },
+        {
+          "id": "BUSBAR_FEEDER_1",
+          "from": "BUS_LV_DRY_400V.bar",
+          "to": "BUS_RACK_400V.bar",
+          "bindings": {
+            "equipment": "Busbar"
+          },
+          "parameters": {
+            "length": {
+              "value": 10.0,
+              "unit": "m",
+              "state": "known",
+              "source": "aidc-power-substation / BUSBAR_FEEDER_1"
+            }
+          }
+        },
+        {
+          "id": "LOAD_AI_POD_A",
+          "from": "BUS_PDU_400V.bar",
+          "to": "LOAD_AI_POD_A.power"
+        },
+        {
+          "id": "LOAD_AI_POD_B",
+          "from": "BUS_RACK_400V.bar",
+          "to": "LOAD_AI_POD_B.power"
+        }
+      ]
+    },
+    "PowerBus": {
+      "ports": {
+        "bar": {
+          "kind": "ac-power",
+          "direction": "inout",
+          "max_connections": 32
+        }
+      }
+    },
+    "PodLoad": {
+      "ports": {
+        "power": {
+          "kind": "ac-power",
+          "direction": "in"
         }
       }
     }

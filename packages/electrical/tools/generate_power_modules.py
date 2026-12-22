@@ -306,7 +306,7 @@ def _module_defs() -> list[dict[str, Any]]:
         "end_a": {"position_m": [0.0, 0.024, 0.024], "normal": [-1, 0, 0], "spec": "240mm2 DT copper compression lug"},
         "end_b": {"position_m": [1.0, 0.024, 0.024], "normal": [1, 0, 0], "spec": "240mm2 DT copper compression lug"},
       },
-      "properties": {"category": "power-cable", "section_mm2": 240.0, "outer_diameter_mm": 48.0, "base_ampacity_a": 525.0, "min_bend_radius_factor": 12.0},
+      "properties": {"category": "power-cable", "mass_reference_length_m": 1.0, "section_mm2": 240.0, "outer_diameter_mm": 48.0, "base_ampacity_a": 525.0, "min_bend_radius_factor": 12.0},
       "parts": [
         {"id": "Copper_Core_XLPE_Segment", "role": "cable-core", "shape": "cylinder", "base_center_m": [0.0, 0.024, 0.024], "radius_m": 0.024, "height_m": 1.0, "axis": "X", "color": [0.16, 0.18, 0.22]},
       ],

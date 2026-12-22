@@ -13,6 +13,7 @@ import pytest
 
 from texsys.asset_tiers import inspect_three_tier_module
 from texsys.cli import app
+from texsys.dependencies import lock_project
 from texsys.mcp_server import TexsysMcpServer
 from texsys.providers import load_power_provider
 from texsys.simready_adapter import check_pdk_simready_projection, inspect_simready_usd
@@ -62,6 +63,10 @@ ELEC_NEW_SLUGS = (
 def _copy_power_example(tmp_path: Path) -> Path:
   dest = tmp_path / "aidc-power-substation"
   shutil.copytree(EXAMPLE_POWER, dest, ignore=shutil.ignore_patterns("build", ".texsys"))
+  # The isolated project keeps the same source packages after relocation.
+  manifest = dest / "texsys.toml"
+  manifest.write_text(manifest.read_text().replace("../../packages/", (REPO_ROOT / "packages").as_posix()+"/"))
+  lock_project(dest)
   return dest
 
 
@@ -253,3 +258,61 @@ def test_power_spi_cli_and_mcp_integration(tmp_path: Path) -> None:
   payload = json.loads(mcp_resp["result"]["content"][0]["text"])
   assert payload["engineering_gate_status"] == "pass"
   assert (proj_dir / "build" / "mcp-power" / "power.simready.usda").is_file()
+
+
+def _mutate_feeder(project: Path, change) -> None:
+  path = project / "src/system.sdl.json"
+  data = json.loads(path.read_text())
+  feeder = next(item for item in data["components"][data["root"]]["connections"] if item["id"] == "FEEDER_CABLE_1")
+  change(feeder)
+  path.write_text(json.dumps(data))
+
+
+def test_sdl_length_propagates_to_solver_and_takeoff(tmp_path: Path) -> None:
+  from texsys_electrical.power_domain import _evaluate_power_internal, _build_power_bom
+  from texsys_electrical.power_projection import load_study
+
+  project = _copy_power_example(tmp_path)
+  def evaluate():
+    report, _, _, pdk = _evaluate_power_internal(project, run_l3_em_fem=False)
+    study = load_study(project, "src/power.study.json")
+    bom = _build_power_bom(study, pdk)
+    cable = next(item for item in bom["items"] if item["module_slug"] == "elec-power-cable-xlpe")
+    return report["input_digest"], report["checks"]["network_pandapower"]["branches"]["FEEDER_CABLE_1"]["losses_kw"], cable
+
+  before, losses, cable = evaluate()
+  assert (cable["quantity"], cable["total_length_m"], cable["total_mass_kg"]) == (4, 80, 672)
+  _mutate_feeder(project, lambda br: br["parameters"]["length"].update(value=40))
+  after, new_losses, new_cable = evaluate()
+  assert before != after and new_losses > losses
+  assert (new_cable["quantity"], new_cable["total_length_m"], new_cable["total_mass_kg"]) == (4, 160, 1344)
+
+
+@pytest.mark.parametrize("change", [
+  lambda br: br["bindings"].update(tray="TRAY_TYPO"),
+  lambda br: br["bindings"].update(tray="PowerCable"),
+  lambda br: br["bindings"].update(equipment="Busbar"),
+  lambda br: br["parameters"]["length"].update(unit="mm"),
+  lambda br: br["parameters"]["length"].update(value=-1),
+  lambda br: br.update(to="BUS_LV_400V.bar"),
+])
+def test_sdl_bad_bindings_block_analysis(tmp_path: Path, change) -> None:
+  project = _copy_power_example(tmp_path)
+  _mutate_feeder(project, change)
+  report = evaluate_power_project(project)
+  assert report["engineering_gate_status"]=="indeterminate"
+  assert report["unresolved"]
+
+
+def test_single_owner_and_dangling_legacy_tray(tmp_path: Path) -> None:
+  from texsys_electrical.power_domain import _evaluate_pandapower_network
+  from texsys_electrical.power_projection import load_study
+
+  project = _copy_power_example(tmp_path)
+  expanded = load_study(project, "src/power.study.json")
+  expanded["branches"][0]["tray_id"]="TRAY_TYPO"
+  unresolved=[]
+  result = _evaluate_pandapower_network(expanded, {}, [], unresolved)
+  assert unresolved and result["status"]=="indeterminate"
+  _mutate_study(project,lambda s:s["branches"][0].update(length_m=10))
+  assert "duplicate authoring" in evaluate_power_project(project)["unresolved"][0]["message"]
