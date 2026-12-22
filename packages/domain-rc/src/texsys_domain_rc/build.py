@@ -17,6 +17,7 @@ from .cooling_performance import cooling_performance
 from .cooling_redistribution import cooling_redistribution
 from .cooling_service import cooling_dispatch, cooling_service_netlist
 from .derived_pipeline import compile_and_verify_derived_design
+from .dc_contingency import dc_contingency_study
 from .dew_history import dew_margin_history
 from .distribution_loading import distribution_loading, power_dispatch
 from .eeo_interconnect import eeo_interconnect_study
@@ -46,6 +47,7 @@ from .winter_water import winter_water_study
 from .zonal_airflow import airflow_netlist, airflow_study, read_airflow_boundaries
 
 OPERATIONS = {
+  "domain-rc:dc-contingencies": (dc_contingency_study, ("network",)),
   "domain-rc:winter-water-protection": (winter_water_study, ("scene", "schedule")),
   "domain-rc:air-filtration-paths": (filtration_study, ("network",)),
   "domain-rc:airflow-capacity": (airflow_capacity, ("network",)),

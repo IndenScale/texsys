@@ -189,3 +189,9 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 6. **专项签核就绪度（`domain-rc:signoff-readiness-study`）**：VESDA 高风速稀释等效灵敏度与见证烟测、洁净气体灭火房间正/负压泄压口与结构耐压、投运 IST（OPR×工况×测点）覆盖充分性（含重复单元校验与强制瞬态存在性）、以及 Tier III/IV 拓扑在共享控制电源故障与全负荷并发最大流（Edmonds-Karp）下的可用性。[格式](assets/signoff-readiness.schema.json) · [测试](tests/test_signoff_readiness.py)
 
 完整六域端到端示例与跨领域守恒/单调变质测试见 `examples/aidc-6domain-signoff` 与 [跨领域守恒验收测试](tests/test_cross_domain_conservation_and_metamorphic.py)。
+
+## 直流网络单故障试验
+
+命名构建目标使用 `using = "domain-rc:dc-contingencies"` 和 `scope = { network = "src/network.json" }`。在项目目录执行 `uv run --locked texsys build -p <项目路径> --target <目标名>`。输入示例见[双路算例](tests/test_dc_contingency.py)。输入给出共同标称电压、负载端最低电压、等电位电源的内阻、恒功率负载、各支路总回路电阻和载流量。支路双向可通，失去电源时隔离整个电源节点及其相邻支路。逐个工况独立评估，不叠加两项故障。
+
+结果保留未舍入电压、电流、过载、欠压、失供节点和最大基尔霍夫电流残差。潮流未收敛或电流残差超过 0.0001 A 时保留未决项。额定上限比较容差为载流量比例 1e-9 和电压 1e-7 V。仅适用于给定负载和阻性直流稳态模型，不涵盖切换暂态、保护配合、敷设共因失效或现场验收。

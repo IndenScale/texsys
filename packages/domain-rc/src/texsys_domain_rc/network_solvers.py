@@ -318,6 +318,8 @@ def solve_electrical_network(
   branches: list[dict[str, Any]],
   sources: list[dict[str, Any]],
   loads: list[dict[str, Any]] | None = None,
+  *,
+  include_dc_state: bool = False,
 ) -> dict[str, Any]:
   """Solve AC/DC power flow, IEC 60909 bolted 3-phase/DC fault current, and GPU step-load voltage droop.
 
@@ -372,6 +374,7 @@ def solve_electrical_network(
 
   # Fixed-point constant-power + step-load current injection iteration
   V_node = Z_bus @ I_src
+  converged = False
   for _ in range(25):
     I_load = np.zeros(n_b, dtype=complex)
     for ld in loads:
@@ -393,6 +396,7 @@ def solve_electrical_network(
     V_next = Z_bus @ (I_src + I_load)
     if float(np.max(np.abs(V_next - V_node))) < 1e-6:
       V_node = V_next
+      converged = True
       break
     V_node = V_next
 
@@ -465,7 +469,8 @@ def solve_electrical_network(
   return {
     "schema_version": 1,
     "kind": "electrical-network-solution",
-    "converged": True,
+    "converged": converged and bool(np.isfinite(V_node).all()),
+    **({"dc_bus_volts": {k: float(V_node[i].real) for i, k in enumerate(bus_ids)}} if include_dc_state else {}),
     "min_voltage_pu": round(min_pu_observed, 5),
     "max_fault_ik_ka": round(max_fault_ka, 3),
     "total_distribution_loss_kw": round(total_loss_kw, 4),
