@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "UFES-ARC-QUENCH-4MS",
+  "basis": "IEEE C37.20.7 / IEC 61641 开关柜主动光学灭弧与磁吹灭弧栅参考规范",
+  "envelope_m": [0.32, 0.26, 0.22],
+  "mass_kg": 19.5,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "bus_tap": {
+      "position_m": [0.16, 0.26, 0.11],
+      "normal": [0, 1, 0],
+      "spec": "3-phase bolted shunt crowbar bus"
+    },
+    "arc_sensor": {
+      "position_m": [0.05, 0.0, 0.11],
+      "normal": [0, -1, 0],
+      "spec": "Fiber-optic arc flash detector + CT"
+    }
+  },
+  "properties": {
+    "category": "arc-quencher",
+    "clear_time_s": 0.0035,
+    "icu_ka": 100.0
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

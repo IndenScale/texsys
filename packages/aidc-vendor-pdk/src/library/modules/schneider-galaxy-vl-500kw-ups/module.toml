@@ -56,3 +56,45 @@ symbol = "port-air_in"
 [port_bindings.air_out]
 geometry = "/Module/Ports/air_out"
 symbol = "port-air_out"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/schneider-galaxy-vl-500kw-ups_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/schneider-galaxy-vl-500kw-ups_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "Upgraded three-tier engineering B-rep and layers for schneider-galaxy-vl-500kw-ups"
+fidelity = "Solids, insulation/coating layer thickness, and terminal fit tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "L0-L3 electrical/thermal/fire simulation contract for schneider-galaxy-vl-500kw-ups"
+fidelity = "L0 capacity/loss, L1 SC/ampacity, L2 TCC/arc/pulse, honest L3 EM-FEM handoff"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "Derived engineering B-rep internal payload"
+fidelity = "Watertight engineering_brep parts & termination chambers"

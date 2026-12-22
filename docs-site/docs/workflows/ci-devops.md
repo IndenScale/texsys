@@ -72,7 +72,7 @@ related:
 
 | 格式            | 生成命令                                                       | 谁来消费它                                                                              |
 | :-------------- | :------------------------------------------------------------- | :-------------------------------------------------------------------------------------- |
-| **四态退出码**  | 任意校验 / 构建 / 综合命令                                     | `0` 通过；`1` 工程指标违规、`2` 语法/环境错误、`3` 信息不足无法判定（非零均阻断合并）   |
+| **标准退出码**  | 任意校验 / 构建 / 综合命令                                     | `0` 通过；`1` 工程指标违规、`2` 语法/环境错误、`3` 信息不足无法判定（非零均阻断合并）   |
 | **SARIF 2.1.0** | `texsys diagnostics --format sarif -o build/diagnostics.sarif` | GitHub Code Scanning、GitLab Code Quality、VS Code SARIF Viewer（带源码行列与实体锚点） |
 | **JUnit XML**   | `texsys test --junit build/junit.xml`                          | Jenkins、GitLab Test Summary、GitHub Test Reporter                                      |
 | **语义 Diff**   | `texsys diff --base origin/main --format markdown`             | Pull Request Summary 审阅卡片，一眼看懂负荷增减与手工布局脱离                           |

@@ -462,6 +462,162 @@ def _tool_definitions() -> list[dict[str, Any]]:
         "additionalProperties": False,
       },
     },
+    {
+      "name": "texsys_shell_evaluate",
+      "description": "Evaluate or build a data center Shell project (10 structural/envelope/ancillary classes, tolerances, ISO 834 fire, 3D B-rep clearance, and IFC4/OCCT export).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path inside workspace."},
+          "study_file": {"type": "string", "description": "Project-relative shell study path (default: src/shell.study.json)."},
+          "write_artifacts": {"type": "boolean", "description": "When true, also write report, BOM, IFC4, USDs, and FEM handoff (default: false)."},
+          "output_dir": {"type": "string", "description": "Project-relative output directory when write_artifacts=true (default: build/shell)."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_power_evaluate",
+      "description": "Evaluate or build an AIDC Power Domain & electrical ancillary study (pandapower load flow/short-circuit, TCC, arc flash, GPU pulse, oil/pebble containment, OCCT IFC4X3, SimReady export).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path inside workspace."},
+          "study_file": {"type": "string", "description": "Project-relative power study path (default: src/power.study.json)."},
+          "write_artifacts": {"type": "boolean", "description": "When true, also write report, BOM, IFC4X3, SimReady USD, and L3 EM-FEM artifacts (default: false)."},
+          "output_dir": {"type": "string", "description": "Project-relative output directory when write_artifacts=true (default: build/power)."},
+          "run_l3_fem": {"type": "boolean", "description": "When true, execute native NGSolve L3 coupled EM-thermal FEM (default: true)."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_thermal_evaluate",
+      "description": "Evaluate or build an AIDC Thermal (Air & Liquid Cooling) study across CoolProp, pandapipes, MOC water-hammer, OCCT IFC4X3, NGSolve coldplate FEM, and OpenFOAM 3D CFD.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path inside workspace."},
+          "study_file": {"type": "string", "description": "Project-relative thermal study path (default: src/thermal.study.json)."},
+          "write_artifacts": {"type": "boolean", "description": "When true, also write report, BOM, IFC4X3, SimReady USD, VTU, and CFD artifacts (default: false)."},
+          "output_dir": {"type": "string", "description": "Project-relative output directory when write_artifacts=true (default: build/thermal)."},
+          "run_l3_fem": {"type": "boolean", "description": "Run NGSolve L3 coldplate CHT/thermal-stress FEM (default: true)."},
+          "run_l3_cfd": {"type": "boolean", "description": "Run OpenFOAM L3 3D data-hall airflow CFD via Podman (default: false on check, true on build)."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_container_evaluate",
+      "description": "Evaluate or build a modular ISO 40ft or wide-body prefab container Shell + pluggable fit-out profile (liquid_cooling_it, air_cooling_it, power_distribution, panama_power, bess_battery, empty_shell) with Pynite 3D, ISO 834 fire, OCCT B-rep STEP/IFC4X3, and multi-layer SimReady OpenUSD.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path inside workspace."},
+          "spec_file": {"type": "string", "description": "Project-relative container spec path (default: src/container.spec.json)."},
+          "write_artifacts": {"type": "boolean", "description": "When true, emit STEP B-rep, SimReady OpenUSD (external/internal payloads), IFC4X3, BOM, and report (default: false)."},
+          "output_dir": {"type": "string", "description": "Project-relative output directory when write_artifacts=true (default: build/container-simready)."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_fire_lightning_evaluate",
+      "description": "Evaluate AIDC gas fire suppression (HFC-227ea/FK-5-1-12 concentration, mass, relief vent), SPD Type 1/2/3 surge coordination, and IEEE 80 / GB/T 50065 grounding grid touch/step voltage.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "Optional project path inside workspace (e.g. examples/aidc-fire-lightning)."},
+          "study_file": {"type": "string", "description": "Optional project-relative JSON study path (default: src/fire_lightning.json)."},
+        },
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_seismic_nvh_evaluate",
+      "description": "Evaluate 3g road/sea transport shock, GB 50011/ASCE 7 seismic response spectrum, vibration isolation/resonance & site-boundary acoustic NVH, and optional NGSolve 3D solid ISO 1161 corner-casting L3 FEM (.vtu).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "study": {"type": "object", "description": "Inline seismic/NVH/L3-FEM study payload dict."},
+          "vtu_output_dir": {"type": "string", "description": "Optional workspace-relative directory for NGSolve corner-casting .vtu export."},
+        },
+        "required": ["study"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_simready_inspect",
+      "description": "Inspect a SimReady / AIF OpenUSD asset (.usd/.usda/.usdc) for aif:core/aif:spec metadata, payloads, and guide ConnectionPoints.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "usd_path": {"type": "string", "description": "Workspace-relative or absolute path inside workspace to the OpenUSD file."},
+        },
+        "required": ["usd_path"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_simready_project_pdk",
+      "description": "Unidirectionally project (or check for drift) a PDK module's SSOT into SimReady OpenUSD files (Properties, ConnectionPoints, external payload, visual.usda).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "module_dir": {"type": "string", "description": "Workspace-relative or absolute path to the PDK module directory."},
+          "check_only": {"type": "boolean", "description": "Check for drift without modifying files (default: false)."},
+          "include_visual": {"type": "boolean", "description": "Include assets/visual.usda in projection/check (default: true)."},
+          "update_manifest": {"type": "boolean", "description": "Register missing derived SimReady asset blocks in module.toml (default: false)."},
+        },
+        "required": ["module_dir"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_simready_import",
+      "description": "Import an external SimReady OpenUSD asset as an uncalibrated PDK scaffold (external shell locked promo_mesh; blocked from strict-derived until calibrated).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "usd_path": {"type": "string", "description": "Workspace-relative or absolute path to source SimReady USD."},
+          "path": {"type": "string", "description": "Optional target project root inside workspace."},
+          "slug": {"type": "string", "description": "Optional lowercase kebab-case PDK module slug."},
+          "target_parent": {"type": "string", "description": "Project-relative PDK overlay parent directory (default: pdk-overlays)."},
+          "category": {"type": "string", "description": "Optional equipment category."},
+          "overwrite": {"type": "boolean", "description": "Overwrite existing scaffold if present (default: false)."},
+        },
+        "required": ["usd_path"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_simready_export",
+      "description": "Export a compiled SysDA routing output, Shell study, or datacenter-reference build into a SimReady-compliant OpenUSD scene package.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "source_path": {"type": "string", "description": "Workspace-relative or absolute path to compiled SysDA dir/json, Shell project, or build root."},
+          "output_dir": {"type": "string", "description": "Workspace-relative or absolute directory for exported USD bundle."},
+          "shell_project": {"type": "string", "description": "Optional companion Shell project root inside workspace."},
+          "scene_name": {"type": "string", "description": "Root USD file stem (default: station)."},
+        },
+        "required": ["source_path", "output_dir"],
+        "additionalProperties": False,
+      },
+    },
+    {
+      "name": "texsys_trace_resolve_identity",
+      "description": "Resolve any L1-L5 handle (USD prim path, IFC GUID, SVG element ID, VTU region ID, diagnostic ID, or SDL identity) back to its canonical 5-layer SSOT identity record.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Any L1-L5 handle to resolve (e.g. /World/..., svg-..., IFC GUID, VTU region ID, or SDL identity)."},
+          "path": {"type": "string", "description": "Optional project root inside workspace."},
+        },
+        "required": ["query"],
+        "additionalProperties": False,
+      },
+    },
   ]
 
 
@@ -888,6 +1044,172 @@ class TexsysMcpServer:
         run_slow_loop=bool(arguments.get("run_slow_loop", True)),
         repo_root=resolved_pdk_root,
       )
+
+    if name == "texsys_shell_evaluate":
+      from texsys.providers import load_shell_provider
+
+      shell_provider = load_shell_provider()
+      study_file = str(arguments.get("study_file") or "src/shell.study.json")
+      if bool(arguments.get("write_artifacts", False)):
+        out_dir = str(arguments.get("output_dir") or "build/shell")
+        return shell_provider.build_shell_project(target_root, study_file=study_file, output_dir=out_dir)
+      return shell_provider.evaluate_shell_project(target_root, study_file=study_file)
+
+    if name == "texsys_power_evaluate":
+      from texsys.providers import load_power_provider
+
+      power_provider = load_power_provider()
+      study_file = str(arguments.get("study_file") or "src/power.study.json")
+      run_l3 = bool(arguments.get("run_l3_fem", True))
+      if bool(arguments.get("write_artifacts", False)):
+        out_dir = str(arguments.get("output_dir") or "build/power")
+        return power_provider.build_power_project(target_root, study_file=study_file, output_dir=out_dir, run_l3_em_fem=run_l3)
+      return power_provider.evaluate_power_project(target_root, study_file=study_file, run_l3_em_fem=run_l3)
+
+    if name == "texsys_thermal_evaluate":
+      from texsys.providers import load_thermal_provider
+
+      thermal_provider = load_thermal_provider()
+      study_file = str(arguments.get("study_file") or "src/thermal.study.json")
+      run_l3_fem = bool(arguments.get("run_l3_fem", True))
+      if bool(arguments.get("write_artifacts", False)):
+        out_dir = str(arguments.get("output_dir") or "build/thermal")
+        run_l3_cfd = bool(arguments.get("run_l3_cfd", True))
+        return thermal_provider.build_thermal_project(
+          target_root, study_file=study_file, output_dir=out_dir, run_l3_fem=run_l3_fem, run_l3_cfd=run_l3_cfd
+        )
+      run_l3_cfd = bool(arguments.get("run_l3_cfd", False))
+      return thermal_provider.evaluate_thermal_project(
+        target_root, study_file=study_file, run_l3_fem=run_l3_fem, run_l3_cfd=run_l3_cfd
+      )
+
+    if name == "texsys_container_evaluate":
+      from texsys.providers import load_shell_provider
+
+      shell_provider = load_shell_provider()
+      spec_file = str(arguments.get("spec_file") or "src/container.spec.json")
+      if bool(arguments.get("write_artifacts", False)):
+        out_dir = str(arguments.get("output_dir") or "build/container-simready")
+        return shell_provider.build_container_shell_simready(target_root, spec_file=spec_file, output_dir=out_dir)
+      return shell_provider.evaluate_container_shell(target_root, spec_file=spec_file)
+
+    if name == "texsys_fire_lightning_evaluate":
+      from texsys.providers import load_fire_lightning_provider
+
+      fl_provider = load_fire_lightning_provider()
+      study_file = arguments.get("study_file")
+      if study_file:
+        return fl_provider.evaluate_fire_lightning_project(target_root, study_file=str(study_file))
+      return fl_provider.evaluate_fire_lightning_project(target_root)
+
+    if name == "texsys_seismic_nvh_evaluate":
+      from texsys.providers import load_seismic_nvh_provider
+
+      study = arguments.get("study")
+      if not isinstance(study, dict):
+        raise ProjectError("study must be a JSON object.")
+      vtu_dir_arg = arguments.get("vtu_output_dir")
+      vtu_dir: Path | None = None
+      if vtu_dir_arg:
+        cand_dir = Path(str(vtu_dir_arg)).expanduser()
+        resolved_dir = cand_dir.resolve() if cand_dir.is_absolute() else (target_root / cand_dir).resolve()
+        if not resolved_dir.is_relative_to(self.root):
+          raise ProjectError("vtu_output_dir must reside inside the MCP server workspace root.")
+        vtu_dir = resolved_dir
+      return load_seismic_nvh_provider().evaluate_seismic_nvh_suite(study, output_dir=vtu_dir)
+
+    if name == "texsys_simready_inspect":
+      from texsys.simready_adapter import inspect_simready_usd
+
+      raw_usd = str(arguments.get("usd_path") or "").strip()
+      if not raw_usd:
+        raise ProjectError("usd_path is required.")
+      cand_usd = Path(raw_usd).expanduser()
+      resolved_usd = cand_usd.resolve() if cand_usd.is_absolute() else (target_root / cand_usd).resolve()
+      if not resolved_usd.is_relative_to(self.root):
+        raise ProjectError("usd_path must reside inside the MCP server workspace root.")
+      return inspect_simready_usd(resolved_usd)
+
+    if name == "texsys_simready_project_pdk":
+      from texsys.simready_adapter import check_pdk_simready_projection, project_pdk_simready_surface
+
+      raw_mod = str(arguments.get("module_dir") or "").strip()
+      if not raw_mod:
+        raise ProjectError("module_dir is required.")
+      cand_mod = Path(raw_mod).expanduser()
+      resolved_mod = cand_mod.resolve() if cand_mod.is_absolute() else (target_root / cand_mod).resolve()
+      if not resolved_mod.is_relative_to(self.root):
+        raise ProjectError("module_dir must reside inside the MCP server workspace root.")
+      if bool(arguments.get("check_only", False)):
+        return check_pdk_simready_projection(
+          resolved_mod,
+          check_visual=arguments.get("include_visual"),
+        )
+      return project_pdk_simready_surface(
+        resolved_mod,
+        write=True,
+        include_visual=bool(arguments.get("include_visual", True)),
+        update_manifest=bool(arguments.get("update_manifest", False)),
+      )
+
+    if name == "texsys_simready_import":
+      from texsys.simready_adapter import import_simready_to_pdk_scaffold
+
+      raw_usd = str(arguments.get("usd_path") or "").strip()
+      if not raw_usd:
+        raise ProjectError("usd_path is required.")
+      cand_usd = Path(raw_usd).expanduser()
+      resolved_usd = cand_usd.resolve() if cand_usd.is_absolute() else (target_root / cand_usd).resolve()
+      if not resolved_usd.is_relative_to(self.root):
+        raise ProjectError("usd_path must reside inside the MCP server workspace root.")
+      try:
+        return import_simready_to_pdk_scaffold(
+          resolved_usd,
+          target_root,
+          slug=str(arguments["slug"]).strip() if arguments.get("slug") else None,
+          target_parent=str(arguments.get("target_parent") or "pdk-overlays"),
+          category=str(arguments["category"]).strip() if arguments.get("category") else None,
+          overwrite=bool(arguments.get("overwrite", False)),
+        )
+      except ValueError as exc:
+        raise ProjectError(str(exc)) from exc
+
+    if name == "texsys_simready_export":
+      from texsys.simready_adapter import export_project_to_simready
+
+      raw_src = str(arguments.get("source_path") or "").strip()
+      raw_out = str(arguments.get("output_dir") or "").strip()
+      if not raw_src or not raw_out:
+        raise ProjectError("source_path and output_dir are required.")
+      cand_src = Path(raw_src).expanduser()
+      cand_out = Path(raw_out).expanduser()
+      resolved_src = cand_src.resolve() if cand_src.is_absolute() else (target_root / cand_src).resolve()
+      resolved_out = cand_out.resolve() if cand_out.is_absolute() else (target_root / cand_out).resolve()
+      if not resolved_src.is_relative_to(self.root) or not resolved_out.is_relative_to(self.root):
+        raise ProjectError("source_path and output_dir must reside inside the MCP server workspace root.")
+      resolved_shell: Path | None = None
+      if arguments.get("shell_project"):
+        cand_shell = Path(str(arguments["shell_project"])).expanduser()
+        resolved_shell = cand_shell.resolve() if cand_shell.is_absolute() else (target_root / cand_shell).resolve()
+        if not resolved_shell.is_relative_to(self.root):
+          raise ProjectError("shell_project must reside inside the MCP server workspace root.")
+      return export_project_to_simready(
+        resolved_src,
+        resolved_out,
+        shell_project=resolved_shell,
+        scene_name=str(arguments.get("scene_name") or "station"),
+      )
+
+    if name == "texsys_trace_resolve_identity":
+      from texsys.cross_layer_identity import IdentityDriftError, resolve_project_identity
+
+      query = str(arguments.get("query") or "").strip()
+      if not query:
+        raise ProjectError("query is required.")
+      try:
+        return resolve_project_identity(target_root, query)
+      except (KeyError, IdentityDriftError, FileNotFoundError) as exc:
+        raise ProjectError(str(exc)) from exc
 
     raise KeyError(f"Unknown MCP tool: {name}")
 

@@ -7,6 +7,9 @@
 
 def Xform "Module"
 {
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
     def Scope "Geometry"
     {
         def Cube "Enclosure"
@@ -27,23 +30,27 @@ def Xform "Module"
             double3 xformOp:translate = (0.14, 0.78, 0.024)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
+
         def Xform "ac_in_b"
         {
             custom double3 texsys:normal = (0, 1, 0)
             double3 xformOp:translate = (0.4, 0.78, 0.024)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
+
         def Xform "dc_out"
         {
             custom double3 texsys:normal = (0, 1, 0)
             double3 xformOp:translate = (0.269, 0.78, 0.024)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
+
         def Xform "mgmt"
         {
             custom double3 texsys:normal = (0, -1, 0)
-            double3 xformOp:translate = (0.08, 0.0, 0.024)
+            double3 xformOp:translate = (0.08, 0, 0.024)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
     }
 }
+

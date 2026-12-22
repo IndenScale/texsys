@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [3.0, 0.244, 0.164],
+  "datum_ref": "DATUM-BUSWAY-CENTERLINE",
+  "parts": [
+    {
+      "id": "Main_Enclosure_Body",
+      "role": "primary-enclosure",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [3.0, 0.244, 0.14104],
+      "color": [0.22, 0.28, 0.36]
+    },
+    {
+      "id": "Termination_Chamber",
+      "role": "electrical-termination",
+      "shape": "box",
+      "origin_m": [0.01312, 0.01312, 0.14104],
+      "size_m": [2.97376, 0.21776, 0.02296],
+      "color": [0.76, 0.46, 0.16]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Epoxy-Mylar-Busbar-Insulation",
+      "role": "conductor-insulation",
+      "thickness_mm": 1.5,
+      "material": "Class-F-Polyester",
+      "combustible_class": "B1"
+    },
+    {
+      "name": "Aluminum-Housing-Earth-Shell",
+      "role": "ip55-housing-pe",
+      "thickness_mm": 2.2,
+      "material": "Al-Alloy-6063",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "schneider-canalis-ktc1600-busway-terminal-fit",
+      "description": "Mounting datum + fabrication tolerance vs terminal slot compensation",
+      "datum_ref": "DATUM-BUSWAY-CENTERLINE",
+      "contributors": [
+        {
+          "name": "Enclosure-Fab",
+          "nominal_mm": 0.0,
+          "plus_mm": 1.5,
+          "minus_mm": 1.5,
+          "category": "fabrication"
+        },
+        {
+          "name": "Terminal-Alignment",
+          "nominal_mm": 4.0,
+          "plus_mm": 1.0,
+          "minus_mm": 1.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted mounting & braided copper flex",
+        "plus_mm": 4.0,
+        "minus_mm": 4.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 8.0
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:84cd374872293ebf0fb586bbd6fc75d1d14a7abf51dc676eafb20c4e425c6ef9"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "air_in"
+        {
+            custom string aif:connectionType = "room-air"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "air_in"
+            double3 xformOp:translate = (0.219, 0, 0.044)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom string aif:connectionType = "room-air"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 1, 0)
+            custom string texsys:portName = "air_out"
+            double3 xformOp:translate = (0.219, 0.775, 0.044)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "converged_400g"
+        {
+            custom string aif:connectionType = "ethernet-400g-converged"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "converged_400g"
+            double3 xformOp:translate = (0.22, 0, 0.055)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "downlink_400g"
+        {
+            custom string aif:connectionType = "ethernet-400g-plane"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "downlink_400g"
+            double3 xformOp:translate = (0.12, 0, 0.055)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "oob_mgmt"
+        {
+            custom string aif:connectionType = "ethernet-1g-rj45"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (0, 1, 0)
+            custom string texsys:portName = "oob_mgmt"
+            double3 xformOp:translate = (0.22, 0.775, 0.025)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_a"
+        {
+            custom string aif:connectionType = "ac-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 1, 0)
+            custom string texsys:portName = "power_a"
+            double3 xformOp:translate = (0.11, 0.775, 0.044)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_b"
+        {
+            custom string aif:connectionType = "ac-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 1, 0)
+            custom string texsys:portName = "power_b"
+            double3 xformOp:translate = (0.33, 0.775, 0.044)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "uplink_800g"
+        {
+            custom string aif:connectionType = "ethernet-800g-spine"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "uplink_800g"
+            double3 xformOp:translate = (0.32, 0, 0.055)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

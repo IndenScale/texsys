@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ThermExpansionTankBuffer",
+  "components": {
+    "ThermExpansionTankBuffer": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "water_in": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "water_out": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "ASME Section VIII / ASHRAE 闭式液冷定压防汽蚀与蓄冷缓冲规范",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 860.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "ASME Section VIII / ASHRAE 闭式液冷定压防汽蚀与蓄冷缓冲规范"
+          }
+        }
+      }
+    }
+  }
+}

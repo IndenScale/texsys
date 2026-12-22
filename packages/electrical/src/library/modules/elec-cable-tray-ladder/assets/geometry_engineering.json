@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [3.0, 0.6, 0.15],
+  "datum_ref": "DATUM-TRAY-SOFFIT",
+  "parts": [
+    {
+      "id": "Ladder_Rail_And_Rungs",
+      "role": "tray-body",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [3.0, 0.6, 0.15],
+      "color": [0.6, 0.64, 0.68]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Hot-Dip-Galvanized-Coat",
+      "role": "corrosion-pe",
+      "thickness_mm": 0.085,
+      "material": "Zinc-85um",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "tray-splice-span",
+      "description": "Hanger rod centerlines vs tray splice expansion slot",
+      "datum_ref": "DATUM-TRAY-SOFFIT",
+      "contributors": [
+        {
+          "name": "Drilled-Anchor-Pitch",
+          "nominal_mm": 0.0,
+          "plus_mm": 4.0,
+          "minus_mm": 4.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted C-channel trapeze",
+        "plus_mm": 15.0,
+        "minus_mm": 15.0
+      }
+    }
+  ]
+}

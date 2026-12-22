@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:5b205926e5b122ab5dbd8c244ce508cfc89c52869b5d868292c112f2957a8390"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "water_in"
+        {
+            custom string aif:connectionType = "chilled-water"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (-1, 0, 0)
+            custom string texsys:portName = "water_in"
+            double3 xformOp:translate = (0, 0.7, 0.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "water_out"
+        {
+            custom string aif:connectionType = "chilled-water"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (1, 0, 0)
+            custom string texsys:portName = "water_out"
+            double3 xformOp:translate = (1.4, 0.7, 1.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [1.0, 1.2, 2.2],
+  "datum_ref": "DATUM-LV-ROOM-BASE",
+  "parts": [
+    {
+      "id": "ACB_Drawout_Cubicle",
+      "role": "main-switchboard",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [1.0, 1.0, 2.2],
+      "color": [0.52, 0.56, 0.62]
+    },
+    {
+      "id": "Rear_Cable_Alley",
+      "role": "termination-alley",
+      "shape": "box",
+      "origin_m": [0.0, 1.0, 0.0],
+      "size_m": [1.0, 0.2, 2.2],
+      "color": [0.38, 0.42, 0.48]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Form4b-Galvanized-Barriers",
+      "role": "compartmentation",
+      "thickness_mm": 2.0,
+      "material": "Galvanized-Steel",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "msb-busduct-throat",
+      "description": "Cabinet top busway throat vs overhead busduct feeder flange",
+      "datum_ref": "DATUM-LV-ROOM-BASE",
+      "contributors": [
+        {
+          "name": "Lineup-Tolerance",
+          "nominal_mm": 0.0,
+          "plus_mm": 3.0,
+          "minus_mm": 3.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Flexible copper throat links",
+        "plus_mm": 8.0,
+        "minus_mm": 8.0
+      }
+    }
+  ]
+}

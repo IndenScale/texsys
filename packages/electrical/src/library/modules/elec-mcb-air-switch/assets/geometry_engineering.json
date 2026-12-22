@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.072, 0.076, 0.095],
+  "datum_ref": "DATUM-DIN-RAIL-35MM",
+  "parts": [
+    {
+      "id": "Molded_Housing",
+      "role": "insulation-body",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.072, 0.076, 0.095],
+      "color": [0.88, 0.9, 0.94]
+    }
+  ],
+  "layers": [
+    {
+      "name": "PA66-GF-FlameRetardant-Case",
+      "role": "arc-housing",
+      "thickness_mm": 2.5,
+      "material": "PA66-V0",
+      "combustible_class": "V0"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "din-rail-pitch",
+      "description": "18mm pole pitch stackup vs DIN rail comb busbar",
+      "datum_ref": "DATUM-DIN-RAIL-35MM",
+      "contributors": [
+        {
+          "name": "Housing-Molding",
+          "nominal_mm": 0.0,
+          "plus_mm": 0.3,
+          "minus_mm": 0.3,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Spring DIN clip float",
+        "plus_mm": 1.0,
+        "minus_mm": 1.0
+      }
+    }
+  ]
+}

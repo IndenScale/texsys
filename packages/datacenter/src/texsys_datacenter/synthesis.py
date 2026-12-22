@@ -2222,10 +2222,32 @@ def write_dual_loop_deliverables(
 
 def get_synthesis_provider() -> Any:
   from texsys.providers import make_provider_namespace
+  from texsys_datacenter.cosim import (
+    AidcPlantConfig,
+    CduGreyBoxSpec,
+    DynamicScenario,
+    run_aidc_cosim_scenario,
+  )
+  from texsys_datacenter.pex import run_full_loop_pex
+  from texsys_datacenter.pnr import (
+    BeamAwareRouteRequest,
+    FirePartitionWall,
+    StructuralBeam,
+    route_beam_aware_3d,
+  )
 
   return make_provider_namespace(
     parse_synthesis_intent=parse_synthesis_intent,
     run_dual_loop_synthesis=run_dual_loop_synthesis,
     write_dual_loop_deliverables=write_dual_loop_deliverables,
     evaluate_candidate=evaluate_candidate,
+    run_full_loop_pex=run_full_loop_pex,
+    route_beam_aware_3d=route_beam_aware_3d,
+    BeamAwareRouteRequest=BeamAwareRouteRequest,
+    FirePartitionWall=FirePartitionWall,
+    StructuralBeam=StructuralBeam,
+    AidcPlantConfig=AidcPlantConfig,
+    CduGreyBoxSpec=CduGreyBoxSpec,
+    DynamicScenario=DynamicScenario,
+    run_aidc_cosim_scenario=run_aidc_cosim_scenario,
   )

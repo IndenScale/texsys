@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [3.6, 2.8, 0.3],
+  "datum_ref": "DATUM-OIL-PIT-TOP-GRATING",
+  "parts": [
+    {
+      "id": "HDG_Steel_Bar_Grating",
+      "role": "support-grid",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [3.6, 2.8, 0.04],
+      "color": [0.45, 0.48, 0.52]
+    },
+    {
+      "id": "Washed_River_Pebble_Bed",
+      "role": "flame-quench-layer",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.04],
+      "size_m": [3.6, 2.8, 0.26],
+      "color": [0.58, 0.54, 0.48]
+    }
+  ],
+  "layers": [
+    {
+      "name": "HDG-Steel-Grating",
+      "role": "support",
+      "thickness_mm": 40.0,
+      "material": "Q235B-HDG-Bar40x5",
+      "combustible_class": "A"
+    },
+    {
+      "name": "Washed-River-Pebble-50-80mm",
+      "role": "oil-flame-quench",
+      "thickness_mm": 260.0,
+      "material": "Siliceous-Cobble",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "pebble-bed-thickness",
+      "description": "Grating flatness + stone grading spread vs >=250mm code floor",
+      "datum_ref": "DATUM-OIL-PIT-TOP-GRATING",
+      "contributors": [
+        {
+          "name": "Manual-Screed",
+          "nominal_mm": 0.0,
+          "plus_mm": 15.0,
+          "minus_mm": 10.0,
+          "category": "civil"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Over-fill screeding +10mm",
+        "plus_mm": 20.0,
+        "minus_mm": 10.0
+      }
+    }
+  ]
+}

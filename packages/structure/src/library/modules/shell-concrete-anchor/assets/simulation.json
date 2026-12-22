@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-concrete-anchor-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [0.1, 0.1, 0.18]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "unit_mass_kg": 1.6
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-concrete-anchor-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [0.1, 0.1, 0.18]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-concrete-anchor-l2-coupled-shell",
+      "assumptions": ["校核混凝土边距折减、开裂混凝土锥体拔出与拉剪 5/3 次方组合"],
+      "validity_bounds": {
+        "envelope_m": [0.1, 0.1, 0.18]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-concrete-anchor-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [0.1, 0.1, 0.18]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "Concrete CDP + cohesive bond-slip",
+        "mesh_size_mm": 10.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "耐高温环氧结构植筋胶",
+      "role": "adhesive-filler",
+      "material": "ETA C2 抗震认证注射式环氧胶",
+      "physical_params": {
+        "bond_strength_mpa": 12.0,
+        "max_service_temp_c": 80.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.5,
+    "combustible_class": "A(机械后扩底)/B1(植筋胶)",
+    "standard": "ACI 318 §17 / EOTA TR 020"
+  }
+}

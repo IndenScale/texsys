@@ -83,5 +83,5 @@ texsys diagnostics --format sarif -o build/texsys.sarif -p .
 
 ## 下一步
 
-- 了解 `0/1/2/3` 四态退出码与完整状态词典：[退出码、参数状态与证据速查](/docs/reference/exit-codes)
+- 了解 `0/1/2/3` 退出码与完整状态词典：[退出码、参数状态与证据速查](/docs/reference/exit-codes)
 - 看一个从零到有亲手触发 `L005` 并修好的完整实战：[10 分钟交互式实操教程](/docs/get-started/tutorial)

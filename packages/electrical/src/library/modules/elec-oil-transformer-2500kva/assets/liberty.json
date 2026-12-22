@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "oil-tx-2500kva-s13",
+  "state": "calibrated-reference",
+  "source": "IEC 60076-1 / GB 20052 2500 kVA oil-immersed transformer loss & hotspot envelope",
+  "uncertainty_pct": 2.5,
+  "operating_envelope": {
+    "sn_kva": 2500.0,
+    "max_top_oil_c": 95.0
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [0.25, 0.5, 0.75, 1.0]
+    },
+    {
+      "name": "ambient_c",
+      "unit": "degC",
+      "values": [20.0, 30.0, 40.0]
+    }
+  ],
+  "outputs": {
+    "total_loss_kw": {
+      "unit": "kW",
+      "min_bound": 0.0,
+      "values": [
+        [3.775, 3.85, 3.92],
+        [7.9, 8.05, 8.2],
+        [14.775, 15.05, 15.35],
+        [24.4, 24.85, 25.35]
+      ]
+    },
+    "efficiency": {
+      "unit": "1",
+      "min_bound": 0.9,
+      "max_bound": 1.0,
+      "values": [
+        [0.9936, 0.9935, 0.9934],
+        [0.9934, 0.9933, 0.9931],
+        [0.9918, 0.9916, 0.9914],
+        [0.9899, 0.9897, 0.9895]
+      ]
+    }
+  }
+}

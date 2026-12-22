@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:d3904ac75f5fdf807ed0b1640f12d91277481b15d4bc2f19de3d830ecdb64389"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "finished_surface"
+        {
+            custom string aif:connectionType = "waterproof-top"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "finished_surface"
+            double3 xformOp:translate = (1, 1, 0.062)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "substrate_bond"
+        {
+            custom string aif:connectionType = "slab-surface"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 0, -1)
+            custom string texsys:portName = "substrate_bond"
+            double3 xformOp:translate = (1, 1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

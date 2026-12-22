@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [3.6, 2.8, 0.55],
+  "datum_ref": "DATUM-SUB-YARD-PAD",
+  "parts": [
+    {
+      "id": "Impermeable_RC_Bottom_Slab",
+      "role": "containment-floor",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [3.6, 2.8, 0.15],
+      "color": [0.55, 0.56, 0.58]
+    },
+    {
+      "id": "Containment_Curb_Walls",
+      "role": "containment-wall",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.15],
+      "size_m": [3.6, 2.8, 0.4],
+      "color": [0.52, 0.54, 0.56]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Oil-Resistant-Epoxy-Lining",
+      "role": "chemical-seal",
+      "thickness_mm": 2.5,
+      "material": "Phenolic-Epoxy",
+      "combustible_class": "A"
+    },
+    {
+      "name": "C40-P8-Waterproof-Concrete",
+      "role": "structural-pit",
+      "thickness_mm": 150.0,
+      "material": "Concrete-C40-P8",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "oil-pit-volume-tolerance",
+      "description": "Formwork & epoxy lining thickness tolerance",
+      "datum_ref": "DATUM-SUB-YARD-PAD",
+      "contributors": [
+        {
+          "name": "RC-Formwork",
+          "nominal_mm": 0.0,
+          "plus_mm": 8.0,
+          "minus_mm": 5.0,
+          "category": "civil"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Freeboard height +50mm",
+        "plus_mm": 50.0,
+        "minus_mm": 20.0
+      }
+    }
+  ]
+}

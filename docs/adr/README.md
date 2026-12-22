@@ -2,7 +2,7 @@
 
 架构决策记录（ADR）仅保留对**无界面工程内核、领域模型（SDL／SysDA）、数据与几何底座、跨宿主协议、评测与防作弊契约、安全与包治理边界**具有长期、不可替代约束的核心决策。
 
-> 本目录已收敛至最小必要集合（14 项核心 ADR）。历史过渡切片、工具链细节与 UI/UX 细则已统一收口至 `spec/`（含 `spec/studio/`），历史原文可从 Git 提交记录查阅。
+> 本目录已收敛至最小必要集合（13 项核心 ADR）。历史过渡切片、工具链细节与 UI/UX 细则已统一收口至 `spec/`（含 `spec/studio/`），历史原文可从 Git 提交记录查阅。
 
 ## 与现行规范的分工
 
@@ -27,7 +27,6 @@
 | [0039](0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md) | 面向所有大型工业综合体的通用 SysDA 范式与近期 AIDC 聚焦边界           | 已接受         |
 | [0040](0040-declarative-fsm-and-hierarchical-control-contracts.md)          | 声明式设备状态机、分层控制策略契约与多速率混合联仿                    | 已接受         |
 | [0041](0041-declarative-signoff-decks-and-immutable-attestation-bundles.md) | 声明式签核规约与不可变签核卷宗契约                                    | 已接受         |
-| [0042](0042-strict-ssot-derivation-and-anti-self-report-verification.md)    | 严格单一事实来源派生与防自报输入校验契约                              | 已接受         |
 | [0045](0045-harbor-terminal-bench-eval-environment.md)                      | Harbor / Terminal-Bench 无界面评测环境与防作弊裁判契约                | 已接受         |
 
 新决策从 [模板](TEMPLATE.md) 开始，编号递增且不复用旧号。

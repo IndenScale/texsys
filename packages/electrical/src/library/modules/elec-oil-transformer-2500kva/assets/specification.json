@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "S13-M-2500KVA-10-0.4",
+  "basis": "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范",
+  "envelope_m": [2.4, 1.65, 2.25],
+  "mass_kg": 5850.0,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "mv_in": {
+      "position_m": [0.45, 0.825, 2.25],
+      "normal": [0, 0, 1],
+      "spec": "10kV porcelain MV bushings (ABC)"
+    },
+    "lv_out": {
+      "position_m": [1.95, 0.825, 2.25],
+      "normal": [0, 0, 1],
+      "spec": "0.4kV 3600A copper flag terminals"
+    }
+  },
+  "properties": {
+    "category": "oil-transformer",
+    "sn_kva": 2500.0,
+    "oil_volume_m3": 1.45,
+    "uk_pct": 6.0,
+    "p0_kw": 2.4,
+    "pk_kw": 22.0
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

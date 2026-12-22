@@ -1,0 +1,76 @@
+{
+  "components": {
+    "AidcPowerSubstation": {
+      "instances": {
+        "AcbBreaker": {
+          "component": "ElecBreakerAcbMccb"
+        },
+        "ArcQuencher": {
+          "component": "ElecArcChuteQuencher"
+        },
+        "Busbar": {
+          "component": "ElecShapedCopperBusbar"
+        },
+        "BusbarLap": {
+          "component": "ElecBusbarLapJoint"
+        },
+        "CableTray": {
+          "component": "ElecCableTrayLadder"
+        },
+        "DryTransformer": {
+          "component": "SchneiderTrihal2500KvaTransformer"
+        },
+        "InsulationFirestop": {
+          "component": "ElecInsulationFirestop"
+        },
+        "LvSwitchboard": {
+          "component": "ElecLvSwitchboardMsb"
+        },
+        "McbSwitch": {
+          "component": "ElecMcbAirSwitch"
+        },
+        "MvSwitchgear": {
+          "component": "ElecMvSwitchgear10kv"
+        },
+        "OilTransformer": {
+          "component": "ElecOilTransformer2500kva"
+        },
+        "OilTrench": {
+          "component": "ElecOilContainmentTrench"
+        },
+        "Orv3PowerShelf": {
+          "component": "OcpOrv3HprV2PowerShelf72Kw"
+        },
+        "PebbleBed": {
+          "component": "ElecTransformerPebbleBed"
+        },
+        "PowerCable": {
+          "component": "ElecPowerCableXlpe"
+        },
+        "QuickTap": {
+          "component": "ElecQuickConnectorTap"
+        }
+      }
+    }
+  },
+  "imports": {
+    "ElecArcChuteQuencher": "@electrical/library/modules/elec-arc-chute-quencher/elec-arc-chute-quencher.sdl.json",
+    "ElecBreakerAcbMccb": "@electrical/library/modules/elec-breaker-acb-mccb/elec-breaker-acb-mccb.sdl.json",
+    "ElecBusbarLapJoint": "@electrical/library/modules/elec-busbar-lap-joint/elec-busbar-lap-joint.sdl.json",
+    "ElecCableTrayLadder": "@electrical/library/modules/elec-cable-tray-ladder/elec-cable-tray-ladder.sdl.json",
+    "ElecInsulationFirestop": "@electrical/library/modules/elec-insulation-firestop/elec-insulation-firestop.sdl.json",
+    "ElecLvSwitchboardMsb": "@electrical/library/modules/elec-lv-switchboard-msb/elec-lv-switchboard-msb.sdl.json",
+    "ElecMcbAirSwitch": "@electrical/library/modules/elec-mcb-air-switch/elec-mcb-air-switch.sdl.json",
+    "ElecMvSwitchgear10kv": "@electrical/library/modules/elec-mv-switchgear-10kv/elec-mv-switchgear-10kv.sdl.json",
+    "ElecOilContainmentTrench": "@electrical/library/modules/elec-oil-containment-trench/elec-oil-containment-trench.sdl.json",
+    "ElecOilTransformer2500kva": "@electrical/library/modules/elec-oil-transformer-2500kva/elec-oil-transformer-2500kva.sdl.json",
+    "ElecPowerCableXlpe": "@electrical/library/modules/elec-power-cable-xlpe/elec-power-cable-xlpe.sdl.json",
+    "ElecQuickConnectorTap": "@electrical/library/modules/elec-quick-connector-tap/elec-quick-connector-tap.sdl.json",
+    "ElecShapedCopperBusbar": "@electrical/library/modules/elec-shaped-copper-busbar/elec-shaped-copper-busbar.sdl.json",
+    "ElecTransformerPebbleBed": "@electrical/library/modules/elec-transformer-pebble-bed/elec-transformer-pebble-bed.sdl.json",
+    "OcpOrv3HprV2PowerShelf72Kw": "@ocp-pdk/library/modules/orv3-hpr-v2-power-shelf-72kw/orv3-hpr-v2-power-shelf-72kw.sdl.json",
+    "SchneiderTrihal2500KvaTransformer": "@aidc-vendor-pdk/library/modules/schneider-trihal-2500kva-transformer/schneider-trihal-2500kva-transformer.sdl.json"
+  },
+  "root": "AidcPowerSubstation",
+  "schema_version": 2
+}

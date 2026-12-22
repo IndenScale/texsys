@@ -1,0 +1,88 @@
+schema_version = 1
+name = "2.5MW 绝热喷淋/干式冷却器 (EC 风机阵列 + 铜管铝翅片)"
+version = "0.1.0"
+entry = "therm-dry-cooler-adiabatic.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+fidelity = "Engineering B-rep parts, insulation/anti-condensation layers, and 1D tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+fidelity = "L0-L3 CoolProp/pandapipes/NGSolve/OpenFOAM thermal-hydraulic simulation contract"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/therm-dry-cooler-adiabatic_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/therm-dry-cooler-adiabatic_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+fidelity = "Thermal/hydraulic schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+fidelity = "Calibrated envelope, wetted material, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+fidelity = "Steady-state thermal/hydraulic behavioral parameters"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+fidelity = "Calibrated 2D thermal/COP/effectiveness lookup table"
+
+[port_bindings.fws_in]
+geometry = "/Module/Ports/fws_in"
+symbol = "port-fws_in"
+
+[port_bindings.fws_out]
+geometry = "/Module/Ports/fws_out"
+symbol = "port-fws_out"
+
+[port_bindings.makeup_water]
+geometry = "/Module/Ports/makeup_water"
+symbol = "port-makeup_water"

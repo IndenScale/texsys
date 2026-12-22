@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ThermUqdQuickDisconnect",
+  "components": {
+    "ThermUqdQuickDisconnect": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "male_in": {
+          "direction": "in",
+          "kind": "liquid-coolant",
+          "max_connections": 1
+        },
+        "female_out": {
+          "direction": "out",
+          "kind": "liquid-coolant",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "OCP Universal Quick Disconnect (UQD04) / BMQC 流体快插规范",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 0.24,
+            "unit": "kg",
+            "state": "known",
+            "source": "OCP Universal Quick Disconnect (UQD04) / BMQC 流体快插规范"
+          }
+        }
+      }
+    }
+  }
+}

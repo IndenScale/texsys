@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Shell-Structure"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Structure-PDK"
+    custom string aif:core:modelNumber = "shell-masonry-wall"
+    custom float3 aif:core:overallGeometryDimensions = (3000, 200, 4000)
+    custom float aif:core:weight = 100
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:combustibleClass = "A"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 3
+    custom string aif:spec:ifcClass = "IfcWall"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:d64a7326ac1da1398e9d90d1c87adec247656b461b8a1221f8d412776c6dd087"
+}
+

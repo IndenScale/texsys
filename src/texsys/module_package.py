@@ -8,9 +8,10 @@ from texsys.library import LibraryEntry
 
 MODULE_MANIFEST = "module.toml"
 ASSET_KINDS = {
-  "behavior", "control-graph", "evidence", "fmu", "fsm", "geometry", "liberty",
-  "material", "mesh", "mpc-spec", "plan", "render-scene", "specification",
-  "symbol", "texture",
+  "behavior", "connection-points", "control-graph", "engineering-geometry", "evidence",
+  "fire-rating", "fmu", "fsm", "geometry", "liberty", "material", "mesh", "mpc-spec",
+  "payload", "plan", "properties", "protection-curve", "render-scene", "simulation",
+  "specification", "symbol", "texture", "tolerance", "visual",
 }
 
 

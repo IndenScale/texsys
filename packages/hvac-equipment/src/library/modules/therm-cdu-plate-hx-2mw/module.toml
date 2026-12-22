@@ -1,0 +1,92 @@
+schema_version = 1
+name = "2MW 液-液板式换热 CDU (双变频泵 + SS316L 钎焊板换)"
+version = "0.1.0"
+entry = "therm-cdu-plate-hx-2mw.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+fidelity = "Engineering B-rep parts, insulation/anti-condensation layers, and 1D tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+fidelity = "L0-L3 CoolProp/pandapipes/NGSolve/OpenFOAM thermal-hydraulic simulation contract"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/therm-cdu-plate-hx-2mw_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/therm-cdu-plate-hx-2mw_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+fidelity = "Thermal/hydraulic schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+fidelity = "Calibrated envelope, wetted material, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+fidelity = "Steady-state thermal/hydraulic behavioral parameters"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+fidelity = "Calibrated 2D thermal/COP/effectiveness lookup table"
+
+[port_bindings.fws_in]
+geometry = "/Module/Ports/fws_in"
+symbol = "port-fws_in"
+
+[port_bindings.fws_out]
+geometry = "/Module/Ports/fws_out"
+symbol = "port-fws_out"
+
+[port_bindings.tcs_return]
+geometry = "/Module/Ports/tcs_return"
+symbol = "port-tcs_return"
+
+[port_bindings.tcs_supply]
+geometry = "/Module/Ports/tcs_supply"
+symbol = "port-tcs_supply"

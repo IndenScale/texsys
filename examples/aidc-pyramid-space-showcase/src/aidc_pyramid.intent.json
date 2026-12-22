@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "project_name": "aidc-pyramid-space-showcase",
+  "hall": {
+    "shell_usd": "examples/steel-hall-simready-shell/build/simready-shell/aidc-steel-hall-36x24x9/aidc-steel-hall-36x24x9.usda",
+    "length_m": 36.0,
+    "width_m": 24.0,
+    "slab_soffit_z_m": 5.4,
+    "primary_beam_depth_m": 0.7,
+    "secondary_beam_depth_m": 0.45
+  },
+  "thermal": {
+    "it_load_mw": 3.24,
+    "rack_count": 24,
+    "rack_kw": 135.0,
+    "outage_duration_s": 10.0,
+    "max_coldplate_tj_c": 85.0,
+    "min_chf_margin": 1.0
+  },
+  "hydraulics": {
+    "max_moc_pressure_kpa_g": 1600.0,
+    "valve_slam_time_s": 0.08
+  },
+  "electrical": {
+    "busbar_rated_current_a": 1580.0,
+    "max_busbar_hotspot_c": 95.0,
+    "min_tcc_selectivity_s": 0.15
+  }
+}

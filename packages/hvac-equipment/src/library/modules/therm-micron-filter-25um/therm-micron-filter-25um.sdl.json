@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ThermMicronFilter25um",
+  "components": {
+    "ThermMicronFilter25um": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "fluid_in": {
+          "direction": "in",
+          "kind": "liquid-coolant",
+          "max_connections": 1
+        },
+        "fluid_out": {
+          "direction": "out",
+          "kind": "liquid-coolant",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 24.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范"
+          }
+        }
+      }
+    }
+  }
+}

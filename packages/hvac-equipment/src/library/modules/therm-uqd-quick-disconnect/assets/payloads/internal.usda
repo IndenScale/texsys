@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
+    def Scope "InternalParts"
+    {
+        def Cube "SS316L_Valve_Body"
+        {
+            color3f[] primvars:displayColor = [(0.76, 0.78, 0.82)]
+            double size = 1
+            custom string texsys:partRole = "valve-coupler"
+            double3 xformOp:scale = (0.095, 0.032, 0.032)
+            double3 xformOp:translate = (0.0475, 0.016, 0.016)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

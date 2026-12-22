@@ -495,7 +495,35 @@ class BvhIndex:
     return best
 
 
-def extract_usd_primitives(usd_path: Path | str) -> tuple[SpatialPrimitive, ...]:
+def _has_promo_provenance(prim: Any) -> bool:
+  rep_attr = prim.GetAttribute("texsys:representation")
+  eng_attr = prim.GetAttribute("texsys:engineeringValid")
+  rep_val = rep_attr.Get() if rep_attr and rep_attr.IsValid() else None
+  eng_val = eng_attr.Get() if eng_attr and eng_attr.IsValid() else None
+  return rep_val == "promo_mesh" or eng_val is False
+
+
+def _is_guide_prim_or_ancestor(prim: Any) -> bool:
+  cur = prim
+  while cur and cur.IsValid() and not cur.IsPseudoRoot():
+    p_attr = cur.GetAttribute("purpose")
+    if p_attr and p_attr.IsValid() and p_attr.Get() == "guide":
+      return True
+    cur = cur.GetParent()
+  return False
+
+
+def _assert_engineering_provenance(prim: Any) -> None:
+  cur = prim
+  while cur and cur.IsValid() and not cur.IsPseudoRoot():
+    if _has_promo_provenance(cur):
+      raise ValueError(
+        "BREP-PROVENANCE-MISMATCH: promo_mesh / engineeringValid=false USD assets cannot enter engineering BVH collision extraction."
+      )
+    cur = cur.GetParent()
+
+
+def extract_usd_primitives(usd_path: Path | str, *, allow_promo_mesh: bool = False) -> tuple[SpatialPrimitive, ...]:
   """Extract ObbPrimitive, CylinderSegmentPrimitive, and Mesh bounds from an OpenUSD stage."""
   from pxr import Gf, Usd, UsdGeom
 
@@ -503,6 +531,12 @@ def extract_usd_primitives(usd_path: Path | str) -> tuple[SpatialPrimitive, ...]
   if not path.is_file():
     raise FileNotFoundError(f"USD scene not found: {path}")
   stage = Usd.Stage.Open(str(path))
+  if not allow_promo_mesh:
+    default_prim = stage.GetDefaultPrim()
+    if default_prim and default_prim.IsValid() and _has_promo_provenance(default_prim):
+      raise ValueError(
+        "BREP-PROVENANCE-MISMATCH: promo_mesh / engineeringValid=false USD assets cannot enter engineering BVH collision extraction."
+      )
   xform_cache = UsdGeom.XformCache(Usd.TimeCode.Default())
   bbox_cache = UsdGeom.BBoxCache(Usd.TimeCode.Default(), ["default"])
   primitives: list[SpatialPrimitive] = []
@@ -510,6 +544,21 @@ def extract_usd_primitives(usd_path: Path | str) -> tuple[SpatialPrimitive, ...]
   for prim in stage.Traverse():
     if not prim.IsActive():
       continue
+    if _is_guide_prim_or_ancestor(prim):
+      continue
+    if not allow_promo_mesh and _has_promo_provenance(prim):
+      raise ValueError(
+        "BREP-PROVENANCE-MISMATCH: promo_mesh / engineeringValid=false USD assets cannot enter engineering BVH collision extraction."
+      )
+    if not (
+      prim.IsA(UsdGeom.Cube)
+      or prim.IsA(UsdGeom.Cylinder)
+      or prim.IsA(UsdGeom.Capsule)
+      or prim.IsA(UsdGeom.Mesh)
+    ):
+      continue
+    if not allow_promo_mesh:
+      _assert_engineering_provenance(prim)
     ident_attr = prim.GetAttribute("texsys:identity")
     cat_attr = prim.GetAttribute("texsys:category")
     prim_id = str(ident_attr.Get()) if ident_attr and ident_attr.HasValue() else str(prim.GetPath())

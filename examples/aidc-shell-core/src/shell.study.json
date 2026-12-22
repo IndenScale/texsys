@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "project_name": "aidc-shell-core",
+  "bay_count": 4,
+  "modules": [
+    "shell-steel-frame",
+    "shell-rc-structure",
+    "shell-masonry-wall",
+    "shell-waterproofing-coating",
+    "shell-dry-hung-aluminum",
+    "shell-suspension-rod",
+    "shell-mep-hanger",
+    "shell-concrete-anchor",
+    "shell-elevated-steel-grid",
+    "shell-antistatic-floor"
+  ],
+  "geometry_layout": {
+    "story_height_m": 6.0,
+    "required_hall_clear_height_m": 3.6,
+    "required_underfloor_clear_m": 0.6,
+    "allowed_contact_pairs": [],
+    "entities": [
+      {
+        "id": "RC_Base_Slab",
+        "shell_category": "rc-structure",
+        "representation": "engineering_brep",
+        "origin_m": [0.0, 0.0, -0.25],
+        "size_m": [24.0, 18.0, 0.25],
+        "material_layers": [
+          { "material": "C40-Reinforced-Concrete", "thickness_mm": 215.0 },
+          { "material": "CGM1-NonShrink-Grout-Filler", "thickness_mm": 35.0 }
+        ]
+      },
+      {
+        "id": "WP_System_Layer",
+        "shell_category": "waterproofing-coating",
+        "representation": "engineering_brep",
+        "origin_m": [0.0, 0.0, 0.002],
+        "size_m": [24.0, 18.0, 0.062],
+        "material_layers": [
+          { "material": "Cement-Mortar-Screed", "thickness_mm": 20.0 },
+          { "material": "PU-JS-Waterproof-Membrane", "thickness_mm": 2.0 },
+          { "material": "C20-Fine-Concrete-Protection", "thickness_mm": 40.0 }
+        ]
+      },
+      {
+        "id": "Elevated_Steel_Grid",
+        "shell_category": "elevated-steel-grid",
+        "representation": "engineering_brep",
+        "origin_m": [0.5, 0.5, 0.066],
+        "size_m": [23.0, 17.0, 0.734]
+      },
+      {
+        "id": "Antistatic_Floor_Panels",
+        "shell_category": "antistatic-floor",
+        "representation": "engineering_brep",
+        "origin_m": [0.5, 0.5, 0.802],
+        "size_m": [23.0, 17.0, 0.04],
+        "material_layers": [
+          { "material": "Calcium-Sulfate-Steel-Core", "thickness_mm": 38.0 },
+          { "material": "Antistatic-HPL-Topping", "thickness_mm": 2.0 }
+        ]
+      },
+      {
+        "id": "Masonry_Firewall_North",
+        "shell_category": "masonry-wall",
+        "representation": "engineering_brep",
+        "origin_m": [18.0, 0.5, 0.845],
+        "size_m": [0.2, 17.0, 4.0],
+        "material_layers": [
+          { "material": "ALC-Block-M7.5-Mortar", "thickness_mm": 175.0 },
+          { "material": "Flexible-Firestop-Filler", "thickness_mm": 25.0 }
+        ]
+      },
+      {
+        "id": "MEP_Hanger_Rack_A",
+        "shell_category": "mep-hanger",
+        "representation": "engineering_brep",
+        "origin_m": [2.0, 4.0, 4.9],
+        "size_m": [15.5, 0.16, 0.5],
+        "material_layers": [
+          { "material": "Galv-C-Channel-41x82", "thickness_mm": 82.0 },
+          { "material": "PIR-Insulated-Pipe-Shoe", "thickness_mm": 50.0 }
+        ]
+      },
+      {
+        "id": "Suspension_Rod_A1",
+        "shell_category": "suspension-rod",
+        "representation": "engineering_brep",
+        "origin_m": [2.1, 4.05, 5.402],
+        "size_m": [0.06, 0.06, 0.07]
+      },
+      {
+        "id": "Concrete_Anchor_A1",
+        "shell_category": "concrete-anchor",
+        "representation": "engineering_brep",
+        "origin_m": [2.05, 4.35, 5.5],
+        "size_m": [0.16, 0.16, 0.18]
+      },
+      {
+        "id": "Steel_Fireproof_Coat_Bay1",
+        "shell_category": "steel-frame",
+        "representation": "engineering_brep",
+        "origin_m": [0.45, 0.075, 5.475],
+        "size_m": [23.1, 0.25, 0.025]
+      },
+      {
+        "id": "Steel_Main_Beam_Bay1",
+        "shell_category": "steel-frame",
+        "representation": "engineering_brep",
+        "origin_m": [0.45, 0.1, 5.502],
+        "size_m": [23.1, 0.2, 0.498]
+      },
+      {
+        "id": "Steel_Column_A1",
+        "shell_category": "steel-column",
+        "representation": "engineering_brep",
+        "origin_m": [0.0, 0.0, 0.066],
+        "size_m": [0.4, 0.4, 5.434]
+      },
+      {
+        "id": "Dry_Hung_Aluminum_North",
+        "shell_category": "dry-hung-aluminum",
+        "representation": "engineering_brep",
+        "origin_m": [0.0, 18.02, 0.002],
+        "size_m": [24.0, 0.18, 5.998],
+        "material_layers": [
+          { "material": "Class-A-Hydrophobic-Rockwool", "thickness_mm": 80.0 },
+          { "material": "Galvanized-Mullion-Cavity", "thickness_mm": 97.0 },
+          { "material": "Fluorocarbon-Aluminum-Panel", "thickness_mm": 3.0 }
+        ]
+      }
+    ]
+  },
+  "tolerance_chains": [
+    {
+      "chain_id": "cladding_dry_hung_chain",
+      "description": "主体土建外缘+预埋件+龙骨铝板偏差 vs 干挂长圆孔角码调节量",
+      "datum_ref": "BUILDING-PERIMETER-GRID",
+      "contributors": [
+        {
+          "name": "土建柱梁外缘垂直度偏差",
+          "nominal_mm": 0.0,
+          "plus_mm": 12.0,
+          "minus_mm": 12.0,
+          "category": "civil"
+        },
+        {
+          "name": "预埋铁件定位偏差",
+          "nominal_mm": 0.0,
+          "plus_mm": 6.0,
+          "minus_mm": 6.0,
+          "category": "embed"
+        },
+        {
+          "name": "镀锌龙骨与铝板加工公差",
+          "nominal_mm": 0.0,
+          "plus_mm": 3.0,
+          "minus_mm": 3.0,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "L 型镀锌转接角码三向长圆调节孔",
+        "plus_mm": 25.0,
+        "minus_mm": 25.0
+      }
+    },
+    {
+      "chain_id": "raised_floor_elevation_chain",
+      "description": "楼板平整度+防水找平保护层+钢架与地板厚度偏差 vs 支腿调平丝杆行程",
+      "datum_ref": "FFL-SLAB-DATUM",
+      "contributors": [
+        {
+          "name": "现浇楼板顶面平整度偏差",
+          "nominal_mm": 0.0,
+          "plus_mm": 10.0,
+          "minus_mm": 10.0,
+          "category": "civil"
+        },
+        {
+          "name": "找平与细石保护层施工厚差",
+          "nominal_mm": 0.0,
+          "plus_mm": 8.0,
+          "minus_mm": 8.0,
+          "category": "screed"
+        },
+        {
+          "name": "架空钢架与防静电地板厚差",
+          "nominal_mm": 0.0,
+          "plus_mm": 3.0,
+          "minus_mm": 3.0,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "重载可调支腿 M20 丝杆调节行程",
+        "plus_mm": 30.0,
+        "minus_mm": 30.0
+      }
+    },
+    {
+      "chain_id": "steel_base_anchor_grout_chain",
+      "description": "独立基础标高与地脚螺栓偏移 vs 二次灌浆层与底板长圆孔补偿",
+      "datum_ref": "FOUNDATION-TOP-DATUM",
+      "contributors": [
+        {
+          "name": "混凝土基础顶面标高偏差",
+          "nominal_mm": 0.0,
+          "plus_mm": 10.0,
+          "minus_mm": 10.0,
+          "category": "civil"
+        },
+        {
+          "name": "钢柱下料与端板焊接收缩偏差",
+          "nominal_mm": 0.0,
+          "plus_mm": 4.0,
+          "minus_mm": 4.0,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "CGM-1 高强无收缩二次灌浆调平层 (20-60 mm)",
+        "plus_mm": 20.0,
+        "minus_mm": 15.0
+      }
+    }
+  ],
+  "steel_frame": {
+    "beam_span_m": 6.0,
+    "column_height_m": 6.0,
+    "beam_depth_m": 0.5,
+    "beam_ix_cm4": 47800.0,
+    "beam_wx_cm3": 1910.0,
+    "beam_area_cm2": 114.2,
+    "column_ix_cm4": 66600.0,
+    "column_area_cm2": 218.7,
+    "yield_strength_mpa": 345.0,
+    "dead_load_kn_m": 18.0,
+    "live_load_kn_m": 8.0,
+    "connection_bolt_count": 6,
+    "bolt_shear_capacity_kn": 135.0,
+    "required_fire_hours": 2.0,
+    "section_factor_ap_v_per_m": 135.0,
+    "fireproofing_thickness_mm": 25.0,
+    "fireproofing_lambda_w_mk": 0.12,
+    "critical_steel_temp_c": 540.0,
+    "estimated_steel_kg_m2": 52.0
+  },
+  "rc_structure": {
+    "cover_mm": 35.0,
+    "required_fire_cover_mm": 30.0,
+    "column_axial_ratio": 0.55,
+    "max_axial_ratio": 0.75,
+    "grout_bearing_load_kn": 680.0,
+    "grout_pad_area_m2": 0.36,
+    "grout_compressive_mpa": 60.0,
+    "estimated_concrete_m3_m2": 0.25
+  },
+  "masonry_wall": {
+    "area_m2": 144.0,
+    "height_m": 4.0,
+    "thickness_mm": 200.0,
+    "allowable_slenderness_beta": 24.0,
+    "fire_rating_hours": 3.0,
+    "required_fire_hours": 3.0,
+    "top_joint_gap_mm": 25.0,
+    "firestop_max_gap_mm": 35.0
+  },
+  "waterproofing_coating": {
+    "dry_film_mm": 2.0,
+    "min_required_dry_film_mm": 1.5,
+    "hydrostatic_kpa": 350.0,
+    "required_hydrostatic_kpa": 300.0,
+    "total_system_thickness_mm": 62.0,
+    "protection_combustible_class": "A"
+  },
+  "dry_hung_aluminum": {
+    "area_m2": 360.0,
+    "wind_pressure_kpa": 1.8,
+    "panel_span_m": 0.3,
+    "panel_thickness_mm": 3.0,
+    "mullion_span_m": 3.6,
+    "mullion_ix_cm4": 120.0,
+    "mullion_wx_cm3": 30.0,
+    "cleat_shear_capacity_kn": 18.0,
+    "rockwool_thickness_mm": 80.0,
+    "rockwool_class": "A",
+    "interfloor_firestop_installed": true
+  },
+  "mep_hanger": {
+    "span_m": 2.0,
+    "max_allowable_span_m": 2.4,
+    "overhead_occupancy_m": 0.55,
+    "service_load_kn_m": 2.8,
+    "vertical_seismic_factor": 0.2,
+    "horizontal_seismic_factor": 0.35,
+    "channel_wx_cm3": 18.5,
+    "channel_ix_cm4": 72.0,
+    "steel_fy_mpa": 235.0,
+    "hanger_count_per_bay": 3,
+    "pipe_shoe_compressive_mpa": 1.2,
+    "pipe_shoe_bearing_area_cm2": 300.0
+  },
+  "suspension_rod": {
+    "rods_per_hanger": 2,
+    "net_area_mm2": 157.0,
+    "yield_strength_mpa": 640.0,
+    "length_m": 1.2,
+    "effective_radius_of_gyration_mm": 12.0,
+    "design_fire_temp_c": 350.0
+  },
+  "concrete_anchor": {
+    "bolts_per_point": 2,
+    "embedment_hef_mm": 140.0,
+    "edge_distance_mm": 180.0,
+    "base_tension_capacity_kn": 14.0,
+    "base_shear_capacity_kn": 12.0,
+    "adhesive_temp_c": 60.0,
+    "cracked_concrete": true,
+    "seismic_prequalified": true
+  },
+  "elevated_steel_grid": {
+    "finished_height_m": 0.8,
+    "stringer_span_m": 0.6,
+    "stringer_wx_cm3": 5.8,
+    "stringer_ix_cm4": 17.5,
+    "pedestal_pitch_m": 0.6,
+    "pedestal_buckling_capacity_kn": 45.0,
+    "grid_self_weight_kpa": 0.35
+  },
+  "antistatic_floor": {
+    "hall_area_m2": 432.0,
+    "panel_thickness_mm": 40.0,
+    "design_concentrated_load_kn": 4.5,
+    "panel_concentrated_capacity_kn": 6.0,
+    "design_uniform_load_kpa": 15.0,
+    "panel_uniform_capacity_kpa": 20.0,
+    "panel_deflection_mm": 1.2,
+    "system_resistance_ohm": 50000000.0,
+    "panel_self_weight_kpa": 0.72,
+    "fire_class": "A"
+  }
+}

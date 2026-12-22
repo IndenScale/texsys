@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "OCP-ACS-CDU"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Vertiv"
+    custom string aif:core:modelNumber = "Liebert-XDU-1350"
+    custom float3 aif:core:overallGeometryDimensions = (900, 1243, 2069)
+    custom float aif:core:weight = 650
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:libertyModel = "vertiv-liebert-xdu1350-n-plus-1"
+    custom float aif:spec:maxFlowLpm = 1800
+    custom float aif:spec:nominalApproachK = 4
+    custom float aif:spec:nominalFlowLpm = 1200
+    custom float aif:spec:operatingMassKg = 780
+    custom string aif:spec:pipeConnectionSize = "4-inch (DN100)"
+    custom string aif:spec:pumpConfiguration = "3x VFD pumps (2 active N+1 nominal / 3 active N peak)"
+    custom float aif:spec:ratedCapacityKw = 1368
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:7a4520b1867b1aadaadf9e3a480268e9b7fdb126c46c2f1fde78b9329f6f8916"
+}
+

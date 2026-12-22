@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    def Scope "Geometry"
+    {
+        def Cube "MortarScreed"
+        {
+            color3f[] primvars:displayColor = [(0.68, 0.68, 0.65)]
+            double size = 1
+            custom string texsys:layerRole = "leveling-screed"
+            double3 xformOp:scale = (2, 2, 0.02)
+            double3 xformOp:translate = (1, 1, 0.01)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "WaterproofMembrane"
+        {
+            color3f[] primvars:displayColor = [(0.12, 0.45, 0.72)]
+            double size = 1
+            custom string texsys:layerRole = "waterproof-coating"
+            double3 xformOp:scale = (2, 2, 0.002)
+            double3 xformOp:translate = (1, 1, 0.021)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ConcreteProtectionLayer"
+        {
+            color3f[] primvars:displayColor = [(0.58, 0.6, 0.62)]
+            double size = 1
+            custom string texsys:layerRole = "fire-protective-screed"
+            double3 xformOp:scale = (2, 2, 0.04)
+            double3 xformOp:translate = (1, 1, 0.041999999999999996)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

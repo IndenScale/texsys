@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Power-BESS"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Tesla Energy"
+    custom string aif:core:modelNumber = "MEGAPACK-2-XL"
+    custom float3 aif:core:overallGeometryDimensions = (8800, 1650, 2790)
+    custom float aif:core:weight = 38100
+    custom float aif:spec:acVoltageKv = 34.5
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:chemistry = "LFP"
+    custom string aif:spec:combustibleClass = "B-UL9540A-Protected"
+    custom float aif:spec:durationHr = 2
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2
+    custom string aif:spec:libertyModel = "tesla-megapack-2xl-2h"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:42c4769ed2f9ecd56f5f9c7563591cd4259b1ec50bbb84fd5cff79d3adaef373"
+}
+

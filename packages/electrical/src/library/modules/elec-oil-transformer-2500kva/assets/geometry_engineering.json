@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [2.4, 1.65, 2.25],
+  "datum_ref": "DATUM-TX-RAIL-TOP",
+  "parts": [
+    {
+      "id": "Hermetic_Radiator_Tank",
+      "role": "main-tank",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [2.4, 1.65, 1.85],
+      "color": [0.24, 0.34, 0.46]
+    },
+    {
+      "id": "MV_LV_Bushing_Turrets",
+      "role": "bushings",
+      "shape": "box",
+      "origin_m": [0.25, 0.4, 1.85],
+      "size_m": [1.9, 0.85, 0.4],
+      "color": [0.65, 0.42, 0.24]
+    }
+  ],
+  "layers": [
+    {
+      "name": "C5M-Marine-Alkyd-Tank-Coat",
+      "role": "corrosion-shield",
+      "thickness_mm": 0.24,
+      "material": "Polyurethane-Zinc",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "oil-tx-lv-bus-alignment",
+      "description": "Tank rail positioning vs LV wall-entry copper busduct",
+      "datum_ref": "DATUM-TX-RAIL-TOP",
+      "contributors": [
+        {
+          "name": "Tank-Weldment",
+          "nominal_mm": 0.0,
+          "plus_mm": 4.0,
+          "minus_mm": 4.0,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Braided copper flex links",
+        "plus_mm": 12.0,
+        "minus_mm": 12.0
+      }
+    }
+  ]
+}

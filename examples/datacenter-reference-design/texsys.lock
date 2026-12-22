@@ -24,7 +24,7 @@ name = "datacenter-reference"
 version = "0.32.0"
 source = "path"
 path = "../../packages/datacenter-reference"
-digest = "sha256:3cfd61270b48be74efb7c9746665c790b1049e07ec7123c8ecb458faa66f4c3b"
+digest = "sha256:7844a3e9c6d882c73e1c969f446ce80f33575e3d57cc5d5f772954c2a223ab30"
 direct = true
 dependencies = ["architecture", "bom", "electrical", "hvac", "hvac-equipment", "ocp-pdk", "spatial", "structure"]
 
@@ -42,7 +42,7 @@ name = "electrical"
 version = "0.1.0"
 source = "path"
 path = "../../packages/electrical"
-digest = "sha256:4dc2f9584c35dcaa2dbde5e507e1da7256f1f1ee06f1d85e239665c07e461f5a"
+digest = "sha256:bcb21ea2872cee14b5731950c5e1e57fff7e0c71f9ddb5fe785e25c214f57cfd"
 direct = false
 dependencies = []
 
@@ -51,7 +51,7 @@ name = "hvac"
 version = "0.2.0"
 source = "path"
 path = "../../packages/hvac"
-digest = "sha256:a4c4e48779b8908c7c57a76e49415de2108d12cddee991a028ce826b4286eeef"
+digest = "sha256:f0d1929f556a01b438d7be702ef7af1892a5c10cd50a2db98a283c1d8fe5fa94"
 direct = false
 dependencies = ["bom", "diagram", "hvac-equipment"]
 
@@ -60,7 +60,7 @@ name = "hvac-equipment"
 version = "0.1.0"
 source = "path"
 path = "../../packages/hvac-equipment"
-digest = "sha256:e25cb81b536488447e4f18d9305393aa431f12da72b0c070bff5f71b0ad1829d"
+digest = "sha256:df4f5c3775fe3fe313de7a78f43bdb234ec8c858b5c22fce0559b76a39a744da"
 direct = false
 dependencies = ["ocp-pdk", "spatial", "structure"]
 
@@ -69,7 +69,7 @@ name = "ocp-pdk"
 version = "0.1.0"
 source = "path"
 path = "../../packages/ocp-pdk"
-digest = "sha256:d0959730d6f1a3439a537095daf4709ea599bb7563c64edf10bc90b12fa0b9ab"
+digest = "sha256:9ee56053468aa65fa309c0f4fb36610ba79421c6f5ce6d05bfa02bac41c9568b"
 direct = false
 dependencies = []
 
@@ -87,6 +87,6 @@ name = "structure"
 version = "0.1.0"
 source = "path"
 path = "../../packages/structure"
-digest = "sha256:369b63956ff45c7671c8a5c02bcf277fb26ce8619b0b6148a727f836df52e5f0"
+digest = "sha256:519a775c28cd1a1dbff295902913e57d7ee239730a0638fd731423da6469f69a"
 direct = false
 dependencies = ["spatial"]

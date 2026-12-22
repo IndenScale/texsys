@@ -1,0 +1,84 @@
+schema_version = 1
+name = "10kV 铠装移开式金属开关柜 (KYN28-12 1250A/31.5kA)"
+version = "0.1.0"
+entry = "elec-mv-switchgear-10kv.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范"
+fidelity = "Engineering B-rep parts, insulation/protective layer thicknesses, and tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范"
+fidelity = "L0-L3 electrical/fire/containment simulation contract and ancillaries"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/elec-mv-switchgear-10kv_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/elec-mv-switchgear-10kv_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范"
+fidelity = "Electrical functional schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范"
+fidelity = "Calibrated electrical envelope, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范"
+fidelity = "Steady-state electrical behavioral contract"
+
+[assets.tcc]
+kind = "protection-curve"
+path = "assets/tcc.json"
+source = "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范"
+fidelity = "IEC/IEEE time-current protection tripping curve (I_ka, t_min_s, t_max_s)"
+
+[port_bindings.mv_in]
+geometry = "/Module/Ports/mv_in"
+symbol = "port-mv_in"
+
+[port_bindings.mv_out]
+geometry = "/Module/Ports/mv_out"
+symbol = "port-mv_out"

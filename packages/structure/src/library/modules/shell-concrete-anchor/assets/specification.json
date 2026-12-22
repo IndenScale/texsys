@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "basis": "ACI 318 §17 / JGJ 145 公开工程参数参考",
+  "envelope_m": [0.1, 0.1, 0.18],
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "concrete_embed": {
+      "position_m": [0.05, 0.05, 0.0],
+      "normal": [0, 0, -1]
+    },
+    "bracket_load": {
+      "position_m": [0.05, 0.05, 0.18],
+      "normal": [0, 0, 1]
+    }
+  },
+  "properties": {
+    "anchor_diameter_mm": 16.0,
+    "embedment_hef_mm": 140.0,
+    "cracked_concrete": true,
+    "seismic_prequalified": true
+  },
+  "limitations": "供方案、碰撞、公差链与分层仿真使用；正式施工图与第三方检测报告以项目签核为准。"
+}

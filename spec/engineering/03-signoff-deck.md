@@ -47,7 +47,7 @@
 3. `disciplines`：各专业独立阶段、产物哈希对齐状态、跨专业接口契约核验结果与专业待核项。
 4. `principals`：角色槽位契约与公钥约束。
 5. `tooling_and_rules`：`texsys` 与 Python 版本、平台标识、锁定的规范与能力包版本及归档摘要、PDK／FMU 资产摘要、脱敏后的算子模块相对路径摘要及科学计算发行包版本。
-6. `verification_and_reports`：总体四态判定 `overall_status`、形式检查、构建目标、工程适配器、需求预算与受控豁免（永久保留 `raw_status`）、规则判据汇总及双锚定诊断统计。
+6. `verification_and_reports`：总体判定 `overall_status`、形式检查、构建目标、工程适配器、需求预算与受控豁免（永久保留 `raw_status`）、规则判据汇总及双锚定诊断统计。
 7. `deliverables` 与 `bundled_files`：规范化公开交付物封条（自动剔除 `.stage-*` 暂存路径）与卷宗内部文件完整性清单。
 
 ## 分离式签章与验证等级
@@ -58,7 +58,7 @@
 - `hmac-signature`：使用环境变量共享密钥（`--secret-env`）生成 HMAC-SHA256 认证码，适用于受控 CI 流水线。
 - `declared-statement`：无密钥时生成的结构化责任声明，记录签核人、角色、执业资格标识、决定（`approved`、`approved-with-waivers`、`rejected`）及可选 RFC 3161 时间戳令牌文件摘要。
 
-## 公开入口与四态退出码
+## 公开入口与退出码
 
 | CLI 命令                | Python API                 | 用途                                                              |
 | :---------------------- | :------------------------- | :---------------------------------------------------------------- |
@@ -70,4 +70,4 @@
 | `texsys signoff diff`   | `diff_signoff_decks`       | 比较两份签核卷宗的基线、参数状态、工具版本、裕量与重发交付物差异  |
 | `texsys signoff keygen` | `generate_signoff_keypair` | 生成用于测试或工程签章的 Ed25519 PEM 密钥对与公钥指纹             |
 
-CLI 遵循统一四态退出码：`0 = pass`（门禁闭环或离线验真通过）、`1 = fail`（存在未豁免强制违例、文件篡改、签名伪造或签核驳回）、`2 = error`（配置、参数或执行错误）、`3 = indeterminate`（证据缺失、过期或必需签章尚未齐备）。
+CLI 遵循统一退出码：`0 = pass`（门禁闭环或离线验真通过）、`1 = fail`（存在未豁免强制违例、文件篡改、签名伪造或签核驳回）、`2 = error`（配置、参数或执行错误）、`3 = indeterminate`（证据缺失、过期或必需签章尚未齐备）。

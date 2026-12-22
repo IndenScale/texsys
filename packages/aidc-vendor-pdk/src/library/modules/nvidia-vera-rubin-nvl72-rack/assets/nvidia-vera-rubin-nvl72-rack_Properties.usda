@@ -1,0 +1,30 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "OCP-ORv3-HPR-54V"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "NVIDIA"
+    custom string aif:core:modelNumber = "DGX-VR200-NVL72"
+    custom float3 aif:core:overallGeometryDimensions = (600, 1200, 2495)
+    custom float aif:core:weight = 1680
+    custom float aif:spec:acInputNominalVac = 415
+    custom string aif:spec:architectureRevision = "vera-rubin-nvl72-2026"
+    custom int aif:spec:computeTrays = 18
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:formFactor = "OCP ORv3 HPR / NVIDIA MGX Vera Rubin"
+    custom int aif:spec:gpusPerRack = 72
+    custom int aif:spec:gpusPerTray = 4
+    custom float aif:spec:internalDcBusV = 54
+    custom string aif:spec:leakDetection = "Integrated tray-level and rack-manifold optical/rope leak detection"
+    custom string aif:spec:libertyModel = "nvidia-vera-rubin-nvl72-220kw-rack"
+    custom int aif:spec:racksPerNvlinkDomain = 1
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:d6feacaddea51edd6a856fb5a8435449dab12378377351f77200551fc604bdab"
+}
+

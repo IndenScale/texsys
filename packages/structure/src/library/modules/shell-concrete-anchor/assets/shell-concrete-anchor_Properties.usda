@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Shell-Structure"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Structure-PDK"
+    custom string aif:core:modelNumber = "shell-concrete-anchor"
+    custom float3 aif:core:overallGeometryDimensions = (100, 100, 180)
+    custom float aif:core:weight = 1.6
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:combustibleClass = "A(机械后扩底)/B1(植筋胶)"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1.5
+    custom string aif:spec:ifcClass = "IfcMechanicalFastener"
+    custom string aif:spec:libertyModel = "aci318-anchor-edge-temp-derating"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:7142343dc2db70f892e5a5af6c1007438adb4f13755c228ee75605c1ad496db4"
+}
+

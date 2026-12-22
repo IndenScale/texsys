@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-INSULATED-PIPE"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Thermal-PDK"
+    custom string aif:core:modelNumber = "PIPE-DN150-SS304-INS32"
+    custom float3 aif:core:overallGeometryDimensions = (6000, 240, 240)
+    custom float aif:core:weight = 138
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "insulated-pipe"
+    custom string aif:spec:combustibleClass = "B1-Clad-Al"
+    custom float aif:spec:dnMm = 150
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1.5
+    custom string aif:spec:wettedMaterial = "SS304"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:f56d5a2b07fd3a98c7fa266316f203120d0bda0445afd7edc9c0912bc69deae3"
+}
+

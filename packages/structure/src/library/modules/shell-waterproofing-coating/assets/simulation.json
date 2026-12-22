@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-waterproofing-coating-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [2.0, 2.0, 0.062]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "areal_mass_kg_m2": 135.7
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-waterproofing-coating-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [2.0, 2.0, 0.062]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-waterproofing-coating-l2-coupled-shell",
+      "assumptions": ["62 mm 构造总厚纳入机房地面净高及架空地板支腿标高链"],
+      "validity_bounds": {
+        "envelope_m": [2.0, 2.0, 0.062]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-waterproofing-coating-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [2.0, 2.0, 0.062]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "Hyperelastic PU film + C20 screed thermal-hygroscopic",
+        "mesh_size_mm": 25.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "泛水节点聚硫/硅酮防水密封胶",
+      "role": "edge-sealant",
+      "material": "双组分聚硫密封胶",
+      "physical_params": {
+        "joint_width_mm": 12.0,
+        "movement_capability_pct": 25.0
+      }
+    },
+    {
+      "name": "1:2.5 水泥砂浆找平与 C20 细石保护层",
+      "role": "screed-and-protection",
+      "material": "无机找平+细石混凝土保护层",
+      "physical_params": {
+        "total_thickness_mm": 60.0,
+        "combustible_class": "A"
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.5,
+    "combustible_class": "A(保护层覆盖)",
+    "standard": "GB 55030 / GB 8624"
+  }
+}

@@ -1,0 +1,49 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./elec-cable-tray-ladder_Properties.usda@,
+        @./elec-cable-tray-ladder_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/internal.usda@</Module>
+)
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
+    def Scope "Geometry"
+    {
+        def Cube "Ladder_Rail_And_Rungs"
+        {
+            color3f[] primvars:displayColor = [(0.6, 0.64, 0.68)]
+            double size = 1
+            custom string texsys:layerRole = "tray-body"
+            double3 xformOp:scale = (3, 0.6, 0.15)
+            double3 xformOp:translate = (1.5, 0.3, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "tray_in"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.3, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "tray_out"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (3, 0.3, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

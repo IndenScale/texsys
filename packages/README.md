@@ -1,6 +1,6 @@
 # texsys 领域包与工作台扩展
 
-本目录是 uv 工作区，包含 **17 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**，包拓扑收敛边界见 [ADR-0044](../docs/adr/0025-package-component-ide-boundaries.md)。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境（[ADR-0025](../docs/adr/0025-package-component-ide-boundaries.md)、[ADR-0043](../docs/adr/0042-strict-ssot-derivation-and-anti-self-report-verification.md)）。
+本目录是 uv 工作区，包含 **17 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**，包拓扑收敛边界见 [ADR-0025](../docs/adr/0025-package-component-ide-boundaries.md)。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境（[ADR-0025](../docs/adr/0025-package-component-ide-boundaries.md)）。
 
 ## 工程设计与能力包（17 个）
 
@@ -20,7 +20,7 @@
 | [ocp-pdk/](ocp-pdk/README.md)                           | `texsys-ocp-pdk`              | `ocp-pdk`              | `component`  | OCP（ORv3 / HPR V2 / Mt. Diablo 800VDC / ACS 液冷 / DCF）16 族多视图 PDK 标准单元库 |
 | [ocp-standards/](ocp-standards/README.md)               | `texsys-ocp-standards`        | `ocp-standards`        | `capability` | OCP 可执行规范库（26 条规则与 `ocp:compliance-report` 合规报告）                    |
 | [aidc-vendor-pdk/](aidc-vendor-pdk/README.md)           | `texsys-aidc-vendor-pdk`      | `aidc-vendor-pdk`      | `component`  | 基于厂商公开资料标定的 AIDC 全链路 15 个多视图 PDK 标准单元库                       |
-| [domain-rc/](domain-rc/README.md)                       | `texsys-domain-rc`            | `domain-rc`            | `capability` | 六大物理验证域（GRC / EEO-RC / SRC / FRC / TRC / TSRC）规则检查与严格派生流水线     |
+| [domain-rc/](domain-rc/README.md)                       | `texsys-domain-rc`            | `domain-rc`            | `capability` | 六大物理验证域（GRC / EEO-RC / SRC / FRC / TRC / TSRC）规则检查与派生流水线         |
 | `datacenter/`                                           | `texsys-datacenter`           | `datacenter`           | `capability` | 数据中心跨专业方案计算、带柱 P&R 综合、闭环协同仿真与五维价值评估 Judge 适配        |
 | [datacenter-reference/](datacenter-reference/README.md) | `texsys-datacenter-reference` | `datacenter-reference` | `component`  | 数据中心参考设计方舱／设备装配库、GB 50174 条款校核、IFC4 协调导出与成套图纸编译    |
 

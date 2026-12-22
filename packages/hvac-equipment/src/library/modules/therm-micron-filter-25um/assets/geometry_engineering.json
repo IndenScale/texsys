@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.28, 0.28, 0.72],
+  "datum_ref": "DATUM-FILTER-SKID",
+  "parts": [
+    {
+      "id": "SS316L_Filter_Housing",
+      "role": "pressure-vessel",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.28, 0.28, 0.72],
+      "color": [0.68, 0.72, 0.76]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Sintered-SS316L-25um-Mesh",
+      "role": "filter-media",
+      "thickness_mm": 1.2,
+      "material": "SS316L-Mesh",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "filter-flange-alignment",
+      "description": "DN80 flange face-to-face tolerance",
+      "datum_ref": "DATUM-FILTER-SKID",
+      "contributors": [
+        {
+          "name": "Pipe-Spool-Cut",
+          "nominal_mm": 3.0,
+          "plus_mm": 1.5,
+          "minus_mm": 1.5,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Grooved flexible coupling",
+        "plus_mm": 4.0,
+        "minus_mm": 4.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 8.0
+    }
+  ]
+}

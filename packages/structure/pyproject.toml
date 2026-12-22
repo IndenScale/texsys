@@ -6,7 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "texsys-structure"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26,<3", "texsys", "texsys-spatial"]
+dependencies = ["PyniteFEA>=1.0,<4", "ifcopenshell==0.8.4.post1", "numpy>=1.26,<3", "texsys", "texsys-spatial"]
+
+[project.entry-points."texsys.shell"]
+structure = "texsys_structure.shell:get_shell_provider"
+
+[project.entry-points."texsys.seismic_nvh"]
+default = "texsys_structure.seismic_nvh_fem:get_seismic_nvh_provider"
 
 [tool.setuptools.packages.find]
 where = ["src"]

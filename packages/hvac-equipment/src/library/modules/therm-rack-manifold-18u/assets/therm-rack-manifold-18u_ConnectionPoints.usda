@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:cda3edffc0257962c233b78bd88626fbb3f5ee3d498a34a62f50afc43baf21b7"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "return_out"
+        {
+            custom string aif:connectionType = "liquid-coolant"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 0, -1)
+            custom string texsys:portName = "return_out"
+            double3 xformOp:translate = (0.045, 0.1, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "supply_in"
+        {
+            custom string aif:connectionType = "liquid-coolant"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 0, -1)
+            custom string texsys:portName = "supply_in"
+            double3 xformOp:translate = (0.045, 0.04, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

@@ -811,3 +811,503 @@ def render_pnr_solution_usda(
     '}',
   ])
   return "\n".join(lines) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# PB-04: Beam-Aware 3D Spatial P&R (True Beams, Fire Walls, Headroom & Sleeves)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class StructuralBeam:
+  beam_id: str
+  kind: str
+  axis: str
+  coord_m: float
+  start_m: float
+  end_m: float
+  top_z_m: float
+  depth_m: float
+  width_m: float
+  flange_thickness_m: float = 0.022
+  web_thickness_m: float = 0.014
+  steel_fy_mpa: float = 345.0
+  factored_shear_kn: float = 160.0
+  factored_moment_knm: float = 240.0
+  fire_rating_hr: float = 2.0
+
+  @property
+  def soffit_z_m(self) -> float:
+    return self.top_z_m - self.depth_m
+
+  @property
+  def span_m(self) -> float:
+    return abs(self.end_m - self.start_m)
+
+
+@dataclass(frozen=True)
+class FirePartitionWall:
+  wall_id: str
+  axis: str
+  coord_m: float
+  start_m: float
+  end_m: float
+  thickness_m: float = 0.22
+  bottom_z_m: float = 0.0
+  top_z_m: float = 6.20
+  fire_rating_hr: float = 2.0
+
+
+@dataclass(frozen=True)
+class BeamAwareRouteRequest:
+  net_id: str
+  discipline: str
+  start_xyz: tuple[float, float, float]
+  end_xyz: tuple[float, float, float]
+  nominal_diameter_m: float
+  nominal_width_m: float | None = None
+  insulation_thickness_m: float = 0.030
+  fireproofing_thickness_m: float = 0.0
+  wrench_clearance_m: float = 0.060
+  hanger_clearance_m: float = 0.045
+  slope_ratio: float = 0.0
+  allow_web_sleeve: bool = False
+  allow_duct_morph: bool = False
+  max_duct_aspect_ratio: float = 4.0
+  airflow_m3_s: float = 0.0
+  max_duct_velocity_m_s: float = 9.0
+  dn_mm: int | None = None
+
+  @property
+  def effective_height_m(self) -> float:
+    return self.nominal_diameter_m + 2.0 * (self.insulation_thickness_m + self.fireproofing_thickness_m)
+
+  @property
+  def effective_width_m(self) -> float:
+    base_w = self.nominal_width_m if self.nominal_width_m is not None else self.nominal_diameter_m
+    return base_w + 2.0 * (self.insulation_thickness_m + self.fireproofing_thickness_m)
+
+  @property
+  def outer_envelope_half_z(self) -> float:
+    return 0.5 * self.effective_height_m + self.hanger_clearance_m
+
+
+@dataclass(frozen=True)
+class BeamCompromiseAction:
+  action: str
+  target_structure_id: str
+  coord_xyz: tuple[float, float, float]
+  clearance_margin_m: float
+  detail: dict[str, Any]
+
+  def as_dict(self) -> dict[str, Any]:
+    return {
+      "action": self.action,
+      "target_structure_id": self.target_structure_id,
+      "coord_xyz": [round(c, 4) for c in self.coord_xyz],
+      "clearance_margin_m": round(self.clearance_margin_m, 4),
+      "detail": self.detail,
+    }
+
+
+@dataclass(frozen=True)
+class BeamAwareRoutedNet:
+  net_id: str
+  discipline: str
+  priority_rank: int
+  waypoints_3d: tuple[tuple[float, float, float], ...]
+  length_m: float
+  bend_count: int
+  ubend_count: int
+  elevation_delta_m: float
+  dn_mm: int | None
+  effective_width_m: float
+  effective_height_m: float
+  compromises: tuple[BeamCompromiseAction, ...]
+  valve_accessories: tuple[str, ...]
+  firewall_dampers: tuple[str, ...]
+
+  def as_dict(self) -> dict[str, Any]:
+    return {
+      "net_id": self.net_id,
+      "discipline": self.discipline,
+      "priority_rank": self.priority_rank,
+      "dn_mm": self.dn_mm,
+      "waypoints": [[round(p[0], 4), round(p[1], 4), round(p[2], 4)] for p in self.waypoints_3d],
+      "length_m": round(self.length_m, 4),
+      "bend_count": self.bend_count,
+      "ubend_count": self.ubend_count,
+      "elevation_delta_m": round(self.elevation_delta_m, 4),
+      "effective_width_m": round(self.effective_width_m, 4),
+      "effective_height_m": round(self.effective_height_m, 4),
+      "compromises": [c.as_dict() for c in self.compromises],
+      "valve_accessories": list(self.valve_accessories),
+      "firewall_dampers": list(self.firewall_dampers),
+    }
+
+
+@dataclass(frozen=True)
+class BeamAwarePnrResult:
+  status: str
+  slab_soffit_z_m: float
+  min_headroom_z_m: float
+  beams: tuple[StructuralBeam, ...]
+  fire_walls: tuple[FirePartitionWall, ...]
+  routes: tuple[BeamAwareRoutedNet, ...]
+  clash_count: int
+  diagnostics: tuple[dict[str, Any], ...]
+  unsat_core: tuple[dict[str, Any], ...]
+
+  def as_dict(self) -> dict[str, Any]:
+    return {
+      "schema_version": 1,
+      "status": self.status,
+      "slab_soffit_z_m": round(self.slab_soffit_z_m, 4),
+      "min_headroom_z_m": round(self.min_headroom_z_m, 4),
+      "clash_count": self.clash_count,
+      "beam_count": len(self.beams),
+      "fire_wall_count": len(self.fire_walls),
+      "routes": [r.as_dict() for r in self.routes],
+      "diagnostics": list(self.diagnostics),
+      "unsat_core": list(self.unsat_core),
+    }
+
+
+_DISCIPLINE_PRIORITY: dict[str, int] = {
+  "drainage": 1,
+  "hvac": 2,
+  "electrical": 2,
+  "tcs": 3,
+  "fws": 3,
+  "fire": 4,
+}
+
+
+def _polyline_length_and_bends(pts: list[tuple[float, float, float]]) -> tuple[float, int]:
+  cleaned: list[tuple[float, float, float]] = []
+  for p in pts:
+    if not cleaned or math.dist(cleaned[-1], p) > 1e-5:
+      cleaned.append(p)
+  total_len = sum(math.dist(cleaned[i], cleaned[i + 1]) for i in range(len(cleaned) - 1))
+  bends = 0
+  for i in range(1, len(cleaned) - 1):
+    v1 = (cleaned[i][0] - cleaned[i - 1][0], cleaned[i][1] - cleaned[i - 1][1], cleaned[i][2] - cleaned[i - 1][2])
+    v2 = (cleaned[i + 1][0] - cleaned[i][0], cleaned[i + 1][1] - cleaned[i][1], cleaned[i + 1][2] - cleaned[i][2])
+    l1, l2 = math.hypot(*v1), math.hypot(*v2)
+    if l1 > 1e-6 and l2 > 1e-6:
+      cos_a = max(-1.0, min(1.0, (v1[0] * v2[0] + v1[1] * v2[1] + v1[2] * v2[2]) / (l1 * l2)))
+      if math.degrees(math.acos(cos_a)) >= 15.0:
+        bends += 1
+  return total_len, bends
+
+
+def _seg_overlaps_aabb_3d(
+  p0: tuple[float, float, float],
+  p1: tuple[float, float, float],
+  half_xy: float,
+  half_z: float,
+  box: tuple[float, float, float, float, float, float],
+) -> bool:
+  eps = 1e-5
+  return (
+    min(p0[0], p1[0]) - half_xy < box[3] - eps
+    and max(p0[0], p1[0]) + half_xy > box[0] + eps
+    and min(p0[1], p1[1]) - half_xy < box[4] - eps
+    and max(p0[1], p1[1]) + half_xy > box[1] + eps
+    and min(p0[2], p1[2]) - half_z < box[5] - eps
+    and max(p0[2], p1[2]) + half_z > box[2] + eps
+  )
+
+
+def route_beam_aware_3d(
+  *,
+  requests: tuple[BeamAwareRouteRequest, ...] | list[BeamAwareRouteRequest],
+  beams: tuple[StructuralBeam, ...] | list[StructuralBeam],
+  fire_walls: tuple[FirePartitionWall, ...] | list[FirePartitionWall] = (),
+  slab_soffit_z_m: float = 5.40,
+  min_headroom_z_m: float = 2.85,
+) -> BeamAwarePnrResult:
+  """PB-04: True 3D Beam-Aware P&R with under-beam U-bends, verified web sleeves, duct morphing, and priority rules."""
+  from texsys_structure.openings import BeamWebOpeningSpec, check_beam_web_opening  # noqa: PLC0415
+
+  ordered = sorted(
+    requests,
+    key=lambda r: (_DISCIPLINE_PRIORITY.get(r.discipline, 5), -r.effective_width_m * r.effective_height_m, r.net_id),
+  )
+
+  routed_nets: list[BeamAwareRoutedNet] = []
+  diagnostics: list[dict[str, Any]] = []
+  unsat_core: list[dict[str, Any]] = []
+  occupied_boxes: list[tuple[str, int, tuple[float, float, float, float, float, float]]] = []
+  clash_count = 0
+
+  for req in ordered:
+    prio = _DISCIPLINE_PRIORITY.get(req.discipline, 5)
+    x0, y0, z0 = req.start_xyz
+    x1, y1, z1 = req.end_xyz
+    dx_total = x1 - x0
+    dy_total = y1 - y0
+    major_axis = "x" if abs(dx_total) >= abs(dy_total) else "y"
+
+    eff_w = req.effective_width_m
+    eff_h = req.effective_height_m
+    half_z = req.outer_envelope_half_z
+    half_xy = 0.5 * eff_w + req.wrench_clearance_m
+
+    if z0 + half_z > slab_soffit_z_m + 1e-6 or z1 + half_z > slab_soffit_z_m + 1e-6:
+      z0 = min(z0, slab_soffit_z_m - half_z - 0.02)
+      z1 = min(z1, slab_soffit_z_m - half_z - 0.02)
+
+    compromises: list[BeamCompromiseAction] = []
+    valves: list[str] = []
+    dampers: list[str] = []
+    ubend_count = 0
+
+    crossings: list[tuple[float, StructuralBeam]] = []
+    for beam in beams:
+      if major_axis == "x" and beam.axis == "y":
+        lo_x, hi_x = min(x0, x1), max(x0, x1)
+        if lo_x < beam.coord_m < hi_x and beam.start_m <= y0 <= beam.end_m:
+          crossings.append((beam.coord_m, beam))
+      elif major_axis == "y" and beam.axis == "x":
+        lo_y, hi_y = min(y0, y1), max(y0, y1)
+        if lo_y < beam.coord_m < hi_y and beam.start_m <= x0 <= beam.end_m:
+          crossings.append((beam.coord_m, beam))
+
+    reverse_dir = (x1 < x0) if major_axis == "x" else (y1 < y0)
+    crossings.sort(key=lambda item: item[0], reverse=reverse_dir)
+
+    waypoints: list[tuple[float, float, float]] = [(x0, y0, z0)]
+    cur_z = z0
+    total_run = max(1e-6, abs(dx_total) + abs(dy_total))
+
+    def _gravity_z(pos_along: float) -> float:
+      return z0 - req.slope_ratio * pos_along
+
+    for _, occ_prio, obox in occupied_boxes:
+      if occ_prio < prio and _seg_overlaps_aabb_3d((x0, y0, cur_z), (x1, y0, cur_z), half_xy, half_z, obox):
+        shifted_z = obox[2] - half_z - 0.06
+        if shifted_z - half_z >= min_headroom_z_m:
+          cur_z = shifted_z
+          waypoints[0] = (x0, y0, cur_z)
+
+    route_failed = False
+
+    for cross_coord, beam in crossings:
+      dist_along = abs(cross_coord - (x0 if major_axis == "x" else y0))
+      nominal_z_here = _gravity_z(dist_along) if req.slope_ratio > 0.0 else cur_z
+      beam_clearance_gap = beam.soffit_z_m - (nominal_z_here + half_z)
+      if beam_clearance_gap >= 0.0:
+        continue
+
+      if req.allow_web_sleeve:
+        along_span = (y0 - beam.start_m) if beam.axis == "y" else (x0 - beam.start_m)
+        sleeve_diam = req.effective_height_m + 0.06
+        verdict = check_beam_web_opening(
+          BeamWebOpeningSpec(
+            beam_id=beam.beam_id,
+            span_m=beam.span_m,
+            beam_depth_m=beam.depth_m,
+            flange_thickness_m=beam.flange_thickness_m,
+            web_thickness_m=beam.web_thickness_m,
+            opening_center_along_span_m=along_span,
+            opening_diameter_m=sleeve_diam,
+            steel_fy_mpa=beam.steel_fy_mpa,
+            factored_shear_kn=beam.factored_shear_kn,
+            factored_moment_knm=beam.factored_moment_knm,
+            fire_rating_hr=beam.fire_rating_hr,
+            firestop_collar_present=True,
+          )
+        )
+        if verdict.status == "pass":
+          sleeve_z = beam.soffit_z_m + 0.5 * beam.depth_m
+          px = cross_coord if major_axis == "x" else x0
+          py = y0 if major_axis == "x" else cross_coord
+          if abs(sleeve_z - cur_z) > 0.03:
+            offset = 0.5 * beam.width_m + 0.35
+            sign = -1.0 if reverse_dir else 1.0
+            if major_axis == "x":
+              waypoints.extend([
+                (cross_coord - sign * offset, y0, cur_z),
+                (cross_coord - sign * offset, y0, sleeve_z),
+                (cross_coord + sign * offset, y0, sleeve_z),
+                (cross_coord + sign * offset, y0, cur_z),
+              ])
+            else:
+              waypoints.extend([
+                (x0, cross_coord - sign * offset, cur_z),
+                (x0, cross_coord - sign * offset, sleeve_z),
+                (x0, cross_coord + sign * offset, sleeve_z),
+                (x0, cross_coord + sign * offset, cur_z),
+              ])
+          compromises.append(
+            BeamCompromiseAction(
+              action="beam_web_sleeve",
+              target_structure_id=beam.beam_id,
+              coord_xyz=(px, py, sleeve_z),
+              clearance_margin_m=round(0.5 * (beam.depth_m - 2 * beam.flange_thickness_m - sleeve_diam), 4),
+              detail=verdict.as_dict(),
+            )
+          )
+          continue
+        diagnostics.append({
+          "code": verdict.code or "SRC-BEAM-SLEEVE-FORBIDDEN",
+          "severity": "error",
+          "domain": "SRC",
+          "target": req.net_id,
+          "structure_id": beam.beam_id,
+          "message": verdict.reason,
+          "unsat_core_ref": f"sleeve:{beam.beam_id}:{req.net_id}",
+        })
+        unsat_core.append({"rule": verdict.code or "SRC-BEAM-SLEEVE-FORBIDDEN", "net_id": req.net_id, "beam_id": beam.beam_id, "reason": verdict.reason})
+        clash_count += 1
+        route_failed = True
+        continue
+
+      if req.allow_duct_morph and req.discipline == "hvac":
+        avail_h = (beam.soffit_z_m - min_headroom_z_m) - 2.0 * req.hanger_clearance_m - 0.04
+        orig_area = req.nominal_diameter_m * (req.nominal_width_m or req.nominal_diameter_m)
+        morphed_inner_h = max(0.15, avail_h - 2.0 * req.insulation_thickness_m)
+        morphed_inner_w = orig_area / morphed_inner_h
+        aspect = morphed_inner_w / morphed_inner_h
+        vel = (req.airflow_m3_s / orig_area) if req.airflow_m3_s > 0 else 6.5
+        if aspect <= req.max_duct_aspect_ratio and vel <= req.max_duct_velocity_m_s and avail_h > 0.22:
+          eff_h = morphed_inner_h + 2.0 * req.insulation_thickness_m
+          eff_w = morphed_inner_w + 2.0 * req.insulation_thickness_m
+          half_z = 0.5 * eff_h + req.hanger_clearance_m
+          duct_z = beam.soffit_z_m - half_z - 0.02
+          px = cross_coord if major_axis == "x" else x0
+          py = y0 if major_axis == "x" else cross_coord
+          compromises.append(
+            BeamCompromiseAction(
+              action="duct_aspect_morph",
+              target_structure_id=beam.beam_id,
+              coord_xyz=(px, py, duct_z),
+              clearance_margin_m=round(duct_z - half_z - min_headroom_z_m, 4),
+              detail={"morphed_width_m": round(morphed_inner_w, 3), "morphed_height_m": round(morphed_inner_h, 3), "aspect_ratio": round(aspect, 2)},
+            )
+          )
+          cur_z = duct_z
+          continue
+
+      dip_z = beam.soffit_z_m - half_z - 0.05
+      bottom_z = dip_z - half_z
+      if bottom_z < min_headroom_z_m - 1e-6 or req.slope_ratio > 0.0:
+        reason = f"Under-beam dip for {req.net_id} below {beam.beam_id} yields bottom_z={bottom_z:.3f}m < min_headroom={min_headroom_z_m:.3f}m."
+        diagnostics.append({"code": "GRC-HEADROOM-UNSAT", "severity": "error", "domain": "GRC", "target": req.net_id, "structure_id": beam.beam_id, "message": reason})
+        unsat_core.append({"rule": "GRC-HEADROOM-UNSAT", "net_id": req.net_id, "beam_id": beam.beam_id, "reason": reason})
+        clash_count += 1
+        route_failed = True
+        continue
+
+      offset = 0.5 * beam.width_m + req.wrench_clearance_m + 0.34
+      sign = -1.0 if reverse_dir else 1.0
+      if major_axis == "x":
+        waypoints.extend([
+          (cross_coord - sign * offset, y0, cur_z),
+          (cross_coord - sign * offset, y0, dip_z),
+          (cross_coord + sign * offset, y0, dip_z),
+          (cross_coord + sign * offset, y0, cur_z),
+        ])
+        c_xyz = (cross_coord, y0, dip_z)
+      else:
+        waypoints.extend([
+          (x0, cross_coord - sign * offset, cur_z),
+          (x0, cross_coord - sign * offset, dip_z),
+          (x0, cross_coord + sign * offset, dip_z),
+          (x0, cross_coord + sign * offset, cur_z),
+        ])
+        c_xyz = (x0, cross_coord, dip_z)
+
+      ubend_count += 1
+      valves.extend([f"{req.net_id}:auto-air-vent@{beam.beam_id}", f"{req.net_id}:low-point-drain@{beam.beam_id}"])
+      compromises.append(
+        BeamCompromiseAction(
+          action="under_beam_ubend",
+          target_structure_id=beam.beam_id,
+          coord_xyz=c_xyz,
+          clearance_margin_m=round(bottom_z - min_headroom_z_m, 4),
+          detail={"beam_soffit_z_m": round(beam.soffit_z_m, 3), "dip_center_z_m": round(dip_z, 3), "extra_elbows": 4},
+        )
+      )
+
+    for wall in fire_walls:
+      crossed = False
+      if major_axis == "x" and wall.axis == "y":
+        if min(x0, x1) < wall.coord_m < max(x0, x1) and wall.start_m <= y0 <= wall.end_m:
+          crossed, wx, wy = True, wall.coord_m, y0
+      elif major_axis == "y" and wall.axis == "x":
+        if min(y0, y1) < wall.coord_m < max(y0, y1) and wall.start_m <= x0 <= wall.end_m:
+          crossed, wx, wy = True, x0, wall.coord_m
+      if crossed:
+        tag = f"FD-{wall.wall_id}-{req.net_id}" if req.discipline == "hvac" else f"FS-{wall.wall_id}-{req.net_id}"
+        dampers.append(tag)
+        compromises.append(
+          BeamCompromiseAction(
+            action="firewall_penetration",
+            target_structure_id=wall.wall_id,
+            coord_xyz=(wx, wy, cur_z),
+            clearance_margin_m=0.05,
+            detail={"device": "fire_damper_70C" if req.discipline == "hvac" else "intumescent_firestop_sleeve", "tag": tag},
+          )
+        )
+
+    end_z = _gravity_z(total_run) if req.slope_ratio > 0.0 else z1
+    if major_axis == "x":
+      if abs(y1 - y0) > 1e-4:
+        waypoints.append((x1, y0, cur_z))
+      if abs(end_z - cur_z) > 1e-4:
+        waypoints.append((x1, y1, cur_z))
+      waypoints.append((x1, y1, end_z))
+    else:
+      if abs(x1 - x0) > 1e-4:
+        waypoints.append((x0, y1, cur_z))
+      if abs(end_z - cur_z) > 1e-4:
+        waypoints.append((x1, y1, cur_z))
+      waypoints.append((x1, y1, end_z))
+
+    dedup: list[tuple[float, float, float]] = []
+    for p in waypoints:
+      if not dedup or math.dist(dedup[-1], p) > 1e-5:
+        dedup.append(p)
+
+    if not route_failed:
+      for i in range(len(dedup) - 1):
+        a, b = dedup[i], dedup[i + 1]
+        occupied_boxes.append((
+          req.net_id, prio,
+          (min(a[0], b[0]) - half_xy, min(a[1], b[1]) - half_xy, min(a[2], b[2]) - half_z,
+           max(a[0], b[0]) + half_xy, max(a[1], b[1]) + half_xy, max(a[2], b[2]) + half_z),
+        ))
+
+    length_m, bends = _polyline_length_and_bends(dedup)
+    routed_nets.append(
+      BeamAwareRoutedNet(
+        net_id=req.net_id,
+        discipline=req.discipline,
+        priority_rank=prio,
+        waypoints_3d=tuple(dedup),
+        length_m=length_m,
+        bend_count=bends,
+        ubend_count=ubend_count,
+        elevation_delta_m=dedup[-1][2] - dedup[0][2],
+        dn_mm=req.dn_mm,
+        effective_width_m=eff_w,
+        effective_height_m=eff_h,
+        compromises=tuple(compromises),
+        valve_accessories=tuple(valves),
+        firewall_dampers=tuple(dampers),
+      )
+    )
+
+  return BeamAwarePnrResult(
+    status="pass" if clash_count == 0 and not unsat_core else "fail",
+    slab_soffit_z_m=slab_soffit_z_m,
+    min_headroom_z_m=min_headroom_z_m,
+    beams=tuple(beams),
+    fire_walls=tuple(fire_walls),
+    routes=tuple(routed_nets),
+    clash_count=clash_count,
+    diagnostics=tuple(diagnostics),
+    unsat_core=tuple(unsat_core),
+  )

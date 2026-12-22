@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [1.2, 0.24, 0.16],
+  "datum_ref": "DATUM-BUSBAR-LAP-A",
+  "parts": [
+    {
+      "id": "Copper_Leg_In",
+      "role": "conductor",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.52, 0.12, 0.06],
+      "color": [0.85, 0.5, 0.2]
+    },
+    {
+      "id": "Copper_Offset_Riser",
+      "role": "conductor-bend",
+      "shape": "box",
+      "origin_m": [0.46, 0.0, 0.04],
+      "size_m": [0.28, 0.24, 0.08],
+      "color": [0.85, 0.5, 0.2]
+    },
+    {
+      "id": "Copper_Leg_Out",
+      "role": "conductor",
+      "shape": "box",
+      "origin_m": [0.68, 0.12, 0.1],
+      "size_m": [0.52, 0.12, 0.06],
+      "color": [0.85, 0.5, 0.2]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Silver-Contact-Plating",
+      "role": "lap-plating",
+      "thickness_mm": 0.05,
+      "material": "Ag-Plating",
+      "combustible_class": "A"
+    },
+    {
+      "name": "HeatShrink-Busbar-Insulation",
+      "role": "insulation-sleeve",
+      "thickness_mm": 1.6,
+      "material": "Halogen-Free-PO",
+      "combustible_class": "V0"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "busbar-z-offset-stackup",
+      "description": "CNC bending offset tolerance vs cabinet terminal slot",
+      "datum_ref": "DATUM-BUSBAR-LAP-A",
+      "contributors": [
+        {
+          "name": "Bend-Angle-Springback",
+          "nominal_mm": 3.0,
+          "plus_mm": 1.2,
+          "minus_mm": 1.2,
+          "category": "fabrication"
+        },
+        {
+          "name": "Hole-Punch-Pitch",
+          "nominal_mm": 0.0,
+          "plus_mm": 0.5,
+          "minus_mm": 0.5,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted bolt hole + braided shunt",
+        "plus_mm": 3.0,
+        "minus_mm": 3.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 6.0
+    }
+  ]
+}

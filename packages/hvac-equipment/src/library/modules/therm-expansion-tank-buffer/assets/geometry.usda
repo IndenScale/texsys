@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+    custom string texsys:slug = "therm-expansion-tank-buffer"
+
+    def Scope "Geometry"
+    {
+        def Cube "Insulated_Buffer_Vessel"
+        {
+            color3f[] primvars:displayColor = [(0.24, 0.5, 0.74)]
+            double size = 1
+            double3 xformOp:scale = (1.4, 1.4, 2.45)
+            double3 xformOp:translate = (0.7, 0.7, 1.225)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "water_in"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.7, 0.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "water_out"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (1.4, 0.7, 1.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

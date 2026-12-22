@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.12, 0.1, 0.025],
+  "datum_ref": "DATUM-GPU-DIE-LID",
+  "parts": [
+    {
+      "id": "Copper_Microchannel_Base",
+      "role": "heat-exchanger",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.12, 0.1, 0.018],
+      "color": [0.85, 0.48, 0.2]
+    },
+    {
+      "id": "Top_Flow_Plenum_Cover",
+      "role": "manifold-cover",
+      "shape": "box",
+      "origin_m": [0.005, 0.005, 0.018],
+      "size_m": [0.11, 0.09, 0.007],
+      "color": [0.75, 0.78, 0.82]
+    }
+  ],
+  "layers": [
+    {
+      "name": "PhaseChange-TIM-Pad",
+      "role": "thermal-interface",
+      "thickness_mm": 0.15,
+      "material": "PTM-8.5W-mK",
+      "combustible_class": "V0"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "coldplate-die-flatness",
+      "description": "Coldplate base flatness vs spring-loaded torque fastener travel",
+      "datum_ref": "DATUM-GPU-DIE-LID",
+      "contributors": [
+        {
+          "name": "CNC-Base-Flatness",
+          "nominal_mm": 1.2,
+          "plus_mm": 0.08,
+          "minus_mm": 0.08,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Captive Torx spring load screws + TIM",
+        "plus_mm": 0.8,
+        "minus_mm": 0.8
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 2.4
+    }
+  ]
+}

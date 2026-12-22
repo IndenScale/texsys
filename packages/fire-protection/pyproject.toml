@@ -9,6 +9,9 @@ description = "Fire barrier and service penetration coordination for texsys"
 requires-python = ">=3.11"
 dependencies = ["scipy>=1.15,<2", "texsys-spatial"]
 
+[project.entry-points."texsys.fire_lightning"]
+default = "texsys_fire_protection.fire_lightning_domain:get_fire_lightning_provider"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

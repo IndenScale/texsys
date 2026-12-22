@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "hall_id": "aidc-steel-hall-36x24x9",
+  "name": "36m x 24m x 9m 单层双坡门式刚架钢结构厂房 SimReady Shell",
+  "manufacturer": "TexSys-Structure-PDK",
+  "model_number": "TS-HALL-36x24x9-CR10T",
+  "version": "0.1.0",
+  "geometry": {
+    "span_m": 24.0,
+    "bay_spacing_m": 6.0,
+    "bay_count": 6,
+    "eave_height_m": 9.0,
+    "roof_slope": 0.08,
+    "parapet_height_m": 0.55,
+    "slab_thickness_m": 0.25,
+    "wall_dado_height_m": 1.2,
+    "purlin_spacing_m": 1.5,
+    "include_crane_runway": true,
+    "crane_rail_height_m": 6.8,
+    "crane_capacity_t": 10.0,
+    "openings": {
+      "daylight_band": {
+        "enabled": true,
+        "z_bottom_m": 7.0,
+        "height_m": 1.15
+      },
+      "rollup_doors": [
+        {
+          "id": "truck_west_main",
+          "wall": "west",
+          "center_m": 12.0,
+          "width_m": 4.8,
+          "height_m": 4.8
+        },
+        {
+          "id": "truck_south_bay2",
+          "wall": "south",
+          "center_m": 15.0,
+          "width_m": 4.2,
+          "height_m": 4.5
+        }
+      ],
+      "egress_doors": [
+        {
+          "id": "egress_south_west",
+          "wall": "south",
+          "center_m": 3.0,
+          "width_m": 1.2,
+          "height_m": 2.2
+        },
+        {
+          "id": "egress_south_east",
+          "wall": "south",
+          "center_m": 33.0,
+          "width_m": 1.2,
+          "height_m": 2.2
+        },
+        {
+          "id": "egress_north_west",
+          "wall": "north",
+          "center_m": 9.0,
+          "width_m": 1.2,
+          "height_m": 2.2
+        },
+        {
+          "id": "egress_east_center",
+          "wall": "east",
+          "center_m": 12.0,
+          "width_m": 1.4,
+          "height_m": 2.2
+        }
+      ],
+      "louvers": [
+        {
+          "id": "exhaust_east_south",
+          "wall": "east",
+          "center_m": 5.5,
+          "z_bottom_m": 5.6,
+          "width_m": 3.0,
+          "height_m": 1.6
+        },
+        {
+          "id": "exhaust_east_north",
+          "wall": "east",
+          "center_m": 18.5,
+          "z_bottom_m": 5.6,
+          "width_m": 3.0,
+          "height_m": 1.6
+        }
+      ],
+      "mep_sleeves": [
+        {
+          "id": "mv_power_entry_a",
+          "wall": "north",
+          "center_m": 15.0,
+          "z_center_m": 3.2,
+          "dn_mm": 400,
+          "connection_type": "mv-electrical-entry"
+        },
+        {
+          "id": "mv_power_entry_b",
+          "wall": "north",
+          "center_m": 21.0,
+          "z_center_m": 3.2,
+          "dn_mm": 400,
+          "connection_type": "mv-electrical-entry"
+        },
+        {
+          "id": "fws_supply_main",
+          "wall": "north",
+          "center_m": 26.0,
+          "z_center_m": 4.2,
+          "dn_mm": 300,
+          "connection_type": "fws-pipe-sleeve"
+        },
+        {
+          "id": "fws_return_main",
+          "wall": "north",
+          "center_m": 27.2,
+          "z_center_m": 4.2,
+          "dn_mm": 300,
+          "connection_type": "fws-pipe-sleeve"
+        }
+      ]
+    }
+  },
+  "sections": {
+    "column": {
+      "name": "H650x300x12x20",
+      "depth_mm": 650,
+      "width_mm": 300,
+      "web_mm": 12,
+      "flange_mm": 20
+    },
+    "rafter": {
+      "name": "H580x260x10x16",
+      "depth_mm": 580,
+      "width_mm": 260,
+      "web_mm": 10,
+      "flange_mm": 16
+    },
+    "gable_post": {
+      "name": "H350x200x8x12",
+      "depth_mm": 350,
+      "width_mm": 200,
+      "web_mm": 8,
+      "flange_mm": 12
+    },
+    "crane_beam": {
+      "name": "H450x220x10x16",
+      "depth_mm": 450,
+      "width_mm": 220,
+      "web_mm": 10,
+      "flange_mm": 16
+    },
+    "purlin": {
+      "name": "C220x75x20x2.5",
+      "depth_mm": 220,
+      "flange_mm": 75,
+      "lip_mm": 20,
+      "thickness_mm": 2.5
+    },
+    "girt": {
+      "name": "C180x65x20x2.2",
+      "depth_mm": 180,
+      "flange_mm": 65,
+      "lip_mm": 20,
+      "thickness_mm": 2.2
+    }
+  },
+  "loads_and_fire": {
+    "steel_grade": "Q355B",
+    "fy_mpa": 355.0,
+    "e_gpa": 206.0,
+    "dead_load_kpa": 0.45,
+    "live_load_kpa": 0.5,
+    "snow_load_kpa": 0.4,
+    "wind_kpa": 0.55,
+    "mep_hanging_load_kn_per_point": 15.0,
+    "fire_coating_thickness_mm": 25.0,
+    "fire_coating_lambda_w_mk": 0.12,
+    "fire_duration_hours": 2.0,
+    "deflection_limit_ratio": 250.0
+  }
+}

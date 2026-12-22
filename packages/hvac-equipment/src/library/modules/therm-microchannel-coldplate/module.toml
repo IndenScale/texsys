@@ -1,0 +1,84 @@
+schema_version = 1
+name = "直接芯片微通道铜冷板 (1400W-2000W GPU / 0.15mm TIM)"
+version = "0.1.0"
+entry = "therm-microchannel-coldplate.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+fidelity = "Engineering B-rep parts, insulation/anti-condensation layers, and 1D tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+fidelity = "L0-L3 CoolProp/pandapipes/NGSolve/OpenFOAM thermal-hydraulic simulation contract"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/therm-microchannel-coldplate_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/therm-microchannel-coldplate_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+fidelity = "Thermal/hydraulic schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+fidelity = "Calibrated envelope, wetted material, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+fidelity = "Steady-state thermal/hydraulic behavioral parameters"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+fidelity = "Calibrated 2D thermal/COP/effectiveness lookup table"
+
+[port_bindings.tcs_in]
+geometry = "/Module/Ports/tcs_in"
+symbol = "port-tcs_in"
+
+[port_bindings.tcs_out]
+geometry = "/Module/Ports/tcs_out"
+symbol = "port-tcs_out"

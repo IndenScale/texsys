@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [12.192, 2.438, 3.95],
+  "datum_ref": "DATUM-GENSET-BASE-RAIL",
+  "parts": [
+    {
+      "id": "Main_Enclosure_Body",
+      "role": "primary-enclosure",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [12.192, 2.438, 3.77],
+      "color": [0.22, 0.28, 0.36]
+    },
+    {
+      "id": "Termination_Chamber",
+      "role": "electrical-termination",
+      "shape": "box",
+      "origin_m": [0.02, 0.02, 3.77],
+      "size_m": [12.152, 2.398, 0.18],
+      "color": [0.76, 0.46, 0.16]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Acoustic-Container-Steel",
+      "role": "structural-shell",
+      "thickness_mm": 3.0,
+      "material": "Galvanized-Steel",
+      "combustible_class": "A"
+    },
+    {
+      "name": "Mineral-Wool-Acoustic-Liner",
+      "role": "acoustic-fire-liner",
+      "thickness_mm": 75.0,
+      "material": "Rockwool-100kg-m3",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "cat-3516e-3000kw-genset-terminal-fit",
+      "description": "Mounting datum + fabrication tolerance vs terminal slot compensation",
+      "datum_ref": "DATUM-GENSET-BASE-RAIL",
+      "contributors": [
+        {
+          "name": "Enclosure-Fab",
+          "nominal_mm": 0.0,
+          "plus_mm": 1.5,
+          "minus_mm": 1.5,
+          "category": "fabrication"
+        },
+        {
+          "name": "Terminal-Alignment",
+          "nominal_mm": 4.0,
+          "plus_mm": 1.0,
+          "minus_mm": 1.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted mounting & braided copper flex",
+        "plus_mm": 4.0,
+        "minus_mm": 4.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 8.0
+    }
+  ]
+}

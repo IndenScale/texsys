@@ -1,0 +1,224 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./elec-busbar-lap-joint_Properties.usda@,
+        @./elec-busbar-lap-joint_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:defe13e3fd853fec010f6feeab0533df5ad6f8840edcc09ef79294e16e1d811e"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "joint_in"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.08, 0.06)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "joint_out"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (0.36, 0.08, 0.06)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cube "Lap_Clamping_Plate_Top"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.16, 0.16, 0.04)
+                    double3 xformOp:translate = (0.12, 0.08, 0.1)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Flexible_Copper_Laminates"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.36, 0.12, 0.06)
+                    double3 xformOp:translate = (0.18, 0.08, 0.05)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Lap_Clamping_Plate_Bot"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.16, 0.16, 0.02)
+                    double3 xformOp:translate = (0.12, 0.08, 0.01)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cube "Lap_Clamping_Plate_Top"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.16, 0.16, 0.04)
+                    double3 xformOp:translate = (0.12, 0.08, 0.1)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Flexible_Copper_Laminates"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.36, 0.12, 0.06)
+                    double3 xformOp:translate = (0.18, 0.08, 0.05)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Lap_Clamping_Plate_Bot"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.16, 0.16, 0.02)
+                    double3 xformOp:translate = (0.12, 0.08, 0.01)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cube "Lap_Clamping_Plate_Top"
+                {
+                    color3f[] primvars:displayColor = [(0.432, 0.4752, 0.5184)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.16, 0.16, 0.04)
+                    double3 xformOp:translate = (0.12, 0.08, 0.1)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Flexible_Copper_Laminates"
+                {
+                    color3f[] primvars:displayColor = [(0.9504, 0.56159997, 0.2376)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.36, 0.12, 0.06)
+                    double3 xformOp:translate = (0.18, 0.08, 0.05)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Lap_Clamping_Plate_Bot"
+                {
+                    color3f[] primvars:displayColor = [(0.432, 0.4752, 0.5184)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.16, 0.16, 0.02)
+                    double3 xformOp:translate = (0.12, 0.08, 0.01)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cube "Lap_Clamping_Plate_Top"
+                {
+                    color3f[] primvars:displayColor = [(0.4, 0.44, 0.48)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.16, 0.16, 0.04)
+                    double3 xformOp:translate = (0.12, 0.08, 0.1)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Flexible_Copper_Laminates"
+                {
+                    color3f[] primvars:displayColor = [(0.88, 0.52, 0.22)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.36, 0.12, 0.06)
+                    double3 xformOp:translate = (0.18, 0.08, 0.05)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Lap_Clamping_Plate_Bot"
+                {
+                    color3f[] primvars:displayColor = [(0.4, 0.44, 0.48)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.16, 0.16, 0.02)
+                    double3 xformOp:translate = (0.12, 0.08, 0.01)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+    }
+}
+

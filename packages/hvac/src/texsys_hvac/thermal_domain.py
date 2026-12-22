@@ -1,0 +1,925 @@
+"""Thermal (Air & Liquid Cooling) Domain solver: CoolProp + pandapipes + MOC + OCCT IFC4X3 + NGSolve + OpenFOAM."""
+
+from __future__ import annotations
+
+import math
+import warnings
+from pathlib import Path
+from typing import Any
+from uuid import NAMESPACE_URL, uuid5
+
+import CoolProp.CoolProp as CP
+import CoolProp.HumidAirProp as HA
+import pandapipes as pp
+
+from texsys.asset_tiers import evaluate_tolerance_chain, inspect_three_tier_module
+from texsys.evidence import canonical_digest, write_json
+from texsys.formal import _load_json
+from texsys.geometry import REPRESENTATION_ENGINEERING_BREP, validate_engineering_provenance
+from texsys.providers import make_provider_namespace
+from texsys.simready_adapter import export_simready_scene_bundle
+from texsys_hvac.airflow_cfd_openfoam import openfoam_available, run_l3_airflow_cfd
+from texsys_hvac.coldplate_fem_ngsolve import (
+  run_l3_coldplate_fem,
+  solver_available as ngsolve_available,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+
+THERMAL_CATEGORY_TO_IFC: dict[str, tuple[str, str, str]] = {
+  "coldplate": ("IfcHeatExchanger", "USERDEFINED", "Texsys_Thermal"),
+  "quick-disconnect": ("IfcBuildingElementProxy", "USERDEFINED", "Texsys_Thermal"),
+  "rack-manifold": ("IfcPipeSegment", "RIGIDSEGMENT", "Texsys_Thermal"),
+  "micron-filter": ("IfcFilter", "WATERFILTER", "Texsys_Thermal"),
+  "cdu": ("IfcHeatExchanger", "PLATE", "Texsys_Thermal"),
+  "dry-cooler": ("IfcHeatExchanger", "USERDEFINED", "Texsys_Thermal"),
+  "cooling-tower": ("IfcCoolingTower", "MECHANICALINDUCEDDRAFT", "Texsys_Thermal"),
+  "chiller": ("IfcChiller", "WATERCOOLED", "Texsys_Thermal"),
+  "crah": ("IfcUnitaryEquipment", "AIRHANDLER", "Texsys_Thermal"),
+  "insulated-pipe": ("IfcPipeSegment", "RIGIDSEGMENT", "Texsys_Thermal"),
+  "flexible-hose": ("IfcPipeSegment", "FLEXIBLESEGMENT", "Texsys_Thermal"),
+  "buffer-tank": ("IfcTank", "EXPANSION", "Texsys_Thermal"),
+}
+
+
+def _add_violation(violations: list[dict[str, Any]], rule: str, target: str, message: str) -> None:
+  violations.append({"rule": rule, "domain": "THERMAL", "target": target, "message": message})
+
+
+def _guid(seed: str) -> str:
+  import ifcopenshell.guid
+
+  return ifcopenshell.guid.compress(uuid5(NAMESPACE_URL, f"texsys-thermal:{seed}").hex)
+
+
+def _discover_pdk_catalog(project_root: Path) -> dict[str, Path]:
+  catalog: dict[str, Path] = {}
+  search_roots = [
+    REPO_ROOT / "packages" / "hvac-equipment" / "src" / "library" / "modules",
+    REPO_ROOT / "packages" / "aidc-vendor-pdk" / "src" / "library" / "modules",
+    REPO_ROOT / "packages" / "ocp-pdk" / "src" / "library" / "modules",
+    project_root / "pdk-overlays",
+  ]
+  for base in search_roots:
+    if not base.is_dir():
+      continue
+    for mod_dir in sorted(base.iterdir()):
+      if mod_dir.is_dir() and (mod_dir / "module.toml").is_file():
+        catalog[mod_dir.name] = mod_dir
+  return catalog
+
+
+def _load_module_bundle(mod_dir: Path) -> dict[str, Any]:
+  assets = mod_dir / "assets"
+  return {
+    "slug": mod_dir.name,
+    "module_dir": str(mod_dir),
+    "tier_audit": inspect_three_tier_module(mod_dir),
+    "specification": _load_json((assets / "specification.json").read_text(encoding="utf-8")) if (assets / "specification.json").is_file() else {},
+    "behavior": _load_json((assets / "behavior.json").read_text(encoding="utf-8")) if (assets / "behavior.json").is_file() else {},
+    "geometry_engineering": _load_json((assets / "geometry_engineering.json").read_text(encoding="utf-8")) if (assets / "geometry_engineering.json").is_file() else {},
+    "simulation": _load_json((assets / "simulation.json").read_text(encoding="utf-8")) if (assets / "simulation.json").is_file() else {},
+    "liberty": _load_json((assets / "liberty.json").read_text(encoding="utf-8")) if (assets / "liberty.json").is_file() else None,
+  }
+
+
+def _collect_referenced_slugs(study: dict[str, Any]) -> list[str]:
+  slugs: set[str] = set()
+  for key in ("coldplate_slug", "uqd_slug", "manifold_slug", "filter_slug", "cdu_slug", "dry_cooler_slug", "tower_slug", "chiller_slug", "crah_slug", "fws_pipe_slug", "tcs_hose_slug", "buffer_tank_slug"):
+    val = (study.get("equipment_refs") or {}).get(key)
+    if val:
+      slugs.add(str(val))
+  for ent in (study.get("geometry_layout") or {}).get("entities", []) or []:
+    if isinstance(ent, dict) and ent.get("module_slug"):
+      slugs.add(str(ent["module_slug"]))
+  return sorted(slugs)
+
+
+def _coolprop_fluid_name(fluid_spec: str, glycol_mass_frac: float) -> str:
+  low = fluid_spec.lower()
+  if "pg" in low or "mpg" in low or "glycol" in low:
+    frac = min(0.60, max(0.05, glycol_mass_frac))
+    return f"INCOMP::MPG[{frac:.2f}]"
+  return "Water"
+
+
+def _evaluate_coolprop_and_psychrometrics(
+  study: dict[str, Any],
+  violations: list[dict[str, Any]],
+) -> dict[str, Any]:
+  """Compute exact CoolProp fluid properties, glycol freeze safety, and room humid-air dew point."""
+  env = study.get("environment") or {}
+  fluid_cfg = study.get("coolant_loops") or {}
+
+  room_t_c = float(env.get("room_temp_c", 24.0))
+  room_rh = min(0.99, max(0.05, float(env.get("room_rh_pct", 50.0)) / 100.0))
+  atm_pa = float(env.get("atm_pressure_pa", 101325.0))
+  out_db_c = float(env.get("outdoor_summer_db_c", 35.0))
+  out_rh = min(0.99, max(0.05, float(env.get("outdoor_summer_rh_pct", 45.0)) / 100.0))
+  out_winter_c = float(env.get("outdoor_winter_min_c", -5.0))
+
+  room_dp_c = float(HA.HAPropsSI("D", "T", room_t_c + 273.15, "R", room_rh, "P", atm_pa)) - 273.15
+  out_wb_c = float(HA.HAPropsSI("B", "T", out_db_c + 273.15, "R", out_rh, "P", atm_pa)) - 273.15
+
+  tcs_supply_c = float(fluid_cfg.get("tcs_supply_c", 32.0))
+  dewpoint_margin_req_k = float(fluid_cfg.get("dewpoint_margin_k", 3.0))
+  dewpoint_margin_actual_k = round(tcs_supply_c - room_dp_c, 2)
+  if dewpoint_margin_actual_k < dewpoint_margin_req_k:
+    _add_violation(
+      violations,
+      "THM-DEWPOINT-001",
+      "tcs_loop",
+      f"TCS supply {tcs_supply_c:.2f} C vs room dewpoint {room_dp_c:.2f} C gives margin {dewpoint_margin_actual_k:.2f} K < required {dewpoint_margin_req_k:.1f} K (condensation risk).",
+    )
+
+  # FWS glycol freeze-point & cold-start viscosity check
+  fws_fluid_type = str(fluid_cfg.get("fws_fluid", "PG25"))
+  fws_glycol_frac = float(fluid_cfg.get("fws_glycol_mass_frac", 0.25))
+  fws_cp_name = _coolprop_fluid_name(fws_fluid_type, fws_glycol_frac)
+  if fws_cp_name == "Water":
+    fws_freeze_c = 0.0
+  else:
+    fws_freeze_c = float(CP.PropsSI("T_freeze", fws_cp_name)) - 273.15
+  freeze_margin_k = round(out_winter_c - fws_freeze_c, 2)
+  if freeze_margin_k < 3.0:
+    _add_violation(
+      violations,
+      "THM-FREEZE-001",
+      "fws_loop",
+      f"Outdoor winter min {out_winter_c:.1f} C vs {fws_fluid_type} freeze point {fws_freeze_c:.1f} C (< 3.0 K safety margin).",
+    )
+
+  t_tcs_k = tcs_supply_c + 273.15
+  tcs_rho = float(CP.PropsSI("D", "T", t_tcs_k, "P", 3.0e5, "Water"))
+  tcs_cp = float(CP.PropsSI("C", "T", t_tcs_k, "P", 3.0e5, "Water"))
+  tcs_mu = float(CP.PropsSI("V", "T", t_tcs_k, "P", 3.0e5, "Water"))
+  tcs_psat_bar = float(CP.PropsSI("P", "T", t_tcs_k, "Q", 0, "Water")) / 1.0e5
+
+  fws_t_c = float(fluid_cfg.get("fws_supply_c", 26.0))
+  fws_rho = float(CP.PropsSI("D", "T", fws_t_c + 273.15, "P", 3.5e5, fws_cp_name))
+  fws_cp = float(CP.PropsSI("C", "T", fws_t_c + 273.15, "P", 3.5e5, fws_cp_name))
+  fws_mu = float(CP.PropsSI("V", "T", fws_t_c + 273.15, "P", 3.5e5, fws_cp_name))
+  fws_mu_cold = float(CP.PropsSI("V", "T", max(fws_freeze_c + 2.0, out_winter_c) + 273.15, "P", 3.5e5, fws_cp_name))
+
+  return {
+    "room_temp_c": room_t_c,
+    "room_rh_pct": round(room_rh * 100.0, 1),
+    "room_dewpoint_c": round(room_dp_c, 2),
+    "dewpoint_margin_k": dewpoint_margin_actual_k,
+    "outdoor_summer_db_c": out_db_c,
+    "outdoor_summer_wb_c": round(out_wb_c, 2),
+    "outdoor_winter_min_c": out_winter_c,
+    "fws_fluid": fws_cp_name,
+    "fws_freeze_point_c": round(fws_freeze_c, 2),
+    "tcs_rho_kg_m3": round(tcs_rho, 2),
+    "tcs_cp_j_kgk": round(tcs_cp, 1),
+    "tcs_mu_pa_s": round(tcs_mu, 6),
+    "tcs_psat_bar": round(tcs_psat_bar, 5),
+    "fws_rho_kg_m3": round(fws_rho, 2),
+    "fws_cp_j_kgk": round(fws_cp, 1),
+    "fws_mu_pa_s": round(fws_mu, 6),
+    "fws_mu_cold_start_pa_s": round(fws_mu_cold, 6),
+  }
+
+
+def _evaluate_pandapipes_and_hydraulics(
+  study: dict[str, Any],
+  props: dict[str, Any],
+  pdk: dict[str, dict[str, Any]],
+  violations: list[dict[str, Any]],
+) -> dict[str, Any]:
+  """Solve TCS + FWS 1D hydraulic-thermal network in pandapipes, check NPSH, bend radius, and 18-tray maldistribution."""
+  loops = study.get("coolant_loops") or {}
+  it_cfg = study.get("it_load") or {}
+  q_total_kw = float(it_cfg.get("total_it_kw", 1600.0))
+  liquid_frac = float(it_cfg.get("liquid_cooling_fraction", 0.85))
+  q_liquid_kw = q_total_kw * liquid_frac
+
+  tcs_supply_c = float(loops.get("tcs_supply_c", 32.0))
+  tcs_mdot_kg_s = float(loops.get("tcs_mass_flow_kg_s", 34.0))
+  tcs_pipe_dn_m = float(loops.get("tcs_header_dn_mm", 125.0)) / 1000.0
+  tcs_pipe_len_km = float(loops.get("tcs_one_way_length_m", 35.0)) / 1000.0
+  tcs_pump_head_bar = float(loops.get("tcs_pump_head_bar", 3.2))
+  tcs_static_bar = float(loops.get("tcs_static_precharge_bar", 2.2))
+
+  with warnings.catch_warnings():
+    warnings.filterwarnings("ignore")
+    net = pp.create_empty_network(fluid="water")
+    j_pump_out = pp.create_junction(net, pn_bar=tcs_static_bar + tcs_pump_head_bar, tfluid_k=tcs_supply_c + 273.15, name="cdu_tcs_out")
+    j_rack_in = pp.create_junction(net, pn_bar=tcs_static_bar + tcs_pump_head_bar - 0.5, tfluid_k=tcs_supply_c + 273.15, name="rack_in")
+    j_rack_out = pp.create_junction(net, pn_bar=tcs_static_bar + 0.5, tfluid_k=tcs_supply_c + 283.15, name="rack_out")
+    j_pump_in = pp.create_junction(net, pn_bar=tcs_static_bar, tfluid_k=tcs_supply_c + 283.15, name="cdu_tcs_in")
+
+    pp.create_circ_pump_const_mass_flow(
+      net,
+      return_junction=j_pump_in,
+      flow_junction=j_pump_out,
+      p_flow_bar=tcs_static_bar + tcs_pump_head_bar,
+      mdot_flow_kg_per_s=tcs_mdot_kg_s,
+      t_flow_k=tcs_supply_c + 273.15,
+    )
+    pp.create_pipe_from_parameters(net, from_junction=j_pump_out, to_junction=j_rack_in, length_km=tcs_pipe_len_km, diameter_m=tcs_pipe_dn_m, k_mm=0.045)
+    pp.create_heat_exchanger(net, from_junction=j_rack_in, to_junction=j_rack_out, inner_diameter_mm=tcs_pipe_dn_m * 1000.0, qext_w=-q_liquid_kw * 1000.0)
+    pp.create_pipe_from_parameters(net, from_junction=j_rack_out, to_junction=j_pump_in, length_km=tcs_pipe_len_km, diameter_m=tcs_pipe_dn_m, k_mm=0.045)
+    pp.pipeflow(net, mode="sequential")
+
+  v_header = round(float(net.res_pipe["v_mean_m_per_s"].max()), 3)
+  dp_pipe_bar = round(float(net.res_pipe["p_from_bar"].iloc[0] - net.res_pipe["p_to_bar"].iloc[0]) * 2.0, 4)
+  tcs_return_c = round(float(net.res_heat_exchanger["t_to_k"].iloc[0]) - 273.15, 2)
+
+  # Add UQD/BMQC + 25um micron filter + coldplate branch pressure drop
+  filter_beh = (pdk.get("therm-micron-filter-25um", {}) or {}).get("behavior", {})
+  cp_beh = (pdk.get("therm-microchannel-coldplate", {}) or {}).get("behavior", {})
+  uqd_beh = (pdk.get("therm-uqd-quick-disconnect", {}) or {}).get("behavior", {})
+  filter_dp_bar = float(loops.get("filter_dp_kpa", filter_beh.get("fouled_dp_kpa", 45.0))) / 100.0
+  cp_dp_bar = float(loops.get("coldplate_dp_kpa", cp_beh.get("dp_kpa_at_nominal", 38.0))) / 100.0
+  kv_uqd = float(uqd_beh.get("kv_m3h_bar", 2.08))
+  n_racks = max(1, int(it_cfg.get("rack_count", 12)))
+  n_trays = max(1, int(it_cfg.get("trays_per_rack", 18)))
+  tray_q_m3h = (tcs_mdot_kg_s / props["tcs_rho_kg_m3"] * 3600.0) / (n_racks * n_trays)
+  uqd_pair_dp_bar = 2.0 * ((tray_q_m3h / max(kv_uqd, 0.1)) ** 2)
+  total_tcs_dp_bar = round(dp_pipe_bar + filter_dp_bar + cp_dp_bar + uqd_pair_dp_bar, 4)
+
+  hose_beh = (pdk.get("therm-epdm-hose-tcs", {}) or {}).get("behavior", {})
+  hose_pn_bar = float(hose_beh.get("pn_bar", 10.0))
+  hose_min_bend = float(hose_beh.get("min_bend_radius_mm", 180.0))
+  actual_hose_bend = float(loops.get("actual_hose_bend_radius_mm", 220.0))
+  max_vel = float(loops.get("max_pipe_velocity_m_s", 3.0))
+
+  if total_tcs_dp_bar > tcs_pump_head_bar or v_header > max_vel or actual_hose_bend < hose_min_bend or (tcs_static_bar + tcs_pump_head_bar) > hose_pn_bar:
+    _add_violation(
+      violations,
+      "THM-HYDRAULIC-001",
+      "tcs_hydraulics",
+      f"TCS hydraulics violated: dp={total_tcs_dp_bar:.3f} bar (head {tcs_pump_head_bar:.2f}), v={v_header:.2f} m/s (max {max_vel}), hose bend={actual_hose_bend:.0f} mm (min {hose_min_bend:.0f}).",
+    )
+
+  # Pump NPSH cavitation check at suction
+  cdu_beh = (pdk.get("therm-cdu-plate-hx-2mw", {}) or {}).get("behavior", {})
+  npshr_m = float(loops.get("pump_npshr_m", cdu_beh.get("npshr_m", 2.8)))
+  p_suction_abs_bar = max(0.2, tcs_static_bar + 1.01325 - filter_dp_bar * 0.5)
+  npsha_m = round(((p_suction_abs_bar - props["tcs_psat_bar"]) * 1.0e5) / (props["tcs_rho_kg_m3"] * 9.81), 2)
+  if npsha_m < npshr_m + 0.5:
+    _add_violation(
+      violations,
+      "THM-NPSH-001",
+      "cdu_pump",
+      f"CDU pump NPSHa={npsha_m:.2f} m < required NPSHr+0.5={npshr_m + 0.5:.2f} m (cavitation risk).",
+    )
+
+  # 18-branch parallel rack manifold flow maldistribution (Z-type header friction ratio)
+  header_dn_mm = float(loops.get("manifold_header_dn_mm", 40.0))
+  tray_branch_dp_kpa = max(5.0, (cp_dp_bar + uqd_pair_dp_bar) * 100.0)
+  rack_flow_m3s = (tcs_mdot_kg_s / props["tcs_rho_kg_m3"]) / n_racks
+  v_man = rack_flow_m3s / (math.pi * ((header_dn_mm / 2000.0) ** 2))
+  header_dyn_kpa = 0.5 * props["tcs_rho_kg_m3"] * (v_man ** 2) / 1000.0
+  # Maldistribution severity proportional to ratio of manifold dynamic/friction loss to branch resistance
+  maldist_factor = min(0.45, (1.8 * header_dyn_kpa) / tray_branch_dp_kpa)
+  min_flow_ratio = round(1.0 - maldist_factor, 4)
+  min_req_ratio = float(loops.get("min_manifold_flow_ratio", 0.88))
+  if min_flow_ratio < min_req_ratio:
+    _add_violation(
+      violations,
+      "THM-MALDIST-001",
+      "rack_manifold_18u",
+      f"18-branch rack manifold worst-case flow ratio {min_flow_ratio:.3f} < required {min_req_ratio:.2f} (header v={v_man:.2f} m/s).",
+    )
+
+  return {
+    "status": "evaluated",
+    "q_liquid_kw": round(q_liquid_kw, 2),
+    "tcs_mass_flow_kg_s": tcs_mdot_kg_s,
+    "tcs_header_velocity_m_s": v_header,
+    "tcs_supply_c": tcs_supply_c,
+    "tcs_return_c": tcs_return_c,
+    "tcs_total_dp_bar": total_tcs_dp_bar,
+    "tcs_pump_head_bar": tcs_pump_head_bar,
+    "pump_npsha_m": npsha_m,
+    "pump_npshr_m": npshr_m,
+    "manifold_min_flow_ratio": min_flow_ratio,
+  }
+
+
+def _evaluate_water_hammer_moc(
+  study: dict[str, Any],
+  hyd: dict[str, Any],
+  props: dict[str, Any],
+  pdk: dict[str, dict[str, Any]],
+  violations: list[dict[str, Any]],
+) -> dict[str, Any]:
+  """1D Method of Characteristics (MOC) water-hammer surge pressure wave on rapid valve closure."""
+  wh = study.get("water_hammer") or {}
+  pipe_beh = (pdk.get("therm-insulated-pipe-fws", {}) or {}).get("behavior", {})
+  hose_beh = (pdk.get("therm-epdm-hose-tcs", {}) or {}).get("behavior", {})
+
+  length_m = float(wh.get("pipe_length_m", 45.0))
+  d_m = float(pipe_beh.get("dn_mm", 150.0)) / 1000.0
+  e_wall_m = float(pipe_beh.get("wall_mm", 4.5)) / 1000.0
+  e_mod_pa = float(pipe_beh.get("youngs_modulus_gpa", 193.0)) * 1.0e9
+  k_bulk_pa = 2.15e9
+  rho = props["tcs_rho_kg_m3"]
+  # Korteweg wave speed a = sqrt((K/rho) / (1 + (K*D)/(E*e)))
+  a_pipe = math.sqrt((k_bulk_pa / rho) / (1.0 + (k_bulk_pa * d_m) / max(e_mod_pa * e_wall_m, 1.0)))
+  a_eff = float(wh.get("wave_speed_m_s", min(a_pipe, float(hose_beh.get("wave_speed_m_s", 380.0)) * 1.6)))
+  v0 = float(wh.get("initial_velocity_m_s", hyd["tcs_header_velocity_m_s"]))
+  t_close_s = max(0.01, float(wh.get("valve_closure_s", 0.6)))
+  p0_bar = float(wh.get("operating_pressure_bar", 4.0))
+  pn_limit_bar = float(wh.get("max_allowable_surge_bar", hose_beh.get("pn_bar", 10.0)))
+
+  # Explicit 1D MOC grid (N=12 reaches)
+  n_seg = 12
+  dx = length_m / n_seg
+  dt = dx / a_eff
+  n_steps = max(25, int(math.ceil((2.5 * t_close_s + 4.0 * length_m / a_eff) / dt)))
+  g = 9.81
+  b_char = a_eff / g
+  h0 = (p0_bar * 1.0e5) / (rho * g)
+  h = [h0] * (n_seg + 1)
+  v = [v0] * (n_seg + 1)
+  h_max = h0
+  h_min = h0
+
+  for step in range(1, n_steps + 1):
+    t = step * dt
+    h_new = [0.0] * (n_seg + 1)
+    v_new = [0.0] * (n_seg + 1)
+    # Upstream constant-head reservoir / expansion tank boundary
+    h_new[0] = h0
+    v_new[0] = v[1] - (h[1] - h0) / b_char
+    for i in range(1, n_seg):
+      cp_val = h[i - 1] + b_char * v[i - 1]
+      cm_val = h[i + 1] - b_char * v[i + 1]
+      h_new[i] = 0.5 * (cp_val + cm_val)
+      v_new[i] = (cp_val - cm_val) / (2.0 * b_char)
+    # Downstream valve linear closure
+    v_valve = v0 * max(0.0, 1.0 - t / t_close_s)
+    v_new[n_seg] = v_valve
+    h_new[n_seg] = h[n_seg - 1] + b_char * (v[n_seg - 1] - v_valve)
+    h, v = h_new, v_new
+    h_max = max(h_max, max(h))
+    h_min = min(h_min, min(h))
+
+  p_peak_bar = round((h_max * rho * g) / 1.0e5, 3)
+  p_min_bar = round((h_min * rho * g) / 1.0e5, 3)
+  if p_peak_bar > pn_limit_bar or p_min_bar < 0.2:
+    _add_violation(
+      violations,
+      "THM-WATERHAMMER-001",
+      "water_hammer_moc",
+      f"MOC water-hammer transient failed: P_peak={p_peak_bar:.2f} bar (limit {pn_limit_bar:.1f}), P_min={p_min_bar:.2f} bar (cavitation < 0.2 bar).",
+    )
+  return {
+    "wave_speed_m_s": round(a_eff, 1),
+    "valve_closure_s": t_close_s,
+    "p_peak_bar": p_peak_bar,
+    "p_min_bar": p_min_bar,
+    "pn_limit_bar": pn_limit_bar,
+  }
+
+
+def _evaluate_junction_air_transient_galvanic(
+  study: dict[str, Any],
+  props: dict[str, Any],
+  hyd: dict[str, Any],
+  pdk: dict[str, dict[str, Any]],
+  violations: list[dict[str, Any]],
+) -> dict[str, Any]:
+  """Evaluate end-to-end chip junction chain, PUE/WUE, air-side CRAH balance, transient ride-through, and galvanic compatibility."""
+  it_cfg = study.get("it_load") or {}
+  air_cfg = study.get("air_cooling") or {}
+  rej_cfg = study.get("heat_rejection") or {}
+  tr_cfg = study.get("transient_fault") or {}
+
+  q_total_kw = float(it_cfg.get("total_it_kw", 1600.0))
+  liquid_frac = float(it_cfg.get("liquid_cooling_fraction", 0.85))
+  q_liq_kw = q_total_kw * liquid_frac
+  q_air_kw = q_total_kw * (1.0 - liquid_frac)
+  gpu_die_w = float(it_cfg.get("gpu_die_power_w", 1400.0))
+
+  # End-to-end junction thermal chain (outdoor -> FWS -> CDU approach -> TCS -> maldistribution -> coldplate + TIM)
+  cp_beh = (pdk.get("therm-microchannel-coldplate", {}) or {}).get("behavior", {})
+  cdu_beh = (pdk.get("therm-cdu-plate-hx-2mw", {}) or {}).get("behavior", {})
+  dc_beh = (pdk.get("therm-dry-cooler-adiabatic", {}) or {}).get("behavior", {})
+  ch_beh = (pdk.get("therm-chiller-centrifugal", {}) or {}).get("behavior", {})
+
+  plume_rise_k = float(rej_cfg.get("outdoor_plume_recirculation_k", 2.0))
+  eff_out_wb = props["outdoor_summer_wb_c"] + plume_rise_k
+  approach_outdoor = float(rej_cfg.get("outdoor_approach_k", dc_beh.get("adiabatic_approach_k", 4.0)))
+  cdu_approach = float(rej_cfg.get("cdu_approach_k", cdu_beh.get("approach_k", 3.5)))
+  t_fws_achieved = eff_out_wb + approach_outdoor
+  t_tcs_achieved = max(hyd["tcs_supply_c"], t_fws_achieved + cdu_approach)
+  t_tcs_mean_starved = t_tcs_achieved + (hyd["tcs_return_c"] - hyd["tcs_supply_c"]) / max(hyd["manifold_min_flow_ratio"], 0.5) * 0.65
+
+  r_cp = float(cp_beh.get("r_th_k_per_kw", 11.5))
+  r_tim = float(cp_beh.get("r_tim_k_per_kw", 4.2))
+  t_junction_c = round(t_tcs_mean_starved + (gpu_die_w / 1000.0) * (r_cp + r_tim), 2)
+  max_tj_c = float(it_cfg.get("max_junction_c", 85.0))
+  if t_junction_c > max_tj_c:
+    _add_violation(
+      violations,
+      "THM-JUNCTION-001",
+      "gpu_junction_chain",
+      f"Worst-case GPU junction temp {t_junction_c:.2f} C exceeds limit {max_tj_c:.1f} C (TCS_eff={t_tcs_achieved:.1f} C, plume=+{plume_rise_k:.1f} K).",
+    )
+
+  # Cooling electrical power & WUE
+  free_cooling_active = props["outdoor_summer_db_c"] <= float(ch_beh.get("free_cooling_switch_c", 14.0))
+  fan_kw = float(dc_beh.get("fan_power_kw", 52.0)) * (q_total_kw / max(float(dc_beh.get("rated_kw", 2500.0)), 1.0))
+  pump_kw = (hyd["tcs_mass_flow_kg_s"] * hyd["tcs_total_dp_bar"] * 1.0e5) / (props["tcs_rho_kg_m3"] * 0.72 * 1000.0) * 1.6
+  chiller_kw = 0.0 if (free_cooling_active or str(rej_cfg.get("mode", "adiabatic-dry-cooler")) == "adiabatic-dry-cooler") else (q_total_kw / float(ch_beh.get("nominal_cop", 6.4)))
+  crah_beh = (pdk.get("therm-crah-air-handler", {}) or {}).get("behavior", {})
+  crah_count = max(1, int(air_cfg.get("crah_count", 2)))
+  crah_fan_kw = float(crah_beh.get("fan_power_kw", 14.5)) * crah_count * (q_air_kw / max(float(crah_beh.get("rated_sensible_kw", 350.0)) * crah_count, 1.0))
+  cooling_power_kw = round(fan_kw + pump_kw + chiller_kw + crah_fan_kw, 2)
+  pue_cooling = round(1.0 + cooling_power_kw / max(q_total_kw, 1.0), 4)
+  wue_peak = round(float(dc_beh.get("wue_l_per_kwh_peak", 0.28)) * (q_liq_kw / max(q_total_kw, 1.0)), 3)
+
+  # Air-side CRAH sensible capacity & airflow balance
+  crah_cap_kw = float(crah_beh.get("rated_sensible_kw", 350.0)) * crah_count
+  crah_airflow_m3s = float(crah_beh.get("airflow_m3_s", 22.0)) * crah_count
+  air_dt_k = float(air_cfg.get("target_air_dt_k", 12.0))
+  req_airflow_m3s = round((q_air_kw * 1000.0) / (1.18 * 1005.0 * max(air_dt_k, 1.0)), 2)
+  if q_air_kw > crah_cap_kw or req_airflow_m3s > crah_airflow_m3s:
+    _add_violation(
+      violations,
+      "THM-AIR-BALANCE-001",
+      "room_air_crah",
+      f"Air-side CRAH undersized: Q_air={q_air_kw:.1f} kW (cap {crah_cap_kw:.1f} kW), req flow={req_airflow_m3s:.1f} m3/s (cap {crah_airflow_m3s:.1f}).",
+    )
+
+  # Transient GPU pulse & N+1 outage ride-through using buffer tank thermal capacitance
+  buf_beh = (pdk.get("therm-expansion-tank-buffer", {}) or {}).get("behavior", {})
+  buf_vol_m3 = float(tr_cfg.get("buffer_volume_m3", buf_beh.get("buffer_volume_m3", 3.5)))
+  outage_s = float(tr_cfg.get("chiller_outage_ride_through_s", 20.0))
+  pulse_mult = float(tr_cfg.get("gpu_pulse_multiplier", 1.25))
+  c_th_j_k = buf_vol_m3 * props["tcs_rho_kg_m3"] * props["tcs_cp_j_kgk"]
+  dt_ride_through_k = round((q_liq_kw * 1000.0 * pulse_mult * outage_s) / max(c_th_j_k, 1.0), 2)
+  t_j_transient_c = round(t_junction_c + dt_ride_through_k, 2)
+  max_tj_transient_c = float(tr_cfg.get("max_transient_junction_c", 95.0))
+  if t_j_transient_c > max_tj_transient_c:
+    _add_violation(
+      violations,
+      "THM-TRANSIENT-001",
+      "buffer_ride_through",
+      f"Transient outage/pulse Tj={t_j_transient_c:.2f} C (dT=+{dt_ride_through_k:.2f} K over {outage_s:.0f}s) exceeds {max_tj_transient_c:.1f} C.",
+    )
+
+  # Galvanic compatibility check across TCS wetted materials
+  wetted = list(study.get("tcs_wetted_materials") or [])
+  if not wetted:
+    for slug in ("therm-microchannel-coldplate", "therm-uqd-quick-disconnect", "therm-rack-manifold-18u", "therm-micron-filter-25um", "therm-cdu-plate-hx-2mw", "therm-epdm-hose-tcs"):
+      mat = ((pdk.get(slug, {}) or {}).get("specification") or {}).get("properties", {}).get("wetted_material")
+      if mat:
+        wetted.append(str(mat))
+  has_al = any("al" in m.lower() or "aluminum" in m.lower() for m in wetted)
+  has_cu_ss = any(tok in m.lower() for m in wetted for tok in ("cu", "copper", "ss316", "ss304"))
+  if has_al and has_cu_ss:
+    _add_violation(
+      violations,
+      "THM-GALVANIC-001",
+      "tcs_wetted_materials",
+      f"Galvanic corrosion hazard: Aluminum mixed with Copper/Stainless in closed TCS loop ({sorted(set(wetted))}).",
+    )
+
+  n_racks = max(1, int(it_cfg.get("rack_count", 12)))
+  bay_air_heat_w = (q_air_kw * 1000.0) / n_racks * 2.0  # 2-rack bay for OpenFOAM slice
+
+  return {
+    "gpu_die_power_w": gpu_die_w,
+    "tcs_coldplate_mean_c": round(t_tcs_mean_starved, 2),
+    "tcs_supply_bar": float((study.get("coolant_loops") or {}).get("tcs_static_precharge_bar", 2.2)),
+    "t_junction_steady_c": t_junction_c,
+    "t_junction_transient_c": t_j_transient_c,
+    "ride_through_dt_k": dt_ride_through_k,
+    "cooling_power_kw": cooling_power_kw,
+    "pue_cooling_overhead": pue_cooling,
+    "wue_peak_l_per_kwh": wue_peak,
+    "q_air_kw": round(q_air_kw, 2),
+    "crah_capacity_kw": round(crah_cap_kw, 2),
+    "req_airflow_m3_s": req_airflow_m3s,
+    "crah_airflow_m3_s": round(crah_airflow_m3s, 2),
+    "crah_supply_temp_c": float(air_cfg.get("crah_supply_temp_c", 20.0)),
+    "bay_air_heat_w": round(bay_air_heat_w, 1),
+    "wetted_materials": sorted(set(wetted)),
+  }
+
+
+def _evaluate_tolerances_and_geometry(
+  study: dict[str, Any],
+  pdk: dict[str, dict[str, Any]],
+  input_digest: str,
+  violations: list[dict[str, Any]],
+  unresolved: list[dict[str, Any]],
+) -> tuple[dict[str, Any], Any | None, dict[str, float]]:
+  """Validate engineering B-rep, tolerance chains, IFC4X3 creation, and OCCT clash detection."""
+  import ifcopenshell
+  import ifcopenshell.api
+  import ifcopenshell.geom
+  import ifcopenshell.util.shape
+
+  tol_reports: list[dict[str, Any]] = []
+  for slug, bundle in sorted(pdk.items()):
+    for chain in (bundle.get("geometry_engineering") or {}).get("tolerances", []) or []:
+      cid = f"{slug}:{chain['chain_id']}"
+      res = evaluate_tolerance_chain(chain)
+      tol_reports.append({"id": cid, "status": res["status"], "worst_case_margin_mm": res.get("worst_case_margin_mm")})
+      if res["status"] != "pass":
+        _add_violation(violations, "THM-TOLERANCE-001", cid, f"Tolerance stack-up '{cid}' failed: {res.get('reason')}.")
+
+  layout = study.get("geometry_layout") or {}
+  entities = layout.get("entities") or []
+  if not entities:
+    unresolved.append({"reason": "missing-geometry-layout", "target": "geometry_layout.entities", "message": "geometry_layout.entities is empty."})
+    return {"status": "indeterminate", "tolerances": tol_reports, "collisions": []}, None, {}
+
+  f = ifcopenshell.file(schema="IFC4X3")
+  proj = ifcopenshell.api.run("root.create_entity", f, ifc_class="IfcProject", name=str(study.get("project_name", "AIDC-Thermal-Cooling")))
+  proj.GlobalId = _guid("project")
+  ifcopenshell.api.run("unit.assign_unit", f, length={"is_metric": True, "raw": "METRE"})
+  ctx = ifcopenshell.api.run("context.add_context", f, context_type="Model")
+  body = ifcopenshell.api.run("context.add_context", f, context_type="Model", context_identifier="Body", target_view="MODEL_VIEW", parent=ctx)
+  site = ifcopenshell.api.run("root.create_entity", f, ifc_class="IfcSite", name="Thermal-Site")
+  site.GlobalId = _guid("site")
+  bldg = ifcopenshell.api.run("root.create_entity", f, ifc_class="IfcBuilding", name="AIDC-Cooling-Plant")
+  bldg.GlobalId = _guid("building")
+  storey = ifcopenshell.api.run("root.create_entity", f, ifc_class="IfcBuildingStorey", name="Cooling-L01")
+  storey.GlobalId = _guid("storey")
+  ifcopenshell.api.run("aggregate.assign_object", f, products=[site], relating_object=proj)
+  ifcopenshell.api.run("aggregate.assign_object", f, products=[bldg], relating_object=site)
+  ifcopenshell.api.run("aggregate.assign_object", f, products=[storey], relating_object=bldg)
+
+  products_by_id: dict[str, Any] = {}
+  guid_to_id: dict[str, str] = {}
+
+  for idx, ent in enumerate(entities):
+    eid = str(ent.get("id", f"thm_{idx}"))
+    rep = str(ent.get("representation", REPRESENTATION_ENGINEERING_BREP))
+    prov_err = validate_engineering_provenance(rep, "thermal_geometry", "IfcOpenShell-OCCT")
+    if prov_err is not None:
+      _add_violation(violations, "THM-GEO-BREP-001", eid, f"{eid}: invalid engineering B-rep ({prov_err.error_code}): {prov_err.diagnostics}")
+      continue
+    if ent.get("tolerance_chain"):
+      override = dict(ent["tolerance_chain"])
+      res = evaluate_tolerance_chain(override)
+      cid = f"{eid}:{override.get('chain_id', 'override')}"
+      tol_reports.append({"id": cid, "status": res["status"], "worst_case_margin_mm": res.get("worst_case_margin_mm")})
+      if res["status"] != "pass":
+        _add_violation(violations, "THM-TOLERANCE-001", cid, f"Tolerance stack-up '{cid}' failed: {res.get('reason')}.")
+
+    ox, oy, oz = (float(v) for v in ent["origin_m"])
+    dx, dy, dz = (float(v) for v in ent["size_m"])
+    cat = str(ent.get("category", "thermal-equipment"))
+    ifc_cls, predef, pset_name = THERMAL_CATEGORY_TO_IFC.get(cat, ("IfcBuildingElementProxy", "USERDEFINED", "Texsys_Thermal"))
+    prod = ifcopenshell.api.run("root.create_entity", f, ifc_class=ifc_cls, name=eid, predefined_type=predef)
+    guid = _guid(f"prod:{eid}")
+    prod.GlobalId = guid
+    if predef == "USERDEFINED":
+      prod.ObjectType = cat.upper().replace("-", "_")
+    ifcopenshell.api.run("spatial.assign_container", f, products=[prod], relating_structure=storey)
+
+    prof = f.create_entity(
+      "IfcRectangleProfileDef",
+      ProfileType="AREA",
+      XDim=dx,
+      YDim=dy,
+      Position=f.create_entity("IfcAxis2Placement2D", Location=f.create_entity("IfcCartesianPoint", Coordinates=(dx / 2.0, dy / 2.0))),
+    )
+    solid = f.create_entity(
+      "IfcExtrudedAreaSolid",
+      SweptArea=prof,
+      Position=f.create_entity(
+        "IfcAxis2Placement3D",
+        Location=f.create_entity("IfcCartesianPoint", Coordinates=(0.0, 0.0, 0.0)),
+        Axis=f.create_entity("IfcDirection", DirectionRatios=(0.0, 0.0, 1.0)),
+        RefDirection=f.create_entity("IfcDirection", DirectionRatios=(1.0, 0.0, 0.0)),
+      ),
+      ExtrudedDirection=f.create_entity("IfcDirection", DirectionRatios=(0.0, 0.0, 1.0)),
+      Depth=dz,
+    )
+    rep_shape = f.create_entity("IfcShapeRepresentation", ContextOfItems=body, RepresentationIdentifier="Body", RepresentationType="SweptSolid", Items=[solid])
+    prod.Representation = f.create_entity("IfcProductDefinitionShape", Representations=[rep_shape])
+    ifcopenshell.api.run(
+      "geometry.edit_object_placement",
+      f,
+      product=prod,
+      matrix=[[1, 0, 0, ox], [0, 1, 0, oy], [0, 0, 1, oz], [0, 0, 0, 1]],
+    )
+    pset = ifcopenshell.api.run("pset.add_pset", f, product=prod, name=pset_name)
+    ifcopenshell.api.run("pset.edit_pset", f, pset=pset, properties={"TexsysModule": str(ent.get("module_slug", "")), "Category": cat, "InputDigest": input_digest[:16]})
+    products_by_id[eid] = prod
+    guid_to_id[guid] = eid
+
+  allowed_pairs = {frozenset((str(p[0]), str(p[1]))) for p in (layout.get("allowed_contact_pairs") or []) if isinstance(p, list) and len(p) == 2}
+  settings = ifcopenshell.geom.settings()
+  tree = ifcopenshell.geom.tree()
+  occt_volumes: dict[str, float] = {}
+  iterator = ifcopenshell.geom.iterator(settings, f, 1)
+  if iterator.initialize():
+    while True:
+      elem = iterator.get()
+      tree.add_element(elem)
+      eid = guid_to_id.get(elem.guid)
+      if eid is not None:
+        occt_volumes[eid] = round(float(ifcopenshell.util.shape.get_volume(elem.geometry)), 6)
+      if not iterator.next():
+        break
+
+  all_prods = list(products_by_id.values())
+  seen_clashes: set[tuple[str, str]] = set()
+  collisions: list[dict[str, Any]] = []
+  if len(all_prods) >= 2:
+    for clash in tree.clash_intersection_many(all_prods, all_prods, tolerance=0.001, check_all=True):
+      id_a = guid_to_id.get(clash.a.get_argument(0), clash.a.get_argument(0))
+      id_b = guid_to_id.get(clash.b.get_argument(0), clash.b.get_argument(0))
+      if id_a == id_b:
+        continue
+      pair_key = (min(id_a, id_b), max(id_a, id_b))
+      if pair_key in seen_clashes or frozenset(pair_key) in allowed_pairs:
+        continue
+      seen_clashes.add(pair_key)
+      dist = round(float(clash.distance), 5)
+      collisions.append({"a": pair_key[0], "b": pair_key[1], "penetration_m": dist})
+      _add_violation(violations, "THM-OCCT-CLASH-001", f"{pair_key[0]}<->{pair_key[1]}", f"OCCT 3D clash between {pair_key[0]} and {pair_key[1]} (penetration={dist:.4f} m).")
+
+  return {"status": "evaluated", "geometry_engine": "IfcOpenShell-OCCT", "tolerances": tol_reports, "collisions": collisions}, f, occt_volumes
+
+
+def _evaluate_thermal_internal(
+  project_root: Path,
+  *,
+  study_file: str = "src/thermal.study.json",
+  run_l3_fem: bool = True,
+  run_l3_cfd: bool = False,
+  l3_output_dir: Path | None = None,
+) -> tuple[dict[str, Any], Any | None, dict[str, float], dict[str, dict[str, Any]]]:
+  root = project_root.expanduser().resolve()
+  study_path = root / study_file
+  if not study_path.is_file():
+    return {
+      "schema_version": 1,
+      "engineering_gate_status": "error",
+      "l3_fem_status": "indeterminate",
+      "l3_cfd_status": "indeterminate",
+      "violations": [],
+      "unresolved": [{"reason": "missing-study-file", "target": study_file, "message": f"Study file not found: {study_file}"}],
+    }, None, {}, {}
+
+  study = _load_json(study_path.read_text(encoding="utf-8"))
+  catalog = _discover_pdk_catalog(root)
+  referenced = _collect_referenced_slugs(study)
+  violations: list[dict[str, Any]] = []
+  unresolved: list[dict[str, Any]] = []
+  pdk_bundles: dict[str, dict[str, Any]] = {}
+  pdk_digest_payload: dict[str, Any] = {}
+
+  for slug in referenced:
+    if slug not in catalog:
+      unresolved.append({"reason": "missing-pdk-module", "target": slug, "message": f"Referenced PDK module '{slug}' not found."})
+      continue
+    bundle = _load_module_bundle(catalog[slug])
+    pdk_bundles[slug] = bundle
+    tier = bundle["tier_audit"]
+    spec_state = str((bundle.get("specification") or {}).get("state", "calibrated-reference"))
+    if not tier.get("three_tier_complete") or spec_state == "uncalibrated":
+      _add_violation(violations, "THM-PDK-TIER-001", slug, f"PDK module '{slug}' failed three-tier/calibration gate.")
+    pdk_digest_payload[slug] = {
+      "spec": bundle["specification"],
+      "behavior": bundle["behavior"],
+      "eng": bundle["geometry_engineering"],
+      "liberty": bundle["liberty"],
+    }
+
+  input_digest = canonical_digest({"study": study, "pdk": pdk_digest_payload})
+  props_res = _evaluate_coolprop_and_psychrometrics(study, violations)
+  hyd_res = _evaluate_pandapipes_and_hydraulics(study, props_res, pdk_bundles, violations)
+  wh_res = _evaluate_water_hammer_moc(study, hyd_res, props_res, pdk_bundles, violations)
+  chain_res = _evaluate_junction_air_transient_galvanic(study, props_res, hyd_res, pdk_bundles, violations)
+  geo_res, ifc_file, occt_volumes = _evaluate_tolerances_and_geometry(study, pdk_bundles, input_digest, violations, unresolved)
+
+  if run_l3_fem and ngsolve_available():
+    l3_fem_res = run_l3_coldplate_fem(study, chain_res, output_dir=l3_output_dir)
+    l3_fem_status = str(l3_fem_res["status"])
+    violations.extend(l3_fem_res.get("violations", []))
+  else:
+    l3_fem_status = "indeterminate"
+    l3_fem_res = {"status": "indeterminate", "reason": "l3-coldplate-fem-not-executed"}
+
+  if run_l3_cfd and openfoam_available():
+    l3_cfd_res = run_l3_airflow_cfd(study, chain_res, output_dir=l3_output_dir)
+    l3_cfd_status = str(l3_cfd_res["status"])
+    violations.extend(l3_cfd_res.get("violations", []))
+  else:
+    l3_cfd_status = "indeterminate"
+    l3_cfd_res = {"status": "indeterminate", "reason": "l3-openfoam-cfd-not-executed"}
+
+  if unresolved:
+    gate = "indeterminate"
+  elif violations:
+    gate = "fail"
+  else:
+    gate = "pass"
+
+  report = {
+    "schema_version": 1,
+    "project_name": str(study.get("project_name", root.name)),
+    "study_file": study_file,
+    "input_digest": input_digest,
+    "engineering_gate_status": gate,
+    "l3_fem_status": l3_fem_status,
+    "l3_cfd_status": l3_cfd_status,
+    "referenced_modules": referenced,
+    "violations": violations,
+    "unresolved": unresolved,
+    "checks": {
+      "coolprop_psychrometrics": props_res,
+      "pandapipes_hydraulics": hyd_res,
+      "water_hammer_moc": wh_res,
+      "thermal_chain_air_transient": chain_res,
+      "geometry_and_tolerances": geo_res,
+      "l3_coldplate_fem": l3_fem_res,
+      "l3_airflow_cfd": l3_cfd_res,
+    },
+    "summary": {
+      "t_junction_steady_c": chain_res["t_junction_steady_c"],
+      "t_junction_transient_c": chain_res["t_junction_transient_c"],
+      "pue_cooling_overhead": chain_res["pue_cooling_overhead"],
+      "wue_peak_l_per_kwh": chain_res["wue_peak_l_per_kwh"],
+      "violation_count": len(violations),
+      "unresolved_count": len(unresolved),
+      "occt_entity_count": len(occt_volumes),
+    },
+  }
+  return report, ifc_file, occt_volumes, pdk_bundles
+
+
+def evaluate_thermal_project(
+  project_root: Path,
+  *,
+  study_file: str = "src/thermal.study.json",
+  run_l3_fem: bool = True,
+  run_l3_cfd: bool = False,
+) -> dict[str, Any]:
+  """Evaluate an AIDC thermal (air + liquid cooling) study across CoolProp, pandapipes, MOC, OCCT, NGSolve, and OpenFOAM."""
+  report, _, _, _ = _evaluate_thermal_internal(
+    project_root, study_file=study_file, run_l3_fem=run_l3_fem, run_l3_cfd=run_l3_cfd
+  )
+  return report
+
+
+def _build_thermal_bom(study: dict[str, Any], pdk: dict[str, dict[str, Any]]) -> dict[str, Any]:
+  counts: dict[str, int] = {}
+  for ent in (study.get("geometry_layout") or {}).get("entities", []) or []:
+    slug = str(ent.get("module_slug", ""))
+    if slug:
+      counts[slug] = counts.get(slug, 0) + 1
+  items: list[dict[str, Any]] = []
+  total_mass_kg = 0.0
+  for slug, qty in sorted(counts.items()):
+    spec = (pdk.get(slug, {}) or {}).get("specification", {})
+    unit_mass = float(spec.get("mass_kg", 0.0))
+    line_mass = round(unit_mass * qty, 2)
+    total_mass_kg += line_mass
+    items.append(
+      {
+        "module_slug": slug,
+        "vendor": str(spec.get("vendor", "")),
+        "model_number": str(spec.get("model_number", "")),
+        "quantity": qty,
+        "unit_mass_kg": unit_mass,
+        "total_mass_kg": line_mass,
+      }
+    )
+  return {"schema_version": 1, "total_mass_kg": round(total_mass_kg, 2), "items": items}
+
+
+def build_thermal_project(
+  project_root: Path,
+  *,
+  study_file: str = "src/thermal.study.json",
+  output_dir: str = "build/thermal",
+  run_l3_fem: bool = True,
+  run_l3_cfd: bool = True,
+) -> dict[str, Any]:
+  """Evaluate and build thermal deliverables (report, BOM, IFC4X3+OCCT, SimReady USD, NGSolve VTU, OpenFOAM CFD)."""
+  import ifcopenshell.validate
+
+  root = project_root.expanduser().resolve()
+  out_path = root / output_dir
+  report, ifc_file, occt_volumes, pdk_bundles = _evaluate_thermal_internal(
+    root,
+    study_file=study_file,
+    run_l3_fem=run_l3_fem,
+    run_l3_cfd=run_l3_cfd,
+    l3_output_dir=out_path,
+  )
+  if report.get("engineering_gate_status") == "error" or ifc_file is None:
+    return report
+
+  study = _load_json((root / study_file).read_text(encoding="utf-8"))
+  out_path.mkdir(parents=True, exist_ok=True)
+  ifc_path = out_path / "thermal.ifc"
+  ifc_file.write(str(ifc_path))
+
+  logger = ifcopenshell.validate.json_logger()
+  ifcopenshell.validate.validate(str(ifc_path), logger, express_rules=True)
+  express_errors = [
+    {k: (str(v) if k == "instance" else v) for k, v in stmt.items()} if isinstance(stmt, dict) else str(stmt)
+    for stmt in logger.statements
+  ]
+  ifc_val = {
+    "schema": "IFC4X3",
+    "ifc_path": str(ifc_path),
+    "entity_count": len(occt_volumes),
+    "express_valid": len(express_errors) == 0,
+    "express_errors": express_errors,
+    "occt_volumes_m3": occt_volumes,
+  }
+  if not ifc_val["express_valid"]:
+    report["engineering_gate_status"] = "fail"
+    report["violations"].append({"rule": "THM-IFC-001", "domain": "THERMAL", "target": "thermal.ifc", "message": f"IFC4X3 EXPRESS validation errors: {express_errors}"})
+
+  equipment_rows: list[dict[str, Any]] = []
+  hanger_rows: list[dict[str, Any]] = []
+  conn_points: list[dict[str, Any]] = []
+  for ent in (study.get("geometry_layout") or {}).get("entities", []) or []:
+    eid = str(ent["id"])
+    cat = str(ent.get("category", "thermal"))
+    slug = str(ent.get("module_slug", ""))
+    spec = (pdk_bundles.get(slug, {}) or {}).get("specification", {})
+    ox, oy, oz = (float(v) for v in ent["origin_m"])
+    dx, dy, dz = (float(v) for v in ent["size_m"])
+    row = {
+      "id": eid,
+      "origin_m": [ox, oy, oz],
+      "size_m": [dx, dy, dz],
+      "category": cat,
+      "identity": f"{slug}/{eid}" if slug else eid,
+      "manufacturer": str(spec.get("vendor", "TexSys-Thermal-PDK")),
+      "model_number": str(spec.get("model_number", slug)),
+      "mass_kg": float(spec.get("mass_kg", 0.0)),
+    }
+    if cat in {"insulated-pipe", "flexible-hose", "rack-manifold"}:
+      hanger_rows.append(row)
+    else:
+      equipment_rows.append(row)
+    conn_points.append(
+      {
+        "id": f"{eid}_datum",
+        "position_m": [round(ox + dx / 2.0, 4), round(oy + dy / 2.0, 4), round(oz + dz / 2.0, 4)],
+        "normal": [0.0, 0.0, 1.0],
+        "connection_type": cat,
+        "identity": row["identity"],
+      }
+    )
+
+  simready_path = out_path / "thermal.simready.usda"
+  export_simready_scene_bundle(
+    {
+      "project_name": report["project_name"],
+      "project_id": report["project_name"],
+      "source_digests": {"thermal_study_digest": report["input_digest"]},
+      "equipment": equipment_rows,
+      "hangers": hanger_rows,
+      "connection_points": conn_points,
+    },
+    simready_path,
+  )
+
+  bom = _build_thermal_bom(study, pdk_bundles)
+  vtk_rel = (out_path / "coldplate_cht_fields.vtu").relative_to(root).as_posix() if (out_path / "coldplate_cht_fields.vtu").is_file() else None
+  handoff = {
+    "schema_version": 1,
+    "l3_fem_status": report["l3_fem_status"],
+    "l3_cfd_status": report["l3_cfd_status"],
+    "input_digest": report["input_digest"],
+    "ifc4x3_coordination": ifc_path.relative_to(root).as_posix(),
+    "simready_scene": simready_path.relative_to(root).as_posix(),
+    "coldplate_vtu": vtk_rel,
+    "coldplate_fem": report["checks"]["l3_coldplate_fem"],
+    "airflow_cfd": report["checks"]["l3_airflow_cfd"],
+  }
+
+  artifacts = {
+    "report": (out_path / "thermal.report.json").relative_to(root).as_posix(),
+    "bom": (out_path / "thermal.bom.json").relative_to(root).as_posix(),
+    "ifc": ifc_path.relative_to(root).as_posix(),
+    "simready_usd": simready_path.relative_to(root).as_posix(),
+    "l3_handoff": (out_path / "thermal-l3-handoff.json").relative_to(root).as_posix(),
+  }
+  if vtk_rel is not None:
+    artifacts["coldplate_vtu"] = vtk_rel
+  report["ifc_validation"] = ifc_val
+  report["artifacts"] = artifacts
+
+  write_json(out_path / "thermal.report.json", report)
+  write_json(out_path / "thermal.bom.json", bom)
+  write_json(out_path / "thermal-l3-handoff.json", handoff)
+  return report
+
+
+def get_thermal_provider() -> Any:
+  """Return the Thermal (Air & Liquid Cooling) evaluation & build provider for kernel SPI."""
+  return make_provider_namespace(
+    evaluate_thermal_project=evaluate_thermal_project,
+    build_thermal_project=build_thermal_project,
+  )

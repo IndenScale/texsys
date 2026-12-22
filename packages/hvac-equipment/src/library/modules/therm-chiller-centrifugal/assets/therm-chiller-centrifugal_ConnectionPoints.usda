@@ -1,0 +1,60 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:20307c962ad12640484d3cc468c6557e2e368310b709ca2dcfe228edce8549fd"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "cond_in"
+        {
+            custom string aif:connectionType = "chilled-water"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (1, 0, 0)
+            custom string texsys:portName = "cond_in"
+            double3 xformOp:translate = (4.6, 1.35, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "cond_out"
+        {
+            custom string aif:connectionType = "chilled-water"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (1, 0, 0)
+            custom string texsys:portName = "cond_out"
+            double3 xformOp:translate = (4.6, 1.35, 1.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "evap_in"
+        {
+            custom string aif:connectionType = "chilled-water"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (-1, 0, 0)
+            custom string texsys:portName = "evap_in"
+            double3 xformOp:translate = (0, 0.5, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "evap_out"
+        {
+            custom string aif:connectionType = "chilled-water"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (-1, 0, 0)
+            custom string texsys:portName = "evap_out"
+            double3 xformOp:translate = (0, 0.5, 1.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

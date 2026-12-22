@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Cooling-Chiller"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Carrier"
+    custom string aif:core:modelNumber = "30XV-500"
+    custom float3 aif:core:overallGeometryDimensions = (13400, 2260, 2520)
+    custom float aif:core:weight = 15800
+    custom int aif:spec:condenserFans = 20
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:libertyModel = "carrier-30xv-500t-air-chiller"
+    custom string aif:spec:refrigerant = "R-134a / R-513A"
+    custom bool aif:spec:vfd = 1
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:0710f2bdce88de340dc3b9b2a26142d1bfd9fdb079a93003a66ee50155b4581c"
+}
+

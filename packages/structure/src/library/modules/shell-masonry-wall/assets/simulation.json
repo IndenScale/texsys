@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-masonry-wall-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [3.0, 0.2, 4.0]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "wall_mass_kg_per_m2": 155.0
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-masonry-wall-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [3.0, 0.2, 4.0]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-masonry-wall-l2-coupled-shell",
+      "assumptions": ["校核墙体高厚比稳定与梁底变形缝内柔性防火填料的压缩适应性"],
+      "validity_bounds": {
+        "envelope_m": [3.0, 0.2, 4.0]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-masonry-wall-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [3.0, 0.2, 4.0]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "Orthotropic masonry homogenization + ISO 834 thermal",
+        "mesh_size_mm": 50.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "专用薄层砌筑砂浆",
+      "role": "mortar-joint",
+      "material": "M7.5 水泥基砌筑砂浆",
+      "physical_params": {
+        "joint_mm": 4.0,
+        "bond_mpa": 0.35
+      }
+    },
+    {
+      "name": "墙顶防火硅酸铝纤维棉+防火密封胶",
+      "role": "firestop-filler",
+      "material": "硅酸铝纤维棉 + 膨胀型防火密封胶",
+      "physical_params": {
+        "joint_gap_mm": 25.0,
+        "compression_pct": 25.0,
+        "ei_hours": 3.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 3.0,
+    "combustible_class": "A",
+    "standard": "GB 50016 防火墙 EI 3.0h"
+  }
+}

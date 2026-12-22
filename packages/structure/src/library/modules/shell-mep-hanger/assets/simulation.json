@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-mep-hanger-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [2.4, 0.12, 0.18]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "unit_mass_kg": 18.5
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-mep-hanger-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [2.4, 0.12, 0.18]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-mep-hanger-l2-coupled-shell",
+      "assumptions": ["支吊架总竖向及水平地震力守恒传递至吊杆与主体钢梁"],
+      "validity_bounds": {
+        "envelope_m": [2.4, 0.12, 0.18]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-mep-hanger-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [2.4, 0.12, 0.18]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "Cold-formed C-channel + local lip buckling",
+        "mesh_size_mm": 8.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "高密度聚异氰脲酸酯隔热管托",
+      "role": "thermal-break-shoe",
+      "material": "B1 级高密度 PIR 隔热垫块+镀锌鞍座",
+      "physical_params": {
+        "compressive_mpa": 1.2,
+        "lambda_w_mk": 0.026,
+        "thickness_mm": 50.0
+      }
+    },
+    {
+      "name": "L 型角贴与齿牙弹簧螺母副",
+      "role": "cleat-and-channel-nut",
+      "material": "Q235B 热镀锌角贴 + M12 齿牙螺栓",
+      "physical_params": {
+        "slip_capacity_kn": 8.5
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.0,
+    "combustible_class": "A(金属支架)/B1(管托)",
+    "standard": "GB 50981 抗震支吊架规范"
+  }
+}

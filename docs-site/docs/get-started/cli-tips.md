@@ -7,7 +7,7 @@ related:
     cta: 查阅 CLI 手册 →
     href: /docs/reference/cli
   - title: 退出码、参数状态与证据速查
-    desc: 掌握脚本自动化分流所需的 0/1/2/3 四态退出码规范。
+    desc: 掌握脚本自动化分流所需的 0/1/2/3 退出码规范。
     cta: 查阅退出码字典 →
     href: /docs/reference/exit-codes
 ---
@@ -102,7 +102,7 @@ texsys diff --base origin/main -o build/review-summary.md
 texsys diff --base-dir ../project-v1 -p ../project-v2
 ```
 
-## 6. 在 Shell 脚本里正确分支处理四态退出码
+## 6. 在 Shell 脚本里正确分支处理退出码
 
 编写批处理或门禁脚本时，千万不要把退出码 `1`、`2`、`3` 混为一谈——尤其当 `set -e` 开启时，非零退出会立刻中止脚本从而掩盖语义差异。推荐用法：
 

@@ -1,0 +1,20 @@
+{
+  "components": {
+    "ShellSuspensionRod": {
+      "ports": {
+        "bottom_clevis": {
+          "direction": "out",
+          "kind": "rod-load",
+          "max_connections": 1
+        },
+        "top_anchor": {
+          "direction": "in",
+          "kind": "hanger-anchor",
+          "max_connections": 1
+        }
+      }
+    }
+  },
+  "root": "ShellSuspensionRod",
+  "schema_version": 1
+}

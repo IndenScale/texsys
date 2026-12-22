@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "aci318-anchor-edge-temp-derating",
+  "state": "calibrated-reference",
+  "source": "ACI 318 §17.6 混凝土边裂折减与高温粘结退化参考",
+  "uncertainty_pct": 6.0,
+  "operating_envelope": {
+    "edge_ratio_range": [0.3, 1.5],
+    "concrete_temp_c_range": [20.0, 160.0]
+  },
+  "axes": [
+    {
+      "name": "edge_distance_ratio",
+      "unit": "1",
+      "values": [0.3, 0.6, 1.0, 1.5]
+    },
+    {
+      "name": "bond_temp_c",
+      "unit": "degC",
+      "values": [20.0, 80.0, 120.0, 160.0]
+    }
+  ],
+  "outputs": {
+    "capacity_factor": {
+      "unit": "1",
+      "min_bound": 0.1,
+      "max_bound": 1.0,
+      "values": [
+        [0.51, 0.46, 0.32, 0.18],
+        [0.72, 0.65, 0.45, 0.25],
+        [1.0, 0.9, 0.62, 0.35],
+        [1.0, 0.9, 0.62, 0.35]
+      ]
+    }
+  },
+  "limitations": "edge_distance_ratio = edge_mm / (1.5 * hef_mm)；化学植筋在高温区存在明显粘结退化。"
+}

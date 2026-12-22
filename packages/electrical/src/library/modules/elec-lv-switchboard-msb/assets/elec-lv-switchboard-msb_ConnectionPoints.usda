@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:218863522cf7c1f8b2fdf0c5db689ea88ddeef821b465341807076ac7bd04b2b"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "feeder_out"
+        {
+            custom string aif:connectionType = "ac-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 1, 0)
+            custom string texsys:portName = "feeder_out"
+            double3 xformOp:translate = (0.5, 1.2, 2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "lv_in"
+        {
+            custom string aif:connectionType = "ac-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "lv_in"
+            double3 xformOp:translate = (0.5, 0.6, 2.2)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

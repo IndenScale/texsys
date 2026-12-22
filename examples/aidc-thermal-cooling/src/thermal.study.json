@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "project_name": "aidc-thermal-cooling",
+  "environment": {
+    "room_temp_c": 24.0,
+    "room_rh_pct": 50.0,
+    "atm_pressure_pa": 101325.0,
+    "outdoor_summer_db_c": 35.0,
+    "outdoor_summer_rh_pct": 45.0,
+    "outdoor_winter_min_c": -5.0
+  },
+  "it_load": {
+    "total_it_kw": 1600.0,
+    "liquid_cooling_fraction": 0.85,
+    "rack_count": 12,
+    "trays_per_rack": 18,
+    "gpu_die_power_w": 1400.0,
+    "max_junction_c": 85.0
+  },
+  "coolant_loops": {
+    "tcs_supply_c": 34.0,
+    "dewpoint_margin_k": 3.0,
+    "tcs_mass_flow_kg_s": 34.0,
+    "tcs_header_dn_mm": 125.0,
+    "tcs_one_way_length_m": 35.0,
+    "tcs_pump_head_bar": 3.2,
+    "tcs_static_precharge_bar": 2.2,
+    "actual_hose_bend_radius_mm": 220.0,
+    "max_pipe_velocity_m_s": 3.0,
+    "manifold_header_dn_mm": 40.0,
+    "min_manifold_flow_ratio": 0.88,
+    "fws_fluid": "PG25",
+    "fws_glycol_mass_frac": 0.25,
+    "fws_supply_c": 28.0
+  },
+  "water_hammer": {
+    "pipe_length_m": 45.0,
+    "valve_closure_s": 0.65,
+    "operating_pressure_bar": 4.0,
+    "max_allowable_surge_bar": 10.0
+  },
+  "heat_rejection": {
+    "mode": "adiabatic-dry-cooler",
+    "outdoor_plume_recirculation_k": 2.0,
+    "outdoor_approach_k": 4.0,
+    "cdu_approach_k": 3.5
+  },
+  "air_cooling": {
+    "crah_count": 2,
+    "crah_supply_temp_c": 20.0,
+    "target_air_dt_k": 12.0
+  },
+  "transient_fault": {
+    "buffer_volume_m3": 3.5,
+    "chiller_outage_ride_through_s": 20.0,
+    "gpu_pulse_multiplier": 1.25,
+    "max_transient_junction_c": 95.0
+  },
+  "equipment_refs": {
+    "coldplate_slug": "therm-microchannel-coldplate",
+    "uqd_slug": "therm-uqd-quick-disconnect",
+    "manifold_slug": "therm-rack-manifold-18u",
+    "filter_slug": "therm-micron-filter-25um",
+    "cdu_slug": "therm-cdu-plate-hx-2mw",
+    "dry_cooler_slug": "therm-dry-cooler-adiabatic",
+    "tower_slug": "therm-closed-cooling-tower",
+    "chiller_slug": "therm-chiller-centrifugal",
+    "crah_slug": "therm-crah-air-handler",
+    "fws_pipe_slug": "therm-insulated-pipe-fws",
+    "tcs_hose_slug": "therm-epdm-hose-tcs",
+    "buffer_tank_slug": "therm-expansion-tank-buffer"
+  },
+  "l3_coldplate_fem": {
+    "die_width_mm": 52.0,
+    "die_depth_mm": 52.0,
+    "tim_thickness_mm": 0.1,
+    "microchannel_h_eff_w_m2k": 65000.0,
+    "chf_limit_w_cm2": 180.0,
+    "max_junction_c": 85.0,
+    "max_thermal_stress_mpa": 180.0
+  },
+  "l3_airflow_cfd": {
+    "supply_temp_c": 20.0,
+    "supply_velocity_m_s": 1.25,
+    "max_rack_inlet_c": 27.0,
+    "max_shi": 0.25,
+    "iterations": 80
+  },
+  "geometry_layout": {
+    "allowed_contact_pairs": [],
+    "entities": [
+      {
+        "id": "CDU_2MW_1",
+        "module_slug": "therm-cdu-plate-hx-2mw",
+        "category": "cdu",
+        "representation": "engineering_brep",
+        "origin_m": [0.0, 0.0, 0.0],
+        "size_m": [1.2, 1.2, 2.2]
+      },
+      {
+        "id": "FILTER_25UM_1",
+        "module_slug": "therm-micron-filter-25um",
+        "category": "micron-filter",
+        "representation": "engineering_brep",
+        "origin_m": [1.6, 0.4, 0.0],
+        "size_m": [0.28, 0.28, 0.72]
+      },
+      {
+        "id": "BUFFER_TANK_1",
+        "module_slug": "therm-expansion-tank-buffer",
+        "category": "buffer-tank",
+        "representation": "engineering_brep",
+        "origin_m": [2.4, 0.0, 0.0],
+        "size_m": [1.4, 1.4, 2.45]
+      },
+      {
+        "id": "CRAH_UNIT_1",
+        "module_slug": "therm-crah-air-handler",
+        "category": "crah",
+        "representation": "engineering_brep",
+        "origin_m": [4.5, 0.0, 0.0],
+        "size_m": [2.8, 1.05, 2.35]
+      },
+      {
+        "id": "MANIFOLD_18U_1",
+        "module_slug": "therm-rack-manifold-18u",
+        "category": "rack-manifold",
+        "representation": "engineering_brep",
+        "origin_m": [8.2, 0.4, 0.1],
+        "size_m": [0.09, 0.14, 1.95]
+      },
+      {
+        "id": "UQD_COUPLER_1",
+        "module_slug": "therm-uqd-quick-disconnect",
+        "category": "quick-disconnect",
+        "representation": "engineering_brep",
+        "origin_m": [8.4, 0.45, 1.0],
+        "size_m": [0.095, 0.032, 0.032]
+      },
+      {
+        "id": "COLDPLATE_GPU_1",
+        "module_slug": "therm-microchannel-coldplate",
+        "category": "coldplate",
+        "representation": "engineering_brep",
+        "origin_m": [8.7, 0.42, 1.0],
+        "size_m": [0.12, 0.1, 0.025]
+      },
+      {
+        "id": "EPDM_HOSE_TCS_1",
+        "module_slug": "therm-epdm-hose-tcs",
+        "category": "flexible-hose",
+        "representation": "engineering_brep",
+        "origin_m": [6.0, 1.6, 0.2],
+        "size_m": [1.8, 0.04, 0.04]
+      },
+      {
+        "id": "FWS_PIPE_HEADER_1",
+        "module_slug": "therm-insulated-pipe-fws",
+        "category": "insulated-pipe",
+        "representation": "engineering_brep",
+        "origin_m": [0.0, 2.2, 2.8],
+        "size_m": [6.0, 0.24, 0.24]
+      },
+      {
+        "id": "CHILLER_MAG_1",
+        "module_slug": "therm-chiller-centrifugal",
+        "category": "chiller",
+        "representation": "engineering_brep",
+        "origin_m": [0.0, 4.0, 0.0],
+        "size_m": [4.6, 1.85, 2.35]
+      },
+      {
+        "id": "DRY_COOLER_ROOF_1",
+        "module_slug": "therm-dry-cooler-adiabatic",
+        "category": "dry-cooler",
+        "representation": "engineering_brep",
+        "origin_m": [5.6, 4.0, 0.0],
+        "size_m": [6.4, 2.3, 2.6]
+      },
+      {
+        "id": "COOLING_TOWER_1",
+        "module_slug": "therm-closed-cooling-tower",
+        "category": "cooling-tower",
+        "representation": "engineering_brep",
+        "origin_m": [13.0, 4.0, 0.0],
+        "size_m": [4.2, 3.0, 3.8]
+      }
+    ]
+  }
+}

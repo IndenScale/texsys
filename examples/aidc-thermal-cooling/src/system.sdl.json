@@ -1,0 +1,36 @@
+{
+  "components": {
+    "AidcThermalCooling": {
+      "instances": {
+        "BufferTank": { "component": "ThermExpansionTankBuffer" },
+        "CduUnit": { "component": "ThermCduPlateHx2mw" },
+        "Chiller": { "component": "ThermChillerCentrifugal" },
+        "Coldplate": { "component": "ThermMicrochannelColdplate" },
+        "CoolingTower": { "component": "ThermClosedCoolingTower" },
+        "CrahUnit": { "component": "ThermCrahAirHandler" },
+        "DryCooler": { "component": "ThermDryCoolerAdiabatic" },
+        "EpdmHose": { "component": "ThermEpdmHoseTcs" },
+        "FwsPipe": { "component": "ThermInsulatedPipeFws" },
+        "MicronFilter": { "component": "ThermMicronFilter25um" },
+        "RackManifold": { "component": "ThermRackManifold18u" },
+        "UqdCoupler": { "component": "ThermUqdQuickDisconnect" }
+      }
+    }
+  },
+  "imports": {
+    "ThermCduPlateHx2mw": "@hvac-equipment/library/modules/therm-cdu-plate-hx-2mw/therm-cdu-plate-hx-2mw.sdl.json",
+    "ThermChillerCentrifugal": "@hvac-equipment/library/modules/therm-chiller-centrifugal/therm-chiller-centrifugal.sdl.json",
+    "ThermClosedCoolingTower": "@hvac-equipment/library/modules/therm-closed-cooling-tower/therm-closed-cooling-tower.sdl.json",
+    "ThermCrahAirHandler": "@hvac-equipment/library/modules/therm-crah-air-handler/therm-crah-air-handler.sdl.json",
+    "ThermDryCoolerAdiabatic": "@hvac-equipment/library/modules/therm-dry-cooler-adiabatic/therm-dry-cooler-adiabatic.sdl.json",
+    "ThermEpdmHoseTcs": "@hvac-equipment/library/modules/therm-epdm-hose-tcs/therm-epdm-hose-tcs.sdl.json",
+    "ThermExpansionTankBuffer": "@hvac-equipment/library/modules/therm-expansion-tank-buffer/therm-expansion-tank-buffer.sdl.json",
+    "ThermInsulatedPipeFws": "@hvac-equipment/library/modules/therm-insulated-pipe-fws/therm-insulated-pipe-fws.sdl.json",
+    "ThermMicrochannelColdplate": "@hvac-equipment/library/modules/therm-microchannel-coldplate/therm-microchannel-coldplate.sdl.json",
+    "ThermMicronFilter25um": "@hvac-equipment/library/modules/therm-micron-filter-25um/therm-micron-filter-25um.sdl.json",
+    "ThermRackManifold18u": "@hvac-equipment/library/modules/therm-rack-manifold-18u/therm-rack-manifold-18u.sdl.json",
+    "ThermUqdQuickDisconnect": "@hvac-equipment/library/modules/therm-uqd-quick-disconnect/therm-uqd-quick-disconnect.sdl.json"
+  },
+  "root": "AidcThermalCooling",
+  "schema_version": 2
+}

@@ -60,3 +60,14 @@ flowchart LR
 2. Main 对规范化物理工程路径持有引用。首次领域请求启动 `python -I -u -m texsys.studio.sidecar`，逐行交换 UTF-8 JSON-RPC 2.0。双方通过 `initialize(protocolVersion=1)`、`health`、`workspace.attach(contextId,root,...)` 建立上下文。受信插件的构建时发现使用独立的 `--plugins` 调用。
 3. 工作区操作带有 `contextId`。例如 `domain.submitJob` 接收插件、动作、输入修订和选项，返回作业 ID。`domain.cancelJob` 显式取消工程作业。Renderer 的 AbortSignal 撤回等待与尚未发出的调用，已提交作业仍用作业 ID 管理。服务错误带 JSON-RPC 错误码和应用状态。单帧上限为 12 MiB，大型结果由 `rpc.chunk` 按请求 ID 分段，累计上限 256 MiB。
 4. 最后一个引用释放后，Main 通过 `workspace.busy` 检查进行中的工程作业，在空闲时发送 `workspace.release` 和 `shutdown`。窗口关闭、目录切换和应用退出分别清理其所有的终端、Agent、待传递草稿及 Sidecar 引用。崩溃后后续调用可重新连接，失败的写入保持显式错误，由调用者复核。
+
+## 五层金字塔与可能性空间只读 ViewBridge（`view.pyramidTrace`）
+
+为响应 [ADR-0038](../../docs/adr/0038-protocol-decoupling-and-headless-interoperability.md) 的协议解耦边界并在 `Tex Studio` 冻结隔离期间预留无状态跨宿主检视能力（对应 `PB-12`），宿主与外部 Web / Omniverse 检视器统一通过只读通道 `view.pyramidTrace` 消费 `*.pyrtrace.json`、`CrossLayerIdentityIndex`、`*.fields.bin` 与 OpenUSD 多候选组合场景，严禁反向写回源模型或修改任何已冻结的 `studio/` 桌面实现。
+
+| 操作名                                     | 方向        | 负载契约                                                              | 只读语义与约束                                                                                                                                           |
+| :----------------------------------------- | :---------- | :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `view.pyramidTrace.selectLayer`            | 宿主 → 视图 | `{ layer: "L1" \| "L2" \| "L3" \| "L4" \| "L5", peelRatio?: number }` | 切换或连续剖切五层表征视口；`L1` 装饰网格必须维持 `engineeringValid = false` 只读隔离。                                                                  |
+| `view.pyramidTrace.selectCandidate`        | 宿主 → 视图 | `{ candidateId: string, compareWithCandidateId?: string }`            | 驱动 OpenUSD `VariantSet("designCandidate")` 切换或左右反事实分屏对比；不得复制场景资产。                                                                |
+| `view.pyramidTrace.scrubScenarioFrame`     | 宿主 → 视图 | `{ scenarioId: string, timeSec: number }`                             | 同步定位 `scenarios/<scenarioId>.usda` SubLayer 的 `TimeSamples` 与物理场帧缓冲；`indeterminate` 子域强制渲染斜纹灰网。                                  |
+| `view.pyramidTrace.revealIdentityInSource` | 视图 → 宿主 | `{ identity: string, diagnosticCode?: string }`                       | 经 `PB-01` 统一身份图谱只读反查 `.sdl` 行列定位、SVG `data-texsys-id`、`IFC4X3` `GlobalId` 与 `.vtu` 区域 ID，仅触发编辑器高亮跳转，不产生任何文件写入。 |

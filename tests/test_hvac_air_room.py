@@ -59,7 +59,7 @@ def test_air_room_builds_dimensioned_scene_and_deterministic_evidence(air_room):
   gallery = Usd.Stage.Open(str(output / "module-library.usda"))
   assert not gallery.GetCompositionErrors()
   packages = gallery.GetDefaultPrim().GetChildren()
-  assert len(packages) == 21
+  assert len(packages) == 31
   assert {prim.GetCustomDataByKey("texsys:definition"): prim.GetCustomDataByKey("texsys:version")
           for prim in packages} == report["module_packages"]
   assert "structure:library/modules/steel-support/steel-support.sdl.json" in report["module_packages"]
@@ -121,7 +121,7 @@ def test_air_room_is_a_versioned_library_source_with_syncable_module_assets(air_
   initialize_project(consumer)
   index = library_index(consumer, "src", [str(air_room), str(REPO / "packages/structure")])
   assert not index["diagnostics"] and not index["source_errors"]
-  assert len(index["library"]) == 21
+  assert len(index["library"]) == 31
   assert all(item["kind"] == "modules" for item in index["library"])
   source = next(item for item in index["sources"] if item["name"] == "hvac-air-cooled-room")
   entry = "src/library/modules/rack-42u/rack-42u.sdl.json#Rack42U"
@@ -138,7 +138,7 @@ def test_air_room_is_a_versioned_library_source_with_syncable_module_assets(air_
   assert asset.read_bytes() == (air_room / "src/library/modules/rack-42u/assets/geometry.usda").read_bytes()
   structure = next(item for item in index["sources"] if item["name"] == "structure")
   structural_entries = [item["definition"] for item in index["library"] if item["source"] == structure["id"]]
-  assert len(structural_entries) == 9
+  assert len(structural_entries) == 19
   assert any(entry.endswith("steel-support.sdl.json#SteelSupport") for entry in structural_entries)
   assert any(entry.endswith("w-form-concrete-slab.sdl.json#WFormConcreteSlab") for entry in structural_entries)
   steel_asset = consumer / "build/dependencies/structure/src/library/modules/steel-support/assets/geometry.usda"

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "basis": "GB 50003 / GB 50016 公开工程参数参考",
+  "envelope_m": [3.0, 0.2, 4.0],
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "bottom_base": {
+      "position_m": [1.5, 0.1, 0.0],
+      "normal": [0, 0, -1]
+    },
+    "top_firestop_joint": {
+      "position_m": [1.5, 0.1, 4.0],
+      "normal": [0, 0, 1]
+    }
+  },
+  "properties": {
+    "thickness_mm": 200.0,
+    "block_type": "ALC-B06",
+    "mortar_grade": "M7.5"
+  },
+  "limitations": "供方案、碰撞、公差链与分层仿真使用；正式施工图与第三方检测报告以项目签核为准。"
+}

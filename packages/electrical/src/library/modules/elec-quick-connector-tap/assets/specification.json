@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "TAP-63A-400A-QUICKCONN",
+  "basis": "IEC 60309-2 / OCP Busway Tap-Off 机械防呆快插接头规格",
+  "envelope_m": [0.28, 0.22, 0.18],
+  "mass_kg": 8.2,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "bus_tap": {
+      "position_m": [0.14, 0.11, 0.18],
+      "normal": [0, 0, 1],
+      "spec": "Keyed silver-Cu busway stab"
+    },
+    "whip_out": {
+      "position_m": [0.14, 0.0, 0.09],
+      "normal": [0, -1, 0],
+      "spec": "IEC 60309 5-pin quick coupler"
+    }
+  },
+  "properties": {
+    "category": "quick-connector",
+    "rated_a": 250.0,
+    "keyed": true,
+    "ip_rating": "IP54"
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

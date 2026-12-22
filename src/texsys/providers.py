@@ -67,6 +67,31 @@ def load_showcase_provider(name: str = "default") -> Any:
   return _load_entry_point("texsys.showcase", name)
 
 
+def load_shell_provider(name: str = "structure") -> Any:
+  """Discover building shell evaluation/build provider via ``texsys.shell`` entry points."""
+  return _load_entry_point("texsys.shell", name)
+
+
+def load_power_provider(name: str = "default") -> Any:
+  """Discover Power Domain & electrical ancillary solver provider via ``texsys.power`` entry points."""
+  return _load_entry_point("texsys.power", name)
+
+
+def load_thermal_provider(name: str = "default") -> Any:
+  """Discover Thermal (Air & Liquid Cooling) solver provider via ``texsys.thermal`` entry points."""
+  return _load_entry_point("texsys.thermal", name)
+
+
+def load_fire_lightning_provider(name: str = "default") -> Any:
+  """Discover Fire Suppression, Lightning SPD & Grounding solver provider via ``texsys.fire_lightning`` entry points."""
+  return _load_entry_point("texsys.fire_lightning", name)
+
+
+def load_seismic_nvh_provider(name: str = "default") -> Any:
+  """Discover Seismic, 3g Transport Shock, NVH & L3 Corner-Casting FEM provider via ``texsys.seismic_nvh`` entry points."""
+  return _load_entry_point("texsys.seismic_nvh", name)
+
+
 def make_provider_namespace(**attrs: Any) -> SimpleNamespace:
   """Helper for provider modules returning immutable attribute bundles."""
   return SimpleNamespace(**attrs)

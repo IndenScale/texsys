@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.1, 0.1, 0.18],
+  "datum_ref": "CONCRETE-SLAB-SURFACE",
+  "parts": [
+    {
+      "id": "BaseWasherPlate",
+      "role": "steel-washer",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.15],
+      "size_m": [0.1, 0.1, 0.012],
+      "color": [0.48, 0.52, 0.56]
+    },
+    {
+      "id": "EpoxyAdhesiveAnnulus",
+      "role": "adhesive-filler",
+      "shape": "cylinder",
+      "base_center_m": [0.05, 0.05, 0.0],
+      "radius_m": 0.012,
+      "height_m": 0.15,
+      "axis": "Z",
+      "color": [0.72, 0.32, 0.28]
+    },
+    {
+      "id": "AnchorStud",
+      "role": "anchor-bolt",
+      "shape": "cylinder",
+      "base_center_m": [0.05, 0.05, 0.0],
+      "radius_m": 0.008,
+      "height_m": 0.18,
+      "axis": "Z",
+      "color": [0.68, 0.72, 0.76]
+    }
+  ],
+  "layers": [
+    {
+      "name": "环氧结构植筋胶环隙层",
+      "role": "adhesive-filler",
+      "thickness_mm": 2.0,
+      "material": "Epoxy-Injection-Resin",
+      "combustible_class": "B1",
+      "density_kg_m3": 1500.0
+    }
+  ],
+  "tolerances": [
+    {
+      "name": "钻孔定位与避让钢筋偏移",
+      "nominal_mm": 0.0,
+      "plus_mm": 6.0,
+      "minus_mm": 6.0,
+      "category": "field-drilling"
+    }
+  ]
+}

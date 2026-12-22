@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "basis": "GB 50017 / EN 1993-1-2 公开工程参数参考",
+  "envelope_m": [6.0, 0.4, 4.5],
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "base_bearing": {
+      "position_m": [0.2, 0.2, 0.0],
+      "normal": [0, 0, -1]
+    },
+    "top_bearing": {
+      "position_m": [3.0, 0.2, 4.5],
+      "normal": [0, 0, 1]
+    },
+    "hanger_anchor": {
+      "position_m": [3.0, 0.2, 3.975],
+      "normal": [0, 0, -1]
+    }
+  },
+  "properties": {
+    "steel_grade": "Q355B",
+    "yield_strength_mpa": 345.0,
+    "column_section": "HW400x400x13x21",
+    "beam_section": "HN500x200x10x16",
+    "bolt_grade": "10.9S M24",
+    "fireproofing_thickness_mm": 25.0,
+    "section_factor_ap_v_per_m": 135.0
+  },
+  "limitations": "供方案、碰撞、公差链与分层仿真使用；正式施工图与第三方检测报告以项目签核为准。"
+}

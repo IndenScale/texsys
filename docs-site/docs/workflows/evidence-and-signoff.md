@@ -3,7 +3,7 @@ title: 读懂结果、证据与人工签核
 description: 区分软件执行完成、回归测试通过、工程约束满足、证据新鲜度与最终人工责任签核五个独立事实，并掌握非零退出码排错步骤。
 related:
   - title: 退出码、参数状态与证据速查
-    desc: 速查 0/1/2/3 四态退出码与运行证据 JSON 字段字典。
+    desc: 速查 0/1/2/3 退出码与运行证据 JSON 字段字典。
     cta: 查看状态字典 →
     href: /docs/reference/exit-codes
   - title: 运行验证与仿真可观测性
@@ -84,6 +84,6 @@ uv run --locked texsys engineering run hvac:capacity-change -p examples/hvac-dyn
 
 ## 下一步
 
-- 查阅四态退出码与所有状态值完整字典：[退出码、参数状态与证据速查](/docs/reference/exit-codes)
+- 查阅退出码与所有状态值完整字典：[退出码、参数状态与证据速查](/docs/reference/exit-codes)
 - 了解工作台侧栏如何管理这些运行记录：[运行验证与仿真可观测性](/docs/studio/run-and-verify)
 - 看看真实 407 机房与 GB300 案例的签核产出报告：[AIDC 智算中心实战](/docs/domains/aidc)

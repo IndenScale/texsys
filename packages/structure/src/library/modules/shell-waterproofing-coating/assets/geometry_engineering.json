@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [2.0, 2.0, 0.062],
+  "datum_ref": "STRUCTURAL-SLAB-TOP",
+  "parts": [
+    {
+      "id": "MortarScreed",
+      "role": "leveling-screed",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [2.0, 2.0, 0.02],
+      "color": [0.68, 0.68, 0.65]
+    },
+    {
+      "id": "WaterproofMembrane",
+      "role": "waterproof-coating",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.02],
+      "size_m": [2.0, 2.0, 0.002],
+      "color": [0.12, 0.45, 0.72]
+    },
+    {
+      "id": "ConcreteProtectionLayer",
+      "role": "fire-protective-screed",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.022],
+      "size_m": [2.0, 2.0, 0.04],
+      "color": [0.58, 0.6, 0.62]
+    }
+  ],
+  "layers": [
+    {
+      "name": "1:2.5 水泥砂浆找平层",
+      "role": "leveling-screed",
+      "thickness_mm": 20.0,
+      "material": "Cement-Mortar",
+      "combustible_class": "A",
+      "density_kg_m3": 1950.0
+    },
+    {
+      "name": "聚氨酯/JS 复合防水涂膜",
+      "role": "waterproof-coating",
+      "thickness_mm": 2.0,
+      "material": "PU-JS-Waterproofing",
+      "combustible_class": "B1",
+      "density_kg_m3": 1350.0
+    },
+    {
+      "name": "C20 细石混凝土保护层",
+      "role": "protective-screed",
+      "thickness_mm": 40.0,
+      "material": "C20-Fine-Concrete",
+      "combustible_class": "A",
+      "density_kg_m3": 2350.0
+    }
+  ],
+  "tolerances": [
+    {
+      "name": "找平与保护层施工厚度偏差",
+      "nominal_mm": 0.0,
+      "plus_mm": 5.0,
+      "minus_mm": 5.0,
+      "category": "civil"
+    }
+  ]
+}

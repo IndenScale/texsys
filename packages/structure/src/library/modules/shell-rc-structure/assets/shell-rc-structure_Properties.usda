@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Shell-Structure"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Structure-PDK"
+    custom string aif:core:modelNumber = "shell-rc-structure"
+    custom float3 aif:core:overallGeometryDimensions = (2000, 2000, 250)
+    custom float aif:core:weight = 100
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:combustibleClass = "A"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2
+    custom string aif:spec:ifcClass = "IfcSlab"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:091089c37a099a6813e967cc08cf225adb5d6e0ab97724705ff9a977df7a09f2"
+}
+

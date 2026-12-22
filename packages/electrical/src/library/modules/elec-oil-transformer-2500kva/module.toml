@@ -1,0 +1,84 @@
+schema_version = 1
+name = "10/0.4kV 油浸式电力变压器 (2500kVA S13-M-RL)"
+version = "0.1.0"
+entry = "elec-oil-transformer-2500kva.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范"
+fidelity = "Engineering B-rep parts, insulation/protective layer thicknesses, and tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范"
+fidelity = "L0-L3 electrical/fire/containment simulation contract and ancillaries"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/elec-oil-transformer-2500kva_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/elec-oil-transformer-2500kva_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范"
+fidelity = "Electrical functional schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范"
+fidelity = "Calibrated electrical envelope, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范"
+fidelity = "Steady-state electrical behavioral contract"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "GB/T 1094 / IEC 60076-1 2500kVA 全密封油浸式变压器与灭火/贮油边界参考规范"
+fidelity = "Calibrated 2D electrical thermal/derating/loss lookup table"
+
+[port_bindings.lv_out]
+geometry = "/Module/Ports/lv_out"
+symbol = "port-lv_out"
+
+[port_bindings.mv_in]
+geometry = "/Module/Ports/mv_in"
+symbol = "port-mv_in"

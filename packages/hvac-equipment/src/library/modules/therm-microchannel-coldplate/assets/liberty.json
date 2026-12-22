@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "microchannel-coldplate-2000w",
+  "state": "calibrated-reference",
+  "source": "OCP direct-to-chip microchannel coldplate thermal resistance curve",
+  "uncertainty_pct": 3.5,
+  "operating_envelope": {
+    "min_flow_lpm": 1.2,
+    "max_flow_lpm": 4.0
+  },
+  "axes": [
+    {
+      "name": "flow_lpm",
+      "unit": "L/min",
+      "values": [1.2, 2.0, 2.8, 3.6]
+    },
+    {
+      "name": "inlet_temp_c",
+      "unit": "degC",
+      "values": [20.0, 30.0, 40.0, 45.0]
+    }
+  ],
+  "outputs": {
+    "r_th_k_per_kw": {
+      "unit": "K/kW",
+      "min_bound": 6.0,
+      "max_bound": 22.0,
+      "values": [
+        [15.8, 15.4, 15.0, 14.8],
+        [12.4, 12.0, 11.7, 11.5],
+        [10.4, 10.1, 9.8, 9.6],
+        [9.2, 8.9, 8.7, 8.5]
+      ]
+    }
+  }
+}

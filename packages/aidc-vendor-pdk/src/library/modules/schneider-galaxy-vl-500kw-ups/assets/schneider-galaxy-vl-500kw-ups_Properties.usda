@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Power-UPS"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Schneider Electric"
+    custom string aif:core:modelNumber = "Galaxy-VL-500kW"
+    custom float3 aif:core:overallGeometryDimensions = (850, 925, 1970)
+    custom float aif:core:weight = 778
+    custom int aif:spec:ancillaryCount = 2
+    custom bool aif:spec:backToWallCapable = 1
+    custom string aif:spec:combustibleClass = "A-Cabinet"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom string aif:spec:libertyModel = "schneider-galaxy-vl-500kw"
+    custom string aif:spec:powerModules = "Up to 10x 50 kW Live Swap power modules (500 kW N or 450 kW N+1)"
+    custom string aif:spec:topology = "Modular Live Swap Double-Conversion & eConversion (IEC 62040-3 Class 1)"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:aee1f7f94c368b201da1b62b9fb39c63d30e2845516fe384fc3ab1ab71a96e93"
+}
+

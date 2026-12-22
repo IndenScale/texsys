@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-CHILLER"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Thermal-PDK"
+    custom string aif:core:modelNumber = "CH-MAG-2200KW-R1234ZE"
+    custom float3 aif:core:overallGeometryDimensions = (4600, 1850, 2350)
+    custom float aif:core:weight = 7200
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "chiller"
+    custom string aif:spec:combustibleClass = "A-Steel-Vessel"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1.5
+    custom string aif:spec:libertyModel = "mag-centrifugal-chiller-2200kw"
+    custom float aif:spec:ratedKw = 2200
+    custom string aif:spec:wettedMaterial = "C12200-Copper"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:20307c962ad12640484d3cc468c6557e2e368310b709ca2dcfe228edce8549fd"
+}
+

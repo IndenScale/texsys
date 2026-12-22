@@ -9,12 +9,11 @@
 
 ## 不可让渡的工程红线
 
-1. **严格四态语义**：`pass` / `fail` / `error` / `indeterminate` 必须清晰分离；未知、缺失、越界、执行失败或反例检出成功绝不得当作设计通过。
-2. **方案与证据同生，严禁自报**：结论必须绑定输入快照、模型版本、适用条件与误差口径；严格派生模式下禁止用设计输入冒充 PDK 锁定值或求解器输出（[ADR-0042](docs/adr/0042-strict-ssot-derivation-and-anti-self-report-verification.md)）。
-3. **自动化不转移责任**：测试通过、`.txdeck` 封存或工具返回成功均不替代正式工程责任签核（[ADR-0041](docs/adr/0041-declarative-signoff-decks-and-immutable-attestation-bundles.md)）。
-4. **单一事实源（SSOT）投影**：BOM、系统图、原理图、计算书与 3D 场景均为源模型投影，预览交互不得反向写回；仅权威 `.placement.json` 通过 Studio 布局编辑器经具名 IPC `domain.design` 写回同一源文件。
-5. **项目依赖与 IDE 插件严格隔离**：项目检查、构建、裁判与仿真**只消费项目锁定依赖闭包（`texsys.lock`）**，严禁回退宿主环境或把 IDE 插件注入项目（[ADR-0025](docs/adr/0025-package-component-ide-boundaries.md)）。
-6. **变更靠 Git，DevOps 归外部平台**：文本冲突由 Git 处理，工程约束失败返回非零退出码；分支保护、合并队列与消息通知不在内核范围。
+1. **方案与证据同生**：结论必须绑定输入快照、模型版本、适用条件与误差口径。
+2. **自动化不转移责任**：测试通过、`.txdeck` 封存或工具返回成功均不替代正式工程责任签核（[ADR-0041](docs/adr/0041-declarative-signoff-decks-and-immutable-attestation-bundles.md)）。
+3. **单一事实源（SSOT）投影**：BOM、系统图、原理图、计算书与 3D 场景均为源模型投影，预览交互不得反向写回；仅权威 `.placement.json` 通过 Studio 布局编辑器经具名 IPC `domain.design` 写回同一源文件。
+4. **项目依赖与 IDE 插件严格隔离**：项目检查、构建、裁判与仿真**只消费项目锁定依赖闭包（`texsys.lock`）**，严禁回退宿主环境或把 IDE 插件注入项目（[ADR-0025](docs/adr/0025-package-component-ide-boundaries.md)）。
+5. **变更靠 Git，DevOps 归外部平台**：文本冲突由 Git 处理，工程约束失败返回非零退出码；分支保护、合并队列与消息通知不在内核范围。
 
 ## 每轮工作与验收标准
 

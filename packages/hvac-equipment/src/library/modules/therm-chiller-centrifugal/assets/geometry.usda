@@ -1,0 +1,57 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+    custom string texsys:slug = "therm-chiller-centrifugal"
+
+    def Scope "Geometry"
+    {
+        def Cube "Chiller_Shell_And_MagBearing"
+        {
+            color3f[] primvars:displayColor = [(0.16, 0.36, 0.58)]
+            double size = 1
+            double3 xformOp:scale = (4.6, 1.85, 2.35)
+            double3 xformOp:translate = (2.3, 0.925, 1.175)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "cond_in"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (4.6, 1.35, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "cond_out"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (4.6, 1.35, 1.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "evap_in"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.5, 0.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "evap_out"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.5, 1.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

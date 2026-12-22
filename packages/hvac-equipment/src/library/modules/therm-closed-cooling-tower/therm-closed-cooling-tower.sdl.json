@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ThermClosedCoolingTower",
+  "components": {
+    "ThermClosedCoolingTower": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "cws_in": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "cws_out": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "CTI STD-201 闭式冷却塔湿球逼近与漂水浓缩规范",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 5400.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "CTI STD-201 闭式冷却塔湿球逼近与漂水浓缩规范"
+          }
+        }
+      }
+    }
+  }
+}

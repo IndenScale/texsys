@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:091089c37a099a6813e967cc08cf225adb5d6e0ab97724705ff9a977df7a09f2"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "anchor_host"
+        {
+            custom string aif:connectionType = "concrete-anchor-host"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "anchor_host"
+            double3 xformOp:translate = (1, 1, 0.215)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "top_bearing"
+        {
+            custom string aif:connectionType = "structural-bearing"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "top_bearing"
+            double3 xformOp:translate = (1, 1, 0.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

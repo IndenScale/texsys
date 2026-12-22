@@ -1,0 +1,969 @@
+{
+  "schema_version": "1.0.0",
+  "spec_document": "spec/standards/00-first-principles-invariants-and-fmea.md",
+  "domains": [
+    {
+      "id": "structure",
+      "index": 1,
+      "name_zh": "结构 / 围护 / 运输",
+      "name_en": "Structure / Enclosure / Transport"
+    },
+    {
+      "id": "electrical",
+      "index": 2,
+      "name_zh": "强电 / 变配电 / 脉冲",
+      "name_en": "Electrical / Power Distribution / GPU Pulse"
+    },
+    {
+      "id": "thermal",
+      "index": 3,
+      "name_zh": "传热 / 液冷 / 风冷 / 湿空气",
+      "name_en": "Thermal / Liquid & Air Cooling / Psychrometrics"
+    },
+    {
+      "id": "fire_lightning",
+      "index": 4,
+      "name_zh": "防火 / 防爆 / 防雷 / 接地",
+      "name_en": "Fire / Explosion / Lightning SPD / Grounding"
+    },
+    {
+      "id": "seismic_nvh",
+      "index": 5,
+      "name_zh": "抗震 / 3g 运输冲击 / 隔振共振 / 噪声",
+      "name_en": "Seismic / 3g Transport Shock / Vibration Isolation & Resonance / Acoustic NVH"
+    },
+    {
+      "id": "spatial",
+      "index": 6,
+      "name_zh": "空间 / 公差链 / 可维护性",
+      "name_en": "Spatial / Tolerance Stack / DFM & DFA"
+    },
+    {
+      "id": "controls_trust",
+      "index": 7,
+      "name_zh": "控制 / 故障穿越 / 证据信任",
+      "name_en": "Controls / Ride-Through / Evidence & Attestation Trust"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INV-STR-001",
+      "domain": "structure",
+      "title": "集装箱与预制舱主框架三维刚架应力及挠度包络（含起吊与堆码）",
+      "physics_equation": "K*u = F; sigma_eq <= f_y / gamma_M; delta_max <= L / 250; P_stack <= P_cr / gamma_M1",
+      "boundary_condition": "全工况组合（恒载、设备活载、风雪载、吊装冲击系数 >= 1.5、ISO 1496 堆码角柱轴力）下，三维刚架构件综合应力比 UC <= 1.0，顶底主梁跨中竖向挠度 <= L/250，柱顶侧移满足适用性限值。",
+      "fmea": {
+        "failure_mode": "吊装角柱局部屈曲失稳、底纵梁超挠度塑性变形或门式刚架节点断裂",
+        "severity": "S4",
+        "consequence": "起吊或堆码期间舱体整体垮塌、预装高价值算力与配电设备报废并造成现场人员伤亡。"
+      },
+      "standards_comparison": {
+        "references": ["ISO 1496-1", "GB/T 5338", "GB 50017", "GB 50009"],
+        "stricter_than_code": "强制对预制舱与门式钢架执行三维 Pynite 刚架内力耦合求解，将设备偏心荷载与吊装/堆码工况直接纳入连续刚度矩阵，而非仅凭经验截面表或二维单榀简化手算。",
+        "more_flexible_than_code": "允许非标超宽预制舱（如 3.6m/4.2m 宽舱）与定制加强肋截面，只要满足三维刚架 UC <= 1.0、跨中挠度与局部屈曲第一性原理判据即可放行，不受固定海运箱型目录限制。"
+      },
+      "rule_ids": [
+        "CNT-STRUCT-PYNITE-001",
+        "HALL-STEEL-001",
+        "HALL-STEEL-002",
+        "HALL-STEEL-003",
+        "HALL-PURLIN-001"
+      ],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.container_shell_simready",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-STR-002",
+      "domain": "structure",
+      "title": "整舱总重、偏心质心与重型机柜轮压局部冲切极限",
+      "physics_equation": "M_gross = M_tare + sum(m_i) <= M_max; |Delta_x_cg| <= 0.05*L; |Delta_y_cg| <= 0.05*W; V_Ed <= V_Rd,c",
+      "boundary_condition": "整舱满载毛重不超过吊装与道路运输轴荷限值（ISO 40ft HC <= 30.48t 或特种舱额定值）；三维质心偏移 <= 5% 特征尺度；满载机柜（>= 1.5t）搬运四轮集中荷载满足楼板/架空地板抗冲切与弯曲强度。",
+      "fmea": {
+        "failure_mode": "整舱偏心超载引发单肢吊索断裂，或搬运高密液冷机柜时四轮局部冲穿架空地板及混凝土楼板",
+        "severity": "S3",
+        "consequence": "吊装倾覆损毁整舱，或机柜滚轮塌陷导致高密算力柜侧翻、砸断下方液冷主管与母线。"
+      },
+      "standards_comparison": {
+        "references": ["ISO 1496-1", "GB 50009", "GB 50174", "GB 50010"],
+        "stricter_than_code": "将单台重型机柜搬运路径上的瞬态四轮集中荷载与楼板冲切验算绑定至真实质心，并核算偏心吊装非对称索具分力，而非仅核对机房静态等效均布荷载。",
+        "more_flexible_than_code": "允许局部高密区（如 NVL72 液冷柜或变压器区）采用底部均载钢梁或局部加厚肋板实现荷载扩散，无需全机房一刀切抬高楼板承载标准。"
+      },
+      "rule_ids": ["CNT-WEIGHT-001", "SRC-WHEEL-002", "DRC-FLOOR-LOAD"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.container_shell_simready",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-STR-003",
+      "domain": "structure",
+      "title": "围护耐火极限与 ISO 834 标准升温瞬态传热完整性",
+      "physics_equation": "rho*c_p*(dT/dt) = div(k(T)*grad(T)); T_g(t) = T_0 + 345*log10(8*t + 1); Delta_T_avg <= 140 K; Delta_T_max <= 180 K",
+      "boundary_condition": "在 ISO 834 标准受火曲线作用下，围护结构在规定耐火极限（如 60/120/180 min）内背火面平均温升 <= 140 K、单点最高温升 <= 180 K，且承重钢构件温度低于临界失稳温度（典型 538 C）。",
+      "fmea": {
+        "failure_mode": "围护夹芯绝热层高温收缩碳化、钢面板翘曲脱胶或管线穿墙封堵失效导致背火面超温",
+        "severity": "S4",
+        "consequence": "火灾突破防火分区引燃相邻算力舱或变压器，承重钢框架软化导致结构提前倒塌。"
+      },
+      "standards_comparison": {
+        "references": ["ISO 834-1", "GB/T 9978.1", "GB 50016", "GB 50174"],
+        "stricter_than_code": "要求对多层复合围护壁板（耐候钢 + A1 级岩棉/气凝胶 + 镀锌内衬）执行含温变导热系数的瞬态热传导校核，并同步审计贯穿开孔防火封堵，而非仅查表核对材料名义厚度。",
+        "more_flexible_than_code": "允许采用薄型气凝胶毡与陶瓷纤维等新型复合防火构造替代传统厚砌体墙，只要瞬态热传导求解与耐火实测参数共同满足背火面温升与承重临界温度边界。"
+      },
+      "rule_ids": ["CNT-FIRE-001", "HALL-FIRE-001"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.container_shell_simready",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-STR-004",
+      "domain": "structure",
+      "title": "精确 OCCT B-rep 几何实体与 IFC4X3/SimReady 零干涉一致性",
+      "physics_equation": "Vol(BRep(A) intersect BRep(B)) = 0; d_signed(A, B) >= delta_min",
+      "boundary_condition": "所有承重构件、围护板件与机柜/机电预装实体均为拓扑闭合流形 B-rep，任意非连接实体布尔交集体积严格为零，且导出的 STEP、IFC4X3 与 SimReady USD 几何坐标与语义属性保持单一事实源一致。",
+      "fmea": {
+        "failure_mode": "结构主梁与母线槽、液冷主管或风阀存在未检出的三维实体硬碰撞，或简化包围盒掩盖真实干涉",
+        "severity": "S3",
+        "consequence": "工厂预制或现场拼装时被迫临时切割主梁开孔，削弱主体结构承载力并导致交付严重延期。"
+      },
+      "standards_comparison": {
+        "references": ["ISO 16739-1 (IFC4X3)", "GB/T 51212", "GB/T 51269"],
+        "stricter_than_code": "基于 OpenCASCADE (OCCT) 精确 B-rep 内核执行三维实体布尔干涉校核，并强制绑定 IFC4X3 语义实体与 SimReady USD 物理资产一致性，杜绝二维叠图或粗糙占位盒过关。",
+        "more_flexible_than_code": "支持从 L1 概念包络到 L3 完整 B-rep 装配体的分层渐进交付，允许参数化族件自动驱动工程图与三维模型生成，免除早期方案阶段重复手工出图。"
+      },
+      "rule_ids": ["CNT-OCCT-CLASH-001", "CNT-IFC-001", "HALL-IFC-001", "HALL-SIMREADY-001"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.occt_brep_library",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-STR-005",
+      "domain": "structure",
+      "title": "地基承载力、基础抗倾覆与抗滑移稳定边界",
+      "physics_equation": "p_max = N/A + M/W <= 1.2*f_a; K_ov = M_R / M_ov >= 1.5; K_sl = (mu*N + R_p) / H >= 1.3",
+      "boundary_condition": "极端风载与地震组合下基底边缘最大压应力不超过修正地基承载力特征值的 1.2 倍，零脱空或脱空面积满足规范限值，抗倾覆安全系数 >= 1.5（地震 >= 1.2），抗滑移系数 >= 1.3，相邻支墩差异沉降不超过管路接口容限。",
+      "fmea": {
+        "failure_mode": "地基不均匀沉降引起预制舱底盘扭转，或强风/地震作用下室外模块化舱体滑移倾覆",
+        "severity": "S4",
+        "consequence": "舱间刚性液冷管路法兰拉裂喷液、母线桥扭曲短路，极端情况下整舱倾覆报废。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50007", "GB 50011", "ASCE 7", "EN 1997"],
+        "stricter_than_code": "将预制舱支墩、柴发与冷却塔基础同地下管沟及接地网协同校核，并将相邻支墩差异沉降直接耦合至舱间液冷管路允许位移边界。",
+        "more_flexible_than_code": "允许根据地质勘察条件灵活选用预制条形支墩、可调钢格构底座或桩基承台，只要地基应力、抗倾覆滑移与差异沉降包络闭环满足要求。"
+      },
+      "rule_ids": ["HALL-CLEAR-001", "HALL-CRANE-001", "DRC-FLOOR-LOAD"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.foundation",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-ELC-001",
+      "domain": "electrical",
+      "title": "三相短路电流、开关分断能力与母排洛伦兹电动力极限",
+      "physics_equation": "I_k'' = c*U_n / (sqrt(3)*Z_k); i_p = kappa*sqrt(2)*I_k''; I_cu >= I_k''; F_em = (mu_0/(2*pi))*(i_p^2*L/a) <= F_allow",
+      "boundary_condition": "所有中低压断路器极限短路分断能力 I_cu >= 节点初始对称短路电流 I_k''；导体满足热稳定 I_th^2*t <= k^2*S^2；高电流母排在峰值短路电流 i_p 下的三维电磁洛伦兹力不超过绝缘支撑件极限弯曲强度。",
+      "fmea": {
+        "failure_mode": "短路电流超出断路器分断能力引发开关炸裂，或大电流母排受洛伦兹力剧烈弯曲发生相间击穿",
+        "severity": "S4",
+        "consequence": "配电室发生恶性相间短路与电弧爆炸，导致整座智算中心全站失电与严重人身财产损失。"
+      },
+      "standards_comparison": {
+        "references": ["IEC 60909-0", "IEC 61439", "GB 50054", "GB 50053", "GB 50059"],
+        "stricter_than_code": "除常规 IEC 60909 解析短路校验外，对 3200A-5000A 密集母排与 800V DC 母线引入 NGSolve L3 电磁-力耦合有限元求解洛伦兹力分布与支持绝缘子应力。",
+        "more_flexible_than_code": "允许采用限流型固态断路器、高分断熔断器或主动限流电抗器压低峰值短路能量，只要器件实测限流 I^2*t 积分曲线经闭环验证即可放行。"
+      },
+      "rule_ids": ["PWR-SC-ICU-001", "PWR-L3-LORENTZ-001", "EEO-DCINT-002"],
+      "solver_mapping": {
+        "package": "electrical",
+        "module": "texsys_electrical.power_domain",
+        "tier": "L3"
+      }
+    },
+    {
+      "id": "INV-ELC-002",
+      "domain": "electrical",
+      "title": "保护选择性级差配合与电弧闪络入射能量安全极限",
+      "physics_equation": "t_up(I) - t_down(I) >= Delta_t_min; E_arc = f_IEEE1584(I_bf, t_arc, D, G) <= E_PPE",
+      "boundary_condition": "上下级断路器时间-电流特性曲线（TCC）在全短路电流区间无交叉且保留安全级差（>= 0.1 s 或 ZSI 联锁）；配电操作面处 IEEE 1584 电弧闪络入射能量 <= 1.2 cal/cm^2（或配备 <= 4 ms 超高速熄弧装置 UFES 将入射能量压至安全边界内）。",
+      "fmea": {
+        "failure_mode": "末端分支短路触发上级主断路器越级跳闸，或低压高能配电柜内部故障引发超高能电弧闪络",
+        "severity": "S4",
+        "consequence": "局部单机柜故障扩大为整排/整舱失电停机；现场操作人员遭受致命电弧高温烧伤与冲击波伤害。"
+      },
+      "standards_comparison": {
+        "references": ["IEEE 1584-2018", "NFPA 70E", "IEC 60947-2", "GB 50054", "GB/T 50062"],
+        "stricter_than_code": "国内强电规范对低压配电柜电弧入射能量尚无强制定量上限；本规范强制执行全链路数字 TCC 曲线级差扫描与 IEEE 1584 入射能量计算，超限时强制介入 UFES 或弧光保护。",
+        "more_flexible_than_code": "允许采用电子脱扣器区域选择性联锁（ZSI）或光差动保护替代传统纯时间阶梯延时，在确保绝对选择性的同时将故障切除时间压缩一个数量级。"
+      },
+      "rule_ids": ["PWR-TCC-SELECTIVITY-001", "PWR-ARC-FLASH-001", "EEO-ARC-001"],
+      "solver_mapping": {
+        "package": "electrical",
+        "module": "texsys_electrical.power_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-ELC-003",
+      "domain": "electrical",
+      "title": "AI 集群 GPU 毫秒级脉冲负载与母线电压跌落及纹波包络",
+      "physics_equation": "Delta_V(t) = I_step*R_esr + L_loop*(dI/dt) + (1/C_eff)*integral(I_step*dt); |Delta_V|/V_nom <= 0.05",
+      "boundary_condition": "稳态压降主干 <= 3%（末端机柜 <= 5%）；在 GPU 集群同步训练/Checkpoint 阶跃脉冲（10 ms 至 1 s 级，EDPP 曲线）冲击下，母线瞬态电压跌落与纹波不突破 ITIC/CBEMA 及 OCP HPRv2/800V DC 允许包络。",
+      "fmea": {
+        "failure_mode": "万卡级 GPU 同步阶跃拉载引起直流/交流母线剧烈跌落或高频纹波振荡",
+        "severity": "S3",
+        "consequence": "服务器电源模块（PSU）欠压保护复位、UPS 误切换至旁路或柴发调速器振荡跳闸，导致大规模训练任务中断。"
+      },
+      "standards_comparison": {
+        "references": [
+          "OCP ORv3",
+          "OCP HPRv2",
+          "NVIDIA EDPP",
+          "IEEE 519",
+          "GB/T 12325",
+          "GB 50174"
+        ],
+        "stricter_than_code": "国标仅考核工频稳态电压偏差与传统谐波；本规范强制针对 AI 集群同步脉冲功率谱校核回路寄生电感 L*di/dt 跌落与纹波，并约束局部储能/超容削峰能力。",
+        "more_flexible_than_code": "原生支持 800V DC 巴拿马直供、48V/50V 机柜级 BBU 与中压固态变压器（SST）等新型架构，不受传统工频多级 AC-DC-AC 变配电拓扑限制。"
+      },
+      "rule_ids": [
+        "PWR-GPU-PULSE-001",
+        "PWR-VDROP-001",
+        "EEO-PI-DROOP-001",
+        "EEO-HPRV2-RIPPLE-001",
+        "EEO-HVDC-800V-001",
+        "OCP-NV-EDPP-001"
+      ],
+      "solver_mapping": {
+        "package": "electrical",
+        "module": "texsys_electrical.power_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-ELC-004",
+      "domain": "electrical",
+      "title": "电缆载流量校正、大电流母排温升与变压器绕组热点寿命边界",
+      "physics_equation": "I^2*R_ac(T) = h*A*(T - T_amb) + eps*sigma*A*(T^4 - T_amb^4); I_b <= I_0*k_t*k_g; T_hs <= T_hs,max",
+      "boundary_condition": "计入环境温度系数 k_t 与多回路并列校正系数 k_g 后，电缆持续计算电流 I_b <= 允许载流量 I_z；母排满载稳态温升与变压器绕组最热点温度（干式 F/H 级 <= 155/180 C，油浸 <= 98/110 C）满足绝缘热寿命要求。",
+      "fmea": {
+        "failure_mode": "密集桥架散热恶化或母排接头接触电阻增大引发持续过温，或变压器绕组局部热点加速绝缘老化",
+        "severity": "S3",
+        "consequence": "电缆绝缘碳化发生相间击穿起火，或主变绕组匝间短路烧毁导致供电链路长期停运。"
+      },
+      "standards_comparison": {
+        "references": ["IEC 60364-5-52", "IEC 60076-7", "GB 50217", "GB/T 1094.7"],
+        "stricter_than_code": "对密集母排和变压器绕组 hotspots 引入 NGSolve L3 焦耳热-自然/强迫对流耦合有限元场求解，识别局部高热斑点，而非仅按静态查表核对名义载流量。",
+        "more_flexible_than_code": "允许采用液冷母排或强制风冷封闭母线槽突破常规自然冷却电流密度上限，只要散热冗余度与温度场分布严格低于绝缘等级限值。"
+      },
+      "rule_ids": [
+        "PWR-CABLE-AMPACITY-001",
+        "PWR-BUSBAR-THERMAL-001",
+        "PWR-L3-THERMAL-001",
+        "PWR-L3-TX-HOTSPOT-001"
+      ],
+      "solver_mapping": {
+        "package": "electrical",
+        "module": "texsys_electrical.em_fem_ngsolve",
+        "tier": "L3"
+      }
+    },
+    {
+      "id": "INV-ELC-005",
+      "domain": "electrical",
+      "title": "油浸变压器事故储油池容积与鹅卵石熄火阻燃边界",
+      "physics_equation": "V_pit >= 1.0 * V_oil,max; h_pebble >= 0.25 m; 50 mm <= d_pebble <= 80 mm",
+      "boundary_condition": "单台或多台油浸变压器底部事故储油设施有效容积 >= 最大单台变压器 100% 绝缘油量（含室外雨水安全余量）；上部铺设 >= 250 mm 厚、粒径 50-80 mm 卵石阻火层以实现漏油瞬间下渗熄火。",
+      "fmea": {
+        "failure_mode": "油浸变压器故障爆裂漏油起火，事故油池容积不足或缺失卵石层导致流淌火外溢",
+        "severity": "S4",
+        "consequence": "高温燃烧变压器油蔓延至相邻预制算力舱与电缆沟，引发大规模连片次生火灾。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50053", "GB 50229", "NFPA 850", "IEC 61936-1"],
+        "stricter_than_code": "在 AIDC 预制舱紧邻布置场景下强制按 100% 满油量加雨水余量校核储油池，并结合三维 B-rep 审查排油坡度与防火隔墙高度。",
+        "more_flexible_than_code": "允许选用高燃点天然酯植物油（燃点 > 300 C）或全封闭干式变压器替代矿物油浸变，在热辐射通量满足安全边界的前提下缩减防火间距与土建油池规模。"
+      },
+      "rule_ids": ["PWR-OIL-CONTAINMENT-001", "PWR-OIL-PEBBLE-001"],
+      "solver_mapping": {
+        "package": "electrical",
+        "module": "texsys_electrical.power_domain",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-THM-001",
+      "domain": "thermal",
+      "title": "芯片结温、微通道冷板热阻与两相临界热流密度（CHF）极限",
+      "physics_equation": "T_j = T_in + Q/(m_dot*c_p) + Q*(R_tim + R_cp + R_conv) <= T_j,max; q'' <= q''_CHF / SF_CHF",
+      "boundary_condition": "单芯片千瓦级热流密度下，结温 T_j <= 芯片额定上限（典型 <= 85-95 C）；单相液冷局部壁温低于饱和沸腾温度 T_w < T_sat(p_local)；两相/高热流区局部热流密度满足 CHF 安全系数 SF_CHF >= 1.5，冷板热应力低于钎焊屈服极限。",
+      "fmea": {
+        "failure_mode": "微通道冷板局部膜态沸腾干烧（超越 CHF）或流量不足导致芯片热失控",
+        "severity": "S4",
+        "consequence": "GPU/ASIC 封装瞬间过温热节流甚至永久烧毁，造成高密液冷机柜百万级核心算力资产损毁。"
+      },
+      "standards_comparison": {
+        "references": ["ASHRAE TC 9.9 Liquid Cooling", "OCP ACS Cold Plate Spec", "GB 50174"],
+        "stricter_than_code": "国标 GB 50174 尚未定量覆盖单芯片 > 1000 W 冷板微通道传热与 CHF 边界；本规范通过 NGSolve L3 热-力耦合有限元与沸腾裕度校验直接锁死结温与干烧红线。",
+        "more_flexible_than_code": "支持 30-45 C 温水（W3/W4 级）直接液冷及两相制冷剂直冷技术路线，不强制依赖传统 7/12 C 机械制冷冷水机组，以实现全年自然冷却与极致 PUE。"
+      },
+      "rule_ids": [
+        "THM-JUNCTION-001",
+        "THM-L3-CHF-001",
+        "THM-L3-THERMAL-STRESS-001",
+        "TRC-TWOPHASE-CHF-001",
+        "FRC-BOIL-002"
+      ],
+      "solver_mapping": {
+        "package": "hvac",
+        "module": "texsys_hvac.coldplate_fem_ngsolve",
+        "tier": "L3"
+      }
+    },
+    {
+      "id": "INV-THM-002",
+      "domain": "thermal",
+      "title": "二次侧液冷环网水力平衡、NPSH 抗汽蚀与支路流量均匀性",
+      "physics_equation": "Delta_p = (f*L/D + sum(zeta))*(rho*v^2/2) <= H_pump(Q); NPSH_a >= NPSH_r + Delta_h; max(|Q_i - Q_bar|/Q_bar) <= 0.10",
+      "boundary_condition": "含过滤器堵塞末期压损与快接头压降在内的全网阻力位于 CDU 泵高效扬程包络内；泵入口有效汽蚀余量 NPSH_a 至少高于必需汽蚀余量 NPSH_r 0.5-1.0 m；并联机柜支路流量不均度 <= 10%。",
+      "fmea": {
+        "failure_mode": "循环泵入口发生汽蚀导致扬程骤降，或并联歧管水力失调造成远端高密机柜严重欠流",
+        "severity": "S3",
+        "consequence": "泵叶轮汽蚀剥落停机或末端算力机柜长期过温降频宕机，系统整体散热裕度失效。"
+      },
+      "standards_comparison": {
+        "references": ["ASHRAE Liquid Cooling", "OCP ACS Manifold & CDU Spec", "GB 50736"],
+        "stricter_than_code": "将非线性管网水力平衡求解与单台机柜 UQD 快接头阻力、25 微米过滤器脏堵压损及并联流量偏差率强制绑定，超越常规暖通仅估算主干比摩阻的做法。",
+        "more_flexible_than_code": "允许采用变流量 EC 泵群、异程/同程混合歧管或机柜级动态压差阀联合平衡，只要全工况支路流量偏差与抗汽蚀余量满足物理不等式。"
+      },
+      "rule_ids": [
+        "THM-HYDRAULIC-001",
+        "THM-NPSH-001",
+        "THM-MALDIST-001",
+        "FRC-NPSH-001",
+        "FRC-FILT-FOUL-001",
+        "OCP-LC-HYD-001"
+      ],
+      "solver_mapping": {
+        "package": "hvac",
+        "module": "texsys_hvac.thermal_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-THM-003",
+      "domain": "thermal",
+      "title": "瞬态水锤压力波与在线热插拔（MOC）压力浪涌极限",
+      "physics_equation": "Delta_p_wh = rho * a * Delta_v; p_op + Delta_p_wh <= p_PN; t_close > 2*L / a",
+      "boundary_condition": "阀门关断、泵突发掉电或机柜在线热插拔（MOC）引发的 Joukowsky 瞬态压力峰值叠加运行压力不超过管道、波纹软管与 UQD 快接头额定耐压 p_PN，且负压波不低于工质饱和蒸汽压。",
+      "fmea": {
+        "failure_mode": "快关阀或泵停机产生剧烈水锤压力波，冲脱盲插快接头或拉裂机柜内部弹性软管",
+        "severity": "S4",
+        "consequence": "二次侧冷却液在高压下喷射至高密 GPU 刀片与母排，导致整柜甚至整排硬件短路报废。"
+      },
+      "standards_comparison": {
+        "references": ["ASME B31.3", "GB 50235", "OCP ACS UQD & Manifold Spec"],
+        "stricter_than_code": "针对数据中心精密低承压液冷二次侧管网强制实施水锤压力波与 MOC 热插拔压力浪涌联合验算，并锁定闭阀时长或稳压蓄能罐容积。",
+        "more_flexible_than_code": "允许通过电动缓闭曲线、膜片蓄能器阻尼与柔性管段弹性吸收组合平抑水锤，而不强制将全网管路及快接头盲目升级至超高压等级。"
+      },
+      "rule_ids": [
+        "THM-WATERHAMMER-001",
+        "SRC-FSI-HAMMER-001",
+        "FRC-MOC-SURGE-001",
+        "FRC-LEAK-001"
+      ],
+      "solver_mapping": {
+        "package": "hvac",
+        "module": "texsys_hvac.thermal_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-THM-004",
+      "domain": "thermal",
+      "title": "湿空气防结露、严寒防冻与湿润回路电化学材料相容性",
+      "physics_equation": "T_supply >= T_dp(T_air, RH) + Delta_T_dew; T_freeze(w_PG) <= T_amb,min - 5 C; |Delta_E0| <= 0.15 V",
+      "boundary_condition": "室内二次侧最低供液温度高于最不利工况露点温度至少 2.0 C；室外一次侧防冻液冰点低于极端最低气温至少 5.0 C；湿润回路异种金属电极电位差 <= 0.15 V（严禁未隔离铜-铝直接偶合）。",
+      "fmea": {
+        "failure_mode": "液冷歧管外壁结露滴水、严寒天气干冷器冻裂，或铜铝电偶腐蚀生成絮状沉淀堵塞微通道",
+        "severity": "S3",
+        "consequence": "冷凝水引发服务器主板短路，冻裂导致一次侧失水停冷，腐蚀颗粒堵塞 < 100 微米冷板流道引发大面积过热。"
+      },
+      "standards_comparison": {
+        "references": ["ASHRAE TC 9.9", "OCP ACS Coolant Chemistry", "GB 50174", "GB 50736"],
+        "stricter_than_code": "将全年历史露点极值轨迹、局部冷表面温度与异种金属电偶序列表直接写入自动化门禁，杜绝仅按静态温湿度范围设计的盲区。",
+        "more_flexible_than_code": "允许通过动态露点跟踪控制自动调节供液温度以提升自然冷却时长，并支持按气候区自适应选用 PG25/PG35 丙二醇溶液或去离子水缓蚀配方。"
+      },
+      "rule_ids": [
+        "THM-DEWPOINT-001",
+        "THM-FREEZE-001",
+        "THM-GALVANIC-001",
+        "FRC-TRC-DEW-001",
+        "FRC-MATCOMP-001",
+        "OCP-LC-CHEM-001"
+      ],
+      "solver_mapping": {
+        "package": "hvac",
+        "module": "texsys_hvac.thermal_domain",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-THM-005",
+      "domain": "thermal",
+      "title": "机房三维气流组织、热回流抑制与连续制冷热容包络",
+      "physics_equation": "sum(Q_IT) + sum(Q_aux) = m_air*c_p,air*Delta_T_air + m_liq*c_p,liq*Delta_T_liq; T_inlet,max <= T_ASHRAE; dT/dt = Q_IT / C_th",
+      "boundary_condition": "风液混合制冷系统严格满足全舱能量守恒；三维 CFD 求解各机柜进风最高温度 <= ASHRAE 推荐/允许上限且热回流指数 RHI >= 0.90；失电切换期间蓄冷罐/水容积热容 C_th 保证温升不超过连续制冷限值。",
+      "fmea": {
+        "failure_mode": "热通道气流回流绕行导致顶部机柜进风超温，或市电切换期间冷源中断造成瞬态温升失控",
+        "severity": "S3",
+        "consequence": "风冷与混合液冷机柜触发过温保护宕机，引发算力集群大面积掉线。"
+      },
+      "standards_comparison": {
+        "references": ["ASHRAE TC 9.9 (A1-A4)", "GB 50174", "ISO/IEC 30134-2"],
+        "stricter_than_code": "在高密风液混冷场景强制开展 OpenFOAM L3 三维流场热点验证与失电瞬态热容方程校核，而非仅做冷量总和（kW）静态加减平衡。",
+        "more_flexible_than_code": "允许根据液冷占比动态放宽风冷侧进风温度至 ASHRAE A2/A3 区间，并支持无架空地板的端送风、背板换热或行间制冷等紧凑模块化拓扑。"
+      },
+      "rule_ids": [
+        "THM-AIR-BALANCE-001",
+        "THM-TRANSIENT-001",
+        "THM-L3-CFD-HOTSPOT-001",
+        "TRC-ENERGY-BALANCE-001",
+        "TRC-HOTSPOT-001",
+        "TRC-RECIRC-ROM-001"
+      ],
+      "solver_mapping": {
+        "package": "hvac",
+        "module": "texsys_hvac.airflow_cfd_openfoam",
+        "tier": "L3"
+      }
+    },
+    {
+      "id": "INV-FIR-001",
+      "domain": "fire_lightning",
+      "title": "洁净气体灭火设计浓度、浸渍保持时间与人体毒性安全边界",
+      "physics_equation": "W = K * (V / S) * (C / (100 - C)); 1.3 * C_ext <= C_design <= NOAEL; t_hold >= 10 min",
+      "boundary_condition": "按防护区净容积与最低环境温度比容 S 计算灭火剂储量，设计浓度同时满足灭火安全系数（>= 1.3 倍灭火浓度）与有人区人体毒性上限（<= NOAEL，HFC-227ea 9%、FK-5-1-12 10%）；喷放时间 <= 10 s，浸渍保持时间 >= 10 min。",
+      "fmea": {
+        "failure_mode": "药剂设计浓度偏低或门窗风阀未联动关闭导致浓度快速衰减，或超浓度喷放危害滞留人员",
+        "severity": "S4",
+        "consequence": "电气深位火灾复燃烧毁整舱算力资产，或高浓度药剂引发滞留人员窒息与心脏致敏伤亡。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50370", "NFPA 2001", "ISO 14520", "GB 50174"],
+        "stricter_than_code": "基于真实机柜 B-rep 体积精确扣除防护区净容积，并耦合风阀联动闭合延迟与围护泄漏率核算浸渍浓度保持曲线，杜绝仅按毛容积粗估钢瓶数量。",
+        "more_flexible_than_code": "支持在全氟己酮（FK-5-1-12）、七氟丙烷（HFC-227ea）、IG-541 及机柜级局部自动灭火系统间自主选型，只要满足浓度-浸渍-毒性三元不等式。"
+      },
+      "rule_ids": ["FIRE-ROOM-002", "FIRE-ROOM-NEG-002", "FIRE-VESDA-003"],
+      "solver_mapping": {
+        "package": "fire-protection",
+        "module": "texsys_fire_protection.fire_lightning_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-FIR-002",
+      "domain": "fire_lightning",
+      "title": "气体灭火喷放峰值超压与双向自动泄压口面积极限",
+      "physics_equation": "Delta_P_peak = (rho_mix / 2) * (Q_disch / (C_d * A_vent))^2 <= P_enclosure,allow; A_vent >= 0.15 * Q_x / sqrt(P_f)",
+      "boundary_condition": "10 秒高压喷放引发的正压峰值与汽化吸热引发的负压抽吸峰值均不超过围护结构允许承压（典型 <= 1200 Pa），有效泄压流通面积 C_d*A_vent 与开启压差满足等熵孔口流质量守恒方程。",
+      "fmea": {
+        "failure_mode": "泄压口面积不足或开启卡滞导致防护区瞬态超压爆裂，冲毁隔墙、玻璃或箱门密封",
+        "severity": "S4",
+        "consequence": "围护结构破损后灭火剂瞬间外泄，无法维持浸渍浓度，导致灭火彻底失败并危及相邻区域人员。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50370", "NFPA 2001 (Annex C)", "EN 15004"],
+        "stricter_than_code": "同步校验喷放初期正压峰值与冷剂汽化降温引起的负压抽吸峰值（特别是 FK-5-1-12），确保双向泄压保护与轻质预制舱围护承压极限严格匹配。",
+        "more_flexible_than_code": "允许采用多点分布式重力泄压阀或集成式自动防爆泄压百叶替代单一大口径泄压口，只要总有效流通面积与开启响应曲线满足压力平衡方程。"
+      },
+      "rule_ids": ["FIRE-ROOM-002", "FIRE-ROOM-NEG-002"],
+      "solver_mapping": {
+        "package": "fire-protection",
+        "module": "texsys_fire_protection.fire_lightning_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-FIR-003",
+      "domain": "fire_lightning",
+      "title": "锂电 BESS/UPS 电池舱热失控可燃气体稀释与防爆泄爆边界",
+      "physics_equation": "C_gas(H2, CO, CH4) <= 0.25 * LEL; A_v >= f_NFPA68(K_G, P_stat, P_red, V); P_red <= P_struct,ult",
+      "boundary_condition": "电池热失控产气工况下，事故排风（>= 12 ACH）维持舱内可燃混合气浓度 <= 25% LEL；极端延迟点火爆燃工况下，定向泄爆面积 A_v 确保舱内最大约化爆炸压力 P_red 不超过箱体极限抗爆压力。",
+      "fmea": {
+        "failure_mode": "磷酸铁锂（LFP）电池热失控释放氢气与一氧化碳在密闭舱内积聚，延迟点火引发剧烈爆燃",
+        "severity": "S4",
+        "consequence": "电池舱解体爆炸、飞片击穿相邻算力预制舱并引发难以扑救的锂电复燃大火。"
+      },
+      "standards_comparison": {
+        "references": ["NFPA 855", "NFPA 68", "UL 9540A", "GB 51048", "GB 50016"],
+        "stricter_than_code": "将 UL 9540A 电芯级产气率、NFPA 68 泄爆面积定量方程、早期氢气/VESDA 探测及消防抑制联动纳入统一验证，而非仅按一般配电间配置常规风机。",
+        "more_flexible_than_code": "允许预制储能舱采用顶部定向爆破片、室外独立防火间距布置或浸没式液冷电池包等差异化路线，只要爆燃约化压力与热辐射安全距离满足物理极限。"
+      },
+      "rule_ids": ["FIRE-BAT-001", "FIRE-VESDA-003"],
+      "solver_mapping": {
+        "package": "fire-protection",
+        "module": "texsys_fire_protection.fire_lightning_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-FIR-004",
+      "domain": "fire_lightning",
+      "title": "防雷击电磁脉冲与 SPD Type 1/2/3 多级能量配合及残压极限",
+      "physics_equation": "U_p,eff = U_p + L_lead * (di/dt) <= 0.8 * U_w; E_SPD,k <= E_rated,k",
+      "boundary_condition": "SPD 接线总长度满足寄生电感压降约束（典型 <= 0.5 m 或凯文接线），使有效电压保护水平 U_p,eff <= 0.8 倍设备耐冲击过电压 U_w；Type 1（10/350 us）与 Type 2/3（8/20 us）间退耦阻抗确保前级可靠分流主能量，后级不提前过载。",
+      "fmea": {
+        "failure_mode": "SPD 引线过长导致有效残压抬升击穿后端设备，或级间退耦不足造成末级 SPD 抢先导通爆裂",
+        "severity": "S3",
+        "consequence": "雷击浪涌击穿 UPS 整流器、服务器电源及高速光交换机端口，引发大面积硬件损毁与配电盘起火。"
+      },
+      "standards_comparison": {
+        "references": ["IEC 62305-4", "IEC 61643-12", "GB 50057", "GB 50343"],
+        "stricter_than_code": "显式定量计入 SPD 引线寄生电感 L_lead*(di/dt) 对有效残压的抬升，并校验多级能量分配比与退耦距离，而非仅核对清单是否列出了三级 SPD。",
+        "more_flexible_than_code": "允许采用紧凑型 T1+T2 复合 SPD 或内置退耦电感的配电模块缩短级间物理线长，只要瞬态残压与能量吸收裕度满足第一性原理不等式。"
+      },
+      "rule_ids": ["EEO-BONDAGE-002", "PWR-SC-ICU-001"],
+      "solver_mapping": {
+        "package": "fire-protection",
+        "module": "texsys_fire_protection.fire_lightning_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-FIR-005",
+      "domain": "fire_lightning",
+      "title": "接地网工频接地电阻、接触电压与跨步电压人身安全极限",
+      "physics_equation": "E_touch,50 = (1000 + 1.5*C_s*rho_s)*0.116/sqrt(t_s); E_step,50 = (1000 + 6*C_s*rho_s)*0.116/sqrt(t_s); E_m <= E_touch,50; E_s <= E_step,50",
+      "boundary_condition": "综合接地电阻 R_g <= 设计目标（典型 <= 1 Ohm）；在最大入地故障电流与保护切除时间 t_s 下，接地网最大网孔接触电压 E_m 与厂区边缘跨步电压 E_s 均不超过 IEEE 80 / GB/T 50065 人体心室纤颤允许限值。",
+      "fmea": {
+        "failure_mode": "高压接地故障时地电位抬升（GPR）过高导致局部接触电压或跨步电压超标",
+        "severity": "S4",
+        "consequence": "现场巡检人员发生致命跨步/接触电击事故，或地电位反击通过屏蔽层烧毁弱电监控与通信系统。"
+      },
+      "standards_comparison": {
+        "references": ["IEEE Std 80-2013", "GB/T 50065", "GB 50174", "IEC 60364-4-41"],
+        "stricter_than_code": "不以静态接地电阻 R_g <= 1 Ohm 作为唯一验收门槛，强制结合土壤电阻率、表层碎石厚度与保护切除时间定量验算接触电压与跨步电压。",
+        "more_flexible_than_code": "在高土壤电阻率地区（如戈壁/岩石基地）允许采用表层高阻碎石均压层、深井垂直接地极与局部等电位联结组合满足人身安全电压边界，避免过度无效扩网。"
+      },
+      "rule_ids": ["EEO-BONDAGE-002", "FIRE-ROOM-002"],
+      "solver_mapping": {
+        "package": "fire-protection",
+        "module": "texsys_fire_protection.fire_lightning_domain",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-NVH-001",
+      "domain": "seismic_nvh",
+      "title": "预制舱 3g 公路/海运运输冲击惯性载荷与内部系固极限",
+      "physics_equation": "F_inertia = m * [a_x(3g), a_y(1.5g), a_z(2g)]; (V / V_R)^2 + (N / N_R)^2 <= 1.0",
+      "boundary_condition": "带设备预装配整舱在纵向 +-3.0g、横向 +-1.5g、垂向 +2.0g/-1.0g 运输冲击组合加速度下，设备锚固螺栓群抗剪-抗拉复合应力比 <= 1.0，机柜及配电柜框架保持弹性无残余变形。",
+      "fmea": {
+        "failure_mode": "急刹车或海运恶劣风浪中重型预装设备（变压器、UPS、满载液冷机柜）锚固螺栓剪断移位",
+        "severity": "S4",
+        "consequence": "舱内重型设备连锁撞击报废，质心突变导致挂车侧翻或船舱货损事故。"
+      },
+      "standards_comparison": {
+        "references": ["ISO 1496-1", "EN 12195-1", "ASTM D4169", "ISTA 3E", "GB/T 5338"],
+        "stricter_than_code": "针对 AIDC 工厂预装满载发运模式强制施加 3g 纵向冲击与三轴组合加速度验算，弥补传统建筑结构规范完全缺失运输冲击工况的制度盲区。",
+        "more_flexible_than_code": "允许使用可拆卸临时运输锁紧拉杆与抗剪限位块承担发运期 3g 载荷、到场后拆除以恢复日常隔振自由度，无需永久过度加厚设备日常框架。"
+      },
+      "rule_ids": ["SRC-SEISMIC-ANCHOR-001", "CNT-STRUCT-PYNITE-001"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.seismic_nvh_fem",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-NVH-002",
+      "domain": "seismic_nvh",
+      "title": "非结构构件与高重心机柜抗震反应谱及锚固滑移极限",
+      "physics_equation": "F_p = (0.4*a_p*S_DS*W_p / (R_p/I_p)) * (1 + 2*z/h); UC_anchor <= 1.0; delta_top <= delta_gap",
+      "boundary_condition": "在场地设防烈度与楼层高度放大系数作用下，机柜、CDU、母线槽与管架的等效地震水平/竖向力满足锚栓抗拔抗剪与抗倾覆包络，且设备顶部相对弹性位移小于相邻间隙及柔性管线允许挠度。",
+      "fmea": {
+        "failure_mode": "地震波楼面放大效应导致高重心 1.5t 级液冷机柜锚栓拔出倾覆，或跨舱液冷管道接口剪断",
+        "severity": "S4",
+        "consequence": "强震后核心算力机柜成排倒塌、液冷系统失压喷液引发电气短路，造成震后关键基础设施瘫痪。"
+      },
+      "standards_comparison": {
+        "references": [
+          "GB 50011",
+          "GB 50981",
+          "ASCE 7 (Ch. 13)",
+          "IEEE 693",
+          "Telcordia GR-63-CORE"
+        ],
+        "stricter_than_code": "将楼层高度谱放大、高重心满载液冷柜倾覆力矩与挠性管线地震位移行程耦合校核，杜绝仅凭静态摩擦系数假设机柜不滑移的粗放做法。",
+        "more_flexible_than_code": "允许采用基底隔震支座（铅芯橡胶/摩擦摆）或整排连廊顶撑削减单柜加速度响应，使标准机柜在高烈度区（8/9 度）安全落地而无需定制超重骨架。"
+      },
+      "rule_ids": ["SRC-SEISMIC-ANCHOR-001", "OCP-ORV3-MECH-003"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.seismic_nvh_fem",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-NVH-003",
+      "domain": "seismic_nvh",
+      "title": "旋转机械隔振传递率与结构共振避频带边界",
+      "physics_equation": "f_n = (1/(2*pi))*sqrt(k/m); T_R = sqrt((1 + (2*zeta*r)^2) / ((1 - r^2)^2 + (2*zeta*r)^2)) <= 0.15; r = f_exc/f_n >= 2.5",
+      "boundary_condition": "水泵、冷机、柴发与 EC 风机等旋转机械隔振频率比 r >= 2.5（力传递率 <= 15%），且激励主频及其谐波与支撑楼板/集装箱底盘一阶弯曲固有频率保持至少 +-25% 共振避频带。",
+      "fmea": {
+        "failure_mode": "旋转设备工作频段落入轻质钢楼板或集装箱底盘固有频率区引发持续共振放大",
+        "severity": "S3",
+        "consequence": "钢结构焊缝高频疲劳开裂、管道法兰松脱漏液，以及服务器精密机械硬盘与高速光模块微振误码。"
+      },
+      "standards_comparison": {
+        "references": ["ASHRAE Vibration Isolation", "ISO 20816", "GB 50463"],
+        "stricter_than_code": "强制对每台旋转机械计算含阻尼比的传递率曲线并交叉核验支撑结构基频避让带，超越传统仅按经验勾选橡胶垫或标准弹簧隔振器的做法。",
+        "more_flexible_than_code": "允许采用阻尼弹簧复合隔振、主动减振台座或变频器避频段锁定（Skip Frequency）组合达标，无需盲目浇筑超厚惰性混凝土配重块。"
+      },
+      "rule_ids": ["SRC-VIB-ISO-001"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.seismic_nvh_fem",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-NVH-004",
+      "domain": "seismic_nvh",
+      "title": "多声源厂界环境噪声声压级（SPL）衰减与夜间合规包络",
+      "physics_equation": "L_p(r) = L_w - 20*log10(r) - 11 + D_I - A_atm - A_gr - A_bar; L_p,total = 10*log10(sum(10^(L_p,i/10))) <= L_limit",
+      "boundary_condition": "按 ISO 9613-2 计算全部室外噪声源（干冷器、冷却塔、柴发、变压器）经距离发散、大气吸收、地面效应与声屏障绕射衰减后的能量叠加声压级，满足厂界昼间（<= 60/65 dB(A)）与夜间（<= 50/55 dB(A)）限值。",
+      "fmea": {
+        "failure_mode": "高密散热干冷器集群或备用柴发噪声叠加超标，导致夜间厂界声压级突破环保红线",
+        "severity": "S2",
+        "consequence": "引发周边敏感点噪声投诉与环保执法限产停机，延误项目竣工环保验收并产生高额隔声改造费用。"
+      },
+      "standards_comparison": {
+        "references": ["GB 12348", "ISO 9613-2", "GB/T 50087", "ASHRAE Sound & Vibration"],
+        "stricter_than_code": "在初步设计阶段即基于三维坐标对全部室外声源执行能量叠加与屏障绕射定量预测，同时覆盖常规夜间满载与柴发演练双工况。",
+        "more_flexible_than_code": "允许通过低转速 EC 风机、进排风消声百叶、局部声屏障与设备朝向布局的成本最优组合达标，而非强制修建全封闭高造价隔声建筑。"
+      },
+      "rule_ids": ["SRC-VIB-ISO-001", "HALL-CLEAR-001"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.seismic_nvh_fem",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-NVH-005",
+      "domain": "seismic_nvh",
+      "title": "集装箱角件三维实体局部应力集中（L3 FEM）屈服极限",
+      "physics_equation": "-div(sigma(u)) = f; sigma_vm = sqrt(0.5*((s1-s2)^2 + (s2-s3)^2 + (s3-s1)^2)) <= f_y / gamma_M",
+      "boundary_condition": "采用 NGSolve 三维实体有限元求解 ISO 1161 铸钢角件（如 SCW480，f_y = 275 MPa）在满载吊装与 3g 扭锁制动接触载荷下的三维应力场，开孔圆角处最大 Von Mises 等效应力不超过许用屈服应力。",
+      "fmea": {
+        "failure_mode": "满载吊装或 3g 扭锁急停时角件侧孔/底孔边缘发生局部三维应力集中撕裂或脆性断裂",
+        "severity": "S4",
+        "consequence": "吊具脱钩导致整舱高空坠毁，或运输车扭锁脱落引发重大道路交通安全事故。"
+      },
+      "standards_comparison": {
+        "references": ["ISO 1161", "ISO 1496-1", "GB/T 1835", "EN 1993-1-5"],
+        "stricter_than_code": "突破传统杆系结构模型将角件简化为质点铰接节点的局限，直接以 L3 三维实体有限元求解开孔几何应力集中系数与接触局部压应力。",
+        "more_flexible_than_code": "支持面向超重预制舱开发加厚锻钢角件或双扭锁增强节点，只要三维实体 L3 FEM 证明局部屈服与疲劳裕度满足包络即可通过评审。"
+      },
+      "rule_ids": ["CNT-STRUCT-PYNITE-001", "SRC-SEISMIC-ANCHOR-001"],
+      "solver_mapping": {
+        "package": "structure",
+        "module": "texsys_structure.seismic_nvh_fem",
+        "tier": "L3"
+      }
+    },
+    {
+      "id": "INV-SPA-001",
+      "domain": "spatial",
+      "title": "全专业三维空间 BVH 硬碰撞与水电/强弱电安全净距包络",
+      "physics_equation": "d_signed(Prim_A, Prim_B) >= delta_clear; Vol(A intersect B) = 0",
+      "boundary_condition": "基于层次包围盒（BVH）与精确 OBB/B-rep 有符号距离场，所有非连接实体硬碰撞数为零；强弱电桥架净距满足屏蔽要求（>= 300 mm）；液冷管路严禁无防护跨越配电柜与母线正上方。",
+      "fmea": {
+        "failure_mode": "多专业综合管线空间冲突、强弱电近距并行干扰或液冷管路跨越强电设备上方渗漏",
+        "severity": "S3",
+        "consequence": "现场安装返工延误工期，电磁耦合引发控制误动，或接头渗液直接滴落母排引发短路停机。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50174", "GB 50217", "TIA-942", "ISO 16739-1"],
+        "stricter_than_code": "在构建期即自动执行全场景三维 BVH 精确碰撞与水电/强弱电空间隔离门禁，并拒绝无真实工程几何溯源的占位体通过签核。",
+        "more_flexible_than_code": "允许采用多专业综合支吊架与带防水接液槽的紧凑分层布管方案提升预制舱空间利用率，只要三维净距与物理导流隔离判据闭环。"
+      },
+      "rule_ids": [
+        "GRC-BVH-3D-CLASH",
+        "CNT-OCCT-CLASH-001",
+        "PWR-OCCT-CLASH-001",
+        "THM-OCCT-CLASH-001"
+      ],
+      "solver_mapping": {
+        "package": "src/texsys",
+        "module": "texsys.spatial_bvh",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-SPA-002",
+      "domain": "spatial",
+      "title": "模块化装配公差链（RSS/最坏情况）与运行热膨胀位移补偿边界",
+      "physics_equation": "Delta_RSS = sqrt(sum(t_i^2)) <= Delta_allow; Delta_L = alpha * L * Delta_T <= Delta_comp",
+      "boundary_condition": "预制模块拼装、母线插接与液冷盲插接口的串联制造/安装公差链满足 RSS（或最坏情况 WC）对中容限；金属管路与母线槽在冷态安装至满载温升下的热膨胀位移不超过补偿器与柔性接头额定行程。",
+      "fmea": {
+        "failure_mode": "累积装配公差超限导致并舱法兰/母线无法对口，或运行热膨胀顶死支吊架拉裂管道接口",
+        "severity": "S3",
+        "consequence": "现场强行扩孔对口引入高额残余应力，长期冷热循环引发快接头密封圈疲劳失效漏液。"
+      },
+      "standards_comparison": {
+        "references": ["ASME Y14.5", "ISO 286", "GB/T 1800", "GB 50235"],
+        "stricter_than_code": "将工厂预制几何公差链与运行期热膨胀位移叠加校核，直接约束并舱接口与高密盲插快接头的三维对中容差，填补传统土建施工按现场切割修配的精度缺口。",
+        "more_flexible_than_code": "在加工过程能力达标（C_pk >= 1.33）的前提下允许采用 RSS 统计公差并辅以浮动定位销和波纹补偿器，显著降低单件过度精加工成本。"
+      },
+      "rule_ids": [
+        "PWR-TOLERANCE-001",
+        "THM-TOLERANCE-001",
+        "SRC-THERMEXP-003",
+        "FRC-THERMEXP-002"
+      ],
+      "solver_mapping": {
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.src_dynamics_and_piping",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-SPA-003",
+      "domain": "spatial",
+      "title": "运维检修净空、重型机柜旋转搬运通道与在线扩容隔离边界",
+      "physics_equation": "W_aisle >= W_door + W_service; Sweep(Rack, theta(s)) intersect Obstacles = empty",
+      "boundary_condition": "配电柜与机柜前/后维护通道满足开门半径与电气操作净距（>= 1.2 m）；满载机柜及 CDU 沿搬运路径含转弯旋转扫掠体与静态障碍物零碰撞；在线扩容施工区与在运带电/带液区保持物理隔离。",
+      "fmea": {
+        "failure_mode": "走廊转弯半径不足导致故障机柜或 CDU 无法整机运出，或在线扩容误碰在运带电母排",
+        "severity": "S3",
+        "consequence": "关键设备故障被迫局部拆墙吊运导致 MTTR 剧增，或扩容施工触发在运业务大面积停机与触电事故。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50174", "GB 50053", "NFPA 70 (NEC 110.26)", "OCP ORv3 Mechanical"],
+        "stricter_than_code": "采用刚体旋转扫掠几何算法实测重型机柜与液压叉车的转弯搬运可达性，并形式化校核在线扩容物理隔离边界，而非仅量测静态通道净宽。",
+        "more_flexible_than_code": "在模块化预制舱中允许采用外开门检修架构（运维人员位于舱外防雨平台操作）以压缩舱内净宽，只要满足 NEC 110.26 操作净距与安全防护。"
+      },
+      "rule_ids": [
+        "GRC-SERVICE-ENV-001",
+        "GRC-TRANSIT-001",
+        "GRC-TRANSIT-ROT-002",
+        "GRC-LIVEEXP-003",
+        "CNT-CLEARANCE-001"
+      ],
+      "solver_mapping": {
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.grc_extended",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-SPA-004",
+      "domain": "spatial",
+      "title": "电缆与光缆最小弯曲半径及桥架截面积填充率极限",
+      "physics_equation": "R_bend = (a*b*c) / (4*Area_tri) >= k_bend * D_outer; eta_fill = sum(A_cable) / A_tray <= eta_max",
+      "boundary_condition": "三维布线路径任意相邻节点构成的 Menger 曲率半径满足电缆（10D-20D）与单模光纤（静态 10D/动态 20D）最小弯曲半径；桥架有效截面积填充率电力电缆 <= 40%、控制与光缆 <= 50%。",
+      "fmea": {
+        "failure_mode": "高密布线转弯过急损伤电缆半导电屏蔽层或造成光纤宏弯衰减，或桥架超填引发温升积聚",
+        "severity": "S2",
+        "consequence": "电缆局部放电击穿、高速光互连（400G/800G）链路光功率裕度耗尽误码，或密集线束过热加速老化。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50217", "NEC Article 392", "TIA-569", "IEC 60794"],
+        "stricter_than_code": "在三维空间对布线折点自动计算离散曲率半径并与回路实际外径及光链路损耗预算联动，彻底消除二维平面图漏检垂直爬坡折弯的盲区。",
+        "more_flexible_than_code": "允许采用多层网格桥架、专用大半径导槽及 G.657.A2/B3 耐弯光纤缩减转弯占空，只要弯曲半径、载流量降容与光预算同步闭环。"
+      },
+      "rule_ids": [
+        "GRC-CABLE-BEND-001",
+        "GRC-TRAY-FILL-001",
+        "PWR-CABLE-BEND-001",
+        "PWR-TRAY-FILL-001",
+        "EEO-OPTICAL-MARGIN-LOW"
+      ],
+      "solver_mapping": {
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.grc_extended",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-SPA-005",
+      "domain": "spatial",
+      "title": "人员安全疏散真实路径距离、门开启方向与通行净宽边界",
+      "physics_equation": "L_egress,path <= L_max; W_door >= 0.90 m; t_evac = L_egress,path / v_walk < t_fire_delay",
+      "boundary_condition": "机房内任意可达点绕过真实设备障碍物至最近安全出口的实际步行距离不超过规范限值；疏散门向疏散方向开启、配备推杠锁且净宽 >= 0.90 m，撤离时间短于气体灭火 30 s 延时。",
+      "fmea": {
+        "failure_mode": "设备布置遮挡形成超长袋形通道、疏散门内开受阻或通行净宽被管线/机柜门侵占",
+        "severity": "S4",
+        "consequence": "火灾或气体灭火启动倒计时期间人员受困无法安全撤离，造成严重人身伤亡事故。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50016", "GB 50174", "NFPA 101"],
+        "stricter_than_code": "基于真实三维布局障碍物执行最短绕行步行路径搜索（而非欧氏直线距离估算），并将撤离时长直接与气体灭火 30 s 预报警延时联动校验。",
+        "more_flexible_than_code": "在巡检型无人值守预制舱中，允许依据最大在场人数与舱体长度设置紧凑双端直通逃生门，只要实际疏散时长与门宽严格满足生命安全底线。"
+      },
+      "rule_ids": ["CNT-CLEARANCE-001", "HALL-CLEAR-001", "GRC-SERVICE-ENV-001"],
+      "solver_mapping": {
+        "package": "fire-protection",
+        "module": "texsys_fire_protection.egress",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-CTL-001",
+      "domain": "controls_trust",
+      "title": "失电故障穿越（Ride-Through）、柴发分级加载与冷启动时序极限",
+      "physics_equation": "t_ride >= t_detect + t_start + t_sync + t_margin; Delta_P_k / P_rated <= alpha_step; DAG_coldstart is acyclic",
+      "boundary_condition": "市电中断后储能/飞轮后备支撑时间覆盖检测、柴发启动与同期并车全过程并保留安全裕度；柴发单步加载满足 ISO 8528-5 G3 级瞬态频差/压差边界；冷启动依赖有向图无死锁、不触发合闸涌流跳闸且满足恢复 SLA。",
+      "fmea": {
+        "failure_mode": "UPS 后备时长不足、柴发突加重载熄火失步，或水泵与冷机冷启动顺序互锁死锁",
+        "severity": "S4",
+        "consequence": "短暂市电闪断或单路切换演变为整座智算中心全站崩溃与长达数小时的恢复中断。"
+      },
+      "standards_comparison": {
+        "references": ["ISO 8528-5", "Uptime Institute Tier III/IV", "GB 50174", "NFPA 110"],
+        "stricter_than_code": "以可执行时序状态机（TSRC）与柴发分级加载动力学校验覆盖全链路故障穿越和冷启动 DAG 无死锁，而非仅静态核对发电机额定功率大于负载功率。",
+        "more_flexible_than_code": "原生支持构网型 BESS、超级电容或燃气轮机替代传统工频 UPS + 柴发组合，只要失电穿越时长、分级加载稳态与冷启动时序包络经仿真闭环通过。"
+      },
+      "rule_ids": [
+        "TSRC-GENSET-STEP-001",
+        "TSRC-COLDSTART-DEADLINE",
+        "TSRC-COLDSTART-DEADLOCK",
+        "TSRC-COLDSTART-INRUSH",
+        "TSRC-RECOVERY-GAP"
+      ],
+      "solver_mapping": {
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.tsrc_sequence",
+        "tier": "L2"
+      }
+    },
+    {
+      "id": "INV-CTL-002",
+      "domain": "controls_trust",
+      "title": "安全联锁时序确定性、故障导向安全（Fail-Safe）与 LOTO 互斥约束",
+      "physics_equation": "e_pre < e_act; Delta_t_clock < Delta_t_guard; State(power_loss) in S_safe; S_LOTO intersect S_cmd = empty",
+      "boundary_condition": "强电 ATS 倒闸、消防切风与液冷阀门联锁满足严格确定性偏序且无时钟同步歧义；失电/失信瞬间所有安全执行机构自动进入物理安全态（Fail-Safe）；LOTO 挂牌锁定设备严禁被任何自动或远程指令触发动作。",
+      "fmea": {
+        "failure_mode": "双电源 ATS 非同期误合闸、消防喷放未先停风机，或检修期间远程误动作已挂牌隔离设备",
+        "severity": "S4",
+        "consequence": "非同期合闸引发配电炸毁、灭火失效，或导致正在检修带电/带压设备的运维人员重伤亡。"
+      },
+      "standards_comparison": {
+        "references": ["IEC 61508 (SIL)", "IEC 61511", "OSHA 1910.147 (LOTO)", "GB/T 20438"],
+        "stricter_than_code": "将联锁时序偏序、时钟歧义保护窗、Fail-Safe 默认态与 LOTO 并发互斥编码为形式化自动规则校验，而非仅依赖人工核对纸质操作票与 SOP 文档。",
+        "more_flexible_than_code": "允许在分布式 PLC、边缘控制器或软件定义微网控制器上灵活部署控制逻辑，只要状态机证明无竞态无死锁并保留硬件级急停与 Fail-Safe 兜底。"
+      },
+      "rule_ids": [
+        "TSRC-INTERLOCK-ORDER",
+        "TSRC-INTERLOCK-CLOCK-AMBIGUITY",
+        "TSRC-FAILSAFE-MISCONFIG",
+        "TSRC-LOTO-VIOLATION",
+        "TSRC-OPS-UNSAFE-STATE"
+      ],
+      "solver_mapping": {
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.tsrc_sequence",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-CTL-003",
+      "domain": "controls_trust",
+      "title": "拓扑冗余可用性（N+1/2N）与共因失效（CCF/SRLG）物理隔离边界",
+      "physics_equation": "sum_{i not in F} C_i >= L_IT,peak; Route_A intersect Route_B = empty; A = MTBF / (MTBF + MTTR) >= A_target",
+      "boundary_condition": "任意单点故障域（SRLG）退出运行后，剩余供电、液冷与网络容量仍满足峰值 IT 负载；A/B 双路主干路由严禁共桥架、共管沟或共享同一物理脆弱点；稳态可用率满足目标等级。",
+      "fmea": {
+        "failure_mode": "名义 2N 系统的 A/B 路电缆共桥架或主备冷管共管廊，发生单点火灾或机械损伤引发共因失效",
+        "severity": "S4",
+        "consequence": "冗余保护瞬间归零，单次局部意外导致双路同时中断、全站业务彻底停服。"
+      },
+      "standards_comparison": {
+        "references": ["GB 50174 (A 级)", "Uptime Institute Tier III/IV", "TIA-942-B"],
+        "stricter_than_code": "将空间三维路由拓扑纳入共享风险链路组（SRLG）与共桥架自动检测，彻底根治“原理图 2N、现场敷设单点”的隐性共因失效。",
+        "more_flexible_than_code": "允许采用 4-to-3 分布式冗余、块冗余（Catcher）或液冷环网 N+1 共享备机等高资本效率拓扑，只要单点故障注入后的剩余容量与可用性指标闭环。"
+      },
+      "rule_ids": [
+        "TOPO-AVAIL-001",
+        "EEO-SRLG-VIOLATION",
+        "EEO-RAIL-SHARED-TRAY",
+        "IST-COVERAGE-002"
+      ],
+      "solver_mapping": {
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.signoff_checks",
+        "tier": "L1"
+      }
+    },
+    {
+      "id": "INV-CTL-004",
+      "domain": "controls_trust",
+      "title": "单一事实源（SSOT）派生链、PDK 锁定与密码学证据完整性",
+      "physics_equation": "H_SHA256(Input_Snapshot || texsys.lock || Solver_Ver || Output) == Digest_Attest",
+      "boundary_condition": "所有工程计算书、BOM、系统图与三维场景均由同一源模型经锁定依赖闭包（texsys.lock）确定性派生，并由 SHA-256 摘要绑定；正式签核禁止未声明默认值、未校准 SimReady 资产或无依据手工覆盖混入。",
+      "fmea": {
+        "failure_mode": "设计修改后图纸、BOM 与计算书失步（图算不符），或手工篡改参数与回退宿主库绕过校验",
+        "severity": "S3",
+        "consequence": "施工与采购依据过期或失真数据执行，导致现场设备不匹配、安全裕度虚高乃至投产返工。"
+      },
+      "standards_comparison": {
+        "references": ["ISO 19650 (CDE)", "IEC 62443", "GB/T 51212"],
+        "stricter_than_code": "通过不可变密码学哈希封存（.txdeck）与认识论来源普查强制锁定每一项关键输入与 PDK 版本，从工程机制上消灭“手改计算书”与“图算两张皮”。",
+        "more_flexible_than_code": "允许概念探索期使用显式标记的覆盖参数或外部实测背书（External Attestation）快速迭代，仅在正式签核门禁处强制要求完整可验证派生链。"
+      },
+      "rule_ids": [
+        "TRUST-PDK-LOCK-001",
+        "TRUST-COMPATIBILITY-DEFAULT-001",
+        "TRUST-EXPLICIT-OVERRIDE-001",
+        "TRUST-SIMREADY-UNCALIBRATED-001",
+        "MISSING-DERIVATION-CHAIN",
+        "JUDGE-SOURCE-AUTHORITY-001"
+      ],
+      "solver_mapping": {
+        "package": "src/texsys",
+        "module": "texsys.signoff",
+        "tier": "L0"
+      }
+    },
+    {
+      "id": "INV-CTL-005",
+      "domain": "controls_trust",
+      "title": "综合系统测试（IST）故障覆盖率与工程责任签核不可转移边界",
+      "physics_equation": "eta_IST = |T_verified| / |T_critical| = 1.0; Signoff_Valid <=> Automated_Evidence AND Named_Principal_Attestation",
+      "boundary_condition": "投产前综合系统测试（IST）对关键失效场景（市电全失、冷机跳闸、CDU 泵切换、消防联动）覆盖率达到 100%；自动校验绿灯与 .txdeck 封存仅作为客观技术证据，最终放行必须绑定具名注册工程师与责任主体的正式签核。",
+      "fmea": {
+        "failure_mode": "跳过满载故障注入测试（IST）直接带载上线，或将软件自动通过误当作法定工程责任豁免",
+        "severity": "S4",
+        "consequence": "隐性跨专业联动缺陷在真实断电/火灾中集中爆发，且事故发生后出现工程责任真空。"
+      },
+      "standards_comparison": {
+        "references": ["ASHRAE Guideline 0", "ASHRAE Guideline 1.1", "GB 50174", "NFPA 3 & 4"],
+        "stricter_than_code": "将 IST 关键故障场景覆盖率量化为强制可执行门禁，并将仿真预测包络与现场调试实测误差口径统一封存进不可变 .txdeck 证据包。",
+        "more_flexible_than_code": "允许结合高保真硬件在环（HIL）与数字孪生预演优化现场高风险断电测试频次，只要所有关键物理失效路径均完成实证闭环并经责任主体签核确认。"
+      },
+      "rule_ids": [
+        "IST-COVERAGE-002",
+        "SIGNOFF-MULTI",
+        "TRUST-EXTERNAL-ATTESTATION-001",
+        "BREP-PROVENANCE-MISMATCH"
+      ],
+      "solver_mapping": {
+        "package": "src/texsys",
+        "module": "texsys.signoff",
+        "tier": "L0"
+      }
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "project_name": "aidc-power-substation",
+  "ambient_c": 35.0,
+  "utility_grid": {
+    "slack_bus": "BUS_MV_10KV",
+    "vm_pu": 1.0,
+    "s_sc_max_mva": 350.0,
+    "s_sc_min_mva": 200.0,
+    "rx_max": 0.1,
+    "rx_min": 0.12
+  },
+  "buses": [
+    {
+      "id": "BUS_MV_10KV",
+      "vn_kv": 10.0,
+      "vmin_pu": 0.95,
+      "vmax_pu": 1.05,
+      "switchgear_slug": "elec-mv-switchgear-10kv"
+    },
+    {
+      "id": "BUS_LV_400V",
+      "vn_kv": 0.4,
+      "vmin_pu": 0.95,
+      "vmax_pu": 1.05,
+      "switchgear_slug": "elec-lv-switchboard-msb"
+    },
+    {
+      "id": "BUS_LV_DRY_400V",
+      "vn_kv": 0.4,
+      "vmin_pu": 0.95,
+      "vmax_pu": 1.05,
+      "switchgear_slug": "elec-lv-switchboard-msb"
+    },
+    {
+      "id": "BUS_PDU_400V",
+      "vn_kv": 0.4,
+      "vmin_pu": 0.94,
+      "vmax_pu": 1.05
+    },
+    {
+      "id": "BUS_RACK_400V",
+      "vn_kv": 0.4,
+      "vmin_pu": 0.94,
+      "vmax_pu": 1.05
+    }
+  ],
+  "transformers": [
+    {
+      "id": "TX_OIL_2500",
+      "module_slug": "elec-oil-transformer-2500kva",
+      "hv_bus": "BUS_MV_10KV",
+      "lv_bus": "BUS_LV_400V",
+      "sn_kva": 2500.0,
+      "vn_hv_kv": 10.0,
+      "vn_lv_kv": 0.4,
+      "uk_pct": 6.0,
+      "pk_kw": 22.0,
+      "pfe_kw": 2.4,
+      "max_loading_pct": 95.0
+    },
+    {
+      "id": "TX_DRY_2500",
+      "module_slug": "schneider-trihal-2500kva-transformer",
+      "hv_bus": "BUS_MV_10KV",
+      "lv_bus": "BUS_LV_DRY_400V",
+      "sn_kva": 2500.0,
+      "vn_hv_kv": 10.0,
+      "vn_lv_kv": 0.4,
+      "uk_pct": 6.0,
+      "pk_kw": 21.0,
+      "pfe_kw": 2.3,
+      "max_loading_pct": 95.0
+    }
+  ],
+  "cable_trays": [
+    {
+      "id": "TRAY_LADDER_1",
+      "module_slug": "elec-cable-tray-ladder",
+      "usable_area_mm2": 84000.0,
+      "max_fill_ratio": 0.4
+    }
+  ],
+  "branches": [
+    {
+      "id": "FEEDER_CABLE_1",
+      "kind": "cable",
+      "module_slug": "elec-power-cable-xlpe",
+      "from_bus": "BUS_LV_400V",
+      "to_bus": "BUS_PDU_400V",
+      "length_m": 20.0,
+      "parallel_runs": 4,
+      "actual_bend_radius_mm": 620.0,
+      "tray_id": "TRAY_LADDER_1",
+      "fault_clear_s": 0.05
+    },
+    {
+      "id": "BUSBAR_FEEDER_1",
+      "kind": "busbar",
+      "module_slug": "elec-shaped-copper-busbar",
+      "from_bus": "BUS_LV_DRY_400V",
+      "to_bus": "BUS_RACK_400V",
+      "length_m": 10.0,
+      "parallel_runs": 1,
+      "lap_joint_slug": "elec-busbar-lap-joint",
+      "lap_joint_count": 2,
+      "quick_connector_slug": "elec-quick-connector-tap",
+      "quick_connector_count": 2,
+      "max_temp_rise_k": 65.0
+    }
+  ],
+  "loads": [
+    {
+      "id": "LOAD_AI_POD_A",
+      "bus": "BUS_PDU_400V",
+      "p_kw": 900.0,
+      "pf": 0.98
+    },
+    {
+      "id": "LOAD_AI_POD_B",
+      "bus": "BUS_RACK_400V",
+      "p_kw": 1100.0,
+      "pf": 0.98
+    }
+  ],
+  "protection_coordination": {
+    "source_kv": 10.0,
+    "fault_kv": 0.4,
+    "source_z_max_ohm": { "r": 0.004, "x": 0.014 },
+    "source_z_min_ohm": { "r": 0.008, "x": 0.024 },
+    "primary_max_clear_s": 0.1,
+    "backup_max_clear_s": 2.5,
+    "grading_s": 0.12,
+    "sections": [
+      {
+        "name": "MAIN_ACB",
+        "breaker_slug": "elec-breaker-acb-mccb",
+        "reference_kv": 0.4,
+        "r_ohm": 0.002,
+        "x_ohm": 0.009
+      },
+      {
+        "name": "BRANCH_MCB",
+        "breaker_slug": "elec-mcb-air-switch",
+        "reference_kv": 0.4,
+        "r_ohm": 0.002,
+        "x_ohm": 0.011
+      }
+    ]
+  },
+  "arc_flash_scenarios": [
+    {
+      "id": "ARC_LV_MSB",
+      "system_kind": "ac",
+      "voltage_v": 400.0,
+      "bolted_fault_ka": 52.0,
+      "working_distance_mm": 455.0,
+      "gap_mm": 32.0,
+      "electrode_clear_time_s": 0.08,
+      "arc_quencher_slug": "elec-arc-chute-quencher",
+      "arc_quencher_active": true,
+      "max_incident_cal_cm2": 4.0
+    },
+    {
+      "id": "ARC_800V_DC_RACK",
+      "system_kind": "dc",
+      "voltage_v": 800.0,
+      "bolted_fault_ka": 18.0,
+      "working_distance_mm": 455.0,
+      "electrode_clear_time_s": 0.025,
+      "arc_quencher_slug": "elec-arc-chute-quencher",
+      "arc_quencher_active": true,
+      "enclosure_multiplier": 2.0,
+      "max_incident_cal_cm2": 4.0
+    }
+  ],
+  "dc_bus_pulse": {
+    "module_slug": "orv3-hpr-v2-power-shelf-72kw",
+    "bus_nominal_v": 800.0,
+    "load_step_kw": 250.0,
+    "slew_ms": 2.0,
+    "inductance_uh": 4.0,
+    "capacitance_mf": 18.0,
+    "source_esr_mohm": 8.0,
+    "shelf_count": 6,
+    "min_bus_v": 752.0,
+    "max_bus_v": 848.0
+  },
+  "substation_containment": [
+    {
+      "transformer_id": "TX_OIL_2500",
+      "pebble_bed_slug": "elec-transformer-pebble-bed",
+      "pebble_bed_thickness_mm": 260.0,
+      "pebble_d_min_mm": 50.0,
+      "pebble_d_max_mm": 80.0,
+      "pebble_void_porosity": 0.42,
+      "oil_trench_slug": "elec-oil-containment-trench",
+      "oil_volume_m3": 1.45,
+      "trench_effective_volume_m3": 2.1,
+      "oil_drain_pipe_dn_mm": 150.0,
+      "firestop_slugs": ["elec-insulation-firestop"]
+    }
+  ],
+  "insulation_barriers": [
+    {
+      "id": "FIRESTOP_MV_WALL",
+      "module_slug": "elec-insulation-firestop",
+      "required_voltage_kv": 10.0,
+      "required_fire_hours": 3.0,
+      "required_creepage_mm": 180.0
+    }
+  ],
+  "l3_em_fem": {
+    "frequency_hz": 50.0,
+    "bar_width_mm": 10.0,
+    "bar_height_mm": 100.0,
+    "phase_pitch_mm": 80.0,
+    "support_span_m": 0.35,
+    "max_busbar_hotspot_c": 105.0,
+    "max_bending_stress_mpa": 160.0,
+    "max_support_force_kn": 25.0,
+    "max_tx_hotspot_c": 98.0
+  },
+  "geometry_layout": {
+    "allowed_contact_pairs": [],
+    "entities": [
+      {
+        "id": "TX_OIL_TRENCH",
+        "module_slug": "elec-oil-containment-trench",
+        "category": "oil-containment",
+        "representation": "engineering_brep",
+        "origin_m": [0.0, 0.0, 0.0],
+        "size_m": [2.6, 1.8, 0.45]
+      },
+      {
+        "id": "TX_OIL_PEBBLE",
+        "module_slug": "elec-transformer-pebble-bed",
+        "category": "pebble-bed",
+        "representation": "engineering_brep",
+        "origin_m": [0.1, 0.1, 0.5],
+        "size_m": [2.4, 1.6, 0.26]
+      },
+      {
+        "id": "TX_OIL_2500",
+        "module_slug": "elec-oil-transformer-2500kva",
+        "category": "oil-transformer",
+        "representation": "engineering_brep",
+        "origin_m": [0.25, 0.2, 0.8],
+        "size_m": [2.1, 1.4, 2.2]
+      },
+      {
+        "id": "SWG_MV_10KV",
+        "module_slug": "elec-mv-switchgear-10kv",
+        "category": "mv-switchgear",
+        "representation": "engineering_brep",
+        "origin_m": [3.5, 0.0, 0.0],
+        "size_m": [1.0, 1.6, 2.2]
+      },
+      {
+        "id": "TX_DRY_2500",
+        "module_slug": "schneider-trihal-2500kva-transformer",
+        "category": "dry-transformer",
+        "representation": "engineering_brep",
+        "origin_m": [5.5, 0.0, 0.0],
+        "size_m": [2.0, 1.4, 2.1]
+      },
+      {
+        "id": "MSB_LV_400V",
+        "module_slug": "elec-lv-switchboard-msb",
+        "category": "lv-switchboard",
+        "representation": "engineering_brep",
+        "origin_m": [8.5, 0.0, 0.0],
+        "size_m": [2.8, 1.2, 2.2]
+      },
+      {
+        "id": "ACB_MAIN",
+        "module_slug": "elec-breaker-acb-mccb",
+        "category": "breaker-acb",
+        "representation": "engineering_brep",
+        "origin_m": [8.7, 1.35, 0.4],
+        "size_m": [0.46, 0.42, 0.44]
+      },
+      {
+        "id": "UFES_QUENCHER",
+        "module_slug": "elec-arc-chute-quencher",
+        "category": "arc-quencher",
+        "representation": "engineering_brep",
+        "origin_m": [9.5, 1.35, 0.4],
+        "size_m": [0.32, 0.26, 0.22]
+      },
+      {
+        "id": "TRAY_LADDER_1",
+        "module_slug": "elec-cable-tray-ladder",
+        "category": "cable-tray",
+        "representation": "engineering_brep",
+        "origin_m": [5.0, 2.4, 3.0],
+        "size_m": [3.0, 0.6, 0.15]
+      },
+      {
+        "id": "CABLE_XLPE_1",
+        "module_slug": "elec-power-cable-xlpe",
+        "category": "power-cable",
+        "representation": "engineering_brep",
+        "origin_m": [5.2, 2.55, 3.2],
+        "size_m": [2.6, 0.12, 0.08]
+      },
+      {
+        "id": "BUSBAR_MAIN",
+        "module_slug": "elec-shaped-copper-busbar",
+        "category": "busbar",
+        "representation": "engineering_brep",
+        "origin_m": [11.6, 0.3, 1.8],
+        "size_m": [1.2, 0.24, 0.16]
+      },
+      {
+        "id": "BUSBAR_LAP_1",
+        "module_slug": "elec-busbar-lap-joint",
+        "category": "busbar-joint",
+        "representation": "engineering_brep",
+        "origin_m": [12.9, 0.34, 1.82],
+        "size_m": [0.36, 0.16, 0.12]
+      },
+      {
+        "id": "TAP_CONNECTOR_1",
+        "module_slug": "elec-quick-connector-tap",
+        "category": "quick-connector",
+        "representation": "engineering_brep",
+        "origin_m": [13.5, 0.34, 1.82],
+        "size_m": [0.24, 0.14, 0.16]
+      },
+      {
+        "id": "MCB_BRANCH_1",
+        "module_slug": "elec-mcb-air-switch",
+        "category": "breaker-mcb",
+        "representation": "engineering_brep",
+        "origin_m": [14.0, 0.34, 1.82],
+        "size_m": [0.18, 0.12, 0.14]
+      },
+      {
+        "id": "FIRESTOP_WALL_SEAL",
+        "module_slug": "elec-insulation-firestop",
+        "category": "insulation-firestop",
+        "representation": "engineering_brep",
+        "origin_m": [8.0, 0.0, 2.4],
+        "size_m": [0.4, 1.2, 0.3]
+      },
+      {
+        "id": "ORV3_PWR_SHELF",
+        "module_slug": "orv3-hpr-v2-power-shelf-72kw",
+        "category": "power-shelf",
+        "representation": "engineering_brep",
+        "origin_m": [15.0, 0.0, 0.0],
+        "size_m": [0.55, 1.0, 0.22]
+      }
+    ]
+  }
+}

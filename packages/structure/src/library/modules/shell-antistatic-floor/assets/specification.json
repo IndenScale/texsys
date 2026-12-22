@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "basis": "SJ/T 10796 / GB 50174 公开工程参数参考",
+  "envelope_m": [0.6, 0.6, 0.04],
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "grid_bearing": {
+      "position_m": [0.3, 0.3, 0.0],
+      "normal": [0, 0, -1]
+    },
+    "equipment_floor": {
+      "position_m": [0.3, 0.3, 0.04],
+      "normal": [0, 0, 1]
+    }
+  },
+  "properties": {
+    "panel_size_m": [0.6, 0.6, 0.04],
+    "concentrated_load_kn": 6.0,
+    "uniform_load_kn_m2": 20.0,
+    "system_resistance_ohm": 50000000.0
+  },
+  "limitations": "供方案、碰撞、公差链与分层仿真使用；正式施工图与第三方检测报告以项目签核为准。"
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.32, 0.26, 0.22],
+  "datum_ref": "DATUM-SWITCHBOARD-BUS-TAP",
+  "parts": [
+    {
+      "id": "Vacuum_Crowbar_Chambers",
+      "role": "quencher-core",
+      "shape": "box",
+      "origin_m": [0.0, 0.04, 0.0],
+      "size_m": [0.32, 0.18, 0.22],
+      "color": [0.76, 0.18, 0.18]
+    },
+    {
+      "id": "Bus_Mount_Copper_Pads",
+      "role": "termination",
+      "shape": "box",
+      "origin_m": [0.02, 0.22, 0.02],
+      "size_m": [0.28, 0.04, 0.18],
+      "color": [0.85, 0.5, 0.2]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Alumina-Ceramic-Arc-Shield",
+      "role": "plasma-containment",
+      "thickness_mm": 8.0,
+      "material": "95%-Al2O3",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "ufes-bus-mount",
+      "description": "Crowbar lug spacing vs main horizontal busbar pitch",
+      "datum_ref": "DATUM-SWITCHBOARD-BUS-TAP",
+      "contributors": [
+        {
+          "name": "Ceramic-Housing",
+          "nominal_mm": 0.0,
+          "plus_mm": 0.8,
+          "minus_mm": 0.8,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted Cu adapter straps",
+        "plus_mm": 2.5,
+        "minus_mm": 2.5
+      }
+    }
+  ]
+}

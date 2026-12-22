@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-steel-frame-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [6.0, 0.4, 4.5]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "steel_mass_kg_per_bay": 1420.0,
+        "coating_area_m2": 14.5
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-steel-frame-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [6.0, 0.4, 4.5]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-steel-frame-l2-coupled-shell",
+      "assumptions": ["含支吊架反力回注与 ISO 834 防火涂料温升折减校核"],
+      "validity_bounds": {
+        "envelope_m": [6.0, 0.4, 4.5]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-steel-frame-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [6.0, 0.4, 4.5]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "Q355B bilinear + EC3 high-temp reduction",
+        "mesh_size_mm": 25.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "厚涂型防火涂料",
+      "role": "fireproof-coating",
+      "material": "矿物纤维水泥基厚涂防火涂料",
+      "physical_params": {
+        "dry_thickness_mm": 25.0,
+        "lambda_w_mk": 0.12,
+        "density_kg_m3": 480.0
+      }
+    },
+    {
+      "name": "节点角贴与 10.9S 高强螺栓副",
+      "role": "fastener-and-cleat",
+      "material": "Q355B 端板角贴 + 10.9S M24 扭剪螺栓",
+      "physical_params": {
+        "slip_coeff": 0.45,
+        "pretension_kn": 225.0,
+        "shear_capacity_kn": 135.0
+      }
+    },
+    {
+      "name": "环氧防腐涂装体系",
+      "role": "anticorrosion-coating",
+      "material": "环氧富锌底漆 + 云铁中间漆 + 聚氨酯面漆",
+      "physical_params": {
+        "dft_um": 240.0,
+        "c_env": "C3"
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 2.5,
+    "combustible_class": "A",
+    "standard": "GB 50016 / EN 1993-1-2 ISO 834",
+    "critical_steel_temp_c": 540.0
+  }
+}

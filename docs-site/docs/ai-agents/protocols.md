@@ -32,7 +32,7 @@ related:
 | :------------------------ | :------------------------------------- | :---------------------------------------------------------------------------------- |
 | **1. 语言与诊断平面**     | `texsys lsp` + `texsys schema export`  | 标准 **LSP 3.17**（stdio `Content-Length` 帧）与 5 份 **JSON Schema Draft 2020-12** |
 | **2. 任务与配置同步平面** | `texsys run` + `texsys ide sync`       | `.vscode/tasks.json`（`shell` + `$texsys`）与标准 `debugpy` `launch.json` 双向兼容  |
-| **3. DevOps 交换平面**    | `texsys diagnostics` / `test` / `diff` | 四态退出码、**SARIF 2.1.0**、**JUnit XML**、Markdown 语义 Diff 与 OCI 容器          |
+| **3. DevOps 交换平面**    | `texsys diagnostics` / `test` / `diff` | 标准退出码、**SARIF 2.1.0**、**JUnit XML**、Markdown 语义 Diff 与 OCI 容器          |
 | **4. 智能体工具平面**     | `texsys mcp`                           | 标准 **MCP**（newline-delimited JSON-RPC 2.0 stdio），11 工具 + 4 只读资源          |
 | **5. 宿主无关视图桥**     | `ViewBridge v1`（`postMessage`）       | 跨宿主复用 3D OpenUSD 预览、图纸预览、`.placement.json` 布局器与专业工作台          |
 

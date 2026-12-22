@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "xlpe-240mm2-derating",
+  "state": "calibrated-reference",
+  "source": "IEC 60364-5-52 / GB 50217 XLPE 90C ambient temperature & tray grouping derating",
+  "uncertainty_pct": 2.5,
+  "operating_envelope": {
+    "base_ampacity_a": 525.0,
+    "max_conductor_c": 90.0
+  },
+  "axes": [
+    {
+      "name": "ambient_c",
+      "unit": "degC",
+      "values": [25.0, 30.0, 40.0, 50.0]
+    },
+    {
+      "name": "grouped_circuits",
+      "unit": "count",
+      "values": [1.0, 2.0, 4.0, 6.0]
+    }
+  ],
+  "outputs": {
+    "derated_ampacity_a": {
+      "unit": "A",
+      "min_bound": 100.0,
+      "values": [
+        [546.0, 475.0, 404.0, 378.0],
+        [525.0, 456.8, 388.5, 363.5],
+        [477.8, 415.7, 353.5, 330.8],
+        [430.5, 374.5, 318.6, 298.1]
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "mag-centrifugal-chiller-2200kw",
+  "state": "calibrated-reference",
+  "source": "AHRI 550/590 part-load COP vs condenser entering water temperature",
+  "uncertainty_pct": 3.0,
+  "operating_envelope": {
+    "rated_kw": 2200.0
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [0.25, 0.5, 0.75, 1.0]
+    },
+    {
+      "name": "cond_ewt_c",
+      "unit": "degC",
+      "values": [18.0, 24.0, 30.0, 35.0]
+    }
+  ],
+  "outputs": {
+    "cop": {
+      "unit": "1",
+      "min_bound": 3.5,
+      "max_bound": 13.0,
+      "values": [
+        [11.5, 9.6, 7.8, 6.4],
+        [12.0, 10.2, 8.2, 6.8],
+        [10.8, 9.2, 7.6, 6.3],
+        [9.2, 7.9, 6.6, 5.6]
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ElecLvSwitchboardMsb",
+  "components": {
+    "ElecLvSwitchboardMsb": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "lv_in": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "feeder_out": {
+          "direction": "out",
+          "kind": "ac-power",
+          "max_connections": 4
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 720.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范"
+          }
+        }
+      }
+    }
+  }
+}

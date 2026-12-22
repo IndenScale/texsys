@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Cooling-Pump"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Grundfos"
+    custom string aif:core:modelNumber = "NK-150-250/242-22kW-4P"
+    custom float3 aif:core:overallGeometryDimensions = (1550, 650, 820)
+    custom float aif:core:weight = 355
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:libertyModel = "grundfos-nk150-250-242-1450rpm"
+    custom float aif:spec:motorKw = 22
+    custom float aif:spec:ratedFlowM3H = 350
+    custom float aif:spec:ratedHeadM = 15
+    custom int aif:spec:speedRpm = 1450
+    custom string aif:spec:standard = "EN 733 / ISO 5199 back pull-out long-coupled centrifugal pump"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:74fde67cc6cb92cb90ee562ff04caed84e2b6b52e97389e725e5e8ee25bc1e55"
+}
+

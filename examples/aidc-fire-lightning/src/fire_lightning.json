@@ -1,0 +1,79 @@
+{
+  "project_name": "aidc-fire-lightning",
+  "gas_suppression": {
+    "zone_id": "gpu-hall-a",
+    "agent": "HFC-227ea",
+    "occupied": true,
+    "net_volume_m3": 600.0,
+    "ambient_temp_c": 22.0,
+    "altitude_m": 50.0,
+    "extinguishing_conc_pct": 6.25,
+    "safety_factor": 1.2,
+    "design_conc_pct": 8.0,
+    "loss_factor": 1.05,
+    "installed_agent_mass_kg": 420.0,
+    "discharge_time_s": 8.0,
+    "max_discharge_time_s": 10.0,
+    "allowable_overpressure_pa": 1200.0,
+    "vent_discharge_coeff": 0.65,
+    "peak_flow_factor": 1.25,
+    "provided_vent_area_m2": 0.45
+  },
+  "spd_coordination": {
+    "lpl": "I",
+    "up_margin_factor": 0.8,
+    "cable_inductance_uh_per_m": 1.0,
+    "stages": [
+      {
+        "stage_id": "spd-msb-t1",
+        "spd_type": "T1",
+        "location": "MSB-10kV-400V",
+        "i_imp_ka": 25.0,
+        "up_kv": 1.5,
+        "lead_length_m": 0.5,
+        "equipment_uw_kv": 4.0,
+        "cable_to_next_m": 15.0,
+        "decoupling_inductor_uh": 0.0
+      },
+      {
+        "stage_id": "spd-pdu-t2",
+        "spd_type": "T2",
+        "location": "UPS-PDU-A",
+        "i_max_ka": 60.0,
+        "i_n_ka": 30.0,
+        "up_kv": 1.2,
+        "lead_length_m": 0.4,
+        "equipment_uw_kv": 2.5,
+        "cable_to_next_m": 8.0,
+        "decoupling_inductor_uh": 0.0
+      },
+      {
+        "stage_id": "spd-rack-t3",
+        "spd_type": "T3",
+        "location": "GPU-Rack-Row-A",
+        "i_max_ka": 20.0,
+        "i_n_ka": 10.0,
+        "up_kv": 0.8,
+        "lead_length_m": 0.3,
+        "equipment_uw_kv": 1.5
+      }
+    ]
+  },
+  "grounding_grid": {
+    "grid_id": "aidc-hall-a-grid",
+    "soil_resistivity_ohm_m": 50.0,
+    "surface_resistivity_ohm_m": 2500.0,
+    "surface_layer_thickness_m": 0.15,
+    "grid_length_x_m": 60.0,
+    "grid_length_y_m": 40.0,
+    "mesh_spacing_m": 5.0,
+    "grid_depth_m": 0.8,
+    "conductor_diameter_m": 0.014,
+    "num_ground_rods": 20,
+    "ground_rod_length_m": 3.0,
+    "grid_fault_current_a": 1500.0,
+    "fault_duration_s": 0.5,
+    "body_weight_kg": 50,
+    "max_grid_resistance_ohm": 1.0
+  }
+}

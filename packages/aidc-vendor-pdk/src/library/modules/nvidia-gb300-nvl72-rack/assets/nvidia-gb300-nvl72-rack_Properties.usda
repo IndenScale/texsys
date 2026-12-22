@@ -1,0 +1,29 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "OCP-ORv3-HPR"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "NVIDIA"
+    custom string aif:core:modelNumber = "GB300-NVL72-SU"
+    custom float3 aif:core:overallGeometryDimensions = (600, 1068, 2495)
+    custom float aif:core:weight = 1497
+    custom int aif:spec:computeTrays = 18
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:formFactor = "OCP ORv3 / NVIDIA MGX Rack Scale"
+    custom int aif:spec:inRackOobSwitches = 2
+    custom float aif:spec:internalDcBusV = 50.5
+    custom string aif:spec:leakDetection = "Integrated tray-level and rack-level liquid leakage detection"
+    custom string aif:spec:libertyModel = "nvidia-gb300-nvl72-142kw-rack"
+    custom float aif:spec:nvlinkDomainBandwidthTbS = 130
+    custom int aif:spec:nvswitchTrays = 9
+    custom int aif:spec:powerShelves = 8
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:3300782b4bb7610a4950b9b04e6d2f0e8001c82443ba26002b27579333abb987"
+}
+

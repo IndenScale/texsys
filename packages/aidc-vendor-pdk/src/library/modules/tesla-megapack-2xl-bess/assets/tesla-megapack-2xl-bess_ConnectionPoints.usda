@@ -1,0 +1,71 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:42c4769ed2f9ecd56f5f9c7563591cd4259b1ec50bbb84fd5cff79d3adaef373"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "ac_bi_port"
+        {
+            custom string aif:connectionType = "mv-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (1, 0, 0)
+            custom string texsys:portName = "ac_bi_port"
+            double3 xformOp:translate = (8.8, 0.825, 1.25)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_in"
+        {
+            custom string aif:connectionType = "ambient-air"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "air_in"
+            double3 xformOp:translate = (4.4, 0, 2.55)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom string aif:connectionType = "ambient-air"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "air_out"
+            double3 xformOp:translate = (4.4, 0.825, 2.79)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "aux_power_in"
+        {
+            custom string aif:connectionType = "lv-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "aux_power_in"
+            double3 xformOp:translate = (7.8, 0, 0.55)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "bms_ctrl"
+        {
+            custom string aif:connectionType = "control-signal"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "bms_ctrl"
+            double3 xformOp:translate = (8.4, 0, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

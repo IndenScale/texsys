@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-MICRON-FILTER"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Thermal-PDK"
+    custom string aif:core:modelNumber = "FLT-25UM-SS316L-DN80"
+    custom float3 aif:core:overallGeometryDimensions = (280, 280, 720)
+    custom float aif:core:weight = 24
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "micron-filter"
+    custom string aif:spec:combustibleClass = "A-SS316L"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1.5
+    custom float aif:spec:meshMicron = 25
+    custom string aif:spec:wettedMaterial = "SS316L"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:feb65ce217f80e66389eb22a141ca1a5e4974a54962cf117f1e774399efaae55"
+}
+

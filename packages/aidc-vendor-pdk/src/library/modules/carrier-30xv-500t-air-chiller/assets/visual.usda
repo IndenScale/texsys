@@ -1,0 +1,2632 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./carrier-30xv-500t-air-chiller_Properties.usda@,
+        @./carrier-30xv-500t-air-chiller_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:0710f2bdce88de340dc3b9b2a26142d1bfd9fdb079a93003a66ee50155b4581c"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "air_in"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (7.3, 0.08, 1.65)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (7.3, 1.13, 2.52)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "bms_ctrl"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (0.3, 0.04, 1.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "chw_return"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (2.45, 0, 0.72)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "chw_supply"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (1.85, 0, 0.72)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_in"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (0.6, 0.04, 1.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cube "BaseSkid"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (13.4, 2.26, 0.22)
+                    double3 xformOp:translate = (6.7, 1.13, 0.11)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "VfdControlCabinet"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.2, 2.18, 2.155)
+                    double3 xformOp:translate = (0.64, 1.13, 1.3025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FloodedEvaporator"
+                {
+                    uniform token axis = "X"
+                    double height = 5.8
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (5.4, 1.13, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "ScrewCompressorBank"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (2.8, 1.38, 0.83)
+                    double3 xformOp:translate = (10, 1.13, 0.645)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "UpperDeckFrame"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (12.04, 2.18, 0.08)
+                    double3 xformOp:translate = (7.32, 1.13, 2.22)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "ChwSupplyStub"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.35
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.14
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (1.85, 0.12, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "ChwReturnStub"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.35
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.14
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (2.45, 0.12, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_0"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (1.97, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_0"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (1.97, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_0"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (1.97, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_0"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (1.97, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_1"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (3.15, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_1"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (3.15, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_1"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (3.15, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_1"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (3.15, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_2"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (4.33, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_2"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (4.33, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_2"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (4.33, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_2"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (4.33, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_3"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (5.51, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_3"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (5.51, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_3"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (5.51, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_3"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (5.51, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_4"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (6.69, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_4"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (6.69, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_4"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (6.69, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_4"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (6.69, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_5"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (7.87, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_5"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (7.87, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_5"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (7.87, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_5"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (7.87, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_6"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (9.05, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_6"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (9.05, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_6"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (9.05, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_6"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (9.05, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_7"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (10.23, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_7"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (10.23, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_7"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (10.23, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_7"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (10.23, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_8"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (11.41, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_8"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (11.41, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_8"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (11.41, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_8"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (11.41, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_9"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (12.59, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_9"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (12.59, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_9"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (12.59, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_9"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (12.59, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cube "BaseSkid"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (13.4, 2.26, 0.22)
+                    double3 xformOp:translate = (6.7, 1.13, 0.11)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "VfdControlCabinet"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.2, 2.18, 2.155)
+                    double3 xformOp:translate = (0.64, 1.13, 1.3025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FloodedEvaporator"
+                {
+                    uniform token axis = "X"
+                    double height = 5.8
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (5.4, 1.13, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "ScrewCompressorBank"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (2.8, 1.38, 0.83)
+                    double3 xformOp:translate = (10, 1.13, 0.645)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "UpperDeckFrame"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (12.04, 2.18, 0.08)
+                    double3 xformOp:translate = (7.32, 1.13, 2.22)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "ChwSupplyStub"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.35
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.14
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (1.85, 0.12, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "ChwReturnStub"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.35
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.14
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (2.45, 0.12, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_0"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (1.97, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_0"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (1.97, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_0"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (1.97, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_0"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (1.97, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_1"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (3.15, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_1"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (3.15, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_1"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (3.15, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_1"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (3.15, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_2"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (4.33, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_2"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (4.33, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_2"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (4.33, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_2"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (4.33, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_3"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (5.51, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_3"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (5.51, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_3"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (5.51, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_3"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (5.51, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_4"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (6.69, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_4"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (6.69, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_4"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (6.69, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_4"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (6.69, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_5"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (7.87, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_5"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (7.87, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_5"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (7.87, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_5"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (7.87, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_6"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (9.05, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_6"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (9.05, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_6"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (9.05, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_6"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (9.05, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_7"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (10.23, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_7"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (10.23, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_7"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (10.23, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_7"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (10.23, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_8"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (11.41, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_8"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (11.41, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_8"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (11.41, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_8"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (11.41, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_9"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (12.59, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_9"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (12.59, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_9"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (12.59, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_9"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (12.59, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cube "BaseSkid"
+                {
+                    color3f[] primvars:displayColor = [(0.17279999, 0.2052, 0.2484)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (13.4, 2.26, 0.22)
+                    double3 xformOp:translate = (6.7, 1.13, 0.11)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "VfdControlCabinet"
+                {
+                    color3f[] primvars:displayColor = [(0.9828, 1, 1)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.2, 2.18, 2.155)
+                    double3 xformOp:translate = (0.64, 1.13, 1.3025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FloodedEvaporator"
+                {
+                    uniform token axis = "X"
+                    double height = 5.8
+                    color3f[] primvars:displayColor = [(0.1296, 0.1512, 0.19440001)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (5.4, 1.13, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "ScrewCompressorBank"
+                {
+                    color3f[] primvars:displayColor = [(0.3024, 0.36720002, 0.432)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (2.8, 1.38, 0.83)
+                    double3 xformOp:translate = (10, 1.13, 0.645)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "UpperDeckFrame"
+                {
+                    color3f[] primvars:displayColor = [(0.2592, 0.3024, 0.3564)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (12.04, 2.18, 0.08)
+                    double3 xformOp:translate = (7.32, 1.13, 2.22)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "ChwSupplyStub"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.35
+                    color3f[] primvars:displayColor = [(0.021599999, 0.56159997, 0.8856)]
+                    double radius = 0.14
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (1.85, 0.12, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "ChwReturnStub"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.35
+                    color3f[] primvars:displayColor = [(0.9288, 0.17279999, 0.19440001)]
+                    double radius = 0.14
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (2.45, 0.12, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_0"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (1.97, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_0"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (1.97, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_0"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (1.97, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_0"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (1.97, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_1"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (3.15, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_1"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (3.15, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_1"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (3.15, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_1"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (3.15, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_2"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (4.33, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_2"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (4.33, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_2"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (4.33, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_2"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (4.33, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_3"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (5.51, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_3"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (5.51, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_3"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (5.51, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_3"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (5.51, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_4"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (6.69, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_4"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (6.69, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_4"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (6.69, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_4"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (6.69, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_5"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (7.87, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_5"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (7.87, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_5"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (7.87, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_5"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (7.87, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_6"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (9.05, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_6"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (9.05, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_6"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (9.05, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_6"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (9.05, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_7"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (10.23, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_7"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (10.23, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_7"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (10.23, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_7"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (10.23, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_8"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (11.41, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_8"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (11.41, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_8"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (11.41, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_8"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (11.41, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_9"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (12.59, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_9"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.69119996, 0.756)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (12.59, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_9"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (12.59, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_9"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.19440001, 0.2376, 0.28079998)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (12.59, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cube "BaseSkid"
+                {
+                    color3f[] primvars:displayColor = [(0.16, 0.19, 0.23)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (13.4, 2.26, 0.22)
+                    double3 xformOp:translate = (6.7, 1.13, 0.11)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "VfdControlCabinet"
+                {
+                    color3f[] primvars:displayColor = [(0.91, 0.93, 0.96)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.2, 2.18, 2.155)
+                    double3 xformOp:translate = (0.64, 1.13, 1.3025)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FloodedEvaporator"
+                {
+                    uniform token axis = "X"
+                    double height = 5.8
+                    color3f[] primvars:displayColor = [(0.12, 0.14, 0.18)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (5.4, 1.13, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "ScrewCompressorBank"
+                {
+                    color3f[] primvars:displayColor = [(0.28, 0.34, 0.4)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (2.8, 1.38, 0.83)
+                    double3 xformOp:translate = (10, 1.13, 0.645)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "UpperDeckFrame"
+                {
+                    color3f[] primvars:displayColor = [(0.24, 0.28, 0.33)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (12.04, 2.18, 0.08)
+                    double3 xformOp:translate = (7.32, 1.13, 2.22)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "ChwSupplyStub"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.35
+                    color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+                    double radius = 0.14
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (1.85, 0.12, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "ChwReturnStub"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.35
+                    color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+                    double radius = 0.14
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (2.45, 0.12, 0.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_0"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (1.97, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_0"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (1.97, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_0"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (1.97, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_0"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (1.97, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_1"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (3.15, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_1"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (3.15, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_1"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (3.15, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_1"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (3.15, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_2"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (4.33, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_2"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (4.33, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_2"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (4.33, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_2"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (4.33, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_3"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (5.51, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_3"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (5.51, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_3"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (5.51, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_3"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (5.51, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_4"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (6.69, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_4"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (6.69, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_4"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (6.69, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_4"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (6.69, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_5"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (7.87, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_5"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (7.87, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_5"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (7.87, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_5"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (7.87, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_6"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (9.05, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_6"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (9.05, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_6"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (9.05, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_6"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (9.05, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_7"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (10.23, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_7"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (10.23, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_7"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (10.23, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_7"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (10.23, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_8"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (11.41, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_8"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (11.41, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_8"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (11.41, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_8"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (11.41, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "CondenserBayL_9"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (12.59, 0.3, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserBayR_9"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.64, 0.7)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.1, 0.44, 1.03)
+                    double3 xformOp:translate = (12.59, 1.96, 1.655)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "FanShroudL_9"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (12.59, 0.64, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "FanShroudR_9"
+                {
+                    uniform token axis = "Z"
+                    double height = 0.25
+                    color3f[] primvars:displayColor = [(0.18, 0.22, 0.26)]
+                    double radius = 0.44
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (12.59, 1.62, 2.39)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+    }
+}
+

@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-LV-SWITCHBOARD"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Electrical-PDK"
+    custom string aif:core:modelNumber = "MNS-400V-4000A-85KA"
+    custom float3 aif:core:overallGeometryDimensions = (1000, 1200, 2200)
+    custom float aif:core:weight = 720
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "lv-switchboard"
+    custom string aif:spec:combustibleClass = "A-Form4b-Steel"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1.5
+    custom float aif:spec:icw1sKa = 85
+    custom float aif:spec:ratedA = 4000
+    custom float aif:spec:voltageKv = 0.4
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:218863522cf7c1f8b2fdf0c5db689ea88ddeef821b465341807076ac7bd04b2b"
+}
+

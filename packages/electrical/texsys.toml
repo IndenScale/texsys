@@ -19,7 +19,7 @@ include = []
 [package.runtime]
 api_version = 1
 modules = ["texsys_electrical"]
-requires = []
+requires = ["texsys>=0.1,<0.2", "pandapower>=3.0,<4", "ifcopenshell==0.8.4.post1"]
 
 [package.exports]
 components = ["src/library"]

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "q355b-iso834-fire-protection",
+  "state": "calibrated-reference",
+  "source": "EN 1993-1-2 保护钢构件温升增量模型参考标定",
+  "uncertainty_pct": 5.0,
+  "operating_envelope": {
+    "ap_v_range": [60.0, 220.0],
+    "coating_mm_range": [10.0, 40.0]
+  },
+  "axes": [
+    {
+      "name": "section_factor_ap_v",
+      "unit": "1/m",
+      "values": [80.0, 140.0, 200.0]
+    },
+    {
+      "name": "coating_thickness_mm",
+      "unit": "mm",
+      "values": [10.0, 25.0, 40.0]
+    }
+  ],
+  "outputs": {
+    "steel_temp_2h_c": {
+      "unit": "degC",
+      "min_bound": 120.0,
+      "values": [
+        [545.0, 315.0, 210.0],
+        [675.0, 425.0, 295.0],
+        [760.0, 515.0, 370.0]
+      ]
+    },
+    "ky_retention_2h": {
+      "unit": "1",
+      "min_bound": 0.05,
+      "max_bound": 1.0,
+      "values": [
+        [0.64, 1.0, 1.0],
+        [0.3, 0.94, 1.0],
+        [0.16, 0.73, 1.0]
+      ]
+    }
+  },
+  "limitations": "仅适用于 λ_p=0.12 W/(m·K) 厚涂防火涂料在标准 ISO 834 升温曲线下的热容简化估算。"
+}

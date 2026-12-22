@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Thermal-PDK",
+  "model_number": "HOSE-DN25-EPDM-BRAID",
+  "basis": "OCP Liquid Cooling Peroxide-Cured EPDM 低析出柔性软管规范",
+  "envelope_m": [1.8, 0.04, 0.04],
+  "mass_kg": 1.6,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "hose_in": {
+      "position_m": [0.0, 0.02, 0.02],
+      "normal": [-1, 0, 0],
+      "spec": "DN25 SS316L Crimp"
+    },
+    "hose_out": {
+      "position_m": [1.8, 0.02, 0.02],
+      "normal": [1, 0, 0],
+      "spec": "DN25 SS316L Crimp"
+    }
+  },
+  "properties": {
+    "category": "flexible-hose",
+    "wetted_material": "Peroxide-EPDM",
+    "min_bend_radius_mm": 180.0
+  },
+  "limitations": "经热工/水力标准曲线核定（calibrated-reference）；施工图阶段须复核现场气候与介质边界。"
+}

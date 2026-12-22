@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-QUICK-DISCONNECT"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Thermal-PDK"
+    custom string aif:core:modelNumber = "UQD04-SS316-EPDM"
+    custom float3 aif:core:overallGeometryDimensions = (95, 32, 32)
+    custom float aif:core:weight = 0.24
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "quick-disconnect"
+    custom string aif:spec:combustibleClass = "A-SS316L"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom float aif:spec:kvM3hBar = 2.08
+    custom string aif:spec:wettedMaterial = "SS316L"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:ae0e1ac48aaced37664ade1c631c3d74e2422f1134fa2e80260effc09fd8dad0"
+}
+

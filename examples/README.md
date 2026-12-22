@@ -8,16 +8,23 @@
 
 ### 1. AIDC 主线与跨专业签核算例
 
-| 路径                           | 用途                                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------------------- |
-| `nvidia-gb300-ai-factory/`     | 面向液冷超节点 AI Factory 的 OCP 合规审查、厂商公开资料 PDK 实例化与跨专业交付基准    |
-| `aidc-6domain-signoff/`        | 供电、暖通、空间、控制、瞬态与生命周期六大 PV 域联合校核及 `.txdeck` 不可变签核封存   |
-| `aidc-sysda-synthesis/`        | 基于 `aidc.intent.json` 的快循环帕累托 P&R 综合与慢循环多灰盒故障穿越签核             |
-| `aidc-judge-benchmarks/`       | 严格派生（`strict-derived`）防自报审计、企业单调阈值覆盖与五维工程估值基准算例集      |
-| `datacenter-reference-design/` | 模块化数据中心多专业参考设计（108 张同源工程图页、三维场景、IFC 协调与 FWS 水力提取） |
-| `datacenter-hybrid-unit/`      | A/B 配电、风液混合冷却工况与 W 型楼承板概念单元                                       |
-| `domain-rc/`                   | 六域规则检查（ERC / FRC / TRC / SRC / CRC / LRC）与派生设备 BOM 独立验证用例          |
-| `tray-hotswap-multiphysics/`   | 液冷计算托盘带电热插拔盲插快换接头的多物理场瞬态耦合算例                              |
+| 路径                           | 用途                                                                                                                                                       |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nvidia-gb300-ai-factory/`     | 面向液冷超节点 AI Factory 的 OCP 合规审查、厂商公开资料 PDK 实例化与跨专业交付基准                                                                         |
+| `aidc-6domain-signoff/`        | 供电、暖通、空间、控制、瞬态与生命周期六大 PV 域联合校核及 `.txdeck` 不可变签核封存                                                                        |
+| `aidc-shell-core/`             | 数据中心 Shell 三层资产（美术 / B-rep+公差链 / L0–L3 仿真）、SimReady AIF、IFC4+OCCT 与 10 类结构围护/辅材/耐火闭环                                        |
+| `aidc-power-substation/`       | 10kV 变配电接入、油浸/干式主变、隔油槽/卵石层、UFES 灭弧、异形铜排/线缆桥架与 800V DC GPU 脉冲的电力域全链路闭环                                           |
+| `aidc-thermal-cooling/`        | 直接芯片微通道冷板、UQD、18U 歧管、CDU、绝热干冷器与 CRAH 的风液混合闭环（CoolProp + pandapipes + MOC + NGSolve + OpenFOAM）                               |
+| `aidc-container-iso40/`        | ISO 40ft 高箱模块化 SimReady Shell（`netgen.occ` 真 B-rep 同步产出 `.step` + 高保真 OpenUSD + 零报错 IFC4X3），可复用给液冷、配电与储能内构                |
+| `aidc-container-wide/`         | 12.2m × 3.2m × 3.4m 加宽预制方舱模块化 SimReady Shell（`netgen.occ` 真 B-rep 同步产出 `.step` + 架空静压箱与剖切变体），可复用给液冷、风冷与巴拿马电源内构 |
+| `aidc-fire-lightning/`         | AIDC 气体灭火（七氟丙烷/全氟己酮浓度与泄压面积）、SPD 三级浪涌能量配合与 IEEE 80 / GB/T 50065 接地网跨步/接触电压闭环算例                                  |
+| `steel-hall-simready-shell/`   | 36 m × 24 m × 9 m 单层双坡门式刚架钢结构厂房 SimReady OpenUSD Shell（真型钢水密网格、PBR、Physics、AIF、IFC4X3 与实件 BOM）                                |
+| `aidc-sysda-synthesis/`        | 基于 `aidc.intent.json` 的快循环帕累托 P&R 综合与慢循环多灰盒故障穿越签核                                                                                  |
+| `aidc-judge-benchmarks/`       | 多尺度 AIDC 六域约束校验、企业单调阈值覆盖与五维工程估值基准算例集                                                                                         |
+| `datacenter-reference-design/` | 模块化数据中心多专业参考设计（108 张同源工程图页、三维场景、IFC 协调与 FWS 水力提取）                                                                      |
+| `datacenter-hybrid-unit/`      | A/B 配电、风液混合冷却工况与 W 型楼承板概念单元                                                                                                            |
+| `domain-rc/`                   | 六域规则检查（ERC / FRC / TRC / SRC / CRC / LRC）与派生设备 BOM 独立验证用例                                                                               |
+| `tray-hotswap-multiphysics/`   | 液冷计算托盘带电热插拔盲插快换接头的多物理场瞬态耦合算例                                                                                                   |
 
 ### 2. 暖通物理与同源出图回归基线
 

@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Cooling-CRAH"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Vertiv"
+    custom string aif:core:modelNumber = "Liebert-CW-300"
+    custom float3 aif:core:overallGeometryDimensions = (2960, 1120, 2540)
+    custom float aif:core:weight = 1260
+    custom string aif:spec:airflowDirection = "Downflow"
+    custom string aif:spec:controller = "Liebert iCOM"
+    custom int aif:spec:ecFans = 3
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:libertyModel = "vertiv-liebert-cw-300kw-crah"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:c10b7c2fe2ace71883ce1ddbc68201be61f5b0ee04659db485cb9f188a33659a"
+}
+

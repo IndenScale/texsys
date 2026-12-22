@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Thermal-PDK",
+  "model_number": "CT-CL-2800KW-SS304",
+  "basis": "CTI STD-201 闭式冷却塔湿球逼近与漂水浓缩规范",
+  "envelope_m": [4.2, 3.0, 3.8],
+  "mass_kg": 5400.0,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "cws_in": {
+      "position_m": [0.0, 1.5, 2.2],
+      "normal": [-1, 0, 0],
+      "spec": "DN200 Flange"
+    },
+    "cws_out": {
+      "position_m": [0.0, 1.5, 0.6],
+      "normal": [-1, 0, 0],
+      "spec": "DN200 Flange"
+    }
+  },
+  "properties": {
+    "category": "cooling-tower",
+    "wetted_material": "SS304",
+    "rated_kw": 2800.0
+  },
+  "limitations": "经热工/水力标准曲线核定（calibrated-reference）；施工图阶段须复核现场气候与介质边界。"
+}

@@ -1,0 +1,29 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-BUSBAR"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Electrical-PDK"
+    custom string aif:core:modelNumber = "CU-TMY-3X100X10-Z"
+    custom float3 aif:core:overallGeometryDimensions = (1200, 240, 160)
+    custom float aif:core:weight = 38.4
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:category = "busbar"
+    custom string aif:spec:combustibleClass = "A-Cu-UL94V0Sleeve"
+    custom float aif:spec:crossSectionMm2 = 1000
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2
+    custom string aif:spec:libertyModel = "shaped-cu-busbar-2500a"
+    custom string aif:spec:material = "T2-Copper-AgPlated"
+    custom float aif:spec:maxTempRiseK = 65
+    custom float aif:spec:ratedA = 2500
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:bb27b6ef3abfd6f78c722d1a554e1068a368a36540df314db32b6321322e3018"
+}
+

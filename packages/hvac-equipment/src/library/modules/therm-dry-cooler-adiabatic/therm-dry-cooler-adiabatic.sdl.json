@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "root": "ThermDryCoolerAdiabatic",
+  "components": {
+    "ThermDryCoolerAdiabatic": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "fws_in": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "fws_out": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "makeup_water": {
+          "direction": "in",
+          "kind": "water",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 4200.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格"
+          }
+        }
+      }
+    }
+  }
+}

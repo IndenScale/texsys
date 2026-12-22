@@ -21,7 +21,7 @@ from texsys.module_package import MODULE_MANIFEST, read_module_manifest
 
 
 LIBERTY_SCHEMA_VERSION = 1
-VALID_LIBERTY_STATES = {"known", "calibrated-reference", "assumed"}
+VALID_LIBERTY_STATES = {"known", "calibrated-reference", "assumed", "uncalibrated-reference"}
 
 
 class PdkError(ValueError):
@@ -386,11 +386,92 @@ class PdkModule:
   fsm: Any | None = None
   control_graph: dict[str, Any] | None = None
   mpc: Any | None = None
+  visual_path: Path | None = None
+  engineering_geometry: dict[str, Any] | None = None
+  simulation: dict[str, Any] | None = None
+
+  @property
+  def source_trust(self) -> str:
+    spec = self.specification or {}
+    if isinstance(spec.get("source_trust"), str) and spec["source_trust"].strip():
+      return str(spec["source_trust"]).strip()
+    if spec.get("state") == "uncalibrated-reference" or spec.get("calibration_status") == "uncalibrated_reference":
+      return "external-simready-uncalibrated"
+    return "pdk-calibrated"
+
+  def strict_qualification_issues(self) -> list[dict[str, str]]:
+    """Return missing engineering_brep / calibration blockers preventing strict-derived admission."""
+    issues: list[dict[str, str]] = []
+    spec = self.specification or {}
+    assets = self.manifest.get("assets", {})
+
+    geom_asset = assets.get("geometry")
+    if isinstance(geom_asset, dict):
+      geom_file = (self.module_dir / geom_asset["path"]).resolve()
+      if geom_file.is_file():
+        try:
+          from pxr import Usd
+          stage = Usd.Stage.Open(str(geom_file))
+          root = stage.GetDefaultPrim()
+          if not root or not root.IsValid():
+            root = stage.GetPrimAtPath("/Module")
+          if root and root.IsValid():
+            rep_attr = root.GetAttribute("texsys:representation")
+            eng_attr = root.GetAttribute("texsys:engineeringValid")
+            cal_attr = root.GetAttribute("texsys:calibrationStatus")
+            rep_val = rep_attr.Get() if rep_attr and rep_attr.IsValid() else None
+            eng_val = eng_attr.Get() if eng_attr and eng_attr.IsValid() else None
+            cal_val = cal_attr.Get() if cal_attr and cal_attr.IsValid() else None
+            if rep_val == "promo_mesh" or eng_val is False or cal_val == "uncalibrated_reference":
+              issues.append({
+                "code": "MISSING-ENGINEERING-BREP",
+                "message": "Module geometry asset is tagged promo_mesh / engineeringValid=false; calibrated engineering_brep is required.",
+              })
+        except Exception:
+          pass
+
+    is_uncalibrated = (
+      self.source_trust == "external-simready-uncalibrated"
+      or spec.get("state") == "uncalibrated-reference"
+      or spec.get("calibration_status") == "uncalibrated_reference"
+    )
+    if is_uncalibrated:
+      issues.append({
+        "code": "TRUST-SIMREADY-UNCALIBRATED-001",
+        "message": (
+          "External SimReady import is in uncalibrated-reference state; calibrate specification, "
+          "engineering_brep, and .lib before strict-derived signoff."
+        ),
+      })
+      has_eng_brep = (
+        isinstance(self.engineering_geometry, dict)
+        and self.engineering_geometry.get("representation") == "engineering_brep"
+      )
+      if not has_eng_brep and not any(item["code"] == "MISSING-ENGINEERING-BREP" for item in issues):
+        issues.append({
+          "code": "MISSING-ENGINEERING-BREP",
+          "message": "Uncalibrated SimReady import lacks calibrated engineering_brep geometry.",
+        })
+      if self.liberty is None or self.liberty.state not in {"known", "calibrated-reference"}:
+        issues.append({
+          "code": "MISSING-CALIBRATED-LIBERTY",
+          "message": "Uncalibrated SimReady import lacks a calibrated Liberty (.lib) operating envelope.",
+        })
+    elif self.liberty is not None and self.liberty.state == "uncalibrated-reference":
+      issues.append({
+        "code": "MISSING-CALIBRATED-LIBERTY",
+        "message": "Liberty (.lib) performance table is in uncalibrated-reference state.",
+      })
+
+    return issues
 
   @property
   def views(self) -> dict[str, bool]:
     assets = self.manifest.get("assets", {})
     kinds = {a["kind"] for a in assets.values()}
+    has_visual = self.visual_path is not None
+    has_eng_geom = self.engineering_geometry is not None and "geometry" in kinds
+    has_sim = self.simulation is not None
     return {
       "lef": "geometry" in kinds and "specification" in kinds,
       "symbol": "symbol" in kinds,
@@ -400,6 +481,10 @@ class PdkModule:
       "fsm": self.fsm is not None,
       "control_graph": self.control_graph is not None,
       "mpc": self.mpc is not None,
+      "visual": has_visual,
+      "engineering_geometry": has_eng_geom,
+      "simulation": has_sim,
+      "three_tier_complete": has_visual and has_eng_geom and has_sim,
     }
 
   def summary(self) -> dict[str, Any]:
@@ -415,6 +500,9 @@ class PdkModule:
       "fmu_path": str(self.fmu_path) if self.fmu_path else None,
       "fsm_model": self.fsm.model if self.fsm is not None else None,
       "mpc_model": self.mpc.model if self.mpc is not None else None,
+      "source_trust": self.source_trust,
+      "strict_qualified": len(qual_issues := self.strict_qualification_issues()) == 0,
+      "qualification_issues": qual_issues,
       "digests": dict(self.digests),
     }
 
@@ -447,6 +535,9 @@ def load_pdk_module(module_dir: Path) -> PdkModule:
   fsm: Any | None = None
   control_graph: dict[str, Any] | None = None
   mpc: Any | None = None
+  visual_path: Path | None = None
+  engineering_geometry: dict[str, Any] | None = None
+  simulation: dict[str, Any] | None = None
 
   for key, asset in sorted(manifest.get("assets", {}).items()):
     asset_file = (folder / asset["path"]).resolve()
@@ -460,6 +551,12 @@ def load_pdk_module(module_dir: Path) -> PdkModule:
       liberty = load_liberty_table(asset_file)
     elif kind == "fmu":
       fmu_path = asset_file
+    elif kind == "visual":
+      visual_path = asset_file
+    elif kind == "engineering-geometry":
+      engineering_geometry = _load_json(asset_file.read_text(encoding="utf-8"))
+    elif kind == "simulation":
+      simulation = _load_json(asset_file.read_text(encoding="utf-8"))
     elif kind == "fsm":
       from texsys.fsm import FsmError, load_fsm_spec
       try:
@@ -490,4 +587,7 @@ def load_pdk_module(module_dir: Path) -> PdkModule:
     fsm=fsm,
     control_graph=control_graph,
     mpc=mpc,
+    visual_path=visual_path,
+    engineering_geometry=engineering_geometry,
+    simulation=simulation,
   )

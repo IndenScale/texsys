@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Network-Switch"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "NVIDIA"
+    custom string aif:core:modelNumber = "SN5600"
+    custom float3 aif:core:overallGeometryDimensions = (438, 720, 88)
+    custom float aif:core:weight = 23.5
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:libertyModel = "nvidia-sn5600-64x800g-2u"
+    custom int aif:spec:ports800g = 64
+    custom int aif:spec:rackUnits = 2
+    custom float aif:spec:switchingCapacityTbps = 51.2
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:684f1dda384f14ad690fbae8f494ee419b98ac266351c3024a353d913e4a7f54"
+}
+

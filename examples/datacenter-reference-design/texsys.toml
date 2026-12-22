@@ -16,6 +16,11 @@ using = "dcr:ifc-coordination"
 profile = "coordination"
 output = "build/ifc/aidc-coordination.ifc"
 
+[build.targets.simready-coordination]
+using = "dcr:simready-coordination"
+profile = "coordination"
+output = "build/simready/aidc-coordination.usda"
+
 [dependencies]
 datacenter-reference = { path = "../../packages/datacenter-reference", version = "0.32.0" }
 diagram = { path = "../../packages/diagram", version = "0.2.0" }

@@ -1,0 +1,32 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "OCP-DCF-Busway"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Schneider Electric"
+    custom string aif:core:modelNumber = "Canalis-KTC-1600A-Cu-3LNPE"
+    custom float3 aif:core:overallGeometryDimensions = (3000, 244, 164)
+    custom float aif:core:weight = 105
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:combustibleClass = "A-NonFlameSpread"
+    custom string aif:spec:conductorMaterial = "Copper (Cu)"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2
+    custom float aif:spec:icw1sKa = 65
+    custom float aif:spec:ipkKa = 143
+    custom string aif:spec:libertyModel = "schneider-canalis-ktc1600-cu"
+    custom string aif:spec:polarity = "3L + N + PE"
+    custom float aif:spec:r20MohmPerM = 0.024
+    custom float aif:spec:r135cMohmPerM = 0.029
+    custom float aif:spec:x150hzMohmPerM = 0.015
+    custom float aif:spec:z1MohmPerM = 0.033
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:a498e46e57a49a8a0ebaf44ab9dae1307616ce334ba9c062766b7a2e71e58fee"
+}
+

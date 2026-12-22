@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ElecCableTrayLadder",
+  "components": {
+    "ElecCableTrayLadder": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "tray_in": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "tray_out": {
+          "direction": "out",
+          "kind": "ac-power",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "IEC 61537 / NEMA VE-1 / GB/T 21762 重型梯级电缆桥架最大填充率与跨距荷载规范",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 29.5,
+            "unit": "kg",
+            "state": "known",
+            "source": "IEC 61537 / NEMA VE-1 / GB/T 21762 重型梯级电缆桥架最大填充率与跨距荷载规范"
+          }
+        }
+      }
+    }
+  }
+}

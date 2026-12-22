@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.09, 0.14, 1.95],
+  "datum_ref": "DATUM-RACK-REAR-RAIL",
+  "parts": [
+    {
+      "id": "Supply_Header_Tube",
+      "role": "supply-header",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.09, 0.06, 1.95],
+      "color": [0.15, 0.45, 0.85]
+    },
+    {
+      "id": "Return_Header_Tube",
+      "role": "return-header",
+      "shape": "box",
+      "origin_m": [0.0, 0.08, 0.0],
+      "size_m": [0.09, 0.06, 1.95],
+      "color": [0.85, 0.24, 0.2]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Elastomeric-AntiCondensation-Wrap",
+      "role": "insulation",
+      "thickness_mm": 9.0,
+      "material": "ClosedCell-NBR",
+      "combustible_class": "B1"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "manifold-port-pitch",
+      "description": "18U BMQC port vertical pitch vs rack OU pitch",
+      "datum_ref": "DATUM-RACK-REAR-RAIL",
+      "contributors": [
+        {
+          "name": "Weld-Shrinkage",
+          "nominal_mm": 2.0,
+          "plus_mm": 0.9,
+          "minus_mm": 0.9,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted Z-bracket + BMQC float",
+        "plus_mm": 3.0,
+        "minus_mm": 3.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 6.0
+    }
+  ]
+}

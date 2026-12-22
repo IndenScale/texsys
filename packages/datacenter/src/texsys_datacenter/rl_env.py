@@ -178,6 +178,7 @@ class TexSysGymEnv:
     self._pnr_cache = {}
     self._step_idx = 0
     self._episode_done = False
+    self._episode_trace_steps = []
 
     obstacles = self._pnr.parse_obstacles(list(self._scenario.obstacles))
     self._intent = self._synthesis.AidcSynthesisIntent(
@@ -514,18 +515,57 @@ class TexSysGymEnv:
     self._prev_hard_gate_rate = float(res["hard_gate_pass_rate"])
     self._prev_status = status
 
+    if not hasattr(self, "_episode_trace_steps"):
+      self._episode_trace_steps: list[dict[str, Any]] = []
+    self._episode_trace_steps.append({
+      "step_idx": self._step_idx, "params": dict(parsed), "status": status,
+      "unsat_count": unsat_count,
+      "unsat_rules": [str(u.get("rule", "")) for u in (res.get("unsat_core") or []) if isinstance(u, dict)],
+      "valuation_score_100": float(res["valuation_score_100"]),
+      "hard_gate_pass_rate": float(res["hard_gate_pass_rate"]),
+      "reward": reward,
+    })
+
     terminated = (status in {"error", "indeterminate"}) or (self.terminate_on_pass and status == "pass")
     truncated = (not terminated) and (self._step_idx >= self.max_steps)
     self._episode_done = terminated or truncated
 
     obs = self._build_observation()
-    info = {
-      **res,
-      "unsat_reduction": unsat_reduction,
-      "step_idx": self._step_idx,
-      "split": self._scenario.split,
-    }
+    info = {**res, "unsat_reduction": unsat_reduction, "step_idx": self._step_idx, "split": self._scenario.split}
     return obs, reward, terminated, truncated, info
+
+  def export_pyramid_trace(self) -> dict[str, Any]:
+    """PB-10: Export recorded RL rollout steps as a validated PyramidSpaceTrace v1 payload."""
+    from texsys.evidence import canonical_digest  # noqa: PLC0415
+
+    steps = list(getattr(self, "_episode_trace_steps", []))
+    proj = self._scenario.project_name if self._scenario else "rl-episode"
+    candidates, evaluations, prev_cid = [], {}, None
+    for st in steps:
+      cid = f"step_{st['step_idx']:02d}"
+      digest = canonical_digest({"project": proj, "step": st["step_idx"], "params": st["params"]})
+      passed = st["status"] == "pass"
+      candidates.append({
+        "candidate_id": cid, "step_idx": st["step_idx"], "parent_candidate_id": prev_cid,
+        "input_digest": digest, "params": st["params"], "all_scenarios_pass": passed, "pareto_optimal": passed,
+        "edit_diff": {"summary": f"RL action step {st['step_idx']}"},
+      })
+      evaluations[cid] = {
+        "S0_rl_eval": {
+          "status": st["status"], "raw_tier_status": st["status"], "input_digest": digest,
+          "solver_evidence": {"valuation_score_100": st["valuation_score_100"], "reward": st["reward"]},
+          "diagnostics": [{"code": r, "severity": "error", "target": cid} for r in st["unsat_rules"] if r],
+          "frames": [], "unsat_core": [{"rule": r} for r in st["unsat_rules"] if r], "sensitivity_hints": [],
+        }
+      }
+      prev_cid = cid
+    return {
+      "schema_version": 1, "kind": "texsys.pyramid_space_trace", "project_name": proj,
+      "source_digest": canonical_digest({"project": proj, "steps": len(steps)}),
+      "scenarios": [{"scenario_id": "S0_rl_eval", "title": "TexSysGymEnv Dual-Loop Evaluation"}],
+      "candidates": candidates, "evaluations": evaluations,
+      "pareto_frontier": [c["candidate_id"] for c in candidates if c["pareto_optimal"]],
+    }
 
 
 

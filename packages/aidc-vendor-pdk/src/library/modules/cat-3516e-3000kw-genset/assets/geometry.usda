@@ -7,6 +7,9 @@
 
 def Xform "Module"
 {
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
     def Scope "Geometry"
     {
         def Cube "SubBaseBellyTank"
@@ -120,9 +123,9 @@ def Xform "Module"
         def Cylinder "RoofSilencerA"
         {
             uniform token axis = "X"
+            double height = 4.8
             color3f[] primvars:displayColor = [(0.32, 0.36, 0.41)]
-            double height = 4.8000
-            double radius = 0.4200
+            double radius = 0.42
             double3 xformOp:translate = (5.6, 0.78, 3.34)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
@@ -130,9 +133,9 @@ def Xform "Module"
         def Cylinder "RoofSilencerB"
         {
             uniform token axis = "X"
+            double height = 4.8
             color3f[] primvars:displayColor = [(0.32, 0.36, 0.41)]
-            double height = 4.8000
-            double radius = 0.4200
+            double radius = 0.42
             double3 xformOp:translate = (5.6, 1.66, 3.34)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
@@ -140,9 +143,9 @@ def Xform "Module"
         def Cylinder "ExhaustStackA"
         {
             uniform token axis = "Z"
+            double height = 0.6
             color3f[] primvars:displayColor = [(0.48, 0.52, 0.58)]
-            double height = 0.6000
-            double radius = 0.2100
+            double radius = 0.21
             double3 xformOp:translate = (8.2, 0.78, 3.65)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
@@ -150,9 +153,9 @@ def Xform "Module"
         def Cylinder "ExhaustStackB"
         {
             uniform token axis = "Z"
+            double height = 0.6
             color3f[] primvars:displayColor = [(0.48, 0.52, 0.58)]
-            double height = 0.6000
-            double radius = 0.2100
+            double radius = 0.21
             double3 xformOp:translate = (8.2, 1.66, 3.65)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
@@ -210,3 +213,4 @@ def Xform "Module"
         }
     }
 }
+

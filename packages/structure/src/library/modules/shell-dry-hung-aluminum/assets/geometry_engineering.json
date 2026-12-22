@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [1.2, 0.18, 3.6],
+  "datum_ref": "BUILDING-PERIMETER-GRID",
+  "parts": [
+    {
+      "id": "RockwoolInsulation",
+      "role": "fireproof-insulation",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [1.2, 0.08, 3.6],
+      "color": [0.74, 0.68, 0.42]
+    },
+    {
+      "id": "GalvanizedMullion",
+      "role": "subframe-steel",
+      "shape": "box",
+      "origin_m": [0.56, 0.08, 0.0],
+      "size_m": [0.08, 0.08, 3.6],
+      "color": [0.55, 0.6, 0.65]
+    },
+    {
+      "id": "AluminumCladdingPanel",
+      "role": "aluminum-panel",
+      "shape": "box",
+      "origin_m": [0.0, 0.177, 0.0],
+      "size_m": [1.2, 0.003, 3.6],
+      "color": [0.82, 0.85, 0.88]
+    }
+  ],
+  "layers": [
+    {
+      "name": "A 级憎水防火岩棉保温层",
+      "role": "fireproof-insulation",
+      "thickness_mm": 80.0,
+      "material": "Mineral-Rockwool",
+      "combustible_class": "A",
+      "density_kg_m3": 120.0
+    },
+    {
+      "name": "镀锌方钢龙骨与空气空腔",
+      "role": "subframe-cavity",
+      "thickness_mm": 97.0,
+      "material": "Q235B-Galv",
+      "combustible_class": "A",
+      "density_kg_m3": 7850.0
+    },
+    {
+      "name": "氟碳喷涂 3003-H24 铝单板",
+      "role": "cladding-panel",
+      "thickness_mm": 3.0,
+      "material": "AA3003-H24",
+      "combustible_class": "A",
+      "density_kg_m3": 2730.0
+    }
+  ],
+  "tolerances": [
+    {
+      "name": "主体结构外缘垂直偏差",
+      "nominal_mm": 0.0,
+      "plus_mm": 12.0,
+      "minus_mm": 12.0,
+      "category": "civil"
+    },
+    {
+      "name": "转接角码长圆孔可调量",
+      "nominal_mm": 0.0,
+      "plus_mm": 25.0,
+      "minus_mm": 25.0,
+      "category": "compensation"
+    }
+  ]
+}

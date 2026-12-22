@@ -310,8 +310,45 @@ def compile_and_verify_derived_design(
   policy_warnings: list[dict[str, Any]] = []
   attestations = external_solver_bundles or {}
 
+  for role, mod in sorted(pdk_modules.items()):
+    qual_fn = getattr(mod, "strict_qualification_issues", None)
+    qual_issues = qual_fn() if callable(qual_fn) else []
+    if qual_issues:
+      src_trust = getattr(mod, "source_trust", "external-simready-uncalibrated")
+      manifest.record(
+        f"pdk.{role}.qualification",
+        "uncalibrated",
+        producer=f"pdk-trust-audit:{src_trust}",
+        upstream_digests=[pdk_digest],
+        trust_level="self-reported",
+      )
+      for issue in qual_issues:
+        entry = {
+          "rule": "TRUST-SIMREADY-UNCALIBRATED-001",
+          "domain": "TRUST",
+          "target": f"pdk.{role}",
+          "code": issue["code"],
+          "message": issue["message"],
+        }
+        if strict_derived:
+          trust_violations.append(entry)
+        else:
+          policy_warnings.append(entry)
+
   # 2. 3D BVH geometry extraction & collision audit
-  primitives = _build_primitives_from_design(design_doc, base_dir=base_dir)
+  try:
+    primitives = _build_primitives_from_design(design_doc, base_dir=base_dir)
+  except ValueError as exc:
+    if "BREP-PROVENANCE-MISMATCH" in str(exc):
+      trust_violations.append({
+        "rule": "BREP-PROVENANCE-MISMATCH",
+        "domain": "TRUST",
+        "target": str(design_doc.get("usd_scene") or "geometry_3d"),
+        "message": str(exc),
+      })
+      primitives = []
+    else:
+      raise
   bvh = BvhIndex(primitives)
   collisions_3d = bvh.query_collisions(
     min_clearance_m=float(design_doc.get("min_3d_clearance_m", 0.0)),

@@ -5,7 +5,7 @@
 | 基准工程                                                             |  规模  | 核心考察能力                                                           |
 | :------------------------------------------------------------------- | :----: | :--------------------------------------------------------------------- |
 | [s1-2mw-brownfield-hybrid](s1-2mw-brownfield-hybrid/README.md)       |  2 MW  | 存量改造立柱障碍、旋转门扇扫掠净空、圆管 BVH 碰撞、棕地承重            |
-| [s2-10mw-liquid-superpod](s2-10mw-liquid-superpod/README.md)         | 10 MW  | 铜光互连悬崖、800VDC 配电、多环路加压水力、JEDEC 热点与防自报强派生    |
+| [s2-10mw-liquid-superpod](s2-10mw-liquid-superpod/README.md)         | 10 MW  | 铜光互连悬崖、800VDC 配电、多环路加压水力、JEDEC 热点与六域派生校验    |
 | [s3-40mw-multifloor-building](s3-40mw-multifloor-building/README.md) | 40 MW  | 多层跨层竖井、三维管综 BVH、复杂环网潮流短路与 8760h 动态能耗          |
 | [s4-100mw-campus-phased](s4-100mw-campus-phased/README.md)           | 100 MW | 多栋园区级大规模计算、多气候区 WUE/PUE、演进弹性与设计院零代码私有插槽 |
 

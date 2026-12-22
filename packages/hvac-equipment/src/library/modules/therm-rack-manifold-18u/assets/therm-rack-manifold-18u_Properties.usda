@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-RACK-MANIFOLD"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Thermal-PDK"
+    custom string aif:core:modelNumber = "MAN-18U-SS316L-DN40"
+    custom float3 aif:core:overallGeometryDimensions = (90, 140, 1950)
+    custom float aif:core:weight = 18.5
+    custom int aif:spec:ancillaryCount = 1
+    custom int aif:spec:branchCount = 18
+    custom string aif:spec:category = "rack-manifold"
+    custom string aif:spec:combustibleClass = "A-SS316L"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1.5
+    custom string aif:spec:wettedMaterial = "SS316L"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:cda3edffc0257962c233b78bd88626fbb3f5ee3d498a34a62f50afc43baf21b7"
+}
+

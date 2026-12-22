@@ -10,6 +10,10 @@
 | **texsys CLI**       | 在终端或 CI 中运行相同的模型检查、依赖锁定、按目标构建和工程校核。               |
 | **SDL 与工程能力包** | 用声明式模型描述对象、端口和连接；通过锁定的能力包引入专业规则、计算和出图能力。 |
 
+## 智算中心工程与智能体评测
+
+从[供配电](examples/aidc-power-substation/)、[风冷与液冷](examples/aidc-thermal-cooling/)和[消防防雷](examples/aidc-fire-lightning/)示例查看工程输入。要让智能体尝试设计或修改方案，可以从 [TexSys 的 11 项 Harbor 任务](benchmarks/harbor/)入手。独立的 [AIDC-Bench](https://github.com/IndenScale/aidc-bench) 用 8 项任务评估从选址到工程变更的决策。
+
 ## 快速开始
 
 准备 Git、uv 和 Node.js 24.9 或更高的 24.x（含 npm）。仓库使用 Python 3.12，uv 会按仓库配置选择版本。首次安装需要联网。从默认分支开始：

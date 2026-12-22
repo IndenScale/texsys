@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Power-Turbine"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Solar Turbines (Caterpillar)"
+    custom string aif:core:modelNumber = "SMT-130"
+    custom float3 aif:core:overallGeometryDimensions = (27740, 3050, 5750)
+    custom float aif:core:weight = 108500
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:combustibleClass = "A-Package"
+    custom string aif:spec:engine = "Titan 130"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2
+    custom float aif:spec:frequencyHz = 60
+    custom string aif:spec:fuel = "Natural Gas"
+    custom string aif:spec:libertyModel = "solar-smt130-16500kw-60hz"
+    custom float aif:spec:voltageKv = 13.8
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:05b992ba796f755ab005de60d69b7e946a477dab8665462ccb0863bd02938bc0"
+}
+

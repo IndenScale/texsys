@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "TRAY-LADDER-600X150-HDG",
+  "basis": "IEC 61537 / NEMA VE-1 / GB/T 21762 重型梯级电缆桥架最大填充率与跨距荷载规范",
+  "envelope_m": [3.0, 0.6, 0.15],
+  "mass_kg": 29.5,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "tray_in": {
+      "position_m": [0.0, 0.3, 0.075],
+      "normal": [-1, 0, 0],
+      "spec": "Splice plate inlet"
+    },
+    "tray_out": {
+      "position_m": [3.0, 0.3, 0.075],
+      "normal": [1, 0, 0],
+      "spec": "Splice plate outlet"
+    }
+  },
+  "properties": {
+    "category": "cable-tray",
+    "usable_area_mm2": 84000.0,
+    "max_fill_ratio": 0.4
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

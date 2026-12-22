@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-DRY-COOLER"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Thermal-PDK"
+    custom string aif:core:modelNumber = "DC-ADB-2500KW-PG25"
+    custom float3 aif:core:overallGeometryDimensions = (6400, 2300, 2600)
+    custom float aif:core:weight = 4200
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "dry-cooler"
+    custom string aif:spec:combustibleClass = "A-GalvSteel"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom string aif:spec:libertyModel = "adiabatic-dry-cooler-2500kw"
+    custom float aif:spec:ratedKw = 2500
+    custom string aif:spec:wettedMaterial = "C12200-Copper"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:26505accba19a76a95273428d69b3eb3eaff1e38eabfb7b3c659fff369365bb0"
+}
+

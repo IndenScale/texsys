@@ -56,6 +56,36 @@ signoff_app = typer.Typer(
   no_args_is_help=True,
 )
 app.add_typer(signoff_app, name="signoff")
+shell_app = typer.Typer(
+  help="Building shell three-tier assets, SimReady AIF inspection, tolerance chains, IFC4, fire and structural checks.",
+  no_args_is_help=True,
+)
+app.add_typer(shell_app, name="shell")
+power_app = typer.Typer(
+  help="Power domain & electrical ancillaries (pandapower load flow/short-circuit, TCC, arc flash, OCCT/IFC4X3, SimReady).",
+  no_args_is_help=True,
+)
+app.add_typer(power_app, name="power")
+thermal_app = typer.Typer(
+  help="Thermal (air & liquid cooling) domain (CoolProp, pandapipes, MOC water-hammer, NGSolve coldplate FEM, OpenFOAM 3D CFD).",
+  no_args_is_help=True,
+)
+app.add_typer(thermal_app, name="thermal")
+simready_app = typer.Typer(
+  help="SimReady OpenUSD interoperability (SSOT PDK projection, controlled import, whole-station export).",
+  no_args_is_help=True,
+)
+app.add_typer(simready_app, name="simready")
+fire_lightning_app = typer.Typer(
+  help="Gas fire suppression (HFC-227ea/FK-5-1-12), SPD surge coordination, and IEEE 80 grounding grid checks.",
+  no_args_is_help=True,
+)
+app.add_typer(fire_lightning_app, name="fire-lightning")
+seismic_nvh_app = typer.Typer(
+  help="3g transport shock, seismic response spectrum, vibration/acoustic NVH, and NGSolve L3 corner-casting FEM.",
+  no_args_is_help=True,
+)
+app.add_typer(seismic_nvh_app, name="seismic-nvh")
 
 PathOption = Annotated[
   Path,
@@ -819,12 +849,55 @@ def pex_extract_command(
     bool,
     typer.Option("--scene", help="Also generate a 3D OpenUSD (.usda) scene matching PEX prim_paths."),
   ] = False,
+  back_annotate: Annotated[
+    bool,
+    typer.Option("--back-annotate", help="Run PB-05 full-loop Crane TP-410 & electrical proximity/eddy PEX back-annotation."),
+  ] = False,
+  trace: Annotated[
+    Path | None,
+    typer.Option("--trace", help="Optional *.pyrtrace.json path for --back-annotate."),
+  ] = None,
+  candidate: Annotated[
+    str | None,
+    typer.Option("--candidate", help="Candidate ID for --back-annotate (default: first candidate)."),
+  ] = None,
   json_output: Annotated[
     bool,
     typer.Option("--json", help="Emit structured JSON output."),
   ] = False,
 ) -> None:
   """Extract physical parasitics from spatial routing geometry, run LVS/budget checks, and refresh diagnostics & overlay."""
+  if back_annotate:
+    from texsys.providers import load_synthesis_provider
+    from texsys.pyramid_trace import explore_pyramid_space, load_pyramid_trace
+
+    synth_provider = load_synthesis_provider("datacenter")
+    run_full_loop_pex = synth_provider.run_full_loop_pex
+
+    if trace is not None:
+      tr = load_pyramid_trace(trace)
+    else:
+      root_dir = path.expanduser().resolve()
+      traces = sorted((root_dir / "build").glob("*.pyrtrace.json")) if (root_dir / "build").is_dir() else []
+      tr = load_pyramid_trace(traces[0]) if traces else explore_pyramid_space({"project_name": root_dir.name})
+    cand_obj = next((c for c in tr["candidates"] if c["candidate_id"] == candidate), tr["candidates"][0])
+    pex_res = run_full_loop_pex(
+      routes=cand_obj["routes"],
+      phase_spacing_mm=float(cand_obj.get("params", {}).get("busbar_phase_spacing_mm", 13.0)),
+    )
+    if json_output:
+      typer.echo(json.dumps({"candidate_id": cand_obj["candidate_id"], "pex": pex_res}, ensure_ascii=False, indent=2))
+    else:
+      s = pex_res["summary"]
+      typer.echo(
+        f"PEX back-annotate [{cand_obj['candidate_id']}]: status={pex_res['status']} "
+        f"dp={s['total_hydraulic_dp_kpa']} kPa hotspot={s['max_busbar_hotspot_c']} C "
+        f"chf={s['min_coldplate_chf_margin']}"
+      )
+    if pex_res["status"] != "pass":
+      raise typer.Exit(code=1)
+    return
+
   from texsys.diagnostics import collect_project_diagnostics, write_build_diagnostics
   from texsys.pex import extract_pex
   from texsys.pex_overlay import build_field_overlay, generate_pex_scene_usda
@@ -1491,6 +1564,62 @@ def scene_replay_command(
   typer.echo(f"[replay] {result['frame_count']} frames @ {result['fps']} fps -> {result['output_path']} ({result['bytes']} bytes)")
 
 
+@scene_app.command("open")
+def scene_open_command(
+  usd_path: Annotated[Path, typer.Argument(help="Path to an OpenUSD (.usda/.usd) scene or SimReady asset.")],
+  vtu: Annotated[Path | None, typer.Option("--vtu", help="Optional NGSolve/VTK (.vtu) simulation heatmap file.")] = None,
+  field_map: Annotated[Path | None, typer.Option("--field-map", help="Optional JSON mapping of simulation fields to 3D entity targets.")] = None,
+  mapping_mode: Annotated[str, typer.Option("--mapping-mode", help="Heatmap mapping mode: in_situ | slice | both.")] = "in_situ",
+  preset: Annotated[str, typer.Option("--preset", help="Initial visual preset: mixed | cutaway | hero | clay.")] = "mixed",
+  headless_render: Annotated[Path | None, typer.Option("--headless-render", help="Render PNG headlessly instead of opening GUI.")] = None,
+) -> None:
+  """Open a TexSys SimReady USD scene + optional .vtu heatmap in Blender with the TexSys N-Panel controls."""
+  import shutil
+  import subprocess
+
+  blender_bin = (
+    shutil.which("blender")
+    or ("/opt/homebrew/bin/blender" if Path("/opt/homebrew/bin/blender").is_file() else None)
+    or ("/Applications/Blender.app/Contents/MacOS/Blender" if Path("/Applications/Blender.app/Contents/MacOS/Blender").is_file() else None)
+  )
+  if blender_bin is None:
+    _print_error(ProjectError("Blender executable not found in PATH, /opt/homebrew/bin/blender, or /Applications/Blender.app."), code=2)
+    return
+
+  addon_script = Path(__file__).resolve().parents[2] / "tools" / "blender_texsys_addon.py"
+  if not addon_script.is_file():
+    _print_error(ProjectError(f"Blender TexSys add-on script not found: {addon_script}"), code=2)
+    return
+
+  cmd = [blender_bin]
+  if headless_render is not None:
+    cmd.append("--background")
+  cmd.extend(
+    [
+      "--python",
+      str(addon_script),
+      "--",
+      "--usd",
+      str(usd_path.expanduser().resolve()),
+      "--preset",
+      preset,
+      "--mapping-mode",
+      mapping_mode,
+    ]
+  )
+  if vtu is not None:
+    cmd.extend(["--vtu", str(vtu.expanduser().resolve())])
+  if field_map is not None:
+    cmd.extend(["--field-map", str(field_map.expanduser().resolve())])
+  if headless_render is not None:
+    cmd.extend(["--headless-render", str(headless_render.expanduser().resolve())])
+    res = subprocess.run(cmd, check=False)
+    raise typer.Exit(code=res.returncode)
+
+  subprocess.Popen(cmd)
+  typer.echo(f"Launched Blender ({blender_bin}) with TexSys N-Panel -> {usd_path}")
+
+
 @app.command("mcp")
 def mcp_command(
   path: PathOption = Path("."),
@@ -1893,6 +2022,760 @@ def judge_command(
     if report.get("review_md_path"):
       typer.echo(f"  review_md:   {report['review_md_path']}")
   _exit_for_status(report["verdict"])
+
+
+@shell_app.command("inspect")
+def shell_inspect_command(
+  module_dir: Annotated[Path, typer.Argument(help="Path to a PDK module directory containing module.toml.")],
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Inspect a three-tier Shell module (Visual / Engineering Geometry / L0-L3 Simulation)."""
+  from texsys.asset_tiers import inspect_three_tier_module
+
+  report = inspect_three_tier_module(module_dir)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] {report.get('name', module_dir.name)} "
+      f"(three_tier_complete={report.get('three_tier_complete')})"
+    )
+    for issue in report.get("issues", []):
+      typer.echo(f"  issue: {issue}")
+  _exit_for_status(report["status"])
+
+
+@shell_app.command("inspect-simready")
+def shell_inspect_simready_command(
+  usd_path: Annotated[Path, typer.Argument(help="Path to a SimReady / AIF OpenUSD (.usd/.usda/.usdc) asset.")],
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Inspect an OpenUSD asset for SimReady AIF (aif:core/aif:spec), payloads, and guide ConnectionPoints."""
+  from texsys.simready_adapter import inspect_simready_usd
+
+  report = inspect_simready_usd(usd_path)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] {report['path']} (aif_compliant={report['aif_compliant']}, "
+      f"payloads={len(report['payloads'])}, connection_points={len(report['connection_points'])})"
+    )
+    for issue in report.get("issues", []):
+      typer.echo(f"  issue: {issue}")
+  _exit_for_status(report["status"])
+
+
+@shell_app.command("check")
+def shell_check_command(
+  path: Annotated[Path, typer.Argument(help="Shell project root directory.")] = Path("."),
+  study: Annotated[str, typer.Option("--study", help="Project-relative path to shell.study.json.")] = "src/shell.study.json",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate a Shell engineering project (10 structural/envelope classes, fire, tolerances, B-rep clearance)."""
+  from texsys.providers import load_shell_provider
+
+  report = load_shell_provider().evaluate_shell_project(path, study_file=study)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['engineering_gate_status']}] shell check (L3={report['l3_fem_status']}, "
+      f"violations={len(report.get('violations', []))}, unresolved={len(report.get('unresolved', []))})"
+    )
+    for item in report.get("violations", []):
+      typer.echo(f"  [{item['rule']}] {item['target']}: {item['message']}")
+  _exit_for_status(report["engineering_gate_status"])
+
+
+@shell_app.command("build")
+def shell_build_command(
+  path: Annotated[Path, typer.Argument(help="Shell project root directory.")] = Path("."),
+  study: Annotated[str, typer.Option("--study", help="Project-relative path to shell.study.json.")] = "src/shell.study.json",
+  output: Annotated[str, typer.Option("--output", "-o", help="Project-relative build output directory.")] = "build/shell",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate and build Shell deliverables (report, BOM, IFC4+OCCT, visual/engineering USDs, FEM handoff)."""
+  from texsys.providers import load_shell_provider
+
+  report = load_shell_provider().build_shell_project(path, study_file=study, output_dir=output)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['engineering_gate_status']}] shell build (L3={report['l3_fem_status']}, "
+      f"ifc_express_valid={(report.get('ifc_validation') or {}).get('express_valid')})"
+    )
+    for key, rel in (report.get("artifacts") or {}).items():
+      typer.echo(f"  {key}: {rel}")
+  _exit_for_status(report["engineering_gate_status"])
+
+
+@shell_app.command("check-hall")
+def shell_check_hall_command(
+  path: Annotated[Path, typer.Argument(help="Steel hall project root directory.")] = Path("."),
+  spec: Annotated[str, typer.Option("--spec", help="Project-relative path to steel-hall.spec.json.")] = "src/steel-hall.spec.json",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate a parametric steel-frame hall (Pynite 3D portal frame, ISO 834 fire, purlins, crane, watertight meshes)."""
+  from texsys.providers import load_shell_provider
+
+  report = load_shell_provider().evaluate_steel_hall(path, spec_file=spec)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    bom_s = report.get("bom_summary") or {}
+    typer.echo(
+      f"[{report['status']}] steel-hall check (pieces={bom_s.get('field_pieces_excl_fasteners')}, "
+      f"skus={bom_s.get('unique_sku_count')}, steel_kg={bom_s.get('steel_mass_kg')})"
+    )
+    for item in report.get("violations", []):
+      typer.echo(f"  [{item['rule']}] {item['target']}: {item['message']}")
+    for item in report.get("unresolved", []):
+      typer.echo(f"  [unresolved] {item['target']}: {item['message']}")
+  _exit_for_status(report["status"])
+
+
+@shell_app.command("build-hall")
+def shell_build_hall_command(
+  path: Annotated[Path, typer.Argument(help="Steel hall project root directory.")] = Path("."),
+  spec: Annotated[str, typer.Option("--spec", help="Project-relative path to steel-hall.spec.json.")] = "src/steel-hall.spec.json",
+  output: Annotated[str, typer.Option("--output", "-o", help="Project-relative output directory.")] = "build/simready-shell",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Build a SimReady OpenUSD steel-frame hall Shell package (multi-layer USD, PBR, Physics, AIF, IFC4X3, BOM)."""
+  from texsys.providers import load_shell_provider
+
+  report = load_shell_provider().build_steel_hall_simready(path, spec_file=spec, output_dir=output)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    bom_s = report.get("bom_summary") or {}
+    typer.echo(
+      f"[{report['status']}] steel-hall build (pieces={bom_s.get('field_pieces_excl_fasteners')}, "
+      f"skus={bom_s.get('unique_sku_count')}, steel_kg={bom_s.get('steel_mass_kg')}, "
+      f"aif_compliant={(report.get('simready_inspection') or {}).get('aif_compliant')})"
+    )
+    for key, rel in (report.get("artifacts") or {}).items():
+      typer.echo(f"  {key}: {rel}")
+  _exit_for_status(report["status"])
+
+
+@shell_app.command("check-container")
+def shell_check_container_command(
+  path: Annotated[Path, typer.Argument(help="Modular container project root directory.")] = Path("."),
+  spec: Annotated[str, typer.Option("--spec", help="Project-relative path to container.spec.json.")] = "src/container.spec.json",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate a modular ISO 40ft or wide-body container Shell + pluggable fit-out (Pynite, ISO 834 fire, OCCT clash)."""
+  from texsys.providers import load_shell_provider
+
+  report = load_shell_provider().evaluate_container_shell(path, spec_file=spec)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    mass = report.get("mass_summary") or {}
+    typer.echo(
+      f"[{report['status']}] container check ({report.get('shell_preset')} + {report.get('fitout_profile')}, "
+      f"gross_kg={mass.get('gross_mass_kg')}, violations={len(report.get('violations', []))})"
+    )
+    for item in report.get("violations", []):
+      typer.echo(f"  [{item['rule']}] {item['target']}: {item['message']}")
+  _exit_for_status(report["status"])
+
+
+@shell_app.command("build-container")
+def shell_build_container_command(
+  path: Annotated[Path, typer.Argument(help="Modular container project root directory.")] = Path("."),
+  spec: Annotated[str, typer.Option("--spec", help="Project-relative path to container.spec.json.")] = "src/container.spec.json",
+  output: Annotated[str, typer.Option("--output", "-o", help="Project-relative output directory.")] = "build/container-simready",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Build a modular Container Shell + Fit-Out SimReady OpenUSD package (external/internal payloads, cutaway, IFC4X3, BOM)."""
+  from texsys.providers import load_shell_provider
+
+  report = load_shell_provider().build_container_shell_simready(path, spec_file=spec, output_dir=output)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] container build ({report.get('shell_preset')} + {report.get('fitout_profile')}, "
+      f"ifc_express_valid={(report.get('ifc_validation') or {}).get('express_valid')}, "
+      f"aif_compliant={(report.get('simready_inspection') or {}).get('aif_compliant')})"
+    )
+    for key, rel in (report.get("artifacts") or {}).items():
+      typer.echo(f"  {key}: {rel}")
+  _exit_for_status(report["status"])
+
+
+@power_app.command("inspect")
+def power_inspect_command(
+  module_dir: Annotated[Path, typer.Argument(help="Path to a PDK module directory containing module.toml.")],
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Inspect a three-tier electrical/power PDK module (Visual / Engineering Geometry / L0-L3 Simulation)."""
+  from texsys.asset_tiers import inspect_three_tier_module
+
+  report = inspect_three_tier_module(module_dir)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] {report.get('name', module_dir.name)} "
+      f"(three_tier_complete={report.get('three_tier_complete')})"
+    )
+    for issue in report.get("issues", []):
+      typer.echo(f"  issue: {issue}")
+  _exit_for_status(report["status"])
+
+
+@power_app.command("check")
+def power_check_command(
+  path: Annotated[Path, typer.Argument(help="Power project root directory.")] = Path("."),
+  study: Annotated[str, typer.Option("--study", help="Project-relative path to power.study.json.")] = "src/power.study.json",
+  l3_fem: Annotated[bool, typer.Option("--l3-fem/--no-l3-fem", help="Run NGSolve L3 coupled EM-thermal FEM solver.")] = True,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate an AIDC power & electrical ancillaries project (pandapower, TCC, arc flash, GPU pulse, OCCT clash, NGSolve L3 EM-FEM)."""
+  from texsys.providers import load_power_provider
+
+  report = load_power_provider().evaluate_power_project(path, study_file=study, run_l3_em_fem=l3_fem)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['engineering_gate_status']}] power check (L3_EM={report['l3_em_fem_status']}, "
+      f"violations={len(report.get('violations', []))}, unresolved={len(report.get('unresolved', []))})"
+    )
+    for item in report.get("violations", []):
+      typer.echo(f"  [{item['rule']}] {item['target']}: {item['message']}")
+  _exit_for_status(report["engineering_gate_status"])
+
+
+@power_app.command("build")
+def power_build_command(
+  path: Annotated[Path, typer.Argument(help="Power project root directory.")] = Path("."),
+  study: Annotated[str, typer.Option("--study", help="Project-relative path to power.study.json.")] = "src/power.study.json",
+  output: Annotated[str, typer.Option("--output", "-o", help="Project-relative build output directory.")] = "build/power",
+  l3_fem: Annotated[bool, typer.Option("--l3-fem/--no-l3-fem", help="Run NGSolve L3 coupled EM-thermal FEM solver.")] = True,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate and build Power Domain deliverables (report, BOM, IFC4X3+OCCT, SimReady USD, NGSolve L3 EM-FEM)."""
+  from texsys.providers import load_power_provider
+
+  report = load_power_provider().build_power_project(path, study_file=study, output_dir=output, run_l3_em_fem=l3_fem)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['engineering_gate_status']}] power build (L3_EM={report['l3_em_fem_status']}, "
+      f"ifc_express_valid={(report.get('ifc_validation') or {}).get('express_valid')})"
+    )
+    for key, rel in (report.get("artifacts") or {}).items():
+      typer.echo(f"  {key}: {rel}")
+  _exit_for_status(report["engineering_gate_status"])
+
+
+@thermal_app.command("inspect")
+def thermal_inspect_command(
+  module_dir: Annotated[Path, typer.Argument(help="Path to a thermal PDK module directory containing module.toml.")],
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Inspect a three-tier thermal/cooling PDK module."""
+  from texsys.asset_tiers import inspect_three_tier_module
+
+  report = inspect_three_tier_module(module_dir)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] {report.get('name', module_dir.name)} "
+      f"(three_tier_complete={report.get('three_tier_complete')})"
+    )
+    for issue in report.get("issues", []):
+      typer.echo(f"  issue: {issue}")
+  _exit_for_status(report["status"])
+
+
+@thermal_app.command("check")
+def thermal_check_command(
+  path: Annotated[Path, typer.Argument(help="Thermal project root directory.")] = Path("."),
+  study: Annotated[str, typer.Option("--study", help="Project-relative path to thermal.study.json.")] = "src/thermal.study.json",
+  l3_fem: Annotated[bool, typer.Option("--l3-fem/--no-l3-fem", help="Run NGSolve L3 coldplate CHT & thermal-stress FEM.")] = True,
+  l3_cfd: Annotated[bool, typer.Option("--l3-cfd/--no-l3-cfd", help="Run OpenFOAM L3 3D data-hall airflow CFD via Podman.")] = False,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate an AIDC air + liquid cooling study (CoolProp, pandapipes, MOC, OCCT, NGSolve, OpenFOAM)."""
+  from texsys.providers import load_thermal_provider
+
+  report = load_thermal_provider().evaluate_thermal_project(
+    path, study_file=study, run_l3_fem=l3_fem, run_l3_cfd=l3_cfd
+  )
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['engineering_gate_status']}] thermal check (L3_FEM={report['l3_fem_status']}, "
+      f"L3_CFD={report['l3_cfd_status']}, violations={len(report.get('violations', []))})"
+    )
+    for item in report.get("violations", []):
+      typer.echo(f"  [{item['rule']}] {item['target']}: {item['message']}")
+  _exit_for_status(report["engineering_gate_status"])
+
+
+@thermal_app.command("build")
+def thermal_build_command(
+  path: Annotated[Path, typer.Argument(help="Thermal project root directory.")] = Path("."),
+  study: Annotated[str, typer.Option("--study", help="Project-relative path to thermal.study.json.")] = "src/thermal.study.json",
+  output: Annotated[str, typer.Option("--output", "-o", help="Project-relative build output directory.")] = "build/thermal",
+  l3_fem: Annotated[bool, typer.Option("--l3-fem/--no-l3-fem", help="Run NGSolve L3 coldplate FEM.")] = True,
+  l3_cfd: Annotated[bool, typer.Option("--l3-cfd/--no-l3-cfd", help="Run OpenFOAM L3 3D airflow CFD via Podman.")] = True,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate and build thermal deliverables (report, BOM, IFC4X3+OCCT, SimReady USD, NGSolve VTU, OpenFOAM CFD)."""
+  from texsys.providers import load_thermal_provider
+
+  report = load_thermal_provider().build_thermal_project(
+    path, study_file=study, output_dir=output, run_l3_fem=l3_fem, run_l3_cfd=l3_cfd
+  )
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['engineering_gate_status']}] thermal build (L3_FEM={report['l3_fem_status']}, "
+      f"L3_CFD={report['l3_cfd_status']}, ifc_express_valid={(report.get('ifc_validation') or {}).get('express_valid')})"
+    )
+    for key, rel in (report.get("artifacts") or {}).items():
+      typer.echo(f"  {key}: {rel}")
+  _exit_for_status(report["engineering_gate_status"])
+
+
+@fire_lightning_app.command("check")
+def fire_lightning_check_command(
+  path: Annotated[Path, typer.Argument(help="Fire & lightning project root directory.")] = Path("."),
+  study: Annotated[str | None, typer.Option("--study", help="Optional project-relative path to fire_lightning.json.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate gas fire suppression, SPD surge coordination, and IEEE 80 grounding grid compliance."""
+  from texsys.providers import load_fire_lightning_provider
+
+  provider = load_fire_lightning_provider()
+  report = provider.evaluate_fire_lightning_project(path, study_file=study) if study else provider.evaluate_fire_lightning_project(path)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] fire-lightning check (violations={len(report.get('violations', []))}, "
+      f"digest={str(report.get('input_digest', ''))[:12]})"
+    )
+    for item in report.get("violations", []):
+      typer.echo(f"  [{item.get('rule')}] {item.get('message')}")
+  _exit_for_status(report["status"])
+
+
+@seismic_nvh_app.command("check")
+def seismic_nvh_check_command(
+  study_file: Annotated[Path, typer.Argument(help="Path to a seismic/NVH JSON study file.")],
+  vtu_dir: Annotated[Path | None, typer.Option("--vtu-dir", help="Optional directory for NGSolve L3 corner-casting .vtu export.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Evaluate 3g transport shock, seismic response spectrum, vibration/acoustic NVH, and NGSolve L3 corner-casting FEM."""
+  from texsys.providers import load_seismic_nvh_provider
+
+  raw = json.loads(study_file.expanduser().resolve().read_text(encoding="utf-8"))
+  report = load_seismic_nvh_provider().evaluate_seismic_nvh_suite(
+    raw,
+    output_dir=vtu_dir.expanduser().resolve() if vtu_dir is not None else None,
+  )
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] seismic-nvh check (violations={len(report.get('violations', []))}, "
+      f"digest={str(report.get('input_digest', ''))[:12]})"
+    )
+    for item in report.get("violations", []):
+      typer.echo(f"  [{item.get('rule')}] {item.get('message')}")
+  _exit_for_status(report["status"])
+
+
+@seismic_nvh_app.command("corner-fem")
+def seismic_nvh_corner_fem_command(
+  load_kn: Annotated[float, typer.Option("--load-kn", help="Vertical lifting/3g load on corner casting (kN).")] = 150.0,
+  lateral_kn: Annotated[float, typer.Option("--lateral-kn", help="Lateral shear load on corner casting (kN).")] = 15.0,
+  vtu_out: Annotated[Path | None, typer.Option("--vtu-out", help="Output .vtu file path for NGSolve 3D stress field.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Run native NGSolve 3D solid elasticity L3 FEM on an ISO 1161 container corner casting."""
+  from texsys.providers import load_seismic_nvh_provider
+
+  params: dict[str, float] = {"vertical_load_kn": load_kn, "lateral_load_kn": lateral_kn}
+  out_dir = vtu_out.expanduser().resolve().parent if vtu_out is not None else None
+  report = load_seismic_nvh_provider().run_corner_casting_l3_fem(
+    params,
+    output_dir=out_dir,
+  )
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    metrics = report.get("metrics") or {}
+    typer.echo(
+      f"[{report['status']}] corner-casting L3 FEM (peak_vm={metrics.get('peak_von_mises_mpa')} MPa, "
+      f"SF={metrics.get('safety_factor')}, vtu={metrics.get('vtu_path')})"
+    )
+  _exit_for_status(report["status"])
+
+
+@simready_app.command("inspect")
+def simready_inspect_command(
+  usd_path: Annotated[Path, typer.Argument(help="Path to a SimReady / AIF OpenUSD (.usd/.usda/.usdc) asset.")],
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Inspect a SimReady OpenUSD asset for AIF metadata, payloads, and guide ConnectionPoints."""
+  from texsys.simready_adapter import inspect_simready_usd
+
+  report = inspect_simready_usd(usd_path)
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] {report['path']} (aif_compliant={report['aif_compliant']}, "
+      f"rep={report.get('representation')}, proj={report.get('projection_source')})"
+    )
+    for issue in report.get("issues", []):
+      typer.echo(f"  issue: {issue}")
+  _exit_for_status(report["status"])
+
+
+@simready_app.command("project-pdk")
+def simready_project_pdk_command(
+  module_dir: Annotated[Path, typer.Argument(help="PDK module directory containing module.toml.")],
+  check: Annotated[bool, typer.Option("--check", help="Check for dual-source drift without writing files.")] = False,
+  update_manifest: Annotated[bool, typer.Option("--update-manifest", help="Register derived SimReady asset entries in module.toml.")] = False,
+  include_visual: Annotated[bool, typer.Option("--visual/--no-visual", help="Project or check assets/visual.usda.")] = True,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Project (or anti-drift check) a PDK module's SSOT into SimReady OpenUSD surface files."""
+  from texsys.simready_adapter import check_pdk_simready_projection, project_pdk_simready_surface
+
+  if check:
+    report = check_pdk_simready_projection(module_dir, check_visual=include_visual)
+  else:
+    report = project_pdk_simready_surface(
+      module_dir, write=True, include_visual=include_visual, update_manifest=update_manifest
+    )
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"[{report['status']}] {report['slug']} (ssot_digest={report['ssot_digest']})")
+    for issue in report.get("issues", []):
+      typer.echo(f"  issue: {issue}")
+  _exit_for_status(report["status"])
+
+
+@simready_app.command("import")
+def simready_import_command(
+  usd_path: Annotated[Path, typer.Argument(help="External SimReady / AIF OpenUSD (.usd/.usda/.usdc) equipment asset.")],
+  project: PathOption = Path("."),
+  slug: Annotated[str | None, typer.Option("--slug", help="Target lowercase kebab-case PDK module slug.")] = None,
+  target_parent: Annotated[str, typer.Option("--target-parent", help="Project-relative overlay root (default: pdk-overlays).")] = "pdk-overlays",
+  category: Annotated[str | None, typer.Option("--category", help="Optional fallback asset class / category.")] = None,
+  overwrite: Annotated[bool, typer.Option("--overwrite", help="Replace existing scaffold if present.")] = False,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Import external SimReady USD as an uncalibrated PDK scaffold (promo_mesh isolated)."""
+  from texsys.simready_adapter import import_simready_to_pdk_scaffold
+
+  try:
+    report = import_simready_to_pdk_scaffold(
+      usd_path,
+      project,
+      slug=slug,
+      target_parent=target_parent,
+      category=category,
+      overwrite=overwrite,
+    )
+  except ValueError as error:
+    _print_error(ProjectError(str(error)))
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] {report['slug']} -> {report['relative_dir']} "
+      f"(strict_qualified={report['strict_qualified']}, trust={report['source_trust']})"
+    )
+
+
+@simready_app.command("export")
+def simready_export_command(
+  source_path: Annotated[Path, typer.Argument(help="Compiled SysDA routing dir/json, Shell project, or reference build root.")],
+  output: Annotated[Path, typer.Option("--output", "-o", help="Target directory for the exported SimReady OpenUSD bundle.")] = Path("build/simready"),
+  shell_project: Annotated[Path | None, typer.Option("--shell-project", help="Optional companion Shell project root.")] = None,
+  name: Annotated[str, typer.Option("--name", help="Root scene stem (default: station).")] = "station",
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Export a compiled TexSys design into a SimReady-compliant OpenUSD scene package."""
+  from texsys.simready_adapter import export_project_to_simready
+
+  report = export_project_to_simready(
+    source_path,
+    output,
+    shell_project=shell_project,
+    scene_name=name,
+  )
+  if json_output:
+    typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"[{report['status']}] {report['output_usd']} "
+      f"(aif_compliant={report['aif_compliant']}, counts={report['counts']})"
+    )
+    for issue in report.get("issues", []):
+      typer.echo(f"  issue: {issue}")
+  _exit_for_status(report["status"])
+
+
+trace_app = typer.Typer(help="5-Layer Representation Pyramid identity & physics field tracing.", no_args_is_help=True)
+app.add_typer(trace_app, name="trace")
+pnr_app = typer.Typer(help="True-beam & fire-wall aware 3D MEP place-and-route.", no_args_is_help=True)
+app.add_typer(pnr_app, name="pnr")
+export_app = typer.Typer(help="Compile white-background SSOT CAD sheets (SVG).", no_args_is_help=True)
+app.add_typer(export_app, name="export")
+harbor_app = typer.Typer(help="Analyze Harbor / RL possibility-space trajectories.", no_args_is_help=True)
+app.add_typer(harbor_app, name="harbor")
+
+
+@trace_app.command("resolve-id")
+def trace_resolve_id_command(
+  query: Annotated[str, typer.Argument(help="Any L1-L5 handle (USD prim, IFC GUID, SVG id, VTU region, diagnostic, or SDL identity).")],
+  project: Annotated[Path, typer.Option("--project", "-p", help="Project root path.")] = Path("."),
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Resolve any L1-L5 handle back to its canonical L2/L3 SSOT identity and all 5-layer links."""
+  from texsys.cross_layer_identity import IdentityDriftError, resolve_project_identity
+
+  try:
+    rec = resolve_project_identity(project, query)
+  except (KeyError, IdentityDriftError, FileNotFoundError) as exc:
+    _print_error(ProjectError(str(exc)))
+    return
+  if json_output:
+    typer.echo(json.dumps(rec, ensure_ascii=False, indent=2))
+  else:
+    first = (rec.get("matches") or [{}])[0]
+    layers = first.get("layers") or {}
+    typer.echo(
+      f"{first.get('identity')} ({first.get('discipline')}) -> "
+      f"usd={layers.get('L1_visual', {}).get('usd_prim_path')} "
+      f"ifc={layers.get('L2_geometry', {}).get('ifc_guid')} "
+      f"vtu={layers.get('L4_physics', {}).get('vtu_region_id')}"
+    )
+
+
+@trace_app.command("compile-fields")
+def trace_compile_fields_command(
+  trace_path: Annotated[Path, typer.Argument(help="Path to *.pyrtrace.json.")],
+  out: Annotated[Path, typer.Option("--out", "-o", help="Output binary float32 field overlay file.")] = Path("build/fields.bin"),
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Compile PB-08 3D/1D physics field overlays (MOC water hammer, CHT, EM eddy) into float32 binary."""
+  from texsys.field_overlay import compile_field_overlays
+  from texsys.pyramid_trace import load_pyramid_trace
+
+  tr = load_pyramid_trace(trace_path)
+  manifest = compile_field_overlays(tr, output_bin_path=out)
+  if json_output:
+    typer.echo(json.dumps(manifest, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"Compiled {manifest.get('binary_bytes', 0)} bytes of field overlays -> {out}")
+
+
+@sysda_app.command("explore")
+def sysda_explore_command(
+  project: Annotated[Path, typer.Argument(help="Project root directory.")] = Path("."),
+  intent: Annotated[Path | None, typer.Option("--intent", help="Optional *.intent.json file.")] = None,
+  out: Annotated[Path | None, typer.Option("--out", "-o", help="Output *.pyrtrace.json path.")] = None,
+  outage_s: Annotated[float | None, typer.Option("--outage-s", help="Override S2 grid outage duration (s).")] = None,
+  beam_depth_m: Annotated[float | None, typer.Option("--beam-depth-m", help="Override primary beam depth (m).")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Explore multi-candidate x multi-scenario AIDC design space and emit a validated *.pyrtrace.json."""
+  from texsys.pyramid_trace import explore_pyramid_space, save_pyramid_trace
+
+  root = project.expanduser().resolve()
+  intent_data: dict[str, object] | None = None
+  if intent is not None and intent.is_file():
+    intent_data = json.loads(intent.read_text(encoding="utf-8"))
+  elif (root / "src").is_dir():
+    found = sorted((root / "src").glob("*.intent.json"))
+    if found:
+      intent_data = json.loads(found[0].read_text(encoding="utf-8"))
+  tr = explore_pyramid_space(
+    intent_data,
+    project_name=str((intent_data or {}).get("project_name") or root.name),
+    outage_duration_s=outage_s,
+    primary_beam_depth_m=beam_depth_m,
+  )
+  target_out = out if out is not None else (root / "build" / f"{tr['project_name'].replace('-', '_')}.pyrtrace.json")
+  saved = save_pyramid_trace(tr, target_out)
+  summary = {
+    "output_path": str(saved),
+    "candidate_count": len(tr["candidates"]),
+    "scenario_count": len(tr["scenarios"]),
+    "pareto_frontier": tr["pareto_frontier"],
+  }
+  if json_output:
+    typer.echo(json.dumps(summary, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"Explored {summary['candidate_count']} candidates x {summary['scenario_count']} scenarios -> {saved} "
+      f"(pareto={summary['pareto_frontier']})"
+    )
+
+
+@pnr_app.command("route")
+def pnr_route_command(
+  allow_web_openings: Annotated[bool, typer.Option("--allow-web-openings/--no-allow-web-openings", help="Allow AISC DG-2 beam web sleeves.")] = False,
+  dn: Annotated[int, typer.Option("--dn", help="TCS header nominal diameter (mm).")] = 100,
+  beam_depth_m: Annotated[float, typer.Option("--beam-depth-m", help="Primary structural H-beam depth (m).")] = 0.70,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Run PB-04 true-beam & fire-wall aware 3D MEP routing on the 36x24x9m SimReady Steel Hall."""
+  from texsys.providers import load_synthesis_provider
+  from texsys.pyramid_trace import default_aidc_hall_structure
+
+  synth_provider = load_synthesis_provider("datacenter")
+  BeamAwareRouteRequest = synth_provider.BeamAwareRouteRequest
+  FirePartitionWall = synth_provider.FirePartitionWall
+  StructuralBeam = synth_provider.StructuralBeam
+  route_beam_aware_3d = synth_provider.route_beam_aware_3d
+
+  struct = default_aidc_hall_structure(primary_beam_depth_m=beam_depth_m)
+  beams = [
+    StructuralBeam(
+      beam_id=b["id"], kind=b["kind"], axis=b["axis"], coord_m=b["coord_m"],
+      start_m=b["start_m"], end_m=b["end_m"], top_z_m=b["top_z_m"],
+      depth_m=b["depth_m"], width_m=b["width_m"],
+      flange_thickness_m=b["flange_thickness_m"], web_thickness_m=b["web_thickness_m"],
+    )
+    for b in struct["beams"]
+  ]
+  walls = [
+    FirePartitionWall(
+      wall_id=w["id"], axis=w["axis"], coord_m=w["coord_m"],
+      start_m=w["start_m"], end_m=w["end_m"], thickness_m=w["thickness_m"],
+      bottom_z_m=w["bottom_z_m"], top_z_m=w["top_z_m"], fire_rating_hr=w["fire_rating_hr"],
+    )
+    for w in struct["fire_walls"]
+  ]
+  od_m = round(dn / 1000.0 + 0.014, 3)
+  res = route_beam_aware_3d(
+    requests=[
+      BeamAwareRouteRequest(
+        net_id="TCS-SUPPLY-A",
+        discipline="tcs",
+        start_xyz=(6.8, 7.2, 4.90),
+        end_xyz=(29.4, 7.2, 4.90),
+        nominal_diameter_m=od_m,
+        insulation_thickness_m=0.025,
+        allow_web_sleeve=allow_web_openings,
+        dn_mm=dn,
+      )
+    ],
+    beams=beams,
+    fire_walls=walls,
+    slab_soffit_z_m=float(struct["slab_soffit_z_m"]),
+    min_headroom_z_m=float(struct["min_headroom_z_m"]),
+  )
+  import dataclasses
+
+  payload = dataclasses.asdict(res)
+  first_rt = res.routes[0] if res.routes else None
+  total_ubends = sum(r.ubend_count for r in res.routes)
+  total_sleeves = sum(1 for r in res.routes for c in r.compromises if c.action == "beam_web_sleeve")
+  payload["total_ubends"] = total_ubends
+  payload["total_web_sleeves"] = total_sleeves
+  if json_output:
+    typer.echo(json.dumps(payload, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"PNR route {first_rt.net_id if first_rt else '-'}: status={res.status} clashes={res.clash_count} "
+      f"ubends={total_ubends} sleeves={total_sleeves}"
+    )
+  if res.status != "pass":
+    raise typer.Exit(code=1)
+
+
+@export_app.command("cad-sheet")
+def export_cad_sheet_command(
+  project: Annotated[Path, typer.Argument(help="Project root directory.")] = Path("."),
+  kind: Annotated[str, typer.Option("--kind", help="Sheet kind: mep-plan, sld, or pid.")] = "mep-plan",
+  candidate: Annotated[str | None, typer.Option("--candidate", help="Candidate ID (default: first candidate).")] = None,
+  out: Annotated[Path, typer.Option("--out", "-o", help="Output SVG file path.")] = Path("build/mep_plan.svg"),
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Compile a PB-06 standard white-background CAD sheet SVG with data-texsys-id & signoff stamps."""
+  from texsys.cad_sheet_projector import export_project_cad_sheet
+
+  rep = export_project_cad_sheet(project, kind=kind, output_path=out, candidate_id=candidate)
+  if json_output:
+    typer.echo(json.dumps(rep, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"Exported CAD sheet ({rep['kind']}) -> {rep['output_path']} (ids={rep['data_texsys_id_count']})")
+
+
+@simready_app.command("dress")
+def simready_dress_command(
+  project: Annotated[Path, typer.Argument(help="Project root directory.")] = Path("."),
+  candidate: Annotated[str | None, typer.Option("--candidate", help="Candidate ID to dress.")] = None,
+  out: Annotated[Path, typer.Option("--out", "-o", help="Output dressed OpenUSD (.usda) path.")] = Path("build/dressed.usda"),
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Expand PB-07 SSOT-controlled terminal construction details (hangers, flanges, UQDs) into OpenUSD."""
+  from texsys.detail_dresser import dress_project_simready
+
+  rep = dress_project_simready(project, out, candidate_id=candidate)
+  if json_output:
+    typer.echo(json.dumps(rep, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"Dressed {rep['instance_count']} SimReady instances -> {rep['output_path']} (representation={rep['representation']})")
+
+
+@simready_app.command("export-space")
+def simready_export_space_command(
+  trace_path: Annotated[Path, typer.Argument(help="Path to *.pyrtrace.json.")],
+  out: Annotated[Path, typer.Option("--out", "-o", help="Output OpenUSD VariantSet space (.usda) path.")] = Path("build/space.usda"),
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Export PB-03 multi-candidate OpenUSD VariantSet + scenario SubLayer package."""
+  from texsys.pyramid_trace import load_pyramid_trace
+  from texsys.pyramid_usd import export_pyramid_space_usd
+
+  tr = load_pyramid_trace(trace_path)
+  rep = export_pyramid_space_usd(tr, out)
+  if json_output:
+    typer.echo(json.dumps(rep, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(f"Exported Pyramid Space USD -> {rep['output_path']} (variants={len(rep['candidates'])}, sublayers={len(rep['scenario_sublayers'])})")
+
+
+@harbor_app.command("analyze-trace")
+def harbor_analyze_trace_command(
+  trace_path: Annotated[Path, typer.Argument(help="Path to *.pyrtrace.json.")],
+  report: Annotated[Path | None, typer.Option("--report", "-r", help="Optional Markdown diagnostic report path.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
+) -> None:
+  """Analyze PB-10 Harbor / RL possibility-space trajectories (Pareto, coverage, failure attribution)."""
+  from texsys.pyramid_rl_analyzer import analyze_pyramid_trace_file
+
+  rep = analyze_pyramid_trace_file(trace_path, report_path=report)
+  if json_output:
+    typer.echo(json.dumps(rep, ensure_ascii=False, indent=2))
+  else:
+    typer.echo(
+      f"Harbor trace analysis: candidates={rep['candidate_count']} pareto={rep['pareto_frontier']} "
+      f"eco_survival_rate={rep['eco_survival_rate']}"
+    )
 
 
 def run() -> None:

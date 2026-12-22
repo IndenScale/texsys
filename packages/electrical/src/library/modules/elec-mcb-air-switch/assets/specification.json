@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "MCB-4P-100A-D15",
+  "basis": "IEC 60898-1 / IEC 60947-2 微型空气断路器脱扣与限流曲线参考规格",
+  "envelope_m": [0.072, 0.076, 0.095],
+  "mass_kg": 0.68,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "line_in": {
+      "position_m": [0.036, 0.038, 0.095],
+      "normal": [0, 0, 1],
+      "spec": "4P Box clamp top inlet 100A"
+    },
+    "load_out": {
+      "position_m": [0.036, 0.038, 0.0],
+      "normal": [0, 0, -1],
+      "spec": "4P Box clamp bottom outlet 100A"
+    }
+  },
+  "properties": {
+    "category": "breaker-mcb",
+    "rated_a": 100.0,
+    "icu_ka": 15.0,
+    "curve": "D"
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

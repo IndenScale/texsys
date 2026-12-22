@@ -1,0 +1,29 @@
+schema_version = 1
+manifest_digest = "sha256:a2ec14807250fc3c07b4a88f7b0ca25dc5a6fd092b8d44ddc57530052ffead7e"
+
+[[packages]]
+name = "aidc-vendor-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../packages/aidc-vendor-pdk"
+digest = "sha256:e0b36f0c96db959ff50591a2314254d20f8bce59dc88473914b41bdcbdad2dc8"
+direct = true
+dependencies = ["ocp-pdk"]
+
+[[packages]]
+name = "electrical"
+version = "0.1.0"
+source = "path"
+path = "../../packages/electrical"
+digest = "sha256:bcb21ea2872cee14b5731950c5e1e57fff7e0c71f9ddb5fe785e25c214f57cfd"
+direct = true
+dependencies = []
+
+[[packages]]
+name = "ocp-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../packages/ocp-pdk"
+digest = "sha256:9ee56053468aa65fa309c0f4fb36610ba79421c6f5ce6d05bfa02bac41c9568b"
+direct = true
+dependencies = []

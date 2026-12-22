@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "TX-OIL-PIT-TRENCH-2M3",
+  "basis": "GB 50053 / GB 50229 / IEEE 980 变压器防爆防火事故集油坑与总事故油池",
+  "envelope_m": [3.6, 2.8, 0.55],
+  "mass_kg": 4200.0,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "pebble_seat": {
+      "position_m": [1.8, 1.4, 0.55],
+      "normal": [0, 0, 1],
+      "spec": "Steel grating ledge"
+    },
+    "oil_drain": {
+      "position_m": [3.6, 1.4, 0.15],
+      "normal": [1, 0, 0],
+      "spec": "DN150 fire-trapped drain to main oil tank"
+    }
+  },
+  "properties": {
+    "category": "oil-containment",
+    "effective_volume_m3": 2.1,
+    "impermeability": "P8-EpoxyLined"
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

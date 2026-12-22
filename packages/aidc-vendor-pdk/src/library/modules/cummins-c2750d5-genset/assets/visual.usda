@@ -1,0 +1,311 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./cummins-c2750d5-genset_Properties.usda@,
+        @./cummins-c2750d5-genset_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:1d78da62ad8747ef4b3267c4ccefaa377596010235a8e1d9633369daf8fe7e35"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "air_in"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (5.67, 1.1525, 1.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 1.1525, 1.56)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "exhaust_out"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (2.55, 1.1525, 2.708)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fuel_return"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (2.75, 0, 0.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fuel_supply"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (2.4, 0, 0.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_out"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (4.85, 1.1525, 1.97)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "start_cmd"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (4.45, 2.305, 1.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cube "BaseSkid"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (5.67, 2.305, 0.42)
+                    double3 xformOp:translate = (2.835, 1.1525, 0.21)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EngineQsk78"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (2.8, 1.65, 1.88)
+                    double3 xformOp:translate = (2.55, 1.1525, 1.36)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Alternator"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (1.35, 1.45, 1.55)
+                    double3 xformOp:translate = (4.8, 1.1525, 1.195)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "RadiatorModule"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.95, 2.15, 2.288)
+                    double3 xformOp:translate = (0.5, 1.1525, 1.564)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cube "BaseSkid"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (5.67, 2.305, 0.42)
+                    double3 xformOp:translate = (2.835, 1.1525, 0.21)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EngineQsk78"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (2.8, 1.65, 1.88)
+                    double3 xformOp:translate = (2.55, 1.1525, 1.36)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Alternator"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (1.35, 1.45, 1.55)
+                    double3 xformOp:translate = (4.8, 1.1525, 1.195)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "RadiatorModule"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.95, 2.15, 2.288)
+                    double3 xformOp:translate = (0.5, 1.1525, 1.564)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cube "BaseSkid"
+                {
+                    color3f[] primvars:displayColor = [(0.17279999, 0.19440001, 0.216)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (5.67, 2.305, 0.42)
+                    double3 xformOp:translate = (2.835, 1.1525, 0.21)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EngineQsk78"
+                {
+                    color3f[] primvars:displayColor = [(0.7992, 0.17279999, 0.17279999)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (2.8, 1.65, 1.88)
+                    double3 xformOp:translate = (2.55, 1.1525, 1.36)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Alternator"
+                {
+                    color3f[] primvars:displayColor = [(0.28079998, 0.324, 0.378)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (1.35, 1.45, 1.55)
+                    double3 xformOp:translate = (4.8, 1.1525, 1.195)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "RadiatorModule"
+                {
+                    color3f[] primvars:displayColor = [(0.36720002, 0.4104, 0.4536)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.95, 2.15, 2.288)
+                    double3 xformOp:translate = (0.5, 1.1525, 1.564)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cube "BaseSkid"
+                {
+                    color3f[] primvars:displayColor = [(0.16, 0.18, 0.2)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (5.67, 2.305, 0.42)
+                    double3 xformOp:translate = (2.835, 1.1525, 0.21)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EngineQsk78"
+                {
+                    color3f[] primvars:displayColor = [(0.74, 0.16, 0.16)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (2.8, 1.65, 1.88)
+                    double3 xformOp:translate = (2.55, 1.1525, 1.36)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "Alternator"
+                {
+                    color3f[] primvars:displayColor = [(0.26, 0.3, 0.35)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (1.35, 1.45, 1.55)
+                    double3 xformOp:translate = (4.8, 1.1525, 1.195)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "RadiatorModule"
+                {
+                    color3f[] primvars:displayColor = [(0.34, 0.38, 0.42)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.95, 2.15, 2.288)
+                    double3 xformOp:translate = (0.5, 1.1525, 1.564)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+    }
+}
+

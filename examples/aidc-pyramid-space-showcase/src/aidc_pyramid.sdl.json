@@ -1,0 +1,28 @@
+{
+  "components": {
+    "AidcPyramidHall": {
+      "instances": {
+        "BUF-01": { "component": "ThermExpansionTankBuffer" },
+        "CDU-01": { "component": "ThermCduPlateHx2mw" },
+        "CDU-02": { "component": "ThermCduPlateHx2mw" },
+        "CRAH-01": { "component": "ThermCrahAirHandler" },
+        "CRAH-02": { "component": "ThermCrahAirHandler" },
+        "RACK-A01": { "component": "ThermMicrochannelColdplate" },
+        "RACK-A09": { "component": "ThermMicrochannelColdplate" },
+        "RACK-A12": { "component": "ThermMicrochannelColdplate" },
+        "RACK-B01": { "component": "ThermMicrochannelColdplate" },
+        "RACK-B12": { "component": "ThermMicrochannelColdplate" },
+        "UQD-ARRAY": { "component": "ThermUqdQuickDisconnect" }
+      }
+    }
+  },
+  "imports": {
+    "ThermCduPlateHx2mw": "@hvac-equipment/library/modules/therm-cdu-plate-hx-2mw/therm-cdu-plate-hx-2mw.sdl.json",
+    "ThermCrahAirHandler": "@hvac-equipment/library/modules/therm-crah-air-handler/therm-crah-air-handler.sdl.json",
+    "ThermExpansionTankBuffer": "@hvac-equipment/library/modules/therm-expansion-tank-buffer/therm-expansion-tank-buffer.sdl.json",
+    "ThermMicrochannelColdplate": "@hvac-equipment/library/modules/therm-microchannel-coldplate/therm-microchannel-coldplate.sdl.json",
+    "ThermUqdQuickDisconnect": "@hvac-equipment/library/modules/therm-uqd-quick-disconnect/therm-uqd-quick-disconnect.sdl.json"
+  },
+  "root": "AidcPyramidHall",
+  "schema_version": 2
+}

@@ -1,0 +1,99 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./shell-antistatic-floor_Properties.usda@,
+        @./shell-antistatic-floor_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/internal.usda@</Module>
+)
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
+    def Scope "Geometry"
+    {
+        def Cube "CalciumSulfateCorePanel"
+        {
+            color3f[] primvars:displayColor = [(0.64, 0.66, 0.68)]
+            double size = 1
+            custom string texsys:layerRole = "floor-panel-core"
+            double3 xformOp:scale = (0.596, 0.596, 0.038)
+            double3 xformOp:translate = (0.3, 0.3, 0.019)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "AntistaticHplTopping"
+        {
+            color3f[] primvars:displayColor = [(0.78, 0.82, 0.84)]
+            double size = 1
+            custom string texsys:layerRole = "antistatic-topping"
+            double3 xformOp:scale = (0.596, 0.596, 0.002)
+            double3 xformOp:translate = (0.3, 0.3, 0.039)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ConductiveEdgeGasketSouth"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+            double size = 1
+            custom string texsys:layerRole = "conductive-gasket"
+            double3 xformOp:scale = (0.6, 0.002, 0.04)
+            double3 xformOp:translate = (0.3, 0.001, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ConductiveEdgeGasketNorth"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+            double size = 1
+            custom string texsys:layerRole = "conductive-gasket"
+            double3 xformOp:scale = (0.6, 0.002, 0.04)
+            double3 xformOp:translate = (0.3, 0.599, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ConductiveEdgeGasketWest"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+            double size = 1
+            custom string texsys:layerRole = "conductive-gasket"
+            double3 xformOp:scale = (0.002, 0.596, 0.04)
+            double3 xformOp:translate = (0.001, 0.3, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "ConductiveEdgeGasketEast"
+        {
+            color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+            double size = 1
+            custom string texsys:layerRole = "conductive-gasket"
+            double3 xformOp:scale = (0.002, 0.596, 0.04)
+            double3 xformOp:translate = (0.599, 0.3, 0.02)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "grid_bearing"
+        {
+            custom double3 texsys:normal = (0, 0, -1)
+            double3 xformOp:translate = (0.3, 0.3, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "equipment_floor"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.3, 0.3, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "CU-LAP-4XM12-FLEX",
+  "basis": "IEC 61439-1 / DIN 43673 母排螺栓搭接与多片软铜带膨胀节参考规范",
+  "envelope_m": [0.36, 0.16, 0.12],
+  "mass_kg": 7.6,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "joint_in": {
+      "position_m": [0.0, 0.08, 0.06],
+      "normal": [-1, 0, 0],
+      "spec": "4xM12 lap clamp interface"
+    },
+    "joint_out": {
+      "position_m": [0.36, 0.08, 0.06],
+      "normal": [1, 0, 0],
+      "spec": "Flexible laminated shunt outlet"
+    }
+  },
+  "properties": {
+    "category": "busbar-joint",
+    "bolt_grade": "10.9S",
+    "contact_uohm": 4.2,
+    "rated_a": 3200.0
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

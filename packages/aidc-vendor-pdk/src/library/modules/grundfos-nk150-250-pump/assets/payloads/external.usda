@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:74fde67cc6cb92cb90ee562ff04caed84e2b6b52e97389e725e5e8ee25bc1e55"
+
+    def Scope "Geometry"
+    {
+        def Cube "OuterVisualShell"
+        {
+            color3f[] primvars:displayColor = [(0.55, 0.6, 0.65)]
+            double size = 1
+            double3 xformOp:scale = (1.55, 0.65, 0.82)
+            double3 xformOp:translate = (0.775, 0.325, 0.41)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

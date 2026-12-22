@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "ACB-4000A-100KA-LSIG",
+  "basis": "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格",
+  "envelope_m": [0.46, 0.42, 0.44],
+  "mass_kg": 74.0,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "line_in": {
+      "position_m": [0.23, 0.42, 0.34],
+      "normal": [0, 1, 0],
+      "spec": "Rear horizontal silver-Cu main stabs"
+    },
+    "load_out": {
+      "position_m": [0.23, 0.42, 0.1],
+      "normal": [0, 1, 0],
+      "spec": "Rear horizontal outlet stabs"
+    }
+  },
+  "properties": {
+    "category": "breaker-acb",
+    "rated_a": 4000.0,
+    "icu_ka": 100.0,
+    "icw_1s_ka": 85.0
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

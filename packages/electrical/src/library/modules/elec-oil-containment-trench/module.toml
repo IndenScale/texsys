@@ -1,0 +1,78 @@
+schema_version = 1
+name = "防渗漏事故隔油槽与集油坑 (120% 容积 + 油水分离)"
+version = "0.1.0"
+entry = "elec-oil-containment-trench.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "GB 50053 / GB 50229 / IEEE 980 变压器防爆防火事故集油坑与总事故油池"
+fidelity = "Engineering B-rep parts, insulation/protective layer thicknesses, and tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "GB 50053 / GB 50229 / IEEE 980 变压器防爆防火事故集油坑与总事故油池"
+fidelity = "L0-L3 electrical/fire/containment simulation contract and ancillaries"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "GB 50053 / GB 50229 / IEEE 980 变压器防爆防火事故集油坑与总事故油池"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/elec-oil-containment-trench_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/elec-oil-containment-trench_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "GB 50053 / GB 50229 / IEEE 980 变压器防爆防火事故集油坑与总事故油池"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "GB 50053 / GB 50229 / IEEE 980 变压器防爆防火事故集油坑与总事故油池"
+fidelity = "Electrical functional schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "GB 50053 / GB 50229 / IEEE 980 变压器防爆防火事故集油坑与总事故油池"
+fidelity = "Calibrated electrical envelope, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "GB 50053 / GB 50229 / IEEE 980 变压器防爆防火事故集油坑与总事故油池"
+fidelity = "Steady-state electrical behavioral contract"
+
+[port_bindings.oil_drain]
+geometry = "/Module/Ports/oil_drain"
+symbol = "port-oil_drain"
+
+[port_bindings.pebble_seat]
+geometry = "/Module/Ports/pebble_seat"
+symbol = "port-pebble_seat"

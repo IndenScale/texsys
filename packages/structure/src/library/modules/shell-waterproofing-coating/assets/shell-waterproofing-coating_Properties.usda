@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Shell-Structure"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Structure-PDK"
+    custom string aif:core:modelNumber = "shell-waterproofing-coating"
+    custom float3 aif:core:overallGeometryDimensions = (2000, 2000, 62)
+    custom float aif:core:weight = 135.7
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:combustibleClass = "A(保护层覆盖)"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1.5
+    custom string aif:spec:ifcClass = "IfcCovering"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:d3904ac75f5fdf807ed0b1640f12d91277481b15d4bc2f19de3d830ecdb64389"
+}
+

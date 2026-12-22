@@ -9,6 +9,9 @@ description = "Promotional rendering, trace animations, and OSINT concept twins 
 requires-python = ">=3.11"
 dependencies = ["texsys", "texsys-datacenter"]
 
+[project.scripts]
+texsys-showcase = "texsys_showcase.pyramid_director:cli_main"
+
 [project.entry-points."texsys.showcase"]
 default = "texsys_showcase.trace_animation:get_showcase_provider"
 

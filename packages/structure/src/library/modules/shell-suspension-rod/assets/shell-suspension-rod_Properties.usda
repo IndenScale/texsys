@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Shell-Structure"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Structure-PDK"
+    custom string aif:core:modelNumber = "shell-suspension-rod"
+    custom float3 aif:core:overallGeometryDimensions = (36, 36, 1500)
+    custom float aif:core:weight = 4.2
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:combustibleClass = "A"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom string aif:spec:ifcClass = "IfcMechanicalFastener"
+    custom string aif:spec:libertyModel = "threaded-rod-high-temp-retention"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:235ccdc1830ca3da4cac5210fb78ff0d1d0b1345db0a6b7da11ef55d57c7f7bb"
+}
+

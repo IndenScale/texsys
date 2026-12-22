@@ -1,0 +1,80 @@
+schema_version = 1
+name = "Shell 混凝土后锚固组件"
+version = "0.1.0"
+entry = "shell-concrete-anchor.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "四用途变体美术资产（context/callout/walkthrough/hero_render，promo_mesh）"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "含附加层实厚的 engineering_brep 实体与 SimReady 接口锚点"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/shell-concrete-anchor_Properties.usda"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "SimReady AIF aif:core 与 aif:spec 非破坏性属性层"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/shell-concrete-anchor_ConnectionPoints.usda"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "SimReady /ConnectionPoints purpose=guide 标准接口层"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "外部可视化外壳 Payload"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "内部精确工程构件与附加涂覆/填料实厚 Payload"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "B-rep 实体分件、涂覆/填料层实厚、Datum 基准与制造安装公差"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "带单位的方案与构造规格参数"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "L0-L3 分层性能、辅材填料物理参数与耐火极限契约"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "带端口锚点的二维工程示意"
+
+[assets.liberty]
+kind = "liberty"
+path = "assets/liberty.json"
+source = "ACI 318 §17 / JGJ 145 公开工程参数参考"
+fidelity = "N 维参考性能与高温/边距折减查表"
+
+[port_bindings.concrete_embed]
+geometry = "/Module/Ports/concrete_embed"
+visual = "/Module/Ports/concrete_embed"
+symbol = "port-concrete_embed"
+
+[port_bindings.bracket_load]
+geometry = "/Module/Ports/bracket_load"
+visual = "/Module/Ports/bracket_load"
+symbol = "port-bracket_load"

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [3.0, 0.2, 4.0],
+  "datum_ref": "WALL-AXIS-AND-FFL",
+  "parts": [
+    {
+      "id": "MasonryWallCore",
+      "role": "masonry-core",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [3.0, 0.2, 3.975],
+      "color": [0.8, 0.78, 0.74]
+    },
+    {
+      "id": "TopFlexibleFirestop",
+      "role": "firestop-filler",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 3.975],
+      "size_m": [3.0, 0.2, 0.025],
+      "color": [0.78, 0.3, 0.22]
+    }
+  ],
+  "layers": [
+    {
+      "name": "M7.5 专用砌筑砂浆灰缝",
+      "role": "mortar-joint",
+      "thickness_mm": 4.0,
+      "material": "M7.5-Mortar",
+      "combustible_class": "A",
+      "density_kg_m3": 1800.0
+    },
+    {
+      "name": "墙顶柔性防火密封填料",
+      "role": "firestop-filler",
+      "thickness_mm": 25.0,
+      "material": "CeramicFiber-IntumescentSealant",
+      "combustible_class": "A",
+      "density_kg_m3": 160.0
+    }
+  ],
+  "tolerances": [
+    {
+      "name": "砌体垂直度与梁底留缝偏差",
+      "nominal_mm": 0.0,
+      "plus_mm": 8.0,
+      "minus_mm": 8.0,
+      "category": "masonry"
+    }
+  ]
+}

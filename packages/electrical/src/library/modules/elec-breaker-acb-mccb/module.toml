@@ -1,0 +1,84 @@
+schema_version = 1
+name = "主馈线断路器组 (4000A 抽屉式 ACB + 630A MCCB)"
+version = "0.1.0"
+entry = "elec-breaker-acb-mccb.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+fidelity = "Engineering B-rep parts, insulation/protective layer thicknesses, and tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+fidelity = "L0-L3 electrical/fire/containment simulation contract and ancillaries"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/elec-breaker-acb-mccb_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/elec-breaker-acb-mccb_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+fidelity = "Electrical functional schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+fidelity = "Calibrated electrical envelope, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+fidelity = "Steady-state electrical behavioral contract"
+
+[assets.tcc]
+kind = "protection-curve"
+path = "assets/tcc.json"
+source = "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+fidelity = "IEC/IEEE time-current protection tripping curve (I_ka, t_min_s, t_max_s)"
+
+[port_bindings.line_in]
+geometry = "/Module/Ports/line_in"
+symbol = "port-line_in"
+
+[port_bindings.load_out]
+geometry = "/Module/Ports/load_out"
+symbol = "port-load_out"
