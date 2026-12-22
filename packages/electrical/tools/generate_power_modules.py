@@ -43,7 +43,7 @@ def _symbol_svg(title: str, subtitle: str, ports: dict[str, dict[str, Any]]) -> 
   ]
   for idx, pname in enumerate(sorted(ports)):
     cy = 60 + idx * 16
-    lines.append(f'  <circle id="port-{pname}" cx="10" cy="{cy}" r="4" fill="#2563eb" />')
+    lines.append(f'  <circle id="port-{pname}" data-port="{pname}" cx="10" cy="{cy}" r="4" fill="#2563eb" />')
     lines.append(f'  <text x="26" y="{cy + 3}" font-size="9" fill="#1e293b">{pname}</text>')
   lines.append("</svg>\n")
   return "\n".join(lines)
