@@ -96,6 +96,42 @@ def _load_toml_safe(text: str | None) -> dict[str, Any] | None:
     return None
 
 
+def _connection_index(links: list) -> dict[str, Any]:
+  # Named records are stable across edits. Preserve multiplicity for legacy
+  # unnamed links and malformed duplicate ids without depending on list order.
+  result = {}
+  for link in sorted(links, key=lambda x: json.dumps(x, sort_keys=True)):
+    key = link.get("id") if isinstance(link, dict) else None
+    if not isinstance(key, str):
+      key = json.dumps(link, sort_keys=True)
+    unique = key
+    while unique in result:
+      unique += "#"
+    result[unique] = link
+  return result
+
+
+def _net_index(component: dict) -> dict:
+  nets = component.get("nets")
+  if not isinstance(nets, dict):
+    return {}
+  return {
+    k: {**v, "connections": sorted(v["connections"], key=str)}
+    if isinstance(v, dict) and isinstance(v.get("connections"), list) else v
+    for k, v in nets.items()
+  }
+
+
+def _changes(left, right, category, component):
+  for key in sorted(left.keys() | right.keys()):
+    if key not in left or key not in right or left[key] != right[key]:
+      yield {
+        "component": component, category: key,
+        "change": "added" if key not in left else "removed" if key not in right else "modified",
+        "before": left.get(key), "after": right.get(key),
+      }
+
+
 def _diff_sdl(rel: str, base_data: dict[str, Any] | None, head_data: dict[str, Any] | None) -> dict[str, Any] | None:
   b_comps = (base_data or {}).get("components") or {}
   h_comps = (head_data or {}).get("components") or {}
@@ -109,6 +145,11 @@ def _diff_sdl(rel: str, base_data: dict[str, Any] | None, head_data: dict[str, A
   instance_changes: list[dict[str, Any]] = []
   port_changes: list[dict[str, Any]] = []
   connection_delta = 0
+  connection_changes = []
+  net_changes = []
+  definition_changes = list(_changes(
+    {k: v for k, v in (base_data or {}).items() if k != "components"},
+    {k: v for k, v in (head_data or {}).items() if k != "components"}, "field", None))
 
   for cname in sorted(set(b_comps) & set(h_comps)):
     bc = b_comps[cname] if isinstance(b_comps[cname], dict) else {}
@@ -138,10 +179,15 @@ def _diff_sdl(rel: str, base_data: dict[str, Any] | None, head_data: dict[str, A
 
     b_conns = bc.get("connections") if isinstance(bc.get("connections"), list) else []
     h_conns = hc.get("connections") if isinstance(hc.get("connections"), list) else []
-    if b_conns != h_conns:
-      connection_delta += len(h_conns) - len(b_conns)
+    connection_delta += len(h_conns) - len(b_conns)
+    connection_changes.extend(_changes(_connection_index(b_conns), _connection_index(h_conns), "connection", cname))
+    net_changes.extend(_changes(_net_index(bc), _net_index(hc), "net", cname))
+    ignored = {"ports", "instances", "nets", "connections"}
+    definition_changes.extend(_changes({k:v for k,v in bc.items() if k not in ignored},
+                                       {k:v for k,v in hc.items() if k not in ignored}, "field", cname))
 
-  if not (added_components or removed_components or instance_changes or port_changes or connection_delta):
+  if not any((added_components, removed_components, instance_changes, port_changes,
+              connection_changes, net_changes, definition_changes)):
     return None
   return {
     "file": rel,
@@ -150,6 +196,9 @@ def _diff_sdl(rel: str, base_data: dict[str, Any] | None, head_data: dict[str, A
     "instance_changes": instance_changes,
     "port_changes": port_changes,
     "connection_delta": connection_delta,
+    "connection_changes": connection_changes,
+    "net_changes": net_changes,
+    "definition_changes": definition_changes,
   }
 
 
@@ -379,12 +428,17 @@ def compute_semantic_diff(
   ir_diffs: list[dict[str, Any]] = []
   layout_diffs: list[dict[str, Any]] = []
   req_diffs: list[dict[str, Any]] = []
+  study_diffs = []
 
   for rel in all_files:
     if rel.endswith(".sdl.json"):
       d = _diff_sdl(rel, _load_json_safe(read_base(rel)), _load_json_safe(read_head(rel)))
       if d:
         sdl_diffs.append(d)
+    elif rel.endswith(".study.json"):
+      before, after = _load_json_safe(read_base(rel)) or {}, _load_json_safe(read_head(rel)) or {}
+      for change in _changes(before, after, "section", None):
+        study_diffs.append({"file": rel, **change})
     elif rel.endswith(".ir.json"):
       d = _diff_ir(rel, _load_json_safe(read_base(rel)), _load_json_safe(read_head(rel)))
       if d:
@@ -415,7 +469,7 @@ def compute_semantic_diff(
         "summary": trace_data["summary"],
       }
 
-  has_changes = bool(sdl_diffs or ir_diffs or layout_diffs or req_diffs or dep_diffs)
+  has_changes = bool(sdl_diffs or study_diffs or ir_diffs or layout_diffs or req_diffs or dep_diffs)
   return {
     "schema_version": SEMANTIC_DIFF_SCHEMA_VERSION,
     "project": project.name if project else resolved.name,
@@ -423,6 +477,7 @@ def compute_semantic_diff(
     "has_changes": has_changes,
     "dependencies": dep_diffs,
     "sdl": sdl_diffs,
+    "studies": study_diffs,
     "ir": ir_diffs,
     "layouts": layout_diffs,
     "requirements": req_diffs,
@@ -456,6 +511,9 @@ def format_semantic_diff_markdown(diff: dict[str, Any]) -> str:
       lines.append(f"- `{dep['package']}`: **{dep['change']}**")
     lines.append("")
 
+  for change in diff.get("studies", []):
+    lines.append(f"- Study `{change['file']}` · `{change['section']}` {change['change']}")
+
   if diff["sdl"]:
     lines.append("### SDL Topology & Parameter Changes")
     for item in diff["sdl"]:
@@ -468,6 +526,16 @@ def format_semantic_diff_markdown(diff: dict[str, Any]) -> str:
         lines.append(f"  - Instance `{ic['component']}.{ic['instance']}`: **{ic['change']}**")
       if item["port_changes"]:
         lines.append(f"  - Port changes: `{len(item['port_changes'])}`")
+      for kind in ("connection", "net", "definition"):
+        for change in item.get(kind + "_changes", []):
+          name = change.get(kind, change.get("field"))
+          line = f"  - {kind} `{change['component'] or 'document'}.{name}` {change['change']}"
+          if kind == "connection":
+            for side in ("before", "after"):
+              record = change[side]
+              if isinstance(record, dict):
+                line += f" {side} `{record.get('from')} → {record.get('to')}`"
+          lines.append(line)
       if item["connection_delta"]:
         lines.append(f"  - Connection count delta: `{item['connection_delta']:+d}`")
     lines.append("")

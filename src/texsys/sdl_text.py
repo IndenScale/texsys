@@ -41,6 +41,7 @@ ALLOWED_UNITS: frozenset[str] = frozenset({
   "cm",
   "km",
   "m2",
+  "mm2",
   "m3",
   "L",
   # Mass
@@ -858,6 +859,7 @@ class _Parser:
           self._parse_extension_attr(conn_obj, frozenset({"from", "to", "id", "attributes", "attr"}))
       self._expect("RBRACE")
 
+    _check_link_fields(conn_obj, self.validate_units, connection=True)
     connections.append(conn_obj)
     return conn_obj, id_tok or conn_kw
 
@@ -909,6 +911,7 @@ class _Parser:
       raise self._error(nname_tok, "SDL-SEM-001", f"Missing required 'kind' on net {nname!r}.")
     if "connections" not in net_obj:
       raise self._error(nname_tok, "SDL-SEM-001", f"Missing required 'members' on net {nname!r}.")
+    _check_link_fields(net_obj, self.validate_units)
     nets[nname] = net_obj
     return net_kw
 
@@ -1272,6 +1275,21 @@ def _validate_and_format_param(pname: str, binding: Any, *, validate_units: bool
   return lines
 
 
+def _check_link_fields(data: dict, validate_units: bool, *, connection: bool = False) -> None:
+  if connection and ("parameters" in data or "bindings" in data) and "id" not in data:
+    raise SdlSyntaxError("SDL-SEM-001", "Connection parameters and bindings require an id.", 1, 1)
+  params, bindings = data.get("parameters", {}), data.get("bindings", {})
+  if not isinstance(params, dict) or not isinstance(bindings, dict):
+    raise SdlSyntaxError("SDL-SYN-003", "Expected parameter and binding dictionaries.", 1, 1)
+  for key, value in params.items():
+    if not _is_valid_identifier(key):
+      raise SdlSyntaxError("SDL-SEM-003", "Invalid parameter name.", 1, 1)
+    _validate_and_format_param(key, value, validate_units=validate_units, indent=0)
+  for key, target in bindings.items():
+    if not _is_valid_identifier(key) or not _is_valid_identifier(target):
+      raise SdlSyntaxError("SDL-SEM-003", "Expected a binding name and an instance identifier.", 1, 1)
+
+
 def json_to_sdl_text(payload: str | Mapping[str, Any], *, validate_units: bool = True) -> str:
   """Convert a `.sdl.json` string or dict into canonical `.sdl` text."""
   if isinstance(payload, str):
@@ -1428,6 +1446,7 @@ def json_to_sdl_text(payload: str | Mapping[str, Any], *, validate_units: bool =
       for cdef in connections:
         if not isinstance(cdef, dict):
           raise SdlSyntaxError("SDL-SYN-003", f"Connection in component {cname!r} must be an object.", 1, 1)
+        _check_link_fields(cdef, validate_units, connection=True)
         src = cdef.get("from")
         dst = cdef.get("to")
         if not isinstance(src, str) or not _ENDPOINT_RE.fullmatch(src):
@@ -1471,6 +1490,7 @@ def json_to_sdl_text(payload: str | Mapping[str, Any], *, validate_units: bool =
         ndef = nets[nname]
         if not isinstance(ndef, dict):
           raise SdlSyntaxError("SDL-SYN-003", f"Net {cname}.{nname} must be an object.", 1, 1)
+        _check_link_fields(ndef, validate_units)
         nkind = ndef.get("kind")
         if not isinstance(nkind, str) or not nkind.strip():
           raise SdlSyntaxError("SDL-SEM-001", f"Missing or empty kind on net {cname}.{nname}.", 1, 1)

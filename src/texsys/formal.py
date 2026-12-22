@@ -126,6 +126,17 @@ def _sdl_geometry_budget_schema() -> dict[str, Any]:
   }
 
 
+def _link_fields() -> dict[str, Any]:
+  return {
+    "parameters": {"$ref": "#/$defs/parameters"},
+    "bindings": {
+      "type": "object",
+      "propertyNames": {"type": "string", "pattern": _IDENTIFIER_PATTERN},
+      "additionalProperties": {"type": "string", "pattern": _IDENTIFIER_PATTERN},
+    },
+  }
+
+
 def _sdl_component_schema(*, version: int) -> dict[str, Any]:
   behavior = {
     "type": "object",
@@ -145,9 +156,11 @@ def _sdl_component_schema(*, version: int) -> dict[str, Any]:
     "properties": {
       "from": {"type": "string", "pattern": rf"^{_IDENTIFIER.pattern}\.{_IDENTIFIER.pattern}$"},
       "to": {"type": "string", "pattern": rf"^{_IDENTIFIER.pattern}\.{_IDENTIFIER.pattern}$"},
-      **({"id": {"type": "string", "pattern": _IDENTIFIER_PATTERN}} if version == 2 else {}),
+      **({"id": {"type": "string", "pattern": _IDENTIFIER_PATTERN}, **_link_fields()} if version == 2 else {}),
     },
   }
+  if version == 2:
+    connection["allOf"] = [{"if": {"required": [field]}, "then": {"required": ["id"]}} for field in _link_fields()]
   return {
     "type": "object",
     "additionalProperties": False,
@@ -247,7 +260,7 @@ def sdl_exchange_schema() -> dict[str, Any]:
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://indenscale.github.io/texsys/schemas/sdl.schema.json",
     "title": "Texsys SDL JSON Exchange Document",
-    "description": "Single v1/v2 exchange contract. v2 optionally adds connection ids and root-level named nets.",
+    "description": "Single v1/v2 exchange contract. v2 adds named connections and nets with parameters and instance bindings.",
     "type": "object",
     "oneOf": [document, document_v2],
     "$defs": {
@@ -268,6 +281,7 @@ def sdl_exchange_schema() -> dict[str, Any]:
           "properties": {
             "kind": {"type": "string", "minLength": 1, "pattern": r"\S"},
             "connections": {"type": "array", "items": identifier},
+            **_link_fields(),
           },
         },
       },
@@ -427,6 +441,12 @@ def _check_semantics(data: Any, file: str, imported: dict | None = None) -> tupl
     if not isinstance(connections, list):
       continue
 
+    def check_bindings(owner, path):
+      for role, target in owner.get("bindings", {}).items():
+        if target not in instances:
+          diagnostics.append(Diagnostic("L016", "fail", file, f"Undefined bound Instance: {target}",
+                                        f"{path}.bindings.{role}"))
+
     connection_counts: dict[tuple[str, str], int] = {}
     connection_ids = Counter(c["id"] for c in connections if "id" in c)
     for name, count in sorted(connection_ids.items()):
@@ -438,6 +458,7 @@ def _check_semantics(data: Any, file: str, imported: dict | None = None) -> tupl
       if not isinstance(connection, dict):
         continue
       connection_path = f"{component_name}.connections[{index}]"
+      check_bindings(connection, connection_path)
       endpoints: dict[str, tuple[str, str, dict[str, Any]]] = {}
       for direction in ("from", "to"):
         reference = connection.get(direction)
@@ -511,6 +532,7 @@ def _check_semantics(data: Any, file: str, imported: dict | None = None) -> tupl
 
     owners: dict[str, str] = {}
     for name, net in sorted(component.get("nets", {}).items()):
+      check_bindings(net, f"components.{component_name}.nets.{name}")
       for member, count in sorted(Counter(net["connections"]).items()):
         path = f"components.{component_name}.nets.{name}.connections"
         if member not in connection_ids:

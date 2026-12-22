@@ -143,3 +143,21 @@ Instance 可附带 `parameters`，结构相同，仅能覆盖所引用 Component
 `texsys format` 使用两个空格缩进、键排序和末尾换行。它只改变 JSON 呈现，不改变值。`fmt` 是等价别名，`--check` 和 `--diff` 不写文件。
 
 结构化写入使用同一套 SDL 校验规则，见 [SDL 批量编辑契约](03-design-edits.md)。布局源文件格式与校验见 [布局源](05-layout-source.md)。
+
+## 具名连接及网络的工程事实
+
+v2 允许在 Connection 和 Net 上声明 `parameters` 及 `bindings`。携带任一字段的连接须声明稳定的 `id`。参数沿用数值、单位、状态、来源契约，表示该段或该网自己的事实，无需借用端点的行为参数。文本 SDL 对这两个字段沿用对象语法以及工程单位表。面积支持 `mm2`。直接拼写额外业务字段仍被正式交换检查拒绝。
+
+```json
+{
+  "id": "Feeder1",
+  "from": "Board.out",
+  "to": "Load.in",
+  "parameters": { "length": { "value": 20, "unit": "m", "state": "known", "source": "schedule/1" } },
+  "bindings": { "tray": "Tray1" }
+}
+```
+
+绑定键为角色标识，值指向同一部件内的实例。未知对象报 L016。引用不增加电气连接度。领域适配器负责角色类型、量纲、可计算状态及工况约束。具有独立端口、动作或生命周期的设备仍可用实例建模。
+
+语义差异按连接 ID 对比端点、绑定、参数及来源，匿名连接按多重集比较。网络成员的排列变化忽略，成员增删单列。专业分析文件 `*.study.json` 另按顶层节记录差异。
