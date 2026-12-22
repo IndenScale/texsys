@@ -9,9 +9,9 @@ import shutil
 import subprocess
 import sys
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-MODULES_ROOT = REPO_ROOT / "packages" / "aidc-vendor-pdk" / "src" / "library" / "modules"
-DEFAULT_CACHE_DIR = REPO_ROOT / "build" / "cad-cache"
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+MODULES_ROOT = PACKAGE_ROOT / "src" / "library" / "modules"
+DEFAULT_CACHE_DIR = PACKAGE_ROOT / "build" / "cad-cache"
 
 MODULE_PARTS: dict[str, list[str]] = {
   "supermicro-4u-hgx-h100-dlc": ["chassis", "stainless", "dark_grille", "trim_blue", "blue_coolant", "red_coolant"],

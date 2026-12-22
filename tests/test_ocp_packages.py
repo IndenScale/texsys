@@ -253,3 +253,27 @@ def test_ocp_packages_publish_to_static_registry(tmp_path: Path):
   assert std_meta["kind"] == "capability"
   assert (registry_dir / "packages/ocp-pdk/0.1.0/artifact.texpkg").is_file()
   assert (registry_dir / "packages/ocp-standards/0.1.0/artifact.texpkg").is_file()
+
+
+def test_six_domain_compliance_covers_declared_profiles():
+  from texsys_ocp_standards import evaluate_project_ocp_compliance
+
+  six_rep = evaluate_project_ocp_compliance(ROOT / "examples/aidc-6domain-signoff")
+  assert six_rep["status"] == "pass", six_rep
+  assert {
+    "nvidia-vera-rubin-nvl72-rack",
+    "orv3-hpr-v2-power-shelf-72kw",
+    "ocp-mt-diablo-power-rack-800vdc",
+  } <= set(six_rep["evaluated_modules"])
+  covered = {f["rule_id"] for f in six_rep["findings"] if f["status"] == "pass"}
+  assert {
+    "OCP-HPRV2-PWR-001",
+    "OCP-MTDIABLO-001",
+    "OCP-MTDIABLO-002",
+    "OCP-NV-EDPP-001",
+    "OCP-LC-COUPLER-001",
+    "OCP-LC-CHEM-001",
+    "OCP-LC-FLUSH-001",
+    "OCP-LC-TWOPHASE-001",
+    "OCP-DCF-004",
+  } <= covered

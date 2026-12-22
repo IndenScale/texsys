@@ -2,7 +2,7 @@
 """Deterministic generator for 11 Colossus-class multi-view AIDC vendor PDK modules.
 
 Generates module.toml, <slug>.sdl.json, assets/{geometry.usda, specification.json,
-behavior.json, liberty.json, symbol.svg} under packages/aidc-vendor-pdk/src/library/modules/,
+behavior.json, liberty.json, symbol.svg} under src/library/modules/,
 then validates every geometry.usda for zero 3D clashes / Z-fighting via ScenePreview
 and validates every module via texsys.pdk.load_pdk_module.
 """
@@ -14,8 +14,8 @@ from pathlib import Path
 from typing import Any
 import xml.etree.ElementTree as ET
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-MODULES_ROOT = REPO_ROOT / "packages" / "aidc-vendor-pdk" / "src" / "library" / "modules"
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+MODULES_ROOT = PACKAGE_ROOT / "src" / "library" / "modules"
 
 
 def _fmt_tuple(vals: tuple[float, ...]) -> str:
@@ -1140,14 +1140,13 @@ def main() -> None:
     "carrier-30xv-500t-air-chiller",
     "vertiv-liebert-cw-300kw-crah",
   )
-  pkg_root = REPO_ROOT / "packages" / "aidc-vendor-pdk"
-  preview = ScenePreview(pkg_root, "build")
+  preview = ScenePreview(PACKAGE_ROOT, "build")
   for slug in new_slugs:
     mod_dir = MODULES_ROOT / slug
     mod = load_pdk_module(mod_dir)
     assert mod.liberty is not None and mod.liberty.state == "calibrated-reference", slug
     ET.fromstring((mod_dir / "assets" / "symbol.svg").read_text(encoding="utf-8"))
-    rel_usda = (mod_dir / "assets" / "geometry.usda").relative_to(pkg_root).as_posix()
+    rel_usda = (mod_dir / "assets" / "geometry.usda").relative_to(PACKAGE_ROOT).as_posix()
     payload = preview.read_file(rel_usda, geometry_only=True)
     assert len(payload.get("objects") or []) >= 4, slug
     print(f"[OK] {slug:32s} -> {len(payload['objects']):2d} USD prims, spec={mod.specification['envelope_m']}")

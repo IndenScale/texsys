@@ -18,6 +18,8 @@ from texsys.targets import Artifact, BuildContext, TargetDefinition, TargetResul
 from texsys_hvac_equipment.domain import load_system
 from texsys_hvac_equipment.project_layout import build_project_layout, layout_inputs
 
+MODULES_ROOT = Path(__file__).resolve().parents[1] / "library" / "modules"
+
 
 class HvacEquipmentPackage(TexsysPackage):
   name = "hvac-equipment"

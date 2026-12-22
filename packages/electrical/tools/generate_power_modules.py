@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
   sys.path.insert(0, str(TOOLS_DIR))
@@ -22,7 +22,7 @@ from _pdk_tier_builder import (  # noqa: E402
 from texsys.asset_tiers import inspect_three_tier_module  # noqa: E402
 from texsys.simready_adapter import check_pdk_simready_projection, project_pdk_simready_surface  # noqa: E402
 
-MODULES_ROOT = REPO_ROOT / "packages" / "electrical" / "src" / "library" / "modules"
+MODULES_ROOT = PACKAGE_ROOT / "src" / "library" / "modules"
 
 
 def _pascal_case(slug: str) -> str:
@@ -872,7 +872,7 @@ def generate_all(*, check: bool = False) -> int:
     if check:
       for target, content in ssot_files.items():
         if not target.is_file() or target.read_text(encoding="utf-8") != content:
-          mismatches.append(str(target.relative_to(REPO_ROOT)))
+          mismatches.append(str(target.relative_to(PACKAGE_ROOT)))
       proj_chk = check_pdk_simready_projection(mod_dir, check_visual=True)
       if proj_chk["status"] != "pass":
         mismatches.extend(f"{slug}: {issue}" for issue in proj_chk["issues"])

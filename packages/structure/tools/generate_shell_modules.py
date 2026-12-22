@@ -1,4 +1,4 @@
-"""Deterministic generator and verifier for the 10 three-tier Shell PDK modules in packages/structure."""
+"""Deterministic generator and verifier for the 10 three-tier Shell PDK modules in this package."""
 
 from __future__ import annotations
 

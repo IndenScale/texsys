@@ -22,7 +22,7 @@ from texsys_domain_rc.eeo_power_integrity import eeo_power_integrity_study
 from texsys_domain_rc.frc_liquid_cooling import frc_liquid_cooling_study
 from texsys_domain_rc.trc_thermal_envelope import trc_thermal_envelope_study
 
-REPO = Path(__file__).resolve().parents[3]
+REPO = Path(__file__).resolve().parents[1]
 SIX_DOMAIN_EXAMPLE = REPO / "examples" / "aidc-6domain-signoff"
 
 

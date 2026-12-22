@@ -1,4 +1,4 @@
-"""Deterministic generator for the 12 multi-view OCP PDK cells in packages/ocp-pdk."""
+"""Deterministic generator for the 12 multi-view OCP PDK cells in this package."""
 
 from __future__ import annotations
 

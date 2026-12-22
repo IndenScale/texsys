@@ -12,7 +12,7 @@ import tomllib
 
 import pytest
 
-EXAMPLE = Path(__file__).resolve().parents[3] / "examples" / "datacenter-reference-design"
+EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "datacenter-reference-design"
 STANDARD = EXAMPLE.parents[1].parent / "texsys-gb50174-2017"
 RULES_DIR = STANDARD / "src" / "texsys_gb50174_2017"
 
@@ -20,8 +20,6 @@ RULES_DIR = STANDARD / "src" / "texsys_gb50174_2017"
 @pytest.fixture(scope="module")
 def basis():
   path = EXAMPLE / "src" / "design-basis.json"
-  if not path.is_file():
-    pytest.skip("reference design example not present")
   return json.loads(path.read_text(encoding="utf-8"))
 
 

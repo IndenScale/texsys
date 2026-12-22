@@ -1,7 +1,7 @@
 """Authoring aid: generate device-family module files from the spec table.
 
 Run from the repository root:
-  uv run --locked python packages/datacenter-reference/tools/generate_devices.py
+  uv run tools/generate_devices.py
 
 Outputs are committed source; re-run after editing SPECS to refresh assets.
 """

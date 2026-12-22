@@ -16,7 +16,7 @@ from texsys_datacenter.synthesis import (
   run_dual_loop_synthesis,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 INTENT_PATH = REPO_ROOT / "examples/aidc-sysda-synthesis/src/aidc.intent.json"
 
 

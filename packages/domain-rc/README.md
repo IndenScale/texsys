@@ -188,7 +188,7 @@ texsys package test domain-rc -p .
 5. **热包络、JEDEC 判据与能量闭合（`domain-rc:trc-thermal-envelope-study`）**：允许芯片结温采用 `r_theta_jc`/`r_theta_jb`，严格拒绝将 `psi_jt`/`psi_jb` 误作串联热阻；两相冷板 CHF 地图与出口干度边界；ASHRAE H1/A1–A4 分类高海拔降额与 SHI/RHI 进风不确定度（缺表面温度场 CFD 证据时判为 `indeterminate`）；以及消费 `frc_study` 支路缺冷输出 `trc_branch_heat_deficits` 的机柜级电-液-风能量闭合校验（例如 18→17 支路隔离导出 3.96 kW 缺冷违例）。[格式](assets/trc-thermal-envelope.schema.json) · [测试](tests/test_trc_thermal_envelope.py)
 6. **专项签核就绪度（`domain-rc:signoff-readiness-study`）**：VESDA 高风速稀释等效灵敏度与见证烟测、洁净气体灭火房间正/负压泄压口与结构耐压、投运 IST（OPR×工况×测点）覆盖充分性（含重复单元校验与强制瞬态存在性）、以及 Tier III/IV 拓扑在共享控制电源故障与全负荷并发最大流（Edmonds-Karp）下的可用性。[格式](assets/signoff-readiness.schema.json) · [测试](tests/test_signoff_readiness.py)
 
-跨领域守恒与单调性校验见[验收测试](tests/test_cross_domain_conservation_and_metamorphic.py)。
+[液冷回路测试](tests/test_frc_liquid_cooling.py)和[供电完整性测试](tests/test_eeo_power_integrity.py)覆盖各自的物理约束。
 
 ## 直流网络单故障试验
 
