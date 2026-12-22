@@ -1,0 +1,435 @@
+{
+  "format": "texsys.transfer.reviewed/1",
+  "method": "第五版冻结并完成首次运行后的机器辅助复核。B03 补足剩余行。新增 24 份保持原始获取状态，闭合判据仅适用于每个标出的子对象，非项目总量。专家外部复核尚缺。",
+  "subjects": {
+    "B03": {
+      "level": "closed",
+      "position": "table 2, rows 1–3,10,12–14,16–21",
+      "note": "复核原抽查六行及本次新增七行。按硬件子行出题，排除共享、交互、可抢占与切片条目。资料注明分区可重叠，禁止跨行求全站总数。",
+      "family": "fabric",
+      "objects": [
+        [
+          35,
+          4
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          24,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          22,
+          4
+        ],
+        [
+          23,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    "D01": {
+      "level": "closed",
+      "position": "GPU Hardware, table 0",
+      "note": "三列以主机为对象，各自有硬件型号、台数及每台 GPU 数。",
+      "family": "fabric",
+      "objects": [
+        [
+          200,
+          3
+        ],
+        [
+          45,
+          8
+        ],
+        [
+          31,
+          8
+        ]
+      ]
+    },
+    "D02": {
+      "level": "closed",
+      "position": "Hardware Table",
+      "note": "有两台及以上且有设备型号的明确硬件行。GPU 计数按单机硬件表读取，未用空型号、单台或无卡行。",
+      "family": "fabric",
+      "objects": [
+        [
+          2,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          40,
+          2
+        ],
+        [
+          20,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          65,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          28,
+          2
+        ],
+        [
+          22,
+          2
+        ],
+        [
+          34,
+          2
+        ],
+        [
+          26,
+          2
+        ],
+        [
+          40,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6,
+          8
+        ]
+      ]
+    },
+    "D03": {
+      "level": "missing",
+      "position": "Compute Nodes",
+      "note": "CPU 数量与硬件信息，未见 GPU 分区。",
+      "family": null,
+      "objects": []
+    },
+    "D04": {
+      "level": "pair",
+      "position": "MeluXina NVIDIA A100 GPUs",
+      "note": "同段包含 200 个节点、每节点 4 张，未见独立总卡数。",
+      "family": "fabric",
+      "objects": [
+        [
+          200,
+          4
+        ]
+      ]
+    },
+    "D05": {
+      "level": "pair",
+      "position": "GPU Development Platform",
+      "note": "平台总计 4 台，每台四卡。作业配额不是实装卡总数。",
+      "family": "fabric",
+      "objects": [
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    "D06": {
+      "level": "closed",
+      "position": "Computing, GPU partition",
+      "note": "同一单元格 12 个子组。各子组的台数求和为 49，前 48 台每台 4 个设备，最后一台每台 8 个设备，不能把整组合成同构集群。",
+      "family": "fabric",
+      "objects": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          18,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          1,
+          8
+        ]
+      ]
+    },
+    "D07": {
+      "level": "pair",
+      "position": "GPU node specifications",
+      "note": "可用的节点数和逐台规格有三个分组，未见独立实体总量，不将当前可用量等同于全装机量。",
+      "family": "fabric",
+      "objects": [
+        [
+          13,
+          4
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          4,
+          4
+        ]
+      ]
+    },
+    "D08": {
+      "level": "unavailable",
+      "position": "HTTP 403",
+      "note": "首轮获取被拒绝。",
+      "family": null,
+      "objects": []
+    },
+    "D09": {
+      "level": "closed",
+      "position": "Public Partitions, tables 8/12/14",
+      "note": "各硬件子表均有单机型号、数量、每节点卡数。四处两台四卡的子组可能重复，只能分开命题。",
+      "family": "fabric",
+      "objects": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    "D10": {
+      "level": "planned",
+      "position": "GPU migration",
+      "note": "新旧集群升级和作业条件说明，无唯一实装清单。",
+      "family": null,
+      "objects": []
+    },
+    "D11": {
+      "level": "pair",
+      "position": "GPU nodes + table 3",
+      "note": "90 台与 4 张卡的说明分离。4 个机架没有给出逐柜台数。",
+      "family": "fabric",
+      "objects": [
+        [
+          90,
+          4
+        ]
+      ]
+    },
+    "D12": {
+      "level": "unavailable",
+      "position": "curl 35",
+      "note": "首轮 TLS 取数失败。",
+      "family": null,
+      "objects": []
+    },
+    "J01": {
+      "level": "ratio",
+      "position": "Table 3",
+      "note": "五个规模档给出节点和 GPU 总量，原页未独立证明每台卡数。末行 SU 数与其余档的固定比例不符。",
+      "family": null,
+      "objects": []
+    },
+    "J02": {
+      "level": "pair",
+      "position": "Components",
+      "note": "每单元 32 台和单机数量说明，无同域 GPU 总量。",
+      "family": "fabric",
+      "objects": [
+        [
+          32,
+          8
+        ]
+      ]
+    },
+    "J03": {
+      "level": "conflict",
+      "position": "Table 3",
+      "note": "末行 1296 台与 9216 个 GPU 跟前四行每台 8 个 GPU 的比例冲突。另检单机手册支持 8 张。保留原数，不擅改。",
+      "family": null,
+      "objects": []
+    },
+    "J04": {
+      "level": "unavailable",
+      "position": "HTTP 200 text/html",
+      "note": "未取到目标 PDF。",
+      "family": null,
+      "objects": []
+    },
+    "J05": {
+      "level": "dynamic",
+      "position": "HTML",
+      "note": "快照未包含目标设备表。",
+      "family": null,
+      "objects": []
+    },
+    "J06": {
+      "level": "closed",
+      "position": "BoM tables 10/11",
+      "note": "两种不同服务器配置的总数、每机 GPU 板数及每板 8 张卡。分别为 12 台。",
+      "family": "fabric",
+      "objects": [
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          8
+        ]
+      ]
+    },
+    "J07": {
+      "level": "closed",
+      "position": "Bill of Materials, table 2",
+      "note": "GPU 服务器数量 32，单机有 8 个 GPU，与 256 份按 GPU 计许可相符。许可仅为辅助复核。",
+      "family": "fabric",
+      "objects": [
+        [
+          32,
+          8
+        ]
+      ]
+    },
+    "J08": {
+      "level": "missing",
+      "position": "Solution Architecture",
+      "note": "以文字描述网络与存储，拓扑图内容未纳入抽取。",
+      "family": null,
+      "objects": []
+    },
+    "J09": {
+      "level": "unavailable",
+      "position": "curl 92",
+      "note": "PDF 获取失败。",
+      "family": null,
+      "objects": []
+    },
+    "J10": {
+      "level": "closed",
+      "position": "PDF 1–2",
+      "note": "每柜四台、每台 8 张卡、单元 32 台共 256 张。",
+      "family": "fabric",
+      "objects": [
+        [
+          32,
+          8
+        ]
+      ]
+    },
+    "J11": {
+      "level": "unavailable",
+      "position": "curl 92",
+      "note": "PDF 获取失败。",
+      "family": null,
+      "objects": []
+    },
+    "J12": {
+      "level": "closed",
+      "position": "Components and connectors, table 0",
+      "note": "机架级设计 18 个计算托盘，每托盘 4 个 GPU，共 72 个。仅按托盘建模，不推断独立物理主机或复原原有 NVLink 域。",
+      "family": "fabric",
+      "objects": [
+        [
+          18,
+          4
+        ]
+      ]
+    }
+  }
+}

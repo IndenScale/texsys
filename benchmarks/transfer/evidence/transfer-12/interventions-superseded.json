@@ -1,0 +1,286 @@
+{
+  "cases": {},
+  "format": "texsys.meter.probes/1",
+  "program": "sha256:958db499d61687809d65e31b18dff3328ba37bba0cdbe6e2ea097098ef86bffb",
+  "release": "sha256:e6d4a62c37379f5604781d49f3260a053a41215f7a80220f976dbc054b670145",
+  "rounding": {
+    "input": "Time,Heat load [W]\n2020-01-01 00:00:00,100.0000000000000000000000000001\n2020-01-01 00:10:00,100.0000000000000000000000000001\n2020-01-01 00:20:00,100.0000000000000000000000000001\n2020-01-01 00:30:00,100.0000000000000000000000000001\n2020-01-01 00:40:00,100.0000000000000000000000000001\n2020-01-01 00:50:00,100.0000000000000000000000000001\n2020-01-01 01:00:00,100.0000000000000000000000000001\n2020-01-01 01:10:00,100.0000000000000000000000000001\n2020-01-01 01:20:00,100.0000000000000000000000000001\n2020-01-01 01:30:00,100.0000000000000000000000000001\n2020-01-01 01:40:00,100.0000000000000000000000000001\n2020-01-01 01:50:00,100.0000000000000000000000000001\n2020-01-01 02:00:00,100.0000000000000000000000000001\n2020-01-01 02:10:00,100.0000000000000000000000000001\n2020-01-01 02:20:00,100.0000000000000000000000000001\n2020-01-01 02:30:00,100.0000000000000000000000000001\n2020-01-01 02:40:00,100.0000000000000000000000000001\n2020-01-01 02:50:00,100.0000000000000000000000000001\n2020-01-01 03:00:00,100.0000000000000000000000000001\n2020-01-01 03:10:00,100.0000000000000000000000000001\n2020-01-01 03:20:00,100.0000000000000000000000000001\n2020-01-01 03:30:00,100.0000000000000000000000000001\n2020-01-01 03:40:00,100.0000000000000000000000000001\n2020-01-01 03:50:00,100.0000000000000000000000000001\n2020-01-01 04:00:00,100.0000000000000000000000000001\n2020-01-01 04:10:00,100.0000000000000000000000000001\n2020-01-01 04:20:00,100.0000000000000000000000000001\n2020-01-01 04:30:00,100.0000000000000000000000000001\n2020-01-01 04:40:00,100.0000000000000000000000000001\n2020-01-01 04:50:00,100.0000000000000000000000000001\n2020-01-01 05:00:00,100.0000000000000000000000000001\n2020-01-01 05:10:00,100.0000000000000000000000000001\n2020-01-01 05:20:00,100.0000000000000000000000000001\n2020-01-01 05:30:00,100.0000000000000000000000000001\n2020-01-01 05:40:00,100.0000000000000000000000000001\n2020-01-01 05:50:00,100.0000000000000000000000000001\n",
+    "outcomes": {
+      "corrected": {
+        "decision": {
+          "candidate": "sha256:e5da5fada19bc8aa17510e9d042c691cd202816a854c164a0c4522c4e29b5c59",
+          "checks": [
+            {
+              "actual": {
+                "begin_dJ": 216000,
+                "end_dJ": 432000,
+                "received_dJ": 216000,
+                "recovered_dJ": 0
+              },
+              "objects": [
+                0
+              ],
+              "required": {
+                "equal": true
+              },
+              "rule": "periodic",
+              "status": "fail"
+            },
+            {
+              "actual": {
+                "requested_w": 101,
+                "service_w": 100,
+                "storage_w": 1
+              },
+              "objects": [
+                0,
+                0
+              ],
+              "required": {
+                "limit_w": 0
+              },
+              "rule": "instantaneous",
+              "status": "fail"
+            },
+            {
+              "actual": {
+                "end_dJ": 432000,
+                "requested_w": 101,
+                "service_w": 100
+              },
+              "objects": [
+                0,
+                35
+              ],
+              "required": {
+                "limit_dJ": 0
+              },
+              "rule": "inventory",
+              "status": "fail"
+            }
+          ],
+          "contract": "sha256:c293e66c647bc43ebe4d8cc67c93fb4752ae3632f1cbfa26851ab1d6e798fcea",
+          "digest": "sha256:1cbc02d4c2048c733063ed707b78df26d3fa625dd92bcc9520c5f84b99f22e6d",
+          "format": "texsys.environment.score/1",
+          "issue": null,
+          "metrics": {},
+          "product_release": false,
+          "quality": null,
+          "reward": 0,
+          "status": "fail"
+        },
+        "facts": {
+          "kind": "incident_heat",
+          "scenarios": [
+            [
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101
+            ]
+          ],
+          "step_s": 600
+        },
+        "quality": {
+          "bound": 798,
+          "certificate": "sha256:041597a60df21fa9cbf38b96f93a53fe855064ebdeb019846f8b87ba61343981",
+          "contract": "sha256:c293e66c647bc43ebe4d8cc67c93fb4752ae3632f1cbfa26851ab1d6e798fcea",
+          "decision": "sha256:1cbc02d4c2048c733063ed707b78df26d3fa625dd92bcc9520c5f84b99f22e6d",
+          "digest": "sha256:fcea1c09250195db6879daaf134dc6eea023cd50b30b11195f4767f1982f5fe7",
+          "exact_ratio": null,
+          "format": "texsys.efficiency/1",
+          "gap": null,
+          "quality_available": false,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "value": null
+        }
+      },
+      "previous": {
+        "decision": {
+          "candidate": "sha256:e5da5fada19bc8aa17510e9d042c691cd202816a854c164a0c4522c4e29b5c59",
+          "checks": [
+            {
+              "actual": {
+                "begin_dJ": 0,
+                "end_dJ": 0,
+                "received_dJ": 0,
+                "recovered_dJ": 0
+              },
+              "objects": [
+                0
+              ],
+              "required": {
+                "equal": true
+              },
+              "rule": "periodic",
+              "status": "pass"
+            },
+            {
+              "actual": {
+                "requested_w": 100,
+                "service_w": 100,
+                "storage_w": 0
+              },
+              "objects": [
+                0,
+                0
+              ],
+              "required": {
+                "limit_w": 0
+              },
+              "rule": "instantaneous",
+              "status": "pass"
+            },
+            {
+              "actual": {
+                "end_dJ": 0,
+                "requested_w": 100,
+                "service_w": 100
+              },
+              "objects": [
+                0,
+                0
+              ],
+              "required": {
+                "limit_dJ": 0
+              },
+              "rule": "inventory",
+              "status": "pass"
+            }
+          ],
+          "contract": "sha256:158f98dd3e2afd50d177a260591888458c04cd78bda0abad6302024374269c32",
+          "digest": "sha256:00690c9efdb4e5516bb34bfa5a0d5f19ac34cc3b18fbce5780e1fbc42eebf26f",
+          "format": "texsys.environment.score/1",
+          "issue": null,
+          "metrics": {
+            "index": 770
+          },
+          "product_release": false,
+          "quality": {
+            "direction": "min",
+            "metric": "index",
+            "unit": "study_cost",
+            "value": 770
+          },
+          "reward": 1,
+          "status": "pass"
+        },
+        "facts": {
+          "kind": "incident_heat",
+          "scenarios": [
+            [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          ],
+          "step_s": 600
+        },
+        "quality": {
+          "bound": 770,
+          "certificate": "sha256:757cc1e84b2f4b125230b795a6f94ab5816c26df870622586e670240b08acf86",
+          "contract": "sha256:158f98dd3e2afd50d177a260591888458c04cd78bda0abad6302024374269c32",
+          "decision": "sha256:00690c9efdb4e5516bb34bfa5a0d5f19ac34cc3b18fbce5780e1fbc42eebf26f",
+          "digest": "sha256:46f612cea951f620d4774b4e451c3c6bd1c323d69a73fbdd9c8c1ffd36cc70e3",
+          "exact_ratio": [
+            1,
+            1
+          ],
+          "format": "texsys.efficiency/1",
+          "gap": 0,
+          "quality_available": true,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "value": 770
+        }
+      }
+    },
+    "proposal": {
+      "plan": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "split": "superseded"
+}

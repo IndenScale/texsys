@@ -513,23 +513,39 @@ def _is_guide_prim_or_ancestor(prim: Any) -> bool:
   return False
 
 
-def _assert_engineering_provenance(prim: Any) -> None:
+class MissingGeometryProvenance(ValueError):
+  """The scene does not identify trustworthy engineering geometry."""
+
+
+def _assert_engineering_provenance(prim: Any, require_engineering: bool) -> None:
   cur = prim
+  identified = False
   while cur and cur.IsValid() and not cur.IsPseudoRoot():
     if _has_promo_provenance(cur):
       raise ValueError(
         "BREP-PROVENANCE-MISMATCH: promo_mesh / engineeringValid=false USD assets cannot enter engineering BVH collision extraction."
       )
+    rep = cur.GetAttribute("texsys:representation")
+    if rep and rep.HasValue():
+      if rep.Get() != "engineering_brep":
+        raise MissingGeometryProvenance(f"{cur.GetPath()}: unknown engineering representation.")
+      identified = True
     cur = cur.GetParent()
+  if require_engineering and not identified:
+    raise MissingGeometryProvenance(f"{prim.GetPath()}: missing engineering representation.")
 
 
-def extract_usd_primitives(usd_path: Path | str, *, allow_promo_mesh: bool = False) -> tuple[SpatialPrimitive, ...]:
+def extract_usd_primitives(
+  usd_path: Path | str, *, allow_promo_mesh: bool = False, require_engineering: bool = False,
+) -> tuple[SpatialPrimitive, ...]:
   """Extract ObbPrimitive, CylinderSegmentPrimitive, and Mesh bounds from an OpenUSD stage."""
   from pxr import Gf, Usd, UsdGeom
 
   path = Path(usd_path)
   if not path.is_file():
     raise FileNotFoundError(f"USD scene not found: {path}")
+  if allow_promo_mesh and require_engineering:
+    raise ValueError("Engineering extraction cannot opt into visual geometry.")
   stage = Usd.Stage.Open(str(path))
   if not allow_promo_mesh:
     default_prim = stage.GetDefaultPrim()
@@ -558,7 +574,9 @@ def extract_usd_primitives(usd_path: Path | str, *, allow_promo_mesh: bool = Fal
     ):
       continue
     if not allow_promo_mesh:
-      _assert_engineering_provenance(prim)
+      _assert_engineering_provenance(prim, require_engineering or prim.IsA(UsdGeom.Mesh))
+      if require_engineering and (UsdGeom.GetStageMetersPerUnit(stage) != 1 or UsdGeom.GetStageUpAxis(stage) != "Z"):
+        raise MissingGeometryProvenance("Engineering USD must declare metres and a Z-up frame.")
     ident_attr = prim.GetAttribute("texsys:identity")
     cat_attr = prim.GetAttribute("texsys:category")
     prim_id = str(ident_attr.Get()) if ident_attr and ident_attr.HasValue() else str(prim.GetPath())

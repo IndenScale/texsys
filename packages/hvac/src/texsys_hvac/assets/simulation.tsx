@@ -1,4 +1,4 @@
-import { t, getLocale } from "../../../../../studio/i18n";
+import { t, getLocale } from "./locale";
 import React, { useEffect, useState } from "react";
 import type { Simulation, SimulationVariable } from "./types";
 

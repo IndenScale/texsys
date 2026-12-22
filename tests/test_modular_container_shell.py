@@ -9,11 +9,12 @@ from typing import Any
 
 import pytest
 from pxr import Usd
-from typer.testing import CliRunner
+from cli_process import ProjectCliRunner as CliRunner
 
 from texsys.cli import app
-from texsys.mcp_server import TexsysMcpServer
+from cli_process import ProjectMcpRunner as TexsysMcpServer
 from texsys.providers import load_shell_provider
+from texsys.spatial_bvh import extract_usd_primitives
 from texsys_structure.container_shell_simready import (
   VALID_FITOUT_PROFILES,
   build_container_shell_simready,
@@ -28,6 +29,10 @@ EXAMPLE_WIDE = REPO_ROOT / "examples" / "aidc-container-wide"
 def _copy_example(src: Path, tmp_path: Path, name: str) -> Path:
   dest = tmp_path / name
   shutil.copytree(src, dest, ignore=shutil.ignore_patterns("build", ".texsys"))
+  from texsys.dependencies import lock_project
+  manifest = dest / "texsys.toml"
+  manifest.write_text(manifest.read_text().replace("../../packages/", f"{REPO_ROOT}/packages/"))
+  lock_project(dest)
   return dest
 
 
@@ -99,8 +104,19 @@ def test_container_examples_build_simready_ifc_and_cutaway(tmp_path: Path, src_d
 
   int_st = Usd.Stage.Open(str(proj / built["artifacts"]["internal_payload"]))
   int_root = int_st.GetDefaultPrim()
-  assert int_root.GetAttribute("texsys:representation").Get() == "engineering_brep"
-  assert int_root.GetAttribute("texsys:engineeringValid").Get() is True
+  assert int_root.GetAttribute("texsys:representation").Get() == "promo_mesh"
+  assert int_root.GetAttribute("texsys:engineeringValid").Get() is False
+  for label in ("external_payload", "internal_payload", "simready_usd"):
+    with pytest.raises(ValueError, match="BREP-PROVENANCE-MISMATCH"):
+      extract_usd_primitives(proj / built["artifacts"][label])
+  check = built["ifc_validation"]
+  assert check["status"] == "pass" and check["verified_members"] == check["entity_count"] > 0
+  assert check["source_digest"] == built["input_digest"]
+  measures = built["brep_mesh_summary"]["part_fidelity"]
+  assert len(measures) == check["entity_count"]
+  assert all(item["status"] == "pass" and item["unpaired_edges"] == item["degenerate_faces"] == 0
+             and item["relative_volume_error"] <= 0.01 for item in measures.values())
+  assert measures["FIT_FILTER_25UM"]["scope"] == "display-only"
   xm_prim = int_st.GetPrimAtPath("/World/Parts/CHASSIS_XM_01")
   assert xm_prim.IsValid()
   assert len(xm_prim.GetAttribute("points").Get()) > 24

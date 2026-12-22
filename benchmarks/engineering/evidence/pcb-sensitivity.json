@@ -1,0 +1,2012 @@
+{
+  "comparison": [
+    {
+      "joined_vs_plate_pct": {
+        "acceleration": -33.587576828335955,
+        "amplitude": -29.600781405511146,
+        "first": -1.1378697245665315,
+        "stiff": 52.88908599531421
+      },
+      "plate_step_mm": 4
+    },
+    {
+      "joined_vs_plate_pct": {
+        "acceleration": -33.12926590586851,
+        "amplitude": -29.556259228934422,
+        "first": -1.1436830464309655,
+        "stiff": 52.8926143624951
+      },
+      "plate_step_mm": 3
+    },
+    {
+      "joined_vs_plate_pct": {
+        "acceleration": -32.274475198393894,
+        "amplitude": -29.621004987432574,
+        "first": -1.1378635160785855,
+        "stiff": 52.930223212634544
+      },
+      "plate_step_mm": 2
+    }
+  ],
+  "conditions": {
+    "id": "joined",
+    "sampling": {
+      "axes": [
+        {
+          "path": "/support_scale",
+          "values": [
+            0.8,
+            1,
+            1.2
+          ]
+        }
+      ],
+      "method": "grid"
+    },
+    "solvers": [
+      "structure",
+      "assembly-v1"
+    ],
+    "structure": {
+      "assembly": "plate-pcb",
+      "frequencies_hz": [
+        1,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        110,
+        120,
+        130,
+        140,
+        150
+      ],
+      "mode_count": 32,
+      "pcb_step_mm": 6,
+      "probe_N": 0.01,
+      "solver": "declared-plate-v1",
+      "step_mm": 4
+    }
+  },
+  "format": "texsys.pcb-sensitivity/1",
+  "lock": "a2764b155a3f634ee14b64f8262cbda73736848fc08d13e7770b6b99b05d6199",
+  "numpy": "2.5.5",
+  "observations": [
+    {
+      "assembly": "plate",
+      "coupling_n_mm": null,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": null,
+      "pcb_step_mm": null,
+      "plate_step_mm": 4,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 573.236692769,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 2.14030545745,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 8.881784197e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.289645220651,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 83.9460425194,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 1.96272794297e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 3.45249957086,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.271643092477,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "f7654a4c9ce61d5a62d2253d20043a31a922b0a67c949e3f272b95378bfe1111",
+      "suite": "3560415321bec335537c1909ac8093fb4b4025d8a27cd8d6cf828be7cb9f8739"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 6,
+      "plate_step_mm": 4,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 380.700378177,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.50675831758,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 1.26565424807e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.189447937873,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 82.9908459166,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 3.79944308949e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.27849503788,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.140217929834,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "f7654a4c9ce61d5a62d2253d20043a31a922b0a67c949e3f272b95378bfe1111",
+      "suite": "6911beeed40a7bc7bdd89d8aa2514f67fd3801393fff07199b5eea97022e0afc"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.2,
+      "pcb_step_mm": 6,
+      "plate_step_mm": 4,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 499.598561669,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.56234313624,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 7.77156117238e-15,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.19287711555,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 85.4681067672,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 6.2937,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 3.67553620197e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 1,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.18464825205,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.146360683127,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "0a363d0f3143a1d7a42f0a34902e0c546765da4fe82b20c63b815c6ff04e11b4",
+      "suite": "6911beeed40a7bc7bdd89d8aa2514f67fd3801393fff07199b5eea97022e0afc"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 2.0,
+      "pcb_step_mm": 6,
+      "plate_step_mm": 4,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 482.833355208,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.91098621296,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 2.17603712827e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.188166938943,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 80.4963237323,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 10.4895,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 4.42515179949e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.3144298654,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.137883854388,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "038f9e4843d133fe9f2b27d03d2700cec41dd96fffdd2ffe75b8a44d52d8ae69",
+      "suite": "6911beeed40a7bc7bdd89d8aa2514f67fd3801393fff07199b5eea97022e0afc"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 3,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 6,
+      "plate_step_mm": 4,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 468.854806995,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.8556610938,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 3.56381590905e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.246338015888,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 75.8981273049,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 2.29151230762e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 1,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 4.0594627524,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.225385712004,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "4d97baa68b01f1b4ee3cde6be2687e762f4e2fb9809e1d1cf712602135b3c353",
+      "suite": "6911beeed40a7bc7bdd89d8aa2514f67fd3801393fff07199b5eea97022e0afc"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 48,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 6,
+      "plate_step_mm": 4,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 451.603723368,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.41225382065,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/90Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 1.93178806285e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.138386963783,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 89.6416509257,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 5.2739876465e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 7.22611417044,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.0328717946938,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "8388f0941ddcb46e12a1e62455a6d320f778493563ea13153a80213b1284bbd1",
+      "suite": "6911beeed40a7bc7bdd89d8aa2514f67fd3801393fff07199b5eea97022e0afc"
+    },
+    {
+      "assembly": "plate",
+      "coupling_n_mm": null,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": null,
+      "pcb_step_mm": null,
+      "plate_step_mm": 3,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 571.485668318,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 2.14713481322,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 2.22044604925e-15,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.289797109195,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 83.925195105,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 2.94251167433e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 3.4506900458,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.271552676491,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "f7654a4c9ce61d5a62d2253d20043a31a922b0a67c949e3f272b95378bfe1111",
+      "suite": "4550fb2d33ab429a63603d61dd408793229e294e5a15147dceb179b7a8490103"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 4,
+      "plate_step_mm": 3,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 382.156661647,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.51252208183,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 1.50990331349e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.189542909187,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 82.9653568769,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 2.99329446548e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 1,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.27585022457,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.140058795955,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "f7654a4c9ce61d5a62d2253d20043a31a922b0a67c949e3f272b95378bfe1111",
+      "suite": "5f8396609df61955648575f62b77be94ac89dffdb56181c317625380094444cb"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.2,
+      "pcb_step_mm": 4,
+      "plate_step_mm": 3,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 497.731369093,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.55650405717,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 5.10702591328e-15,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.192980304905,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 85.4414278393,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 6.2937,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 4.47281959797e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.1818759458,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.146215722617,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "0a363d0f3143a1d7a42f0a34902e0c546765da4fe82b20c63b815c6ff04e11b4",
+      "suite": "5f8396609df61955648575f62b77be94ac89dffdb56181c317625380094444cb"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 2.0,
+      "pcb_step_mm": 4,
+      "plate_step_mm": 3,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 483.358043127,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.91306285362,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 4.84057238737e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.188258729868,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 80.4717647375,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 10.4895,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 4.42299419023e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.31183866319,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.13771906408,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "038f9e4843d133fe9f2b27d03d2700cec41dd96fffdd2ffe75b8a44d52d8ae69",
+      "suite": "5f8396609df61955648575f62b77be94ac89dffdb56181c317625380094444cb"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 3,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 4,
+      "plate_step_mm": 3,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 467.381153015,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.84982857951,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 1.64313007645e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 1,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.246453847179,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 75.8792474351,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 2.89560777149e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 4.05755483813,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.225255702972,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "4d97baa68b01f1b4ee3cde6be2687e762f4e2fb9809e1d1cf712602135b3c353",
+      "suite": "5f8396609df61955648575f62b77be94ac89dffdb56181c317625380094444cb"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 48,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 4,
+      "plate_step_mm": 3,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 451.167042849,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.41088823463,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/90Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 9.7699626167e-15,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.138486618824,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 89.6048296209,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 7.22826198811e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 1,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 7.22091425506,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.0327925736507,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "8388f0941ddcb46e12a1e62455a6d320f778493563ea13153a80213b1284bbd1",
+      "suite": "5f8396609df61955648575f62b77be94ac89dffdb56181c317625380094444cb"
+    },
+    {
+      "assembly": "plate",
+      "coupling_n_mm": null,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": null,
+      "pcb_step_mm": null,
+      "plate_step_mm": 2,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 567.759743787,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 2.16239089282,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 1.7763568394e-15,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.290117337014,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 83.8796181276,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 3.91891412498e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 3.44688121811,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k1"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.271536996316,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "f7654a4c9ce61d5a62d2253d20043a31a922b0a67c949e3f272b95378bfe1111",
+      "suite": "2d7a62ab5d80f3d1b4a11c899162d516e2e01efc8600d3ccc8a126953786392f"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 3,
+      "plate_step_mm": 2,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 384.518266092,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.52186897861,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 1.37667655054e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.189705691209,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 82.9251825555,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 3.79408831202e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.27132314073,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k4"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.139948312449,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "f7654a4c9ce61d5a62d2253d20043a31a922b0a67c949e3f272b95378bfe1111",
+      "suite": "3577046a7a943bee2479673cfc7a73d2e5fde1d9c63da185018c75985a2763f4"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.2,
+      "pcb_step_mm": 3,
+      "plate_step_mm": 2,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 494.876238643,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.54757550172,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/90Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 3.10862446895e-15,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.193147947681,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 85.3998340455,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 6.2937,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 2.874022318e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.17737833616,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k4"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.146109626204,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "0a363d0f3143a1d7a42f0a34902e0c546765da4fe82b20c63b815c6ff04e11b4",
+      "suite": "3577046a7a943bee2479673cfc7a73d2e5fde1d9c63da185018c75985a2763f4"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 12,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 2.0,
+      "pcb_step_mm": 3,
+      "plate_step_mm": 2,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 484.21673268,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.91646142557,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 1.1990408666e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.188419706866,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 80.4329255836,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 10.4895,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 2.25865053868e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 1,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 5.30730047631,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k4"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.137606922317,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "038f9e4843d133fe9f2b27d03d2700cec41dd96fffdd2ffe75b8a44d52d8ae69",
+      "suite": "3577046a7a943bee2479673cfc7a73d2e5fde1d9c63da185018c75985a2763f4"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 3,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 3,
+      "plate_step_mm": 2,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 464.603553563,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/80Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.83883523326,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 2,
+            "target": "k1/80Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 2.17603712827e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.246691122466,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 75.8423500117,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 3.37534346654e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 4.05365215417,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k4"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.225193746315,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "4d97baa68b01f1b4ee3cde6be2687e762f4e2fb9809e1d1cf712602135b3c353",
+      "suite": "3577046a7a943bee2479673cfc7a73d2e5fde1d9c63da185018c75985a2763f4"
+    },
+    {
+      "assembly": "plate-pcb",
+      "coupling_n_mm": 48,
+      "implementation": {
+        "cpu": "arm64",
+        "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+        "libraries": {
+          "numpy": "2.5.5",
+          "pydantic": "2.14.4",
+          "scipy": "1.18.1",
+          "shapely": "2.2.0"
+        },
+        "python": "3.12.16",
+        "version": "2.0.0"
+      },
+      "pcb_mm": 1.6,
+      "pcb_step_mm": 3,
+      "plate_step_mm": 2,
+      "readings": {
+        "acceleration": {
+          "n": 288,
+          "observed": 450.549759811,
+          "status": "pass",
+          "unit": "m/s2/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/90Hz"
+          }
+        },
+        "amplitude": {
+          "n": 288,
+          "observed": 1.40895786895,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": {
+            "condition": 0,
+            "target": "k1/90Hz"
+          }
+        },
+        "balance": {
+          "n": 3,
+          "observed": 2.39808173319e-14,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "compliance": {
+          "n": 18,
+          "observed": 0.138612659052,
+          "status": "pass",
+          "unit": "mm/N",
+          "witness": null
+        },
+        "first": {
+          "n": 3,
+          "observed": 89.5575998072,
+          "status": "pass",
+          "unit": "Hz",
+          "witness": {
+            "condition": 0,
+            "target": "assembly"
+          }
+        },
+        "mass-board": {
+          "n": 3,
+          "observed": 8.3916,
+          "status": "pass",
+          "unit": "g",
+          "witness": {
+            "condition": 0,
+            "target": "pcb"
+          }
+        },
+        "reciprocity": {
+          "n": 3,
+          "observed": 4.21196481442e-16,
+          "status": "pass",
+          "unit": "1",
+          "witness": {
+            "condition": 2,
+            "target": "assembly"
+          }
+        },
+        "stiff": {
+          "n": 18,
+          "observed": 7.21434829137,
+          "status": "pass",
+          "unit": "N/mm",
+          "witness": {
+            "condition": 0,
+            "target": "k4"
+          }
+        },
+        "variance": {
+          "n": 18,
+          "observed": 0.0327127872068,
+          "status": "pass",
+          "unit": "1",
+          "witness": null
+        }
+      },
+      "sample": "8388f0941ddcb46e12a1e62455a6d320f778493563ea13153a80213b1284bbd1",
+      "suite": "3577046a7a943bee2479673cfc7a73d2e5fde1d9c63da185018c75985a2763f4"
+    }
+  ],
+  "program": "9d17da0fc632eb5e61885cb3b870e9aaa35f93bb357e764006dc2537abca0fcb",
+  "reference": "1f2310dd9f594cab0491790c656c8f92d8d198497d3a5e4abed911c3c90ac9db",
+  "scipy": "1.18.1",
+  "suite": "5b5574e890c6034fc665117f09cde58bd1a447a4da922ab59763ba7838d505cb"
+}

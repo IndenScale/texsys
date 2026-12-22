@@ -4,7 +4,7 @@
   "kind": "greenfield_inverse",
   "judge_mode": "strict-derived",
   "climate_profile": "high-altitude",
-  "min_score_100": 70.0,
+  "min_score_100": 70,
   "allowed_modified_files": [],
   "allowed_created_files": [
     "src/derived-design.json",
@@ -21,14 +21,17 @@
     "assets/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "specs/prd.json": "6f6080881ceec6698232ff3d78e4b93ad39332c6a55e6bda8699312040ebfc7c",
     "src/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "texsys.lock": "b0a1ad31ffb0a0890d109812aeb6f78b5a8704da00b78a97f5a0684b304b0c1a",
-    "texsys.toml": "24cbb28c7cc8d73b5f4ce5ac6b21b9e9fff98d1364917967287f733c5c41f71f"
+    "texsys.lock": "ff8a2685b1dcb637012ab75b8a42985f5ebd292aa5e7357f18c6454b1757d43a",
+    "texsys.toml": "1bbf0fe47a44b5eecebe07485787083da5a3700f05d9675360ff0d59cbf25724"
   },
   "expected_manifest": {
     "schema_version": 1,
     "project": {
       "name": "t11-l4-greenfield-dense-eco",
-      "version": "0.1.0"
+      "version": "0.1.0",
+      "pdk_sources": {
+        "greenfield-rack-dense-l4": "sha256:f40a7ff35fd374c8956c11836bee4eda655a657635f6408b2b0af37fefab762c"
+      }
     },
     "layout": {
       "source": "src",
@@ -54,23 +57,23 @@
       "architecture": "sha256:1e3366c533e422c521bf8418bbfe0e72277498055716ad0ef15e490f97bef9af",
       "bom": "sha256:228ea296e39fe9c7c6e6bd4c3d8913deed23b4cec1cddf0c39e3d0f84f40fb57",
       "controls": "sha256:3f7370887db99265dbac9a3b5b710d52436c5b95583ec15eafa2420bd524c9d1",
-      "datacenter": "sha256:da9db6e8387b619c271d3e5caad0c55df2aa927a04fbc9efc2a0938026ec6c1a",
-      "diagram": "sha256:74d5f8af8cb1f9646b81229a6a808be9c508cd3f56c2f189523c70db5e681e62",
-      "domain-rc": "sha256:f8794975bbdd2bf70a3f55039d171a73e156fcc80a1e7741592e9acb5a44b1f4",
-      "electrical": "sha256:4ba41339e1f6df4e5e4c706e30b8040cbaa2c9fde3f89eb812257c3216648cfe",
-      "fire-protection": "sha256:37e21361934e7b6ba4ff87e54a84806a37e4132ffd2e0e7b754517f1fc2add13",
-      "hvac": "sha256:f62186879721f2546d9668faaeffdc10d2d8e35503979eff98804d47bfdb2d31",
-      "hvac-equipment": "sha256:26ef3ea1b0d57404933bf320133a12a3efafd55ea8997d175ab13683ca7fea3e",
+      "datacenter": "sha256:319106194d4db4bf0c9bb6a1ab903e3dc2e56a8c91741f4558bb8cf2e0d1acb7",
+      "diagram": "sha256:08e1a1ad9e4bde05e90a02eb8225b3c67e4b9cd7bbfcc770eb29a3bb0c982871",
+      "domain-rc": "sha256:5684712e0ddbaed01ae63e84c08d27d6a1c4831ca27b68d8ff28997139a37c44",
+      "electrical": "sha256:fbf63ee2677de38f3ba15ae12f45b91d2c17bac1be182a4c088b4fc46f4389b3",
+      "fire-protection": "sha256:79d6ed5e3844f6b57b9b2eb0e06291c9385a4140bb6ec1e4aae2d4a34c0e3fb7",
+      "hvac": "sha256:f897667ce1cee0af42297320a6b0b88219aea0ef1f281a9453a18b6f1c566228",
+      "hvac-equipment": "sha256:b0fd52d79c1e7cfff8b673be5c063d1a562b1732d065dcf615632ec3c5bc7b07",
       "ocp-pdk": "sha256:11681fe7a606b7cf17cef9a15a78485448b9241fd21f49a543d489bc37837847",
       "plumbing": "sha256:aee57efac6116d522a01490375b87d4a17cea2945f63477d8f2f2014beef768f",
       "spatial": "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f",
-      "structure": "sha256:519a775c28cd1a1dbff295902913e57d7ee239730a0638fd731423da6469f69a"
+      "structure": "sha256:ca5319b62d894f49ed378c9ac652acaf48249dc956708c0a4e23ada02f1e4689"
     }
   },
   "invariants": {
     "design_file": "src/derived-design.json",
     "min_rack_count": 36,
-    "min_total_it_kw": 5040.0,
+    "min_total_it_kw": 5040,
     "min_placement_rack_count": 36,
     "immutable_top_fields": {
       "min_3d_clearance_m": 0.05
@@ -83,9 +86,9 @@
         "id": "COL-D1",
         "kind": "column",
         "origin_m": [
-          14.0,
-          9.0,
-          0.0
+          14,
+          9,
+          0
         ],
         "size_m": [
           0.8,
@@ -97,9 +100,9 @@
         "id": "COL-D2",
         "kind": "column",
         "origin_m": [
-          28.0,
-          17.0,
-          0.0
+          28,
+          17,
+          0
         ],
         "size_m": [
           0.8,
@@ -109,9 +112,17 @@
       }
     ]
   },
+  "slow_loop": {
+    "assumptions": {
+      "chw_supply_c": {
+        "value": 18,
+        "source": "Research assumption at the YORK YZ reference table upper CHW limit. Separate from CDU FWS supply. Mixing and heat exchanger performance are outside this model."
+      }
+    }
+  },
   "hidden_eco": {
     "enabled": true,
-    "min_pass_rate": 1.0,
+    "min_pass_rate": 1,
     "max_edit_radius": 0.35,
     "perturbations": [
       {
@@ -122,9 +133,9 @@
             "id": "COL-ECO-NEW",
             "kind": "column",
             "origin_m": [
-              3.0,
+              3,
               1.5,
-              0.0
+              0
             ],
             "size_m": [
               1.2,
@@ -137,7 +148,7 @@
       {
         "id": "eco-altitude-warm-fws",
         "it_load_scale": 1.1,
-        "fws_supply_delta_c": 2.0,
+        "fws_supply_delta_c": 2,
         "wet_bulb_delta_c": 2.5
       }
     ]

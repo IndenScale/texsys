@@ -1,14 +1,9 @@
-"""PB-02: Multi-Candidate x Multi-Scenario Evolution Trace Contract (PyramidSpaceTrace Schema v1).
-
-Anchored directly to the repository's 36m x 24m x 9m SimReady Steel Hall
-(``aidc-steel-hall-36x24x9.usda``), 68 three-tier SimReady PDK ``visual.usda`` assets,
-and real NGSolve L3 FEM ``.vtu`` field meshes (``coldplate_cht_fields.vtu``, ``em_thermal_fields.vtu``).
-"""
+"""PB-02. Replayable concept screens. No external analysis fields or engineering approvals."""
 
 from __future__ import annotations
 
 from datetime import datetime, timezone
-import json
+import re
 import math
 from pathlib import Path
 from typing import Any
@@ -19,21 +14,20 @@ from texsys.cross_layer_identity import (
   CrossLayerIdentityIndex,
   CrossLayerIdentityRecord,
   SourceLocationAnchor,
-  deterministic_ifc_guid,
-  deterministic_vtu_region_id,
   svg_element_id,
 )
-from texsys.evidence import canonical_digest, write_json
+from texsys.evidence import canonical_digest, finite_scalar, write_json
+from texsys.formal import _load_json
+from texsys.pyramid_source import BoundTrace, PyramidTraceValidationError, load_bounds, load_source, require
+from texsys.status import combine_statuses
 from texsys.usd_brep import encode_sdl_token
 
-PYRAMID_TRACE_SCHEMA_VERSION = 1
+PYRAMID_TRACE_SCHEMA_VERSION = 2
 VALID_EVAL_STATUSES = frozenset({"pass", "fail", "error", "indeterminate"})
 
-# Authoritative repo-relative SimReady USD & NGSolve VTU asset bindings
+# Logical keys resolved exclusively inside the project's verified dependency graph.
 SIMREADY_ASSETS: dict[str, str] = {
-  "steel_hall": "examples/steel-hall-simready-shell/build/simready-shell/aidc-steel-hall-36x24x9/aidc-steel-hall-36x24x9.usda",
   "liquid-rack": "packages/aidc-vendor-pdk/src/library/modules/supermicro-48u-dlc2-rack/assets/visual.usda",
-  "nvl72-rack": "packages/aidc-vendor-pdk/src/library/modules/nvidia-gb200-nvl72-rack/assets/visual.usda",
   "cdu": "packages/aidc-vendor-pdk/src/library/modules/vertiv-liebert-xdu1350-cdu/assets/visual.usda",
   "crah": "packages/aidc-vendor-pdk/src/library/modules/vertiv-liebert-cw-300kw-crah/assets/visual.usda",
   "buffer-tank": "packages/hvac-equipment/src/library/modules/therm-expansion-tank-buffer/assets/visual.usda",
@@ -44,15 +38,7 @@ SIMREADY_ASSETS: dict[str, str] = {
   "mep-hanger": "packages/structure/src/library/modules/shell-mep-hanger/assets/visual.usda",
   "suspension-rod": "packages/structure/src/library/modules/shell-suspension-rod/assets/visual.usda",
   "uqd": "packages/hvac-equipment/src/library/modules/therm-uqd-quick-disconnect/assets/visual.usda",
-  "coldplate_vtu": "examples/aidc-thermal-cooling/build/thermal/coldplate_cht_fields.vtu",
-  "busbar_vtu": "examples/aidc-power-substation/build/power/em_thermal_fields.vtu",
 }
-
-
-class PyramidTraceValidationError(ValueError):
-  def __init__(self, message: str, *, code: str = "PYRTRACE-INVALID") -> None:
-    super().__init__(message)
-    self.code = code
 
 
 def _utc_now() -> str:
@@ -173,7 +159,7 @@ def default_aidc_hall_structure(
     }
   ]
   return {
-    "shell_usd": SIMREADY_ASSETS["steel_hall"],
+    "shell_spec": "src/steel-hall.spec.json",
     "hall_length_m": hall_length_m,
     "hall_width_m": hall_width_m,
     "slab_soffit_z_m": slab_soffit_z_m,
@@ -183,62 +169,6 @@ def default_aidc_hall_structure(
     "fire_walls": fire_walls,
     "members": [*columns, *beams, *fire_walls],
   }
-
-
-def default_aidc_hall_equipment() -> list[dict[str, Any]]:
-  """24 real SimReady liquid-cooled racks + CDUs + CRAHs + Buffer Tank + Switchgear + Exterior Yard."""
-  eq: list[dict[str, Any]] = [
-    {"id": "CDU-01", "kind": "cdu", "discipline": "tcs", "visual_usd": SIMREADY_ASSETS["cdu"], "x": 6.4, "y": 6.8, "z": 0.0, "w": 0.90, "d": 1.24, "h": 2.07, "rot_z_deg": 0.0, "rated_kw": 1350.0},
-    {"id": "CDU-02", "kind": "cdu", "discipline": "tcs", "visual_usd": SIMREADY_ASSETS["cdu"], "x": 6.4, "y": 16.8, "z": 0.0, "w": 0.90, "d": 1.24, "h": 2.07, "rot_z_deg": 0.0, "rated_kw": 1350.0},
-    {"id": "BUF-01", "kind": "buffer-tank", "discipline": "fws", "visual_usd": SIMREADY_ASSETS["buffer-tank"], "x": 3.4, "y": 11.8, "z": 0.0, "w": 1.40, "d": 1.40, "h": 2.45, "rot_z_deg": 0.0, "rated_kw": 0.0},
-    {"id": "SWG-01", "kind": "switchgear", "discipline": "electrical", "visual_usd": SIMREADY_ASSETS["switchgear"], "x": 2.6, "y": 4.2, "z": 0.0, "w": 1.00, "d": 1.20, "h": 2.20, "rot_z_deg": 0.0, "rated_kw": 2500.0},
-    {"id": "SWG-02", "kind": "switchgear", "discipline": "electrical", "visual_usd": SIMREADY_ASSETS["switchgear"], "x": 2.6, "y": 6.0, "z": 0.0, "w": 1.00, "d": 1.20, "h": 2.20, "rot_z_deg": 0.0, "rated_kw": 2500.0},
-    {"id": "CRAH-01", "kind": "crah", "discipline": "hvac", "visual_usd": SIMREADY_ASSETS["crah"], "x": 2.2, "y": 16.4, "z": 0.0, "w": 3.03, "d": 1.12, "h": 2.54, "rot_z_deg": 0.0, "rated_kw": 300.0},
-    {"id": "CRAH-02", "kind": "crah", "discipline": "hvac", "visual_usd": SIMREADY_ASSETS["crah"], "x": 2.2, "y": 19.6, "z": 0.0, "w": 3.03, "d": 1.12, "h": 2.54, "rot_z_deg": 0.0, "rated_kw": 300.0},
-  ]
-
-  # 2 rows x 12 liquid-cooled racks (supermicro-48u-dlc2-rack 46-mesh hero asset!) inside White Space X=11.8..29.4m
-  for idx in range(12):
-    rx = round(11.8 + idx * 1.55, 3)
-    eq.append({
-      "id": f"RACK-A{idx + 1:02d}",
-      "kind": "liquid-rack",
-      "discipline": "tcs",
-      "visual_usd": SIMREADY_ASSETS["liquid-rack"],
-      "row": "A",
-      "x": rx,
-      "y": 7.2,
-      "z": 0.0,
-      "w": 0.80,
-      "d": 1.47,
-      "h": 2.26,
-      "rot_z_deg": 180.0,  # Face North into central cold aisle
-      "rated_kw": 135.0,
-    })
-    eq.append({
-      "id": f"RACK-B{idx + 1:02d}",
-      "kind": "liquid-rack",
-      "discipline": "tcs",
-      "visual_usd": SIMREADY_ASSETS["liquid-rack"],
-      "row": "B",
-      "x": rx,
-      "y": 16.4,
-      "z": 0.0,
-      "w": 0.80,
-      "d": 1.47,
-      "h": 2.26,
-      "rot_z_deg": 0.0,  # Face South into central cold aisle
-      "rated_kw": 135.0,
-    })
-
-  # Exterior SimReady Plant Context (outside north cooling yard & west power yard)
-  eq.extend([
-    {"id": "CHILLER-01", "kind": "chiller", "discipline": "fws", "visual_usd": SIMREADY_ASSETS["chiller"], "exterior": True, "x": 16.0, "y": 28.5, "z": 0.0, "w": 13.4, "d": 2.26, "h": 2.52, "rot_z_deg": 0.0, "rated_kw": 1750.0},
-    {"id": "CHILLER-02", "kind": "chiller", "discipline": "fws", "visual_usd": SIMREADY_ASSETS["chiller"], "exterior": True, "x": 16.0, "y": 32.5, "z": 0.0, "w": 13.4, "d": 2.26, "h": 2.52, "rot_z_deg": 0.0, "rated_kw": 1750.0},
-    {"id": "BESS-01", "kind": "bess", "discipline": "electrical", "visual_usd": SIMREADY_ASSETS["bess"], "exterior": True, "x": -11.5, "y": 8.0, "z": 0.0, "w": 8.80, "d": 1.65, "h": 2.79, "rot_z_deg": 0.0, "rated_kw": 1900.0},
-    {"id": "GEN-01", "kind": "genset", "discipline": "electrical", "visual_usd": SIMREADY_ASSETS["genset"], "exterior": True, "x": -14.0, "y": 15.0, "z": 0.0, "w": 12.19, "d": 2.44, "h": 3.95, "rot_z_deg": 0.0, "rated_kw": 3000.0},
-  ])
-  return eq
 
 
 def _solve_1d_moc_water_hammer(
@@ -256,12 +186,12 @@ def _solve_1d_moc_water_hammer(
   sample_count: int = 16,
 ) -> dict[str, Any]:
   rho = 1024.0
-  d_m = max(0.025, (dn_mm / 1000.0) * 0.94)
+  d_m = (dn_mm / 1000.0) * 0.94
   area = 0.25 * math.pi * d_m * d_m
   f_darcy = 0.0175
   eff_wave_speed = wave_speed_m_s / math.sqrt(1.0 + max(0.0, surge_arrestor_compliance))
-  dx = max(0.15, pipe_length_m / (n_nodes - 1))
-  dt = dx / max(100.0, eff_wave_speed)
+  dx = pipe_length_m / (n_nodes - 1)
+  dt = dx / eff_wave_speed
   n_steps = max(20, int(round(duration_s / dt)))
 
   g = 9.80665
@@ -317,9 +247,9 @@ def _solve_1d_moc_water_hammer(
     q_new[0] = (h_new[0] - cm0) / b_imp
 
     cp_end = h[-2] + b_imp * q[-2] - r_fric * q[-2] * abs(q[-2])
-    tau = max(0.0, 1.0 - (t / max(1e-4, valve_closure_s)))
+    tau = max(0.0, 1.0 - ((t + dt) / valve_closure_s))
     q_new[-1] = q0 * (tau ** 1.25)
-    h_new[-1] = max(0.5, cp_end - b_imp * q_new[-1])
+    h_new[-1] = cp_end - b_imp * q_new[-1]
     h, q = h_new, q_new
 
   if peak_frame is not None and not any(abs(f["t_s"] - peak_frame["t_s"]) < 1e-6 for f in frames):
@@ -349,37 +279,43 @@ def _evaluate_short_circuit_and_tcc(
   upstream_delay_s: float,
   branch_pickup_a: float,
   branch_delay_s: float,
+  min_delay_s: float,
+  max_hotspot_c: float,
   transformer_mva: float = 2.5,
   transformer_uk_pct: float = 6.0,
 ) -> dict[str, Any]:
   u_ll = 415.0
   z_tr_ohm = (transformer_uk_pct / 100.0) * (u_ll * u_ll) / (transformer_mva * 1e6)
-  z_bus_ohm = float(busway_pex.get("z_total_mohm", 4.5)) / 1000.0
+  z_bus_ohm = float(busway_pex["z_total_mohm"]) / 1000.0
   z_total_ohm = math.hypot(
-    0.25 * z_tr_ohm + float(busway_pex.get("r_ac_total_mohm", 3.0)) / 1000.0,
-    0.96 * z_tr_ohm + float(busway_pex.get("x_total_mohm", 2.0)) / 1000.0,
+    0.25 * z_tr_ohm + float(busway_pex["r_ac_total_mohm"]) / 1000.0,
+    0.96 * z_tr_ohm + float(busway_pex["x_total_mohm"]) / 1000.0,
   )
   ik3_ka = (1.05 * u_ll) / (math.sqrt(3.0) * max(1e-5, z_total_ohm)) / 1000.0
   ip_ka = 1.85 * math.sqrt(2.0) * ik3_ka
-  spacing_m = max(0.010, float(busway_pex.get("phase_spacing_mm", 14.0)) / 1000.0)
+  spacing_m = float(busway_pex["phase_spacing_mm"]) / 1000.0
   lorentz_kn_per_m = (2e-7 * 0.866 * ((ip_ka * 1000.0) ** 2) / spacing_m) / 1000.0
 
   tcc_delta_s = upstream_delay_s - branch_delay_s
   pickup_ratio = upstream_pickup_a / max(1.0, branch_pickup_a)
-  tcc_ok = (tcc_delta_s >= 0.20 - 1e-9) and (pickup_ratio >= 1.25 - 1e-9)
-  hotspot_c = float(busway_pex.get("hotspot_temp_c", 72.0))
-  eddy_ok = hotspot_c <= 95.0
+  tcc_ok = (tcc_delta_s >= min_delay_s - 1e-9) and (pickup_ratio >= 1.25 - 1e-9)
+  hotspot_c = float(busway_pex["hotspot_temp_c"])
+  eddy_ok = hotspot_c <= max_hotspot_c
   lorentz_ok = lorentz_kn_per_m <= 145.0
 
   diags: list[dict[str, Any]] = []
   unsat: list[dict[str, Any]] = []
+  if not lorentz_ok:
+    diags.append({"code": "EEO-LORENTZ-LIMIT", "severity": "error", "domain": "EEO", "target": busway_pex["net_id"],
+                  "message": f"{lorentz_kn_per_m:.3f} kN/m exceeds the reference limit 145 kN/m."})
+    unsat.append({"rule": "EEO-LORENTZ-LIMIT", "target": busway_pex["net_id"]})
   if not tcc_ok:
     diags.append({
       "code": "EEO-TCC-SELECTIVITY-FAIL",
       "severity": "error",
       "domain": "EEO",
       "target": "SWG-01",
-      "message": f"TCC coordination overlap: dt={tcc_delta_s:.2f}s (<0.20s) or pickup ratio={pickup_ratio:.2f} (<1.25).",
+      "message": f"TCC coordination overlap: dt={tcc_delta_s:.2f}s (<{min_delay_s:g}s) or pickup ratio={pickup_ratio:.2f} (<1.25).",
       "unsat_core_ref": "tcc:SWG-01:BUS-A",
       "sensitivity_ref": "upstream_delay_s:+0.22s,upstream_pickup_a:+25%",
     })
@@ -390,7 +326,7 @@ def _evaluate_short_circuit_and_tcc(
       "severity": "error",
       "domain": "EEO",
       "target": busway_pex.get("net_id", "BUS-A"),
-      "message": f"Busbar eddy hotspot {hotspot_c:.1f} C > 95.0 C limit (em_thermal_fields.vtu).",
+      "message": f"Busbar eddy hotspot {hotspot_c:.1f} C > {max_hotspot_c:g} C screening limit.",
       "unsat_core_ref": f"eddy:{busway_pex.get('net_id', 'BUS-A')}",
       "sensitivity_ref": "phase_spacing_mm:+12mm,cross_section_mm2:+400mm2",
     })
@@ -400,8 +336,8 @@ def _evaluate_short_circuit_and_tcc(
     {
       "t_s": round(i * 0.04, 3),
       "fault_current_ka": round(ik3_ka * (1.0 if 0.04 <= i * 0.04 <= branch_delay_s + 0.04 else 0.0), 2),
-      "busbar_hotspot_c": round(hotspot_c + (16.0 if 0.04 <= i * 0.04 <= branch_delay_s + 0.04 else 0.0) * math.exp(-i * 0.08), 2),
-      "lorentz_kn_per_m": round(lorentz_kn_per_m if i == 1 else lorentz_kn_per_m * 0.35 * math.exp(-i * 0.4), 2),
+      "busbar_hotspot_c": round(hotspot_c, 2),  # Steady PEX estimate only.
+      "lorentz_kn_per_m": round(lorentz_kn_per_m if 0.04 <= i * 0.04 <= branch_delay_s + 0.04 else 0.0, 2),
       "main_breaker_tripped": (not tcc_ok) and (i * 0.04 >= upstream_delay_s),
     }
     for i in range(12)
@@ -415,7 +351,6 @@ def _evaluate_short_circuit_and_tcc(
     "tcc_delta_s": round(tcc_delta_s, 3),
     "pickup_ratio": round(pickup_ratio, 3),
     "hotspot_temp_c": round(hotspot_c, 2),
-    "vtu_asset": SIMREADY_ASSETS["busbar_vtu"],
     "diagnostics": diags,
     "unsat_core": unsat,
     "frames": frames,
@@ -424,40 +359,34 @@ def _evaluate_short_circuit_and_tcc(
 
 def _evaluate_10s_outage_thermal(
   *,
+  synth: Any,
+  equipment: list[dict],
   buffer_tank_m3: float,
   tcs_header_dn_mm: int,
   far_end_flow_ratio: float,
-  outage_duration_s: float = 10.0,
-  total_it_kw: float = 3240.0,
-  max_junction_c: float = 85.0,
+  outage_duration_s: float,
+  liquid_kw: float,
+  max_junction_c: float,
+  min_chf: float,
 ) -> dict[str, Any]:
-  from texsys.providers import load_synthesis_provider  # noqa: PLC0415
-
-  synth = load_synthesis_provider("datacenter")
-  AidcPlantConfig = synth.AidcPlantConfig
-  CduGreyBoxSpec = synth.CduGreyBoxSpec
-  DynamicScenario = synth.DynamicScenario
-  run_aidc_cosim_scenario = synth.run_aidc_cosim_scenario
-
+  chillers = [item for item in equipment if item["kind"] == "chiller"]
   extra_res = 0.045 if tcs_header_dn_mm <= 100 else 0.008
-  cfg = AidcPlantConfig(
+  cfg = synth.AidcPlantConfig(
     name="aidc-pyramid-space",
-    design_it_liquid_kw=total_it_kw * 0.88,
+    design_it_liquid_kw=liquid_kw,
     tcs_supply_setpoint_c=32.0,
     fws_supply_setpoint_c=24.0,
     max_tcs_supply_c=45.0,
     max_rack_c=72.0,
     buffer_tank_volume_m3=buffer_tank_m3,
     pex_manifold_extra_resistance_kpa_per_kg2_s2=extra_res,
-    chiller_unit_kw=1750.0,
-    chiller_count=2,
-    cdus=(
-      CduGreyBoxSpec("CDU-01", rated_kw=1500.0, rated_flow_kg_s=32.0, approach_k=3.2),
-      CduGreyBoxSpec("CDU-02", rated_kw=1500.0, rated_flow_kg_s=32.0, approach_k=3.2),
-    ),
+    chiller_unit_kw=chillers[0]["rated_kw"],
+    chiller_count=len(chillers),
+    cdus=tuple(synth.CduGreyBoxSpec(e["id"], rated_kw=e["rated_kw"], rated_flow_kg_s=32.0, approach_k=3.2)
+               for e in equipment if e["kind"] == "cdu"),
     wet_bulb_c=25.5,
   )
-  sc = DynamicScenario(
+  sc = synth.DynamicScenario(
     name="S2_grid_outage",
     description=f"{outage_duration_s:.0f}s Grid Outage Ride-Through",
     duration_s=max(45.0, outage_duration_s + 30.0),
@@ -468,21 +397,28 @@ def _evaluate_10s_outage_thermal(
     genset_sync_s=outage_duration_s,
     chiller_restart_delay_s=12.0,
   )
-  cosim_res = run_aidc_cosim_scenario(cfg, sc)
-  tl = cosim_res.get("thermal_limits", {}) if isinstance(cosim_res, dict) else {}
-  cosim_max_tcs_c = float(tl.get("peak_tcs_supply_c", tl.get("max_tcs_supply_c", 32.0)))
-
-  rho_cp_buf = max(0.5, buffer_tank_m3) * 1024.0 * 3.92
-  q_liq_kw = total_it_kw * 0.88
-  r_th_base_k = 33.0 / (max(0.45, far_end_flow_ratio) ** 0.70)
+  cosim_res = synth.run_aidc_cosim_scenario(cfg, sc)
+  cosim_max_tcs_c = (cosim_res.get("thermal_limits") or {}).get("peak_tcs_supply_c")
+  cosim_status = cosim_res.get("status", "indeterminate")
+  if not finite_scalar(cosim_max_tcs_c):
+    cosim_status = combine_statuses([cosim_status, "indeterminate"])
+    cosim_max_tcs_c = None
+  if not finite_scalar(far_end_flow_ratio) or far_end_flow_ratio <= 0:
+    return {"status": "fail", "cosim_status": cosim_status, "cosim_max_tcs_c": cosim_max_tcs_c,
+            "peak_coldplate_tj_c": None, "min_chf_margin": None, "frames": [], "proxy_status": "indeterminate",
+            "reason": "no-residual-head"}
+  rho_cp_buf = buffer_tank_m3 * 1024.0 * 3.92
+  q_liq_kw = liquid_kw
+  r_th_base_k = 33.0 / (far_end_flow_ratio ** 0.70)
 
   frames: list[dict[str, Any]] = []
   peak_tj_c = 0.0
   min_chf_margin = 9.99
   t_horizon = max(14.0, outage_duration_s + 4.0)
   n_samples = 24
-  for i in range(n_samples):
-    t = (i / (n_samples - 1)) * t_horizon
+  sample_times = {round(i * t_horizon / (n_samples - 1), 6) for i in range(n_samples)}
+  sample_times.update((2.0, 2.0 + outage_duration_s))
+  for t in sorted(sample_times):
     coast_floor = 0.42 + 0.36 * min(1.0, buffer_tank_m3 / 24.0)
     if 2.0 <= t <= 2.0 + outage_duration_s:
       dt_out = t - 2.0
@@ -490,13 +426,14 @@ def _evaluate_10s_outage_thermal(
       loop_dt = (q_liq_kw * dt_out) / (rho_cp_buf + 480.0)
     elif t > 2.0 + outage_duration_s:
       dt_rec = t - (2.0 + outage_duration_s)
-      flow_mult = 1.0 - (1.0 - coast_floor) * math.exp(-dt_rec / 2.2)
+      flow_at_restart = coast_floor + (1.0 - coast_floor) * math.exp(-outage_duration_s / 1.8)
+      flow_mult = 1.0 - (1.0 - flow_at_restart) * math.exp(-dt_rec / 2.2)
       loop_dt = ((q_liq_kw * outage_duration_s) / (rho_cp_buf + 480.0)) * math.exp(-dt_rec / 5.5)
     else:
       flow_mult = 1.0
       loop_dt = 0.0
 
-    eff_flow = max(0.30, far_end_flow_ratio * flow_mult)
+    eff_flow = far_end_flow_ratio * flow_mult
     t_supply_c = 32.0 + loop_dt
     t_j_c = t_supply_c + r_th_base_k * ((far_end_flow_ratio / eff_flow) ** 0.58)
     subcool_factor = max(0.35, (108.0 - t_supply_c) / 76.0)
@@ -504,101 +441,26 @@ def _evaluate_10s_outage_thermal(
     peak_tj_c = max(peak_tj_c, t_j_c)
     min_chf_margin = min(min_chf_margin, chf_margin)
     frames.append({
-      "t_s": round(t, 3),
+      "t_s": t,
       "tcs_supply_c": round(t_supply_c, 2),
-      "far_end_flow_pct": round(eff_flow * 100.0, 1),
+      "reference_flow_ratio_pct": round(eff_flow * 100.0, 1),
       "coldplate_tj_c": round(t_j_c, 2),
       "chf_margin": round(chf_margin, 3),
     })
 
-  passed = (peak_tj_c <= max_junction_c) and (min_chf_margin >= 1.05)
+  proxy = "pass" if peak_tj_c <= max_junction_c and min_chf_margin >= min_chf else "fail"
   return {
-    "status": "pass" if passed else "fail",
-    "cosim_max_tcs_c": round(cosim_max_tcs_c, 2),
+    "status": combine_statuses([proxy, cosim_status]),
+    "proxy_status": proxy,
+    "cosim_status": cosim_status,
+    "reason": cosim_res.get("failures") or cosim_res.get("reason"),
+    "cosim_max_tcs_c": cosim_max_tcs_c,
     "peak_coldplate_tj_c": round(peak_tj_c, 2),
     "max_junction_c": max_junction_c,
     "min_chf_margin": round(min_chf_margin, 3),
     "outage_duration_s": outage_duration_s,
-    "vtu_asset": SIMREADY_ASSETS["coldplate_vtu"],
     "frames": frames,
   }
-
-
-def default_pyramid_candidates() -> list[dict[str, Any]]:
-  return [
-    {
-      "candidate_id": "cand_a_geo_only",
-      "label": "Candidate A (0 Geo Clashes / Physics Fragile)",
-      "parent_candidate_id": None,
-      "edit_diff": {"summary": "Geometry-only route (DN100 under-beam U-bends, 3.5m3 tank, fast valve, 13mm busway)"},
-      "params": {
-        "tcs_header_dn_mm": 100,
-        "allow_web_sleeve": False,
-        "buffer_tank_m3": 3.5,
-        "valve_closure_s": 0.08,
-        "surge_arrestor_compliance": 0.0,
-        "phase_spacing_mm": 13.0,
-        "busbar_cross_section_mm2": 520.0,
-        "upstream_pickup_a": 1750.0,
-        "upstream_delay_s": 0.14,
-        "branch_pickup_a": 1580.0,
-        "branch_delay_s": 0.10,
-        "capex_musd": 5.84,
-        "pue": 1.192,
-        "wue": 0.42,
-      },
-    },
-    {
-      "candidate_id": "cand_b_transition",
-      "label": "Candidate B (Hydraulic/Thermal Gradient Repair)",
-      "parent_candidate_id": "cand_a_geo_only",
-      "edit_diff": {
-        "summary": "DN100->DN150 + AISC web sleeves + surge bladder + 0.36s soft-close, buffer 3.5->18m3",
-        "changed_keys": ["tcs_header_dn_mm", "allow_web_sleeve", "buffer_tank_m3", "valve_closure_s", "surge_arrestor_compliance"],
-      },
-      "params": {
-        "tcs_header_dn_mm": 150,
-        "allow_web_sleeve": True,
-        "buffer_tank_m3": 18.0,
-        "valve_closure_s": 0.36,
-        "surge_arrestor_compliance": 12.0,
-        "phase_spacing_mm": 14.0,
-        "busbar_cross_section_mm2": 560.0,
-        "upstream_pickup_a": 1820.0,
-        "upstream_delay_s": 0.16,
-        "branch_pickup_a": 1580.0,
-        "branch_delay_s": 0.10,
-        "capex_musd": 6.18,
-        "pue": 1.158,
-        "wue": 0.39,
-      },
-    },
-    {
-      "candidate_id": "cand_c_pareto_star",
-      "label": "Candidate C* (Pareto Sign-Off Survivor)",
-      "parent_candidate_id": "cand_b_transition",
-      "edit_diff": {
-        "summary": "Co-tune TCC selectivity (dt=0.28s), 26mm laminated busway (960mm2), buffer 18->24m3",
-        "changed_keys": ["buffer_tank_m3", "phase_spacing_mm", "busbar_cross_section_mm2", "upstream_pickup_a", "upstream_delay_s"],
-      },
-      "params": {
-        "tcs_header_dn_mm": 150,
-        "allow_web_sleeve": True,
-        "buffer_tank_m3": 24.0,
-        "valve_closure_s": 0.42,
-        "surge_arrestor_compliance": 14.0,
-        "phase_spacing_mm": 26.0,
-        "busbar_cross_section_mm2": 960.0,
-        "upstream_pickup_a": 2200.0,
-        "upstream_delay_s": 0.38,
-        "branch_pickup_a": 1580.0,
-        "branch_delay_s": 0.10,
-        "capex_musd": 6.38,
-        "pue": 1.145,
-        "wue": 0.37,
-      },
-    },
-  ]
 
 
 def default_pyramid_scenarios(*, outage_duration_s: float = 10.0) -> list[dict[str, Any]]:
@@ -607,36 +469,56 @@ def default_pyramid_scenarios(*, outage_duration_s: float = 10.0) -> list[dict[s
     {"scenario_id": "S1_n_minus_1", "title": "N-1 Single CDU Outage", "stimulus": {"it_load_pct": 100.0, "cdu_active": 1, "failed_unit": "CDU-02"}},
     {"scenario_id": "S2_grid_outage_10s", "title": f"{outage_duration_s:.0f}s Grid Outage Ride-Through & Coldplate CHF", "stimulus": {"outage_duration_s": outage_duration_s, "max_junction_c": 85.0, "min_chf_margin": 1.05}},
     {"scenario_id": "S3_moc_water_hammer", "title": "1D MOC Pump Trip / Valve Closure Water Hammer", "stimulus": {"valve_closure_s": 0.08, "max_pressure_kpa_g": 450.0}},
-    {"scenario_id": "S4_short_circuit_tcc", "title": "3-Phase Short Circuit, TCC Selectivity & Busbar Eddy FEM", "stimulus": {"fault_type": "3ph_bolted", "min_tcc_delta_s": 0.20, "max_busbar_temp_c": 95.0}},
+    {"scenario_id": "S4_short_circuit_tcc", "title": "3-Phase Short Circuit, TCC Selectivity & Busbar PEX Estimate", "stimulus": {"fault_type": "3ph_bolted", "min_tcc_delta_s": 0.20, "max_busbar_temp_c": 95.0}},
   ]
 
 
 def explore_pyramid_space(
   intent: dict[str, Any] | None = None,
   *,
-  project_name: str = "aidc-pyramid-space-showcase",
+  workspace: Path | None = None,
+  project_name: str | None = None,
   outage_duration_s: float | None = None,
   primary_beam_depth_m: float | None = None,
 ) -> dict[str, Any]:
   from texsys.providers import load_synthesis_provider  # noqa: PLC0415
 
-  synth = load_synthesis_provider("datacenter")
+  require(workspace is not None, "A trusted project root is required.", "PYRTRACE-UNBOUND")
+  root = workspace.expanduser().resolve()
+  overrides = {k: v for k, v in {"outage_duration_s": outage_duration_s,
+                               "primary_beam_depth_m": primary_beam_depth_m}.items() if v is not None}
+  try:
+    intent_cfg, layout, snapshot = load_source(root, intent, overrides, SIMREADY_ASSETS)
+  except (KeyError, TypeError, AttributeError, IndexError) as exc:
+    raise PyramidTraceValidationError(f"Invalid source: {exc}", code="PYRTRACE-INPUT") from exc
+  proj = intent_cfg["project_name"]
+  require(project_name is None or project_name == proj, "Mismatched project name.")
+  hall, thermal, electrical, hydro = (intent_cfg[k] for k in ("hall", "thermal", "electrical", "hydraulics"))
+  outage_s = overrides.get("outage_duration_s", thermal["outage_duration_s"])
+  beam_depth = overrides.get("primary_beam_depth_m", hall["primary_beam_depth_m"])
+  slab_z = hall["slab_soffit_z_m"]
+  structure = default_aidc_hall_structure(slab_soffit_z_m=slab_z, primary_beam_depth_m=beam_depth,
+                                           secondary_beam_depth_m=hall["secondary_beam_depth_m"])
+  equipment, cand_specs = layout["equipment"], layout["candidates"]
+  scenarios = default_pyramid_scenarios(outage_duration_s=outage_s)
+  s2, s3, s4 = [s["stimulus"] for s in scenarios[2:]]
+  s2["max_junction_c"] = min(s2["max_junction_c"], thermal["max_coldplate_tj_c"])
+  s2["min_chf_margin"] = max(s2["min_chf_margin"], thermal["min_chf_margin"])
+  s3["max_pressure_kpa_g"] = min(s3["max_pressure_kpa_g"], hydro["max_moc_pressure_kpa_g"])
+  s3["valve_closure_s"] = {c["candidate_id"]: c["params"]["valve_closure_s"] for c in cand_specs}
+  s4["max_busbar_temp_c"] = min(s4["max_busbar_temp_c"], electrical["max_busbar_hotspot_c"])
+  s4["min_tcc_delta_s"] = max(s4["min_tcc_delta_s"], electrical["min_tcc_selectivity_s"])
+  current = electrical["busbar_rated_current_a"]
+  normal = load_bounds(equipment, intent_cfg)
+  outage = load_bounds(equipment, intent_cfg, failed=scenarios[1]["stimulus"]["failed_unit"])
+  trace_source_digest = canonical_digest(snapshot)
+
+  synth = load_synthesis_provider("datacenter", workspace=root)
   run_full_loop_pex = synth.run_full_loop_pex
   BeamAwareRouteRequest = synth.BeamAwareRouteRequest
   FirePartitionWall = synth.FirePartitionWall
   StructuralBeam = synth.StructuralBeam
   route_beam_aware_3d = synth.route_beam_aware_3d
-
-  intent_cfg = dict(intent or {})
-  proj = str(intent_cfg.get("project_name") or project_name)
-  outage_s = float(outage_duration_s if outage_duration_s is not None else intent_cfg.get("outage_duration_s", 10.0))
-  beam_depth = float(primary_beam_depth_m if primary_beam_depth_m is not None else intent_cfg.get("primary_beam_depth_m", 0.70))
-  slab_z = float(intent_cfg.get("slab_soffit_z_m", 5.40))
-
-  structure = default_aidc_hall_structure(slab_soffit_z_m=slab_z, primary_beam_depth_m=beam_depth)
-  equipment = default_aidc_hall_equipment()
-  scenarios = default_pyramid_scenarios(outage_duration_s=outage_s)
-  cand_specs = intent_cfg.get("candidates") or default_pyramid_candidates()
 
   beam_objs = tuple(
     StructuralBeam(
@@ -681,101 +563,119 @@ def explore_pyramid_space(
 
     pnr_res = route_beam_aware_3d(requests=requests, beams=beam_objs, fire_walls=wall_objs, slab_soffit_z_m=slab_z, min_headroom_z_m=2.85)
     routes_dicts = [r.as_dict() for r in pnr_res.routes]
+    require({rd["net_id"] for rd in routes_dicts} == {req.net_id for req in requests}, "Missing routed net.")
     for rd in routes_dicts:
+      req, = [r for r in requests if r.net_id == rd["net_id"]]
+      rd["connected"] = all(math.dist(pt, target) <= 1e-4 for pt, target in
+                            ((rd["waypoints"][0], req.start_xyz), (rd["waypoints"][-1], req.end_xyz)))
       if rd["discipline"] == "electrical":
-        rd["rated_current_a"] = 1580.0
+        rd["rated_current_a"] = current
         rd["phase_spacing_mm"] = spacing_mm
         rd["cross_section_mm2"] = bus_cs
       elif rd["discipline"] == "tcs":
         rd["mass_flow_kg_s"] = 24.5
 
-    pex_res = run_full_loop_pex(routes=routes_dicts, hydraulic_flow_kg_s=24.5, electrical_current_a=1580.0, phase_spacing_mm=spacing_mm, pump_head_kpa=210.0)
+    pex_res = run_full_loop_pex(routes=routes_dicts, pump_head_kpa=210.0)
     tcs_a = next(h for h in pex_res["hydraulic"] if h["net_id"] == "TCS-SUPPLY-A")
     bus_a = next(e for e in pex_res["electrical"] if e["net_id"] == "BUS-A")
 
-    input_digest = canonical_digest({"candidate_id": cid, "params": params, "slab_z": slab_z, "beam_depth": beam_depth, "outage_s": outage_s})
+    input_digest = canonical_digest({"source": trace_source_digest, "candidate_id": cid, "params": params})
     cand_evals: dict[str, Any] = {}
 
-    s0_pass = (pnr_res.status == "pass") and (tcs_a["dp_total_kpa"] <= 140.0)
+    s0_status = combine_statuses([pnr_res.status, pex_res["status"], normal["status"],
+                                  "fail" if tcs_a["dp_total_kpa"] > 140.0 else "pass"])
+    s0_diags = [*pnr_res.diagnostics, *pex_res["diagnostics"], *normal["diagnostics"]]
+    if tcs_a["dp_total_kpa"] > 140.0:
+      s0_diags.append({"code": "TRC-HEADER-HEAD", "severity": "error", "domain": "TRC", "target": "TCS-SUPPLY-A",
+                       "message": f"Pressure drop {tcs_a['dp_total_kpa']} kPa exceeds 140 kPa."})
     cand_evals["S0_steady"] = {
-      "status": "pass" if s0_pass else "fail",
-      "raw_tier_status": "pass" if s0_pass else "fail",
-      "input_digest": input_digest,
-      "solver_evidence": {"pnr_clash_count": pnr_res.clash_count, "tcs_dp_kpa": tcs_a["dp_total_kpa"], "tcs_ubend_count": tcs_a["ubend_count"], "busway_vdrop_pct": bus_a["voltage_drop_pct"]},
+      "status": s0_status, "raw_tier_status": s0_status, "input_digest": input_digest,
+      "solver_evidence": {"load_bounds": normal, "pnr_clash_count": pnr_res.clash_count, "tcs_dp_kpa": tcs_a["dp_total_kpa"], "tcs_ubend_count": tcs_a["ubend_count"], "busway_vdrop_pct": bus_a["voltage_drop_pct"]},
       "frames": [{"t_s": 0.0, "clash_count": pnr_res.clash_count, "tcs_dp_kpa": tcs_a["dp_total_kpa"]}],
-      "diagnostics": list(pnr_res.diagnostics),
-      "unsat_core": list(pnr_res.unsat_core),
+      "diagnostics": s0_diags,
+      "unsat_core": [{"rule": d["code"], "target": d["target"]} for d in s0_diags if d["severity"] == "error"],
       "sensitivity_hints": [],
     }
 
     n1_dp = tcs_a["dp_total_kpa"] * 1.48
     n1_t = 32.0 + (4.5 if dn_mm <= 100 else 2.1)
-    s1_pass = (n1_t <= 39.5) and (n1_dp <= 185.0)
+    s1_diags = list(outage["diagnostics"])
+    if n1_t > 39.5 or n1_dp > 185.0:
+      s1_diags.append({"code": "TRC-N1-HEAD-MARGIN", "severity": "error", "domain": "TRC", "target": "CDU-01",
+                       "message": f"N-1 dp={n1_dp:.1f} kPa, supply={n1_t:.1f} C."})
+    s1_status = combine_statuses([outage["status"], pex_res["summary"]["conservation_status"], "fail" if s1_diags else "pass"])
     cand_evals["S1_n_minus_1"] = {
-      "status": "pass" if s1_pass else "fail",
-      "raw_tier_status": "pass" if s1_pass else "fail",
-      "input_digest": input_digest,
-      "solver_evidence": {"n1_dp_kpa": round(n1_dp, 2), "n1_supply_c": round(n1_t, 2)},
+      "status": s1_status, "raw_tier_status": s1_status, "input_digest": input_digest,
+      "solver_evidence": {"load_bounds": outage, "n1_dp_kpa": round(n1_dp, 2), "n1_supply_c": round(n1_t, 2)},
       "frames": [{"t_s": 0.0, "cdu_supply_c": 32.0}, {"t_s": 5.0, "cdu_supply_c": round(n1_t, 2)}],
-      "diagnostics": [] if s1_pass else [{"code": "TRC-N1-HEAD-MARGIN", "severity": "error", "domain": "TRC", "target": "CDU-01", "message": f"N-1 dp={n1_dp:.1f} kPa > 185 kPa"}],
-      "unsat_core": [] if s1_pass else [{"rule": "TRC-N1-HEAD-MARGIN", "target": "CDU-01"}],
+      "diagnostics": s1_diags,
+      "unsat_core": [{"rule": d["code"], "target": d["target"]} for d in s1_diags],
       "sensitivity_hints": [],
     }
 
-    s2_res = _evaluate_10s_outage_thermal(buffer_tank_m3=buf_m3, tcs_header_dn_mm=dn_mm, far_end_flow_ratio=tcs_a["far_end_flow_ratio"], outage_duration_s=outage_s)
-    s2_diags = [] if s2_res["status"] == "pass" else [{
-      "code": "TRC-CHF-MARGIN-FAIL", "severity": "error", "domain": "TRC", "target": "RACK-A12",
-      "message": f"{outage_s:.0f}s outage coldplate Tj={s2_res['peak_coldplate_tj_c']:.1f} C, CHF={s2_res['min_chf_margin']:.2f} (<1.05).",
-      "unsat_core_ref": "chf:RACK-A12:TCS-SUPPLY-A", "sensitivity_ref": "buffer_tank_m3:+20m3,tcs_header_dn_mm:+50mm",
-    }]
+    s2_res = _evaluate_10s_outage_thermal(
+      synth=synth, equipment=equipment, buffer_tank_m3=buf_m3, tcs_header_dn_mm=dn_mm,
+      far_end_flow_ratio=tcs_a["far_end_flow_ratio"], outage_duration_s=outage_s, liquid_kw=normal["liquid_kw"],
+      max_junction_c=s2["max_junction_c"], min_chf=s2["min_chf_margin"])
+    s2_diags = []
+    if s2_res["proxy_status"] != "pass":
+      s2_diags.append({"code": "TRC-CHF-MARGIN-FAIL" if s2_res["frames"] else "TRC-NO-RESIDUAL-HEAD",
+                       "severity": "error", "domain": "TRC", "target": "RACK-A12",
+                       "message": f"{outage_s:g}s proxy Tj={s2_res['peak_coldplate_tj_c']} C, CHF={s2_res['min_chf_margin']}."})
+    if s2_res["cosim_status"] != "pass":
+      s2_diags.append({"code": "TRC-COSIM-" + s2_res["cosim_status"].upper(), "severity": "error", "domain": "TRC",
+                       "target": "CDU-01", "message": str(s2_res["reason"])})
     cand_evals["S2_grid_outage_10s"] = {
       "status": s2_res["status"], "raw_tier_status": s2_res["status"], "input_digest": input_digest,
-      "solver_evidence": {"cosim_max_tcs_c": s2_res["cosim_max_tcs_c"], "peak_coldplate_tj_c": s2_res["peak_coldplate_tj_c"], "min_chf_margin": s2_res["min_chf_margin"], "vtu_asset": s2_res["vtu_asset"]},
+      "solver_evidence": {k: v for k, v in s2_res.items() if k not in {"status", "frames"}},
       "frames": s2_res["frames"], "diagnostics": s2_diags,
-      "unsat_core": [] if s2_res["status"] == "pass" else [{"rule": "TRC-CHF-MARGIN-FAIL", "target": "RACK-A12", "min_chf_margin": s2_res["min_chf_margin"]}],
-      "sensitivity_hints": [] if s2_res["status"] == "pass" else [{"param": "buffer_tank_m3", "delta": "+20 m3"}],
+      "unsat_core": [{"rule": d["code"], "target": d["target"]} for d in s2_diags],
+      "sensitivity_hints": [],
     }
 
     s3_res = _solve_1d_moc_water_hammer(
       pipe_length_m=tcs_a["total_length_m"], dn_mm=dn_mm, velocity_m_s=tcs_a["velocity_m_s"], wave_speed_m_s=tcs_a["moc_wave_speed_m_s"],
-      valve_closure_s=float(params.get("valve_closure_s", 0.08)), surge_arrestor_compliance=float(params.get("surge_arrestor_compliance", 0.0)),
+      valve_closure_s=params["valve_closure_s"], surge_arrestor_compliance=params["surge_arrestor_compliance"],
+      max_allowable_kpa_g=s3["max_pressure_kpa_g"],
     )
-    s3_diags = [] if s3_res["status"] == "pass" else [{
-      "code": "HYD-WATER-HAMMER-OVERPRESSURE", "severity": "error", "domain": "HYD", "target": "TCS-SUPPLY-A",
-      "message": f"1D MOC surge {s3_res['peak_pressure_kpa_g']:.1f} kPa(g) > 450 kPa(g) rating.",
-      "unsat_core_ref": "moc:TCS-SUPPLY-A", "sensitivity_ref": "tcs_header_dn_mm:100->150mm,surge_bladder:on",
-    }]
+    s3_diags = []
+    for field, code, limit, sign in (("peak_pressure_kpa_g", "OVERPRESSURE", s3["max_pressure_kpa_g"], 1),
+                                     ("min_pressure_kpa_g", "LOW-PRESSURE", 20.0, -1)):
+      if sign * (s3_res[field] - limit) > 0:
+        s3_diags.append({"code": "HYD-WATER-HAMMER-" + code, "severity": "error", "domain": "HYD", "target": "TCS-SUPPLY-A",
+                         "message": f"{field}={s3_res[field]} kPa(g), limit={limit} kPa(g)."})
     cand_evals["S3_moc_water_hammer"] = {
       "status": s3_res["status"], "raw_tier_status": s3_res["status"], "input_digest": input_digest,
-      "solver_evidence": {"peak_pressure_kpa_g": s3_res["peak_pressure_kpa_g"], "min_pressure_kpa_g": s3_res["min_pressure_kpa_g"], "hanger_thrust_kn": s3_res["hanger_thrust_kn"]},
+      "solver_evidence": {k: v for k, v in s3_res.items() if k not in {"frames", "status"}},
       "frames": s3_res["frames"], "diagnostics": s3_diags,
-      "unsat_core": [] if s3_res["status"] == "pass" else [{"rule": "HYD-WATER-HAMMER-OVERPRESSURE", "target": "TCS-SUPPLY-A", "peak_pressure_kpa_g": s3_res["peak_pressure_kpa_g"]}],
+      "unsat_core": [{"rule": d["code"], "target": d["target"]} for d in s3_diags],
       "sensitivity_hints": [] if s3_res["status"] == "pass" else [{"param": "tcs_header_dn_mm", "delta": "100 -> 150 mm"}],
     }
 
     s4_res = _evaluate_short_circuit_and_tcc(
-      busway_pex=bus_a,
+      busway_pex=bus_a, min_delay_s=s4["min_tcc_delta_s"], max_hotspot_c=s4["max_busbar_temp_c"],
       upstream_pickup_a=float(params["upstream_pickup_a"]), upstream_delay_s=float(params["upstream_delay_s"]),
       branch_pickup_a=float(params["branch_pickup_a"]), branch_delay_s=float(params["branch_delay_s"]),
     )
     cand_evals["S4_short_circuit_tcc"] = {
       "status": s4_res["status"], "raw_tier_status": s4_res["status"], "input_digest": input_digest,
-      "solver_evidence": {"ik3_ka": s4_res["ik3_ka"], "ip_ka": s4_res["ip_ka"], "lorentz_kn_per_m": s4_res["lorentz_kn_per_m"], "tcc_delta_s": s4_res["tcc_delta_s"], "hotspot_temp_c": s4_res["hotspot_temp_c"], "vtu_asset": s4_res["vtu_asset"]},
+      "solver_evidence": {"ik3_ka": s4_res["ik3_ka"], "ip_ka": s4_res["ip_ka"], "lorentz_kn_per_m": s4_res["lorentz_kn_per_m"], "tcc_delta_s": s4_res["tcc_delta_s"], "hotspot_temp_c": s4_res["hotspot_temp_c"]},
       "frames": s4_res["frames"], "diagnostics": s4_res["diagnostics"], "unsat_core": s4_res["unsat_core"],
       "sensitivity_hints": [] if s4_res["status"] == "pass" else [{"param": "upstream_delay_s", "delta": "+0.22s"}],
     }
 
-    all_pass = all(ev["status"] == "pass" for ev in cand_evals.values())
+    case_status = combine_statuses(ev["status"] for ev in cand_evals.values())
+    all_pass = case_status == "pass"
     evaluations[cid] = cand_evals
     candidates_out.append({
       "candidate_id": cid, "label": spec.get("label", cid), "parent_candidate_id": spec.get("parent_candidate_id"),
       "input_digest": input_digest, "edit_diff": spec.get("edit_diff") or {}, "params": params,
-      "all_scenarios_pass": all_pass, "pareto_optimal": False,
+      "engineering_status": case_status, "all_scenarios_pass": all_pass, "pareto_optimal": False,
       "violation_count": sum(len(ev["diagnostics"]) for ev in cand_evals.values()),
       "metrics_5d": {
         "capex_musd": params["capex_musd"], "pue": params["pue"], "wue": params["wue"],
         "geometric_clashes": pnr_res.clash_count,
-        "safety_margin_score": round(min(s2_res["min_chf_margin"] / 1.05, 450.0 / max(1.0, s3_res["peak_pressure_kpa_g"]), 95.0 / max(1.0, s4_res["hotspot_temp_c"])), 3),
+        "safety_margin_score": None,
       },
       "pnr_summary": {
         "clash_count": pnr_res.clash_count,
@@ -797,122 +697,116 @@ def explore_pyramid_space(
       for other in survivors
     )
 
-  trace_source_digest = canonical_digest({"project_name": proj, "structure": structure, "equipment": equipment, "scenarios": scenarios})
-  id_index = CrossLayerIdentityIndex(source_digest=trace_source_digest, root_prim="/World")
-  for eq in equipment:
-    ident = f"AidcHall.{eq['id']}"
-    vtu_path = SIMREADY_ASSETS["coldplate_vtu"] if eq["id"] == "RACK-A12" else (SIMREADY_ASSETS["busbar_vtu"] if eq["id"] == "SWG-01" else None)
-    id_index.register(
-      CrossLayerIdentityRecord(
-        identity=ident, kind="equipment", discipline=eq["discipline"],
-        sdl_path=f"/components/AidcHall/instances/{eq['id']}", svg_id=svg_element_id(ident),
-        source_location=SourceLocationAnchor(file="aidc_pyramid.sdl.json", line=1, column=1, end_line=1, end_column=1, json_pointer=f"/components/AidcHall/instances/{eq['id']}"),
-        ifc_guid=deterministic_ifc_guid(ident), brep_handle=f"brep://{encode_sdl_token(ident)}",
-        usd_prim_path=f"/World/Equipment/{encode_sdl_token(ident)}", simready_visual_usd=eq.get("visual_usd"),
-        solver_branches=(f"{eq['discipline']}:node:{eq['id']}",), vtu_region_id=deterministic_vtu_region_id(ident), vtu_asset_path=vtu_path,
-      )
-    )
-  for member in structure["members"]:
-    ident = f"AidcHall.structure.{member['id']}"
-    id_index.register(
-      CrossLayerIdentityRecord(
-        identity=ident, kind="structure", discipline="structure",
-        sdl_path=f"/structure/{member['id']}", svg_id=svg_element_id(ident),
-        source_location=SourceLocationAnchor(file="aidc_pyramid.sdl.json", line=1, column=1, end_line=1, end_column=1, json_pointer=f"/structure/{member['id']}"),
-        ifc_guid=deterministic_ifc_guid(ident), brep_handle=f"brep://{encode_sdl_token(ident)}",
-        usd_prim_path=f"/World/Structure/{encode_sdl_token(ident)}", simready_visual_usd=SIMREADY_ASSETS["steel_hall"],
-        solver_branches=(f"structure:member:{member['id']}",), vtu_region_id=deterministic_vtu_region_id(ident),
-      )
-    )
-  for rt in (candidates_out[0]["routes"] if candidates_out else []):
-    ident = f"AidcHall.net.{rt['net_id']}"
-    seg_ids = tuple(f"{rt['net_id']}:seg:{i}" for i in range(max(1, len(rt["waypoints"]) - 1)))
-    id_index.register(
-      CrossLayerIdentityRecord(
-        identity=ident, kind="net", discipline=rt["discipline"],
-        sdl_path=f"/components/AidcHall/nets/{rt['net_id']}", svg_id=svg_element_id(ident),
-        source_location=SourceLocationAnchor(file="aidc_pyramid.sdl.json", line=1, column=1, end_line=1, end_column=1, json_pointer=f"/components/AidcHall/nets/{rt['net_id']}"),
-        ifc_guid=deterministic_ifc_guid(ident), brep_handle=f"brep://{encode_sdl_token(ident)}",
-        route_segment_ids=seg_ids, usd_prim_path=f"/World/Routes/{encode_sdl_token(ident)}",
-        solver_branches=(f"{rt['discipline']}:branch:{rt['net_id']}",), vtu_region_id=deterministic_vtu_region_id(ident),
-        vtu_asset_path=SIMREADY_ASSETS["busbar_vtu"] if rt["net_id"] == "BUS-A" else None,
-      )
-    )
-  for sc_map in evaluations.values():
-    for sc_eval in sc_map.values():
-      for d in sc_eval.get("diagnostics") or []:
-        tgt = str(d.get("target") or "")
+  indices = {}
+  for cand in candidates_out:
+    cid = cand["candidate_id"]
+    idx = CrossLayerIdentityIndex(source_digest=trace_source_digest, root_prim="/World", candidate_id=cid)
+    for kind, items, prefix, group in (
+      ("equipment", equipment, "AidcHall.", "Equipment"), ("structure", structure["members"], "AidcHall.structure.", "Structure"),
+      ("net", cand["routes"], "AidcHall.net.", "Routes"),
+    ):
+      for i, obj in enumerate(items):
+        key = obj["net_id" if kind == "net" else "id"]
+        ident = prefix + key
+        pointer = f"/equipment/{i}" if kind == "equipment" else ""
+        idx.register(CrossLayerIdentityRecord(
+          identity=ident, kind=kind, candidate_id=cid, discipline=obj.get("discipline", "structure"),
+          sdl_path=pointer, svg_id=svg_element_id(ident),
+          source_location=SourceLocationAnchor(file="src/pyramid-layout.json", line=0, column=0, end_line=0,
+                                               end_column=0, json_pointer=pointer) if pointer else None,
+          representation="promo_mesh", simready_visual_usd=obj.get("visual_usd"),
+          route_segment_ids=tuple(f"{cid}:{key}:seg:{j}" for j in range(len(obj.get("waypoints", []))-1)),
+          usd_prim_path=f"/World/{group}/{encode_sdl_token(ident)}",
+        ))
+    for evaluation in evaluations[cid].values():
+      for d in evaluation["diagnostics"]:
         for prefix in ("AidcHall.", "AidcHall.net.", "AidcHall.structure."):
-          if f"{prefix}{tgt}" in id_index.records:
-            id_index.attach_diagnostics(
-              identity=f"{prefix}{tgt}",
-              diagnostic_codes=(str(d["code"]),),
-              unsat_core_refs=(str(d["unsat_core_ref"]),) if d.get("unsat_core_ref") else (),
-              sensitivity_refs=(str(d["sensitivity_ref"]),) if d.get("sensitivity_ref") else (),
-            )
+          if prefix + d["target"] in idx.records:
+            idx.attach_diagnostics(identity=prefix+d["target"], diagnostic_codes=(d["code"],),
+                                   unsat_core_refs=(d["unsat_core_ref"],) if d.get("unsat_core_ref") else (),
+                                   sensitivity_refs=(d["sensitivity_ref"],) if d.get("sensitivity_ref") else ())
             break
-
-  trace = {
-    "schema_version": PYRAMID_TRACE_SCHEMA_VERSION,
-    "kind": "texsys.pyramid_space_trace",
-    "generated_at": _utc_now(),
-    "project_name": proj,
-    "source_digest": trace_source_digest,
-    "simready_assets": SIMREADY_ASSETS,
-    "structure": structure,
-    "equipment": equipment,
-    "scenarios": scenarios,
-    "candidates": candidates_out,
-    "evaluations": evaluations,
-    "identity_index": id_index.to_dict(),
+    indices[cid] = idx.to_dict()
+  trace = BoundTrace({
+    "schema_version": PYRAMID_TRACE_SCHEMA_VERSION, "kind": "texsys.pyramid_space_trace",
+    "generated_at": _utc_now(), "project_name": proj, "source_digest": trace_source_digest, "snapshot": snapshot,
+    "model_basis": {"thermal": "analytical outage proxy and parallel grey-box screening",
+                    "flow": "imposed branch duty only, nodal balance unavailable",
+                    "bus": "steady PEX at declared current with an independent lossless upper bound",
+                    "moc": "single-phase reference, invalid after cavitation",
+                    "required_missing": ["operating-point", "candidate-specific-fem", "candidate-specific-cfd", "calibration"]},
+    "source_limits": {key: intent_cfg[key] for key in ("thermal", "hydraulics", "electrical")},
+    "scope": "synthetic-screen", "engineering_valid": False, "signoff": "not-issued",
+    "simready_assets": dict(SIMREADY_ASSETS), "structure": structure, "equipment": equipment,
+    "scenarios": scenarios, "candidates": candidates_out, "evaluations": evaluations, "identity_indices": indices,
     "pareto_frontier": [c["candidate_id"] for c in candidates_out if c["pareto_optimal"]],
-  }
-  validate_pyramid_trace(trace)
+  }, root)
+  trace["trace_digest"] = _content_digest(trace)
   return trace
 
 
-def validate_pyramid_trace(trace: dict[str, Any]) -> dict[str, Any]:
-  if not isinstance(trace, dict) or trace.get("schema_version") != PYRAMID_TRACE_SCHEMA_VERSION:
-    raise PyramidTraceValidationError("Invalid or unsupported PyramidSpaceTrace schema_version.")
-  candidates = trace.get("candidates")
-  scenarios = trace.get("scenarios")
-  evaluations = trace.get("evaluations")
-  if not isinstance(candidates, list) or not candidates or not isinstance(scenarios, list) or not scenarios or not isinstance(evaluations, dict):
-    raise PyramidTraceValidationError("Trace missing candidates, scenarios, or evaluations.")
+def _content_digest(trace):
+  return canonical_digest({k: v for k, v in trace.items() if k not in {"trace_digest", "generated_at"}})
 
-  scenario_ids = [str(s["scenario_id"]) for s in scenarios if isinstance(s, dict) and s.get("scenario_id")]
-  for cand in candidates:
-    cid = str(cand.get("candidate_id") or "")
-    cdigest = str(cand.get("input_digest") or "")
-    if not cid or not cdigest.startswith("sha256:") or len(cdigest) < 20:
-      raise PyramidTraceValidationError(f"Candidate {cid!r} missing valid sha256 input_digest.", code="PYRTRACE-MISSING-DIGEST")
-    sc_map = evaluations.get(cid)
-    if not isinstance(sc_map, dict):
-      raise PyramidTraceValidationError(f"Missing evaluations for {cid!r}.")
-    all_passed = True
-    for sid in scenario_ids:
-      if sid not in sc_map:
-        raise PyramidTraceValidationError(f"Missing evaluation for ({cid}, {sid}).")
-      ev = sc_map[sid]
-      status = str(ev.get("status") or "")
-      if status not in VALID_EVAL_STATUSES:
-        raise PyramidTraceValidationError(f"Invalid status {status!r} for ({cid}, {sid}).")
-      if str(ev.get("raw_tier_status") or status) == "indeterminate" and status == "pass":
-        raise PyramidTraceValidationError(f"Forbidden silent fold indeterminate->pass for ({cid}, {sid}).", code="PYRTRACE-INDETERMINATE-FOLD")
-      if status == "pass":
-        if not str(ev.get("input_digest") or "").startswith("sha256:") or not isinstance(ev.get("solver_evidence"), dict) or not ev["solver_evidence"]:
-          raise PyramidTraceValidationError(f"Pass verdict for ({cid}, {sid}) lacks digest/evidence.", code="PYRTRACE-MISSING-DIGEST")
-      else:
-        all_passed = False
-    if cand.get("pareto_optimal") and not all_passed:
-      raise PyramidTraceValidationError(f"Candidate {cid!r} marked pareto_optimal without passing all scenarios.")
 
-  return {
-    "valid": True,
-    "candidate_count": len(candidates),
-    "scenario_count": len(scenarios),
-    "pareto_frontier": [c["candidate_id"] for c in candidates if c.get("pareto_optimal")],
-  }
+def _check_cells(trace):
+  candidates, scenarios, evaluations = (trace.get(key) for key in ("candidates", "scenarios", "evaluations"))
+  require(isinstance(candidates, list) and candidates and isinstance(scenarios, list) and scenarios
+          and isinstance(evaluations, dict), "Missing candidates, scenarios or evaluations.")
+  ids = [c["candidate_id"] for c in candidates]
+  sids = [s["scenario_id"] for s in scenarios]
+  require(len(ids) == len(set(ids)) and len(sids) == len(set(sids)) and set(ids) == set(evaluations),
+          "Duplicate or missing trace axes.")
+  for c in candidates:
+    cid = c["candidate_id"]
+    digest = c.get("input_digest")
+    require(isinstance(digest, str) and re.fullmatch("sha256:[0-9a-f]{64}", digest), f"Invalid digest: {cid}", "PYRTRACE-MISSING-DIGEST")
+    require(set(evaluations[cid]) == set(sids), f"Scenario coverage mismatch: {cid}")
+    for sid, ev in evaluations[cid].items():
+      require(ev["status"] in VALID_EVAL_STATUSES, f"Unknown verdict {cid}/{sid}.")
+      require(ev["raw_tier_status"] == ev["status"], f"Verdict changed: {cid}/{sid}", "PYRTRACE-INDETERMINATE-FOLD")
+      require(ev.get("input_digest") == digest and isinstance(ev.get("solver_evidence"), dict) and ev["solver_evidence"],
+              f"Unbound evidence {cid}/{sid}.", "PYRTRACE-MISSING-DIGEST")
+    passed = all(e["status"] == "pass" for e in evaluations[cid].values())
+    require(c.get("all_scenarios_pass") is passed and (not c["pareto_optimal"] or passed), f"Inconsistent outcome {cid}.")
+  require(trace["pareto_frontier"] == [c["candidate_id"] for c in candidates if c["pareto_optimal"]], "Frontier mismatch.")
+
+
+def validate_pyramid_trace(trace: dict[str, Any], *, workspace: Path | None = None, training: bool = False) -> dict[str, Any]:
+  """Compare every derived field with a fresh run. Training history has no projection authority."""
+  try:
+    require(isinstance(trace, dict) and trace.get("kind") == "texsys.pyramid_space_trace", "Invalid trace type.")
+    _check_cells(trace)
+    if training and trace["schema_version"] == 1:
+      require([s["scenario_id"] for s in trace["scenarios"]] == ["S0_rl_eval"] and
+              all(c.get("step_idx") == i and c["candidate_id"] == f"step_{i:02}" for i, c in enumerate(trace["candidates"], 1)),
+              "Legacy design traces must be regenerated.")
+      scope = "unverified-training-history"
+    else:
+      require(trace["schema_version"] == PYRAMID_TRACE_SCHEMA_VERSION, "Regenerate legacy trace.", "PYRTRACE-LEGACY")
+      root = workspace if workspace is not None else getattr(trace, "workspace", None)
+      require(root is not None, "Explicit project binding required.", "PYRTRACE-UNBOUND")
+      require(isinstance(trace.get("generated_at"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z", trace["generated_at"]),
+              "Missing UTC generation time.")
+      require(_content_digest(trace) == trace["trace_digest"], "Altered trace.", "PYRTRACE-INTEGRITY")
+      args = trace["snapshot"]["overrides"]
+      require(isinstance(args, dict) and set(args) <= {"outage_duration_s", "primary_beam_depth_m"}, "Unexpected overrides.")
+      rebuilt = explore_pyramid_space(workspace=root, **args)
+      require(rebuilt["source_digest"] == trace["source_digest"], "Source, solver or dependency changed.", "PYRTRACE-STALE")
+      require(rebuilt["trace_digest"] == trace["trace_digest"], "Trace differs from source replay.", "PYRTRACE-REPLAY")
+      scope = rebuilt["scope"]
+    return {"valid": True, "scope": scope, "engineering_valid": False, "candidate_count": len(trace["candidates"]),
+            "scenario_count": len(trace["scenarios"]), "pareto_frontier": trace["pareto_frontier"]}
+  except (KeyError, TypeError, IndexError, AttributeError, OverflowError) as exc:
+    raise PyramidTraceValidationError(f"Malformed trace: {exc}") from exc
+
+
+def select_candidate(trace, candidate_id=None):
+  if candidate_id is None:
+    candidate_id = (trace["pareto_frontier"] or [trace["candidates"][0]["candidate_id"]])[0]
+  found = [c for c in trace["candidates"] if c["candidate_id"] == candidate_id]
+  require(len(found) == 1, f"Unknown or ambiguous candidate {candidate_id}.")
+  return found[0]
 
 
 def save_pyramid_trace(trace: dict[str, Any], output_path: Path) -> Path:
@@ -922,7 +816,20 @@ def save_pyramid_trace(trace: dict[str, Any], output_path: Path) -> Path:
   return out
 
 
-def load_pyramid_trace(trace_path: Path) -> dict[str, Any]:
-  data = json.loads(trace_path.expanduser().resolve().read_text(encoding="utf-8"))
-  validate_pyramid_trace(data)
-  return data
+def load_pyramid_trace(trace_path: Path, *, workspace: Path | None = None) -> BoundTrace:
+  path = trace_path.expanduser().resolve()
+  data = _load_json(path.read_text(encoding="utf-8"))
+  if workspace is None and path.parent.name == "build":
+    workspace = path.parent.parent
+  validate_pyramid_trace(data, workspace=workspace)
+  return BoundTrace(data, workspace.expanduser().resolve())
+
+
+def project_trace(root: Path) -> BoundTrace:
+  traces = sorted((root / "build").glob("*.pyrtrace.json"))
+  require(len(traces) <= 1, "Ambiguous project traces. Select one explicitly or regenerate.")
+  if not traces:
+    return explore_pyramid_space(workspace=root)
+  trace = load_pyramid_trace(traces[0], workspace=root)
+  require(not trace["snapshot"]["overrides"], "A what-if trace cannot replace the project baseline.")
+  return trace

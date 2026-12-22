@@ -1,0 +1,214 @@
+{
+  "schema": 1,
+  "scope": "厂家公开工程资料，仅用于条件筛选。锁内通用机柜、不同厂商或不同版本资料不得合并成性能保证。",
+  "references": {
+    "LP2527": {
+      "file": "lp2527.pdf",
+      "url": "https://lenovopress.lenovo.com/lp2527.pdf",
+      "revision": "LP2527 · 2026-12-10",
+      "sha256": "sha256:8abfed7dea5d24a7d85c74ea1d83b1872f8e6a30a4568149ed273a14b1108e42",
+      "pages": 54,
+      "fields": {
+        "rack.cto": [14, "表 4，机柜订货号、计算托盘、交换托盘、管理交换机"],
+        "rack.contents": [5, "表 1，单柜部件，不含后加选件"],
+        "rack.thermal": [21, "冷却章节。MaxP 和 MaxQ 热设计功耗、名义分热比例"],
+        "rack.connections": [23, "图 13，上进液方案，四个柜外接口，配对与分配比例待核"],
+        "rack.manifold": [24, "表 15、16，柜外、托盘及排气口分别核对"],
+        "rack.shelves": [
+          25,
+          "表 17、18。表列 54 V 与正文 50 V 不一致，效率表述有冲突，均不采为换算依据"
+        ],
+        "rack.whips": [27, "表 20，480 V 选件，以一套八条计"],
+        "rack.dimensions": [33, "扩展框，宽深高。仅列空架与已知部件质量"],
+        "rack.water": [35, "给水温度、回水上限及工作表压上限"]
+      }
+    },
+    "FD83": {
+      "file": "AM430256898395en-000103.pdf",
+      "url": "https://assets.danfoss.com/documents/latest/234983/AM430256898395en-000103.pdf",
+      "revision": "AM430256898395en-000107 · 2026-11，URL 中的 000103 不等于页脚版本",
+      "sha256": "sha256:bb41f493b0e94b7a3c4ae985c1ef96e50c08c97663dc2df1c2ecdc7a71b1b294",
+      "pages": 5,
+      "fields": {
+        "coupler.materials": [2, "标准阀体和密封件"],
+        "coupler.performance": [3, "1 英寸行。额定流量和 Cv，曲线以 70 °F 的水为试验介质"],
+        "coupler.half": [4, "G1-11 内螺纹 BSPP 候选半体，另一端型号未确认"]
+      }
+    },
+    "XDU": {
+      "file": "sl-70618.pdf",
+      "url": "https://www.vertiv.com/48ef40/globalassets/products/thermal-management/high-density-solutions/liebert-xdu1350-coolant-distribution-unit-application-and-planning-guide-sl-70618.pdf",
+      "revision": "SL-70618 Rev B · 07/22",
+      "sha256": "sha256:cec3c5ee657ab1ba398e5eac928cfd2253a15412cbc06c66ba82121d8905ded0",
+      "pages": 66,
+      "fields": {
+        "cdu.rating": [25, "表 4.1，带 ATS 的运行质量、外形和双泵功率。额定换热点仅作索引"],
+        "cdu.volume": [26, "表 4.1 续表，二次侧基机、过滤器、上接管"],
+        "cdu.power": [27, "电源名义等级，频率和电压容差须按供货版本复核"],
+        "cdu.thermal_scope": [33, "图 4.5 注 1、4，二次侧 1200 L/min 清水与项目工况不同"],
+        "cdu.curve": [
+          34,
+          "图 4.6 蓝色虚线，双泵、带过滤的机外可用压差。读图为近似值，未核实 PG25 及转速控制区间"
+        ],
+        "cdu.wetted": [36, "表 4.5，二次侧接液材料举例，不构成兼容性结论"]
+      }
+    },
+    "VL": {
+      "file": "990-91399.pdf",
+      "url": "https://productinfo.se.com/galaxyvl_ul/990-91399-galaxy-vl-technical-specifications-for-ul/English/",
+      "revision": "990-91399L-001 · 09/2026",
+      "pages": 74,
+      "sha256": "sha256:b857af11995ffe8cdc220b698fba69d129f758279ed70d4b73f38136e36acb76",
+      "fields": {
+        "ups.efficiency_lower": [19, "500 kW，480 V，正常模式 25%、50% 负载效率"],
+        "ups.efficiency_upper": [20, "同表，75%、100% 负载效率"],
+        "ups.rated": [48, "500 kW 输出表，480 V 一列"],
+        "ups.dimensions": [59, "设备尺寸及重量，未计外置电池"],
+        "ups.environment": [61, "海拔和环境温度，无降额范围"]
+      }
+    }
+  },
+  "rack": {
+    "cto": {
+      "id": "7DJVCTO4WW",
+      "code": "CFXS",
+      "model": "Lenovo NVIDIA Vera Rubin NVL72 48U MGX",
+      "compute": "7DQQCTO1WW",
+      "nvlink": "7DJYCTO4WW",
+      "tor": "7DJWCTO1WW"
+    },
+    "contents": {
+      "compute": 18,
+      "nvlink": 9,
+      "tor": 2,
+      "gpu_per_compute": 4,
+      "shelves": 4
+    },
+    "thermal": {
+      "max_p_tdp_kw": 227,
+      "max_q_tdp_kw": 187,
+      "nominal_liquid_fraction": 0.96
+    },
+    "connections": {
+      "orientation": "top",
+      "pictured_ends": 4,
+      "approved_pairs": null
+    },
+    "manifold": {
+      "code": "CA40",
+      "materials": ["304L", "316L"],
+      "tray": "UQDB04",
+      "bleed": "UQD04",
+      "external": "FD83 G1 BSPP"
+    },
+    "shelves": {
+      "rated_kw": 110,
+      "whips": 2,
+      "current_a": 100,
+      "bus_a": 5000
+    },
+    "whips": {
+      "code": "CFXV",
+      "voltage_v": 480,
+      "count": 8
+    },
+    "dimensions": {
+      "whd_mm": [600, 2294, 1200],
+      "bare_depth_mm": 1068,
+      "frame_kg": 185,
+      "compute_kg": 29,
+      "nvlink_kg": 17,
+      "tor_kg": 11.39,
+      "shelf_kg": null
+    },
+    "water": {
+      "supply_c": [17, 45],
+      "return_below_c": 65,
+      "operating_below_psig": 72,
+      "filtration_um": 50,
+      "fluid": "PG25"
+    }
+  },
+  "coupler": {
+    "materials": ["303", "EPDM-P"],
+    "performance": {
+      "model": "FD83 G1 BSPP",
+      "size_in": 1,
+      "reference_lpm": 189,
+      "cv": 30,
+      "max_bar": 10,
+      "test_water_f": 70
+    },
+    "half": {
+      "candidate": "FD83-2126-16-16",
+      "mate": null
+    }
+  },
+  "cdu": {
+    "rating": {
+      "model": "Liebert XDU1350 ATS",
+      "whd_mm": [899, 2070, 1242],
+      "operating_kg": 891,
+      "maximum_kw": 13.7,
+      "nominal_heat_kw": 1368,
+      "approach_k": 4
+    },
+    "volume": {
+      "base_l": 81.39,
+      "filters_l": 5,
+      "top_l": 21.2
+    },
+    "power": {
+      "nominal_v": 480,
+      "frequency_hz": 60
+    },
+    "thermal_scope": {
+      "fluid": "water",
+      "secondary_lpm": 1200
+    },
+    "curve": {
+      "mode": "two_filtered",
+      "axes": ["L/min", "kPa"],
+      "points": [
+        [100, 491],
+        [200, 484],
+        [300, 474],
+        [400, 462],
+        [500, 447],
+        [600, 427],
+        [700, 404],
+        [800, 375],
+        [900, 336],
+        [1000, 290],
+        [1100, 239],
+        [1200, 177]
+      ]
+    },
+    "wetted": ["304", "316", "EPDM", "Cu", "PTFE", "NBR"]
+  },
+  "ups": {
+    "efficiency_lower": [
+      [0.25, 0.964],
+      [0.5, 0.971]
+    ],
+    "efficiency_upper": [
+      [0.75, 0.972],
+      [1, 0.971]
+    ],
+    "rated": {
+      "model": "Schneider Galaxy VL UL",
+      "kw": 500,
+      "pf": 1,
+      "voltage_v": 480,
+      "current_a": 601
+    },
+    "dimensions": {
+      "whd_mm": [850, 1970, 925],
+      "mass_kg": 778
+    },
+    "environment": {
+      "no_derate_m": 1000,
+      "room_c": [0, 40]
+    }
+  }
+}

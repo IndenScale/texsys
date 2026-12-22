@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import json
+from texsys.formal import _load_json
 from pathlib import Path
 from typing import Any
 
@@ -32,7 +32,7 @@ def _collect_candidate_violations(trace: dict[str, Any], candidate_id: str) -> s
 def analyze_pyramid_trace(trace: dict[str, Any], *, report_path: Path | None = None) -> dict[str, Any]:
   if not isinstance(trace, dict) or not trace.get("candidates"):
     raise PyramidEpisodeTraceError("Empty trace: no candidate steps found.")
-  validate_pyramid_trace(trace)
+  replay = validate_pyramid_trace(trace, training=True)
   candidates = list(trace["candidates"])
 
   explicit_steps = [c["step_idx"] for c in candidates if "step_idx" in c]
@@ -79,7 +79,7 @@ def analyze_pyramid_trace(trace: dict[str, Any], *, report_path: Path | None = N
   eco_survival = round(sum(1 for c in candidates if c.get("all_scenarios_pass")) / n_steps, 4)
 
   result = {
-    "schema_version": 1, "project_name": trace.get("project_name", "unknown"),
+    "schema_version": 2, "scope": replay["scope"], "engineering_valid": False, "project_name": trace.get("project_name", "unknown"),
     "candidate_count": n_steps, "scenario_count": len(trace.get("scenarios") or []),
     "pareto_reached": first_pareto is not None, "first_pareto_step": first_pareto,
     "pareto_convergence_efficiency": conv_eff, "thrash_steps": thrash_steps,
@@ -91,6 +91,7 @@ def analyze_pyramid_trace(trace: dict[str, Any], *, report_path: Path | None = N
   if report_path is not None:
     md = [
       f"# 可能性空间演化轨迹诊断报告：{result['project_name']}", "",
+      f"记录范围为 `{replay['scope']}`，不用于签核。", "",
       "## 1. 核心收敛指标", "",
       "| 指标 | 数值 |", "| :--- | :--- |",
       f"| 候选演化步数 | `{n_steps}` |",
@@ -111,8 +112,13 @@ def analyze_pyramid_trace(trace: dict[str, Any], *, report_path: Path | None = N
   return result
 
 
-def analyze_pyramid_trace_file(trace_path: Path, *, report_path: Path | None = None) -> dict[str, Any]:
+def analyze_pyramid_trace_file(trace_path: Path, *, workspace: Path | None = None, report_path: Path | None = None) -> dict[str, Any]:
   path = trace_path.expanduser().resolve()
   if not path.is_file():
     raise PyramidEpisodeTraceError(f"Trace file not found: {trace_path}")
-  return analyze_pyramid_trace(json.loads(path.read_text(encoding="utf-8")), report_path=report_path)
+  from texsys.pyramid_trace import load_pyramid_trace
+
+  data = _load_json(path.read_text(encoding="utf-8"))
+  if not isinstance(data, dict) or data.get("schema_version") != 1:
+    data = load_pyramid_trace(path, workspace=workspace)
+  return analyze_pyramid_trace(data, report_path=report_path)

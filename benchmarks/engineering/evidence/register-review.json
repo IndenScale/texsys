@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "delivery_tools": "sha256:466c3f6761caf9b60322a015e5f773f2dd37c8a974e7f27c6401f2c5d419846d",
+    "sources": "sha256:480ac4a6d6c47f39ae5c0b5174fdea1510f9752df11e73650e8afb30395ec247"
+  },
+  "current": {
+    "delivery_tools": "sha256:eae19fff47c61793d50ee5439e5dddb0c66008c94cddc9948d6920cfb5102b94",
+    "sources": "sha256:1b08d7c430801d07aa7ab8fb4671d97c5b421706b26d43fe30bc40d6fe36e5dc"
+  },
+  "status": {
+    "assessments_due": {
+      "indeterminate": 13,
+      "pass": 3
+    },
+    "authorization": "research-only",
+    "balance": "pass",
+    "basis_changed": false,
+    "delivery": {
+      "delivered": 8,
+      "future": 2,
+      "missing": 8
+    },
+    "engineering_release": false,
+    "snapshot": "sha256:6ca7ff04683589252d2e5d5d8d586d1f20674544622d2adc83cc6fbd75346e9e",
+    "status": "indeterminate",
+    "temperature": "indeterminate"
+  },
+  "changes": [
+    "/evidence/sources/book/detail",
+    "/evidence/sources/book/digest",
+    "/evidence/sources/geometry/detail",
+    "/evidence/sources/geometry/digest",
+    "/register/items/ASSET/version",
+    "/register/items/BIM/inputs/geometry",
+    "/register/items/BIM/version",
+    "/register/items/D16/version",
+    "/register/items/F06/version",
+    "/register/items/F08/version",
+    "/register/items/HEAT/inputs/book",
+    "/register/items/HEAT/version",
+    "/summary/snapshot"
+  ],
+  "files": 1170,
+  "byte_identical": 1143,
+  "json_reference_changes": {
+    "assurance.json": 1,
+    "build/drawings/cad/architecture-l01-cad.json": 1,
+    "build/drawings/cad/facilities-water-cad.json": 1,
+    "build/drawings/cad/generator-yard-cad.json": 1,
+    "build/drawings/cad/site-cad.json": 1,
+    "build/drawings/cad/structure-footings-cad.json": 1,
+    "build/drawings/cad/structure-l01-cad.json": 1,
+    "build/ifc/aidc-coordination.sources.json": 1,
+    "build/ifc/aidc-coordination.validation.json": 1,
+    "build/review/aidc-discipline-review.json": 16,
+    "calculations.json": 1,
+    "construction.json": 1,
+    "selection.json": 1,
+    "sheets.json": 1,
+    "transient.json": 1
+  },
+  "dxf_nonidentical_sections": {
+    "build/drawings/cad/architecture-l01.dxf": [
+      "CLASSES"
+    ],
+    "build/drawings/cad/facilities-water.dxf": [
+      "HEADER",
+      "CLASSES",
+      "OBJECTS"
+    ],
+    "build/drawings/cad/generator-yard.dxf": [
+      "CLASSES"
+    ],
+    "build/drawings/cad/site.dxf": [
+      "CLASSES"
+    ],
+    "build/drawings/cad/structure-footings.dxf": [
+      "HEADER",
+      "CLASSES",
+      "OBJECTS"
+    ],
+    "build/drawings/cad/structure-l01.dxf": [
+      "CLASSES"
+    ]
+  },
+  "other_changes": [
+    "build/build.json",
+    "calculations.html",
+    "texsys.lock",
+    "texsys.toml"
+  ]
+}

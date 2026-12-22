@@ -1,0 +1,28 @@
+schema_version = 1
+name = "单相液体平衡阀（定 Kv 试验族）"
+version = "0.1.0"
+entry = "balancing-valve.sdl.json"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "TexSys 单排工程定压试验，水基准 Kv 定义"
+fidelity = "仅端口和稳态参数定义，无厂商尺寸与额定值"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "TexSys 单排工程定压试验，水基准 Kv 定义"
+fidelity = "定开度阻损与完全隔离，单相不可压缩流体"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "TexSys 原生原理图"
+fidelity = "原理端口和调节方向，无制造尺寸"
+
+[port_bindings.fluid_in]
+symbol = "fluid-in"
+
+[port_bindings.fluid_out]
+symbol = "fluid-out"

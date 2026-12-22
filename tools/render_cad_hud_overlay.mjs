@@ -2,7 +2,7 @@
 /**
  * PB-09: Headless Google Chrome CDP Renderer for:
  *  1) Act 1a (5.0s @ 24fps): White-background PB-06 CAD Sheet + 4-Agent Concurrency Cursors
- *     sweeping & resolving real steel beam clash rings (4 -> 0).
+ *     illustrating a review of the routed geometry.
  *  2) Transparent Swiss Glass HUD Overlays for Act 1b (Daylight), Act 2 (Crisis), Act 3 (Split-Screen).
  *
  * Uses native Bun WebSocket + Google Chrome DevTools Protocol (no Playwright, no built-in browser).
@@ -120,10 +120,7 @@ async function launchChrome(port, width, height) {
 function buildAct1aHtml(svgMarkup, trace) {
   const candA =
     trace.candidates.find((c) => c.candidate_id === "cand_a_geo_only") || trace.candidates[0];
-  const bendCount = (candA.routes || []).reduce(
-    (acc, r) => acc + (r.compromises || []).filter((c) => c.action === "under_beam_offset").length,
-    0,
-  );
+  const bendCount = candA.pnr_summary.total_ubends;
   // Strip XML prolog if present so SVG embeds cleanly inline
   const cleanSvg = svgMarkup.replace(/<\?xml[^>]*\?>/g, "").trim();
 
@@ -152,11 +149,11 @@ function buildAct1aHtml(svgMarkup, trace) {
     <div class="pill">
       <span class="dot"></span>
       <span class="pill-title">ACT 1A · PB-06 SSOT CAD COMPILER</span>
-      <span class="pill-sub">36m × 24m Steel Hall · Live True-Beam P&amp;R Concurrency</span>
+      <span class="pill-sub">36m × 24m Steel Hall · Concept Review</span>
     </div>
     <div class="clash-counter" id="clashBox">
-      <span>GEOMETRIC BEAM CLASHES</span>
-      <span class="badge-num" id="clashNum" style="background:#FEE2E2;color:#DC2626;">4 ACTIVE</span>
+      <span>ROUTE ISSUES</span>
+      <span class="badge-num" id="clashNum" style="background:#FEE2E2;color:#DC2626;">${candA.pnr_summary.clash_count} OPEN</span>
       <span style="color:#64748B;font-weight:600;" id="ubendTag">UNDER-BEAM U-BENDS: 0</span>
     </div>
   </div>
@@ -164,18 +161,12 @@ function buildAct1aHtml(svgMarkup, trace) {
     ${cleanSvg}
     <svg class="overlay-svg" id="fxSvg" viewBox="0 0 1760 930"></svg>
     <div class="cursor-tag" id="cur0"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1L18 11L10 13L7 20L2 1Z" fill="#0F172A" stroke="#FFF" stroke-width="1.6"/></svg><div class="cursor-label" style="background:#0F172A;">STR-Agent · H-Beams</div></div>
-    <div class="cursor-tag" id="cur1"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1L18 11L10 13L7 20L2 1Z" fill="#0284C7" stroke="#FFF" stroke-width="1.6"/></svg><div class="cursor-label" style="background:#0284C7;">TCS-Agent · DN250 Coolant</div></div>
-    <div class="cursor-tag" id="cur2"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1L18 11L10 13L7 20L2 1Z" fill="#D97706" stroke="#FFF" stroke-width="1.6"/></svg><div class="cursor-label" style="background:#D97706;">ELC-Agent · 2500A Busway</div></div>
+    <div class="cursor-tag" id="cur1"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1L18 11L10 13L7 20L2 1Z" fill="#0284C7" stroke="#FFF" stroke-width="1.6"/></svg><div class="cursor-label" style="background:#0284C7;">TCS-Agent · DN${candA.params.tcs_header_dn_mm} Coolant</div></div>
+    <div class="cursor-tag" id="cur2"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1L18 11L10 13L7 20L2 1Z" fill="#D97706" stroke="#FFF" stroke-width="1.6"/></svg><div class="cursor-label" style="background:#D97706;">ELC-Agent · ${trace.source_limits.electrical.busbar_rated_current_a}A Busway</div></div>
     <div class="cursor-tag" id="cur3"><svg width="20" height="22" viewBox="0 0 20 22"><path d="M2 1L18 11L10 13L7 20L2 1Z" fill="#059669" stroke="#FFF" stroke-width="1.6"/></svg><div class="cursor-label" style="background:#059669;">HVAC-Agent · CRAH Duct</div></div>
   </div>
 </div>
 <script>
-  const clashes = [
-    { x: 740, y: 316, resolveAt: 0.22, label: "BEAM-P1 × TCS-SUPPLY-B" },
-    { x: 922, y: 316, resolveAt: 0.40, label: "BEAM-P2 × TCS-SUPPLY-B" },
-    { x: 740, y: 632, resolveAt: 0.58, label: "BEAM-P1 × TCS-SUPPLY-A" },
-    { x: 922, y: 632, resolveAt: 0.76, label: "BEAM-P2 × TCS-SUPPLY-A" },
-  ];
   const paths = [
     [[560, 215], [740, 250], [922, 250], [1080, 420]],
     [[430, 316], [740, 316], [922, 316], [1110, 316]],
@@ -192,42 +183,8 @@ function buildAct1aHtml(svgMarkup, trace) {
     return [lerp(pts[i][0], pts[i + 1][0], s), lerp(pts[i][1], pts[i + 1][1], s)];
   }
   window.setFrameProgress = function(p) {
-    const fx = document.getElementById("fxSvg");
-    let resolved = 0;
-    let svgHtml = "";
-    for (const c of clashes) {
-      if (p >= c.resolveAt) {
-        resolved++;
-        const age = Math.min(1, (p - c.resolveAt) / 0.14);
-        const r = 18 + age * 14;
-        const op = Math.max(0.18, 1 - age * 0.72);
-        svgHtml += \`<circle cx="\${c.x}" cy="\${c.y}" r="\${r.toFixed(1)}" fill="none" stroke="#10B981" stroke-width="3" opacity="\${op.toFixed(2)}"/>\`;
-        svgHtml += \`<circle cx="\${c.x}" cy="\${c.y}" r="8" fill="#10B981" stroke="#FFFFFF" stroke-width="2"/>\`;
-      } else {
-        const pulse = 18 + Math.sin(p * 38) * 6;
-        svgHtml += \`<circle cx="\${c.x}" cy="\${c.y}" r="\${pulse.toFixed(1)}" fill="rgba(239,68,68,0.14)" stroke="#EF4444" stroke-width="3"/>\`;
-        svgHtml += \`<circle cx="\${c.x}" cy="\${c.y}" r="6" fill="#EF4444"/>\`;
-      }
-    }
-    fx.innerHTML = svgHtml;
-
-    const rem = clashes.length - resolved;
-    const numEl = document.getElementById("clashNum");
-    const boxEl = document.getElementById("clashBox");
-    const ubEl = document.getElementById("ubendTag");
-    ubEl.textContent = \`UNDER-BEAM U-BENDS: \${resolved}/${bendCount || 4}\`;
-    if (rem > 0) {
-      numEl.textContent = \`\${rem} ACTIVE\`;
-      numEl.style.background = "#FEE2E2";
-      numEl.style.color = "#DC2626";
-      boxEl.style.borderColor = "#FCA5A5";
-    } else {
-      numEl.textContent = "0 CLASH · GEOMETRY PASS";
-      numEl.style.background = "#DCFCE7";
-      numEl.style.color = "#047857";
-      boxEl.style.borderColor = "#6EE7B7";
-    }
-
+    document.getElementById("clashNum").textContent = "${candA.pnr_summary.clash_count} OPEN";
+    document.getElementById("ubendTag").textContent = "UNDER-BEAM U-BENDS: ${bendCount}";
     for (let i = 0; i < 4; i++) {
       const [cx, cy] = samplePath(paths[i], p);
       const el = document.getElementById("cur" + i);
@@ -258,10 +215,7 @@ function buildHudOverlayHtml(kind, trace) {
   const phaseSpA =
     ((candA.pex && candA.pex.electrical && candA.pex.electrical[0]) || {}).phase_spacing_mm || 13;
   const fmt = (v, d = 1) => (typeof v === "number" && Number.isFinite(v) ? v.toFixed(d) : "--");
-  const digest = String(candC.input_digest || trace.source_digest || "sha256:verified").slice(
-    0,
-    16,
-  );
+  const digest = String(candC.input_digest || trace.source_digest).slice(0, 16);
   const violA = Number(candA.violation_count || 0);
   const violC = Number(candC.violation_count || 0);
 
@@ -280,13 +234,13 @@ function buildHudOverlayHtml(kind, trace) {
         <span style="width:10px;height:10px;border-radius:50%;background:#10B981;"></span>
         <div>
           <div style="font-size:13px;font-weight:800;letter-spacing:0.09em;color:#0F172A;">ACT 1B · L1/L2 TRUE-BEAM 3D LIFT</div>
-          <div style="font-size:12.5px;color:#475569;margin-top:2px;">0 Geometric Clashes · 4 Under-Beam U-Bends (DN${candA.params.tcs_header_dn_mm} under BEAM-P1 / BEAM-P2)</div>
+          <div style="font-size:12.5px;color:#475569;margin-top:2px;">${candA.pnr_summary.clash_count} route issues · ${candA.pnr_summary.total_ubends} U-bends (DN${candA.params.tcs_header_dn_mm} under BEAM-P1 / BEAM-P2)</div>
         </div>
       </div>
       <div class="glass-light" style="position:absolute;bottom:28px;left:36px;padding:10px 18px;border-radius:10px;font-size:12px;font-weight:600;color:#334155;display:flex;gap:18px;">
-        <span>SimReady Shell: 36×24×9m Steel Hall</span>
+        <span>SimReady Shell: 36×2${candA.pnr_summary.total_ubends}×9m Steel Hall</span>
         <span style="color:#94A3B8;">|</span>
-        <span>24× Supermicro 48U DLC-2 (45-part USD)</span>
+        <span>2${candA.pnr_summary.total_ubends}× Supermicro 48U DLC-2 (45-part USD)</span>
         <span style="color:#94A3B8;">|</span>
         <span>2h Fire Partition + ANSI Flanged MEP</span>
       </div>
@@ -299,26 +253,24 @@ function buildHudOverlayHtml(kind, trace) {
         <span style="width:11px;height:11px;border-radius:50%;background:#EF4444;box-shadow:0 0 12px #EF4444;"></span>
         <div>
           <div style="font-size:13.5px;font-weight:800;letter-spacing:0.09em;color:#FCA5A5;">ACT 2 · L4/L5 MULTI-SCENARIO CRISIS (CANDIDATE A)</div>
-          <div style="font-size:12.5px;color:#CBD5E1;margin-top:2px;">S2 10s Outage · S3 Valve Slam MOC · S4 Short-Circuit — “0 Clash” Fails Multiphysics</div>
+          <div style="font-size:12.5px;color:#CBD5E1;margin-top:2px;">S2 ${s2a.outage_duration_s}s Outage · S3 Valve Slam MOC · S4 Short-Circuit — Concept only</div>
         </div>
       </div>
       <div class="glass-dark" style="position:absolute;top:28px;right:36px;width:400px;padding:14px 18px;border-radius:12px;border-color:rgba(248,113,113,0.48);">
-        <div style="font-size:11px;font-weight:700;letter-spacing:0.10em;color:#94A3B8;margin-bottom:10px;">L4 SOLVER TELEMETRY (CRANE TP-410 + 1D MOC + NGSOLVE)</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.10em;color:#94A3B8;margin-bottom:10px;">1D MOC AND THERMAL ESTIMATES</div>
         <div style="display:grid;grid-template-columns:1fr auto;row-gap:7px;font-size:13px;">
-          <span style="color:#CBD5E1;">S3 Water-Hammer Peak P</span><span class="mono" style="color:#F87171;font-weight:800;">${fmt(s3a.peak_pressure_kpa_g, 0)} kPa &gt; 1600 FAIL</span>
-          <span style="color:#CBD5E1;">PEX Total Hydraulic ΔP</span><span class="mono" style="color:#FBBF24;font-weight:700;">${fmt(pexA.total_hydraulic_dp_kpa, 1)} kPa (4× U-Bends)</span>
+          <span style="color:#CBD5E1;">S3 Water-Hammer Peak P</span><span class="mono" style="color:#F87171;font-weight:800;">${fmt(s3a.peak_pressure_kpa_g, 0)} kPa · ${evalA.S3_moc_water_hammer.status}</span>
+          <span style="color:#CBD5E1;">Sum of branch drops</span><span class="mono" style="color:#FBBF24;font-weight:700;">${fmt(pexA.sum_branch_dp_kpa, 1)} kPa (${candA.pnr_summary.total_ubends}× U-Bends)</span>
           <span style="color:#CBD5E1;">S2 Coldplate Die T<sub>j</sub> / CHF</span><span class="mono" style="color:#F87171;font-weight:800;">${fmt(s2a.peak_coldplate_tj_c, 1)} °C · CHF ${fmt(s2a.min_chf_margin, 2)}</span>
-          <span style="color:#CBD5E1;">S4 BUS-A Eddy Hot-Spot</span><span class="mono" style="color:#F87171;font-weight:800;">${fmt(s4a.hotspot_temp_c, 1)} °C &gt; 95.0 FAIL</span>
+          <span style="color:#CBD5E1;">S4 BUS-A Eddy Hot-Spot</span><span class="mono" style="color:#F87171;font-weight:800;">${fmt(s4a.hotspot_temp_c, 1)} °C · ${evalA.S4_short_circuit_tcc.status}</span>
         </div>
       </div>
       <div class="glass-dark" style="position:absolute;bottom:26px;left:36px;padding:11px 18px;border-radius:10px;display:flex;align-items:center;gap:20px;font-size:12px;">
         <div style="display:flex;align-items:center;gap:10px;">
-          <span style="color:#94A3B8;font-weight:700;">NGSOLVE TURBO</span>
-          <div style="width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,#30123B,#4662D7,#1AE4B6,#FABA39,#A21403);"></div>
-          <span class="mono" style="color:#E2E8F0;">42→61°C CHT · 0→4.5mT |B|</span>
+          <span style="color:#E2E8F0;">Reference estimates · no FEM or CFD fields</span>
         </div>
         <span style="color:#475569;">|</span>
-        <span class="mono" style="color:#FCA5A5;">UNSAT_CORE: {DN${candA.params.tcs_header_dn_mm} U-Bend PEX, ${candA.params.buffer_tank_m3}m³ Buffer, ${phaseSpA}mm Busbar Phase Spacing}</span>
+        <span class="mono" style="color:#FCA5A5;">Inputs {DN${candA.params.tcs_header_dn_mm} U-Bend PEX, ${candA.params.buffer_tank_m3}m³ Buffer, ${phaseSpA}mm Busbar Phase Spacing}</span>
       </div>
     </div></body></html>`;
   }
@@ -332,26 +284,26 @@ function buildHudOverlayHtml(kind, trace) {
     <div class="glass-dark" style="position:absolute;bottom:26px;left:32px;width:490px;padding:15px 20px;border-radius:12px;border-color:rgba(248,113,113,0.68);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <span style="font-size:14px;font-weight:800;color:#FCA5A5;letter-spacing:0.06em;">CANDIDATE A · GEO-ONLY</span>
-        <span style="padding:3px 10px;border-radius:999px;background:rgba(239,68,68,0.22);color:#FCA5A5;font-size:11.5px;font-weight:800;">${violA} VIOLATIONS · REJECTED</span>
+        <span style="padding:3px 10px;border-radius:999px;background:rgba(239,68,68,0.22);color:#FCA5A5;font-size:11.5px;font-weight:800;">${violA} ISSUES · ${candA.engineering_status.toUpperCase()}</span>
       </div>
       <div style="display:flex;gap:18px;font-size:12.5px;color:#E2E8F0;" class="mono">
         <span>P<sub>moc</sub> <b style="color:#F87171;">${fmt(s3a.peak_pressure_kpa_g, 0)} kPa</b></span>
         <span>T<sub>j</sub> <b style="color:#F87171;">${fmt(s2a.peak_coldplate_tj_c, 1)} °C</b></span>
         <span>T<sub>bus</sub> <b style="color:#F87171;">${fmt(s4a.hotspot_temp_c, 1)} °C</b></span>
       </div>
-      <div style="font-size:11.5px;color:#94A3B8;margin-top:6px;">4× Under-Beam U-Bends · DN${candA.params.tcs_header_dn_mm} · ${candA.params.buffer_tank_m3} m³ Buffer · ΔP ${fmt(pexA.total_hydraulic_dp_kpa, 1)} kPa</div>
+      <div style="font-size:11.5px;color:#94A3B8;margin-top:6px;">${candA.pnr_summary.total_ubends}× Under-Beam U-Bends · DN${candA.params.tcs_header_dn_mm} · ${candA.params.buffer_tank_m3} m³ Buffer · ΣΔP ${fmt(pexA.sum_branch_dp_kpa, 1)} kPa</div>
     </div>
-    <div class="glass-dark" style="position:absolute;bottom:26px;right:32px;width:535px;padding:15px 20px;border-radius:12px;border-color:rgba(16,185,129,0.75);">
+    <div class="glass-dark" style="position:absolute;bottom:26px;right:32px;width:535px;padding:15px 20px;border-radius:12px;border-color:rgba(217,119,6,0.75);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <span style="font-size:14px;font-weight:800;color:#6EE7B7;letter-spacing:0.06em;">CANDIDATE C* · PARETO SURVIVOR ★</span>
-        <span style="padding:3px 10px;border-radius:999px;background:rgba(16,185,129,0.24);color:#6EE7B7;font-size:11.5px;font-weight:800;">${violC} VIOLATIONS · PASS</span>
+        <span style="font-size:14px;font-weight:800;color:#FCD34D;letter-spacing:0.06em;">CANDIDATE C · JOINT TRIAL</span>
+        <span style="padding:3px 10px;border-radius:999px;background:rgba(217,119,6,0.24);color:#FCD34D;font-size:11.5px;font-weight:800;">${violC} ISSUES · ${candC.engineering_status.toUpperCase()}</span>
       </div>
       <div style="display:flex;gap:18px;font-size:12.5px;color:#E2E8F0;" class="mono">
-        <span>P<sub>moc</sub> <b style="color:#34D399;">${fmt(s3c.peak_pressure_kpa_g, 0)} kPa</b></span>
-        <span>T<sub>j</sub> <b style="color:#34D399;">${fmt(s2c.peak_coldplate_tj_c, 1)} °C</b></span>
-        <span>T<sub>bus</sub> <b style="color:#34D399;">${fmt(s4c.hotspot_temp_c, 1)} °C</b></span>
+        <span>P<sub>moc</sub> <b style="color:#FDBA74;">${fmt(s3c.peak_pressure_kpa_g, 0)} kPa</b></span>
+        <span>T<sub>j</sub> <b style="color:#FDBA74;">${fmt(s2c.peak_coldplate_tj_c, 1)} °C</b></span>
+        <span>T<sub>bus</sub> <b style="color:#FDBA74;">${fmt(s4c.hotspot_temp_c, 1)} °C</b></span>
       </div>
-      <div style="font-size:11.5px;color:#A7F3D0;margin-top:6px;">AISC DG-2 Web Sleeves (0 U-Bends) · DN${candC.params.tcs_header_dn_mm} · ${candC.params.buffer_tank_m3} m³ Buffer · ΔP ${fmt(pexC.total_hydraulic_dp_kpa, 1)} kPa · <span class="mono" style="color:#94A3B8;">${digest}</span></div>
+      <div style="font-size:11.5px;color:#A7F3D0;margin-top:6px;">${candC.pnr_summary.web_sleeves} sleeves · ${candC.pnr_summary.total_ubends} U-bends · DN${candC.params.tcs_header_dn_mm} · ${candC.params.buffer_tank_m3} m³ Buffer · ΣΔP ${fmt(pexC.sum_branch_dp_kpa, 1)} kPa · <span class="mono" style="color:#94A3B8;">${digest}</span></div>
     </div>
   </div></body></html>`;
 }

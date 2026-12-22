@@ -1,28 +1,30 @@
 # texsys 领域包与工作台扩展
 
-本目录是 uv 工作区，包含 **17 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境。
+本目录是 uv 工作区，包含 **19 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境。
 
-## 工程设计与能力包（17 个）
+## 工程设计与能力包（19 个）
 
-| 目录                                                    | Python 分发包                 | 设计包                 | 类型         | 主要职责                                                                            |
-| ------------------------------------------------------- | ----------------------------- | ---------------------- | ------------ | ----------------------------------------------------------------------------------- |
-| `bom/`                                                  | `texsys-bom`                  | `bom`                  | `capability` | 通用 BOM 投影、外部快照、映射、比较与检查                                           |
-| [diagram/](diagram/README.md)                           | `texsys-diagram`              | `diagram`              | `capability` | 通用系统图投影契约、锁定 ELK 布局后端校验与 `sheet:compose` 工程图页编译            |
-| `spatial/`                                              | `texsys-spatial`              | `spatial`              | `capability` | 通用正交轴网、命名水平基准面与轴交点定位                                            |
-| `architecture/`                                         | `texsys-architecture`         | `architecture`         | `component`  | 房间空间、墙、门洞、竖井和折返楼梯模块                                              |
-| `structure/`                                            | `texsys-structure`            | `structure`            | `component`  | 钢框架、组合楼盖、独立基础与钢筋混凝土典型构造及有限承载筛查                        |
-| `electrical/`                                           | `texsys-electrical`           | `electrical`           | `component`  | 供电路径、备用切换、短路保护、接地构造与通用 `ups-module` 标准单元                  |
-| `plumbing/`                                             | `texsys-plumbing`             | `plumbing`             | `capability` | 排液、集液、补水处理、储水与共享排放校核                                            |
-| `fire-protection/`                                      | `texsys-fire-protection`      | `fire-protection`      | `capability` | 防火边界、贯穿封堵、疏散路径与共享通行容量                                          |
-| `controls/`                                             | `texsys-controls`             | `controls`             | `component`  | 二值传感／执行、确认切换、闭环 PID、群控状态机、分层 FSM 与 MPC 控制单元            |
-| `hvac-equipment/`                                       | `texsys-hvac-equipment`       | `hvac-equipment`       | `component`  | 暖通与液冷标准设备族（精密空调、CDU、液冷机柜、水冷冷机）、USD BRep 投影与安装事件  |
-| [hvac/](hvac/README.md)                                 | `texsys-hvac`                 | `hvac`                 | `capability` | 暖通静态规则、格式化、设计校核、目标 BOM、工程图元／原理图及水力与集总热动态求解    |
-| [ocp-pdk/](ocp-pdk/README.md)                           | `texsys-ocp-pdk`              | `ocp-pdk`              | `component`  | OCP（ORv3 / HPR V2 / Mt. Diablo 800VDC / ACS 液冷 / DCF）16 族多视图 PDK 标准单元库 |
-| [ocp-standards/](ocp-standards/README.md)               | `texsys-ocp-standards`        | `ocp-standards`        | `capability` | OCP 可执行规范库（26 条规则与 `ocp:compliance-report` 合规报告）                    |
-| [aidc-vendor-pdk/](aidc-vendor-pdk/README.md)           | `texsys-aidc-vendor-pdk`      | `aidc-vendor-pdk`      | `component`  | 基于厂商公开资料标定的 AIDC 全链路 15 个多视图 PDK 标准单元库                       |
-| [domain-rc/](domain-rc/README.md)                       | `texsys-domain-rc`            | `domain-rc`            | `capability` | 六大物理验证域（GRC / EEO-RC / SRC / FRC / TRC / TSRC）规则检查与派生流水线         |
-| `datacenter/`                                           | `texsys-datacenter`           | `datacenter`           | `capability` | 数据中心跨专业方案计算、带柱 P&R 综合、闭环协同仿真与五维价值评估 Judge 适配        |
-| [datacenter-reference/](datacenter-reference/README.md) | `texsys-datacenter-reference` | `datacenter-reference` | `component`  | 数据中心参考设计方舱／设备装配库、GB 50174 条款校核、IFC4 协调导出与成套图纸编译    |
+| 目录                                                    | Python 分发包                 | 设计包                 | 类型         | 主要职责                                                                                                            |
+| ------------------------------------------------------- | ----------------------------- | ---------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `bom/`                                                  | `texsys-bom`                  | `bom`                  | `capability` | 通用 BOM 投影、外部快照、映射、比较与检查                                                                           |
+| [diagram/](diagram/README.md)                           | `texsys-diagram`              | `diagram`              | `capability` | 通用系统图投影契约、锁定 ELK 布局后端校验与 `sheet:compose` 工程图页编译                                            |
+| `spatial/`                                              | `texsys-spatial`              | `spatial`              | `capability` | 通用正交轴网、命名水平基准面与轴交点定位                                                                            |
+| `architecture/`                                         | `texsys-architecture`         | `architecture`         | `component`  | 房间空间、墙、门洞、竖井和折返楼梯模块                                                                              |
+| `structure/`                                            | `texsys-structure`            | `structure`            | `component`  | 钢框架、组合楼盖、独立基础、钢筋混凝土与 10 类三层化 Shell 构件、OCCT 真 B-rep/STEP 与抗震 NVH L3 FEM               |
+| `electrical/`                                           | `texsys-electrical`           | `electrical`           | `component`  | 供电路径、备用切换、短路/弧闪保护、接地、通用 `ups-module`、14 类三层强电单元与电磁热 L3 FEM                        |
+| `plumbing/`                                             | `texsys-plumbing`             | `plumbing`             | `capability` | 排液、集液、补水处理、储水与共享排放校核                                                                            |
+| `fire-protection/`                                      | `texsys-fire-protection`      | `fire-protection`      | `capability` | 防火边界、贯穿封堵、疏散路径与共享通行容量                                                                          |
+| `controls/`                                             | `texsys-controls`             | `controls`             | `component`  | 二值传感／执行、确认切换、闭环 PID、群控状态机、分层 FSM 与 MPC 控制单元                                            |
+| `hvac-equipment/`                                       | `texsys-hvac-equipment`       | `hvac-equipment`       | `component`  | 暖通与液冷标准设备族（12 类三层化 `therm-*` 风液冷单元、精密空调、CDU、液冷机柜、水冷冷机）与 SimReady OpenUSD 投影 |
+| [hvac/](hvac/README.md)                                 | `texsys-hvac`                 | `hvac`                 | `capability` | 暖通与液冷静态规则、目标 BOM、工程图元／原理图、CoolProp/pandapipes/MOC 水力热动态与 L3 FEM/CFD 求解                |
+| [ocp-pdk/](ocp-pdk/README.md)                           | `texsys-ocp-pdk`              | `ocp-pdk`              | `component`  | OCP（ORv3 / HPR V2 / Mt. Diablo 800VDC / ACS 液冷 / DCF）16 族多视图 PDK 标准单元库                                 |
+| [ocp-standards/](ocp-standards/README.md)               | `texsys-ocp-standards`        | `ocp-standards`        | `capability` | OCP 可执行规范库（26 条规则与 `ocp:compliance-report` 合规报告）                                                    |
+| [aidc-vendor-pdk/](aidc-vendor-pdk/README.md)           | `texsys-aidc-vendor-pdk`      | `aidc-vendor-pdk`      | `component`  | 基于厂商公开资料标定的 AIDC 全链路 26 个多视图 PDK 标准单元库（含 11 个 Colossus 级硬件单元）                       |
+| [domain-rc/](domain-rc/README.md)                       | `texsys-domain-rc`            | `domain-rc`            | `capability` | 六大物理验证域（GRC / EEO-RC / SRC / FRC / TRC / TSRC）规则检查与派生流水线                                         |
+| `aidc-service/`                                         | `texsys-aidc-service`         | `aidc-service`         | `capability` | 核对指定冗余供电和二次侧供液回路的故障工况，生成对象、图表和试验清单                                                |
+| `keyboard/`                                             | `texsys-keyboard`             | `keyboard`             | `capability` | 核对键盘装配尺寸、按压裕量和扫描矩阵，生成装配与触点图表                                                            |
+| `datacenter/`                                           | `texsys-datacenter`           | `datacenter`           | `capability` | 数据中心跨专业方案计算、带柱 P&R 综合、闭环协同仿真与五维价值评估 Judge 适配                                        |
+| [datacenter-reference/](datacenter-reference/README.md) | `texsys-datacenter-reference` | `datacenter-reference` | `component`  | 数据中心参考设计方舱／设备装配库、GB 50174 校核、IFC4 协调、109 张 A3 成套图页与 6 份原生可编辑 `.dxf` 交付         |
 
 ## Tex Studio 界面插件（2 个）
 

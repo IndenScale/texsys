@@ -1,0 +1,947 @@
+{
+  "conditional_tasks": 2,
+  "counts": {
+    "conditional": 2,
+    "partial": 22
+  },
+  "format": "texsys.transfer.audit/1",
+  "frozen": "sha256:a1f2347aa2d9a5bab9d2b99bcab3488ccec4bc89ac4e0c438d1fc3918a726484",
+  "material_s": 0.001798,
+  "product_releases": 0,
+  "products": 0,
+  "proposals": "sha256:d3a4262a9d93c434a0fedd9771d54504436221062d779d5c7ad2a5d5744917f9",
+  "python": "3.12.16",
+  "selected": "external",
+  "semantic_digest": "sha256:c052a450a39b61685fc49538b3e9419204065a9f3d80271d37138a066d65d227",
+  "subjects": {
+    "B01": {
+      "blockers": [],
+      "bytes": 36801,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "NCSA DeltaAI",
+      "locate_ms": 449.0,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                6,
+                152
+              ],
+              "per": [
+                8,
+                4
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          }
+        ],
+        "grade": "conditional",
+        "status": "ok"
+      },
+      "qa": {
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 4236,
+            "metric": "cost_index",
+            "ratio": 0.04553664,
+            "value": 93024
+          },
+          "alternative": {
+            "cables": 1824,
+            "cost_index": 93024,
+            "min_spare_links": 0,
+            "nodes": 152,
+            "switches": 912
+          },
+          "bound": {
+            "lower_bound": 4236,
+            "metric": "cost_index",
+            "ratio": 0.66834964,
+            "value": 6338
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 1238,
+            "cost_index": 6338,
+            "min_spare_links": 0,
+            "nodes": 152,
+            "switches": 51
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 5.7827,
+      "read_ms": 66.5169,
+      "solve_ms": 0.8238,
+      "split": "external",
+      "stage": "conditional",
+      "tasks": {
+        "fabric-01": "sha256:88336b31b2cf907f4a3635559fd5692d2ccb175690c8d82b98523057ccd0e5f8"
+      },
+      "wall_ms": 74.0282,
+      "warnings": [
+        "conditional_inventory_only",
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    "B02": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 14700,
+      "capabilities": [],
+      "format": "html",
+      "label": "NIH Biowulf",
+      "locate_ms": 572.5,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                14
+              ],
+              "per": [
+                1,
+                8
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                2,
+                20
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                3,
+                100
+              ],
+              "per": [
+                3,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                4,
+                60
+              ],
+              "per": [
+                4,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                5,
+                8
+              ],
+              "per": [
+                5,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                6,
+                48
+              ],
+              "per": [
+                6,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 9.4807,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 9.6368,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B03": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 56106,
+      "capabilities": [],
+      "format": "html",
+      "label": "GWDG GPU partitions",
+      "locate_ms": 755.0,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                51,
+                3
+              ],
+              "per": [
+                51,
+                4
+              ],
+              "total": [
+                51,
+                12
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                52,
+                93
+              ],
+              "per": [
+                52,
+                4
+              ],
+              "total": [
+                52,
+                380
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                53,
+                14
+              ],
+              "per": [
+                53,
+                4
+              ],
+              "total": [
+                53,
+                56
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                54,
+                7
+              ],
+              "per": [
+                54,
+                4
+              ],
+              "total": [
+                54,
+                36
+              ]
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 18.8889,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 19.0688,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B04": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 538,
+      "capabilities": [],
+      "format": "html",
+      "label": "CSC Mahti",
+      "locate_ms": 137.2,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.4392,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 0.5497,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B05": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 538,
+      "capabilities": [],
+      "format": "html",
+      "label": "CSC Puhti",
+      "locate_ms": 145.3,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.3774,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 0.4789,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B06": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 47063,
+      "capabilities": [],
+      "format": "html",
+      "label": "KAUST Shaheen III",
+      "locate_ms": 145.0,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 5.3057,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 5.4512,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B07": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 126187,
+      "capabilities": [],
+      "format": "html",
+      "label": "QMUL Apocrita",
+      "locate_ms": 228.0,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 27.6351,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 27.8049,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B08": {
+      "blockers": [],
+      "bytes": 293659,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "IT4Innovations Karolina",
+      "locate_ms": 345.7,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                7,
+                72
+              ],
+              "per": [
+                10,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          }
+        ],
+        "grade": "conditional",
+        "status": "ok"
+      },
+      "qa": {
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 4071,
+            "metric": "cost_index",
+            "ratio": 0.05521647,
+            "value": 73728
+          },
+          "alternative": {
+            "cables": 1728,
+            "cost_index": 73728,
+            "min_spare_links": 0,
+            "nodes": 72,
+            "switches": 720
+          },
+          "bound": {
+            "lower_bound": 4071,
+            "metric": "cost_index",
+            "ratio": 0.67001317,
+            "value": 6076
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 1176,
+            "cost_index": 6076,
+            "min_spare_links": 0,
+            "nodes": 72,
+            "switches": 49
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 5.6769,
+      "read_ms": 34.6678,
+      "solve_ms": 0.377,
+      "split": "external",
+      "stage": "conditional",
+      "tasks": {
+        "fabric-01": "sha256:b283493d9ddcc79bde4b876b59eb7cdb0c429bd0b0530a41c28c56139b980ea0"
+      },
+      "wall_ms": 41.6214,
+      "warnings": [
+        "conditional_inventory_only",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B09": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 115379,
+      "capabilities": [],
+      "format": "html",
+      "label": "MPCDF Raven",
+      "locate_ms": 256.7,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                192
+              ],
+              "per": [
+                1,
+                4
+              ],
+              "total": null
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 24.8679,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 25.031,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B10": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 324598,
+      "capabilities": [],
+      "format": "html",
+      "label": "OLCF Riker",
+      "locate_ms": 441.3,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                3,
+                8
+              ],
+              "per": [
+                3,
+                2
+              ],
+              "total": [
+                12,
+                16
+              ]
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 117.0009,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 117.201,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B11": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 40869,
+      "capabilities": [],
+      "format": "html",
+      "label": "TalTech GPU systems",
+      "locate_ms": 217.9,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 13.7798,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 13.9166,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "B12": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 64651,
+      "capabilities": [],
+      "format": "html",
+      "label": "ALCF SN40L",
+      "locate_ms": 112.7,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 13.1478,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 13.2917,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C01": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 3053,
+      "capabilities": [],
+      "format": "html",
+      "label": "DCAI Gefion",
+      "locate_ms": 88.9,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.7823,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 0.8946,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C02": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 116844,
+      "capabilities": [],
+      "format": "html",
+      "label": "NSC Berzelius",
+      "locate_ms": 153.5,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 10.7165,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 10.849,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C03": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 145222,
+      "capabilities": [],
+      "format": "html",
+      "label": "Microsoft Fairwater",
+      "locate_ms": 700.5,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "invalid"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 10.9432,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 11.083,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C04": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 243635,
+      "capabilities": [],
+      "format": "html",
+      "label": "AWS Project Rainier",
+      "locate_ms": 114.5,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 13.1161,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 13.2409,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C05": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 118369,
+      "capabilities": [],
+      "format": "html",
+      "label": "Mitsui Tokyo-1",
+      "locate_ms": 231.2,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                3,
+                16
+              ],
+              "per": [
+                3,
+                8
+              ],
+              "total": null
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 10.6496,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 10.7948,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C06": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 115347,
+      "capabilities": [],
+      "format": "html",
+      "label": "Deutsche Telekom Industrial AI Cloud",
+      "locate_ms": 169.5,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 9.6933,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 9.8117,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C07": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 116723,
+      "capabilities": [],
+      "format": "html",
+      "label": "LillyPod",
+      "locate_ms": 752.3,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "invalid"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 10.2678,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 10.3901,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C08": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 78089,
+      "capabilities": [],
+      "format": "html",
+      "label": "Foxconn Taiwan AI Factory",
+      "locate_ms": 196.3,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 13.4662,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 13.5879,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C09": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 195975,
+      "capabilities": [],
+      "format": "html",
+      "label": "DeepL Mercury",
+      "locate_ms": 167.9,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 13.6431,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 13.7729,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C10": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 121031,
+      "capabilities": [],
+      "format": "html",
+      "label": "Bristol Myers Squibb AI Factory",
+      "locate_ms": 171.0,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 10.6974,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 10.8146,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C11": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 81563,
+      "capabilities": [],
+      "format": "html",
+      "label": "Nscale Stargate Norway",
+      "locate_ms": 153.6,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 12.417,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 12.5498,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "C12": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 311923,
+      "capabilities": [],
+      "format": "html",
+      "label": "Crusoe Abilene",
+      "locate_ms": 111.6,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 26.2473,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 26.408,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    }
+  },
+  "tasks": 0,
+  "wall_s": 0.49814
+}

@@ -147,6 +147,23 @@ class LibertyTable:
   def axis_names(self) -> tuple[str, ...]:
     return tuple(axis.name for axis in self.axes)
 
+  def invert_increasing_output(self, axis: str, output: str, target: float, fixed: dict[str, float]) -> dict:
+    """Invert one increasing table column at fixed coordinates, rejecting ambiguity and extrapolation."""
+    if axis not in self.axis_names or output not in self.outputs or not _is_finite_number(target):
+      return {"status": "indeterminate", "reason": "missing-inverse-basis"}
+    values = self.axes[self.axis_names.index(axis)].values
+    knots = [self.evaluate({**fixed, axis: x}) for x in values]
+    if any(point.status == "indeterminate" for point in knots):
+      return {"status": "indeterminate", "reason": "fixed-coordinate-outside-table"}
+    samples = [point.value(output) for point in knots]
+    if any(a >= b for a, b in zip(samples, samples[1:])):
+      return {"status": "indeterminate", "reason": "ambiguous-output-inverse"}
+    for i, (a, b) in enumerate(zip(samples, samples[1:])):
+      if a <= target <= b:
+        x = values[i] + (values[i + 1] - values[i]) * (target - a) / (b - a)
+        return self.evaluate({**fixed, axis: x}).as_dict()
+    return {"status": "indeterminate", "reason": "output-outside-table", "range": [samples[0], samples[-1]]}
+
   def _locate_axis(self, axis: LibertyAxis, x: float) -> tuple[int, int, float]:
     vals = axis.values
     if x <= vals[0]:

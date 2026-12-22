@@ -11,6 +11,7 @@ from texsys.pdk_authoring import scaffold_pdk_module
 
 ws = Path("${WORKSPACE_DIR}")
 project_packages(ws)
+from texsys_domain_rc.reference_circuit import reserve_flow_lpm, size_reference_circuit
 from texsys_datacenter.pnr import parse_obstacles, place_and_route_hall
 prd = json.loads((ws / "specs" / "prd.json").read_text(encoding="utf-8"))
 req = prd["requirements"]
@@ -49,6 +50,8 @@ liq_frac = float(req["liquid_cooling_fraction"])
 total_liq_kw = n_racks * rack_kw * liq_frac
 cdu_rated_kw = 1350.0
 cdu_count = max(3, math.ceil(total_liq_kw / (0.85 * cdu_rated_kw)) + 1)
+# Size the installed bank for the preselected 20% growth duty with one unit unavailable.
+cdu_count = max(cdu_count, math.ceil(reserve_flow_lpm(total_liq_kw) / 1200) + 1)
 chiller_unit_kw = 1800.0
 chiller_count = max(3, math.ceil(total_liq_kw * 1.25 / chiller_unit_kw) + 1)
 obstacles = parse_obstacles(req["obstacles"])
@@ -87,7 +90,6 @@ racks = [
     "id": unit.unit_id,
     "power_kw": rack_kw,
     "liquid_cooling_fraction": liq_frac,
-    "hydraulic_pipe_id": "HALL-LOOP",
     "coupler_family": "orv3-bmqc",
     "branch_count": 24,
     "package_heat_w": 1450.0,
@@ -98,6 +100,12 @@ racks = [
 tcs_c = 30.0
 fws_c = 21.0
 design = {
+  # Fixed equipment groups, full 3 m sections over the hall, 20% design reserve plus line loss.
+  "electrical_network": {
+    "kind": "ups-busway-radial",
+    "sections": math.ceil(req["hall_length_m"] / 3),
+    "racks_per_ups": math.floor(500 / (1.2 * rack_kw * 1.025)),
+  },
   "schema_version": 1,
   "kind": "aidc-derived-design",
   "project_name": req.get("project_name", prd["project_name"]),
@@ -165,7 +173,8 @@ design = {
     "buffer_tank_volume_m3": 45.0,
   },
   "controls": {
-    "cdu_pid": {"profile": "balanced", "kp": 0.14, "ki": 0.012, "kd": 0.15, "dead_time_s": 2.0}
+    # At 34 C, 0.94 duty gives (9.7 + 0.7 * 4.9) * 1.035 < 13.7 kW for both pumps.
+    "cdu_pid": {"profile": "balanced", "output_max": 0.94, "kp": 0.14, "ki": 0.012, "kd": 0.15, "dead_time_s": 2.0}
   },
   "racks": racks,
   "interconnect_summary": {
@@ -178,6 +187,7 @@ design = {
   "prefabrication_ratio": 0.85,
   "second_source_coverage": 0.90,
 }
+size_reference_circuit(design)
 (ws / "src" / "derived-design.json").write_text(json.dumps(design, indent=2) + "\n", encoding="utf-8")
 
 eco_adapt = {
@@ -186,7 +196,7 @@ eco_adapt = {
   "scale_cdu_with_liquid_load": True,
   "scale_chiller_with_load": True,
   "buffer_tank_scale_with_load": True,
-  "scale_pipe_diameter_step_mm": 25.0,
+  # Fixed terminal resistance and common pipe sizes are selected at the growth duty.
   "fws_setpoint_tracking_margin_k": 8.0,
   "relocate_clashing_placements": True,
 }

@@ -26,6 +26,7 @@ dev = [
   "pytest>=8",
   "pytest-xdist>=3.6",
   "ruff>=0.8",
+  "texsys-aidc-service",
   "texsys-aidc-vendor-pdk",
   "texsys-architecture",
   "texsys-bom",
@@ -38,6 +39,7 @@ dev = [
   "texsys-fire-protection",
   "texsys-hvac",
   "texsys-hvac-equipment",
+  "texsys-keyboard",
   "texsys-ocp-pdk",
   "texsys-ocp-standards",
   "texsys-plumbing",
@@ -64,6 +66,7 @@ default-groups = ["dev", "docs-lint"]
 members = ["packages/*", "showcase"]
 
 [tool.uv.sources]
+texsys-aidc-service = { workspace = true }
 texsys-aidc-vendor-pdk = { workspace = true }
 texsys-architecture = { workspace = true }
 texsys-bom = { workspace = true }
@@ -76,6 +79,7 @@ texsys-electrical = { workspace = true }
 texsys-fire-protection = { workspace = true }
 texsys-hvac = { workspace = true }
 texsys-hvac-equipment = { workspace = true }
+texsys-keyboard = { workspace = true }
 texsys-ocp-pdk = { workspace = true }
 texsys-ocp-standards = { workspace = true }
 texsys-plumbing = { workspace = true }
@@ -106,4 +110,3 @@ indent-width = 2
 [tool.ruff.lint]
 select = ["E", "F", "W"]
 ignore = ["E501"]
-

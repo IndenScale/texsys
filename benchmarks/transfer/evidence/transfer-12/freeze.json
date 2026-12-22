@@ -1,0 +1,317 @@
+{
+  "acquisition": "sha256:68695319b990fe48cb31605f0a477c1c6352e567287c04ea1658d92448635277",
+  "format": "texsys.meter.protocol/1",
+  "model": {
+    "id": "Qwen4-35B-A3B-oQ8e",
+    "max_tokens": 3072,
+    "max_turns": 3,
+    "temperature": 0
+  },
+  "phases": {
+    "dev": {
+      "compiler": "sha256:d2c6a573267c336949baeb1e167b4f83d825fe9636780aa8bf926e99624883fd",
+      "controls": {
+        "policies": {
+          "constant": {
+            "cost": 760,
+            "count": 8,
+            "plan": [
+              6,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 0
+          },
+          "fixed100": {
+            "cost": 678,
+            "count": 2,
+            "plan": [
+              6,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 100
+          },
+          "fixed90": {
+            "cost": 723,
+            "count": 7,
+            "plan": [
+              6,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "threshold": 90
+          },
+          "fixed95": {
+            "cost": 723,
+            "count": 5,
+            "plan": [
+              6,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "threshold": 95
+          },
+          "fixed98": {
+            "cost": 688,
+            "count": 3,
+            "plan": [
+              6,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 98
+          }
+        },
+        "tasks": 8,
+        "tested": 4032
+      },
+      "folder": "dev-b",
+      "pin": "sha256:a15696c54c343cc0a54bc0e0d5dab882d0c92e3242c4abada2a6061b422a6cfa",
+      "traces": {
+        "code": "sha256:1188ee512bedd5080df36225add0943c378ef500199c34ec79133dfdfc137381",
+        "direct": "sha256:147889c1c148e11844c8494837e6e2e8e9f1a8b4a9f4f4ad0b9260f82b0d06c7"
+      }
+    },
+    "exact": {
+      "compiler": "sha256:58703d5ba6bc5975b0817418fc05d51834bedbb40430159a4808757a7fa088fe",
+      "controls": {
+        "policies": {
+          "constant": {
+            "cost": 760,
+            "count": 8,
+            "plan": [
+              6,
+              5,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 0
+          },
+          "fixed100": {
+            "cost": 678,
+            "count": 2,
+            "plan": [
+              6,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 100
+          },
+          "fixed90": {
+            "cost": 723,
+            "count": 7,
+            "plan": [
+              6,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "threshold": 90
+          },
+          "fixed95": {
+            "cost": 723,
+            "count": 5,
+            "plan": [
+              6,
+              2,
+              0,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "threshold": 95
+          },
+          "fixed98": {
+            "cost": 688,
+            "count": 3,
+            "plan": [
+              6,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 98
+          }
+        },
+        "tasks": 8,
+        "tested": 4032
+      },
+      "folder": "dev-c",
+      "pin": "sha256:fb5becf705dacd3f7f5d421ce6fd713bee7d3019db0ac6c3eb481b785a965a68",
+      "traces": {
+        "code": "sha256:697d5e07a7668111e9d87655c6e87e798260eb4e906ddd570532c71ef5dc1686",
+        "direct": "sha256:d4bb1a990d185dfaeb3fd30018a730aca1bd7b6313ee7a763a294f5969728245"
+      }
+    },
+    "single": {
+      "compiler": "sha256:f1bae63a8617162c11c5a42095f26f917730bd32dfe256662e06e5c5118db760",
+      "controls": {
+        "policies": {
+          "constant": {
+            "cost": 733,
+            "count": 13,
+            "plan": [
+              6,
+              2,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "threshold": 0
+          },
+          "fixed100": {
+            "cost": 678,
+            "count": 6,
+            "plan": [
+              6,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 100
+          },
+          "fixed90": {
+            "cost": 733,
+            "count": 11,
+            "plan": [
+              6,
+              2,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ],
+            "threshold": 90
+          },
+          "fixed95": {
+            "cost": 706,
+            "count": 8,
+            "plan": [
+              6,
+              2,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 95
+          },
+          "fixed98": {
+            "cost": 688,
+            "count": 7,
+            "plan": [
+              6,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "threshold": 98
+          }
+        },
+        "tasks": 13,
+        "tested": 4032
+      },
+      "folder": "dev-a",
+      "pin": "sha256:33df9568aac8f5e5af7abc91aa375e250fcfdbb24b64ddecd50757c7e8945adc",
+      "traces": {
+        "code": "sha256:a6ac265a8a654cf034367f4d656470eb0541bc581d02df1f3acfea1bdffa2340",
+        "direct": "sha256:7af50ff0a738b9daf3b42e6cc27bb5e7d0df8769fd030b13d58f69f90ae74111"
+      }
+    }
+  },
+  "prior": {
+    "dev": "sha256:f2bc396933fdcfa8b57dd94c255abd59ddd8624381c5ce0575c9da740f724d25",
+    "reserve": "sha256:9f9e86fd643de91305f9fce944602c220b39643d481716a967ab4c1250c147ea",
+    "superseded": "sha256:4a7fc186cdc19e1892e33b8199633d481bfec1bfdb0e0bf74f7a65c353b636dc"
+  },
+  "probes": "sha256:6e550246fc737bc2d4af1f059a07809ab2fdca21f793162c181f4f87871f853e",
+  "programs": {
+    "benchmarks/engineering/evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+    "benchmarks/transfer/compute/Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+    "benchmarks/transfer/intake/shipment.py": "sha256:95f86e5479138ee4c801484c65f839b2e3edf1163e8bde6b587f36c8b2d5409a",
+    "benchmarks/transfer/program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+    "benchmarks/transfer/scored_runs.py": "sha256:9c64afe500708739bd32f8a0d2a639c1dbca067b278e7c95670be9f13079b322",
+    "benchmarks/transfer/telemetry/before.py": "sha256:72085d9dde5fc82ddf347bd57d67ffd8e7de0d75e8f12d43cd3e6c0724dbd4ff",
+    "benchmarks/transfer/telemetry/capture.py": "sha256:35ef2cd34661792ca600c426f148debcb3641649f15c898490b508e6ad6a28d3",
+    "benchmarks/transfer/telemetry/freeze.py": "sha256:6d6d95ded645beb2d072e0faca5cba80141f5df58141dbf138cf1c37b49ab3c1",
+    "benchmarks/transfer/telemetry/instrument.py": "sha256:bf5f420d0b4fcd974f9432ad8e001668928fd09f1ec27dc9d287723e505233e3",
+    "benchmarks/transfer/telemetry/intervene.py": "sha256:958db499d61687809d65e31b18dff3328ba37bba0cdbe6e2ea097098ef86bffb",
+    "benchmarks/transfer/telemetry/ledger.py": "sha256:8fac2b007e37668f9dd15a9dad7d53ae89262a8be19652297fa8afe46799055d",
+    "benchmarks/transfer/telemetry/method.md": "sha256:82037e5162c63acf881527aa77b32b973a7fd562775a0d641712f4ef0c4c04a4",
+    "benchmarks/transfer/telemetry/protocol.md": "sha256:d0397c3e3ceb1d1744083ebd80570eabaf34509846b71d5eaf89be4170daf2e8",
+    "benchmarks/transfer/telemetry/sweep.py": "sha256:037d783a4cbce04184500518543c8d31a7142b62e18211d9557a9c48919c22b4",
+    "tools/environment_factory/delivery/partition.py": "sha256:6bddc4e2efa76f6aa43743d2c2d53f23c0b2fb05e908ff065afc70b3f13d35c9",
+    "tools/environment_factory/time_series/test_periodic.py": "sha256:a48a4548e49e588a0848b7e02643c0ace1e56f687241f32c29d3102900534e48"
+  },
+  "runner": {
+    "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+    "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+    "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+    "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+    "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+    "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+    "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+  },
+  "source": "sha256:1b05d60701692f1fe54513e04465c95d5676c6a0f53056ee2f7d6434032cc7d8",
+  "sweep": "sha256:a75c21f0339dbcf55a50da64431e82622be58da20dd127f13675e9d1316af867"
+}

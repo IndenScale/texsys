@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "固定机位和方向的直接替换筛查。按项目锁内列出的六种机柜、三种 CDU 和三种快接逐一复核，不包含土建改动、分柜和未列出的产品。",
+  "rack": [
+    "@aidc-vendor-pdk/nvidia-gb200-nvl72-rack",
+    "@aidc-vendor-pdk/nvidia-gb300-nvl72-rack",
+    "@aidc-vendor-pdk/nvidia-vera-rubin-nvl72-rack",
+    "@aidc-vendor-pdk/supermicro-48u-dlc2-rack",
+    "@ocp-pdk/ocp-orv3-liquid-rack-assembly",
+    "@hvac-equipment/liquid-cooled-rack"
+  ],
+  "cdu": [
+    "@aidc-vendor-pdk/vertiv-liebert-xdu1350-cdu",
+    "@ocp-pdk/ocp-cdu-inrow-1mw",
+    "@hvac-equipment/therm-cdu-plate-hx-2mw"
+  ],
+  "coupler": [
+    "@ocp-pdk/orv3-bmqc-blind-mate-coupler",
+    "@ocp-pdk/ocp-uqd04-v2-coupler",
+    "@ocp-pdk/ocp-uqd-bmqc-coupler"
+  ]
+}

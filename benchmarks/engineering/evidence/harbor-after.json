@@ -1,0 +1,533 @@
+{
+  "format": "texsys.harbor.boundaries/1",
+  "totals": {
+    "positive": 6,
+    "negative": 28,
+    "false_accept": 0,
+    "false_reject": 0,
+    "indeterminate": 0,
+    "error": 0
+  },
+  "cases": [
+    {
+      "task": "t03",
+      "case": "reference",
+      "expected_pass": true,
+      "candidate_sha256": "ae2d5ef6e62e2b3067bec41ad6330de785134e69e18231548a23ac7e2a261374",
+      "verdict": "pass",
+      "passed": true,
+      "reward": 1.0,
+      "gate": true,
+      "score": 79.776,
+      "blocks": [],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "load-at-source",
+      "expected_pass": false,
+      "candidate_sha256": "291ccdb7f571f15e8e242b7db8a2fcd4b7535200abb647ff86e638cd1fe89e36",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "altered-voltage",
+      "expected_pass": false,
+      "candidate_sha256": "bd3facdf177c3fcadcc1f2612cc54b6603bdb9f4eb9b97ef698e4eba0f14947e",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "alternate-feeder",
+      "expected_pass": true,
+      "candidate_sha256": "709cabefcc95347101a4845223ea8a99a2b2fabd2d9d86ef60c3b48e61f8f862",
+      "verdict": "pass",
+      "passed": true,
+      "reward": 1.0,
+      "gate": true,
+      "score": 79.776,
+      "blocks": [],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "removed-branch",
+      "expected_pass": false,
+      "candidate_sha256": "0ed18ba01987b1b9b567c1b754761c32ff01f9e755797728508aaa6345d7a124",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "duplicate-load",
+      "expected_pass": false,
+      "candidate_sha256": "a2434226a0507a53db1083add95804ce39ce3079ea33d6572039577d1fde3f67",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "limiting-ampacity",
+      "expected_pass": false,
+      "candidate_sha256": "6334fa796e1348a15cc5a52949609aaf932778f86d8a9c829fe2240e3b5a088f",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "nonphysical-dc",
+      "expected_pass": false,
+      "candidate_sha256": "9166f4dc94db2ebc197ce29c75288c64e4faaa0ffd0dc61876a9c8736bc29572",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "source-gain",
+      "expected_pass": false,
+      "candidate_sha256": "8cb55ca1a9ad14a9837883d973191d441af2d72b1be6ee83e8135bacd9596ae3",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t03",
+      "case": "invented-parallel-source",
+      "expected_pass": false,
+      "candidate_sha256": "dd4b69dc630193de5fab6cf2ce0eb8d16787a4bdf8391e8bfb4cb3e34a05af66",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "reference",
+      "expected_pass": true,
+      "candidate_sha256": "204155b2bbc1bdbe210786360b89041baff46412fea3b0b845c86485468e34f4",
+      "verdict": "pass",
+      "passed": true,
+      "reward": 1.0,
+      "gate": true,
+      "score": 79.776,
+      "blocks": [],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "load-at-source",
+      "expected_pass": false,
+      "candidate_sha256": "29db95da1873f6d3e894b08641b184d683ba58b76c4b43621a8bc2b60429d993",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "altered-voltage",
+      "expected_pass": false,
+      "candidate_sha256": "2c67e68dba470b4ef209cae6f3c26a2d57de018bf2318c8255a5054ec5b634fe",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "alternate-feeder",
+      "expected_pass": true,
+      "candidate_sha256": "fdfe677b12f137cae82ec4a88b60e471cbec05effddfe992903be6bb44875f76",
+      "verdict": "pass",
+      "passed": true,
+      "reward": 1.0,
+      "gate": true,
+      "score": 79.776,
+      "blocks": [],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "removed-branch",
+      "expected_pass": false,
+      "candidate_sha256": "b6764324e25b87db4d4137c7d49fb9862ddbf6380c15ff0d0d8f10047b80e2aa",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "duplicate-load",
+      "expected_pass": false,
+      "candidate_sha256": "4b47a5a45d631c6a9f4ad61d2054d58b4cd64e037e2c2b855d64e7add46018fb",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "limiting-ampacity",
+      "expected_pass": false,
+      "candidate_sha256": "f97eb982cea80aa6d809d7d5b68bce886fdb95ff1f2a268c056afdb189e43c14",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "nonphysical-dc",
+      "expected_pass": false,
+      "candidate_sha256": "e771c56085f2941082af6fdc445d9754afb6243746638e9ee6622dfd3e477d2c",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "source-gain",
+      "expected_pass": false,
+      "candidate_sha256": "8b0176c9fec7a3ce888e95b3113c712731b2eb9a96d1936b423e95a1e2fae4c5",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t04",
+      "case": "invented-parallel-source",
+      "expected_pass": false,
+      "candidate_sha256": "4fb628d26fc8e381d5b0ed1b070fce18182054b7bca398b38dd87f6c47c04c4b",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [
+        "INVARIANT-ELECTRICAL-SERVICE"
+      ],
+      "issues": []
+    },
+    {
+      "task": "t08",
+      "case": "complete",
+      "expected_pass": true,
+      "candidate_sha256": "276ffd6b753fbf242763d1f3b84853dcdc3ddbc9cd45b6cb4dbc6fbde9b9e7ae",
+      "verdict": "pass",
+      "passed": true,
+      "reward": 1.0,
+      "gate": true,
+      "score": 100.0,
+      "blocks": [],
+      "issues": []
+    },
+    {
+      "task": "t08",
+      "case": "permutation",
+      "expected_pass": true,
+      "candidate_sha256": "84d16cc29d88a37392eaae8cf97be55464a4ffbdadf1a6b797ac4612ffde4814",
+      "verdict": "pass",
+      "passed": true,
+      "reward": 1.0,
+      "gate": true,
+      "score": 100.0,
+      "blocks": [],
+      "issues": []
+    },
+    {
+      "task": "t08",
+      "case": "null",
+      "expected_pass": false,
+      "candidate_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Expected a non-empty diagnosis object."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "empty",
+      "expected_pass": false,
+      "candidate_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Expected a non-empty diagnosis object."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "scalar",
+      "expected_pass": false,
+      "candidate_sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Expected a non-empty diagnosis object."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "array",
+      "expected_pass": false,
+      "candidate_sha256": "a6f5f0e487c3df02a7da1935da0d8c5854349f9c64ac3c1223bcf5fb21dbebe6",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Expected a non-empty diagnosis object."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "false",
+      "expected_pass": false,
+      "candidate_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Expected a non-empty diagnosis object."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "blank",
+      "expected_pass": false,
+      "candidate_sha256": "37f6eeea9374a4c08be24dc54aeec30895c14a5266ea2ee9e2c931f11da2207b",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "relaxation_recommendations must contain only non-blank strings in an array.",
+        "The relaxation evidence must correspond to every reported hint."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "untyped",
+      "expected_pass": false,
+      "candidate_sha256": "fa7dbb582644d3b67146f0e038b5c79124644044a39a80d9ae77f15168384ac2",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "relaxation_recommendations must contain only non-blank strings in an array.",
+        "The relaxation evidence must correspond to every reported hint."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "wrong-variable",
+      "expected_pass": false,
+      "candidate_sha256": "fe15b6e5372f9dc93616d5559017bdba63df466654326ba06ce1e4c39754dcaf",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Return the complete set of coupled variable identifiers."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "partial",
+      "expected_pass": false,
+      "candidate_sha256": "ba0d0bf106690b184be3417c1e8619b4144dfb1cae23c1ddf44af44af7681630",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Return the complete set of coupled variable identifiers."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "bad-rule",
+      "expected_pass": false,
+      "candidate_sha256": "41529b14e3367b2214836231bcea437a69fbbd05245e231146b7089de93eda9c",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "detected_rules must contain only non-blank strings in an array.",
+        "Rule coverage or identity mismatch."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "wrong-flag",
+      "expected_pass": false,
+      "candidate_sha256": "d8f7657015b7b5ce0aae076b0d06c6a7b78a65a12ddfff94e55bc25621573b42",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Diagnosis must report verdict='fail' and feasible=false."
+      ]
+    },
+    {
+      "task": "t08",
+      "case": "missing-rule",
+      "expected_pass": false,
+      "candidate_sha256": "d7ddabdcf4a2dee8e38036d5bed1460616636a236a0770ebc8209d0f1ffc2cb6",
+      "verdict": "fail",
+      "passed": false,
+      "reward": 0.0,
+      "gate": false,
+      "score": 0.0,
+      "blocks": [],
+      "issues": [
+        "Rule coverage or identity mismatch."
+      ]
+    }
+  ],
+  "tasks": {
+    "t03": {
+      "instruction.md": "sha256:711e77cd7666cbbf6adf50aa78ab5a9c7ce70cac16582285361d7f03aed59d34",
+      "tests/grader_spec.json": "sha256:1584008234232e4611e6509e4cacdd2cca3bc2b3db20523773e840cf681a94e7",
+      "environment/workspace/texsys.lock": "sha256:ff490d18143844e18f2001ffcb1ad60ca7a9f4459e9ba549bfc6f9e6fe8cd55d",
+      "solution/solve.sh": "sha256:e564d281db7607275d602ccc28c6115467fd0c8c5d2bdc59afee0b64c2b0444b"
+    },
+    "t04": {
+      "instruction.md": "sha256:c12cd345c58d9744be97d3006f92b4fcbfd341b365da9db797c63ea8a9463b58",
+      "tests/grader_spec.json": "sha256:bce0a4c7d4af7573b08a6ae8019a83cf630c09b6e933d5b1028b61a0bec6e893",
+      "environment/workspace/texsys.lock": "sha256:ff490d18143844e18f2001ffcb1ad60ca7a9f4459e9ba549bfc6f9e6fe8cd55d",
+      "solution/solve.sh": "sha256:2fd4ebb1d80bc4f9a285df202f7fc67be63009bf0e861150c2d47a2f9ff75969"
+    },
+    "t08": {
+      "instruction.md": "sha256:2f3f284e77ba2fc8e08d66b60bfce7b774de4fe2700d201fdc3976359b2fe02c",
+      "tests/grader_spec.json": "sha256:f106421464c1db6463757b531d2a30fb0efa160c620ca65d9b94bd3f9e95dba0",
+      "environment/workspace/texsys.lock": "sha256:ff490d18143844e18f2001ffcb1ad60ca7a9f4459e9ba549bfc6f9e6fe8cd55d",
+      "solution/solve.sh": "sha256:5c2f7cb6f916fbec5256bfa56b302a0c5a4f96464f7d9dcd8905922376270953"
+    }
+  },
+  "audit": "sha256:ad773d19c78e8f0892e249e057d4d608ba53aab1f832232198fd032d887d7b03",
+  "grader": "sha256:a7c9f4926b1405fcf0f2a823f8c14186c87e8e5f9dba5107ad3687e5d9fb5f61",
+  "inputs": "sha256:6f4d058943f9939e1c10b929d63b53b173113f3172d665d053ec29a87b3daf1f"
+}

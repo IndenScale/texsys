@@ -1,0 +1,79 @@
+{
+  "project_name": "colossus2-aidc-industrial",
+  "gas_suppression": {
+    "zone_id": "colossus2-gpu-hall-pod-a1",
+    "agent": "FK-5-1-12",
+    "occupied": true,
+    "net_volume_m3": 3600.0,
+    "ambient_temp_c": 24.0,
+    "altitude_m": 92.0,
+    "extinguishing_conc_pct": 4.5,
+    "safety_factor": 1.25,
+    "design_conc_pct": 5.8,
+    "loss_factor": 1.05,
+    "installed_agent_mass_kg": 3350.0,
+    "discharge_time_s": 8.5,
+    "max_discharge_time_s": 10.0,
+    "allowable_overpressure_pa": 1200.0,
+    "vent_discharge_coeff": 0.65,
+    "peak_flow_factor": 1.25,
+    "provided_vent_area_m2": 3.2
+  },
+  "spd_coordination": {
+    "lpl": "I",
+    "up_margin_factor": 0.8,
+    "cable_inductance_uh_per_m": 1.0,
+    "stages": [
+      {
+        "stage_id": "spd-substation-t1",
+        "spd_type": "T1",
+        "location": "Substation-10kV-400V-MSB",
+        "i_imp_ka": 25.0,
+        "up_kv": 1.5,
+        "lead_length_m": 0.5,
+        "equipment_uw_kv": 4.0,
+        "cable_to_next_m": 18.0,
+        "decoupling_inductor_uh": 0.0
+      },
+      {
+        "stage_id": "spd-megapack-pdu-t2",
+        "spd_type": "T2",
+        "location": "PowerAnnex-PDU-Busway",
+        "i_max_ka": 60.0,
+        "i_n_ka": 30.0,
+        "up_kv": 1.2,
+        "lead_length_m": 0.4,
+        "equipment_uw_kv": 2.5,
+        "cable_to_next_m": 10.0,
+        "decoupling_inductor_uh": 0.0
+      },
+      {
+        "stage_id": "spd-nvl72-rack-t3",
+        "spd_type": "T3",
+        "location": "NVL72-Pod-Row-Tap",
+        "i_max_ka": 20.0,
+        "i_n_ka": 10.0,
+        "up_kv": 0.8,
+        "lead_length_m": 0.3,
+        "equipment_uw_kv": 1.5
+      }
+    ]
+  },
+  "grounding_grid": {
+    "grid_id": "colossus2-memphis-campus-grid",
+    "soil_resistivity_ohm_m": 65.0,
+    "surface_resistivity_ohm_m": 3000.0,
+    "surface_layer_thickness_m": 0.15,
+    "grid_length_x_m": 182.0,
+    "grid_length_y_m": 517.0,
+    "mesh_spacing_m": 10.0,
+    "grid_depth_m": 0.85,
+    "conductor_diameter_m": 0.016,
+    "num_ground_rods": 120,
+    "ground_rod_length_m": 3.5,
+    "grid_fault_current_a": 4500.0,
+    "fault_duration_s": 0.5,
+    "body_weight_kg": 50,
+    "max_grid_resistance_ohm": 0.5
+  }
+}

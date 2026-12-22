@@ -1,0 +1,631 @@
+{
+  "format": "texsys.brief/1",
+  "id": "row2-bridge-r1",
+  "domain": "aidc",
+  "model": "dual-rail-buffer/1.1",
+  "title": "双柜 360 kW · 供电与二次供液失效工况",
+  "provenance": [
+    {
+      "id": "DC05",
+      "source": "examples/aidc-density-unit/src/design.json",
+      "sha256": "70010bea0e3858c46f5908df216ef2be03eafe0ed1db05cc57a731b96fc57d0c",
+      "fields": "柜、CDU 和 UPS 位置、供电列、工作电压、功率因数和接口布置。"
+    },
+    {
+      "id": "CAT",
+      "source": "examples/aidc-density-unit/src/catalog.json",
+      "sha256": "ece0f31a4945f4e4d81996c48218c6db05b3c2b48eb80f4a1d4bf17dd01d0d99",
+      "fields": "柜型、额定换热资料、双泵过滤图读点、供电与快接参考参数。"
+    },
+    {
+      "id": "LP2527",
+      "source": "https://lenovopress.lenovo.com/lp2527.pdf",
+      "sha256": "sha256:8abfed7dea5d24a7d85c74ea1d83b1872f8e6a30a4568149ed273a14b1108e42",
+      "fields": "LP2527 · 2026-12-10，p.14、p.5、p.21、p.23、p.24、p.25、p.27、p.33、p.35"
+    },
+    {
+      "id": "FD83",
+      "source": "https://assets.danfoss.com/documents/latest/234983/AM430256898395en-000103.pdf",
+      "sha256": "sha256:bb41f493b0e94b7a3c4ae985c1ef96e50c08c97663dc2df1c2ecdc7a71b1b294",
+      "fields": "AM430256898395en-000107 · 2026-11，URL 中的 000103 不等于页脚版本，p.2、p.3、p.4"
+    },
+    {
+      "id": "XDU",
+      "source": "https://www.vertiv.com/48ef40/globalassets/products/thermal-management/high-density-solutions/liebert-xdu1350-coolant-distribution-unit-application-and-planning-guide-sl-70618.pdf",
+      "sha256": "sha256:cec3c5ee657ab1ba398e5eac928cfd2253a15412cbc06c66ba82121d8905ded0",
+      "fields": "SL-70618 Rev B · 07/22，p.25、p.26、p.27、p.33、p.34、p.36"
+    },
+    {
+      "id": "VL",
+      "source": "https://productinfo.se.com/galaxyvl_ul/990-91399-galaxy-vl-technical-specifications-for-ul/English/",
+      "sha256": "sha256:b857af11995ffe8cdc220b698fba69d129f758279ed70d4b73f38136e36acb76",
+      "fields": "990-91399L-001 · 09/2026，p.19、p.20、p.48、p.59、p.61"
+    },
+    {
+      "id": "TRIAL",
+      "source": "row2-bridge-r1 工况表与设备备选表",
+      "fields": "试验需求、引线热态参数、定流配平、额外阻力、有效混合容积、价格及恢复时序。"
+    }
+  ],
+  "assumptions": [
+    "两列分别带全排，非运行列与非运行 CDU 已隔离。机柜交流输入恒功率，四根或更少的等长三相纯阻馈线并联。",
+    "PG25 定流配平。用机外压差图读值筛查，给定分配偏流，实际工作点和厂商介质修正待核。供回水图按管束中心线投影。",
+    "失电期间二次泵与风机由受保护母线连续供电。机房显热有独立保障，冷源辅机供电在研究边界外。",
+    "掉电后等效混合水箱理想储热，制冷功率按时序线性爬坡。只计水箱有效热容，回到初温后调节制冷。供液温度来自等效混合出口。",
+    "单价为相同边界下的研究估价，按元计。"
+  ],
+  "obligations": [
+    "两列实际独立性、保护选择性和切换时序见证",
+    "PG25 实际泵曲线、快接配对与末端压降实测",
+    "逐柜供液测点和负载阶跃温升试验",
+    "排热链、消防、维护、支承、渗漏与安装复核",
+    "设备价格、供应商担保及责任人校审"
+  ],
+  "groups": {
+    "plant": [
+      "PLANT"
+    ],
+    "racks": [
+      "SU1-RK01",
+      "SU1-RK02"
+    ],
+    "service": [
+      "A1",
+      "B2",
+      "A2",
+      "B1"
+    ],
+    "site": [
+      "site"
+    ]
+  },
+  "criteria": {
+    "A-PATH": {
+      "title": "独立列供电路径",
+      "objects": "racks",
+      "cases": "service",
+      "unit": "布尔",
+      "op": "==",
+      "basis": "DC05"
+    },
+    "A-ROOT": {
+      "title": "恒功率高压解",
+      "objects": "racks",
+      "cases": "service",
+      "unit": "布尔",
+      "op": "==",
+      "basis": "DC05"
+    },
+    "A-AMP": {
+      "title": "单根引线相电流",
+      "objects": "racks",
+      "cases": "service",
+      "unit": "A",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-DROP": {
+      "title": "柜端电压降",
+      "objects": "racks",
+      "cases": "service",
+      "unit": "%",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-COUPLER": {
+      "title": "最重支路快接流量",
+      "objects": "racks",
+      "cases": "service",
+      "unit": "L/min",
+      "op": "<=",
+      "basis": "FD83"
+    },
+    "A-HEAD": {
+      "title": "最不利环路压差",
+      "objects": "racks",
+      "cases": "service",
+      "unit": "kPa",
+      "op": "<=",
+      "basis": "XDU"
+    },
+    "A-SPEED": {
+      "title": "环路峰值流速",
+      "objects": "racks",
+      "cases": "service",
+      "unit": "m/s",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-UPS": {
+      "title": "单列视在负荷",
+      "objects": "plant",
+      "cases": "service",
+      "unit": "kVA",
+      "op": "<=",
+      "basis": "VL"
+    },
+    "A-RESERVE": {
+      "title": "切换前储能需求",
+      "objects": "plant",
+      "cases": "service",
+      "unit": "kWh",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-ROOM": {
+      "title": "房间显热",
+      "objects": "plant",
+      "cases": "service",
+      "unit": "kW",
+      "op": "<=",
+      "basis": "DC05"
+    },
+    "A-REJECT": {
+      "title": "二次侧散热需求",
+      "objects": "plant",
+      "cases": "service",
+      "unit": "kW",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-BALANCE": {
+      "title": "电热平衡残差",
+      "objects": "plant",
+      "cases": "service",
+      "unit": "kW",
+      "op": "<=",
+      "basis": "DC05"
+    },
+    "A-PEAK": {
+      "title": "混合出口温度峰值",
+      "objects": "plant",
+      "cases": "service",
+      "unit": "°C",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-RECOVER": {
+      "title": "窗口终点出口温度",
+      "objects": "plant",
+      "cases": "service",
+      "unit": "°C",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-STORAGE": {
+      "title": "储热积分残差",
+      "objects": "plant",
+      "cases": "service",
+      "unit": "kJ",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-LOAD": {
+      "title": "水箱底面平均压力",
+      "objects": "plant",
+      "cases": "site",
+      "unit": "kPa",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-HEIGHT": {
+      "title": "水箱净高",
+      "objects": "plant",
+      "cases": "site",
+      "unit": "m",
+      "op": "<=",
+      "basis": "TRIAL"
+    },
+    "A-BAY": {
+      "title": "水箱占地宽度",
+      "objects": "plant",
+      "cases": "site",
+      "unit": "m",
+      "op": "<=",
+      "basis": "TRIAL"
+    }
+  },
+  "requirements": {
+    "racks": {
+      "SU1-RK01": {
+        "kw": 180
+      },
+      "SU1-RK02": {
+        "kw": 180
+      }
+    },
+    "rails": [
+      "UPS-A",
+      "UPS-B"
+    ],
+    "cdus": [
+      "XDU-01",
+      "XDU-02"
+    ],
+    "assets": {
+      "SU1-RK01": {
+        "kind": "rack",
+        "xy_m": [
+          3,
+          2
+        ],
+        "part": "7DJVCTO4WW",
+        "size_mm": [
+          600,
+          1200,
+          2294
+        ],
+        "cost": 2300000
+      },
+      "SU1-RK02": {
+        "kind": "rack",
+        "xy_m": [
+          4.25,
+          2
+        ],
+        "part": "7DJVCTO4WW",
+        "size_mm": [
+          600,
+          1200,
+          2294
+        ],
+        "cost": 2300000
+      },
+      "XDU-01": {
+        "kind": "cdu",
+        "xy_m": [
+          24,
+          2
+        ],
+        "part": "Liebert XDU1350 ATS",
+        "size_mm": [
+          899,
+          1242,
+          2070
+        ],
+        "cost": 750000
+      },
+      "XDU-02": {
+        "kind": "cdu",
+        "xy_m": [
+          25.45,
+          2
+        ],
+        "part": "Liebert XDU1350 ATS",
+        "size_mm": [
+          899,
+          1242,
+          2070
+        ],
+        "cost": 750000
+      },
+      "UPS-A": {
+        "kind": "ups",
+        "xy_m": [
+          6.3,
+          2
+        ],
+        "part": "Schneider Galaxy VL UL",
+        "size_mm": [
+          850,
+          925,
+          1970
+        ],
+        "cost": 800000
+      },
+      "UPS-B": {
+        "kind": "ups",
+        "xy_m": [
+          8,
+          2
+        ],
+        "part": "Schneider Galaxy VL UL",
+        "size_mm": [
+          850,
+          925,
+          1970
+        ],
+        "cost": 800000
+      }
+    },
+    "cases": [
+      {
+        "id": "A1",
+        "rail": "UPS-A",
+        "cdu": "XDU-01",
+        "liquid_fraction": 0.96,
+        "high_share": 0.5,
+        "bridge_s": 15,
+        "restart_s": 180,
+        "ramp_s": 30,
+        "start_c": 33,
+        "resistance_factor": 1,
+        "ampacity_factor": 1
+      },
+      {
+        "id": "B2",
+        "rail": "UPS-B",
+        "cdu": "XDU-02",
+        "liquid_fraction": 0.96,
+        "high_share": 0.55,
+        "bridge_s": 15,
+        "restart_s": 180,
+        "ramp_s": 30,
+        "start_c": 33,
+        "resistance_factor": 1.15,
+        "ampacity_factor": 0.9
+      },
+      {
+        "id": "A2",
+        "rail": "UPS-A",
+        "cdu": "XDU-02",
+        "liquid_fraction": 0.9,
+        "high_share": 0.55,
+        "bridge_s": 15,
+        "restart_s": 180,
+        "ramp_s": 30,
+        "start_c": 33,
+        "resistance_factor": 1.15,
+        "ampacity_factor": 0.9
+      },
+      {
+        "id": "B1",
+        "rail": "UPS-B",
+        "cdu": "XDU-01",
+        "liquid_fraction": 0.96,
+        "high_share": 0.55,
+        "bridge_s": 20,
+        "restart_s": 215,
+        "ramp_s": 30,
+        "start_c": 33,
+        "resistance_factor": 1.15,
+        "ampacity_factor": 0.9
+      }
+    ],
+    "water": {
+      "kind": "pg25_water",
+      "density_kg_m3": 1015,
+      "viscosity_pa_s": 0.00115,
+      "cp_kj_kg_k": 3.92,
+      "roughness_mm": 0.045
+    },
+    "delta_k": 12,
+    "internal_kpa": 55,
+    "internal_lpm": 110,
+    "trim_kpa": 15,
+    "chart_uncertainty_kpa": 10,
+    "curve": [
+      [
+        100,
+        491
+      ],
+      [
+        200,
+        484
+      ],
+      [
+        300,
+        474
+      ],
+      [
+        400,
+        462
+      ],
+      [
+        500,
+        447
+      ],
+      [
+        600,
+        427
+      ],
+      [
+        700,
+        404
+      ],
+      [
+        800,
+        375
+      ],
+      [
+        900,
+        336
+      ],
+      [
+        1000,
+        290
+      ],
+      [
+        1100,
+        239
+      ],
+      [
+        1200,
+        177
+      ]
+    ],
+    "coupler": {
+      "model": "FD83 G1 BSPP",
+      "size_in": 1,
+      "reference_lpm": 189,
+      "cv": 30,
+      "max_bar": 10,
+      "test_water_f": 70
+    },
+    "price_qd": 810,
+    "max_speed_m_s": 3,
+    "tap_offset_m": 0.28,
+    "header_z_m": 3.6,
+    "manifold_xy_m": [
+      5.5,
+      3.4
+    ],
+    "tank_center_m": [
+      12.5,
+      5.5
+    ],
+    "tank_bay_m": [
+      2.6,
+      2.6,
+      2.1
+    ],
+    "floor_kpa": 13.5,
+    "riser_z_m": 4.4,
+    "voltage_v": 480,
+    "termination_ohm": 0.00022,
+    "pf": 0.98,
+    "aux_pf": 0.9,
+    "efficiency": 0.97,
+    "max_drop_pct": 2.5,
+    "ups_kva": 500,
+    "cdu_kw": 13.7,
+    "control_kw": 1,
+    "fans_kw": 3,
+    "room_kw": 65,
+    "max_supply_c": 38,
+    "recovered_c": 34,
+    "window_s": 480,
+    "temperature_tolerance_k": 0.15,
+    "max_parallel": 4,
+    "max_pairs": 2,
+    "cables": {
+      "C16": {
+        "ohm_m": 0.00145,
+        "rated_a": 60,
+        "cost_m": 64
+      },
+      "C35": {
+        "ohm_m": 0.00067,
+        "rated_a": 94,
+        "cost_m": 104
+      },
+      "C50": {
+        "ohm_m": 0.00048,
+        "rated_a": 124,
+        "cost_m": 145
+      },
+      "C70": {
+        "ohm_m": 0.000347,
+        "rated_a": 155,
+        "cost_m": 181
+      }
+    },
+    "pipes": {
+      "P27": {
+        "id": "P27",
+        "od_mm": 26.9,
+        "wall_mm": 2,
+        "k": 2,
+        "cost_m": 114
+      },
+      "P34": {
+        "id": "P34",
+        "od_mm": 33.7,
+        "wall_mm": 2,
+        "k": 2,
+        "cost_m": 142
+      },
+      "P42": {
+        "id": "P42",
+        "od_mm": 42.4,
+        "wall_mm": 2,
+        "k": 2,
+        "cost_m": 193
+      },
+      "P60": {
+        "id": "P60",
+        "od_mm": 60.3,
+        "wall_mm": 2.5,
+        "k": 2,
+        "cost_m": 260
+      },
+      "P89": {
+        "id": "P89",
+        "od_mm": 88.9,
+        "wall_mm": 3,
+        "k": 1.5,
+        "cost_m": 338
+      },
+      "P114": {
+        "id": "P114",
+        "od_mm": 114.3,
+        "wall_mm": 3,
+        "k": 1.5,
+        "cost_m": 420
+      }
+    },
+    "tanks": {
+      "T2": {
+        "usable_l": 2000,
+        "width_m": 1.6,
+        "mass_kg": 280,
+        "cost": 18000,
+        "fill": 0.94
+      },
+      "T4": {
+        "usable_l": 4000,
+        "width_m": 2,
+        "mass_kg": 430,
+        "cost": 31000,
+        "fill": 0.94
+      },
+      "T5": {
+        "usable_l": 5000,
+        "width_m": 2.2,
+        "mass_kg": 475,
+        "cost": 38000,
+        "fill": 0.94
+      },
+      "T6": {
+        "usable_l": 6000,
+        "width_m": 2.4,
+        "mass_kg": 540,
+        "cost": 45500,
+        "fill": 0.94
+      },
+      "T8": {
+        "usable_l": 8000,
+        "width_m": 2.5,
+        "mass_kg": 760,
+        "cost": 58000,
+        "fill": 0.94
+      }
+    },
+    "sinks": {
+      "S450": {
+        "kw": 450,
+        "cost": 170000
+      },
+      "S620": {
+        "kw": 620,
+        "cost": 212000
+      },
+      "S750": {
+        "kw": 750,
+        "cost": 270000
+      },
+      "S900": {
+        "kw": 900,
+        "cost": 359000
+      }
+    },
+    "batteries": {
+      "B1": {
+        "usable_kwh": 1,
+        "cost": 9500
+      },
+      "B2": {
+        "usable_kwh": 2,
+        "cost": 14800
+      },
+      "B3": {
+        "usable_kwh": 3,
+        "cost": 19000
+      },
+      "B4": {
+        "usable_kwh": 4,
+        "cost": 25800
+      }
+    }
+  }
+}

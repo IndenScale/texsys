@@ -1,0 +1,241 @@
+{
+  "assembly": [
+    "sha256:9b1f0a8ca8e4b4e0e5eaf73d9e054ad2698e09b72d29a534d55323b7018c6cef",
+    "sha256:8ab946c888a649fe92e59681971e7e4d3fda3a142dc9e1d91278be34ffe45265"
+  ],
+  "children": {
+    "cached": [],
+    "harbor_ms": 110.28183,
+    "measurements": {
+      "D8334713EE8367FB33584": {
+        "audit_ms": 8.20596,
+        "compile_ms": 0.16204,
+        "observation_ms": 13.00354,
+        "solution_ms": 4.99579,
+        "total_ms": 26.38017
+      },
+      "D88638A02D94DD6C1BE7A": {
+        "audit_ms": 7.40717,
+        "compile_ms": 0.10642,
+        "observation_ms": 13.07275,
+        "solution_ms": 2.9565,
+        "total_ms": 23.55896
+      }
+    },
+    "scan_ms": 12.76304,
+    "total_ms": 193.73242
+  },
+  "content": "sha256:7522d9ed23b7c2f8443baeda4a7cf0a80f723516f8b9fd58ad147ed0a496d309",
+  "format": "texsys.device.study/1",
+  "outputs": "sha256:4c482798cf163ead5d399b137e4224fc4ee91663228774aeacd5df3595a3515e",
+  "part": "first",
+  "plan": "sha256:fa9c31e2e6965b8e28fd75f9c647be8e72901026990d5b49569da9ca2f431b91",
+  "policy": "sha256:c2a0dd419c4cf19685258f7a83f6704dda1ef47deed71d8a7125a57b5dba4c2f",
+  "projections": {
+    "admission": {
+      "indeterminate": 8,
+      "pass": 2
+    },
+    "blocked": {
+      "keymap_span": 1,
+      "missing_physical_keys": 3,
+      "rotated_layout": 3,
+      "zephyr_build": 1
+    },
+    "classes": 2,
+    "decisions": {
+      "indeterminate": 8,
+      "pass": 2
+    },
+    "files": 10,
+    "format": "texsys.source.collection/1",
+    "projections": 2,
+    "sources": {
+      "P056db01e8c26b7a3f29bc4aad04456d8": {
+        "admission": "indeterminate",
+        "blocker": "rotated_layout",
+        "bytes": 2268,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:dc9abd05ec2f2d188431fdd19c6fa980676654a4338247053dc0f8d3736aaa81",
+        "status": "indeterminate"
+      },
+      "P1636f956b5c8f2a6dc774fa12cf2b040": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 823,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S7072d01bb2ced680dae56887",
+            "form": "sha256:db869f319ec935907145257d65c1fe4ed8ee1389ce74bbdee847d1b2c63b3c4c",
+            "member": "app/boards/shields/murphpad/murphpad.zmk.yml",
+            "seal": "sha256:9afefebe653f255bc1fc485ae0c324a758435720ed48cbb1c22768cea86b9880",
+            "stage": "verified",
+            "subject": "D88638A02D94DD6C1BE7A",
+            "task": "d88638a02d94dd6c1be7a-index"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:add73faa2b35c819f20464110312daa67e9804fe1b4edada858a25127eee2303",
+        "status": "pass"
+      },
+      "P7329e493dc4cf7e0bfabbc30b46095d9": {
+        "admission": "indeterminate",
+        "blocker": "missing_physical_keys",
+        "bytes": 515,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:271f562f95fffe3b1841a51b19c5bfaca53cb07528505aa6627ae548d9f1c27b",
+        "status": "indeterminate"
+      },
+      "P7cf865e132f07e9b9e4a46cbdb2f5947": {
+        "admission": "indeterminate",
+        "blocker": "missing_physical_keys",
+        "bytes": 1666,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:ec4bdc751554f59eed347ea41cd159bf26183e71922871048e5f0fa34e5e6786",
+        "status": "indeterminate"
+      },
+      "P7d495548da53309b244d8d3b60c1a67c": {
+        "admission": "indeterminate",
+        "blocker": "keymap_span",
+        "bytes": 665,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:846ed91ad63959052854e55ba1253515451c77160f208d2ed59da4d1a613c903",
+        "status": "indeterminate"
+      },
+      "P9a2c1e8a2d9d3f0b95f50394880d8856": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 662,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S0a62243f858637a577ee79a7",
+            "form": "sha256:f29b072cd79c4a4cfd2887de55f1beb3a2c629cfc1ce0fd1a8f96fba53607912",
+            "member": "app/boards/nicekeyboards/nice60/nice60.zmk.yml",
+            "seal": "sha256:fc34aa84581ec6d6e9e02f5cf76e247ffc9ee68b3436c6a65be5d40de0bb07a9",
+            "stage": "verified",
+            "subject": "D8334713EE8367FB33584",
+            "task": "d8334713ee8367fb33584-index"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:df02be56ca92a6da68ffae1e8fd3126658da6075aacca46bb42cc090c8b88d05",
+        "status": "pass"
+      },
+      "Pacc7f117cf969ef6b4926b8827f1c89d": {
+        "admission": "indeterminate",
+        "blocker": "rotated_layout",
+        "bytes": 1517,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:933fcb3a95b5b73006759a5ee4e7dc3853cca0cbfcc6d087878a354f64fa1471",
+        "status": "indeterminate"
+      },
+      "Pb7a7ae949bfd1fe44dc81f8911f3b954": {
+        "admission": "indeterminate",
+        "blocker": "rotated_layout",
+        "bytes": 1125,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:cae2f6708f9aabd90321abe74bd871d0f1ba08974128483ded1a204151db0e03",
+        "status": "indeterminate"
+      },
+      "Peb0f27144d98c102cf1bbdbc31e26c37": {
+        "admission": "indeterminate",
+        "blocker": "missing_physical_keys",
+        "bytes": 680,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:c26f9e5f079585a30774d43ee08f0a3d722f67aaa34e56b81144166035604f3c",
+        "status": "indeterminate"
+      },
+      "Pf5bae2aa2b9956a8b0ab5a24c8059dd5": {
+        "admission": "indeterminate",
+        "blocker": "zephyr_build",
+        "bytes": 656,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:8de5cf643f44824db8e7c00c0d7657a719db23485e2480b545cafd0456a16fde",
+        "status": "indeterminate"
+      }
+    },
+    "tasks": 2
+  },
+  "source": "sha256:e775e0c85efcc737ea03481e38229da162c758dd5f7b13086a754bcdb0e3e5c8",
+  "summary": {
+    "admission": {
+      "pass": 2
+    },
+    "blockers": {},
+    "classes": 2,
+    "delivery": {
+      "classes": 2,
+      "content": "sha256:ed5a0afaf0d3b2d1123036fb184e1e813f53a40aaf9eb90d18e0603a57dbf60c"
+    },
+    "documents": 2,
+    "engine": "sha256:97bc1adc1bcac6f2a42532c3d145bd8e68f1b27959e77b55674ca04f8333805d",
+    "files": 2,
+    "format": "texsys.design.batch/1",
+    "materials": 2,
+    "product_releases": 0,
+    "records": 2,
+    "stages": {
+      "verified": 2
+    }
+  },
+  "timing": {
+    "reused": 0,
+    "scan_ms": 12.92629,
+    "sources": {
+      "P056db01e8c26b7a3f29bc4aad04456d8": {
+        "cached": false,
+        "ms": 3.41083
+      },
+      "P1636f956b5c8f2a6dc774fa12cf2b040": {
+        "cached": false,
+        "ms": 1.34629
+      },
+      "P7329e493dc4cf7e0bfabbc30b46095d9": {
+        "cached": false,
+        "ms": 0.59267
+      },
+      "P7cf865e132f07e9b9e4a46cbdb2f5947": {
+        "cached": false,
+        "ms": 2.03296
+      },
+      "P7d495548da53309b244d8d3b60c1a67c": {
+        "cached": false,
+        "ms": 0.50562
+      },
+      "P9a2c1e8a2d9d3f0b95f50394880d8856": {
+        "cached": false,
+        "ms": 1.48496
+      },
+      "Pacc7f117cf969ef6b4926b8827f1c89d": {
+        "cached": false,
+        "ms": 2.25454
+      },
+      "Pb7a7ae949bfd1fe44dc81f8911f3b954": {
+        "cached": false,
+        "ms": 2.29738
+      },
+      "Peb0f27144d98c102cf1bbdbc31e26c37": {
+        "cached": false,
+        "ms": 1.04921
+      },
+      "Pf5bae2aa2b9956a8b0ab5a24c8059dd5": {
+        "cached": false,
+        "ms": 0.39558
+      }
+    },
+    "total_ms": 240.07388
+  },
+  "track": "fixture"
+}

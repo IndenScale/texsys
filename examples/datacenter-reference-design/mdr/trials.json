@@ -1,0 +1,13 @@
+{
+  "scope": "独立回归输入，不属于业主条件或厂家资料。每次只改变一项。",
+  "sheet_revision": "P16-校对",
+  "pump": {
+    "instance": "IT01/CduA",
+    "basis": "合成降额反例，只改变该实例的泵压头曲线。保持流量、管阻和预留压差。",
+    "curve": {
+      "cdu_reference_flow_l_s": 4.2,
+      "cdu_shutoff_kpa": 60,
+      "cdu_head_kpa_at_reference_flow": 32
+    }
+  }
+}

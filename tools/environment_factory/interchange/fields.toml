@@ -1,0 +1,42 @@
+# 资料提取只声明可重读字段和物理单位。产品标识仅用于分组、查重和冲突登记。
+schema = 1
+[device]
+source = "yaml"
+match = ["manufacturer","model","slug","is_full_depth"]
+namespace = "device"
+identity = ["manufacturer","model"]
+[device.fields]
+parts_half_u = ["positive_grid","u_height",2,120]
+gross_g = ["mass_up","weight","weight_unit"]
+through = ["boolean","is_full_depth"]
+
+[rack]
+source = "yaml"
+match = ["manufacturer","model","slug","form_factor"]
+namespace = "rack"
+identity = ["manufacturer","model"]
+[rack.fields]
+height_u = ["positive_grid","u_height",1,80]
+rack_width_in = ["positive_grid","width",1,50]
+tare_g = ["mass_up","weight","weight_unit"]
+limit_g = ["mass_down","max_weight","weight_unit"]
+
+[printed]
+source = "csv"
+match = ["id","name","nKeysMin","nKeysMax"]
+namespace = "keyboard"
+identity = ["name"]
+[printed.fields]
+small = ["count","nKeysMin",256]
+large = ["count","nKeysMax",256]
+bodies = ["labels","onePiece",["1","0"]]
+
+[gallery]
+source = "csv"
+match = ["Name","Layout","MinKeys","MaxKeys"]
+namespace = "keyboard"
+identity = ["Name"]
+[gallery.fields]
+small = ["count","MinKeys",256]
+large = ["count","MaxKeys",256]
+bodies = ["one_label","Features",["single","split"]]

@@ -1,0 +1,164 @@
+{
+  "collection": "sha256:ae29df28a8be07edc8f387eb6e73e3025a2cd60f9149deeedf3cfb3c1e42cf52",
+  "domain": {
+    "dependencies": {
+      "common": "sha256:062cc5d7e30b54e6af470c031da4b05ecbadc8c17b7eea664a84618d17cd32e1",
+      "parent": {
+        "collection": "sha256:ae29df28a8be07edc8f387eb6e73e3025a2cd60f9149deeedf3cfb3c1e42cf52",
+        "domain": {
+          "dependencies": {
+            "core": {
+              "dependencies": {
+                "board": {
+                  "adapter": {
+                    "observe.py": "sha256:dc3b19963c47e9c9be028bbad4b3b3459e1515d08ea3ea979b1528b27fcd9ab1",
+                    "pyproject.toml": "sha256:3fda2821a65ac24ba7d8014ac2a307ac9dc2d2b8d5bf52b0c376f42c5b16e877",
+                    "read_boards.py": "sha256:573fd93737e38bb5762f0c3a5519daa32b6356555639e74866ca4f9ec58422f5",
+                    "uv.lock": "sha256:6e004de4a5c2ed5b120d27d954fb08681a38ef61e2372512d154e34d48fecd7a"
+                  },
+                  "image": "a631b980993976a4247ab0c76b973811a497353f969aecbc0a40fb5460cd1aa5",
+                  "kicad": "9.0.2+dfsg-1",
+                  "plugin": {
+                    "__init__.py": "sha256:c55da0ab0c028c993c3d42a800bd0c88e23202cdc1dc9118477ebcea7d4cec36",
+                    "__main__.py": "sha256:28fab37257ffc355e0b9e87e2c6b9c142270f7cce7da6a6dc5ae874075602b08",
+                    "_version.py": "sha256:0420de70324f84bf988b6eddfdc00863b888245c01afc00bbcbdefc8be152e0c",
+                    "board_builder.py": "sha256:8ad6394ef629811567b89d4e73d5d426b326f3fcfbca3457a6a126b20bb74de2",
+                    "board_modifier.py": "sha256:3cf4c410e57c44e4d47fced69547693c2ce8b9e9ffc5753611989de079098315",
+                    "builders_commons.py": "sha256:ca100423c8a50c514d68fc83d25368b2b92d86f6b4b87a75022bde9fdcb86ca6",
+                    "connection_preset.py": "sha256:63efb06dd7bb2a9a1e89c927ce7475773fb26b23a9e5b1a46d4a130009c2799b",
+                    "defaults.py": "sha256:76afe3deb175c08cc739c70dad591c08e5d13fdf0b6758dd1b2071c30207051c",
+                    "dialog_helper.py": "sha256:5d9f6fd2771d751629b19249219bdbe10981edc1546bc672b3142f5c49abd035",
+                    "edge_generator.py": "sha256:c342006970e41b66a146c5d541aa2a81f323e64c98e9a1bc1eba9277b27d0e1c",
+                    "element_position.py": "sha256:55bee745e6402f8ba46e825bc23e445417dd66ebd52fc77399988d114f57504e",
+                    "error_dialog.py": "sha256:029fd1cb2e198a079f5f32572c5346a23334d7be05b6925eaecce3fec70ff866",
+                    "footprint_loader.py": "sha256:ae7dd7f82c335b6a9baae80f5fd5b9f5c8e8e9c8e32b84bf1a62ba9c9a83b6b0",
+                    "help_dialog.py": "sha256:0b91af99fbc10e4ae4c7d7383113558bdae4289b5f0c791648b24d4088c31c18",
+                    "kbplacer_dialog.py": "sha256:e61a9f2244a46ad67ba9f670503049fc7afe6e6febf2b30eae4181a38dfe9341",
+                    "kbplacer_plugin.py": "sha256:2ba6166b73d5ffd941219cd1319e35e7d4feb8bc4faddc3b025a9906540066ed",
+                    "key_placer.py": "sha256:16c2123e4c462cbb60dc433698b4cd300ccec422c74faa66e89233132653ebbe",
+                    "kle_serial.py": "sha256:df300b0170eb8dc8824660551f1c6b6e2dfa0a0bfd4131611e1bd131fef5a2d5",
+                    "led_schematic_builder.py": "sha256:b851ea9be647e957194edaa9addaf62673cd2ebb6d50b08e7c654ff41bd96209",
+                    "lzstring.py": "sha256:c9db4a20465dfa1117e5c9793e0f0b27d48d0737cf25b951bd3c25b7a8a54580",
+                    "pair_pads.py": "sha256:8b5680417592c93ae0d067529060fd066168572ee3e3998432d0cca985869dcf",
+                    "plugin_error.py": "sha256:ffc52dc504444c83e084ffc5c73e7fd3cf777928595afcafcce6cfd8637f4267",
+                    "preset_format.py": "sha256:a89be4cc41fca4a0f1726d4fc41419ac466f315581415461b9820b57f30dcbf8",
+                    "project_builder.py": "sha256:f8eab42dd0f01bf71aa75ec834ff2109edd0c8b2e84e38690446baa06f709e99",
+                    "schematic_builder.py": "sha256:fa4446012ac44784032215d249c9c5e88c998b7fa88b4faafcac81fe99b415a7",
+                    "schematic_project.py": "sha256:81c705f57748d537db9e5cad85bd7992ac2a03feb085b6724a8a0a921b76e19b",
+                    "template_copier.py": "sha256:98ffe05f8d5bfb6893c4138763e21e2b04a622287b60d9a33337ecd643fc8630",
+                    "warning_dialog.py": "sha256:cac9ccdcbd969e41028a825884312d3fd042f95679c1323dd0a3a0373f3036c9"
+                  }
+                },
+                "files": {
+                  "benchmarks/engineering/build.py": "sha256:6657febd6014df16a1b751cc0777dfe142a63697fefff2b8c9a17129e6b68497",
+                  "benchmarks/engineering/runtime/Containerfile": "sha256:5275b122100f81e60dd3e0596c7c9517cedd2c4a628c53df317591b83465a2c0",
+                  "benchmarks/engineering/runtime/pyproject.toml": "sha256:c1c16982d2435556237e9ec477ed824daf7ce3c7ee81736a750ba2828ca79282",
+                  "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+                  "benchmarks/transfer/harbor_pack.py": "sha256:dfdcdb56ba42bd495c726713a5c47ff5d3c642f6c20b84328744b8fd0aea007a",
+                  "benchmarks/transfer/measure.py": "sha256:c14e6a709e24eb865e6a363cd35c601f8cc37448af3871a34dd4f81e11c72980",
+                  "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+                  "benchmarks/transfer/questions.py": "sha256:c7bb64bb50e67dc1ef0823739e66cafdabe63770b64f7376076d8c15a88b8a57",
+                  "benchmarks/transfer/score.py": "sha256:5f0ab5f98b6b83c46aa8fe29a494858a89900112aed09509bf3d120a4ed6648a",
+                  "benchmarks/transfer/structured/profile.toml": "sha256:0b288216b36e5226cf02a119f1227f8ce595a9228043f19af84bbec8d8a7d9da",
+                  "src/texsys/__init__.py": "sha256:88fcea4716d57fe6d62b892af9d2ffb93cfb5e5afad1cdc140ff94344f2cf762",
+                  "src/texsys/environments/__init__.py": "sha256:e1a4e8d1aaaa236d602f31e324c17bd53ad5d29f75577eff806ea6b5344f577b",
+                  "src/texsys/environments/__main__.py": "sha256:8d1d50eb4badc3529d7fa981ecc81c1e7f58d537e7e35c0b5732f5d4993317b2",
+                  "src/texsys/environments/contracts.py": "sha256:05d2e1765b280ebf826b7fd8f9adcd462fe211d6feac5a10c9513775ca0c420a",
+                  "src/texsys/environments/diagnostics.py": "sha256:c9bc1d2c43e4d0458bdf9d72555e2a4a1d5fe5d8c25642757c4b96a81d793d9f",
+                  "src/texsys/environments/verify.py": "sha256:08afe6b29ee5793ff44fc9acdc96e219dd7fc6fa639af4bb34a731d2d38a6f5c",
+                  "src/texsys/evidence.py": "sha256:c9a77e28d4ff84fd6d0e70364ccca22109d6ef76f24b8856434bb17e19ac229f",
+                  "src/texsys/status.py": "sha256:481fca589f04065e2d867476395e1b12ea544133d985a902194af58167ff243a",
+                  "src/texsys/strict_json.py": "sha256:832ab13cabc96d0a3336bfb192acad226edf016b7e5b7805f8dfa76b169b0ffb",
+                  "tools/environment_factory/allocation.py": "sha256:58c4f95f410db5283b8573c8435d1b76e8d18e1e4c6c66bacec9f3c59fd34ce1",
+                  "tools/environment_factory/challenge.py": "sha256:641dd0f5af4f319c6cde9bbbb23645c43cdaf5698d29e6f0ecd1d319c70affe4",
+                  "tools/environment_factory/columns.toml": "sha256:1a1d31f1014976065df09c368d3507a66490cab7d6819ba5c399cafcddac50f5",
+                  "tools/environment_factory/compile.py": "sha256:76b81c7b24017e2e109e97d3720af575d957846a81ea57beac3b8e672e646248",
+                  "tools/environment_factory/construct.py": "sha256:6f79a17cbcf8df70eaec93e2066cd94c3362d8b5013a26e7664a7d689af566c2",
+                  "tools/environment_factory/contacts.py": "sha256:80b21669e4b7684069c08fc1ea9c40c3472333fcd7a25b46bd4c9428d375ca16",
+                  "tools/environment_factory/inbox/material.py": "sha256:c7e89a29dc6f2acd2dd40ca54bb3474a8ec9ab294ac6749f3ec49af788337132",
+                  "tools/environment_factory/inbox/pipeline.py": "sha256:36547a74c42f5065ee8b28f693802a57a2353038809d208c59d4f80ae0dcb9a1",
+                  "tools/environment_factory/inbox/produce.py": "sha256:874b21c1da30ee03213049f83c1826dd68b72ab3aba38a31cf85ec6369169e8f",
+                  "tools/environment_factory/inbox/profiles.toml": "sha256:fb46367b2609c790dfa5962a485fdee6822a810d362ddaaf66ce387492fae637",
+                  "tools/environment_factory/inbox/pyproject.toml": "sha256:1bdc815c2f2ef689eacecd69c11b3f9ff1100741aec0c914d905a552678feea4",
+                  "tools/environment_factory/inbox/sensing.py": "sha256:176184a9cd541eeee46a3bf372e9c29c54b86997f91fe568e3bfa538c40d5fd7",
+                  "tools/environment_factory/inbox/uv.lock": "sha256:ed7ad08408c0b6222268cf4e92c86f627b07a35e342173d0c8be3a2d0082b6a9",
+                  "tools/environment_factory/intake.py": "sha256:1646df69546f971ff1df2a58cde049c5011bb6f4884ffb2c3f952a1b97ae7ff0",
+                  "tools/environment_factory/issue.py": "sha256:f1df202bed0a3762bc310544dfc7c83af8c7ce9240171e87d9dc3cd1080a4706",
+                  "tools/environment_factory/native/circuits.py": "sha256:1d2bcc5e1032721a703fc1e063e91fcaf7c60d7ce4976aa4d2d7facebdf98cb0",
+                  "tools/environment_factory/native/observe.py": "sha256:dc3b19963c47e9c9be028bbad4b3b3459e1515d08ea3ea979b1528b27fcd9ab1",
+                  "tools/environment_factory/native/pyproject.toml": "sha256:3fda2821a65ac24ba7d8014ac2a307ac9dc2d2b8d5bf52b0c376f42c5b16e877",
+                  "tools/environment_factory/native/read_boards.py": "sha256:573fd93737e38bb5762f0c3a5519daa32b6356555639e74866ca4f9ec58422f5",
+                  "tools/environment_factory/native/uv.lock": "sha256:6e004de4a5c2ed5b120d27d954fb08681a38ef61e2372512d154e34d48fecd7a",
+                  "tools/environment_factory/resources.py": "sha256:2531a4bd429870e7fe5a502d8ec04c5dc632ed4ed004a1f8e7afa80544607395",
+                  "tools/environment_factory/scope.py": "sha256:75ea7e91e1c2879d42163ef49c2d821ddbc02373fa1f1403c37501b432d323fc",
+                  "tools/environment_factory/system_records.py": "sha256:e45c2cb97f70833f221f5b63e11ac4f629e5d2ceb63eeeae8edc4f469742a25b",
+                  "tools/environment_factory/table_reader.py": "sha256:025bb90a455ec292ffc12a4a4a11fa00d66c32dcfaf0f7450026ca07361723ca"
+                },
+                "format": "texsys.environment.intake/1"
+              },
+              "files": {
+                "tools/environment_factory/assemblies/association.py": "sha256:b0603246c58c5e1d4bdcc2a9cb1da502c9dc600fc2353e201eb84a4473c6bc55",
+                "tools/environment_factory/assemblies/batch_score.py": "sha256:eedf65e00d3efd9fe82a60a30b44c2763001239a7e92e34d7fd8417c80ac7d29",
+                "tools/environment_factory/assemblies/bootstrap.py": "sha256:32b472160f628c15580e542189efa7af14ab1444e19be7bbbdbd99db93987ac4",
+                "tools/environment_factory/assemblies/compose.py": "sha256:80a70e2d6208725d18af9090f8f2446c63cc6c9e5aa85590b751b196a8763d1b",
+                "tools/environment_factory/assemblies/controls_window.py": "sha256:01522e577e1033b0b599c0c176a197a14b82b16eaa636ed4a16ea417c511c947",
+                "tools/environment_factory/assemblies/dossier.py": "sha256:737a98be2e1cf775723488fd0164961567d6f81e4564e4e6870b6f4eebda3f2b",
+                "tools/environment_factory/assemblies/harbor_output.py": "sha256:bb66f1dd741fea59fa444c4c3fe83cab00346994a0b1343ab0dee02c2d235ca8",
+                "tools/environment_factory/assemblies/optimize.py": "sha256:cbcde0c42de7fd206892db53de76f2636dacc222b36d5abff1141a6c2d813331",
+                "tools/environment_factory/assemblies/pyproject.toml": "sha256:93281f7d28db80c69ac373e4ff6d739396ce1bd9a330ed5fe5532a21aca410c9",
+                "tools/environment_factory/assemblies/roles.toml": "sha256:543573a373320d72e855402f8620ffbce3ea6c976804bede60f403e9d0893396",
+                "tools/environment_factory/assemblies/uv.lock": "sha256:b8c8645b6bcbea70a59906246e6eb4f975f7c3a9c840299231e6f94d08c1607f",
+                "tools/environment_factory/assemblies/window.py": "sha256:ac779898ea5c0508d8b977a8544071c4325d2265e8ae2b42e42dca51d5a05dc7"
+              },
+              "format": "texsys.dossier/1"
+            },
+            "parts": {
+              "tools/environment_factory/delivery/partition.py": "sha256:6bddc4e2efa76f6aa43743d2c2d53f23c0b2fb05e908ff065afc70b3f13d35c9",
+              "tools/environment_factory/delivery/source_batch.py": "sha256:ae29df28a8be07edc8f387eb6e73e3025a2cd60f9149deeedf3cfb3c1e42cf52",
+              "tools/environment_factory/time_series/pyproject.toml": "sha256:5ecc07fb6e69a16b8bcb9f05d427ee6dd4ecf51f0db205a558f5fa84c4317fb9",
+              "tools/environment_factory/time_series/series_paths.py": "sha256:4181cf132e2c165b92f38780995c35240dd77a5da18afc114a751a4be246528f",
+              "tools/environment_factory/time_series/uv.lock": "sha256:03b3aaa1c4cb1c506dfb9a81cec79a36ab9890fa1f6766703aaf8f61fedebab4",
+              "tools/environment_factory/travel/instrument_read.py": "sha256:da6fe98923b43d92e73b632985fbe8f5ed454666a9697cc77b76ffe623004f30",
+              "tools/environment_factory/travel/stroke.py": "sha256:2780469e9acd6e03c7a179f0e3a6e5d87ad52826bed91f23b5387c74a213c41b",
+              "tools/environment_factory/travel/travel_paths.py": "sha256:79e5566cd9f0b5ec6670e946cf7f76ba7c0bacaec13308f98adeaac11be82379"
+            }
+          },
+          "modules": {
+            "tools/environment_factory/delivery/batches.py": "sha256:e2a03048df1c2cf22f66c85df08aaac7750bad14a53d0ee2cf0920928489c1d8",
+            "tools/environment_factory/delivery/delivery.py": "sha256:a3d91dd9ba41b095ed20e1a9cb3266af37febc5cd9400015bf157cf578de9fad",
+            "tools/environment_factory/delivery/qualified.py": "sha256:8e2ead8d593c51d97d5b063fa6970097f91a6d7ea111020406ce64677a867a06",
+            "tools/environment_factory/travel/lever.py": "sha256:de320df8ea3fe7ed5b46371b6c05e821693f718b5549b8cceeb43311d9752f0b",
+            "tools/environment_factory/travel/lever_proof.py": "sha256:a5f218be31e143863859df93a51053019b956333de02a7733bfbc08e5e3dd9be",
+            "tools/environment_factory/travel/rig.py": "sha256:d3b3acd2298857131f70a93f37e6f57acd7d100397d365d21311261774999b8c"
+          },
+          "scope": {
+            "family": "lever",
+            "project": "stroke-rig",
+            "title": "Dimension a measurement stand against recorded force and travel",
+            "version": "14.0.0"
+          },
+          "version": "texsys.design.batch/1"
+        },
+        "format": "texsys.source.collection/1",
+        "inventory": "sha256:6bddc4e2efa76f6aa43743d2c2d53f23c0b2fb05e908ff065afc70b3f13d35c9"
+      }
+    },
+    "modules": {
+      "tools/environment_factory/delivery/batches.py": "sha256:e2a03048df1c2cf22f66c85df08aaac7750bad14a53d0ee2cf0920928489c1d8",
+      "tools/environment_factory/delivery/delivery.py": "sha256:a3d91dd9ba41b095ed20e1a9cb3266af37febc5cd9400015bf157cf578de9fad",
+      "tools/environment_factory/delivery/qualified.py": "sha256:8e2ead8d593c51d97d5b063fa6970097f91a6d7ea111020406ce64677a867a06",
+      "tools/environment_factory/travel/joint.py": "sha256:aa16bbc707592d4b535ca5aacb770af8a884714eda9f092127ce1222ffb61cbc",
+      "tools/environment_factory/travel/lever.py": "sha256:de320df8ea3fe7ed5b46371b6c05e821693f718b5549b8cceeb43311d9752f0b",
+      "tools/environment_factory/travel/lever_proof.py": "sha256:a5f218be31e143863859df93a51053019b956333de02a7733bfbc08e5e3dd9be"
+    },
+    "scope": {
+      "family": "lever",
+      "project": "repeat-rig",
+      "title": "Dimension a single measurement stand for a set of observed cycles",
+      "version": "14.1.0"
+    },
+    "version": "texsys.design.batch/1"
+  },
+  "format": "texsys.source.collection/1",
+  "inventory": "sha256:6bddc4e2efa76f6aa43743d2c2d53f23c0b2fb05e908ff065afc70b3f13d35c9"
+}

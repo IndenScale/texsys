@@ -192,6 +192,18 @@ def test_controlled_simready_import_trust_degradation_and_post_calibration_upgra
       {"id": "R1", "power_kw": 120.0, "liquid_cooling_fraction": 0.9, "coupler_family": "orv3-bmqc", "branch_count": 18}
     ],
   }
+  from texsys.dependencies import lock_project
+  from texsys.locked_assets import project_module_digest
+  from texsys.project import ProjectError
+
+  pin = project_module_digest(proj, rep["relative_dir"])
+  with (proj / "texsys.toml").open("a") as manifest:
+    manifest.write(f'\n[project.pdk_sources]\n"{mod_dir.name}" = "{pin}"\n')
+    manifest.write(f'\n[dependencies.aidc-vendor-pdk]\npath = "{REPO_ROOT}/packages/aidc-vendor-pdk"\nversion = "0.1.0"\n')
+  lock_project(proj)
+  with pytest.raises(ProjectError, match="PDK-INVALID-REFERENCE"):
+    compile_and_verify_derived_design(design, base_dir=proj, strict_derived=True)
+  design["pdk_refs"]["rack"] = "@aidc-vendor-pdk/nvidia-gb300-nvl72-rack"
   blocked = compile_and_verify_derived_design(design, base_dir=proj, strict_derived=True)
   assert blocked["status"] == "fail"
   rules = {v["rule"] for v in blocked["violations"]}
@@ -247,6 +259,8 @@ def test_controlled_simready_import_trust_degradation_and_post_calibration_upgra
   (mod_dir / "module.toml").write_text(toml_txt, encoding="utf-8")
 
   upgraded = load_pdk_module(mod_dir)
+  with pytest.raises(ProjectError, match="PDK-SOURCE-NOT-LOCKED"):
+    compile_and_verify_derived_design(design, base_dir=proj, strict_derived=True)
   assert upgraded.source_trust == "pdk-calibrated"
   assert upgraded.strict_qualification_issues() == []
   assert len(extract_usd_primitives(mod_dir / "assets" / "geometry.usda")) == 1

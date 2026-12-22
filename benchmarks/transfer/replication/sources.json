@@ -1,0 +1,894 @@
+{
+  "schema": "texsys.transfer.sources/1",
+  "snapshot": "sha256:6314d93b3f3587fb97ccf9ffa3bde84c8e136d439e45693f3fd2f0dd1a1c475e",
+  "archives": {
+    "qmk": {
+      "repo": "qmk/qmk_firmware",
+      "commit": "8c04f471f6ddb0aefb06230c090d297ef00cfdda",
+      "sha256": "c3121e0ff4583a63e9d8bc80989dad76d14e525050b0af0af362fa6b1282ff73",
+      "prefix": "keyboards/"
+    },
+    "via": {
+      "repo": "the-via/keyboards",
+      "commit": "9a9b0e35ebf2987eea28e195108d9c30ca495a32",
+      "sha256": "51e62a591a123c2b27de550da8423a3da765ea5ccaf801d8615c7910bf15b63a",
+      "prefix": "v3/"
+    },
+    "zmk": {
+      "repo": "zmkfirmware/zmk",
+      "commit": "603bc3c75759ae59ead26d7e772f91157833a2e8",
+      "sha256": "0d3173d3d5b7cb27f037b2ba4c03baf4c750f5522ceac5a720bf539ef9159491",
+      "prefix": "app/boards/shields/"
+    }
+  },
+  "subjects": [
+    {
+      "id": "Z001",
+      "label": "QMK · rotr",
+      "locator": "rotr",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z002",
+      "label": "QMK · retro_75",
+      "locator": "retro_75",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z003",
+      "label": "QMK · cherrybstudio/cb87",
+      "locator": "cherrybstudio/cb87",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z004",
+      "label": "QMK · gami_studio/lex60",
+      "locator": "gami_studio/lex60",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z005",
+      "label": "QMK · ianklug/grooveboard",
+      "locator": "ianklug/grooveboard",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z006",
+      "label": "QMK · magic_force/mf17",
+      "locator": "magic_force/mf17",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z007",
+      "label": "QMK · 10bleoledhub",
+      "locator": "10bleoledhub",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z008",
+      "label": "QMK · aos/tkl",
+      "locator": "aos/tkl",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z009",
+      "label": "QMK · wolf/silhouette",
+      "locator": "wolf/silhouette",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z010",
+      "label": "QMK · handwired/3dfoxc",
+      "locator": "handwired/3dfoxc",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z011",
+      "label": "QMK · argo_works/ishi/80/mk0_avr_extra",
+      "locator": "argo_works/ishi/80/mk0_avr_extra",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z012",
+      "label": "QMK · handwired/dactyl_lightcycle",
+      "locator": "handwired/dactyl_lightcycle",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z013",
+      "label": "QMK · custommk/evo70",
+      "locator": "custommk/evo70",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z014",
+      "label": "QMK · tokyokeyboard/tokyo60",
+      "locator": "tokyokeyboard/tokyo60",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z015",
+      "label": "QMK · handwired/woodpad",
+      "locator": "handwired/woodpad",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z016",
+      "label": "QMK · kagizaraya/chidori",
+      "locator": "kagizaraya/chidori",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z017",
+      "label": "QMK · densus/alveus/mx",
+      "locator": "densus/alveus/mx",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z018",
+      "label": "QMK · labyrinth75",
+      "locator": "labyrinth75",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z019",
+      "label": "QMK · laneware/lpad",
+      "locator": "laneware/lpad",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z020",
+      "label": "QMK · stardustn0",
+      "locator": "stardustn0",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z021",
+      "label": "QMK · handwired/hen_des/epssp75",
+      "locator": "handwired/hen_des/epssp75",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z022",
+      "label": "QMK · gl516/n51gl",
+      "locator": "gl516/n51gl",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z023",
+      "label": "QMK · proteus67",
+      "locator": "proteus67",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z024",
+      "label": "QMK · montsinger/palmetto",
+      "locator": "montsinger/palmetto",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z025",
+      "label": "QMK · westm/westm9/rev2",
+      "locator": "westm/westm9/rev2",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z026",
+      "label": "QMK · kegen/gboy",
+      "locator": "kegen/gboy",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z027",
+      "label": "QMK · bantam44",
+      "locator": "bantam44",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z028",
+      "label": "QMK · handwired/bdn9_ble",
+      "locator": "handwired/bdn9_ble",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z029",
+      "label": "QMK · salicylic_acid3/7skb/rev1",
+      "locator": "salicylic_acid3/7skb/rev1",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z030",
+      "label": "QMK · pkb65",
+      "locator": "pkb65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z031",
+      "label": "QMK · makrosu",
+      "locator": "makrosu",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z032",
+      "label": "QMK · carbo65",
+      "locator": "carbo65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z033",
+      "label": "QMK · mntre_v3",
+      "locator": "mntre_v3",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z034",
+      "label": "QMK · gizmo_engineering/gk6",
+      "locator": "gizmo_engineering/gk6",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z035",
+      "label": "QMK · meletrix/zoom65",
+      "locator": "meletrix/zoom65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z036",
+      "label": "QMK · dtisaac/dtisaac01",
+      "locator": "dtisaac/dtisaac01",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z037",
+      "label": "QMK · tanuki",
+      "locator": "tanuki",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z038",
+      "label": "QMK · handwired/marauder",
+      "locator": "handwired/marauder",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z039",
+      "label": "QMK · clap_studio/flame60",
+      "locator": "clap_studio/flame60",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z040",
+      "label": "QMK · forever65",
+      "locator": "forever65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z041",
+      "label": "QMK · unicomp/classic_ultracl_pre_2013/overnumpad_1xb",
+      "locator": "unicomp/classic_ultracl_pre_2013/overnumpad_1xb",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z042",
+      "label": "QMK · mazestudio/jocker",
+      "locator": "mazestudio/jocker",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z043",
+      "label": "QMK · akb/ogr",
+      "locator": "akb/ogr",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z044",
+      "label": "QMK · wilba_tech/wt65_b",
+      "locator": "wilba_tech/wt65_b",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z045",
+      "label": "QMK · evyd13/fin_pad",
+      "locator": "evyd13/fin_pad",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z046",
+      "label": "QMK · the_royal/liminal",
+      "locator": "the_royal/liminal",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z047",
+      "label": "QMK · quokka",
+      "locator": "quokka",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z048",
+      "label": "QMK · ano",
+      "locator": "ano",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z049",
+      "label": "QMK · ada/ada1800mini",
+      "locator": "ada/ada1800mini",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z050",
+      "label": "QMK · dztech/tofu/jr/v2",
+      "locator": "dztech/tofu/jr/v2",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z051",
+      "label": "QMK · minimon/index_tab",
+      "locator": "minimon/index_tab",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z052",
+      "label": "QMK · generic_panda/panda65_01",
+      "locator": "generic_panda/panda65_01",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z053",
+      "label": "QMK · edi/hardlight/mk1",
+      "locator": "edi/hardlight/mk1",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z054",
+      "label": "QMK · moon",
+      "locator": "moon",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z055",
+      "label": "QMK · herevoland/buff75",
+      "locator": "herevoland/buff75",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z056",
+      "label": "QMK · fluorite",
+      "locator": "fluorite",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z057",
+      "label": "QMK · xw60",
+      "locator": "xw60",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z058",
+      "label": "QMK · handwired/yodadistro/macro",
+      "locator": "handwired/yodadistro/macro",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z059",
+      "label": "QMK · mechlovin/zed1800/zepsody",
+      "locator": "mechlovin/zed1800/zepsody",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z060",
+      "label": "QMK · handwired/scottokeebs/scottomacrodeck",
+      "locator": "handwired/scottokeebs/scottomacrodeck",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "Z061",
+      "label": "VIA · gizmo_engineering/gk6.json",
+      "locator": "gizmo_engineering/gk6.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z062",
+      "label": "VIA · lm_keyboard/lm60n/lm60n.json",
+      "locator": "lm_keyboard/lm60n/lm60n.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z063",
+      "label": "VIA · fearherbs1/blue_team_pad/blue_team_pad.json",
+      "locator": "fearherbs1/blue_team_pad/blue_team_pad.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z064",
+      "label": "VIA · redox/redox.json",
+      "locator": "redox/redox.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z065",
+      "label": "VIA · compound/compound.json",
+      "locator": "compound/compound.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z066",
+      "label": "VIA · sakura_workshop/fuji75/fuji75_hotswap.json",
+      "locator": "sakura_workshop/fuji75/fuji75_hotswap.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z067",
+      "label": "VIA · nightly_boards/n60s.json",
+      "locator": "nightly_boards/n60s.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z068",
+      "label": "VIA · kapcave/paladinpad/paladinpad.json",
+      "locator": "kapcave/paladinpad/paladinpad.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z069",
+      "label": "VIA · satt/vision/satt_vision.json",
+      "locator": "satt/vision/satt_vision.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z070",
+      "label": "VIA · stello65/stello65_beta.json",
+      "locator": "stello65/stello65_beta.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z071",
+      "label": "VIA · pjb/eros.json",
+      "locator": "pjb/eros.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z072",
+      "label": "VIA · montsinger/rebound/rebound-rev4.json",
+      "locator": "montsinger/rebound/rebound-rev4.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z073",
+      "label": "VIA · sofle_pico/sofle_pico.json",
+      "locator": "sofle_pico/sofle_pico.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z074",
+      "label": "VIA · swiss/swiss.json",
+      "locator": "swiss/swiss.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z075",
+      "label": "VIA · crin/crin.json",
+      "locator": "crin/crin.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z076",
+      "label": "VIA · cherrybstudio/cb1800/cb1800.json",
+      "locator": "cherrybstudio/cb1800/cb1800.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z077",
+      "label": "VIA · techkeys/sixkeyboard/sixkeyboard.json",
+      "locator": "techkeys/sixkeyboard/sixkeyboard.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z078",
+      "label": "VIA · acekeyboard/titan60/titan60.json",
+      "locator": "acekeyboard/titan60/titan60.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z079",
+      "label": "VIA · snappypad/v1_3x4/via.json",
+      "locator": "snappypad/v1_3x4/via.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z080",
+      "label": "VIA · maplecomputing/jnao.json",
+      "locator": "maplecomputing/jnao.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z081",
+      "label": "VIA · latin64ble/latin64ble.json",
+      "locator": "latin64ble/latin64ble.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z082",
+      "label": "VIA · anomalykb/a65i/a65i.json",
+      "locator": "anomalykb/a65i/a65i.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z083",
+      "label": "VIA · rpiguy9907/Southpaw66/Southpaw66.json",
+      "locator": "rpiguy9907/Southpaw66/Southpaw66.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z084",
+      "label": "VIA · gon/nerdtkl.json",
+      "locator": "gon/nerdtkl.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z085",
+      "label": "VIA · deng/thirty/thirty.json",
+      "locator": "deng/thirty/thirty.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z086",
+      "label": "VIA · drewkeys/soy20/soy20.json",
+      "locator": "drewkeys/soy20/soy20.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z087",
+      "label": "VIA · mikeneko65/mikeneko65_rev1.json",
+      "locator": "mikeneko65/mikeneko65_rev1.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z088",
+      "label": "VIA · tg67/tg67.json",
+      "locator": "tg67/tg67.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z089",
+      "label": "VIA · star75/star75.json",
+      "locator": "star75/star75.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z090",
+      "label": "VIA · odelia/odelia.json",
+      "locator": "odelia/odelia.json",
+      "source": "via",
+      "split": "external"
+    },
+    {
+      "id": "Z091",
+      "label": "ZMK · lotus58",
+      "locator": "lotus58",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z092",
+      "label": "ZMK · knob_goblin",
+      "locator": "knob_goblin",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z093",
+      "label": "ZMK · snap",
+      "locator": "snap",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z094",
+      "label": "ZMK · microdox",
+      "locator": "microdox",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z095",
+      "label": "ZMK · corne",
+      "locator": "corne",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z096",
+      "label": "ZMK · reviung34",
+      "locator": "reviung34",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z097",
+      "label": "ZMK · quefrency",
+      "locator": "quefrency",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z098",
+      "label": "ZMK · jorne",
+      "locator": "jorne",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z099",
+      "label": "ZMK · bfo9000",
+      "locator": "bfo9000",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "Z100",
+      "label": "ZMK · ergodash",
+      "locator": "ergodash",
+      "source": "zmk",
+      "split": "external"
+    },
+    {
+      "id": "X01",
+      "label": "CSC LUMI-G",
+      "source": "html",
+      "split": "external",
+      "locator": "https://docs.lumi-supercomputer.eu/hardware/lumig/"
+    },
+    {
+      "id": "X02",
+      "label": "JSC JUPITER",
+      "source": "html",
+      "split": "external",
+      "locator": "https://apps.fz-juelich.de/jsc/hps/jupiter/configuration.html"
+    },
+    {
+      "id": "X03",
+      "label": "TACC Vista",
+      "source": "html",
+      "split": "external",
+      "locator": "https://docs.tacc.utexas.edu/hpc/vista/system/"
+    },
+    {
+      "id": "X04",
+      "label": "BSC MareNostrum 5",
+      "source": "html",
+      "split": "external",
+      "locator": "https://res2.bsc.es/en/about-res/nodes/marenostrum-5-bsc"
+    },
+    {
+      "id": "X05",
+      "label": "ALCF Polaris",
+      "source": "html",
+      "split": "external",
+      "locator": "https://docs.alcf.anl.gov/polaris/"
+    },
+    {
+      "id": "X06",
+      "label": "Cambridge Dawn",
+      "source": "html",
+      "split": "external",
+      "locator": "https://docs.hpc.cam.ac.uk/user-guide/pvc.html"
+    },
+    {
+      "id": "X07",
+      "label": "TSUBAME 4.0",
+      "source": "html",
+      "split": "external",
+      "locator": "https://www.t4.cii.isct.ac.jp/docs/handbook.en/"
+    },
+    {
+      "id": "X08",
+      "label": "Meta RSC",
+      "source": "html",
+      "split": "external",
+      "locator": "https://ai.meta.com/blog/ai-rsc/"
+    },
+    {
+      "id": "X09",
+      "label": "Microsoft Azure AI",
+      "source": "html",
+      "split": "external",
+      "locator": "https://news.microsoft.com/source/features/ai/openai-azure-supercomputer/"
+    },
+    {
+      "id": "X10",
+      "label": "Cerebras Andromeda",
+      "source": "html",
+      "split": "external",
+      "locator": "https://www.cerebras.ai/press-release/cerebras-unveils-andromeda-a-13.5-million-core-ai-supercomputer-that-delivers-near-perfect-linear-scaling-for-large-language-models"
+    },
+    {
+      "id": "X11",
+      "label": "NVIDIA Selene",
+      "source": "html",
+      "split": "external",
+      "locator": "https://developer.nvidia.com/blog/?p=33929"
+    },
+    {
+      "id": "X12",
+      "label": "Fire-Flyer 2",
+      "source": "html",
+      "split": "external",
+      "locator": "https://arxiv.org/html/2408.14158v1"
+    },
+    {
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD110DSR0&p_File_Name=RD110DSR3-GB300.pdf&p_enDocType=Application+Notes",
+      "label": "Schneider Electric RD110",
+      "id": "P01",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD112DS&p_enDocType=Other+technical+guide",
+      "label": "Schneider Electric RD112",
+      "id": "P02",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD113DS&p_File_Name=RD113DSR1-VR.pdf&p_enDocType=Application+Notes",
+      "label": "Schneider Electric RD113",
+      "id": "P03",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD121DS&p_enDocType=Application+Notes",
+      "label": "Schneider Electric RD121",
+      "id": "P04",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://www.vertiv.com/49b5c7/globalassets/documents/ai-hub-reference-design/vertiv-360ai-reference-design-002.pdf",
+      "label": "Vertiv 360AI 002",
+      "id": "P05",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://www.vertiv.com/49e8a5/globalassets/documents/ai-hub-reference-design/vertiv-360ai-reference-design-003.pdf",
+      "label": "Vertiv 360AI 003",
+      "id": "P06",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://www.vertiv.com/49ce19/globalassets/documents/ai-hub-reference-design/vertiv-360ai-reference-design-014.pdf",
+      "label": "Vertiv 360AI 014",
+      "id": "P07",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://www.vertiv.com/48ebcf/globalassets/documents/brochures/vertiv-360ai-reference-design-022.pdf",
+      "label": "Vertiv 360AI 022",
+      "id": "P08",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://www.vertiv.com/4986e3/globalassets/documents/brochures/vertiv-reference-design-027-ds-en-na-2025-sl-80148-web.pdf",
+      "label": "Vertiv 360AI 027",
+      "id": "P09",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://www.vertiv.com/493c2f/globalassets/campaigns/ai-hub/vertiv-reference-design-029-ds-en-na-sl-80247-web.pdf",
+      "label": "Vertiv 360AI 029",
+      "id": "P10",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://www.vertiv.com/4939b8/globalassets/campaigns/ai-hub/vertiv-reference-design-030-ds-en-na-sl-80248-web.pdf",
+      "label": "Vertiv 360AI 030",
+      "id": "P11",
+      "split": "external",
+      "source": "pdf"
+    },
+    {
+      "locator": "https://www.vertiv.com/4ad7d2/globalassets/shared/ai-ready-_new_nvidia_r5---18l1200f-1.pdf",
+      "label": "Vertiv 360AI 18L1200F",
+      "id": "P12",
+      "split": "external",
+      "source": "pdf"
+    }
+  ]
+}

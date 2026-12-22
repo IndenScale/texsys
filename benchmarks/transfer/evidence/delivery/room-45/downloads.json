@@ -1,0 +1,46 @@
+{
+  "decisions": "sha256:a87207c6d1db2dba2dfaf831dee69fa1efaf48293137573ca1abebd0de711f8d",
+  "format": "texsys.review.replay/1",
+  "index": "sha256:4aa53bca7800f46af8cf358f558d53ae4f80c187c1368a7febafbdf91115077e",
+  "input": "sha256:2289987047b34ec69e661c9db954eb5f8a15ffd3ca8e87fcfb0fabf1f21bf97e",
+  "mode": "downloads",
+  "outcomes": {
+    "fail": 16,
+    "indeterminate": 3,
+    "pass": 9
+  },
+  "program": {
+    "export_index.py": "sha256:2eb0d3469315b154538cdde4faab153e2a7b0c9931e95a05319a58c8f0870b5b",
+    "review_batch.py": "sha256:57f66be7d62b5b3847c96e1b2247095efed73c1fd2d40bdc349b67e55797d4ae",
+    "review_export.py": "sha256:e4d4354ba6772fa14abda3f1f1fbbe5bb0274da98cff119e9293e3e7aacc6ee9"
+  },
+  "records": 28,
+  "rejected": {
+    "boolean": 25,
+    "certificate": 25,
+    "claim": 25,
+    "engine": 28,
+    "fabricated": 3,
+    "library": 28,
+    "merit": 25,
+    "missing_check": 25,
+    "observed": 25,
+    "physical_mapping": 25,
+    "plan": 25,
+    "raw": 28,
+    "reward": 25,
+    "self_report": 28,
+    "source_label": 28,
+    "source_location": 28,
+    "syntax_or_size": 5,
+    "unresolved": 3,
+    "wrong_role": 25
+  },
+  "resubmitted": {
+    "error": 25,
+    "fail": 75,
+    "indeterminate": 50,
+    "no_contract": 3,
+    "pass": 25
+  }
+}

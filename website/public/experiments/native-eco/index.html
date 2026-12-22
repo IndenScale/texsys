@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2237">
+<title>AIDC 原生扩容实算回放（135 → 180 kW）— TexSys</title>
+<meta name="description" content="T04 五状态原生工程变更实算回放：135 kW 基线、180 kW 扩容五项违规、仅增支路压降超限、联合修复通过与缺型号无法判定。">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f4f6f7;--paper:white;--ink:#10263b;--muted:#4a6173;--line:#cbd7e0;--blue:#075abc;--tint:#e6f1ff;--pass:#007354;--fail:#b03219;--unknown:#875100;--mono:"SFMono-Regular",Consolas,Menlo,monospace}
+:root[data-theme=dark]{color-scheme:dark;--bg:#091724;--paper:#102438;--ink:#edf4fa;--muted:#b1c5d5;--line:#334b60;--blue:#83c5ff;--tint:#1b3b59;--pass:#63e6b7;--fail:#ff9b84;--unknown:#ffcf6a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1248px;padding:0 36px 30px;margin:auto}
+header,.row,.controls,header div,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:680;letter-spacing:-.9px}
+.brand svg{color:var(--blue)}
+.kicker,small,.muted,footer,summary{color:var(--muted)}
+.kicker,.caps{font:12px/1.4 var(--mono);letter-spacing:.055em}
+.kicker{padding-left:16px;border-left:1px solid var(--line);margin-left:6px}
+button,summary{cursor:pointer}
+button{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:9px 13px;color:var(--ink);font:inherit;font-size:14px;font-weight:550;line-height:20px}
+button:hover,summary:hover{color:var(--blue);background:var(--tint)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+h1{margin:26px 0 2px;font-size:clamp(30px,3.6vw,50px);line-height:1.23;letter-spacing:-.04em}
+h1 strong{color:var(--blue);font-weight:inherit}
+p{margin:0}
+.intro{margin:8px 0 22px;color:var(--muted);font-size:16px}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px 8px 0 0}
+nav button{border:0;border-radius:0;color:var(--muted);font-size:16px;padding:15px 0;display:flex;align-items:center;justify-content:center;gap:11px}
+nav button:first-child{border-radius:7px 0 0}nav button:last-child{border-radius:0 7px 0 0}
+nav button[aria-pressed=true]{background:var(--tint);color:var(--blue);box-shadow:inset 0 -3px var(--blue)}
+nav b{font:13px var(--mono)}
+.board{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;overflow:hidden}
+.grid{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(356px,1fr)}
+figure{background:#0d2237;color:#f4f7fa;margin:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+figure svg{display:block;width:100%;height:auto}
+figcaption,.legend{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:17px 24px;font-size:14px;line-height:1.6;color:#c4d5e4}
+.legend{padding-bottom:4px;color:#e9f2fa}
+figcaption{padding-top:5px;flex-wrap:wrap}
+figcaption span{font-family:var(--mono);font-size:13px}
+aside{padding:24px 26px 16px;display:flex;flex-direction:column;justify-content:center}
+.status{font-size:14px;font-weight:650}
+h2{font-size:clamp(19px,1.72vw,24px);line-height:1.4;margin:8px 0 6px;letter-spacing:-.025em}
+aside p{font-size:15px;line-height:1.65;min-height:3.3em;color:var(--muted)}
+dl{margin:12px 0 0}
+dl div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+dt{font-size:14px}
+dt small{display:block;font-size:12px}
+dd{font:600 23px var(--mono);margin:0}
+dd span{font:13px var(--mono);color:var(--muted)}
+.pass{color:var(--pass)}.fail{color:var(--fail)}.indeterminate{color:var(--unknown)}
+.foot{padding:14px 22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.foot strong{color:var(--ink)}
+details{margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:7px;font-size:14px}
+summary{padding:12px 18px;color:var(--ink);font-weight:550}
+#record{padding:0 18px 18px;line-height:1.9;overflow-wrap:anywhere}
+code{font:13px var(--mono)}
+footer{font-size:13px;align-items:flex-start}
+footer p{max-width:78ch}
+@media(max-width:960px){main{padding:0 22px 22px}.grid{grid-template-columns:minmax(0,1.25fr) minmax(318px,1fr)}aside{padding:16px 18px}aside p{min-height:4.95em}figcaption,.legend{padding-left:15px;padding-right:15px}figcaption span{font-size:11px}dd{font-size:20px}}
+@media(max-width:760px){.grid{display:flex;flex-direction:column}main{padding:0 14px 22px}.kicker{display:none}header{padding:13px 0}.brand{font-size:19px}.brand svg{width:24px}.controls{gap:6px}button{padding:9px 10px;font-size:13px}h1{font-size:clamp(25px,6.8vw,36px);margin:19px 0 0}.intro{font-size:14px;margin:8px 0 15px}nav button{font-size:13px;gap:4px;padding:8px 0;flex-direction:column}nav b{font-size:11px}aside{padding:15px}.legend,figcaption{font-size:12px;padding:9px 12px;gap:3px}.legend .caps{font-size:10px}figcaption span{font-size:10px}aside p{min-height:3.3em;font-size:14px}dl div{padding:7px 0}dt small{display:inline;margin-left:8px}dd{font-size:18px}.foot{padding:12px 14px;font-size:13px}footer{flex-direction:column}.row{gap:6px}}
+@media(max-width:390px){dt small{display:block;margin-left:0}nav button{font-size:12px}.legend .caps{display:none}aside p{min-height:4.95em}.brand{gap:5px}button{padding:8px}figcaption span{font-size:9px}}
+
+
+.film-section{margin:16px 0;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+.film-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.film-head h2{margin:0;font-size:18px}
+.film-section video{display:block;width:100%;max-height:540px;background:#0d2237;border-radius:6px;border:1px solid var(--line)}
+.film-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.film-links a{color:var(--blue);text-decoration:none}
+.film-links a:hover{text-decoration:underline}
+footer a{color:var(--blue);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 24V4h6l6 11 6-11h6v20h-6V14l-6 11-6-11v10Z" fill="currentColor"/></svg>
+      <span>TexSys</span>
+      <span class="kicker">T04 原生工程变更实算回放</span>
+    </div>
+    <div class="controls">
+      <button type="button" id="toggle-play" aria-pressed="false">自动播放</button>
+      <button type="button" id="toggle-theme" aria-pressed="false">深色视图</button>
+    </div>
+  </header>
+
+  <h1>单柜升至 <strong>180 kW</strong>，跨专业约束怎样传导？</h1>
+  <p class="intro">五份原生设计由同一锁定裁判复算（T04 full 模式 · 2 机柜 Pod 算例）。可切换阶段查看几何、液冷与母线压降，或展开完整摘要与影片。</p>
+
+  <nav aria-label="设计阶段切换"><button type="button" data-stage="baseline" aria-pressed="true"><b class="caps">01</b><span>原设计</span></button><button type="button" data-stage="upgrade" aria-pressed="false"><b class="caps">02</b><span>扩容</span></button><button type="button" data-stage="partial" aria-pressed="false"><b class="caps">03</b><span>增支路</span></button><button type="button" data-stage="repaired" aria-pressed="false"><b class="caps">04</b><span>联合修复</span></button><button type="button" data-stage="missing" aria-pressed="false"><b class="caps">05</b><span>缺型号</span></button></nav>
+
+  <section class="board" aria-labelledby="stage-title">
+    <div class="grid">
+      <figure>
+        <div class="legend">
+          <span class="caps">CO-SIM / FRC · TRC · EEO</span>
+          <span>正常：蓝/金 · 超限：红 · 未知：琥珀</span>
+        </div>
+        <div id="stage-svg"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" font-family="Menlo,DejaVu Sans Mono,monospace" role="img" aria-label="两台液冷机柜的馈线与供回液支路示意">
+    <rect width="760" height="410" fill="#0d2237"/>
+    <path d="M0 0v410 M0 0h760M24 0v410 M0 24h760M48 0v410 M0 48h760M72 0v410 M0 72h760M96 0v410 M0 96h760M120 0v410 M0 120h760M144 0v410 M0 144h760M168 0v410 M0 168h760M192 0v410 M0 192h760M216 0v410 M0 216h760M240 0v410 M0 240h760M264 0v410 M0 264h760M288 0v410 M0 288h760M312 0v410 M0 312h760M336 0v410 M0 336h760M360 0v410 M0 360h760M384 0v410 M0 384h760M408 0v410 M0 408h760M432 0v410 M0 432h760M456 0v410 M0 456h760M480 0v410 M0 480h760M504 0v410 M0 504h760M528 0v410 M0 528h760M552 0v410 M0 552h760M576 0v410 M0 576h760M600 0v410 M0 600h760M624 0v410 M0 624h760M648 0v410 M0 648h760M672 0v410 M0 672h760M696 0v410 M0 696h760M720 0v410 M0 720h760M744 0v410 M0 744h760M768 0v410 M0 768h760" fill="none" stroke="#1c354e" opacity=".62"/>
+    <text x="29" y="42" font-size="14" fill="#fdd18d" text-anchor="start">DC-BUS-1</text><path d="M76 66H690" fill="none" stroke="#fdd18d" stroke-width="5" /><path d="M76 66H690" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-dasharray="4 40" stroke-dashoffset="0" opacity=".78"/>
+    <text x="724" y="42" font-size="15" fill="#fdd18d" text-anchor="end">1.106 %</text>
+    <path d="M76 348H690" fill="none" stroke="#52dafa" stroke-width="5" /><path d="M76 348H690" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-dasharray="4 40" stroke-dashoffset="0" opacity=".78"/><path d="M76 363H690" fill="none" stroke="#9284ef" stroke-width="3" />
+    <text x="28" y="392" font-size="14" fill="#52dafa" text-anchor="start">HDR-N  /  Ø 200 mm</text>
+    <text x="729" y="392" font-size="14" fill="#aec2d7" text-anchor="end">SUPPLY   /   RETURN</text>
+    <g transform="translate(150 0)"><text x="89" y="42" font-size="16" fill="#ffffff" text-anchor="middle">SU1-RK01</text>
+      <path d="M89 66V100" fill="none" stroke="#fdd18d" stroke-width="4" /><circle cx="89" cy="66" r="5" fill="#fdd18d"/>
+      <rect x="14" y="93" width="148" height="233" fill="#0a1e32" stroke="#7395b3" stroke-width="1.5"/>
+      <text x="88" y="112" font-size="15" fill="#ffffff" text-anchor="middle">135 kW</text>
+      <path d="M8 124H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="120.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 124h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="124" r="1.65" fill="#52dafa"/><path d="M8 134H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="130.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 134h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="134" r="1.65" fill="#52dafa"/><path d="M8 144H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="140.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 144h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="144" r="1.65" fill="#52dafa"/><path d="M8 154H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="150.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 154h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="154" r="1.65" fill="#52dafa"/><path d="M8 164H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="160.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 164h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="164" r="1.65" fill="#52dafa"/><path d="M8 174H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="170.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 174h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="174" r="1.65" fill="#52dafa"/><path d="M8 184H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="180.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 184h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="184" r="1.65" fill="#52dafa"/><path d="M8 194H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="190.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 194h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="194" r="1.65" fill="#52dafa"/><path d="M8 204H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="200.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 204h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="204" r="1.65" fill="#52dafa"/><path d="M8 214H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="210.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 214h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="214" r="1.65" fill="#52dafa"/><path d="M8 224H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="220.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 224h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="224" r="1.65" fill="#52dafa"/><path d="M8 234H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="230.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 234h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="234" r="1.65" fill="#52dafa"/><path d="M8 244H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="240.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 244h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="244" r="1.65" fill="#52dafa"/><path d="M8 254H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="250.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 254h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="254" r="1.65" fill="#52dafa"/><path d="M8 264H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="260.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 264h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="264" r="1.65" fill="#52dafa"/><path d="M8 274H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="270.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 274h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="274" r="1.65" fill="#52dafa"/><path d="M8 284H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="280.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 284h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="284" r="1.65" fill="#52dafa"/><path d="M8 294H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="290.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 294h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="294" r="1.65" fill="#52dafa"/><path d="M8 348V120" fill="none" stroke="#52dafa" stroke-width="4" /><path d="M8 348V120" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-dasharray="4 40" stroke-dashoffset="0" opacity=".78"/><path d="M170 120V363" fill="none" stroke="#9284ef" stroke-width="3" />
+      <circle cx="8" cy="348" r="5" fill="#52dafa"/><circle cx="170" cy="363" r="4" fill="#9284ef"/>
+      <text x="88" y="318" font-size="14" fill="#52dafa" text-anchor="middle">18 x ORV3-BMQC</text>
+    </g><g transform="translate(433 0)"><text x="89" y="42" font-size="16" fill="#ffffff" text-anchor="middle">SU1-RK02</text>
+      <path d="M89 66V100" fill="none" stroke="#fdd18d" stroke-width="4" /><circle cx="89" cy="66" r="5" fill="#fdd18d"/>
+      <rect x="14" y="93" width="148" height="233" fill="#0a1e32" stroke="#7395b3" stroke-width="1.5"/>
+      <text x="88" y="112" font-size="15" fill="#ffffff" text-anchor="middle">135 kW</text>
+      <path d="M8 124H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="120.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 124h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="124" r="1.65" fill="#52dafa"/><path d="M8 134H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="130.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 134h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="134" r="1.65" fill="#52dafa"/><path d="M8 144H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="140.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 144h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="144" r="1.65" fill="#52dafa"/><path d="M8 154H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="150.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 154h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="154" r="1.65" fill="#52dafa"/><path d="M8 164H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="160.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 164h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="164" r="1.65" fill="#52dafa"/><path d="M8 174H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="170.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 174h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="174" r="1.65" fill="#52dafa"/><path d="M8 184H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="180.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 184h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="184" r="1.65" fill="#52dafa"/><path d="M8 194H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="190.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 194h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="194" r="1.65" fill="#52dafa"/><path d="M8 204H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="200.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 204h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="204" r="1.65" fill="#52dafa"/><path d="M8 214H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="210.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 214h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="214" r="1.65" fill="#52dafa"/><path d="M8 224H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="220.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 224h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="224" r="1.65" fill="#52dafa"/><path d="M8 234H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="230.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 234h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="234" r="1.65" fill="#52dafa"/><path d="M8 244H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="240.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 244h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="244" r="1.65" fill="#52dafa"/><path d="M8 254H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="250.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 254h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="254" r="1.65" fill="#52dafa"/><path d="M8 264H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="260.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 264h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="264" r="1.65" fill="#52dafa"/><path d="M8 274H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="270.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 274h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="274" r="1.65" fill="#52dafa"/><path d="M8 284H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="280.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 284h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="284" r="1.65" fill="#52dafa"/><path d="M8 294H170" stroke="#52dafa" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="290.3" width="128" height="7.4" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 294h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="294" r="1.65" fill="#52dafa"/><path d="M8 348V120" fill="none" stroke="#52dafa" stroke-width="4" /><path d="M8 348V120" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-dasharray="4 40" stroke-dashoffset="0" opacity=".78"/><path d="M170 120V363" fill="none" stroke="#9284ef" stroke-width="3" />
+      <circle cx="8" cy="348" r="5" fill="#52dafa"/><circle cx="170" cy="363" r="4" fill="#9284ef"/>
+      <text x="88" y="318" font-size="14" fill="#52dafa" text-anchor="middle">18 x ORV3-BMQC</text>
+    </g>
+    <g fill="#0d2237" stroke-width="2"><circle cx="76" cy="66" r="12" stroke="#fdd18d"/><circle cx="76" cy="348" r="12" stroke="#52dafa"/></g>
+    <path d="M69 66h14m-7 -7v14" fill="none" stroke="#fdd18d" stroke-width="2" /><path d="M71 341l11 7 -11 7z" fill="none" stroke="#52dafa" stroke-width="2" />
+    <path d="M690 60v12" fill="none" stroke="#fdd18d" stroke-width="3" /><path d="M690 341v14" fill="none" stroke="#52dafa" stroke-width="3" /><path d="M690 357v12" fill="none" stroke="#9284ef" stroke-width="3" />
+  </svg></div>
+        <figcaption>
+          <span id="stage-cap-left">nvidia-gb300-nvl72-rack × 2 · vertiv-liebert-xdu1350-cdu</span>
+          <span id="stage-cap-right">HDR-N 压损 12.21 kPa · sha256:ae2d5ef6e6</span>
+        </figcaption>
+      </figure>
+      <aside>
+        <div id="stage-status" class="status pass">通过</div>
+        <h2 id="stage-title">两台机柜，每柜 135 kW</h2>
+        <p id="stage-note">每柜 18 条支路。先确认液冷需求和母线压降都在限值内。</p>
+        <dl id="stage-metrics"><div><dt>单支路所需流量<small>上限 9</small></dt><dd class="">8.48 <span>L/min</span></dd></div><div><dt>单柜液冷热缺口<small>目标 0</small></dt><dd class="">0.00 <span>kW</span></dd></div><div><dt>母线压降<small>上限 2.5%</small></dt><dd class="">1.106 <span>%</span></dd></div><div><dt>馈线电流<small>额定 4000</small></dt><dd class="">3159.9 <span>A</span></dd></div></dl>
+      </aside>
+    </div>
+    <div class="foot" id="stage-foot">已查规则全部通过（0 项违例，0 项未决）。<strong>边界：</strong>独立解析校核确认计算电流 3159.9 A 未超过额定载流量 4000 A。</div>
+  </section>
+
+  <section class="film-section" aria-labelledby="film-heading">
+    <div class="film-head">
+      <h2 id="film-heading">五阶段连续演进影片（实算绘图渲染）</h2>
+      <small>1280×720 · H.264 · 与上方交互板共用同一份 cases.json 与矢量图逻辑</small>
+    </div>
+    <video controls preload="metadata" poster="./poster.png">
+      <source src="./native-eco.mp4" type="video/mp4">
+      当前浏览器不支持内嵌 MP4 播放，可点击下方链接下载观看。
+    </video>
+    <div class="film-links">
+      <a href="./native-eco.mp4" download>下载演示影片（MP4）</a>
+      <a href="./cases.json" download>下载实算数据（cases.json）</a>
+      <a href="/texsys/">查看 TexSys 产品页</a>
+      <a href="/docs/quick-start/">本地重跑指南</a>
+    </div>
+  </section>
+
+  <details>
+    <summary>展开五阶段输入修订、变更列表、违例对象与独立校核证据</summary>
+    <div id="record"><p><strong>任务来源：</strong><code>t04-s2-density-upgrade-eco</code>（模式 <code>full</code>）· 覆盖统计：预期违例 6 项，漏检 0 项，意外违例 0 项，未决算例 1 份（2 项），现场漏报率：未知（<code>null</code>）。</p>
+    <p><strong>基线源：</strong><code>examples/aidc-judge-benchmarks/s2-10mw-liquid-superpod/src/derived-design.json</code>（<code>sha256:52bdde4419509c3995145b55a956016dcc1b77e5cc4c56d20c5d264395e12d06</code>）<br>
+    <strong>扩容源：</strong><code>benchmarks/harbor/tasks/t04-s2-density-upgrade-eco/environment/workspace/src/derived-design.json</code>（<code>sha256:58b95d94f14f2a24fe2168690f90dec613555bafa758965b4343e0f7dc35eb46</code>）<br>
+    <strong>裁判摘要：</strong><code>sha256:2136426cc200bf841f5af7cf3e7fbfe8ac862855f828be54e18b1a404288f005</code> · <strong>PDK 锁：</strong><code>examples/nvidia-gb300-ai-factory/texsys.lock</code>（<code>sha256:f3366ef604572b1d5c98aa070bbdb6708f6f8fb3eed1b49512eb7fb738e1ad76</code>）</p>
+    <p><strong>锁定工程闭包（15 包）：</strong><code>aidc-vendor-pdk=sha256:e0b36f0c96db…</code> · <code>architecture=sha256:1e3366c533e4…</code> · <code>bom=sha256:228ea296e39f…</code> · <code>controls=sha256:3f7370887db9…</code> · <code>datacenter=sha256:2de0ba253e10…</code> · <code>diagram=sha256:bf7cfc6d0974…</code> · <code>domain-rc=sha256:7c95cf826be7…</code> · <code>electrical=sha256:bcb21ea2872c…</code> · <code>fire-protection=sha256:37e21361934e…</code> · <code>hvac=sha256:f0d1929f556a…</code> · <code>hvac-equipment=sha256:df4f5c3775fe…</code> · <code>ocp-pdk=sha256:9ee56053468a…</code> · <code>plumbing=sha256:aee57efac611…</code> · <code>spatial=sha256:acf7bd01d409…</code> · <code>structure=sha256:519a775c28cd…</code></p>
+    <p><strong>本地复跑命令：</strong><code>uv run --locked tools/run_native_eco.py --output build/native-eco/cases.json</code></p>
+    <div style="margin:12px 0;padding:12px 0;border-top:1px solid var(--line)">
+        <p><strong>baseline</strong> · 判定 <code>pass</code> · 馈线电流校核 <code>未超载</code></p>
+        <p>输入摘要：<code>sha256:ae2d5ef6e62e2b3067bec41ad6330de785134e69e18231548a23ac7e2a261374</code><br>派生摘要：<code>sha256:8250038ed27e144ae8d8262a7eb6e935d787beabefbbb49ce4fab89c58c802cd</code></p>
+        <p>相对上一阶段变更：—（基准输入）</p>
+        <p>硬门禁违例（0）：无</p>
+        <p>未决阻断（0）：无</p>
+      </div><div style="margin:12px 0;padding:12px 0;border-top:1px solid var(--line)">
+        <p><strong>upgrade</strong> · 判定 <code>fail</code> · 馈线电流校核 <code>超载（未入硬门禁）</code></p>
+        <p>输入摘要：<code>sha256:c6f5ce876f8a34b0171b909cd0f885aa54b278f40699b76e6a23ef3a52126b23</code><br>派生摘要：<code>sha256:cabdccde8663971f1c6d92f8909348b2dbbceb5ba87e8f8cd1126c35bb095cb1</code></p>
+        <p>相对上一阶段变更：<code>SU1-RK01.power_kw: 135 → 180</code><br><code>SU1-RK02.power_kw: 135 → 180</code><br><code>HDR-N.diameter_mm: 200 → 80</code><br><code>DC-BUS-1.r_ohm: 0.0018 → 0.004</code><br><code>DC-BUS-1.ampacity_a: 4000 → 3800</code><br><code>POD1-DC.p_kw: 2500 → 3600</code></p>
+        <p>硬门禁违例（5）：<code>FRC-COUPLER-BRANCH-001</code> @ <code>SU1-RK01-MANIFOLD</code><br><code>FRC-COUPLER-BRANCH-001</code> @ <code>SU1-RK02-MANIFOLD</code><br><code>TRC-ENERGY-BALANCE-001</code> @ <code>SU1-RK01-BAL</code><br><code>TRC-ENERGY-BALANCE-001</code> @ <code>SU1-RK02-BAL</code><br><code>RULE-PROFILE-MAX_BUSWAY_VDROP_PCT</code> @ <code>electrical_network.max_vdrop_pct</code></p>
+        <p>未决阻断（0）：无</p>
+      </div><div style="margin:12px 0;padding:12px 0;border-top:1px solid var(--line)">
+        <p><strong>partial</strong> · 判定 <code>fail</code> · 馈线电流校核 <code>超载（未入硬门禁）</code></p>
+        <p>输入摘要：<code>sha256:db28424d1febb1ce5fdeb27f36b608aacca0f50f3634451497c9528ffa2fbb5f</code><br>派生摘要：<code>sha256:607bf75a940da344fe90da971dc6ad278ff5009ed823371d793df34870e2334d</code></p>
+        <p>相对上一阶段变更：<code>SU1-RK01.branch_count: 18 → 24</code><br><code>SU1-RK02.branch_count: 18 → 24</code></p>
+        <p>硬门禁违例（1）：<code>RULE-PROFILE-MAX_BUSWAY_VDROP_PCT</code> @ <code>electrical_network.max_vdrop_pct</code></p>
+        <p>未决阻断（0）：无</p>
+      </div><div style="margin:12px 0;padding:12px 0;border-top:1px solid var(--line)">
+        <p><strong>repaired</strong> · 判定 <code>pass</code> · 馈线电流校核 <code>未超载</code></p>
+        <p>输入摘要：<code>sha256:204155b2bbc1bdbe210786360b89041baff46412fea3b0b845c86485468e34f4</code><br>派生摘要：<code>sha256:0d7a686f8130b7046ea3a899b572c8c042bb4327c7322d49c612ff3c7af33d7c</code></p>
+        <p>相对上一阶段变更：<code>HDR-N.diameter_mm: 80 → 200</code><br><code>DC-BUS-1.r_ohm: 0.004 → 0.0012</code><br><code>DC-BUS-1.ampacity_a: 3800 → 5500</code></p>
+        <p>硬门禁违例（0）：无</p>
+        <p>未决阻断（0）：无</p>
+      </div><div style="margin:12px 0;padding:12px 0;border-top:1px solid var(--line)">
+        <p><strong>missing</strong> · 判定 <code>indeterminate</code> · 馈线电流校核 <code>未超载</code></p>
+        <p>输入摘要：<code>sha256:0d864c9937846691c0b7965e220ad8f57d5a19d98c6d4668c1189eab8bc64910</code><br>派生摘要：<code>sha256:16742f4efaab26e65f0d97dae3ec03171a220641d4598105a5de09b9ce9e4364</code></p>
+        <p>相对上一阶段变更：<code>SU1-RK01.coupler_family: orv3-bmqc → null</code></p>
+        <p>硬门禁违例（0）：无</p>
+        <p>未决阻断（2）：<code>unknown-coupler-family</code> @ <code>SU1-RK01-MANIFOLD</code><br><code>missing-frc-heat-export</code> @ <code>SU1-RK01-BAL</code></p>
+      </div></div>
+  </details>
+
+  <footer>
+    <p>研究案例边界：展示数据全部来自 <code>tools/run_native_eco.py</code> 对 T04 隔离副本的实算结果，其中参考物性与快接头流限（9.0 L/min）为基准模型假设，不替代现场实测校准或正式工程签核。</p>
+    <div class="row">
+      <a href="/">Movement 首页</a>
+      <a href="/texsys/">TexSys</a>
+      <a href="/lab/pipe-change/">历史设施水实验</a>
+    </div>
+  </footer>
+</main>
+
+<script type="application/json" id="eco-data">{"kind":"texsys-native-eco","schema_version":1,"task":"t04-s2-density-upgrade-eco","mode":"full","baseline_source":"examples/aidc-judge-benchmarks/s2-10mw-liquid-superpod/src/derived-design.json","upgrade_source":"benchmarks/harbor/tasks/t04-s2-density-upgrade-eco/environment/workspace/src/derived-design.json","provenance":{"baseline_file_digest":"sha256:52bdde4419509c3995145b55a956016dcc1b77e5cc4c56d20c5d264395e12d06","grader_spec_digest":"sha256:87a7a5b5b4bee91a1e22732422dce856200d8388b7be4a00e234bf44f8f9c2fa","judge_engine_digest":"sha256:2136426cc200bf841f5af7cf3e7fbfe8ac862855f828be54e18b1a404288f005","locked_packages":{"aidc-vendor-pdk":"sha256:e0b36f0c96db959ff50591a2314254d20f8bce59dc88473914b41bdcbdad2dc8","architecture":"sha256:1e3366c533e422c521bf8418bbfe0e72277498055716ad0ef15e490f97bef9af","bom":"sha256:228ea296e39fe9c7c6e6bd4c3d8913deed23b4cec1cddf0c39e3d0f84f40fb57","controls":"sha256:3f7370887db99265dbac9a3b5b710d52436c5b95583ec15eafa2420bd524c9d1","datacenter":"sha256:2de0ba253e10a11eef2a05c7106126f0522c5c99d9147f2a7ca8e3585eeecbff","diagram":"sha256:bf7cfc6d09748ee79dcec33327e61a37fdf2c349d63fbebe3a4ef8d603604e3c","domain-rc":"sha256:7c95cf826be75af8b122c0199c20d902968448c8713fb08f683ad7ec572ce2fc","electrical":"sha256:bcb21ea2872cee14b5731950c5e1e57fff7e0c71f9ddb5fe785e25c214f57cfd","fire-protection":"sha256:37e21361934e7b6ba4ff87e54a84806a37e4132ffd2e0e7b754517f1fc2add13","hvac":"sha256:f0d1929f556a01b438d7be702ef7af1892a5c10cd50a2db98a283c1d8fe5fa94","hvac-equipment":"sha256:df4f5c3775fe3fe313de7a78f43bdb234ec8c858b5c22fce0559b76a39a744da","ocp-pdk":"sha256:9ee56053468aa65fa309c0f4fb36610ba79421c6f5ce6d05bfa02bac41c9568b","plumbing":"sha256:aee57efac6116d522a01490375b87d4a17cea2945f63477d8f2f2014beef768f","spatial":"sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f","structure":"sha256:519a775c28cd1a1dbff295902913e57d7ee239730a0638fd731423da6469f69a"},"pdk_lock":"examples/nvidia-gb300-ai-factory/texsys.lock","pdk_lock_digest":"sha256:f3366ef604572b1d5c98aa070bbdb6708f6f8fb3eed1b49512eb7fb738e1ad76","task_lock_digest":"sha256:e2f46c159c4d6e28876cbef67e1faffcd0787b85ebcd83a0f3021a3d8a71ade7","upgrade_file_digest":"sha256:58b95d94f14f2a24fe2168690f90dec613555bafa758965b4343e0f7dc35eb46","uv_lock_digest":"sha256:9dd7238f824618bfd8decfd35f39178402b8e57f4e341e5a19270b6a7e8699ad"},"distinct_derivations":true,"coverage":{"expected_violations":6,"field_false_negative_rate":null,"missed_violations":0,"scope":"仅按五例的预期规则和对象逐项计数。未决单列，无现场漏报率依据。","unexpected_violations":0,"unresolved_cases":1,"unresolved_items":2},"matches_expected":true,"cases":[{"id":"baseline","verdict":"pass","violations":[],"unresolved":[],"changes":[],"inventory":{"cdu_model":"vertiv-liebert-xdu1350-cdu","feeder":{"ampacity_a":4000,"id":"DC-BUS-1","r_ohm":0.0018},"header":{"diameter_mm":200,"id":"HDR-N"},"pod":{"id":"POD1-DC","p_kw":2500},"rack_count":2,"rack_model":"nvidia-gb300-nvl72-rack","racks":[{"branch_count":18,"coupler_family":"orv3-bmqc","id":"SU1-RK01","power_kw":135},{"branch_count":18,"coupler_family":"orv3-bmqc","id":"SU1-RK02","power_kw":135}],"total_branches":36,"total_it_kw":270},"reference_checks":{"abs_tolerance":{"branch_flow_lpm":0.00005,"current_a":0.0005,"residual_kw":0.00005,"vdrop_pct":0.00005},"ampacity_exceeded":false,"ampacity_scope":"独立比较 DC-BUS-1 的计算电流与输入额定载流量。T04 full 未将此项列入硬门禁。","assumptions":{"cp_kj_kg_k":3.92,"delta_t_k":12,"orv3_bmqc_max_lpm":9,"rho_kg_l":1.015},"basis":"T04 两节点定功率直流解析解与稳态支路热平衡，仅校核基准模型内部一致性。","current_a":3159.9484599432417,"electrical_agrees":true,"racks":[{"agrees":true,"branch_flow_lpm":8.482457022217755,"id":"SU1-RK01","residual_kw":0},{"agrees":true,"branch_flow_lpm":8.482457022217755,"id":"SU1-RK02","residual_kw":0}],"vdrop_pct":1.1059819609801291},"racks":[{"balance_id":"SU1-RK01-BAL","branch_count":18,"branch_flow_lpm":8.4825,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":121.5,"heat_deficit_kw":0,"id":"SU1-RK01","liquid_heat_demand_kw":121.5,"manifold_id":"SU1-RK01-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4514.4156,"pipe_id":"BR-POD1","rack_kw":135,"required_total_flow_lpm":152.6842,"residual_kw":0,"total_accounted_kw":135},{"balance_id":"SU1-RK02-BAL","branch_count":18,"branch_flow_lpm":8.4825,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":121.5,"heat_deficit_kw":0,"id":"SU1-RK02","liquid_heat_demand_kw":121.5,"manifold_id":"SU1-RK02-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4514.1197,"pipe_id":"BR-POD2","rack_kw":135,"required_total_flow_lpm":152.6842,"residual_kw":0,"total_accounted_kw":135}],"reference_rack":"SU1-RK01","rack_kw":135,"branch_count":18,"branch_flow_lpm":8.4825,"max_branch_flow_lpm":9,"heat_deficit_kw":0,"residual_kw":0,"required_total_flow_lpm":152.6842,"pod_kw":2500,"header_diameter_mm":200,"header_flow_lpm":4632.9237,"header_dp_kpa":12.2055,"feeder_r_ohm":0.0018,"ampacity_a":4000,"current_a":3159.948,"vdrop_pct":1.106,"max_vdrop_pct":2.5,"input_digest":"sha256:ae2d5ef6e62e2b3067bec41ad6330de785134e69e18231548a23ac7e2a261374","derivation_digest":"sha256:8250038ed27e144ae8d8262a7eb6e935d787beabefbbb49ce4fab89c58c802cd","expected":{"unresolved":[],"verdict":"pass","violations":[]},"checks":{"converged":true,"electrical":true,"hard_gate":true,"no_waivers":true,"recomputed":true,"thermal":true,"unknown_racks":true,"unresolved":true,"verdict":true,"violations":true},"matches_expected":true},{"id":"upgrade","verdict":"fail","violations":[{"active_branches":18,"branch_flow_lpm":11.3099,"cap_enforced":false,"capped_heat_kw":128.9131,"domain":"FRC","heat_deficit_kw":33.0869,"max_branch_flow_lpm":9,"message":"SU1-RK01-MANIFOLD: 18/18 active branches require 11.31 L/min/branch > orv3-bmqc limit 9.00 L/min (capped heat=128.91 kW, deficit=33.09 kW).","rule":"FRC-COUPLER-BRANCH-001","target":"SU1-RK01-MANIFOLD","total_branches":18},{"active_branches":18,"branch_flow_lpm":11.3099,"cap_enforced":false,"capped_heat_kw":128.9131,"domain":"FRC","heat_deficit_kw":33.0869,"max_branch_flow_lpm":9,"message":"SU1-RK02-MANIFOLD: 18/18 active branches require 11.31 L/min/branch > orv3-bmqc limit 9.00 L/min (capped heat=128.91 kW, deficit=33.09 kW).","rule":"FRC-COUPLER-BRANCH-001","target":"SU1-RK02-MANIFOLD","total_branches":18},{"domain":"TRC","electrical_input_kw":180,"message":"SU1-RK01-BAL: energy balance discrepancy +33.087 kW (Pin=180.00, accounted=146.91) exceeds tol +/-0.50 kW.","residual_kw":33.0869,"rule":"TRC-ENERGY-BALANCE-001","target":"SU1-RK01-BAL","total_accounted_kw":146.9131},{"domain":"TRC","electrical_input_kw":180,"message":"SU1-RK02-BAL: energy balance discrepancy +33.087 kW (Pin=180.00, accounted=146.91) exceeds tol +/-0.50 kW.","residual_kw":33.0869,"rule":"TRC-ENERGY-BALANCE-001","target":"SU1-RK02-BAL","total_accounted_kw":146.9131},{"domain":"EEO","limit":2.5,"message":"Enterprise rule max_busway_vdrop_pct exceeded: observed 2.896 % > limit 2.500 %.","observed":2.8964,"rule":"RULE-PROFILE-MAX_BUSWAY_VDROP_PCT","severity":"MANDATORY","target":"electrical_network.max_vdrop_pct","unit":"%"}],"unresolved":[],"changes":[{"after":180,"before":135,"field":"power_kw","target":"SU1-RK01"},{"after":180,"before":135,"field":"power_kw","target":"SU1-RK02"},{"after":80,"before":200,"field":"diameter_mm","target":"HDR-N"},{"after":0.004,"before":0.0018,"field":"r_ohm","target":"DC-BUS-1"},{"after":3800,"before":4000,"field":"ampacity_a","target":"DC-BUS-1"},{"after":3600,"before":2500,"field":"p_kw","target":"POD1-DC"}],"inventory":{"cdu_model":"vertiv-liebert-xdu1350-cdu","feeder":{"ampacity_a":3800,"id":"DC-BUS-1","r_ohm":0.004},"header":{"diameter_mm":80,"id":"HDR-N"},"pod":{"id":"POD1-DC","p_kw":3600},"rack_count":2,"rack_model":"nvidia-gb300-nvl72-rack","racks":[{"branch_count":18,"coupler_family":"orv3-bmqc","id":"SU1-RK01","power_kw":180},{"branch_count":18,"coupler_family":"orv3-bmqc","id":"SU1-RK02","power_kw":180}],"total_branches":36,"total_it_kw":360},"reference_checks":{"abs_tolerance":{"branch_flow_lpm":0.00005,"current_a":0.0005,"residual_kw":0.00005,"vdrop_pct":0.00005},"ampacity_exceeded":true,"ampacity_scope":"独立比较 DC-BUS-1 的计算电流与输入额定载流量。T04 full 未将此项列入硬门禁。","assumptions":{"cp_kj_kg_k":3.92,"delta_t_k":12,"orv3_bmqc_max_lpm":9,"rho_kg_l":1.015},"basis":"T04 两节点定功率直流解析解与稳态支路热平衡，仅校核基准模型内部一致性。","current_a":4634.225274332912,"electrical_agrees":true,"racks":[{"agrees":true,"branch_flow_lpm":11.30994269629034,"id":"SU1-RK01","residual_kw":33.08688000000001},{"agrees":true,"branch_flow_lpm":11.30994269629034,"id":"SU1-RK02","residual_kw":33.08688000000001}],"vdrop_pct":2.8963907964580593},"racks":[{"balance_id":"SU1-RK01-BAL","branch_count":18,"branch_flow_lpm":11.3099,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":128.9131,"heat_deficit_kw":33.0869,"id":"SU1-RK01","liquid_heat_demand_kw":162,"manifold_id":"SU1-RK01-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4020.8988,"pipe_id":"BR-POD1","rack_kw":180,"required_total_flow_lpm":203.579,"residual_kw":33.0869,"total_accounted_kw":146.9131},{"balance_id":"SU1-RK02-BAL","branch_count":18,"branch_flow_lpm":11.3099,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":128.9131,"heat_deficit_kw":33.0869,"id":"SU1-RK02","liquid_heat_demand_kw":162,"manifold_id":"SU1-RK02-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4190.0948,"pipe_id":"BR-POD2","rack_kw":180,"required_total_flow_lpm":203.579,"residual_kw":33.0869,"total_accounted_kw":146.9131}],"reference_rack":"SU1-RK01","rack_kw":180,"branch_count":18,"branch_flow_lpm":11.3099,"max_branch_flow_lpm":9,"heat_deficit_kw":33.0869,"residual_kw":33.0869,"required_total_flow_lpm":203.579,"pod_kw":3600,"header_diameter_mm":80,"header_flow_lpm":979.9732,"header_dp_kpa":42.3922,"feeder_r_ohm":0.004,"ampacity_a":3800,"current_a":4634.225,"vdrop_pct":2.8964,"max_vdrop_pct":2.5,"input_digest":"sha256:c6f5ce876f8a34b0171b909cd0f885aa54b278f40699b76e6a23ef3a52126b23","derivation_digest":"sha256:cabdccde8663971f1c6d92f8909348b2dbbceb5ba87e8f8cd1126c35bb095cb1","expected":{"unresolved":[],"verdict":"fail","violations":[{"rule":"FRC-COUPLER-BRANCH-001","target":"SU1-RK01-MANIFOLD"},{"rule":"FRC-COUPLER-BRANCH-001","target":"SU1-RK02-MANIFOLD"},{"rule":"TRC-ENERGY-BALANCE-001","target":"SU1-RK01-BAL"},{"rule":"TRC-ENERGY-BALANCE-001","target":"SU1-RK02-BAL"},{"rule":"RULE-PROFILE-MAX_BUSWAY_VDROP_PCT","target":"electrical_network.max_vdrop_pct"}]},"checks":{"converged":true,"electrical":true,"hard_gate":true,"no_waivers":true,"recomputed":true,"thermal":true,"unknown_racks":true,"unresolved":true,"verdict":true,"violations":true},"matches_expected":true},{"id":"partial","verdict":"fail","violations":[{"domain":"EEO","limit":2.5,"message":"Enterprise rule max_busway_vdrop_pct exceeded: observed 2.896 % > limit 2.500 %.","observed":2.8964,"rule":"RULE-PROFILE-MAX_BUSWAY_VDROP_PCT","severity":"MANDATORY","target":"electrical_network.max_vdrop_pct","unit":"%"}],"unresolved":[],"changes":[{"after":24,"before":18,"field":"branch_count","target":"SU1-RK01"},{"after":24,"before":18,"field":"branch_count","target":"SU1-RK02"}],"inventory":{"cdu_model":"vertiv-liebert-xdu1350-cdu","feeder":{"ampacity_a":3800,"id":"DC-BUS-1","r_ohm":0.004},"header":{"diameter_mm":80,"id":"HDR-N"},"pod":{"id":"POD1-DC","p_kw":3600},"rack_count":2,"rack_model":"nvidia-gb300-nvl72-rack","racks":[{"branch_count":24,"coupler_family":"orv3-bmqc","id":"SU1-RK01","power_kw":180},{"branch_count":24,"coupler_family":"orv3-bmqc","id":"SU1-RK02","power_kw":180}],"total_branches":48,"total_it_kw":360},"reference_checks":{"abs_tolerance":{"branch_flow_lpm":0.00005,"current_a":0.0005,"residual_kw":0.00005,"vdrop_pct":0.00005},"ampacity_exceeded":true,"ampacity_scope":"独立比较 DC-BUS-1 的计算电流与输入额定载流量。T04 full 未将此项列入硬门禁。","assumptions":{"cp_kj_kg_k":3.92,"delta_t_k":12,"orv3_bmqc_max_lpm":9,"rho_kg_l":1.015},"basis":"T04 两节点定功率直流解析解与稳态支路热平衡，仅校核基准模型内部一致性。","current_a":4634.225274332912,"electrical_agrees":true,"racks":[{"agrees":true,"branch_flow_lpm":8.482457022217755,"id":"SU1-RK01","residual_kw":0},{"agrees":true,"branch_flow_lpm":8.482457022217755,"id":"SU1-RK02","residual_kw":0}],"vdrop_pct":2.8963907964580593},"racks":[{"balance_id":"SU1-RK01-BAL","branch_count":24,"branch_flow_lpm":8.4825,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":162,"heat_deficit_kw":0,"id":"SU1-RK01","liquid_heat_demand_kw":162,"manifold_id":"SU1-RK01-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4020.8988,"pipe_id":"BR-POD1","rack_kw":180,"required_total_flow_lpm":203.579,"residual_kw":0,"total_accounted_kw":180},{"balance_id":"SU1-RK02-BAL","branch_count":24,"branch_flow_lpm":8.4825,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":162,"heat_deficit_kw":0,"id":"SU1-RK02","liquid_heat_demand_kw":162,"manifold_id":"SU1-RK02-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4190.0948,"pipe_id":"BR-POD2","rack_kw":180,"required_total_flow_lpm":203.579,"residual_kw":0,"total_accounted_kw":180}],"reference_rack":"SU1-RK01","rack_kw":180,"branch_count":24,"branch_flow_lpm":8.4825,"max_branch_flow_lpm":9,"heat_deficit_kw":0,"residual_kw":0,"required_total_flow_lpm":203.579,"pod_kw":3600,"header_diameter_mm":80,"header_flow_lpm":979.9732,"header_dp_kpa":42.3922,"feeder_r_ohm":0.004,"ampacity_a":3800,"current_a":4634.225,"vdrop_pct":2.8964,"max_vdrop_pct":2.5,"input_digest":"sha256:db28424d1febb1ce5fdeb27f36b608aacca0f50f3634451497c9528ffa2fbb5f","derivation_digest":"sha256:607bf75a940da344fe90da971dc6ad278ff5009ed823371d793df34870e2334d","expected":{"unresolved":[],"verdict":"fail","violations":[{"rule":"RULE-PROFILE-MAX_BUSWAY_VDROP_PCT","target":"electrical_network.max_vdrop_pct"}]},"checks":{"converged":true,"electrical":true,"hard_gate":true,"no_waivers":true,"recomputed":true,"thermal":true,"unknown_racks":true,"unresolved":true,"verdict":true,"violations":true},"matches_expected":true},{"id":"repaired","verdict":"pass","violations":[],"unresolved":[],"changes":[{"after":200,"before":80,"field":"diameter_mm","target":"HDR-N"},{"after":0.0012,"before":0.004,"field":"r_ohm","target":"DC-BUS-1"},{"after":5500,"before":3800,"field":"ampacity_a","target":"DC-BUS-1"}],"inventory":{"cdu_model":"vertiv-liebert-xdu1350-cdu","feeder":{"ampacity_a":5500,"id":"DC-BUS-1","r_ohm":0.0012},"header":{"diameter_mm":200,"id":"HDR-N"},"pod":{"id":"POD1-DC","p_kw":3600},"rack_count":2,"rack_model":"nvidia-gb300-nvl72-rack","racks":[{"branch_count":24,"coupler_family":"orv3-bmqc","id":"SU1-RK01","power_kw":180},{"branch_count":24,"coupler_family":"orv3-bmqc","id":"SU1-RK02","power_kw":180}],"total_branches":48,"total_it_kw":360},"reference_checks":{"abs_tolerance":{"branch_flow_lpm":0.00005,"current_a":0.0005,"residual_kw":0.00005,"vdrop_pct":0.00005},"ampacity_exceeded":false,"ampacity_scope":"独立比较 DC-BUS-1 的计算电流与输入额定载流量。T04 full 未将此项列入硬门禁。","assumptions":{"cp_kj_kg_k":3.92,"delta_t_k":12,"orv3_bmqc_max_lpm":9,"rho_kg_l":1.015},"basis":"T04 两节点定功率直流解析解与稳态支路热平衡，仅校核基准模型内部一致性。","current_a":4557.109940271227,"electrical_agrees":true,"racks":[{"agrees":true,"branch_flow_lpm":8.482457022217755,"id":"SU1-RK01","residual_kw":0},{"agrees":true,"branch_flow_lpm":8.482457022217755,"id":"SU1-RK02","residual_kw":0}],"vdrop_pct":1.2532052335745947},"racks":[{"balance_id":"SU1-RK01-BAL","branch_count":24,"branch_flow_lpm":8.4825,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":162,"heat_deficit_kw":0,"id":"SU1-RK01","liquid_heat_demand_kw":162,"manifold_id":"SU1-RK01-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4514.4156,"pipe_id":"BR-POD1","rack_kw":180,"required_total_flow_lpm":203.579,"residual_kw":0,"total_accounted_kw":180},{"balance_id":"SU1-RK02-BAL","branch_count":24,"branch_flow_lpm":8.4825,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":162,"heat_deficit_kw":0,"id":"SU1-RK02","liquid_heat_demand_kw":162,"manifold_id":"SU1-RK02-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4514.1197,"pipe_id":"BR-POD2","rack_kw":180,"required_total_flow_lpm":203.579,"residual_kw":0,"total_accounted_kw":180}],"reference_rack":"SU1-RK01","rack_kw":180,"branch_count":24,"branch_flow_lpm":8.4825,"max_branch_flow_lpm":9,"heat_deficit_kw":0,"residual_kw":0,"required_total_flow_lpm":203.579,"pod_kw":3600,"header_diameter_mm":200,"header_flow_lpm":4632.9237,"header_dp_kpa":12.2055,"feeder_r_ohm":0.0012,"ampacity_a":5500,"current_a":4557.11,"vdrop_pct":1.2532,"max_vdrop_pct":2.5,"input_digest":"sha256:204155b2bbc1bdbe210786360b89041baff46412fea3b0b845c86485468e34f4","derivation_digest":"sha256:0d7a686f8130b7046ea3a899b572c8c042bb4327c7322d49c612ff3c7af33d7c","expected":{"unresolved":[],"verdict":"pass","violations":[]},"checks":{"converged":true,"electrical":true,"hard_gate":true,"no_waivers":true,"recomputed":true,"thermal":true,"unknown_racks":true,"unresolved":true,"verdict":true,"violations":true},"matches_expected":true},{"id":"missing","verdict":"indeterminate","violations":[],"unresolved":[{"message":"SU1-RK01-MANIFOLD: unknown coupler_family ''.","reason":"unknown-coupler-family","target":"SU1-RK01-MANIFOLD"},{"message":"SU1-RK01-BAL: boundary references frc_manifold_id='SU1-RK01-MANIFOLD' without deliverable_liquid_heat_kw export.","reason":"missing-frc-heat-export","target":"SU1-RK01-BAL"}],"changes":[{"after":null,"before":"orv3-bmqc","field":"coupler_family","target":"SU1-RK01"}],"inventory":{"cdu_model":"vertiv-liebert-xdu1350-cdu","feeder":{"ampacity_a":5500,"id":"DC-BUS-1","r_ohm":0.0012},"header":{"diameter_mm":200,"id":"HDR-N"},"pod":{"id":"POD1-DC","p_kw":3600},"rack_count":2,"rack_model":"nvidia-gb300-nvl72-rack","racks":[{"branch_count":24,"coupler_family":null,"id":"SU1-RK01","power_kw":180},{"branch_count":24,"coupler_family":"orv3-bmqc","id":"SU1-RK02","power_kw":180}],"total_branches":48,"total_it_kw":360},"reference_checks":{"abs_tolerance":{"branch_flow_lpm":0.00005,"current_a":0.0005,"residual_kw":0.00005,"vdrop_pct":0.00005},"ampacity_exceeded":false,"ampacity_scope":"独立比较 DC-BUS-1 的计算电流与输入额定载流量。T04 full 未将此项列入硬门禁。","assumptions":{"cp_kj_kg_k":3.92,"delta_t_k":12,"orv3_bmqc_max_lpm":9,"rho_kg_l":1.015},"basis":"T04 两节点定功率直流解析解与稳态支路热平衡，仅校核基准模型内部一致性。","current_a":4557.109940271227,"electrical_agrees":true,"racks":[{"agrees":null,"branch_flow_lpm":null,"id":"SU1-RK01","residual_kw":null},{"agrees":true,"branch_flow_lpm":8.482457022217755,"id":"SU1-RK02","residual_kw":0}],"vdrop_pct":1.2532052335745947},"racks":[{"balance_id":"SU1-RK01-BAL","branch_count":24,"branch_flow_lpm":null,"coupler_family":null,"deliverable_liquid_heat_kw":null,"heat_deficit_kw":null,"id":"SU1-RK01","liquid_heat_demand_kw":null,"manifold_id":"SU1-RK01-MANIFOLD","max_branch_flow_lpm":null,"pipe_flow_lpm":4514.4156,"pipe_id":"BR-POD1","rack_kw":180,"required_total_flow_lpm":null,"residual_kw":null,"total_accounted_kw":null},{"balance_id":"SU1-RK02-BAL","branch_count":24,"branch_flow_lpm":8.4825,"coupler_family":"orv3-bmqc","deliverable_liquid_heat_kw":162,"heat_deficit_kw":0,"id":"SU1-RK02","liquid_heat_demand_kw":162,"manifold_id":"SU1-RK02-MANIFOLD","max_branch_flow_lpm":9,"pipe_flow_lpm":4514.1197,"pipe_id":"BR-POD2","rack_kw":180,"required_total_flow_lpm":203.579,"residual_kw":0,"total_accounted_kw":180}],"reference_rack":"SU1-RK01","rack_kw":180,"branch_count":24,"branch_flow_lpm":null,"max_branch_flow_lpm":null,"heat_deficit_kw":null,"residual_kw":null,"required_total_flow_lpm":null,"pod_kw":3600,"header_diameter_mm":200,"header_flow_lpm":4632.9237,"header_dp_kpa":12.2055,"feeder_r_ohm":0.0012,"ampacity_a":5500,"current_a":4557.11,"vdrop_pct":1.2532,"max_vdrop_pct":2.5,"input_digest":"sha256:0d864c9937846691c0b7965e220ad8f57d5a19d98c6d4668c1189eab8bc64910","derivation_digest":"sha256:16742f4efaab26e65f0d97dae3ec03171a220641d4598105a5de09b9ce9e4364","expected":{"unresolved":[{"reason":"unknown-coupler-family","target":"SU1-RK01-MANIFOLD"},{"reason":"missing-frc-heat-export","target":"SU1-RK01-BAL"}],"verdict":"indeterminate","violations":[]},"checks":{"converged":true,"electrical":true,"hard_gate":true,"no_waivers":true,"recomputed":true,"thermal":true,"unknown_racks":true,"unresolved":true,"verdict":true,"violations":true},"matches_expected":true}]}</script>
+<script>
+(() => {
+  // Public, deterministic projection of T04. The film and web view share this drawing.
+const stages = [
+  ["baseline","原设计","两台机柜，每柜 135 kW","每柜 18 条支路。先确认液冷需求和母线压降都在限值内。"],
+  ["upgrade","扩容","升至 180 kW，五项违规","同时缩小主管、改变馈线和 Pod 负荷。两柜流量与热平衡均超限，母线压降也越界。"],
+  ["partial","增支路","热缺口归零，压降仍超限","每柜从 18 条支路增至 24 条。液冷问题消除，配电侧仍不满足要求。"],
+  ["repaired","联合修复","保住 180 kW，已查项通过","保留新增支路，恢复 200 mm 主管，选用低电阻、高载流量馈线。"],
+  ["missing","缺型号","少一个型号，结论变了","将一号柜接头型号留空。支路资格与可带走的热量未知，热平衡也无法判定。"],
+];
+const labels={pass:"通过",fail:"未通过",indeterminate:"无法判定"};
+const value=(n,d=2)=>n==null?"—":n.toFixed(d);
+const colors={pass:"#59e4b0",fail:"#ff886c",indeterminate:"#ffcf6a"};
+function screen(c){
+  const r=c.racks[0];
+  return [
+    ["单支路所需流量",value(r.branch_flow_lpm),"L/min",r.max_branch_flow_lpm==null?"上限未知":`上限 ${r.max_branch_flow_lpm}`,r.branch_flow_lpm==null?null:r.branch_flow_lpm>r.max_branch_flow_lpm],
+    ["单柜液冷热缺口",value(r.heat_deficit_kw),"kW","目标 0",r.heat_deficit_kw==null?null:r.heat_deficit_kw>0],
+    ["母线压降",value(c.vdrop_pct,3),"%",`上限 ${c.max_vdrop_pct}%`,c.vdrop_pct>c.max_vdrop_pct],
+    ["馈线电流",value(c.current_a,1),"A",`额定 ${c.ampacity_a}`,c.current_a>c.ampacity_a],
+  ];
+}
+function diagram(c,phase=0){
+  const line=(path,stroke,width=2,other="")=>`<path d="${path}" fill="none" stroke="${stroke}" stroke-width="${width}" ${other}/>`;
+  const text=(x,y,s,size=15,color="#b4c8db",align="start")=>`<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${align}">${s}</text>`;
+  const paint=(n,limit,regular)=>n==null?colors.indeterminate:n>limit?colors.fail:regular;
+  const elec=paint(c.vdrop_pct,c.max_vdrop_pct,"#fdd18d");
+  const coolant="#52dafa",back="#9284ef",grid="#1c354e";
+  const bus="M76 66H690", header="M76 348H690";
+  const trace=(p,col,w=4)=>line(p,col,w)+line(p,"#ffffff",1.7,`stroke-dasharray="4 40" stroke-dashoffset="${-phase}" opacity=".78"`);
+  function rack(r,x){
+    const tint=paint(r.branch_flow_lpm,r.max_branch_flow_lpm,coolant);
+    const n=r.branch_count;
+    const pitch=180/n;
+    const trays=Array.from({length:n},(_,i)=>{
+      const y=119+(i+.5)*pitch;
+      return `<path d="M8 ${y}H170" stroke="${tint}" stroke-width="1.2" opacity=".8"/>
+      <rect x="24" y="${y-pitch*.37}" width="128" height="${pitch*.74}" rx="1" fill="#234763" stroke="#45708d" stroke-width=".65"/>
+      <path d="M32 ${y}h16m4 0h52m6 0h20" stroke="#6f97b8" stroke-width="1.2"/>
+      <circle cx="143" cy="${y}" r="1.65" fill="${tint}"/>`;
+    }).join("");
+    return `<g transform="translate(${x} 0)">${text(89,42,r.id,16,"#ffffff","middle")}
+      ${line("M89 66V100",elec,4)}<circle cx="89" cy="66" r="5" fill="${elec}"/>
+      <rect x="14" y="93" width="148" height="233" fill="#0a1e32" stroke="#7395b3" stroke-width="1.5"/>
+      ${text(88,112,r.rack_kw+" kW",15,"#ffffff","middle")}
+      ${trays}${trace("M8 348V120",tint,4)}${line("M170 120V363",back,3)}
+      <circle cx="8" cy="348" r="5" fill="${tint}"/><circle cx="170" cy="363" r="4" fill="${back}"/>
+      ${text(88,318,`${n} x ${r.coupler_family?r.coupler_family.toUpperCase():"?"}`,14,tint,"middle")}
+    </g>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" font-family="Menlo,DejaVu Sans Mono,monospace" role="img" aria-label="两台液冷机柜的馈线与供回液支路示意">
+    <rect width="760" height="410" fill="#0d2237"/>
+    <path d="${Array.from({length:33},(_,i)=>`M${i*24} 0v410 M0 ${i*24}h760`).join("")}" fill="none" stroke="${grid}" opacity=".62"/>
+    ${text(29,42,"DC-BUS-1",14,elec)}${trace(bus,elec,5)}
+    ${text(724,42,`${value(c.vdrop_pct,3)} %`,15,elec,"end")}
+    ${trace(header,coolant,5)}${line("M76 363H690",back,3)}
+    ${text(28,392,`HDR-N  /  Ø ${c.header_diameter_mm} mm`,14,coolant)}
+    ${text(729,392,"SUPPLY   /   RETURN",14,"#aec2d7","end")}
+    ${rack(c.racks[0],150)}${rack(c.racks[1],433)}
+    <g fill="#0d2237" stroke-width="2"><circle cx="76" cy="66" r="12" stroke="${elec}"/><circle cx="76" cy="348" r="12" stroke="${coolant}"/></g>
+    ${line("M69 66h14m-7 -7v14",elec)}${line("M71 341l11 7 -11 7z",coolant)}
+    ${line("M690 60v12",elec,3)}${line("M690 341v14",coolant,3)}${line("M690 357v12",back,3)}
+  </svg>`;
+}
+
+  const data = JSON.parse(document.getElementById("eco-data").textContent);
+  const byId = Object.fromEntries(data.cases.map((c) => [c.id, c]));
+  const buttons = [...document.querySelectorAll("nav button[data-stage]")];
+  const svgBox = document.getElementById("stage-svg");
+  const statusEl = document.getElementById("stage-status");
+  const titleEl = document.getElementById("stage-title");
+  const noteEl = document.getElementById("stage-note");
+  const metricsEl = document.getElementById("stage-metrics");
+  const footEl = document.getElementById("stage-foot");
+  const capLeft = document.getElementById("stage-cap-left");
+  const capRight = document.getElementById("stage-cap-right");
+  const playBtn = document.getElementById("toggle-play");
+  const themeBtn = document.getElementById("toggle-theme");
+
+  let activeIndex = 0;
+  let phase = 0;
+  let autoPlay = false;
+  let lastSwitch = performance.now();
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function setFoot(c) {
+    const base =
+      c.verdict === "pass"
+        ? "已查规则全部通过（0 项违例，0 项未决）。"
+        : c.verdict === "fail"
+          ? "检出 " + c.violations.length + " 项硬门禁违例：" + c.violations.map((v) => v.rule + "（" + v.target + "）").join("、") + "。"
+          : "返回无法判定（" + c.unresolved.length + " 项未决）：" + c.unresolved.map((u) => u.reason + "（" + u.target + "）").join("、") + "。";
+    const amp = c.reference_checks && c.reference_checks.ampacity_exceeded
+      ? " 独立解析校核另见 DC-BUS-1 计算电流 " + c.current_a.toFixed(1) + " A 超过输入额定载流量 " + c.ampacity_a.toFixed(0) + " A（T04 full 未将该项列入硬门禁）。"
+      : " 独立解析校核确认计算电流 " + c.current_a.toFixed(1) + " A 未超过额定载流量 " + c.ampacity_a.toFixed(0) + " A。";
+    footEl.textContent = "";
+    footEl.append(document.createTextNode(base + " "));
+    const strong = document.createElement("strong");
+    strong.textContent = "边界：";
+    footEl.append(strong, document.createTextNode(amp.trim()));
+  }
+
+  function renderStage(idx) {
+    activeIndex = (idx + stages.length) % stages.length;
+    const [id, , heading, note] = stages[activeIndex];
+    const c = byId[id];
+    buttons.forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === activeIndex)));
+    svgBox.innerHTML = diagram(c, phase);
+    statusEl.textContent = labels[c.verdict];
+    statusEl.className = "status " + c.verdict;
+    titleEl.textContent = heading;
+    noteEl.textContent = note;
+    metricsEl.innerHTML = screen(c)
+      .map(([label, val, unit, sub, bad]) => {
+        const cls = bad == null ? "indeterminate" : bad ? "fail" : "";
+        return "<div><dt>" + label + "<small>" + sub + "</small></dt><dd class=\"" + cls + "\">" + val + " <span>" + unit + "</span></dd></div>";
+      })
+      .join("");
+    capLeft.textContent = c.inventory.rack_model + " × " + c.inventory.rack_count + " · " + c.inventory.cdu_model;
+    capRight.textContent = "HDR-N 压损 " + c.header_dp_kpa.toFixed(2) + " kPa · " + c.input_digest.slice(0, 17);
+    setFoot(c);
+  }
+
+  buttons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      autoPlay = false;
+      playBtn.setAttribute("aria-pressed", "false");
+      playBtn.textContent = "自动播放";
+      lastSwitch = performance.now();
+      renderStage(idx);
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") {
+      autoPlay = false;
+      playBtn.setAttribute("aria-pressed", "false");
+      playBtn.textContent = "自动播放";
+      renderStage(activeIndex + 1);
+    } else if (e.key === "ArrowLeft") {
+      autoPlay = false;
+      playBtn.setAttribute("aria-pressed", "false");
+      playBtn.textContent = "自动播放";
+      renderStage(activeIndex - 1);
+    }
+  });
+
+  playBtn.addEventListener("click", () => {
+    autoPlay = !autoPlay;
+    playBtn.setAttribute("aria-pressed", String(autoPlay));
+    playBtn.textContent = autoPlay ? "暂停轮播" : "自动播放";
+    lastSwitch = performance.now();
+  });
+
+  themeBtn.addEventListener("click", () => {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (dark) {
+      document.documentElement.removeAttribute("data-theme");
+      themeBtn.setAttribute("aria-pressed", "false");
+      themeBtn.textContent = "深色视图";
+    } else {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeBtn.setAttribute("aria-pressed", "true");
+      themeBtn.textContent = "浅色视图";
+    }
+  });
+
+  function tick(now) {
+    if (!reducedMotion) {
+      phase = (phase + 0.7) % 44;
+      const c = byId[stages[activeIndex][0]];
+      svgBox.innerHTML = diagram(c, phase);
+      if (autoPlay && now - lastSwitch > 3600) {
+        lastSwitch = now;
+        renderStage(activeIndex + 1);
+      }
+    } else if (autoPlay && now - lastSwitch > 3600) {
+      lastSwitch = now;
+      renderStage(activeIndex + 1);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

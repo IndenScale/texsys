@@ -1,0 +1,1075 @@
+{
+  "format": "texsys.evaluation.multichannel/1",
+  "groups": {
+    "dev": {
+      "constant": {
+        "at_bound": 6,
+        "count": 13,
+        "end": "2026-12-19T03:21:32.681084",
+        "passed": 13,
+        "results": {
+          "d1069d5d78fe52254dcf2-transfer": {
+            "candidate": "sha256:00e0b72aca52dc1f64415e250980bf72b0da6dbf2995121e0360c8aa6fd1a3cc",
+            "decision": "sha256:70e9143aa73738a6f69e888e479046d7873ff9a4a8efa6f190148992bea23bda",
+            "merit": "sha256:10596e7d081076f23a4c1e29c55503f43e7350084158589110ec903e576b38c0",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 116620
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "8fbc7482-9f62-4ca6-9f52-641ddc1571df"
+          },
+          "d1ce5fe5f8c15c7bd2e94-transfer": {
+            "candidate": "sha256:fdfde8de2f8450f44e1b5e4b4fd438435f198b55627d2df7d80fd62e93799163",
+            "decision": "sha256:710205ad5670f24e46038d0ee8de93f05f4da06ebbc0598f59d76d54f420f6d5",
+            "merit": "sha256:18db39ec50795e5927f30590dc3e6d4f2bab06bd1a580e67cfff5fee3e06597e",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 36000
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "e49245d9-e768-4fbd-b648-0c89012f5963"
+          },
+          "d29fc166d11e7c403b352-transfer": {
+            "candidate": "sha256:edca8783e094d4c87289360bc7c5a408cb175a2edceec5bd3cb08111be138a0d",
+            "decision": "sha256:3588f36781cacf8a9da698c3620799bc1ee75a1348aac1a355883fa836268e0b",
+            "merit": "sha256:cfb61d94a292dab47b442c567e453b8347def8816438b0edd3016fda984bc2c2",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 106930
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9411764705882353,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "4ee88860-c8a4-4b5e-8dc1-a1e5c9922f2f"
+          },
+          "d3203d4d552d343db234e-transfer": {
+            "candidate": "sha256:f61a70c064cfee1ade9668971933baea1dc99e57cec4a6953e1c82f0c2dc8919",
+            "decision": "sha256:6a6c37c5847c22da711ba7ba3b243c737c8ce84e510b14862eaf756c425e9430",
+            "merit": "sha256:17dc8e36f000772de06d192873a3247af5e8dfc51c6e5107d689d06b43f0b785",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 63000
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9523809523809523,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "7f34ea0a-dd2a-42ee-838e-ff07321d366e"
+          },
+          "d3d4e4dc0aece0b31d46a-transfer": {
+            "candidate": "sha256:8ca009c9a3c0d7111a4c0981c87791f0c9f41649326a9cea4a5b2b1384ec31cb",
+            "decision": "sha256:90d35dc22ce0636e3bd08ecaf99490f82947d6a070eebb9798818fdd9be36194",
+            "merit": "sha256:d5243c149d37dc050d2d190256bb7b9aaf81e48a47c2c71ec017efa63479fd9a",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 63250
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9565217391304348,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "9d57879b-4079-44fa-916e-be5b47f0bd12"
+          },
+          "d58301e5b0ff28d27459d-transfer": {
+            "candidate": "sha256:86babc102cc654149a8145d58ef1658684b92443968423554dcaee0ff7af93f9",
+            "decision": "sha256:789b8a8318838ff1a222be8e01166097b45956500b04949258b0dcff10ad711e",
+            "merit": "sha256:9bfe81edb2859534b117c1b23c39c322fd828e8604e9ec04104c2dad4ae42612",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 57000
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "f4eac009-b68c-43dd-9ece-6f512a7428c0"
+          },
+          "d6abb48d73fae89e2e06e-transfer": {
+            "candidate": "sha256:dba29587b651f4f8237e6a326700de82847b28c109d1b4c9a868372222e925e3",
+            "decision": "sha256:3f113659d32f8ee0de68c66277b750437ddc08850852cdfc9b537f9afc52de42",
+            "merit": "sha256:e2328939fb4e24efcfbd2288fb6b086d1ef442c3631c5a7fb9c9dfeb0ea8d289",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 38770
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.937322672169203,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "a6868986-77fd-4422-aa3d-9c72430b0869"
+          },
+          "d6e14d7e59a3cb5cf6b78-transfer": {
+            "candidate": "sha256:ffcbe21a97245e67f19dc5898a3498b40b482888fce10352c9a0cda913fea9ea",
+            "decision": "sha256:406cfa5d9481b5565f678f7fa4a1ed855da4ba07b99494a1af6d6fd08f9bea57",
+            "merit": "sha256:dd8659f293b31dabc38264e4199bf6fed9a3b670de764a191f5ff10caf237781",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 62100
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9710144927536232,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "13bbaf48-dddf-4b77-bf34-226060a41b5f"
+          },
+          "db36995b186dceb2b5437-transfer": {
+            "candidate": "sha256:617d9d9ae170f838468ddf137c93f245711661b38b066663d25259c04ea96774",
+            "decision": "sha256:a114ab1e943d73e2109bac98ee1b80ebd4c9d49cf62c6efd3b5e953765ff116a",
+            "merit": "sha256:ebfff9273e2d72931cfc1c33148b57bf88962276bb0976faee437d9e2da690d8",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 57230
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "3c12356c-461c-439b-8824-fd2dc534fbc7"
+          },
+          "db710e859d7a8e10fdb74-transfer": {
+            "candidate": "sha256:aee4e63b25708123d46b97b776b9929669d6f6dc78b99a877f431a9f86f3a2b1",
+            "decision": "sha256:3ed5abd9b45e356d6c59966e1a9f1a945ca9c81af66891b4797de4533c2ff9d2",
+            "merit": "sha256:0baa4efd05cc1650b050c0ad31e96f2536d8ba0d0ebf4e5b1431de35dc08d280",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 78170
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9680184213892797,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "35e25fbb-f676-473c-9ece-d24d3ae54617"
+          },
+          "dcfcaa37036f27512eb26-transfer": {
+            "candidate": "sha256:45dba352ed3b464a9a2ef185208022d1bd196ae4a58a4e5be2041bd4a846b3f2",
+            "decision": "sha256:84d36dc090974ee987cec66ef30a7d9764f5589139d19503b2f2f7baf1089ac8",
+            "merit": "sha256:3090f0d4033e34a939ee71b05d6e11f7b28ed994993ee74f28b92bea8cad09f1",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 59000
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9830508474576272,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "b3e6a717-2c5e-4938-8fbf-2908ceefd662"
+          },
+          "dd4c9da7474ff0af5ddbd-transfer": {
+            "candidate": "sha256:ab0e3ec1120f864a4c9527cdba338939d8fdb788c55c098a2b6137a1cafef79f",
+            "decision": "sha256:b38b615ef58afc47b11552332bd70c082032c27e6e12f3a9fc9ffb21e1711202",
+            "merit": "sha256:d993ae9fa9cc6c3abe14eaea2513907d21bbab62c3e8f93104be126389b6ff2b",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 97647
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "98212490-c079-498a-bef4-d4d37748837f"
+          },
+          "df1a0da2ebfa955cbf1a9-transfer": {
+            "candidate": "sha256:e0115fa9f6a20130d29ba93d1504123da03efde143927341dce0f96eeb39951d",
+            "decision": "sha256:474c9350139d03dd51782f4da07ae6ae6cac3be2156f8df50291f56c5f532ca5",
+            "merit": "sha256:715848d144245af0414c528464ed074df9dc3c6b8842c4260251a7a7d1079fe2",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 86100
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "e74a91da-6eeb-4ae3-bb53-00ba1476ff86"
+          }
+        },
+        "start": "2026-12-19T03:16:44.641463",
+        "statuses": {
+          "pass": 13
+        }
+      },
+      "direct": {
+        "at_bound": 0,
+        "count": 13,
+        "end": "2026-12-19T03:26:24.480613",
+        "passed": 0,
+        "results": {
+          "d1069d5d78fe52254dcf2-transfer": {
+            "candidate": "sha256:1354d6e2578435770b2d25291edcbed6901a48754399d973c726c43db7689f01",
+            "decision": "sha256:f9a7db7972645dc23992818531e26e1115ca38d0c7521b74062d9524154c5a88",
+            "merit": "sha256:9d13d28f5ed93fbea4bed25ceb8e929ce61aa65bdcede591f9b788ad7fb1fc86",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "7b0e199a-0c07-447a-9e48-a217d409eba6"
+          },
+          "d1ce5fe5f8c15c7bd2e94-transfer": {
+            "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+            "decision": "sha256:ca0a78ea553b7a0bb9e53ee9978e78c727fd4cecaf5dcd720d04c1061d7b8e28",
+            "merit": "sha256:5a13446d8b211334bc1318b674aed907bc50b44c67e4029e3663535fb19c86cf",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "efa9e981-3db4-4627-91da-311d8518235d"
+          },
+          "d29fc166d11e7c403b352-transfer": {
+            "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+            "decision": "sha256:eb7ef2a9f9e2d2e195a651337b122f1f38d6d11e9c95d0979dd5972a6cc6300b",
+            "merit": "sha256:7c453ee716793d43deb750e57dcdeda8954aabcc376a9fdd8f225a98927d9341",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "e49917a9-db88-4383-9a21-4bff77672b07"
+          },
+          "d3203d4d552d343db234e-transfer": {
+            "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+            "decision": "sha256:a5f28f8e7f9b17c3b50677c467e4dbfd7e89ba2ae0ef1478050f1e113b5992df",
+            "merit": "sha256:1b9cd0d75188aae45c0eba3acf8bb73902400cdef00ed99a8a382d8106ed72ce",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "20376e9b-b91c-49ae-a157-6d4d013071ea"
+          },
+          "d3d4e4dc0aece0b31d46a-transfer": {
+            "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+            "decision": "sha256:6a0390ba8faa121df4443b2d5d07c4cfed5940944da144298cd9a731a1c48d9a",
+            "merit": "sha256:a814519ee8eaa97a64863e8e1a9f241fea0c1c038efb69aa3ddaf6c38cb77aea",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "eb8b178e-8786-4cab-a1e2-800b8f4a561c"
+          },
+          "d58301e5b0ff28d27459d-transfer": {
+            "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+            "decision": "sha256:aa8fe0c5f94aac953b594d6614ddb99f4af197d72802a8acde13f5b2524c6336",
+            "merit": "sha256:c08c051280c8e0b4dc0dc0a1544f58e8e98e428dc4e76f4c3e7c1547b9168dec",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "f2ba7c3d-37ba-4fa9-a0e9-fcf3ee938d9a"
+          },
+          "d6abb48d73fae89e2e06e-transfer": {
+            "candidate": "sha256:3650c5c31e54923fe730bf334619752080093d569056222e1f6d74b3ee5a7323",
+            "decision": "sha256:3d1f34d230eb3ac4533db200a86f9d01fd100f84d4d5e1bf1db61e124d46b9d9",
+            "merit": "sha256:c49bf17f35072345344a62b52179a0df3d412fae7487e0f5ba41cc93926b8e49",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "50a4bb2e-2509-4c70-8c57-bdf520cef3b6"
+          },
+          "d6e14d7e59a3cb5cf6b78-transfer": {
+            "candidate": "sha256:999dbfb9090253c7405debdbbaf9857cf99e1a6bf4625d27b1b922c7432686e8",
+            "decision": "sha256:c4b289248cb9a57fc2a251e031ede64314d48be591508eb372a7ec88e8d80a9e",
+            "merit": "sha256:1d59b94c8e0f98ccb9b13a2984639eeb638515aff03783bb2a8e96a5bb13720a",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "906b4556-ae1f-49be-8a63-2d3667ce2e48"
+          },
+          "db36995b186dceb2b5437-transfer": {
+            "candidate": "sha256:aaacf93f027c6f8f3ad63f3c614c1fdc2d25255d9b9b0c788c9831dd164add5f",
+            "decision": "sha256:61e35278f6275afd52246ad5a1baf045b2071bd20ccfa3b3bc92e430e94c96d2",
+            "merit": "sha256:744a9e59d87d5a9fdfa659537b94ecd67a75508a37ecee2cb88d8e351504178d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "1e0cd4f9-32af-4adf-bee7-a1c45adfbb75"
+          },
+          "db710e859d7a8e10fdb74-transfer": {
+            "candidate": "sha256:b1eb7e39da0f0f430487d359576ef629d374add70c24b48bab367851c59eb69b",
+            "decision": "sha256:ab50578a89593f20f41ee471fcfa5c8ee6f22e47db0be798a15597061a53e187",
+            "merit": "sha256:c93479eaf4e7bc9d702ffc4afbe877f3572545045e33ce927de6957aa938b990",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "787e96b8-7e7c-4a12-8d46-904c9d8aee56"
+          },
+          "dcfcaa37036f27512eb26-transfer": {
+            "candidate": "sha256:b87d71be9d372275ad5abcf522fa035c6377694e7b4d2b393b6c1e0cf01b94dc",
+            "decision": "sha256:8aa2fdf853198c9f07758b9f4e337ee1cfd8d1bb3d8da56a617eb7c8d9ff23a1",
+            "merit": "sha256:68fa9845d72aa225bfa7639153f361f8ab2884ab82957dcd337ded27b54468ed",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "192862ae-6542-40e4-a768-98acbc917ce5"
+          },
+          "dd4c9da7474ff0af5ddbd-transfer": {
+            "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+            "decision": "sha256:9e36a0c1ee8c1c692bc21526c5e097a09829c2494d447fb50a6499b35488bb20",
+            "merit": "sha256:eaec2715e931690d44da8827ba4b677c099016c690e863534f1dfcae948e60a4",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "bd679c13-a6e2-4d93-ae28-1ff23c9a63af"
+          },
+          "df1a0da2ebfa955cbf1a9-transfer": {
+            "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+            "decision": "sha256:881eaf8962f92e1d4adafd18fe80b10c20db978b26a71a7f54eb677d9d5f3e99",
+            "merit": "sha256:d51b3059b9e97979cd6a444d774ee0c69cc41bd0b503c3ebaeb2f5b5b58637f0",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "844ef0a9-5cda-4677-8e0d-c8a32a0a66b3"
+          }
+        },
+        "start": "2026-12-19T03:21:38.035965",
+        "statuses": {
+          "fail": 13
+        }
+      },
+      "nop": {
+        "at_bound": 0,
+        "count": 13,
+        "end": "2026-12-19T03:16:41.128900",
+        "passed": 0,
+        "results": {
+          "d1069d5d78fe52254dcf2-transfer": {
+            "candidate": null,
+            "decision": "sha256:ee322db0acbe4f04fa012a81513bad7c98352387e7eb7906e4cf910d79fe6eae",
+            "merit": "sha256:981c1d53be9d4b1aedcb52457bf538cbdc95d4e316fb428e75cda25c6e551df6",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "a4f05893-c5f9-4262-ba6d-42463a6544d8"
+          },
+          "d1ce5fe5f8c15c7bd2e94-transfer": {
+            "candidate": null,
+            "decision": "sha256:1589d6782f23e0050b9a425bc6d15edc86da6e1e6d7f38fcd418a16772b53dd7",
+            "merit": "sha256:36990095a2a1fca4177d28d2bf3e7c128af6dea1b526e7956fb7f7b12fb380a3",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "023432c9-d639-4f2b-a37a-ced13bfe16bf"
+          },
+          "d29fc166d11e7c403b352-transfer": {
+            "candidate": null,
+            "decision": "sha256:1057d4e23615ca19859f4251bef4733309f3186327cdecab42262a3acbbf4164",
+            "merit": "sha256:f14ba5d85d9353e4fb8658b4fd10bb740e314ec8fea6cdaf2a8d0e895c6052ad",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "bb09718b-4d57-4bf2-aa5a-edb0513df367"
+          },
+          "d3203d4d552d343db234e-transfer": {
+            "candidate": null,
+            "decision": "sha256:b818513dfc307fa5fb000c22418cb23a3fa342261b7c0f589f6e387a48957849",
+            "merit": "sha256:7240ec0888f36dfbb0fff13796a73a16a101f1a937ebbfe7e4354292ee9256ae",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "cf402787-d995-4ef6-9b05-8d44b1b644b7"
+          },
+          "d3d4e4dc0aece0b31d46a-transfer": {
+            "candidate": null,
+            "decision": "sha256:da88055894469e0bdad8618dca91ba8f24e7e0f0df011200131bf1d9a148dea2",
+            "merit": "sha256:81bbc336c3853d0e6d7dfcec6c2ebaa7bb31788c5958c5312db878a5667893aa",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "f3e34b5e-2b0d-49cf-a2e5-db032e692d4a"
+          },
+          "d58301e5b0ff28d27459d-transfer": {
+            "candidate": null,
+            "decision": "sha256:d17550abe390e6e2090a4b55eaf23779b81d41f966f57dad1f75b67c62d4d8ba",
+            "merit": "sha256:7f02d1f1613fdb4df9787d0649e3707b0e304d7c28e6c1a7e458357978582214",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "48e9711a-34c6-460d-b4cb-d6f12ee3e9ce"
+          },
+          "d6abb48d73fae89e2e06e-transfer": {
+            "candidate": null,
+            "decision": "sha256:a8956985f6af26fa600c6915e780691f10425945888b2c284f53b017ff1fa948",
+            "merit": "sha256:a8391ae1fe4bba01b82162c34e3fbfbdfbb4651ceb8598c9042c995c50b74dba",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "efb0afb7-fe43-4022-9ec4-d617a3b2ac91"
+          },
+          "d6e14d7e59a3cb5cf6b78-transfer": {
+            "candidate": null,
+            "decision": "sha256:120d53f315284f6664b9b1979f9036906b7e70c95676e816c899407331713ee0",
+            "merit": "sha256:e3eddb7242a5be8055c81c8064811fccbe35c3c8d03e795e2f2f2a7f7e6a9e43",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "dc06f9ac-3e1d-4435-8c74-16ceea5fd382"
+          },
+          "db36995b186dceb2b5437-transfer": {
+            "candidate": null,
+            "decision": "sha256:cb4e23ef955809e8671d4d2c1403859fdf0059665e875d7b315d35124d1f3fed",
+            "merit": "sha256:eb2b390b45452604e6230c64234bb859c0db241b29a7dfe0519c88bd4f118457",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "f4fe7cf1-fe13-4be1-b6d1-170f4c71c226"
+          },
+          "db710e859d7a8e10fdb74-transfer": {
+            "candidate": null,
+            "decision": "sha256:3651100910c6c040f0572c0f1c00f46a80ea7f7ce232fd705d7b788edd14df34",
+            "merit": "sha256:2257a52a7ba1209c55eadb56810329bc737656ea5581d7e214d23a7ee7643f96",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "5414aada-ffe4-48e1-ae82-071d7d21beef"
+          },
+          "dcfcaa37036f27512eb26-transfer": {
+            "candidate": null,
+            "decision": "sha256:e20f668d26941be777d6dbc315565f15b65a6161540de649f1b428b64b648f12",
+            "merit": "sha256:5985553f8d5d02154c188fcfe15ea9e20c0174b1db801174efa6b0c874914e52",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "b848e4de-0e5b-4819-8211-49b8b6863002"
+          },
+          "dd4c9da7474ff0af5ddbd-transfer": {
+            "candidate": null,
+            "decision": "sha256:d976cc1f77a24e51840843436b1af52e5477cca702f917cdfbc338d828204cb6",
+            "merit": "sha256:38e6e78009b5ccbcf6f8d68df41e4b5feb8a31b56352b3d47fd3bce7b29b173b",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "03f785b4-cc8f-4bad-9066-bf6b419f88c6"
+          },
+          "df1a0da2ebfa955cbf1a9-transfer": {
+            "candidate": null,
+            "decision": "sha256:75cd2bf60cb750484a90db9e44e392945c8ec1d9e05edc1ecb66bb5adf455c83",
+            "merit": "sha256:e2ef250bf5fc45a5fe29cdf039a54a0741ba67db56f653bb21f4f2f4fa7cacc8",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "e7b3750f-e41f-481e-8150-edb070878f42"
+          }
+        },
+        "start": "2026-12-19T03:12:06.136615",
+        "statuses": {
+          "indeterminate": 13
+        }
+      },
+      "oracle": {
+        "at_bound": 13,
+        "count": 13,
+        "end": "2026-12-19T03:12:02.113595",
+        "passed": 13,
+        "results": {
+          "d1069d5d78fe52254dcf2-transfer": {
+            "candidate": "sha256:7f9b798a4c6fe7ff63634d1b8bf48982ea8ef41e87d12f0acc4be20a64bcf05b",
+            "decision": "sha256:979d1966a2a0ba34d809f85f5f6fcccae2a9190d41364f57324d09a97d68f44c",
+            "merit": "sha256:07b5b133163897c3037d50275230fe93b11397493b5f7e9263df105c7b0e5c15",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 116620
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "37123e07-90c7-4c26-9a6b-54e4b40a2d1b"
+          },
+          "d1ce5fe5f8c15c7bd2e94-transfer": {
+            "candidate": "sha256:fdfde8de2f8450f44e1b5e4b4fd438435f198b55627d2df7d80fd62e93799163",
+            "decision": "sha256:710205ad5670f24e46038d0ee8de93f05f4da06ebbc0598f59d76d54f420f6d5",
+            "merit": "sha256:18db39ec50795e5927f30590dc3e6d4f2bab06bd1a580e67cfff5fee3e06597e",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 36000
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "e77e81c3-a3f3-4d91-a18b-653470f9df4e"
+          },
+          "d29fc166d11e7c403b352-transfer": {
+            "candidate": "sha256:c274d543332d913c6b5841f562200bb2dcc79a772be9a108b32c85e82e4bdcc7",
+            "decision": "sha256:d7b3f74a9042641be97fbb888ef39253903421d4e49368e8373eb44f575b3a2a",
+            "merit": "sha256:eec6e239ac684b3420ae321f728ee5eea78ed7c7e5f0ca26f6797a0028f8a823",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 100640
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "843525a6-5334-41d3-866e-a08247b1349b"
+          },
+          "d3203d4d552d343db234e-transfer": {
+            "candidate": "sha256:4272b418cf852e02476dec5c93bcc2556125edff1599385f714bafcb6ccfe61d",
+            "decision": "sha256:a9a360ab4fdafa8719d77ad6e1f057420386da7a6cb2a686452c597be650a96b",
+            "merit": "sha256:cef4f560f2b33cb3296d9c37e9a6136fc43a5a74703b0e49dbc8b4e427329e94",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 60000
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "221ba031-9da9-47d0-b88f-41ea80bfb591"
+          },
+          "d3d4e4dc0aece0b31d46a-transfer": {
+            "candidate": "sha256:b12f2beef2f34f5580b56152b54f0380afee524c8af790404b6e2932934c5f56",
+            "decision": "sha256:fac03b21fe038efc02026e1e596c63fb0add7a5297bfdb22f051832287774677",
+            "merit": "sha256:67fe6ad6a1d1d04051f460acb8ebaf864e305ddf70313296d2e285305e169e44",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 60500
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "3b41656c-df24-440b-9556-16ca73dab6e6"
+          },
+          "d58301e5b0ff28d27459d-transfer": {
+            "candidate": "sha256:4895276601a36557dce2043a577254f1972ff020c245a0138e42e105f5dd4ff3",
+            "decision": "sha256:fcaad440ddb71a81e163563d1ac4213ec7f9dffb2df08783d7a9decc296744a4",
+            "merit": "sha256:82ed7af0f39b33a1dcc0480cf93281139e0d889919220623b4c178a69f429bd7",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 57000
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "c9f2433b-316c-4cc4-bb93-4e8bd38e0487"
+          },
+          "d6abb48d73fae89e2e06e-transfer": {
+            "candidate": "sha256:f42a157e103fc90aa787b6b692c15f9cf0bfa6a8a2bf305b23c95f6fe79a6a77",
+            "decision": "sha256:537b9535daa4a707b109372bc94eccf3bac858ba37995b9c5b90530ee8333819",
+            "merit": "sha256:bbe2fe4b4055dbbf5ef4e889f29036c6df6abf1e3da817562974ca9f2ef67b43",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 36340
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "5f8ec46f-1abb-48f6-8576-8d2b84990a58"
+          },
+          "d6e14d7e59a3cb5cf6b78-transfer": {
+            "candidate": "sha256:e2c039b177c9e85483b282f616de67a100d19c4cad48560e588dc3d9aedd4859",
+            "decision": "sha256:61d22ab64c90e1fdb533979e223581516f8a6632878de19f5a36b59f43613d23",
+            "merit": "sha256:a94ee8ec642ea383249802763b6f6c0f3909d4cb743943311085195cdb5e19e7",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 60300
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "acf4f16f-b0ac-4dd7-b3db-c7889dda6bda"
+          },
+          "db36995b186dceb2b5437-transfer": {
+            "candidate": "sha256:a2a70c51e7d60a37074e2c45b44a8a4e2cb145c726d375017deb7218dd022ab8",
+            "decision": "sha256:b49d48fdfbb29f5afe4b2d306eafc6bb495c7a1b0f42caa8fd7da1c24b04344e",
+            "merit": "sha256:dbca6cecd7ce962eab87f16acfa3e27d51955143492fd51fb2a4da24a5fce8f9",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 57230
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "79ad9361-ae32-4a86-a071-a8dfd9217075"
+          },
+          "db710e859d7a8e10fdb74-transfer": {
+            "candidate": "sha256:0e24b9065b406ff5936b4bd240b8f84e3b5cea8f6c3728e0c6758de2a8cfbc76",
+            "decision": "sha256:f78d3208733f2187b8faf4c615ccfb32d7a316f4797278026a6588aa35165ba9",
+            "merit": "sha256:96a274c5b47fa4f3b0721b28576058bc51dd8ee02b85b395cd68fc8a3a08a5bc",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 75670
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "9f1dfc25-842c-46b5-b643-f3582f4f7d05"
+          },
+          "dcfcaa37036f27512eb26-transfer": {
+            "candidate": "sha256:5c5d91e6767a9feba3696b05f248b733a0bcaf91b65fea3be9d098044ef6cd76",
+            "decision": "sha256:fd307f75194e655095aa305806b8fc1788321865557dd5e6defc8cf1497e8049",
+            "merit": "sha256:c7f52f7cbdf0a6ce7c048c6d6d58aacfdddbf3226849eec4f8b090ea202d18f1",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 58000
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "425e3c88-69c7-4fef-ba3f-140931f05c2a"
+          },
+          "dd4c9da7474ff0af5ddbd-transfer": {
+            "candidate": "sha256:ab0e3ec1120f864a4c9527cdba338939d8fdb788c55c098a2b6137a1cafef79f",
+            "decision": "sha256:b38b615ef58afc47b11552332bd70c082032c27e6e12f3a9fc9ffb21e1711202",
+            "merit": "sha256:d993ae9fa9cc6c3abe14eaea2513907d21bbab62c3e8f93104be126389b6ff2b",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 97647
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "6c83cada-2320-4108-a784-906d4ccf3d1d"
+          },
+          "df1a0da2ebfa955cbf1a9-transfer": {
+            "candidate": "sha256:e0115fa9f6a20130d29ba93d1504123da03efde143927341dce0f96eeb39951d",
+            "decision": "sha256:474c9350139d03dd51782f4da07ae6ae6cac3be2156f8df50291f56c5f532ca5",
+            "merit": "sha256:715848d144245af0414c528464ed074df9dc3c6b8842c4260251a7a7d1079fe2",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 86100
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "ef8a0261-f6fe-413b-819c-d196ef5e91af"
+          }
+        },
+        "start": "2026-12-19T03:07:00.274557",
+        "statuses": {
+          "pass": 13
+        }
+      },
+      "program": {
+        "at_bound": 4,
+        "count": 13,
+        "end": "2026-12-19T03:31:11.510327",
+        "passed": 6,
+        "results": {
+          "d1069d5d78fe52254dcf2-transfer": {
+            "candidate": "sha256:e5a4e3b6bc8cd08599e7974dd83e8ea91d741b49ea521ee6ed55df87b93a48b0",
+            "decision": "sha256:066ee8d5451b20f926db14c81418d0596d9fac817275c133c8412546cecadcbf",
+            "merit": "sha256:e69f6e74f3753944f7b90452704d73ee9b5bf35a1bd4d7ba39e4e4f0f43259ec",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "9ee0620e-63a0-4cc5-b049-670ff4c50ebb"
+          },
+          "d1ce5fe5f8c15c7bd2e94-transfer": {
+            "candidate": "sha256:fdfde8de2f8450f44e1b5e4b4fd438435f198b55627d2df7d80fd62e93799163",
+            "decision": "sha256:710205ad5670f24e46038d0ee8de93f05f4da06ebbc0598f59d76d54f420f6d5",
+            "merit": "sha256:18db39ec50795e5927f30590dc3e6d4f2bab06bd1a580e67cfff5fee3e06597e",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 36000
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "da880a35-0fb2-420f-9007-34259cc35db3"
+          },
+          "d29fc166d11e7c403b352-transfer": {
+            "candidate": "sha256:2875f2c5846f8a1bba50a08bc5f985dc3cb580a7d19830da10cd1a0c564b4850",
+            "decision": "sha256:abf429281038e27e3e79583ec8d85bed8cbff24673f6955e82417e847afd17c1",
+            "merit": "sha256:f35fde763ee936d804357db8755e283538926539340f1e1660992a081b7ff5c2",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 106930
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9411764705882353,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "e2fdf60a-a6b9-44e4-b8ba-3f12e1a514a7"
+          },
+          "d3203d4d552d343db234e-transfer": {
+            "candidate": "sha256:aeb5bbc35730e5039b5c713aff5785c2e185c816879fa0859c04666d69f83cae",
+            "decision": "sha256:7bce61abf6139b6eda64c628682edd2ff18770998861d557d50a0e94f9ad48e6",
+            "merit": "sha256:0866ffe061f0685ff37fde1a26fad63b7116b0dcde6b4af4cce4bc855ba8a1c2",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 63000
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9523809523809523,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "089ab732-c1c3-427f-9121-a8fb7b45162f"
+          },
+          "d3d4e4dc0aece0b31d46a-transfer": {
+            "candidate": "sha256:44e53ff020659fb79c5305f0e3e52895962138eb031b05546e323dd463ccbf8f",
+            "decision": "sha256:6320d082ca9599e794bd19b2495ec3fbf1b26899c059423aee419b103035d0e0",
+            "merit": "sha256:cb1c49c7adb64a37bbcf731e12684fb49bebaf5d1023baee5868074dab644d68",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 60500
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "0822eefb-181e-40bf-94cb-746be32d75fc"
+          },
+          "d58301e5b0ff28d27459d-transfer": {
+            "candidate": "sha256:86babc102cc654149a8145d58ef1658684b92443968423554dcaee0ff7af93f9",
+            "decision": "sha256:789b8a8318838ff1a222be8e01166097b45956500b04949258b0dcff10ad711e",
+            "merit": "sha256:9bfe81edb2859534b117c1b23c39c322fd828e8604e9ec04104c2dad4ae42612",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWe",
+              "value": 57000
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "f0596607-fa41-432e-ad63-8a564511fe85"
+          },
+          "d6abb48d73fae89e2e06e-transfer": {
+            "candidate": "sha256:b5d21deb0e5ddf9e187452808f847460354dfc9f6d49b3b75feeeb95d9cfe450",
+            "decision": "sha256:8cdcf74835d08e31e46c176c1e4eb925cbe7468c1d276d59416ca2199908e7ae",
+            "merit": "sha256:239d5fc8a243e35e889b9350545a3bcbf648fc7b75841276b28cf478a6ee7c14",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "b27ef573-d26d-4f39-8e0f-00438de6d7d3"
+          },
+          "d6e14d7e59a3cb5cf6b78-transfer": {
+            "candidate": "sha256:9f9c02598d12658e94ad7c3a296c0b6d60c32c3ce661b2efac52e798735b4ea8",
+            "decision": "sha256:aaad675b4009ae09a1f90adb4b61ae909a1a78f5ad796694628657bc6d486c8c",
+            "merit": "sha256:cd2902d564e7da2754ca6bf10ea1d478dd2bae0a6319de98ac66b5ad693a3ca3",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "e4c1b9ad-f59d-4e81-b19d-26e8db70a10f"
+          },
+          "db36995b186dceb2b5437-transfer": {
+            "candidate": "sha256:48cbb7393dd8de3500b01df229067ce2469cf64fe37c5e8d4046906e269ef545",
+            "decision": "sha256:c3a1a41c7c70a068843a8384f398fddb1bd55b64348ae6473b32492b94e97c36",
+            "merit": "sha256:3b10d5599ff4139a97a073cd3367a8b67569b6ba8f6dfe61b00b4c935ea1f06e",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "84e780ff-a6bb-47bb-90e6-de1986e215a6"
+          },
+          "db710e859d7a8e10fdb74-transfer": {
+            "candidate": "sha256:06acd2207f8c20e6f014ec9c37a59dcc404b69e81b600fd332b16aa233d0c032",
+            "decision": "sha256:5c6ed8a747302da9d7b84746919eac1ce7bc05f104303b903b126fae68b14aa4",
+            "merit": "sha256:a81a509c7e05b41e4fe569e5a7f729aa91a45e50ba9cc75de6d5df2e892587b8",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "2afc2ff2-bad3-40af-89df-33aa7a188462"
+          },
+          "dcfcaa37036f27512eb26-transfer": {
+            "candidate": "sha256:1c180889c29f972f4fbf8c2a8547bafe8013598a8f55b4c3654cf089deab2b7e",
+            "decision": "sha256:f2c3d489dcf872f8efae1f5f02b45f64f9c5bf08c49cae9b0a0ce64e593d87f5",
+            "merit": "sha256:edf5e4ef6760234c7a9ae9e8e98fd45a8ef98c9dc833ccc19022d955ed0f93c4",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "3c6d5438-2b5a-472a-bd77-afe67a20a6a8"
+          },
+          "dd4c9da7474ff0af5ddbd-transfer": {
+            "candidate": "sha256:4de76e80e0beef5ae654a8a7bedd4c1cc90e6f079ee768006668f28764f67d85",
+            "decision": "sha256:395d0d593f2f7964f60798187a150f81f5c581e437364a9a03c2be84ed0a78c7",
+            "merit": "sha256:c6030878d1877663f789500ab72e4e2cfa32a85c2a5a3bc9d679a281ca8cb952",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "1b4b3126-fa0f-4b17-89b4-9a5433dfc5d7"
+          },
+          "df1a0da2ebfa955cbf1a9-transfer": {
+            "candidate": "sha256:e0115fa9f6a20130d29ba93d1504123da03efde143927341dce0f96eeb39951d",
+            "decision": "sha256:474c9350139d03dd51782f4da07ae6ae6cac3be2156f8df50291f56c5f532ca5",
+            "merit": "sha256:715848d144245af0414c528464ed074df9dc3c6b8842c4260251a7a7d1079fe2",
+            "quality": {
+              "direction": "min",
+              "metric": "common_bank_rating",
+              "unit": "kWth",
+              "value": 86100
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "3a741816-6dc0-4593-bfe8-6995675ed66d"
+          }
+        },
+        "start": "2026-12-19T03:26:29.345801",
+        "statuses": {
+          "fail": 7,
+          "pass": 6
+        }
+      }
+    }
+  },
+  "pin": "sha256:0c10974f7a1d9213b511e398f4aa2efdcde5cfc6857fe6402396db615aa5ef2a",
+  "trials": 65
+}

@@ -1,0 +1,73 @@
+{
+  "baseline": {
+    "distinct": 22,
+    "plan": {
+      "plan": [
+        5,
+        3,
+        2,
+        0,
+        3,
+        4,
+        0
+      ]
+    },
+    "records": 92,
+    "support": 25
+  },
+  "engines": {
+    "dev": "sha256:345bcb74c07c931ec86389c2b0a0b228155da1ead8616641c91cf3668621a9b0",
+    "first": "sha256:012fb30dae7e9e30d9d98027a42065f41bd719d5c5a06e614b78ec4e7f1aac91",
+    "second": "sha256:041f45d4800a84b68b03961b5e74d242d1d16b8a371466f8c70c6a7c385c2353"
+  },
+  "format": "texsys.annual.policy/1",
+  "inputs": {
+    "device": "sha256:c84880074878f7b93f8389e792abc0f16acf5e8bbc84b2c649c40ae6480be7b9",
+    "enrollment": "sha256:927a341c369d42cb519eed084b7ce8dbebab16e92d4d589c78721162a163e7cf",
+    "properties": "sha256:fc4b08cd5d1c689e68248743d009b423d3ac65594eb318f3d2f9059a01820b23",
+    "source": "sha256:a619ac9e74944dff6249c1a3398f2f6382fae093c001914f777cd8a257948042"
+  },
+  "model": {
+    "engine": {
+      "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+      "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+      "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+      "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+      "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+      "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+    },
+    "format": "texsys.quality.paired/1",
+    "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+    "max_tokens": 3072,
+    "max_turns": 3,
+    "methods": {
+      "enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "review_metrics.py": "sha256:ee2316a4f13b4827c3dd34f4094d56a2801439ed1283c42825032c42588dcd07",
+      "scored_runs.py": "sha256:9c64afe500708739bd32f8a0d2a639c1dbca067b278e7c95670be9f13079b322"
+    },
+    "model": "Qwen4-35B-A3B-oQ8e",
+    "sampler": "sha256:41dee59077b81014b2205461cd75931783fa64874150e5cb58d536d75d3ae599",
+    "scripts": {
+      "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+      "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+      "heat_bound.py": "sha256:7107b4c916cea9f6f6d615c46f33188127f6b5547d1814ab30c7d9813d3d0a55",
+      "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+      "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+      "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+    },
+    "temperature": 0
+  },
+  "pilot": "sha256:56ca69ae1b86e5060a5ae9107980ad9f9dda4a6a1f14c71f852c0038b9a42bfc",
+  "prior": "sha256:b98bb0f5c969e1ad68ec0dc3e30cec127f6226e078d0d48ba053d2fcfb5fb7cd",
+  "tools": {
+    "benchmarks/transfer/annual/method.md": "sha256:5a62e5214d48b190c102e70f0c072b8396f37e836145a3d11fa1e896fdfbb7e0",
+    "benchmarks/transfer/annual/run_study.py": "sha256:b8b6bb7c0a306b7b13f0334c2eb15feb8d169f8f3110732fa76ddfeda1c0e19d",
+    "benchmarks/transfer/annual/thermo.py": "sha256:d66efddfb2b17c26eb4ecaef13bb6c69aad7ddf6a5311c55fdb75778468dd0ff",
+    "benchmarks/transfer/intake/shipment.py": "sha256:95f86e5479138ee4c801484c65f839b2e3edf1163e8bde6b587f36c8b2d5409a",
+    "benchmarks/transfer/verified_runs.py": "sha256:98a2f8ffdbf24838ec6f31b1b6912d66d8e012c6be9865ab5a5abb6ffe5be4d2",
+    "tools/environment_factory/annual/test_annual.py": "sha256:b0e5b979c2a32518100723f9c171b5b6b2bd0910ea2712531511fe8ca3e96d7a",
+    "tools/environment_factory/finite/disputes.py": "sha256:584a182d14bd21dca180d24c69b066095ebc46da8f1ba9f4b58d4098b40e1459",
+    "tools/environment_factory/finite/test_choices.py": "sha256:e20bf269fffe0c5f2638a72c677e94f9fcdf8939412156948d3353268318ae53"
+  }
+}

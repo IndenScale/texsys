@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "reviewed": "2026-12-14",
+  "scope": "公开资料录入，按适用条件做候选筛选。项目名牌、审定选型、施工采购和实测记录分别维护。未经复核不得互换。",
+  "documents": {
+    "VER": {
+      "file": "SL-70799.pdf",
+      "revision": "SL-70799 R10/25",
+      "sha256": "sha256:0050b71bd0924eba227f056a02395bbc9683a65d5300a34e70be93dce0cf4bcc",
+      "pages": 3,
+      "fields": {
+        "size_mm": [3, "高、宽、深转为宽、深、高"],
+        "nominal_kw": [3, "接近温差 4 K"],
+        "two_pump": [3, "双泵额定流量及外部压差，最大输入另列"],
+        "three_pump": [3, "三泵最大流量及外部压差，最大输入另列"]
+      }
+    },
+    "DAN": {
+      "file": "AI176286477249en-011002.pdf",
+      "revision": "AI176286477249en-011002 2025.01",
+      "sha256": "sha256:1e9e5d95342e8e3d16f94d55e7f7a12786addf68c38d29dec47a4caa78f53ed9",
+      "pages": 6,
+      "fields": {
+        "kvs_m3_h": [1, "对夹式 VFY-WG 不锈钢阀板订货表，按型号与公称直径关联"],
+        "liner_code": [2, "阀座备件"],
+        "dimension_d_mm": [5, "对夹式阀体和重量"]
+      }
+    }
+  },
+  "sources": {
+    "MTU3D": [
+      "MTU · 32310771 · 01/25 · 400 V 版额定值与燃耗见第 2 页，定额条件见第 5 页",
+      "https://www.mtu-solutions.com/content/dam/mtu/products/power-generation/powergeneration-product-list-latest/32310771_PG_spec_20V4000DS4000_4000kVA_3D_NEA_50Hz.pdf/_jcr_content/renditions/original./32310771_PG_spec_20V4000DS4000_4000kVA_3D_NEA_50Hz.pdf"
+    ],
+    "REFLEX": [
+      "Reflex · 7788900 · Storatherm Heat H 5000/1 · 技术参数与罐体材质",
+      "https://reflex-winkelmann.com/en/products/7788900"
+    ],
+    "RIT": [
+      "OCP 产品目录 · Rittal 7100.120 · ORV3 44OU",
+      "https://www.opencompute.org/marketplace/facilities-physical-infrastructure/rittal-open-rack-v3-orv3/"
+    ],
+    "DEF": [
+      "OCP 产品目录 · DEFOG ORV3-441160 · 脚轮另列",
+      "https://www.opencompute.org/marketplace/facilities-physical-infrastructure/defog-orv3-rack/"
+    ],
+    "CP2": [
+      "CPC · Everis UQD02 · 工作条件、材料、最大流量系数与订货号",
+      "https://www.cpcworldwide.com/Liquid-Cooling/Products/Metal/UQD02"
+    ],
+    "CP4": [
+      "CPC · Everis UQD04 / UQDB04 V2 · 工作条件、材料、平均流量系数与订货号",
+      "https://www.cpcworldwide.com/Liquid-Cooling/Products/Metal/UQD04-UQDB04"
+    ],
+    "DAN": [
+      "Danfoss · VFY-WG / VFY-LG · 2025.01 · 第 1、2、5 页",
+      "https://assets.danfoss.com/documents/latest/358670/AI176286477249en-011002.pdf"
+    ],
+    "OUT": [
+      "Outokumpu · Supra range · 表 7 公制物性",
+      "https://www.outokumpu.com/en/products/product-ranges/-/media/files/products/supra/outokumpu-supra-range-datasheet.pdf#page=8"
+    ],
+    "CIS": [
+      "Cisco · 100GBASE QSFP-100G · SMF 单通道收发功率下界与链路长度",
+      "https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-736282.html"
+    ],
+    "APC": [
+      "Schneider Electric · 机柜产品手册 2025 · NetShelter SX Gen 2 服务器机柜",
+      "https://download.se.com/files?p_Doc_Ref=SP_RacksPocketGuide_230V&p_File_name=1014h-APC_RackSystems_eGuide2025_v060425.pdf#page=59"
+    ],
+    "SEV": [
+      "Schneider Electric · Galaxy VL · IEC 990-91377 · 500 kW 输入表",
+      "https://productinfo.se.com/galaxyvl_iec/990-91377_galaxy-vl-technical-specifications-for-iec/English/990-91377%20Technical%20Specifications%20For%20IEC_0000542203.xml/%24/SpecificationsREF_0000000332"
+    ],
+    "SEK": [
+      "Schneider Electric · Canalis KTC · DEBU024EN · 直线输电段编码示例",
+      "https://download.se.com/files?p_Doc_Ref=DEBU024EN&p_File_name=Canalis+KTC+Catalogue_DEBU024EN_04+2026.pdf#page=55"
+    ],
+    "VER": [
+      "Vertiv · Liebert XDU 1350 · SL-70799 R10/25 · 第 3 页",
+      "https://www.vertiv.com/495ef1/globalassets/products/thermal-management/high-density-solutions/liebert-xdu-coolant-distribution-units/liebert-xdu1350-coolant-distribution-unitcdu-ds-en-na-sl-70799-web.pdf#page=3"
+    ],
+    "CAT": [
+      "Caterpillar · C175-16 · SS-8097318-18331264-031 · 备用定额",
+      "https://emc.cat.com/n/api/pubdirect?media_string_id=SS-8097318-18331264-031.pdf#page=11"
+    ],
+    "CAR": [
+      "Carrier · AquaForce 30XW / 30XW-P · 13457 · 第 1 页系列范围",
+      "https://brandportal.carrier.com/m/79a3ca6904370577/original/13457_PSD_02_2025_30XW_254_1762_Short_version.pdf#page=1"
+    ],
+    "GRU": [
+      "Grundfos · NB/NK 125-250 · 第 124、136 页 · 50 Hz 泵曲线",
+      "https://api.grundfos.com/literature/Grundfosliterature-6013603.pdf#page=124"
+    ],
+    "HIL": [
+      "Hilti · Anchor Fastening Technology Manual 2023 · HAS-U 杆件材料表",
+      "https://assets.hilti.com/api/public/content/5051780-original?v=ANCHOR-FASTENING-TECHNOLOGY-MANUAL_2023.pdf#page=36"
+    ],
+    "ARM": [
+      "Armacell · AF/ArmaFlex · 产品材料说明",
+      "https://www.armacell.com/en-AFR/product/technical-specs/afarmaflex"
+    ]
+  },
+  "yard_rating": {
+    "document": "16120831",
+    "engine": "20V4000G44LF",
+    "rating": "DCC 3F",
+    "max_average_fraction": 1,
+    "annual_h_cap": null,
+    "constant_load_allowed": true,
+    "conditions": "原厂资料第 2、5 页。可靠市电支持下的 DCC 定额。恒定或变化负荷，不计超载，现场修正与可靠电网条件待核。"
+  },
+  "parts": {
+    "MTU 20V4000 DS4000 3D": [
+      "MTU3D",
+      "柴油机",
+      {
+        "document": "32310771",
+        "engine": "20V4000G94LF",
+        "rating": "备用 3D",
+        "voltage_v": 400,
+        "frequency_hz": 50,
+        "gross_kw": 3200,
+        "gross_kva": 4000,
+        "radiator_kw": 105,
+        "radiator_reference_c": 40,
+        "rated_fuel_lph": 818,
+        "max_average_fraction": 0.85,
+        "annual_h_cap": 500,
+        "constant_load_allowed": false
+      },
+      "可靠市电停电时供变化负荷用，不计超载。平均负载率上限 85%，每年上限 500 h。400 V 版外形待取，禁止套用 11 kV 尺寸。"
+    ],
+    "Reflex 7788900": [
+      "REFLEX",
+      "缓冲罐",
+      {
+        "series": "Storatherm Heat H 5000/1",
+        "nominal_l": 4792,
+        "coil_l": 74.7,
+        "vessel_material": "S235JR+AR",
+        "pressure_bar": 6,
+        "temperature_c": 95,
+        "connection": "Rp 2″",
+        "height_mm": 3211,
+        "tilt_mm_approx": 3348,
+        "weight_kg": 871
+      },
+      "供冷、供热储水。按罐体名义容积计算，盘管容积不计。内壁未涂覆，流速、接口、水质、防结露、承压及检修空间另核。"
+    ],
+    "Rittal 7100.120": [
+      "RIT",
+      "机柜外壳",
+      {
+        "size_mm": [600, 1068, 2286],
+        "ou": 44,
+        "busbar_kw": 18,
+        "busbar_vdc": 48,
+        "maximum_ship_loadable_kg": 1400
+      },
+      "含 21 英寸设备位，额定可运输载荷不等同于整柜自重。"
+    ],
+    "DEFOG ORV3-441160": [
+      "DEF",
+      "机柜外壳",
+      {
+        "size_mm": [600, 1068, 2284],
+        "ou": 44,
+        "body_height_mm": 2236,
+        "caster_height_mm": 48,
+        "rated_load_kg": 2000
+      },
+      "高度含脚轮。目录标注 ORV3 Inspired，接口、母排与 48OU 适配均须复核。"
+    ],
+    "316L-4404": [
+      "OUT",
+      "管壁材料",
+      { "density_kg_m3": 8000, "young_gpa": 200, "conductivity_w_mk": 15, "cp_j_kgk": 500 },
+      "EN 1.4404，UNS S31603。物性用于工程量估算，材质证明、焊缝及水化学待审。"
+    ],
+    "AF/ArmaFlex": [
+      "ARM",
+      "保温材料",
+      { "material": "合成橡胶闭孔泡沫" },
+      "待核管径、厚度档、导热率温度曲线与防火等级。"
+    ],
+    "AR3300B2": [
+      "APC",
+      "机柜外壳",
+      { "size_mm": [600, 1200, 1991], "u": 42 },
+      "宽深高，空柜。液冷管汇与服务器未计。"
+    ],
+    "AR3350B2": [
+      "APC",
+      "机柜外壳",
+      { "size_mm": [750, 1200, 1991], "u": 42 },
+      "宽深高，空柜。液冷管汇与服务器未计。"
+    ],
+    "AR3380B2": [
+      "APC",
+      "机柜外壳",
+      { "size_mm": [800, 1200, 1991], "u": 42 },
+      "宽深高，空柜。液冷管汇与服务器未计。"
+    ],
+    "Liebert XDU 1350": [
+      "VER",
+      "CDU",
+      {
+        "size_mm": [900, 1243, 2069],
+        "nominal_kw": 1368,
+        "approach_k": 4,
+        "approx_kg": 650,
+        "two_pump_nominal_l_min": 1200,
+        "two_pump_external_dp_bar": 2.44,
+        "two_pump_maximum_input_kw": 13.7,
+        "three_pump_maximum_l_min": 1800,
+        "three_pump_external_dp_bar": 1.98,
+        "maximum_input_kw": 20.5
+      },
+      "双泵和三泵分别列点。最大输入 20.5 kW 对应三泵。各模式的最大输入与流量点分列，不用于拟合整条泵曲线。"
+    ],
+    "Galaxy VL 500": [
+      "SEV",
+      "UPS",
+      { "output_kw": 500, "input_v": 400, "nominal_input_a": 749 },
+      "IEC 版本。不可将 kW 当作 kVA 或以额定电流代替保护整定。"
+    ],
+    "KTC1000EH440": [
+      "SEK",
+      "母线槽直段",
+      { "rated_a": 1000, "length_m": 4, "cores": "3L+N+PE" },
+      "输电段，插接段、弯头、末端与环境降额单列。"
+    ],
+    "C175-16 MCS": [
+      "CAT",
+      "柴油机",
+      { "standby_kw": 2400, "standby_kva": 3000, "pf": 0.8, "voltage_v": 400, "frequency_hz": 50 },
+      "关键任务备用工况，仅可用于排除容量不足选项。"
+    ],
+    "30XW / 30XW-P": [
+      "CAR",
+      "水冷螺杆冷机",
+      { "series_kw": [269, 1736] },
+      "仅系列范围，20 °C 出水需要厂家单机性能图。"
+    ],
+    "NB/NK 125-250": [
+      "GRU",
+      "循环泵",
+      { "frequency_hz": 50, "pole_options": [4, 6] },
+      "须选叶轮直径与转速，复核泵曲线、汽蚀和最低流量。"
+    ],
+    "QSFP-100G-LR4-S": [
+      "CIS",
+      "单模光模块",
+      { "tx_min_dbm": -4.3, "rx_min_dbm": -10.6, "reach_m": 10000 },
+      "双纤 LC，按每通道最小平均功率筛查，另核接收过载及实际链路损耗。"
+    ],
+    "QSFP-100G-CWDM4-S": [
+      "CIS",
+      "单模光模块",
+      { "tx_min_dbm": -6.5, "rx_min_dbm": -11.5, "reach_m": 2000 },
+      "双纤 LC，按每通道最小平均功率筛查，须核主机与前向纠错。"
+    ],
+    "QSFP-100G-SM-SR": [
+      "CIS",
+      "单模光模块",
+      { "tx_min_dbm": -6.9, "rx_min_dbm": -11.1, "reach_m": 2000, "ambient_c": [10, 60] },
+      "双纤 LC，按每通道最小平均功率筛查，另核环境与主机兼容。"
+    ],
+    "HAS-U 8.8 HDG": [
+      "HIL",
+      "镀锌锚杆",
+      { "diameters_mm": [16, 20, 24], "steel_ultimate_mpa": 800 },
+      "仅比对尺寸系列，杆材抗拉强度不能代替锚固承载力。"
+    ]
+  },
+  "couplings": {
+    "UQD02": {
+      "source": "CP2",
+      "housing": "303",
+      "seal": "EPDM",
+      "temperature_c": [2, 75],
+      "pressure_bar": 8.3,
+      "kv_m3_h": 0.32,
+      "coefficient_basis": "近似最大值，压损仅作理想下界参考",
+      "socket_end": "1/4 in LHB",
+      "plug_end": "SAE-4",
+      "codes": [
+        ["黑", "4238300", "4238400"],
+        ["蓝", "4238301", "4238401"],
+        ["红", "4238302", "4238402"]
+      ]
+    },
+    "UQD04 V2": {
+      "source": "CP4",
+      "housing": "304",
+      "seal": "EPDM",
+      "temperature_c": [5, 65],
+      "pressure_bar": 6.9,
+      "kv_m3_h": 1.14,
+      "coefficient_basis": "系列平均值，具体端接组合待台架校准",
+      "socket_end": "3/8 in LHB",
+      "plug_end": "SAE-6",
+      "codes": [
+        ["蓝", "UQD04D17006LBLU", "UQD04D46006BLU"],
+        ["红", "UQD04D17006LRED", "UQD04D46006RED"]
+      ]
+    }
+  },
+  "valve_family": {
+    "source": "DAN",
+    "model": "VFY-WG",
+    "connection": "对夹",
+    "pn": 16,
+    "basis": "不锈钢阀板，EPDM 阀座。水温 20 °C、全开、相对密度 1 的参考压降。",
+    "fields": ["code", "dn", "kvs_m3_h", "dimension_d_mm", "mass_kg", "liner_code"],
+    "variants": [
+      ["065B7440", 50, 79, 43, 3.6, "065B7582"],
+      ["065B7441", 65, 174, 46, 4.0, "065B7583"],
+      ["065B7442", 80, 275, 46, 4.3, "065B7584"],
+      ["065B7443", 100, 496, 52, 6.3, "065B7585"],
+      ["065B7444", 125, 883, 56, 7.4, "065B7578"],
+      ["065B7445", 150, 1212, 56, 8.5, "065B7579"],
+      ["065B7446", 200, 2500, 60, 12.3, "065B7592"]
+    ]
+  }
+}

@@ -1,0 +1,400 @@
+{
+  "format": "texsys.thermal.sources/1",
+  "programs": {
+    "capture.py": "sha256:35ef2cd34661792ca600c426f148debcb3641649f15c898490b508e6ad6a28d3",
+    "collect.py": "sha256:fc7433bae94d12df49bf99604a43fbaefc33c64a787336470150fde9cc77e87b",
+    "panel.py": "sha256:681fe7d8321d780a20cb3f34a09dfcbc9736db5bd8daa3a7dff548f92b541cf5",
+    "protocol.md": "sha256:d0397c3e3ceb1d1744083ebd80570eabaf34509846b71d5eaf89be4170daf2e8"
+  },
+  "sources": {
+    "esif": {
+      "commit": "f2f733afb2e788a7a8ba1145f2f4d0762ecff133",
+      "readme": "sha256:b74a2ce654e943f203f8be4644f32efe96d55f5957255e5414eddcf516857123",
+      "repository": "M-D-Murphy/Data-Centre-Waste-Heat",
+      "selected": [
+        {
+          "bytes": 342,
+          "links": [],
+          "object": "571d31f1845022e06751cbf8406295082654357e",
+          "path": "HPCDC_Air_Monthly_Mean.csv",
+          "seal": "sha256:634aceabde3f337457f80a121ceb22807a4130b082e97d1e83e0ec1cee18a57c"
+        },
+        {
+          "bytes": 338,
+          "links": [],
+          "object": "1c4c303635d270bd3716af1708e343ed19cf5444",
+          "path": "HPCDC_Air_Monthly_STDEV.csv",
+          "seal": "sha256:8655697964fbe75df117eb84d4740e1534d72b4150d45e20a740b4cd619cd584"
+        },
+        {
+          "bytes": 343,
+          "links": [],
+          "object": "c93cbeb9a6ffc6fa2cbe50a49c3bac10ec4dd1c8",
+          "path": "HPCDC_Liquid_Monthly_Mean.csv",
+          "seal": "sha256:c934843eb07d2e204c01421d2c9031394d2d5402eb8795483c95ddeb320f0f49"
+        },
+        {
+          "bytes": 348,
+          "links": [],
+          "object": "3d373d5ebe3c1f8dd1021dce9388e3efde81df37",
+          "path": "HPCDC_Liquid_Monthly_STDEV.csv",
+          "seal": "sha256:a589e6ce4793e7e8a3a12f4ff4246187341684967a0049da7ecb4c08139f1f8a"
+        },
+        {
+          "bytes": 2239462,
+          "links": [],
+          "object": "14a1e5e0b978ad4033ac3d7aea2522ad898cca5d",
+          "path": "NREL_HPCDC_201609.csv",
+          "seal": "sha256:1500fa86a4889565cb2d66a18a0bca326d37882da18539badcc73d32518cd0bf"
+        },
+        {
+          "bytes": 2375276,
+          "links": [],
+          "object": "6cbe2bcb295a37b0e3c9039fb1e636100841ba9c",
+          "path": "NREL_HPCDC_201610.csv",
+          "seal": "sha256:d297ff78fbfc8608e573c6775eeacef897d2ab2a80cf69fab494ab05072f8314"
+        },
+        {
+          "bytes": 2251783,
+          "links": [],
+          "object": "42d1139fc4389ca41e813b2595cc4d5db4035e27",
+          "path": "NREL_HPCDC_201611.csv",
+          "seal": "sha256:605dceffb389e36d88ba11840dbd19c37cb1ebe12bb50f3a044c254b3c4b0981"
+        },
+        {
+          "bytes": 2376313,
+          "links": [],
+          "object": "a535fcff2dffc7dc9e21958c077be9db1520017b",
+          "path": "NREL_HPCDC_201612.csv",
+          "seal": "sha256:59c848d6a242ab6fe5c3cc6955428ccd8f7566c895587c4b0878d1f1471ad798"
+        },
+        {
+          "bytes": 2017527,
+          "links": [],
+          "object": "c05e0569afe3979031efabdea5b76d11c72d6e83",
+          "path": "NREL_HPCDC_201701.csv",
+          "seal": "sha256:ac6c6091fb78049672b46f081949bef12a27ad07256987b7f7424e81a2940e73"
+        },
+        {
+          "bytes": 1541474,
+          "links": [],
+          "object": "381fab562f0e0d8d65514aa17c9a4083e55a3330",
+          "path": "NREL_HPCDC_201702.csv",
+          "seal": "sha256:de9448847022679a9bf476f9ef405701ecd2743ba1af6c9db339597472370fd5"
+        },
+        {
+          "bytes": 661754,
+          "links": [],
+          "object": "db350d5db33c32a9ec922fb160147d7d9eab3833",
+          "path": "NREL_HPCDC_201703.csv",
+          "seal": "sha256:a63d99575d177eccc5f1270d5fe9adaa212ba585bf78947296a0d9341a153bb4"
+        },
+        {
+          "bytes": 1690955,
+          "links": [],
+          "object": "7d88f6d3a20b396d571c54d1097b3b61fec9bcb8",
+          "path": "NREL_HPCDC_201704.csv",
+          "seal": "sha256:a962005bd20dc80a8dc5cb4e0fec4c0bb959543f8f5c77afe9d1ecc9ba1608a9"
+        },
+        {
+          "bytes": 2315107,
+          "links": [],
+          "object": "1525de541aac06dc9c4a58b09d6cf7098e969707",
+          "path": "NREL_HPCDC_201705.csv",
+          "seal": "sha256:25921e7588a1e1b3187f4723b57f46d216119a01c0449e182afb78932cfe70d8"
+        },
+        {
+          "bytes": 2139207,
+          "links": [],
+          "object": "f6f1d51a7302561680750b1ed57f47a61150ed45",
+          "path": "NREL_HPCDC_201706.csv",
+          "seal": "sha256:132fcd247a5d3521ba124c2b9495ee576cf59e633cae0b915b4d141e31d86d1f"
+        },
+        {
+          "bytes": 2258057,
+          "links": [],
+          "object": "dbb1909c3af31442a49a3fe581389e30989c8b01",
+          "path": "NREL_HPCDC_201707.csv",
+          "seal": "sha256:9dc1a4a411f88b06dab3672118f4307b70bfc626696f81db749b3fb7c052f9e4"
+        },
+        {
+          "bytes": 2265168,
+          "links": [],
+          "object": "32690238a58e0322ae9204b90f99604343ed295b",
+          "path": "NREL_HPCDC_201708.csv",
+          "seal": "sha256:637ef7cbddc5925d373793b34ff9f5b5dd99016786dbef7104142b6e6ec5bc7b"
+        }
+      ],
+      "split": "dev",
+      "total_files": 16
+    },
+    "frontier": {
+      "catalog": "sha256:4bceabb5fe3e3a6cd141ad3f223f09672c74fd83dbc9e02b5b94ce94a9c730ff",
+      "doi": "10.6084/m9.figshare.24391240.v4",
+      "registry": "https://api.figshare.com/v2/articles/24391240",
+      "selected": [
+        {
+          "bytes": 20164974,
+          "links": [
+            "https://ndownloader.figshare.com/files/47812750",
+            "https://figshare.com/ndownloader/files/47812750"
+          ],
+          "md5": "f1832f7215e529f12f38d4087620d6e2",
+          "path": "Frontier HPC & Facility Data.xlsx"
+        }
+      ],
+      "split": "dev",
+      "title": "Frontier HPC & Facility Data",
+      "total_files": 1
+    },
+    "z14163174": {
+      "catalog": "sha256:83df4ce9f583b4568c67b472bf5513c253b3d8c5880d97746b01f2e3cec77e08",
+      "doi": "10.5281/zenodo.14163174",
+      "registry": "https://zenodo.org/api/records/14163174",
+      "selected": [
+        {
+          "bytes": 999628,
+          "links": [
+            "https://zenodo.org/api/records/14163174/files/WeatherData_v2.xlsx/content",
+            "https://zenodo.org/records/14163174/files/WeatherData_v2.xlsx?download=1"
+          ],
+          "md5": "7716f2f0c2d57b46b8c9db5e599194f0",
+          "path": "WeatherData_v2.xlsx"
+        },
+        {
+          "bytes": 1469441,
+          "links": [
+            "https://zenodo.org/api/records/14163174/files/MeterData_v2.xlsx/content",
+            "https://zenodo.org/records/14163174/files/MeterData_v2.xlsx?download=1"
+          ],
+          "md5": "e59a10e63d1ae5379cae8dcac32543f5",
+          "path": "MeterData_v2.xlsx"
+        },
+        {
+          "bytes": 1749672,
+          "links": [
+            "https://zenodo.org/api/records/14163174/files/ThermalData_v2.xlsx/content",
+            "https://zenodo.org/records/14163174/files/ThermalData_v2.xlsx?download=1"
+          ],
+          "md5": "1816bdbd305b8c4a5734157e916070b3",
+          "path": "ThermalData_v2.xlsx"
+        },
+        {
+          "bytes": 2862185,
+          "links": [
+            "https://zenodo.org/api/records/14163174/files/FCData_v2.xlsx/content",
+            "https://zenodo.org/records/14163174/files/FCData_v2.xlsx?download=1"
+          ],
+          "md5": "c9d0d97a0e16ccec9552ac7e8c17880e",
+          "path": "FCData_v2.xlsx"
+        },
+        {
+          "bytes": 4020310,
+          "links": [
+            "https://zenodo.org/api/records/14163174/files/ServerData_v2.xlsx/content",
+            "https://zenodo.org/records/14163174/files/ServerData_v2.xlsx?download=1"
+          ],
+          "md5": "d3c069782c36ed18ddf99e4bded65e3d",
+          "path": "ServerData_v2.xlsx"
+        },
+        {
+          "bytes": 9341756,
+          "links": [
+            "https://zenodo.org/api/records/14163174/files/DhSubstation_v2.xlsx/content",
+            "https://zenodo.org/records/14163174/files/DhSubstation_v2.xlsx?download=1"
+          ],
+          "md5": "781c92e932ff0b794d174e8d3863ed21",
+          "path": "DhSubstation_v2.xlsx"
+        }
+      ],
+      "split": "reserve",
+      "title": "Operational data from the Luleå demosite in WEDISTRICT",
+      "total_files": 6
+    },
+    "z19398358": {
+      "catalog": "sha256:1454c6c15ef2af8481e01503e77664c1ef34c6fc12066b1cb7016469b106176c",
+      "doi": "10.5281/zenodo.19398358",
+      "registry": "https://zenodo.org/api/records/19398358",
+      "selected": [
+        {
+          "bytes": 6484,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/3D_model_files.zip/content",
+            "https://zenodo.org/records/19398358/files/3D_model_files.zip?download=1"
+          ],
+          "md5": "e7ee54bf3267b614be45969e5730f2e0",
+          "path": "3D_model_files.zip"
+        },
+        {
+          "bytes": 24305,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/AAU_DC_geometry_with_measurement_points.log/content",
+            "https://zenodo.org/records/19398358/files/AAU_DC_geometry_with_measurement_points.log?download=1"
+          ],
+          "md5": "594092fcf09365729f7d3c412e7b09e1",
+          "path": "AAU_DC_geometry_with_measurement_points.log"
+        },
+        {
+          "bytes": 24525,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/AAU-layout-file.xlsx/content",
+            "https://zenodo.org/records/19398358/files/AAU-layout-file.xlsx?download=1"
+          ],
+          "md5": "1704d2c7a905273e0c18fc94a22640ae",
+          "path": "AAU-layout-file.xlsx"
+        },
+        {
+          "bytes": 156859,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/AAU_supplementary_surrounding_temperatures.csv/content",
+            "https://zenodo.org/records/19398358/files/AAU_supplementary_surrounding_temperatures.csv?download=1"
+          ],
+          "md5": "3c8ca0ff02e4dc3ea40d40a5200774da",
+          "path": "AAU_supplementary_surrounding_temperatures.csv"
+        },
+        {
+          "bytes": 186698,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/AAU_DC_geometry_with_measurement_points.dwg/content",
+            "https://zenodo.org/records/19398358/files/AAU_DC_geometry_with_measurement_points.dwg?download=1"
+          ],
+          "md5": "57b3525ead73a35390eb56722103c027",
+          "path": "AAU_DC_geometry_with_measurement_points.dwg"
+        },
+        {
+          "bytes": 225183,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/AAU_supplementary_ventilation.csv/content",
+            "https://zenodo.org/records/19398358/files/AAU_supplementary_ventilation.csv?download=1"
+          ],
+          "md5": "e263cb768ccad12f50e4de1ada9e610b",
+          "path": "AAU_supplementary_ventilation.csv"
+        },
+        {
+          "bytes": 6411933,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/Measurement_visualization.zip/content",
+            "https://zenodo.org/records/19398358/files/Measurement_visualization.zip?download=1"
+          ],
+          "md5": "e62614eb91435ba1014051e7b23e4bdd",
+          "path": "Measurement_visualization.zip"
+        },
+        {
+          "bytes": 44118473,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/AAU_air_speed.csv/content",
+            "https://zenodo.org/records/19398358/files/AAU_air_speed.csv?download=1"
+          ],
+          "md5": "bba56cf69543965ffe5d8c82e5eb96a9",
+          "path": "AAU_air_speed.csv"
+        },
+        {
+          "bytes": 706160545,
+          "links": [
+            "https://zenodo.org/api/records/19398358/files/AAU_temperature_and_power_use.csv/content",
+            "https://zenodo.org/records/19398358/files/AAU_temperature_and_power_use.csv?download=1"
+          ],
+          "md5": "fdb84fef0733db5a0a9564e028725494",
+          "path": "AAU_temperature_and_power_use.csv"
+        }
+      ],
+      "split": "reserve",
+      "title": "A Danish high-resolution dataset for a server room: airflow, air temperature and power measurements",
+      "total_files": 9
+    },
+    "z22797095": {
+      "catalog": "sha256:5a5971763bde9729d438aef8b1099b68298892a8a400686c3aa2ae9e1e655d01",
+      "doi": "10.5281/zenodo.22797095",
+      "registry": "https://zenodo.org/api/records/22797095",
+      "selected": [
+        {
+          "bytes": 17664,
+          "links": [
+            "https://zenodo.org/api/records/22797095/files/PSNC.tar.xz/content",
+            "https://zenodo.org/records/22797095/files/PSNC.tar.xz?download=1"
+          ],
+          "md5": "e7d01101999393643f0b9bf9ce0a125f",
+          "path": "PSNC.tar.xz"
+        },
+        {
+          "bytes": 497812,
+          "links": [
+            "https://zenodo.org/api/records/22797095/files/AAU.tar.xz/content",
+            "https://zenodo.org/records/22797095/files/AAU.tar.xz?download=1"
+          ],
+          "md5": "13d33d17938006a0055d79652c982dd9",
+          "path": "AAU.tar.xz"
+        }
+      ],
+      "split": "superseded",
+      "title": "Dataset for Field Validation of KPI-Informed Energy Efficiency Improvements in Two Small Data Centers",
+      "total_files": 2
+    },
+    "z23237930": {
+      "catalog": "sha256:26ebe5c0d92133953ae98693b60b61cd5abd98f13912af0dea895b5e2038874e",
+      "doi": "10.5281/zenodo.23237930",
+      "registry": "https://zenodo.org/api/records/23237930",
+      "selected": [
+        {
+          "bytes": 1392579,
+          "links": [
+            "https://zenodo.org/api/records/23237930/files/HEATWISE_OCP_zenodo_package.zip/content",
+            "https://zenodo.org/records/23237930/files/HEATWISE_OCP_zenodo_package.zip?download=1"
+          ],
+          "md5": "a4f36e66f19244f00a449428104c8e97",
+          "path": "HEATWISE_OCP_zenodo_package.zip"
+        }
+      ],
+      "split": "reserve",
+      "title": "Dataset for: Performance evaluation of two-phase direct-to-chip liquid cooling combined with air cooling for data centers",
+      "total_files": 1
+    },
+    "z24831920": {
+      "catalog": "sha256:7a158b53946fc030add77a7a7e30a7a87f416eaefc017ab04f964831b5215161",
+      "doi": "10.5281/zenodo.24831920",
+      "registry": "https://zenodo.org/api/records/24831920",
+      "selected": [
+        {
+          "bytes": 2048,
+          "links": [
+            "https://zenodo.org/api/records/24831920/files/PSNC.tar.xz/content",
+            "https://zenodo.org/records/24831920/files/PSNC.tar.xz?download=1"
+          ],
+          "md5": "1b21ac06f2f27be485af505e7a839cda",
+          "path": "PSNC.tar.xz"
+        },
+        {
+          "bytes": 103540,
+          "links": [
+            "https://zenodo.org/api/records/24831920/files/AAU.tar.xz/content",
+            "https://zenodo.org/records/24831920/files/AAU.tar.xz?download=1"
+          ],
+          "md5": "e5b90aaaee89edcc7c7382937e5ad66e",
+          "path": "AAU.tar.xz"
+        }
+      ],
+      "split": "reserve",
+      "title": "Dataset for Field Validation of KPI-Informed Energy Efficiency Improvements in Two Small Data Centers",
+      "total_files": 2
+    },
+    "z7588815": {
+      "catalog": "sha256:a17246715111b2db7431119eecf06aaf7b44907020fab9ad4d92f1ebfad1e480",
+      "doi": "10.5281/zenodo.7588815",
+      "registry": "https://zenodo.org/api/records/7588815",
+      "selected": [
+        {
+          "bytes": 210769920,
+          "links": [
+            "https://zenodo.org/api/records/7588815/files/20-04.tar/content",
+            "https://zenodo.org/records/7588815/files/20-04.tar?download=1"
+          ],
+          "md5": "1cd2ade092c286b9102ecacd24ba0289",
+          "path": "20-04.tar"
+        }
+      ],
+      "split": "reserve",
+      "title": "M100 dataset 1: from 20-03 to 20-12",
+      "total_files": 10
+    }
+  }
+}

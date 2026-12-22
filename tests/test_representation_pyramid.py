@@ -1,7 +1,7 @@
 """End-to-end regression suite for the 5-Layer Representation Pyramid (PB-01 through PB-12).
 
 Covers positive paths, negative/boundary/anti-forgery gates, conservation accuracy,
-input-mutation invalidation recomputation, CLI/MCP entrypoints, and real SimReady/VTU bindings.
+input-mutation invalidation recomputation, CLI/MCP entrypoints, and separation of visual and engineering data.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from typer.testing import CliRunner
+from cli_process import ProjectCliRunner as CliRunner
 
 from texsys.cad_sheet_projector import project_cad_sheet_svg
 from texsys.cli import app
@@ -31,7 +31,6 @@ from texsys.mcp_server import TexsysMcpServer
 from texsys.pyramid_rl_analyzer import analyze_pyramid_trace
 from texsys.pyramid_trace import (
   PyramidTraceValidationError,
-  SIMREADY_ASSETS,
   default_aidc_hall_structure,
   explore_pyramid_space,
   load_pyramid_trace,
@@ -39,16 +38,7 @@ from texsys.pyramid_trace import (
   validate_pyramid_trace,
 )
 from texsys.pyramid_usd import export_pyramid_space_usd
-from texsys_datacenter.pex import OpenRouteLvsError, extract_electrical_pex, extract_hydraulic_pex, run_full_loop_pex
-from texsys_datacenter.pnr import (
-  BeamAwareRouteRequest,
-  FirePartitionWall,
-  StructuralBeam,
-  route_beam_aware_3d,
-)
-from texsys_datacenter.rl_env import TexSysGymEnv
 from texsys_showcase.pyramid_director import render_pyramid_film
-from texsys_structure.openings import BeamWebOpeningSpec, check_beam_web_opening
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -56,9 +46,9 @@ SHOWCASE_PROJECT = REPO_ROOT / "examples" / "aidc-pyramid-space-showcase"
 RUNNER = CliRunner()
 
 
-@pytest.fixture(scope="module")
+@pytest.fixture
 def default_trace() -> dict:
-  return explore_pyramid_space(project_name="aidc-pyramid-space-showcase")
+  return explore_pyramid_space(workspace=SHOWCASE_PROJECT)
 
 
 def test_pb01_cross_layer_identity_bijection_and_drift_guard(tmp_path: Path) -> None:
@@ -102,6 +92,13 @@ def test_pb01_cross_layer_identity_bijection_and_drift_guard(tmp_path: Path) -> 
 
 
 def test_pb04_aisc_beam_web_opening_and_true_beam_pnr() -> None:
+  from texsys_datacenter.pnr import (
+    BeamAwareRouteRequest,
+    FirePartitionWall,
+    StructuralBeam,
+    route_beam_aware_3d,
+  )
+  from texsys_structure.openings import BeamWebOpeningSpec, check_beam_web_opening
   # Positive AISC DG-2 web opening (centered in mid-third, 240mm hole in 700mm deep girder)
   ok = check_beam_web_opening(
     BeamWebOpeningSpec(
@@ -178,6 +175,7 @@ def test_pb04_aisc_beam_web_opening_and_true_beam_pnr() -> None:
 
 
 def test_pb05_crane_tp410_and_electrical_pex_conservation_and_lvs_guard() -> None:
+  from texsys_datacenter.pex import OpenRouteLvsError, extract_electrical_pex, extract_hydraulic_pex, run_full_loop_pex
   straight_pts = [(6.8, 7.2, 4.9), (29.4, 7.2, 4.9)]
   ubend_pts = [
     (6.8, 7.2, 4.9), (17.5, 7.2, 4.9), (17.5, 7.2, 4.4), (18.5, 7.2, 4.4), (18.5, 7.2, 4.9),
@@ -204,17 +202,16 @@ def test_pb05_crane_tp410_and_electrical_pex_conservation_and_lvs_guard() -> Non
 
 
 def test_pb02_pyramid_trace_antiforgery_and_invalidation_recompute(default_trace: dict, tmp_path: Path) -> None:
-  # Positive validation & real SimReady/VTU bindings
   v = validate_pyramid_trace(default_trace)
-  assert v["valid"] is True
-  assert v["pareto_frontier"] == ["cand_c_pareto_star"]
-  assert (REPO_ROOT / SIMREADY_ASSETS["steel_hall"]).is_file()
-  assert (REPO_ROOT / SIMREADY_ASSETS["coldplate_vtu"]).is_file()
-  assert (REPO_ROOT / SIMREADY_ASSETS["busbar_vtu"]).is_file()
+  assert v["valid"] is True and v["engineering_valid"] is False
+  assert v["pareto_frontier"] == []
+  assert all(path.startswith("packages/") for path in default_trace["simready_assets"].values())
+  assert ".vtu" not in json.dumps(default_trace)
+  assert default_trace["evaluations"]["cand_c_pareto_star"]["S3_moc_water_hammer"]["status"] == "pass"
 
   # Persistence round-trip
   out_path = save_pyramid_trace(default_trace, tmp_path / "test.pyrtrace.json")
-  reloaded = load_pyramid_trace(out_path)
+  reloaded = load_pyramid_trace(out_path, workspace=SHOWCASE_PROJECT)
   assert reloaded["source_digest"] == default_trace["source_digest"]
 
   # Anti-forgery 1: stripped digest
@@ -238,7 +235,7 @@ def test_pb02_pyramid_trace_antiforgery_and_invalidation_recompute(default_trace
     validate_pyramid_trace(forged_pareto)
 
   # Invalidation recompute: changing outage_duration_s changes source_digest and shifts Tj
-  mutated = explore_pyramid_space(project_name="aidc-pyramid-space-showcase", outage_duration_s=18.0)
+  mutated = explore_pyramid_space(workspace=SHOWCASE_PROJECT, outage_duration_s=18.0)
   assert mutated["source_digest"] != default_trace["source_digest"]
   tj_base = default_trace["evaluations"]["cand_a_geo_only"]["S2_grid_outage_10s"]["solver_evidence"]["peak_coldplate_tj_c"]
   tj_mut = mutated["evaluations"]["cand_a_geo_only"]["S2_grid_outage_10s"]["solver_evidence"]["peak_coldplate_tj_c"]
@@ -256,13 +253,33 @@ def test_pb03_pb06_pb07_pb08_pb10_downstream_projections(default_trace: dict, tm
   assert 'variantSet "designCandidate"' in base_usda
   assert "aidc-steel-hall-36x24x9.usda" in base_usda
 
+  from pxr import Usd
+  from texsys.spatial_bvh import extract_usd_primitives
+  from texsys.usd_brep import encode_sdl_token
+
+  with pytest.raises(ValueError, match="BREP-PROVENANCE-MISMATCH"):
+    extract_usd_primitives(usd_rep["output_path"], require_engineering=True)
+  stage = Usd.Stage.Open(usd_rep["output_path"])
+  world = stage.GetDefaultPrim()
+  assert world.GetAttribute("texsys:engineeringValid").Get() is False
+  assert stage.GetTimeCodesPerSecond() == 1
+  for c in default_trace["candidates"]:
+    cid = c["candidate_id"]
+    world.GetVariantSets().GetVariantSet("designCandidate").SetVariantSelection(cid)
+    assert world.GetAttribute("texsys:scenarioInputDigest").Get() == world.GetAttribute("texsys:candidateDigest").Get() == c["input_digest"]
+    ev = default_trace["evaluations"][cid]["S2_grid_outage_10s"]
+    rack = stage.GetPrimAtPath("/World/Equipment/" + encode_sdl_token("AidcHall.RACK-A12"))
+    assert rack.GetAttribute("texsys:faultActive").Get() == (ev["status"] == "fail")
+    temp = rack.GetAttribute("texsys:tempC")
+    assert temp.GetTimeSamples() == [f["t_s"] for f in ev["frames"]]
+    assert all(temp.Get(f["t_s"]) == f["coldplate_tj_c"] for f in ev["frames"])
   # PB-06: White-background SVG sheets (mep-plan, sld, pid) + NOT FOR CONSTRUCTION stamp
   for kind in ("mep-plan", "sld", "pid"):
     svg_a = project_cad_sheet_svg(default_trace, kind=kind, candidate_id="cand_a_geo_only")
     assert "data-texsys-id=" in svg_a
-    assert "NOT FOR CONSTRUCTION / INDETERMINATE" in svg_a
+    assert "NOT FOR CONSTRUCTION / FAIL" in svg_a
   svg_c = project_cad_sheet_svg(default_trace, kind="mep-plan", candidate_id="cand_c_pareto_star")
-  assert "ISSUED FOR SIGNOFF / VERIFIED" in svg_c
+  assert "ISSUED FOR SIGNOFF" not in svg_c and "NOT FOR CONSTRUCTION / FAIL" in svg_c
 
   # PB-07: SSOT High-density detail dresser + L1->L2 rejection gate (BREP-PROVENANCE-MISMATCH)
   dressed = dress_pyramid_details(default_trace, candidate_id="cand_c_pareto_star")
@@ -279,12 +296,15 @@ def test_pb03_pb06_pb07_pb08_pb10_downstream_projections(default_trace: dict, tm
   mut_ind = copy.deepcopy(default_trace)
   mut_ind["evaluations"]["cand_b_transition"]["S3_moc_water_hammer"]["status"] = "indeterminate"
   bin_path = tmp_path / "fields.bin"
-  ov = compile_field_overlays(mut_ind, output_bin_path=bin_path)
+  with pytest.raises(PyramidTraceValidationError):
+    compile_field_overlays(mut_ind, output_bin_path=bin_path)
+  assert not bin_path.exists()
+  ov = compile_field_overlays(default_trace, output_bin_path=bin_path)
   assert bin_path.is_file() and bin_path.stat().st_size > 0
-  moc_b = ov["candidates"]["cand_b_transition"]["moc_water_hammer"]
+  moc_b = ov["candidates"]["cand_b_transition"]["airflow_cfd_streamlines"]
   assert moc_b["render_mode"] == "unverified_hatching"
   moc_a = ov["candidates"]["cand_a_geo_only"]["moc_water_hammer"]
-  arr = read_field_slice(bin_path, moc_a)
+  arr = read_field_slice(bin_path, moc_a, trace=default_trace)
   assert isinstance(arr, np.ndarray) and arr.size > 0
 
   # PB-09: Director rejects forged trace BEFORE invoking Blender
@@ -297,8 +317,9 @@ def test_pb03_pb06_pb07_pb08_pb10_downstream_projections(default_trace: dict, tm
 
   # PB-10: Harbor RL trace analyzer + TexSysGymEnv.export_pyramid_trace()
   rl_rep = analyze_pyramid_trace(default_trace, report_path=tmp_path / "rl_report.md")
-  assert rl_rep["pareto_frontier"] == ["cand_c_pareto_star"]
+  assert rl_rep["pareto_frontier"] == [] and rl_rep["engineering_valid"] is False
   assert (tmp_path / "rl_report.md").is_file()
+  from texsys_datacenter.rl_env import TexSysGymEnv
   env = TexSysGymEnv()
   env.reset()
   env.step({
@@ -311,7 +332,9 @@ def test_pb03_pb06_pb07_pb08_pb10_downstream_projections(default_trace: dict, tm
     "pid_profile": "balanced",
   })
   env_trace = env.export_pyramid_trace()
-  assert validate_pyramid_trace(env_trace)["valid"] is True
+  assert validate_pyramid_trace(env_trace, training=True)["scope"] == "unverified-training-history"
+  with pytest.raises(PyramidTraceValidationError):
+    project_cad_sheet_svg(env_trace)
 
 
 def test_pb11_pb12_cli_mcp_and_studio_viewbridge_contract(tmp_path: Path) -> None:
@@ -323,20 +346,21 @@ def test_pb11_pb12_cli_mcp_and_studio_viewbridge_contract(tmp_path: Path) -> Non
   tr_out = tmp_path / "cli.pyrtrace.json"
   r1 = RUNNER.invoke(app, ["sysda", "explore", str(SHOWCASE_PROJECT), "--out", str(tr_out), "--json"])
   assert r1.exit_code == 0, r1.output
-  assert json.loads(r1.output)["pareto_frontier"] == ["cand_c_pareto_star"]
+  assert json.loads(r1.output)["pareto_frontier"] == []
+  assert set(json.loads(r1.output)["engineering_status"].values()) == {"fail"}
 
   r2 = RUNNER.invoke(app, ["trace", "resolve-id", "AidcPyramidHall.RACK-A09", "--project", str(SHOWCASE_PROJECT), "--json"])
   assert r2.exit_code == 0, r2.output
   assert json.loads(r2.output)["matches"][0]["identity"] == "AidcPyramidHall.RACK-A09"
 
-  r3 = RUNNER.invoke(app, ["pnr", "route", "--allow-web-openings", "--dn", "150", "--json"])
+  r3 = RUNNER.invoke(app, ["pnr", "route", "--project", str(SHOWCASE_PROJECT), "--allow-web-openings", "--dn", "150", "--json"])
   assert r3.exit_code == 0, r3.output
   assert json.loads(r3.output)["total_web_sleeves"] == 2
 
   r4 = RUNNER.invoke(app, ["export", "cad-sheet", str(SHOWCASE_PROJECT), "--kind", "mep-plan", "--out", str(tmp_path / "sheet.svg"), "--json"])
   assert r4.exit_code == 0, r4.output
 
-  r5 = RUNNER.invoke(app, ["harbor", "analyze-trace", str(tr_out), "--report", str(tmp_path / "rep.md"), "--json"])
+  r5 = RUNNER.invoke(app, ["harbor", "analyze-trace", str(tr_out), "--project", str(SHOWCASE_PROJECT), "--report", str(tmp_path / "rep.md"), "--json"])
   assert r5.exit_code == 0, r5.output
 
   # MCP tool: texsys_trace_resolve_identity

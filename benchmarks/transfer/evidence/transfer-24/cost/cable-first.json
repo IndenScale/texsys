@@ -1,0 +1,289 @@
+{
+  "cold": "sha256:81d3d14b2bbd5dc9f9ad499d4373fcb1dd4d8b3402dabeb59c37a033634bceb0",
+  "format": "texsys.cost.comparison/1",
+  "human_seconds": null,
+  "key": "cable-first",
+  "measurements": [
+    {
+      "copy_ms": 1.818832941353321,
+      "existing": {
+        "build_ms": 371.2818749481812,
+        "bytes": 5851,
+        "cached": 0,
+        "classes": 0,
+        "counts": {
+          "indeterminate": 1
+        },
+        "full_ms": 391.61420799791813,
+        "pack_ms": 0,
+        "ready_ms": 391.61420799791813,
+        "receipt": "sha256:803456366bd688b41449a6b3de88c4f4715245d31f4210a7cf9c7a986545db26",
+        "tasks": 0,
+        "verify_ms": 20.332333049736917
+      },
+      "first": "existing",
+      "label": "A8e13fcac0d54587c700b",
+      "revised": {
+        "archive": "sha256:556e632a9435b98df3af50df809a1f2cef3531e10b2c6df1c3af26061b74725c",
+        "build_ms": 396.88362495508045,
+        "bytes": 7247,
+        "cached": 0,
+        "classes": 0,
+        "counts": {
+          "indeterminate": 1
+        },
+        "expanded": 5235,
+        "files": 4,
+        "full_ms": 417.8301248466596,
+        "objects": 4,
+        "ready_ms": 416.92074993625283,
+        "receipt": "sha256:803456366bd688b41449a6b3de88c4f4715245d31f4210a7cf9c7a986545db26",
+        "restore_ms": 20.94649989157915,
+        "tasks": 0,
+        "verify_ms": 20.037124981172383,
+        "work": null
+      },
+      "snapshot_first": true,
+      "status": "indeterminate"
+    },
+    {
+      "copy_ms": 2.8115829918533564,
+      "existing": {
+        "build_ms": 222.76199993211776,
+        "bytes": 152888,
+        "cached": 1,
+        "classes": 1,
+        "counts": {
+          "indeterminate": 1,
+          "pass": 1
+        },
+        "full_ms": 245.91429193969816,
+        "pack_ms": 48.95879,
+        "ready_ms": 245.91429193969816,
+        "receipt": "sha256:6e9e10320582cc98a1e41c1351af0f674ffda39e19237f8f08f52c8c3b2aac8b",
+        "tasks": 1,
+        "verify_ms": 23.1522920075804
+      },
+      "first": "revised",
+      "label": "Aa716ffd0fa490033d126",
+      "revised": {
+        "archive": "sha256:7a555f1e83a295ba746d5a7b9369297d98676cfde63a8830bcaf774675ba6219",
+        "build_ms": 382.96512491069734,
+        "bytes": 127610,
+        "cached": 1,
+        "classes": 1,
+        "counts": {
+          "indeterminate": 1,
+          "pass": 1
+        },
+        "expanded": 151512,
+        "files": 52,
+        "full_ms": 426.1234998703003,
+        "objects": 40,
+        "ready_ms": 404.7305838903412,
+        "receipt": "sha256:6e9e10320582cc98a1e41c1351af0f674ffda39e19237f8f08f52c8c3b2aac8b",
+        "restore_ms": 43.15837495960295,
+        "tasks": 1,
+        "verify_ms": 21.76545897964388,
+        "work": {
+          "cached": 0,
+          "minted": 1,
+          "pack_ms": 47.58825001772493,
+          "retained": 0
+        }
+      },
+      "snapshot_first": false,
+      "status": "pass"
+    },
+    {
+      "copy_ms": 1.9163750112056732,
+      "existing": {
+        "build_ms": 278.50370900705457,
+        "bytes": 162154,
+        "cached": 2,
+        "classes": 1,
+        "counts": {
+          "indeterminate": 2,
+          "pass": 1
+        },
+        "full_ms": 306.2615840462968,
+        "pack_ms": 42.82454,
+        "ready_ms": 306.2615840462968,
+        "receipt": "sha256:e5155ec59a79d6c2885637e7b878fb22420497d863e46e03cd6547fdb74c7642",
+        "tasks": 1,
+        "verify_ms": 27.757875039242208
+      },
+      "first": "existing",
+      "label": "A796abf1b19d36c827427",
+      "revised": {
+        "archive": "sha256:8cf692c5a2c32c6f814a48bffe77e62cb479f29dfbbfe06735631ecfb9b618fa",
+        "build_ms": 106.77829093765467,
+        "bytes": 137223,
+        "cached": 2,
+        "classes": 1,
+        "counts": {
+          "indeterminate": 2,
+          "pass": 1
+        },
+        "expanded": 160777,
+        "files": 53,
+        "full_ms": 154.4167068786919,
+        "objects": 41,
+        "ready_ms": 130.6685828603804,
+        "receipt": "sha256:e5155ec59a79d6c2885637e7b878fb22420497d863e46e03cd6547fdb74c7642",
+        "restore_ms": 47.63841594103724,
+        "tasks": 1,
+        "verify_ms": 23.890291922725737,
+        "work": {
+          "cached": 1,
+          "minted": 0,
+          "pack_ms": 0.46083296183496714,
+          "retained": 1
+        }
+      },
+      "snapshot_first": false,
+      "status": "indeterminate"
+    },
+    {
+      "copy_ms": 1.6884580254554749,
+      "existing": {
+        "build_ms": 980.9967919718474,
+        "bytes": 163477,
+        "cached": 3,
+        "classes": 1,
+        "counts": {
+          "indeterminate": 3,
+          "pass": 1
+        },
+        "full_ms": 1024.7937079984695,
+        "pack_ms": 44.32042,
+        "ready_ms": 1024.7937079984695,
+        "receipt": "sha256:74c649d7246361632ece1c4d16c087024e71d4dc0ac355963ec1a20288c8a077",
+        "tasks": 1,
+        "verify_ms": 43.79691602662206
+      },
+      "first": "revised",
+      "label": "A2c1b4027df6e85549423",
+      "revised": {
+        "archive": "sha256:eadba5428c8e043b901fda86461d58b6701f266f998aaf315d8c03fe4acfe5e0",
+        "build_ms": 841.9415840180591,
+        "bytes": 138850,
+        "cached": 3,
+        "classes": 1,
+        "counts": {
+          "indeterminate": 3,
+          "pass": 1
+        },
+        "expanded": 162006,
+        "files": 54,
+        "full_ms": 895.5951259704307,
+        "objects": 42,
+        "ready_ms": 880.4474170319736,
+        "receipt": "sha256:74c649d7246361632ece1c4d16c087024e71d4dc0ac355963ec1a20288c8a077",
+        "restore_ms": 53.6535419523716,
+        "tasks": 1,
+        "verify_ms": 38.505833013914526,
+        "work": {
+          "cached": 1,
+          "minted": 0,
+          "pack_ms": 0.48312509898096323,
+          "retained": 1
+        }
+      },
+      "snapshot_first": true,
+      "status": "indeterminate"
+    },
+    {
+      "copy_ms": 1.726916991174221,
+      "existing": {
+        "build_ms": 214.63683398906142,
+        "bytes": 166449,
+        "cached": 4,
+        "classes": 1,
+        "counts": {
+          "indeterminate": 4,
+          "pass": 1
+        },
+        "full_ms": 255.6795000564307,
+        "pack_ms": 42.64808,
+        "ready_ms": 255.6795000564307,
+        "receipt": "sha256:81d3d14b2bbd5dc9f9ad499d4373fcb1dd4d8b3402dabeb59c37a033634bceb0",
+        "tasks": 1,
+        "verify_ms": 41.04266606736928
+      },
+      "first": "existing",
+      "label": "Abef453c54da9f9092f68",
+      "revised": {
+        "archive": "sha256:3a418f6814dbc3eb6b0623a7ee05467b5f3e2c359ec42ef55cd900978b4564c5",
+        "build_ms": 100.18629196565598,
+        "bytes": 142130,
+        "cached": 4,
+        "classes": 1,
+        "counts": {
+          "indeterminate": 4,
+          "pass": 1
+        },
+        "expanded": 164887,
+        "files": 55,
+        "full_ms": 163.82554196752608,
+        "objects": 43,
+        "ready_ms": 140.9046669723466,
+        "receipt": "sha256:81d3d14b2bbd5dc9f9ad499d4373fcb1dd4d8b3402dabeb59c37a033634bceb0",
+        "restore_ms": 63.639250001870096,
+        "tasks": 1,
+        "verify_ms": 40.71837500669062,
+        "work": {
+          "cached": 1,
+          "minted": 0,
+          "pack_ms": 0.5255829310044646,
+          "retained": 1
+        }
+      },
+      "snapshot_first": true,
+      "status": "indeterminate"
+    }
+  ],
+  "original": "sha256:cb15cdb57d64925245c6c27e02fe332b59c81b4b7542db842ec5c9e5da2b2798",
+  "panels": "sha256:234ea344f434049dd9aba8250377f13d0ca6046a444776bc94a765739a7490e8",
+  "stamp": "sha256:0d6a8d121810aca85f17999e82e33770e63d25115f6aa40cc8173f02b2c32437",
+  "summary": {
+    "existing_full": {
+      "max_ms": 1026.482166023925,
+      "median_ms": 308.17795905750245,
+      "min_ms": 248.72587493155152,
+      "total_ms": 2234.2254579998553
+    },
+    "full": {
+      "count": 5,
+      "faster": 3,
+      "overall": 1.0805087837770913,
+      "paired_median": 1.1439885720996665
+    },
+    "items": {
+      "indeterminate": 4,
+      "pass": 1
+    },
+    "ready": {
+      "count": 5,
+      "faster": 3,
+      "overall": 1.1263293885335857,
+      "paired_median": 1.1636327180969697
+    },
+    "reuse": {
+      "classes": 4,
+      "retained": 3
+    },
+    "revised_full": {
+      "max_ms": 897.2835839958861,
+      "median_ms": 419.6489577880129,
+      "min_ms": 156.33308188989758,
+      "total_ms": 2067.7531654946506
+    },
+    "revised_ready": {
+      "max_ms": 882.1358750574291,
+      "median_ms": 407.5421668821946,
+      "min_ms": 132.58495787158608,
+      "total_ms": 1983.6341666523367
+    }
+  }
+}

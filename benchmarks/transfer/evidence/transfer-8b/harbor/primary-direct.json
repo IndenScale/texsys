@@ -1,0 +1,96 @@
+{
+  "contracts": {
+    "g52e05e7d8dcc9754c440-batch": {
+      "checksum": "f68ea6781eec28a45ffbbe21320869c52da7cb2e1d07d0fdaa35ef599847a94b",
+      "contract": "sha256:3fc76b202b9571d78de89a9d51a3b7cfbb3687945ca829d652afc778190a5b65",
+      "digest": "sha256:76f73d4f898cadafbaaf35b8de2b0e679ba43cfca09bd5f58e3d495d4d5a78f3"
+    }
+  },
+  "dataset": "sha256:da5ffb8d6147fd3429e7236ef4a6d0a7aeb827909daaad35be467354eb02e3d1",
+  "format": "texsys.transfer.harbor/1",
+  "interface": "direct",
+  "isolated": true,
+  "jobs": {
+    "nop": {
+      "counts": {
+        "indeterminate": 1
+      },
+      "errors": 0,
+      "finished_at": "2026-12-18T23:35:07.334815",
+      "id": "1a9dcb49-ccf0-46ec-b347-528c5e966509",
+      "results": {
+        "g52e05e7d8dcc9754c440-batch": {
+          "candidate": null,
+          "digest": "sha256:86c68afb133d41b24ef53db701ac5d98bae51b4d8b6cef6adf399b1696cc0740",
+          "observations": 0,
+          "quality": null,
+          "reward": 0,
+          "status": "indeterminate",
+          "violations": 0
+        }
+      },
+      "rewards": 0,
+      "started_at": "2026-12-18T23:34:26.419181"
+    },
+    "oracle": {
+      "counts": {
+        "pass": 1
+      },
+      "errors": 0,
+      "finished_at": "2026-12-18T23:34:22.733678",
+      "id": "01800558-855e-4ef3-9051-c469a2c7f3e3",
+      "results": {
+        "g52e05e7d8dcc9754c440-batch": {
+          "candidate": "sha256:07809ce67ce2408229be70f3e619f87f10eba29f1eed6a26e9047dd825c48ab2",
+          "digest": "sha256:ac3dc2b85d17c8d0dc7c12b5ed7e56deda8a07cb4dddad36719a8c1df24ab9f7",
+          "observations": 13,
+          "quality": {
+            "attained": true,
+            "direction": "min",
+            "lower": 4,
+            "objective": "windows",
+            "value": 4
+          },
+          "reward": 1,
+          "status": "pass",
+          "violations": 0
+        }
+      },
+      "rewards": 1,
+      "started_at": "2026-12-18T23:33:42.210640"
+    },
+    "replay": {
+      "counts": {
+        "pass": 1
+      },
+      "errors": 0,
+      "finished_at": "2026-12-18T23:35:56.940990",
+      "id": "f78984f4-318f-4a74-bb3a-dd5fb1d48a60",
+      "results": {
+        "g52e05e7d8dcc9754c440-batch": {
+          "candidate": "sha256:e8163a79df20c42f3b22c76b176216e072b07ba835424933888c4682d2413c88",
+          "digest": "sha256:6a1715992a4d358fa0ccf526ab69e27e26bfef5e3d3bff148d0abe4b16b33628",
+          "observations": 14,
+          "quality": {
+            "attained": false,
+            "direction": "min",
+            "lower": 4,
+            "objective": "windows",
+            "value": 5
+          },
+          "reward": 1,
+          "status": "pass",
+          "violations": 0
+        }
+      },
+      "rewards": 1,
+      "started_at": "2026-12-18T23:35:13.368755"
+    }
+  },
+  "manifest": "sha256:b13aa1c1465d8dd68014f0b3a38e22f45cb7b59f1f19ebba8afa92d31e9b74c5",
+  "model": "Qwen4-35B-A3B-oQ8e",
+  "study": "sha256:834d6e0336cff25d17fd85bdec619cd478e2bfac29b5090a2a1df49bb947ab7b",
+  "tasks": 1,
+  "trace": "sha256:90be8b0e0ebfdf46b32663d2f4c808fdf223ac4dad52d0f909b814afca0108fc",
+  "trials": 3
+}

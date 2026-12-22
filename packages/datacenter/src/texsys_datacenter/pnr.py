@@ -1030,6 +1030,18 @@ def route_beam_aware_3d(
   """PB-04: True 3D Beam-Aware P&R with under-beam U-bends, verified web sleeves, duct morphing, and priority rules."""
   from texsys_structure.openings import BeamWebOpeningSpec, check_beam_web_opening  # noqa: PLC0415
 
+  from texsys.evidence import finite_scalar
+
+  if not requests or len({r.net_id for r in requests}) != len(requests):
+    raise ValueError("PNR-EMPTY-OR-DUPLICATE-NET")
+  for r in requests:
+    if (not r.net_id or len(r.start_xyz) != 3 or len(r.end_xyz) != 3
+        or not all(map(finite_scalar, (*r.start_xyz, *r.end_xyz, r.nominal_diameter_m)))
+        or r.nominal_diameter_m <= 0 or math.dist(r.start_xyz, r.end_xyz) < 1e-5
+        or (r.nominal_width_m is not None and (not finite_scalar(r.nominal_width_m) or r.nominal_width_m <= 0))
+        or any(not finite_scalar(x) or x < 0 for x in (r.slope_ratio, r.insulation_thickness_m, r.fireproofing_thickness_m,
+                                                       r.hanger_clearance_m, r.wrench_clearance_m))):
+      raise ValueError(f"PNR-INVALID-ROUTE: {r.net_id}")
   ordered = sorted(
     requests,
     key=lambda r: (_DISCIPLINE_PRIORITY.get(r.discipline, 5), -r.effective_width_m * r.effective_height_m, r.net_id),
@@ -1054,10 +1066,19 @@ def route_beam_aware_3d(
     half_z = req.outer_envelope_half_z
     half_xy = 0.5 * eff_w + req.wrench_clearance_m
 
-    if z0 + half_z > slab_soffit_z_m + 1e-6 or z1 + half_z > slab_soffit_z_m + 1e-6:
-      z0 = min(z0, slab_soffit_z_m - half_z - 0.02)
-      z1 = min(z1, slab_soffit_z_m - half_z - 0.02)
+    # Endpoints are physical constraints. A shorter riser cannot repair an unreachable port.
+    route_failed = False
 
+    def reject(code, reason, obstacle):
+      nonlocal clash_count, route_failed
+      diagnostics.append({"code": code, "severity": "error", "domain": "GRC", "target": req.net_id,
+                          "structure_id": obstacle, "message": reason})
+      unsat_core.append({"rule": code, "net_id": req.net_id, "obstacle": obstacle, "reason": reason})
+      clash_count += 1
+      route_failed = True
+
+    if max(z0, z1) + half_z > slab_soffit_z_m + 1e-6 or min(z0, z1) - half_z < min_headroom_z_m - 1e-6:
+      reject("GRC-PORT-HEIGHT", "Fixed port envelope violates slab or headroom.", "port")
     compromises: list[BeamCompromiseAction] = []
     valves: list[str] = []
     dampers: list[str] = []
@@ -1084,14 +1105,8 @@ def route_beam_aware_3d(
     def _gravity_z(pos_along: float) -> float:
       return z0 - req.slope_ratio * pos_along
 
-    for _, occ_prio, obox in occupied_boxes:
-      if occ_prio < prio and _seg_overlaps_aabb_3d((x0, y0, cur_z), (x1, y0, cur_z), half_xy, half_z, obox):
-        shifted_z = obox[2] - half_z - 0.06
-        if shifted_z - half_z >= min_headroom_z_m:
-          cur_z = shifted_z
-          waypoints[0] = (x0, y0, cur_z)
-
-    route_failed = False
+    if req.slope_ratio > 0 and abs(_gravity_z(total_run) - z1) > 1e-6:
+      reject("GRC-GRAVITY-SLOPE", f"Outlet port at {z1:g} m, slope requires {_gravity_z(total_run):g} m.", "outlet")
 
     for cross_coord, beam in crossings:
       dist_along = abs(cross_coord - (x0 if major_axis == "x" else y0))
@@ -1100,7 +1115,7 @@ def route_beam_aware_3d(
       if beam_clearance_gap >= 0.0:
         continue
 
-      if req.allow_web_sleeve:
+      if req.allow_web_sleeve and req.slope_ratio == 0:
         along_span = (y0 - beam.start_m) if beam.axis == "y" else (x0 - beam.start_m)
         sleeve_diam = req.effective_height_m + 0.06
         verdict = check_beam_web_opening(
@@ -1246,39 +1261,51 @@ def route_beam_aware_3d(
           BeamCompromiseAction(
             action="firewall_penetration",
             target_structure_id=wall.wall_id,
-            coord_xyz=(wx, wy, cur_z),
+            coord_xyz=(wx, wy, z0+(z1-z0)*(abs(wx-x0)+abs(wy-y0))/total_run if req.slope_ratio else cur_z),
             clearance_margin_m=0.05,
             detail={"device": "fire_damper_70C" if req.discipline == "hvac" else "intumescent_firestop_sleeve", "tag": tag},
           )
         )
 
-    end_z = _gravity_z(total_run) if req.slope_ratio > 0.0 else z1
-    if major_axis == "x":
-      if abs(y1 - y0) > 1e-4:
-        waypoints.append((x1, y0, cur_z))
-      if abs(end_z - cur_z) > 1e-4:
-        waypoints.append((x1, y1, cur_z))
-      waypoints.append((x1, y1, end_z))
+    if req.slope_ratio > 0:
+      # Continuous fall along the actual run, even when a fixed outlet violates the required grade.
+      if abs(dx_total) > 1e-4 and abs(dy_total) > 1e-4:
+        mid_z = z0 + (z1-z0) * max(abs(dx_total), abs(dy_total)) / total_run
+        waypoints.append((x1, y0, mid_z) if major_axis == "x" else (x0, y1, mid_z))
     else:
-      if abs(x1 - x0) > 1e-4:
-        waypoints.append((x0, y1, cur_z))
-      if abs(end_z - cur_z) > 1e-4:
+      if abs(dx_total) > 1e-4 and abs(dy_total) > 1e-4:
+        waypoints.append((x1, y0, cur_z) if major_axis == "x" else (x0, y1, cur_z))
+      if abs(z1 - cur_z) > 1e-4:
         waypoints.append((x1, y1, cur_z))
-      waypoints.append((x1, y1, end_z))
+    waypoints.append((x1, y1, z1))
 
     dedup: list[tuple[float, float, float]] = []
     for p in waypoints:
       if not dedup or math.dist(dedup[-1], p) > 1e-5:
         dedup.append(p)
 
-    if not route_failed:
-      for i in range(len(dedup) - 1):
-        a, b = dedup[i], dedup[i + 1]
-        occupied_boxes.append((
-          req.net_id, prio,
-          (min(a[0], b[0]) - half_xy, min(a[1], b[1]) - half_xy, min(a[2], b[2]) - half_z,
-           max(a[0], b[0]) + half_xy, max(a[1], b[1]) + half_xy, max(a[2], b[2]) + half_z),
-        ))
+    # Recheck the actual routed polyline, including parallel beams and same-priority neighbours.
+    segments = list(zip(dedup[:-1], dedup[1:]))
+    half_xy = eff_w / 2 + req.wrench_clearance_m
+    for beam in beams:
+      if beam.axis != major_axis:
+        continue
+      lo, hi = sorted((beam.start_m, beam.end_m))
+      a, b = beam.coord_m - beam.width_m/2, beam.coord_m + beam.width_m/2
+      z, top = beam.soffit_z_m, beam.top_z_m
+      box = (lo, a, z, hi, b, top) if beam.axis == "x" else (a, lo, z, b, hi, top)
+      if any(_seg_overlaps_aabb_3d(p, q, half_xy, half_z, box) for p, q in segments):
+        reject("GRC-PARALLEL-BEAM", "Route envelope overlaps parallel beam.", beam.beam_id)
+    conflicts = {other for other, _, box in occupied_boxes
+                 if any(_seg_overlaps_aabb_3d(p, q, half_xy, half_z, box) for p, q in segments)}
+    for other in sorted(conflicts):
+      reject("GRC-ROUTE-CLEARANCE", "Overlapping route clearance envelopes.", other)
+    for a, b in segments:
+      occupied_boxes.append((
+        req.net_id, prio,
+        (min(a[0], b[0]) - half_xy, min(a[1], b[1]) - half_xy, min(a[2], b[2]) - half_z,
+         max(a[0], b[0]) + half_xy, max(a[1], b[1]) + half_xy, max(a[2], b[2]) + half_z),
+      ))
 
     length_m, bends = _polyline_length_and_bends(dedup)
     routed_nets.append(

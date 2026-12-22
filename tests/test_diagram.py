@@ -2,6 +2,7 @@ import copy
 import json
 from pathlib import Path
 import shutil
+import tomllib
 import xml.etree.ElementTree as ET
 
 import pytest
@@ -236,7 +237,18 @@ def test_engineering_requires_exact_approval_and_invalidates_on_change(project):
 
 
 def test_missing_backend_is_indeterminate_not_silent_fallback(project, monkeypatch):
-  monkeypatch.setenv("TEXSYS_ELK_ROOT", str(project / "absent-backend"))
+  # Bind a real package tree without its own JS installation. The original
+  # workspace and a valid explicit host copy must not supply missing inputs.
+  isolated = project.parent / "isolated"
+  for entry in tomllib.loads((project / "texsys.lock").read_text())["packages"]:
+    name = entry["name"]
+    shutil.copytree(ROOT / "packages" / name, isolated / "packages" / name,
+                    ignore=shutil.ignore_patterns("build", "__pycache__", ".pytest_cache"))
+  shutil.copyfile(ROOT / "bun.lock", isolated / "bun.lock")
+  manifest = project / "texsys.toml"
+  manifest.write_text(manifest.read_text().replace(str(ROOT / "packages"), str(isolated / "packages")))
+  assert runner.invoke(app, ["lock", "-p", str(project)]).exit_code == 0
+  monkeypatch.setenv("TEXSYS_ELK_ROOT", str(ROOT / "node_modules/elkjs"))
   assert build_project(project).status == "indeterminate"
   report = json.loads((project / "build/build.json").read_text())
   assert report["targets"][0]["open_items"][0]["id"] == "diagram-backend"

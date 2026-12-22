@@ -1,0 +1,1321 @@
+{
+  "counts": {
+    "partial": 9,
+    "verified": 31
+  },
+  "format": "texsys.transfer.audit/1",
+  "frozen": "sha256:b0768eb1fe13d7619f9a53aa214df0750cabe955601ee20707a7786ced8e26df",
+  "material_s": 4.895487,
+  "product_releases": 0,
+  "products": 31,
+  "python": "3.12.16",
+  "selected": "all",
+  "semantic_digest": "sha256:3ce8453972d45b54c76f77275907dccab40c149dbcdb38e7647bf955ff78fc15",
+  "subjects": {
+    "A01": {
+      "blockers": [],
+      "bytes": 89240,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "NERSC Perlmutter",
+      "qa": {
+        "fabric": {
+          "alternative": {
+            "cables": 21504,
+            "cost_index": 1096704,
+            "min_spare_links": 0,
+            "nodes": 1792,
+            "switches": 10752
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 14571,
+            "cost_index": 50571,
+            "min_spare_links": 0,
+            "nodes": 1792,
+            "switches": 360
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 11.2083,
+      "read_ms": 54.8213,
+      "solve_ms": 2.2336,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:2048c6c62eb1f0272aba53ecf2e745fefb0291364f9336918268a4fc3340235b"
+      },
+      "wall_ms": 71.9196,
+      "warnings": []
+    },
+    "A02": {
+      "blockers": [],
+      "bytes": 68345,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "ALCF Aurora",
+      "qa": {
+        "fabric": {
+          "alternative": {
+            "cables": 191232,
+            "cost_index": 8690432,
+            "min_spare_links": 0,
+            "nodes": 10624,
+            "switches": 84992
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 129680,
+            "cost_index": 440980,
+            "min_spare_links": 0,
+            "nodes": 10624,
+            "switches": 3113
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 7.7488,
+      "read_ms": 17.4106,
+      "solve_ms": 1.4805,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:577fd78487319fbbfd9fa57eda43eb6f8bbba9a1b8f65d46ee05f5b44a272450"
+      },
+      "wall_ms": 28.0403,
+      "warnings": []
+    },
+    "A03": {
+      "blockers": [],
+      "bytes": 1450209,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "OLCF Frontier",
+      "qa": {
+        "fabric": {
+          "alternative": {
+            "cables": 118272,
+            "cost_index": 6031872,
+            "min_spare_links": 0,
+            "nodes": 9856,
+            "switches": 59136
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 80128,
+            "cost_index": 271328,
+            "min_spare_links": 0,
+            "nodes": 9856,
+            "switches": 1912
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 9.143,
+      "read_ms": 303.8257,
+      "solve_ms": 2.2237,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:30ecaa40c3489be96fcb234b59c06b1ad104ecf73dc33d62ccdc64b5a6e41375"
+      },
+      "wall_ms": 316.6749,
+      "warnings": [
+        "logical_device_is_not_a_package"
+      ]
+    },
+    "A04": {
+      "blockers": [],
+      "bytes": 42095,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "AIST ABCI 3.0",
+      "qa": {
+        "fabric": {
+          "alternative": {
+            "cables": 18384,
+            "cost_index": 784384,
+            "min_spare_links": 0,
+            "nodes": 766,
+            "switches": 7660
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 12459,
+            "cost_index": 44059,
+            "min_spare_links": 0,
+            "nodes": 766,
+            "switches": 316
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 9.558,
+      "read_ms": 7.64,
+      "solve_ms": 1.0881,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:8f65f742ea8265cb602a0fc79b3cd115725910fccef7039e5de149b06ec7f121"
+      },
+      "wall_ms": 19.6165,
+      "warnings": []
+    },
+    "A05": {
+      "blockers": [],
+      "bytes": 108934,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "NVIDIA Eos",
+      "qa": {
+        "fabric": {
+          "alternative": {
+            "cables": 13824,
+            "cost_index": 589824,
+            "min_spare_links": 0,
+            "nodes": 576,
+            "switches": 5760
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 9371,
+            "cost_index": 33771,
+            "min_spare_links": 0,
+            "nodes": 576,
+            "switches": 244
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 8.7257,
+      "read_ms": 4.1662,
+      "solve_ms": 1.0549,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:a4e2ec4aa520104342b0182a9cb6cd4f1fe615de5aae4ee2536d9e54a3425365"
+      },
+      "wall_ms": 15.3379,
+      "warnings": []
+    },
+    "A06": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 74257,
+      "capabilities": [],
+      "format": "html",
+      "label": "xAI Colossus",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 5.9021,
+      "solve_ms": 0.0,
+      "split": "dev",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 6.0307,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "A07": {
+      "blockers": [
+        "conflict_nodes",
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 62513,
+      "capabilities": [],
+      "format": "html",
+      "label": "CINECA Leonardo",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 12.6425,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 12.7794,
+      "warnings": [
+        "conflict_nodes",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "A08": {
+      "blockers": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 73927,
+      "capabilities": [],
+      "format": "html",
+      "label": "Isambard-AI",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 8.763,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 9.0559,
+      "warnings": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "A09": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 47639,
+      "capabilities": [],
+      "format": "html",
+      "label": "LLNL El Capitan",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 4.1457,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 4.2937,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "A10": {
+      "blockers": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 129515,
+      "capabilities": [],
+      "format": "html",
+      "label": "Meta Prometheus",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 10.3907,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 10.532,
+      "warnings": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "K01": {
+      "blockers": [],
+      "bytes": 33773,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "OLKB Planck Rev 6",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 48,
+            "frames": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 48,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 13.1442,
+      "read_ms": 117.1088,
+      "solve_ms": 0.6662,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:ec9311acf83713da6c23d2779f5b153dba926a8f8b996f26bdadba8e9007e1d8"
+      },
+      "wall_ms": 133.2577,
+      "warnings": []
+    },
+    "K02": {
+      "blockers": [],
+      "bytes": 65949,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "ErgoDox EZ Base",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 76,
+            "frames": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 76,
+            "frames": 14
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 17.3197,
+      "read_ms": 24.5017,
+      "solve_ms": 0.8958,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:bb819fea58f2f501fc83a0d6108b82217892e035bb5af2f894bd6099be4ba449"
+      },
+      "wall_ms": 45.086,
+      "warnings": []
+    },
+    "K03": {
+      "blockers": [],
+      "bytes": 15547,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Adafruit MacroPad",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 13,
+            "frames": 6
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 13,
+            "frames": 5
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 6.462,
+      "read_ms": 4.2251,
+      "solve_ms": 0.1504,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:24a532440a1b5766d2d1cd7b6311ae6ce9ff8af45f3093861ff74d7123392b29"
+      },
+      "wall_ms": 11.9898,
+      "warnings": []
+    },
+    "K04": {
+      "blockers": [],
+      "bytes": 35187,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Keychron V10 ANSI",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 89,
+            "frames": 17
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 89,
+            "frames": 16
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 18.9771,
+      "read_ms": 12.6029,
+      "solve_ms": 1.1627,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:c59035cfe5afba2e0077cd880d2a012a6707757cf2ac5c11ddfb4d7360eb9845"
+      },
+      "wall_ms": 35.2359,
+      "warnings": []
+    },
+    "K05": {
+      "blockers": [],
+      "bytes": 21915,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Corne Rev 1",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 42,
+            "frames": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 42,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 11.4463,
+      "read_ms": 9.3371,
+      "solve_ms": 0.3049,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:d86d35b194a8029809e2366dc0a7f17cc482cdea77a64a18385860e8d66688a5"
+      },
+      "wall_ms": 22.6999,
+      "warnings": []
+    },
+    "K06": {
+      "blockers": [],
+      "bytes": 28709,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "GMMK Pro Rev 2 ISO",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 84,
+            "frames": 12
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 84,
+            "frames": 11
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 19.48,
+      "read_ms": 12.9119,
+      "solve_ms": 0.572,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:5c89c5362bdbc987e69ccc26b05252ef05dfbe913b76962e7ed01231dff7bcfe"
+      },
+      "wall_ms": 35.3898,
+      "warnings": []
+    },
+    "K07": {
+      "blockers": [],
+      "bytes": 11572,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Kinesis Stapelberg",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 86,
+            "frames": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 86,
+            "frames": 15
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 18.9989,
+      "read_ms": 7.163,
+      "solve_ms": 1.08,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:4e491cee448312a250052732d69f91e795de4b57c7d4a12dc70890e8d53587c5"
+      },
+      "wall_ms": 29.5475,
+      "warnings": []
+    },
+    "K08": {
+      "blockers": [],
+      "bytes": 28376,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Keebio Quefrency Rev 5",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 82,
+            "frames": 11
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 82,
+            "frames": 10
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 19.3198,
+      "read_ms": 23.0446,
+      "solve_ms": 0.5211,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:acf3948e6f16f9bcd4d7340e3f448ac2b95417f44e6b7007bd965564752e4de5"
+      },
+      "wall_ms": 45.1844,
+      "warnings": []
+    },
+    "K09": {
+      "blockers": [],
+      "bytes": 3317,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "via",
+      "label": "IKKI68 Aurora",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 68,
+            "frames": 17
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 68,
+            "frames": 16
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 15.0357,
+      "read_ms": 0.2469,
+      "solve_ms": 1.0903,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:e9cd7dafcf4745407f36e3d5c29bd9b1d7f678c615f185ee87011a8748f3c7b2"
+      },
+      "wall_ms": 18.4251,
+      "warnings": []
+    },
+    "K10": {
+      "blockers": [],
+      "bytes": 8560,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "via",
+      "label": "Satisfaction75 Rev 2",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 81,
+            "frames": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 81,
+            "frames": 15
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 17.8289,
+      "read_ms": 0.2261,
+      "solve_ms": 0.969,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:e40c4d2ad97c408220c168f7be1a80a441287120cdc1bc5f3aeb97987aa61e4e"
+      },
+      "wall_ms": 21.0732,
+      "warnings": []
+    },
+    "K11": {
+      "blockers": [],
+      "bytes": 3784,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "zmk",
+      "label": "Lily58",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 58,
+            "frames": 13
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 58,
+            "frames": 12
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 13.5298,
+      "read_ms": 0.603,
+      "solve_ms": 0.7582,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:27723feaeac93917b2959de2e6982ac41aa441b86c39f7e5026e41d427c44e59"
+      },
+      "wall_ms": 16.6477,
+      "warnings": []
+    },
+    "K12": {
+      "blockers": [],
+      "bytes": 1822,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "zmk",
+      "label": "Reviung41",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 41,
+            "frames": 8
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 41,
+            "frames": 7
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 11.1254,
+      "read_ms": 0.184,
+      "solve_ms": 0.2432,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:c22f512ec6d17ff557d4c8b1b08060db4cd4812e20f7ffb2c91396d984b33ab9"
+      },
+      "wall_ms": 13.039,
+      "warnings": []
+    },
+    "K13": {
+      "blockers": [],
+      "bytes": 8357,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Dactyl ManuForm 5×6",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 64,
+            "frames": 13
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 64,
+            "frames": 12
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 14.83,
+      "read_ms": 5.1484,
+      "solve_ms": 0.639,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:82f2a497a4e370cbc24c28a75544dce8e97d5671cbac6889c1abbcef4cc57f05"
+      },
+      "wall_ms": 22.4901,
+      "warnings": []
+    },
+    "K14": {
+      "blockers": [],
+      "bytes": 29225,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Charybdis 3×5 Blackpill",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 35,
+            "frames": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 35,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 10.0947,
+      "read_ms": 6.8655,
+      "solve_ms": 0.2881,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:ccfb6508ff9ad0b79da6c229d0b4629eb67e9ba2eb8a9f3ca8d139a079be88d6"
+      },
+      "wall_ms": 18.7005,
+      "warnings": []
+    },
+    "K15": {
+      "blockers": [],
+      "bytes": 19777,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "HHKB ANSI 32U4",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 60,
+            "frames": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 60,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 14.9042,
+      "read_ms": 4.2976,
+      "solve_ms": 0.3087,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:c60f45518d509c7aa23993de8290b24c4fe8e940490efa6b70bf03002833ff4a"
+      },
+      "wall_ms": 21.5613,
+      "warnings": []
+    },
+    "K16": {
+      "blockers": [],
+      "bytes": 37352,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Gboards Georgi",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 30,
+            "frames": 13
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 30,
+            "frames": 12
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 8.6997,
+      "read_ms": 3.1844,
+      "solve_ms": 0.6185,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:fbfd0c481943f59dafdeec472f72d308ed2fa72334512393c35bb20265c80023"
+      },
+      "wall_ms": 13.9903,
+      "warnings": []
+    },
+    "K17": {
+      "blockers": [],
+      "bytes": 1346,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "via",
+      "label": "Viktus OSA V2 Topre Numpad",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 20,
+            "frames": 6
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 20,
+            "frames": 5
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 9.6285,
+      "read_ms": 0.1227,
+      "solve_ms": 0.1353,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:2453e7b4c27a9a87ab98d20267ba5a25eebaa6624363889bf362530d137a7925"
+      },
+      "wall_ms": 11.198,
+      "warnings": []
+    },
+    "K18": {
+      "blockers": [],
+      "bytes": 4127,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "via",
+      "label": "FancyAlice66",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 66,
+            "frames": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 66,
+            "frames": 15
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 14.8692,
+      "read_ms": 0.1797,
+      "solve_ms": 1.0256,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:e9e8c75226a3b5d98b19988df7bdb4e57d2dbc34bba0d5caba7b2ebe8a0dcaa1"
+      },
+      "wall_ms": 18.1406,
+      "warnings": []
+    },
+    "K19": {
+      "blockers": [],
+      "bytes": 2250,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "zmk",
+      "label": "Cradio",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 34,
+            "frames": 34
+          },
+          "conflicts": [],
+          "different_quality": false,
+          "primary": {
+            "contacts": 34,
+            "frames": 34
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 8.8971,
+      "read_ms": 0.3016,
+      "solve_ms": 3.2092,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:29d5b940ea8bfa8ddcf093613e3cce8d53befe168a8ca9bfd1fbc4e5cc14aeef"
+      },
+      "wall_ms": 13.8967,
+      "warnings": []
+    },
+    "K20": {
+      "blockers": [],
+      "bytes": 3628,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "zmk",
+      "label": "Tidbit",
+      "qa": {
+        "fixture": {
+          "alternative": {
+            "contacts": 19,
+            "frames": 6
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 19,
+            "frames": 5
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 7.2599,
+      "read_ms": 0.1926,
+      "solve_ms": 0.1345,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:7a40e845400c9459d11e584b0584769841ab489f0b0cd10303e470405f2b77d0"
+      },
+      "wall_ms": 8.73,
+      "warnings": []
+    },
+    "R01": {
+      "blockers": [],
+      "bytes": 1085128,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD89",
+      "qa": {
+        "transfer": {
+          "alternative": {
+            "headroom_kw": 0,
+            "peak_kw": 2000,
+            "states": 4
+          },
+          "conflicts": [],
+          "different_quality": false,
+          "primary": {
+            "headroom_kw": 0,
+            "peak_kw": 2000,
+            "states": 4
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 8.6566,
+      "read_ms": 1178.8731,
+      "solve_ms": 6.6177,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "transfer": "sha256:796c26320b853ef2da566057fd2239290d4c44236890337ab5c859045bfcfd64"
+      },
+      "wall_ms": 1195.5968,
+      "warnings": [
+        "apparent_power_separate"
+      ]
+    },
+    "R02": {
+      "blockers": [],
+      "bytes": 1103269,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD109",
+      "qa": {
+        "transfer": {
+          "alternative": {
+            "headroom_kw": 96,
+            "peak_kw": 2904,
+            "states": 5
+          },
+          "conflicts": [],
+          "different_quality": false,
+          "primary": {
+            "headroom_kw": 96,
+            "peak_kw": 2904,
+            "states": 5
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 11.153,
+      "read_ms": 1666.9836,
+      "solve_ms": 4.0579,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "transfer": "sha256:b01ccb351187d6ff19bcbacbb8e79276756cb042a6eff114749d84ad69332da2"
+      },
+      "wall_ms": 1684.0257,
+      "warnings": []
+    },
+    "R03": {
+      "blockers": [],
+      "bytes": 1104100,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD111",
+      "qa": {
+        "transfer": {
+          "alternative": {
+            "headroom_kw": 8,
+            "peak_kw": 2992,
+            "states": 5
+          },
+          "conflicts": [],
+          "different_quality": false,
+          "primary": {
+            "headroom_kw": 8,
+            "peak_kw": 2992,
+            "states": 5
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 11.1206,
+      "read_ms": 1619.7462,
+      "solve_ms": 4.8452,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "transfer": "sha256:045a97a9c379ef93eda48fe46d3e7c510be578e14ea9d4ac413d9eedb7abe9f1"
+      },
+      "wall_ms": 1637.2662,
+      "warnings": []
+    },
+    "R04": {
+      "blockers": [
+        "multiple_operating_states"
+      ],
+      "bytes": 2328514,
+      "capabilities": [],
+      "format": "pdf",
+      "label": "Schneider Electric RD115",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 1299.165,
+      "solve_ms": 0.0,
+      "split": "dev",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 1299.5513,
+      "warnings": [
+        "multiple_operating_states"
+      ]
+    },
+    "R05": {
+      "blockers": [],
+      "bytes": 1103608,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD108",
+      "qa": {
+        "transfer": {
+          "alternative": {
+            "headroom_kw": 96,
+            "peak_kw": 2904,
+            "states": 5
+          },
+          "conflicts": [],
+          "different_quality": false,
+          "primary": {
+            "headroom_kw": 96,
+            "peak_kw": 2904,
+            "states": 5
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 12.3551,
+      "read_ms": 1699.1045,
+      "solve_ms": 4.0036,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "transfer": "sha256:75b46e8eb523b1c53a74676643b5404cf59e58e0fa722b4a47f68378c50ea066"
+      },
+      "wall_ms": 1717.0941,
+      "warnings": []
+    },
+    "R06": {
+      "blockers": [
+        "apparent_power_separate",
+        "conflict_it",
+        "conflict_ups",
+        "need_single_it_load"
+      ],
+      "bytes": 1984833,
+      "capabilities": [],
+      "format": "pdf",
+      "label": "Schneider Electric RD120",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 2619.0101,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 2619.4277,
+      "warnings": [
+        "apparent_power_separate",
+        "conflict_it",
+        "conflict_ups",
+        "need_single_it_load"
+      ]
+    },
+    "R07": {
+      "blockers": [],
+      "bytes": 1155207,
+      "capabilities": [
+        "heat_split"
+      ],
+      "format": "pdf",
+      "label": "Vertiv 360AI RD017",
+      "qa": {
+        "thermal": {
+          "alternative": {
+            "cost_index": 83,
+            "nameplate_kw": 555,
+            "water_flow_kg_s": 11.38755980861244
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 75,
+            "nameplate_kw": 505,
+            "water_flow_kg_s": 11.38755980861244
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 5.6768,
+      "read_ms": 151.7338,
+      "solve_ms": 67.8032,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:6e81ad50f2871d0dc624eece65d99921c24becef201c93669d50286d468d2ca1"
+      },
+      "wall_ms": 226.4913,
+      "warnings": [
+        "apparent_power_separate",
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    "R08": {
+      "blockers": [
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ],
+      "bytes": 551096,
+      "capabilities": [],
+      "format": "pdf",
+      "label": "Vertiv 360AI RD024",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 836.3579,
+      "solve_ms": 0.0,
+      "split": "dev",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 836.69,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ]
+    },
+    "R09": {
+      "blockers": [
+        "apparent_power_separate",
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ],
+      "bytes": 992518,
+      "capabilities": [],
+      "format": "pdf",
+      "label": "Vertiv 360AI RD019",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 274.6482,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 274.97,
+      "warnings": [
+        "apparent_power_separate",
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ]
+    },
+    "R10": {
+      "blockers": [],
+      "bytes": 244925,
+      "capabilities": [
+        "heat_split"
+      ],
+      "format": "pdf",
+      "label": "Vertiv 360AI RD028",
+      "qa": {
+        "thermal": {
+          "alternative": {
+            "cost_index": 747,
+            "nameplate_kw": 5310,
+            "water_flow_kg_s": 186.3043062200957
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 739,
+            "nameplate_kw": 5260,
+            "water_flow_kg_s": 186.3043062200957
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 5.7229,
+      "read_ms": 273.754,
+      "solve_ms": 17.0496,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:ce974e1a718f26e70768c6e271bf935d25c767f03fde3f04ec0e1aaffbd2f538"
+      },
+      "wall_ms": 297.6809,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    }
+  },
+  "tasks": 31,
+  "wall_s": 17.7392
+}

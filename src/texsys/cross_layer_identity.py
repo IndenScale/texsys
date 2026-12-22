@@ -196,6 +196,11 @@ class CrossLayerIdentityIndex:
         identity=record.identity,
       )
 
+    if record.vtu_region_id > 0 and record.vtu_region_id in self._by_vtu_region:
+      raise IdentityDriftError(f"Duplicate VTU region {record.vtu_region_id}", identity=record.identity)
+    for branch in record.solver_branches:
+      if branch in self._by_solver_branch:
+        raise IdentityDriftError(f"Duplicate solver branch {branch}", identity=record.identity)
     self.records[record.identity] = record
     if record.usd_prim_path:
       self._by_usd_prim[record.usd_prim_path] = record.identity
@@ -560,22 +565,24 @@ def resolve_project_identity(project_root: Path, query: str) -> dict[str, Any]:
   candidate_id: str | None = None
 
   if trace_candidates:
-    trace_data = json.loads(trace_candidates[0].read_text(encoding="utf-8"))
-    if isinstance(trace_data, dict):
-      extra_structures = list(trace_data.get("structure", {}).get("members", []) or [])
-      cands = trace_data.get("candidates") or []
-      if cands:
-        active = next((c for c in cands if c.get("pareto_optimal")), cands[0])
-        candidate_id = str(active.get("candidate_id") or "")
-        extra_routes = list(active.get("routes") or [])
-        for c in cands:
-          cid = str(c.get("candidate_id") or "")
-          cevals = (trace_data.get("evaluations") or {}).get(cid) or {}
-          for sc_eval in cevals.values():
-            if isinstance(sc_eval, dict):
-              for d in sc_eval.get("diagnostics") or []:
-                if d not in diagnostics:
-                  diagnostics.append(d)
+    from texsys.pyramid_trace import project_trace, select_candidate
+
+    trace_data = project_trace(root)
+    active = select_candidate(trace_data)
+    candidate_id = active["candidate_id"]
+    idx_doc = trace_data["identity_indices"][candidate_id]
+    anchors = []
+    for item in idx_doc["entries"]:
+      layers = item["layers"]
+      if query in (item["identity"], layers["L1_visual"]["usd_prim_path"], layers["L3_schematic"]["svg_id"],
+                   *layers["L2_geometry"]["route_segment_ids"], *layers["L5_diagnostics"]["diagnostic_codes"]):
+        anchors.append(item)
+    if anchors:
+      return {"schema_version": CROSS_LAYER_SCHEMA_VERSION, "project": str(root), "query": query,
+              "candidate_id": candidate_id, "source_digest": trace_data["source_digest"],
+              "index_digest": idx_doc["index_digest"], "found": True, "match_count": len(anchors), "matches": anchors}
+    # A separate SDL index cannot inherit candidate-specific diagnostics or generated geometry.
+    candidate_id = None
 
   idx = build_cross_layer_index_from_sdl(
     sdl_files[0],

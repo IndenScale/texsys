@@ -9,7 +9,6 @@ existing repository SimReady PDK modules (``shell-mep-hanger``, ``shell-suspensi
 from __future__ import annotations
 
 from dataclasses import dataclass
-import json
 import math
 from pathlib import Path
 from typing import Any
@@ -22,7 +21,7 @@ from texsys.geometry import (
   REPRESENTATION_PROMO_MESH,
   validate_engineering_provenance,
 )
-from texsys.pyramid_trace import SIMREADY_ASSETS, explore_pyramid_space, load_pyramid_trace
+from texsys.pyramid_trace import SIMREADY_ASSETS, project_trace, select_candidate, validate_pyramid_trace
 from texsys.usd_brep import encode_sdl_token
 
 
@@ -78,12 +77,8 @@ def dress_pyramid_details(
   candidate_id: str | None = None,
   hanger_spacing_m: float = 1.60,
 ) -> dict[str, Any]:
-  cands = trace["candidates"]
-  cand = (
-    next((c for c in cands if c["candidate_id"] == candidate_id), cands[0])
-    if candidate_id
-    else next((c for c in cands if c.get("pareto_optimal")), cands[0])
-  )
+  validate_pyramid_trace(trace)
+  cand = select_candidate(trace, candidate_id)
   structure = trace["structure"]
   beams = list(structure.get("beams") or [])
   slab_z = float(structure.get("slab_soffit_z_m", 5.40))
@@ -183,7 +178,7 @@ def dress_pyramid_details(
   snapped = sum(1 for r in rods if r.anchor_top_z_m is not None and r.anchor_structure_id is not None)
   return {
     "schema_version": 1,
-    "candidate_id": cand["candidate_id"],
+    "candidate_id": cand["candidate_id"], "input_digest": cand["input_digest"], "trace_digest": trace["trace_digest"],
     "representation": REPRESENTATION_PROMO_MESH,
     "engineering_valid": False,
     "instance_count": len(instances),
@@ -208,6 +203,8 @@ def export_dressed_usd(trace: dict[str, Any], output_usda: Path, *, candidate_id
   world = UsdGeom.Xform.Define(stage, "/World")
   stage.SetDefaultPrim(world.GetPrim())
 
+  for key, value in (("traceDigest", trace["trace_digest"]), ("candidateDigest", dressed["input_digest"])):
+    world.GetPrim().CreateAttribute("texsys:"+key, Sdf.ValueTypeNames.String, custom=True).Set(value)
   for ppath in ("/World", "/World/PromoDetails"):
     prim = stage.DefinePrim(ppath, "Xform")
     prim.CreateAttribute("texsys:representation", Sdf.ValueTypeNames.Token, custom=True).Set(REPRESENTATION_PROMO_MESH)
@@ -235,7 +232,8 @@ def export_dressed_usd(trace: dict[str, Any], output_usda: Path, *, candidate_id
 
   stage.Save()
   return {
-    "schema_version": 1, "output_path": str(out), "candidate_id": dressed["candidate_id"],
+    "schema_version": 2, "output_path": str(out), "candidate_id": dressed["candidate_id"],
+    "input_digest": dressed["input_digest"], "trace_digest": dressed["trace_digest"],
     "representation": REPRESENTATION_PROMO_MESH, "engineering_valid": False,
     "instance_count": dressed["instance_count"], "kind_counts": dressed["kind_counts"],
     "floating_rod_count": dressed["floating_rod_count"],
@@ -258,11 +256,5 @@ def verify_dressed_usd_rejected_by_l2(usda_path: Path) -> dict[str, Any]:
 
 def dress_project_simready(project_root: Path, output_usda: Path, *, candidate_id: str | None = None) -> dict[str, Any]:
   root = project_root.expanduser().resolve()
-  traces = sorted((root / "build").glob("*.pyrtrace.json")) if (root / "build").is_dir() else []
-  if traces:
-    trace = load_pyramid_trace(traces[0])
-  else:
-    intent_files = sorted((root / "src").glob("*.intent.json")) if (root / "src").is_dir() else []
-    intent = json.loads(intent_files[0].read_text(encoding="utf-8")) if intent_files else {"project_name": root.name}
-    trace = explore_pyramid_space(intent)
+  trace = project_trace(root)
   return export_dressed_usd(trace, output_usda, candidate_id=candidate_id)

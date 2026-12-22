@@ -1,0 +1,20 @@
+schema_version = 1
+manifest_digest = "sha256:c096abce4cfe5e3364f44dbe55b202095262489d733c10a8b3a5db4496d7e96b"
+
+[[packages]]
+name = "fire-protection"
+version = "0.1.0"
+source = "path"
+path = "../../packages/fire-protection"
+digest = "sha256:79d6ed5e3844f6b57b9b2eb0e06291c9385a4140bb6ec1e4aae2d4a34c0e3fb7"
+direct = true
+dependencies = ["spatial"]
+
+[[packages]]
+name = "spatial"
+version = "0.1.0"
+source = "path"
+path = "../../packages/spatial"
+digest = "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f"
+direct = false
+dependencies = []

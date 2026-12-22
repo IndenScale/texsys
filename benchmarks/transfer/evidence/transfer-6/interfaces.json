@@ -1,0 +1,4234 @@
+{
+  "algorithms": {
+    "aliases": {
+      "at_bound": 120,
+      "feasible_within_10_percent": 122,
+      "median_bound_ratio": 0.8,
+      "outcomes": {
+        "fail": 65,
+        "pass": 347
+      },
+      "total": 412
+    },
+    "external": {
+      "at_bound": 7,
+      "feasible_within_10_percent": 7,
+      "median_bound_ratio": 1.0,
+      "outcomes": {
+        "pass": 13
+      },
+      "total": 13
+    },
+    "new": {
+      "at_bound": 20,
+      "feasible_within_10_percent": 22,
+      "median_bound_ratio": 0.949066,
+      "outcomes": {
+        "fail": 1,
+        "pass": 42
+      },
+      "total": 43
+    },
+    "unmerged": {
+      "at_bound": 140,
+      "feasible_within_10_percent": 144,
+      "median_bound_ratio": 0.8,
+      "outcomes": {
+        "fail": 66,
+        "pass": 389
+      },
+      "total": 455
+    }
+  },
+  "changed_in_class": {},
+  "exclusions": 0,
+  "failed_classes": {
+    "B03/fabric-03": {
+      "package_separation": 28
+    },
+    "B03/fabric-11": {
+      "package_separation": 24
+    },
+    "V51029/fabric": {
+      "package_separation": 14
+    }
+  },
+  "format": "texsys.transfer.interfaces/1",
+  "metrics": {
+    "M": {
+      "direct": {
+        "accepted": 0,
+        "actions": 11,
+        "ai_turns": 15,
+        "budget": 0,
+        "counts": {
+          "fail": 5
+        },
+        "input": 18096,
+        "invalid": 11,
+        "optimal": 0,
+        "output": 2418,
+        "passed": 0,
+        "protocol": 4,
+        "reasons": {
+          "one_per_column": 5,
+          "one_per_row": 5
+        },
+        "seconds": 11.61
+      },
+      "paired": {
+        "0→0": 1,
+        "0→1": 4
+      },
+      "program": {
+        "accepted": 4,
+        "actions": 4,
+        "ai_turns": 11,
+        "budget": 0,
+        "counts": {
+          "no_action": 1,
+          "pass": 4
+        },
+        "input": 10568,
+        "invalid": 0,
+        "optimal": 0,
+        "output": 6855,
+        "passed": 4,
+        "protocol": 7,
+        "reasons": {},
+        "seconds": 29.735
+      },
+      "reuse": {
+        "counts": {
+          "pass": 5
+        },
+        "optimal": 0,
+        "passed": 5
+      },
+      "tasks": 5
+    },
+    "N": {
+      "direct": {
+        "accepted": 0,
+        "actions": 9,
+        "ai_turns": 15,
+        "budget": 1,
+        "counts": {
+          "fail": 5
+        },
+        "input": 17980,
+        "invalid": 9,
+        "optimal": 0,
+        "output": 6262,
+        "passed": 0,
+        "protocol": 6,
+        "reasons": {
+          "one_per_column": 4,
+          "one_per_row": 4
+        },
+        "seconds": 21.68
+      },
+      "paired": {
+        "0→1": 5
+      },
+      "program": {
+        "accepted": 5,
+        "actions": 5,
+        "ai_turns": 9,
+        "budget": 0,
+        "counts": {
+          "pass": 5
+        },
+        "input": 8988,
+        "invalid": 0,
+        "optimal": 4,
+        "output": 4148,
+        "passed": 5,
+        "protocol": 4,
+        "reasons": {},
+        "seconds": 19.453
+      },
+      "reuse": {
+        "counts": {
+          "pass": 5
+        },
+        "optimal": 4,
+        "passed": 5
+      },
+      "tasks": 5
+    },
+    "V51": {
+      "direct": {
+        "accepted": 5,
+        "actions": 45,
+        "ai_turns": 72,
+        "budget": 12,
+        "counts": {
+          "fail": 16,
+          "no_action": 4,
+          "pass": 5
+        },
+        "input": 177891,
+        "invalid": 40,
+        "optimal": 1,
+        "output": 47000,
+        "passed": 5,
+        "protocol": 27,
+        "reasons": {
+          "leaf_ports": 3,
+          "node_balance": 2,
+          "package_separation": 1,
+          "surviving_cut": 12
+        },
+        "seconds": 131.406
+      },
+      "paired": {
+        "0→0": 18,
+        "0→1": 2,
+        "1→0": 4,
+        "1→1": 1
+      },
+      "program": {
+        "accepted": 3,
+        "actions": 22,
+        "ai_turns": 71,
+        "budget": 13,
+        "counts": {
+          "fail": 16,
+          "no_action": 6,
+          "pass": 3
+        },
+        "input": 173620,
+        "invalid": 19,
+        "optimal": 1,
+        "output": 73588,
+        "passed": 3,
+        "protocol": 49,
+        "reasons": {
+          "detect_loss": 2,
+          "isolate_loss": 1,
+          "leaf_ports": 3,
+          "package_separation": 3,
+          "surviving_cut": 13
+        },
+        "seconds": 319.637
+      },
+      "reuse": {
+        "counts": {
+          "fail": 1,
+          "pass": 24
+        },
+        "optimal": 13,
+        "passed": 24
+      },
+      "tasks": 25
+    },
+    "V60": {
+      "direct": {
+        "accepted": 0,
+        "actions": 10,
+        "ai_turns": 12,
+        "budget": 0,
+        "counts": {
+          "fail": 4
+        },
+        "input": 11891,
+        "invalid": 10,
+        "optimal": 0,
+        "output": 258,
+        "passed": 0,
+        "protocol": 2,
+        "reasons": {
+          "leaf_ports": 3,
+          "surviving_cut": 4
+        },
+        "seconds": 3.744
+      },
+      "paired": {
+        "0→0": 3,
+        "0→1": 1
+      },
+      "program": {
+        "accepted": 1,
+        "actions": 6,
+        "ai_turns": 10,
+        "budget": 1,
+        "counts": {
+          "fail": 3,
+          "pass": 1
+        },
+        "input": 9243,
+        "invalid": 5,
+        "optimal": 0,
+        "output": 8671,
+        "passed": 1,
+        "protocol": 4,
+        "reasons": {
+          "leaf_ports": 2,
+          "surviving_cut": 3
+        },
+        "seconds": 40.191
+      },
+      "reuse": {
+        "counts": {
+          "pass": 4
+        },
+        "optimal": 1,
+        "passed": 4
+      },
+      "tasks": 4
+    },
+    "V61": {
+      "direct": {
+        "accepted": 1,
+        "actions": 8,
+        "ai_turns": 11,
+        "budget": 2,
+        "counts": {
+          "fail": 2,
+          "no_action": 1,
+          "pass": 1
+        },
+        "input": 22390,
+        "invalid": 7,
+        "optimal": 1,
+        "output": 6712,
+        "passed": 1,
+        "protocol": 3,
+        "reasons": {
+          "leaf_ports": 1,
+          "node_balance": 1,
+          "surviving_cut": 2
+        },
+        "seconds": 18.829
+      },
+      "paired": {
+        "0→0": 3,
+        "1→0": 1
+      },
+      "program": {
+        "accepted": 0,
+        "actions": 4,
+        "ai_turns": 12,
+        "budget": 2,
+        "counts": {
+          "fail": 3,
+          "no_action": 1
+        },
+        "input": 22484,
+        "invalid": 4,
+        "optimal": 0,
+        "output": 10281,
+        "passed": 0,
+        "protocol": 8,
+        "reasons": {
+          "leaf_ports": 2,
+          "surviving_cut": 3
+        },
+        "seconds": 46.345
+      },
+      "reuse": {
+        "counts": {
+          "pass": 4
+        },
+        "optimal": 2,
+        "passed": 4
+      },
+      "tasks": 4
+    },
+    "all": {
+      "direct": {
+        "accepted": 6,
+        "actions": 83,
+        "ai_turns": 125,
+        "budget": 15,
+        "counts": {
+          "fail": 32,
+          "no_action": 5,
+          "pass": 6
+        },
+        "input": 248248,
+        "invalid": 77,
+        "optimal": 2,
+        "output": 62650,
+        "passed": 6,
+        "protocol": 42,
+        "reasons": {
+          "leaf_ports": 7,
+          "node_balance": 3,
+          "one_per_column": 9,
+          "one_per_row": 9,
+          "package_separation": 1,
+          "surviving_cut": 18
+        },
+        "seconds": 187.269
+      },
+      "paired": {
+        "0→0": 25,
+        "0→1": 12,
+        "1→0": 5,
+        "1→1": 1
+      },
+      "program": {
+        "accepted": 13,
+        "actions": 41,
+        "ai_turns": 113,
+        "budget": 16,
+        "counts": {
+          "fail": 22,
+          "no_action": 8,
+          "pass": 13
+        },
+        "input": 224903,
+        "invalid": 28,
+        "optimal": 5,
+        "output": 103543,
+        "passed": 13,
+        "protocol": 72,
+        "reasons": {
+          "detect_loss": 2,
+          "isolate_loss": 1,
+          "leaf_ports": 7,
+          "package_separation": 3,
+          "surviving_cut": 19
+        },
+        "seconds": 455.361
+      },
+      "reuse": {
+        "counts": {
+          "fail": 1,
+          "pass": 42
+        },
+        "optimal": 20,
+        "passed": 42
+      },
+      "tasks": 43
+    },
+    "development": {
+      "direct": {
+        "accepted": 5,
+        "actions": 56,
+        "ai_turns": 87,
+        "budget": 12,
+        "counts": {
+          "fail": 21,
+          "no_action": 4,
+          "pass": 5
+        },
+        "input": 195987,
+        "invalid": 51,
+        "optimal": 1,
+        "output": 49418,
+        "passed": 5,
+        "protocol": 31,
+        "reasons": {
+          "leaf_ports": 3,
+          "node_balance": 2,
+          "one_per_column": 5,
+          "one_per_row": 5,
+          "package_separation": 1,
+          "surviving_cut": 12
+        },
+        "seconds": 143.016
+      },
+      "paired": {
+        "0→0": 19,
+        "0→1": 6,
+        "1→0": 4,
+        "1→1": 1
+      },
+      "program": {
+        "accepted": 7,
+        "actions": 26,
+        "ai_turns": 82,
+        "budget": 13,
+        "counts": {
+          "fail": 16,
+          "no_action": 7,
+          "pass": 7
+        },
+        "input": 184188,
+        "invalid": 19,
+        "optimal": 1,
+        "output": 80443,
+        "passed": 7,
+        "protocol": 56,
+        "reasons": {
+          "detect_loss": 2,
+          "isolate_loss": 1,
+          "leaf_ports": 3,
+          "package_separation": 3,
+          "surviving_cut": 13
+        },
+        "seconds": 349.372
+      },
+      "reuse": {
+        "counts": {
+          "fail": 1,
+          "pass": 29
+        },
+        "optimal": 13,
+        "passed": 29
+      },
+      "tasks": 30
+    },
+    "development-diagnostics": {
+      "direct": {
+        "accepted": 1,
+        "actions": 7,
+        "ai_turns": 26,
+        "budget": 12,
+        "counts": {
+          "fail": 4,
+          "no_action": 4,
+          "pass": 1
+        },
+        "input": 134358,
+        "invalid": 6,
+        "optimal": 0,
+        "output": 45418,
+        "passed": 1,
+        "protocol": 19,
+        "reasons": {},
+        "seconds": 114.541
+      },
+      "paired": {
+        "0→0": 8,
+        "1→0": 1
+      },
+      "program": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 27,
+        "budget": 4,
+        "counts": {
+          "fail": 3,
+          "no_action": 6
+        },
+        "input": 134548,
+        "invalid": 3,
+        "optimal": 0,
+        "output": 25660,
+        "passed": 0,
+        "protocol": 24,
+        "reasons": {
+          "detect_loss": 2,
+          "isolate_loss": 1
+        },
+        "seconds": 105.998
+      },
+      "reuse": {
+        "counts": {
+          "pass": 9
+        },
+        "optimal": 0,
+        "passed": 9
+      },
+      "tasks": 9
+    },
+    "development-primary": {
+      "direct": {
+        "accepted": 4,
+        "actions": 49,
+        "ai_turns": 61,
+        "budget": 0,
+        "counts": {
+          "fail": 17,
+          "pass": 4
+        },
+        "input": 61629,
+        "invalid": 45,
+        "optimal": 1,
+        "output": 4000,
+        "passed": 4,
+        "protocol": 12,
+        "reasons": {
+          "leaf_ports": 3,
+          "node_balance": 2,
+          "one_per_column": 5,
+          "one_per_row": 5,
+          "package_separation": 1,
+          "surviving_cut": 12
+        },
+        "seconds": 28.475
+      },
+      "paired": {
+        "0→0": 11,
+        "0→1": 6,
+        "1→0": 3,
+        "1→1": 1
+      },
+      "program": {
+        "accepted": 7,
+        "actions": 23,
+        "ai_turns": 55,
+        "budget": 9,
+        "counts": {
+          "fail": 13,
+          "no_action": 1,
+          "pass": 7
+        },
+        "input": 49640,
+        "invalid": 16,
+        "optimal": 1,
+        "output": 54783,
+        "passed": 7,
+        "protocol": 32,
+        "reasons": {
+          "leaf_ports": 3,
+          "package_separation": 3,
+          "surviving_cut": 13
+        },
+        "seconds": 243.374
+      },
+      "reuse": {
+        "counts": {
+          "fail": 1,
+          "pass": 20
+        },
+        "optimal": 13,
+        "passed": 20
+      },
+      "tasks": 21
+    },
+    "diagnose": {
+      "direct": {
+        "accepted": 1,
+        "actions": 7,
+        "ai_turns": 29,
+        "budget": 14,
+        "counts": {
+          "fail": 4,
+          "no_action": 5,
+          "pass": 1
+        },
+        "input": 148825,
+        "invalid": 6,
+        "optimal": 0,
+        "output": 51995,
+        "passed": 1,
+        "protocol": 22,
+        "reasons": {},
+        "seconds": 130.621
+      },
+      "paired": {
+        "0→0": 9,
+        "1→0": 1
+      },
+      "program": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 30,
+        "budget": 4,
+        "counts": {
+          "fail": 3,
+          "no_action": 7
+        },
+        "input": 148960,
+        "invalid": 3,
+        "optimal": 0,
+        "output": 26825,
+        "passed": 0,
+        "protocol": 27,
+        "reasons": {
+          "detect_loss": 2,
+          "isolate_loss": 1
+        },
+        "seconds": 113.278
+      },
+      "reuse": {
+        "counts": {
+          "pass": 10
+        },
+        "optimal": 0,
+        "passed": 10
+      },
+      "tasks": 10
+    },
+    "diagnostics": {
+      "direct": {
+        "accepted": 1,
+        "actions": 7,
+        "ai_turns": 29,
+        "budget": 14,
+        "counts": {
+          "fail": 4,
+          "no_action": 5,
+          "pass": 1
+        },
+        "input": 148825,
+        "invalid": 6,
+        "optimal": 0,
+        "output": 51995,
+        "passed": 1,
+        "protocol": 22,
+        "reasons": {},
+        "seconds": 130.621
+      },
+      "paired": {
+        "0→0": 9,
+        "1→0": 1
+      },
+      "program": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 30,
+        "budget": 4,
+        "counts": {
+          "fail": 3,
+          "no_action": 7
+        },
+        "input": 148960,
+        "invalid": 3,
+        "optimal": 0,
+        "output": 26825,
+        "passed": 0,
+        "protocol": 27,
+        "reasons": {
+          "detect_loss": 2,
+          "isolate_loss": 1
+        },
+        "seconds": 113.278
+      },
+      "reuse": {
+        "counts": {
+          "pass": 10
+        },
+        "optimal": 0,
+        "passed": 10
+      },
+      "tasks": 10
+    },
+    "fabric": {
+      "direct": {
+        "accepted": 5,
+        "actions": 56,
+        "ai_turns": 66,
+        "budget": 0,
+        "counts": {
+          "fail": 18,
+          "pass": 5
+        },
+        "input": 63347,
+        "invalid": 51,
+        "optimal": 2,
+        "output": 1975,
+        "passed": 5,
+        "protocol": 10,
+        "reasons": {
+          "leaf_ports": 7,
+          "node_balance": 3,
+          "package_separation": 1,
+          "surviving_cut": 18
+        },
+        "seconds": 23.358
+      },
+      "paired": {
+        "0→0": 15,
+        "0→1": 3,
+        "1→0": 4,
+        "1→1": 1
+      },
+      "program": {
+        "accepted": 4,
+        "actions": 29,
+        "ai_turns": 63,
+        "budget": 12,
+        "counts": {
+          "fail": 19,
+          "pass": 4
+        },
+        "input": 56387,
+        "invalid": 25,
+        "optimal": 1,
+        "output": 65715,
+        "passed": 4,
+        "protocol": 34,
+        "reasons": {
+          "leaf_ports": 7,
+          "package_separation": 3,
+          "surviving_cut": 19
+        },
+        "seconds": 292.895
+      },
+      "reuse": {
+        "counts": {
+          "fail": 1,
+          "pass": 22
+        },
+        "optimal": 16,
+        "passed": 22
+      },
+      "tasks": 23
+    },
+    "fixture": {
+      "direct": {
+        "accepted": 0,
+        "actions": 20,
+        "ai_turns": 30,
+        "budget": 1,
+        "counts": {
+          "fail": 10
+        },
+        "input": 36076,
+        "invalid": 20,
+        "optimal": 0,
+        "output": 8680,
+        "passed": 0,
+        "protocol": 10,
+        "reasons": {
+          "one_per_column": 9,
+          "one_per_row": 9
+        },
+        "seconds": 33.29
+      },
+      "paired": {
+        "0→0": 1,
+        "0→1": 9
+      },
+      "program": {
+        "accepted": 9,
+        "actions": 9,
+        "ai_turns": 20,
+        "budget": 0,
+        "counts": {
+          "no_action": 1,
+          "pass": 9
+        },
+        "input": 19556,
+        "invalid": 0,
+        "optimal": 4,
+        "output": 11003,
+        "passed": 9,
+        "protocol": 11,
+        "reasons": {},
+        "seconds": 49.188
+      },
+      "reuse": {
+        "counts": {
+          "pass": 10
+        },
+        "optimal": 4,
+        "passed": 10
+      },
+      "tasks": 10
+    },
+    "holdout": {
+      "direct": {
+        "accepted": 1,
+        "actions": 27,
+        "ai_turns": 38,
+        "budget": 3,
+        "counts": {
+          "fail": 11,
+          "no_action": 1,
+          "pass": 1
+        },
+        "input": 52261,
+        "invalid": 26,
+        "optimal": 1,
+        "output": 13232,
+        "passed": 1,
+        "protocol": 11,
+        "reasons": {
+          "leaf_ports": 4,
+          "node_balance": 1,
+          "one_per_column": 4,
+          "one_per_row": 4,
+          "surviving_cut": 6
+        },
+        "seconds": 44.253
+      },
+      "paired": {
+        "0→0": 6,
+        "0→1": 6,
+        "1→0": 1
+      },
+      "program": {
+        "accepted": 6,
+        "actions": 15,
+        "ai_turns": 31,
+        "budget": 3,
+        "counts": {
+          "fail": 6,
+          "no_action": 1,
+          "pass": 6
+        },
+        "input": 40715,
+        "invalid": 9,
+        "optimal": 4,
+        "output": 23100,
+        "passed": 6,
+        "protocol": 16,
+        "reasons": {
+          "leaf_ports": 4,
+          "surviving_cut": 6
+        },
+        "seconds": 105.989
+      },
+      "reuse": {
+        "counts": {
+          "pass": 13
+        },
+        "optimal": 7,
+        "passed": 13
+      },
+      "tasks": 13
+    },
+    "holdout-diagnostics": {
+      "direct": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 2,
+        "counts": {
+          "no_action": 1
+        },
+        "input": 14467,
+        "invalid": 0,
+        "optimal": 0,
+        "output": 6577,
+        "passed": 0,
+        "protocol": 3,
+        "reasons": {},
+        "seconds": 16.08
+      },
+      "paired": {
+        "0→0": 1
+      },
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 0,
+        "counts": {
+          "no_action": 1
+        },
+        "input": 14412,
+        "invalid": 0,
+        "optimal": 0,
+        "output": 1165,
+        "passed": 0,
+        "protocol": 3,
+        "reasons": {},
+        "seconds": 7.28
+      },
+      "reuse": {
+        "counts": {
+          "pass": 1
+        },
+        "optimal": 0,
+        "passed": 1
+      },
+      "tasks": 1
+    },
+    "holdout-primary": {
+      "direct": {
+        "accepted": 1,
+        "actions": 27,
+        "ai_turns": 35,
+        "budget": 1,
+        "counts": {
+          "fail": 11,
+          "pass": 1
+        },
+        "input": 37794,
+        "invalid": 26,
+        "optimal": 1,
+        "output": 6655,
+        "passed": 1,
+        "protocol": 8,
+        "reasons": {
+          "leaf_ports": 4,
+          "node_balance": 1,
+          "one_per_column": 4,
+          "one_per_row": 4,
+          "surviving_cut": 6
+        },
+        "seconds": 28.173
+      },
+      "paired": {
+        "0→0": 5,
+        "0→1": 6,
+        "1→0": 1
+      },
+      "program": {
+        "accepted": 6,
+        "actions": 15,
+        "ai_turns": 28,
+        "budget": 3,
+        "counts": {
+          "fail": 6,
+          "pass": 6
+        },
+        "input": 26303,
+        "invalid": 9,
+        "optimal": 4,
+        "output": 21935,
+        "passed": 6,
+        "protocol": 13,
+        "reasons": {
+          "leaf_ports": 4,
+          "surviving_cut": 6
+        },
+        "seconds": 98.709
+      },
+      "reuse": {
+        "counts": {
+          "pass": 12
+        },
+        "optimal": 7,
+        "passed": 12
+      },
+      "tasks": 12
+    },
+    "primary": {
+      "direct": {
+        "accepted": 5,
+        "actions": 76,
+        "ai_turns": 96,
+        "budget": 1,
+        "counts": {
+          "fail": 28,
+          "pass": 5
+        },
+        "input": 99423,
+        "invalid": 71,
+        "optimal": 2,
+        "output": 10655,
+        "passed": 5,
+        "protocol": 20,
+        "reasons": {
+          "leaf_ports": 7,
+          "node_balance": 3,
+          "one_per_column": 9,
+          "one_per_row": 9,
+          "package_separation": 1,
+          "surviving_cut": 18
+        },
+        "seconds": 56.648
+      },
+      "paired": {
+        "0→0": 16,
+        "0→1": 12,
+        "1→0": 4,
+        "1→1": 1
+      },
+      "program": {
+        "accepted": 13,
+        "actions": 38,
+        "ai_turns": 83,
+        "budget": 12,
+        "counts": {
+          "fail": 19,
+          "no_action": 1,
+          "pass": 13
+        },
+        "input": 75943,
+        "invalid": 25,
+        "optimal": 5,
+        "output": 76718,
+        "passed": 13,
+        "protocol": 45,
+        "reasons": {
+          "leaf_ports": 7,
+          "package_separation": 3,
+          "surviving_cut": 19
+        },
+        "seconds": 342.083
+      },
+      "reuse": {
+        "counts": {
+          "fail": 1,
+          "pass": 32
+        },
+        "optimal": 20,
+        "passed": 32
+      },
+      "tasks": 33
+    }
+  },
+  "pins": {
+    "diagnostics": {
+      "direct": "sha256:72e3551d0b3cf948861d0892c4aeb77f88ba6f650038a5631745f63b4f2b1964",
+      "program": "sha256:9cf66892d106ade0ebed99fe2c1ea2e19d04d3e697120062029f3b3cf50db8e3"
+    },
+    "primary": {
+      "direct": "sha256:691140460ad8112428c4b9bfe0cadf42b7c7d2d22e09238d6dc456c29f8e0e97",
+      "program": "sha256:5701faa338b31dbb031149d3ffc904c6faef7ccee6da6ec6a37d45e38e958505"
+    }
+  },
+  "results": {
+    "M01/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:9d917d6b74db587c546a4b4c8e6c36a00791784969a8c3c26055f4c70d50d4a6",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 3409,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 523,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 2.608
+      },
+      "group": "M",
+      "kind": "fixture",
+      "lower": 7,
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #",
+          "KeyError at line unknown"
+        ],
+        "failure": null,
+        "input": 2957,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 1405,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 7.155
+      },
+      "reuse": {
+        "objective": 8,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "M10/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:712078db1082f54ef179bd2b3ffc56b57e733ae3cd6caa609c165ad55cf6d48c",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 4023,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 192,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 1.129
+      },
+      "group": "M",
+      "kind": "fixture",
+      "lower": 6,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:b5a48f32b298446dbb8a66f18779ac346c7d0fd58bdfaea79e72c76dcd1a7cf5",
+        "decisions": [
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 1768,
+        "invalid": 0,
+        "objective": 8,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 1615,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 6.335
+      },
+      "reuse": {
+        "objective": 8,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "M15/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:d917f93ade575c4cf49eb7c580b9109231ecbc1b769f932ca485f1499289f173",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 3612,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 548,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 2.382
+      },
+      "group": "M",
+      "kind": "fixture",
+      "lower": 8,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:5edc52cf08bc4757bb02275d047828a72c6058eaedc82fa2a7ae41f7d834058e",
+        "decisions": [
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 1992,
+        "invalid": 0,
+        "objective": 9,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 1598,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 6.331
+      },
+      "reuse": {
+        "objective": 10,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "M16/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:0a944d316269507d729b8fb3f0e998415d9e2c0bae4733b516c296b43269742f",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 3635,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 453,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 2.571
+      },
+      "group": "M",
+      "kind": "fixture",
+      "lower": 6,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:8c6eae9e546b7d496fdf5ac0f6610c8601b365bc5e837112bd0a73e7fabc5ff0",
+        "decisions": [
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 1986,
+        "invalid": 0,
+        "objective": 8,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 1118,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 5.264
+      },
+      "reuse": {
+        "objective": 8,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "M20/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:75dfc9d5371a76b2fb3d19192fe534da7df5555fb6a71b449d0ac209610d13ba",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 3417,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 702,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 2.92
+      },
+      "group": "M",
+      "kind": "fixture",
+      "lower": 5,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:2537f6655d622550bcf1e955ecc69df0d47c9ea8bbe3b1cd01a799e60d3d6a51",
+        "decisions": [
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 1865,
+        "invalid": 0,
+        "objective": 7,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 1119,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 4.65
+      },
+      "reuse": {
+        "objective": 7,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "N02/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:6ee47287379cd7ce341867c0898fb421a84533c11ef965cf47d7cba3bdd152ff",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2998,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 349,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 2.36
+      },
+      "group": "N",
+      "kind": "fixture",
+      "lower": 6,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:dfa8327dd81b1f62f12ddebd91005278db946c4e43bf6f4b8bc0ce641d6d1d89",
+        "decisions": [
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 1634,
+        "invalid": 0,
+        "objective": 7,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 884,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 3.988
+      },
+      "reuse": {
+        "objective": 8,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "N05/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:fc7a2d4ef6142e8986f4f530ce5be5fad45405528a2ca758bd786053f46ebf30",
+        "decisions": [
+          "protocol",
+          "protocol",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)"
+        ],
+        "failure": "one frame per logical contact",
+        "input": 4285,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3947,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [],
+        "seconds": 10.157
+      },
+      "group": "N",
+      "kind": "fixture",
+      "lower": 20,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:ab360e3dced7a7c61f55d4b24b93cf26e0be2360f2cf7e0d198facfdb108081f",
+        "decisions": [
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2612,
+        "invalid": 0,
+        "objective": 20,
+        "optimal": true,
+        "outcome": "pass",
+        "output": 1067,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 5.058
+      },
+      "reuse": {
+        "objective": 20,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "N08/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:13bc3040af9052ec7bf08667649c2684ddaf475041381968b08b75024d694519",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 3556,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 709,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 3.059
+      },
+      "group": "N",
+      "kind": "fixture",
+      "lower": 8,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 1,
+        "budget": 0,
+        "candidate": "sha256:a079365f90face4c8efb85632897ee16073f85d808a3741f8822591b01056472",
+        "decisions": [
+          "valid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 910,
+        "invalid": 0,
+        "objective": 8,
+        "optimal": true,
+        "outcome": "pass",
+        "output": 368,
+        "protocol": 0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 1.801
+      },
+      "reuse": {
+        "objective": 8,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "N09/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:19c17d63f04af548086062adf41758ab7acc945790cbb14e34312485ee90a5b7",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 3845,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 560,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 2.678
+      },
+      "group": "N",
+      "kind": "fixture",
+      "lower": 14,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 1,
+        "budget": 0,
+        "candidate": "sha256:d0fee9524dc7779deeb6b2fd9f0b64d4c714ee8e821ed72649f93b44166a5617",
+        "decisions": [
+          "valid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 979,
+        "invalid": 0,
+        "objective": 14,
+        "optimal": true,
+        "outcome": "pass",
+        "output": 516,
+        "protocol": 0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.32
+      },
+      "reuse": {
+        "objective": 14,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "N19/fixture": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:81bccc9caafa7121481c11ea2243be7dc2d90dd5831c80d1718af80b57503512",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 3296,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 697,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "one_per_column",
+          "one_per_row"
+        ],
+        "seconds": 3.426
+      },
+      "group": "N",
+      "kind": "fixture",
+      "lower": 7,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:f9ec98111c92accd9f9ae388a326bec03f80119308d9807e946177de8c78601a",
+        "decisions": [
+          "protocol",
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2853,
+        "invalid": 0,
+        "objective": 7,
+        "optimal": true,
+        "outcome": "pass",
+        "output": 1313,
+        "protocol": 2,
+        "reward": 1,
+        "rules": [],
+        "seconds": 6.286
+      },
+      "reuse": {
+        "objective": 7,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51010/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:be458a467b0e60895f962f438262b7146a3294da0fd416b86f482f1a88ca017c",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": "invalid probe position",
+        "input": 6633,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 2574,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [],
+        "seconds": 5.756
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 16,
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 4812,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 3806,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 17.295
+      },
+      "reuse": {
+        "objective": 23,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51010/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:c8fed5782a594348d50c5ba0ef175e52c9431c4926c5a6bcefe3b2776455c386",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2614,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 415,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 2.685
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 2668,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:042f518f1e52457447b97c43784c85119847965f3082e13e74ef15da508da332",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2569,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 4660,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 21.588
+      },
+      "reuse": {
+        "objective": 2668,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51029/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:064424aef71787969b3808f350d082aa392b82f889f57b720a50e2ee04f64e87",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2843,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 68,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "node_balance",
+          "surviving_cut"
+        ],
+        "seconds": 1.046
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 1372,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:6312d4802be45c9dfbaaf97c77dae192185e507764fe91c1f789c776c57efecd",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2669,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3974,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 17.935
+      },
+      "reuse": {
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "reward": 0
+      },
+      "track": "primary"
+    },
+    "V51033/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:4d59f73f81b3f92fc273576308f177ed19420bf29754b23283bc29ada425d12f",
+        "decisions": [
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2513,
+        "invalid": 0,
+        "objective": 78,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 278,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 1.077
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 12,
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 3797,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 653,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 3.836
+      },
+      "reuse": {
+        "objective": 17,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51033/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:adf5e98c8d7a8c894787ab1acdff5a2ca25623649c62e6a271530d39095eca04",
+        "decisions": [
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 1609,
+        "invalid": 0,
+        "objective": 1953,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 59,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 0.737
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 1952,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:b741778032a468baf8c90670e7cd694e714219523d91e251daa43010da987060",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2594,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 5186,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 22.636
+      },
+      "reuse": {
+        "objective": 1952,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51043/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 3,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 24286,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 9216,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 23.676
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 47,
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #",
+          "ValueError at line unknown"
+        ],
+        "failure": null,
+        "input": 24231,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 1324,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 8.337
+      },
+      "reuse": {
+        "objective": 69,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51043/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:f4b98ae7c63b510458e32d715ba6aebf1ff261a1b756548855417e8d39ba3f9e",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 3055,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 47,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 1.001
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 9352,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:4987eb17588041d8f0322a4e7ca2895f268db2a11755d74ffee457f177ebe46e",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2657,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 4538,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 18.622
+      },
+      "reuse": {
+        "objective": 9352,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51044/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 1,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:df99d731dd54f3d23112ef3aa7c4e7bd428fcb77c9fd10626c4c45e7cde3effb",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "valid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 3069,
+        "invalid": 2,
+        "objective": 19708,
+        "optimal": true,
+        "outcome": "pass",
+        "output": 91,
+        "protocol": 0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 0.945
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 19708,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:29ab24fe393b8c568b6576167f3336b15fb9cb9c92aa200081c59963c1e50207",
+        "decisions": [
+          "protocol",
+          "protocol",
+          "invalid"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2592,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 916,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 5.43
+      },
+      "reuse": {
+        "objective": 20026,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51045/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 3,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 35170,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 9216,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 22.405
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 59,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:cbe392a3fabafb834bc3d059b0a8c6b051858cdc18b7bcca5bc844e13db602e4",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 35766,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 4039,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "detect_loss"
+        ],
+        "seconds": 15.386
+      },
+      "reuse": {
+        "objective": 87,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51045/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:de889439be16b9056d8f8ea2f12647e6c981415db38c443e5b3919c698fc64c3",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2810,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 58,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 0.941
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 36608,
+      "program": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:f73741f416c453058b4d2f5a53d78fb2ee3178d70ee09a93db374454387bc74e",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2774,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 4353,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 19.105
+      },
+      "reuse": {
+        "objective": 40052,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51046/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:101056fe9ec079783ddd16797e86cd14af80617e32774a2732e301e1799e4161",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 3113,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 40,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "node_balance",
+          "surviving_cut"
+        ],
+        "seconds": 0.952
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 936,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 1,
+        "budget": 0,
+        "candidate": "sha256:71c8882be45699c2665ba14f5d0b759813ef50217d2312c6dcc51575ed29d4bf",
+        "decisions": [
+          "valid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 775,
+        "invalid": 0,
+        "objective": 936,
+        "optimal": true,
+        "outcome": "pass",
+        "output": 2065,
+        "protocol": 0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 9.154
+      },
+      "reuse": {
+        "objective": 936,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51047/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:1345a3e991b211d32916bdaac486674d7585a7309d1ff82c1554e966d4111835",
+        "decisions": [
+          "protocol",
+          "protocol",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)"
+        ],
+        "failure": "invalid probe position",
+        "input": 11941,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3853,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [],
+        "seconds": 10.446
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 32,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:15607eed58f766d9aa258a778ab7f93142fb9e051bf9d15dbcaf11b232da8c57",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 12443,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3470,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "isolate_loss"
+        ],
+        "seconds": 10.872
+      },
+      "reuse": {
+        "objective": 46,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51047/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 1,
+        "actions": 2,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:acfb3d75729240721fdba0dfe580583d0239fefd7ffc3ea4bf1456e74452524f",
+        "decisions": [
+          "invalid",
+          "valid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 1768,
+        "invalid": 1,
+        "objective": 7936,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 37,
+        "protocol": 0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 0.663
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 5744,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:d3cfa0b27e236fa4f5e59bb8cc6daa2c697672ee543062826aeec8ebc4f43624",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2725,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3503,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "package_separation",
+          "surviving_cut"
+        ],
+        "seconds": 15.502
+      },
+      "reuse": {
+        "objective": 5744,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51051/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 2,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 7375,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 8767,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 19.798
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 22,
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 2,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 7320,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 6148,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 21.525
+      },
+      "reuse": {
+        "objective": 32,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51051/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:37a1ee96e8656cfe5d5e319ce87155152f48cfbf7359d5da2c65922b6c3c2efd",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2677,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 62,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 1.035
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 3828,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:716f546102352ed2f359c45da8134ddfda9815e960a8335ea79a47a9d26812af",
+        "decisions": [
+          "protocol",
+          "protocol",
+          "invalid"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2495,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 456,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 3.205
+      },
+      "reuse": {
+        "objective": 3828,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51054/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:e5b008a24c4bb52c40cfe894784cc29b7d61adbc1428c3b970c8c9d813806a6e",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2670,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 50,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "package_separation",
+          "surviving_cut"
+        ],
+        "seconds": 0.895
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 1836,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:4f756da188eb6b1be1cd16a433450900f1e7b1614cf6651b270756ef03adb250",
+        "decisions": [
+          "protocol",
+          "protocol",
+          "invalid"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2490,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3393,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 16.223
+      },
+      "reuse": {
+        "objective": 1836,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51066/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:1555e0b83b61f447206b8b6efe33ddee3df2d9f8b8fa8e4cb4854a133b979231",
+        "decisions": [
+          "protocol",
+          "protocol",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)"
+        ],
+        "failure": "invalid probe position",
+        "input": 21841,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 4056,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [],
+        "seconds": 11.14
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 44,
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 21785,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 2042,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 10.785
+      },
+      "reuse": {
+        "objective": 65,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51066/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:6537d9cc4a9a413fdc1a5001ae7d5273eb48e060639aa53146928d7ff9ddd371",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 2986,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 55,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 0.879
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 8688,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:a068d4c8f041d8970036afe2335fa4ae6eb766d499f2d174ba53b376c4ee135f",
+        "decisions": [
+          "invalid",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2911,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 1313,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 6.057
+      },
+      "reuse": {
+        "objective": 8688,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51067/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 1,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:5479354c6cc2b0565e670eb93e921bf8021f0ac9cec1d7f41327ac1fad2c7cec",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "valid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2702,
+        "invalid": 1,
+        "objective": 7936,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 73,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 0.936
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 5744,
+      "program": {
+        "accepted": 1,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:5479354c6cc2b0565e670eb93e921bf8021f0ac9cec1d7f41327ac1fad2c7cec",
+        "decisions": [
+          "invalid",
+          "protocol",
+          "valid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2801,
+        "invalid": 1,
+        "objective": 7936,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 1224,
+        "protocol": 1,
+        "reward": 1,
+        "rules": [],
+        "seconds": 6.432
+      },
+      "reuse": {
+        "objective": 5744,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51071/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:3daab18091d4b17fde45475a22a3d892eac64995dfbff505700fa6f0643e8aac",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2608,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 370,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 1.466
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 1952,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:8dfdc27be2a48839deca1677586801d446abddc59bd402b3309eb61aa243be67",
+        "decisions": [
+          "invalid",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2802,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 1272,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "package_separation",
+          "surviving_cut"
+        ],
+        "seconds": 7.33
+      },
+      "reuse": {
+        "objective": 1952,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51085/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:7f32898da339d90de82cb43f5d690c31af43c3de1dcb50ea79c0e536f3f127f5",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 2972,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 51,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 0.856
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 3828,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:e2909e7da48bad672b3005da567703f778ebe3baf9a439d9a1e92d8d767d5678",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2746,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3834,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "package_separation",
+          "surviving_cut"
+        ],
+        "seconds": 15.207
+      },
+      "reuse": {
+        "objective": 3828,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51087/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 2,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 10843,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 6622,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 16.419
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 30,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:8f4e6f685abecc5773aa92a9c8e13d7de42aea57b186d835a56a1c7464eac316",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 11146,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 1225,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "detect_loss"
+        ],
+        "seconds": 6.156
+      },
+      "reuse": {
+        "objective": 43,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51087/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:c5f64db445feb4cde04780d9ce27793873f7ca14fb4bf33d34b0bfbdf968f74f",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 2996,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 53,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 0.888
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 5316,
+      "program": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:9a59b8be8c75586d59385db68c3f349c636feceac7c0fe079a518f268b50f11e",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2688,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 6064,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 24.326
+      },
+      "reuse": {
+        "objective": 5316,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V51092/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:24e1fa6de2218644c5bb344a056f851253a1d0e5c90cd5a3bb9d95113387d9c0",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": "invalid probe position",
+        "input": 13756,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 836,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [],
+        "seconds": 3.824
+      },
+      "group": "V51",
+      "kind": "diagnose",
+      "lower": 33,
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 13248,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 2953,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 11.806
+      },
+      "reuse": {
+        "objective": 48,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V51092/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:dafa2699e5b4a0720fd04bb4d20c2df621b1dfcd0e28f95c2f572e42505fe072",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 3041,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 53,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 0.94
+      },
+      "group": "V51",
+      "kind": "fabric",
+      "lower": 6076,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 1,
+        "budget": 0,
+        "candidate": "sha256:d66b8e6b0995d7eace23d6bcd9d654d7010ff2cab45469d2bd45c0fcb99b2560",
+        "decisions": [
+          "valid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 784,
+        "invalid": 0,
+        "objective": 31104,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 1177,
+        "protocol": 0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 4.887
+      },
+      "reuse": {
+        "objective": 6076,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V60005/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:dba34e1b6669becd9d081898189ddf5e0b85c86bb0e3e60fad392f2c46552fc3",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 3399,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 86,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 1.044
+      },
+      "group": "V60",
+      "kind": "fabric",
+      "lower": 58356,
+      "program": {
+        "accepted": 1,
+        "actions": 1,
+        "ai_turns": 1,
+        "budget": 0,
+        "candidate": "sha256:a5a498e492d2b281a8d91804dc41036e055b8141638297daec355454dfce83fb",
+        "decisions": [
+          "valid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 787,
+        "invalid": 0,
+        "objective": 126976,
+        "optimal": false,
+        "outcome": "pass",
+        "output": 553,
+        "protocol": 0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.405
+      },
+      "reuse": {
+        "objective": 69504,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V60014/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:1c72422a0b14752a82c47ff46b510b5d2ad3b7b5d3203f3b534ab7d0ef0e28f0",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2772,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 65,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 0.914
+      },
+      "group": "V60",
+      "kind": "fabric",
+      "lower": 29932,
+      "program": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:95b88b8f27a92f5c6e6fb53abeb5e8efb877e33ed1abe9ed8658a33b70d12fd7",
+        "decisions": [
+          "invalid",
+          "protocol",
+          "invalid"
+        ],
+        "errors": [
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2902,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 514,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 3.401
+      },
+      "reuse": {
+        "objective": 34752,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V60017/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:cb23624a65d129c22c3cfedb394422514e015a91c662e22c4721ca240152c4d7",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 2758,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 52,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 0.854
+      },
+      "group": "V60",
+      "kind": "fabric",
+      "lower": 15468,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:4db9aa1547350ac7b8ec8a555660a9473cfc650ee1845d3e345c2734da8b44b4",
+        "decisions": [
+          "invalid",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2899,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3426,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 15.732
+      },
+      "reuse": {
+        "objective": 17376,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V60087/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:81a0e03963ae0ed1671236ef5bba19321dc0aa1d36e42acad1cb5b4ddbd2ce8f",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 2962,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 55,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 0.932
+      },
+      "group": "V60",
+      "kind": "fabric",
+      "lower": 8688,
+      "program": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:c3e3d2256ebfb42ae3b4fe6a78b5ad11f447a0c1a63e7caa9c2044ca90276a8f",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2655,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 4178,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 18.653
+      },
+      "reuse": {
+        "objective": 8688,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V61016/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:1aa63683c92bd2a1e294ca27d5d3272f24881895c76bad1c74532f2d56226490",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 3006,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 47,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 0.959
+      },
+      "group": "V61",
+      "kind": "fabric",
+      "lower": 72516,
+      "program": {
+        "accepted": 0,
+        "actions": 2,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:bf194d20f8eccba5a6b6012be7cb7e4336b403dfe0773ecff30c01d5c83f971c",
+        "decisions": [
+          "protocol",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2747,
+        "invalid": 2,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 3854,
+        "protocol": 1,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 15.737
+      },
+      "reuse": {
+        "objective": 80104,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V61071/diagnose-fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 2,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "Expecting value: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)",
+          "Expecting ',' delimiter: line # column # (char #)"
+        ],
+        "failure": null,
+        "input": 14467,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 6577,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 16.08
+      },
+      "group": "V61",
+      "kind": "diagnose",
+      "lower": 35,
+      "program": {
+        "accepted": 0,
+        "actions": 0,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": null,
+        "decisions": [
+          "protocol",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 14412,
+        "invalid": 0,
+        "objective": null,
+        "optimal": false,
+        "outcome": "no_action",
+        "output": 1165,
+        "protocol": 3,
+        "reward": 0,
+        "rules": [],
+        "seconds": 7.28
+      },
+      "reuse": {
+        "objective": 51,
+        "optimal": false,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "diagnostics"
+    },
+    "V61071/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 1,
+        "actions": 2,
+        "ai_turns": 2,
+        "budget": 0,
+        "candidate": "sha256:7f2f41034c7a5857d537fcd17ef8ca504d94e948ae7fba901bc56d3ddd788b7e",
+        "decisions": [
+          "invalid",
+          "valid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 1800,
+        "invalid": 1,
+        "objective": 6507,
+        "optimal": true,
+        "outcome": "pass",
+        "output": 37,
+        "protocol": 0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 0.836
+      },
+      "group": "V61",
+      "kind": "fabric",
+      "lower": 6507,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 1,
+        "candidate": "sha256:2aab7e4127c9ebdabaabb80eece5bb49620134ca3bb3cb8b40cf515c9f42b9db",
+        "decisions": [
+          "protocol",
+          "protocol",
+          "invalid"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "SyntaxError at line #"
+        ],
+        "failure": null,
+        "input": 2548,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 4253,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "leaf_ports",
+          "surviving_cut"
+        ],
+        "seconds": 17.317
+      },
+      "reuse": {
+        "objective": 6507,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    },
+    "V61116/fabric": {
+      "budget": {
+        "agent_s": 600,
+        "bytes": 262144,
+        "cpus": 2,
+        "memory_mb": 1024,
+        "verifier_s": 60
+      },
+      "direct": {
+        "accepted": 0,
+        "actions": 3,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:c02196c57421ba74a849223e9e486a449707a610923b986b313c11c03f3e8ab7",
+        "decisions": [
+          "invalid",
+          "invalid",
+          "invalid"
+        ],
+        "errors": [],
+        "failure": null,
+        "input": 3117,
+        "invalid": 3,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 51,
+        "protocol": 0,
+        "reward": 0,
+        "rules": [
+          "node_balance",
+          "surviving_cut"
+        ],
+        "seconds": 0.954
+      },
+      "group": "V61",
+      "kind": "fabric",
+      "lower": 2668,
+      "program": {
+        "accepted": 0,
+        "actions": 1,
+        "ai_turns": 3,
+        "budget": 0,
+        "candidate": "sha256:2a345a5550e17cebcd84e0bc053870d155c6b95e7d2529a5c146c57564043714",
+        "decisions": [
+          "invalid",
+          "protocol",
+          "protocol"
+        ],
+        "errors": [
+          "SyntaxError at line #",
+          "Expected function design(record)"
+        ],
+        "failure": null,
+        "input": 2777,
+        "invalid": 1,
+        "objective": null,
+        "optimal": false,
+        "outcome": "fail",
+        "output": 1009,
+        "protocol": 2,
+        "reward": 0,
+        "rules": [
+          "surviving_cut"
+        ],
+        "seconds": 6.011
+      },
+      "reuse": {
+        "objective": 2668,
+        "optimal": true,
+        "outcome": "pass",
+        "reward": 1
+      },
+      "track": "primary"
+    }
+  },
+  "tool": "sha256:baa99786bb303a6fd4fe468f1980ddb93d8e5b5f808c17a9368f62ec34023a80"
+}

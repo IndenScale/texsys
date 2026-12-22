@@ -1,10 +1,9 @@
 """Versioned local ELK worker adapter; never downloads at build time."""
 
 import json
-import os
+import hashlib
 from pathlib import Path
 
-from texsys.evidence import file_digest
 
 OPTIONS = {
   "elk.algorithm": "layered",
@@ -24,20 +23,38 @@ class BackendUnavailable(ValueError):
   pass
 
 
+def runtime_root(module: Path, package: str) -> Path:
+  """只由已锁定的源码包定位工作区，不按工作目录或宿主搜索。"""
+  file = module.resolve()
+  if len(file.parents) < 5:
+    raise BackendUnavailable(f"Cannot locate {package} workspace.")
+  root = file.parents[4]
+  if file.parent != root / "packages" / package / "src" / ("texsys_" + package):
+    raise BackendUnavailable(f"Unsupported graphics package layout: {package}.")
+  lock = root / "bun.lock"
+  if not lock.is_file() or lock.resolve() != lock:
+    raise BackendUnavailable("Missing or linked workspace bun.lock.")
+  return root
+
+
+def verified_backend() -> tuple[Path, bytes, dict]:
+  """返回已验字节，调用方在隔离目录中消费同一份内容。"""
+  base = runtime_root(Path(__file__), "diagram") / "node_modules" / "elkjs"
+  try:
+    lock = json.loads(Path(__file__).with_name("backend-lock.json").read_bytes())
+    metadata, bundle = base / "package.json", base / "lib/elk.bundled.js"
+    if any(not p.is_file() or p.resolve() != p for p in (metadata, bundle)):
+      raise BackendUnavailable("Missing or linked workspace ELK backend.")
+    version = json.loads(metadata.read_bytes())
+    if version["name"] != "elkjs" or version["version"] != lock["version"]:
+      raise BackendUnavailable("ELK version mismatch.")
+    payload = bundle.read_bytes()
+    if "sha256:" + hashlib.sha256(payload).hexdigest() != lock["bundle_digest"]:
+      raise BackendUnavailable("ELK bundle digest mismatch.")
+    return base, payload, lock
+  except (OSError, KeyError, TypeError, json.JSONDecodeError, UnicodeError) as exc:
+    raise BackendUnavailable("ELK unavailable or malformed.") from exc
+
+
 def resolve_backend() -> Path:
-  override = os.environ.get("TEXSYS_ELK_ROOT")
-  if override:
-    candidates = [Path(override)]
-  else:
-    candidates = [p / "node_modules/elkjs" for p in Path(__file__).resolve().parents]
-    candidates += [p / "node_modules/elkjs" for p in (Path.cwd(), *Path.cwd().parents)]
-  for candidate in candidates:
-    if (candidate / "lib/elk.bundled.js").is_file():
-      lock = json.loads(Path(__file__).with_name("backend-lock.json").read_text())
-      metadata = candidate / "package.json"
-      if not metadata.is_file() or json.loads(metadata.read_text()).get("version") != lock["version"]:
-        raise BackendUnavailable("ELK version mismatch; reinstall the pinned backend.")
-      if file_digest(candidate / "lib/elk.bundled.js") != lock["bundle_digest"]:
-        raise BackendUnavailable("ELK bundle digest mismatch; reinstall the pinned backend.")
-      return candidate
-  raise BackendUnavailable("ELK unavailable; run uv run tools/sync_node_tools.py at the repository root, or set TEXSYS_ELK_ROOT.")
+  return verified_backend()[0]

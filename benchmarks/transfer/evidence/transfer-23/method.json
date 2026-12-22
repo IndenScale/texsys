@@ -1,0 +1,74 @@
+{
+  "assets": {
+    "benchmarks/transfer/architecture/VisibleText.swift": "sha256:f750476271063a2f518a979f11b1a9677a624d4c8a9e78f7160d4655a5748193",
+    "benchmarks/transfer/architecture/before_books.py": "sha256:d28a94a567dbf5ca7c1120edfafcdd770f7a424cc7792e2209eccc828c199322",
+    "benchmarks/transfer/architecture/block_audit.py": "sha256:97f24612bc41b1dfeb847118ab0a2f0b72b1c19db68ad1431cee278a4b6ba3b2",
+    "benchmarks/transfer/architecture/library_sources.py": "sha256:00db4a5c49b487b7a7921c4a4f8f3531202d77d5c0a9facbda5709e814b0f2c9",
+    "benchmarks/transfer/architecture/method.md": "sha256:b75e9e530e9251f73074cd97dfca746c85b636ccf8acce644978a4ab6009f94a",
+    "benchmarks/transfer/architecture/optical.py": "sha256:b923dc966a0115adaf366c54dd88da85d73cd9d794bf0c5aa9d09714591cfbc4",
+    "benchmarks/transfer/architecture/table_view.mjs": "sha256:8687689874d2f3339c3d14105f201220f21cabc5b44170b9b08614b5236a7da5",
+    "benchmarks/transfer/architecture/transfer_books.py": "sha256:14838d4b1177faaf71debf8e78e5777208f20027b13e9717635747dda8185dcc",
+    "tools/environment_factory/architecture/test_corridors.py": "sha256:b749fba47569c645c75ee9f96671b7d1de23e2591c493269b7aca539d18005f6"
+  },
+  "baseline": {
+    "plan": [
+      [
+        4,
+        4,
+        0
+      ],
+      [
+        510,
+        510,
+        0
+      ],
+      [
+        512,
+        512,
+        0
+      ]
+    ]
+  },
+  "compiler": "sha256:3cb5c28d1a27d8fc46cffd67a2b560dfa70ce7115d90c3da08dc5b873c5de723",
+  "development": "sha256:4632bd486010f90b2db3a415172d7a06169c4e7c71a5cdbf3c4baaa9f1fd2517",
+  "entry": "sha256:3e2b812b371c01bd019f01f6cbc2d6b662d5a21eafcca506ecbb827c7dedc507",
+  "format": "texsys.corridor.study/1",
+  "library": "sha256:4c555f4e33626ec7dfa059e9ab64104d4d66fda5bffb658104d5fdae90a1a9ca",
+  "model": {
+    "engine": {
+      "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+      "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+      "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+      "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+      "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+      "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+    },
+    "format": "texsys.quality.paired/1",
+    "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+    "max_tokens": 3072,
+    "max_turns": 3,
+    "methods": {
+      "enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "review_metrics.py": "sha256:ee2316a4f13b4827c3dd34f4094d56a2801439ed1283c42825032c42588dcd07",
+      "scored_runs.py": "sha256:9c64afe500708739bd32f8a0d2a639c1dbca067b278e7c95670be9f13079b322"
+    },
+    "model": "Qwen4-35B-A3B-oQ8e",
+    "sampler": "sha256:41dee59077b81014b2205461cd75931783fa64874150e5cb58d536d75d3ae599",
+    "scripts": {
+      "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+      "corridor_bound.py": "sha256:beb35309492b6137d9cf9e2cbb5cb108c35cc011a63a24a97f957b59022e0d04",
+      "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+      "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+      "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+      "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+    },
+    "temperature": 0
+  },
+  "old": {
+    "dev": "sha256:5517296000b69ceb0628d28d9aee958622532d2c1ba1e9ce7fdc50f10966d8df",
+    "first": "sha256:b49252dddff1f4636060d09feffcf3c4ec187430f7242bdbaaf8143b98a51c88",
+    "second": "sha256:fcbad1a061c1d1e58f267090da96575231c2f76c98bd89a1a38c87632b7fa895"
+  },
+  "support": 5
+}

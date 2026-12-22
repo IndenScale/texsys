@@ -81,6 +81,7 @@
       "id": "FEEDER_CABLE_1",
       "kind": "cable",
       "parallel_runs": 4,
+      "tray_grouping_layers": 2,
       "actual_bend_radius_mm": 620.0,
       "fault_clear_s": 0.05
     },
@@ -158,15 +159,22 @@
       "max_incident_cal_cm2": 4.0
     }
   ],
+  "legacy_discrepancies": {
+    "dc_source": "orv3-hpr-v2-power-shelf-72kw",
+    "source_count": 6,
+    "output_voltage_v": 50.0,
+    "support_span_m": 0.35,
+    "reason": "50 V source incompatible with 800 V and prior weak-axis span overstressed"
+  },
   "dc_bus_pulse": {
-    "module_slug": "orv3-hpr-v2-power-shelf-72kw",
+    "module_slug": "ocp-mt-diablo-power-rack-800vdc",
     "bus_nominal_v": 800.0,
     "load_step_kw": 250.0,
     "slew_ms": 2.0,
     "inductance_uh": 4.0,
     "capacitance_mf": 18.0,
     "source_esr_mohm": 8.0,
-    "shelf_count": 6,
+    "shelf_count": 1,
     "min_bus_v": 752.0,
     "max_bus_v": 848.0
   },
@@ -199,7 +207,10 @@
     "bar_width_mm": 10.0,
     "bar_height_mm": 100.0,
     "phase_pitch_mm": 80.0,
-    "support_span_m": 0.35,
+    "support_span_m": 0.2,
+    "busbar_h_conv_w_m2k": 14.0,
+    "support_model": "simply-supported-uniform-x",
+    "assumption_basis": "Reference thermal film and shortened support interval, pending installation review",
     "max_busbar_hotspot_c": 105.0,
     "max_bending_stress_mpa": 160.0,
     "max_support_force_kn": 25.0,
@@ -329,12 +340,12 @@
         "size_m": [0.4, 1.2, 0.3]
       },
       {
-        "id": "ORV3_PWR_SHELF",
-        "module_slug": "orv3-hpr-v2-power-shelf-72kw",
+        "id": "DIABLO_POWER_RACK",
+        "module_slug": "ocp-mt-diablo-power-rack-800vdc",
         "category": "power-shelf",
         "representation": "engineering_brep",
         "origin_m": [15.0, 0.0, 0.0],
-        "size_m": [0.55, 1.0, 0.22]
+        "size_m": [0.8, 1.2, 2.3]
       }
     ]
   }

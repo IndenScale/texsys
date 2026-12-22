@@ -1,0 +1,262 @@
+{
+  "alignment": {
+    "aligned": 4
+  },
+  "claims": {
+    "Z1334086aa71bef52377a": {
+      "claims": {},
+      "legacy": []
+    },
+    "Z1ab576f55224842a66d5": {
+      "claims": {},
+      "legacy": []
+    },
+    "Z29305c8a749a0a11385c": {
+      "claims": {
+        "app/boards/shields/fourier/fourier.zmk.yml": {
+          "comparisons": {
+            "declaration/D0AF65E62F0F6334D278C/fixture": {
+              "added": 0,
+              "current_optimum": 7,
+              "legacy_reason": {
+                "collisions": 21,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:8b862830c43483ea3c446a7ed45ca869e79e6813ef2fb9ebddf0abe155313c20",
+              "new_decision": "sha256:1d251badb23eda0bd42ad90dce11f1537182907a1ee2ed886cd77c3a6842edd5",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 13
+              },
+              "old": "sha256:908c3bdc6f10ed64f6c5ff7508c656db61463aad3f487cc6516649118d22aa2c",
+              "old_decision": "sha256:5cfb82786a53c8b3560a902c3281d9a178d89440762a4ba9ef12f9472fa4023e",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 13,
+              "removed": 139,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D0AF65E62F0F6334D278C/fixture"
+      ]
+    },
+    "Z7685f71a3675d9b97b56": {
+      "claims": {},
+      "legacy": []
+    },
+    "Z991fa1cb7ce53b3f4063": {
+      "claims": {},
+      "legacy": [
+        "declaration/D25FE166CED5E42A0DA8D/fixture"
+      ]
+    },
+    "Zbf32ed20bec85c800d4a": {
+      "claims": {
+        "app/boards/kbdfans/tofu65/tofu65.zmk.yml": {
+          "comparisons": {
+            "declaration/D58A15B109B95E555B7D1/fixture": {
+              "added": 0,
+              "current_optimum": 15,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:b7b6bddda2e5fbd05d9282cd63727e502d7bc97cfe9e4ec78782015e619cdc40",
+              "new_decision": "sha256:4bd2d5072c331273ca21884309843e44aa9fa986cb523eb8e19e58c9c3df1a23",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:1c90a7da970cf2e4ea3a571955b4f8bc4b4dd6285e364f26a97771f19d743460",
+              "old_decision": "sha256:970cab1feb89e45ac418ba7475012f09cc9430b353d9db5f756f36a787e223e4",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 15,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D58A15B109B95E555B7D1/fixture"
+      ]
+    },
+    "Zc56ea551eedc0d921275": {
+      "claims": {
+        "app/boards/mechwild/s40nc/s40nc.zmk.yml": {
+          "comparisons": {
+            "declaration/D2B85A6821EA0C76C92EC/fixture": {
+              "added": 0,
+              "current_optimum": 12,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:8637ef4285ebce3522f5650cb5112e3d608b2ed6714b0860670e13d43fd9a97c",
+              "new_decision": "sha256:65c521844f75e919f08971ce90caf47ab4ec8f54eddeca0ec033b3b695eceb73",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:c17a23ed5b41705aa4c8b1c6740cbd4eadd0f35fe05f0438b4bad3acdcc8091c",
+              "old_decision": "sha256:7bcd4919a74542cc5b8993cf2487502b713b846bdd5326cc82e27927f3f36633",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 12,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D2B85A6821EA0C76C92EC/fixture"
+      ]
+    },
+    "Zddfbd27b5ff48400ab8b": {
+      "claims": {},
+      "legacy": []
+    },
+    "Zdf1f466faf50564e166d": {
+      "claims": {},
+      "legacy": []
+    },
+    "Zee2b5b2a68eff44fca51": {
+      "claims": {},
+      "legacy": []
+    },
+    "Zefae5ce30748685aa33f": {
+      "claims": {
+        "app/boards/shields/splitreus62/splitreus62.zmk.yml": {
+          "comparisons": {
+            "declaration/D0B9884A34A9149B47D97/fixture": {
+              "added": 0,
+              "current_optimum": 6,
+              "legacy_reason": {
+                "collisions": 30,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:edcfce7efd47715602a84edd0e1f85dbbe9ab6dad08d5dcb11b9ee6e0af294c1",
+              "new_decision": "sha256:ad7d9fe76ec6c51c2fac9ae36efcc7971bdfcec5b65c80affd25d593eb14f40f",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 20
+              },
+              "old": "sha256:d47186006ef2c51267ebaa67708fbad5a3556767dea6fad73a6cedcf059f9948",
+              "old_decision": "sha256:fd0dedd206323773f7615de4a4336446165db44b7807ca6ad8470186fb9281e5",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 12,
+              "removed": 181,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D0B9884A34A9149B47D97/fixture"
+      ]
+    }
+  },
+  "format": "texsys.device.controls/1",
+  "initial": "sha256:11aad3a766fe7b0f5638bc6478a085c9e1c6363993768dc1873089331d4d6ece",
+  "missing": {
+    "after": "sha256:73e617068fe2effafd7788c47c668ee3d05f842c1d40be2423f365f34419f5dd",
+    "blocked": {
+      "partial_or_changed_family": 4
+    },
+    "count": 4,
+    "new": {
+      "Z29305c8a749a0a11385c": "indeterminate",
+      "Zbf32ed20bec85c800d4a": "indeterminate",
+      "Zc56ea551eedc0d921275": "indeterminate",
+      "Zefae5ce30748685aa33f": "indeterminate"
+    },
+    "old": {
+      "Z29305c8a749a0a11385c": [
+        "declaration/D0AF65E62F0F6334D278C/fixture"
+      ],
+      "Zbf32ed20bec85c800d4a": [],
+      "Zc56ea551eedc0d921275": [],
+      "Zefae5ce30748685aa33f": [
+        "declaration/D0B9884A34A9149B47D97/fixture"
+      ]
+    },
+    "prior": "sha256:d85232ad3720f5549c562839c0d9d98cdd70f83e177ef5f1fbecacdee2f4f2b0",
+    "removed": {
+      "Z29305c8a749a0a11385c": "fourier_left.overlay",
+      "Zbf32ed20bec85c800d4a": "tofu65_rp2040_zmk.dts",
+      "Zc56ea551eedc0d921275": "s40nc_nrf52840_zmk.dts",
+      "Zefae5ce30748685aa33f": "splitreus62_left.overlay"
+    }
+  },
+  "phase": "second",
+  "study": "sha256:95690651d4feb5815f1dc478727ca4a1774c8d82423ac5f84b4e6502aff24d44"
+}

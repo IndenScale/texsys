@@ -1,0 +1,614 @@
+{
+  "cold": true,
+  "engine": "sha256:a662fbbcadf163e68020cf88f4710e937de4b1ab265813fd62e16f00b1880af0",
+  "format": "texsys.architecture.joint/2",
+  "groups": {
+    "A2c1b4027df6e85549423": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 1,
+      "blocked": {},
+      "claims": {},
+      "evidence": "sha256:ba1d41f230aa56bd426f8504e26f8f5a43a41dc5b7f1a50f464460818169a402",
+      "gained": [],
+      "lost": [],
+      "ms": 764.41558,
+      "prior": "indeterminate",
+      "reason": "no_supported_network_table",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 1
+    },
+    "A796abf1b19d36c827427": {
+      "arbitration": {
+        "decisions": [
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:2947c2e6bb4debee727ce24aff0880164d16b41d80ca5a4eb7b4a72376321d56/table/0",
+                0
+              ]
+            ],
+            "scale": [
+              1,
+              64
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:2947c2e6bb4debee727ce24aff0880164d16b41d80ca5a4eb7b4a72376321d56/table/0",
+                1
+              ]
+            ],
+            "scale": [
+              2,
+              128
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "cable_count_disagreement",
+            "rows": [
+              [
+                "sha256:2947c2e6bb4debee727ce24aff0880164d16b41d80ca5a4eb7b4a72376321d56/table/0",
+                2
+              ]
+            ],
+            "scale": [
+              4,
+              256
+            ],
+            "sources": [
+              "sha256:45ccce2c3ad773db6273f7b7e96d84c92ff9ea345675ef44c9185c64b4bafa73/table/0"
+            ],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:2947c2e6bb4debee727ce24aff0880164d16b41d80ca5a4eb7b4a72376321d56/table/0",
+                3
+              ]
+            ],
+            "scale": [
+              8,
+              512
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:2947c2e6bb4debee727ce24aff0880164d16b41d80ca5a4eb7b4a72376321d56/table/0",
+                4
+              ]
+            ],
+            "scale": [
+              16,
+              1024
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          }
+        ],
+        "inventories": {
+          "sha256:45ccce2c3ad773db6273f7b7e96d84c92ff9ea345675ef44c9185c64b4bafa73/table/0": {
+            "caption": "Table 7 Major components of the 4 SU, 256-node DGX SuperPOD #",
+            "location": "table/0",
+            "other": [
+              [
+                19,
+                "2048",
+                "Transceivers on DGX",
+                "980-9I51A-00NS00"
+              ],
+              [
+                20,
+                "2048",
+                "Twin port OSFP Transceivers on Leaf <-> DGX",
+                "980-9I510-F4NS00"
+              ],
+              [
+                21,
+                "4096",
+                "Twin port OSFP Transceivers on Leaf <-> Spine",
+                "980-9I510-F4NS00"
+              ]
+            ],
+            "roles": {
+              "leaf_spine": [
+                23,
+                "4096",
+                "Leaf-Spine Cable",
+                "980-9I570-00N030"
+              ],
+              "leaves": [
+                17,
+                "64",
+                "SP4 (SN5600) - Compute Leafs - DC",
+                "920-9N42F-00RI-KC0"
+              ],
+              "node_leaf": [
+                22,
+                "4096",
+                "DGX-Leaf Cable",
+                "980-9I570-00N030"
+              ],
+              "nodes": [
+                2,
+                "256",
+                "DGX B300 DC Busbar Appliances",
+                "DGXB300-DC"
+              ],
+              "spines": [
+                18,
+                "32",
+                "SP4 (SN5600) - Compute Spines - DC",
+                "920-9N42F-00RI-KC0"
+              ]
+            },
+            "shape": "sha256:aec0cede12fefe59d22a5bf08e18b1a5c0d64cfb35f117a4e4bbe441a558eed4",
+            "values": {
+              "leaf_spine": 4096,
+              "leaves": 64,
+              "node_leaf": 4096,
+              "nodes": 256,
+              "spines": 32,
+              "units": 4
+            }
+          }
+        },
+        "schedules": {
+          "sha256:2947c2e6bb4debee727ce24aff0880164d16b41d80ca5a4eb7b4a72376321d56/table/0": {
+            "origin": "table/0",
+            "records": [
+              {
+                "ambiguous_leaf": 16,
+                "ambiguous_spine": 8,
+                "gpus": 512,
+                "leaf_spine": 512,
+                "node_leaf": 512,
+                "nodes": 64,
+                "units": 1
+              },
+              {
+                "ambiguous_leaf": 32,
+                "ambiguous_spine": 16,
+                "gpus": 1024,
+                "leaf_spine": 1024,
+                "node_leaf": 1024,
+                "nodes": 128,
+                "units": 2
+              },
+              {
+                "ambiguous_leaf": 64,
+                "ambiguous_spine": 32,
+                "gpus": 2048,
+                "leaf_spine": 2048,
+                "node_leaf": 2048,
+                "nodes": 256,
+                "units": 4
+              },
+              {
+                "ambiguous_leaf": 128,
+                "ambiguous_spine": 64,
+                "gpus": 4096,
+                "leaf_spine": 4096,
+                "node_leaf": 4096,
+                "nodes": 512,
+                "units": 8
+              },
+              {
+                "ambiguous_leaf": 256,
+                "ambiguous_spine": 128,
+                "gpus": 8192,
+                "leaf_spine": 8192,
+                "node_leaf": 8192,
+                "nodes": 1024,
+                "units": 16
+              }
+            ],
+            "rejected": {},
+            "shape": "sha256:a41b469a1deea46940da8d7de5e16b8f671d5a2b1f20d821463bb8c88210185e"
+          }
+        },
+        "suspended": {}
+      },
+      "available": 11,
+      "blocked": {
+        "cable_count_disagreement": 1,
+        "missing_cross_reference": 4,
+        "unbound_heading": 1
+      },
+      "claims": {},
+      "evidence": "sha256:8e707f36e1196c3dcc3cb35461e73a4c5a22e1bed0c8242cef35819580690915",
+      "gained": [],
+      "lost": [],
+      "ms": 171.64692,
+      "prior": "indeterminate",
+      "reason": "cable_count_disagreement",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 11
+    },
+    "A8e13fcac0d54587c700b": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 1,
+      "blocked": {},
+      "claims": {},
+      "evidence": "sha256:eaa5c8d4f329f627d523c2afe994e93313fdd3b858ec7fd31bd3f4803479497a",
+      "gained": [],
+      "lost": [],
+      "ms": 319.86521,
+      "prior": "indeterminate",
+      "reason": "no_supported_network_table",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 1
+    },
+    "Aa716ffd0fa490033d126": {
+      "arbitration": {
+        "decisions": [
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:0c20154cda4e3fca66ab07e600646ffa61a283e0f0b859a479eba1eb7a54694c/table/0",
+                0
+              ]
+            ],
+            "scale": [
+              1,
+              72
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:0c20154cda4e3fca66ab07e600646ffa61a283e0f0b859a479eba1eb7a54694c/table/0",
+                1
+              ]
+            ],
+            "scale": [
+              2,
+              144
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:0c20154cda4e3fca66ab07e600646ffa61a283e0f0b859a479eba1eb7a54694c/table/0",
+                2
+              ]
+            ],
+            "scale": [
+              4,
+              288
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "data": "sha256:11fcb7d06c4eeabd462c072decb7526b542a804a85196ac56ac86e252c552fed",
+            "rows": [
+              [
+                "sha256:0c20154cda4e3fca66ab07e600646ffa61a283e0f0b859a479eba1eb7a54694c/table/0",
+                3
+              ]
+            ],
+            "scale": [
+              8,
+              576
+            ],
+            "sources": [
+              "sha256:fa1daa31c707e1dbed0d4e5d298a21d99b827fdc8cf5319e42e88f94e2d407ae/table/0"
+            ],
+            "status": "corroborated"
+          }
+        ],
+        "inventories": {
+          "sha256:fa1daa31c707e1dbed0d4e5d298a21d99b827fdc8cf5319e42e88f94e2d407ae/table/0": {
+            "caption": "Table 7 Major components of the 8 SU, 576-node DGX SuperPOD (AC Version) #",
+            "location": "table/0",
+            "other": [
+              [
+                11,
+                "4608",
+                "Transceivers on DGX",
+                "980-9IATO-00XM00"
+              ],
+              [
+                12,
+                "2034",
+                "Twin port OSFP Transceivers on Leaf <-> DGX",
+                "980-9IAH1-00XM00"
+              ],
+              [
+                13,
+                "4608",
+                "Twin port OSFP Transceivers on Leaf <-> Spine",
+                "980-9IAH1-00XM00"
+              ]
+            ],
+            "roles": {
+              "leaf_spine": [
+                15,
+                "4608",
+                "Leaf-Spine Cable",
+                "980-9I570-00N030"
+              ],
+              "leaves": [
+                9,
+                "64",
+                "IB XDR (Q3400-RA) - Compute Leafs - AC",
+                "920-9B36F-00RX-8S0"
+              ],
+              "node_leaf": [
+                14,
+                "4608",
+                "DGX-Leaf Cable",
+                "980-9I570-00N030"
+              ],
+              "nodes": [
+                2,
+                "576",
+                "DGX B300",
+                "DGXB300-AC"
+              ],
+              "spines": [
+                10,
+                "36",
+                "IB XDR (Q3400-RA) - Compute Spines - AC",
+                "920-9B36F-00RX-8S0"
+              ]
+            },
+            "shape": "sha256:600cece6cc8dc1d39f27a2b76fc5d3c1e5f5ca765f82a7435e13ac7753e6e97e",
+            "values": {
+              "leaf_spine": 4608,
+              "leaves": 64,
+              "node_leaf": 4608,
+              "nodes": 576,
+              "spines": 36,
+              "units": 8
+            }
+          }
+        },
+        "schedules": {
+          "sha256:0c20154cda4e3fca66ab07e600646ffa61a283e0f0b859a479eba1eb7a54694c/table/0": {
+            "origin": "table/0",
+            "records": [
+              {
+                "ambiguous_leaf": 8,
+                "ambiguous_spine": 4,
+                "gpus": 576,
+                "leaf_spine": 576,
+                "node_leaf": 576,
+                "nodes": 72,
+                "units": 1
+              },
+              {
+                "ambiguous_leaf": 16,
+                "ambiguous_spine": 8,
+                "gpus": 1152,
+                "leaf_spine": 1152,
+                "node_leaf": 1152,
+                "nodes": 144,
+                "units": 2
+              },
+              {
+                "ambiguous_leaf": 32,
+                "ambiguous_spine": 18,
+                "gpus": 2304,
+                "leaf_spine": 2304,
+                "node_leaf": 2304,
+                "nodes": 288,
+                "units": 4
+              },
+              {
+                "ambiguous_leaf": 64,
+                "ambiguous_spine": 36,
+                "gpus": 4608,
+                "leaf_spine": 4608,
+                "node_leaf": 4608,
+                "nodes": 576,
+                "units": 8
+              },
+              {
+                "ambiguous_leaf": 144,
+                "ambiguous_spine": 72,
+                "gpus": 9216,
+                "leaf_spine": 10368,
+                "node_leaf": 10368,
+                "nodes": 1296,
+                "units": 18
+              }
+            ],
+            "rejected": {
+              "4": "heterogeneous_population"
+            },
+            "shape": "sha256:2cedb335d7ca9a0f335a958f679ad9ec3b1182ff0a569e27784a21a1a22942f9"
+          }
+        },
+        "suspended": {}
+      },
+      "available": 11,
+      "blocked": {
+        "heterogeneous_population": 1,
+        "missing_cross_reference": 3,
+        "unbound_heading": 1
+      },
+      "claims": {
+        "case-11fcb7d06c4eeabd462c072d": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                4608
+              ],
+              [
+                "leaf_spine",
+                4608
+              ]
+            ],
+            "scale": {
+              "gpus": 4608,
+              "leaves": 64,
+              "nodes": 576,
+              "spines": 36,
+              "units": 8
+            }
+          },
+          "form": "sha256:0751b095947490b1009c7e034908319ac2e467419d7a2e016b3e510664e2d081",
+          "inventory": "sha256:fa1daa31c707e1dbed0d4e5d298a21d99b827fdc8cf5319e42e88f94e2d407ae/table/0",
+          "locations": [
+            [
+              "sha256:0c20154cda4e3fca66ab07e600646ffa61a283e0f0b859a479eba1eb7a54694c/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:3a9ed25768a250390aaed7c6e26a5cf8861f67506d82dc8207fa0bb8ea97f538",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 146556
+              },
+              "mass_only": {
+                "choice": "sha256:82f2b52817a12bbefcb1a4667467ec703b986de50053f53e831ded969b84d0bd",
+                "rejected": true,
+                "underpriced": 2700,
+                "value": 143856
+              },
+              "nominal": {
+                "choice": "sha256:82f2b52817a12bbefcb1a4667467ec703b986de50053f53e831ded969b84d0bd",
+                "rejected": true,
+                "underpriced": 2700,
+                "value": 143856
+              },
+              "normal_only": {
+                "choice": "sha256:4cb88e4df02bb9dfd95afc06245eba32c08b33598a0b3c48900ca61d406cc083",
+                "rejected": true,
+                "underpriced": 16326,
+                "value": 130230
+              }
+            },
+            "alternative": 293760,
+            "choices": 15625,
+            "feasible": 5307,
+            "optimal": 1,
+            "value": 146556
+          },
+          "ms": {
+            "audit_ms": 5.8995,
+            "compile_ms": 0.04012,
+            "observation_ms": 0.34483,
+            "solution_ms": 74.70362,
+            "total_ms": 81.00104
+          },
+          "representative": "d8ff73c067b637fc0e76d-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D8FF73C067B637FC0E76D",
+          "task": "d8ff73c067b637fc0e76d-corridor"
+        }
+      },
+      "evidence": "sha256:bb08e9f80dd494ee5fd34af398f80616363588f266d1d1c58dbff43a7448cd7e",
+      "gained": [
+        "sha256:11fcb7d06c4eeabd462c072decb7526b542a804a85196ac56ac86e252c552fed"
+      ],
+      "lost": [],
+      "ms": 219.77317,
+      "prior": "indeterminate",
+      "reason": null,
+      "retained": 0,
+      "status": "pass",
+      "wanted": 11
+    },
+    "Abef453c54da9f9092f68": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 9,
+      "blocked": {},
+      "claims": {},
+      "evidence": "sha256:9753cb08145eb84224306787802fd24895555e77db4db45a0d953770583351e0",
+      "gained": [],
+      "lost": [],
+      "ms": 98.91713,
+      "prior": "indeterminate",
+      "reason": "no_supported_network_table",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 9
+    }
+  },
+  "human_seconds": null,
+  "ms": 1723.98042,
+  "original": "sha256:347a347581eb8eb7b27013122d9f1aba09e847c0fae22b9aa72980bdfa8ce3f5",
+  "pack_ms": 53.77496,
+  "phase": "first",
+  "protocol": "sha256:0a4553692d6a2fd1536b34a828b4a7668805d91eeb6d98423cff7244cfa95530",
+  "receipt": "sha256:81d3d14b2bbd5dc9f9ad499d4373fcb1dd4d8b3402dabeb59c37a033634bceb0",
+  "seal": "sha256:2150e9a71add4d3bdf95e750da1f62849149f7c279ca91686796ad2ec0cef67b",
+  "summary": {
+    "available": 5,
+    "charts": {
+      "cable_count_disagreement": 1,
+      "heterogeneous_population": 1,
+      "missing_cross_reference": 7,
+      "unbound_heading": 2
+    },
+    "claims": 1,
+    "classes": 1,
+    "controls": 17,
+    "dedicated_admitted": 0,
+    "facts": 1,
+    "failures": {
+      "cable_count_disagreement": 1,
+      "no_supported_network_table": 3
+    },
+    "files": 33,
+    "issued": 1,
+    "prior": 0,
+    "product_release": false,
+    "recalculation": {
+      "area_only": 0,
+      "mass_only": 1,
+      "nominal": 1,
+      "normal_only": 1
+    },
+    "registered": 5,
+    "reuse": 1,
+    "tasks": 1
+  }
+}

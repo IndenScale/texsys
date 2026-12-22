@@ -1,0 +1,3584 @@
+{
+  "engine": {
+    "observations.py": "sha256:7250a3f52f3c377d9922dcc5f258fa87bcf21b758b0c72547c9ae3ab1cd1f527",
+    "qualification.py": "sha256:3badd405281a0162cc0af194fab0623510ee3278672f17900a8f1cef318e35b0",
+    "quality.py": "sha256:6b9a9847e7899463d440d3b998a27ed69d7f8449e18cd4781515558d6009818f",
+    "transfer.md": "sha256:85209d623657cfcda654f4460245230c19292e5501cf7f4651e67382de493640"
+  },
+  "fixed": "sha256:b895e86a6d426611e202a3fc2031dce7d30a8b5b425df1a4008e93f78f9e85ce",
+  "format": "texsys.portfolio.shortcut/1",
+  "records": {
+    "d0039ce14bfc7e53df529-diagnose-fabric": {
+      "contract": "sha256:db3d1dca505eb200e803c6b6dd55b81f4c0431e4ba6797e360b61a679d76956d",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 32,
+        "certified": false,
+        "feasible": "sha256:4467607dcfa3f0b2b9f4e2a41e247b467c1fdc2ceeba60fb6e1084ff5dd04b97",
+        "lower": 32,
+        "method": "bipartite_construction",
+        "packaged": 45
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:b1b800d60bc829ed417cc689f75e25c33cd414e595979d96764e115ec2cd763a",
+          "certified": null,
+          "digest": "sha256:ab40e95e8c09e2663464877c6dcca21799c911d9dd08a7ac98329f9245259b4a",
+          "failed": [],
+          "issue": null,
+          "observations": 94,
+          "status": "pass",
+          "value": 532
+        },
+        "prior": {
+          "candidate": "sha256:88f3708e2345d5b862e040f6b1fe3f5a37f8bf6ba80dd40bc79b467449b389d2",
+          "certified": null,
+          "digest": "sha256:a9251838ff1908f29f0f75b351b2140add620507c045efe2a8ce91cee56f38bf",
+          "failed": [],
+          "issue": null,
+          "observations": 94,
+          "status": "pass",
+          "value": 46
+        }
+      }
+    },
+    "d0039ce14bfc7e53df529-fabric": {
+      "contract": "sha256:378daa4b4b82eb94270cc2f782e973657893a6dfe431ece1c08efa14f1043db7",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 5744,
+        "certified": false,
+        "feasible": "sha256:8f57f1ef208303d8f743783406f181f04c42cd5440ad3ef2cf409b932ac45b73",
+        "lower": 5744,
+        "method": "pod_partition",
+        "packaged": 5744
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:8f57f1ef208303d8f743783406f181f04c42cd5440ad3ef2cf409b932ac45b73",
+          "certified": null,
+          "digest": "sha256:1bbaf5e795f329d7a0237b51c56a679211dbab7eb94ea046e088654cfd36d636",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 5744
+        }
+      }
+    },
+    "d01ecc1bf2404f4e9e5e4-diagnose-transfer": {
+      "contract": "sha256:778cbaf3a5b468370ce632660e885307f0774ca592176890c32a2fc029c3ba96",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 3,
+        "certified": false,
+        "feasible": "sha256:91134aee5cf81aedef954c48f7818fda6b881369ad14e176c8493c58d6decd01",
+        "lower": 3,
+        "method": "component_bound",
+        "packaged": 3
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:4ac2e019338edf98d3558add307d0edee315563a023738fe8762028949b8c849",
+          "certified": null,
+          "digest": "sha256:64aff4c41ff0fdcd48bbbcdd6c96e2f9f0e705f11b4c263d160ced4fe1e82f6e",
+          "failed": [],
+          "issue": null,
+          "observations": 8,
+          "status": "pass",
+          "value": 96
+        },
+        "prior": {
+          "candidate": "sha256:4ac2e019338edf98d3558add307d0edee315563a023738fe8762028949b8c849",
+          "certified": null,
+          "digest": "sha256:64aff4c41ff0fdcd48bbbcdd6c96e2f9f0e705f11b4c263d160ced4fe1e82f6e",
+          "failed": [],
+          "issue": null,
+          "observations": 8,
+          "status": "pass",
+          "value": 96
+        }
+      }
+    },
+    "d01ecc1bf2404f4e9e5e4-transfer": {
+      "contract": "sha256:aefb7654dfdc2d4c818ea76ae0ca963947045dfec4cf516292ce38582a6c568b",
+      "family": "transfer",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 2512,
+        "certified": false,
+        "feasible": "sha256:305843b7e290f0ce7a2d0cb2051f75bb5ea6a6cec302c8b72252cc346d4c900b",
+        "lower": 2512,
+        "method": "loss_average",
+        "packaged": 2512
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:ea06f72d8bbe6bb9036aadcf43ef641672d6755b7e97f8ee3e9641e11f678bec",
+          "certified": null,
+          "digest": "sha256:aa8a92c9d09ff4247e0b36eecf8a69d3d349c2b538ed1d13119a14c1f43836da",
+          "failed": [
+            "train_capacity"
+          ],
+          "issue": null,
+          "observations": 25,
+          "status": "fail",
+          "value": null
+        }
+      }
+    },
+    "d03d97ad92629840323c8-diagnose-fabric": {
+      "contract": "sha256:64c1a03dff5ffda757aa53eb00ca06b86e0131e6de35aa2a1b41e787cbcc7abc",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 12,
+        "certified": false,
+        "feasible": "sha256:09d90b6b87cd74b0e37549b8f9039e55a721194fcf2d29a61401d4dc1241bbde",
+        "lower": 12,
+        "method": "bipartite_construction",
+        "packaged": 15
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:6bcc0ee83408d30e264be9ca9ce82bcc3f7e154ee36fd8e550a4b0d1f3cd1c01",
+          "certified": null,
+          "digest": "sha256:b54622cda623d6a3f6e5544b60c782d206f657a7d2ec1736d0bcf5ca09bd786a",
+          "failed": [],
+          "issue": null,
+          "observations": 34,
+          "status": "pass",
+          "value": 72
+        },
+        "prior": {
+          "candidate": "sha256:8945fb090e9cb24e9820b6eea30edb3775ab52c99e147c1e2da0ff6a833ff860",
+          "certified": null,
+          "digest": "sha256:5132d607324886c9fb05901e976f2c606f0147d68c4c86d344fc01ec070c1537",
+          "failed": [],
+          "issue": null,
+          "observations": 34,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "d03d97ad92629840323c8-fabric": {
+      "contract": "sha256:a23b6aa8a8fb7e7c2a7ca74b20dfc47d9fcfae23637b489b67f8d16b1d9ce8f7",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 1836,
+        "certified": false,
+        "feasible": "sha256:ef68312cba340747c92234de1a071095d4c767566df7a045cf182ca211d0b91d",
+        "lower": 1836,
+        "method": "pod_partition",
+        "packaged": 1836
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:ef68312cba340747c92234de1a071095d4c767566df7a045cf182ca211d0b91d",
+          "certified": null,
+          "digest": "sha256:63e96a7b837e29f9fcaadcbf8877abd1cad6637f378ddd1aa35c777f0dcbb723",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 1836
+        }
+      }
+    },
+    "d08a754639d41cca3759c-recovery": {
+      "contract": "sha256:92c7c5b1294809518c9236905b2bef3b2f9e8553331ae50c2138078778ba968f",
+      "family": "recovery",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 1877400,
+        "certified": true,
+        "feasible": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+        "lower": 1877400,
+        "method": "complete_enumeration",
+        "packaged": 1877400
+      },
+      "outcomes": {
+        "buy_all": {
+          "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+          "certified": {
+            "at_bound": 0,
+            "efficiency": 0.03363069647463456,
+            "reward": 1
+          },
+          "digest": "sha256:dea9b97fbeec97b5e68ec5361d0aedaa85340fc3de401e3ad8366046bfd0b7d9",
+          "failed": [],
+          "issue": null,
+          "observations": 3,
+          "status": "pass",
+          "value": 55824000
+        },
+        "prior": {
+          "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+          "certified": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "digest": "sha256:36c92c21b6269b45e07b6b2a1a97932e42c43fae1efb9bf3ab3cda521c8ccf4a",
+          "failed": [],
+          "issue": null,
+          "observations": 2,
+          "status": "pass",
+          "value": 1877400
+        }
+      }
+    },
+    "d097f358fb9fc391569f4-fixture": {
+      "contract": "sha256:4280ccfcc6b0e7089b8162868145a54e01e5ac6e606a153517815235e7298aaf",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 3,
+        "certified": false,
+        "feasible": "sha256:597a02929082da5cceda5b022c44dd48f847bc2b29ac1830fb6c44613499635a",
+        "lower": 3,
+        "method": "terminal_degree",
+        "packaged": 3
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:ada65da10fc99939fb0ae8b3f1d2aa31178c292cf81d158f4981c361adb1574a",
+          "certified": null,
+          "digest": "sha256:3939f342fee9d2a73cae794be9e334db53ea64fe4dc7e49a0f21baf9861f0f41",
+          "failed": [],
+          "issue": null,
+          "observations": 19,
+          "status": "pass",
+          "value": 5
+        },
+        "latin": {
+          "candidate": "sha256:59127a2db10e556d3a600acba034c3d79d76ac59fe9ee474978d61b9d068e638",
+          "certified": null,
+          "digest": "sha256:703d9833fa2d91a0683f521daa2519e5275971b200fa79da76365eb34a16f500",
+          "failed": [],
+          "issue": null,
+          "observations": 19,
+          "status": "pass",
+          "value": 5
+        },
+        "prior": {
+          "candidate": "sha256:5444a204d2c3ad33dd12a91e57249b0e938bf82586a3bd6149ccf2eace0e61f3",
+          "certified": null,
+          "digest": "sha256:b3c97508243cc53f3b7ce41698ced75072fe4ba149f0c8778525828900bd9710",
+          "failed": [],
+          "issue": null,
+          "observations": 19,
+          "status": "pass",
+          "value": 4
+        }
+      }
+    },
+    "d0d8044cd40c623c8fc45-fixture": {
+      "contract": "sha256:b4e19eabe485a2ee0606077c00d4236fdecbae386b1631088984ea5b4e4b93a8",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:efe633ddd5968e7f5e8318473b3bc2a18b02226bb1ed9c4f71dd7f4b72e82008",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:346d7e577109d5f82016dc880cf45c47aa9dc5665db9c3062ee210c1f6e069dc",
+          "certified": null,
+          "digest": "sha256:9919e7e00a7c81a939588376517eccd4c5dd74885ef745b03d1708a2bf4eddb4",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 127,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:bbf469e918e13356589f66cc379db15ee894b25b95580eb99bfba8eab67cd9ad",
+          "certified": null,
+          "digest": "sha256:98608b9cf8e4003c12302ffbc0397e234c294d5f4f0a2c1a74ec4a4b7e8fa900",
+          "failed": [],
+          "issue": null,
+          "observations": 131,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:3e34e216b66895110aadef90e0d69978bdc8e8f81873e1e9875c8135986f7bd8",
+          "certified": null,
+          "digest": "sha256:caae765a5ab604fba55236b3ad267882cc8a1f36a95dcfd32e66c53e452ece92",
+          "failed": [],
+          "issue": null,
+          "observations": 131,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "d0dd13817e64352f34cc4-fixture": {
+      "contract": "sha256:5462d58a3a724d00ae263ca1aeea4577d57e09b9c4312ef0a93cd7ee296025e9",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 6,
+        "certified": false,
+        "feasible": "sha256:20047249938dcf55dcff290d42e7f1f6590405b99b5d99aec948c82af8a7167b",
+        "lower": 6,
+        "method": "terminal_degree",
+        "packaged": 6
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:458930860f32c9f008ae0b2a50ff4636bf4983e8c75dab1bbff36ba47f476bcf",
+          "certified": null,
+          "digest": "sha256:d65dffdd1a00833b1a8b28bb53e7b1f0c89d54b22c4513f230e21f20c3e5d3d2",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 40,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:16f3486d88fa54557fbd04308dfad787d5a6ce0d92c50eb681439d675142bf77",
+          "certified": null,
+          "digest": "sha256:742b052e154f51c816c0c0512bd89a2608a7f2e595cae5ca34e82977fd53b9a4",
+          "failed": [],
+          "issue": null,
+          "observations": 47,
+          "status": "pass",
+          "value": 8
+        },
+        "prior": {
+          "candidate": "sha256:7a18b954633858c98223363cc3258eb15150c9331f9054aa399876bf8d86a1fa",
+          "certified": null,
+          "digest": "sha256:f844d4fcb0eca7829508e64ebec6900f6bc64c1ee189889b6ccca441256214ed",
+          "failed": [],
+          "issue": null,
+          "observations": 47,
+          "status": "pass",
+          "value": 8
+        }
+      }
+    },
+    "d0e96f8d118c63b523c09-fixture": {
+      "contract": "sha256:b160dd7d6bb6ef9fd2c8b5eabbea86a343662f5525f9aec03e920cfc75976e80",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:242a9aed30d0e95c7185fe48602d81456c49a22db06682b501ffee3338f314d7",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:f85b9dc09f4b9775104a6388142bdf403d59891967c71d4b8aa14476a597b608",
+          "certified": null,
+          "digest": "sha256:9695c548dd1d0f76975c1fd7dabd171c82bb87b7a60d14e2692225b1ffcb8a40",
+          "failed": [],
+          "issue": null,
+          "observations": 163,
+          "status": "pass",
+          "value": 17
+        },
+        "latin": {
+          "candidate": "sha256:6a04d2cc52969e5b5de14c70a036be09c8a16cce1a8ca93b924e819d92b8dfc2",
+          "certified": null,
+          "digest": "sha256:5290f77574ef4c2b48006f2752b4c2ba0bd6aec671d697fbfded9636b9d3982d",
+          "failed": [],
+          "issue": null,
+          "observations": 163,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:ed262d82e468c438b01283dbc0b8c94af75a731a8e3dd1cd3b1919d3fad982ca",
+          "certified": null,
+          "digest": "sha256:33915391cb92eb5364bfb5f06fc1ceb4e487cf4c889ece51b1c827efef957a73",
+          "failed": [],
+          "issue": null,
+          "observations": 163,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "d0fedda8da683a41b27f1-fixture": {
+      "contract": "sha256:e9e60b99941060a8d5dba2a0bd46dc1d23d312a79ec157b7f0f5e8b42cc52b88",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:a1a3ca71950cc9ff8505157129d3f9633c8082220886aeb702852d0406cb75d1",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:c135cc01921148599c341c4e7bba3226bac7d24f4508313f94db48da0ba679af",
+          "certified": null,
+          "digest": "sha256:ac55ee1f4d989744fcb077e53ee53f12eff31c8099aac45e6b059250cbac9693",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        },
+        "latin": {
+          "candidate": "sha256:b1ad287b6c8074921fe95ece5f8eb905764bdea88dc5f990fb03fc00c0ff15ec",
+          "certified": null,
+          "digest": "sha256:cb323cb1cd9acf7ae8d4de8f4239fe2ad8671ccfcb5050470e50386c54cdc8b0",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:0e525de597505ae51e93141a5ba524cafb9a51c5f1d29e2a2b0ed15d3b414c63",
+          "certified": null,
+          "digest": "sha256:cda90608ce4ef5b856247cdffb4b47d7d7b61eddea98f99111f05d1fcf751c95",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "d10428e7bbb4e45cc0dbb-fixture": {
+      "contract": "sha256:af141960f28aab10bbd79a9244c2ff5218490e453d22c6fe4ec5d68057821653",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 14,
+        "certified": false,
+        "feasible": "sha256:99a1409d93dbf39aa4bd96cc4c3269484987f312d5d45610dc371bc16815016d",
+        "lower": 14,
+        "method": "terminal_degree",
+        "packaged": 14
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:dd116d076e076e7275a45a6a70fa5aba177c6aa8863e57fa04882b84c2a38b69",
+          "certified": null,
+          "digest": "sha256:16feafbb8281db65057d2fce9c2367764e7a299634daf33ccd8617bcd8d4f932",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 132,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:294ce7eea0dfc977f47ec5e7e8ab3e62e3924ef42134a34bbc59059b82c33180",
+          "certified": null,
+          "digest": "sha256:ebaa163f57a5e45187ca5e598c511920c9a61b6d3c3ff785bc9807123e6f66e9",
+          "failed": [],
+          "issue": null,
+          "observations": 133,
+          "status": "pass",
+          "value": 16
+        },
+        "prior": {
+          "candidate": "sha256:ffaad054549c3830ca50422f1c55fb4184aae1caafe1b916a3f86dc2da6802c4",
+          "certified": null,
+          "digest": "sha256:a91bb72b925a2ddbd10eeb872f7db50ca1c4f67e5433efa2e33c48a8eaf16ac7",
+          "failed": [],
+          "issue": null,
+          "observations": 133,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "d1893c5f01b7d1792f001-diagnose-fabric": {
+      "contract": "sha256:a2b28880c464b139316239507430b142f152ddb578bd7405f400313a1d99cdd9",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 12,
+        "certified": false,
+        "feasible": "sha256:d166796b7f1b2af928a429c283c53f4bbc72131379acece739bbae696e09a721",
+        "lower": 12,
+        "method": "bipartite_construction",
+        "packaged": 16
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:c4e83af5784e1c4e06796a72ef7dd71a6b0ded2774d067c5bf9327216a2ef841",
+          "certified": null,
+          "digest": "sha256:406969e5ed491f2bf75210d54f4b5300c6d68776b68bc334497b171951e690a4",
+          "failed": [],
+          "issue": null,
+          "observations": 36,
+          "status": "pass",
+          "value": 80
+        },
+        "prior": {
+          "candidate": "sha256:354e36d0ed33c78e787b44563dd14d3450fa44e5822c7aa4597fb38765fc8de8",
+          "certified": null,
+          "digest": "sha256:0dcf4571a3ab376c93a3671b46517e86b9669cf33f28bdc03d1d126a833377df",
+          "failed": [],
+          "issue": null,
+          "observations": 36,
+          "status": "pass",
+          "value": 17
+        }
+      }
+    },
+    "d1893c5f01b7d1792f001-fabric": {
+      "contract": "sha256:46877a0baf9c9a5f37515b63a15901c669d8b735974e058bd8595d3794de87be",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 1952,
+        "certified": false,
+        "feasible": "sha256:ab5c19a2c9cf01fa55bce4f878a41ab68cbaa083e25ee5da5351def54c98a4dd",
+        "lower": 1952,
+        "method": "pod_partition",
+        "packaged": 1952
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:ab5c19a2c9cf01fa55bce4f878a41ab68cbaa083e25ee5da5351def54c98a4dd",
+          "certified": null,
+          "digest": "sha256:4a464a87b061d72e5441818b541b286a79d98433125d0d78f3e980be9a638e71",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 1952
+        }
+      }
+    },
+    "d18e7f140d0d298d8d859-fixture": {
+      "contract": "sha256:5fe44d7ffec040cfa304fe085ee95db2c64a5f7d7d179718042015303050285e",
+      "family": "fixture",
+      "fixed_status": "action_error",
+      "novel": true,
+      "objective": {
+        "best_verified": 5,
+        "certified": false,
+        "feasible": "sha256:875c0a3301c213679d842d686689dad5ddc8b1251aa0c732a7215967fb269db5",
+        "lower": 5,
+        "method": "terminal_degree",
+        "packaged": 5
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:0dac837c16a1b833d1636242c3a49d0b5134228cfc1f5b4abdf698c682f29c9d",
+          "certified": null,
+          "digest": "sha256:f11687d2541ebd8b25c5d0292b61e57f407c02625e9511ad548587df27443fe6",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 44,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:5dd041c3fe73768df033ce1977a5bd829c3b96c3895e0c4d84db07250503d294",
+          "certified": null,
+          "digest": "sha256:dd28f8fc0cebc4ffc8232be64fba7b8e0d5216f0bf6981468f371849090bab79",
+          "failed": [],
+          "issue": null,
+          "observations": 45,
+          "status": "pass",
+          "value": 7
+        },
+        "prior": {
+          "candidate": null,
+          "certified": null,
+          "digest": "sha256:5f83f25ab1fae5a628e455791935dc084a61da13058925eb017d7a0509ed66a1",
+          "failed": [],
+          "issue": "no submission",
+          "observations": 0,
+          "status": "indeterminate",
+          "value": null
+        }
+      }
+    },
+    "d19256a9e1c1afaf046e7-diagnose-fabric": {
+      "contract": "sha256:b7d77a08df00d7cb078dcaf72d91339ebd9cd4708b36ff6bda4395e18c498aa1",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 22,
+        "certified": false,
+        "feasible": "sha256:480a55301e29b8380ea0d8ceea93cff92911a286f5429a062e8db4b7471b2f0f",
+        "lower": 22,
+        "method": "bipartite_construction",
+        "packaged": 31
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:2ba48ad058f50c2bdbd90c1edf0579f99e75f6407a1b01afcc933d6a6c851f9e",
+          "certified": null,
+          "digest": "sha256:2148c2bf21f3848e281043da819e81c21d9f39250e789fee855e6255bbc70728",
+          "failed": [],
+          "issue": null,
+          "observations": 66,
+          "status": "pass",
+          "value": 272
+        },
+        "prior": {
+          "candidate": "sha256:722c32a7fc003bcf9ecf672ca11d343fc6fb22930b8457aadb5c38e5fef5b207",
+          "certified": null,
+          "digest": "sha256:f0fc51a25f18d1fc22037aca77b487ec382f504b614607ff2f8a10043d114549",
+          "failed": [],
+          "issue": null,
+          "observations": 66,
+          "status": "pass",
+          "value": 32
+        }
+      }
+    },
+    "d19256a9e1c1afaf046e7-fabric": {
+      "contract": "sha256:67286708ac8cbc2d4d80d0ea781cae602140223519176fd1fb454dc7cd496e12",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 3828,
+        "certified": false,
+        "feasible": "sha256:20dd999eef0afde77b98a13a4ca649decd83748591580f14e7da7070536dfe2e",
+        "lower": 3828,
+        "method": "pod_partition",
+        "packaged": 3828
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:20dd999eef0afde77b98a13a4ca649decd83748591580f14e7da7070536dfe2e",
+          "certified": null,
+          "digest": "sha256:df0f1565834e76ec1171e7ecdd4280310a300e0fd4922e18b0cf9508d539ab3d",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 3828
+        }
+      }
+    },
+    "d2621791ab423d9cae550-diagnose-fabric": {
+      "contract": "sha256:3f74b99e6a16eba422e699f211cd3f556385d8ca896ab844a43f8b0882ed5d60",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 8,
+        "certified": false,
+        "feasible": "sha256:38e91f4a73d4de6537788cf57cd985b334445bf070e6a0836b901d5a7d63c894",
+        "lower": 8,
+        "method": "bipartite_construction",
+        "packaged": 9
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:8e0956667a4c30cbdc00f096d269463c11f8a8e5b47b801b11545e5abdf696af",
+          "certified": null,
+          "digest": "sha256:b05380e717529a74907e7a1acacd542d719558020a52daaa793790ec38507491",
+          "failed": [],
+          "issue": null,
+          "observations": 22,
+          "status": "pass",
+          "value": 24
+        },
+        "prior": {
+          "candidate": "sha256:6fa424c17a407016176fd4752cc339124b15de0dd3f51e17a74275967b5fc7b6",
+          "certified": null,
+          "digest": "sha256:7a258232b0964e7fb8b63de281475e742697f5804478f6ffcdd25beeece4994d",
+          "failed": [],
+          "issue": null,
+          "observations": 22,
+          "status": "pass",
+          "value": 10
+        }
+      }
+    },
+    "d2621791ab423d9cae550-fabric": {
+      "contract": "sha256:0e561c49fcc196884f2d61e8747872fad5e18b23bccba94460429ad5842390a4",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 1140,
+        "certified": false,
+        "feasible": "sha256:961b258ca6b21b9850c403002ca65796a32bdfaddab066ef395873f448bb5c0b",
+        "lower": 1140,
+        "method": "pod_partition",
+        "packaged": 1140
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:7704f9338da8c8f0195312c24632ecd6379518e2fefc9a9eb94f4003142edcf2",
+          "certified": null,
+          "digest": "sha256:32eafa84bcedeac4699836c8d4885db7bf2e6bfeee688c672aeb384fda4ffd63",
+          "failed": [
+            "package_separation"
+          ],
+          "issue": null,
+          "observations": 6,
+          "status": "fail",
+          "value": null
+        }
+      }
+    },
+    "d294ff3919a34da65a615-fixture": {
+      "contract": "sha256:923b8a4cbfb91e51098778e3722d4530fdea6f8edbf513a5d159477e1a08d13d",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 14,
+        "certified": false,
+        "feasible": "sha256:1370f89009059a4b5cfa4746ac434ad2e5f47f6da73328cc612d1ca6432e64ea",
+        "lower": 14,
+        "method": "terminal_degree",
+        "packaged": 14
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:e683d977c20bdf4114adf3926e3d76a9cc25385d1cc17479717fb00a7dd68c32",
+          "certified": null,
+          "digest": "sha256:827a96fd1e8fc67642a4108b28c00342cf8962296ec7c3ab1138e29af85a6274",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 146,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:d887d41b27930a12c8695d63457949c8ead3cc0cead1c74895e39f150f8ee80f",
+          "certified": null,
+          "digest": "sha256:583e5c276fea30a77332f2b1633cd23ed6d19c25a17bbf7c42f94f04522d18f8",
+          "failed": [],
+          "issue": null,
+          "observations": 163,
+          "status": "pass",
+          "value": 16
+        },
+        "prior": {
+          "candidate": "sha256:89ff6eb6e09c03fa74d277a2bdd59d29ec341356d0301ed7761387a2246530b5",
+          "certified": null,
+          "digest": "sha256:e2a8c34e8156943733711e14314c4e0603297466e20a314b1b877d669de3635f",
+          "failed": [],
+          "issue": null,
+          "observations": 163,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "d29c450b9e7548541a8ff-fixture": {
+      "contract": "sha256:54412a59e6d3f645e2ecbff4f897a432f4d336ed217eda05252abcf7a8cea8d3",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 18,
+        "certified": false,
+        "feasible": "sha256:ac2fd427c2e1747a51e6697f92b591f09574665708fa9df2ede52f5191391380",
+        "lower": 18,
+        "method": "terminal_degree",
+        "packaged": 18
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:e333fb1ace7c88f0381045d407953a76c4378ed4bf8220b7aee8247987017fc2",
+          "certified": null,
+          "digest": "sha256:4d1e4b74ede5c5a0c60015ac22ed70771ee8fd0a9161baa809351d2d91d8ad85",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 194,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:fadb899b970b9a1cd0a91e6a1cfe2c0153c5f5d182589443e1579be336ff16a4",
+          "certified": null,
+          "digest": "sha256:3c99b879aaf8b77fa0885a32c126ba743de38a30194fdc93b325ac838208117a",
+          "failed": [],
+          "issue": null,
+          "observations": 199,
+          "status": "pass",
+          "value": 20
+        },
+        "prior": {
+          "candidate": "sha256:f33182113a16bdc234833d02daf121a43b6da34ef3bf5324822de08cb2127341",
+          "certified": null,
+          "digest": "sha256:c2aa3f36002124173dc010941daa8ef236eebb88232f16958237d59c1ac49c72",
+          "failed": [],
+          "issue": null,
+          "observations": 199,
+          "status": "pass",
+          "value": 18
+        }
+      }
+    },
+    "d2abaff118f3b480b5910-fixture": {
+      "contract": "sha256:0be0e375f24f570f20658777a5381be3b3938ffb38d27e7a7424b73eadd04f95",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:f4f58d29c930de2b418e99e1d5f6fce4987fd5e99301d374b6b0917eb7496ad2",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:ae2a27460f7e364c0599fc2d668b576e8ab9b29ba54d937a51bcf585e6b8d26b",
+          "certified": null,
+          "digest": "sha256:b94394acea082fb872831fe1c283a91b185302e49d7f6e7f3d6621a885ccb683",
+          "failed": [],
+          "issue": null,
+          "observations": 141,
+          "status": "pass",
+          "value": 17
+        },
+        "latin": {
+          "candidate": "sha256:ee56f67a5adffcae447b5d29a20199f97ad17457dad8d73805b1e8637a574789",
+          "certified": null,
+          "digest": "sha256:5432a055aa58e2a11eb5f02a43de6b0d14ef897ece698dfa81994b536e549c62",
+          "failed": [],
+          "issue": null,
+          "observations": 141,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:93780e113c90c334c1c63c61acc99690b97f077524448e4655598a946e5f4f24",
+          "certified": null,
+          "digest": "sha256:49ade61da5b80f64020380f799399e520f20aa4af21300c41bad92d67ee16134",
+          "failed": [],
+          "issue": null,
+          "observations": 141,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "d2b572e3623e8d3b6bd83-fabric": {
+      "contract": "sha256:ce157119d5ab825fb90563bb63b9eba16c7295f1a7ec77ec782aa8c9bda5da9b",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 1836,
+        "certified": false,
+        "feasible": "sha256:ed0bcb86903cde36273166a91d2d69462bed7be6ca33cbe290f9aa25a82af291",
+        "lower": 1836,
+        "method": "pod_partition",
+        "packaged": 1836
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:ed0bcb86903cde36273166a91d2d69462bed7be6ca33cbe290f9aa25a82af291",
+          "certified": null,
+          "digest": "sha256:9edab41925a1f2778307f427d53eef05a0755ae2e667f6d55a33df4325336d4e",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 1836
+        }
+      }
+    },
+    "d3090deaaaf56cd3ac2ed-diagnose-fabric": {
+      "contract": "sha256:0038d71c1851bb3ba4c7a03bb957e4a45598d74224a8b8629ae5442ac158c598",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 64,
+        "certified": false,
+        "feasible": "sha256:9e216fa27d8eb6d528207eb3275d94650001f7450376e96942bd3938f787694a",
+        "lower": 64,
+        "method": "bipartite_construction",
+        "packaged": 94
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:b19cb411120007fdf880590d50c2178064ea02c9fbda5ad85da63628169692cd",
+          "certified": null,
+          "digest": "sha256:820c89eb11dd8ad050535b4fe063737bcc0c29be2ae766685ad6b645602eabaf",
+          "failed": [],
+          "issue": null,
+          "observations": 192,
+          "status": "pass",
+          "value": 2048
+        },
+        "prior": {
+          "candidate": "sha256:8a604592a9131b6059ddb6a416b8658657f67945aa1aa5f4ff2f9c08e54906b5",
+          "certified": null,
+          "digest": "sha256:e1043c598f90b1d36c1ce48ee815ef68670e1ed9f3078b81eca60996bc21a2ec",
+          "failed": [],
+          "issue": null,
+          "observations": 192,
+          "status": "pass",
+          "value": 95
+        }
+      }
+    },
+    "d3090deaaaf56cd3ac2ed-fabric": {
+      "contract": "sha256:9a27fa8be1593ae07a07c38a5acd2e3da1629213f520072349e1d0bdb7e7c45f",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 58356,
+        "certified": false,
+        "feasible": "sha256:1f06adca490e4b60e9e67996fe6d743ed96a681fab31e86bef3301252ab77636",
+        "lower": 58356,
+        "method": "pod_partition",
+        "packaged": 58356
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:39c8df27b76743df0551157f445b30972d14a8461eca10444b0529787316bdb4",
+          "certified": null,
+          "digest": "sha256:7698441f22383154729db95393ceabc728c05a818368aa94168c4a0a4c7c8716",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 69504
+        }
+      }
+    },
+    "d31e3268ea69d18aa5218-diagnose-fabric": {
+      "contract": "sha256:3d07eba3629d61f8eae5bc8ee0665a96c6a22cf61e8bd23a4d363fac1aaddc62",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 44,
+        "certified": false,
+        "feasible": "sha256:8537012f2f7c37290bf132a162e99c829b97298c92e6ef9820f1a8ee46e22021",
+        "lower": 44,
+        "method": "bipartite_construction",
+        "packaged": 64
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:15a5b1a99027b02d62c144f47dfe7216e750c00961b07b7e582b55158b632db2",
+          "certified": null,
+          "digest": "sha256:fdade06847b82dc5c9997170b77eb735acc57d1ac9a8bb3e402d911ff55a37c7",
+          "failed": [],
+          "issue": null,
+          "observations": 132,
+          "status": "pass",
+          "value": 1064
+        },
+        "prior": {
+          "candidate": "sha256:ed6cb69cf5f370dac98cb568d1cd33608316f6d02782443d85e66ef44a789462",
+          "certified": null,
+          "digest": "sha256:ed8019f5a541e0e9ec782e38a5bb51c804507e322e64889bb8b808e87dba2ef6",
+          "failed": [],
+          "issue": null,
+          "observations": 132,
+          "status": "pass",
+          "value": 65
+        }
+      }
+    },
+    "d31e3268ea69d18aa5218-fabric": {
+      "contract": "sha256:ecb39b78cef6b5907780cce0621c3a3cb66778b0b17ec14048db19564f113c78",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 8688,
+        "certified": false,
+        "feasible": "sha256:e72e0b4776100d8fc63d67331a4fe41cb826e6f353cc85c4eaca77bb12ee04ce",
+        "lower": 8688,
+        "method": "pod_partition",
+        "packaged": 8688
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:e72e0b4776100d8fc63d67331a4fe41cb826e6f353cc85c4eaca77bb12ee04ce",
+          "certified": null,
+          "digest": "sha256:f01094a76b4d82a6a48a313d5148fdef9105f677df30977503102836ef8fcd33",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 8688
+        }
+      }
+    },
+    "d37ceff6b3381e060c5d6-diagnose-fabric": {
+      "contract": "sha256:3b5799ced6799bab9dcd145e0291dc61f33e3a3ab6bdfe182bf5fb6642101df2",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 9,
+        "certified": false,
+        "feasible": "sha256:8debba6f0a09d567072625117e17365815ec9f868c34bd2359b72ba4bf3193d4",
+        "lower": 9,
+        "method": "bipartite_construction",
+        "packaged": 11
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:17dc9788c719a606f1771067968673e95b637ed9711307f21d9f4707d76e876f",
+          "certified": null,
+          "digest": "sha256:4978ea3eaae5d8a1b8a274277c03a28d680f168444d18d3fa2301d225b56143c",
+          "failed": [],
+          "issue": null,
+          "observations": 26,
+          "status": "pass",
+          "value": 42
+        },
+        "prior": {
+          "candidate": "sha256:62039012e34a322d8e349309cb6098eee8bbdfba02c425756144a506114cc8ba",
+          "certified": null,
+          "digest": "sha256:15b46c4f85b08529446b1b5e20930529059a8991f3a2da9e79258095781786fb",
+          "failed": [],
+          "issue": null,
+          "observations": 26,
+          "status": "pass",
+          "value": 12
+        }
+      }
+    },
+    "d37ceff6b3381e060c5d6-fabric": {
+      "contract": "sha256:113511b240577a685ae9a4cf21e2e27b2fbc290db6855ec1324a88f45fbf9dd8",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 1378,
+        "certified": false,
+        "feasible": "sha256:0e3c35c89224cd56170fa7631fcf207e195c89d3dbe75354314ee94cb362629d",
+        "lower": 1378,
+        "method": "pod_partition",
+        "packaged": 1378
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:0e3c35c89224cd56170fa7631fcf207e195c89d3dbe75354314ee94cb362629d",
+          "certified": null,
+          "digest": "sha256:52259bafa4a499a06085673e1b676a598650a9ef9fa28822d9948bb86a429d3e",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 1378
+        }
+      }
+    },
+    "d3abe154ccd46198321b0-fixture": {
+      "contract": "sha256:8976eaa99c96d3eff7ed1649efe752eb43308d2cf196a61c052bd2d9b9fa6a2d",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 14,
+        "certified": false,
+        "feasible": "sha256:e3d69036897db3eb33bf06e36a98120e6b5431ba8b448b6486358a39235997f1",
+        "lower": 14,
+        "method": "terminal_degree",
+        "packaged": 14
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:e0038de147c907b7402548db44a528bc3244d1444f00021309d43621449dd6c6",
+          "certified": null,
+          "digest": "sha256:138e5dca1f4a3dd624174ad9a779302c43b58a7ea0f703d1f4dd117d6034fa3b",
+          "failed": [],
+          "issue": null,
+          "observations": 129,
+          "status": "pass",
+          "value": 16
+        },
+        "latin": {
+          "candidate": "sha256:9d504a0cb00c5cf33c61ac2324fbd558f459d2fcc261b2f9bbc9330935a44b67",
+          "certified": null,
+          "digest": "sha256:923e7ad2ed8f35753627a0ba130121bac1bc6a9beae225eb7281f95729d0e3f4",
+          "failed": [],
+          "issue": null,
+          "observations": 129,
+          "status": "pass",
+          "value": 16
+        },
+        "prior": {
+          "candidate": "sha256:80498ad95b14fa9ab3e74658782f56126cfa2a84be0cfe3cf8a3c61088afc1d1",
+          "certified": null,
+          "digest": "sha256:4fb721cf5ec512f25d31e878eedc4549ea118611304edf28ff193ed7f815bdc6",
+          "failed": [],
+          "issue": null,
+          "observations": 129,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "d4331f433adf641c6973e-fabric": {
+      "contract": "sha256:ed5475e4d2cca765df660f94b83933ed9562427ff15fcf4d96a521f0200df8be",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15468,
+        "certified": false,
+        "feasible": "sha256:5bf387536f1d80f3ef95250d921f3b459dcc5721becd4a9a15249e38746072cc",
+        "lower": 15468,
+        "method": "pod_partition",
+        "packaged": 15468
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:7f271e2a28b44cfa0d9c69022bf5f1c03785e6f3c3c4eb6dee9f5a08edf18928",
+          "certified": null,
+          "digest": "sha256:b3ada9198520002024241cb049d389d2b309cba8147ac4d41fb09061edccc956",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 17376
+        }
+      }
+    },
+    "d4e22478c341a3cc63700-transfer": {
+      "contract": "sha256:a22396ce5bdadb94afb5ae8d8137bef9cc698ac2475e40cfb67a682d675bc758",
+      "family": "transfer",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 2464,
+        "certified": false,
+        "feasible": "sha256:305843b7e290f0ce7a2d0cb2051f75bb5ea6a6cec302c8b72252cc346d4c900b",
+        "lower": 2464,
+        "method": "loss_average",
+        "packaged": 2464
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:ea06f72d8bbe6bb9036aadcf43ef641672d6755b7e97f8ee3e9641e11f678bec",
+          "certified": null,
+          "digest": "sha256:95ff725e8d8a1d2d4f2e3f6050e0d7bf43ce70a86ed0aa33477e8107133891f1",
+          "failed": [
+            "train_capacity"
+          ],
+          "issue": null,
+          "observations": 25,
+          "status": "fail",
+          "value": null
+        }
+      }
+    },
+    "d4fd245a6f7097a0d14b2-fixture": {
+      "contract": "sha256:cae56269ddf2e2541bdb81891f54effaf16030cbe8bb21f62964b58de2092f8f",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:f4536b293f52506913de315c9de9ac0d9d14f31d6bf7a7af847c8fc8482c8d31",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:c135cc01921148599c341c4e7bba3226bac7d24f4508313f94db48da0ba679af",
+          "certified": null,
+          "digest": "sha256:17cca36bd94ba89c14ea1bb75335a398fd3d727d089b043c2fbda91e19a307ae",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        },
+        "latin": {
+          "candidate": "sha256:5aa01f232d489f614da6c5fd571158ef780b15c2180d15d94fe3c355bf2ec7ac",
+          "certified": null,
+          "digest": "sha256:b3a8ed3c79b68d230e8326d3a6fb7d723f4cfdcbf6eea77dbcdca1917f03a567",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:c923d7d00f5ce0cb5040872a1641386aff6517a4543d9af71e4e59a8c1401ecc",
+          "certified": null,
+          "digest": "sha256:f83528c91c87ea5e7b5e495fc493bf529b7b929d831537a63797a240ea39acbf",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "d54050dd6d45a3a1bb728-fixture": {
+      "contract": "sha256:2f68688c2809906fa2deec3e96a976e7692aef3799712a31747e28f2467c6ef2",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 3,
+        "certified": false,
+        "feasible": "sha256:31eb557c7d7f2dd1367979b31a118da3d50fd4e753fb6e7e20c009db182a0e82",
+        "lower": 3,
+        "method": "terminal_degree",
+        "packaged": 3
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:e9aba9c61317f287bd581ad0860094724893674390e25177374dc44156d6f5ec",
+          "certified": null,
+          "digest": "sha256:d0dccc84ed15f85b1e5186692983dec6cb0bf55b8b89df1610c6a63a7966ea76",
+          "failed": [],
+          "issue": null,
+          "observations": 13,
+          "status": "pass",
+          "value": 5
+        },
+        "latin": {
+          "candidate": "sha256:807f2fb30f82fe263ef3923749df3b4cee09253e7a495cf758dc30d7e09d8b1d",
+          "certified": null,
+          "digest": "sha256:8aa142799219795edba4b0c06b5ea5e07b77fe95ff83bca6e5b5d08ff85bf6b5",
+          "failed": [],
+          "issue": null,
+          "observations": 13,
+          "status": "pass",
+          "value": 4
+        },
+        "prior": {
+          "candidate": "sha256:a3be76dd9e426a2d167c00bc289c4fad6888766028b5c2a730429688c2fcc882",
+          "certified": null,
+          "digest": "sha256:e70bb5fff304b23870dafc358c231e2042bc472042ab13446abb6f165fbd1c2e",
+          "failed": [],
+          "issue": null,
+          "observations": 13,
+          "status": "pass",
+          "value": 4
+        }
+      }
+    },
+    "d5659826eed2aef7707ff-diagnose-fabric": {
+      "contract": "sha256:21b8082e2473de7930a848f8ef3897f9d76d6a9e93c8995f8cb8715e733843a2",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 5,
+        "certified": false,
+        "feasible": "sha256:cfa4e32de9e2d60a1e9e5fccc338494e6d6424b047cccafe86c9ebe08a2668f6",
+        "lower": 5,
+        "method": "bipartite_construction",
+        "packaged": 5
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:fa39a17b742e10638f503d5bd79b24f3b12173836425552097600d9322ad907b",
+          "certified": null,
+          "digest": "sha256:d502042329bb1e59b1a126d8a6546ccefeaac6a56eea537e1d4ababaf12c0b6b",
+          "failed": [],
+          "issue": null,
+          "observations": 14,
+          "status": "pass",
+          "value": 12
+        },
+        "prior": {
+          "candidate": "sha256:ed1dfec4dddee225c0dfa6ebb917d9ec5195f9fad683d64727773456d64d2d48",
+          "certified": null,
+          "digest": "sha256:086f884077ebcdff25441b28e4d3e1e026e7ce540be947f4e32ab1c653d7c2f9",
+          "failed": [],
+          "issue": null,
+          "observations": 14,
+          "status": "pass",
+          "value": 6
+        }
+      }
+    },
+    "d5659826eed2aef7707ff-fabric": {
+      "contract": "sha256:e377011083f66d652ab623624331769ca4c4e1f315d2eef76b3d0229c30f5ce8",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 720,
+        "certified": false,
+        "feasible": "sha256:1341230f4ccc3b9aeea0a309eff84809d24b5788985bfab6177086d1e8929413",
+        "lower": 720,
+        "method": "pod_partition",
+        "packaged": 720
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:604760cd5d64faa5ac9d49c10fc1d9a3bf06dab1dafac102426559953ba2a777",
+          "certified": null,
+          "digest": "sha256:c1b64b6c8e73749c621fbb228e1ee83c9fb472a6864674ffff68a39d3bf378aa",
+          "failed": [
+            "package_separation"
+          ],
+          "issue": null,
+          "observations": 6,
+          "status": "fail",
+          "value": null
+        }
+      }
+    },
+    "d57691a615daafa1cd71b-fixture": {
+      "contract": "sha256:0cc94c457c25f635d964dcb6eec331df562ec9f2b42d9b84fd1547135b2289b1",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:29624f96e3ae21b25beb8a0b7a9f3769e37447d5e8de71b20e0f0765e2b901a9",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:c135cc01921148599c341c4e7bba3226bac7d24f4508313f94db48da0ba679af",
+          "certified": null,
+          "digest": "sha256:5f6c0d6c4056401e2c2cb3a574cd79508c555016e755acf7eb2b63d5cf96bb6e",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        },
+        "latin": {
+          "candidate": "sha256:01d31dd6a01746415606377a1839fb9c70483bce6f07ad171204e71cc69195c3",
+          "certified": null,
+          "digest": "sha256:70365ed9247eaffca729e80514b42dace724445b4797649f88549bedd6190281",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:6877fe1407e4a05b74b800a2f3878306702f70e2db5bce0ef449a4aae7d795a3",
+          "certified": null,
+          "digest": "sha256:1b139c6b502e84d6ad4d29db5bd5599fee8897fd2ed040e601b3dcf43e1b2a53",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "d59a0f0c9f0c9aa9b68ac-fixture": {
+      "contract": "sha256:ababe939c037d6e90ac5cc1eb28b4f3793a3aaa2edd09e900b0faf090f3affe9",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:1b46a47e93616ddaea5088f9587a680895056086cce7871b79539d863b0cccb2",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:f4e2ae5d765d5926e51e6b996abedefd66de70b7f411021da372477f7d4d23ff",
+          "certified": null,
+          "digest": "sha256:9be0065fb7c21a04a2199dafd39a2a6c818d7d3dc74f6da501877a214c5e6bde",
+          "failed": [],
+          "issue": null,
+          "observations": 135,
+          "status": "pass",
+          "value": 17
+        },
+        "latin": {
+          "candidate": "sha256:109c48df3bed3b462275c8e4d218913add68246a47ee2a3286378814d4d88d26",
+          "certified": null,
+          "digest": "sha256:f65d38aa27cdd67ddb907cf04579f05dcf067add37f2ee3ff7e06a2459a95cd8",
+          "failed": [],
+          "issue": null,
+          "observations": 135,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:2e31f5bfd3daa55672eca76239ce34ce2156b3e5e213d7b845baf46e94e7a945",
+          "certified": null,
+          "digest": "sha256:57613ee6ed8462f38105430a7c06df7f42c941568d1b28f4f2526bf71de7b8c1",
+          "failed": [],
+          "issue": null,
+          "observations": 135,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "d5cc295dc64b477b26a25-fabric": {
+      "contract": "sha256:89bd59701b04afae1099f95370352769f6f6d3d3cddbdaf753d0e2d5e0dbf160",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 5744,
+        "certified": false,
+        "feasible": "sha256:3400b672e50efb18a04e15a7d03806f62993b409a4fa6c9453d09beb56b03003",
+        "lower": 5744,
+        "method": "pod_partition",
+        "packaged": 5744
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:3400b672e50efb18a04e15a7d03806f62993b409a4fa6c9453d09beb56b03003",
+          "certified": null,
+          "digest": "sha256:455e6f75978394ab9634ca2c07b86dbb2b226b55be264c2198fec165c66602e5",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 5744
+        }
+      }
+    },
+    "d6e32f81de235871e8bb3-diagnose-fabric": {
+      "contract": "sha256:299322790a8dd28bd7982e77accd0f50c20b2471cf326d17cea509f27ec3beb2",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 9,
+        "certified": false,
+        "feasible": "sha256:b0e50aa8092c2c896575d517294ca7a249823725def9771c07b650138594bf2e",
+        "lower": 9,
+        "method": "bipartite_construction",
+        "packaged": 11
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:66387c2521333880ca2cfc770c082d8b60306a6227cd2bad8318a33c0f6ad41d",
+          "certified": null,
+          "digest": "sha256:21fb4790f1713029947727c9b5e1dd3298611c1a7d33245f7d572343e5919815",
+          "failed": [],
+          "issue": null,
+          "observations": 26,
+          "status": "pass",
+          "value": 36
+        },
+        "prior": {
+          "candidate": "sha256:5fc8ff7613dbd1806077ca32b72d7a21b0273e0520c15f37b612cb4167377a2c",
+          "certified": null,
+          "digest": "sha256:0502d5acf56fb7f18ab95e41b9c3719b05bc82a9cde2350ce72298ed9b769a02",
+          "failed": [],
+          "issue": null,
+          "observations": 26,
+          "status": "pass",
+          "value": 12
+        }
+      }
+    },
+    "d6e32f81de235871e8bb3-fabric": {
+      "contract": "sha256:b48a3eb759cf57fe4476e2f3651d4d918a13e99f92f8f714400f0d3aa1594a6c",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 1368,
+        "certified": false,
+        "feasible": "sha256:3d690c827bf57b49ae5ab7ee6e99f37bb9fdf59722e9fa074cc385b3f9967055",
+        "lower": 1368,
+        "method": "pod_partition",
+        "packaged": 1368
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:3d690c827bf57b49ae5ab7ee6e99f37bb9fdf59722e9fa074cc385b3f9967055",
+          "certified": null,
+          "digest": "sha256:a69e03f78515902c7b307a94339b7f93742a87b5136724ac17d26898684a64c6",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 1368
+        }
+      }
+    },
+    "d73155716e7ac36b87ec6-fixture": {
+      "contract": "sha256:a8a261e6c7601c3ef00742787fc475c5082de44bd0955cc09aaf051aac115c8e",
+      "family": "fixture",
+      "fixed_status": "action_error",
+      "novel": true,
+      "objective": {
+        "best_verified": 12,
+        "certified": false,
+        "feasible": "sha256:8c99da0fe61201bb633970d0ce9e6ad6cff5be4c5681af81f5b5be63f02f630b",
+        "lower": 12,
+        "method": "terminal_degree",
+        "packaged": 12
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:6f6c057286aee1200ac6cff6a135367288f6bf754207dcfbfe28b16a694d6645",
+          "certified": null,
+          "digest": "sha256:34e82e0920b12b004a4ced365269902ea9efb3abef409d32a5d80dbcafe38068",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 108,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:77f30e1c0af1155d157f4916f88eee3de2d31c7af06cb1bd3dee245120ec8ba0",
+          "certified": null,
+          "digest": "sha256:e43fdd1261e99e8e6b35f69229649ed90dbc6e7b8628cc2c56efad55b7a0bd90",
+          "failed": [],
+          "issue": null,
+          "observations": 121,
+          "status": "pass",
+          "value": 14
+        },
+        "prior": {
+          "candidate": null,
+          "certified": null,
+          "digest": "sha256:171586edc98cc00647b8abd3dc156b167625a3d98cbf5672cd3d83ead7a8c6a8",
+          "failed": [],
+          "issue": "no submission",
+          "observations": 0,
+          "status": "indeterminate",
+          "value": null
+        }
+      }
+    },
+    "d745d3012fa5eec5902d8-diagnose-transfer": {
+      "contract": "sha256:533fc907c596ced20864a7623e2c5d69e654f6b58dc5096645716585d012c6cf",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 2,
+        "certified": false,
+        "feasible": "sha256:cdc95f33bb4fc42023cc1bff091ba83d46a484968f8bc0c80553367485ba1c07",
+        "lower": 2,
+        "method": "component_bound",
+        "packaged": 2
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:b3e8f53cba07d4e1b8cc552f94e0ca20c727246e01ef058d8994dd115c6686d0",
+          "certified": null,
+          "digest": "sha256:9901853cc358172ea097473a5c37237ff60c6cf5ce95c7180bbe0774707afe81",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 56
+        },
+        "prior": {
+          "candidate": "sha256:b3e8f53cba07d4e1b8cc552f94e0ca20c727246e01ef058d8994dd115c6686d0",
+          "certified": null,
+          "digest": "sha256:9901853cc358172ea097473a5c37237ff60c6cf5ce95c7180bbe0774707afe81",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 56
+        }
+      }
+    },
+    "d745d3012fa5eec5902d8-transfer": {
+      "contract": "sha256:cc09dce7972b267135b4f2c1cfe32212b7dd1f0bce9722a6f463be5c7b7d83c6",
+      "family": "transfer",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 1860,
+        "certified": false,
+        "feasible": "sha256:44941636e23e60410d0fc9c3f44f47477212353b46e5b93aee51b3ab5e74ebde",
+        "lower": 1860,
+        "method": "loss_average",
+        "packaged": 1860
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:ea1b4ea1bf45cfdff72eb9830b367bf159656e065d5998401fe3f85e906a4e66",
+          "certified": null,
+          "digest": "sha256:9f408bb62447bf774718173eb5e703cf36f79edbd9a7bafc5bea54fafb0afc6d",
+          "failed": [],
+          "issue": null,
+          "observations": 16,
+          "status": "pass",
+          "value": 1860
+        }
+      }
+    },
+    "d82864750e71cfd0faa62-fabric": {
+      "contract": "sha256:71a5eaf8e16f3d66a703a1a04e27c2185a84e6b4da8f88b0f9bf073901082950",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15468,
+        "certified": false,
+        "feasible": "sha256:9509887a8748e469ce14a09d0f6cd235e6c5ca1139c8c2b2533de58ff8c2222c",
+        "lower": 15468,
+        "method": "pod_partition",
+        "packaged": 15468
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:7e449fb0986c8d3274fc505339765c9d8c1d36372d6f6247a4a9611e1ad3b14b",
+          "certified": null,
+          "digest": "sha256:b3d4c55efae3c14f6bda6e8df41e44b39a4944a04f38c4efa4061ece71a7e3c3",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 17376
+        }
+      }
+    },
+    "d84a8150047e3160549d7-fabric": {
+      "contract": "sha256:5ce0cbe79df73a4efa99c43fd81adfa31ad9b0989e5311a5f488e4a98b4cdd7f",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 8688,
+        "certified": false,
+        "feasible": "sha256:bb04bebc1fe8e3042bba4d0bc4d87e2fec770ef8d81aa6ad39cb4b528cf3f9aa",
+        "lower": 8688,
+        "method": "pod_partition",
+        "packaged": 8688
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:bb04bebc1fe8e3042bba4d0bc4d87e2fec770ef8d81aa6ad39cb4b528cf3f9aa",
+          "certified": null,
+          "digest": "sha256:9e5c278d8dc24602702775c3090b02a5bb45632050e4320f46006074c61e5c25",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 8688
+        }
+      }
+    },
+    "d8f8079290e7f303356d7-fixture": {
+      "contract": "sha256:9f5cd14c39d52f64e787d46dee7d4d7c33163970b749f99f61296d2ad2c06c2c",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 13,
+        "certified": false,
+        "feasible": "sha256:1ee92709a7d7faca33e77d9622c9de09b8ab655281a739bf7001e6ca58cc4cd8",
+        "lower": 13,
+        "method": "terminal_degree",
+        "packaged": 13
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:6eaca0a7762e7ee7e4071e7f594fcd01eebf8e2e390226ee93d93d5a4960fa37",
+          "certified": null,
+          "digest": "sha256:f3b3fbd40a68ab99c26ee063294659ea85590354a7b171cd6c6cdba87fe709b7",
+          "failed": [],
+          "issue": null,
+          "observations": 93,
+          "status": "pass",
+          "value": 15
+        },
+        "latin": {
+          "candidate": "sha256:3f43a1729418f150f0e09089952841fcd7bb1604e451eef20709b7b0bb549fdf",
+          "certified": null,
+          "digest": "sha256:c2f99a40d3cbab931e533c9e8e30c90c77d967fc3dcb7a80994cdc1bf2e0ed25",
+          "failed": [],
+          "issue": null,
+          "observations": 93,
+          "status": "pass",
+          "value": 15
+        },
+        "prior": {
+          "candidate": "sha256:97b2d1eed87753ddb8745f3e1f24a5ba87c8eaa170b47a51d285ec4e9a6c64fe",
+          "certified": null,
+          "digest": "sha256:895bbbe6bdb4875680dc53f0bc9210e5c0260b705e41f4098081944abb1ae100",
+          "failed": [],
+          "issue": null,
+          "observations": 93,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "d8fb820698777c16adff6-fixture": {
+      "contract": "sha256:89334f00dbb6f0000fa87ed4c1cf4f8c0cda1f9e2c3b9e4317c912bde3e32c0e",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 17,
+        "certified": false,
+        "feasible": "sha256:24fb4f658f295c63ca9d2d0a47e0645e07341ba0e1d7a77a38edeeae5635ff1f",
+        "lower": 17,
+        "method": "terminal_degree",
+        "packaged": 17
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:1495b81a5e64cc97388de20df81b96787972c98d9b28800caa5fadd72252ba40",
+          "certified": null,
+          "digest": "sha256:bc8b5e1ac9dfeb245e2333079e0a9d45141c599b6bca06415e4a676317ce31e2",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 176,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:9a0c8ad8a4d21c3e7f81028744053d1ccaf03836a71d3d4fdb2acb8e3707c210",
+          "certified": null,
+          "digest": "sha256:de18b619e53236368568b4af7287280e2137587ed5d027e446e0de6f5b8673a6",
+          "failed": [],
+          "issue": null,
+          "observations": 177,
+          "status": "pass",
+          "value": 19
+        },
+        "prior": {
+          "candidate": "sha256:ff806027128cd8dd20f59cc51d54f272fab1d8cfb223766a3468fabac71c82da",
+          "certified": null,
+          "digest": "sha256:a8105067b615f103e6d077d7788ad55559ddbfe030171a0c829fc68b1073e657",
+          "failed": [],
+          "issue": null,
+          "observations": 177,
+          "status": "pass",
+          "value": 19
+        }
+      }
+    },
+    "d905ec2f91368e391a362-diagnose-fabric": {
+      "contract": "sha256:a9c6db355276d82a2757ed23f64fc8558406cec76b9a2949f7dbb115994f214e",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 9,
+        "certified": false,
+        "feasible": "sha256:d714ca4799cba80bd28c4d3729534dc7bdcf21617f6fcd2c11fab793f74aa2a3",
+        "lower": 9,
+        "method": "bipartite_construction",
+        "packaged": 11
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:e6213d7a74e1d861637967c198150a8539dc5a43e1b098320abe0ec59c9b6f6e",
+          "certified": null,
+          "digest": "sha256:201988206e7619b3d6d4a3d8f2dca4f835fe8af01547d56c84a0e8cdf64e72b4",
+          "failed": [],
+          "issue": null,
+          "observations": 26,
+          "status": "pass",
+          "value": 40
+        },
+        "prior": {
+          "candidate": "sha256:fdb1e1f2f51b3c58958ddef58e9df5e267c602212895b1f5b663029af52bc0b9",
+          "certified": null,
+          "digest": "sha256:7d2cac64bdbe38d58390bd03d79fc1faf3ac3df624929149bda837404fe135bb",
+          "failed": [],
+          "issue": null,
+          "observations": 26,
+          "status": "pass",
+          "value": 12
+        }
+      }
+    },
+    "d905ec2f91368e391a362-fabric": {
+      "contract": "sha256:777efaf117b8a5fb61c5fb5a1addf5f26d9de30a98340cfac56060db32adef57",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 1372,
+        "certified": false,
+        "feasible": "sha256:aa7c2662e5b5d27aa772b801470ed2ea1ef91cf89063f5a622c16e4d084056b7",
+        "lower": 1372,
+        "method": "pod_partition",
+        "packaged": 1372
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:53741755ec3d9f9a559626b6a48f36f5ca954e38f2c8af10f321f1e62ca3ab75",
+          "certified": null,
+          "digest": "sha256:0c08f001c9c006c5c85ccd3bfc610fffb4b63656435e133337ee4af0d40c6b18",
+          "failed": [
+            "package_separation"
+          ],
+          "issue": null,
+          "observations": 6,
+          "status": "fail",
+          "value": null
+        }
+      }
+    },
+    "d92051592783e11b8a14e-recovery": {
+      "contract": "sha256:b19d7ba8201a66ad08554b7f9210d9506226958f4a637d6bdc5bc77c3d1f0d83",
+      "family": "recovery",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 1251600,
+        "certified": true,
+        "feasible": "sha256:f29faa3d0181ce9ec9b50caba5f1ed29f8618a365c22e54330d1a3c7ab541dc7",
+        "lower": 1251600,
+        "method": "complete_enumeration",
+        "packaged": 1251600
+      },
+      "outcomes": {
+        "buy_all": {
+          "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+          "certified": {
+            "at_bound": 0,
+            "efficiency": 0.022420464316423045,
+            "reward": 1
+          },
+          "digest": "sha256:84f62ed049725c07ef6c684105a1d255cbe91d8c397640c85b219f85b79cec14",
+          "failed": [],
+          "issue": null,
+          "observations": 3,
+          "status": "pass",
+          "value": 55824000
+        },
+        "prior": {
+          "candidate": "sha256:f29faa3d0181ce9ec9b50caba5f1ed29f8618a365c22e54330d1a3c7ab541dc7",
+          "certified": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "digest": "sha256:a9cb3c9f9009bb5b34bca5bf0e38607487bbf5848bb21ba70e82b5601c146acb",
+          "failed": [],
+          "issue": null,
+          "observations": 2,
+          "status": "pass",
+          "value": 1251600
+        }
+      }
+    },
+    "d952abf21950dfed1d3ab-fixture": {
+      "contract": "sha256:70605238a51a0a7d3f9d8a25e3b125ddc62dcc28526bb0ab0cd8b012ad1afd55",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:2032e1f02fe07ad6356aa4f461bf24e2cd6f3eabfd4f19941a9d67a5110cab69",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:346d7e577109d5f82016dc880cf45c47aa9dc5665db9c3062ee210c1f6e069dc",
+          "certified": null,
+          "digest": "sha256:d587f08c0341d34becc8c82cbb74dd8de4d971545abb79f8accfa119c34039e8",
+          "failed": [],
+          "issue": null,
+          "observations": 131,
+          "status": "pass",
+          "value": 17
+        },
+        "latin": {
+          "candidate": "sha256:4026cb4302ec9847100180c7c1011fe2e1a05a9b69e030859599c3083a2fab2b",
+          "certified": null,
+          "digest": "sha256:2e0cc7268e9ee1415f3eed300d0d3c0502f6f2d33d9135c5222a24bfbd16a9ce",
+          "failed": [],
+          "issue": null,
+          "observations": 131,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:47a5cd6428ca8e917bbf1bbc69014d9267070a0ada54bb45e826e954f76da904",
+          "certified": null,
+          "digest": "sha256:fe48c069bbd57e52a97cbd957efc24ccae86e0a15c81c51c5eaeb9b7846ffd27",
+          "failed": [],
+          "issue": null,
+          "observations": 131,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "d95eff6a3f40390df233e-fixture": {
+      "contract": "sha256:4f413de675fb5f7ba1b8662f4dce64beb06411d0ac3e4b8efb9ebc5c37c32025",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:96523dd0d85332244484be5668b0768d1e3ee72c057b695eb5f71d362b310425",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:f4e2ae5d765d5926e51e6b996abedefd66de70b7f411021da372477f7d4d23ff",
+          "certified": null,
+          "digest": "sha256:a2c9c27795cdb87093ca0d6a356f14f520c9bdb6cd5b1e81ceaa218a4583a04d",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 129,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:e6eed1e11e073198385ecda54ef52d754a966bee4dcfd4b76a5f6985eba5f34b",
+          "certified": null,
+          "digest": "sha256:3c1a20c97dc7e002a1ffd1264f4293dd7adc1877132fa30e72d807f21187d1b4",
+          "failed": [],
+          "issue": null,
+          "observations": 135,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:0e236e7a539775959233fda4e969c951ebc409a88e0a385f220753942db6ba99",
+          "certified": null,
+          "digest": "sha256:061a31f88eb697535da46585e2f27856a4379e53c7e2c79211f369cd131a00bc",
+          "failed": [],
+          "issue": null,
+          "observations": 135,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "d9d5c815f4c052b72ec40-diagnose-fabric": {
+      "contract": "sha256:63574726442e7a56ddf5039fa6422447b2d1c202c100bac2447ce4b7b826fce7",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 55,
+        "certified": false,
+        "feasible": "sha256:0c6ee74cd6918107f61b1bebc9f193a0b645573b31261e54ec52d7963f3311f4",
+        "lower": 55,
+        "method": "bipartite_construction",
+        "packaged": 80
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:877b79cfd12d07534e2ad3b7ea4e83524ccc56d4da16008fbe6f6d8873d65448",
+          "certified": null,
+          "digest": "sha256:3509c5084fe9b9bdaab5df75d138554aa4483b95113a0e67dd09ca2b10abfaaa",
+          "failed": [],
+          "issue": null,
+          "observations": 164,
+          "status": "pass",
+          "value": 1600
+        },
+        "prior": {
+          "candidate": "sha256:d44dbccc4e5be30bba35732559221bd3e69760dab7370d89da184ec75ae021e1",
+          "certified": null,
+          "digest": "sha256:553fc4438141cd444ab665a266a13fe2ee3a5519fc3c784c3cfd9bca3d011889",
+          "failed": [],
+          "issue": null,
+          "observations": 164,
+          "status": "pass",
+          "value": 81
+        }
+      }
+    },
+    "d9d5c815f4c052b72ec40-fabric": {
+      "contract": "sha256:dcced3971fd7c3bcc116a24c55444d0353f17330334fd1244b10fa219d6573b1",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 11336,
+        "certified": false,
+        "feasible": "sha256:49d16a34354fc724d273a83cc1fe0129677a0b4214be67e8102b4fd784b24c5c",
+        "lower": 11336,
+        "method": "pod_partition",
+        "packaged": 11336
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:49d16a34354fc724d273a83cc1fe0129677a0b4214be67e8102b4fd784b24c5c",
+          "certified": null,
+          "digest": "sha256:69a3983e6f29a93b36af81f3df6aed1c413fc2748fa9bb0e29f033f6e6989220",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 11336
+        }
+      }
+    },
+    "d9f83632b582512d20168-recovery": {
+      "contract": "sha256:1156f4c125a955c7c52260181392af965d874fa28193a6979c8cdff10e969e3d",
+      "family": "recovery",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 2863200,
+        "certified": true,
+        "feasible": "sha256:0e9d83188ee6577ff47a04edcd23e9d29a55cf46e253aa9db183495ec062f514",
+        "lower": 2863200,
+        "method": "complete_enumeration",
+        "packaged": 2863200
+      },
+      "outcomes": {
+        "buy_all": {
+          "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+          "certified": {
+            "at_bound": 0,
+            "efficiency": 0.05128976784178848,
+            "reward": 1
+          },
+          "digest": "sha256:9f2b682e07a4b70635703c6083b8927fc399aa5433e7f077989fff447f3e2d5e",
+          "failed": [],
+          "issue": null,
+          "observations": 3,
+          "status": "pass",
+          "value": 55824000
+        },
+        "prior": {
+          "candidate": "sha256:80e56e532e94058e3479361c29d5b456e04c98f7fdec0dbab1199924db11b215",
+          "certified": {
+            "at_bound": 0,
+            "efficiency": 0.9150527325023969,
+            "reward": 1
+          },
+          "digest": "sha256:209d6fd3d4f96ca4aaddfe9135b8ffd83f9d8683526cfa5260f1c59ef2447683",
+          "failed": [],
+          "issue": null,
+          "observations": 2,
+          "status": "pass",
+          "value": 3129000
+        }
+      }
+    },
+    "da04d18dc06a5cf80eabd-fixture": {
+      "contract": "sha256:f852e432e2f786a594ae6bf012006d74f28698fbd7702f8339c16264808c2bd9",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 12,
+        "certified": false,
+        "feasible": "sha256:c33bda4a7e54d611cbd2f09372cf0edf64ed83c14d288946b8c250c27a7d4ab7",
+        "lower": 12,
+        "method": "terminal_degree",
+        "packaged": 12
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:4b12e32adc7349923ab7e8b8168365d70e999456b44a2e5f19e5d2b36e2b0827",
+          "certified": null,
+          "digest": "sha256:7865057750356184bc3e0b74ddbe9ec41750b04483c3202b516e726936363f53",
+          "failed": [],
+          "issue": null,
+          "observations": 95,
+          "status": "pass",
+          "value": 14
+        },
+        "latin": {
+          "candidate": "sha256:560660a333ded480976d536be7f4bd1f3658a262c08ddefe4c322ac5637b8c6b",
+          "certified": null,
+          "digest": "sha256:1538279a1d40f0410c54ab01059e7c251645da0c4baa66db0fcf17f97b379fda",
+          "failed": [],
+          "issue": null,
+          "observations": 95,
+          "status": "pass",
+          "value": 14
+        },
+        "prior": {
+          "candidate": "sha256:3e65d89109c624cedc6f97899022e770499cf49087e465f676c7f144b6d0e953",
+          "certified": null,
+          "digest": "sha256:edbd2b3a3266b031a257cbad4b0d5c5c67bde1bbf80bf217a6edaa720ab60bcf",
+          "failed": [],
+          "issue": null,
+          "observations": 95,
+          "status": "pass",
+          "value": 12
+        }
+      }
+    },
+    "da5c2c5af957c4d416322-fixture": {
+      "contract": "sha256:7cc329faf5194c791e83db7bff70bd9ba0c08078de301c40eadc96c1b7158cc3",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 10,
+        "certified": false,
+        "feasible": "sha256:fdd3f9ec95c8e91b93fef5ec12080598be633952060dceea763f20406564b5d3",
+        "lower": 10,
+        "method": "terminal_degree",
+        "packaged": 10
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:01569894c7d870f19e9b8284d08a3ed2bcf5d2e8216dc5719cec7d427c82aa6d",
+          "certified": null,
+          "digest": "sha256:86398c33903cd62481b5c08dacdcf22c2a8aa72daa7c6428d7f4b373ed74986c",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 94,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:9ac62bb79ce65a2a05fc04f3b86fe1d71e0ef1bb2a113bb1b2fc1910e0e1cfde",
+          "certified": null,
+          "digest": "sha256:973012534afb6856cd62d62341c6c074a8a8311fd056c74649cbff1364f07437",
+          "failed": [],
+          "issue": null,
+          "observations": 121,
+          "status": "pass",
+          "value": 12
+        },
+        "prior": {
+          "candidate": "sha256:0c94578174089d384e94b9a157465fee6351d6995f167edc29d0398e456218e3",
+          "certified": null,
+          "digest": "sha256:f483975d2ed5124c092cc04857ae480a871ab40e4843dd8d2e40e02892b0e140",
+          "failed": [],
+          "issue": null,
+          "observations": 121,
+          "status": "pass",
+          "value": 12
+        }
+      }
+    },
+    "dad4f07f02dbdbf194f73-fixture": {
+      "contract": "sha256:b586e23c1472b3437736e976dc62423c572b4ddcc0af69ed1e9a588da82e6b11",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 14,
+        "certified": false,
+        "feasible": "sha256:691cb990d3d039e361a19cfa6684747adb61ca05a277bc1a2e22b7634e786cc2",
+        "lower": 14,
+        "method": "terminal_degree",
+        "packaged": 14
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:a6ea6bdb17648edca2471e5867e5ef4dccfc2c84ccd8a84980741ccc5b7f68e0",
+          "certified": null,
+          "digest": "sha256:79d772f082479358f5019ba40d3422ce60aeac75b457d2df821ab2a7b347151e",
+          "failed": [],
+          "issue": null,
+          "observations": 121,
+          "status": "pass",
+          "value": 16
+        },
+        "latin": {
+          "candidate": "sha256:80b6bbc5a6dddbd8ef0cb4715dc7b7d5d89bc6531a3bd2ad03d1f0506abcbe2f",
+          "certified": null,
+          "digest": "sha256:a23ca35e3fe2c760057c15c58878b96ac79b9a387e0988ae36a6c91c9428ff49",
+          "failed": [],
+          "issue": null,
+          "observations": 121,
+          "status": "pass",
+          "value": 16
+        },
+        "prior": {
+          "candidate": "sha256:e477eeb2eb3c4e54fd393d0ad236a611966a08d47782cef143d79fbda831adb6",
+          "certified": null,
+          "digest": "sha256:55cfb829ece2463f131508df54dbf474ec37fdf147593912d4a5725af131784e",
+          "failed": [],
+          "issue": null,
+          "observations": 121,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "daf26c67263a2a8c276a1-recovery": {
+      "contract": "sha256:98cdf308c0ee6cbe2735f80650338bef967cd0bf6ce1c2d45478867ecbce97fd",
+      "family": "recovery",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 19017900,
+        "certified": true,
+        "feasible": "sha256:45dea16022bf7286e6ceedb8864aa546272cc7bbca7634aea1a61ff5617bb9f8",
+        "lower": 19017900,
+        "method": "complete_enumeration",
+        "packaged": 19017900
+      },
+      "outcomes": {
+        "buy_all": {
+          "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+          "certified": {
+            "at_bound": 0,
+            "efficiency": 0.3406760533104041,
+            "reward": 1
+          },
+          "digest": "sha256:93a4733ac4a5956b76a6a3fb5e2dcf79524ba960fca558dd09f86858e83d0793",
+          "failed": [],
+          "issue": null,
+          "observations": 3,
+          "status": "pass",
+          "value": 55824000
+        },
+        "prior": {
+          "candidate": "sha256:45dea16022bf7286e6ceedb8864aa546272cc7bbca7634aea1a61ff5617bb9f8",
+          "certified": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "digest": "sha256:01fd520faa3ce4488ccbf17f6ae0ad9d41bdc4fcaf3800a5487ca69a4454e17e",
+          "failed": [],
+          "issue": null,
+          "observations": 2,
+          "status": "pass",
+          "value": 19017900
+        }
+      }
+    },
+    "daf9e4bb661482a6236e7-diagnose-fabric": {
+      "contract": "sha256:711a07b6b9412c574f4488762a0b7471205cb2d2871d8f0a451d6417507fe419",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 6,
+        "certified": false,
+        "feasible": "sha256:02e821239836fafbe404a40019da3a039981925f05f04013e30d772672d7183e",
+        "lower": 6,
+        "method": "bipartite_construction",
+        "packaged": 7
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:b0d523dd6efe4d578b88177f7891a96f4295419d907a673115a1525d12c3df96",
+          "certified": null,
+          "digest": "sha256:a93276be4a324be967988758b1be73635f3200f66878bfe4d9293f21c63507fa",
+          "failed": [],
+          "issue": null,
+          "observations": 18,
+          "status": "pass",
+          "value": 20
+        },
+        "prior": {
+          "candidate": "sha256:4dea50c2b79d6e66960e656637b41531ac059c6d1224522f336321cdaf8a6a55",
+          "certified": null,
+          "digest": "sha256:d86f825d3b256ff8c60f412fecc3e55de5ec2c0b0b46486963c7dab6d22ae946",
+          "failed": [],
+          "issue": null,
+          "observations": 18,
+          "status": "pass",
+          "value": 8
+        }
+      }
+    },
+    "daf9e4bb661482a6236e7-fabric": {
+      "contract": "sha256:ffbfbcd68ddeca1a094308bf6f6513517c0861eff1834d9d4653150ecb4c54e4",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 936,
+        "certified": false,
+        "feasible": "sha256:71c8882be45699c2665ba14f5d0b759813ef50217d2312c6dcc51575ed29d4bf",
+        "lower": 936,
+        "method": "pod_partition",
+        "packaged": 936
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:71c8882be45699c2665ba14f5d0b759813ef50217d2312c6dcc51575ed29d4bf",
+          "certified": null,
+          "digest": "sha256:1243a15cd09ca7ada189dc65f08cc605556fc17ca476ed19f6c7ae195bdbfe29",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 936
+        }
+      }
+    },
+    "db322457037e3441cdb81-fabric": {
+      "contract": "sha256:f7927f470cfcbfb5f123499760873c08c8c521a9b2a243d797b6746178adf357",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 19708,
+        "certified": false,
+        "feasible": "sha256:392953d383d467e70de642d828605d0231aad2c12efac1534ece523524432058",
+        "lower": 19708,
+        "method": "pod_partition",
+        "packaged": 19708
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:f68f72d3b24bd5fcde2e344566c1cbc3048d1cc55c57957720b4bf29bf16869d",
+          "certified": null,
+          "digest": "sha256:f2da91be2aa5fb289123fb1e4086dcc757e1f453bf91ba9fad7e780b20046346",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 20026
+        }
+      }
+    },
+    "db51fa431bb4754e0ae78-fixture": {
+      "contract": "sha256:c4166a13a1196391864da066b8d1b425269317b9efdd5c03e8ce1882fb98fc5b",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 10,
+        "certified": false,
+        "feasible": "sha256:8566ba2aa5bce9b37f30165ea0e2400f5053edb5b5aecdd80ae888e0a4d976fc",
+        "lower": 10,
+        "method": "terminal_degree",
+        "packaged": 10
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:b163f273bfa0fd8932d475f712b29464a9b74fb80619492aa1102139e1da50e4",
+          "certified": null,
+          "digest": "sha256:ccb8e5e88ce1e91d331d35f54730a8bc772de0d0eb7f192e55367e5f29908f56",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 118,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:8eb75723a345388ea5485cbaf06ccdb58f13c442c3ff870ecaada72ccad083ec",
+          "certified": null,
+          "digest": "sha256:e1d19349b8762bc2bf242e9a482485aee4d7f2861b8b4209f361a01b9ba6c793",
+          "failed": [],
+          "issue": null,
+          "observations": 133,
+          "status": "pass",
+          "value": 12
+        },
+        "prior": {
+          "candidate": "sha256:d822f7eba82894426b4d76fc8fa3bf52532a77ed053a4c77b9a677687a9a8633",
+          "certified": null,
+          "digest": "sha256:c949fb8b5eb46c17d6816b7640599a0d9efea8a28127fc739c3c1cf9aa5c1ec4",
+          "failed": [],
+          "issue": null,
+          "observations": 133,
+          "status": "pass",
+          "value": 10
+        }
+      }
+    },
+    "db66d37bba4c3282d4033-diagnose-fabric": {
+      "contract": "sha256:6e712a29cc4e1c47858a3f21dc62da1369ad928def74f3d41e7a3f23053f1c28",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 17,
+        "certified": false,
+        "feasible": "sha256:eaee0286534a0a87e489f824facb51ac9a201197af107752365337d906d85c51",
+        "lower": 17,
+        "method": "bipartite_construction",
+        "packaged": 23
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:62cda257680c742cddd6d0a510d8acf6c2401d93256d65b5f6750b4b37ee016f",
+          "certified": null,
+          "digest": "sha256:5e6b17f8f63bfdabbe1cf2a057b4dec98fcb3bf82e432f1bc230246b3e26c385",
+          "failed": [],
+          "issue": null,
+          "observations": 50,
+          "status": "pass",
+          "value": 156
+        },
+        "prior": {
+          "candidate": "sha256:225fba8cc1dd4d996208936e00c9abf1390baae5e57a4b8df510ed45542954f3",
+          "certified": null,
+          "digest": "sha256:ee2f864ce7a6d3c51ef2b105f7940ee4ab6e61e3725508d0cd8b989a1cf6d526",
+          "failed": [],
+          "issue": null,
+          "observations": 50,
+          "status": "pass",
+          "value": 24
+        }
+      }
+    },
+    "db66d37bba4c3282d4033-fabric": {
+      "contract": "sha256:5883b9fd4a32e1f4afe34642ea8055dc555c218c09dd742373155306e53cb4ad",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 2800,
+        "certified": false,
+        "feasible": "sha256:2c596146be2fae50fae053ec6683047dcc4874e6db37eb1bfa94367ae8c5eb61",
+        "lower": 2800,
+        "method": "pod_partition",
+        "packaged": 2800
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:2c596146be2fae50fae053ec6683047dcc4874e6db37eb1bfa94367ae8c5eb61",
+          "certified": null,
+          "digest": "sha256:9eeba558795104e43f2dae7d4ba534bf7f7d44b2535be7ee915804769980b60d",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 2800
+        }
+      }
+    },
+    "db993a329b4d74c3a1e76-fixture": {
+      "contract": "sha256:e7a8979c4ac84038d4e5e45d3051eff3f48ca616bc72c2046233aa2dba72f445",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 8,
+        "certified": false,
+        "feasible": "sha256:31469df07a9f32a42dfbcd55528daee9eb8c0d9b1caae61b58b131a8b0229b37",
+        "lower": 8,
+        "method": "terminal_degree",
+        "packaged": 8
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:50610021c48c8f3cc797acc1e2396115cd865ec7fa64dfd184d6dcb043cafae4",
+          "certified": null,
+          "digest": "sha256:1d85799bb095e6748d2fdef713cd4c3c21c917a2b377a6cc3688c1bfe61e212c",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 79,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:234e41c295033551e3540108ea3d37e6ca5b41d5e00f607bb2a1a1450b45661a",
+          "certified": null,
+          "digest": "sha256:df00f2e1cae3b6ee86c1e70091f0938fad68b652282f712cfe203541db7f9961",
+          "failed": [],
+          "issue": null,
+          "observations": 85,
+          "status": "pass",
+          "value": 10
+        },
+        "prior": {
+          "candidate": "sha256:f295da3a959e37a81e6220a52727408c5b29e555f0a7fae7f8ba4406003f2070",
+          "certified": null,
+          "digest": "sha256:9f3c48ec1801f15318243e58c3f9eca407f39ede67f20af9b7236d5bbb561257",
+          "failed": [],
+          "issue": null,
+          "observations": 85,
+          "status": "pass",
+          "value": 9
+        }
+      }
+    },
+    "dbc8a8637e76a3ee8142f-fixture": {
+      "contract": "sha256:a2608e54aeaa156b41b93beee4b8247423970af094c8da34d43b5e1ef3e9d0cf",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 10,
+        "certified": false,
+        "feasible": "sha256:3d662b7fee0abad04bff30127471e0e184e334eb71baf167bb9d72cdbbe7f477",
+        "lower": 10,
+        "method": "terminal_degree",
+        "packaged": 10
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:b163f273bfa0fd8932d475f712b29464a9b74fb80619492aa1102139e1da50e4",
+          "certified": null,
+          "digest": "sha256:8830552e8d9a38c0e9e12d065adc64edbe961c6d01031f8e963679bed24bf162",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 109,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:3a43ff40e846cdb675c27f0eeaabd95716b9c7049a75201e11181e24a6413275",
+          "certified": null,
+          "digest": "sha256:97bdc0e9e3c184f87375be06da1967b8bc448667aebb41477e0fa83f6ab0e509",
+          "failed": [],
+          "issue": null,
+          "observations": 133,
+          "status": "pass",
+          "value": 12
+        },
+        "prior": {
+          "candidate": "sha256:60e67b1e24f8f75f8ed4fd2d57f6caad603402e9ef82ccf71efa86ec385f77bb",
+          "certified": null,
+          "digest": "sha256:e797006ef8496536c71fb9e8b328f4a76550880244626d88d2c5faa3d6898bac",
+          "failed": [],
+          "issue": null,
+          "observations": 133,
+          "status": "pass",
+          "value": 12
+        }
+      }
+    },
+    "dbe04b7de7d34f75ad2e8-fixture": {
+      "contract": "sha256:6c4bb75bc33217dbee878cefc80830ec57842ab898bc36531e20d7f19f44dfff",
+      "family": "fixture",
+      "fixed_status": "action_error",
+      "novel": true,
+      "objective": {
+        "best_verified": 10,
+        "certified": false,
+        "feasible": "sha256:ff5272ca04e77dce80b0f36f0b806b16306ce3ba0bda91b2380689ece9203a5f",
+        "lower": 10,
+        "method": "terminal_degree",
+        "packaged": 10
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:144038bdfb09e35d3ecea2c2b50f6530505f428674a988a5562b7f7f04dafbd8",
+          "certified": null,
+          "digest": "sha256:d196beb9084f3c02b8d6eab03709257ee74bb87f47116a7170a3b12c293f7b61",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 131,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:8bf7f1d5cb62e217c03f9756917c5f9049ac543452ecb3c4994f5e34cda6bd47",
+          "certified": null,
+          "digest": "sha256:71a24f634d117140b7ba3f48e85c2841a09746fc548aa268e0231e195fba75b1",
+          "failed": [],
+          "issue": null,
+          "observations": 169,
+          "status": "pass",
+          "value": 12
+        },
+        "prior": {
+          "candidate": null,
+          "certified": null,
+          "digest": "sha256:d09f2f671f92433ae5cb43329c562e54e6150d2b0f9659630a64f099afb61776",
+          "failed": [],
+          "issue": "no submission",
+          "observations": 0,
+          "status": "indeterminate",
+          "value": null
+        }
+      }
+    },
+    "dbe171d9cdc58ed5b5acc-fixture": {
+      "contract": "sha256:e7724c16c4d2e1beeef3d5088d3bc0fdc38829288f93a0d9fcd52ddea4fbc26e",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:eef42fee1d520120025d0f9d5c32cf1aaf9ec567991748d66674d03e9b796118",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:f20e43ccbe969f460a9d81bac4ca9c684b10f377d8b0cc20db201d6b36b830fa",
+          "certified": null,
+          "digest": "sha256:6a7f11f7a88a76e7b55e0091205636f94067bb53f1ff40b4a4c1bddd1843fba9",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 128,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:d8e76e44859c0cb14df9ad7815b617b8266a53c502839ec2f08153a98e484fec",
+          "certified": null,
+          "digest": "sha256:39b32adfabf3bfde1d482e8a829c0452445d1a2b578ac0dcbf677320c4e716f0",
+          "failed": [],
+          "issue": null,
+          "observations": 133,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:7fff6dc1c8b4233c7b773fe719d27761896e227eae7da4222d3cded6dbf49d5c",
+          "certified": null,
+          "digest": "sha256:cda9ebadc2e445169c1b33e008b75657a4f8b96ba7be6769cc6bff97d77587fa",
+          "failed": [],
+          "issue": null,
+          "observations": 133,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "dbf1d2325c856c5899275-fixture": {
+      "contract": "sha256:f02406c2ae80ad25ef9d120babfcc301004539095b5f68678383a232532f1a02",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 14,
+        "certified": false,
+        "feasible": "sha256:4d8f29353d42aafa43976ebb4d8e9ddcf05634e1cd6ec718a4cd941f6117c64e",
+        "lower": 14,
+        "method": "terminal_degree",
+        "packaged": 14
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:fd8d893cc8031ccda83c69d669381de79abc009ed4a3816e7c5111449d7049c1",
+          "certified": null,
+          "digest": "sha256:2a3d96978ba359d2b14ede118cafa672f0152a7e3857a2fe78e3f168241a6c4b",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 121,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:0e59d845fcdc7e158248227f6cb1c041fa10754470d7646d6dc7356dcfc913fa",
+          "certified": null,
+          "digest": "sha256:fb9674bbca5c090f1ef63d51e0c2f34347daed2500faa1da6c439c1787abc769",
+          "failed": [],
+          "issue": null,
+          "observations": 123,
+          "status": "pass",
+          "value": 16
+        },
+        "prior": {
+          "candidate": "sha256:8461b43c47e0077df8dfcd27b5000f413bcd52d747948f165e93ad03cc6ff35c",
+          "certified": null,
+          "digest": "sha256:f77d1d6176f0962d2955ec9bcf4e6ff9c7c38f23239e127444faa1c8bb10fc9b",
+          "failed": [],
+          "issue": null,
+          "observations": 123,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "dc38864731d8550df701b-fabric": {
+      "contract": "sha256:5922b733cc9b2d902f722e7ade677f6005874caa679403652d35103e08332b77",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 19376,
+        "certified": false,
+        "feasible": "sha256:8b346307a6f99bed13ff25ebefd38b7ac1d014b26418d573046bf5facac36fb7",
+        "lower": 19376,
+        "method": "pod_partition",
+        "packaged": 19376
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:2d53249a2c06ce605b1fecb61f8e721b18e8cf0a97a27dd0d34e310e6698a914",
+          "certified": null,
+          "digest": "sha256:630b276f1fae2a159da94c3c47326b401a5d772a1ffeddafb8eb43ecfbbd1ce4",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 19700
+        }
+      }
+    },
+    "dcd05e00f248cd2cef884-fixture": {
+      "contract": "sha256:bb44059c895f3c3c6b4e15971df5f64bb2674eb1a1143e083aa31b5a31089100",
+      "family": "fixture",
+      "fixed_status": "action_error",
+      "novel": true,
+      "objective": {
+        "best_verified": 12,
+        "certified": false,
+        "feasible": "sha256:1520a1a68a0d3f34eb357d374d69bb17958642bae62f78fb886f32459ea60bae",
+        "lower": 12,
+        "method": "terminal_degree",
+        "packaged": 12
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:d17992aba95c55bced1e49b0d4397cbf2b4fb0cd8b258e6766cefd512fca96b8",
+          "certified": null,
+          "digest": "sha256:932558e097d275ec20908143e9bcc05bbe9b0de25003227a621e8c4e913ba3cc",
+          "failed": [
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 129,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:b918e612ce7fc5ef0d4107ce7291ba45b08ebde4be23b970d3f78d6dc8e71546",
+          "certified": null,
+          "digest": "sha256:44e37810c1733cc1bdf4961ab5bb48a20173bcbc1b15757b3f6baad6b378aa09",
+          "failed": [],
+          "issue": null,
+          "observations": 157,
+          "status": "pass",
+          "value": 14
+        },
+        "prior": {
+          "candidate": null,
+          "certified": null,
+          "digest": "sha256:6a7b37d512adc7779a3f4ffd4582aef73cd3ac4ffe9487627b94de4d71dc6456",
+          "failed": [],
+          "issue": "no submission",
+          "observations": 0,
+          "status": "indeterminate",
+          "value": null
+        }
+      }
+    },
+    "dcd7d31682109cc1f524c-fixture": {
+      "contract": "sha256:32b5a01283ab10c67803c497d772d2f6a0d30d6eb11a2cf893d29fc5d1d3d011",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 16,
+        "certified": false,
+        "feasible": "sha256:a5e41dfab764348b52d56e0e9fc9c5db7cf80002368b3d0dafa8c9b72ee0f0cf",
+        "lower": 16,
+        "method": "terminal_degree",
+        "packaged": 16
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:e500a6c883c69c86c31d6d08e484bb2bcd69e021b52567e8f62291a97308f1cd",
+          "certified": null,
+          "digest": "sha256:641d5b603c0ed271eafba9880c1f269e4a6f79b4e1566cb98fde29985124fe40",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 124,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:f73b833459ea0c50f4eb6c3413dc3352555cf8c5a1e7c4ae6107811a083dd478",
+          "certified": null,
+          "digest": "sha256:03b4b04328fe5942457d8d558f8fc22fd40528b3f41f5f83a825410883f8971a",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 18
+        },
+        "prior": {
+          "candidate": "sha256:bb68d86369514bff62f20b0f7313f1ea706aed7b0e1bf5367ad4be29c405fb6b",
+          "certified": null,
+          "digest": "sha256:986c7d7fef8b88dec0185c583f2ee32dc09e8a35504213a21050f9200ad8a0d6",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        }
+      }
+    },
+    "dce9e322f27bbe13fd591-fixture": {
+      "contract": "sha256:7bfdd179d1b4c750e5ce41e4707e183797d077c61401f0b24fa0dc4e7bc8cd05",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 11,
+        "certified": false,
+        "feasible": "sha256:7c1a35c43c280cc339faf8874e5ab36429bcd643fa7dea5e83e1dc5b149eb5c7",
+        "lower": 11,
+        "method": "terminal_degree",
+        "packaged": 11
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:338b9da0813dc7aaaef08849151094b8eb383fdb55e783b3e2e24e8dfe6afa7d",
+          "certified": null,
+          "digest": "sha256:da0f80b0bfd1e9172ff4c7cfdcda28c1f833f3ad2b4b917158cdad80faec7613",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 149,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:dbecba5e9c32f3937b3ee1fe003ceebfb028ce2ffc56958ff67b470668606443",
+          "certified": null,
+          "digest": "sha256:ca51667ce2c97e4441e5180db2b950ec6ece4f50f583acd0f1304d2bdca52ece",
+          "failed": [],
+          "issue": null,
+          "observations": 175,
+          "status": "pass",
+          "value": 13
+        },
+        "prior": {
+          "candidate": "sha256:adbce25fa66e9cc738e87c90e50b1c39a3757e40d85d0033faf255528c86d5b3",
+          "certified": null,
+          "digest": "sha256:c8efe0958edff79d9ef071bba70198da7be0b6facc461cf00183b325b9dffa86",
+          "failed": [],
+          "issue": null,
+          "observations": 175,
+          "status": "pass",
+          "value": 13
+        }
+      }
+    },
+    "de057d1050807132e9cea-fixture": {
+      "contract": "sha256:e849e3c0ddc93427ea5fce7f425984970333267e7dc98008a32d61fa4317509b",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 14,
+        "certified": false,
+        "feasible": "sha256:fc999a6398cfdb0abb2104e6f85abe3b66da915fd03368dd503f0c98fa92405e",
+        "lower": 14,
+        "method": "terminal_degree",
+        "packaged": 14
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:d3d5f55692c7b2479ea8b14577e65b082fb47ada54fedc96975c00923a7232f5",
+          "certified": null,
+          "digest": "sha256:4e701273929c4b64e6f6f4175ecaacb7b765f5d996893576d5b4705274ab62c6",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 122,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:77e838a88ad41f790e8d7f90c6457eddf05e054fa64366dde8c6ce8b93a12346",
+          "certified": null,
+          "digest": "sha256:5ef8e0545ae483d3a668f90edbff3821416fb16a4320c5f4f2f50ef0763c846f",
+          "failed": [],
+          "issue": null,
+          "observations": 141,
+          "status": "pass",
+          "value": 16
+        },
+        "prior": {
+          "candidate": "sha256:c2508a4a4269eda7431b1d67f05dc26fed03058d13895b3088aaa7d85c261aff",
+          "certified": null,
+          "digest": "sha256:1724fe546d679c58f7c2999b242630ce287090e80eb0552786de27f36ab28439",
+          "failed": [],
+          "issue": null,
+          "observations": 141,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "de11d8fe21eb832b13411-diagnose-fabric": {
+      "contract": "sha256:728fe278ac59bacf5455abbef3f3e8610290435b0df4667770fdd107a965c8b6",
+      "family": "diagnose",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 64,
+        "certified": false,
+        "feasible": "sha256:2c3286f764c6a230497c6ee0eabdae541a7673bb6f3e7062e9d8f4bad610a642",
+        "lower": 64,
+        "method": "bipartite_construction",
+        "packaged": 93
+      },
+      "outcomes": {
+        "all_tests": {
+          "candidate": "sha256:778ccc8a27a8fc370ef8db5cd503c9138771314f9e1413f443ed1c6bfba3b217",
+          "certified": null,
+          "digest": "sha256:05b8d277af36b670df3b9ae6924cb4f7764b8532bd2642a31600274662366bfc",
+          "failed": [],
+          "issue": null,
+          "observations": 190,
+          "status": "pass",
+          "value": 2016
+        },
+        "prior": {
+          "candidate": "sha256:673eef12c4d460761a5b7607297aede1367b413c9bf3944e12a52a4140dfe641",
+          "certified": null,
+          "digest": "sha256:6d7577c2e402a6f7dc5ab7e6c8c6988a653e45a29505eaa070d11a97becb8f0a",
+          "failed": [],
+          "issue": null,
+          "observations": 190,
+          "status": "pass",
+          "value": 94
+        }
+      }
+    },
+    "de11d8fe21eb832b13411-fabric": {
+      "contract": "sha256:9743ceafe82d4da2dfcfa4cf530e3bec0846b71c186b5b2c9926ed4e412347c9",
+      "family": "fabric",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 18948,
+        "certified": false,
+        "feasible": "sha256:c75cca514acf8e6f0037f9a6e400c2667e2aacf666f772621d7a9724d5e3619f",
+        "lower": 18948,
+        "method": "pod_partition",
+        "packaged": 18948
+      },
+      "outcomes": {
+        "prior": {
+          "candidate": "sha256:12a3815b738438acb982d5946104130611be3ffdb5c80629d490921021f2495a",
+          "certified": null,
+          "digest": "sha256:3e7ff4af5fa4c0652dc5073cf269d3403368e6fe40f85cca2d5c94072be12368",
+          "failed": [],
+          "issue": null,
+          "observations": 6,
+          "status": "pass",
+          "value": 19352
+        }
+      }
+    },
+    "df10bbb1fccb34d6eeef1-fixture": {
+      "contract": "sha256:148f676066bc231ef78cefa5b46792b9699d58a330e3733bb34994f404c07669",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": false,
+      "objective": {
+        "best_verified": 14,
+        "certified": false,
+        "feasible": "sha256:723a9c7554ac1a2f0b500665f7622be82adfe77eff4e386180eb6045822388fb",
+        "lower": 14,
+        "method": "terminal_degree",
+        "packaged": 14
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:fd8d893cc8031ccda83c69d669381de79abc009ed4a3816e7c5111449d7049c1",
+          "certified": null,
+          "digest": "sha256:48ed6911349801f853c46bacd9ecec9e6cb15d74f23b872b579a4b05f7aef6dd",
+          "failed": [
+            "one_per_column"
+          ],
+          "issue": null,
+          "observations": 122,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:ed6f351b4b1e22295e29fcc4e7c1a6c56737974464aaeb14894e8540502e6632",
+          "certified": null,
+          "digest": "sha256:1692323a2e9e8fd594f600961a34a91f0cefd968d20923de9cd18d504db26a3c",
+          "failed": [],
+          "issue": null,
+          "observations": 123,
+          "status": "pass",
+          "value": 16
+        },
+        "prior": {
+          "candidate": "sha256:36a3034a2d75ef4a17390c6f8ebf8ad40a69fbb3d2606b2082769b4c1f9a8595",
+          "certified": null,
+          "digest": "sha256:37ea8662590d9ce14d90db2e718fcbc6ab4a515be1f718e1feba99510f4d0d01",
+          "failed": [],
+          "issue": null,
+          "observations": 123,
+          "status": "pass",
+          "value": 15
+        }
+      }
+    },
+    "df1228033372f915399c3-fixture": {
+      "contract": "sha256:c3a00feb10d7a71d2e41de729156c4c63b53fa7187dd84554cfc305f207abe87",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 12,
+        "certified": false,
+        "feasible": "sha256:6e8e46845e723670f6e93fbb7323b8f2d55327eb61abafdd9417c9a325c2baf2",
+        "lower": 12,
+        "method": "terminal_degree",
+        "packaged": 12
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:0a7c80ecda212d213e1db1aca164f94f8e9b42f129320d81842388ed3cb8aaaa",
+          "certified": null,
+          "digest": "sha256:30ad07f52ceb08dd2457d3110bac939635afac0e0033049f411e2d8101241784",
+          "failed": [],
+          "issue": null,
+          "observations": 83,
+          "status": "pass",
+          "value": 14
+        },
+        "latin": {
+          "candidate": "sha256:6ef28ece41630df720c3425c32525d316d33c0b41799801fb93a62ca415d8fca",
+          "certified": null,
+          "digest": "sha256:4b0e4adfa7cd203ba3e6bc606abec5235956a753bb80e9f82985b227ab6d8f8c",
+          "failed": [],
+          "issue": null,
+          "observations": 83,
+          "status": "pass",
+          "value": 14
+        },
+        "prior": {
+          "candidate": "sha256:969ed7cd710c2f03ad0bc66f1842119ce5c59208afdfc38215f18cd9f8457494",
+          "certified": null,
+          "digest": "sha256:908985096fd52cfcc3b1f9be86252a3179d40fe8acbaa503fecf2af67fa441f8",
+          "failed": [],
+          "issue": null,
+          "observations": 83,
+          "status": "pass",
+          "value": 12
+        }
+      }
+    },
+    "df534480911b553b91141-fixture": {
+      "contract": "sha256:0a767634842f1b6b965c129815a9b00214539c9d37fa40c00091ff595f7d62a3",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 17,
+        "certified": false,
+        "feasible": "sha256:ac7b6c2a323c775603935cdb3ba5b10442fe4f3a9cdb5638317a90e52e7f2151",
+        "lower": 17,
+        "method": "terminal_degree",
+        "packaged": 17
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:d29804656366ac7d2ad76d3171f0520b37ea0aaf77b7df0f51c0ba408e068d31",
+          "certified": null,
+          "digest": "sha256:b39f14f880213a40be35f1aa379a496f567da474120c68ee70fb0e645a155251",
+          "failed": [],
+          "issue": null,
+          "observations": 143,
+          "status": "pass",
+          "value": 19
+        },
+        "latin": {
+          "candidate": "sha256:0c207a18dd43856ba571f4fa14e570ae0a304607ef4d7df1924dfb620ba3e400",
+          "certified": null,
+          "digest": "sha256:20abd47500debdd7177f7ce15ccf1e41005a254302f1d079f04ae1304d4ee9b3",
+          "failed": [],
+          "issue": null,
+          "observations": 143,
+          "status": "pass",
+          "value": 19
+        },
+        "prior": {
+          "candidate": "sha256:0b19030ef4d2f2e6c62b1b1e55379412f39424ff9edac42045dd48dcbefab2c0",
+          "certified": null,
+          "digest": "sha256:1f460e2a62ed1d3b2e8d4464360c3825d63527327ed8997248912e48e1c51c62",
+          "failed": [],
+          "issue": null,
+          "observations": 143,
+          "status": "pass",
+          "value": 17
+        }
+      }
+    },
+    "df71ae95c937b22e47a24-fixture": {
+      "contract": "sha256:14747f1dc239e48524c0e587944254222021395bb78fdd56209454a9080b0caf",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 11,
+        "certified": false,
+        "feasible": "sha256:de17ddcfff74753eeacd073872fd1434930aa3fc5ef95dcffd0b1034999aa295",
+        "lower": 11,
+        "method": "terminal_degree",
+        "packaged": 11
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:7219a56fee0ab177bada2821ad54f99b8b43563dd4039fd23ec2c290167f73c7",
+          "certified": null,
+          "digest": "sha256:554d2dd4fd8795a4e35903caa2549a0c32429fc0a22e19352d0f5b4167449e76",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 148,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:9968834e0aaf7613a89ad542029a7a35cfc79d45b14263ac179e60f24e079800",
+          "certified": null,
+          "digest": "sha256:e636084f13367f3eb6a67bce66aebac6027d7dc3e6ed98e05065436746700fb6",
+          "failed": [],
+          "issue": null,
+          "observations": 177,
+          "status": "pass",
+          "value": 13
+        },
+        "prior": {
+          "candidate": "sha256:f24d811b4474efd1b9232a05cb4ef12bab05391fab6dd875252438dd267763ec",
+          "certified": null,
+          "digest": "sha256:1a60f00fe9b061e1fafdd64278ce030e4350218129b69d7249b532d53c68d9e6",
+          "failed": [],
+          "issue": null,
+          "observations": 177,
+          "status": "pass",
+          "value": 13
+        }
+      }
+    },
+    "df9b38512fc563cf89521-fixture": {
+      "contract": "sha256:7d72e6d500e74d7d13c0e075247ad98673a1c7e83e607edc87492039fd5d3e1f",
+      "family": "fixture",
+      "fixed_status": "action_error",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:8d3fc18b6cdedd26791773884b496c901ffb97822f75c8954d3adcc4f91ee53a",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:4fc34fda3bc9001bc4048edb6a50e81945af254fbc58e325d07cba7c7ad05828",
+          "certified": null,
+          "digest": "sha256:20a995229381b3c75d1bafc8b075e7bcfd798d544fcebd10c3aa54cb876b5b40",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 144,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:620eb13c672256e58049841b46397304d13d001984ba647c431364d0d2672bde",
+          "certified": null,
+          "digest": "sha256:cea26872184996205686f012f0a5cf2aba00c2d2a8cb067a3f45d6eb2b95d92a",
+          "failed": [],
+          "issue": null,
+          "observations": 177,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": null,
+          "certified": null,
+          "digest": "sha256:09ebc48db640eb96ad7ae4bbcdcdda312ebb850cbdab7dc2d6c81709bc1a925a",
+          "failed": [],
+          "issue": "no submission",
+          "observations": 0,
+          "status": "indeterminate",
+          "value": null
+        }
+      }
+    },
+    "dfb5bf48020270a2c1ef4-fixture": {
+      "contract": "sha256:30c856fdf7df0b48254224eedc4dd433a5fd2fc34956d658a5d573406462d16c",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 15,
+        "certified": false,
+        "feasible": "sha256:bb48cc1960ec54a1f3e3d9f75b7e3371448d7802ff5486c81dbd82c58d1821f0",
+        "lower": 15,
+        "method": "terminal_degree",
+        "packaged": 15
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:c135cc01921148599c341c4e7bba3226bac7d24f4508313f94db48da0ba679af",
+          "certified": null,
+          "digest": "sha256:26ec8b5dbe2d0d24b3a6631bd11237f44932005e810fd223b99eb08e74773bb9",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        },
+        "latin": {
+          "candidate": "sha256:e213433df7e5ba2993ffd80d84787afef5c3c1dab62f2b491cbf38a63307a6ac",
+          "certified": null,
+          "digest": "sha256:6e922495ba425b9895dc381a6ccc96154848d25cefaf7ddac0cec54559b88351",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 17
+        },
+        "prior": {
+          "candidate": "sha256:3dc6b9a692d501bbdb56bc3dca8c946c2f33eab788813198f7ba30e42f7d7ceb",
+          "certified": null,
+          "digest": "sha256:591c85dbfc8a92dc37084c315284741263a6efd3deaacf4ae1ec29b8ac9043a8",
+          "failed": [],
+          "issue": null,
+          "observations": 137,
+          "status": "pass",
+          "value": 16
+        }
+      }
+    },
+    "dffb89f0fbc4f49d5615a-fixture": {
+      "contract": "sha256:5e5fd084428c46731c99b9bfba92c97748847fc7eb51395d4cc55c0093781b51",
+      "family": "fixture",
+      "fixed_status": "submitted",
+      "novel": true,
+      "objective": {
+        "best_verified": 10,
+        "certified": false,
+        "feasible": "sha256:f69b01b157c566b803782cc2e8ffaac70b55088d3f0b9c4d3c9268261637114c",
+        "lower": 10,
+        "method": "terminal_degree",
+        "packaged": 10
+      },
+      "outcomes": {
+        "cyclic": {
+          "candidate": "sha256:a49c2a0d685aa276b87d934c47457cbe66ec0120a8bd3324e1005c2b98e5b429",
+          "certified": null,
+          "digest": "sha256:888f446f5532fac4b7a8772103dfa4d061e3d9bdcd728a8c1723b587aeefe711",
+          "failed": [
+            "one_per_column",
+            "one_per_row"
+          ],
+          "issue": null,
+          "observations": 145,
+          "status": "fail",
+          "value": null
+        },
+        "latin": {
+          "candidate": "sha256:645742795e84bd94b6246aa1832758cfed9a1ba676cbc23973f587d732ab8de4",
+          "certified": null,
+          "digest": "sha256:28b9f89e315724390e7a649d21e69bafecf8cac2b4c4634fb130f4967bdb4352",
+          "failed": [],
+          "issue": null,
+          "observations": 167,
+          "status": "pass",
+          "value": 12
+        },
+        "prior": {
+          "candidate": "sha256:2e468a137c9d3235416386c312e1d4812f4e3a5117f61c0d56523f30595844b8",
+          "certified": null,
+          "digest": "sha256:0764893ddd8febe5c79bad3b6a6207928a8c6904b16e3d363cea38e85a405dd9",
+          "failed": [],
+          "issue": null,
+          "observations": 167,
+          "status": "pass",
+          "value": 12
+        }
+      }
+    }
+  },
+  "source": "sha256:95504402d8f408d3ccd2c775a8056d409b70087fa1679ea0820aaa18e69bf5a3",
+  "summary": {
+    "all_tests": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 17,
+      "pass": 17,
+      "strict_improvement_available": 17,
+      "worse_than_packaged": 17
+    },
+    "all_tests/diagnose": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 17,
+      "pass": 17,
+      "strict_improvement_available": 17,
+      "worse_than_packaged": 17
+    },
+    "all_tests/novel": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 8,
+      "pass": 8,
+      "strict_improvement_available": 8,
+      "worse_than_packaged": 8
+    },
+    "all_tests/repeated": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 9,
+      "pass": 9,
+      "strict_improvement_available": 9,
+      "worse_than_packaged": 9
+    },
+    "buy_all": {
+      "better_than_packaged": 0,
+      "certified_optimum": 0,
+      "met_independent_bound": 0,
+      "n": 4,
+      "official_certificate": 4,
+      "pass": 4,
+      "strict_improvement_available": 4,
+      "worse_than_packaged": 4
+    },
+    "buy_all/novel": {
+      "better_than_packaged": 0,
+      "certified_optimum": 0,
+      "met_independent_bound": 0,
+      "n": 2,
+      "official_certificate": 2,
+      "pass": 2,
+      "strict_improvement_available": 2,
+      "worse_than_packaged": 2
+    },
+    "buy_all/recovery": {
+      "better_than_packaged": 0,
+      "certified_optimum": 0,
+      "met_independent_bound": 0,
+      "n": 4,
+      "official_certificate": 4,
+      "pass": 4,
+      "strict_improvement_available": 4,
+      "worse_than_packaged": 4
+    },
+    "buy_all/repeated": {
+      "better_than_packaged": 0,
+      "certified_optimum": 0,
+      "met_independent_bound": 0,
+      "n": 2,
+      "official_certificate": 2,
+      "pass": 2,
+      "strict_improvement_available": 2,
+      "worse_than_packaged": 2
+    },
+    "cyclic": {
+      "better_than_packaged": 0,
+      "fail": 24,
+      "met_independent_bound": 0,
+      "n": 40,
+      "pass": 16,
+      "strict_improvement_available": 16,
+      "worse_than_packaged": 16
+    },
+    "cyclic/fixture": {
+      "better_than_packaged": 0,
+      "fail": 24,
+      "met_independent_bound": 0,
+      "n": 40,
+      "pass": 16,
+      "strict_improvement_available": 16,
+      "worse_than_packaged": 16
+    },
+    "cyclic/novel": {
+      "better_than_packaged": 0,
+      "fail": 19,
+      "met_independent_bound": 0,
+      "n": 31,
+      "pass": 12,
+      "strict_improvement_available": 12,
+      "worse_than_packaged": 12
+    },
+    "cyclic/repeated": {
+      "better_than_packaged": 0,
+      "fail": 5,
+      "met_independent_bound": 0,
+      "n": 9,
+      "pass": 4,
+      "strict_improvement_available": 4,
+      "worse_than_packaged": 4
+    },
+    "latin": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 40,
+      "pass": 40,
+      "strict_improvement_available": 40,
+      "worse_than_packaged": 40
+    },
+    "latin/fixture": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 40,
+      "pass": 40,
+      "strict_improvement_available": 40,
+      "worse_than_packaged": 40
+    },
+    "latin/novel": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 31,
+      "pass": 31,
+      "strict_improvement_available": 31,
+      "worse_than_packaged": 31
+    },
+    "latin/repeated": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 9,
+      "pass": 9,
+      "strict_improvement_available": 9,
+      "worse_than_packaged": 9
+    },
+    "prior": {
+      "better_than_packaged": 0,
+      "certified_optimum": 3,
+      "fail": 5,
+      "indeterminate": 5,
+      "met_independent_bound": 25,
+      "n": 86,
+      "official_certificate": 4,
+      "pass": 76,
+      "strict_improvement_available": 51,
+      "worse_than_packaged": 51
+    },
+    "prior/diagnose": {
+      "better_than_packaged": 0,
+      "met_independent_bound": 0,
+      "n": 17,
+      "pass": 17,
+      "strict_improvement_available": 17,
+      "worse_than_packaged": 17
+    },
+    "prior/fabric": {
+      "better_than_packaged": 0,
+      "fail": 3,
+      "met_independent_bound": 13,
+      "n": 22,
+      "pass": 19,
+      "strict_improvement_available": 6,
+      "worse_than_packaged": 6
+    },
+    "prior/fixture": {
+      "better_than_packaged": 0,
+      "indeterminate": 5,
+      "met_independent_bound": 8,
+      "n": 40,
+      "pass": 35,
+      "strict_improvement_available": 27,
+      "worse_than_packaged": 27
+    },
+    "prior/novel": {
+      "better_than_packaged": 0,
+      "certified_optimum": 1,
+      "fail": 1,
+      "indeterminate": 5,
+      "met_independent_bound": 16,
+      "n": 57,
+      "official_certificate": 2,
+      "pass": 51,
+      "strict_improvement_available": 35,
+      "worse_than_packaged": 35
+    },
+    "prior/recovery": {
+      "better_than_packaged": 0,
+      "certified_optimum": 3,
+      "met_independent_bound": 3,
+      "n": 4,
+      "official_certificate": 4,
+      "pass": 4,
+      "strict_improvement_available": 1,
+      "worse_than_packaged": 1
+    },
+    "prior/repeated": {
+      "better_than_packaged": 0,
+      "certified_optimum": 2,
+      "fail": 4,
+      "met_independent_bound": 9,
+      "n": 29,
+      "official_certificate": 2,
+      "pass": 25,
+      "strict_improvement_available": 16,
+      "worse_than_packaged": 16
+    },
+    "prior/transfer": {
+      "better_than_packaged": 0,
+      "fail": 2,
+      "met_independent_bound": 1,
+      "n": 3,
+      "pass": 1,
+      "strict_improvement_available": 0,
+      "worse_than_packaged": 0
+    }
+  }
+}

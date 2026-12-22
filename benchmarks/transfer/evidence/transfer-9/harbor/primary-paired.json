@@ -1,0 +1,33 @@
+{
+  "classes": 8,
+  "counts": {
+    "direct": {
+      "fail": 2,
+      "pass": 6
+    },
+    "nop": {
+      "indeterminate": 8
+    },
+    "oracle": {
+      "pass": 8
+    },
+    "program": {
+      "fail": 1,
+      "indeterminate": 1,
+      "pass": 6
+    }
+  },
+  "format": "texsys.paired.harbor/1",
+  "receipts": {
+    "direct": "sha256:0601126960cf5351771bd108d68cf963d04922896250247095b1a36d7a89dd61",
+    "program": "sha256:f43f4f6ba12a50c7443f02dcd8908cddb6a688335307e56c74ed9bd4310a59cb"
+  },
+  "rewards": {
+    "direct": 6,
+    "nop": 0,
+    "oracle": 8,
+    "program": 6
+  },
+  "track": "primary",
+  "trials": 32
+}

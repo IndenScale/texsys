@@ -1,0 +1,506 @@
+{
+  "conditional_tasks": 2,
+  "counts": {
+    "conditional": 1,
+    "partial": 9,
+    "unavailable": 2
+  },
+  "format": "texsys.transfer.audit/1",
+  "frozen": "sha256:6562dbcc92faa95df99bece8a27b8c9986c92ab76f04da16f0dd8d25c48e36cd",
+  "material_s": 0.001172,
+  "product_releases": 0,
+  "products": 0,
+  "proposals": "sha256:cd008b2f2bf11ff9aa911add224517d910fd52bd5d31c634c38d6cf27e46ee71",
+  "python": "3.12.16",
+  "selected": "external",
+  "semantic_digest": "sha256:504021dac29c219454b008b20fb89bbf41066764a4a00d473e9d25e5ca03e828",
+  "subjects": {
+    "D01": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 86992,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "UF HiPerGator",
+      "locate_ms": 443.8,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                2,
+                200
+              ],
+              "per": [
+                8,
+                3
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                2,
+                45
+              ],
+              "per": [
+                8,
+                8
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 69.0913,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 69.3159,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D02": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 51014,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Clemson Palmetto",
+      "locate_ms": 602.1,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 32.3335,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 32.5745,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D03": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 52135,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "LCRC Improv",
+      "locate_ms": 565.8,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "invalid"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 12.4512,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 12.6405,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D04": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 78075,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "LuxProvide MeluXina",
+      "locate_ms": 509.2,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                27,
+                200
+              ],
+              "per": [
+                27,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 26.8707,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 27.0391,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D05": {
+      "blockers": [],
+      "bytes": 133605,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "extension_ms": 13.9667,
+      "extensions": {
+        "fabric-01": "diagnose"
+      },
+      "format": "html",
+      "label": "ARCHER2 GPU",
+      "locate_ms": 399.0,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                2,
+                4
+              ],
+              "per": [
+                2,
+                4
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          }
+        ],
+        "grade": "conditional",
+        "status": "ok"
+      },
+      "qa": {
+        "diagnose-fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 6,
+            "metric": "probes",
+            "ratio": 0.3,
+            "value": 20
+          },
+          "alternative": {
+            "available": 20,
+            "probes": 20,
+            "states": 10
+          },
+          "bound": {
+            "lower_bound": 6,
+            "metric": "probes",
+            "ratio": 0.85714286,
+            "value": 7
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 20,
+            "probes": 7,
+            "states": 10
+          },
+          "samples": 57
+        },
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.09517974,
+            "value": 2448
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2448,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 24
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.24893162,
+            "value": 936
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 36,
+            "cost_index": 936,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 9
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 17.7618,
+      "read_ms": 51.4756,
+      "solve_ms": 0.193,
+      "split": "external",
+      "stage": "conditional",
+      "tasks": {
+        "diagnose-fabric-01": "sha256:bbe4e5f3ef633ee0b46425ad01c2d682b1fd990dccabfb61f0ae839f906ac2bd",
+        "fabric-01": "sha256:f8c82125ff955effe584e50f9ea2f162d9844ba24d8a12f2b4f0254c6df42c0a"
+      },
+      "wall_ms": 71.373,
+      "warnings": [
+        "conditional_inventory_only",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D06": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 1021959,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Stanford Sherlock",
+      "locate_ms": 286.5,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 26.3252,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 26.4947,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D07": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 27419,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Sheffield Stanage",
+      "locate_ms": 355.8,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                7,
+                13
+              ],
+              "per": [
+                8,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_per_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                10,
+                6
+              ],
+              "per": [
+                11,
+                2
+              ],
+              "total": null
+            },
+            "result": "unsupported_per_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                13,
+                4
+              ],
+              "per": [
+                14,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_per_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 16.3398,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 16.5012,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D08": {
+      "blockers": [
+        "retrieval_failed: 403 text/html; charset=UTF-8"
+      ],
+      "format": "html",
+      "label": "Princeton Della",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.0,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "unavailable",
+      "tasks": {},
+      "wall_ms": 0.0,
+      "warnings": []
+    },
+    "D09": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 196080,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Yale Grace",
+      "locate_ms": 430.3,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 162.8022,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 163.015,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D10": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 250526,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "NeSI Mahuika",
+      "locate_ms": 248.6,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 36.5049,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 36.6566,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D11": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 146539,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "TACC Frontera",
+      "locate_ms": 296.5,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                6,
+                90
+              ],
+              "per": [
+                7,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 37.7706,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 37.9249,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "D12": {
+      "blockers": [
+        "retrieval_failed: 000 "
+      ],
+      "format": "html",
+      "label": "Purdue Anvil",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.0,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "unavailable",
+      "tasks": {},
+      "wall_ms": 0.0,
+      "warnings": []
+    }
+  },
+  "tasks": 0,
+  "wall_s": 0.49794
+}

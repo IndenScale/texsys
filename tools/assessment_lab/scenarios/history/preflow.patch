@@ -1,0 +1,28 @@
+--- preflow/instruments.py
++++ fixed/instruments.py
+@@ -134,17 +134,20 @@
+     supplied = min(power, upper[support])
+     used = [0, 0, 0]
+     used[support] = supplied
++    # Fixed integer vertices and edge order. Push/relabel can return different optimal branch
++    # flows when a bucket contains several equal-height vertices with salted string identities.
+     network = nx.DiGraph()
++    network.add_nodes_from(range(8))
+     for i, need in enumerate(demand):
+-      network.add_edge("in", i, capacity=need)
++      network.add_edge(6, i, capacity=need)
+       for j in (i, (i + 1) % 3):
+         if j != lost:
+-          network.add_edge(i, "ABC"[j], capacity=need)
++          network.add_edge(i, 3 + j, capacity=need)
+     for j, z in enumerate(zones):
+       if j != lost:
+-        network.add_edge("ABC"[j], "out", capacity=z - used[j])
+-    total, arcs = nx.maximum_flow(network, "in", "out", flow_func=nx.algorithms.flow.preflow_push)
+-    firm = [[arcs[i].get(z, 0) for z in "ABC"] for i in range(3)]
++        network.add_edge(3 + j, 7, capacity=z - used[j])
++    total, arcs = nx.maximum_flow(network, 6, 7, flow_func=nx.algorithms.flow.dinitz)
++    firm = [[arcs[i].get(3 + j, 0) for j in range(3)] for i in range(3)]
+     unmet = [need - sum(row) for need, row in zip(demand, firm, strict=True)]
+     for j in range(3):
+       used[j] += sum(row[j] for row in firm)

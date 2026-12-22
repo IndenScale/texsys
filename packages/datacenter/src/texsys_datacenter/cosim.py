@@ -100,6 +100,9 @@ class AidcPlantConfig:
   chiller_liberty: LibertyTable | None = None
   cdu_liberty: LibertyTable | None = None
   supervisory_mpc: MpcSpec | None = None
+  # A declared chiller operating point opts into paired, strict performance curves.
+  # Legacy reference studies retain their original lumped-loop approximation.
+  chiller_curve_inputs: dict[str, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -365,6 +368,21 @@ def _chiller_availability_at(t: float, sc: DynamicScenario) -> tuple[float, str]
   return min(1.0, ramp_elapsed / sc.chiller_ramp_s), "chiller-ramping"
 
 
+def pump_basis_issue(table: LibertyTable, point) -> str | None:
+  """Keep raw table points for audit, including contradictions with the declared ceiling."""
+  limit = table.operating_envelope.get("dual_pump_max_kw")
+  if limit is None:
+    return None
+  power = point.outputs.get("pump_power_kw")
+  if not power or not isinstance(limit, (float, int)) or not math.isfinite(limit) or limit <= 0:
+    return "missing-pump-power-basis"
+  if power["value"] > limit:
+    return "dual-pump-envelope-conflict"
+  if power["upper"] > limit:
+    return "dual-pump-uncertainty-crosses-limit"
+  return None
+
+
 def run_aidc_cosim_scenario(
   plant: AidcPlantConfig,
   scenario: DynamicScenario,
@@ -383,9 +401,32 @@ def run_aidc_cosim_scenario(
       "reason": "invalid-or-incomplete-plant-or-scenario-inputs",
     }
 
-  # Validate Liberty tables if bound at nominal operating point.
+  # Evaluate available capacity at full load. The FWS tank and CHW outlet are
+  # distinct temperatures. Neither the reference COP nor any mixing bonus is
+  # credited against the thermal balance.
   liberty_notes: list[str] = []
-  if plant.chiller_liberty is not None:
+  strict_curves = plant.chiller_curve_inputs is not None
+  curve_evidence: dict[str, Any] = {}
+  chiller_kw = plant.chiller_unit_kw
+  if strict_curves:
+    if plant.chiller_liberty is None or plant.cdu_liberty is None:
+      return {"scenario": scenario.name, "status": "indeterminate", "reason": "paired-liberty-tables-required"}
+    ev = plant.chiller_liberty.evaluate({**plant.chiller_curve_inputs, "load_fraction": 1.0})
+    curve_evidence["chiller"] = ev.as_dict()
+    if ev.status == "indeterminate":
+      return {
+        "scenario": scenario.name, "status": "indeterminate",
+        "reason": f"chiller-liberty-out-of-envelope:{ev.reason}",
+        "liberty_evaluation": ev.as_dict(), "curve_evidence": curve_evidence,
+      }
+    if "capacity_factor" in ev.outputs:
+      chiller_kw *= ev.value("capacity_factor")
+    else:
+      chiller_kw = min(chiller_kw, ev.value("cooling_capacity_kw"))
+    curve_evidence["available_chiller_unit_kw"] = chiller_kw
+    liberty_notes.append(f"chiller-liberty:{ev.model}({ev.status})")
+    liberty_notes.append(f"cdu-liberty:{plant.cdu_liberty.model}({plant.cdu_liberty.state})")
+  elif plant.chiller_liberty is not None:
     chw_query_c = min(plant.fws_supply_setpoint_c, plant.chiller_liberty.axes[2].maximum)
     ev = plant.chiller_liberty.evaluate({
       "load_fraction": max(0.25, min(1.0, scenario.initial_load_fraction)),
@@ -427,7 +468,7 @@ def run_aidc_cosim_scenario(
 
   staging = StagingStateMachine(
     plant.chiller_staging,
-    initial_active=max(1, min(plant.chiller_count, math.ceil(q_it0 / max(1.0, 0.75 * plant.chiller_unit_kw)))),
+    initial_active=max(1, min(plant.chiller_count, math.ceil(q_it0 / max(1.0, 0.75 * chiller_kw)))),
   )
   outage_fsm_spec = build_outage_recovery_fsm(scenario, tsrc_provenance=tsrc_provenance)
   outage_fsm_report = verify_fsm(outage_fsm_spec)
@@ -525,7 +566,46 @@ def run_aidc_cosim_scenario(
           q_cdu_each.append(0.0)
           continue
         approach = c.approach_k
-        if plant.cdu_liberty is not None:
+        cooling_limit_kw = c.rated_kw
+        if strict_curves and plant.cdu_liberty is not None:
+          # The valve requests u * rated_kw. Its normalized cooling duty is the
+          # curve input; pump mass flow remains independent in the HX equation.
+          ev_c = plant.cdu_liberty.evaluate({"load_fraction": u, "fws_supply_c": t_buf})
+          if ev_c.status == "indeterminate":
+            # A missing/out-of-domain starting point has no solution. A verified
+            # in-domain trajectory that already left the declared equipment
+            # operating range has failed ride-through, without extrapolating HX duty.
+            fws_range = plant.cdu_liberty.operating_envelope.get("fws_supply_range_c")
+            left_fws_range = (
+              t > 0 and isinstance(fws_range, list) and len(fws_range) == 2
+              and fws_range[0] <= plant.fws_supply_setpoint_c <= fws_range[1]
+              and not fws_range[0] <= t_buf <= fws_range[1]
+            )
+            exceeded = (
+              first_rack_exceed_s is not None or first_tcs_exceed_s is not None
+              or t_rack > plant.max_rack_c or t_tcs > plant.max_tcs_supply_c or left_fws_range
+            )
+            return {
+              "scenario": scenario.name, "status": "fail" if exceeded else "indeterminate",
+              "reason": f"cdu-liberty-out-of-envelope:{c.cdu_id}@{t}s:{ev_c.reason}",
+              "liberty_evaluation": ev_c.as_dict(),
+              "curve_evidence": {**curve_evidence, "rejected_cdu": ev_c.as_dict()},
+              "thermal_limits": {
+                "first_rack_exceed_s": first_rack_exceed_s, "first_tcs_exceed_s": first_tcs_exceed_s,
+                "rack_c": t_rack, "tcs_supply_c": t_tcs, "buffer_c": t_buf,
+                "first_fws_envelope_exit_s": t if left_fws_range else None,
+              },
+            }
+          issue = pump_basis_issue(plant.cdu_liberty, ev_c)
+          if issue:
+            return {"scenario": scenario.name, "status": "indeterminate", "reason": f"{issue}:{c.cdu_id}@{t}s",
+                    "curve_evidence": {**curve_evidence, "rejected_cdu": ev_c.as_dict()}}
+          if "cdu" not in curve_evidence:
+            curve_evidence["cdu"] = ev_c.as_dict()
+            curve_evidence["first_cdu_id"] = c.cdu_id
+          approach = ev_c.value("approach_k")
+          cooling_limit_kw = min(c.rated_kw, ev_c.value("max_cooling_kw"))
+        elif plant.cdu_liberty is not None:
           lf = max(0.2, min(1.0, m_dot / max(1e-3, c.rated_flow_kg_s)))
           ev_c = plant.cdu_liberty.evaluate(
             {"load_fraction": lf, "fws_supply_c": max(18.0, min(30.0, t_buf))},
@@ -542,7 +622,7 @@ def run_aidc_cosim_scenario(
         flow_ratio = min(1.25, m_dot / max(1e-3, c.rated_flow_kg_s))
         hx_ceiling_kw = (c.rated_kw / 4.5) * flow_ratio * driving_dt
         valve_cmd_kw = c.rated_kw * max(0.0, min(1.0, u))
-        q_i = min(c.rated_kw, valve_cmd_kw, hx_ceiling_kw)
+        q_i = min(cooling_limit_kw, valve_cmd_kw, hx_ceiling_kw)
         if c.cdu_id in native_fmus:
           fmu = native_fmus[c.cdu_id]
           fmu.set_inputs({"t_in_c": t_buf + approach, "q_kw": q_i})
@@ -560,8 +640,8 @@ def run_aidc_cosim_scenario(
 
       # Chiller staging + capacity with utility outage / restart availability
       avail_chillers = plant.chiller_count if chiller_avail > 0.0 else 0
-      staged = staging.step(t, q_cdu_total, plant.chiller_unit_kw, available_units=avail_chillers)
-      q_chiller_max = staged * plant.chiller_unit_kw * chiller_avail
+      staged = staging.step(t, q_cdu_total, chiller_kw, available_units=avail_chillers)
+      q_chiller_max = staged * chiller_kw * chiller_avail
       # Proportional chiller capacity regulation to hold FWS buffer tank at (optionally MPC-supervised) setpoint
       q_chiller = min(q_chiller_max, max(0.0, 280.0 * (t_buf - active_fws_setpoint_c) + 0.85 * q_cdu_total * chiller_avail))
 
@@ -720,6 +800,7 @@ def run_aidc_cosim_scenario(
       "total_buffer_volume_m3": round(buf_vol, 3),
     },
     "liberty_notes": liberty_notes,
+    **({"curve_evidence": curve_evidence} if strict_curves else {}),
     "native_fmus_used": sorted(native_fmus),
     "trajectories": {
       "times_s": times_s[::5],
@@ -737,6 +818,7 @@ def run_aidc_cosim_scenario(
     "scenario": scenario.name,
     "status": status,
     "thermal_limits": summary["thermal_limits"],
+    **({"curve_evidence": curve_evidence} if strict_curves else {}),
     "failures": failures,
   })
   return summary
@@ -818,19 +900,17 @@ def load_official_pdk_liberties(
   repo_root: Path,
   overrides: dict[str, str | Path] | None = None,
 ) -> dict[str, LibertyTable]:
-  """Load calibrated reference Liberty tables from official or vendor PDK library modules."""
-  paths: dict[str, Path] = {
-    "cdu": repo_root / "packages/hvac-equipment/src/library/modules/coolant-distribution-unit",
-    "chiller": repo_root / "packages/hvac-equipment/src/library/modules/water-cooled-chiller",
-    "ups": repo_root / "packages/electrical/src/library/modules/ups-module",
-  }
-  if overrides:
-    for role, raw_path in overrides.items():
-      if not raw_path:
-        continue
-      candidate = Path(raw_path)
-      paths[role] = candidate if candidate.is_absolute() else (repo_root / candidate)
+  """Use only the specified project's verified package closure."""
+  from texsys.locked_assets import locked_module, locked_package_roots
 
+  roots = locked_package_roots(repo_root)
+  refs = {
+    "cdu": "@hvac-equipment/coolant-distribution-unit",
+    "chiller": "@hvac-equipment/water-cooled-chiller",
+    "ups": "@electrical/ups-module",
+    **(overrides or {}),
+  }
+  paths = {role: locked_module(roots, str(ref)) for role, ref in refs.items()}
   loaded: dict[str, LibertyTable] = {}
   for role, mod_path in paths.items():
     mod = load_pdk_module(mod_path)

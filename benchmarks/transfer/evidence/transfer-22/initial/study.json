@@ -1,0 +1,4416 @@
+{
+  "engine": "sha256:fdebc3feefee632d70ea048d6fb3ba5d19a1026d46fc0e70e0e8d429da6deb6a",
+  "format": "texsys.measurement.study/1",
+  "method": "sha256:b1bd4b5aa5a23e77fa0ba70a3aac16d62927ab7d886c34558c9f67023c965512",
+  "previous": "sha256:7c9762e28eeede965789e5c4140277778d90ed3ee1682f5fb6581d171fa06dc4",
+  "raw_declarations": 382,
+  "registration": "sha256:e4b3711b117f651dc31447d54bb747c1ee6772ad7a61871f347aafc432a086c2",
+  "releases": {
+    "i07": {
+      "baseline": null,
+      "groups": {},
+      "materials": {
+        "bytes": 0,
+        "cost": "sha256:b2ce4e98829f7237f9d28cc0600cce26352cb629e8d1760880b07557bb4b68db",
+        "digest": "sha256:3993a821854788d465f1611bdb2f67827bf3563b80fe45c2deb956a744454b99",
+        "files": 0,
+        "profiles": 0,
+        "runs": 0,
+        "scopes": 0,
+        "split": "second",
+        "systems": 117
+      },
+      "prior": {
+        "manifest": "sha256:3993a821854788d465f1611bdb2f67827bf3563b80fe45c2deb956a744454b99",
+        "receipt": null,
+        "split": "second"
+      }
+    },
+    "i10": {
+      "baseline": {
+        "admission": {
+          "indeterminate": 19
+        },
+        "classes": 0,
+        "contracts": 0,
+        "families": {},
+        "files": 881,
+        "groups": 19,
+        "observed": 9,
+        "representatives": 0,
+        "routed": 19,
+        "solved": 0,
+        "unreleased": {
+          "additional_unscoped_material": 19,
+          "generic_device_model": 10,
+          "no_multi_node_problem": 9
+        },
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "cold_equal": true,
+      "content": "sha256:dc2ac392e81657b0fb4b6ce058c99fdd8c5cee01ea93f2f46467d40d00b5de28",
+      "groups": {
+        "G12bb122b6ddab3794f8d7ceb": {
+          "accepted_pairs": 2787,
+          "admission": "pass",
+          "certificate": "sha256:3e8c457e618469c98a87f6d5ac1358a50c1b0e5bf8a49f74a44dd0eadf35342a",
+          "contract": "sha256:92bf15279c14b32775ae26972a6b2d97b2002a1bbc1019d9fc79e363e94a6ad1",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 2,
+          "energy_nj": 1666025477900000,
+          "examined": 2,
+          "extract_ms": 19.94129,
+          "form": "sha256:7d5ea94d9120ebde6c4d214408b5f66c6d645331683790c52a827995205ca81b",
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-PCIe-40GB",
+            "accelerators_per_node": "3",
+            "composition": "sha256:bc6bc2a69339b80bf0197ef390f843c14e1a6b18b24def9abce8695de0b370ef",
+            "host_processor_model_name": "AMD EPYC 7502",
+            "identity": "sha256:d6132da1a371b2d1627828c3d4afe15469656ef23999a8ef970ba97a6a20c1dd",
+            "number_of_nodes": "1",
+            "producer": "dellemc",
+            "profile": "sha256:73bc7d9eda1fdc4cccb5f8294b5a4ddbbbe0dc390cb74c06a5b05f9bde0c4927",
+            "system_name": "Dell EMC PowerEdge R7525 (3x A100-PCIe-40GB)",
+            "system_type": "datacenter"
+          },
+          "inputs": 3,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 877,
+              "plan": [
+                7,
+                3,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "feasible": 1336,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 877,
+            "value": 877
+          },
+          "observation": "sha256:5195ce7031d268ed4243a2f27910af0e549499639c930a35a5d391d7c8166975",
+          "pairs": 8064,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 1556,
+          "ready": 2,
+          "reason": null,
+          "report": "sha256:faeb603543f59fc3358c99d3e8b2cb3ad212faf84fa6f06b3d212ac0697b6974",
+          "representative": "d42a10d49366b6b73e495-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "selected": [
+            "sha256:f2a1a139ad80eb4f74e63626fd9f0a2a322595d3c6b8e5495f80ebdef14f6323"
+          ],
+          "series": 2,
+          "source": "sha256:e01213e431bc91095cfdf7b06544036ff6f795a823a76882e6a930c80959a7f0",
+          "stage": "verified",
+          "subject": "closed/DellEMC/R7525_A100_PCIe-40GBx3_TRT",
+          "subject_id": "D42A10D49366B6B73E495",
+          "task": "d42a10d49366b6b73e495-power",
+          "timing": {
+            "audit_ms": 14.14425,
+            "compile_ms": 0.25167,
+            "observation_ms": 5.53104,
+            "solution_ms": 46.02279,
+            "total_ms": 65.96979
+          },
+          "trace_ids": [
+            "sha256:053b330204f4dde8e59ec4ce77649b4ad4b32bbe8f07bd5da5c40a5177023e66",
+            "sha256:f2a1a139ad80eb4f74e63626fd9f0a2a322595d3c6b8e5495f80ebdef14f6323"
+          ],
+          "upward_nj": 0
+        },
+        "G19c1c915394464c5ebee389d": {
+          "accepted_pairs": 1276,
+          "admission": "pass",
+          "certificate": "sha256:b667451a320eab0f927fe258e121f98edbc4a0a6af8f9924ed15aedc79ce7f0c",
+          "contract": "sha256:c3dca29ad0d0ab765230ab86a171198d12c8174de6fefa17eae41c4b2a5dc7b9",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 2,
+          "energy_nj": 34461574600000,
+          "examined": 2,
+          "extract_ms": 14.26658,
+          "form": "sha256:b725775542ecad5cf960ea783f90ea0d5c76eced79f738f3c412ab1342db860e",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:29d74d89fc82e1aa1bdd2f13c24a0c799aa6c21acc186fb1ee4b412631f09315",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 880,
+              "plan": [
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1276,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 880,
+            "value": 880
+          },
+          "observation": "sha256:91eedb8e5001fa73a1b314053ba9b6dc78245bf865a97f23caae82223d7ccb75",
+          "pairs": 4032,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 629,
+          "ready": 2,
+          "reason": null,
+          "report": "sha256:448de065ba767e9b609b1165421b3bd148112d87acaeea3ba2aae2ef4689fb8e",
+          "representative": "d04ad2d646a51f16ec3a1-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "selected": [
+            "sha256:eeaa5ebe0400cafdf471b627ce16c80de811cc28988fa406a62940b86961fca7"
+          ],
+          "series": 1,
+          "source": "sha256:1531ade2af502cf94f66ce38118300bc0ca902dcb5880919bac30b526fb033bd",
+          "stage": "verified",
+          "subject": "closed/Krai/xavier-power.0-fan.cool-tflite-v2.4.1-ruy",
+          "subject_id": "D04AD2D646A51F16EC3A1",
+          "task": "d04ad2d646a51f16ec3a1-power",
+          "timing": {
+            "audit_ms": 17.97538,
+            "compile_ms": 0.26867,
+            "observation_ms": 5.78879,
+            "solution_ms": 48.30304,
+            "total_ms": 72.3525
+          },
+          "trace_ids": [
+            "sha256:eeaa5ebe0400cafdf471b627ce16c80de811cc28988fa406a62940b86961fca7"
+          ],
+          "upward_nj": 0
+        },
+        "G2174420e318ddfec65c5fb01": {
+          "accepted_pairs": 1851,
+          "admission": "pass",
+          "certificate": "sha256:f4a36ba8d6505d5b5dc969936be09f0602ce0224c4ca4045ad345339b7314a4f",
+          "contract": "sha256:3648f1e1e6a4db1b25d0f08707f3161b66121326d9ccda92a3fc55372a9185ea",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 2,
+          "energy_nj": 28360665020000,
+          "examined": 2,
+          "extract_ms": 14.24883,
+          "form": "sha256:2750acc17449687bb29a8def4db359e7048e5611de6c8e1b618f364c1849863c",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:7479e1c4eab301f73bffbb2b7790238415ebd108b9f353961c2062182f3e193b",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 770,
+              "plan": [
+                7,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1851,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 770,
+            "value": 770
+          },
+          "observation": "sha256:4b3c74a6f091477cf4f7fcf49a47f592e7610d467868d1380cfb99f4955f0b57",
+          "pairs": 4032,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 627,
+          "ready": 2,
+          "reason": null,
+          "report": "sha256:58eb634a58b7a8739203f2f949cad9b725fe3b7c6938a7026d5b44a7a4623698",
+          "representative": "d1901e377198201f0b4e0-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "selected": [
+            "sha256:4fa9fa2d3390c40bad03f786ea4142ef329ea3f390095fb17c96e807b0000ceb"
+          ],
+          "series": 1,
+          "source": "sha256:2df701588ba9b12a2f1b3e44c0fe5545d1ea78dbba635e1e5a14985afa6d83d6",
+          "stage": "verified",
+          "subject": "closed/Krai/xavier-power.0-fan.cool-armnn-v21.02-neon",
+          "subject_id": "D1901E377198201F0B4E0",
+          "task": "d1901e377198201f0b4e0-power",
+          "timing": {
+            "audit_ms": 15.90929,
+            "compile_ms": 0.30079,
+            "observation_ms": 6.99008,
+            "solution_ms": 65.00021,
+            "total_ms": 88.22142
+          },
+          "trace_ids": [
+            "sha256:4fa9fa2d3390c40bad03f786ea4142ef329ea3f390095fb17c96e807b0000ceb"
+          ],
+          "upward_nj": 0
+        },
+        "G340f7673e0ed71f210533124": {
+          "accepted_pairs": 25012,
+          "admission": "pass",
+          "certificate": "sha256:826e7b991ebf4931018dc592156b107615cfb45fa77c630f87301e2a34b3d57c",
+          "contract": "sha256:9af01b40b088ba0e8a2f3c24740e5eb41e598cf8f12ae5b9d57c26275ed300e1",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 14,
+          "energy_nj": 210218144108000,
+          "examined": 14,
+          "extract_ms": 114.15021,
+          "form": "sha256:9a87ccc2f477ee5e3c74e60629e08980a5ab5bb5074a1b099a2b1038aed98b23",
+          "identity": {
+            "accelerator_model_name": "NVIDIA AGX Xavier",
+            "accelerators_per_node": "1",
+            "composition": "sha256:4ed52e0f17383f4082da799f71f74ff1b73fabe9fea852ebb2ed79d652b11641",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:d98510417a27f961dfd0b495a3417861ac294f09d150fddb66f2843699ac115b",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:fd810828c8291d85f0bf18a7749c9371fdaf2805ff0731a8a937134a8539761a",
+            "system_name": "NVIDIA Jetson AGX Xavier 32GB (MaxQ, TensorRT)",
+            "system_type": "edge"
+          },
+          "inputs": 15,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 799,
+              "plan": [
+                7,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "feasible": 1668,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 799,
+            "value": 799
+          },
+          "observation": "sha256:e59f13c43fb542535c7745d30b9c49815286ce8e00b63d374e4010033835e49c",
+          "pairs": 44352,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 8528,
+          "ready": 14,
+          "reason": null,
+          "report": "sha256:f41d15ef43bd338b07b9ee79acaf6f18912fbf420c9e2fe398c02ccf1bde21bf",
+          "representative": "d7450f195bfd8b3890f1e-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 14,
+          "selected": [
+            "sha256:c231dd6c5a659e03ba06666d5ad3a9de5b44c0137be573c259a83c23a6dc7ac8"
+          ],
+          "series": 11,
+          "source": "sha256:80ed2257d76cfff48e43cb247772b5ed8b9d18ab13408e2eface26053a9afbb0",
+          "stage": "verified",
+          "subject": "closed/NVIDIA/AGX_Xavier_TRT_MaxQ",
+          "subject_id": "D7450F195BFD8B3890F1E",
+          "task": "d7450f195bfd8b3890f1e-power",
+          "timing": {
+            "audit_ms": 15.51304,
+            "compile_ms": 0.26738,
+            "observation_ms": 6.46042,
+            "solution_ms": 42.56671,
+            "total_ms": 64.82296
+          },
+          "trace_ids": [
+            "sha256:260e04d481f56a7585a63a0f595d3104e25bb3f7abbc5d466fd6004af16c46fc",
+            "sha256:599788335c2f884f2900986b6a8d5fa8d1f558126efcf6f6334b23a4f33d547f",
+            "sha256:683f9d0bee6b54baedb40da19786ffa3c4fc96e115c0304c3f1033da2287b8d7",
+            "sha256:93fffd9b4ffb3db9c7e0aad515be5cf661758cd379bfd7f61c889d81d247443d",
+            "sha256:9e7b6dce2ce535530b907ef87963e1d47adc0c3ead6eb1560cb89d78ff159177",
+            "sha256:bdd75082f81addd32269c2ee7d3a6cf2d08621e167cdef7610437fbdd1d1cb2f",
+            "sha256:c231dd6c5a659e03ba06666d5ad3a9de5b44c0137be573c259a83c23a6dc7ac8",
+            "sha256:cc196a90439b2969d8d915f31b2e9c02c54f4575721e395cee4e28adf68ecec3",
+            "sha256:ea3502277d5128b76a0b28e02af2a8b32d5341f597b6d899b8d0a57fb4a4b54a",
+            "sha256:eaf7cb53e90e5a4f5320e2b1137902c03e6584cb0cb830fa0da65849ee3c8aea",
+            "sha256:f46c8c28bee7e88c0bd6527e5bddd779f7aa899c5b95072f971762e99119498e"
+          ],
+          "upward_nj": 0
+        },
+        "G58245ef2802093e7fc1303d7": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 2,
+          "energy_nj": 8532560040000,
+          "examined": 2,
+          "extract_ms": 9.10738,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:d18ce428a6e7cdff39c55f3a9d5be885fbd5dac9346a046001e5319ba5926aa8",
+            "host_processor_model_name": "Arm Cortex-A72 MP4",
+            "identity": "sha256:2178c024d304f6bb980309489bcbbcce8cb2cc9047b3f32fe215bc24e4dba168",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:238583d333c27048218689f48c7eb3c2f4ca7f73a6498db6712fa5e40bd1325f",
+            "system_name": "Raspberry Pi 4",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 654,
+          "ready": 2,
+          "reason": "below_power_model",
+          "report": "sha256:d2702e3c79469cb0ac690f1c01552fdea69648a362dc0b12def81ba5566fd840",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "series": 1,
+          "source": "sha256:3efe4692925753909621e1ae87c4585a57090a806da638a1b4ea72fc5b48a6eb",
+          "subject": "closed/Krai/rpi4coral-fan.on-tflite-v2.4.1-ruy",
+          "trace_ids": [
+            "sha256:d6978f6608de386f1ebfc6aa50164631aa4a35826c2493ef0d99b9055c6fca09"
+          ],
+          "upward_nj": 0
+        },
+        "G6407445cbde4bbb9fafaf0f2": {
+          "accepted_pairs": 14015,
+          "admission": "pass",
+          "certificate": "sha256:2f2fc048bc75506e48b0c2906487547986297458cfb2c7c98cd331dce4bf1bff",
+          "contract": "sha256:989c665bba7f42023d1858c0e25579fb945e31e2fa7c8302f4e0de80b131d9c4",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 6,
+          "energy_nj": 4178290478500000,
+          "examined": 6,
+          "extract_ms": 65.39588,
+          "form": "sha256:6815c9a4b263a2b782826f01f96ebb15d6462a54ba2616277192b8b10965aa49",
+          "identity": {
+            "accelerator_model_name": "NVIDIA T4",
+            "accelerators_per_node": "4",
+            "composition": "sha256:d256ae33f55b96423e3a275b378b844c13cf5a361e087bb21ec8f1a9e0277190",
+            "host_processor_model_name": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+            "identity": "sha256:16e69bbebabd52152a216dbbfc14b0a158713d85aee825e5de1d5d820141f0d6",
+            "number_of_nodes": "1",
+            "producer": "dellemc",
+            "profile": "sha256:27be93c53ff1b70aca2d5e4011a91fef1631cb92fde9073b7e7ea3f325f25ee9",
+            "system_name": "Dell EMC PowerEdge XE2420 (4x T4)",
+            "system_type": "edge"
+          },
+          "inputs": 7,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 767,
+              "plan": [
+                6,
+                3,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "feasible": 1968,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 767,
+            "value": 767
+          },
+          "observation": "sha256:43227d7ee7df403b1694c3381da2e7fb327f694b0b854484c6e54f0e40c14918",
+          "pairs": 24192,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 5423,
+          "ready": 6,
+          "reason": null,
+          "report": "sha256:7b662e9ede101b86b829ef65bf531e699f82c69a7824dfa60194af1f8e40fdbb",
+          "representative": "dd6d9331b714ec39aabf4-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 6,
+          "selected": [
+            "sha256:088803924e5c05db4ff33fd8a9a87bc3875698bd2b510095dac03797afee9b13"
+          ],
+          "series": 6,
+          "source": "sha256:d6e3ee52ea5557ca4ce550222119d3878f7e96d4cc36734394b854b1f52cfc7a",
+          "stage": "verified",
+          "subject": "closed/DellEMC/XE2420_edge_T4x4_TRT",
+          "subject_id": "DD6D9331B714EC39AABF4",
+          "task": "dd6d9331b714ec39aabf4-power",
+          "timing": {
+            "audit_ms": 14.42692,
+            "compile_ms": 0.26846,
+            "observation_ms": 7.31179,
+            "solution_ms": 53.90379,
+            "total_ms": 75.92246
+          },
+          "trace_ids": [
+            "sha256:088803924e5c05db4ff33fd8a9a87bc3875698bd2b510095dac03797afee9b13",
+            "sha256:564cf05e1ca1c870a076db5d6ce3215fab447d6b8a4f0978a4bb10e322b5ffd0",
+            "sha256:7e124f86a5386bbdbb2c6762396ea9eef31a3fee7a493f656605fd3198670247",
+            "sha256:be927f30e7882ff352e3f1216a29485e00cf1829bc17893dbc4855d91587957c",
+            "sha256:dbba81df1f76e43509a3fe7fe37e098b02095c5cdfbafe186725cdf87e08b4d1",
+            "sha256:ea49b9c1a1058c3702b95a170bce083921d6ee270cf639aada2e1fdd9e181c41"
+          ],
+          "upward_nj": 0
+        },
+        "G691dfccf71b5666920abde5b": {
+          "accepted_pairs": 4921,
+          "admission": "pass",
+          "certificate": "sha256:f02e0c3527aecebadee7984101f8d30e72935f11ba69bde2d0b44899ccb96c62",
+          "contract": "sha256:1375f753c27d1e17e210c8ad508efda07f16c1a5b6cd10793d5904f226bb4aa4",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 4,
+          "energy_nj": 80243883760000,
+          "examined": 4,
+          "extract_ms": 68.43725,
+          "form": "sha256:74db0df9604854ee2e07427d342e6cfdc8b8f9c4534040c531613df4a6910aee",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 DM.2",
+            "accelerators_per_node": "1",
+            "composition": "sha256:1dc58d15921274b4fd92cb176dfb3936574acefde894b97b6769d315ca3db760",
+            "host_processor_model_name": "Qualcomm Snapdragon 865",
+            "identity": "sha256:6cb88a151feaa91c6ed9d5a4b526e1cca92ea9861345f4a7ffce160657f1517f",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:2f1bd4910eaa4b4603dab209ae6fc5594871c14b252f64b933e545897dc3ab78",
+            "system_name": "AI Development Kit",
+            "system_type": "edge"
+          },
+          "inputs": 5,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 1070,
+              "plan": [
+                9,
+                3,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            "feasible": 381,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 2,
+            "single_false_positive": 11,
+            "single_optimum_lost": false,
+            "single_value": 1070,
+            "value": 1070
+          },
+          "observation": "sha256:99054e07cee72d33ef27dab70a6c9e511743ce0724e4b4aab417b4d86fe041eb",
+          "pairs": 16128,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 2900,
+          "ready": 4,
+          "reason": null,
+          "report": "sha256:14084ca78601c943a8f27975001f98d68a73b34bb1b720a78b40b8e3a08005d5",
+          "representative": "daeb50d96b30de138dd6c-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 4,
+          "selected": [
+            "sha256:9c67ff7a81d6e5c3acc575fac2bb3e690398ad7b15db461802e1fe1e938f1fff",
+            "sha256:1e08face096a6fae470f63cf9b3a624d5753fe82e1ba57220aa67be9ab6e1422"
+          ],
+          "series": 4,
+          "source": "sha256:3f37404d07bc1710659e7a002815c3ceb3db110b9efeac7edf0365e7c8b62c54",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/aedk_20w-qaic-v1.3.14-aic100",
+          "subject_id": "DAEB50D96B30DE138DD6C",
+          "task": "daeb50d96b30de138dd6c-power",
+          "timing": {
+            "audit_ms": 18.27992,
+            "compile_ms": 0.36112,
+            "observation_ms": 4.77771,
+            "solution_ms": 31.39604,
+            "total_ms": 54.83492
+          },
+          "trace_ids": [
+            "sha256:1e08face096a6fae470f63cf9b3a624d5753fe82e1ba57220aa67be9ab6e1422",
+            "sha256:9c67ff7a81d6e5c3acc575fac2bb3e690398ad7b15db461802e1fe1e938f1fff",
+            "sha256:d7e2fdf40b08de2a22747b687a9d91b878736e993853d60b4b5262ba9baac6ab",
+            "sha256:d958e25708fe54587589fbc334dd2a513621a23e9c741296781af354ac758244"
+          ],
+          "upward_nj": 0
+        },
+        "G6ae33601097ed214612b6370": {
+          "accepted_pairs": 7117,
+          "admission": "pass",
+          "certificate": "sha256:7293d0299088790b637e09420246db43a06ca44b70469cf991ee53009b2d153b",
+          "contract": "sha256:76f933abdb6777289ded070424bc07700992527e8c41a6a2976989117ae1840b",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 4,
+          "energy_nj": 66048321080000,
+          "examined": 4,
+          "extract_ms": 34.00762,
+          "form": "sha256:d5ec4ae563be58e2ecf8036ee49cf26e2639005149cd724e57c079b8e710ccb1",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 DM.2e",
+            "accelerators_per_node": "1",
+            "composition": "sha256:575fb8573b45bfafc40f262bbe8fb4144335417666cb33a651f10b21196d1ba1",
+            "host_processor_model_name": "Qualcomm Snapdragon 865",
+            "identity": "sha256:6cb88a151feaa91c6ed9d5a4b526e1cca92ea9861345f4a7ffce160657f1517f",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:db09dba3d2e121a558ab5ec06ac6efbcfc0a41a009e74196b98ec76f5e0db37b",
+            "system_name": "AI Development Kit",
+            "system_type": "edge"
+          },
+          "inputs": 5,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 880,
+              "plan": [
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1350,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 880,
+            "value": 880
+          },
+          "observation": "sha256:85da8cd20ce15df2e0e6151c93aea7e7d14e3bed7526ada68beb46ef65492487",
+          "pairs": 16128,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 2823,
+          "ready": 4,
+          "reason": null,
+          "report": "sha256:5066bcb4baea60c2a0811a886a7b3c03f3f56fcb81eebcceb50ef32e71ae3281",
+          "representative": "dce6630e9970e93e291eb-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 4,
+          "selected": [
+            "sha256:4431f7d8914848576eb86b5a47049770953ecf10268966c2bc674521e6a86168"
+          ],
+          "series": 4,
+          "source": "sha256:3e256fbb4fa38c1d26ab955e9c67ab37030f0c1ae335ea1e839f3b128480b5dd",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/aedk_15w-qaic-v1.3.14-aic100",
+          "subject_id": "DCE6630E9970E93E291EB",
+          "task": "dce6630e9970e93e291eb-power",
+          "timing": {
+            "audit_ms": 13.42213,
+            "compile_ms": 0.25229,
+            "observation_ms": 5.52283,
+            "solution_ms": 44.49608,
+            "total_ms": 63.71013
+          },
+          "trace_ids": [
+            "sha256:4431f7d8914848576eb86b5a47049770953ecf10268966c2bc674521e6a86168",
+            "sha256:6d5e3bd7bd932414d2a502bf69b39b97e587031e9e9a74985feb280ac09a8339",
+            "sha256:a015c0395608c2a82e599e7379f45a36d40e89db164b647746c4e2b330642e33",
+            "sha256:f19e13aa068367b5c88724a439dbfe8bce4b73f4ad59ee130185f02223b244ca"
+          ],
+          "upward_nj": 0
+        },
+        "G76ef95a80374c4179fc58bb6": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 2,
+          "energy_nj": 7373140900000,
+          "examined": 2,
+          "extract_ms": 10.42254,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:d18ce428a6e7cdff39c55f3a9d5be885fbd5dac9346a046001e5319ba5926aa8",
+            "host_processor_model_name": "Arm Cortex-A72 MP4",
+            "identity": "sha256:2178c024d304f6bb980309489bcbbcce8cb2cc9047b3f32fe215bc24e4dba168",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:1d34e834255fb75f11b8432e71425cfbbad16a7fc1ad8c2f7a711714ec6948d0",
+            "system_name": "Raspberry Pi 4",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 652,
+          "ready": 2,
+          "reason": "below_power_model",
+          "report": "sha256:4f17eb70baa44f4e72de256610ea14a43fad04c40000747b8b69206e41620761",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "series": 1,
+          "source": "sha256:fc9a42c80c0ba798ec12c78fc86fa17f120ed00fb40c588435604c263bac6f6a",
+          "subject": "closed/Krai/rpi4coral-fan.off-tflite-v2.4.1-ruy",
+          "trace_ids": [
+            "sha256:16011d329e1d1da4a24330eccfc76b9aa705368110d136777c5f1e9976ad487a"
+          ],
+          "upward_nj": 0
+        },
+        "G8d406839a92a7aa732d7f69e": {
+          "accepted_pairs": 277033,
+          "admission": "pass",
+          "certificate": "sha256:4d6681e1dfee3b6ef9f39cdbcaae4c57fcc28b50a249beebd8fff22ec551db43",
+          "contract": "sha256:88228ae347b0158aef51a81784f5845640e628ea3112ac30c31a6fe2c08f9ab1",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 188,
+          "energy_nj": 1608130760740000,
+          "examined": 188,
+          "extract_ms": 1133.47854,
+          "form": "sha256:1c82cbfa4f5670900f1b1f9e0fc298aa50d0804a84029a8f0e2a688faa433df8",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:235bd809db4ce4db7c34cfc051572792897d3cf9eb54e0bbe121e2c5fc453b49",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 189,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 749,
+              "plan": [
+                6,
+                2,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "feasible": 1991,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 749,
+            "value": 749
+          },
+          "observation": "sha256:630048cac3af31f642b76c559221340c1d23d0281030553282891420f308aca4",
+          "pairs": 387072,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 60085,
+          "ready": 188,
+          "reason": null,
+          "report": "sha256:34eeba5befb308023b0ddb0d94e90f22cd48517397aa777792846aa221d3123a",
+          "representative": "de3755ac33f93c553fb2c-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 188,
+          "selected": [
+            "sha256:e704643acb90a757bc92911cdd187736e856dde6d6ea62560922797fec8a1ebe"
+          ],
+          "series": 96,
+          "source": "sha256:ff08edb69e35733efeeb8ca3c2b71e2cbd3368298252c7acd49b9c5b44c0b258",
+          "stage": "verified",
+          "subject": "open/Krai/xavier-power.0-fan.cool-armnn-v21.02-neon",
+          "subject_id": "DE3755AC33F93C553FB2C",
+          "task": "de3755ac33f93c553fb2c-power",
+          "timing": {
+            "audit_ms": 17.08483,
+            "compile_ms": 0.32075,
+            "observation_ms": 7.24758,
+            "solution_ms": 67.26808,
+            "total_ms": 91.94021
+          },
+          "trace_ids": [
+            "sha256:029943bf62cdea31c0fc608e291016fe6840cca953e5b18cbee0db728f7928ba",
+            "sha256:033b2059cd0aac8734be4bedc0893cf135fa8d5382c14c611e3170295c7eb99c",
+            "sha256:033fd42b48d3dfdc9116867cc553cbb788ec6fce89f7c7472e393db495332c22",
+            "sha256:068780c38521b2a081c339d7b69f003d4fbae0ae760dc5f4ef1192e7bc64ab47",
+            "sha256:0b2881267dbfaa435bc7582c17d9d77589d1d8bd0d19c268b8f1bd8ac86ace44",
+            "sha256:0c0e11de1bdcc7a0b35d0358f3df807a4ec1cc94d7731cde080f76d8f45ed499",
+            "sha256:0cb2900219c784947db67a3d49614368278ce46183463dc57bbee244d10132f4",
+            "sha256:0e866fa8d4ffd106ad4ee17e3313f874cd2997b819cecb3cf45c7430e51c5bea",
+            "sha256:0edbef9919a09b29f0f6da1157ed99297ea6a44b2f18c3c31d81b4c97f04fc14",
+            "sha256:0f900a2e2deeb2cf7aadcf74a603f398bc32dc1bd9e01a07e1e70270571256bb",
+            "sha256:116c4b6ee91aedf07e71133fb5ce3aff96edfd3bac12d87616f1200a6876ef5b",
+            "sha256:11ce551c441e7719f596854026a726e0b247a4983c23237f43fe2bc1d2834a35",
+            "sha256:121c274df26fd1861a01b7ad57ae72729cbc7578539eef76c3defd886c0a6dec",
+            "sha256:13a690ca4e081863caf53b1c0df26bb5bbf7da4ed6ad804fe36d4265c51184b1",
+            "sha256:178c3777be159cd95694e7d0771487e4954563678acb926e408ca7f67b2308aa",
+            "sha256:1c47c854f0bca5f45900600ef3041fc2468053091cf09ac11f8222f72b333865",
+            "sha256:1fc1f9e5dd58219f34cc2ea1aeaf705eb7fd9b607953a0f9559986e2cc9d28df",
+            "sha256:24bae733a95b995dc87677853d18d7c17db8bd5903db76eb5848053729c6b54f",
+            "sha256:2739fe848ecc68d74ee1cf7fe7021776b2e8269c2b5dd24c3904e3b81ef392ca",
+            "sha256:28db4f7316b22bb0e09962ad7ff11785305cf0c14b926c9abda0687002d24c31",
+            "sha256:291badbab7cd5000b921ad37950a7301e01cd284929cb926e298eb95037b6a47",
+            "sha256:2a5103939d326ed81d8a8e72625c28f70cb3f7fd31f2fdd2359863a78ebf2d3a",
+            "sha256:2d75492956401e95f75cff2a05a3fc545fe1e3b7a935ac75468564f1bd95a37d",
+            "sha256:32786dbb8fa64f4256b3e743847f205913ce296736923c71d80f0975cb7b26b6",
+            "sha256:3346d41ee6c4ff50d7ec8e6489722ca4aac6e28efb9f5c3302dac64df4c59a3a",
+            "sha256:367bd666c75a3e83d8330b81a9ca14eb0af5ed15058d6f002a59d3a4ec54063c",
+            "sha256:3ec0e724943f1c217342efe266f977309605b01d3efffa64cc9fa17accd35ed8",
+            "sha256:3eedf561c1daa45a73384857e52866add4f185d93d0f7f2895da2eba89ee09c1",
+            "sha256:4c489ebacae67136863a826df7bc8aa80742279c70fb7d8759712a45a1088a62",
+            "sha256:4f66ee7b298082716bd7378d0453e749cf6e6c9c91238c87da3807b68d38ded6",
+            "sha256:52075653711cf0677b4e07e4cb3a7dc1250bf9ba45588c030bd83f96fdba000c",
+            "sha256:54c9cb391ac6fe255afe8580952f7b09aa8c9e041ce328cfd228c9a95785d50f",
+            "sha256:5a5facc155d29907723d84ec76a6cafdd2d8a5f884582fac638c619448eb0d8a",
+            "sha256:5bc08f37b296726b311ae0fdb13c29a396b13d4b0f7088d12945437593786bb0",
+            "sha256:5c7230cdf6885ed00c6275029dd006d4e30ccee0f7e15a2bc20f6f365a75ba4b",
+            "sha256:5f44594526bd3310b75f9ca8c21d9e7738d20cc3912c7dff6dc36b02e2789d2d",
+            "sha256:644f927f239187cb1244d5998bbc7d21f6010f6aa5e8e7a805d545d3c1df8378",
+            "sha256:65b174450be647b7a94069442ac81f5f1ccf6139c8a54ce4748ed5e9ba9b600c",
+            "sha256:6a63c25368f9f6fd9a89b8390ac94af3555a1ece0430d464059ff7379e6251ff",
+            "sha256:6a82656cacad2e92218a74314c2f6e4ff8279218d9374f8b5e21a5d3cfb3a30c",
+            "sha256:6b890c58511bc952b2254a963e55f386c1ac9b5cda214705ffaee3041926f968",
+            "sha256:6c9f8548664a01df67b6aa3895e0e67e4f74790f28981d1f66b9a8fd1e7af8e8",
+            "sha256:6dacdb00518b440c648289830e0d24cfde027410ee5c0cd1a91b87f5db644e9e",
+            "sha256:6e4f24173e93e8adf49296a97eb77cfdacc361d230d4c92e727c25f03485bfed",
+            "sha256:71ba2ecd29d19bce0e0459b1b985dc7d117b2f7eab6e5d00b6a892b01a7d048c",
+            "sha256:747a94db45c7d6e7b9f5e533d6de1c72f91f4dbf1bf22768f89a126b67f9891b",
+            "sha256:753ff090eb13b7522a5fffb28b19ae83e8d6bb9b98d1761ad05346616a438fcf",
+            "sha256:75917602dcfd623de3e6e4674c496e5d45a7846962117e5b287d015d6c28566e",
+            "sha256:79b84277fcb7f1d8edd9731df88fdc2c07aac2822bde6f83a66c69aee4c4faaa",
+            "sha256:7a30e3e7c99510d93968cfba9fee01bcb13fae73cd6ae129384e6769b7174d0c",
+            "sha256:7a8fa2b715255a820a5fbcd35d0abd6e672f3d9c01dcd031c3fb1c3c03909105",
+            "sha256:81878a7afb5e1b58a7f05359307d108654fe81612446550f058ef67616fa142e",
+            "sha256:82c1d75565932f9a7c43a79515100c06eb7dafde2cc775c115e9c8d966e66c33",
+            "sha256:84c1701a07898eab4ba050d48abd3050b8fb5f8934777baf9c4534de389d644e",
+            "sha256:86a6abbc5a4a1dadd6bef02a685b5d4ec21d1e112aa4e8eaeaead11a762a6412",
+            "sha256:8bc7ae3d29b8b57d91bd5ade164bc4d0425bea283b2e019977d516d453793dc7",
+            "sha256:8eabaf044d27f2ac287d50b15fa04b1b9bcc6f3aabb373b03d68f39984687532",
+            "sha256:8f73180a22cc9fe2bc905f87ea2d12c32d272de661d50ce10ec0ffd905c476e3",
+            "sha256:93abd42118a24b52cb56c648380f3122a321568f95b681d6cf2a06ec32b15e0a",
+            "sha256:95bb2b3af3a775b86e67ecf5091819a758e96b743e2acdf72b67d5637303e944",
+            "sha256:98df343119fb1e1ced50812c54db8ca4dcfe58fb7512f3a016c92f644e6f6ef5",
+            "sha256:98e1af111b99718cc6b235f0c1536ad4d3d0ee2549e8242cbce9f64e5c85fb7d",
+            "sha256:9f1f831fc0927ba88473deba5f6b4fd3c9b7d0618aedb967135ceff0a9cae238",
+            "sha256:a3b55b442840f21718a7756cb45bfd348e70a984533de29b461f8d8bb1d4685d",
+            "sha256:a4cf81cf9df70c04d6c80c8fd8f162811150a4a50e7fc8eb160f87a0416a6190",
+            "sha256:b86f499fe83dd1c5f50e54f264af6ad23d89f55a8e1883bb921831c8889520fa",
+            "sha256:be64c63916fe358a43c675ab47969fe73c1a5bbdbf365d2a4e89013fd2edbcfb",
+            "sha256:bf9cfc43a500611fde46df4e9185a83d0aec77254092a5fb4a096de8759630c4",
+            "sha256:c2f8c79c85b6ff9c078bcac1018d4a3d208e750fb2b867b1f268a12b781cd7e6",
+            "sha256:c3322cc6190824c97a3be1420f1c25c8231fabed943789d0d3b3c3b5c3f30aac",
+            "sha256:c363515fc3ee784fee0f3653802e53ac894047fd2259b6f2ea179975b87b162f",
+            "sha256:c8ad76cb0760e494526bc97b8a4d1d715167992a9a508c318e0a4be6c38fc909",
+            "sha256:c9e5cd889ee037f76c734f378478639664bbcf90062b2ff71e33110e8caa7c41",
+            "sha256:ccb12015d9fef0ad068e15896d110445be010ca58c4c9f257d9443abc0c7d95f",
+            "sha256:cd71d5c6c5268263d0a1e02d48c683c2efd1ee962fdee005a85bb0b72c5b43f4",
+            "sha256:d0544b3f6f36cde0f96ee122a432f72c3c8aeaa31b6b5219a26aafd03c6e70bc",
+            "sha256:d293875ae28398a490b2b82d21a20e8d625b3b83c82d17bc62c86a0bece3920a",
+            "sha256:d4282c2cfd4b7d640d2b1c97155754fedbc44593d81c466cad4ce22b6272cf5a",
+            "sha256:d60da720595649eda354bb11b84dff496450dcc46c91cfef9a93b5369f3276fc",
+            "sha256:d63ef305edeedb7c65f46f904c1fe429af9f434bfb14c5e56c368204f1e18eb9",
+            "sha256:d6dd4310aac85323a3356654b2de4b3656fc79ce6b262f24620194b9d18d1c2e",
+            "sha256:d99fefa43e5c512f1c74401b7fc9ff93efe5148841d384c989a3786b3432c1d0",
+            "sha256:dcb92f5a6b91392d277ef35de7b122661cb6309c130ba708b7704fab3f75c047",
+            "sha256:dd8d1bbd17044e3e964c71ae588e1aabf32337da360b2f25fb602c6ab87cfe0f",
+            "sha256:dfd9d9af8086927fc16e696bdd10686ab49e52345bbea04cef15340e8702b8c4",
+            "sha256:e02ae5f4ce352d5173704b1a652c401f3084b398017a752cec93105f1a526e4b",
+            "sha256:e6d55c7efdc483588964d1d3a3bcf31adabd5c69059737c4004d241f1cff641e",
+            "sha256:e704643acb90a757bc92911cdd187736e856dde6d6ea62560922797fec8a1ebe",
+            "sha256:e778a1573d0366d20d6828aeb17e8a40300a7fcb5d0c3f7028c9aaa76d66737a",
+            "sha256:e887ddbc1e8e299f10a3612fb1e2d5651f4acd61bd431e2cfe6b6a5e4e0ec1df",
+            "sha256:ec78ae91de4ea4ae3bb8cacd185af1753fbf8f57222e5cbadfecaa721940d248",
+            "sha256:ef6d4b9fbd541576c119de91c11e71ad935b18b29ba4d565ebdf1c9eb4cfd3cb",
+            "sha256:efdfbb6ab6e497686ae8cb121bfa16eef4eb7fdebaaec532e5712277e19e7925",
+            "sha256:f23bcf00f08517d501f6e44630b6c34c77db585933c175980f0253dea90bc57c",
+            "sha256:ff0744412e1aabcc722566a0c47c5a0e79d6ec25811d232cb9402eed5067b104",
+            "sha256:ff428819655bd8be8ff5a7035908a6342ff05f36ac1b2701ea3fd39c43b67dd0"
+          ],
+          "upward_nj": 0
+        },
+        "Ga1072f0132f8af8bb973fa37": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 188,
+          "energy_nj": 747833515300000,
+          "examined": 188,
+          "extract_ms": 793.34896,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:d18ce428a6e7cdff39c55f3a9d5be885fbd5dac9346a046001e5319ba5926aa8",
+            "host_processor_model_name": "Arm Cortex-A72 MP4",
+            "identity": "sha256:2178c024d304f6bb980309489bcbbcce8cb2cc9047b3f32fe215bc24e4dba168",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:bca69736fadd225f238005e35ccee018751c433bc94eee49cafa56d986d77fe9",
+            "system_name": "Raspberry Pi 4",
+            "system_type": "edge"
+          },
+          "inputs": 189,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 60190,
+          "ready": 188,
+          "reason": "below_power_model",
+          "report": "sha256:9358cb9c862b2b40fa220c79985b0f8642c9e2d6bdf99b66882ebf2f77c8f8a3",
+          "roles": [
+            "sut"
+          ],
+          "runs": 188,
+          "series": 94,
+          "source": "sha256:e8b616247256b30e5fa4716a3e27116376f7adc0373c25782c9b1f9097d37425",
+          "subject": "open/Krai/rpi4coral-fan.on-armnn-v21.02-neon",
+          "trace_ids": [
+            "sha256:006e7a729c092ac4f4b420066284f8cf687b1370ae75798c03081e22965f9c62",
+            "sha256:0a0658a4da3b1480e61f989535eebdeb4cfcb3310effdc0e78d7ad339bd365d3",
+            "sha256:14beb3d3e983c0d1c9e12ada1f8c4e0c3972810912753b5a09408a2ca4fad3d5",
+            "sha256:14d37f1bba928f66f52016547b527a84fe756d8d27ea0d98525bbfbb8fac400e",
+            "sha256:19d3954f76770cf3acfa81df55a1c9acc7f80af0164b8883f3acbbfcd0622360",
+            "sha256:28e0b1a76f4f49bd6593682af75f3cc5a789acea77bf1f7e85fc6e97d2ab818a",
+            "sha256:29f9a3d83befe9edb1a1e63b43d7c0b9b68572032bc51d0d68924737ca82e9f2",
+            "sha256:2e701fc2d8006bb94fd5fca4137e2ce79fc1c104e9f3e239cdded45155f06ab3",
+            "sha256:2f39fe1ea4230dc8715daef11faa509fbbcd60968498d00819be21f268b03f43",
+            "sha256:3399979ad1467bfd1f4a10231450c6e031627601a9c8a753ec9ff0c7c2fe7d6f",
+            "sha256:3718d3e85a433b56bbde064efdb52aa71ed37d5d0593d03db3b1dd81ec26dab3",
+            "sha256:3a4a4dd85871f41de2c5efb0a34930322ae5687c6a7b159a50f1e4cc65135059",
+            "sha256:3b41474df2b0fb97594f1f0bf9889ba360e257f32722093c6287dcb82d6628c3",
+            "sha256:3c3698db6d3b063ec4c4a8a4eb22315b5d9262c69b9bbb4ca310d2ff1e8aa076",
+            "sha256:3c859c6caf50b6072ec5d0f4bcfd9e54ff7491451ffdcd741c930c6279312a92",
+            "sha256:3f78a6c7de3527577467a5d0a40ddc9f372ff5445bd7b70d374f33126b2c83ec",
+            "sha256:418af214b0209d9b15a1da970e9db5432b2137daad8079fe43fa5de4fb3577c4",
+            "sha256:448aa39e0d7a5adf6c9094b460042ad0e6684f06a415dcd0e5bbd418fc71a8b5",
+            "sha256:45fb1bae2f016dcc6d6ae8c4c38275ca538bdc20f37053b8f9a02607a52ad3b4",
+            "sha256:462f3f9de0713874e749488b2c955e69a07f1ced450b7fc7c6eb018198cf8e30",
+            "sha256:49e04ff1badf4a5340f2f8203d98f1859965dc1a0f8056043007db1bb670a1bb",
+            "sha256:49f0e005fb36bc3658f1701ae96b1838a30c1126da3221f9b1aa3bf71ebf074d",
+            "sha256:49f42e94873301c0ca1f940dc4e6b2c7f03b7a3829b62d380ff8319e61262848",
+            "sha256:4a5318c7a217544e889e90f35d9c9dc897341081da54a2510cc0042e4daffd29",
+            "sha256:4d75fde3d01b4ff1fd4050f8330599a198b69262a6eb8d47cf41ddc3ee464901",
+            "sha256:5a7dc48f30e510b273aca94140b90b975517fb1c392039e8d1406513a694031c",
+            "sha256:5d6654be02c03c63bd17f56d76c4908d52804c57973faf5e868c1eb761ee4e52",
+            "sha256:5edb36341d0b632502a9f37a7f4c90937e5e793f13874b52dcf5512d10dce4d4",
+            "sha256:5f1189aa00a3977023a32f8109272fae019644089a83842c1392b1c787f7eaf2",
+            "sha256:61e8c6219ce2885806e952d390c4a4fd8b7e66945da13da8d88a3f64a5596d97",
+            "sha256:62a02323668d239283c396e2ee3f2a06c05b151cacb6cc52c87bc0d93d3fcf89",
+            "sha256:6521ee563f6b688a12d47d595562a243df996a373d7a48e284c13232b22ec8e6",
+            "sha256:655e75ce353ceb23d108000fd957257b5dec37d1af23eeaa4d4c6a646b30a899",
+            "sha256:686e68a4260f23ddbcdcb1cc0e01dee72c21e849958827fde4a6fd02790af5d1",
+            "sha256:6961c1e678774e1387f1274b7be843341102ba7be71a865126d62746a4f42ab7",
+            "sha256:69b811361e6e7a302ca93495e370610eae63fa1b35a7ba3d8c321422ee4131ac",
+            "sha256:69fb4cc6d5f3f9b90da79672ce4cee49b1ebce972eb6698252db69cb5fc77ee0",
+            "sha256:6cd449d98ae9826e4d307f47256b4fe8ba882632264c5eae4facbef44db38671",
+            "sha256:74a1586e3f7edf3838ab58283bb707ef86c1065fb933397eeedf91fa3226a149",
+            "sha256:75fd89087adfe071f15b818e7f2c60a303d39bc114500d465119b4728e7f8725",
+            "sha256:7681970a3026d2a2815f99eccd2eb0a1cb2b0e27e69b7a9f0cc181f507048b52",
+            "sha256:78aa2682ccdfedc707c1ce1e0a87af2edc5b1ffe947aa6f5b8a2a0db9bbad4d8",
+            "sha256:7b5596054ade438e90b8c70f95115928af59fe4a85a6fc70b3db7ae6141445a1",
+            "sha256:8595e14be458fa7caba6180b8260b63dbb1bdcd845daf7f467bf44de46c86b1b",
+            "sha256:87913f5eaf04eaed9400521d2e45312d3bcfcd0681de61eda27c590ac7f0b727",
+            "sha256:88906d2d000c0585ab65cd8caa969bb02b60f2fe79524ab470e37076bf53476e",
+            "sha256:92890f82662c9149ef9712606795dd37e7fcfb2a00f5f043ded02f98bfcedb48",
+            "sha256:93e58c65253eae45cd94cf589f506ff8e12cf1308c3644312fba6f6b4c896312",
+            "sha256:93e9b38442b8ecafe960defc9796e62aa98ec4ce5c51dfaa40f807c57aa7874d",
+            "sha256:95edd45f5ff82f0ea23bd0a20075ab07fe3c1c4adaebd965dc5ac240ae798274",
+            "sha256:9733c200680dee2a830129dd286c24d42d97309178bdd70f1ece676285652a32",
+            "sha256:97dcbe62d1de98e6f4aa3476b64e2f2be834317bd8588ff6db9864bb49a03b1e",
+            "sha256:97fa5d9882e6e1f133c0e03c139ab5b344fdf46c71146aef837ffaf3b0350787",
+            "sha256:9aa2389b05ededeabcb2d3210fb86fe78603d0d017ff77f738f2259abf597afb",
+            "sha256:9ca77091284959f610ea24222a93b4095ce8951e6e36b7540ae494676fb4d75b",
+            "sha256:9f563ada8fa73f456ea5f4b8820217ee949e3a2d627599d2f39a6ee49615e113",
+            "sha256:9f8024522107e668f35bc89e069cf246bcb02a67d74ba2f8b7145daba924c192",
+            "sha256:a586cea8d1defc7410754383bc28207e17f45e76d391da20e7f9fc9e6bc40577",
+            "sha256:a597faaf51943905224ce4c59b4f331898aaa0b83470415027831d5524a0bb2b",
+            "sha256:a676561269b740eed463643206fa523e4cde93fbecce9f9b056ee2297b23508f",
+            "sha256:aa0b927e6bae40203388d524acf3f5a306664502d1e7b045e7733eea670d3706",
+            "sha256:ac9c38ba5299604f4098ad5a37b7d6cfac7dba065eb9cb69a01a46ab7c47d66d",
+            "sha256:ae7eeeef89ef7b4e460a148cf336e3cd8d0f553cd38994f1f65504bfffe8ebe4",
+            "sha256:b1462bc80b7228862398d06321e1f3ca1d05ce6cc717de96a3e90103e94d2070",
+            "sha256:b278b453674c1b3dc36b2aa97396f2040c31eda3a17abee9bdef9e76049ec8ef",
+            "sha256:b997278204b616fba6f04d71d0045bfa6f02921ea7c26dcbdd46bd1e25ee4b58",
+            "sha256:ba53dba13454d841d04393e5c862ee28a5704a54bf592b5e88483eaa105aa2a0",
+            "sha256:bc742a3fc931980cf21072001680fd5a598e10375ec7a5ad11142a67072f74ec",
+            "sha256:bf084df3205909e26f19040e5a98309b47975380864bd5031a68130d74a171ff",
+            "sha256:bfb781ad76c1037c8429dcc2a98e4326c4974fc3c25ac1aa64e5a29c06200859",
+            "sha256:c0be9b2caa7dd9948391a4e889d2a88745dcc20b1db638ca867d189d8d3eb66a",
+            "sha256:c18d7109f78eea956ab47cbb4bead6118c7d7e69d9a2d408fc2d7c61709ae996",
+            "sha256:c8a7c7bd1e29ce72ddb6d60400d0451d8b9da6aae65438b4e7eb72f1f6faa949",
+            "sha256:cae7b8ebafbb485bcb898ece28007943665ffb84dc780f07cfd361366021b8df",
+            "sha256:cc796c4cfa69fcaa380e4b8f7e646c3de6608496489cc86895921c4295d7be3c",
+            "sha256:cfd302bbc243d893b73df683984c9359f292307fc4f9ecd85b1816a6694dcfcc",
+            "sha256:d2cbe64c333178c2a33ed83d38ae5d3655cbab5afd6d48022db191db275d9c2c",
+            "sha256:d37468669fee73a1c26e4dfa38308c17a396e34628ab948e7799a5f59dc7a437",
+            "sha256:d68cfe2ab51ec810488e378bc468f5a5ce75aeefb10e9f1771ad0357e20cabc4",
+            "sha256:d6a92d13631593f921ec93bb04eba49f4d6a56df27caf11c46ae00c229b93f40",
+            "sha256:d6aa3af0cc919500fcbfc268273d3c43f1a375fe200465443227dafbc75ba0c9",
+            "sha256:e2ff03d78fad10810c10c0cc26f3c50c969e1148f164ba0a05bd82b81591f2b7",
+            "sha256:e77372e122e2e9cf95842ad71c3563f84e05345071bf85f5b7357801c943afdd",
+            "sha256:ea6c36229793c90b32e81b5ba511feca40aec0f785de2df8a8d067d23474040d",
+            "sha256:ebc62f9f828bc4d3fa85dc5f43e4bdc7bb5a0fba20265eaaee22415203193593",
+            "sha256:eed4893dd1fd1751a70d1a255f590d6faa7da09e220b4f33a7881d9f103aca76",
+            "sha256:f034fdbed85c87b2bc94cddd586b03b24ca47707f8455a5f94c8f7014b971d6a",
+            "sha256:f05b76f6b84fb05cddae80a25672b73ae9b22b4ac5c8d830c262e2a88244450e",
+            "sha256:f1f403579fda764d5143221a98f49954b329b180d67014d39a5c7ae17c3c2e1c",
+            "sha256:f54c94e4d954880d1180ad8e86becf2cc8f1c0e86bc58f3e909b66315dea8651",
+            "sha256:f621b2521939c9b2c76bf21283d36a0b3d4715c50140b843fd6f056021a8a3c8",
+            "sha256:f8f8c9646f7fa1990a46cb61d6cd34ea97b3993049d220fc81dd3950b259994e",
+            "sha256:fc151cbd4493468b14629b6e991872bbc47f3f8e0b1a5a5b68f5c40bc321231f",
+            "sha256:fefc94714b59c0aa348a888a4a735bdcda9774c6e8c358582fc4bfb19295ec7d"
+          ],
+          "upward_nj": 0
+        },
+        "Ga3fbac2911e0d7e95429912f": {
+          "accepted_pairs": 184337,
+          "admission": "pass",
+          "certificate": "sha256:666a4a480ddc6efc69097c0537759cf6c33b7bcfc6db459e44cd931a93eb3bda",
+          "contract": "sha256:7f27c4da8636ea6907ba93b67c661ecbf1416e0747df473b086031a2b6a121e5",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 188,
+          "energy_nj": 2600277776520000,
+          "examined": 188,
+          "extract_ms": 1122.743,
+          "form": "sha256:b725775542ecad5cf960ea783f90ea0d5c76eced79f738f3c412ab1342db860e",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:22538ae2532ad9fb7b32bcd59b6d71b66a707ff7f7ea25eb3a230cabbb18c65d",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 189,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 880,
+              "plan": [
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1276,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 880,
+            "value": 880
+          },
+          "observation": "sha256:32a766e07b2995bd1c10c6444b2d3c8f1e7121298db55cbe7deb8026bfa65565",
+          "pairs": 379008,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 59124,
+          "ready": 188,
+          "reason": null,
+          "report": "sha256:d6efec7464c053b30248332200a7443443f74518378618406d518bffab951486",
+          "representative": "d04ad2d646a51f16ec3a1-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 188,
+          "selected": [
+            "sha256:38fced391c7a9ce5a058e9bc8c3a5a010b5045347e52dfaed12f826bbecb0081"
+          ],
+          "series": 94,
+          "source": "sha256:b792cc60147a4acdda7b499fbbc2da82bcca26f86dcbaf39e80aa54708fa8571",
+          "stage": "verified",
+          "subject": "open/Krai/xavier-power.0-fan.cool-tflite-v2.4.1-ruy",
+          "subject_id": "DC86D3423C3F795FAC088",
+          "task": "dc86d3423c3f795fac088-power",
+          "timing": {
+            "audit_ms": 14.74767,
+            "compile_ms": 0.25488,
+            "observation_ms": 5.74125,
+            "solution_ms": 32.2905,
+            "total_ms": 53.05079
+          },
+          "trace_ids": [
+            "sha256:012de70c2529cff5d95011d680032bad429c4384e883a78cd009a65858cddbf2",
+            "sha256:02bfb7527c91d0a713bd7c960f41d74f379631813b6a78c032d56405f3579121",
+            "sha256:052680170d7b00a4bf89947ab64e0d985254ad7c57898271c972cba13200be9d",
+            "sha256:0709ca759ccd6984442bfbc3dd91edb027a0ffdb0607d93a6ff929e4bf82cf25",
+            "sha256:0d72a6a74f59a8269d30a64f5a173fe009274ba08a6a3c1fb8183e9c61aceffb",
+            "sha256:0ec23b1fd96b4d5c6cdbc23d3906056f5df49cac6aa122911b2298bd6759566b",
+            "sha256:0fe68873e581c975db07f237625631c872a0dda42a99e3da2356c660628e41bf",
+            "sha256:103f67516377b3b85480f7bab887ee537b2ba29c4b1fc0dc5fb1fafc4f861de0",
+            "sha256:167b9c99f389a6078823f11e4dfc00a7554ab543f7f31c8442d3014d1ba6be4b",
+            "sha256:16ccc5ab3b86c7197220c4ab7ba0dcdfeda3db293bfe2b6c166b7843c2e94fb6",
+            "sha256:17c0096c49d8bfe8004bab8c6d85fd627be637c2ab5e2b60e1b1274bfe7021b9",
+            "sha256:1a1b62847b7f3df7e01726046cd6d6173b86565643497544007f59cb053d1163",
+            "sha256:1a9340cf978ce5b11a2ab2b8f0b0b4a56c2c622e2ca6ccf6db10f01c678a2c29",
+            "sha256:1fc7a133013640ce16256e29ac237ff0d5fa143747f8f75400291a609b4675b8",
+            "sha256:213b71e9fc0aa800d001e8f372bdd3a2909baec60668f749471bcf95447818b9",
+            "sha256:26703d18388c6f31d25cde795290f93bce6d8576478786f9afc00fb839902569",
+            "sha256:279c6fafd714949c3ce56dbb505a114e4bc4449ef714d4296024c4228e15ef1b",
+            "sha256:28cd8e88a88ba7f789e1dbc8ea5205ce317c8a951050a9c30e97a08e06c6046e",
+            "sha256:2fbc4018dbc881d3af3f91c839abbdcaf2025e34690ea0e0bc1bb44157650f0c",
+            "sha256:353077c4cd821fb8299cd535584565efc9132cf72cc5b85aae9d619b13bfcca7",
+            "sha256:3774bb0ce546abb5342d46c67d32039a7332acf142992a2735328159bbd5697c",
+            "sha256:37a2e7398836e05f6b87717d47ec9d0c70b75b75f74c630bc08f643a28b4766c",
+            "sha256:38fced391c7a9ce5a058e9bc8c3a5a010b5045347e52dfaed12f826bbecb0081",
+            "sha256:3a12d33e7d4950346f5587641ff0ce0a50b645ddecca952d99729b62d279f948",
+            "sha256:3c3d6e02f1e43d8fad1c91192ef424ae97077f46d4ddf00e935d62780fc1dd65",
+            "sha256:41084f98208348aae58a581b738938952be9a1cea2c127b033141e32d006d6ba",
+            "sha256:44b0adfc3cfeabc959299018b0a2e057de67af87309f07d8cacd9bdfc9e11f43",
+            "sha256:44c46c4c3628997940e6b0ee0587c3ba9ed8283326fee2d6b512bd85ec889289",
+            "sha256:48a7418a8e95f1f87a08e4dd54657684af2520d5f1cb7d1e72fa1c16df9f61a4",
+            "sha256:4aabc109f2ac26ad4816a8166f2856cca1de7c8161e8b46fe4c4366f70c597d6",
+            "sha256:4dae2966a2254113c7edaef7bfb8d63db8d1040e5d2f74e70b65e52daf9cee66",
+            "sha256:4f3b1e0f63e4cd6ae288094ab4eaa404a71960aa7ca14fa2d2eb1a5739195be6",
+            "sha256:51f2eb075624e9059beceaa20a6d68a52c00e77e8bec25a43265dff39dd23070",
+            "sha256:5343c4c8b75de44d9f5d80a401a63074e7712940b2229c4a44bdfbdd322e495b",
+            "sha256:56d06cd562e6471506c1addfca063a26b54e5bfbb4670363e3fa6d33629de02e",
+            "sha256:5babc9bab66121c46da753e8f4bb36c5ef844b3568c2293a84b55651dbcc12bc",
+            "sha256:6124f58abeaaff9648be86db7a284b88b93c148a508366a1f89d450ec611a9b7",
+            "sha256:63ec6dc3dbec336b280138ff7cbdf9109ab3e9a3c4c7715ae2f135db805936f6",
+            "sha256:6640ccde5e1cf3b64a3f7e2662afd76138e658a98deb803392b3946685e051e0",
+            "sha256:704cce6e90cf0ac0ff5358fe11f5b6a609e503080ab154381e67f3392f578e33",
+            "sha256:70725ebc9e2b925595fcaa7f5e113d145fcbc06515811ca305a0361c46262e98",
+            "sha256:7207fb0fdb41086e610772e13b05c3ba9b37e076aa96b1ab0356b389ad2774dc",
+            "sha256:784158811152a7853d1019abc9929a34887b725b61b15e722745ec44d4e17168",
+            "sha256:7a300aa692954440171ae512eb621ba6dbafd2b6aa2aae909a78a609d1cbd69b",
+            "sha256:7a8de556c12c3aa51aadfc4ac7e2bdaebd7e32417621933d1602e3a10e706abd",
+            "sha256:7bcb099cffad27f08162d8e68593805d569441489cedcb465b4e2c5f66b62932",
+            "sha256:7c7c8576fc7ad4204d4404d290f2389e6905ea3c083299c355c6ae097c6b4edc",
+            "sha256:7ec00ae9cedc05b6f75868fd42bc48d666dc4d5655f79b97cad99cf345c4740b",
+            "sha256:7f487a8d4cbd04d427f0ac51dcce76e6a8df9588e77b12eecc12d54ce544e5ff",
+            "sha256:84632763c1eccd8cb0b992cd4c80f046f24dfbbc4cb1fa3a15ce64f4abfa9408",
+            "sha256:84662dd398f4fa3f1aabd2160189644117d636e434a0ab6680fdf6384992f53a",
+            "sha256:84a0b052db49e4ed344932531c7d98c5d5c4475d0d35cbc644da62d4d9c65b5d",
+            "sha256:874b2945d4543e9845ff821e340bb8e6efee9818d2112cfcc82ecee1d6622ffb",
+            "sha256:87e2cfe13e4070db231a97a73758685aa9e9e1cb0145738da4d045b2d41017c9",
+            "sha256:89fbd21244a29b9a1df11c0d6cdbb8b76b679aed70b3c3a3bb340382c0b9e68b",
+            "sha256:8ca541a08918828cd756a9b9c6f60e203a3a860ac12e5850b129bb1e873f8992",
+            "sha256:9217713d28db2d915b5ec761c84a7be8a0075a3a561bfd90dbbb2e8700396c91",
+            "sha256:934d554df0ecc501fb14065bdb122fee69914ad8f7c73c1f7f9bf96aa5bab6d8",
+            "sha256:939efe9889696da7075608a417ef627054f97675d4f2f05c20a2ba5bbc01a6e1",
+            "sha256:96534ec8b06521f3a4ae121e400038aa5241bf60d9700a17c6e1665848b85333",
+            "sha256:98f6f6308399c96fc8ff2e0be8d8c8b176eb074282d7ba7b026f2579e9d93300",
+            "sha256:995f7a29217648221ee92d4abfcc3285823ead943b4d342717071321a1415627",
+            "sha256:9e7e429963d67de3821afa46511928de7e3592246e90d3a9a05cfc48b05dadd2",
+            "sha256:a3a2b90bd16d71344ae48218ef6158440fb32d6fd9e3b00642595ee2585eaa56",
+            "sha256:b025a39d114efc7504c4e3b15ab4828a888b1293734cbd286bde38be48321e73",
+            "sha256:b1f52654c46f61e9ffefc7c671100c4e5e23709bf8981189453d50f9150f295a",
+            "sha256:b2f3a9b57027a335bf8c036d973dd9d1018624c2f77df835e8ecbce78538021b",
+            "sha256:b312d167dfe5cbffe3207643f06f3afb2508befab43c5af458ab650920b6371c",
+            "sha256:b46cf3110820954b5655e15eb7238949b228b6d95e418449217199226a922c7b",
+            "sha256:b6adb56d6d1c522cb263fd7690735ee051783d0724224731267cf643b6d33a1f",
+            "sha256:bea07a28ea14d7741d03e2935fa346581204c866631e9b212411f252a49c41ce",
+            "sha256:befb679af3e989b7ff4e36d8240a48ce59875c5be10e06bbcfc03b81b726f13c",
+            "sha256:bf1309c5f6e47b7f6faacc463be3d6ba65d6790fc63cb8e6e4e917d7fc7cdf49",
+            "sha256:c0a36e61583b6020c23ed6b94d32c00c8107b358f0eec7383876896e9b71cb4c",
+            "sha256:c392a49bd6382d20f21f80325e4e925f987b5df5973fe50fdfdf9abdbe818fcc",
+            "sha256:c4da8857c1e9adec6ae4403a8ec98ff96b9f12ce21f3747ea36d002250cfc8e0",
+            "sha256:c548a48324e327d6a5a4a4003b3c698e254eba47ca00a5e7d62d00afc1812dee",
+            "sha256:c84f1fd29c3d84e330c4bbc8091698327656c721bab02a35a2b9c0da4de2321c",
+            "sha256:caee56c3d20b8841f5e6e90994d9d42749fd03a215a35de264018d8ee2334ada",
+            "sha256:cb642665537a0056e3db1e70d5b4997f3c4781988e15b8e47e450fb4d4b0be9b",
+            "sha256:d1117a6de26604f465cd4bc77fdbdf7fab3c74ba62f2f89e7869035da59e9dfe",
+            "sha256:d6c572f02d8c017bd4cf1ea8cd92e253f1e538120f2fa6350d0899975d55ad54",
+            "sha256:d724271c41a5aa13d1f6b8ba5760eaf3338ed4a319850a623ce898a975ba95ec",
+            "sha256:da470f28f5e4b1cf509f27987b6cf333a4b06fc8909a3d8c09d1862b9a6e4644",
+            "sha256:db63dc761427916b57201c3e92154b373afcce7b1e8aa941ade5000fb14950e1",
+            "sha256:dd1ed6cc6e034a26830028e34b613ee577dc91b774cd5a621cbbcb13c68e6af9",
+            "sha256:ef63f4649f2651902a8806736d15d418e0e083b5183b08de1acbc44f082bce96",
+            "sha256:f0f94830af6fd23b811ad7d65384fb77c20a13ea9965474fb4ff787631e00043",
+            "sha256:f4320f35ec8fef0946720e27636458bf726e8c8b4f780de25a246f17275330ba",
+            "sha256:f45ce1f80d0ebcfff84a676fb344b12cc3e4e086a401fc7859a11d307e9ccb11",
+            "sha256:fdbdaab24f622c5b292aed8551daa56f3cb29439d32861743827041be18ce0cc",
+            "sha256:fe496fed67240c1574f59e4b2d5a96957d87bb34b89946bdc3ca21da9ac9032b",
+            "sha256:fec17baa50e7da970098272905ed1e2a43c5737d0ebd01163dff76ae07330b39",
+            "sha256:ff8e4867c3ba840ef880bcd558c370fb967b5645b3c6d6cdf3dc37c8d6a2cc19"
+          ],
+          "upward_nj": 0
+        },
+        "Gb3a2fb051f77bff48d3c630d": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 12,
+          "extract_ms": 3.98929,
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-PCIe-40GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:49ef505dc55af27a808e3735db944294164219e8dca2055034b8b1e841bd0ee8",
+            "host_processor_model_name": "AMD EPYC 7742",
+            "identity": "sha256:b0b432107f2e3935c0549dc26891921934098d9d7bbbb7880b6a9b2b719b20e1",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:c34db3e7d9320e0d6dd554144deb4132e0db54095329e270471d4899b9ad0605",
+            "system_name": "Gigabyte G482-Z54 (8x A100-PCIe, MaxQ, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 13,
+          "issues": {
+            "negative_Volts": 12
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "negative_Volts",
+          "report": "sha256:5859351cc30e323f5bbecfd5a6ad064fec4285fa6b454565ffeba90a5170ee5a",
+          "roles": [
+            "sut"
+          ],
+          "runs": 12,
+          "series": 0,
+          "source": "sha256:df0b7cd9a470340d9bc432234397d374047dffa6f4a9443cdfaada96d924e489",
+          "subject": "closed/NVIDIA/A100-PCIex8_TRT_MaxQ",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Gba595760737d3d92b566f3bc": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 13,
+          "energy_nj": 11689353114300000,
+          "examined": 16,
+          "extract_ms": 70.52967,
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-SXM-80GB",
+            "accelerators_per_node": "4",
+            "composition": "sha256:69b8a80e4aaf74212a02141ef3e29882c1a632d60f649f58831eee198a5dbfe8",
+            "host_processor_model_name": "AMD EPYC 7742",
+            "identity": "sha256:b29c6c2af90ce7fa3db64f1baf8dcb9a4000fb99fb1e3e13c4f4f46f566a3e2d",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:10427734fd1edf3ca56cffb4e0b05ff024955398e45dbd744b2ed3596a36d422",
+            "system_name": "NVIDIA DGX Station A100 (4x A100-SXM-80GB, MaxQ, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 17,
+          "issues": {
+            "negative_Watts": 3
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 8128,
+          "ready": 13,
+          "reason": "negative_Watts",
+          "report": "sha256:242bc1961f87ed94f6b44bab8a493f35547e0f0d12519364feabbf2dc0be7950",
+          "roles": [
+            "sut"
+          ],
+          "runs": 16,
+          "series": 11,
+          "source": "sha256:23782bb471c7bff32839366152aabde2abc258b5fc2a79008c6f952c4099f179",
+          "subject": "closed/NVIDIA/DGX-Station-A100_A100-SXM-80GBx4_TRT_MaxQ",
+          "trace_ids": [
+            "sha256:14f0b0c3795cb57a91f78fd6d5b190e73647ac83a2c00e197b7aeebe3ebc16e1",
+            "sha256:7e05677d25b69572427f83583ec136b79ac396ee598c89f86e842660dabf2c7c",
+            "sha256:8c8454bbd8ee5d49433a0def6e502fcc8fc8e4f252d619dab9025fadb973a272",
+            "sha256:937f349e6a116e73db92311253690f83f9ee7f7dcf3e751aaa68796de78abe82",
+            "sha256:98f090faea204beda5a9dc3629b3fed0f8912cff654aeab8d926760c31f5a3eb",
+            "sha256:a2c3091495cb98de3baeb4571f2e5549d2a97dbae886a6c264c68b6584f96abc",
+            "sha256:aaf1171dec4006add435ecc17ae7b6de8370cc94ced62cc2f5de559644e4d7ee",
+            "sha256:b92d43f14d333df0912b53e4b6778f132102388e32fe4346b76bef62c20e8ed4",
+            "sha256:cf34d3b94fb151e12390cd2c377eb9b38f7e7e461d8fd7d2b507780b552de937",
+            "sha256:d3b6dfebce763dc1cf315682d1bfdde4395c28d30ab760716751696b58c38e6b",
+            "sha256:dc437471638fa568b64880bb3e0d51b2ee3a974702bff0a95665ace28a84591c"
+          ],
+          "upward_nj": 0
+        },
+        "Gcb751f8a788b0181a9a80080": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 188,
+          "energy_nj": 823648562640000,
+          "examined": 188,
+          "extract_ms": 800.57954,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:d18ce428a6e7cdff39c55f3a9d5be885fbd5dac9346a046001e5319ba5926aa8",
+            "host_processor_model_name": "Arm Cortex-A72 MP4",
+            "identity": "sha256:2178c024d304f6bb980309489bcbbcce8cb2cc9047b3f32fe215bc24e4dba168",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:7055f85cfa2686122d20003c48f263e4d0964231a8f4430aaa8d89e8b4d4844b",
+            "system_name": "Raspberry Pi 4",
+            "system_type": "edge"
+          },
+          "inputs": 189,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 60832,
+          "ready": 188,
+          "reason": "below_power_model",
+          "report": "sha256:4dfac6459c47804db1b6c5c57bc001b40fda6eddbc3bf549317d83c0432deb9c",
+          "roles": [
+            "sut"
+          ],
+          "runs": 188,
+          "series": 94,
+          "source": "sha256:c379e6118d36416cf922440684f93b1e24b3ac990a85bc701344acbcf0693715",
+          "subject": "open/Krai/rpi4coral-fan.on-tflite-v2.4.1-ruy",
+          "trace_ids": [
+            "sha256:00694b554c0259ae33944772598391ad01eacdde27cfc22ab0aea79fcf28f1cf",
+            "sha256:00cbb4900b3ac28c44d23379bfe82ddcd1edb33e3633657997c26195e1fceb36",
+            "sha256:02324c140f606c0742fc998e88f461300cfabfef2c3a4f057f122de0c83aa647",
+            "sha256:03e6a1ebb0e9085744c8bf8274fef564c1a84b1a065998ee2453bac5cdefedb4",
+            "sha256:06cb87afa2c3dce30e4369997ec22ac5dcf0c76bd83106da71ef3f79205f5741",
+            "sha256:0713f8447deb9df66d2c7dc99e4a1c826f2dc9196e8b7c4e16ab21915c6d3010",
+            "sha256:0893dc5f2440efc718142999e2d87f5774c712a3826ab54d5f111ee576d7ccbd",
+            "sha256:0be4eed48fc3dcb4c99ca3a983a242aab29439898a57a7da18ca806176373498",
+            "sha256:0dcc417a4ce9314449cbc82e962bef94f1d70a37736da691b08e0af7b3e54c16",
+            "sha256:184865ee29abde4cd5b75b1a852a759a3717189e360f2abb2b338956dc1ff914",
+            "sha256:1990b91c476d7ff344e32046ee92edc41aca5a6b8ad6b35929284d33d3db9cc9",
+            "sha256:20353c0bdca3403c12971184c787350b450196e64016395100827460d104f6c1",
+            "sha256:20e3f74e10756f9e8c647a9834a0bba498aa233a5fc9876c31d05bd8109d1b99",
+            "sha256:2b6a7f5e6a4cf688dcb584dc580e49b660f58c021043e225bd7cd8e44fb8f2c1",
+            "sha256:2c08613e57a1b81b2ad8c36deed3a1d7345cd3464eb5ffbfca94c9069d4eab13",
+            "sha256:2deb9e3dc0a5c9419d1beb8916cf5cec4b5431a16c3e3059e95c4d0cee2eaeff",
+            "sha256:2fdcc150a1e2ed231cf289f10603f30ffa19af64458ac66e0443e8229b2b15c3",
+            "sha256:3160b465b88cad135e86dc97ba49a033b5612a983b33ac2dd03743c9fa202f07",
+            "sha256:3b6fefa8b1d8af2e22426c1412e5e71afd19ab3a3a5e46868264bc865ef50d07",
+            "sha256:3c122754af90d8241ce306080b24f1be06cdee9f02c940fd554103b28f8312a2",
+            "sha256:40f09c544d131fd9428b912e623501af6b75486dae61de90bc75350c74e8fe7a",
+            "sha256:4326d5ade530d7829d97738024da9e6f90f05afe51cd288267cd44b58d006225",
+            "sha256:440b952e3d815066e2e822fa83def22a7b2c92fd4915edf6d63f344f4d141428",
+            "sha256:457674ea3edf91204597f2571b71f0e676858db030e4e70bc7b85c96bdbfc3db",
+            "sha256:47d0066673820aef9d662007e107afcbe92249850fc29668d8c808983ac7547e",
+            "sha256:4a55c499c0104e41e0671b422ab3c555c8bb3ce70954eb45d0534905c3400431",
+            "sha256:4d2dadf6a3cbb590e188fd3d4fa0f3705c8c150a693666c13884f8ebf0221f1d",
+            "sha256:4f00df74d28b5cb68f2d1625b1dc0195b0cbf8b75bd1562ab4b83ef24823d378",
+            "sha256:53ce608a6d39633fcdfec93892d9cfa0593b27b614e40198219f40229bec703b",
+            "sha256:58b38f91dd138b828371f8875d3c712e9382f2f978fdfbf43443801fa1e3ff15",
+            "sha256:5c18779cdfcdda47d260db91187adf82e8d87def3f8f628f20dabf979f1c9167",
+            "sha256:631bc4032844dbba8c393cffa4e3b22223c076e2e5b849ca03971f4c5c76beb7",
+            "sha256:63ab48fd9934614c23771beaf849c96b7028cb03efac64ef30507282e91732e9",
+            "sha256:672079e625fdd9d7eae855a7a41d15afb7067b4e60cc7f1e3793e61c7c7fcaa1",
+            "sha256:67796d00582a16d05ffc0604cb4d6d27ea205dac57077a2c30765bb874fdad3c",
+            "sha256:6b773ffe415895575b5d12ec8337ca4c9d81da514e44754843902501340a2277",
+            "sha256:6d8c9cef78732d9a50e46ae714386663679d91431ee6a9e4368598dc18ec116f",
+            "sha256:6ff9e03eafb777115fd20916e456bd5de399381febfda65e6f2ebea77d134970",
+            "sha256:76f03cd7804d7541d274608f6829c1c52a0036dadfdf653d171f3e34164f55c7",
+            "sha256:7b13b52ecdebd31662f36f6a7e883158adf8acb4f1968898d5edd00dc6bb96de",
+            "sha256:7ccd490fa939f7103c5d7a5c269211684672ee9bdbdbccf1ec49f8de34cbc4ee",
+            "sha256:80396304839c3d42799176e090030ac30812e277687df0d0d2bdbe30a5c9d19f",
+            "sha256:82f3d2c15fad3597318f00ec4cd426bb2e9b4e73d1a2e3ff52418625fca48ee1",
+            "sha256:843d94e4d2b8f5123fc657724ccd252262fb944c293e5ebbf86d3a61d1ff3f81",
+            "sha256:877188f43eddcc70d4aaa699a8405773aeb0cebf5e051561115b99c32fc22884",
+            "sha256:89092908ad72b8888f8fdafe704390f86fb3ebc0205a45947fb46c8ca707f121",
+            "sha256:8f17d9988925016bbbf3fbcc97c296da959e477a44d148f07b39ae10b6025c2a",
+            "sha256:8f199c26180b994bba4b19f847ef576fcdd65a4357c4c15311da8fefc33c0d77",
+            "sha256:9339229267306e111e7b5fe222c7bf88e0f4148e94d7baf47d16745aa5144308",
+            "sha256:967c07f2b9d9ce5f125aa7075e9cbfbf3122ca773cd64dbe815616e66a1a3745",
+            "sha256:97770d327dbfdc3776eeeef73f7188fda30d1e689f1f014ccc6b0c9195bbaf4d",
+            "sha256:99ea12d30835cbf4c757c167a18ccf4b01a13bd01dc9150bdf63d29bc34f84fd",
+            "sha256:9a582b24e56d207a7fccfa1188623eeaee440f270ddebcc1980b55ec56a0d009",
+            "sha256:9ad5a278f252b331b8f07892fbcfa396dfc891a94cd9de656e5ba4a7045c4a13",
+            "sha256:9c704c615a8f508d4d5fd56d69f76ab6ca0f29d3fd5137aa974397a1fbc0b8f9",
+            "sha256:9ce03e436f13bb9a379d4bda31120931eec23591f738ce1fd0aa8f46b586ec54",
+            "sha256:a43e422c0c36e7a6705cb9f1358680bf2313c27273f80f714503332eb4ee583a",
+            "sha256:a798afae7465b28200dc05f3efd919af81d474b860c9d862bf7d4b4579f372fa",
+            "sha256:a87516b1eb0c2f9d838e459d8f20d3f77c73245d2d57292852543900ac20672d",
+            "sha256:ad66750705c59c9158e14812e879aa825608e3be053fee2605f0ca5b40bb972b",
+            "sha256:b27c7e4d0892e2f7e506f4c7787c0a9b2f96aa2880eeb4b344e4787e372516f0",
+            "sha256:bd78dc62dd27f065f174f38391e0b4c327a8f7cd5e6f4722b1da1a796ca3f3c3",
+            "sha256:c12eff0c0023c965cf7f76cbdce18b84caf110bbc11ab897a2b56915ad1b8341",
+            "sha256:c39726834e4ce34975b67345c5d846061811165d1f1640eb3df5185ba3078398",
+            "sha256:c3aa6f73579d1b3bcdddd75c7fee123bcea93dbe153d32f573f9ed0f90aa528e",
+            "sha256:c43c6b9c631d067be8636e722932f5b7f0288da732c17738e6f8457d8d71136c",
+            "sha256:c4bd2a67c0661bfc5f3c6844b851426d4ab0e43fad7638ac057676cc6a72bbce",
+            "sha256:c56d7e043dd6985e327725b999cc68a23cf269001a5372eaabc66401b7e90d61",
+            "sha256:ca7c8d4bc9284e4266f2e0207ee187da9c2ab2f8c804ae7676e25f4dbabfd773",
+            "sha256:cb9fe7a1bf716caf6869725bb7f7f67662435ebaeb619c240a9fb6f919e1cd0d",
+            "sha256:ce3f4f89953ae9a650ed3a523d8af69fb134e76df87e67509247642dc7c40227",
+            "sha256:cea555a697e3e8cc9d4029d8853ad7eedb284b206836a22b14f68fd2111a0200",
+            "sha256:d19d61dcf07253baa2efd11024f5b28b229839542faba84b4afed3098be9dd39",
+            "sha256:d67d58b1f82e958cac0b3da0159f10bf413711f6315d1474b6b8b7d1eadee900",
+            "sha256:d8cb1a166bf448415d914a364c1a25fed537016da3a3ca56cbc906d2408eb537",
+            "sha256:dac192a15d20406eacec07b74c688449c6bfd3d7c6829ea8b0d16577a18363bc",
+            "sha256:e068815ffc99bbb8101486bf16971837db9a06ae284b01c68d99c588e1a9407f",
+            "sha256:e1a239321e59a80666d83c852ed2e11e5851988fb4ee26823ee66c247f14f926",
+            "sha256:e1b31184167b4c6735819e0a7d9201de020f1f8c141e4c0ce0ceb92e7fb822ef",
+            "sha256:e1d583315d7827e62cd7d6a39b7aa7434c003993d89793c75058338b140a3297",
+            "sha256:e2d2e2734b1f19867a90cadbf80f645124006c7217545aa8c06bdcdadf2f74e4",
+            "sha256:e3087e50094d46dc4826e117aed8d366eeb20887af116473b11d7725bd989596",
+            "sha256:e59dbcbe5c31b1dc53db28151f968000a0b2a2f5afa6aff88fea31e992c7c1c6",
+            "sha256:e8c9cef407f964ef28d9ec2b3f8585ee7e7613def2fedfed245e905fb438f421",
+            "sha256:e930238a3096b08313c4726883125465a310e9103c5e8bd660ec5e90947dd18d",
+            "sha256:eb15ec23338c3b575e37803ba4fd4218a780de1ede104500444cabbb82d99568",
+            "sha256:f05d058c06697b587ee8232a491c24b138b274c468f3f872f1b3b15d74bc1ba1",
+            "sha256:f1b93cfe6cc1cb828774e8949a39276e9f433d2ad5876a68f8b1c4b215402dab",
+            "sha256:f5fdc44c7cef8dda960750c8f7e28264e078733a3af63fc39e2cc6fbdbddd902",
+            "sha256:f8aa6b29173a2ec40d36b68fc6de3faeb9735267581552e72c910b26887c6521",
+            "sha256:fc407930322f292343c8d09dcf7234066bd45f8ce75e37795c2f3f1f964f905c",
+            "sha256:fcb3704ac83cf7371f4d68892083feb4a1940960604bd419bb4f076530ca58ff",
+            "sha256:fd90f4362412c12ba9ec37d947821507674396202f541971d64f169aebfc4539",
+            "sha256:ff3c449af968f189578b4740961400f75e1a4f893f1f17e1a71b2090ed8c0c5e"
+          ],
+          "upward_nj": 0
+        },
+        "Gd9bd3cb58354b969eca1e21e": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 16,
+          "extract_ms": 6.44283,
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-SXM-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:1452e3ce86084a1d0d23e5451cf7b0da5494b4e026d6ded15389de4fea1465d5",
+            "host_processor_model_name": "AMD EPYC 7742",
+            "identity": "sha256:d1d1ec0639a8a73db12762f37bec4485d89197eff094496be2ec0702083d9acf",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:9cb2053d9f4b616fd23e5fad90d3388c6024dfd527f133d6d70a555f0e604d53",
+            "system_name": "NVIDIA DGX-A100 (8x A100-SXM-80GB, MaxQ, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 17,
+          "issues": {
+            "negative_Volts": 16
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "negative_Volts",
+          "report": "sha256:8d8e60adf00deb1360da03a48da64e1e248c13851569898a121516acaff225b8",
+          "roles": [
+            "sut"
+          ],
+          "runs": 16,
+          "series": 0,
+          "source": "sha256:a26ee06860f3e69e9231b839a8d872f7856c6cd18c2f9b411bfbe5f54e958430",
+          "subject": "closed/NVIDIA/DGX-A100_A100-SXM-80GBx8_TRT_MaxQ",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Ge4ff2bbad0ace0f4a4dc5c59": {
+          "accepted_pairs": 21737,
+          "admission": "pass",
+          "certificate": "sha256:ca1122dd8bce6130979cab6c0a689bf5a3e72e7b28fce4d119de8e9faee0a102",
+          "contract": "sha256:451a678c9577dbc7157a97cfa59d6e2216fcb9547c7540a3a390165744fa4435",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 10,
+          "energy_nj": 8005720844100000,
+          "examined": 10,
+          "extract_ms": 113.743,
+          "form": "sha256:6815c9a4b263a2b782826f01f96ebb15d6462a54ba2616277192b8b10965aa49",
+          "identity": {
+            "accelerator_model_name": "NVIDIA T4",
+            "accelerators_per_node": "4",
+            "composition": "sha256:d256ae33f55b96423e3a275b378b844c13cf5a361e087bb21ec8f1a9e0277190",
+            "host_processor_model_name": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+            "identity": "sha256:16e69bbebabd52152a216dbbfc14b0a158713d85aee825e5de1d5d820141f0d6",
+            "number_of_nodes": "1",
+            "producer": "dellemc",
+            "profile": "sha256:2ba2ddbed524f2a57e784c1d026c737d80b75c8cb0534799d1b387826945dad5",
+            "system_name": "Dell EMC PowerEdge XE2420 (4x T4)",
+            "system_type": "datacenter"
+          },
+          "inputs": 11,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 767,
+              "plan": [
+                6,
+                3,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "feasible": 1968,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 2,
+            "single_false_positive": 116,
+            "single_optimum_lost": true,
+            "single_value": 745,
+            "value": 767
+          },
+          "observation": "sha256:5c8c840abe360ca03bef63d62f51ea081a2eea02391de4f003aae6662d97062e",
+          "pairs": 40320,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 9935,
+          "ready": 10,
+          "reason": null,
+          "report": "sha256:11332c8ea95deddb1f310fb29eac366dc62f2322a3045117f1b7ba73aebed7f9",
+          "representative": "dd6d9331b714ec39aabf4-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 10,
+          "selected": [
+            "sha256:2d73b6f6fab0ffc008ea2b477fc6f0ca6ce8961a90f0d387dbd9e21fd90e3650",
+            "sha256:088803924e5c05db4ff33fd8a9a87bc3875698bd2b510095dac03797afee9b13"
+          ],
+          "series": 10,
+          "source": "sha256:e5bd53212ef976aefb6eba1a8ca4f07aa68e5efaff73a8ec776da22ec967cefc",
+          "stage": "verified",
+          "subject": "closed/DellEMC/XE2420_datacenter_T4x4_TRT",
+          "subject_id": "DF455AAE188C8909D560A",
+          "task": "df455aae188c8909d560a-power",
+          "timing": {
+            "audit_ms": 22.61329,
+            "compile_ms": 0.49263,
+            "observation_ms": 11.81696,
+            "solution_ms": 97.00062,
+            "total_ms": 131.93971
+          },
+          "trace_ids": [
+            "sha256:088803924e5c05db4ff33fd8a9a87bc3875698bd2b510095dac03797afee9b13",
+            "sha256:1c3b67e353f1b631c8d7713a03132229e18dcf6fd0b031d229060dd4781cde20",
+            "sha256:2d73b6f6fab0ffc008ea2b477fc6f0ca6ce8961a90f0d387dbd9e21fd90e3650",
+            "sha256:49f540f74f9a91b1e6dd439e50df9bc63a366c4ef2d705ae9e8abcdb7d255021",
+            "sha256:543f9a16db2aa9382c67428fcf42a1fd8110a1e23c64d61488592d71b09b141d",
+            "sha256:88cb6636a59c5554123d3c0bc9593f0be52b39857fe5c0463f29a088c3439383",
+            "sha256:9258908a0598fa70e0a6081e35dcf207d8586e5089890ed65d79a7e700b5a8c9",
+            "sha256:dbba81df1f76e43509a3fe7fe37e098b02095c5cdfbafe186725cdf87e08b4d1",
+            "sha256:ea49b9c1a1058c3702b95a170bce083921d6ee270cf639aada2e1fdd9e181c41",
+            "sha256:f93b3a6a8697e1a962698a1c2dbe68feb3338a1bed9e5004cecbe134983cca68"
+          ],
+          "upward_nj": 0
+        },
+        "Gef9f271931bf2d81491eae11": {
+          "accepted_pairs": 30047,
+          "admission": "pass",
+          "certificate": "sha256:131a4254824725485a92b6a6a6a3648c7d5c1a2785b489d0067f3dea540f5196",
+          "contract": "sha256:80d08d76b692a336eb813428a04a9e2fd4840b73edaa0b5f7c1a70b4213c6740",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 14,
+          "energy_nj": 160551389534000,
+          "examined": 14,
+          "extract_ms": 111.84367,
+          "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+          "identity": {
+            "accelerator_model_name": "NVIDIA Xavier NX",
+            "accelerators_per_node": "1",
+            "composition": "sha256:8f006c68e807bc5861655fd0a6a474be1d874d180e36313ed227c0488b9b6a83",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:1d44fa4e78fa465bf283615c962bddab9fee4f72a13bcf1829c79880c1eaa8e4",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:a17e6740d9dc96fbe6dd3badb2f4b738eabba6e7691edea485a8387c3a27f1d9",
+            "system_name": "NVIDIA Jetson Xavier NX (MaxQ, TensorRT)",
+            "system_type": "edge"
+          },
+          "inputs": 15,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 678,
+              "plan": [
+                6,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 2249,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 678,
+            "value": 678
+          },
+          "observation": "sha256:36905a305600803feb53e8f2e2bc58c6a53938dc9c0a35e424ab00f043c3e5d1",
+          "pairs": 44352,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 7947,
+          "ready": 14,
+          "reason": null,
+          "report": "sha256:ad5689d02318d9d01b6026bd4cc1fad3d20f86ef4b0087f07b6e348a79d54de8",
+          "representative": "dcf752b45dcc773bc118c-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 14,
+          "selected": [
+            "sha256:05f4b8dfbee9c7fcdd10f1826acc474f658bf4ebe9b2b628bacb486cc39adb6a"
+          ],
+          "series": 11,
+          "source": "sha256:8cdfaa891a8ddda45f5f930c964d81dbb97c819dd58be6659bc1ca4973606ed4",
+          "stage": "verified",
+          "subject": "closed/NVIDIA/Xavier_NX_TRT_MaxQ",
+          "subject_id": "DCF752B45DCC773BC118C",
+          "task": "dcf752b45dcc773bc118c-power",
+          "timing": {
+            "audit_ms": 15.88879,
+            "compile_ms": 0.32246,
+            "observation_ms": 7.71529,
+            "solution_ms": 57.79867,
+            "total_ms": 81.73946
+          },
+          "trace_ids": [
+            "sha256:05f4b8dfbee9c7fcdd10f1826acc474f658bf4ebe9b2b628bacb486cc39adb6a",
+            "sha256:0a3382bbfdd6baee2612914a9393ad169ef49693de8f83232e13ca97a1be3ec8",
+            "sha256:1f0e3370b5a68e729605bf77df8b91d9b834c304ae0dd2cfb922293920e072fd",
+            "sha256:3123546fe4b37a374133c655ac52135b9b204a498c8a7dee3970de333668d471",
+            "sha256:7023727518076bf3893f82662ee9287e0f9aebc6dea7da204dc9c6c54009990d",
+            "sha256:97f376a4c54c634b0eb0b40bb67235207b1a186b67c440a3f5c39a6888116c16",
+            "sha256:99e7f622425f0e01096c662fb499bd1419a3edc0133078ddfc24f9b1db714308",
+            "sha256:a129de5031af589c6100e874291cc3da993e2ff32e6b82b00648755d12339d33",
+            "sha256:b30fab88fcbddd342eaf9ebb8299e9a5d79a85624f181ae3132b11de57dc8519",
+            "sha256:dd0c4f92d38d1a2766cccc735e0db997ca3a44175b4227138a7963d1af559110",
+            "sha256:e1c22edf4bd0e33356ed99623f89e43a6e76826da438b245dcbf59c7da1187d2"
+          ],
+          "upward_nj": 0
+        },
+        "Gf16cc63925f3fce8d7d293d0": {
+          "accepted_pairs": 5404,
+          "admission": "pass",
+          "certificate": "sha256:37ddbc7bce098a052caf19a5a86776a328112bbb893d11419e1a9c045baba33a",
+          "contract": "sha256:a6bdffc3dd06dba967f5ef63660def6c8e702c0d6ef46f11cb36b511c903d54e",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 4,
+          "energy_nj": 1538202486200000,
+          "examined": 4,
+          "extract_ms": 36.63196,
+          "form": "sha256:f0dfb07183e93ed312203b8a39599fade265d0a02b64afcd6cfa006b3caf584f",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 PCIe HHHL",
+            "accelerators_per_node": "5",
+            "composition": "sha256:4730a7c8ba44dde6edcf5dd3b14bff4ee71b6bed14c9828c8a379eeab59289c3",
+            "host_processor_model_name": "AMD EPYC 7282 16-Core Processor",
+            "identity": "sha256:e6a35c4e778ab7a8153162c22a7f763ee957bbc67bd811021c46c04975a2cbeb",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:86c0ea9af993e9a13a6a97c31177b9c3d558127a85c8ec3e6ca9fe01ac525d2e",
+            "system_name": "Gigabyte R282-Z93 5x QAIC100",
+            "system_type": "datacenter"
+          },
+          "inputs": 5,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 898,
+              "plan": [
+                8,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1137,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 2,
+            "single_false_positive": 174,
+            "single_optimum_lost": true,
+            "single_value": 889,
+            "value": 898
+          },
+          "observation": "sha256:14be4b3001a7ea0aac9519af2d557cd850741a9e6d294416b69da583c7979293",
+          "pairs": 16128,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 3126,
+          "ready": 4,
+          "reason": null,
+          "report": "sha256:f6ca88d1820c9039aff1c4b427c3b111c7443a3c9fe111c8223c7b59c736d4ee",
+          "representative": "da96b4a91c90797664996-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 4,
+          "selected": [
+            "sha256:5c175a9118d0fc9b0c5123d61512d5338dcbce6cb2cbde5359f877d9dd26012d",
+            "sha256:05f1295c4f19207042b4bc9a0d513aa921889dad708c6cc66a2365ffd924ccf1"
+          ],
+          "series": 4,
+          "source": "sha256:27c0208ac9214e01cdccd6b0c6eab46f75b0563eb910ae79a7f10efa07df566c",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/r282_z93_q5-qaic-v1.3.14-aic100",
+          "subject_id": "DA96B4A91C90797664996",
+          "task": "da96b4a91c90797664996-power",
+          "timing": {
+            "audit_ms": 22.02917,
+            "compile_ms": 0.45,
+            "observation_ms": 8.63471,
+            "solution_ms": 69.53579,
+            "total_ms": 100.66746
+          },
+          "trace_ids": [
+            "sha256:05f1295c4f19207042b4bc9a0d513aa921889dad708c6cc66a2365ffd924ccf1",
+            "sha256:3da74f193fc441650d07ae8bb451aa60b9997df2aad7a73e55528e9e60d0acf8",
+            "sha256:5c175a9118d0fc9b0c5123d61512d5338dcbce6cb2cbde5359f877d9dd26012d",
+            "sha256:fd308be9c0a67792eb1d003681c80349e3f53aae6f4bdefdc1fa472b5d07de4c"
+          ],
+          "upward_nj": 0
+        }
+      },
+      "materials": {
+        "bytes": 73359456,
+        "cost": "sha256:1cca6ef748db7e671311ab7d03f94bef0445586527e7341a0b8a823a157f790b",
+        "digest": "sha256:16412b00f7c678b0f8595939c50978d8c6a93276b032f8e818da1d695a830470",
+        "files": 881,
+        "profiles": 19,
+        "runs": 862,
+        "scopes": 19,
+        "split": "second",
+        "systems": 122
+      },
+      "prior": {
+        "manifest": "sha256:16412b00f7c678b0f8595939c50978d8c6a93276b032f8e818da1d695a830470",
+        "receipt": "sha256:a2e6f5986ae346830aa5d58ae0d32ec24d5242b5f74fc0f93481cf28df2d6382",
+        "result": "sha256:a872963e756fa1d330ec9c7ad8df97dc8111c0673203a34a756f4101f905ef52",
+        "split": "second"
+      },
+      "raw_report": "sha256:22fea048f569278bb30d0e0118daaacb8f1fb7243278564129659b2bcdd5a0b3",
+      "seal": "sha256:38b50e0b80b0326cdcd4ab912cc04642dd7b13a966578c7b1c22593edf5aea82",
+      "summary": {
+        "accepted_datacenter": 3,
+        "accepted_roles": {
+          "datacenter": 3,
+          "edge": 9
+        },
+        "additional": 12,
+        "admitted_compositions": 8,
+        "admitted_identities": 7,
+        "admitted_suppliers": 4,
+        "blockers": {
+          "below_power_model": 4,
+          "negative_Volts": 2,
+          "negative_Watts": 1
+        },
+        "bundles": 10,
+        "compiled": 12,
+        "compositions": 12,
+        "datacenter": 6,
+        "decisions": {
+          "indeterminate": 7,
+          "pass": 12
+        },
+        "examined": 862,
+        "files": 881,
+        "groups": 19,
+        "identities": 11,
+        "observed": 12,
+        "pairs": 983808,
+        "peak_only_changes": 2,
+        "peak_only_excess": 301,
+        "prior": 0,
+        "profiles": 19,
+        "published": 10,
+        "ready": 831,
+        "recovered": 2,
+        "reuse": 12,
+        "runs": 862,
+        "samples": 162703,
+        "solved": 12,
+        "special_cases": 0,
+        "suppliers": 4,
+        "valid_duties": 445,
+        "verified": 12
+      },
+      "timing": {
+        "batch_ms": 2079.12167,
+        "human_seconds": null,
+        "pack_ms": 1032.75996,
+        "scan_ms": 10.48113,
+        "total_ms": 6653.44429
+      }
+    },
+    "i11": {
+      "baseline": {
+        "admission": {
+          "indeterminate": 29
+        },
+        "classes": 0,
+        "contracts": 0,
+        "families": {},
+        "files": 411,
+        "groups": 29,
+        "observed": 15,
+        "representatives": 0,
+        "routed": 29,
+        "solved": 0,
+        "unreleased": {
+          "additional_unscoped_material": 28,
+          "generic_device_model": 13,
+          "no_multi_node_problem": 15,
+          "unhandled_medium": 1,
+          "unitful_power_column": 1
+        },
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "cold_equal": true,
+      "content": "sha256:3ab93e1bd199fff5ec4d87f535bd2aef5d5a42f2f681e0b032dd4c32597f296a",
+      "groups": {
+        "G1a31e875a1e2f2e10c279dc7": {
+          "accepted_pairs": 1485,
+          "admission": "pass",
+          "certificate": "sha256:83685adaa030b4e3ed1c7e3b6cec7f0a470dffe69f929626338775af4570a868",
+          "contract": "sha256:97248fa510569f5e5fc57f8eaf72557622835a84479f9fffee7bb5398510d860",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 2,
+          "energy_nj": 13478008106000,
+          "examined": 2,
+          "extract_ms": 15.41621,
+          "form": "sha256:aae157563f0d24d43c350b1b0fa9e9e8913512c57eaf2fc45dc20cf61b6275dd",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:288cd944d10c394fbec00b1b4524117c33bdb2b9916c430cb59e47ec7d04c417",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 857,
+              "plan": [
+                7,
+                3,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            "feasible": 1485,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 857,
+            "value": 857
+          },
+          "observation": "sha256:386d027e3bdea02a421bcd1d40ccfe7307d0d858f5eee70f566a8f1daf0e7c7a",
+          "pairs": 4032,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 637,
+          "ready": 2,
+          "reason": null,
+          "report": "sha256:52941cc1d3d17cab78b13818601d67c747730a2b65749dc61d1b7ce26943404e",
+          "representative": "d4ebe9ea7212417470131-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "selected": [
+            "sha256:f6a28814b887f4b1a91cad282abd4e307613b5b4d141687a7e8bc5bc26490b98"
+          ],
+          "series": 1,
+          "source": "sha256:cbd9d9ca336cdc2788695fd565fe637c7af90d630ce661ae619d00e16f885bdb",
+          "stage": "verified",
+          "subject": "closed/Krai/xavier-power.5-fan.cool-tflite-v2.5.0-ruy",
+          "subject_id": "D4EBE9EA7212417470131",
+          "task": "d4ebe9ea7212417470131-power",
+          "timing": {
+            "audit_ms": 9.74767,
+            "compile_ms": 0.23642,
+            "observation_ms": 5.80596,
+            "solution_ms": 39.41604,
+            "total_ms": 55.21762
+          },
+          "trace_ids": [
+            "sha256:f6a28814b887f4b1a91cad282abd4e307613b5b4d141687a7e8bc5bc26490b98"
+          ],
+          "upward_nj": 0
+        },
+        "G1a80ce9169e1af71d18dcb27": {
+          "accepted_pairs": 4495,
+          "admission": "pass",
+          "certificate": "sha256:8ebc9a45c14f2fc43182506b038d8a07cc7cf21abd0acef114ece5e31066f6fe",
+          "contract": "sha256:225943b1f5929e85e962b9a79a57c3df4bd201d866f9b8f11675c992e5a096ff",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 2,
+          "energy_nj": 520094150330000,
+          "examined": 2,
+          "extract_ms": 17.71108,
+          "form": "sha256:201d3b69808104dd225fbeb1c8ff479f63792d2a26ee58f00c5ab92e422de506",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 PCIe HHHL",
+            "accelerators_per_node": "5",
+            "composition": "sha256:4730a7c8ba44dde6edcf5dd3b14bff4ee71b6bed14c9828c8a379eeab59289c3",
+            "host_processor_model_name": "AMD EPYC 7282 16-Core Processor",
+            "identity": "sha256:e6a35c4e778ab7a8153162c22a7f763ee957bbc67bd811021c46c04975a2cbeb",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:94d6359b003f95bcdec0c61f6d5fbbbf0572de323e6f2e8ff460c5cc78c40bd2",
+            "system_name": "Gigabyte R282-Z93 5x QAIC100",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 877,
+              "plan": [
+                7,
+                3,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "feasible": 1367,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 877,
+            "value": 877
+          },
+          "observation": "sha256:972955ddbb2aa3c8cf2da9e153d07c6fc8e222fcec0cc18178bd3168fb216307",
+          "pairs": 8064,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 1324,
+          "ready": 2,
+          "reason": null,
+          "report": "sha256:d215f145bac8c87880b5013feb6e80b5c751d084115b9a2cf746ebe046dc1ce3",
+          "representative": "d7486ce523b6992354680-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "selected": [
+            "sha256:bfc92dd4ac98f371da6960a5d9d0daa3b2d3f966eb0c9ad452f02a3af3908e82"
+          ],
+          "series": 2,
+          "source": "sha256:4f7ee80e892bba904476fc505707301b0fdc7ad10ad37645358f3597c7d826d7",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/r282_z93_q5-qaic-v1.5.9-aic100",
+          "subject_id": "D7486CE523B6992354680",
+          "task": "d7486ce523b6992354680-power",
+          "timing": {
+            "audit_ms": 10.94171,
+            "compile_ms": 0.26308,
+            "observation_ms": 5.8525,
+            "solution_ms": 49.09471,
+            "total_ms": 66.16375
+          },
+          "trace_ids": [
+            "sha256:bfc92dd4ac98f371da6960a5d9d0daa3b2d3f966eb0c9ad452f02a3af3908e82",
+            "sha256:c66563813497c26e886f173d94fc67f9f3c5ae7696b66c9651b3f539e283fb00"
+          ],
+          "upward_nj": 0
+        },
+        "G3a0005cb8501596f21889db5": {
+          "accepted_pairs": 12435,
+          "admission": "pass",
+          "certificate": "sha256:c01ab685211ad912ba21b9f1e997ec6358e67ce99dfa9effefc92b5c15b2bae8",
+          "contract": "sha256:9a449b5b63dc00913105dae9c2007ca6e8946ce9628b37d35e6ce6718cadac75",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 6,
+          "energy_nj": 1736770170300000,
+          "examined": 6,
+          "extract_ms": 51.66838,
+          "form": "sha256:fe7c5f66ad6a949e2daae6685b2473f258d529a09a9dba9622b79c3f05d2a0bf",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 PCIe HHHL",
+            "accelerators_per_node": "5",
+            "composition": "sha256:4730a7c8ba44dde6edcf5dd3b14bff4ee71b6bed14c9828c8a379eeab59289c3",
+            "host_processor_model_name": "AMD EPYC 7282 16-Core Processor",
+            "identity": "sha256:e6a35c4e778ab7a8153162c22a7f763ee957bbc67bd811021c46c04975a2cbeb",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:d8a5ac77e05562d9e2ea6299eec965c4c22b74f693d29b2d670dbe73fe654b81",
+            "system_name": "Gigabyte R282-Z93 5x QAIC100",
+            "system_type": "edge"
+          },
+          "inputs": 7,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 1008,
+              "plan": [
+                9,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 587,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 1008,
+            "value": 1008
+          },
+          "observation": "sha256:9b1280cf11c0d8a9c23bdb2711e46421834c67ee1de3c7fdf6da05fc9af20b34",
+          "pairs": 24192,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 4066,
+          "ready": 6,
+          "reason": null,
+          "report": "sha256:ea62d4bff04cfe7f1ec4cfda0077ac36e7052251c4f9d5841d4b74c2127da3f0",
+          "representative": "dce2f877e428b28d312de-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 6,
+          "selected": [
+            "sha256:4c1f9a8b1eacfc75fff9e5a1cdf0671a3fc80cc6864db0e7621e2ed9bacafefc"
+          ],
+          "series": 6,
+          "source": "sha256:aa76c4a7434906f35d833589268d8e93f03be11a843c37970bba377d1d29f0e9",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/r282_z93_q5-qaic-v1.5.6-aic100",
+          "subject_id": "DCE2F877E428B28D312DE",
+          "task": "dce2f877e428b28d312de-power",
+          "timing": {
+            "audit_ms": 11.11608,
+            "compile_ms": 0.22567,
+            "observation_ms": 4.50817,
+            "solution_ms": 29.53192,
+            "total_ms": 45.39304
+          },
+          "trace_ids": [
+            "sha256:1a5a14ab0cfce30a736b37a195f4d7bc97e7e8f583645163a50d9e8319788142",
+            "sha256:40fbcac98279c9cf21b3dc887ad5bc07381436b932ed5c38290df3b73ace701b",
+            "sha256:43cc56a4580d89c4679fd78dc7fed971a160658b29b48e1fc3f0a8116390f54c",
+            "sha256:4c1f9a8b1eacfc75fff9e5a1cdf0671a3fc80cc6864db0e7621e2ed9bacafefc",
+            "sha256:5ccd1dfdd050a173d9a37be2049f4c702d9bc6636e67fa0a612d83f98f282ca8",
+            "sha256:f857d392b2bbadc126c5605090717e17de3d6450f54094a9decc8ee3b6e35913"
+          ],
+          "upward_nj": 0
+        },
+        "G3f7e63c22803cada43df4a43": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "examined": 0,
+          "extract_ms": 0.47237,
+          "identity": {
+            "producer": "dell"
+          },
+          "inputs": 15,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "unhandled_medium",
+              "unitful_power_column"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "invalid_system",
+          "report": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+          "roles": [],
+          "runs": 14,
+          "series": 0,
+          "source": "sha256:63c113794351814f8e560e998071eb750f30a8696cae2432cd94cd47c6b17aa8",
+          "subject": "closed/Dell/XE8545_A100-SXM-80GBx4_TRT",
+          "trace_ids": []
+        },
+        "G48046d12304cc53b02260f82": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 2,
+          "energy_nj": 9658407790000,
+          "examined": 2,
+          "extract_ms": 8.58863,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:73ee707965d57bb8bd51c33ccacce54e1fc517d6d1d1dbc85c8a99069ff26a7b",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 642,
+          "ready": 2,
+          "reason": "below_power_model",
+          "report": "sha256:935d18666cac61de4d54cfd05a91197293ccb96903ce0a8b5e8d44f897f6b120",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "series": 1,
+          "source": "sha256:123789e59357652f4ccc0f366c298d12638822029e858a171c6870fc31bc06d1",
+          "subject": "closed/Krai/xavier-power.2-fan.cool-armnn-v21.05-neon",
+          "trace_ids": [
+            "sha256:860cc1b4018aff08a7d479d9bbc70e2af4172e7eb89260a2b4958ae7a7c66147"
+          ],
+          "upward_nj": 0
+        },
+        "G4ae2c8c92fbf3bf57b39961d": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 2,
+          "energy_nj": 12287379468000,
+          "examined": 2,
+          "extract_ms": 9.3315,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:5b50c6413fe0e0d0e9264ce7b4af266f447bc3bed2357a886d31759190d14827",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 650,
+          "ready": 2,
+          "reason": "below_power_model",
+          "report": "sha256:219585390c25e41fd37565baab70b280e3689daadcfb943d229eca600762576d",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "series": 1,
+          "source": "sha256:c1181f1636a2717f6c7ae51cfba410dd5b708b52725a9597683b8af7634be65f",
+          "subject": "closed/Krai/xavier-power.3-fan.cool-tflite-v2.5.0-ruy",
+          "trace_ids": [
+            "sha256:c8a7cfd20ff416ee8f5231220b9b4f85bc7f439070313eb0b041826429234da3"
+          ],
+          "upward_nj": 0
+        },
+        "G4c390a738f1cce619975ff47": {
+          "accepted_pairs": 9322,
+          "admission": "pass",
+          "certificate": "sha256:fbd6c2377f38a4a3ceb9df4b3510a3fce35b61766a937edba0f6beeeb2e0317c",
+          "contract": "sha256:e45574b78afc13438ec77cddb443508cb6f48569564b4b92f4a62d0f58f36d0b",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 4,
+          "energy_nj": 2065089935000000,
+          "examined": 4,
+          "extract_ms": 34.91525,
+          "form": "sha256:aeb910cfacf7a56bbb3c0930f41df2cfad5e831394973b1199e1ef10006b95ae",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 PCIe HHHL",
+            "accelerators_per_node": "8",
+            "composition": "sha256:667a9c707862ab1ed27b422d401a0a5fdd198c3ea2c57ff2497462383ea8f300",
+            "host_processor_model_name": "AMD EPYC 7282 16-Core Processor",
+            "identity": "sha256:01dac8c98e07d1fe0941f0ae9e3a50472b4436a011c3e821793f86e1bcb55258",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:4bc40dc551a08c5234dd3034fadb83a0a6d3f6bd3689716e0bcdac272b44214c",
+            "system_name": "Gigabyte R282-Z93 8x QAIC100",
+            "system_type": "datacenter"
+          },
+          "inputs": 5,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 722,
+              "plan": [
+                6,
+                2,
+                0,
+                0,
+                0,
+                1,
+                0,
+                0
+              ]
+            },
+            "feasible": 2175,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 722,
+            "value": 722
+          },
+          "observation": "sha256:2058583c26742a2a07441aa03d70cac6576a46448fa026cd084bebbf49d218cb",
+          "pairs": 16128,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 2816,
+          "ready": 4,
+          "reason": null,
+          "report": "sha256:6d2c8f1261891aff4277fbb0cdcebe7edcd4d39562b35c1565d6922c8f382de7",
+          "representative": "dd7d5e271635725bdd712-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 4,
+          "selected": [
+            "sha256:66daf1251fec7b2648235258ae50074e30ce336f5798fc6dde636820eb184ba1"
+          ],
+          "series": 4,
+          "source": "sha256:f277de91a372842026aec2733de8bfb3d5230ff95ce00ac15de10d9c9262e0ed",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/r282_z93_q8-qaic-v1.5.9-aic100",
+          "subject_id": "DD7D5E271635725BDD712",
+          "task": "dd7d5e271635725bdd712-power",
+          "timing": {
+            "audit_ms": 10.86617,
+            "compile_ms": 0.32025,
+            "observation_ms": 7.58713,
+            "solution_ms": 62.76829,
+            "total_ms": 81.55438
+          },
+          "trace_ids": [
+            "sha256:19ef4247fa8d3f414f7e749628c4018053bb52f04a9cca47297a39e7f00d8908",
+            "sha256:3356087f0397dfa15c34597f2f8488cf1abdc8d0b8d1cf60a7be4a0556892887",
+            "sha256:66daf1251fec7b2648235258ae50074e30ce336f5798fc6dde636820eb184ba1",
+            "sha256:69a219c3d1d509f4f1404610a43e3ab0316dd63f0f4c60b8e420acdd823f0674"
+          ],
+          "upward_nj": 0
+        },
+        "G4eb250b1949b22d12ddb68e0": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 2,
+          "energy_nj": 10638944064000,
+          "examined": 2,
+          "extract_ms": 8.36317,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:9ffd8a0dbfec0c774baa1d95cb9945bfb9510d4333bf3c617b531d42ea515915",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 640,
+          "ready": 2,
+          "reason": "below_power_model",
+          "report": "sha256:eab17fbc0e4a4a51fce0e193b327e30edcef4caea564685e62b32452df043248",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "series": 1,
+          "source": "sha256:9d0b05acb506d84fe97fc89a4cc5e8d6ca09f683515f13ed0c9fdd0197ce258b",
+          "subject": "closed/Krai/xavier-power.3-fan.cool-armnn-v21.05-neon",
+          "trace_ids": [
+            "sha256:14149963eee5df033d9ccba8fbd0241d0580e68095e9904c06997aa63ba509bb"
+          ],
+          "upward_nj": 0
+        },
+        "G5ccedef70889f9b3ccac6f16": {
+          "accepted_pairs": 23382,
+          "admission": "pass",
+          "certificate": "sha256:f8ddf108dc9c2c7e4c221055dd71b6e4c54552783bfd64f3ec0ee93a322ff9e6",
+          "contract": "sha256:3c49e0a341af0e21a745935a796e2bfad889cd44ff98772bada6cd935dfca215",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 12,
+          "energy_nj": 3933976235230000,
+          "examined": 12,
+          "extract_ms": 104.70079,
+          "form": "sha256:7e3aa5558c6231f0b425943abdd49370ca12b644d9c7e3404b78438d5c35b2a3",
+          "identity": {
+            "accelerator_model_name": "NVIDIA A10",
+            "accelerators_per_node": "1",
+            "composition": "sha256:f39f7db4ccb6cc0305b8ed91d52d3732e9f6ce05e5fad026b71848d8e1ff24e3",
+            "host_processor_model_name": "Intel(R) Xeon(R) Gold 6252N CPU @ 2.30GHz",
+            "identity": "sha256:3f2444afbe5194e937542afe88be6b023967e9c826a33fe937e782fdbf1ab07b",
+            "number_of_nodes": "1",
+            "producer": "dell",
+            "profile": "sha256:8bce6f50364c7064f9b871ed805857ee4988305ff200e2f432345043548de379",
+            "system_name": "Dell EMC PowerEdge XE2420 (1x A10, MaxQ, TensorRT)",
+            "system_type": "edge"
+          },
+          "inputs": 13,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 707,
+              "plan": [
+                6,
+                2,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1
+              ]
+            },
+            "feasible": 2216,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 707,
+            "value": 707
+          },
+          "observation": "sha256:4f2c773cecdcf742eb35fd77200f232864c4b99f4be4ca23363c3a0874db86de",
+          "pairs": 40320,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 8509,
+          "ready": 12,
+          "reason": null,
+          "report": "sha256:eae901dc4e0e1162bf63d9a3d7c8bd59868aa6249eadf2fa6b8932c130a99337",
+          "representative": "d7c6adad608bc971ffa76-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 12,
+          "selected": [
+            "sha256:8b5f5c141f36eb36e8fe96b17217e8f8c87dafe3cda83e5aeee004a6418bf389"
+          ],
+          "series": 10,
+          "source": "sha256:dd17c32512a2d61ab86917057363197d79be2a3e1c23dd43cde6b8a05c0256b0",
+          "stage": "verified",
+          "subject": "closed/Dell/XE2420_A10x1_TRT_MaxQ",
+          "subject_id": "D7C6ADAD608BC971FFA76",
+          "task": "d7c6adad608bc971ffa76-power",
+          "timing": {
+            "audit_ms": 11.73592,
+            "compile_ms": 0.2945,
+            "observation_ms": 7.80188,
+            "solution_ms": 48.58429,
+            "total_ms": 68.42717
+          },
+          "trace_ids": [
+            "sha256:00c6db2baa757c41df92c4c9457a164f40c08862f959ec77e9f11cfabc51002f",
+            "sha256:08d7afbdb79e3c292e0cf83020d656727b54ee30870448fee1ab78e87ecd7742",
+            "sha256:15054826890bbc91207ee5d32bb6b1f68e13cedb01c5070701dd42c77307e98e",
+            "sha256:19c7879c83f7aaa00bf99fe5fb70b3177a01d6e771beb0e397d73bf3850fdf29",
+            "sha256:52b066ab8cf11b9163b1c1d298c767298fc44b8442f0e0f76bd13dc7e42b580e",
+            "sha256:8b5f5c141f36eb36e8fe96b17217e8f8c87dafe3cda83e5aeee004a6418bf389",
+            "sha256:8cc8b8cd503584e79edcf31c337ada55fb72d3865236c4c50c21f72a1bef48e3",
+            "sha256:b47c81808acedd1e0088ddccfe4efc217128ac75123feaf4c6674b15e267fc20",
+            "sha256:f2767dfc41e562c9f932c187148bdbfb242a5b9daed154fb60639340728aaff6",
+            "sha256:fecf509b66de33b4a5f8556a1137a362997594baeb8c3f1f1ed4e2bf09904dc5"
+          ],
+          "upward_nj": 0
+        },
+        "G5fdeb4e69d0cd0f50180be4d": {
+          "accepted_pairs": 1673,
+          "admission": "pass",
+          "certificate": "sha256:706a33aceb7c07b9fc75f9b6f78025e796a025510f9534a9165d9d510392b494",
+          "contract": "sha256:844e337d3454e0e5a92f50f500da8febfed373232bc6f24b12a6733173a7f522",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 2,
+          "energy_nj": 12280410194000,
+          "examined": 2,
+          "extract_ms": 13.4945,
+          "form": "sha256:f9feca072452166ad688d2ffbadf1e8b8b038e294486d82c7c72ba3d1d7c31ad",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:f28b739d94f1c69728e67a21f54fbf3c623b40b4098abee72e1193ed65c4df7b",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 788,
+              "plan": [
+                7,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1673,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 788,
+            "value": 788
+          },
+          "observation": "sha256:9587d609cf5a9961a1ec0dcc3c72ce586bef85f1e0a83fb61c720126311069a8",
+          "pairs": 4032,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 632,
+          "ready": 2,
+          "reason": null,
+          "report": "sha256:63ff1c1440ee9d672923d493234e02330f71887ffd1241ebb93b39c1a1ce4a89",
+          "representative": "dbbcaa38af5c4e6150c36-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "selected": [
+            "sha256:bb784accaff3cb1ca735c5382d4c6c021c27426b124f68bab79579ebb2ec63b9"
+          ],
+          "series": 1,
+          "source": "sha256:e242d5ac67b2436179390f82a6fac1bad2aa096f864da512c1f224d877bf991f",
+          "stage": "verified",
+          "subject": "closed/Krai/xavier-power.5-fan.cool-armnn-v21.05-neon",
+          "subject_id": "DBBCAA38AF5C4E6150C36",
+          "task": "dbbcaa38af5c4e6150c36-power",
+          "timing": {
+            "audit_ms": 10.20958,
+            "compile_ms": 0.22471,
+            "observation_ms": 5.901,
+            "solution_ms": 38.10333,
+            "total_ms": 54.4485
+          },
+          "trace_ids": [
+            "sha256:bb784accaff3cb1ca735c5382d4c6c021c27426b124f68bab79579ebb2ec63b9"
+          ],
+          "upward_nj": 0
+        },
+        "G623ec026db9db7ecfc7c3cdb": {
+          "accepted_pairs": 13466,
+          "admission": "pass",
+          "certificate": "sha256:4a7a7fec62ce2fa48448f908c8225a780a8defc1f5b401764b4ec388fc2224ec",
+          "contract": "sha256:32a997f0758866173dfd07feeb211c55fc5a3e6e5f7e937c5a518c1df2ea2686",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 16,
+          "energy_nj": 13720858131400000,
+          "examined": 16,
+          "extract_ms": 132.39475,
+          "form": "sha256:7551929ae5b252865e93ff960bcd59af05cdbd53bb520b915b1590ca4fe89e10",
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-SXM-80GB",
+            "accelerators_per_node": "4",
+            "composition": "sha256:69b8a80e4aaf74212a02141ef3e29882c1a632d60f649f58831eee198a5dbfe8",
+            "host_processor_model_name": "AMD EPYC 7742",
+            "identity": "sha256:b29c6c2af90ce7fa3db64f1baf8dcb9a4000fb99fb1e3e13c4f4f46f566a3e2d",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:08d7e7aa1a5b410ba9c7f82e64698e67abaab7e0f297e057cc5af4ca67797171",
+            "system_name": "NVIDIA DGX Station A100 (4x A100-SXM-80GB, MaxQ, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 17,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 990,
+              "plan": [
+                9,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 755,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 2,
+            "single_false_positive": 3,
+            "single_optimum_lost": true,
+            "single_value": 982,
+            "value": 990
+          },
+          "observation": "sha256:121746ae10ed78290413913ef6d6fae20c3886cf5cac2d0897fc2b199500649f",
+          "pairs": 52416,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 9735,
+          "ready": 16,
+          "reason": null,
+          "report": "sha256:1e3b2a44f8f400fbf62d1fe414f9bce601ec461280e0fdbdf26b6787753c221e",
+          "representative": "d73f9c2dd2812c5723705-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 16,
+          "selected": [
+            "sha256:9c752ac28c51ea1dd4666173b177c09d7f6c78cf08533ef8395cc9bd2e621c7c",
+            "sha256:90eea77aa0651179265e1f3ebac3d6482ef58896a2751dcc85404eb2b25ee5c2"
+          ],
+          "series": 13,
+          "source": "sha256:aaad132fa6dacf700b1941ceae0c40647a9b0daf7faeca9a7c340b1ac4d1be4d",
+          "stage": "verified",
+          "subject": "closed/NVIDIA/DGX-Station-A100_A100-SXM-80GBx4_TRT_MaxQ",
+          "subject_id": "D73F9C2DD2812C5723705",
+          "task": "d73f9c2dd2812c5723705-power",
+          "timing": {
+            "audit_ms": 18.61863,
+            "compile_ms": 0.43071,
+            "observation_ms": 6.38754,
+            "solution_ms": 55.19337,
+            "total_ms": 80.63938
+          },
+          "trace_ids": [
+            "sha256:179a2f10809212f40d2b3807be4ca203361fb9f91a76c118949a64efe3bcb2a6",
+            "sha256:1f577553b4286057dc2b85ec9bb75d2ba34d4b9738988ec0cbd3fe2e3602a33a",
+            "sha256:279de8e78b7e4de84f8df98395aca129815526f32f6041c25241785da24cbe7d",
+            "sha256:3cacbbad7ff1498826fbe56acfd8a839b1f3bcc64d0dd8319dd4e51d071586b1",
+            "sha256:525b774c61a462a9d0296b5dc32f642184f109206f912f92a97d254b14c11686",
+            "sha256:644b502b71885e6e29df64c438be452ccc3ea2fadac6cc784a3a0a296c1bb4df",
+            "sha256:66ecefef197e3fa3e93556b7702706399a84acbc4cb83ea59a04c8bf6630d5d0",
+            "sha256:860fbd73236e28e8ff13f509241dfe260e0813f526ebcdfa333151ddf02389cf",
+            "sha256:90eea77aa0651179265e1f3ebac3d6482ef58896a2751dcc85404eb2b25ee5c2",
+            "sha256:9c752ac28c51ea1dd4666173b177c09d7f6c78cf08533ef8395cc9bd2e621c7c",
+            "sha256:b8660519846d5801965155647810a59dff0b43f603ae4f9a99a808cd90c15d92",
+            "sha256:e616748d33b10b53d171797a2fd7e405b7c29edda7c8583b62f213dd35585a1d",
+            "sha256:f941fc3d2b7fdf1f57fd27631e8ef5af05213ccfc19ab3d9883b647c783525fb"
+          ],
+          "upward_nj": 0
+        },
+        "G68e6c177ad6f6b1ae7510bc8": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 10,
+          "extract_ms": 3.29725,
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-PCIE-40GB",
+            "accelerators_per_node": "4",
+            "composition": "sha256:7d2c673aa370739a921627b09dc1f0905d5f190cf43328c25055fc400e2c3c1a",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8368 CPU @ 2.40GHz",
+            "identity": "sha256:5c69a96d8305db68ac6e3005142f166467c8d2202b02276731f69341679b7dad",
+            "number_of_nodes": "1",
+            "producer": "dell",
+            "profile": "sha256:ed14342e0ea1dc0ca2b97696f9d3ca0802d2e967dbf53b99b0101466ff689676",
+            "system_name": "Dell EMC PowerEdge R750xa (4x A100-PCIE-40GB, MaxQ, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 11,
+          "issues": {
+            "negative_Volts": 10
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "negative_Volts",
+          "report": "sha256:e9f77d5dec9cae5fa09cf9c3f4d1e5678096af5db96407103737a43b9ffccfca",
+          "roles": [
+            "sut"
+          ],
+          "runs": 10,
+          "series": 0,
+          "source": "sha256:e586a9cee350ee1e346f6148b0f41959722fbbf6ebbf4a15c20fc07a800eab84",
+          "subject": "closed/Dell/R750xa_A100-PCIE-40GBx4_TRT_MaxQ",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "G72cc497797ffc4385823449b": {
+          "accepted_pairs": 1360,
+          "admission": "pass",
+          "certificate": "sha256:cebf704cd0cff8365c00ab8b9d41c82d49fa43892b367d9f1e7266820c634267",
+          "contract": "sha256:22f9296ec5af8564e8578f8addf0fb7676fb8645f6667f2afcb2650ec947b17d",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 2,
+          "energy_nj": 33978232860000,
+          "examined": 2,
+          "extract_ms": 13.68683,
+          "form": "sha256:d0cb67be7716e3828b1c3daf979928baff91504dc0041d6c8c98b85f699a45b1",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:b707f53ff240071658d836d443811ef53b1ccc864948cdf372b27cb84d472ca2",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 880,
+              "plan": [
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1360,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 880,
+            "value": 880
+          },
+          "observation": "sha256:092709b26672caa8186afba80d99364c5a163e7ce10ba0bb550a3f62cc5ed75e",
+          "pairs": 4032,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 630,
+          "ready": 2,
+          "reason": null,
+          "report": "sha256:83b1d34f966f1bb34ed3cac32232ed59400485a25ffdb54073781aeacbb777c2",
+          "representative": "dcd414d4a56a3440ff5a0-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "selected": [
+            "sha256:e9f72a5b79608700fe1ac0c9fdd81da33874632b3ff98605a8293eee2e474431"
+          ],
+          "series": 1,
+          "source": "sha256:744ef15fe3e10e0357a7b74ff49e5b30506d3f526976167de2fd23e2696a0bb8",
+          "stage": "verified",
+          "subject": "closed/Krai/xavier-power.0-fan.cool-tflite-v2.5.0-ruy",
+          "subject_id": "DCD414D4A56A3440FF5A0",
+          "task": "dcd414d4a56a3440ff5a0-power",
+          "timing": {
+            "audit_ms": 12.59671,
+            "compile_ms": 0.25179,
+            "observation_ms": 5.33467,
+            "solution_ms": 51.01975,
+            "total_ms": 69.21525
+          },
+          "trace_ids": [
+            "sha256:e9f72a5b79608700fe1ac0c9fdd81da33874632b3ff98605a8293eee2e474431"
+          ],
+          "upward_nj": 0
+        },
+        "G76795287da8d299161b6924e": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 4,
+          "extract_ms": 1.50025,
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 PCIe HHHL",
+            "accelerators_per_node": "16",
+            "composition": "sha256:5e79618f06eb3140c752f5852fae9d05f270b1db2b85589482880565bf9ba64c",
+            "host_processor_model_name": "AMD EPYC 7713 64-Core Processor",
+            "identity": "sha256:8dd5998741476c89300ed9e9e3153daca0a4092340e03bba3ef0aa5ef128cb36",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:762d7318fbb2b551565219da52e86439f33763bc805c9b54b0772bb9d6b87422",
+            "system_name": "Gigabyte G292-Z43 16x QAIC100",
+            "system_type": "datacenter"
+          },
+          "inputs": 5,
+          "issues": {
+            "negative_Volts": 4
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "negative_Volts",
+          "report": "sha256:c845bbb1d1efe2ed2f1daffa2478c657e9e2e20ab34ec348d7fa1da5d2d3f9fe",
+          "roles": [
+            "sut"
+          ],
+          "runs": 4,
+          "series": 0,
+          "source": "sha256:d678895ca783cd3f7c880cdf33c555cbbab58e0974c3d0853de58a5ca0f27173",
+          "subject": "closed/Qualcomm/g292_z43_q16-qaic-v1.5.6-aic100",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "G7c26b1092cd4904002a0856f": {
+          "accepted_pairs": 8687,
+          "admission": "pass",
+          "certificate": "sha256:01a753214bb341003b1beb180d539ff6f1102d14eaac33aa13b06fefdddf67b9",
+          "contract": "sha256:60396f3f858cfe2485a5808c9a1496a669dd68405e22bd1d4ba716bd3f27a57c",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 4,
+          "energy_nj": 2230557280000000,
+          "examined": 4,
+          "extract_ms": 38.32846,
+          "form": "sha256:d3f77e0a41d783f332b3e18c653efb74de054d6d00f8a19107cdb7bf62ed60c4",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 PCIe HHHL",
+            "accelerators_per_node": "8",
+            "composition": "sha256:667a9c707862ab1ed27b422d401a0a5fdd198c3ea2c57ff2497462383ea8f300",
+            "host_processor_model_name": "AMD EPYC 7282 16-Core Processor",
+            "identity": "sha256:01dac8c98e07d1fe0941f0ae9e3a50472b4436a011c3e821793f86e1bcb55258",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:8c595da849902c2bec7ffc2c1e81070121638c87857c3ba40712b3df934385a4",
+            "system_name": "Gigabyte R282-Z93 8x QAIC100",
+            "system_type": "datacenter"
+          },
+          "inputs": 5,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 745,
+              "plan": [
+                6,
+                2,
+                0,
+                0,
+                1,
+                0,
+                1,
+                0
+              ]
+            },
+            "feasible": 2104,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 2,
+            "single_false_positive": 9,
+            "single_optimum_lost": true,
+            "single_value": 740,
+            "value": 745
+          },
+          "observation": "sha256:d14df539ac003a42879c99b8e8ab6077d9f0382f0d185d46c57e907a08af39c1",
+          "pairs": 16128,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 2928,
+          "ready": 4,
+          "reason": null,
+          "report": "sha256:002197036b6e76534d81ade3495029aaf63e60ef1b6b2297aded6cb74721736e",
+          "representative": "d0b6745e60e83c0a81176-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 4,
+          "selected": [
+            "sha256:a064aaa5db9147c8ab7d874752ef5306b4c8d605bc0d6d887a6bc6fa5572c3ea",
+            "sha256:7df6eea8342ff6468e0e7936697c38dd0356875f5176cf91b3daa340c85a949b"
+          ],
+          "series": 4,
+          "source": "sha256:ede0e18905b8d18142617e2148ef571ae5f538cbcdf31e2e4a1d7cafffe3a409",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/r282_z93_q8-qaic-v1.5.6-aic100",
+          "subject_id": "D0B6745E60E83C0A81176",
+          "task": "d0b6745e60e83c0a81176-power",
+          "timing": {
+            "audit_ms": 21.41446,
+            "compile_ms": 0.60683,
+            "observation_ms": 12.58004,
+            "solution_ms": 115.7495,
+            "total_ms": 150.36275
+          },
+          "trace_ids": [
+            "sha256:16c84fe2b286d4c825105fa3a41112a4421e914c1ff26062164248d85bb185bf",
+            "sha256:1752962c52258e17921352dbdefca8ee6f64301ed57f578c8cb9f03885c5874b",
+            "sha256:7df6eea8342ff6468e0e7936697c38dd0356875f5176cf91b3daa340c85a949b",
+            "sha256:a064aaa5db9147c8ab7d874752ef5306b4c8d605bc0d6d887a6bc6fa5572c3ea"
+          ],
+          "upward_nj": 0
+        },
+        "G85a1e49aa8d76546c479f9bd": {
+          "accepted_pairs": 16897,
+          "admission": "pass",
+          "certificate": "sha256:83b251256191f31d57a1d6a51386248e221a5037b54851391d8b7836e8475f85",
+          "contract": "sha256:da23b63e96cbf059bb210f95882e578fdbba25fe2374e3eda8021fe20bf5d4bc",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 16,
+          "energy_nj": 7232695370350000,
+          "examined": 16,
+          "extract_ms": 135.73421,
+          "form": "sha256:724fa55127f3e3e10a731c5502aaf47770b907df0402410aee085fa58eb7cb9f",
+          "identity": {
+            "accelerator_model_name": "NVIDIA A10",
+            "accelerators_per_node": "2",
+            "composition": "sha256:ee40131976f9a18c113b266cc00afe3641a3373f7702e140983391c90e4337b7",
+            "host_processor_model_name": "Intel(R) Xeon(R) Gold 6252 CPU @ 2.10GHz",
+            "identity": "sha256:22a38f38e3fd363b272b9bb564cf33e6aeb7402f7ad5c612ef774c5ea8902806",
+            "number_of_nodes": "1",
+            "producer": "dell",
+            "profile": "sha256:86b2f33e30bf14ac90e70f0f2e72f8cd89d9aedc4984468bb9a15b47e3ee67c4",
+            "system_name": "Dell EMC PowerEdge XE2420 (2x A10, MaxQ, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 17,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 880,
+              "plan": [
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1180,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 2,
+            "single_false_positive": 11,
+            "single_optimum_lost": false,
+            "single_value": 880,
+            "value": 880
+          },
+          "observation": "sha256:4dfce3cd38fbdd258282a0007d3d6443b5193aa60711afebfc181cce263c4c9d",
+          "pairs": 52416,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 10611,
+          "ready": 16,
+          "reason": null,
+          "report": "sha256:f8ca2d761fe10d1d678d4c1baf8680a10aa081d7d17bf2088a12aa342eb9f948",
+          "representative": "d71b8e04e597ef8a89575-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 16,
+          "selected": [
+            "sha256:244120b4f011a2e9379f96c7fc74aa5a540670e35bd6cffacb3a51151ba14d24",
+            "sha256:d021333bcdb8bde49d17417d37ed373cb6492bac303b183962c7cdf8c52cba53"
+          ],
+          "series": 13,
+          "source": "sha256:5b7e0f495ac0430e13d258c25e84c3bbc4d36ad4ae2569d17e316f85a44a967d",
+          "stage": "verified",
+          "subject": "closed/Dell/XE2420_A10x2_TRT_MaxQ",
+          "subject_id": "D71B8E04E597EF8A89575",
+          "task": "d71b8e04e597ef8a89575-power",
+          "timing": {
+            "audit_ms": 16.83729,
+            "compile_ms": 0.41804,
+            "observation_ms": 7.87517,
+            "solution_ms": 62.31629,
+            "total_ms": 87.45883
+          },
+          "trace_ids": [
+            "sha256:03b83f4bbb2eba4f41af29cf946cf0295c3840327e7e1eb0fd2b2a5e2daf0853",
+            "sha256:0e5756475a42440488ba28c19a9a528b57d2d3186a0a35dcfefa6c5c488cad12",
+            "sha256:244120b4f011a2e9379f96c7fc74aa5a540670e35bd6cffacb3a51151ba14d24",
+            "sha256:45b95110cb3d89f8ceda39645f79ce4da9cf80143f87a1e76c658dc423e545ce",
+            "sha256:517396b953c2f53f29941569bcddc52554b5d46fc9895825822246f5b254b766",
+            "sha256:54f60bce6628c9c66f85caec232ba415d8bab1d74f6a2b21a3d10b3c46726460",
+            "sha256:6adbd7f687a52c62c6e232150668a22ea9cac62bd012fb8a1a7a37f269119d79",
+            "sha256:9fc9fbb1597bef205e0245607e9cb1e79bbab8c93eb4c4c74521c70a69449404",
+            "sha256:ace0ce25b589b54f735ec4c2c859893ff0325be61d355c085ba2dfc300944bf8",
+            "sha256:b2a6b880d15ed28cc3b434294071d2af1123fef624373a60243eccc84cacfd6f",
+            "sha256:c05bc5e9e6e9c0df28c29c7f373111d93469ccf90ced94165c6044a0d9896189",
+            "sha256:d021333bcdb8bde49d17417d37ed373cb6492bac303b183962c7cdf8c52cba53",
+            "sha256:e21a147d7170b7ff099ffb84005072623675c1d35da2ca7cbdc8a863dc34fcc3"
+          ],
+          "upward_nj": 0
+        },
+        "G8b8f321f602454b7a63e4d68": {
+          "accepted_pairs": 21742,
+          "admission": "pass",
+          "certificate": "sha256:b05cc310b32490592ab8014c01cde2ed0a92df27d134750f22b366b39aef32f5",
+          "contract": "sha256:3c5b3f927ee4ca4950231c9926bb192cdf14192b32f4db79cbcf3d4aa267ae04",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 14,
+          "energy_nj": 215973674768000,
+          "examined": 14,
+          "extract_ms": 107.08096,
+          "form": "sha256:1ea0ba18f23f6333dfce16abed50c9f45e0826bb3fd674aa6b9cf76154d9b406",
+          "identity": {
+            "accelerator_model_name": "NVIDIA AGX Xavier",
+            "accelerators_per_node": "1",
+            "composition": "sha256:4ed52e0f17383f4082da799f71f74ff1b73fabe9fea852ebb2ed79d652b11641",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:abc65fefd1d9c23321d3879ccc0ad0695762280141670a442a4a3d976cd92082",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:ae19c9eb8eed459209003c6834ddac9ba938c5e5ab74a17c7c1daa8273e557af",
+            "system_name": "Auvidea X220-LC AGX Xavier 32GB (MaxQ, TensorRT)",
+            "system_type": "edge"
+          },
+          "inputs": 15,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 857,
+              "plan": [
+                7,
+                3,
+                0,
+                1,
+                0,
+                0,
+                1,
+                0
+              ]
+            },
+            "feasible": 1507,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 857,
+            "value": 857
+          },
+          "observation": "sha256:1705e5559ccbe7ee497a39685082442fa77e5a394baf0524f175d9a69ebb5aa9",
+          "pairs": 44352,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 7750,
+          "ready": 14,
+          "reason": null,
+          "report": "sha256:831b6cb1b7d0d00bb0ce212e406e7c4422f261c79cc712d8256edcee66356d36",
+          "representative": "d822ff930cdfca105c13a-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 14,
+          "selected": [
+            "sha256:d47a9f92c248d7d1e87c3c369659bcfa97f9a5cc937d534745ac7a00b9ce0272"
+          ],
+          "series": 11,
+          "source": "sha256:f560581e2d967ad1cdb73fce1dda1bb753373cb0a09bef41fcc62d7a2fdd9d50",
+          "stage": "verified",
+          "subject": "closed/NVIDIA/AGX_Xavier_TRT_MaxQ",
+          "subject_id": "D822FF930CDFCA105C13A",
+          "task": "d822ff930cdfca105c13a-power",
+          "timing": {
+            "audit_ms": 9.34096,
+            "compile_ms": 0.2735,
+            "observation_ms": 5.96433,
+            "solution_ms": 47.15967,
+            "total_ms": 62.74908
+          },
+          "trace_ids": [
+            "sha256:0638de5c245cf0fecbe3881f49d384b97e8c62081764b60bb868ff4f6e313fc1",
+            "sha256:156468397a873305a4c9ec4d3b337e044ac7b427f154755fd5c2679ecdb94272",
+            "sha256:1cecb07b7d654a26400668ebf4e34e3c38e6df6bc34b5c75547c561d18ce1536",
+            "sha256:3172d02335ca45d6357863604a04525a3779b7547cfbc08b234a5e731c73d724",
+            "sha256:351655a643a79c96a81708552693111a340f7a4ee27dd39ef20c72294ee82703",
+            "sha256:352b37b23a3a978d9afad74399277d1a04189e4def55c0851284818e9247ec72",
+            "sha256:3ee7327dd0b9697bd563142f74682d2254414108dd3b4f125d58cd1060284c99",
+            "sha256:66572b437f6c20e3265a9c8e76f2b158a01cb37d0cb3e4682a22ce5240c05e54",
+            "sha256:a925548d3452159ed0a0bef17ca409d6a79ff2e63d2a811eb35f8adecb2db391",
+            "sha256:b644b57f02bc3f0a9e266a7c4393ac39aa0a89fabe908a97bbf677173c44304c",
+            "sha256:d47a9f92c248d7d1e87c3c369659bcfa97f9a5cc937d534745ac7a00b9ce0272"
+          ],
+          "upward_nj": 0
+        },
+        "G93106ad2fc354411c91a5d7d": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 2,
+          "energy_nj": 10053460730000,
+          "examined": 2,
+          "extract_ms": 8.73292,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:68b2b4afda31d7fea5163e2332c0209aa89d3227011c252b340a5512a73941da",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 650,
+          "ready": 2,
+          "reason": "below_power_model",
+          "report": "sha256:a44dc642a5a7a010dbc073600867512d643101cdc3025b6abd97dcfeeae51d92",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "series": 1,
+          "source": "sha256:7825c6dba620f6a3e2d02d905c1fa2b74757bb30354f60dbf01d8890a56682aa",
+          "subject": "closed/Krai/xavier-power.2-fan.cool-tflite-v2.5.0-ruy",
+          "trace_ids": [
+            "sha256:d4f2dd5f722b2094cad79ff333221afc96b472a15f9cd5f66f7f0b3575e1e62c"
+          ],
+          "upward_nj": 0
+        },
+        "G93b1762df26fc98c4051d637": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 13,
+          "energy_nj": 141690680457000,
+          "examined": 14,
+          "extract_ms": 68.49821,
+          "identity": {
+            "accelerator_model_name": "NVIDIA Xavier NX",
+            "accelerators_per_node": "1",
+            "composition": "sha256:8f006c68e807bc5861655fd0a6a474be1d874d180e36313ed227c0488b9b6a83",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:a98112b16dd8ff078e6f19d374c896f0512338423a105231b7edb8d631be1562",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:0424c18689bb4a9dce32804c9553b0908216cd9a5351ba9b51f42296b95a6bc7",
+            "system_name": "Auvidea JNX30 Xavier NX (MaxQ, TensorRT)",
+            "system_type": "edge"
+          },
+          "inputs": 15,
+          "issues": {
+            "negative_Watts": 1
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 7155,
+          "ready": 13,
+          "reason": "negative_Watts",
+          "report": "sha256:5716cfc8b4c0c7c8171b97b8dda9fbc176cbd442ea54350ff57b695db093d05b",
+          "roles": [
+            "sut"
+          ],
+          "runs": 14,
+          "series": 10,
+          "source": "sha256:479e855bcbaf95f47e8a60532c2fd99b8c594caf53c56da3652496202fea446d",
+          "subject": "closed/NVIDIA/Xavier_NX_TRT_MaxQ",
+          "trace_ids": [
+            "sha256:0b3ae9c1a38c4e6cea604d81afb7af0859f1c556313b7f2c5c392b7a9e6d174c",
+            "sha256:2726d6484a44c89b6cdff331092e4d94858dc2d6bc443fd2d8efd1bc81d91d79",
+            "sha256:436b3e6f475b33b45fd56dea211872a623ac7adfc60bf98d446e86cfe7b7dd2a",
+            "sha256:4f9dd6ffeba91076a30eb6e1c0e8f8613185afb2ff73834114b0771e1bba2111",
+            "sha256:c28bd2b67b0ffdd42e7a9133eeb8aab025858665b4a19dd91d4759c789b5fdc8",
+            "sha256:c7e82a1fc85212d41e1121bc7090f5516dfc70f651d88053142e508a4e502344",
+            "sha256:cca3c22c4b004c19236d5f2eb9f66093bb9520c18918d8cd31140c5132486b8e",
+            "sha256:dab29053565db3595f250056fd5bc54f08c0d18b8c6036c44261dc43ba710364",
+            "sha256:f1add7aee941f549c3899210c7e4fb6613a47e17821c765bf8848a0a2ec70fd0",
+            "sha256:fadc368e6c720e10caf18b0965bb37e05759cb4ad2211b5389bc668fdc9f100c"
+          ],
+          "upward_nj": 0
+        },
+        "G947490368a9324676ca9b9d6": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 4,
+          "extract_ms": 1.99992,
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 PCIe HHHL",
+            "accelerators_per_node": "16",
+            "composition": "sha256:5e79618f06eb3140c752f5852fae9d05f270b1db2b85589482880565bf9ba64c",
+            "host_processor_model_name": "AMD EPYC 7713 64-Core Processor",
+            "identity": "sha256:8dd5998741476c89300ed9e9e3153daca0a4092340e03bba3ef0aa5ef128cb36",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:1f2b90bfe81397a4a96255ddd45cfbd4a920f65755b8165df560349213ce1c0d",
+            "system_name": "Gigabyte G292-Z43 16x QAIC100",
+            "system_type": "datacenter"
+          },
+          "inputs": 5,
+          "issues": {
+            "negative_Volts": 4
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "negative_Volts",
+          "report": "sha256:5426adf2da6155a6aaf915bab514936006aeba18f2ffa92f3a3693c267ef1d54",
+          "roles": [
+            "sut"
+          ],
+          "runs": 4,
+          "series": 0,
+          "source": "sha256:b12d3a0d183324112758337039c95b1eb9c81f5c90af28f98d691174a425d058",
+          "subject": "closed/Qualcomm/g292_z43_q16-qaic-v1.5.9-aic100",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "G9cc435fec9a4f05e7ca5c24f": {
+          "accepted_pairs": 1984,
+          "admission": "pass",
+          "certificate": "sha256:7c877ceb9f0dfc6e55e16aaccd5f8b478f83a9738cb868a50a9007ebca8eb38f",
+          "contract": "sha256:48c99b6198ccc6f68a7a31e695110e0f474cbd2471bd1b0e35fa58614f536dfe",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 2,
+          "energy_nj": 27138841734000,
+          "examined": 2,
+          "extract_ms": 12.87129,
+          "form": "sha256:f427b19c390024a9f3257995ff57566a5c88b6551b98ce86eb8aee776bae61b9",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:1a1485ffcb98b504c29a3cd41968fb1476813960cf4f38e59b069793f3496ef4",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 749,
+              "plan": [
+                6,
+                2,
+                0,
+                1,
+                0,
+                1,
+                0,
+                1
+              ]
+            },
+            "feasible": 1984,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 749,
+            "value": 749
+          },
+          "observation": "sha256:e93fa7dda352f21f7609dd9a58204da365e52b329ac5fa3aa7da1d9cd910c948",
+          "pairs": 4032,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 627,
+          "ready": 2,
+          "reason": null,
+          "report": "sha256:0a219ca8d407844a520fa602e7ab4ecb29ea7091da623ca3caa7c5260e07725a",
+          "representative": "d1cd2d2773909081d37e6-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "selected": [
+            "sha256:44740574775b95f7b278814597de8fc7c784e105a8c84d8852ca0ad2bd598420"
+          ],
+          "series": 1,
+          "source": "sha256:4adcddd5d306527388bc049d0f8cd6f2756b0b48740ea26188571ef42277a5db",
+          "stage": "verified",
+          "subject": "closed/Krai/xavier-power.0-fan.cool-armnn-v21.05-neon",
+          "subject_id": "D1CD2D2773909081D37E6",
+          "task": "d1cd2d2773909081d37e6-power",
+          "timing": {
+            "audit_ms": 12.16713,
+            "compile_ms": 0.31004,
+            "observation_ms": 7.10038,
+            "solution_ms": 52.88583,
+            "total_ms": 72.4765
+          },
+          "trace_ids": [
+            "sha256:44740574775b95f7b278814597de8fc7c784e105a8c84d8852ca0ad2bd598420"
+          ],
+          "upward_nj": 0
+        },
+        "Gadafb8598cf0368c2b81af61": {
+          "accepted_pairs": 29126,
+          "admission": "pass",
+          "certificate": "sha256:78169f1c53e398c6da9130518c0aaa9b0565f305e4beac6a52e7d9d88325e0d8",
+          "contract": "sha256:01adab34befa78e230d42c6e24046c8467588971046d4ea799c3a0630a43e4e6",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 14,
+          "energy_nj": 7002590309000000,
+          "examined": 14,
+          "extract_ms": 111.05887,
+          "form": "sha256:6f1b4243762fb518daa89ddf54331e7bbc8fe8c8538e4f6c4b16b13748893b15",
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-PCIe",
+            "accelerators_per_node": "2",
+            "composition": "sha256:9c563606eb500a4e7dc73dd23ec85f43e23bf90a2d4b6cc1bfc599c84d4d9731",
+            "host_processor_model_name": "Intel(R) Xeon(R) Gold 6258R",
+            "identity": "sha256:ae343354bbb1e3cfeca670628aa43fbad9d48a0af0b122bbd300f8b490bc5618",
+            "number_of_nodes": "1",
+            "producer": "inspur",
+            "profile": "sha256:4eae3bfd990cd99ad64982f8e9f7371e6e590a2b5e62ee2a970a9190da7a83db",
+            "system_name": "NE5260M5 (2x A100-PCIe, TensorRT)",
+            "system_type": "edge"
+          },
+          "inputs": 15,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 880,
+              "plan": [
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1272,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 880,
+            "value": 880
+          },
+          "observation": "sha256:5977c51eeb0ec238e4e85598dbd86ab724c6ec1267c1bd2730bc857a31037fc4",
+          "pairs": 48384,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 8448,
+          "ready": 14,
+          "reason": null,
+          "report": "sha256:5f332c6eaa249fe9b62556e971081cb6eb300e83683ef55b392a40864c1c227c",
+          "representative": "d9919f1618836fed4edb9-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 14,
+          "selected": [
+            "sha256:038ec73f36f75f1d264cd656a55b6d07d763a096cb3cd24111c57bdcbbf2f8ee"
+          ],
+          "series": 12,
+          "source": "sha256:75273d970980d6e8d6291c5312a9825e742d2f3dac65096e4d5f59efd7fd89ec",
+          "stage": "verified",
+          "subject": "closed/Inspur/NE5260M5_A100-PCIex2_TRT_MaxQ",
+          "subject_id": "D9919F1618836FED4EDB9",
+          "task": "d9919f1618836fed4edb9-power",
+          "timing": {
+            "audit_ms": 9.33175,
+            "compile_ms": 0.21808,
+            "observation_ms": 5.14021,
+            "solution_ms": 36.68342,
+            "total_ms": 51.38696
+          },
+          "trace_ids": [
+            "sha256:038ec73f36f75f1d264cd656a55b6d07d763a096cb3cd24111c57bdcbbf2f8ee",
+            "sha256:561ce72bded51780a0c1690df23056ed05ab14b406dd5357694574a8b9dd1dea",
+            "sha256:5672a1c646929147aa9ef532e84b604999c004d037f8b86b97aae60838ec3d42",
+            "sha256:86eb30f46e54c9a5c1506442991228389478d193f66928737b2ce574f8dda5a3",
+            "sha256:a434beebae779a5979f5f1ef744f356b3e1a110a143488c38ff2f1f5a1fe1025",
+            "sha256:b584cce4a7d6d946c09b25fd78db5d08dcdf044373ac6f03f38d844e76b89c20",
+            "sha256:b5cdb799d17aba382bb252d180be43fdb19e42264b62be09102b95a728c11429",
+            "sha256:d27830fae75f7e82804ba6f32fcd1296d319e8e32020a49ef07f63efb2014b33",
+            "sha256:d5935cad0a8070e92d5474769bed27668fa2dca856710836db3d3368b0250743",
+            "sha256:da3610de6ad1fefedc47bedc98a7a5edf6f3bc244c246e8f9c10ed32d8abcb84",
+            "sha256:e17c9650160da65297e305f741296fff87c00ab5ecdbf4d312012b5d101aa11d",
+            "sha256:f0a069a92572d39eb37dc5d79a3c7e14cebc0a55a80d159aa7061cd4631c1bee"
+          ],
+          "upward_nj": 0
+        },
+        "Gbd503d9edf0706df0eaf42d3": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 2,
+          "energy_nj": 11566023434000,
+          "examined": 2,
+          "extract_ms": 8.99579,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:3a1e4b478c7e979059bf27095587d630e25d4058c29ca22b43de78422f6f816a",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 645,
+          "ready": 2,
+          "reason": "below_power_model",
+          "report": "sha256:21d1bb4963fa916b7cf00d5db831cf72dbb80725221f09b6c7cce041da7d892f",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "series": 1,
+          "source": "sha256:6a47d5991e6fbcb587a81741b1976141bed7f473dceb2f32653623e52dacafc4",
+          "subject": "closed/Krai/xavier-power.4-fan.cool-tflite-v2.5.0-ruy",
+          "trace_ids": [
+            "sha256:23f5c6f89249659d58052997fed189eed67ddc184b455f922efc7a6f8637034d"
+          ],
+          "upward_nj": 0
+        },
+        "Gbdad0594c94ee0d8f8c23de5": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 2,
+          "energy_nj": 11164326564000,
+          "examined": 2,
+          "extract_ms": 9.22946,
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:783f3bb93feb1f482153c91338ab560d4540940a1a6a2865bb11653d3814db94",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 3,
+          "issues": {},
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 638,
+          "ready": 2,
+          "reason": "below_power_model",
+          "report": "sha256:e520b49b494e64820472ce74e18509cc0da0716653612b1ee27f82b2b3a27295",
+          "roles": [
+            "sut"
+          ],
+          "runs": 2,
+          "series": 1,
+          "source": "sha256:d7796fb4ab77ad7ffd950e56ebe30f4d03d62439fa32d9242f37a7db5a6617a2",
+          "subject": "closed/Krai/xavier-power.4-fan.cool-armnn-v21.05-neon",
+          "trace_ids": [
+            "sha256:f4da77cd7f9384baa6e1273ab8d608d3c083920c34f2e11075c016868fd7960a"
+          ],
+          "upward_nj": 0
+        },
+        "Gcf33572c5d7bb03f9c470947": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 16,
+          "extract_ms": 5.60388,
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-SXM-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:1452e3ce86084a1d0d23e5451cf7b0da5494b4e026d6ded15389de4fea1465d5",
+            "host_processor_model_name": "AMD EPYC 7742",
+            "identity": "sha256:da0543c6f453e3b85ba1a7a3634887f1f36ef9e5ea5b5e365f6d722759d6853a",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:25fd5a2b5e560cf20d5e01e2592baffcdd1cc75c911fd5d2d9685e6d0d379f7d",
+            "system_name": "NVIDIA DGX A100 (8x A100-SXM-80GB, MaxQ, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 17,
+          "issues": {
+            "negative_Volts": 16
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "negative_Volts",
+          "report": "sha256:fca402fc0436c0fc5dc4c35d342836a58d70c7a6968bdf8fdbc168c777a4e9b9",
+          "roles": [
+            "sut"
+          ],
+          "runs": 16,
+          "series": 0,
+          "source": "sha256:4da155f77d9617892266d730b6ef56035d23cfae8af59cec0c08ff009091e81e",
+          "subject": "closed/NVIDIA/DGX-A100_A100-SXM-80GBx8_TRT_MaxQ",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Gde012e895292ac5cd72a4317": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 12,
+          "extract_ms": 3.85962,
+          "identity": {
+            "accelerator_model_name": "NVIDIA A100-PCIe-40GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:49ef505dc55af27a808e3735db944294164219e8dca2055034b8b1e841bd0ee8",
+            "host_processor_model_name": "AMD EPYC 7742",
+            "identity": "sha256:b0b432107f2e3935c0549dc26891921934098d9d7bbbb7880b6a9b2b719b20e1",
+            "number_of_nodes": "1",
+            "producer": "nvidia",
+            "profile": "sha256:d0c6475f24cf8b5d5230350a12c9e0a4f3db85c6208bc77fb53c54520d364fc7",
+            "system_name": "Gigabyte G482-Z54 (8x A100-PCIe, MaxQ, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 13,
+          "issues": {
+            "negative_Volts": 12
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "negative_Volts",
+          "report": "sha256:e92a368e5410a427c0248eaac5d0fe4a76f05df9be00d384f7223a6f0aa38dab",
+          "roles": [
+            "sut"
+          ],
+          "runs": 12,
+          "series": 0,
+          "source": "sha256:8d771bec5842dc24399e467cd02bc0b89b58b32552ba61b8a1a10188113ad592",
+          "subject": "closed/NVIDIA/A100-PCIex8_TRT_MaxQ",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Gec94ea5c4d4f3587ffd927b6": {
+          "accepted_pairs": 12807,
+          "admission": "pass",
+          "certificate": "sha256:bcc0f43b5f64142a02eacd783a7a0f86b6916bc5ff1747cacd3a5e492940d824",
+          "contract": "sha256:7fc7113579eed3bf606393359647798bf01057f96511e8cb93f3ada209257a7c",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 6,
+          "energy_nj": 94002140529000,
+          "examined": 6,
+          "extract_ms": 57.25146,
+          "form": "sha256:8ba17f027d3f34d5574ec9ebbc1ba412c601ec531d8a80e63517416929c3e00d",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 DM.2e",
+            "accelerators_per_node": "1",
+            "composition": "sha256:575fb8573b45bfafc40f262bbe8fb4144335417666cb33a651f10b21196d1ba1",
+            "host_processor_model_name": "Qualcomm Snapdragon 865",
+            "identity": "sha256:6cb88a151feaa91c6ed9d5a4b526e1cca92ea9861345f4a7ffce160657f1517f",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:caaadb2de79747bd19d99abcdea96725531ab6ea25cc9437b4aed4bff258e5c0",
+            "system_name": "AI Development Kit",
+            "system_type": "edge"
+          },
+          "inputs": 7,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 788,
+              "plan": [
+                7,
+                1,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1745,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 3,
+            "single_false_positive": 14,
+            "single_optimum_lost": false,
+            "single_value": 788,
+            "value": 788
+          },
+          "observation": "sha256:03ad5c8fc0763ca1e117f8cc560afd3d4a9caa7a0f9be378d74d14267dde3ce0",
+          "pairs": 24192,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 4865,
+          "ready": 6,
+          "reason": null,
+          "report": "sha256:3aac709d64f498287247431fd5413e4a076c22af43e42ce735e5c4a75d0608b7",
+          "representative": "d7cb980310c79dbca9916-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 6,
+          "selected": [
+            "sha256:64cc29fdf6d3c90d6693889876c5d1e894b27b2f8119b3bb3dbac141ba68d37e",
+            "sha256:a2b0cd5c38a2f28ce8f8ea94fd62fea8e260cc33e3c7f979f7b0c43d0dba5c41",
+            "sha256:65837f1d7d4cc79753f8757c60d99843162a3a0f55c42abf018cd7a329aa876a"
+          ],
+          "series": 6,
+          "source": "sha256:2ba5718d872331018e1a49320a09225eb7196429f0cf7b091779803714092749",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/aedk_15w-qaic-v1.4.66-aic100",
+          "subject_id": "D7CB980310C79DBCA9916",
+          "task": "d7cb980310c79dbca9916-power",
+          "timing": {
+            "audit_ms": 23.57587,
+            "compile_ms": 0.68817,
+            "observation_ms": 14.72312,
+            "solution_ms": 170.33517,
+            "total_ms": 209.33642
+          },
+          "trace_ids": [
+            "sha256:4d48dc76281d8a5c65eac2f30d66b8c825a66935d97da46c7430be01b67bf0e2",
+            "sha256:64cc29fdf6d3c90d6693889876c5d1e894b27b2f8119b3bb3dbac141ba68d37e",
+            "sha256:65798eaea79ed8ccd003955a5e9c90d107b1aee07c1cd15bd117934389fbaa03",
+            "sha256:65837f1d7d4cc79753f8757c60d99843162a3a0f55c42abf018cd7a329aa876a",
+            "sha256:a2b0cd5c38a2f28ce8f8ea94fd62fea8e260cc33e3c7f979f7b0c43d0dba5c41",
+            "sha256:e033345ab8c439f5ae0d393da310b89054304ca4ce5630d8996478ce93763dac"
+          ],
+          "upward_nj": 0
+        },
+        "Gf249f9336296fc3f2d70e43a": {
+          "accepted_pairs": 185542,
+          "admission": "pass",
+          "certificate": "sha256:857fccd92fcb64d0bd1f711e89de677605cb881b0761399263cd1f978de06e85",
+          "contract": "sha256:3409008f28a5940ee78424329605cce17ad2c228377399814ec450ddd12e9c61",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 188,
+          "energy_nj": 2588921899936000,
+          "examined": 188,
+          "extract_ms": 1108.17008,
+          "form": "sha256:c8fb9ab14c6c209a5c5f21ad086bda30786bda4e092393b41955c55f668d6563",
+          "identity": {
+            "accelerator_model_name": "-",
+            "accelerators_per_node": "0",
+            "composition": "sha256:fbf0e4588d2166c797f59e7a996491b0f73280cccf296941349d5b07934af77a",
+            "host_processor_model_name": "NVIDIA Carmel (ARMv8.2)",
+            "identity": "sha256:8b20b6edbb5cdc7fc318917d78a44ef3bf30d79f3b973bf6336572fa5ea9cfe7",
+            "number_of_nodes": "1",
+            "producer": "krai",
+            "profile": "sha256:4b3e69434525e97319efeb743275d1f6bec6904224f842e854de0579bef782f1",
+            "system_name": "NVIDIA Jetson AGX Xavier",
+            "system_type": "edge"
+          },
+          "inputs": 189,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 875,
+              "plan": [
+                7,
+                2,
+                1,
+                1,
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            "feasible": 1375,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 875,
+            "value": 875
+          },
+          "observation": "sha256:2165286d1d1c8be19689dead0e288705a180d4363c61741a9995823886498d4c",
+          "pairs": 379008,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "generic_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 59219,
+          "ready": 188,
+          "reason": null,
+          "report": "sha256:ec97bd6f29a04b942ceba7d1f20fe08d0a87fbf4c07f9d834a53cade877598aa",
+          "representative": "d95fedc080f7ad6a5e1e2-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 188,
+          "selected": [
+            "sha256:10651566d3a9988d7feb861f52bc21eba4eb46d26f91e09579103af454d9819f"
+          ],
+          "series": 94,
+          "source": "sha256:2be2faa6267d61c9d0a2e9ce798cfb60c91ef7f688b8ebda42b4e3ee5e1931ef",
+          "stage": "verified",
+          "subject": "open/Krai/xavier-power.0-fan.cool-tflite-v2.5.0-ruy",
+          "subject_id": "D95FEDC080F7AD6A5E1E2",
+          "task": "d95fedc080f7ad6a5e1e2-power",
+          "timing": {
+            "audit_ms": 12.93096,
+            "compile_ms": 0.266,
+            "observation_ms": 5.452,
+            "solution_ms": 33.00787,
+            "total_ms": 51.67079
+          },
+          "trace_ids": [
+            "sha256:0284d96128af4e6b8e6fac5ee7785078bd7ed367893e067a9d4255d1ef53f765",
+            "sha256:0864317c019a9d227c8689bafe9601ffb06ea868812ce2ddcfde7f61452d043d",
+            "sha256:09428dea1613cce97910a52baf11b510fd5f0c37eaaae5daf6e5544c5f3ab006",
+            "sha256:0cb7ba7e09dadb8f2c9716c604c2a4e712c420cd0da22607201e42182706af4a",
+            "sha256:10651566d3a9988d7feb861f52bc21eba4eb46d26f91e09579103af454d9819f",
+            "sha256:119d270634d944b1cc655022d430d213548ca0f62d7772a9df36106e08da9809",
+            "sha256:124abaeac92ae62133e519026fb34e16bc6030337e1d9e0dfb22a4ad35c30a5a",
+            "sha256:146f63937bd4159fe6e53f9626a951c955147725e51fef86a473c00bcd8c3cf0",
+            "sha256:16d3c7a7656860c46a5c52d039297f730a9c685a0b3d05512743e3a9e3b8f7bd",
+            "sha256:188884c7fe9464cb177e9752d35190b747a2ac57a9b4298cc1af2162527f28a7",
+            "sha256:194420763b36eaaa2b11ef3a147ff19c44efad5098b1ef196f3dbc5e39507631",
+            "sha256:1961fecb93084b34d78db9cedd44091470006a6ec56759acde98a05806744fd8",
+            "sha256:196cc6b35fa979cd8b1973f4dd1ebe0479d04f8b5e1231119495a7fce13f90e9",
+            "sha256:1b40c87c5de3cb6bd775998ce821473a1a5c8f74e5a68c79f92e84ee44274c88",
+            "sha256:1f4cf89a863c319634989fa368a3aa80371a2958cc4d541ea2bce7e2c2ff7cde",
+            "sha256:1f6808503b88617cdadd0f0336041f07aa2d9aae6e7f6cec7596a7ed8e2a13e5",
+            "sha256:21a756d1814ea96e8e1800493c643ea0d58a6899e7a577c6036d2b671aca3f0d",
+            "sha256:294b2fc5be50f6f36becfdf85dc7bb6a4261f4f3b54fc70cbd7cb6290609eab9",
+            "sha256:317d055fbc64b4cc701944cf79ce529e7f5d88769d683361909d4fc71deebd36",
+            "sha256:32613896da57ab658c5fdc4b0688f993b3050cb0966a979d9bd2f2045039917e",
+            "sha256:3278906a662daf2d2c4f7301bee10767baba51ebc4f5d0cdb6220a75808c0a6b",
+            "sha256:362df789ffd59e1850f829bd3f8e6da63c3360c5e38fb5889faac525e4a537a8",
+            "sha256:3694f3b5402c35bd6cd90d37e9a3d6227ce69ee883c0728b1199139c490498c4",
+            "sha256:3a10eaf6fad51509a3d33aa4b5234934776b82cd84599cb3e87aaa37112278cb",
+            "sha256:3be43debeb599f7d8afb5a201b0184b5e7bad7932779e4a7ce6c069cc737717e",
+            "sha256:3c4f332b4e98763813bbcc791cfcc20e06ea7a5fea33a3e2646d7d89e283427b",
+            "sha256:3dc01797cf7a2e7ecc7fa3301ff065b8230457ea3e40c0e92e7293882041d3c6",
+            "sha256:3f8d338575348dfe221e4174d37e3d1e371c88afeace5444cf20865344050712",
+            "sha256:42c3feec36199e5e9542bb8e7f4ae3fa8902df95bdd4a6fa2ff8a5ccce4ea2e7",
+            "sha256:495a2c0316e25bc2833f822d244e079a3804347df4050f4d18e535e9f6b27a87",
+            "sha256:495f792bad94c57d609b4a348cc62ab76f9ff61eea081b242c55e27352923f9b",
+            "sha256:4b6af24942d850136fbefae037b8796c6511e3a4416154a31783925aafcf8945",
+            "sha256:4e6ca27a07b707406d496252cd14c5734040490353ad4169f0b023411e5c20ea",
+            "sha256:529554ebfa7aa829ff33579f0cb17db7c1cc4f1546031da62eeedfa234c44c80",
+            "sha256:55f57d7fbfcc40edd13a98ff54dcb7dd3375783465ddcdd23ce35bd2052a1ac7",
+            "sha256:568d8ca7b60db4a8277a40310d0af17ed25bd60459f862f45fa8f3564a86b2f8",
+            "sha256:57e307c9198712828c14aaf70a0ec71bc92eff42e98c25d8a596eb3db70e226a",
+            "sha256:5a15a8d2472b24c69e8933ef42abd78a276569a9e4d4a841b45dd1533d81f8cb",
+            "sha256:5a5d655ebe327f6aa2b24cf4353e6c22ef8848993b6b89896156179cbdc072af",
+            "sha256:5ec51d3ac09eed6edd991366e8ec13689872efd6c1f48d04eb581a43a036e991",
+            "sha256:5f68e6b34bcaec2ce74f1877bed5f183b52962150dd6cb3d7048bd74c7fe6224",
+            "sha256:63518682b53a0f8bd12bf11f0aae636d7ccae50b245c1e8aaa73c7d7cf9952dc",
+            "sha256:73c156fb4a63f2cb608b71c7a01924c7b09d2a34fe445f855ae5a1c6da5179f3",
+            "sha256:73c1cee927903980ff35b601d6c783fef65a4b93b9189e83505060117dee67e8",
+            "sha256:78a7b4c28f8147b45e5998c3810b50ada743396c44fe2ee9eb9d48deee28a42b",
+            "sha256:7b82dad0f28dc94df7eaad14a0b3ee61764c656a17fb184eb2b7c618c716e3d7",
+            "sha256:7f61d35985aaaba4d318580ed1bece2ad8cdff8ac9dddd76d252cca82cc47e0f",
+            "sha256:8bde00ff3c478ade666c5c226540c63e5e71a0730c4d9bacf42674f97ea40cf0",
+            "sha256:8f2fce0f8b56c730be4051b5cfe037de7be3d785d810c073ac615c345e5fcf19",
+            "sha256:93acec39d1177ec00fcdef2c5b6ba0f641532785c849414b7aa660e009831bf7",
+            "sha256:9469a27102ceb204b4a4d46ae46d18ac1b841141a75954a5b93c60a3671e9ae7",
+            "sha256:98aa7e65488de0ceb65b34ff3d37598a4960aceafc0ad4cc5b278fa1aa50fbb8",
+            "sha256:99f448504f4e2b46a630dfd4834324d1e9ef380318d6357d8be0a7f3f4c36903",
+            "sha256:9a4fafe183d28c209ad925dedc9c1958e4a00f1744447bea62d54315f5b9ed71",
+            "sha256:9dd24cdd0161b0f6ad77d041a24b184a6ad74cdb540691ce0485787c0bf8f9f0",
+            "sha256:9f20b8abb6977fa36e251fe0350c629e16274699c6857a3a1d52201695f37e3c",
+            "sha256:a308e4a076902cb2af87a147faa8ca83daee44ccf4481565366bce50fcb29210",
+            "sha256:a47dacc9bb3684d4719a8ab7d670a01baa9992a007ff9529b4e024ce73c2dc39",
+            "sha256:a631f3afef094612509c677b79ca00db46cec434cc31f01857cb0f83a255b503",
+            "sha256:a6fdb3df7e373925e7976c38447e43272c699888a49a8260e2b7670ebbec25e4",
+            "sha256:a70eaebc6cdf7df63602e480aa8c88c627ddc25fb281ed4bceeecd68d992106f",
+            "sha256:ac9cd7da225f2a9dfe3c78fc158da1ce5a1e9972782919923371e9b3ec8fbb8d",
+            "sha256:ad92ec2469a940e6f5515e181cc72ff16db9a753b1f46947f2b70330bc623aa4",
+            "sha256:afda14da9a228f3e8275b2c545eb9d148d5d04e20567d1d14ae0a155eec94734",
+            "sha256:b0a93201772cbd7716873a1bdb5f7cf26950d5b0ee7a6634a96cda7339e01069",
+            "sha256:b33e024a4f80913bcd46c4cd4ea872e686438388d08f59f37f120bdc011c3612",
+            "sha256:b82530b85227e7c70efb7f39dcd05684fbc319caf433c8e65742dc55fba0d752",
+            "sha256:b85371fad8006f946eecbedee2cf7477ddfd0033e4113e080599f0f381139fb6",
+            "sha256:bad4a1406a448982850e706a0bd4e89f80c9a8d951c1bee49cb4c1f72c4e0db6",
+            "sha256:bc7158fc8a1406f000843b7bed50b982864e46e84fd09fa9e3e78fab2e3d6941",
+            "sha256:bcde33362a7ccb34a611efcfb9a194c5e34ed95ea37ca34a59058c513608524d",
+            "sha256:bf3a8e638fea52989e9c6224fe8eaf078582a5392810fb751ada5f8672650e4f",
+            "sha256:bf61e742e78914d2e3fcc91f1f9bb2befe78e9327c6525a0709580de88d24336",
+            "sha256:c4a5108e7fa8b2d5a55abdde0bd37f4e6bd766245865e4351a3ed9e41c5a5570",
+            "sha256:c6c1daa4a83238c2160d8f204695222589ef92e937a7bf086056b240e88deba4",
+            "sha256:cdfd1d943039a319cb7090266a1502c456a2c40d4479ca5ff95e1b9585d95d7b",
+            "sha256:d5304a60314cc4b5018ac8567d1361b0ddb94ed8d335acf3b72aea854121ab7e",
+            "sha256:d596a63674510c8dba4eafb51d2721aca0c9a7cb4c31b1e339b34fd0b6dacbb3",
+            "sha256:daff3cb21ef999f4ee89877776df2fe04f751f931e9535b738520f8d90d971c8",
+            "sha256:dc014f97886537110ff50143b6450472c5fedfe09dbdf3b2f1027b7311b401e5",
+            "sha256:dd1c1571b449277b446cec82d3654146267f0454f712a510c6c2f342256199e9",
+            "sha256:ddc92a04138aea3f3121e2199ba2d67ec88f108f3ee6baed3873bd502a8a5f6b",
+            "sha256:e3382c7be19aba78b29cfffc6d59115e3481b8b5a8fd991b6fc3d606b04cd881",
+            "sha256:e788dcc3d24cac23cc8f54664be4aecc60168643056edb99b140dc6bc2937ea8",
+            "sha256:e9b9a7b47f3c0ea3d89ba53e9d12050ee8549db46b9a03ab8ad68e9f9120a1fd",
+            "sha256:ed3fe5160c6f3ac8376d4472fdea82c3b8553e1ebbba4b7cc67343557d231a0c",
+            "sha256:f27ac5532ba4f5e39a4e08d77a0abddbcc39fe83c695017023e2ef5cc5b70b98",
+            "sha256:f588fd867f7dfc3792481922679cd302fe9e34471b4a1f32e1cf58324607e62b",
+            "sha256:f5ab220e9aaa7b00df98829b8b1e519cc90fc4ece9117bd3e98e83852dddcd62",
+            "sha256:f7d33c21dc1579de685e93e8333e25e018b848d9968d1188364834596a8d3ee7",
+            "sha256:f8317952f52b771a024db8be8a4a5f0bd162996dc07e7efab7287243f9707bef",
+            "sha256:fa4ddd2260d5665d010d55c43a22a23f0bab1f0454202e526b2831830aeeac43",
+            "sha256:fd8cbe8c9ccc22be030a14c78d020fac1589ea35081c47f8347b1b4c1354ed42",
+            "sha256:fe61a39a7ce3b156d41cda27ddeda338786bd56b4f706325bafebe03207afb9d"
+          ],
+          "upward_nj": 0
+        },
+        "Gfa0f60ab6c0c20fecc16bc7b": {
+          "accepted_pairs": 8705,
+          "admission": "pass",
+          "certificate": "sha256:8a3c1c9ca1f3ce53115a91612ef0dd3d3970e5f93a716d814a9abbf869fb2fcd",
+          "contract": "sha256:57a133ac4ba2969572fa070eec97bed433810a6fe0aac136405340c78191a7df",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 6,
+          "energy_nj": 113258785892000,
+          "examined": 6,
+          "extract_ms": 52.43792,
+          "form": "sha256:ab3311a11c638228b4b24e9a7236ab5c57b5624d5a45719ce148dfc989bb21ec",
+          "identity": {
+            "accelerator_model_name": "QUALCOMM Cloud AI 100 DM.2",
+            "accelerators_per_node": "1",
+            "composition": "sha256:1dc58d15921274b4fd92cb176dfb3936574acefde894b97b6769d315ca3db760",
+            "host_processor_model_name": "Qualcomm Snapdragon 865",
+            "identity": "sha256:6cb88a151feaa91c6ed9d5a4b526e1cca92ea9861345f4a7ffce160657f1517f",
+            "number_of_nodes": "1",
+            "producer": "qualcomm",
+            "profile": "sha256:e8bbdef27bd35a4b560d6cb3e6d07be08ec65f9b35a13be2823a5e4f7d85b06c",
+            "system_name": "AI Development Kit",
+            "system_type": "edge"
+          },
+          "inputs": 7,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 1085,
+              "plan": [
+                9,
+                2,
+                0,
+                1,
+                0,
+                1,
+                1,
+                0
+              ]
+            },
+            "feasible": 289,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 2,
+            "single_false_positive": 16,
+            "single_optimum_lost": true,
+            "single_value": 1079,
+            "value": 1085
+          },
+          "observation": "sha256:713f3bce3e1d7d163649f1dac518c2edff9dc45e47db50cb12c40f6a7d474e64",
+          "pairs": 24192,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 4400,
+          "ready": 6,
+          "reason": null,
+          "report": "sha256:d8c61d491484fd41fb966934ea17d6816100238676f82fd37f603a27ef780e57",
+          "representative": "d8ebcfdd84e50f86b3244-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 6,
+          "selected": [
+            "sha256:369b6c8eb5c239a64d819092c4eacf3fcbe8cc4b769e6825b474f1e0371c0d40",
+            "sha256:003cfacb2aaabacef656688cbb4d8f68214c2167cce26f3645db84ac1d74056e"
+          ],
+          "series": 6,
+          "source": "sha256:575f3766ef046162514d807e07aaa49d5f0dc6d1126dde2e57b2407ee65c7e38",
+          "stage": "verified",
+          "subject": "closed/Qualcomm/aedk_20w-qaic-v1.4.66-aic100",
+          "subject_id": "D8EBCFDD84E50F86B3244",
+          "task": "d8ebcfdd84e50f86b3244-power",
+          "timing": {
+            "audit_ms": 13.34604,
+            "compile_ms": 0.34558,
+            "observation_ms": 4.06121,
+            "solution_ms": 26.37442,
+            "total_ms": 44.13975
+          },
+          "trace_ids": [
+            "sha256:003cfacb2aaabacef656688cbb4d8f68214c2167cce26f3645db84ac1d74056e",
+            "sha256:1092fca81662b15563b509427dc568acee851c2a7cc4a884890ece349b88a6bd",
+            "sha256:13215d6334b99da681f07f2adc0e58500efbfb36f20620833113368a6c814846",
+            "sha256:3071d0a50857932909db9a8325ebf0c3764027ac59d15badda80fac8bbc0115c",
+            "sha256:369b6c8eb5c239a64d819092c4eacf3fcbe8cc4b769e6825b474f1e0371c0d40",
+            "sha256:92bd452009eb225d1a83b4e6b97410771e577cb317162501427be6ded17e234d"
+          ],
+          "upward_nj": 0
+        }
+      },
+      "materials": {
+        "bytes": 42158267,
+        "cost": "sha256:2dc0ead41d12c59a44d4809b293898cb2580eab8d0c8d2fb1ef12227149b2a75",
+        "digest": "sha256:aefc688b393ccad63cbdf3dce31732a626acb89b693c88d24d213357cab59273",
+        "files": 411,
+        "profiles": 29,
+        "runs": 382,
+        "scopes": 29,
+        "split": "second",
+        "systems": 143
+      },
+      "prior": {
+        "manifest": "sha256:aefc688b393ccad63cbdf3dce31732a626acb89b693c88d24d213357cab59273",
+        "receipt": "sha256:f61048a0d3a9c5716f370700b80df182aaca03a558ca9bfa428944f31d6e01cb",
+        "result": "sha256:623796f097256427cec2fd8c369ca244166020a42ad966ea49386f616afd514d",
+        "split": "second"
+      },
+      "raw_report": "sha256:c8acc4bafb1e491c769a35780b291e573ca9647c3e41d32f66eb732dbda2114b",
+      "seal": "sha256:6a35ad4cfdeda7f9d16c5503751a26ed6b2b9a9c29d02a29d9ab24d293fae8a5",
+      "summary": {
+        "accepted_datacenter": 4,
+        "accepted_roles": {
+          "datacenter": 4,
+          "edge": 12
+        },
+        "additional": 16,
+        "admitted_compositions": 10,
+        "admitted_identities": 9,
+        "admitted_suppliers": 5,
+        "blockers": {
+          "below_power_model": 6,
+          "invalid_system": 1,
+          "negative_Volts": 5,
+          "negative_Watts": 1
+        },
+        "bundles": 16,
+        "compiled": 16,
+        "compositions": 15,
+        "datacenter": 9,
+        "decisions": {
+          "indeterminate": 13,
+          "pass": 16
+        },
+        "examined": 368,
+        "files": 411,
+        "groups": 29,
+        "identities": 14,
+        "observed": 16,
+        "pairs": 745920,
+        "peak_only_changes": 3,
+        "peak_only_excess": 53,
+        "prior": 0,
+        "profiles": 28,
+        "published": 16,
+        "ready": 321,
+        "recovered": 3,
+        "reuse": 16,
+        "runs": 382,
+        "samples": 127197,
+        "solved": 16,
+        "special_cases": 0,
+        "suppliers": 5,
+        "valid_duties": 201,
+        "verified": 16
+      },
+      "timing": {
+        "batch_ms": 2196.94887,
+        "human_seconds": null,
+        "pack_ms": 864.46204,
+        "scan_ms": 5.91292,
+        "total_ms": 4362.10413
+      }
+    }
+  },
+  "sources": "sha256:16cb0d198b74c895f3e5ce88e50ab0e661d4fba93a683fd3f92a0f30fb73bbe9",
+  "split": "second",
+  "summary": {
+    "accepted_datacenter": 7,
+    "accepted_roles": {
+      "datacenter": 7,
+      "edge": 21
+    },
+    "additional": 28,
+    "admitted_compositions": 13,
+    "admitted_identities": 13,
+    "admitted_suppliers": 6,
+    "blockers": {
+      "below_power_model": 10,
+      "invalid_system": 1,
+      "negative_Volts": 7,
+      "negative_Watts": 2
+    },
+    "bundles": 26,
+    "compiled": 28,
+    "compositions": 18,
+    "datacenter": 15,
+    "decisions": {
+      "indeterminate": 20,
+      "pass": 28
+    },
+    "examined": 1230,
+    "files": 1292,
+    "groups": 48,
+    "identities": 20,
+    "observed": 28,
+    "pairs": 1729728,
+    "peak_only_changes": 5,
+    "peak_only_excess": 354,
+    "prior": 0,
+    "profiles": 47,
+    "published": 26,
+    "ready": 1152,
+    "recovered": 5,
+    "reuse": 28,
+    "runs": 1244,
+    "samples": 289900,
+    "solved": 28,
+    "special_cases": 0,
+    "suppliers": 6,
+    "valid_duties": 646,
+    "verified": 28
+  }
+}

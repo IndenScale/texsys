@@ -1,0 +1,12 @@
+[project]
+name = "texsys-engineering-exchange"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "cadquery-ocp==7.9.3.1.1",
+  "ezdxf==1.4.5",
+  "gerbonara==1.6.3",
+]
+
+[tool.uv]
+package = false

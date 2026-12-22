@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "state": "as-designed",
+  "title": "S2-Hall 高密度双柜改造试配，研究稿",
+  "intent": "沿用原两柜编号、180 kW 同时持续负荷、12 K 设计温升、场地和冗余目标。更换型号和架构，原 800 VDC 馈线仍作为独立未闭合接口。所有布置、支承与改造参数均为研究假设。",
+  "boundary": "功率计量取柜交流输入。每个替代列单独承担全部负荷。外部 480 V 电源路径、备用切换、实装能力与持续载荷待证，未给 3.6 MW 馈线分配额外负荷。",
+  "positions": {
+    "SU1-RK01": {
+      "role": "rack",
+      "xy_m": [3, 2]
+    },
+    "SU1-RK02": {
+      "role": "rack",
+      "xy_m": [4.25, 2]
+    },
+    "XDU-01": {
+      "role": "cdu",
+      "xy_m": [24, 2]
+    },
+    "XDU-02": {
+      "role": "cdu",
+      "xy_m": [25.45, 2]
+    },
+    "UPS-A": {
+      "role": "ups",
+      "xy_m": [6.3, 2]
+    },
+    "UPS-B": {
+      "role": "ups",
+      "xy_m": [8, 2]
+    }
+  },
+  "placement": {
+    "room_xy_m": [28, 10],
+    "rack_combined_mass_allowance_kg": 1450,
+    "plinth_m": [1, 1.55, 0.08],
+    "plinth_mass_kg": 110,
+    "front_m": 1.2,
+    "rear_m": 1.2,
+    "top_m": 0.6,
+    "rack_exit": {
+      "wall": "y=0",
+      "opening_x_m": [2.45, 5.35],
+      "clear_height_m": 2.85,
+      "carry_lift_m": 0.15,
+      "side_m": 0.12,
+      "destination_offset_m": 1.8
+    }
+  },
+  "water": {
+    "assumptions": "图示柜顶四个接口暂按两供两回。回路内部与托盘配对未知。额外阻力按二次关系试算。过滤双泵采用工程指南图读近似，读图扣减为试验扰动，未含厂商公差。",
+    "pairs": 2,
+    "primary_cp": 4.18,
+    "primary_delta_k": 8,
+    "primary_pump_kw": 6,
+    "secondary_filter_um": 50,
+    "fill_return_kpag": 150,
+    "header_z_m": 3.6,
+    "offsets_y_m": {
+      "supply": 0.74,
+      "return": 1.02
+    },
+    "tap_pitch_m": 0.28,
+    "pipe": {
+      "header": {
+        "od_mm": 114.3,
+        "wall_mm": 3,
+        "material": "316L",
+        "k": 0.2
+      },
+      "unit": {
+        "od_mm": 88.9,
+        "wall_mm": 3,
+        "material": "316L",
+        "k": 1.5
+      },
+      "rack": {
+        "od_mm": 33.7,
+        "wall_mm": 2,
+        "material": "316L",
+        "k": 2
+      }
+    },
+    "roughness_mm": 0.045,
+    "metal_density_kg_m3": 7950,
+    "trim_kpa": 15,
+    "rack_reference_kpa": 55,
+    "rack_reference_lpm": 110,
+    "chart_discount_kpa": 10,
+    "trial_head_kpa": 180,
+    "bearing_spacing_m": 2.5,
+    "hanger_rating_n": 1200,
+    "anchor_rating_n": 850,
+    "support_hardware_n": 55,
+    "support": {
+      "soffit_m": 4.9,
+      "bar_m": [0.06, 0.22, 0.024],
+      "rod_pitch_m": 0.18,
+      "rod_m": 0.012,
+      "anchor_m": [0.036, 0.036, 0.06]
+    },
+    "valve": { "rack_m": 0.12, "unit_m": 0.18, "outer_factor": 1.6 },
+    "stage_heat_rejection_kw": 450,
+    "ambient_dry_c": 15,
+    "fan_speed_fraction": 0.4,
+    "approach_minimum_k": 5,
+    "fan_kw": 8,
+    "air_fan_kw": 3,
+    "air_capacity_kw": 65,
+    "air_chiller_cop": 4,
+    "air_chilled_supply_c": 12,
+    "rack_split": [0.5, 0.5],
+    "cdu_mode": "two_filtered",
+    "reference_coupling": "FD83-2126-16-16"
+  },
+  "electric": {
+    "nominal_v": 480,
+    "frequency_hz": 60,
+    "power_factor": 0.98,
+    "feed_count_per_rack": 8,
+    "riser_height_m": 4.4,
+    "phase_r_ohm_per_m": 0.00048,
+    "termination_r_ohm": 0.00022,
+    "external": {
+      "A": ["SOURCE-A", "UPS-A", "RPP-A"],
+      "B": ["SOURCE-B", "UPS-B", "RPP-B"]
+    },
+    "shelf_feeds": {
+      "A": [1, 2],
+      "B": [3, 4]
+    },
+    "auxiliary_pf": 0.9,
+    "control_kw": 1,
+    "model": "两条假设的独立电源，失一列时整排仅由另一列维持。每层电源架两条三相引线，按平衡负荷、等长近似、每相电阻和柜端恒功率反算。辅机输入在 UPS 输出端计量。"
+  }
+}

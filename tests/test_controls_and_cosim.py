@@ -120,7 +120,7 @@ def test_oscillation_detector_separates_stable_from_hunting():
 
 def test_aidc_slow_loop_matrix_positive_pass_with_calibrated_liberty():
   cosim = _cosim()
-  libs = cosim.load_official_pdk_liberties(ROOT)
+  libs = cosim.load_official_pdk_liberties(ROOT / "examples/aidc-sysda-synthesis")
   plant = cosim.AidcPlantConfig(
     name="aidc-baseline-2.4mw-liquid",
     design_it_liquid_kw=1500.0,
@@ -146,7 +146,7 @@ def test_aidc_slow_loop_matrix_positive_pass_with_calibrated_liberty():
 
 def test_aidc_undersized_buffer_fails_utility_outage_ride_through():
   cosim = _cosim()
-  libs = cosim.load_official_pdk_liberties(ROOT)
+  libs = cosim.load_official_pdk_liberties(ROOT / "examples/aidc-sysda-synthesis")
   undersized = cosim.AidcPlantConfig(
     name="aidc-undersized-buffer",
     design_it_liquid_kw=1600.0,
@@ -225,7 +225,7 @@ def test_aidc_aggressive_parallel_pid_triggers_oscillation_fail():
 
 def test_aidc_cosim_returns_indeterminate_when_outside_liberty_envelope():
   cosim = _cosim()
-  libs = cosim.load_official_pdk_liberties(ROOT)
+  libs = cosim.load_official_pdk_liberties(ROOT / "examples/aidc-sysda-synthesis")
   plant = cosim.AidcPlantConfig(
     name="aidc-out-of-envelope",
     design_it_liquid_kw=1200.0,

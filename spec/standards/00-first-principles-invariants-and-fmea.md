@@ -6,10 +6,19 @@
 
 ### 1.1 第一性原理优先原则
 
-传统工程规范多以经验查表和静态构造条文为主，难以完整覆盖百千瓦级液冷机柜、毫秒级 GPU 脉冲负载、满载预制舱 3g 运输冲击及跨专业数字孪生签核。本规范以守恒定律（质量、动量、能量、电荷守恒）、连续介质力学、热力学与电磁学控制方程为最高准绳：
+以下公式、失效后果和标准比较描述设计目标。文中的标准比较未经本轮条文核验，不能作为合规、豁免或接受依据。各项“复核边界”说明现有求解器实际覆盖范围。规则返回成功不替代责任工程师签核。
 
-- **哪里比国标更严格**：凡涉及高能量密度、高瞬态耦合、三维空间干涉或共因失效的薄弱环节，均以解析/数值求解器替代静态查表，实施量化门禁阻断。
-- **哪里比国标更灵活**：凡能通过第一性原理方程、三维物理仿真（L2/L3）或实证测试闭环证明安全裕度的创新拓扑与新材料（如 800V DC 直供、温水直冷、非标超宽预制舱、构网型储能），均允许突破传统条文形式束缚。
+在仓库根目录运行 `uv run --locked tools/audit_invariants.py --output build/aidc-review/invariants.json` 可核对规则来源与专项回归。登记表 `solver_mapping.module` 为主模块，异处产生的规则由 `rule_modules` 按编号指定。仅有 `result_fields` 的条目仍缺独立规则编号。源码定位只证明标识存在。只有在同一项目锁下分别执行正常、故障、缺依据输入，并命中对应对象和诊断，才能记录该专项反例通过。不同项目的回归结果分开记录，不能拼接为某一工程通过。退出码 1 表示复核不符，2 表示执行错误，3 表示仍有未决项。
+
+审计报告以 `records` 记录模块、行号、文件摘要、适用边界和执行状态。每个 `projects` 子项保留该项目的清单、锁与输入摘要、激活的模块及项目内试验。每组 `probes` 给出合成试验的正常输入、单个故障字段及其替换值。缺依据时删除同一字段，或按 `missing_path` 和 `missing_replacement` 切换到明确的缺项、空值或断开的引用。完全相同的专项输入在同一锁定进程内只解一次，改变输入摘要后重新求解。
+
+- 工业示例复核电、热、消防与防雷、地震及噪声。电热专项运行其指定的局部有限元。气流专项未执行时保留其独立状态。
+- 六域示例复核各专业规则。安全输入取自锁定包携带的试验样本，试验引用标为合成。光路的独立激光源、路由及桥架为试验条件。OCP 条目只复核特定意图字段对应的声明判据。
+- 机柜行示例沿用 T04 联合修改输入，检查馈线、流量、放置和碰撞。此处保留兼容模式的警告，不能据此确认 180 kW 持续运行或冗余。
+- 参考设计与混合单体分别在独立进程中构建侧向受力和疏散。审计读取目标回执指向的不可变文件，核对摘要后改变基础输入或疏散场景。楼面、轮压与独立基础不互相替代。
+- 钢厅和箱体算例单独复核。箱体附加小件只用于触发质量和包络反例。不得将这些结果用于证明机柜行的主体承载能力。
+
+`pass` 只表示已执行的特定规则回归符合预期。`not-run` 表示未取得该规则的完整三态回归。机读报告分别列出未运行的规则和仅有输出字段的检查。整份审计不产生项目放行或责任人签字。
 
 ### 1.2 失效后果严重度分级（FMEA Severity）
 
@@ -27,7 +36,7 @@
 | `L0` | 语义、信任链与证据完整性       | 密码学哈希封存、PDK 锁定、来源普查（`texsys.signoff`）                                     |
 | `L1` | 几何包络、解析守恒与拓扑规则   | BVH/OBB 碰撞、公差链、轮压/疏散/联锁状态机（`texsys.spatial_bvh`、`texsys_domain_rc`）     |
 | `L2` | 耦合系统仿真与多物理场降阶模型 | Pynite 三维刚架、OCCT B-rep、ISO 834 瞬态传热、管网水力/水锤、IEEE 80/1584、反应谱与声传播 |
-| `L3` | 高保真三维连续介质有限元与 CFD | NGSolve 三维电磁洛伦兹力/焦耳热/冷板热力耦合/角件实体 FEM、OpenFOAM 三维气流组织 CFD       |
+| `L3` | 局部或三维有限元与 CFD         | NGSolve 母排及冷板二维等效模型、角件三维实体 FEM、OpenFOAM 三维气流组织 CFD                |
 
 ### 1.4 七大工程领域总览
 
@@ -52,7 +61,8 @@
 - **与国标 / 国际标准对照**（对照 `ISO 1496-1`、`GB/T 5338`、`GB 50017`、`GB 50009`）：
   - **比国标更严格**：强制对预制舱与门式钢架执行三维 Pynite 刚架内力耦合求解，将设备偏心荷载与吊装/堆码工况直接纳入连续刚度矩阵，而非仅凭经验截面表或二维单榀简化手算。
   - **比国标更灵活**：允许非标超宽预制舱（如 3.6m/4.2m 宽舱）与定制加强肋截面，只要满足三维刚架 $\text{UC} \le 1.0$、跨中挠度与局部屈曲第一性原理判据即可放行，不受固定海运箱型目录限制。
-- **可执行规则 ID 与求解器映射**：规则 `CNT-STRUCT-PYNITE-001`、`HALL-STEEL-001`、`HALL-STEEL-002`、`HALL-STEEL-003`、`HALL-PURLIN-001`；求解器 `packages/structure` → `texsys_structure.container_shell_simready`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `CNT-STRUCT-PYNITE-001`、`HALL-STEEL-001`、`HALL-STEEL-002`、`HALL-STEEL-003`、`HALL-PURLIN-001`。主模块为 `texsys_structure.container_shell_simready`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 箱体参考算例使用四角起吊、两根纵梁均布荷载和 L/300 挠度限值。历史冲击系数 1.25 低于本条设计目标，现采用 1.5。实物吊索、偏载和局部连接待核。钢厅以投影荷载清单独立校对两柱脚竖向反力。
 
 ### `INV-STR-002` 整舱总重、偏心质心与重型机柜轮压局部冲切极限
 
@@ -61,7 +71,8 @@
 - **与国标 / 国际标准对照**（对照 `ISO 1496-1`、`GB 50009`、`GB 50174`、`GB 50010`）：
   - **比国标更严格**：将单台重型机柜搬运路径上的瞬态四轮集中荷载与楼板冲切验算绑定至真实质心，并核算偏心吊装非对称索具分力，而非仅核对机房静态等效均布荷载。
   - **比国标更灵活**：允许局部高密区（如 NVL72 液冷柜或变压器区）采用底部均载钢梁或局部加厚肋板实现荷载扩散，无需全机房一刀切抬高楼板承载标准。
-- **可执行规则 ID 与求解器映射**：规则 `CNT-WEIGHT-001`、`SRC-WHEEL-002`、`DRC-FLOOR-LOAD`；求解器 `packages/structure` → `texsys_structure.container_shell_simready`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `CNT-WEIGHT-001`、`SRC-WHEEL-002`、`DRC-FLOOR-LOAD`。主模块为 `texsys_structure.container_shell_simready`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 显式选择的箱型和内装预设提供参考质量及堆码层数。自定义设备须另报质量。箱体只检纵向质心偏移 14%，未证明双向 5%。轮压与静态楼面均布荷载不可互代。
 
 ### `INV-STR-003` 围护耐火极限与 ISO 834 标准升温瞬态传热完整性
 
@@ -70,7 +81,8 @@
 - **与国标 / 国际标准对照**（对照 `ISO 834-1`、`GB/T 9978.1`、`GB 50016`、`GB 50174`）：
   - **比国标更严格**：要求对多层复合围护壁板（耐候钢 + A1 级岩棉/气凝胶 + 镀锌内衬）执行含温变导热系数的瞬态热传导校核，并同步审计贯穿开孔防火封堵，而非仅查表核对材料名义厚度。
   - **比国标更灵活**：允许采用薄型气凝胶毡与陶瓷纤维等新型复合防火构造替代传统厚砌体墙，只要瞬态热传导求解与耐火实测参数共同满足背火面温升与承重临界温度边界。
-- **可执行规则 ID 与求解器映射**：规则 `CNT-FIRE-001`、`HALL-FIRE-001`；求解器 `packages/structure` → `texsys_structure.container_shell_simready`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `CNT-FIRE-001`、`HALL-FIRE-001`。主模块为 `texsys_structure.container_shell_simready`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 箱体按给定时长检查受保护钢温和折减系数。钢厅检查火灾工况承载率。均未验证墙背平均与峰值温升，也未证明开孔完整性。
 
 ### `INV-STR-004` 精确 OCCT B-rep 几何实体与 IFC4X3/SimReady 零干涉一致性
 
@@ -79,7 +91,8 @@
 - **与国标 / 国际标准对照**（对照 `ISO 16739-1 (IFC4X3)`、`GB/T 51212`、`GB/T 51269`）：
   - **比国标更严格**：基于 OpenCASCADE（OCCT）精确 B-rep 内核执行三维实体布尔干涉校核，并强制绑定 IFC4X3 语义实体与 SimReady USD 物理资产一致性，杜绝二维叠图或粗糙占位盒过关。
   - **比国标更灵活**：支持从 L1 概念包络到 L3 完整 B-rep 装配体的分层渐进交付，允许参数化族件自动驱动工程图与三维模型生成，免除早期方案阶段重复手工出图。
-- **可执行规则 ID 与求解器映射**：规则 `CNT-OCCT-CLASH-001`、`CNT-IFC-001`、`HALL-IFC-001`、`HALL-SIMREADY-001`；求解器 `packages/structure` → `texsys_structure.occt_brep_library`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `CNT-OCCT-CLASH-001`、`CNT-IFC-001`、`HALL-IFC-001`、`HALL-SIMREADY-001`。主模块为 `texsys_structure.container_shell_simready`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** IFC 回读逐件比对包络、体积、型号与源摘要。钢厅端口另查位置与法向。展示三角网格不得作为工程实体。
 
 ### `INV-STR-005` 地基承载力、基础抗倾覆与抗滑移稳定边界
 
@@ -88,7 +101,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 50007`、`GB 50011`、`ASCE 7`、`EN 1997`）：
   - **比国标更严格**：将预制舱支墩、柴发与冷却塔基础同地下管沟及接地网协同校核，并将相邻支墩差异沉降直接耦合至舱间液冷管路允许位移边界。
   - **比国标更灵活**：允许根据地质勘察条件灵活选用预制条形支墩、可调钢格构底座或桩基承台，只要地基应力、抗倾覆滑移与差异沉降包络闭环满足要求。
-- **可执行规则 ID 与求解器映射**：规则 `HALL-CLEAR-001`、`HALL-CRANE-001`、`DRC-FLOOR-LOAD`；求解器 `packages/structure` → `texsys_structure.foundation`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `AIDC_LATERAL_BEARING`、`AIDC_LATERAL_SLIDING`、`AIDC_LATERAL_CONTACT`。主模块为 `texsys_datacenter_reference.lateral_study`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 基础按上下限轴力分别求解只承压接触面，核对土反力和一阶矩。滑移取低轴力，承压取两组中最大值。未包含地勘校核、差异沉降或桩基。
 
 ---
 
@@ -96,12 +110,13 @@
 
 ### `INV-ELC-001` 三相短路电流、开关分断能力与母排洛伦兹电动力极限
 
-- **第一性原理物理方程与边界**：IEC 60909 初始对称短路电流 $I''_k = \frac{c U_n}{\sqrt{3} Z_k}$、峰值短路电流 $i_p = \kappa \sqrt{2} I''*k$；开关极限分断能力 $I*{cu} \ge I''*k$；导体热稳定 $I*{\text{th}}^2 t \le k^2 S^2$；母排间峰值洛伦兹电动力 $F_{\text{em}} = \frac{\mu_0}{2\pi}\frac{i_p^2 L}{a} \le F_{\text{allow}}$。
+- **第一性原理物理方程与边界**：IEC 60909 初始对称短路电流 $I''_k = \frac{c U_n}{\sqrt{3} Z_k}$、峰值短路电流 $i_p = \kappa \sqrt{2} I''_{k}$；开关极限分断能力 $I_{cu} \ge I''_{k}$；导体热稳定 $I_{\text{th}}^2 t \le k^2 S^2$；母排间峰值洛伦兹电动力 $F_{\text{em}} = \frac{\mu_0}{2\pi}\frac{i_p^2 L}{a} \le F_{\text{allow}}$。
 - **失效模式与后果分级（FMEA）**：严重度 `S4`（灾难性）。短路电流超出断路器分断能力引发开关炸裂，或大电流母排受洛伦兹力剧烈弯曲发生相间击穿，导致配电室恶性电弧爆炸与全站失电。
 - **与国标 / 国际标准对照**（对照 `IEC 60909-0`、`IEC 61439`、`GB 50054`、`GB 50053`、`GB 50059`）：
   - **比国标更严格**：除常规 IEC 60909 解析短路校验外，对 3200A–5000A 密集母排与 800V DC 母线引入 NGSolve L3 电磁-力耦合有限元求解洛伦兹力分布与支持绝缘子应力。
   - **比国标更灵活**：允许采用限流型固态断路器、高分断熔断器或主动限流电抗器压低峰值短路能量，只要器件实测限流 $I^2 t$ 积分曲线经闭环验证即可放行。
-- **可执行规则 ID 与求解器映射**：规则 `PWR-SC-ICU-001`、`PWR-L3-LORENTZ-001`、`EEO-DCINT-002`；求解器 `packages/electrical` → `texsys_electrical.power_domain`（层级 `L3`）。
+- **可执行规则 ID 与求解器映射** 规则 `PWR-SC-ICU-001`、`PWR-L3-LORENTZ-001`、`EEO-DCINT-002`。主模块为 `texsys_electrical.power_domain`，目标层级 `L3`。逐规则模块见登记表。
+- **复核边界** 短路分断、直流开断和母排电动力分属不同工况，须核对短路源与支承几何。
 
 ### `INV-ELC-002` 保护选择性级差配合与电弧闪络入射能量安全极限
 
@@ -110,7 +125,8 @@
 - **与国标 / 国际标准对照**（对照 `IEEE 1584-2018`、`NFPA 70E`、`IEC 60947-2`、`GB 50054`、`GB/T 50062`）：
   - **比国标更严格**：国内强电规范对低压配电柜电弧入射能量尚无强制定量上限；本规范强制执行全链路数字 TCC 曲线级差扫描与 IEEE 1584 入射能量计算，超限时强制介入 UFES 或弧光保护。
   - **比国标更灵活**：允许采用电子脱扣器区域选择性联锁（ZSI）或光差动保护替代传统纯时间阶梯延时，在确保绝对选择性的同时将故障切除时间压缩一个数量级。
-- **可执行规则 ID 与求解器映射**：规则 `PWR-TCC-SELECTIVITY-001`、`PWR-ARC-FLASH-001`、`EEO-ARC-001`；求解器 `packages/electrical` → `texsys_electrical.power_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `PWR-TCC-SELECTIVITY-001`、`PWR-ARC-FLASH-001`、`EEO-ARC-001`。主模块为 `texsys_electrical.power_domain`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 动作曲线与电弧能量按适用交直流模型分别核对，缺少工程整定及试验曲线。
 
 ### `INV-ELC-003` AI 集群 GPU 毫秒级脉冲负载与母线电压跌落及纹波包络
 
@@ -119,7 +135,8 @@
 - **与国标 / 国际标准对照**（对照 `OCP ORv3`、`OCP HPRv2`、`NVIDIA EDPP`、`IEEE 519`、`GB/T 12325`、`GB 50174`）：
   - **比国标更严格**：国标仅考核工频稳态电压偏差与传统谐波；本规范强制针对 AI 集群同步脉冲功率谱校核回路寄生电感 $L\,di/dt$ 跌落与纹波，并约束局部储能/超容削峰能力。
   - **比国标更灵活**：原生支持 800V DC 巴拿马直供、48V/50V 机柜级 BBU 与中压固态变压器（SST）等新型架构，不受传统工频多级 AC-DC-AC 变配电拓扑限制。
-- **可执行规则 ID 与求解器映射**：规则 `PWR-GPU-PULSE-001`、`PWR-VDROP-001`、`EEO-PI-DROOP-001`、`EEO-HPRV2-RIPPLE-001`、`EEO-HVDC-800V-001`、`OCP-NV-EDPP-001`；求解器 `packages/electrical` → `texsys_electrical.power_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `PWR-GPU-PULSE-001`、`PWR-VDROP-001`、`EEO-PI-DROOP-001`、`EEO-HPRV2-RIPPLE-001`、`EEO-HVDC-800V-001`、`OCP-NV-EDPP-001`。主模块为 `texsys_electrical.power_domain`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 稳态压降、纹波和脉冲各有判据。声明的瞬态指标不能替代实测波形。
 
 ### `INV-ELC-004` 电缆载流量校正、大电流母排温升与变压器绕组热点寿命边界
 
@@ -128,7 +145,8 @@
 - **与国标 / 国际标准对照**（对照 `IEC 60364-5-52`、`IEC 60076-7`、`GB 50217`、`GB/T 1094.7`）：
   - **比国标更严格**：对密集母排和变压器绕组热点引入 NGSolve L3 焦耳热-对流耦合有限元场求解，识别局部高热斑点，而非仅按静态查表核对名义载流量。
   - **比国标更灵活**：允许采用液冷母排或强制风冷封闭母线槽突破常规自然冷却电流密度上限，只要散热冗余度与温度场分布严格低于绝缘等级限值。
-- **可执行规则 ID 与求解器映射**：规则 `PWR-CABLE-AMPACITY-001`、`PWR-BUSBAR-THERMAL-001`、`PWR-L3-THERMAL-001`、`PWR-L3-TX-HOTSPOT-001`；求解器 `packages/electrical` → `texsys_electrical.em_fem_ngsolve`（层级 `L3`）。
+- **可执行规则 ID 与求解器映射** 规则 `PWR-CABLE-AMPACITY-001`、`PWR-BUSBAR-THERMAL-001`、`PWR-L3-THERMAL-001`、`PWR-L3-TX-HOTSPOT-001`、`EEO-BRANCH-AMPACITY-001`。主模块为 `texsys_electrical.em_fem_ngsolve`，目标层级 `L3`。逐规则模块见登记表。
+- **复核边界** 馈线载流量、降容、母排与变压器热点分别执行，等效截面温度无法证明制造接触质量。
 
 ### `INV-ELC-005` 油浸变压器事故储油池容积与鹅卵石熄火阻燃边界
 
@@ -137,7 +155,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 50053`、`GB 50229`、`NFPA 850`、`IEC 61936-1`）：
   - **比国标更严格**：在 AIDC 预制舱紧邻布置场景下强制按 100% 满油量加雨水余量校核储油池，并结合三维 B-rep 审查排油坡度与防火隔墙高度。
   - **比国标更灵活**：允许选用高燃点天然酯植物油（燃点 $> 300^\circ\text{C}$）或全封闭干式变压器替代矿物油浸变，在热辐射通量满足安全边界的前提下缩减防火间距与土建油池规模。
-- **可执行规则 ID 与求解器映射**：规则 `PWR-OIL-CONTAINMENT-001`、`PWR-OIL-PEBBLE-001`；求解器 `packages/electrical` → `texsys_electrical.power_domain`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `PWR-OIL-CONTAINMENT-001`、`PWR-OIL-PEBBLE-001`。主模块为 `texsys_electrical.power_domain`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 容积和卵石尺寸判据尚未覆盖喷溅、排放时序及实际火灾效果。
 
 ---
 
@@ -150,7 +169,8 @@
 - **与国标 / 国际标准对照**（对照 `ASHRAE TC 9.9 Liquid Cooling`、`OCP ACS Cold Plate Spec`、`GB 50174`）：
   - **比国标更严格**：国标 GB 50174 尚未定量覆盖单芯片 $> 1000\text{ W}$ 冷板微通道传热与 CHF 边界；本规范通过 NGSolve L3 热-力耦合有限元与沸腾裕度校验直接锁死结温与干烧红线。
   - **比国标更灵活**：支持 $30\text{–}45^\circ\text{C}$ 温水（W3/W4 级）直接液冷及两相制冷剂直冷技术路线，不强制依赖传统 $7/12^\circ\text{C}$ 机械制冷冷水机组，以实现全年自然冷却与极致 PUE。
-- **可执行规则 ID 与求解器映射**：规则 `THM-JUNCTION-001`、`THM-L3-CHF-001`、`THM-L3-THERMAL-STRESS-001`、`TRC-TWOPHASE-CHF-001`、`FRC-BOIL-002`；求解器 `packages/hvac` → `texsys_hvac.coldplate_fem_ngsolve`（层级 `L3`）。
+- **可执行规则 ID 与求解器映射** 规则 `THM-JUNCTION-001`、`THM-L3-CHF-001`、`THM-L3-THERMAL-STRESS-001`、`TRC-TWOPHASE-CHF-001`、`FRC-BOIL-002`。主模块为 `texsys_hvac.coldplate_fem_ngsolve`，目标层级 `L3`。逐规则模块见登记表。
+- **复核边界** 局部等效导热、热应力和经验沸腾判据分开报告。须另核三维流体域及实测换热边界。
 
 ### `INV-THM-002` 二次侧液冷环网水力平衡、NPSH 抗汽蚀与支路流量均匀性
 
@@ -159,7 +179,8 @@
 - **与国标 / 国际标准对照**（对照 `ASHRAE Liquid Cooling`、`OCP ACS Manifold & CDU Spec`、`GB 50736`）：
   - **比国标更严格**：将非线性管网水力平衡求解与单台机柜 UQD 快接头阻力、25 微米过滤器脏堵压损及并联流量偏差率强制绑定，超越常规暖通仅估算主干比摩阻的做法。
   - **比国标更灵活**：允许采用变流量 EC 泵群、异程/同程混合歧管或机柜级动态压差阀联合平衡，只要全工况支路流量偏差与抗汽蚀余量满足物理不等式。
-- **可执行规则 ID 与求解器映射**：规则 `THM-HYDRAULIC-001`、`THM-NPSH-001`、`THM-MALDIST-001`、`FRC-NPSH-001`、`FRC-FILT-FOUL-001`、`OCP-LC-HYD-001`；求解器 `packages/hvac` → `texsys_hvac.thermal_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `THM-HYDRAULIC-001`、`THM-NPSH-001`、`THM-MALDIST-001`、`FRC-NPSH-001`、`FRC-FILT-FOUL-001`、`OCP-LC-HYD-001`、`FRC-COUPLER-BRANCH-001`、`FRC-RACK-SUPPLY-001`。主模块为 `texsys_hvac.thermal_domain`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 泵吸入余量、滤阻、快接流量和末端均流各自检查。支路实际拓扑及泵曲线待核。
 
 ### `INV-THM-003` 瞬态水锤压力波与在线热插拔（MOC）压力浪涌极限
 
@@ -168,7 +189,8 @@
 - **与国标 / 国际标准对照**（对照 `ASME B31.3`、`GB 50235`、`OCP ACS UQD & Manifold Spec`）：
   - **比国标更严格**：针对数据中心精密低承压液冷二次侧管网强制实施水锤压力波与 MOC 热插拔压力浪涌联合验算，并锁定闭阀时长或稳压蓄能罐容积。
   - **比国标更灵活**：允许通过电动缓闭曲线、膜片蓄能器阻尼与柔性管段弹性吸收组合平抑水锤，而不强制将全网管路及快接头盲目升级至超高压等级。
-- **可执行规则 ID 与求解器映射**：规则 `THM-WATERHAMMER-001`、`SRC-FSI-HAMMER-001`、`FRC-MOC-SURGE-001`、`FRC-LEAK-001`；求解器 `packages/hvac` → `texsys_hvac.thermal_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `THM-WATERHAMMER-001`、`SRC-FSI-HAMMER-001`、`FRC-MOC-SURGE-001`。主模块为 `texsys_hvac.thermal_domain`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 单托盘插拔采用标定机架，预充修正为经验项。本排另按实解流量试算五段管网的压力波与端面轴力。现场阀位、管壁波速、动态耐压和约束刚度待核。
 
 ### `INV-THM-004` 湿空气防结露、严寒防冻与湿润回路电化学材料相容性
 
@@ -177,7 +199,8 @@
 - **与国标 / 国际标准对照**（对照 `ASHRAE TC 9.9`、`OCP ACS Coolant Chemistry`、`GB 50174`、`GB 50736`）：
   - **比国标更严格**：将全年历史露点极值轨迹、局部冷表面温度与异种金属电偶序列表直接写入自动化门禁，杜绝仅按静态温湿度范围设计的盲区。
   - **比国标更灵活**：允许通过动态露点跟踪控制自动调节供液温度以提升自然冷却时长，并支持按气候区自适应选用 PG25/PG35 丙二醇溶液或去离子水缓蚀配方。
-- **可执行规则 ID 与求解器映射**：规则 `THM-DEWPOINT-001`、`THM-FREEZE-001`、`THM-GALVANIC-001`、`FRC-TRC-DEW-001`、`FRC-MATCOMP-001`、`OCP-LC-CHEM-001`；求解器 `packages/hvac` → `texsys_hvac.thermal_domain`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `THM-DEWPOINT-001`、`THM-FREEZE-001`、`THM-GALVANIC-001`、`FRC-TRC-DEW-001`、`FRC-MATCOMP-001`、`OCP-LC-CHEM-001`。主模块为 `texsys_hvac.thermal_domain`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 介质、温湿度与接液材料均受输入适用范围约束，待补化验和材料兼容依据。
 
 ### `INV-THM-005` 机房三维气流组织、热回流抑制与连续制冷热容包络
 
@@ -186,7 +209,8 @@
 - **与国标 / 国际标准对照**（对照 `ASHRAE TC 9.9 (A1–A4)`、`GB 50174`、`ISO/IEC 30134-2`）：
   - **比国标更严格**：在高密风液混冷场景强制开展 OpenFOAM L3 三维流场热点验证与失电瞬态热容方程校核，而非仅做冷量总和（kW）静态加减平衡。
   - **比国标更灵活**：允许根据液冷占比动态放宽风冷侧进风温度至 ASHRAE A2/A3 区间，并支持无架空地板的端送风、背板换热或行间制冷等紧凑模块化拓扑。
-- **可执行规则 ID 与求解器映射**：规则 `THM-AIR-BALANCE-001`、`THM-TRANSIENT-001`、`THM-L3-CFD-HOTSPOT-001`、`TRC-ENERGY-BALANCE-001`、`TRC-HOTSPOT-001`、`TRC-RECIRC-ROM-001`；求解器 `packages/hvac` → `texsys_hvac.airflow_cfd_openfoam`（层级 `L3`）。
+- **可执行规则 ID 与求解器映射** 规则 `THM-AIR-BALANCE-001`、`THM-TRANSIENT-001`、`THM-L3-CFD-HOTSPOT-001`、`TRC-ENERGY-BALANCE-001`、`TRC-HOTSPOT-001`、`TRC-RECIRC-ROM-001`。主模块为 `texsys_hvac.airflow_cfd_openfoam`，目标层级 `L3`。逐规则模块见登记表。
+- **复核边界** 各温区须显式提供送风热指数 SHI 及其限值。气流场、稳态能量守恒和瞬态蓄热分开检查，未执行流体域不得宣称已验证热点。
 
 ---
 
@@ -199,7 +223,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 50370`、`NFPA 2001`、`ISO 14520`、`GB 50174`）：
   - **比国标更严格**：基于真实机柜 B-rep 体积精确扣除防护区净容积，并耦合风阀联动闭合延迟与围护泄漏率核算浸渍浓度保持曲线，杜绝仅按毛容积粗估钢瓶数量。
   - **比国标更灵活**：支持在全氟己酮（FK-5-1-12）、七氟丙烷（HFC-227ea）、IG-541 及机柜级局部自动灭火系统间自主选型，只要满足浓度-浸渍-毒性三元不等式。
-- **可执行规则 ID 与求解器映射**：规则 `FIRE-ROOM-002`、`FIRE-ROOM-NEG-002`、`FIRE-VESDA-003`；求解器 `packages/fire-protection` → `texsys_fire_protection.fire_lightning_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `FIRE-GAS-CONC`、`FIRE-GAS-NOAEL`、`FIRE-GAS-MASS`、`FIRE-GAS-DISCHARGE`、`FIRE-ROOM-NEG-002`。主模块为 `texsys_fire_protection.fire_lightning_domain`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 浓度安全系数按专项输入，保持时间由独立声明检查。未求解房间渗漏和浓度瞬态。
 
 ### `INV-FIR-002` 气体灭火喷放峰值超压与双向自动泄压口面积极限
 
@@ -208,16 +233,18 @@
 - **与国标 / 国际标准对照**（对照 `GB 50370`、`NFPA 2001 (Annex C)`、`EN 15004`）：
   - **比国标更严格**：同步校验喷放初期正压峰值与冷剂汽化降温引起的负压抽吸峰值（特别是 FK-5-1-12），确保双向泄压保护与轻质预制舱围护承压极限严格匹配。
   - **比国标更灵活**：允许采用多点分布式重力泄压阀或集成式自动防爆泄压百叶替代单一大口径泄压口，只要总有效流通面积与开启响应曲线满足压力平衡方程。
-- **可执行规则 ID 与求解器映射**：规则 `FIRE-ROOM-002`、`FIRE-ROOM-NEG-002`；求解器 `packages/fire-protection` → `texsys_fire_protection.fire_lightning_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `FIRE-GAS-VENT`、`FIRE-ROOM-002`、`FIRE-ROOM-NEG-002`。主模块为 `texsys_fire_protection.fire_lightning_domain`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 正负压和泄压面积分别核对。FIRE-ROOM-002 也检查声压，需按对象和诊断区分。
 
 ### `INV-FIR-003` 锂电 BESS/UPS 电池舱热失控可燃气体稀释与防爆泄爆边界
 
-- **第一性原理物理方程与边界**：热失控产气（$\text{H}_2/\text{CO}/\text{CH}*4$）事故排风稀释满足 $C*{\text{gas}} \le 25\%\,\text{LEL}$（换气次数 $\ge 12\text{ ACH}$）；极端爆燃工况下泄爆面积 $A_v \ge f_{\text{NFPA68}}(K_G, P_{\text{stat}}, P_{\text{red}}, V)$，保证约化爆炸压力 $P_{\text{red}} \le P_{\text{struct,ult}}$。
+- **第一性原理物理方程与边界**：热失控产气（$\text{H}_2/\text{CO}/\text{CH}_{4}$）事故排风稀释满足 $C_{\text{gas}} \le 25\%\,\text{LEL}$（换气次数 $\ge 12\text{ ACH}$）；极端爆燃工况下泄爆面积 $A_v \ge f_{\text{NFPA68}}(K_G, P_{\text{stat}}, P_{\text{red}}, V)$，保证约化爆炸压力 $P_{\text{red}} \le P_{\text{struct,ult}}$。
 - **失效模式与后果分级（FMEA）**：严重度 `S4`（灾难性）。磷酸铁锂（LFP）电池热失控释放氢气与一氧化碳在密闭舱内积聚，延迟点火引发剧烈爆燃解体，飞片击穿相邻算力预制舱并引发锂电复燃大火。
 - **与国标 / 国际标准对照**（对照 `NFPA 855`、`NFPA 68`、`UL 9540A`、`GB 51048`、`GB 50016`）：
   - **比国标更严格**：将 UL 9540A 电芯级产气率、NFPA 68 泄爆面积定量方程、早期氢气/VESDA 探测及消防抑制联动纳入统一验证，而非仅按一般配电间配置常规风机。
   - **比国标更灵活**：允许预制储能舱采用顶部定向爆破片、室外独立防火间距布置或浸没式液冷电池包等差异化路线，只要爆燃约化压力与热辐射安全距离满足物理极限。
-- **可执行规则 ID 与求解器映射**：规则 `FIRE-BAT-001`、`FIRE-VESDA-003`；求解器 `packages/fire-protection` → `texsys_fire_protection.fire_lightning_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `FIRE-BAT-001`。主模块为 `texsys_domain_rc.aidc_safety_rc`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 仅检查排风稀释和试验引用。未计算防爆泄放面积及约化压力。
 
 ### `INV-FIR-004` 防雷击电磁脉冲与 SPD Type 1/2/3 多级能量配合及残压极限
 
@@ -226,7 +253,8 @@
 - **与国标 / 国际标准对照**（对照 `IEC 62305-4`、`IEC 61643-12`、`GB 50057`、`GB 50343`）：
   - **比国标更严格**：显式定量计入 SPD 引线寄生电感 $L_{\text{lead}}\,di/dt$ 对有效残压的抬升，并校验多级能量分配比与退耦距离，而非仅核对清单是否列出了三级 SPD。
   - **比国标更灵活**：允许采用紧凑型 T1+T2 复合 SPD 或内置退耦电感的配电模块缩短级间物理线长，只要瞬态残压与能量吸收裕度满足第一性原理不等式。
-- **可执行规则 ID 与求解器映射**：规则 `EEO-BONDAGE-002`、`PWR-SC-ICU-001`；求解器 `packages/fire-protection` → `texsys_fire_protection.fire_lightning_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `LGT-SPD-RATING`、`LGT-SPD-DECOUPLE`、`LGT-SPD-UP-MARGIN`。主模块为 `texsys_fire_protection.fire_lightning_domain`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 专项按泄流额定、等效引线压降和退耦电感检查，未计算瞬态能量分配或验证级次完整性。
 
 ### `INV-FIR-005` 接地网工频接地电阻、接触电压与跨步电压人身安全极限
 
@@ -235,7 +263,8 @@
 - **与国标 / 国际标准对照**（对照 `IEEE Std 80-2013`、`GB/T 50065`、`GB 50174`、`IEC 60364-4-41`）：
   - **比国标更严格**：不以静态接地电阻 $R_g \le 1\ \Omega$ 作为唯一验收门槛，强制结合土壤电阻率、表层碎石厚度与保护切除时间定量验算接触电压与跨步电压。
   - **比国标更灵活**：在高土壤电阻率地区（如戈壁/岩石基地）允许采用表层高阻碎石均压层、深井垂直接地极与局部等电位联结组合满足人身安全电压边界，避免过度无效扩网。
-- **可执行规则 ID 与求解器映射**：规则 `EEO-BONDAGE-002`、`FIRE-ROOM-002`；求解器 `packages/fire-protection` → `texsys_fire_protection.fire_lightning_domain`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `GND-GRID-RG`、`GND-TOUCH-VOLTAGE`、`GND-STEP-VOLTAGE`。主模块为 `texsys_fire_protection.fire_lightning_domain`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 均匀土壤简化模型按输入电阻上限及故障时限检查，缺少分层土壤与实测对账。
 
 ---
 
@@ -248,7 +277,8 @@
 - **与国标 / 国际标准对照**（对照 `ISO 1496-1`、`EN 12195-1`、`ASTM D4169`、`ISTA 3E`、`GB/T 5338`）：
   - **比国标更严格**：针对 AIDC 工厂预装满载发运模式强制施加 3g 纵向冲击与三轴组合加速度验算，弥补传统建筑结构规范完全缺失运输冲击工况的制度盲区。
   - **比国标更灵活**：允许使用可拆卸临时运输锁紧拉杆与抗剪限位块承担发运期 3g 载荷、到场后拆除以恢复日常隔振自由度，无需永久过度加厚设备日常框架。
-- **可执行规则 ID 与求解器映射**：规则 `SRC-SEISMIC-ANCHOR-001`、`CNT-STRUCT-PYNITE-001`；求解器 `packages/structure` → `texsys_structure.seismic_nvh_fem`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `SHOCK-3G-BOLT-UTIL`、`SHOCK-3G-RACKING`、`SHOCK-3G-OVERTURN`。主模块为 `texsys_structure.seismic_nvh_fem`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 分项核对螺栓、端框与抗倾覆。试验三向加速度按输入取值，名称中的 3g 不保证纵向达到 3g。
 
 ### `INV-NVH-002` 非结构构件与高重心机柜抗震反应谱及锚固滑移极限
 
@@ -257,7 +287,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 50011`、`GB 50981`、`ASCE 7 (Ch. 13)`、`IEEE 693`、`Telcordia GR-63-CORE`）：
   - **比国标更严格**：将楼层高度谱放大、高重心满载液冷柜倾覆力矩与挠性管线地震位移行程耦合校核，杜绝仅凭静态摩擦系数假设机柜不滑移的粗放做法。
   - **比国标更灵活**：允许采用基底隔震支座（铅芯橡胶/摩擦摆）或整排连廊顶撑削减单柜加速度响应，使标准机柜在高烈度区（8/9 度）安全落地而无需定制超重骨架。
-- **可执行规则 ID 与求解器映射**：规则 `SRC-SEISMIC-ANCHOR-001`、`OCP-ORV3-MECH-003`；求解器 `packages/structure` → `texsys_structure.seismic_nvh_fem`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `SEIS-BASE-SHEAR`、`SEIS-DRIFT-LIMIT`、`SEIS-ANCHOR-UTIL`、`SRC-SEISMIC-ANCHOR-001`。主模块为 `texsys_structure.seismic_nvh_fem`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 反应谱、层间位移及锚固利用率未覆盖柔性管线行程。机柜前后净空不作为抗震证明。
 
 ### `INV-NVH-003` 旋转机械隔振传递率与结构共振避频带边界
 
@@ -266,7 +297,8 @@
 - **与国标 / 国际标准对照**（对照 `ASHRAE Vibration Isolation`、`ISO 20816`、`GB 50463`）：
   - **比国标更严格**：强制对每台旋转机械计算含阻尼比的传递率曲线并交叉核验支撑结构基频避让带，超越传统仅按经验勾选橡胶垫或标准弹簧隔振器的做法。
   - **比国标更灵活**：允许采用阻尼弹簧复合隔振、主动减振台座或变频器避频段锁定（Skip Frequency）组合达标，无需盲目浇筑超厚惰性混凝土配重块。
-- **可执行规则 ID 与求解器映射**：规则 `SRC-VIB-ISO-001`；求解器 `packages/structure` → `texsys_structure.seismic_nvh_fem`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `NVH-RESONANCE-BAND`、`NVH-ISOLATION-EFF`、`SRC-VIB-ISO-001`。主模块为 `texsys_structure.seismic_nvh_fem`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 专项实际避频下限为根号二，另有隔振效率门槛。没有证明频率比 2.5 及全频段避让。
 
 ### `INV-NVH-004` 多声源厂界环境噪声声压级（SPL）衰减与夜间合规包络
 
@@ -275,7 +307,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 12348`、`ISO 9613-2`、`GB/T 50087`、`ASHRAE Sound & Vibration`）：
   - **比国标更严格**：在初步设计阶段即基于三维坐标对全部室外声源执行能量叠加与屏障绕射定量预测，同时覆盖常规夜间满载与柴发演练双工况。
   - **比国标更灵活**：允许通过低转速 EC 风机、进排风消声百叶、局部声屏障与设备朝向布局的成本最优组合达标，而非强制修建全封闭高造价隔声建筑。
-- **可执行规则 ID 与求解器映射**：规则 `SRC-VIB-ISO-001`、`HALL-CLEAR-001`；求解器 `packages/structure` → `texsys_structure.seismic_nvh_fem`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `NVH-BOUNDARY-SPL`。主模块为 `texsys_structure.seismic_nvh_fem`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 按合成声功率与单一距离筛查，未验证三维屏障绕射、背景噪声和实测结果。
 
 ### `INV-NVH-005` 集装箱角件三维实体局部应力集中（L3 FEM）屈服极限
 
@@ -284,7 +317,8 @@
 - **与国标 / 国际标准对照**（对照 `ISO 1161`、`ISO 1496-1`、`GB/T 1835`、`EN 1993-1-5`）：
   - **比国标更严格**：突破传统杆系结构模型将角件简化为质点铰接节点的局限，直接以 L3 三维实体有限元求解开孔几何应力集中系数与接触局部压应力。
   - **比国标更灵活**：支持面向超重预制舱开发加厚锻钢角件或双扭锁增强节点，只要三维实体 L3 FEM 证明局部屈服与疲劳裕度满足包络即可通过评审。
-- **可执行规则 ID 与求解器映射**：规则 `CNT-STRUCT-PYNITE-001`、`SRC-SEISMIC-ANCHOR-001`；求解器 `packages/structure` → `texsys_structure.seismic_nvh_fem`（层级 `L3`）。
+- **可执行规则 ID 与求解器映射** 规则 `FEM-CORNER-CASTING-VM`。主模块为 `texsys_structure.seismic_nvh_fem`，目标层级 `L3`。逐规则模块见登记表。
+- **复核边界** 角件为参考三维线弹性实体，采用底面固定与顶面均布力。单网格回归只核对屈服判定。尚缺实物几何、约束、接触与网格收敛证据。
 
 ---
 
@@ -297,16 +331,18 @@
 - **与国标 / 国际标准对照**（对照 `GB 50174`、`GB 50217`、`TIA-942`、`ISO 16739-1`）：
   - **比国标更严格**：在构建期即自动执行全场景三维 BVH 精确碰撞与水电/强弱电空间隔离门禁，并拒绝无真实工程几何溯源的占位体通过签核。
   - **比国标更灵活**：允许采用多专业综合支吊架与带防水接液槽的紧凑分层布管方案提升预制舱空间利用率，只要三维净距与物理导流隔离判据闭环。
-- **可执行规则 ID 与求解器映射**：规则 `GRC-BVH-3D-CLASH`、`CNT-OCCT-CLASH-001`、`PWR-OCCT-CLASH-001`、`THM-OCCT-CLASH-001`；求解器 `src/texsys` → `texsys.spatial_bvh`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `GRC-BVH-3D-CLASH`、`CNT-OCCT-CLASH-001`、`PWR-OCCT-CLASH-001`、`THM-OCCT-CLASH-001`、`GRC-RACK-PLACEMENT-001`。主模块为 `texsys_domain_rc.derived_pipeline`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 包络与精确实体碰撞证据分级，禁用美术几何作为净距依据。
 
 ### `INV-SPA-002` 模块化装配公差链（RSS/最坏情况）与运行热膨胀位移补偿边界
 
-- **第一性原理物理方程与边界**：串联制造与装配公差链满足方和根 $\Delta_{\text{RSS}} = \sqrt{\sum t_i^2} \le \Delta_{\text{allow}}$（或最坏情况 $\sum |t_i| \le \Delta_{\text{allow}}$）；金属管路与母线槽热膨胀位移 $\Delta L = \alpha L \Delta T \le \Delta_{\text{comp}}$，不产生超额接口推力。
+- **第一性原理物理方程与边界** 正负方向的最坏偏差分别为 $T_+ = \sum t_i^+$ 和 $T_- = \sum t_i^-$，均应在各自的可补偿范围内。名义尺寸之和 $N$ 产生区间 $[N-T_-, N+T_+]$，须满足声明的间隙限值。管道热位移另按 $\Delta L = \alpha L \Delta T$ 与支座行程比较。
 - **失效模式与后果分级（FMEA）**：严重度 `S3`（严重）。累积装配公差超限导致并舱法兰/母线无法对口，或运行热膨胀顶死支吊架拉裂管道接口，造成强行对口残余应力及快接头密封圈疲劳漏液。
 - **与国标 / 国际标准对照**（对照 `ASME Y14.5`、`ISO 286`、`GB/T 1800`、`GB 50235`）：
-  - **比国标更严格**：将工厂预制几何公差链与运行期热膨胀位移叠加校核，直接约束并舱接口与高密盲插快接头的三维对中容差，填补传统土建施工按现场切割修配的精度缺口。
-  - **比国标更灵活**：在加工过程能力达标（$C_{pk} \ge 1.33$）的前提下允许采用 RSS 统计公差并辅以浮动定位销和波纹补偿器，显著降低单件过度精加工成本。
-- **可执行规则 ID 与求解器映射**：规则 `PWR-TOLERANCE-001`、`THM-TOLERANCE-001`、`SRC-THERMEXP-003`、`FRC-THERMEXP-002`；求解器 `packages/domain-rc` → `texsys_domain_rc.src_dynamics_and_piping`（层级 `L1`）。
+  - **比国标更严格的项目约束** 暂无逐条对照证据，不能断言严于国标。当前实例条件只能追加约束。族库已声明的检查与限定工况均须保留。三维对中还需基准转换、温升和实装约束。
+  - **比国标更灵活的替代条件** 尚未建立等效性证据。当前仅报告方和根偏差。过程能力、分布和相关性缺少实证时，不允许用统计余量放行超出最坏情况限值的构件。
+- **可执行规则 ID 与求解器映射** 规则 `PWR-TOLERANCE-001`、`THM-TOLERANCE-001`、`SRC-THERMEXP-003`。主模块为 `texsys_domain_rc.src_dynamics_and_piping`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 分别检查母排和 CDU 的正负最坏偏差、补偿与已声明的间隙界限。RSS 仅供比较。管道位移独立计算，公共基准和热态装配仍需实测。
 
 ### `INV-SPA-003` 运维检修净空、重型机柜旋转搬运通道与在线扩容隔离边界
 
@@ -315,7 +351,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 50174`、`GB 50053`、`NFPA 70 (NEC 110.26)`、`OCP ORv3 Mechanical`）：
   - **比国标更严格**：采用刚体旋转扫掠几何算法实测重型机柜与液压叉车的转弯搬运可达性，并形式化校核在线扩容物理隔离边界，而非仅量测静态通道净宽。
   - **比国标更灵活**：在模块化预制舱中允许采用外开门检修架构（运维人员位于舱外防雨平台操作）以压缩舱内净宽，只要满足 NEC 110.26 操作净距与安全防护。
-- **可执行规则 ID 与求解器映射**：规则 `GRC-SERVICE-ENV-001`、`GRC-TRANSIT-001`、`GRC-TRANSIT-ROT-002`、`GRC-LIVEEXP-003`、`CNT-CLEARANCE-001`；求解器 `packages/domain-rc` → `texsys_domain_rc.grc_extended`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `GRC-SERVICE-ENV-001`、`GRC-TRANSIT-001`、`GRC-TRANSIT-ROT-002`、`GRC-LIVEEXP-003`、`CNT-CLEARANCE-001`。主模块为 `texsys_domain_rc.grc_extended`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 静态净空、搬运旋转及在线扩容约束分开检查，尚缺逐步拆装运动包络。
 
 ### `INV-SPA-004` 电缆与光缆最小弯曲半径及桥架截面积填充率极限
 
@@ -324,7 +361,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 50217`、`NEC Article 392`、`TIA-569`、`IEC 60794`）：
   - **比国标更严格**：在三维空间对布线折点自动计算离散曲率半径并与回路实际外径及光链路损耗预算联动，彻底消除二维平面图漏检垂直爬坡折弯的盲区。
   - **比国标更灵活**：允许采用多层网格桥架、专用大半径导槽及 G.657.A2/B3 耐弯光纤缩减转弯占空，只要弯曲半径、载流量降容与光预算同步闭环。
-- **可执行规则 ID 与求解器映射**：规则 `GRC-CABLE-BEND-001`、`GRC-TRAY-FILL-001`、`PWR-CABLE-BEND-001`、`PWR-TRAY-FILL-001`、`EEO-OPTICAL-MARGIN-LOW`；求解器 `packages/domain-rc` → `texsys_domain_rc.grc_extended`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `GRC-CABLE-BEND-001`、`GRC-TRAY-FILL-001`、`PWR-CABLE-BEND-001`、`PWR-TRAY-FILL-001`。主模块为 `texsys_domain_rc.grc_extended`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 弯曲半径与桥架填充率逐段核算，光功率裕量不作为几何合格依据。
 
 ### `INV-SPA-005` 人员安全疏散真实路径距离、门开启方向与通行净宽边界
 
@@ -333,7 +371,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 50016`、`GB 50174`、`NFPA 101`）：
   - **比国标更严格**：基于真实三维布局障碍物执行最短绕行步行路径搜索（而非欧氏直线距离估算），并将撤离时长直接与气体灭火 30 s 预报警延时联动校验。
   - **比国标更灵活**：在巡检型无人值守预制舱中，允许依据最大在场人数与舱体长度设置紧凑双端直通逃生门，只要实际疏散时长与门宽严格满足生命安全底线。
-- **可执行规则 ID 与求解器映射**：规则 `CNT-CLEARANCE-001`、`HALL-CLEAR-001`、`GRC-SERVICE-ENV-001`；求解器 `packages/fire-protection` → `texsys_fire_protection.egress`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `EGR-EXIT-ACCESS-001`、`EGR-COMMON-ACCESS-001`、`EGR-CLEAR-WIDTH-001`、`EGR-SHARED-CAPACITY-001`。主模块为 `texsys_fire_protection.egress`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 从已建开口与路径图核对每个起点的合格出口数、共用行程、逐边净宽和最短路共享容量。更长替代路径、开门方向及人员到达时间待核。
 
 ---
 
@@ -346,7 +385,8 @@
 - **与国标 / 国际标准对照**（对照 `ISO 8528-5`、`Uptime Institute Tier III/IV`、`GB 50174`、`NFPA 110`）：
   - **比国标更严格**：以可执行时序状态机（TSRC）与柴发分级加载动力学校验覆盖全链路故障穿越和冷启动 DAG 无死锁，而非仅静态核对发电机额定功率大于负载功率。
   - **比国标更灵活**：原生支持构网型 BESS、超级电容或燃气轮机替代传统工频 UPS + 柴发组合，只要失电穿越时长、分级加载稳态与冷启动时序包络经仿真闭环通过。
-- **可执行规则 ID 与求解器映射**：规则 `TSRC-GENSET-STEP-001`、`TSRC-COLDSTART-DEADLINE`、`TSRC-COLDSTART-DEADLOCK`、`TSRC-COLDSTART-INRUSH`、`TSRC-RECOVERY-GAP`；求解器 `packages/domain-rc` → `texsys_domain_rc.tsrc_sequence`（层级 `L2`）。
+- **可执行规则 ID 与求解器映射** 规则 `TSRC-GENSET-STEP-001`、`TSRC-COLDSTART-DEADLINE`、`TSRC-COLDSTART-DEADLOCK`、`TSRC-COLDSTART-INRUSH`、`TSRC-RECOVERY-GAP`。主模块为 `texsys_domain_rc.tsrc_sequence`，目标层级 `L2`。逐规则模块见登记表。
+- **复核边界** 声明的启动、突加负荷和恢复时限仅供时序检查，未求解真实机电暂态。
 
 ### `INV-CTL-002` 安全联锁时序确定性、故障导向安全（Fail-Safe）与 LOTO 互斥约束
 
@@ -355,7 +395,8 @@
 - **与国标 / 国际标准对照**（对照 `IEC 61508 (SIL)`、`IEC 61511`、`OSHA 1910.147 (LOTO)`、`GB/T 20438`）：
   - **比国标更严格**：将联锁时序偏序、时钟歧义保护窗、Fail-Safe 默认态与 LOTO 并发互斥编码为形式化自动规则校验，而非仅依赖人工核对纸质操作票与 SOP 文档。
   - **比国标更灵活**：允许在分布式 PLC、边缘控制器或软件定义微网控制器上灵活部署控制逻辑，只要状态机证明无竞态无死锁并保留硬件级急停与 Fail-Safe 兜底。
-- **可执行规则 ID 与求解器映射**：规则 `TSRC-INTERLOCK-ORDER`、`TSRC-INTERLOCK-CLOCK-AMBIGUITY`、`TSRC-FAILSAFE-MISCONFIG`、`TSRC-LOTO-VIOLATION`、`TSRC-OPS-UNSAFE-STATE`；求解器 `packages/domain-rc` → `texsys_domain_rc.tsrc_sequence`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `TSRC-INTERLOCK-ORDER`、`TSRC-INTERLOCK-CLOCK-AMBIGUITY`、`TSRC-FAILSAFE-MISCONFIG`、`TSRC-LOTO-VIOLATION`、`TSRC-OPS-UNSAFE-STATE`。主模块为 `texsys_domain_rc.tsrc_sequence`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 有操作步骤时须给出禁止状态谓词。逐条检查初始状态和每步执行后的状态。顺序、时钟误差、故障位与挂牌状态分开核对，未验证实际传感器及控制回路。
 
 ### `INV-CTL-003` 拓扑冗余可用性（N+1/2N）与共因失效（CCF/SRLG）物理隔离边界
 
@@ -364,7 +405,8 @@
 - **与国标 / 国际标准对照**（对照 `GB 50174 (A 级)`、`Uptime Institute Tier III/IV`、`TIA-942-B`）：
   - **比国标更严格**：将空间三维路由拓扑纳入共享风险链路组（SRLG）与共桥架自动检测，彻底根治“原理图 2N、现场敷设单点”的隐性共因失效。
   - **比国标更灵活**：允许采用 4-to-3 分布式冗余、块冗余（Catcher）或液冷环网 $N+1$ 共享备机等高资本效率拓扑，只要单点故障注入后的剩余容量与可用性指标闭环。
-- **可执行规则 ID 与求解器映射**：规则 `TOPO-AVAIL-001`、`EEO-SRLG-VIOLATION`、`EEO-RAIL-SHARED-TRAY`、`IST-COVERAGE-002`；求解器 `packages/domain-rc` → `texsys_domain_rc.signoff_checks`（层级 `L1`）。
+- **可执行规则 ID 与求解器映射** 规则 `TOPO-AVAIL-001`、`EEO-SRLG-VIOLATION`、`EEO-RAIL-SHARED-TRAY`。主模块为 `texsys_domain_rc.signoff_checks`，目标层级 `L1`。逐规则模块见登记表。
+- **复核边界** 容量最大流与通信路由共因分别报告，均不能单独证明供电双路物理隔离。
 
 ### `INV-CTL-004` 单一事实源（SSOT）派生链、PDK 锁定与密码学证据完整性
 
@@ -373,7 +415,10 @@
 - **与国标 / 国际标准对照**（对照 `ISO 19650 (CDE)`、`IEC 62443`、`GB/T 51212`）：
   - **比国标更严格**：通过不可变密码学哈希封存（`.txdeck`）与认识论来源普查强制锁定每一项关键输入与 PDK 版本，从工程机制上消灭“手改计算书”与“图算两张皮”。
   - **比国标更灵活**：允许概念探索期使用显式标记的覆盖参数或外部实测背书（External Attestation）快速迭代，仅在正式签核门禁处强制要求完整可验证派生链。
-- **可执行规则 ID 与求解器映射**：规则 `TRUST-PDK-LOCK-001`、`TRUST-COMPATIBILITY-DEFAULT-001`、`TRUST-EXPLICIT-OVERRIDE-001`、`TRUST-SIMREADY-UNCALIBRATED-001`、`MISSING-DERIVATION-CHAIN`、`JUDGE-SOURCE-AUTHORITY-001`；求解器 `src/texsys` → `texsys.signoff`（层级 `L0`）。
+- **可执行规则 ID 与求解器映射** 规则 `TRUST-PDK-LOCK-001`、`TRUST-COMPATIBILITY-DEFAULT-001`、`TRUST-EXPLICIT-OVERRIDE-001`、`TRUST-SIMREADY-UNCALIBRATED-001`、`MISSING-DERIVATION-CHAIN`、`JUDGE-SOURCE-AUTHORITY-001`、`TRUST-EXTERNAL-ATTESTATION-001`、`BREP-PROVENANCE-MISMATCH`。主模块为 `texsys_domain_rc.derived_pipeline`，目标层级 `L0`。逐规则模块见登记表。
+- **复核边界** 显式美术几何在碰撞和承载计算前剔除，来源不明时保留未决。兼容告警、严格拒绝与锁完整性分别复核。
+
+[来源与材料对照](../../tools/audit_invariants.py)直接调用工程选源和单件接液材料复核。正常样本来自当前项目选出的设计和试配冷板的锁定规格。故障样本分别修改设计摘要、材料值、默认值或显式覆盖的来源、校准状态、规格摘要。缺失样本删除对应字段。兼容模式下的诊断告警仍按原语义保留，只有试图将这些值作为受锁定的接液依据时才触发材料拒绝。试验不能证明实际冷却液相容、设备内部材料完备或任何外部产品已获校准。
 
 ### `INV-CTL-005` 综合系统测试（IST）故障覆盖率与工程责任签核不可转移边界
 
@@ -382,4 +427,5 @@
 - **与国标 / 国际标准对照**（对照 `ASHRAE Guideline 0`、`ASHRAE Guideline 1.1`、`GB 50174`、`NFPA 3 & 4`）：
   - **比国标更严格**：将 IST 关键故障场景覆盖率量化为强制可执行门禁，并将仿真预测包络与现场调试实测误差口径统一封存进不可变 `.txdeck` 证据包。
   - **比国标更灵活**：允许结合高保真硬件在环（HIL）与数字孪生预演优化现场高风险断电测试频次，只要所有关键物理失效路径均完成实证闭环并经责任主体签核确认。
-- **可执行规则 ID 与求解器映射**：规则 `IST-COVERAGE-002`、`SIGNOFF-MULTI`、`TRUST-EXTERNAL-ATTESTATION-001`、`BREP-PROVENANCE-MISMATCH`；求解器 `src/texsys` → `texsys.signoff`（层级 `L0`）。
+- **可执行规则 ID 与求解器映射** 规则 `IST-COVERAGE-002`。主模块为 `texsys_domain_rc.signoff_checks`，目标层级 `L0`。逐规则模块见登记表。
+- **复核边界** 覆盖矩阵仅核对声明的必测单元。仍需独立见证记录与具名责任人签核。

@@ -1,0 +1,87 @@
+{
+  "contract": "sha256:db3d1dca505eb200e803c6b6dd55b81f4c0431e4ba6797e360b61a679d76956d",
+  "format": "texsys.optimality.exercise/1",
+  "key": "declaration/D0039CE14BFC7E53DF529/diagnose-fabric",
+  "method": "sha256:987e3910bda556bc0cef56ea919cedd6c1b9be8db250f86d3eb8530eef1832fd",
+  "release": "sha256:9e91298c9b50a6ffd6ab95a1cac44c406220738b1abac2119eba844c67370ca5",
+  "tests": {
+    "absent": {
+      "code": 3,
+      "decision": "sha256:d23c48bd29c7084b20e6ef76e7605947a03ee12ce89bc63e59dc3ab3c3b08408",
+      "merit": "sha256:ba06584ee17d8eae54bdcf36c7026e5d9a4f94c772616124c8f5bd1dd43a6e06",
+      "rewards": {
+        "at_bound": 0,
+        "efficiency": 0.0,
+        "reward": 0
+      },
+      "status": "indeterminate"
+    },
+    "changed_proof": {
+      "blocked": "Changed or unbound publication",
+      "code": 1
+    },
+    "changed_source": {
+      "blocked": "Change since material intake",
+      "code": 1
+    },
+    "external": {
+      "blocked": "own specialist evaluator",
+      "code": 1
+    },
+    "forged": {
+      "code": 1,
+      "decision": "sha256:ed6cbcf239457669fc6794fe3461118f1b5fcc4f9496745ebeb6cddcdabc62d9",
+      "merit": "sha256:d6f09ad35898c547753a520b30da171de9b8eee37d44ce4b954f7aa358bb24d9",
+      "rewards": {
+        "at_bound": 0,
+        "efficiency": 0.0,
+        "reward": 0
+      },
+      "status": "fail"
+    },
+    "malformed": {
+      "code": 2,
+      "decision": "sha256:416cdb1b14862aee0eeed3cb7abcf39d1e6a023f8d1219eb19a35c38501e8106",
+      "merit": "sha256:c2adab326e9e84be2abf77579af3afb6ebed0dcfa4efe6cddadd74783327bf5f",
+      "rewards": {
+        "at_bound": 0,
+        "efficiency": 0.0,
+        "reward": 0
+      },
+      "status": "error"
+    },
+    "optimum": {
+      "code": 0,
+      "decision": "sha256:2ec14e61298a777f0f60fdd749addde7da8f122bed0e85c59a8ac3ef681bd948",
+      "merit": "sha256:8b64a045a95cdebbbd1c9a2b4df0a4de60779944aa8f75bb3ebdea1b53c02e8e",
+      "rewards": {
+        "at_bound": 1,
+        "efficiency": 1.0,
+        "reward": 1
+      },
+      "status": "pass"
+    },
+    "reference": {
+      "code": 0,
+      "decision": "sha256:e3d0b472196f53ba7619ffd36f8b34833cdfe2edfe5e7fda077dff48f7407147",
+      "merit": "sha256:971289fc4fce4166a9d8a736c4f48d239e57f8e081c2829a584d34626a28e7b8",
+      "rewards": {
+        "at_bound": 0,
+        "efficiency": 0.711111111111,
+        "reward": 1
+      },
+      "status": "pass"
+    },
+    "repeat": {
+      "code": 0,
+      "decision": "sha256:2ec14e61298a777f0f60fdd749addde7da8f122bed0e85c59a8ac3ef681bd948",
+      "merit": "sha256:8b64a045a95cdebbbd1c9a2b4df0a4de60779944aa8f75bb3ebdea1b53c02e8e",
+      "rewards": {
+        "at_bound": 1,
+        "efficiency": 1.0,
+        "reward": 1
+      },
+      "status": "pass"
+    }
+  }
+}

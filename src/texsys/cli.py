@@ -868,34 +868,23 @@ def pex_extract_command(
 ) -> None:
   """Extract physical parasitics from spatial routing geometry, run LVS/budget checks, and refresh diagnostics & overlay."""
   if back_annotate:
-    from texsys.providers import load_synthesis_provider
-    from texsys.pyramid_trace import explore_pyramid_space, load_pyramid_trace
+    from texsys.pyramid_trace import load_pyramid_trace, project_trace, select_candidate
+    from texsys.status import status_exit_code
 
-    synth_provider = load_synthesis_provider("datacenter")
-    run_full_loop_pex = synth_provider.run_full_loop_pex
-
-    if trace is not None:
-      tr = load_pyramid_trace(trace)
-    else:
-      root_dir = path.expanduser().resolve()
-      traces = sorted((root_dir / "build").glob("*.pyrtrace.json")) if (root_dir / "build").is_dir() else []
-      tr = load_pyramid_trace(traces[0]) if traces else explore_pyramid_space({"project_name": root_dir.name})
-    cand_obj = next((c for c in tr["candidates"] if c["candidate_id"] == candidate), tr["candidates"][0])
-    pex_res = run_full_loop_pex(
-      routes=cand_obj["routes"],
-      phase_spacing_mm=float(cand_obj.get("params", {}).get("busbar_phase_spacing_mm", 13.0)),
-    )
+    tr = load_pyramid_trace(trace, workspace=path) if trace is not None else project_trace(path.expanduser().resolve())
+    cand_obj = select_candidate(tr, candidate)
+    pex_res = cand_obj["pex"]
     if json_output:
       typer.echo(json.dumps({"candidate_id": cand_obj["candidate_id"], "pex": pex_res}, ensure_ascii=False, indent=2))
     else:
       s = pex_res["summary"]
       typer.echo(
         f"PEX back-annotate [{cand_obj['candidate_id']}]: status={pex_res['status']} "
-        f"dp={s['total_hydraulic_dp_kpa']} kPa hotspot={s['max_busbar_hotspot_c']} C "
+        f"dp={s['sum_branch_dp_kpa']} kPa hotspot={s['max_busbar_hotspot_c']} C "
         f"chf={s['min_coldplate_chf_margin']}"
       )
     if pex_res["status"] != "pass":
-      raise typer.Exit(code=1)
+      raise typer.Exit(code=status_exit_code(pex_res["status"]))
     return
 
   from texsys.diagnostics import collect_project_diagnostics, write_build_diagnostics
@@ -1077,7 +1066,7 @@ def sysda_synthesize_command(
   top_k: Annotated[int, typer.Option("--top-k", help="Max Pareto candidates promoted to slow-loop co-simulation.")] = 8,
   pdk_root: Annotated[
     Path | None,
-    typer.Option("--pdk-root", help="Optional texsys repository root containing official PDK modules."),
+    typer.Option("--pdk-root", help="Project root containing the verified texsys.lock."),
   ] = None,
   fmu: Annotated[
     Path | None,
@@ -1089,21 +1078,19 @@ def sysda_synthesize_command(
   from texsys.providers import load_synthesis_provider
 
   try:
-    synthesis_provider = load_synthesis_provider()
+    intent_path = intent_file.expanduser().resolve()
+    repo_root = intent_path.parent.parent if intent_path.parent.name == "src" else intent_path.parent
+    if pdk_root and pdk_root.expanduser().resolve() != repo_root:
+      raise ProjectError("External PDK roots cannot replace the intent project.")
+    synthesis_provider = load_synthesis_provider(workspace=repo_root)
   except ProjectError as error:
     typer.echo(f"Error: {error}", err=True)
     raise typer.Exit(code=1) from error
 
-  intent_path = intent_file.expanduser().resolve()
   if not intent_path.is_file():
     typer.echo(f"Error: Intent file not found: {intent_file}", err=True)
     raise typer.Exit(code=1)
 
-  repo_root = (
-    pdk_root.expanduser().resolve()
-    if pdk_root is not None
-    else Path(__file__).resolve().parents[2]
-  )
   out_dir = (
     output_dir.expanduser().resolve()
     if output_dir is not None
@@ -1973,6 +1960,38 @@ def signoff_diff_command(
     typer.echo(rendered)
 
 
+@app.command("assess")
+def assessment_command(
+  project: Annotated[Path, typer.Argument(help="Project containing the frozen review scope.")] = Path("."),
+  candidate: Annotated[Path | None, typer.Option("--candidate", help="Reviewed design JSON.")] = None,
+  output: Annotated[Path | None, typer.Option("--output", help="New evidence folder.")] = None,
+  verify: Annotated[Path | None, typer.Option("--verify", help="Rebuild and compare the complete folder.")] = None,
+  json_output: Annotated[bool, typer.Option("--json", help="Emit the full assessment.")] = False,
+) -> None:
+  """Evaluate one data-only design through the project's locked discipline provider."""
+  from texsys.assessment import assess
+  from texsys.status import status_exit_code
+
+  try:
+    if output is not None and verify is not None:
+      raise ProjectError("Choose either --output or --verify.")
+    report = assess(project, candidate)
+    result = {k: report[k] for k in ("status", "observed", "required", "issue", "metrics", "digest")}
+    if output is not None or verify is not None:
+      from texsys.assessment_delivery import deliver
+      result["delivery"] = deliver(project, candidate, report, output, verify)
+    code = status_exit_code(report["status"])
+    if result.get("delivery", {}).get("status") == "indeterminate":
+      code = 3
+    if json_output:
+      result = {**report, **result}
+  except (ProjectError, OSError, ValueError, KeyError, TypeError, ArithmeticError) as exc:
+    result = {"status": "error", "issue": str(exc)}
+    code = 2
+  typer.echo(json.dumps(result, ensure_ascii=False, allow_nan=False))
+  raise typer.Exit(code=code)
+
+
 @app.command("judge")
 def judge_command(
   project: Annotated[Path, typer.Argument(help="Project root directory.")] = Path("."),
@@ -2075,7 +2094,7 @@ def shell_check_command(
   """Evaluate a Shell engineering project (10 structural/envelope classes, fire, tolerances, B-rep clearance)."""
   from texsys.providers import load_shell_provider
 
-  report = load_shell_provider().evaluate_shell_project(path, study_file=study)
+  report = load_shell_provider(workspace=path).evaluate_shell_project(path, study_file=study)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
   else:
@@ -2098,7 +2117,7 @@ def shell_build_command(
   """Evaluate and build Shell deliverables (report, BOM, IFC4+OCCT, visual/engineering USDs, FEM handoff)."""
   from texsys.providers import load_shell_provider
 
-  report = load_shell_provider().build_shell_project(path, study_file=study, output_dir=output)
+  report = load_shell_provider(workspace=path).build_shell_project(path, study_file=study, output_dir=output)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
   else:
@@ -2120,7 +2139,7 @@ def shell_check_hall_command(
   """Evaluate a parametric steel-frame hall (Pynite 3D portal frame, ISO 834 fire, purlins, crane, watertight meshes)."""
   from texsys.providers import load_shell_provider
 
-  report = load_shell_provider().evaluate_steel_hall(path, spec_file=spec)
+  report = load_shell_provider(workspace=path).evaluate_steel_hall(path, spec_file=spec)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
   else:
@@ -2146,7 +2165,7 @@ def shell_build_hall_command(
   """Build a SimReady OpenUSD steel-frame hall Shell package (multi-layer USD, PBR, Physics, AIF, IFC4X3, BOM)."""
   from texsys.providers import load_shell_provider
 
-  report = load_shell_provider().build_steel_hall_simready(path, spec_file=spec, output_dir=output)
+  report = load_shell_provider(workspace=path).build_steel_hall_simready(path, spec_file=spec, output_dir=output)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
   else:
@@ -2170,7 +2189,7 @@ def shell_check_container_command(
   """Evaluate a modular ISO 40ft or wide-body container Shell + pluggable fit-out (Pynite, ISO 834 fire, OCCT clash)."""
   from texsys.providers import load_shell_provider
 
-  report = load_shell_provider().evaluate_container_shell(path, spec_file=spec)
+  report = load_shell_provider(workspace=path).evaluate_container_shell(path, spec_file=spec)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
   else:
@@ -2194,7 +2213,18 @@ def shell_build_container_command(
   """Build a modular Container Shell + Fit-Out SimReady OpenUSD package (external/internal payloads, cutaway, IFC4X3, BOM)."""
   from texsys.providers import load_shell_provider
 
-  report = load_shell_provider().build_container_shell_simready(path, spec_file=spec, output_dir=output)
+  # Netgen writes native diagnostics to fd 1. Reserve stdout for the JSON protocol.
+  import os
+  saved = os.dup(1) if json_output else None
+  try:
+    if saved is not None:
+      sys.stdout.flush()
+      os.dup2(2, 1)
+    report = load_shell_provider(workspace=path).build_container_shell_simready(path, spec_file=spec, output_dir=output)
+  finally:
+    if saved is not None:
+      os.dup2(saved, 1)
+      os.close(saved)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
   else:
@@ -2239,7 +2269,7 @@ def power_check_command(
   """Evaluate an AIDC power & electrical ancillaries project (pandapower, TCC, arc flash, GPU pulse, OCCT clash, NGSolve L3 EM-FEM)."""
   from texsys.providers import load_power_provider
 
-  report = load_power_provider().evaluate_power_project(path, study_file=study, run_l3_em_fem=l3_fem)
+  report = load_power_provider(workspace=path).evaluate_power_project(path, study_file=study, run_l3_em_fem=l3_fem)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
   else:
@@ -2263,7 +2293,7 @@ def power_build_command(
   """Evaluate and build Power Domain deliverables (report, BOM, IFC4X3+OCCT, SimReady USD, NGSolve L3 EM-FEM)."""
   from texsys.providers import load_power_provider
 
-  report = load_power_provider().build_power_project(path, study_file=study, output_dir=output, run_l3_em_fem=l3_fem)
+  report = load_power_provider(workspace=path).build_power_project(path, study_file=study, output_dir=output, run_l3_em_fem=l3_fem)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
   else:
@@ -2308,7 +2338,7 @@ def thermal_check_command(
   """Evaluate an AIDC air + liquid cooling study (CoolProp, pandapipes, MOC, OCCT, NGSolve, OpenFOAM)."""
   from texsys.providers import load_thermal_provider
 
-  report = load_thermal_provider().evaluate_thermal_project(
+  report = load_thermal_provider(workspace=path).evaluate_thermal_project(
     path, study_file=study, run_l3_fem=l3_fem, run_l3_cfd=l3_cfd
   )
   if json_output:
@@ -2335,7 +2365,7 @@ def thermal_build_command(
   """Evaluate and build thermal deliverables (report, BOM, IFC4X3+OCCT, SimReady USD, NGSolve VTU, OpenFOAM CFD)."""
   from texsys.providers import load_thermal_provider
 
-  report = load_thermal_provider().build_thermal_project(
+  report = load_thermal_provider(workspace=path).build_thermal_project(
     path, study_file=study, output_dir=output, run_l3_fem=l3_fem, run_l3_cfd=l3_cfd
   )
   if json_output:
@@ -2359,7 +2389,7 @@ def fire_lightning_check_command(
   """Evaluate gas fire suppression, SPD surge coordination, and IEEE 80 grounding grid compliance."""
   from texsys.providers import load_fire_lightning_provider
 
-  provider = load_fire_lightning_provider()
+  provider = load_fire_lightning_provider(workspace=path)
   report = provider.evaluate_fire_lightning_project(path, study_file=study) if study else provider.evaluate_fire_lightning_project(path)
   if json_output:
     typer.echo(json.dumps(report, ensure_ascii=False, indent=2))
@@ -2383,7 +2413,9 @@ def seismic_nvh_check_command(
   from texsys.providers import load_seismic_nvh_provider
 
   raw = json.loads(study_file.expanduser().resolve().read_text(encoding="utf-8"))
-  report = load_seismic_nvh_provider().evaluate_seismic_nvh_suite(
+  file = study_file.expanduser().resolve()
+  workspace = file.parent.parent if file.parent.name == "src" else file.parent
+  report = load_seismic_nvh_provider(workspace=workspace).evaluate_seismic_nvh_suite(
     raw,
     output_dir=vtu_dir.expanduser().resolve() if vtu_dir is not None else None,
   )
@@ -2572,17 +2604,40 @@ def trace_resolve_id_command(
     )
 
 
+@trace_app.command("verify")
+def trace_verify_command(
+  trace_path: Annotated[Path, typer.Argument(help="Path to *.pyrtrace.json.")],
+  project: Annotated[Path | None, typer.Option("--project", "-p")] = None,
+  fields: Annotated[Path | None, typer.Option("--fields")] = None,
+  json_output: Annotated[bool, typer.Option("--json")] = False,
+) -> None:
+  """Recompute a concept study and optional display samples. Return the engineering gate."""
+  from texsys.field_overlay import verify_field_overlays
+  from texsys.pyramid_trace import load_pyramid_trace
+  from texsys.status import combine_statuses, status_exit_code
+
+  tr = load_pyramid_trace(trace_path, workspace=project)
+  if fields is not None:
+    verify_field_overlays(fields, tr)
+  cases = {c["candidate_id"]: c["engineering_status"] for c in tr["candidates"]}
+  summary = {"replay": "pass", "status": combine_statuses(cases.values()), "engineering_valid": False,
+             "cases": cases, "scope": tr["scope"], "trace_digest": tr["trace_digest"], "fields_checked": fields is not None}
+  typer.echo(json.dumps(summary) if json_output else f"Trace replay passed. Engineering status {summary['status']}.")
+  raise typer.Exit(status_exit_code(summary["status"]))
+
+
 @trace_app.command("compile-fields")
 def trace_compile_fields_command(
   trace_path: Annotated[Path, typer.Argument(help="Path to *.pyrtrace.json.")],
-  out: Annotated[Path, typer.Option("--out", "-o", help="Output binary float32 field overlay file.")] = Path("build/fields.bin"),
+  project: Annotated[Path | None, typer.Option("--project", "-p")] = None,
+  out: Annotated[Path, typer.Option("--out", "-o", help="Output uint16 sample file.")] = Path("build/fields.bin"),
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
 ) -> None:
-  """Compile PB-08 3D/1D physics field overlays (MOC water hammer, CHT, EM eddy) into float32 binary."""
+  """Compile replayed MOC profiles and scalar reference series."""
   from texsys.field_overlay import compile_field_overlays
   from texsys.pyramid_trace import load_pyramid_trace
 
-  tr = load_pyramid_trace(trace_path)
+  tr = load_pyramid_trace(trace_path, workspace=project)
   manifest = compile_field_overlays(tr, output_bin_path=out)
   if json_output:
     typer.echo(json.dumps(manifest, ensure_ascii=False, indent=2))
@@ -2603,16 +2658,11 @@ def sysda_explore_command(
   from texsys.pyramid_trace import explore_pyramid_space, save_pyramid_trace
 
   root = project.expanduser().resolve()
-  intent_data: dict[str, object] | None = None
-  if intent is not None and intent.is_file():
-    intent_data = json.loads(intent.read_text(encoding="utf-8"))
-  elif (root / "src").is_dir():
-    found = sorted((root / "src").glob("*.intent.json"))
-    if found:
-      intent_data = json.loads(found[0].read_text(encoding="utf-8"))
+  from texsys.pyramid_source import INTENT, require
+
+  require(intent is None or (intent.is_file() and intent.resolve() == root / INTENT), "Expected the project intent source.")
   tr = explore_pyramid_space(
-    intent_data,
-    project_name=str((intent_data or {}).get("project_name") or root.name),
+    workspace=root,
     outage_duration_s=outage_s,
     primary_beam_depth_m=beam_depth_m,
   )
@@ -2622,6 +2672,8 @@ def sysda_explore_command(
     "output_path": str(saved),
     "candidate_count": len(tr["candidates"]),
     "scenario_count": len(tr["scenarios"]),
+    "scope": tr["scope"], "engineering_valid": False, "trace_digest": tr["trace_digest"],
+    "engineering_status": {c["candidate_id"]: c["engineering_status"] for c in tr["candidates"]},
     "pareto_frontier": tr["pareto_frontier"],
   }
   if json_output:
@@ -2635,6 +2687,7 @@ def sysda_explore_command(
 
 @pnr_app.command("route")
 def pnr_route_command(
+  project: Annotated[Path, typer.Option("--project", "-p", help="Project providing the locked routing backend.")] = Path("."),
   allow_web_openings: Annotated[bool, typer.Option("--allow-web-openings/--no-allow-web-openings", help="Allow AISC DG-2 beam web sleeves.")] = False,
   dn: Annotated[int, typer.Option("--dn", help="TCS header nominal diameter (mm).")] = 100,
   beam_depth_m: Annotated[float, typer.Option("--beam-depth-m", help="Primary structural H-beam depth (m).")] = 0.70,
@@ -2644,7 +2697,9 @@ def pnr_route_command(
   from texsys.providers import load_synthesis_provider
   from texsys.pyramid_trace import default_aidc_hall_structure
 
-  synth_provider = load_synthesis_provider("datacenter")
+  if dn <= 0 or not isfinite(beam_depth_m) or beam_depth_m <= 0:
+    raise typer.BadParameter("Invalid DN or beam depth.")
+  synth_provider = load_synthesis_provider("datacenter", workspace=project)
   BeamAwareRouteRequest = synth_provider.BeamAwareRouteRequest
   FirePartitionWall = synth_provider.FirePartitionWall
   StructuralBeam = synth_provider.StructuralBeam
@@ -2690,6 +2745,7 @@ def pnr_route_command(
   import dataclasses
 
   payload = dataclasses.asdict(res)
+  payload.update(scope="single-route-reference", engineering_valid=False)
   first_rt = res.routes[0] if res.routes else None
   total_ubends = sum(r.ubend_count for r in res.routes)
   total_sleeves = sum(1 for r in res.routes for c in r.compromises if c.action == "beam_web_sleeve")
@@ -2714,7 +2770,7 @@ def export_cad_sheet_command(
   out: Annotated[Path, typer.Option("--out", "-o", help="Output SVG file path.")] = Path("build/mep_plan.svg"),
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
 ) -> None:
-  """Compile a PB-06 standard white-background CAD sheet SVG with data-texsys-id & signoff stamps."""
+  """Compile a PB-06 concept SVG with identity anchors and a construction exclusion."""
   from texsys.cad_sheet_projector import export_project_cad_sheet
 
   rep = export_project_cad_sheet(project, kind=kind, output_path=out, candidate_id=candidate)
@@ -2744,6 +2800,9 @@ def simready_dress_command(
 @simready_app.command("export-space")
 def simready_export_space_command(
   trace_path: Annotated[Path, typer.Argument(help="Path to *.pyrtrace.json.")],
+  project: Annotated[Path | None, typer.Option("--project", "-p")] = None,
+  candidate: Annotated[str | None, typer.Option("--candidate")] = None,
+  scenario: Annotated[str | None, typer.Option("--scenario")] = None,
   out: Annotated[Path, typer.Option("--out", "-o", help="Output OpenUSD VariantSet space (.usda) path.")] = Path("build/space.usda"),
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
 ) -> None:
@@ -2751,8 +2810,8 @@ def simready_export_space_command(
   from texsys.pyramid_trace import load_pyramid_trace
   from texsys.pyramid_usd import export_pyramid_space_usd
 
-  tr = load_pyramid_trace(trace_path)
-  rep = export_pyramid_space_usd(tr, out)
+  tr = load_pyramid_trace(trace_path, workspace=project)
+  rep = export_pyramid_space_usd(tr, out, default_candidate=candidate, default_scenario=scenario)
   if json_output:
     typer.echo(json.dumps(rep, ensure_ascii=False, indent=2))
   else:
@@ -2762,13 +2821,14 @@ def simready_export_space_command(
 @harbor_app.command("analyze-trace")
 def harbor_analyze_trace_command(
   trace_path: Annotated[Path, typer.Argument(help="Path to *.pyrtrace.json.")],
+  project: Annotated[Path | None, typer.Option("--project", "-p")] = None,
   report: Annotated[Path | None, typer.Option("--report", "-r", help="Optional Markdown diagnostic report path.")] = None,
   json_output: Annotated[bool, typer.Option("--json", help="Emit structured JSON output.")] = False,
 ) -> None:
   """Analyze PB-10 Harbor / RL possibility-space trajectories (Pareto, coverage, failure attribution)."""
   from texsys.pyramid_rl_analyzer import analyze_pyramid_trace_file
 
-  rep = analyze_pyramid_trace_file(trace_path, report_path=report)
+  rep = analyze_pyramid_trace_file(trace_path, report_path=report, workspace=project)
   if json_output:
     typer.echo(json.dumps(rep, ensure_ascii=False, indent=2))
   else:
@@ -2779,4 +2839,19 @@ def harbor_analyze_trace_command(
 
 
 def run() -> None:
-  app()
+  from texsys.pyramid_source import PyramidTraceValidationError
+
+  try:
+    app()
+  except PyramidTraceValidationError as exc:
+    missing = exc.code in {"PYRTRACE-MISSING-SOURCE", "PYRTRACE-STALE", "PYRTRACE-UNBOUND", "PYRTRACE-LEGACY"}
+    typer.echo(json.dumps({"status": "indeterminate" if missing else "fail", "code": exc.code, "reason": str(exc)}), err=True)
+    raise SystemExit(3 if missing else 1) from exc
+  except (OSError, ValueError, ProjectError, RuntimeError) as exc:
+    if tuple(sys.argv[1:3]) not in {("trace","verify"), ("trace","compile-fields"), ("sysda","explore"),
+                                   ("export","cad-sheet"), ("simready","export-space"), ("simready","dress"),
+                                   ("pnr","route"), ("harbor","analyze-trace")}:
+      raise
+    missing = isinstance(exc, (ProjectError, FileNotFoundError))
+    typer.echo(json.dumps({"status": "indeterminate" if missing else "error", "reason": str(exc)}), err=True)
+    raise SystemExit(3 if missing else 2) from exc

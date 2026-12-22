@@ -19,3 +19,27 @@ class ProjectCliRunner:
     )
     return SimpleNamespace(exit_code=result.returncode, output=result.stdout + result.stderr,
                            stdout=result.stdout, stderr=result.stderr)
+
+
+class ProjectMcpRunner:
+  """Run actual MCP tool dispatch with no domains inherited from pytest collection."""
+
+  def __init__(self, root):
+    self.root = root
+
+  def handle_message(self, message):
+    import json
+
+    code = """
+import json, sys
+from pathlib import Path
+from texsys.mcp_server import TexsysMcpServer
+request = json.load(sys.stdin)
+response = TexsysMcpServer(Path(sys.argv[1])).handle_message(request)
+print(json.dumps(response))
+"""
+    result = subprocess.run(
+      [sys.executable, "-B", "-c", code, str(self.root)],
+      input=json.dumps(message), capture_output=True, text=True, check=True, timeout=180,
+    )
+    return json.loads(result.stdout.splitlines()[-1])

@@ -811,9 +811,13 @@ def run_corner_casting_l3_fem(
     )
 
   diagnostics: list[dict[str, str]] = []
-  lifting_load_kn = _require_positive(cfg, "lifting_load_kn", diagnostics, default=150.0)
-  lateral_load_raw = cfg.get("lateral_load_kn", 0.0)
-  if not _is_finite_number(lateral_load_raw):
+  lifting_load_kn = _require_positive(cfg, "lifting_load_kn", diagnostics)
+  lateral_load_raw = cfg.get("lateral_load_kn")
+  if lateral_load_raw is None:
+    diagnostics.append({"code": "MISSING_INPUT", "field": "lateral_load_kn",
+                        "message": "A lateral load is required. Explicit zero is allowed."})
+    lateral_load_kn = None
+  elif not _is_finite_number(lateral_load_raw):
     diagnostics.append(
       {
         "code": "OUT_OF_BOUNDS",
@@ -825,15 +829,18 @@ def run_corner_casting_l3_fem(
   else:
     lateral_load_kn = float(lateral_load_raw)
 
-  youngs_gpa = _require_positive(cfg, "youngs_modulus_gpa", diagnostics, default=205.0)
-  nu = _require_positive(cfg, "poissons_ratio", diagnostics, default=0.29)
+  youngs_gpa = _require_positive(cfg, "youngs_modulus_gpa", diagnostics)
+  nu = _require_positive(cfg, "poissons_ratio", diagnostics)
   if nu is not None and nu >= 0.49:
     diagnostics.append(
       {"code": "OUT_OF_BOUNDS", "field": "poissons_ratio", "message": f"poissons_ratio must be < 0.49 (got {nu})."}
     )
-  yield_mpa = _require_positive(cfg, "yield_strength_mpa", diagnostics, default=275.0)
-  min_sf = _require_positive(cfg, "min_safety_factor", diagnostics, default=1.0)
-  maxh_m = _require_positive(cfg, "maxh_m", diagnostics, default=0.035)
+  yield_mpa = _require_positive(cfg, "yield_strength_mpa", diagnostics)
+  min_sf = _require_positive(cfg, "min_safety_factor", diagnostics)
+  if min_sf is not None and min_sf < 1:
+    diagnostics.append({"code": "OUT_OF_BOUNDS", "field": "min_safety_factor",
+                        "message": "A factor below one would allow yielding."})
+  maxh_m = _require_positive(cfg, "maxh_m", diagnostics)
   if maxh_m is not None and (maxh_m < 0.008 or maxh_m > 0.10):
     diagnostics.append(
       {"code": "OUT_OF_BOUNDS", "field": "maxh_m", "message": f"maxh_m must be in [0.008, 0.10] m (got {maxh_m})."}
@@ -1018,6 +1025,9 @@ def run_corner_casting_l3_fem(
     "solver": "NGSolve",
     "solver_version": solver_version(),
     "mesh_elements": int(mesh.ne),
+    "model_scope": "reference 3D linear elastic solid; fixed base, uniform top load, single mesh",
+    "geometry_m": {"length": length_m, "width": width_m, "height": height_m, "wall": wall_m},
+    "reference_dimensions": [key for key in ("length_m", "width_m", "height_m", "wall_thickness_m") if key not in cfg],
     "dofs": int(fes.ndof),
     "runtime_s": round(runtime_s, 3),
     "metrics": {
@@ -1067,14 +1077,15 @@ def evaluate_seismic_nvh_suite(
     fem_res = run_corner_casting_l3_fem(study.get("corner_casting_l3_fem"), output_dir=output_dir)
   else:
     fem_res = {
-      "status": "skipped",
+      "status": "indeterminate",
       "domain": "STRUCTURAL-L3-FEM",
       "standards": ["ISO 1161"],
       "input_digest": _canonical_digest({"solver": "corner_casting_l3_fem", "skipped": True}),
       "metrics": {},
       "rules": [],
       "violations": [],
-      "diagnostics": [],
+      "diagnostics": [{"code": "NOT_EXECUTED", "field": "corner_casting_l3_fem",
+                       "message": "No corner casting FEM result is available."}],
     }
 
   sub_results = {
@@ -1084,9 +1095,10 @@ def evaluate_seismic_nvh_suite(
     "corner_casting_l3_fem": fem_res,
   }
 
-  executed = [res for res in sub_results.values() if res.get("status") != "skipped"]
-  statuses = {res.get("status") for res in executed}
-  if "fail" in statuses:
+  statuses = {res.get("status") for res in sub_results.values()}
+  if "error" in statuses:
+    overall_status = "error"
+  elif "fail" in statuses:
     overall_status = "fail"
   elif "indeterminate" in statuses:
     overall_status = "indeterminate"
@@ -1096,7 +1108,7 @@ def evaluate_seismic_nvh_suite(
   all_rules: list[dict[str, Any]] = []
   all_violations: list[dict[str, Any]] = []
   all_diagnostics: list[dict[str, str]] = []
-  for res in executed:
+  for res in sub_results.values():
     all_rules.extend(res.get("rules") or [])
     all_violations.extend(res.get("violations") or [])
     all_diagnostics.extend(res.get("diagnostics") or [])

@@ -1,0 +1,724 @@
+{
+  "conditions": "2c78c6e1e3d19be6fe6d8b2262366edf48ca69ce079db21f8a0b7cc499667030",
+  "implementation": {
+    "cpu": "arm64",
+    "implementation_sha256": "0c6cdeb954324465c5636a5392b18508fb7719190e1821f72b1c4ab7e6a15247",
+    "libraries": {
+      "numpy": "2.5.5",
+      "pydantic": "2.14.4",
+      "scipy": "1.18.1",
+      "shapely": "2.2.0"
+    },
+    "python": "3.12.16",
+    "version": "2.0.0"
+  },
+  "lock": "a2764b155a3f634ee14b64f8262cbda73736848fc08d13e7770b6b99b05d6199",
+  "rate_hz": 96000,
+  "responses": {
+    "sha256:006b227510a01c8d953e27c43b26f12060b7a997aed3c3b01e9b1a812df71cee": {
+      "cap": "accent",
+      "depth": {
+        "limit": 3.35,
+        "n": 96,
+        "observed": 4.35035690705,
+        "status": "pass",
+        "witness": {
+          "condition": 20,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "events": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": 0.0,
+        "status": "pass",
+        "witness": {
+          "condition": 0,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "gap": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": -0.429487395945,
+        "status": "fail",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "make": {
+        "limit": 12.6,
+        "n": 96,
+        "observed": 3.49889225169,
+        "status": "pass",
+        "witness": {
+          "condition": 17,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mesh": {
+        "limit": 0.01,
+        "n": 96,
+        "observed": 0.00014840153798,
+        "status": "pass",
+        "witness": {
+          "condition": 25,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mirror": {
+        "limit": 0.09,
+        "n": 32,
+        "observed": 8.881784197e-16,
+        "status": "pass",
+        "witness": {
+          "condition": 1,
+          "target": "k0/2.5N/±0.35,0.23"
+        }
+      },
+      "release": {
+        "limit": 18.5,
+        "n": 96,
+        "observed": 8.21252550281,
+        "status": "pass",
+        "witness": {
+          "condition": 15,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "rest": {
+        "limit": 0.02,
+        "n": 96,
+        "observed": 1.99899775552e-16,
+        "status": "pass",
+        "witness": {
+          "condition": 16,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "return": {
+        "limit": 30.0,
+        "n": 96,
+        "observed": 14.5104166667,
+        "status": "pass",
+        "witness": {
+          "condition": 18,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "stop": {
+        "limit": 4.65,
+        "n": 96,
+        "observed": 4.47101387296,
+        "status": "pass",
+        "witness": {
+          "condition": 5,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "switch": "linear",
+      "tilt": {
+        "limit": 0.95,
+        "n": 96,
+        "observed": 0.553810669349,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "time": {
+        "limit": 0.03,
+        "n": 96,
+        "observed": 4.89274537507e-06,
+        "status": "pass",
+        "witness": {
+          "condition": 27,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "work": {
+        "limit": 16.0,
+        "n": 96,
+        "observed": 9.80041315614,
+        "status": "pass",
+        "witness": null
+      }
+    },
+    "sha256:235f2e31b3e97e5ba732ed3ed975a2fb49015546fbac76a2681e347ec499b2a2": {
+      "cap": "deep",
+      "depth": {
+        "limit": 3.35,
+        "n": 96,
+        "observed": 4.28965043289,
+        "status": "pass",
+        "witness": {
+          "condition": 20,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "events": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": 0.0,
+        "status": "pass",
+        "witness": {
+          "condition": 0,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "gap": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": 0.440068021369,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "make": {
+        "limit": 12.6,
+        "n": 96,
+        "observed": 3.1736322182,
+        "status": "pass",
+        "witness": {
+          "condition": 17,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mesh": {
+        "limit": 0.01,
+        "n": 96,
+        "observed": 0.000199342680713,
+        "status": "pass",
+        "witness": {
+          "condition": 2,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mirror": {
+        "limit": 0.09,
+        "n": 32,
+        "observed": 0.0,
+        "status": "pass",
+        "witness": {
+          "condition": 0,
+          "target": "k0/2.5N/±0.35,0.23"
+        }
+      },
+      "release": {
+        "limit": 18.5,
+        "n": 96,
+        "observed": 7.62618191828,
+        "status": "pass",
+        "witness": {
+          "condition": 15,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "rest": {
+        "limit": 0.02,
+        "n": 96,
+        "observed": 2.13452302708e-16,
+        "status": "pass",
+        "witness": {
+          "condition": 2,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "return": {
+        "limit": 30.0,
+        "n": 96,
+        "observed": 12.0260416667,
+        "status": "pass",
+        "witness": {
+          "condition": 15,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "stop": {
+        "limit": 4.65,
+        "n": 96,
+        "observed": 4.40257428175,
+        "status": "pass",
+        "witness": {
+          "condition": 5,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "switch": "linear",
+      "tilt": {
+        "limit": 0.95,
+        "n": 96,
+        "observed": 0.533981664844,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "time": {
+        "limit": 0.03,
+        "n": 96,
+        "observed": 4.89243788726e-06,
+        "status": "pass",
+        "witness": {
+          "condition": 23,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "work": {
+        "limit": 16.0,
+        "n": 96,
+        "observed": 9.71651796344,
+        "status": "pass",
+        "witness": null
+      }
+    },
+    "sha256:51c80fd3d7462c86335c94b4d5f53ed9ac94baf11f7164a908bffc852a8f2959": {
+      "cap": "deepAccent",
+      "depth": {
+        "limit": 3.35,
+        "n": 96,
+        "observed": 4.35035690705,
+        "status": "pass",
+        "witness": {
+          "condition": 20,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "events": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": 0.0,
+        "status": "pass",
+        "witness": {
+          "condition": 0,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "gap": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": 0.470512604055,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "make": {
+        "limit": 12.6,
+        "n": 96,
+        "observed": 3.49889225169,
+        "status": "pass",
+        "witness": {
+          "condition": 17,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mesh": {
+        "limit": 0.01,
+        "n": 96,
+        "observed": 0.00014840153798,
+        "status": "pass",
+        "witness": {
+          "condition": 25,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mirror": {
+        "limit": 0.09,
+        "n": 32,
+        "observed": 8.881784197e-16,
+        "status": "pass",
+        "witness": {
+          "condition": 1,
+          "target": "k0/2.5N/±0.35,0.23"
+        }
+      },
+      "release": {
+        "limit": 18.5,
+        "n": 96,
+        "observed": 8.21252550281,
+        "status": "pass",
+        "witness": {
+          "condition": 15,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "rest": {
+        "limit": 0.02,
+        "n": 96,
+        "observed": 1.99899775552e-16,
+        "status": "pass",
+        "witness": {
+          "condition": 16,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "return": {
+        "limit": 30.0,
+        "n": 96,
+        "observed": 14.5104166667,
+        "status": "pass",
+        "witness": {
+          "condition": 18,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "stop": {
+        "limit": 4.65,
+        "n": 96,
+        "observed": 4.47101387296,
+        "status": "pass",
+        "witness": {
+          "condition": 5,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "switch": "linear",
+      "tilt": {
+        "limit": 0.95,
+        "n": 96,
+        "observed": 0.553810669349,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "time": {
+        "limit": 0.03,
+        "n": 96,
+        "observed": 4.89274537507e-06,
+        "status": "pass",
+        "witness": {
+          "condition": 27,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "work": {
+        "limit": 16.0,
+        "n": 96,
+        "observed": 9.80041315614,
+        "status": "pass",
+        "witness": null
+      }
+    },
+    "sha256:82deac919decb7c9457a6420ea309a6f35cf398e9d93724f6136207a30598307": {
+      "cap": "thin",
+      "depth": {
+        "limit": 3.35,
+        "n": 96,
+        "observed": 4.26691160332,
+        "status": "pass",
+        "witness": {
+          "condition": 20,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "events": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": 0.0,
+        "status": "pass",
+        "witness": {
+          "condition": 0,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "gap": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": 0.41667902899,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "make": {
+        "limit": 12.6,
+        "n": 96,
+        "observed": 3.06140493345,
+        "status": "pass",
+        "witness": {
+          "condition": 17,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mesh": {
+        "limit": 0.01,
+        "n": 96,
+        "observed": 0.000232725935793,
+        "status": "pass",
+        "witness": {
+          "condition": 18,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mirror": {
+        "limit": 0.09,
+        "n": 32,
+        "observed": 8.881784197e-16,
+        "status": "pass",
+        "witness": {
+          "condition": 17,
+          "target": "k0/2.5N/±0.35,0.23"
+        }
+      },
+      "release": {
+        "limit": 18.5,
+        "n": 96,
+        "observed": 7.42665993522,
+        "status": "pass",
+        "witness": {
+          "condition": 15,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "rest": {
+        "limit": 0.02,
+        "n": 96,
+        "observed": 2.23616698075e-16,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "return": {
+        "limit": 30.0,
+        "n": 96,
+        "observed": 11.6770833333,
+        "status": "pass",
+        "witness": {
+          "condition": 15,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "stop": {
+        "limit": 4.65,
+        "n": 96,
+        "observed": 4.37654832493,
+        "status": "pass",
+        "witness": {
+          "condition": 5,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "switch": "linear",
+      "tilt": {
+        "limit": 0.95,
+        "n": 96,
+        "observed": 0.528292737151,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "time": {
+        "limit": 0.03,
+        "n": 96,
+        "observed": 5.13966273719e-06,
+        "status": "pass",
+        "witness": {
+          "condition": 21,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "work": {
+        "limit": 16.0,
+        "n": 96,
+        "observed": 9.68213226835,
+        "status": "pass",
+        "witness": null
+      }
+    },
+    "sha256:b19366cd29b600cd36bd3bdddfc881079e43b923c3a967485179a9cb92bf29df": {
+      "cap": "standard",
+      "depth": {
+        "limit": 3.35,
+        "n": 96,
+        "observed": 4.28965043289,
+        "status": "pass",
+        "witness": {
+          "condition": 20,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "events": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": 0.0,
+        "status": "pass",
+        "witness": {
+          "condition": 0,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "gap": {
+        "limit": 0.0,
+        "n": 96,
+        "observed": -0.209931978631,
+        "status": "fail",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "make": {
+        "limit": 12.6,
+        "n": 96,
+        "observed": 3.1736322182,
+        "status": "pass",
+        "witness": {
+          "condition": 17,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mesh": {
+        "limit": 0.01,
+        "n": 96,
+        "observed": 0.000199342680713,
+        "status": "pass",
+        "witness": {
+          "condition": 2,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "mirror": {
+        "limit": 0.09,
+        "n": 32,
+        "observed": 0.0,
+        "status": "pass",
+        "witness": {
+          "condition": 0,
+          "target": "k0/2.5N/±0.35,0.23"
+        }
+      },
+      "release": {
+        "limit": 18.5,
+        "n": 96,
+        "observed": 7.62618191828,
+        "status": "pass",
+        "witness": {
+          "condition": 15,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "rest": {
+        "limit": 0.02,
+        "n": 96,
+        "observed": 2.13452302708e-16,
+        "status": "pass",
+        "witness": {
+          "condition": 2,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "return": {
+        "limit": 30.0,
+        "n": 96,
+        "observed": 12.0260416667,
+        "status": "pass",
+        "witness": {
+          "condition": 15,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "stop": {
+        "limit": 4.65,
+        "n": 96,
+        "observed": 4.40257428175,
+        "status": "pass",
+        "witness": {
+          "condition": 5,
+          "target": "k0/2.5N/0,0"
+        }
+      },
+      "switch": "linear",
+      "tilt": {
+        "limit": 0.95,
+        "n": 96,
+        "observed": 0.533981664844,
+        "status": "pass",
+        "witness": {
+          "condition": 7,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "time": {
+        "limit": 0.03,
+        "n": 96,
+        "observed": 4.89243788726e-06,
+        "status": "pass",
+        "witness": {
+          "condition": 23,
+          "target": "k0/2.5N/-0.35,0.23"
+        }
+      },
+      "work": {
+        "limit": 16.0,
+        "n": 96,
+        "observed": 9.71651796344,
+        "status": "pass",
+        "witness": null
+      }
+    }
+  },
+  "sampling": {
+    "axes": [
+      {
+        "interval": [
+          0.95,
+          1.05
+        ],
+        "path": "/spring_scale"
+      },
+      {
+        "interval": [
+          0.95,
+          1.05
+        ],
+        "path": "/cap_mass_scale"
+      },
+      {
+        "interval": [
+          0.9,
+          1.1
+        ],
+        "path": "/guide_scale"
+      },
+      {
+        "interval": [
+          0.9,
+          1.1
+        ],
+        "path": "/damping_scale"
+      },
+      {
+        "interval": [
+          0.9,
+          1.1
+        ],
+        "path": "/stop_scale"
+      },
+      {
+        "interval": [
+          0,
+          0.08
+        ],
+        "path": "/gap_loss_mm"
+      }
+    ],
+    "method": "latin",
+    "n": 32,
+    "seed": 128002
+  },
+  "suite": "e05dee7fd47f1cb7417f8555256f52e3bf91bf130ad653e1fa594fb24c3ad9e1"
+}

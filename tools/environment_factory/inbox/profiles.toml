@@ -1,0 +1,32 @@
+version = 1
+
+[policy]
+max_bytes = 67108864
+max_files = 4096
+max_json_bytes = 4194304
+max_media_bytes = 4294967296
+max_layouts = 48
+max_study_items = 64
+
+[training]
+profile = "mlcommons-training-system"
+required = ["system_name", "number_of_nodes", "accelerators_per_node"]
+scope = "Declared hardware endpoints of this submitted training configuration"
+
+[inference]
+profile = "mlcommons-inference-system"
+required = ["system_name", "number_of_nodes", "accelerators_per_node", "division", "system_type"]
+available = ["available"]
+divisions = ["open","closed"]
+scope = "Declared hardware endpoints of this submitted inference configuration"
+
+[qmk]
+identity = ["keyboard_name", "manufacturer", "usb", "maintainer", "matrix_size"]
+scope = "Logical test points in the explicitly declared layout only. No physical contact, routing or default keymap is inferred."
+
+[via]
+identity = ["name", "vendorId", "productId"]
+scope = "Logical addresses of the zero layout option only. No PCB pinout or switch assembly is inferred."
+
+[zmk]
+scope = "One explicit logical matrix transform only. No preprocessor, final firmware or board offset is resolved."

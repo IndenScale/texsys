@@ -1,0 +1,13 @@
+FROM localhost/texsys/kicad:9.0.2-r1
+WORKDIR /opt/schematic
+COPY pyproject.toml uv.lock ./
+RUN UV_OFFLINE=0 uv sync --frozen --no-dev --no-install-project --python /usr/bin/python3
+COPY freerouting.tar.gz kiswitch.tar.gz /opt/inputs/
+RUN mkdir -p /opt/kiswitch \
+    && tar -xzf /opt/inputs/freerouting.tar.gz -C /usr/local/bin freerouting-cli \
+    && chmod +x /usr/local/bin/freerouting-cli \
+    && tar -xzf /opt/inputs/kiswitch.tar.gz --strip-components=1 -C /opt/kiswitch \
+    && rm -r /opt/inputs
+COPY D_SOD-123.step D_SOD-123.wrl /usr/share/kicad/3dmodels/Diode_SMD.3dshapes/
+ENV KICAD9_3DMODEL_DIR=/usr/share/kicad/3dmodels
+WORKDIR /work

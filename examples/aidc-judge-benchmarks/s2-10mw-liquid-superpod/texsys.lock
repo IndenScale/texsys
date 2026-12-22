@@ -1,5 +1,14 @@
 schema_version = 1
-manifest_digest = "sha256:7c4dc0f37fb6b5b82133c6d9b4d64191b07cc14dd25e29f4b7a6ef2fcf3600ff"
+manifest_digest = "sha256:9a881029af53bbf2a1203c3a1bfcead1f9d6e09a9e2641719860ee2d9d84843b"
+
+[[packages]]
+name = "aidc-vendor-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../../packages/aidc-vendor-pdk"
+digest = "sha256:0c99ba958e8b53b901865d658c2e1f9bf27c065642af6d17ef2b7a0a7e5c06b3"
+direct = true
+dependencies = ["ocp-pdk"]
 
 [[packages]]
 name = "architecture"
@@ -33,7 +42,7 @@ name = "datacenter"
 version = "0.1.0"
 source = "path"
 path = "../../../packages/datacenter"
-digest = "sha256:da9db6e8387b619c271d3e5caad0c55df2aa927a04fbc9efc2a0938026ec6c1a"
+digest = "sha256:319106194d4db4bf0c9bb6a1ab903e3dc2e56a8c91741f4558bb8cf2e0d1acb7"
 direct = true
 dependencies = ["architecture", "controls", "electrical", "fire-protection", "hvac", "hvac-equipment", "plumbing", "spatial", "structure"]
 
@@ -42,7 +51,7 @@ name = "diagram"
 version = "0.2.0"
 source = "path"
 path = "../../../packages/diagram"
-digest = "sha256:74d5f8af8cb1f9646b81229a6a808be9c508cd3f56c2f189523c70db5e681e62"
+digest = "sha256:08e1a1ad9e4bde05e90a02eb8225b3c67e4b9cd7bbfcc770eb29a3bb0c982871"
 direct = false
 dependencies = []
 
@@ -51,7 +60,7 @@ name = "domain-rc"
 version = "0.1.0"
 source = "path"
 path = "../../../packages/domain-rc"
-digest = "sha256:f8794975bbdd2bf70a3f55039d171a73e156fcc80a1e7741592e9acb5a44b1f4"
+digest = "sha256:5684712e0ddbaed01ae63e84c08d27d6a1c4831ca27b68d8ff28997139a37c44"
 direct = true
 dependencies = []
 
@@ -60,7 +69,7 @@ name = "electrical"
 version = "0.1.0"
 source = "path"
 path = "../../../packages/electrical"
-digest = "sha256:4ba41339e1f6df4e5e4c706e30b8040cbaa2c9fde3f89eb812257c3216648cfe"
+digest = "sha256:fbf63ee2677de38f3ba15ae12f45b91d2c17bac1be182a4c088b4fc46f4389b3"
 direct = false
 dependencies = []
 
@@ -69,7 +78,7 @@ name = "fire-protection"
 version = "0.1.0"
 source = "path"
 path = "../../../packages/fire-protection"
-digest = "sha256:37e21361934e7b6ba4ff87e54a84806a37e4132ffd2e0e7b754517f1fc2add13"
+digest = "sha256:79d6ed5e3844f6b57b9b2eb0e06291c9385a4140bb6ec1e4aae2d4a34c0e3fb7"
 direct = false
 dependencies = ["spatial"]
 
@@ -78,7 +87,7 @@ name = "hvac"
 version = "0.2.0"
 source = "path"
 path = "../../../packages/hvac"
-digest = "sha256:f62186879721f2546d9668faaeffdc10d2d8e35503979eff98804d47bfdb2d31"
+digest = "sha256:f897667ce1cee0af42297320a6b0b88219aea0ef1f281a9453a18b6f1c566228"
 direct = false
 dependencies = ["bom", "diagram", "hvac-equipment"]
 
@@ -87,7 +96,7 @@ name = "hvac-equipment"
 version = "0.1.0"
 source = "path"
 path = "../../../packages/hvac-equipment"
-digest = "sha256:26ef3ea1b0d57404933bf320133a12a3efafd55ea8997d175ab13683ca7fea3e"
+digest = "sha256:b0fd52d79c1e7cfff8b673be5c063d1a562b1732d065dcf615632ec3c5bc7b07"
 direct = false
 dependencies = ["ocp-pdk", "spatial", "structure"]
 
@@ -123,6 +132,6 @@ name = "structure"
 version = "0.1.0"
 source = "path"
 path = "../../../packages/structure"
-digest = "sha256:519a775c28cd1a1dbff295902913e57d7ee239730a0638fd731423da6469f69a"
+digest = "sha256:ca5319b62d894f49ed378c9ac652acaf48249dc956708c0a4e23ada02f1e4689"
 direct = false
 dependencies = ["spatial"]

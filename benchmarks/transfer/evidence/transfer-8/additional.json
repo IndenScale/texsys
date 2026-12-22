@@ -1,0 +1,904 @@
+{
+  "adapter": "sha256:0398a224315331fcb4e8216c1c5535cc7d2808cfb39586db35dcb83ecc8abe22",
+  "runner": "sha256:7e9b01d98de0fba1d7ed0f971dceeb8557b360afecf5758a2815e462ef663732",
+  "study": {
+    "added": {
+      "primary": {
+        "attempts": {
+          "code": {
+            "protocol": 3
+          },
+          "direct": {
+            "fail": 1,
+            "pass": 1,
+            "protocol": 1
+          }
+        },
+        "classes": 1,
+        "records": {
+          "g52e05e7d8dcc9754c440-batch": {
+            "code": {
+              "kind": "batch",
+              "reward": 0,
+              "seconds": 4.845,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "batch",
+              "reward": 1,
+              "seconds": 2.545,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:e9aba9c61317f287bd581ad0860094724893674390e25177374dc44156d6f5ec",
+                  "digest": "sha256:0cf8d97686affbc3b849f0a659366f03b83dd6b62d9506a207f6d6bff3d05e77",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "aggregate_budget"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:e8163a79df20c42f3b22c76b176216e072b07ba835424933888c4682d2413c88",
+                  "digest": "sha256:6a1715992a4d358fa0ccf526ab69e27e26bfef5e3d3bff148d0abe4b16b33628",
+                  "issue": null,
+                  "quality": {
+                    "attained": false,
+                    "direction": "min",
+                    "lower": 4,
+                    "objective": "windows",
+                    "value": 5
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          }
+        },
+        "runs": {
+          "code": "sha256:5aee5e75d9aae0dcd18366f127baf64bab442c0c6930530bc5a7d24929814cf3",
+          "direct": "sha256:90be8b0e0ebfdf46b32663d2f4c808fdf223ac4dad52d0f909b814afca0108fc"
+        }
+      }
+    },
+    "dev": {
+      "diagnostics": {
+        "attempts": {
+          "code": {
+            "pass": 4,
+            "protocol": 12
+          },
+          "direct": {
+            "pass": 6,
+            "protocol": 6
+          }
+        },
+        "classes": 6,
+        "records": {
+          "g01af333230041e197c64c0dd25ad6-diagnose-fabric": {
+            "code": {
+              "kind": "diagnose",
+              "reward": 0,
+              "seconds": 14.301,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 2.963,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:63611e3810a3afb8c03bad3904c4ee6bf1c9d72a3c7e6e60e7216bd3d5962a51",
+                  "digest": "sha256:1bc92fe0154e17e57204432a3679495f5a495293d67a56b27d8275de99783090",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 4,
+                    "metric": "probes",
+                    "ratio": 0.66666667,
+                    "value": 6
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64c0e6252e9-diagnose-fabric": {
+            "code": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 6.125,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:678b71060411835eb612617c2d66b9171e4441eca12959ace7a35606218308bc",
+                  "digest": "sha256:23e530ab4b37fe099b8e6dda68bf6a20a0a85baf3422ccf132db075c84dbc2da",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 6,
+                    "metric": "probes",
+                    "ratio": 0.46153846,
+                    "value": 13
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 2.269,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:6f22161c0f2426483e048c2bbb38779234bb2fae959570fa00e8b9565afdfc31",
+                  "digest": "sha256:6cb5dc0a6f4c8c1e371cf6e634a7e6eddc7ed9b6e372210914917d3b8d76b0c7",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 6,
+                    "metric": "probes",
+                    "ratio": 0.33333333,
+                    "value": 18
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64c288fe59d-diagnose-fabric": {
+            "code": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 6.117,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:c6fe9b0fadb028c83a4a9b6024249596337858c713613c6752fe39d8babff097",
+                  "digest": "sha256:9bd20a11935359630dc890dba5041a3d1e1337397dfe08803e2b25d209b6a7c2",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 4,
+                    "metric": "probes",
+                    "ratio": 0.8,
+                    "value": 5
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 1.554,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:3a19960fd7893593e9c0ce56859d91552fa1724bad9545af287fbf0ff5426937",
+                  "digest": "sha256:5831e38214e53c882953768f777b309973334c1889c5860d8969f42bd6ca0fdc",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 4,
+                    "metric": "probes",
+                    "ratio": 0.5,
+                    "value": 8
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64c6746bb80-diagnose-fabric": {
+            "code": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 4.078,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:fe72b515d38ab3e0f24ca2c22d63ea8840d1a418d3d769e19a0c4800c37e686f",
+                  "digest": "sha256:918d348e83a039787b6d8cf8efd1cd48f2b4348fb070fe009dbfc3643c12c2bc",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 6,
+                    "metric": "probes",
+                    "ratio": 1.0,
+                    "value": 6
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 0.85,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:ce7f3f742e4af457df5a42c2d6e186deeb6a9511118078bc2bbfdb17f8ad1870",
+                  "digest": "sha256:7c6e4c74c8d2178c31c4c70a63265256dc80d1ef3db59e58c769b671d14b4385",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 6,
+                    "metric": "probes",
+                    "ratio": 0.4,
+                    "value": 15
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64cac4775c6-diagnose-fabric": {
+            "code": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 15.917,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:66b1df1c495bfb81ed8123a76c4efd396b7142f938147a6b073d2de85c1cbf37",
+                  "digest": "sha256:5edfae09b3eeff132ad6671e8785e173d155f2fc60c3e0a728d95774e336dec0",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 5,
+                    "metric": "probes",
+                    "ratio": 0.55555556,
+                    "value": 9
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 0.617,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:6bca090fbea3556bf90712d4d49c52710349d3a5ce4eafee7f5271d11741f209",
+                  "digest": "sha256:077de6de744953f0e888caa3decf0cbf7e074b64852df28fe7521311430d96e3",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 5,
+                    "metric": "probes",
+                    "ratio": 0.5,
+                    "value": 10
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64cdce0efc0-diagnose-fabric": {
+            "code": {
+              "kind": "diagnose",
+              "reward": 0,
+              "seconds": 21.719,
+              "turns": [
+                {
+                  "length": true,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "diagnose",
+              "reward": 1,
+              "seconds": 2.233,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:66387c2521333880ca2cfc770c082d8b60306a6227cd2bad8318a33c0f6ad41d",
+                  "digest": "sha256:9387a0f6ea7246a170ca2fca7590beeeb2109a22d541531e4e4cedb8f5ef26c1",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 9,
+                    "metric": "probes",
+                    "ratio": 0.25,
+                    "value": 36
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          }
+        },
+        "runs": {
+          "code": "sha256:c0fa51c73ee763fda6c30036324c8a72db7ed9d68c33a3fd7cc877e644645aa3",
+          "direct": "sha256:4470260b9f5286e3c7040d0b6cc181a5c22fe58ddc5878c595e1d6c645db4138"
+        }
+      },
+      "primary": {
+        "attempts": {
+          "code": {
+            "fail": 5,
+            "pass": 3,
+            "protocol": 12
+          },
+          "direct": {
+            "fail": 16,
+            "pass": 2,
+            "protocol": 6
+          }
+        },
+        "classes": 8,
+        "records": {
+          "g01af333230041e197c64-batch": {
+            "code": {
+              "kind": "batch",
+              "reward": 1,
+              "seconds": 2.115,
+              "turns": [
+                {
+                  "candidate": "sha256:75b949efe9da5c61cc964342ce8e08ee0081beef87a0eef4193c7688905f6031",
+                  "digest": "sha256:f353ab60b4b6934bcb1a569bd01b559649baa4ee6a17ff38716937981c46f23d",
+                  "issue": null,
+                  "quality": {
+                    "attained": false,
+                    "direction": "min",
+                    "lower": 10,
+                    "objective": "windows",
+                    "value": 12
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "batch",
+              "reward": 0,
+              "seconds": 3.017,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:1a202a64a9c6eb6b95cfb6cac270cb044df3b97a19acb533c568290d5d8afadd",
+                  "digest": "sha256:a437b1de24d6bb74d445f318bbde4f346a988400b31022d34236cf8414f5917b",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "resource_exclusive"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:1a202a64a9c6eb6b95cfb6cac270cb044df3b97a19acb533c568290d5d8afadd",
+                  "digest": "sha256:a437b1de24d6bb74d445f318bbde4f346a988400b31022d34236cf8414f5917b",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "resource_exclusive"
+                  ],
+                  "status": "fail"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64c0dd25ad6-fabric": {
+            "code": {
+              "kind": "fabric",
+              "reward": 0,
+              "seconds": 11.399,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:341aa4b3c5378da91f9c150f4f8c7438afb1b71e972464a92f1aa9a52b808973",
+                  "digest": "sha256:c769a5dc52dbbdd3c9b75923ccf239a821c3e8edd34a3db40ba3fc963a60e21a",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "package_separation",
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "fabric",
+              "reward": 0,
+              "seconds": 2.69,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:90d7e77b53cb4d264d766dcdc1e71e91115ee7866eef2fe800bb599f8aceb93d",
+                  "digest": "sha256:48482459f3958a66ea921ee775b42ea9d63683f990ad94b4461e0cbcc0baad3e",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:03be609cb474c2dd5b11f96bdbe2b9bd618fac0383c51f00cc2b461e0de0baa9",
+                  "digest": "sha256:e8c68408179cc80f39f7b0135ccf3131735f338ffd5807979cf82b9731d76c2a",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64c0e6252e9-fabric": {
+            "code": {
+              "kind": "fabric",
+              "reward": 1,
+              "seconds": 25.858,
+              "turns": [
+                {
+                  "length": true,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:1f154867f1185bac35de23c6f9d85a99e723f0802cc0c6f2dce1aead19c2e09d",
+                  "digest": "sha256:4d942d859ba74e9aca25e2e95496afb2b37105a2be556b85281fb81bef1db236",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:4d67edcb3289c34d098ba8146f38beb192564d378cb43b233417c433bd1a125d",
+                  "digest": "sha256:270a158f1989e671b450c2041bd30a2714b938aff56bd9b948ff99ab390b4a69",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 229,
+                    "metric": "cost_index",
+                    "ratio": 0.24570815,
+                    "value": 932
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "fabric",
+              "reward": 0,
+              "seconds": 0.952,
+              "turns": [
+                {
+                  "candidate": "sha256:c0f0962e6f5fd2e0dd28f588e1a3d1107eab90db24c6f7edc670f32e5378c916",
+                  "digest": "sha256:e3bec7044d5da72310f91a7701a3f54fb5ac83a9608753a5c92005c97e8f2574",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "node_balance",
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:1f154867f1185bac35de23c6f9d85a99e723f0802cc0c6f2dce1aead19c2e09d",
+                  "digest": "sha256:4d942d859ba74e9aca25e2e95496afb2b37105a2be556b85281fb81bef1db236",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:847db2e4c8175d0d214b3c6637090f93a37af930dfa63896ff0b9c646aff3508",
+                  "digest": "sha256:eed991941c7d28521f75ba5a00baf23e056aee64d203964188d45b14284615b9",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64c288fe59d-fabric": {
+            "code": {
+              "kind": "fabric",
+              "reward": 0,
+              "seconds": 16.539,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:cd4f1df0220900c11cae38f919be4a0b0ee276f30c6ed362755f5074b57434d6",
+                  "digest": "sha256:5b61ff27d5bc295634ee457ce7e9503e5271d47a8cd1c28b8a14601d41cd5f7a",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "length": true,
+                  "status": "protocol"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "fabric",
+              "reward": 0,
+              "seconds": 1.619,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:321350e6943e440f7bf5ef33b2c52e1a2b540f0cbf407eb2383e48985f5c9a33",
+                  "digest": "sha256:b383ab502851bc3885aaa94f9ed5957871d9eeae97714261a7e01125158f33e0",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "node_balance",
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:dedd1ea7cff7d74ce2f4d52a83ee915d95fb3f3300f2dc306495f2c752682307",
+                  "digest": "sha256:0cc31e7f9187ef19af03ee1bc6511d0301b508b294ada7efa2aa2f51527f98b3",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "node_balance",
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64c6746bb80-fabric": {
+            "code": {
+              "kind": "fabric",
+              "reward": 1,
+              "seconds": 9.434,
+              "turns": [
+                {
+                  "candidate": "sha256:0c4557801caf66cb2c9a6797a13f2cec5db32db1edb450bbd89b91ac2ba929a3",
+                  "digest": "sha256:907d7d3daa6c7e9bc065ad465f0f2b12f03ba5dfdb188cd58767611141f6652b",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 225,
+                    "metric": "cost_index",
+                    "ratio": 0.27206771,
+                    "value": 827
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "fabric",
+              "reward": 1,
+              "seconds": 0.893,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:2687f11e0584d779abac1c179da54bc88a25df3c882a79c86ed549d56e4c7747",
+                  "digest": "sha256:17d342513e2c81733390a41b13e13b4a49df6a6487fecc87d524d07c8e86515b",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:84625dbfdfa461995474ed277fe5a55b3da6b2daf79fd6021489ace88bda046f",
+                  "digest": "sha256:5b7b4cb9d59029c33eb7391f930411f0335b2a01d637f4038596780790786742",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 225,
+                    "metric": "cost_index",
+                    "ratio": 0.18028846,
+                    "value": 1248
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64cac4775c6-fabric": {
+            "code": {
+              "kind": "fabric",
+              "reward": 0,
+              "seconds": 9.9,
+              "turns": [
+                {
+                  "candidate": "sha256:a5987678827599eed3eb989e2154564a7c355a665cfc440f85a81e95c828c8ec",
+                  "digest": "sha256:33a0ace2b71c65cf7a5c0839843af867eef2f2e0cadba756ec08b01cbd8e007a",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "fabric",
+              "reward": 1,
+              "seconds": 2.007,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:e5bd77193275992217cd8ffa41ad22fbb863d0b60843c9e3a92cdccd4dc778b4",
+                  "digest": "sha256:958e2a1ba79ac32e08cff7ace8d8199d4f42e384b5ad94908206e954db0a87fa",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:14bf3324879a94a45c26d6c4e6329690e62177a3e857110203390fa000a815ca",
+                  "digest": "sha256:a37a5c12beb758adb4658c2da4015a16173103a18e4819c64e8e418b2e53f51a",
+                  "issue": null,
+                  "quality": {
+                    "lower_bound": 217,
+                    "metric": "cost_index",
+                    "ratio": 0.26334951,
+                    "value": 824
+                  },
+                  "rules": [],
+                  "status": "pass"
+                }
+              ]
+            }
+          },
+          "g01af333230041e197c64cdce0efc0-fabric": {
+            "code": {
+              "kind": "fabric",
+              "reward": 0,
+              "seconds": 11.05,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:5c3940331dea51765158cf862634e2bce1d59a9e22be50ded53849f67b8be4de",
+                  "digest": "sha256:45ebfebd553abf5c4efd709c4b496e4bffeab568539deccabf2b3d2ec1e22872",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "fabric",
+              "reward": 0,
+              "seconds": 2.502,
+              "turns": [
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "candidate": "sha256:bf18e387ba13128895e6759207c3ce17c97559d181995b2600a120bce6ce641d",
+                  "digest": "sha256:89de3844f3d23787022b492b9298a07416b927a2ca98973c23e943254926ec84",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "leaf_ports",
+                    "node_balance",
+                    "package_separation",
+                    "surviving_cut"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:d60a22e0fd7a99a89ee688341936c632622a97b1ab167eba0d0d2fd11e787fa6",
+                  "digest": "sha256:09697363fea1db47cf625bb003f58c166af2288bb4afd3486a7987daf1c9657c",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "node_balance"
+                  ],
+                  "status": "fail"
+                }
+              ]
+            }
+          },
+          "g2b9ea3e52ab679a78845-batch": {
+            "code": {
+              "kind": "batch",
+              "reward": 0,
+              "seconds": 15.504,
+              "turns": [
+                {
+                  "length": true,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                },
+                {
+                  "length": false,
+                  "status": "protocol"
+                }
+              ]
+            },
+            "direct": {
+              "kind": "batch",
+              "reward": 0,
+              "seconds": 1.062,
+              "turns": [
+                {
+                  "candidate": "sha256:84b2848050a9eff60adca4f043c255df30d2f4c75259ccb2829761f930926d0d",
+                  "digest": "sha256:ba78c1a937af316d905de90a162c082eb0ad013ccb93613ada4e10a2d94c2609",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "resource_exclusive"
+                  ],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:3ab9a6125112311980222d9f76c91cb148efa880830cb4b11dbc3c4911034a84",
+                  "digest": "sha256:fd0fdca9dd05987aa562f9f5ea90b3fbbf35d91b9b6991c7af66921f6d28df99",
+                  "issue": "exactly one window per job",
+                  "quality": null,
+                  "rules": [],
+                  "status": "fail"
+                },
+                {
+                  "candidate": "sha256:84b2848050a9eff60adca4f043c255df30d2f4c75259ccb2829761f930926d0d",
+                  "digest": "sha256:ba78c1a937af316d905de90a162c082eb0ad013ccb93613ada4e10a2d94c2609",
+                  "issue": null,
+                  "quality": null,
+                  "rules": [
+                    "resource_exclusive"
+                  ],
+                  "status": "fail"
+                }
+              ]
+            }
+          }
+        },
+        "runs": {
+          "code": "sha256:99d9d16f72ec5afbc7c55a45822d5a7e02520f3915b2e28171b766afda5ccfc2",
+          "direct": "sha256:655cbbbb80425394b7ad45e4cebf806a86757d6b255b539657cabf283244af67"
+        }
+      }
+    }
+  }
+}

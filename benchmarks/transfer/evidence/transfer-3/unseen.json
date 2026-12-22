@@ -1,0 +1,665 @@
+{
+  "conditional_tasks": 5,
+  "counts": {
+    "conditional": 2,
+    "partial": 10
+  },
+  "format": "texsys.transfer.audit/1",
+  "frozen": "sha256:2ed8c805a6bd265bda4b0004144b1ca95fe247f203ac50b9fc3eee05337c5159",
+  "material_s": 0.001579,
+  "product_releases": 0,
+  "products": 0,
+  "proposals": "sha256:22504e05c270b04212ca70bcf3cfcd27414e545d227462522b2a41cb8faff89d",
+  "python": "3.12.16",
+  "selected": "external",
+  "semantic_digest": "sha256:ede95b132a3624f5d95a33a367a9ec8b13df94edbe436fea4d62396877e016f8",
+  "subjects": {
+    "U01": {
+      "blockers": [
+        "no_independent_inventory_check"
+      ],
+      "bytes": 593301,
+      "capabilities": [],
+      "format": "html",
+      "label": "OLCF Summit",
+      "locate_ms": 673.4,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                4600
+              ],
+              "per": [
+                1,
+                6
+              ],
+              "total": null
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 301.5486,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 301.8394,
+      "warnings": [
+        "no_independent_inventory_check"
+      ]
+    },
+    "U02": {
+      "blockers": [],
+      "bytes": 566269,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "PSC Bridges-2",
+      "locate_ms": 959.1,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                31,
+                10
+              ],
+              "per": [
+                31,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                32,
+                3
+              ],
+              "per": [
+                32,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                33,
+                24
+              ],
+              "per": [
+                33,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                34,
+                1
+              ],
+              "per": [
+                34,
+                16
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                35,
+                9
+              ],
+              "per": [
+                35,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          }
+        ],
+        "grade": "conditional",
+        "status": "ok"
+      },
+      "qa": {
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 663,
+            "metric": "cost_index",
+            "ratio": 0.06474609,
+            "value": 10240
+          },
+          "alternative": {
+            "cables": 240,
+            "cost_index": 10240,
+            "min_spare_links": 0,
+            "nodes": 10,
+            "switches": 100
+          },
+          "bound": {
+            "lower_bound": 663,
+            "metric": "cost_index",
+            "ratio": 0.32059961,
+            "value": 2068
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 168,
+            "cost_index": 2068,
+            "min_spare_links": 0,
+            "nodes": 10,
+            "switches": 19
+          },
+          "samples": 53
+        },
+        "fabric-02": {
+          "alternate_bound": {
+            "lower_bound": 249,
+            "metric": "cost_index",
+            "ratio": 0.08105469,
+            "value": 3072
+          },
+          "alternative": {
+            "cables": 72,
+            "cost_index": 3072,
+            "min_spare_links": 0,
+            "nodes": 3,
+            "switches": 30
+          },
+          "bound": {
+            "lower_bound": 249,
+            "metric": "cost_index",
+            "ratio": 0.19824841,
+            "value": 1256
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 56,
+            "cost_index": 1256,
+            "min_spare_links": 0,
+            "nodes": 3,
+            "switches": 12
+          },
+          "samples": 53
+        },
+        "fabric-03": {
+          "alternate_bound": {
+            "lower_bound": 1491,
+            "metric": "cost_index",
+            "ratio": 0.06066895,
+            "value": 24576
+          },
+          "alternative": {
+            "cables": 576,
+            "cost_index": 24576,
+            "min_spare_links": 0,
+            "nodes": 24,
+            "switches": 240
+          },
+          "bound": {
+            "lower_bound": 1491,
+            "metric": "cost_index",
+            "ratio": 0.4523665,
+            "value": 3296
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 396,
+            "cost_index": 3296,
+            "min_spare_links": 0,
+            "nodes": 24,
+            "switches": 29
+          },
+          "samples": 53
+        },
+        "fabric-04": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.07020399,
+            "value": 9216
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 9216,
+            "min_spare_links": 0,
+            "nodes": 9,
+            "switches": 90
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 9,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 23.8611,
+      "read_ms": 170.4018,
+      "solve_ms": 0.2233,
+      "split": "external",
+      "stage": "conditional",
+      "tasks": {
+        "fabric-01": "sha256:e21761281d8baffead66f56c02f626e3cb6a698cd5d6457eb413cf2da506cfeb",
+        "fabric-02": "sha256:189a04a94140b53c46855fbbda8144aae48278f775963ae0b74fb6ee8c1396a6",
+        "fabric-03": "sha256:3b59c898f4ceada616246ec6d61f5a096608979bf6a8f76a3c30c66204535f8d",
+        "fabric-04": "sha256:c1df4964eb72ed494b4918cbbd3bf6a5af73960e3633295269acf5bee8cbf892"
+      },
+      "wall_ms": 198.572,
+      "warnings": [
+        "conditional_inventory_only",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U03": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 134581,
+      "capabilities": [],
+      "format": "html",
+      "label": "CSCS Daint",
+      "locate_ms": 264.5,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 36.7243,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 36.9681,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U04": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ],
+      "bytes": 50142,
+      "capabilities": [],
+      "format": "html",
+      "label": "NCSA Delta",
+      "locate_ms": 714.9,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "invalid"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 58.6907,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 58.932,
+      "warnings": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    "U05": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 735222,
+      "capabilities": [],
+      "format": "html",
+      "label": "OLCF Lux",
+      "locate_ms": 462.2,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                18,
+                8
+              ],
+              "per": [
+                18,
+                8
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 361.3109,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 361.5796,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U06": {
+      "blockers": [],
+      "bytes": 20985,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "Cambridge Wilkes3",
+      "locate_ms": 303.6,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                3,
+                90
+              ],
+              "per": [
+                4,
+                4
+              ],
+              "total": null
+            },
+            "result": "section_pair"
+          }
+        ],
+        "grade": "conditional",
+        "status": "ok"
+      },
+      "qa": {
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 2532,
+            "metric": "cost_index",
+            "ratio": 0.0459695,
+            "value": 55080
+          },
+          "alternative": {
+            "cables": 1080,
+            "cost_index": 55080,
+            "min_spare_links": 0,
+            "nodes": 90,
+            "switches": 540
+          },
+          "bound": {
+            "lower_bound": 2532,
+            "metric": "cost_index",
+            "ratio": 0.54592497,
+            "value": 4638
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 738,
+            "cost_index": 4638,
+            "min_spare_links": 0,
+            "nodes": 90,
+            "switches": 39
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 5.6113,
+      "read_ms": 8.0858,
+      "solve_ms": 0.5103,
+      "split": "external",
+      "stage": "conditional",
+      "tasks": {
+        "fabric-01": "sha256:238dd5684c5d409a45d12e82afa8819cefd9fe7c95bd05df6be806370ca9dd59"
+      },
+      "wall_ms": 15.2532,
+      "warnings": [
+        "conditional_inventory_only",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U07": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 79709,
+      "capabilities": [],
+      "format": "html",
+      "label": "NVIDIA Cambridge-1",
+      "locate_ms": 288.9,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                2,
+                80
+              ],
+              "per": null,
+              "total": null
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 14.8028,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 15.0014,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U08": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 62819,
+      "capabilities": [],
+      "format": "html",
+      "label": "ALCF Sophia",
+      "locate_ms": 267.5,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                24
+              ],
+              "per": [
+                5,
+                8
+              ],
+              "total": [
+                5,
+                192
+              ]
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 26.835,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 27.0464,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U09": {
+      "blockers": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 102837,
+      "capabilities": [],
+      "format": "html",
+      "label": "Meta GenAI",
+      "locate_ms": 257.1,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 17.5223,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 17.7027,
+      "warnings": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U10": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_package_quantity"
+      ],
+      "bytes": 42967,
+      "capabilities": [],
+      "format": "html",
+      "label": "CINECA Galileo100",
+      "locate_ms": 345.8,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 22.1195,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 22.3258,
+      "warnings": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_package_quantity"
+      ]
+    },
+    "U11": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 126503,
+      "capabilities": [],
+      "format": "html",
+      "label": "JSC JUWELS Booster",
+      "locate_ms": 286.4,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                936
+              ],
+              "per": [
+                1,
+                4
+              ],
+              "total": null
+            },
+            "result": "no_per_node_context"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 36.4305,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 36.6378,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U12": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 363821,
+      "capabilities": [],
+      "format": "html",
+      "label": "AWS Ceiba",
+      "locate_ms": 726.1,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "invalid"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 33.7786,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 33.961,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    }
+  },
+  "tasks": 0,
+  "wall_s": 1.13091
+}

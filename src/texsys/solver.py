@@ -4,6 +4,9 @@ from dataclasses import dataclass, field
 import math
 from typing import Any, Mapping, Protocol
 
+from texsys.feasibility import Diagnosis
+from texsys.status import combine_statuses
+
 
 @dataclass(frozen=True)
 class Stimulus:
@@ -19,6 +22,7 @@ class Solution:
   solver: str
   model_digest: str
   diagnostics: tuple[str, ...] = ()
+  feasibility: Diagnosis | None = None
 
 
 class Solver(Protocol):
@@ -66,6 +70,7 @@ class TestResult:
         "model_digest": self.solution.model_digest,
         "values": dict(sorted(self.solution.values.items())),
         "diagnostics": list(self.solution.diagnostics),
+        **({"feasibility": self.solution.feasibility.as_dict()} if self.solution.feasibility is not None else {}),
       },
       "assertions": [
         {
@@ -126,13 +131,10 @@ def run_test(case: TestCase) -> TestResult:
       continue
     results.append(AssertionResult(assertion, "pass" if passed else "fail", actual))
 
-  statuses = {item.status for item in results}
-  if solution.status == "indeterminate":
-    status = "indeterminate"
-  elif "fail" in statuses:
-    status = "fail"
-  elif "indeterminate" in statuses:
-    status = "indeterminate"
-  else:
-    status = "pass"
+  # A partial solution may still contain conclusive, independently valid measurements.
+  evidence = "pass" if solution.status == "solved" else solution.status
+  verdicts = [evidence, *(item.status for item in results)]
+  if solution.feasibility is not None:
+    verdicts.append(solution.feasibility.status)
+  status = combine_statuses(verdicts)
   return TestResult(case.name, status, solution, tuple(results))

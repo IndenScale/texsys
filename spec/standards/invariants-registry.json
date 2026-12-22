@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.2.2",
   "spec_document": "spec/standards/00-first-principles-invariants-and-fmea.md",
   "domains": [
     {
@@ -72,8 +72,15 @@
       "solver_mapping": {
         "package": "structure",
         "module": "texsys_structure.container_shell_simready",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "HALL-STEEL-001": "texsys_structure.steel_hall_simready",
+          "HALL-STEEL-002": "texsys_structure.steel_hall_simready",
+          "HALL-STEEL-003": "texsys_structure.steel_hall_simready",
+          "HALL-PURLIN-001": "texsys_structure.steel_hall_simready"
+        }
+      },
+      "review_scope": "箱体参考算例使用四角起吊、两根纵梁均布荷载和 L/300 挠度限值。历史冲击系数 1.25 低于本条设计目标，现采用 1.5。实物吊索、偏载和局部连接待核。钢厅以投影荷载清单独立校对两柱脚竖向反力。"
     },
     {
       "id": "INV-STR-002",
@@ -95,8 +102,13 @@
       "solver_mapping": {
         "package": "structure",
         "module": "texsys_structure.container_shell_simready",
-        "tier": "L1"
-      }
+        "tier": "L1",
+        "rule_modules": {
+          "SRC-WHEEL-002": "texsys_domain_rc.aidc_safety_rc",
+          "DRC-FLOOR-LOAD": "texsys_datacenter.synthesis"
+        }
+      },
+      "review_scope": "显式选择的箱型和内装预设提供参考质量及堆码层数。自定义设备须另报质量。箱体只检纵向质心偏移 14%，未证明双向 5%。轮压与静态楼面均布荷载不可互代。"
     },
     {
       "id": "INV-STR-003",
@@ -118,8 +130,12 @@
       "solver_mapping": {
         "package": "structure",
         "module": "texsys_structure.container_shell_simready",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "HALL-FIRE-001": "texsys_structure.steel_hall_simready"
+        }
+      },
+      "review_scope": "箱体按给定时长检查受保护钢温和折减系数。钢厅检查火灾工况承载率。均未验证墙背平均与峰值温升，也未证明开孔完整性。"
     },
     {
       "id": "INV-STR-004",
@@ -140,9 +156,14 @@
       "rule_ids": ["CNT-OCCT-CLASH-001", "CNT-IFC-001", "HALL-IFC-001", "HALL-SIMREADY-001"],
       "solver_mapping": {
         "package": "structure",
-        "module": "texsys_structure.occt_brep_library",
-        "tier": "L2"
-      }
+        "module": "texsys_structure.container_shell_simready",
+        "tier": "L2",
+        "rule_modules": {
+          "HALL-IFC-001": "texsys_structure.steel_hall_simready",
+          "HALL-SIMREADY-001": "texsys_structure.steel_hall_simready"
+        }
+      },
+      "review_scope": "IFC 回读逐件比对包络、体积、型号与源摘要。钢厅端口另查位置与法向。展示三角网格不得作为工程实体。"
     },
     {
       "id": "INV-STR-005",
@@ -160,12 +181,13 @@
         "stricter_than_code": "将预制舱支墩、柴发与冷却塔基础同地下管沟及接地网协同校核，并将相邻支墩差异沉降直接耦合至舱间液冷管路允许位移边界。",
         "more_flexible_than_code": "允许根据地质勘察条件灵活选用预制条形支墩、可调钢格构底座或桩基承台，只要地基应力、抗倾覆滑移与差异沉降包络闭环满足要求。"
       },
-      "rule_ids": ["HALL-CLEAR-001", "HALL-CRANE-001", "DRC-FLOOR-LOAD"],
+      "rule_ids": ["AIDC_LATERAL_BEARING", "AIDC_LATERAL_SLIDING", "AIDC_LATERAL_CONTACT"],
       "solver_mapping": {
-        "package": "structure",
-        "module": "texsys_structure.foundation",
+        "package": "datacenter-reference",
+        "module": "texsys_datacenter_reference.lateral_study",
         "tier": "L1"
-      }
+      },
+      "review_scope": "基础按上下限轴力分别求解只承压接触面，核对土反力和一阶矩。滑移取低轴力，承压取两组中最大值。未包含地勘校核、差异沉降或桩基。"
     },
     {
       "id": "INV-ELC-001",
@@ -187,8 +209,13 @@
       "solver_mapping": {
         "package": "electrical",
         "module": "texsys_electrical.power_domain",
-        "tier": "L3"
-      }
+        "tier": "L3",
+        "rule_modules": {
+          "PWR-L3-LORENTZ-001": "texsys_electrical.em_fem_ngsolve",
+          "EEO-DCINT-002": "texsys_domain_rc.aidc_safety_rc"
+        }
+      },
+      "review_scope": "短路分断、直流开断和母排电动力分属不同工况，须核对短路源与支承几何。"
     },
     {
       "id": "INV-ELC-002",
@@ -210,8 +237,12 @@
       "solver_mapping": {
         "package": "electrical",
         "module": "texsys_electrical.power_domain",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "EEO-ARC-001": "texsys_domain_rc.aidc_safety_rc"
+        }
+      },
+      "review_scope": "动作曲线与电弧能量按适用交直流模型分别核对，缺少工程整定及试验曲线。"
     },
     {
       "id": "INV-ELC-003",
@@ -247,8 +278,15 @@
       "solver_mapping": {
         "package": "electrical",
         "module": "texsys_electrical.power_domain",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "EEO-PI-DROOP-001": "texsys_domain_rc.eeo_power_integrity",
+          "EEO-HPRV2-RIPPLE-001": "texsys_domain_rc.eeo_power_integrity",
+          "EEO-HVDC-800V-001": "texsys_domain_rc.eeo_power_integrity",
+          "OCP-NV-EDPP-001": "texsys_ocp_standards.evaluator"
+        }
+      },
+      "review_scope": "稳态压降、纹波和脉冲各有判据。声明的瞬态指标不能替代实测波形。"
     },
     {
       "id": "INV-ELC-004",
@@ -270,13 +308,20 @@
         "PWR-CABLE-AMPACITY-001",
         "PWR-BUSBAR-THERMAL-001",
         "PWR-L3-THERMAL-001",
-        "PWR-L3-TX-HOTSPOT-001"
+        "PWR-L3-TX-HOTSPOT-001",
+        "EEO-BRANCH-AMPACITY-001"
       ],
       "solver_mapping": {
         "package": "electrical",
         "module": "texsys_electrical.em_fem_ngsolve",
-        "tier": "L3"
-      }
+        "tier": "L3",
+        "rule_modules": {
+          "PWR-CABLE-AMPACITY-001": "texsys_electrical.power_domain",
+          "PWR-BUSBAR-THERMAL-001": "texsys_electrical.power_domain",
+          "EEO-BRANCH-AMPACITY-001": "texsys_domain_rc.derived_pipeline"
+        }
+      },
+      "review_scope": "馈线载流量、降容、母排与变压器热点分别执行，等效截面温度无法证明制造接触质量。"
     },
     {
       "id": "INV-ELC-005",
@@ -299,7 +344,8 @@
         "package": "electrical",
         "module": "texsys_electrical.power_domain",
         "tier": "L1"
-      }
+      },
+      "review_scope": "容积和卵石尺寸判据尚未覆盖喷溅、排放时序及实际火灾效果。"
     },
     {
       "id": "INV-THM-001",
@@ -327,8 +373,14 @@
       "solver_mapping": {
         "package": "hvac",
         "module": "texsys_hvac.coldplate_fem_ngsolve",
-        "tier": "L3"
-      }
+        "tier": "L3",
+        "rule_modules": {
+          "THM-JUNCTION-001": "texsys_hvac.thermal_domain",
+          "TRC-TWOPHASE-CHF-001": "texsys_domain_rc.trc_thermal_envelope",
+          "FRC-BOIL-002": "texsys_domain_rc.frc_liquid_cooling"
+        }
+      },
+      "review_scope": "局部等效导热、热应力和经验沸腾判据分开报告。须另核三维流体域及实测换热边界。"
     },
     {
       "id": "INV-THM-002",
@@ -352,13 +404,23 @@
         "THM-MALDIST-001",
         "FRC-NPSH-001",
         "FRC-FILT-FOUL-001",
-        "OCP-LC-HYD-001"
+        "OCP-LC-HYD-001",
+        "FRC-COUPLER-BRANCH-001",
+        "FRC-RACK-SUPPLY-001"
       ],
       "solver_mapping": {
         "package": "hvac",
         "module": "texsys_hvac.thermal_domain",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "FRC-NPSH-001": "texsys_domain_rc.frc_liquid_cooling",
+          "FRC-FILT-FOUL-001": "texsys_domain_rc.frc_liquid_cooling",
+          "OCP-LC-HYD-001": "texsys_ocp_standards.evaluator",
+          "FRC-COUPLER-BRANCH-001": "texsys_domain_rc.frc_liquid_cooling",
+          "FRC-RACK-SUPPLY-001": "texsys_domain_rc.derived_pipeline"
+        }
+      },
+      "review_scope": "泵吸入余量、滤阻、快接流量和末端均流各自检查。支路实际拓扑及泵曲线待核。"
     },
     {
       "id": "INV-THM-003",
@@ -376,17 +438,17 @@
         "stricter_than_code": "针对数据中心精密低承压液冷二次侧管网强制实施水锤压力波与 MOC 热插拔压力浪涌联合验算，并锁定闭阀时长或稳压蓄能罐容积。",
         "more_flexible_than_code": "允许通过电动缓闭曲线、膜片蓄能器阻尼与柔性管段弹性吸收组合平抑水锤，而不强制将全网管路及快接头盲目升级至超高压等级。"
       },
-      "rule_ids": [
-        "THM-WATERHAMMER-001",
-        "SRC-FSI-HAMMER-001",
-        "FRC-MOC-SURGE-001",
-        "FRC-LEAK-001"
-      ],
+      "rule_ids": ["THM-WATERHAMMER-001", "SRC-FSI-HAMMER-001", "FRC-MOC-SURGE-001"],
       "solver_mapping": {
         "package": "hvac",
         "module": "texsys_hvac.thermal_domain",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "SRC-FSI-HAMMER-001": "texsys_domain_rc.src_dynamics_and_piping",
+          "FRC-MOC-SURGE-001": "texsys_domain_rc.derived_pipeline"
+        }
+      },
+      "review_scope": "单托盘插拔采用标定机架，预充修正为经验项。本排另按实解流量试算五段管网的压力波与端面轴力。现场阀位、管壁波速、动态耐压和约束刚度待核。"
     },
     {
       "id": "INV-THM-004",
@@ -415,8 +477,14 @@
       "solver_mapping": {
         "package": "hvac",
         "module": "texsys_hvac.thermal_domain",
-        "tier": "L1"
-      }
+        "tier": "L1",
+        "rule_modules": {
+          "FRC-TRC-DEW-001": "texsys_domain_rc.frc_liquid_cooling",
+          "FRC-MATCOMP-001": "texsys_domain_rc.frc_liquid_cooling",
+          "OCP-LC-CHEM-001": "texsys_ocp_standards.evaluator"
+        }
+      },
+      "review_scope": "介质、温湿度与接液材料均受输入适用范围约束，待补化验和材料兼容依据。"
     },
     {
       "id": "INV-THM-005",
@@ -445,8 +513,16 @@
       "solver_mapping": {
         "package": "hvac",
         "module": "texsys_hvac.airflow_cfd_openfoam",
-        "tier": "L3"
-      }
+        "tier": "L3",
+        "rule_modules": {
+          "THM-AIR-BALANCE-001": "texsys_hvac.thermal_domain",
+          "THM-TRANSIENT-001": "texsys_hvac.thermal_domain",
+          "TRC-ENERGY-BALANCE-001": "texsys_domain_rc.trc_thermal_envelope",
+          "TRC-HOTSPOT-001": "texsys_domain_rc.trc_thermal_envelope",
+          "TRC-RECIRC-ROM-001": "texsys_domain_rc.trc_thermal_envelope"
+        }
+      },
+      "review_scope": "各温区须显式提供送风热指数 SHI 及其限值。气流场、稳态能量守恒和瞬态蓄热分开检查，未执行流体域不得宣称已验证热点。"
     },
     {
       "id": "INV-FIR-001",
@@ -464,12 +540,22 @@
         "stricter_than_code": "基于真实机柜 B-rep 体积精确扣除防护区净容积，并耦合风阀联动闭合延迟与围护泄漏率核算浸渍浓度保持曲线，杜绝仅按毛容积粗估钢瓶数量。",
         "more_flexible_than_code": "支持在全氟己酮（FK-5-1-12）、七氟丙烷（HFC-227ea）、IG-541 及机柜级局部自动灭火系统间自主选型，只要满足浓度-浸渍-毒性三元不等式。"
       },
-      "rule_ids": ["FIRE-ROOM-002", "FIRE-ROOM-NEG-002", "FIRE-VESDA-003"],
+      "rule_ids": [
+        "FIRE-GAS-CONC",
+        "FIRE-GAS-NOAEL",
+        "FIRE-GAS-MASS",
+        "FIRE-GAS-DISCHARGE",
+        "FIRE-ROOM-NEG-002"
+      ],
       "solver_mapping": {
         "package": "fire-protection",
         "module": "texsys_fire_protection.fire_lightning_domain",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "FIRE-ROOM-NEG-002": "texsys_domain_rc.signoff_checks"
+        }
+      },
+      "review_scope": "浓度安全系数按专项输入，保持时间由独立声明检查。未求解房间渗漏和浓度瞬态。"
     },
     {
       "id": "INV-FIR-002",
@@ -487,12 +573,17 @@
         "stricter_than_code": "同步校验喷放初期正压峰值与冷剂汽化降温引起的负压抽吸峰值（特别是 FK-5-1-12），确保双向泄压保护与轻质预制舱围护承压极限严格匹配。",
         "more_flexible_than_code": "允许采用多点分布式重力泄压阀或集成式自动防爆泄压百叶替代单一大口径泄压口，只要总有效流通面积与开启响应曲线满足压力平衡方程。"
       },
-      "rule_ids": ["FIRE-ROOM-002", "FIRE-ROOM-NEG-002"],
+      "rule_ids": ["FIRE-GAS-VENT", "FIRE-ROOM-002", "FIRE-ROOM-NEG-002"],
       "solver_mapping": {
         "package": "fire-protection",
         "module": "texsys_fire_protection.fire_lightning_domain",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "FIRE-ROOM-002": "texsys_domain_rc.aidc_safety_rc",
+          "FIRE-ROOM-NEG-002": "texsys_domain_rc.signoff_checks"
+        }
+      },
+      "review_scope": "正负压和泄压面积分别核对。FIRE-ROOM-002 也检查声压，需按对象和诊断区分。"
     },
     {
       "id": "INV-FIR-003",
@@ -510,12 +601,13 @@
         "stricter_than_code": "将 UL 9540A 电芯级产气率、NFPA 68 泄爆面积定量方程、早期氢气/VESDA 探测及消防抑制联动纳入统一验证，而非仅按一般配电间配置常规风机。",
         "more_flexible_than_code": "允许预制储能舱采用顶部定向爆破片、室外独立防火间距布置或浸没式液冷电池包等差异化路线，只要爆燃约化压力与热辐射安全距离满足物理极限。"
       },
-      "rule_ids": ["FIRE-BAT-001", "FIRE-VESDA-003"],
+      "rule_ids": ["FIRE-BAT-001"],
       "solver_mapping": {
-        "package": "fire-protection",
-        "module": "texsys_fire_protection.fire_lightning_domain",
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.aidc_safety_rc",
         "tier": "L2"
-      }
+      },
+      "review_scope": "仅检查排风稀释和试验引用。未计算防爆泄放面积及约化压力。"
     },
     {
       "id": "INV-FIR-004",
@@ -533,12 +625,13 @@
         "stricter_than_code": "显式定量计入 SPD 引线寄生电感 L_lead*(di/dt) 对有效残压的抬升，并校验多级能量分配比与退耦距离，而非仅核对清单是否列出了三级 SPD。",
         "more_flexible_than_code": "允许采用紧凑型 T1+T2 复合 SPD 或内置退耦电感的配电模块缩短级间物理线长，只要瞬态残压与能量吸收裕度满足第一性原理不等式。"
       },
-      "rule_ids": ["EEO-BONDAGE-002", "PWR-SC-ICU-001"],
+      "rule_ids": ["LGT-SPD-RATING", "LGT-SPD-DECOUPLE", "LGT-SPD-UP-MARGIN"],
       "solver_mapping": {
         "package": "fire-protection",
         "module": "texsys_fire_protection.fire_lightning_domain",
         "tier": "L2"
-      }
+      },
+      "review_scope": "专项按泄流额定、等效引线压降和退耦电感检查，未计算瞬态能量分配或验证级次完整性。"
     },
     {
       "id": "INV-FIR-005",
@@ -556,12 +649,13 @@
         "stricter_than_code": "不以静态接地电阻 R_g <= 1 Ohm 作为唯一验收门槛，强制结合土壤电阻率、表层碎石厚度与保护切除时间定量验算接触电压与跨步电压。",
         "more_flexible_than_code": "在高土壤电阻率地区（如戈壁/岩石基地）允许采用表层高阻碎石均压层、深井垂直接地极与局部等电位联结组合满足人身安全电压边界，避免过度无效扩网。"
       },
-      "rule_ids": ["EEO-BONDAGE-002", "FIRE-ROOM-002"],
+      "rule_ids": ["GND-GRID-RG", "GND-TOUCH-VOLTAGE", "GND-STEP-VOLTAGE"],
       "solver_mapping": {
         "package": "fire-protection",
         "module": "texsys_fire_protection.fire_lightning_domain",
         "tier": "L2"
-      }
+      },
+      "review_scope": "均匀土壤简化模型按输入电阻上限及故障时限检查，缺少分层土壤与实测对账。"
     },
     {
       "id": "INV-NVH-001",
@@ -579,12 +673,13 @@
         "stricter_than_code": "针对 AIDC 工厂预装满载发运模式强制施加 3g 纵向冲击与三轴组合加速度验算，弥补传统建筑结构规范完全缺失运输冲击工况的制度盲区。",
         "more_flexible_than_code": "允许使用可拆卸临时运输锁紧拉杆与抗剪限位块承担发运期 3g 载荷、到场后拆除以恢复日常隔振自由度，无需永久过度加厚设备日常框架。"
       },
-      "rule_ids": ["SRC-SEISMIC-ANCHOR-001", "CNT-STRUCT-PYNITE-001"],
+      "rule_ids": ["SHOCK-3G-BOLT-UTIL", "SHOCK-3G-RACKING", "SHOCK-3G-OVERTURN"],
       "solver_mapping": {
         "package": "structure",
         "module": "texsys_structure.seismic_nvh_fem",
         "tier": "L2"
-      }
+      },
+      "review_scope": "分项核对螺栓、端框与抗倾覆。试验三向加速度按输入取值，名称中的 3g 不保证纵向达到 3g。"
     },
     {
       "id": "INV-NVH-002",
@@ -608,12 +703,21 @@
         "stricter_than_code": "将楼层高度谱放大、高重心满载液冷柜倾覆力矩与挠性管线地震位移行程耦合校核，杜绝仅凭静态摩擦系数假设机柜不滑移的粗放做法。",
         "more_flexible_than_code": "允许采用基底隔震支座（铅芯橡胶/摩擦摆）或整排连廊顶撑削减单柜加速度响应，使标准机柜在高烈度区（8/9 度）安全落地而无需定制超重骨架。"
       },
-      "rule_ids": ["SRC-SEISMIC-ANCHOR-001", "OCP-ORV3-MECH-003"],
+      "rule_ids": [
+        "SEIS-BASE-SHEAR",
+        "SEIS-DRIFT-LIMIT",
+        "SEIS-ANCHOR-UTIL",
+        "SRC-SEISMIC-ANCHOR-001"
+      ],
       "solver_mapping": {
         "package": "structure",
         "module": "texsys_structure.seismic_nvh_fem",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "SRC-SEISMIC-ANCHOR-001": "texsys_domain_rc.src_dynamics_and_piping"
+        }
+      },
+      "review_scope": "反应谱、层间位移及锚固利用率未覆盖柔性管线行程。机柜前后净空不作为抗震证明。"
     },
     {
       "id": "INV-NVH-003",
@@ -631,12 +735,16 @@
         "stricter_than_code": "强制对每台旋转机械计算含阻尼比的传递率曲线并交叉核验支撑结构基频避让带，超越传统仅按经验勾选橡胶垫或标准弹簧隔振器的做法。",
         "more_flexible_than_code": "允许采用阻尼弹簧复合隔振、主动减振台座或变频器避频段锁定（Skip Frequency）组合达标，无需盲目浇筑超厚惰性混凝土配重块。"
       },
-      "rule_ids": ["SRC-VIB-ISO-001"],
+      "rule_ids": ["NVH-RESONANCE-BAND", "NVH-ISOLATION-EFF", "SRC-VIB-ISO-001"],
       "solver_mapping": {
         "package": "structure",
         "module": "texsys_structure.seismic_nvh_fem",
-        "tier": "L2"
-      }
+        "tier": "L2",
+        "rule_modules": {
+          "SRC-VIB-ISO-001": "texsys_domain_rc.src_dynamics_and_piping"
+        }
+      },
+      "review_scope": "专项实际避频下限为根号二，另有隔振效率门槛。没有证明频率比 2.5 及全频段避让。"
     },
     {
       "id": "INV-NVH-004",
@@ -654,12 +762,13 @@
         "stricter_than_code": "在初步设计阶段即基于三维坐标对全部室外声源执行能量叠加与屏障绕射定量预测，同时覆盖常规夜间满载与柴发演练双工况。",
         "more_flexible_than_code": "允许通过低转速 EC 风机、进排风消声百叶、局部声屏障与设备朝向布局的成本最优组合达标，而非强制修建全封闭高造价隔声建筑。"
       },
-      "rule_ids": ["SRC-VIB-ISO-001", "HALL-CLEAR-001"],
+      "rule_ids": ["NVH-BOUNDARY-SPL"],
       "solver_mapping": {
         "package": "structure",
         "module": "texsys_structure.seismic_nvh_fem",
         "tier": "L2"
-      }
+      },
+      "review_scope": "按合成声功率与单一距离筛查，未验证三维屏障绕射、背景噪声和实测结果。"
     },
     {
       "id": "INV-NVH-005",
@@ -677,12 +786,13 @@
         "stricter_than_code": "突破传统杆系结构模型将角件简化为质点铰接节点的局限，直接以 L3 三维实体有限元求解开孔几何应力集中系数与接触局部压应力。",
         "more_flexible_than_code": "支持面向超重预制舱开发加厚锻钢角件或双扭锁增强节点，只要三维实体 L3 FEM 证明局部屈服与疲劳裕度满足包络即可通过评审。"
       },
-      "rule_ids": ["CNT-STRUCT-PYNITE-001", "SRC-SEISMIC-ANCHOR-001"],
+      "rule_ids": ["FEM-CORNER-CASTING-VM"],
       "solver_mapping": {
         "package": "structure",
         "module": "texsys_structure.seismic_nvh_fem",
         "tier": "L3"
-      }
+      },
+      "review_scope": "角件为参考三维线弹性实体，采用底面固定与顶面均布力。单网格回归只核对屈服判定。尚缺实物几何、约束、接触与网格收敛证据。"
     },
     {
       "id": "INV-SPA-001",
@@ -704,20 +814,27 @@
         "GRC-BVH-3D-CLASH",
         "CNT-OCCT-CLASH-001",
         "PWR-OCCT-CLASH-001",
-        "THM-OCCT-CLASH-001"
+        "THM-OCCT-CLASH-001",
+        "GRC-RACK-PLACEMENT-001"
       ],
       "solver_mapping": {
-        "package": "src/texsys",
-        "module": "texsys.spatial_bvh",
-        "tier": "L1"
-      }
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.derived_pipeline",
+        "tier": "L1",
+        "rule_modules": {
+          "CNT-OCCT-CLASH-001": "texsys_structure.container_shell_simready",
+          "PWR-OCCT-CLASH-001": "texsys_electrical.power_domain",
+          "THM-OCCT-CLASH-001": "texsys_hvac.thermal_domain"
+        }
+      },
+      "review_scope": "包络与精确实体碰撞证据分级，禁用美术几何作为净距依据。"
     },
     {
       "id": "INV-SPA-002",
       "domain": "spatial",
       "title": "模块化装配公差链（RSS/最坏情况）与运行热膨胀位移补偿边界",
-      "physics_equation": "Delta_RSS = sqrt(sum(t_i^2)) <= Delta_allow; Delta_L = alpha * L * Delta_T <= Delta_comp",
-      "boundary_condition": "预制模块拼装、母线插接与液冷盲插接口的串联制造/安装公差链满足 RSS（或最坏情况 WC）对中容限；金属管路与母线槽在冷态安装至满载温升下的热膨胀位移不超过补偿器与柔性接头额定行程。",
+      "physics_equation": "T+ = sum(t_i+), T- = sum(t_i-), T+ <= C+, T- <= C-, [N-T-, N+T+] within declared gap bounds, Delta_L = alpha * L * Delta_T <= Delta_comp",
+      "boundary_condition": "串联制造与装配公差链的正负最坏偏差须分别在补偿范围内，间隙区间满足各声明限值。管道热位移与支座行程另行校核。",
       "fmea": {
         "failure_mode": "累积装配公差超限导致并舱法兰/母线无法对口，或运行热膨胀顶死支吊架拉裂管道接口",
         "severity": "S3",
@@ -725,20 +842,20 @@
       },
       "standards_comparison": {
         "references": ["ASME Y14.5", "ISO 286", "GB/T 1800", "GB 50235"],
-        "stricter_than_code": "将工厂预制几何公差链与运行期热膨胀位移叠加校核，直接约束并舱接口与高密盲插快接头的三维对中容差，填补传统土建施工按现场切割修配的精度缺口。",
-        "more_flexible_than_code": "在加工过程能力达标（C_pk >= 1.33）的前提下允许采用 RSS 统计公差并辅以浮动定位销和波纹补偿器，显著降低单件过度精加工成本。"
+        "stricter_than_code": "项目约束要求同时保留族库和实例检查。实际三维对中还需基准转换、温升和实装约束。",
+        "more_flexible_than_code": "方和根偏差只作比较。过程能力、分布和相关性缺少实证时，禁止用统计余量放行最坏情况越限。"
       },
-      "rule_ids": [
-        "PWR-TOLERANCE-001",
-        "THM-TOLERANCE-001",
-        "SRC-THERMEXP-003",
-        "FRC-THERMEXP-002"
-      ],
+      "rule_ids": ["PWR-TOLERANCE-001", "THM-TOLERANCE-001", "SRC-THERMEXP-003"],
       "solver_mapping": {
         "package": "domain-rc",
         "module": "texsys_domain_rc.src_dynamics_and_piping",
-        "tier": "L1"
-      }
+        "tier": "L1",
+        "rule_modules": {
+          "PWR-TOLERANCE-001": "texsys_electrical.power_domain",
+          "THM-TOLERANCE-001": "texsys_hvac.thermal_domain"
+        }
+      },
+      "review_scope": "分别检查母排和 CDU 的正负最坏偏差、补偿与已声明的间隙界限。RSS 仅供比较。管道位移独立计算，公共基准和热态装配仍需实测。"
     },
     {
       "id": "INV-SPA-003",
@@ -766,8 +883,13 @@
       "solver_mapping": {
         "package": "domain-rc",
         "module": "texsys_domain_rc.grc_extended",
-        "tier": "L1"
-      }
+        "tier": "L1",
+        "rule_modules": {
+          "GRC-TRANSIT-001": "texsys_domain_rc.aidc_safety_rc",
+          "CNT-CLEARANCE-001": "texsys_structure.container_shell_simready"
+        }
+      },
+      "review_scope": "静态净空、搬运旋转及在线扩容约束分开检查，尚缺逐步拆装运动包络。"
     },
     {
       "id": "INV-SPA-004",
@@ -789,14 +911,18 @@
         "GRC-CABLE-BEND-001",
         "GRC-TRAY-FILL-001",
         "PWR-CABLE-BEND-001",
-        "PWR-TRAY-FILL-001",
-        "EEO-OPTICAL-MARGIN-LOW"
+        "PWR-TRAY-FILL-001"
       ],
       "solver_mapping": {
         "package": "domain-rc",
         "module": "texsys_domain_rc.grc_extended",
-        "tier": "L1"
-      }
+        "tier": "L1",
+        "rule_modules": {
+          "PWR-CABLE-BEND-001": "texsys_electrical.power_domain",
+          "PWR-TRAY-FILL-001": "texsys_electrical.power_domain"
+        }
+      },
+      "review_scope": "弯曲半径与桥架填充率逐段核算，光功率裕量不作为几何合格依据。"
     },
     {
       "id": "INV-SPA-005",
@@ -814,12 +940,18 @@
         "stricter_than_code": "基于真实三维布局障碍物执行最短绕行步行路径搜索（而非欧氏直线距离估算），并将撤离时长直接与气体灭火 30 s 预报警延时联动校验。",
         "more_flexible_than_code": "在巡检型无人值守预制舱中，允许依据最大在场人数与舱体长度设置紧凑双端直通逃生门，只要实际疏散时长与门宽严格满足生命安全底线。"
       },
-      "rule_ids": ["CNT-CLEARANCE-001", "HALL-CLEAR-001", "GRC-SERVICE-ENV-001"],
+      "rule_ids": [
+        "EGR-EXIT-ACCESS-001",
+        "EGR-COMMON-ACCESS-001",
+        "EGR-CLEAR-WIDTH-001",
+        "EGR-SHARED-CAPACITY-001"
+      ],
       "solver_mapping": {
         "package": "fire-protection",
         "module": "texsys_fire_protection.egress",
         "tier": "L1"
-      }
+      },
+      "review_scope": "从已建开口与路径图核对每个起点的合格出口数、共用行程、逐边净宽和最短路共享容量。更长替代路径、开门方向及人员到达时间待核。"
     },
     {
       "id": "INV-CTL-001",
@@ -848,7 +980,8 @@
         "package": "domain-rc",
         "module": "texsys_domain_rc.tsrc_sequence",
         "tier": "L2"
-      }
+      },
+      "review_scope": "声明的启动、突加负荷和恢复时限仅供时序检查，未求解真实机电暂态。"
     },
     {
       "id": "INV-CTL-002",
@@ -877,7 +1010,8 @@
         "package": "domain-rc",
         "module": "texsys_domain_rc.tsrc_sequence",
         "tier": "L1"
-      }
+      },
+      "review_scope": "有操作步骤时须给出禁止状态谓词。逐条检查初始状态和每步执行后的状态。顺序、时钟误差、故障位与挂牌状态分开核对，未验证实际传感器及控制回路。"
     },
     {
       "id": "INV-CTL-003",
@@ -895,17 +1029,17 @@
         "stricter_than_code": "将空间三维路由拓扑纳入共享风险链路组（SRLG）与共桥架自动检测，彻底根治“原理图 2N、现场敷设单点”的隐性共因失效。",
         "more_flexible_than_code": "允许采用 4-to-3 分布式冗余、块冗余（Catcher）或液冷环网 N+1 共享备机等高资本效率拓扑，只要单点故障注入后的剩余容量与可用性指标闭环。"
       },
-      "rule_ids": [
-        "TOPO-AVAIL-001",
-        "EEO-SRLG-VIOLATION",
-        "EEO-RAIL-SHARED-TRAY",
-        "IST-COVERAGE-002"
-      ],
+      "rule_ids": ["TOPO-AVAIL-001", "EEO-SRLG-VIOLATION", "EEO-RAIL-SHARED-TRAY"],
       "solver_mapping": {
         "package": "domain-rc",
         "module": "texsys_domain_rc.signoff_checks",
-        "tier": "L1"
-      }
+        "tier": "L1",
+        "rule_modules": {
+          "EEO-SRLG-VIOLATION": "texsys_domain_rc.eeo_interconnect",
+          "EEO-RAIL-SHARED-TRAY": "texsys_domain_rc.eeo_interconnect"
+        }
+      },
+      "review_scope": "容量最大流与通信路由共因分别报告，均不能单独证明供电双路物理隔离。"
     },
     {
       "id": "INV-CTL-004",
@@ -929,13 +1063,19 @@
         "TRUST-EXPLICIT-OVERRIDE-001",
         "TRUST-SIMREADY-UNCALIBRATED-001",
         "MISSING-DERIVATION-CHAIN",
-        "JUDGE-SOURCE-AUTHORITY-001"
+        "JUDGE-SOURCE-AUTHORITY-001",
+        "TRUST-EXTERNAL-ATTESTATION-001",
+        "BREP-PROVENANCE-MISMATCH"
       ],
       "solver_mapping": {
-        "package": "src/texsys",
-        "module": "texsys.signoff",
-        "tier": "L0"
-      }
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.derived_pipeline",
+        "tier": "L0",
+        "rule_modules": {
+          "JUDGE-SOURCE-AUTHORITY-001": "texsys_datacenter.judge_adapter"
+        }
+      },
+      "review_scope": "显式美术几何在碰撞和承载计算前剔除，来源不明时保留未决。兼容告警、严格拒绝与锁完整性分别复核。"
     },
     {
       "id": "INV-CTL-005",
@@ -953,17 +1093,13 @@
         "stricter_than_code": "将 IST 关键故障场景覆盖率量化为强制可执行门禁，并将仿真预测包络与现场调试实测误差口径统一封存进不可变 .txdeck 证据包。",
         "more_flexible_than_code": "允许结合高保真硬件在环（HIL）与数字孪生预演优化现场高风险断电测试频次，只要所有关键物理失效路径均完成实证闭环并经责任主体签核确认。"
       },
-      "rule_ids": [
-        "IST-COVERAGE-002",
-        "SIGNOFF-MULTI",
-        "TRUST-EXTERNAL-ATTESTATION-001",
-        "BREP-PROVENANCE-MISMATCH"
-      ],
+      "rule_ids": ["IST-COVERAGE-002"],
       "solver_mapping": {
-        "package": "src/texsys",
-        "module": "texsys.signoff",
+        "package": "domain-rc",
+        "module": "texsys_domain_rc.signoff_checks",
         "tier": "L0"
-      }
+      },
+      "review_scope": "覆盖矩阵仅核对声明的必测单元。仍需独立见证记录与具名责任人签核。"
     }
   ]
 }

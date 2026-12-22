@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "scope": "双柜设计态控制研究，维持原案接受约束",
+  "parents": {
+    "VIRTUAL": ["D16"],
+    "IST": ["F06"]
+  },
+  "items": [
+    {
+      "id": "C31",
+      "volume": 7,
+      "title": "可执行运行顺序与转换表",
+      "owner": "自控",
+      "recipient": "暖通及调试",
+      "sources": ["sequence", "soo", "transitions"],
+      "depends": ["IO"]
+    },
+    {
+      "id": "C32",
+      "volume": 7,
+      "title": "联锁矩阵和点位绑定",
+      "owner": "自控",
+      "recipient": "调试",
+      "sources": ["interlocks", "signals"],
+      "depends": ["C31"]
+    },
+    {
+      "id": "E10",
+      "volume": 11,
+      "title": "冻结的研究工况、观察窗口与测点判据",
+      "owner": "研究复核方",
+      "recipient": "验证及调试",
+      "sources": ["basis", "coverage"],
+      "depends": []
+    },
+    {
+      "id": "D16",
+      "volume": 6,
+      "title": "供电、管网与执行器联合轨迹及未决项",
+      "owner": "仿真",
+      "recipient": "设计总工",
+      "sources": ["plant", "series", "verdict"],
+      "depends": ["C31", "C32", "E10", "REPORT"]
+    },
+    {
+      "id": "F06",
+      "volume": 11,
+      "title": "IST 研究脚本及空白见证栏",
+      "owner": "调试",
+      "recipient": "项目责任人",
+      "sources": ["script", "witness"],
+      "depends": ["E10", "C32", "D16"]
+    }
+  ],
+  "note": "原 IST 项保留现场义务，F08 引用该项，不另计。研究生成的运行顺序、轨迹和试验草案不能填补外部证据。"
+}

@@ -1,0 +1,132 @@
+{
+  "engines": {
+    "capacity": "sha256:f01d82c8dab2d969d406a77843032cbfc230c18108c7e02d6d1d315d2fe1a810",
+    "intake": "sha256:ddebd960b0b6919ee2966d36d75a2497299bf0ebd2a4017f3a87648bc035ecc2"
+  },
+  "format": "texsys.thermal.baseline/1",
+  "pool": "sha256:1b05d60701692f1fe54513e04465c95d5676c6a0f53056ee2f7d6434032cc7d8",
+  "program": "sha256:72085d9dde5fc82ddf347bd57d67ffd8e7de0d75e8f12d43cd3e6c0724dbd4ff",
+  "records": {
+    "z22797095-01": {
+      "capacity": {
+        "elapsed_ms": 11.5605,
+        "result": {
+          "admission": {
+            "indeterminate": 1
+          },
+          "cached": 0,
+          "classes": 0,
+          "content": "sha256:ea2a33228995ac235a96936715be7bce26577986e0e59a2dbd15fbce95d5317f",
+          "distinct": 1,
+          "documents": 1,
+          "eligible": 0,
+          "engine": "sha256:f01d82c8dab2d969d406a77843032cbfc230c18108c7e02d6d1d315d2fe1a810",
+          "facts": 0,
+          "families": {},
+          "files": 1,
+          "format": "texsys.capacity.generator/1",
+          "product_releases": 0,
+          "read": 0,
+          "reused": 0,
+          "total_ms": 10.98596,
+          "variants": 0
+        },
+        "status": "indeterminate"
+      },
+      "intake": {
+        "elapsed_ms": 8.45575,
+        "result": {
+          "admission": {
+            "indeterminate": 1
+          },
+          "cached": 0,
+          "classes": 0,
+          "content": "sha256:947035a21a63d5cc7ffb97a2928499c04ba070bbf4a9c2c8c9e2962c1548ea90",
+          "documents": 1,
+          "elapsed_ms": 7.74521,
+          "eligible": 0,
+          "eligible_entries": 0,
+          "engine": "sha256:ddebd960b0b6919ee2966d36d75a2497299bf0ebd2a4017f3a87648bc035ecc2",
+          "family_instances": {},
+          "files": 1,
+          "format": "texsys.environment.intake/1",
+          "harbor": true,
+          "materials": 1,
+          "observed": 0,
+          "product_releases": 0,
+          "recognized": 0,
+          "tracks": {},
+          "variants": 0
+        },
+        "status": "indeterminate"
+      },
+      "source": {
+        "group": "z22797095",
+        "path": "z22797095/PSNC.tar.xz",
+        "seal": "sha256:b5312e943b56cb5e03de3f7bcab7911307524c8049a87a844e6bff14ccd3ad3e",
+        "size": 17664
+      }
+    },
+    "z22797095-02": {
+      "capacity": {
+        "elapsed_ms": 11.91271,
+        "result": {
+          "admission": {
+            "indeterminate": 1
+          },
+          "cached": 0,
+          "classes": 0,
+          "content": "sha256:ce040435a6c2aede72a8065874348d6448dd83f6bd1cd23c7d72ff5f6b8caca2",
+          "distinct": 1,
+          "documents": 1,
+          "eligible": 0,
+          "engine": "sha256:f01d82c8dab2d969d406a77843032cbfc230c18108c7e02d6d1d315d2fe1a810",
+          "facts": 0,
+          "families": {},
+          "files": 1,
+          "format": "texsys.capacity.generator/1",
+          "product_releases": 0,
+          "read": 0,
+          "reused": 0,
+          "total_ms": 11.30204,
+          "variants": 0
+        },
+        "status": "indeterminate"
+      },
+      "intake": {
+        "elapsed_ms": 9.153,
+        "result": {
+          "admission": {
+            "indeterminate": 1
+          },
+          "cached": 0,
+          "classes": 0,
+          "content": "sha256:6624e075eb26e47fdb21399508f399cab074534cc49ff0ca825d6eba0ae0b82b",
+          "documents": 1,
+          "elapsed_ms": 8.42708,
+          "eligible": 0,
+          "eligible_entries": 0,
+          "engine": "sha256:ddebd960b0b6919ee2966d36d75a2497299bf0ebd2a4017f3a87648bc035ecc2",
+          "family_instances": {},
+          "files": 1,
+          "format": "texsys.environment.intake/1",
+          "harbor": true,
+          "materials": 1,
+          "observed": 0,
+          "product_releases": 0,
+          "recognized": 0,
+          "tracks": {},
+          "variants": 0
+        },
+        "status": "indeterminate"
+      },
+      "source": {
+        "group": "z22797095",
+        "path": "z22797095/AAU.tar.xz",
+        "seal": "sha256:4d1b502bbbc8e0e9e9636cf18c48650691c5c8c9c1e86346d21ae0b0140b8af4",
+        "size": 497812
+      }
+    }
+  },
+  "split": "superseded"
+}

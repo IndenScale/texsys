@@ -23,6 +23,7 @@ from texsys.dependencies import lock_project
 from texsys.evidence import canonical_digest, file_digest, write_json
 from texsys.project import ProjectError, inspect_project
 from texsys.snapshots import input_records
+from texsys.targets import is_public_output
 
 
 def _safe(root, relative):
@@ -133,7 +134,8 @@ def _portable_source_entry(file: Path, texsys_dir: Path, fallback_module: str = 
 
 def toolchain(packages, definitions):
   texsys_dir = Path(__file__).parent.resolve()
-  discovered: dict[Path, str] = {path.resolve(): "texsys" for path in texsys_dir.rglob("*.py")}
+  roots = {texsys_dir: "texsys"}
+  discovered: dict[Path, str] = {}
   for owner in [*(type(package) for package in packages), *(item.builder for item in definitions),
                 *(item.input_patterns for item in definitions if callable(item.input_patterns)),
                 *(item.cache for item in definitions if callable(item.cache))]:
@@ -141,18 +143,16 @@ def toolchain(packages, definitions):
       file = Path(inspect.getfile(owner)).resolve()
     except (OSError, TypeError):
       continue
-    mod_hint = getattr(owner, "__module__", "") or ""
-    if file.name == "__init__.py":
-      pkg_root = _top_package_root(file) or file.parent
-      for sub in pkg_root.rglob("*.py"):
-        discovered.setdefault(sub.resolve(), pkg_root.name)
+    pkg_root = _top_package_root(file)
+    if pkg_root is not None:
+      roots.setdefault(pkg_root, pkg_root.name)
     else:
-      pkg_root = _top_package_root(file)
-      if pkg_root is not None:
-        for sub in pkg_root.rglob("*.py"):
-          discovered.setdefault(sub.resolve(), pkg_root.name)
-      else:
-        discovered.setdefault(file, mod_hint)
+      discovered.setdefault(file, getattr(owner, "__module__", "") or "")
+  # A package may implement many targets, selectors and cache predicates.
+  # Rediscover files on every check, but traverse each package only once.
+  for directory, name in roots.items():
+    for sub in directory.rglob("*.py"):
+      discovered.setdefault(sub.resolve(), name)
   sources_by_key: dict[tuple[str, str], dict[str, str]] = {}
   loaded = getattr(sys, "_texsys_loaded_sources", {})
   for file in sorted(discovered):
@@ -248,16 +248,28 @@ def _prior_publication(root, build_root, run_id, path, digest):
 
 
 def _copy_verified(source, destination, digest):
-  data = source.read_bytes()
-  if "sha256:" + hashlib.sha256(data).hexdigest() != digest:
-    raise ProjectError(f"Build content changed while reading: {source.name}")
+  """Stream into private storage and discard the new file if verification fails."""
   destination.parent.mkdir(parents=True, exist_ok=True)
   if destination.exists():
+    with source.open("rb") as stream:
+      if "sha256:" + hashlib.file_digest(stream, "sha256").hexdigest() != digest:
+        raise ProjectError(f"Build content changed while reading: {source.name}")
     if file_digest(destination) != digest:
       raise ProjectError(f"Two build outputs conflict at: {destination.name}")
     return
-  with destination.open("xb") as stream:
-    stream.write(data)
+  checksum = hashlib.sha256()
+  with source.open("rb") as stream:
+    output = destination.open("xb")
+    try:
+      with output:
+        while chunk := stream.read(256 * 1024):
+          checksum.update(chunk)
+          output.write(chunk)
+      if "sha256:" + checksum.hexdigest() != digest:
+        raise ProjectError(f"Build content changed while reading: {source.name}")
+    except BaseException:
+      destination.unlink(missing_ok=True)
+      raise
 
 
 def snapshot(root, run_root, records, source_paths=None):
@@ -286,19 +298,14 @@ def restore_cache(root, build_root, stage, key):
       return None
     if entry["target"]["status"] not in {"pass", "fail", "indeterminate"}:
       return None
-    sources = []
     for record in entry["artifacts"]:
       destination = artifact_path(root, build_root, record["path"])
       if not record["complete"]:
-        return None
+        raise ProjectError("Cannot restore an incomplete artifact.")
       source = _safe(root, (directory / "files" / record["path"]).relative_to(root))
-      if file_digest(source) != record["digest"]:
-        return None
-      sources.append((source, stage / destination.relative_to(build_root), record["digest"]))
-    for source, destination, digest in sources:
-      _copy_verified(source, destination, digest)
+      _copy_verified(source, stage / destination.relative_to(build_root), record["digest"])
     return entry
-  except (OSError, ValueError, KeyError, TypeError, ProjectError):
+  except (OSError, ValueError, KeyError, TypeError, AttributeError, ProjectError):
     if stage.is_dir():
       shutil.rmtree(stage)
     return None
@@ -309,8 +316,7 @@ def artifact_path(root, build_root, relative):
   path = _safe(root, relative)
   if path == build_root or not path.is_relative_to(build_root):
     raise ProjectError(f"Artifact is outside the build directory: {relative}")
-  parts = path.relative_to(build_root).parts
-  if parts[0].casefold() in {"runs", "dependencies", "studio", "build.json"} or any(part.startswith(".") for part in parts):
+  if not is_public_output(path.relative_to(build_root)):
     raise ProjectError(f"Artifact overlaps private build storage: {relative}")
   return path
 

@@ -1,0 +1,2569 @@
+{
+  "cold": true,
+  "engine": "sha256:a662fbbcadf163e68020cf88f4710e937de4b1ab265813fd62e16f00b1880af0",
+  "format": "texsys.architecture.joint/2",
+  "groups": {
+    "A2b6e5e7cf157c1d3e3b1": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 10,
+      "blocked": {
+        "core_cable_mismatch": 1
+      },
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "ms": {
+            "audit_ms": 5.36912,
+            "compile_ms": 0.02488,
+            "observation_ms": 0.27854,
+            "solution_ms": 37.15762,
+            "total_ms": 42.84117
+          },
+          "representative": "d312bda0721cc8335f79a-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D5C2E2E9007EE4F08CCBB",
+          "task": "d5c2e2e9007ee4f08ccbb-corridor"
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "ms": {
+            "audit_ms": 4.66467,
+            "compile_ms": 0.02471,
+            "observation_ms": 0.27088,
+            "solution_ms": 43.43158,
+            "total_ms": 48.40179
+          },
+          "representative": "d023ad8285ea813ec8250-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D78CBF00159659D125BA9",
+          "task": "d78cbf00159659d125ba9-corridor"
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "ms": {
+            "audit_ms": 4.09646,
+            "compile_ms": 0.03308,
+            "observation_ms": 0.33929,
+            "solution_ms": 40.41921,
+            "total_ms": 44.90192
+          },
+          "representative": "d0df6dda910511a735b29-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DCFA7A4B15DD6C33B8693",
+          "task": "dcfa7a4b15dd6c33b8693-corridor"
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "ms": {
+            "audit_ms": 4.76458,
+            "compile_ms": 0.02504,
+            "observation_ms": 0.278,
+            "solution_ms": 45.86858,
+            "total_ms": 50.95179
+          },
+          "representative": "d3c5cc452ccfb584692f5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DFC7EDEF6B1026A77177D",
+          "task": "dfc7edef6b1026a77177d-corridor"
+        }
+      },
+      "evidence": "sha256:0596dfcd4f0e9ed830fa08474a1eb01c0108ddc3457301c217483fd695e0cbde",
+      "gained": [],
+      "lost": [],
+      "ms": 172.2485,
+      "prior": "pass",
+      "reason": null,
+      "retained": 4,
+      "status": "pass",
+      "wanted": 10
+    },
+    "A4a50ef86d71f3ddb6ffe": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 1,
+      "blocked": {},
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4/page/19/table/1",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "ms": {
+            "audit_ms": 5.67525,
+            "compile_ms": 0.03646,
+            "observation_ms": 0.35362,
+            "solution_ms": 37.99554,
+            "total_ms": 44.07829
+          },
+          "representative": "d312bda0721cc8335f79a-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D63170867C5394A0B04E2",
+          "task": "d63170867c5394a0b04e2-corridor"
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4/page/19/table/1",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "ms": {
+            "audit_ms": 4.31742,
+            "compile_ms": 0.02558,
+            "observation_ms": 0.28787,
+            "solution_ms": 41.05725,
+            "total_ms": 45.69958
+          },
+          "representative": "d023ad8285ea813ec8250-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DD767888090E88C097980",
+          "task": "dd767888090e88c097980-corridor"
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4/page/19/table/1",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "ms": {
+            "audit_ms": 4.80842,
+            "compile_ms": 0.02354,
+            "observation_ms": 0.24617,
+            "solution_ms": 41.17896,
+            "total_ms": 46.27083
+          },
+          "representative": "d0df6dda910511a735b29-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D3F856FDDDEB2E61F6DE8",
+          "task": "d3f856fdddeb2e61f6de8-corridor"
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4/page/19/table/1",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "ms": {
+            "audit_ms": 5.86496,
+            "compile_ms": 0.02279,
+            "observation_ms": 0.25125,
+            "solution_ms": 46.35387,
+            "total_ms": 52.50596
+          },
+          "representative": "d3c5cc452ccfb584692f5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D9B5D40EB7955BE2DEFE8",
+          "task": "d9b5d40eb7955be2defe8-corridor"
+        }
+      },
+      "evidence": "sha256:6bd4cb135d111a68fe52dd1ffdb1caeafca5cefd92995414f35cd40b81cd4922",
+      "gained": [],
+      "lost": [],
+      "ms": 316.53092,
+      "prior": "pass",
+      "reason": null,
+      "retained": 4,
+      "status": "pass",
+      "wanted": 1
+    },
+    "A907937d16f295434dddb": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 9,
+      "blocked": {},
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404/table/1",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "ms": {
+            "audit_ms": 5.63929,
+            "compile_ms": 0.02592,
+            "observation_ms": 0.29679,
+            "solution_ms": 37.65542,
+            "total_ms": 43.62717
+          },
+          "representative": "d312bda0721cc8335f79a-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D91822EFC67302D58FA0C",
+          "task": "d91822efc67302d58fa0c-corridor"
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404/table/1",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "ms": {
+            "audit_ms": 4.88096,
+            "compile_ms": 0.03408,
+            "observation_ms": 0.28058,
+            "solution_ms": 71.28929,
+            "total_ms": 76.49667
+          },
+          "representative": "d023ad8285ea813ec8250-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D023AD8285EA813EC8250",
+          "task": "d023ad8285ea813ec8250-corridor"
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404/table/1",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "ms": {
+            "audit_ms": 4.77221,
+            "compile_ms": 0.01913,
+            "observation_ms": 0.25879,
+            "solution_ms": 66.806,
+            "total_ms": 71.86925
+          },
+          "representative": "d0df6dda910511a735b29-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D0DF6DDA910511A735B29",
+          "task": "d0df6dda910511a735b29-corridor"
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404/table/1",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "ms": {
+            "audit_ms": 4.89258,
+            "compile_ms": 0.02471,
+            "observation_ms": 0.2485,
+            "solution_ms": 45.22704,
+            "total_ms": 50.40854
+          },
+          "representative": "d3c5cc452ccfb584692f5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DFC66D84E374271D87161",
+          "task": "dfc66d84e374271d87161-corridor"
+        }
+      },
+      "evidence": "sha256:9c1af7a35111027a1e066ae37c39c4fe5c1400f24a37ca36a8611e88728d0422",
+      "gained": [],
+      "lost": [],
+      "ms": 169.31312,
+      "prior": "pass",
+      "reason": null,
+      "retained": 4,
+      "status": "pass",
+      "wanted": 9
+    },
+    "A99008475c2deedb2c896": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 40,
+      "blocked": {},
+      "claims": {},
+      "evidence": "sha256:4336f00ebff11a15a123c62d4cc1be4221dc7c382b224471ba1850edf010fad2",
+      "gained": [],
+      "lost": [],
+      "ms": 549.16217,
+      "prior": "indeterminate",
+      "reason": "no_supported_network_table",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 40
+    },
+    "Aae992709dc1cb373e62c": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 1,
+      "blocked": {},
+      "claims": {},
+      "evidence": "sha256:e81333949fc3053db15d0a65cdbc7bc4202be59abdbb6ea3fe8e8aaded83b6e7",
+      "gained": [],
+      "lost": [],
+      "ms": 81.33992,
+      "prior": "indeterminate",
+      "reason": "no_supported_network_table",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 1
+    },
+    "Ac7c46ff78b36dff232a9": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 7,
+      "blocked": {},
+      "claims": {},
+      "evidence": "sha256:95a5bb469b4aeac0675d549c22200d3e2c4f99becaf0e047dc1ad422b6f85951",
+      "gained": [],
+      "lost": [],
+      "ms": 96.50983,
+      "prior": "indeterminate",
+      "reason": "no_supported_network_table",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 7
+    },
+    "Acde3057263802ec9afc9": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {
+          "sha256:86274e079cade5850532b5186c7c00b8789f5e101ab0c48ca3d96c004869a8cd/table/0": {
+            "location": "table/0",
+            "reason": "unclear_compute_item"
+          }
+        },
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 10,
+      "blocked": {},
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "ms": {
+            "audit_ms": 4.31283,
+            "compile_ms": 0.04079,
+            "observation_ms": 0.464,
+            "solution_ms": 62.35783,
+            "total_ms": 67.18804
+          },
+          "representative": "d312bda0721cc8335f79a-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D312BDA0721CC8335F79A",
+          "task": "d312bda0721cc8335f79a-corridor"
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "ms": {
+            "audit_ms": 4.96571,
+            "compile_ms": 0.04079,
+            "observation_ms": 0.67792,
+            "solution_ms": 41.02779,
+            "total_ms": 46.7255
+          },
+          "representative": "d023ad8285ea813ec8250-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D550E42CC221DF34197AE",
+          "task": "d550e42cc221df34197ae-corridor"
+        },
+        "case-2479db8493dbc10d3396d211": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                512
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 512,
+              "leaves": 16,
+              "nodes": 64,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:1f76b4deb287655cbc0f00e08f7dbb107b64982994a32fa46ea6d8f2e623a371",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e47daccd7257fab31e18558514f1eb9eae5208479c65589299e93067c6e94da8",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17604
+              },
+              "mass_only": {
+                "choice": "sha256:e47daccd7257fab31e18558514f1eb9eae5208479c65589299e93067c6e94da8",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17604
+              },
+              "nominal": {
+                "choice": "sha256:e47daccd7257fab31e18558514f1eb9eae5208479c65589299e93067c6e94da8",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17604
+              },
+              "normal_only": {
+                "choice": "sha256:a09bca1e8b6a026accc1e012dd5879214d480906516314c9742bd5ab77b50104",
+                "rejected": true,
+                "underpriced": 2856,
+                "value": 14748
+              }
+            },
+            "alternative": 170886,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17604
+          },
+          "ms": {
+            "audit_ms": 4.45008,
+            "compile_ms": 0.02904,
+            "observation_ms": 0.283,
+            "solution_ms": 67.57417,
+            "total_ms": 72.34779
+          },
+          "representative": "da9ab7a4e99dec77ad956-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DA9AB7A4E99DEC77AD956",
+          "task": "da9ab7a4e99dec77ad956-corridor"
+        },
+        "case-50b4ec22b8090e039670a333": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                16384
+              ],
+              [
+                "leaf_spine",
+                16384
+              ],
+              [
+                "spine_core",
+                16384
+              ]
+            ],
+            "scale": {
+              "cores": 256,
+              "gpus": 16384,
+              "leaves": 512,
+              "nodes": 2048,
+              "spines": 512,
+              "units": 64
+            }
+          },
+          "form": "sha256:2ed30c824810d9671135699b88d726282d2e020a3bd01c86354a78077a42ced5",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              5
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:008d3ff2abd0fae62c827fbd9b58a060d450acf53ebac4ce8c2e56ed1bc85e56",
+                "rejected": true,
+                "underpriced": 26208,
+                "value": 756864
+              },
+              "mass_only": {
+                "choice": "sha256:2475a87f9d739f07d745325c0c663863d922e61ff30296cb1f6701fca7d78074",
+                "rejected": true,
+                "underpriced": 2880,
+                "value": 780192
+              },
+              "nominal": {
+                "choice": "sha256:2475a87f9d739f07d745325c0c663863d922e61ff30296cb1f6701fca7d78074",
+                "rejected": true,
+                "underpriced": 2880,
+                "value": 780192
+              },
+              "normal_only": {
+                "choice": "sha256:e8eaa2314bd15919dfb38df6f4d79333510cb0e764e100fd6f71d196629c3d04",
+                "rejected": true,
+                "underpriced": 0,
+                "value": 783072
+              }
+            },
+            "alternative": 892809,
+            "choices": 15625,
+            "feasible": 50,
+            "optimal": 1,
+            "value": 783072
+          },
+          "ms": {
+            "audit_ms": 8.91417,
+            "compile_ms": 0.02208,
+            "observation_ms": 0.29479,
+            "solution_ms": 57.53304,
+            "total_ms": 66.77479
+          },
+          "representative": "d77845fdf34cb8b071894-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D77845FDF34CB8B071894",
+          "task": "d77845fdf34cb8b071894-corridor"
+        },
+        "case-547a66d108587a7bc14fdce4": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                1024
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1024,
+              "leaves": 32,
+              "nodes": 128,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:00a5af548948db2810e137e4fbca04947bb1a6c1e85ed26c5e73d41fb41b4bd8",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "mass_only": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "nominal": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "normal_only": {
+                "choice": "sha256:d4620cbd9ea7bee27a16f8ad8ae6797649e41e32bf7319c3045cc95c30fc43ee",
+                "rejected": true,
+                "underpriced": 4287,
+                "value": 28896
+              }
+            },
+            "alternative": 186246,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33183
+          },
+          "ms": {
+            "audit_ms": 5.5115,
+            "compile_ms": 0.03154,
+            "observation_ms": 0.35779,
+            "solution_ms": 44.4725,
+            "total_ms": 50.38612
+          },
+          "representative": "d4fc755d537e3094e2fcc-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DA898D9607416AE624181",
+          "task": "da898d9607416ae624181-corridor"
+        },
+        "case-6615ad3ed3c14e51417ed068": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                8192
+              ],
+              [
+                "leaf_spine",
+                8192
+              ],
+              [
+                "spine_core",
+                8192
+              ]
+            ],
+            "scale": {
+              "cores": 128,
+              "gpus": 8192,
+              "leaves": 256,
+              "nodes": 1024,
+              "spines": 256,
+              "units": 32
+            }
+          },
+          "form": "sha256:675bffc827eec5eb7aa067ad1f1605c6d7105721e3e63d0fd57ad01547ac5b2a",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              4
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e40d61f18bc4a2268f90a3a720f9bfd02a6491a0bbd7afb9dc057f1d24c7c8a6",
+                "rejected": true,
+                "underpriced": 13104,
+                "value": 378432
+              },
+              "mass_only": {
+                "choice": "sha256:04901b2344b2a963c0bdfa04ca61cefd7b213394dfae55c28d2c8d6e775983ed",
+                "rejected": true,
+                "underpriced": 1440,
+                "value": 390096
+              },
+              "nominal": {
+                "choice": "sha256:f0c39ba1f8bce602285b3e93dd77ed95accaa7613a765116464168a2d5a5ccea",
+                "rejected": true,
+                "underpriced": 1440,
+                "value": 390096
+              },
+              "normal_only": {
+                "choice": "sha256:5aed2464502a919d7314e154e583f0974d7322dda4640bf13486620ff9d354a7",
+                "rejected": true,
+                "underpriced": 45336,
+                "value": 346200
+              }
+            },
+            "alternative": 524169,
+            "choices": 15625,
+            "feasible": 764,
+            "optimal": 1,
+            "value": 391536
+          },
+          "ms": {
+            "audit_ms": 5.3285,
+            "compile_ms": 0.02658,
+            "observation_ms": 0.32492,
+            "solution_ms": 60.78463,
+            "total_ms": 66.48121
+          },
+          "representative": "d5de5504f785beba3af28-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DB24FD6CA46A32EC7C9D2",
+          "task": "db24fd6ca46a32ec7c9d2-corridor"
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "ms": {
+            "audit_ms": 4.87792,
+            "compile_ms": 0.02175,
+            "observation_ms": 0.30521,
+            "solution_ms": 39.98171,
+            "total_ms": 45.19742
+          },
+          "representative": "d0df6dda910511a735b29-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D8AA7E14885BD77F20D98",
+          "task": "d8aa7e14885bd77f20d98-corridor"
+        },
+        "case-af4dc1921ddd6d7134f85606": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                2048
+              ],
+              [
+                "leaf_spine",
+                2048
+              ]
+            ],
+            "scale": {
+              "gpus": 2048,
+              "leaves": 64,
+              "nodes": 256,
+              "spines": 32,
+              "units": 8
+            }
+          },
+          "form": "sha256:044a5de4ea9d10d63abcd6f129b0bb10c6b195610886798ae211c43b1dcad094",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "mass_only": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "nominal": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "normal_only": {
+                "choice": "sha256:a6c303bfe01b93ce39820a7da65d6fe1f12f56f94d1b42fc00f4c3ef3bab667d",
+                "rejected": true,
+                "underpriced": 7224,
+                "value": 57792
+              }
+            },
+            "alternative": 216966,
+            "choices": 15625,
+            "feasible": 10870,
+            "optimal": 1,
+            "value": 65016
+          },
+          "ms": {
+            "audit_ms": 4.53629,
+            "compile_ms": 0.03454,
+            "observation_ms": 0.40979,
+            "solution_ms": 49.06675,
+            "total_ms": 54.06367
+          },
+          "representative": "d5ea471f1cf6d832eb337-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D74E04AF18F13360E0994",
+          "task": "d74e04af18f13360e0994-corridor"
+        },
+        "case-b4478893979dcfb57292b8cf": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                4096
+              ],
+              [
+                "leaf_spine",
+                4096
+              ],
+              [
+                "spine_core",
+                4096
+              ]
+            ],
+            "scale": {
+              "cores": 64,
+              "gpus": 4096,
+              "leaves": 128,
+              "nodes": 512,
+              "spines": 128,
+              "units": 16
+            }
+          },
+          "form": "sha256:9eaf77a5558cf12b5b395d516c3e7f60fd3c4f78a45284480aff8861423f90b7",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:b142e0581bc2f69062c2860102783277b7312fabd951aeaafd1717a8585da174",
+                "rejected": true,
+                "underpriced": 6840,
+                "value": 189216
+              },
+              "mass_only": {
+                "choice": "sha256:51680967ff73c0305b068ce2c10fb62ccffe294ab9f1d8adbce236f6f89f0de6",
+                "rejected": true,
+                "underpriced": 1008,
+                "value": 195048
+              },
+              "nominal": {
+                "choice": "sha256:77fdd19abffdd1badf83a1478b0f6914531be714020d4aa640b8b31a533fecaa",
+                "rejected": true,
+                "underpriced": 1008,
+                "value": 195048
+              },
+              "normal_only": {
+                "choice": "sha256:acf8187c322ecc18ce66443b13fa0de3726acba08cccfa2fe6d68c7c813e1cd6",
+                "rejected": true,
+                "underpriced": 22716,
+                "value": 173340
+              }
+            },
+            "alternative": 339849,
+            "choices": 15625,
+            "feasible": 3297,
+            "optimal": 1,
+            "value": 196056
+          },
+          "ms": {
+            "audit_ms": 6.21008,
+            "compile_ms": 0.03171,
+            "observation_ms": 0.48983,
+            "solution_ms": 58.69721,
+            "total_ms": 65.44462
+          },
+          "representative": "d21fd0baf5831ba42f4d1-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DA0ADC036943179444380",
+          "task": "da0adc036943179444380-corridor"
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "ms": {
+            "audit_ms": 4.87292,
+            "compile_ms": 0.0205,
+            "observation_ms": 0.24888,
+            "solution_ms": 71.44083,
+            "total_ms": 76.59729
+          },
+          "representative": "d3c5cc452ccfb584692f5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D3C5CC452CCFB584692F5",
+          "task": "d3c5cc452ccfb584692f5-corridor"
+        }
+      },
+      "evidence": "sha256:20d1427ec028f7fcb9233fbb2f632de79fe093e8ee721a32c67ac1022337e39c",
+      "gained": [],
+      "lost": [],
+      "ms": 120.37475,
+      "prior": "pass",
+      "reason": null,
+      "retained": 10,
+      "status": "pass",
+      "wanted": 10
+    },
+    "Ad4ccc63819ce534dded7": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 10,
+      "blocked": {},
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "ms": {
+            "audit_ms": 4.49229,
+            "compile_ms": 0.02592,
+            "observation_ms": 0.26333,
+            "solution_ms": 37.23696,
+            "total_ms": 42.03092
+          },
+          "representative": "d312bda0721cc8335f79a-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DBFAA21C06DBDB48121E1",
+          "task": "dbfaa21c06dbdb48121e1-corridor"
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "ms": {
+            "audit_ms": 4.81954,
+            "compile_ms": 0.03671,
+            "observation_ms": 0.28425,
+            "solution_ms": 42.62912,
+            "total_ms": 47.79071
+          },
+          "representative": "d023ad8285ea813ec8250-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D9D3F1B704647BC0C637C",
+          "task": "d9d3f1b704647bc0c637c-corridor"
+        },
+        "case-50b4ec22b8090e039670a333": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                16384
+              ],
+              [
+                "leaf_spine",
+                16384
+              ],
+              [
+                "spine_core",
+                16384
+              ]
+            ],
+            "scale": {
+              "cores": 256,
+              "gpus": 16384,
+              "leaves": 512,
+              "nodes": 2048,
+              "spines": 512,
+              "units": 64
+            }
+          },
+          "form": "sha256:2ed30c824810d9671135699b88d726282d2e020a3bd01c86354a78077a42ced5",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              4
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:008d3ff2abd0fae62c827fbd9b58a060d450acf53ebac4ce8c2e56ed1bc85e56",
+                "rejected": true,
+                "underpriced": 26208,
+                "value": 756864
+              },
+              "mass_only": {
+                "choice": "sha256:2475a87f9d739f07d745325c0c663863d922e61ff30296cb1f6701fca7d78074",
+                "rejected": true,
+                "underpriced": 2880,
+                "value": 780192
+              },
+              "nominal": {
+                "choice": "sha256:2475a87f9d739f07d745325c0c663863d922e61ff30296cb1f6701fca7d78074",
+                "rejected": true,
+                "underpriced": 2880,
+                "value": 780192
+              },
+              "normal_only": {
+                "choice": "sha256:e8eaa2314bd15919dfb38df6f4d79333510cb0e764e100fd6f71d196629c3d04",
+                "rejected": true,
+                "underpriced": 0,
+                "value": 783072
+              }
+            },
+            "alternative": 892809,
+            "choices": 15625,
+            "feasible": 50,
+            "optimal": 1,
+            "value": 783072
+          },
+          "ms": {
+            "audit_ms": 5.3125,
+            "compile_ms": 0.02438,
+            "observation_ms": 0.25917,
+            "solution_ms": 47.09254,
+            "total_ms": 52.70254
+          },
+          "representative": "d77845fdf34cb8b071894-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DFE7B13E2D4CF2F7126F6",
+          "task": "dfe7b13e2d4cf2f7126f6-corridor"
+        },
+        "case-547a66d108587a7bc14fdce4": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                1024
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1024,
+              "leaves": 32,
+              "nodes": 128,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:00a5af548948db2810e137e4fbca04947bb1a6c1e85ed26c5e73d41fb41b4bd8",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "mass_only": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "nominal": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "normal_only": {
+                "choice": "sha256:d4620cbd9ea7bee27a16f8ad8ae6797649e41e32bf7319c3045cc95c30fc43ee",
+                "rejected": true,
+                "underpriced": 4287,
+                "value": 28896
+              }
+            },
+            "alternative": 186246,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33183
+          },
+          "ms": {
+            "audit_ms": 5.71737,
+            "compile_ms": 0.02308,
+            "observation_ms": 0.30158,
+            "solution_ms": 69.43338,
+            "total_ms": 75.48763
+          },
+          "representative": "d4fc755d537e3094e2fcc-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D4FC755D537E3094E2FCC",
+          "task": "d4fc755d537e3094e2fcc-corridor"
+        },
+        "case-6615ad3ed3c14e51417ed068": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                8192
+              ],
+              [
+                "leaf_spine",
+                8192
+              ],
+              [
+                "spine_core",
+                8192
+              ]
+            ],
+            "scale": {
+              "cores": 128,
+              "gpus": 8192,
+              "leaves": 256,
+              "nodes": 1024,
+              "spines": 256,
+              "units": 32
+            }
+          },
+          "form": "sha256:675bffc827eec5eb7aa067ad1f1605c6d7105721e3e63d0fd57ad01547ac5b2a",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e40d61f18bc4a2268f90a3a720f9bfd02a6491a0bbd7afb9dc057f1d24c7c8a6",
+                "rejected": true,
+                "underpriced": 13104,
+                "value": 378432
+              },
+              "mass_only": {
+                "choice": "sha256:04901b2344b2a963c0bdfa04ca61cefd7b213394dfae55c28d2c8d6e775983ed",
+                "rejected": true,
+                "underpriced": 1440,
+                "value": 390096
+              },
+              "nominal": {
+                "choice": "sha256:f0c39ba1f8bce602285b3e93dd77ed95accaa7613a765116464168a2d5a5ccea",
+                "rejected": true,
+                "underpriced": 1440,
+                "value": 390096
+              },
+              "normal_only": {
+                "choice": "sha256:5aed2464502a919d7314e154e583f0974d7322dda4640bf13486620ff9d354a7",
+                "rejected": true,
+                "underpriced": 45336,
+                "value": 346200
+              }
+            },
+            "alternative": 524169,
+            "choices": 15625,
+            "feasible": 764,
+            "optimal": 1,
+            "value": 391536
+          },
+          "ms": {
+            "audit_ms": 5.80867,
+            "compile_ms": 0.02729,
+            "observation_ms": 0.31192,
+            "solution_ms": 73.05338,
+            "total_ms": 79.21929
+          },
+          "representative": "d5de5504f785beba3af28-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D5DE5504F785BEBA3AF28",
+          "task": "d5de5504f785beba3af28-corridor"
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "ms": {
+            "audit_ms": 4.42087,
+            "compile_ms": 0.023,
+            "observation_ms": 0.27904,
+            "solution_ms": 41.43817,
+            "total_ms": 46.17013
+          },
+          "representative": "d0df6dda910511a735b29-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D1CCAA1D55329D240547B",
+          "task": "d1ccaa1d55329d240547b-corridor"
+        },
+        "case-af4dc1921ddd6d7134f85606": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                2048
+              ],
+              [
+                "leaf_spine",
+                2048
+              ]
+            ],
+            "scale": {
+              "gpus": 2048,
+              "leaves": 64,
+              "nodes": 256,
+              "spines": 32,
+              "units": 8
+            }
+          },
+          "form": "sha256:044a5de4ea9d10d63abcd6f129b0bb10c6b195610886798ae211c43b1dcad094",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "mass_only": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "nominal": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "normal_only": {
+                "choice": "sha256:a6c303bfe01b93ce39820a7da65d6fe1f12f56f94d1b42fc00f4c3ef3bab667d",
+                "rejected": true,
+                "underpriced": 7224,
+                "value": 57792
+              }
+            },
+            "alternative": 216966,
+            "choices": 15625,
+            "feasible": 10870,
+            "optimal": 1,
+            "value": 65016
+          },
+          "ms": {
+            "audit_ms": 4.67646,
+            "compile_ms": 0.04463,
+            "observation_ms": 0.33812,
+            "solution_ms": 70.40829,
+            "total_ms": 75.4865
+          },
+          "representative": "d5ea471f1cf6d832eb337-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D5EA471F1CF6D832EB337",
+          "task": "d5ea471f1cf6d832eb337-corridor"
+        },
+        "case-b4478893979dcfb57292b8cf": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                4096
+              ],
+              [
+                "leaf_spine",
+                4096
+              ],
+              [
+                "spine_core",
+                4096
+              ]
+            ],
+            "scale": {
+              "cores": 64,
+              "gpus": 4096,
+              "leaves": 128,
+              "nodes": 512,
+              "spines": 128,
+              "units": 16
+            }
+          },
+          "form": "sha256:9eaf77a5558cf12b5b395d516c3e7f60fd3c4f78a45284480aff8861423f90b7",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:b142e0581bc2f69062c2860102783277b7312fabd951aeaafd1717a8585da174",
+                "rejected": true,
+                "underpriced": 6840,
+                "value": 189216
+              },
+              "mass_only": {
+                "choice": "sha256:51680967ff73c0305b068ce2c10fb62ccffe294ab9f1d8adbce236f6f89f0de6",
+                "rejected": true,
+                "underpriced": 1008,
+                "value": 195048
+              },
+              "nominal": {
+                "choice": "sha256:77fdd19abffdd1badf83a1478b0f6914531be714020d4aa640b8b31a533fecaa",
+                "rejected": true,
+                "underpriced": 1008,
+                "value": 195048
+              },
+              "normal_only": {
+                "choice": "sha256:acf8187c322ecc18ce66443b13fa0de3726acba08cccfa2fe6d68c7c813e1cd6",
+                "rejected": true,
+                "underpriced": 22716,
+                "value": 173340
+              }
+            },
+            "alternative": 339849,
+            "choices": 15625,
+            "feasible": 3297,
+            "optimal": 1,
+            "value": 196056
+          },
+          "ms": {
+            "audit_ms": 5.91246,
+            "compile_ms": 0.02404,
+            "observation_ms": 0.26625,
+            "solution_ms": 70.46217,
+            "total_ms": 76.67842
+          },
+          "representative": "d21fd0baf5831ba42f4d1-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D21FD0BAF5831BA42F4D1",
+          "task": "d21fd0baf5831ba42f4d1-corridor"
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "ms": {
+            "audit_ms": 5.18158,
+            "compile_ms": 0.04621,
+            "observation_ms": 0.46187,
+            "solution_ms": 45.86633,
+            "total_ms": 51.57717
+          },
+          "representative": "d3c5cc452ccfb584692f5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D8B3AB1AF8AB023896F82",
+          "task": "d8b3ab1af8ab023896f82-corridor"
+        }
+      },
+      "evidence": "sha256:cbf2bc1f1b9d4796d49e54bbc7b0574afc4f2936b8d2f9fbed1d208a2eccf497",
+      "gained": [],
+      "lost": [],
+      "ms": 145.15137,
+      "prior": "pass",
+      "reason": null,
+      "retained": 9,
+      "status": "pass",
+      "wanted": 10
+    }
+  },
+  "human_seconds": null,
+  "ms": 3931.15542,
+  "original": "sha256:d61dca74ead698cc0d263d5e313f9ef0157098d8e5edcb56be3a6bfea4cbe7dd",
+  "pack_ms": 447.87617,
+  "phase": "dev",
+  "protocol": "sha256:0a4553692d6a2fd1536b34a828b4a7668805d91eeb6d98423cff7244cfa95530",
+  "receipt": "sha256:ac34d6b90f84aded92069dd4f2d81134c64ce30e7497a40334f649e5928490ac",
+  "seal": "sha256:244559032d922581af8afff5d6363cc8dbbb14016a3dcfdb4966c0a7bdabdfb2",
+  "summary": {
+    "available": 8,
+    "charts": {
+      "core_cable_mismatch": 1
+    },
+    "claims": 31,
+    "classes": 10,
+    "controls": 503,
+    "dedicated_admitted": 0,
+    "facts": 5,
+    "failures": {
+      "no_supported_network_table": 3
+    },
+    "files": 88,
+    "issued": 5,
+    "prior": 5,
+    "product_release": false,
+    "recalculation": {
+      "area_only": 3,
+      "mass_only": 5,
+      "nominal": 5,
+      "normal_only": 10
+    },
+    "registered": 8,
+    "reuse": 31,
+    "tasks": 31
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "admission": {
+    "indeterminate": 1,
+    "pass": 2
+  },
+  "blocked": {
+    "negative_Watts": 1
+  },
+  "classes": 2,
+  "decisions": {
+    "indeterminate": 1,
+    "pass": 2
+  },
+  "files": 3,
+  "format": "texsys.source.collection/1",
+  "projections": 2,
+  "sources": {
+    "P3dd7b6888d609f53bdc27066e0cf5e79": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1037,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S74c217b20a7631e269ea0c4a",
+          "form": "sha256:80db5ff0f4e2d4a96b9a974389c0741a34509750ee8e21ad12ad87de25ca0949",
+          "member": "sha256:a805efc0f8e9fdb7f32fa38d486e42db38b4fb434cf3d6b1e6f3a50e8259347c",
+          "seal": "sha256:00ab9da6470f4be77da8619455cb33349deaa1e9e4df2f50ac58d5bd507e02ff",
+          "stage": "verified",
+          "subject": "D2D9A0563117DAB9F26C5",
+          "task": "d2d9a0563117dab9f26c5-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:e4e7a6210d00452a3fb5465a190c0524f582facc4cfa51a8a6a9151e9055cb8c",
+      "status": "pass"
+    },
+    "P582331ad7a30f56ddcb18ca94d895a3e": {
+      "admission": "indeterminate",
+      "blocker": "negative_Watts",
+      "bytes": 2152,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:2ba53fe8ea63996acaf77ac3b6ce35d95b1cc795fc0c73a1376bc69583d83299",
+      "status": "indeterminate"
+    },
+    "Pf1f47e9dd68b4924628995483914d95d": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1361,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S1674dbc1ab802312bbca1d96",
+          "form": "sha256:865b8465f8d7eb6797b7f98e2f7bb708d7f8e17c36659be3d3ae51fb8da7c045",
+          "member": "sha256:7028159118066bd6f28d9bb74b18cce6b52735a4fdea63ab8d54706c8fae104b",
+          "seal": "sha256:4cd70c35a25d4768732bedc937cf8938b4f82f91ca250c915936f8e1640a2517",
+          "stage": "verified",
+          "subject": "DB5D7FB7B9C3DC4F5F976",
+          "task": "db5d7fb7b9c3dc4f5f976-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:38d3f2c6be47d6763c6c11dedd874cac0dd8046230701b78f2a3cb48278eb829",
+      "status": "pass"
+    }
+  },
+  "tasks": 2
+}

@@ -1,0 +1,307 @@
+{
+  "adapter": "sha256:f32aad502c67668a84fd36810cf8350a4d3d2ab77cc9c4d8291d6febad3107f4",
+  "format": "texsys.interchange.logging/1",
+  "notes": "sha256:6345cffb22f399362aed22fc108ac5bd9a9907ac7af54cf36ac272d32f9ad3e7",
+  "preflight": {
+    "dev/directbanks": {
+      "choices": 272,
+      "cli": [
+        {
+          "case": "initial",
+          "decision": "sha256:4d9e31667fffad8a634a3edc5b978bb3571b12ce474b3c6577261072525c2169",
+          "failed": [
+            "channels/max",
+            "local/A",
+            "local/B"
+          ],
+          "feedback": "sha256:c0876645c5637a29daacea2ca9e08e85b2be4f0e455d1de3cfaa973aac4660eb",
+          "quality": "sha256:eed5372843dcbaad930a07fcd38fbdaa5e8a93740e4b122962b2ec68b043eaaf",
+          "raw": "sha256:70e1fcbae5da18401d78087f99a7764ee51bbc96b6d4498a20de245e956a344d"
+        },
+        {
+          "case": "reference",
+          "decision": "sha256:ca69afce5456bba224fa4c64a8d6313c014d5c3d52b547b11a7d63a5b55a0bf2",
+          "failed": [],
+          "feedback": "sha256:c9658a0d0c070c22cd1c874fed45899669e1fb6b4b407f517dff03c0c28095e5",
+          "quality": "sha256:03200f516569c01e455e0dba2a5bddf7b0208e54db2208d9ab33c42b3bc4bcd0",
+          "raw": "sha256:54172cec83cf1a87c2d01e50b0f129dd9b5c29a66fa76acfd8d003eac58d46fb"
+        },
+        {
+          "case": "boolean",
+          "decision": "sha256:0a15d70bab0ef6e869750a4854dbbcaa1cf7069f495afa97087caabcf33b15b6",
+          "failed": [],
+          "feedback": "sha256:758d7c2699a37c0aea9094b6fd1f5ece26454731c279139cd3485ade7264c10a",
+          "quality": "sha256:b33f7433bf472f5b8af5cad9f5d6eabd1792822b63164ba242c0590c01181375",
+          "raw": "sha256:d0f8e21b324f2a41abc3b2eccd9aab1a405d66c5be17c3403271341f1c062436"
+        }
+      ],
+      "digest": "sha256:a9146f7dd8692c8c371becd77a8b58eb9244c60a8b194d8ea6e8750256e88eb1",
+      "observation": "sha256:a1b40603f754ced5d7d3ee6eea48a7cbc500b3f45004dd100f79a369918d9bf5",
+      "representatives": 17,
+      "statuses": {
+        "error": 17,
+        "fail": 170,
+        "indeterminate": 34,
+        "legacy_log_error": 34,
+        "pass": 51
+      }
+    },
+    "dev/racksteps": {
+      "choices": 265,
+      "cli": [
+        {
+          "case": "initial",
+          "decision": "sha256:f074585b6e236511f3a61737e4df6adb88182ef24bde8027319af9cfe71ae688",
+          "failed": [
+            "extension/count",
+            "initial/count",
+            "service/A1",
+            "service/A2",
+            "service/B1",
+            "service/B2",
+            "service/C1",
+            "service/C2"
+          ],
+          "feedback": "sha256:2c2532ac668410ccba307089ee13c8fddc88707ebd99b71a43aae10b49e3833f",
+          "quality": "sha256:24170f4d7ca852bed5e4805460e7b5f02639cacdb202d48bfa7e59e4555f8f85",
+          "raw": "sha256:7cf40d07a66c3449040da7f136cd388c0ee57c2851bedbc65572357ee0d2e5c8"
+        },
+        {
+          "case": "reference",
+          "decision": "sha256:342e7c0f021402360ef19d0e018e4d578c7ae423d0de23a885564901d03a4f17",
+          "failed": [],
+          "feedback": "sha256:240d63edb55eb1c1f0766e2fc111feb04c2cb55f851275b80092fa4cd4ea8dda",
+          "quality": "sha256:be890e38cc23992568c7894f2c4570b156861a43cc45cf6281e505f317b2d44b",
+          "raw": "sha256:129646d27cfdb4bf16058fdc0f5e3b2029f5927902cff38bb6dddb802c6b8f56"
+        },
+        {
+          "case": "boolean",
+          "decision": "sha256:48ba29789508128cf78ef6bc66ee3d3591d308af7e510a2919d53155069fa4c1",
+          "failed": [],
+          "feedback": "sha256:9a33abd976826e20723ac8ba68c3d4cf88c978a1854c097edbb17a59bc5cfb29",
+          "quality": "sha256:fcdc98bfb46644919bfd0c472a0bcc617e1f1be95132a63179656c2241ea149a",
+          "raw": "sha256:7d324a22b66221ae8596dcf944f05b4775c4ad5321d7a3f2d155d7f4d246e461"
+        }
+      ],
+      "digest": "sha256:7e3436f71b4b9f6246e20693d36b9485ebbc2d336adf3bc7ad386a7797c9b627",
+      "observation": "sha256:3607d9fbbe850df70b2d302da41a884cef3901b8674f77c31f4fd41b7be65e87",
+      "representatives": 14,
+      "statuses": {
+        "error": 14,
+        "fail": 181,
+        "indeterminate": 28,
+        "legacy_log_error": 69,
+        "pass": 42
+      }
+    },
+    "first/directbanks": {
+      "choices": 80,
+      "cli": [
+        {
+          "case": "initial",
+          "decision": "sha256:dcdbe66714d85910c1bed6496afda3c5c1d944e4ec11cd9a09529f9c54f94413",
+          "failed": [
+            "channels/max",
+            "local/A",
+            "local/B"
+          ],
+          "feedback": "sha256:a62522be699eb2f5284e3d2c95ac319f3063cf4360408e1a67b1eb8c0a63ca57",
+          "quality": "sha256:a8a75bffa9c30c15541f66f1f674be2ab9b6a504cb9e56caac6952e40bf7308d",
+          "raw": "sha256:1e18d74aefed91a6b5148fa2af9a69d560297579ae9cc2e9d2e8621f83b52f00"
+        },
+        {
+          "case": "reference",
+          "decision": "sha256:6a3ecb6ac7140fa061f44d49da7176380d20f13743e7ee520832561c7926e3b3",
+          "failed": [],
+          "feedback": "sha256:1214abf6183173865a133ef72615e5ba078dc1929011521cdb2a734d8cf514d1",
+          "quality": "sha256:efff60424d61bd3e665a240e924ca8f93ecef82f7d96ac04f5d6542bb1ad1a10",
+          "raw": "sha256:84e14a6022dfa3095029faed88384c015d609d7de3e20a3ac74559e37c9b7a50"
+        },
+        {
+          "case": "boolean",
+          "decision": "sha256:4b67edf2b963f68596b6d319d6494e5dd41b4e514fd3e020921d49f701d35b96",
+          "failed": [],
+          "feedback": "sha256:66060526a2a834423e8038ecfe856e86a7b12c90624141ac1dfa87de93a3af59",
+          "quality": "sha256:19c6362c70bb3b0f891e35c5463a9e9b410c62e336360709228775f0f2a3286d",
+          "raw": "sha256:c973dea0dc91fec9a1d8e1436bcd53acba23a654b21f45e967c718999e86c502"
+        }
+      ],
+      "digest": "sha256:1aadb1273e9c12f6e18f04ab74725788404710f6fc0de75576ae5aea9c80c9cb",
+      "observation": "sha256:338ae859b832a94343b4b4dffeaee6cb8533c964a66b214f7d770447e0dd0048",
+      "representatives": 5,
+      "statuses": {
+        "error": 5,
+        "fail": 50,
+        "indeterminate": 10,
+        "legacy_log_error": 10,
+        "pass": 15
+      }
+    },
+    "first/racksteps": {
+      "choices": 421,
+      "cli": [
+        {
+          "case": "initial",
+          "decision": "sha256:ae172fee44fe0aa3f52b97d16fcdbca60c1f8f6099c79d60f085e0847ebba7f9",
+          "failed": [
+            "extension/count",
+            "initial/count",
+            "service/A1",
+            "service/A2",
+            "service/B1",
+            "service/B2",
+            "service/C1",
+            "service/C2"
+          ],
+          "feedback": "sha256:18709f69f94b85ba12a5c23836f72fe9867306795498c91a0e6c09752856c610",
+          "quality": "sha256:cda031a27d2e13c8c3043675c32b4b0e2c12d96d222f10d14a7d0336ba92426b",
+          "raw": "sha256:f2e6524933e68052b64b3896f54e22261b6cc378f3c2f3669a14190bc6ca8298"
+        },
+        {
+          "case": "reference",
+          "decision": "sha256:3adc340c91838b291c26d9948280b3e9a0a8ad206f0bad579cb8d9fbc987e2d9",
+          "failed": [],
+          "feedback": "sha256:5e337bfd5767934222f77c142e925505d637fbadacd2e386007f876b45d0bddb",
+          "quality": "sha256:4df2a55749dd5cb078f70d3820dfcb627acbef0524c407c4f5cbbc0f67e9238d",
+          "raw": "sha256:876ae1109665118712ef9771033cc2f3a4cdce1857b12f6968cf92e889c744b0"
+        },
+        {
+          "case": "boolean",
+          "decision": "sha256:42d2084cdeaa3e5336633992ecdb348ce986bf6a3fa4e93bacb0567a6d45ff61",
+          "failed": [],
+          "feedback": "sha256:f8de139fec86fc7802216dbbf7ebf7b8593189b8d2b012321e49d76b07d10c38",
+          "quality": "sha256:6036e3c68b01add8db2424e41fe52d272326de8902236848a29dabe0932f8834",
+          "raw": "sha256:fc45d621a494901395ca928f9a338f0cb5778906ee9ddf59dd6078288ae0b5e9"
+        }
+      ],
+      "digest": "sha256:4d814940dacbea2378476425db78e99f0edb8f9a30498861cbbeb22a4ea86262",
+      "observation": "sha256:404fc4ddb0b66f5a8d1e86cfb238cf7cce2528991e24149f6660773bc215c3ce",
+      "representatives": 22,
+      "statuses": {
+        "error": 22,
+        "fail": 289,
+        "indeterminate": 44,
+        "legacy_log_error": 113,
+        "pass": 66
+      }
+    },
+    "second/directbanks": {
+      "choices": 176,
+      "cli": [
+        {
+          "case": "initial",
+          "decision": "sha256:26886b6cdc550c53173e2db73055e9917fbae6434b174ffdc06198e847358892",
+          "failed": [
+            "channels/max",
+            "local/A",
+            "local/B"
+          ],
+          "feedback": "sha256:d330198165b2c7f084676d0bb5da9b719f89c378bd0510784d17222465bc1041",
+          "quality": "sha256:8163c8578d136eba7527516ebf1c0c6fff79d4485e634025d6416e93e63b2477",
+          "raw": "sha256:1dfe47809983963b7fc5d28f7b5eed420bc42b31bf944f5107291c1b90159bcc"
+        },
+        {
+          "case": "reference",
+          "decision": "sha256:0684109ee31041e846214f5054c157210c1177e0369660b57c7f6849ea0dbc2b",
+          "failed": [],
+          "feedback": "sha256:834f15ec49df1920fdb373964ccc5b25585318720e1b39e4959f428f1a1e3355",
+          "quality": "sha256:3e04e0639d8bba743a07d46500d19d9a698458473f63ecf2b932bc77dddad13a",
+          "raw": "sha256:521b5b9638cf29f296e6e12cd76af7ec882bcf775c303fc9bdfa4dcdcf94506e"
+        },
+        {
+          "case": "boolean",
+          "decision": "sha256:4b387d8b9e9b319ae1a8b0c84318ab5bfe8f0ac135281b1e0636bd69a7063bb9",
+          "failed": [],
+          "feedback": "sha256:70f05d6b54a8cc13b7af42a5986de56edbf311b925c515e09c9117d623f9ee05",
+          "quality": "sha256:52fb13614654fca38bf00951aa0affbe790f63c1ce1341774533bb456729a8d8",
+          "raw": "sha256:370bd63c03b32bb48dbf6cfa2bafb096bf966780fc2df3c1faae5c694252fafd"
+        }
+      ],
+      "digest": "sha256:7128be388475c3d32ff0963fa67a815b815a71c098e61fc7b1213013a0ce4e06",
+      "observation": "sha256:cc3292daf3aa5ca35cc9fbd91dc508c7882956f82300b31d298c7db453901020",
+      "representatives": 11,
+      "statuses": {
+        "error": 11,
+        "fail": 110,
+        "indeterminate": 22,
+        "legacy_log_error": 22,
+        "pass": 33
+      }
+    },
+    "second/racksteps": {
+      "choices": 265,
+      "cli": [
+        {
+          "case": "initial",
+          "decision": "sha256:9232340fbbf4e9d0410a422e6616cedf44ee430ea4df6f2ca853690f00d2a1e4",
+          "failed": [
+            "extension/count",
+            "initial/count",
+            "service/A1",
+            "service/A2",
+            "service/B1",
+            "service/B2",
+            "service/C1",
+            "service/C2"
+          ],
+          "feedback": "sha256:1e835ebdf6de85912a3216296f1085879b2cc044ac8d37d2f3a24a187000761e",
+          "quality": "sha256:7344c8b03920eb9321b3f33a23f85b5e00504eb5e0afaf095f1434cc71d797bd",
+          "raw": "sha256:d1dfa14137138ed9a2a8400587b9b359de81455dfbd752a944f9e26a8f6e6258"
+        },
+        {
+          "case": "reference",
+          "decision": "sha256:cdac7cb06323894d648e693171d53e755adf2ec06def29a61212610aed53feae",
+          "failed": [],
+          "feedback": "sha256:ca48a16f49ca0bb9c361de46a51689c4a1555e329029adc895b22a35ef4e054f",
+          "quality": "sha256:2359bb8eb25ec407ecf4d26eb719a124942598bc01207b8b1c2b804628af63ea",
+          "raw": "sha256:12eeecba06b435389b0630c1140fdab73ce1c7c15e748d02827775e3fb7ed9f8"
+        },
+        {
+          "case": "boolean",
+          "decision": "sha256:0dfa2b8f25541d637c0a5b1dde156968c4e43b9d92dc1c5acd61ac662ebeeb5b",
+          "failed": [],
+          "feedback": "sha256:214af26ffc0ae75c9e108eac6937e64c37ae802c4883c785bd8b0be6c0cc0207",
+          "quality": "sha256:12c1ebe9f2b8b6f61d9bcab8aa041af37e82f56c34f18e3e1c6ae27e54afc87d",
+          "raw": "sha256:f67c352fe6203f8419eb9689125ce95cc741d5cbfec7766ea77f5ecfed397093"
+        }
+      ],
+      "digest": "sha256:97eea3b3fdb419bbd879b15451d4057a07c0b54fdde22d3a2138853b1c9b1368",
+      "observation": "sha256:2a4d78d4021b44b29f920d96bc636f9c86ccdc7f9baf854210a5202b509ca3ac",
+      "representatives": 14,
+      "statuses": {
+        "error": 14,
+        "fail": 181,
+        "indeterminate": 28,
+        "legacy_log_error": 69,
+        "pass": 42
+      }
+    }
+  },
+  "protocol": "sha256:f3805163bdb751cf1e6185df90731c4a727553fc854f88a0dcb9640086571042",
+  "trials": {
+    "dev/directbanks": [
+      "sha256:2834cc589dbf48fd73c685c08b41da1fad4564ef78adf885f3158d58a0d1a2fa",
+      "sha256:baa9d0dbcc1307d490e498fd712cc0ab4c81a95929bf85d8a245ff4edb9e42ea"
+    ],
+    "dev/racksteps": [
+      "sha256:2834cc589dbf48fd73c685c08b41da1fad4564ef78adf885f3158d58a0d1a2fa",
+      "sha256:10ad2754f05b2182b1c76b8cfd718303021650ce8474bd661dbe3b35ee9ba42d"
+    ],
+    "first/directbanks": [
+      "sha256:a9ed304989bb62ab14c751e064a8dceff5d9cf4485f5036239910d4d4d84ad7f",
+      "sha256:92f054a032a382eb30bdfca5aee6409ffca8a06e629ecfb1b3b2b8935c3ef9f9"
+    ],
+    "first/racksteps": [
+      "sha256:a9ed304989bb62ab14c751e064a8dceff5d9cf4485f5036239910d4d4d84ad7f",
+      "sha256:0ab41f676db33ebe5a4399320c07c08826ada0e8a48fe73819d0695dec6eb80a"
+    ],
+    "second/directbanks": [
+      "sha256:e9c20a964baf6593e7d995b4b11f01d64e6a0fe9f2ab9e9ebf31624349620f69",
+      "sha256:9a7a56c6b08918813dd1c185cfdde97d6d9544f2ce0421f755805ca2016a9b91"
+    ],
+    "second/racksteps": [
+      "sha256:e9c20a964baf6593e7d995b4b11f01d64e6a0fe9f2ab9e9ebf31624349620f69",
+      "sha256:326620fd6fbc7c932d86d7051e28d512b1d13071e3da5490b2f874c9cc1397e6"
+    ]
+  }
+}

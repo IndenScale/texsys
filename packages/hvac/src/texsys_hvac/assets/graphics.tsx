@@ -1,4 +1,4 @@
-import { t } from "../../../../../studio/i18n";
+import { t } from "./locale";
 import React from "react";
 import type { Diagram, DiagramNode, Point, Primitive } from "./types";
 import { engineeringLabels } from "./symbols";

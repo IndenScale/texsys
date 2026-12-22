@@ -1,0 +1,37 @@
+protocol = "sha256:1e74c8b1996d4d1800a8b58f63397724de9d6b8b8fedd371fdf60f9322239451"
+index = "sha256:b040d34f2d4c67b9813361825856491b257c50a1f52806d0a00e4bf09ba4a642"
+base = "sha256:3e2b812b371c01bd019f01f6cbc2d6b662d5a21eafcca506ecbb827c7dedc507"
+hosts = [
+  "www.arista.com","www.juniper.net","www.fortinet.com","www.hpe.com","www.lancom-systems.de","www.checkpoint.com",
+  "www.conteg.com","www.delltechnologies.com","i.dell.com","www.arubanetworks.com","www.cisco.com","meraki.cisco.com",
+  "fortinetweb.s3.amazonaws.com","www.lancom-systems.com","ftp.wti.com","assets.tripplite.com","www.downloads.netgear.com",
+  "www.dlink.com","www.vertiv.com","www.keysight.com","assets.sophos.com","www.alliedtelesis.com"
+]
+[prior]
+dev="sha256:2834cc589dbf48fd73c685c08b41da1fad4564ef78adf885f3158d58a0d1a2fa"
+first="sha256:a9ed304989bb62ab14c751e064a8dceff5d9cf4485f5036239910d4d4d84ad7f"
+second="sha256:e9c20a964baf6593e7d995b4b11f01d64e6a0fe9f2ab9e9ebf31624349620f69"
+
+[lists.ya]
+repo="YAL-Tools/ergo-keyboards"
+revision="1d5fe44a9ad38bd04f6c519a605ccada145806cb"
+sha256="dbf77324d0fa7bbf045f33bf6effd575565a25b380d3f4adf1c83144a45519b3"
+files=["docs/keyboards.js","docs/rowstag.js"]
+
+[lists.kn]
+repo="kknaga/split-keyboards"
+revision="611cc5cef17bfacc9cf8011842c31300f1ed7325"
+sha256="5f43ef340d079f0a85fdf224cc2e50366b5d06b330821a89d1528454a8799ad0"
+files=["keyboards.csv"]
+
+[lists.kz]
+repo="keyzog/split-keyboards-gallery"
+revision="b002b8ad8f7e3799c33095b95fd8bbd4a8421ba3"
+sha256="f5378253ef7aac053d5d3763b9ac91efcd3bc2ffc0b1280d51cba8787a3c9317"
+files=["dish.csv","ergo.csv","ortho.csv","other.csv","traditional.csv"]
+
+[lists.nt]
+repo="NTK-studio/split-keyboard-gallery"
+revision="0a2071b86e0021c5870157404689d647275ae051"
+sha256="073f7f29bccd2680c8c720bf098d50d99f0e5fa2a7c9391b8695c42c5529f4f3"
+files=["assets/data/all_keyboards.csv"]

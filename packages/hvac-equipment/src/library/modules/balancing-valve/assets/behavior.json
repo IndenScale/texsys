@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "model": "fixed-kv-liquid-v1",
+  "reference_density_kg_m3": 1000,
+  "reference_pressure_kpa": 100,
+  "equation": "dp_kpa = sign(q) * 100 * (rho_kg_m3 / 1000) * (q_m3_h / kv_m3_h_bar)^2",
+  "closed_flow_m3_h": 0
+}

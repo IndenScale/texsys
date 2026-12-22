@@ -1,0 +1,153 @@
+{
+  "plate": {
+    "material": "PC",
+    "thickness_mm": 1.5
+  },
+  "firmware": {
+    "rows": [
+      "GP2",
+      "GP3"
+    ],
+    "cols": [
+      "GP4",
+      "GP5",
+      "GP6"
+    ],
+    "direction": "col-row",
+    "settle_us": 30,
+    "debounce_ms": 5,
+    "map": {
+      "k0": [
+        0,
+        0
+      ],
+      "k1": [
+        0,
+        1
+      ],
+      "k2": [
+        0,
+        2
+      ],
+      "k3": [
+        1,
+        0
+      ],
+      "k4": [
+        1,
+        1
+      ],
+      "k5": [
+        1,
+        2
+      ]
+    }
+  },
+  "keys": {
+    "k0": {
+      "xy_mm": [
+        17,
+        18
+      ],
+      "cap": "accent",
+      "switch": "linear",
+      "cut_mm": 14,
+      "pins": [
+        "GP2",
+        "GP4"
+      ],
+      "diode": "col-row"
+    },
+    "k1": {
+      "xy_mm": [
+        36,
+        18
+      ],
+      "cap": "standard",
+      "switch": "linear",
+      "cut_mm": 14,
+      "pins": [
+        "GP2",
+        "GP5"
+      ],
+      "diode": "col-row"
+    },
+    "k2": {
+      "xy_mm": [
+        55,
+        18
+      ],
+      "cap": "standard",
+      "switch": "linear",
+      "cut_mm": 14,
+      "pins": [
+        "GP2",
+        "GP6"
+      ],
+      "diode": "col-row"
+    },
+    "k3": {
+      "xy_mm": [
+        17,
+        37
+      ],
+      "cap": "standard",
+      "switch": "linear",
+      "cut_mm": 14,
+      "pins": [
+        "GP3",
+        "GP4"
+      ],
+      "diode": "col-row"
+    },
+    "k4": {
+      "xy_mm": [
+        36,
+        37
+      ],
+      "cap": "standard",
+      "switch": "linear",
+      "cut_mm": 14,
+      "pins": [
+        "GP3",
+        "GP5"
+      ],
+      "diode": "col-row"
+    },
+    "k5": {
+      "xy_mm": [
+        55,
+        37
+      ],
+      "cap": "standard",
+      "switch": "linear",
+      "cut_mm": 14,
+      "pins": [
+        "GP3",
+        "GP6"
+      ],
+      "diode": "col-row"
+    }
+  },
+  "assembly": {
+    "holes_mm": [
+      [
+        6,
+        6
+      ],
+      [
+        66,
+        6
+      ],
+      [
+        66,
+        49
+      ],
+      [
+        6,
+        49
+      ]
+    ],
+    "floor_depth_mm": 7.5
+  }
+}

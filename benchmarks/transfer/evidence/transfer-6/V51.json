@@ -1,0 +1,5882 @@
+{
+  "channel": "paired",
+  "counts": {
+    "error": 2,
+    "quarantine": 1,
+    "unsupported": 41,
+    "verified": 48
+  },
+  "format": "texsys.structured.inventory/1",
+  "frozen": "sha256:ba06e19cb5f3c7d7d0511ece6aaa63f84f652184feacc287a14ede9d1f6605d9",
+  "observations": {
+    "alias_pending": 30,
+    "local_scope": 1,
+    "model_conflict": 1,
+    "no_observation": 57,
+    "unknown": 1,
+    "untyped": 2
+  },
+  "products": 92,
+  "released": 0,
+  "selected": "all",
+  "semantic_digest": "sha256:1f49355d8e17a128e1a2d6976bace3b4c090be8ef0560616bae75f308c4f725d",
+  "subjects": {
+    "V51001": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2163,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI300X 192GB HBM3",
+        "devices": 8,
+        "model": "SMCI300X (AS -8125GS-TNMR2)",
+        "owner": "AMD",
+        "units": 1
+      },
+      "label": "AMD / SMCI300X (AS -8125GS-TNMR2)",
+      "local_probe": false,
+      "log_bytes": 15235,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.441540963947773,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.554
+    },
+    "V51002": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2088,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI325X 256GB HBM3E",
+        "devices": 8,
+        "model": "QuantaGrid325X (D74A-7U)",
+        "owner": "AMD",
+        "units": 1
+      },
+      "label": "AMD / QuantaGrid325X (D74A-7U)",
+      "local_probe": false,
+      "log_bytes": 12273,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1331249950453639,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2312
+    },
+    "V51003": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2237,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI350X",
+        "devices": 8,
+        "model": "SMCI350X (AS -8126GS-TNMR)",
+        "owner": "AMD",
+        "units": 1
+      },
+      "label": "AMD / SMCI350X (AS -8126GS-TNMR)",
+      "local_probe": false,
+      "log_bytes": 12320,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.12079195585101843,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2128
+    },
+    "V51004": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2105,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI355X",
+        "devices": 8,
+        "model": "SMCI355X (AS -4126GS-NMR-LCC)",
+        "owner": "AMD",
+        "units": 1
+      },
+      "label": "AMD / SMCI355X (AS -4126GS-NMR-LCC)",
+      "local_probe": false,
+      "log_bytes": 13752,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1229170011356473,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2058
+    },
+    "V51005": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1884,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI325X 256GB HBM3E",
+        "devices": 8,
+        "model": "ESC A8A-E12U",
+        "owner": "ASUSTeK",
+        "units": 1
+      },
+      "label": "ASUSTeK / ESC A8A-E12U",
+      "local_probe": false,
+      "log_bytes": 10808,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.11737504974007607,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2033
+    },
+    "V51006": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1571,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8580",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "ESC_NB8_E11",
+        "owner": "ASUSTeK",
+        "units": 1
+      },
+      "label": "ASUSTeK / ESC_NB8_E11",
+      "local_probe": false,
+      "log_bytes": 16049,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1284579047933221,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2099
+    },
+    "V51007": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1882,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "Cisco UCS C885A-8xH200-SXM-141G",
+        "owner": "Cisco",
+        "units": 1
+      },
+      "label": "Cisco / Cisco UCS C885A-8xH200-SXM-141G",
+      "local_probe": false,
+      "log_bytes": 72301,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.7200420368462801,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.8265
+    },
+    "V51008": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1550,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI350X",
+        "devices": 8,
+        "model": "Cisco UCS C885A_M8-8xMI350X-OAM-288GB",
+        "owner": "Cisco",
+        "units": 1
+      },
+      "label": "Cisco / Cisco UCS C885A_M8-8xMI350X-OAM-288GB",
+      "local_probe": false,
+      "log_bytes": 16349,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.14062505215406418,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2263
+    },
+    "V51009": {
+      "allocation_supported": false,
+      "blocker": "model_conflict",
+      "blockers": [
+        "model_conflict"
+      ],
+      "bytes": 1882,
+      "comparison": "model_conflict",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "Cisco UCS C885A-8xH200-SXM-141G",
+        "owner": "Cisco",
+        "units": 2
+      },
+      "label": "Cisco / Cisco UCS C885A-8xH200-SXM-141G",
+      "local_probe": false,
+      "log_bytes": 94945,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.37420797161757946,
+      "stage": "quarantine",
+      "tasks": {},
+      "wall_ms": 0.4669
+    },
+    "V51010": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1871,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8592+",
+        "cpus": 2,
+        "device_model": "NVIDIA H100-SXM5-80GB",
+        "devices": 8,
+        "model": "hpf_n16",
+        "owner": "Cisco",
+        "units": 16
+      },
+      "label": "Cisco / hpf_n16",
+      "local_probe": false,
+      "log_bytes": 21496,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 16,
+            "metric": "probes",
+            "ratio": 0.11428571,
+            "value": 140
+          },
+          "alternative": {
+            "available": 140,
+            "probes": 140,
+            "states": 25
+          },
+          "bound": {
+            "lower_bound": 16,
+            "metric": "probes",
+            "ratio": 0.72727273,
+            "value": 22
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 140,
+            "probes": 22,
+            "states": 25
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 1061,
+            "metric": "cost_index",
+            "ratio": 0.0647583,
+            "value": 16384
+          },
+          "alternative": {
+            "cables": 384,
+            "cost_index": 16384,
+            "min_spare_links": 0,
+            "nodes": 16,
+            "switches": 160
+          },
+          "bound": {
+            "lower_bound": 1061,
+            "metric": "cost_index",
+            "ratio": 0.39767616,
+            "value": 2668
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 268,
+            "cost_index": 2668,
+            "min_spare_links": 0,
+            "nodes": 16,
+            "switches": 24
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 22.201500018127263,
+      "read_ms": 0.1443750225007534,
+      "solve_ms": 0.43366686441004276,
+      "stage": "verified",
+      "task_ms": 24.85492,
+      "tasks": {
+        "diagnose-fabric": "sha256:4c86630e40ce30d0d7daecda964ce46b3aa9c073931ff5a93e415e2b1c85b961",
+        "fabric": "sha256:58dc87b6d25cb77af479669e7a32dca6b9c573859ea516aa65c94a97423a3103"
+      },
+      "wall_ms": 25.1081
+    },
+    "V51011": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1869,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8592+",
+        "cpus": 2,
+        "device_model": "NVIDIA H100-SXM5-80GB",
+        "devices": 8,
+        "model": "hpf_n8",
+        "owner": "Cisco",
+        "units": 8
+      },
+      "label": "Cisco / hpf_n8",
+      "local_probe": false,
+      "log_bytes": 23130,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.16666667,
+            "value": 72
+          },
+          "alternative": {
+            "available": 72,
+            "probes": 72,
+            "states": 18
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 72,
+            "probes": 15,
+            "states": 18
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.07702637,
+            "value": 8192
+          },
+          "alternative": {
+            "cables": 192,
+            "cost_index": 8192,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 80
+          },
+          "bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.34368192,
+            "value": 1836
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 136,
+            "cost_index": 1836,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 17
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.50729195959866,
+      "read_ms": 0.23600005079060793,
+      "solve_ms": 0.20774989388883114,
+      "stage": "verified",
+      "task_ms": 21.37888,
+      "tasks": {
+        "diagnose-fabric": "sha256:baeeb405c404bc0dcdd7fd92c6d110fe7a4d139b6447fd261331d72963a86792",
+        "fabric": "sha256:4a72a79f2b436bd7f7a398186fd90a3e0776fd98db310d7da532dec01b97fa4a"
+      },
+      "wall_ms": 21.7502
+    },
+    "V51012": {
+      "blockers": [
+        "duplicate_field"
+      ],
+      "bytes": 1939,
+      "extensions": {},
+      "label": "V51012",
+      "log_bytes": 0,
+      "qa": {},
+      "read_ms": 0.0628,
+      "stage": "error",
+      "tasks": {},
+      "wall_ms": 0.0628
+    },
+    "V51013": {
+      "blockers": [
+        "duplicate_field"
+      ],
+      "bytes": 1931,
+      "extensions": {},
+      "label": "V51013",
+      "log_bytes": 169742,
+      "qa": {},
+      "read_ms": 0.1503,
+      "stage": "error",
+      "tasks": {},
+      "wall_ms": 0.1503
+    },
+    "V51014": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1898,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8562Y+",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "1xXE9680Lx8B200-SXM-180GB",
+        "owner": "Dell",
+        "units": 1
+      },
+      "label": "Dell / 1xXE9680Lx8B200-SXM-180GB",
+      "local_probe": false,
+      "log_bytes": 16649,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.141250086016953,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2367
+    },
+    "V51015": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1878,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8580",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "1xXE9680Lx8H200-SXM-141GB",
+        "owner": "Dell",
+        "units": 1
+      },
+      "label": "Dell / 1xXE9680Lx8H200-SXM-141GB",
+      "local_probe": true,
+      "log_bytes": 106489,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.4981249803677201,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.6084
+    },
+    "V51016": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1903,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8470",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "1xXE9680x8H200-SXM-141GB",
+        "owner": "Dell",
+        "units": 1
+      },
+      "label": "Dell / 1xXE9680x8H200-SXM-141GB",
+      "local_probe": false,
+      "log_bytes": 16576,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1365420175716281,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2172
+    },
+    "V51017": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1704,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9965",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "1xXE9685Lx8B200-SXM-180GB",
+        "owner": "Dell",
+        "units": 1
+      },
+      "label": "Dell / 1xXE9685Lx8B200-SXM-180GB",
+      "local_probe": false,
+      "log_bytes": 21511,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.1865830272436142,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2735
+    },
+    "V51018": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1721,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) 6767P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "1xXE9780x8B200-SXM-180GB",
+        "owner": "Dell",
+        "units": 1
+      },
+      "label": "Dell / 1xXE9780x8B200-SXM-180GB",
+      "local_probe": true,
+      "log_bytes": 86278,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.4453329602256417,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.544
+    },
+    "V51019": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1715,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) 6767P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (B300-SXM-270GB)",
+        "devices": 8,
+        "model": "1xXE9780x8B300-SXM-270GB",
+        "owner": "Dell",
+        "units": 1
+      },
+      "label": "Dell / 1xXE9780x8B300-SXM-270GB",
+      "local_probe": false,
+      "log_bytes": 20054,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.1942500239238143,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.3127
+    },
+    "V51020": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1733,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8562Y+",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "2xXE9680Lx8B200-SXM-180GB",
+        "owner": "Dell",
+        "units": 2
+      },
+      "label": "Dell / 2xXE9680Lx8B200-SXM-180GB",
+      "local_probe": false,
+      "log_bytes": 19475,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.33333333,
+            "value": 24
+          },
+          "alternative": {
+            "available": 24,
+            "probes": 24,
+            "states": 12
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 24,
+            "probes": 9,
+            "states": 12
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.11376953,
+            "value": 2048
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2048,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 20
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.20438596,
+            "value": 1140
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 40,
+            "cost_index": 1140,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 11
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 17.579209059476852,
+      "read_ms": 0.2167089842259884,
+      "solve_ms": 0.10575004853308201,
+      "stage": "verified",
+      "task_ms": 19.31217,
+      "tasks": {
+        "diagnose-fabric": "sha256:43889787b6be36bda2f49295eaeefe88294cd5ed91dc46af387a274649c1a4ab",
+        "fabric": "sha256:83627090fdbd877da83b880df2d7ab1feb3f3046e89c2137491fcfcfec27357b"
+      },
+      "wall_ms": 19.7331
+    },
+    "V51021": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1704,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9965",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "2xXE9685Lx8B200-SXM-180GB",
+        "owner": "Dell",
+        "units": 2
+      },
+      "label": "Dell / 2xXE9685Lx8B200-SXM-180GB",
+      "local_probe": false,
+      "log_bytes": 20223,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.33333333,
+            "value": 24
+          },
+          "alternative": {
+            "available": 24,
+            "probes": 24,
+            "states": 12
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 24,
+            "probes": 9,
+            "states": 12
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.11376953,
+            "value": 2048
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2048,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 20
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.20438596,
+            "value": 1140
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 40,
+            "cost_index": 1140,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 11
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 17.410790896974504,
+      "read_ms": 0.22570800501853228,
+      "solve_ms": 0.07466704118996859,
+      "stage": "verified",
+      "task_ms": 19.50525,
+      "tasks": {
+        "diagnose-fabric": "sha256:0d527ffdb71323656c72f2f33685b697840b57f9b174c5135798c017bd4497c1",
+        "fabric": "sha256:b7150a9b493593909622c362b9ce3a45dd5a68db30e5c5d751d5323669a77bd6"
+      },
+      "wall_ms": 19.8585
+    },
+    "V51022": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1762,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9655",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI355X",
+        "devices": 8,
+        "model": "1xXE9785Lx8MI355X",
+        "owner": "Dell",
+        "units": 1
+      },
+      "label": "Dell / 1xXE9785Lx8MI355X",
+      "local_probe": false,
+      "log_bytes": 16361,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.14175008982419968,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2298
+    },
+    "V51023": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1327,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI355X",
+        "devices": 8,
+        "model": "GIGABYTE G893-ZX1-AAX4",
+        "owner": "GigaComputing",
+        "units": 1
+      },
+      "label": "GigaComputing / GIGABYTE G893-ZX1-AAX4",
+      "local_probe": false,
+      "log_bytes": 16374,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.128875020891428,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2135
+    },
+    "V51024": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1249,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) 6960P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "G894-AD1",
+        "owner": "GigaComputing",
+        "units": 1
+      },
+      "label": "GigaComputing / G894-AD1",
+      "local_probe": false,
+      "log_bytes": 17174,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.15858293045312166,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2401
+    },
+    "V51025": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1239,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) 6960P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "G894-AD1",
+        "owner": "GigaComputing",
+        "units": 1
+      },
+      "label": "GigaComputing / G894-AD1",
+      "local_probe": false,
+      "log_bytes": 18975,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1287920167669654,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2263
+    },
+    "V51026": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1239,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) 6960P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "G894-AD1",
+        "owner": "GigaComputing",
+        "units": 1
+      },
+      "label": "GigaComputing / G894-AD1",
+      "local_probe": false,
+      "log_bytes": 27199,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1751250820234418,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2655
+    },
+    "V51027": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 2264,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "local_scope",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8562Y+",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "HPE Cray XD670 (8x H200-SXM-141GB)",
+        "owner": "HPE",
+        "units": 8
+      },
+      "label": "HPE / HPE Cray XD670 (8x H200-SXM-141GB)",
+      "local_probe": true,
+      "log_bytes": 649522,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.16666667,
+            "value": 72
+          },
+          "alternative": {
+            "available": 72,
+            "probes": 72,
+            "states": 18
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 72,
+            "probes": 15,
+            "states": 18
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.07702637,
+            "value": 8192
+          },
+          "alternative": {
+            "cables": 192,
+            "cost_index": 8192,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 80
+          },
+          "bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.34368192,
+            "value": 1836
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 136,
+            "cost_index": 1836,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 17
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.39370797481388,
+      "read_ms": 1.3574580661952496,
+      "solve_ms": 0.17145799938589334,
+      "stage": "verified",
+      "task_ms": 21.20233,
+      "tasks": {
+        "diagnose-fabric": "sha256:51a72dc8df1bb94e5dcfacd734f904ee2e6ef517e9963fbe57ff5430109c4e16",
+        "fabric": "sha256:c8e44f9d1ce16f3a9c415464d00ced63367fd5b1a730aa2c1bec5f050dcfd3ad"
+      },
+      "wall_ms": 22.6977
+    },
+    "V51028": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 2373,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8562Y+",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "HPE Cray XD670 n2 (16x H200-SXM-141GB)",
+        "owner": "Krai",
+        "units": 2
+      },
+      "label": "Krai / HPE Cray XD670 n2 (16x H200-SXM-141GB)",
+      "local_probe": false,
+      "log_bytes": 83828,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.33333333,
+            "value": 24
+          },
+          "alternative": {
+            "available": 24,
+            "probes": 24,
+            "states": 12
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 24,
+            "probes": 9,
+            "states": 12
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.11376953,
+            "value": 2048
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2048,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 20
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.20438596,
+            "value": 1140
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 40,
+            "cost_index": 1140,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 11
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 17.400542041286826,
+      "read_ms": 0.4759170114994049,
+      "solve_ms": 0.07124990224838257,
+      "stage": "verified",
+      "task_ms": 18.87213,
+      "tasks": {
+        "diagnose-fabric": "sha256:b4b412c15fe3ac25061ea422730bbc178ba581f069d0572822ec673e9ce7be05",
+        "fabric": "sha256:57c645813f2e87c53ddfaff51ad0d77d5c3e787d4e6c70454245ff1617404bab"
+      },
+      "wall_ms": 19.489
+    },
+    "V51029": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 2373,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8562Y+",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "HPE Cray XD670 n4 (32x H200-SXM-141GB)",
+        "owner": "Krai",
+        "units": 4
+      },
+      "label": "Krai / HPE Cray XD670 n4 (32x H200-SXM-141GB)",
+      "local_probe": false,
+      "log_bytes": 103596,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 9,
+            "metric": "probes",
+            "ratio": 0.225,
+            "value": 40
+          },
+          "alternative": {
+            "available": 40,
+            "probes": 40,
+            "states": 14
+          },
+          "bound": {
+            "lower_bound": 9,
+            "metric": "probes",
+            "ratio": 0.81818182,
+            "value": 11
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 40,
+            "probes": 11,
+            "states": 14
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 366,
+            "metric": "cost_index",
+            "ratio": 0.08935547,
+            "value": 4096
+          },
+          "alternative": {
+            "cables": 96,
+            "cost_index": 4096,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 40
+          },
+          "bound": {
+            "lower_bound": 366,
+            "metric": "cost_index",
+            "ratio": 0.26676385,
+            "value": 1372
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 72,
+            "cost_index": 1372,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 13
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 18.01099895965308,
+      "read_ms": 0.5202500615268946,
+      "solve_ms": 0.10495795868337154,
+      "stage": "verified",
+      "task_ms": 19.7295,
+      "tasks": {
+        "diagnose-fabric": "sha256:351d5144ee49b928cabe26e805ed6aa570e8ab1e27b6ef7716a3391c11eb4a29",
+        "fabric": "sha256:bebb6567911641c7ece04d6d6f698a08ecdd9bd7dc5d9d32ef88a98db350464b"
+      },
+      "wall_ms": 20.3802
+    },
+    "V51030": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 2284,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8562Y+",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "HPE Cray XD670 n8 (64x H200-SXM-141GB)",
+        "owner": "Krai",
+        "units": 8
+      },
+      "label": "Krai / HPE Cray XD670 n8 (64x H200-SXM-141GB)",
+      "local_probe": false,
+      "log_bytes": 137777,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.16666667,
+            "value": 72
+          },
+          "alternative": {
+            "available": 72,
+            "probes": 72,
+            "states": 18
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 72,
+            "probes": 15,
+            "states": 18
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.07702637,
+            "value": 8192
+          },
+          "alternative": {
+            "cables": 192,
+            "cost_index": 8192,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 80
+          },
+          "bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.34368192,
+            "value": 1836
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 136,
+            "cost_index": 1836,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 17
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.380625104531646,
+      "read_ms": 0.5541659193113446,
+      "solve_ms": 0.20925013814121485,
+      "stage": "verified",
+      "task_ms": 21.213,
+      "tasks": {
+        "diagnose-fabric": "sha256:c519b24b7eec69d3322209cae8ddd559985f34161949fb8cea189222b3a04992",
+        "fabric": "sha256:79fed50e1aaced6a3e01656c531709faf7c64da25c162c4c5adff62c84ae1acf"
+      },
+      "wall_ms": 21.8962
+    },
+    "V51031": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2136,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8460Y+",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI300X 192GB HBM3",
+        "devices": 8,
+        "model": "Dell PowerEdge XE9680 (8x MI300X-192GB)",
+        "owner": "Krai",
+        "units": 1
+      },
+      "label": "Krai / Dell PowerEdge XE9680 (8x MI300X-192GB)",
+      "local_probe": false,
+      "log_bytes": 15183,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1556669594720006,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2502
+    },
+    "V51032": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2029,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8460Y+",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI300X 192GB HBM3",
+        "devices": 8,
+        "model": "Dell PowerEdge XE9680 (8x MI300X-192GB)",
+        "owner": "Krai",
+        "units": 1
+      },
+      "label": "Krai / Dell PowerEdge XE9680 (8x MI300X-192GB)",
+      "local_probe": false,
+      "log_bytes": 16344,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1400420442223549,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.228
+    },
+    "V51033": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1865,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (GB300)",
+        "devices": 4,
+        "model": "Lambda_GB300_n18",
+        "owner": "Lambda",
+        "units": 18
+      },
+      "label": "Lambda / Lambda_GB300_n18",
+      "local_probe": true,
+      "log_bytes": 161913,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.05873275,
+            "value": 11016
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 11016,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 108
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.834000035189092,
+      "read_ms": 0.6089999806135893,
+      "solve_ms": 0.21958292927592993,
+      "stage": "verified",
+      "task_ms": 21.77775,
+      "tasks": {
+        "diagnose-fabric": "sha256:490d1cbaf9c2e93537d5da28b841af766ba1edd9e78a10aeed025ceb9064835f",
+        "fabric": "sha256:b1504be043ade1ec08a0006797aac3060c8afc6451579f9dcb82b7ba89d7a614"
+      },
+      "wall_ms": 22.5152
+    },
+    "V51034": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1597,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8562Y+",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "ThinkSystem SR680a V3 with 8x B200-SXM-180GB",
+        "owner": "Lenovo",
+        "units": 1
+      },
+      "label": "Lenovo / ThinkSystem SR680a V3 with 8x B200-SXM-180GB",
+      "local_probe": false,
+      "log_bytes": 16796,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1550830202177167,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.242
+    },
+    "V51035": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1587,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) 6747P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (B300-SXM-270GB)",
+        "devices": 8,
+        "model": "ThinkSystem SR680a V4 with 8x B300-SXM",
+        "owner": "Lenovo",
+        "units": 1
+      },
+      "label": "Lenovo / ThinkSystem SR680a V4 with 8x B300-SXM",
+      "local_probe": false,
+      "log_bytes": 30638,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.14858401846140623,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2409
+    },
+    "V51036": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1599,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8562Y+",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "ThinkSystem SR780a V3 with 8x B200-SXM-180GB",
+        "owner": "Lenovo",
+        "units": 1
+      },
+      "label": "Lenovo / ThinkSystem SR780a V3 with 8x B200-SXM-180GB",
+      "local_probe": false,
+      "log_bytes": 16795,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.14870800077915192,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2281
+    },
+    "V51037": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2062,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI325X 256GB HBM3E DLC",
+        "devices": 8,
+        "model": "AS-8126GS-TNMR",
+        "owner": "Supermicro_MangoBoost",
+        "units": 1
+      },
+      "label": "Supermicro_MangoBoost / AS-8126GS-TNMR",
+      "local_probe": false,
+      "log_bytes": 16163,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1371670514345169,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2138
+    },
+    "V51038": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1963,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9534",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI300X 192GB HBM3",
+        "devices": 8,
+        "model": "MangoBoost MI300X (8x MI300X-192GB-HBM3, LLMBoost SW and GPUBoost HW)",
+        "owner": "MangoBoost",
+        "units": 1
+      },
+      "label": "MangoBoost / MangoBoost MI300X (8x MI300X-192GB-HBM3, LLMBoost SW and GPUBoost HW)",
+      "local_probe": false,
+      "log_bytes": 28437,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.14883303083479404,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2325
+    },
+    "V51039": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1959,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9534",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI300X 192GB HBM3",
+        "devices": 8,
+        "model": "MangoBoost MI300X (16x MI300X-192GB-HBM3, LLMBoost SW and GPUBoost HW)",
+        "owner": "MangoBoost",
+        "units": 2
+      },
+      "label": "MangoBoost / MangoBoost MI300X (16x MI300X-192GB-HBM3, LLMBoost SW and GPUBoost HW)",
+      "local_probe": false,
+      "log_bytes": 759974,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.33333333,
+            "value": 24
+          },
+          "alternative": {
+            "available": 24,
+            "probes": 24,
+            "states": 12
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 24,
+            "probes": 9,
+            "states": 12
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.11376953,
+            "value": 2048
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2048,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 20
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.20438596,
+            "value": 1140
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 40,
+            "cost_index": 1140,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 11
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 17.70299905911088,
+      "read_ms": 1.2489160289987922,
+      "solve_ms": 0.07516692858189344,
+      "stage": "verified",
+      "task_ms": 19.44212,
+      "tasks": {
+        "diagnose-fabric": "sha256:2c98a304ed6fe58368b98fdd6ff2a1cb4fe3b6356be89d8a26f45b98c9f77199",
+        "fabric": "sha256:2d730cf15310886ea6566804bcbac71b6d974dc43124884936ddbfb46c22d33d"
+      },
+      "wall_ms": 20.8241
+    },
+    "V51040": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1865,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9655",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI325X 256GB HBM3E",
+        "devices": 8,
+        "model": "MangoBoost MI325X (8x MI325X-256GB-HBM3E, LLMBoost SW and GPUBoost HW)",
+        "owner": "MangoBoost",
+        "units": 1
+      },
+      "label": "MangoBoost / MangoBoost MI325X (8x MI325X-256GB-HBM3E, LLMBoost SW and GPUBoost HW)",
+      "local_probe": false,
+      "log_bytes": 15710,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1687089679762721,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.3041
+    },
+    "V51041": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1860,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9655",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI325X 256GB HBM3E",
+        "devices": 8,
+        "model": "MangoBoost MI325X (8x MI325X-256GB-HBM3E, LLMBoost SW and GPUBoost HW)",
+        "owner": "MangoBoost",
+        "units": 2
+      },
+      "label": "MangoBoost / MangoBoost MI325X (8x MI325X-256GB-HBM3E, LLMBoost SW and GPUBoost HW)",
+      "local_probe": false,
+      "log_bytes": 1046450,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.33333333,
+            "value": 24
+          },
+          "alternative": {
+            "available": 24,
+            "probes": 24,
+            "states": 12
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 24,
+            "probes": 9,
+            "states": 12
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.11376953,
+            "value": 2048
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2048,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 20
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.20438596,
+            "value": 1140
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 40,
+            "cost_index": 1140,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 11
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 23.20833399426192,
+      "read_ms": 1.679833047091961,
+      "solve_ms": 0.06949901580810547,
+      "stage": "verified",
+      "task_ms": 25.28646,
+      "tasks": {
+        "diagnose-fabric": "sha256:5ab6128f00ba29bd31341291c7470abee737c50d71960ce329dc6d6498ae6fe6",
+        "fabric": "sha256:f311f64441b938f42ce9ed5dcd3971453c93d2e406850b7c78a87bb45968f832"
+      },
+      "wall_ms": 27.1559
+    },
+    "V51042": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1965,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9755",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI325X 256GB HBM3E",
+        "devices": 8,
+        "model": "G8825Z5",
+        "owner": "MiTAC",
+        "units": 1
+      },
+      "label": "MiTAC / G8825Z5",
+      "local_probe": false,
+      "log_bytes": 16360,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1605410361662507,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2688
+    },
+    "V51043": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1811,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche-hsg (18x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 288
+      },
+      "label": "NVIDIA / Tyche-hsg (18x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 289011,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 47,
+            "metric": "probes",
+            "ratio": 0.03916667,
+            "value": 1200
+          },
+          "alternative": {
+            "available": 1200,
+            "probes": 1200,
+            "states": 71
+          },
+          "bound": {
+            "lower_bound": 47,
+            "metric": "probes",
+            "ratio": 0.69117647,
+            "value": 68
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 1200,
+            "probes": 68,
+            "states": 71
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 8042,
+            "metric": "cost_index",
+            "ratio": 0.04562682,
+            "value": 176256
+          },
+          "alternative": {
+            "cables": 3456,
+            "cost_index": 176256,
+            "min_spare_links": 0,
+            "nodes": 288,
+            "switches": 1728
+          },
+          "bound": {
+            "lower_bound": 8042,
+            "metric": "cost_index",
+            "ratio": 0.85992301,
+            "value": 9352
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 2352,
+            "cost_index": 9352,
+            "min_spare_links": 0,
+            "nodes": 288,
+            "switches": 70
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 56.22687505092472,
+      "read_ms": 0.4592499462887645,
+      "solve_ms": 3.425000002607703,
+      "stage": "verified",
+      "task_ms": 63.55996,
+      "tasks": {
+        "diagnose-fabric": "sha256:5f643992ad8f9eb13a6613f4d75bbfd3d8a382ee9edaf3bc9b50a232c3d6c8e4",
+        "fabric": "sha256:d7cdfd245ffe7731f8673b70ad13fd582416359c16d901b3c02dac0ac8872d1e"
+      },
+      "wall_ms": 64.1562
+    },
+    "V51044": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1811,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche-hsg (40x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 640
+      },
+      "label": "NVIDIA / Tyche-hsg (40x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 231786,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 64,
+            "metric": "probes",
+            "ratio": 0.03125,
+            "value": 2048
+          },
+          "alternative": {
+            "available": 2048,
+            "probes": 2048,
+            "states": 97
+          },
+          "bound": {
+            "lower_bound": 64,
+            "metric": "probes",
+            "ratio": 0.68085106,
+            "value": 94
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 2048,
+            "probes": 94,
+            "states": 97
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 17703,
+            "metric": "cost_index",
+            "ratio": 0.04519761,
+            "value": 391680
+          },
+          "alternative": {
+            "cables": 7680,
+            "cost_index": 391680,
+            "min_spare_links": 0,
+            "nodes": 640,
+            "switches": 3840
+          },
+          "bound": {
+            "lower_bound": 17703,
+            "metric": "cost_index",
+            "ratio": 0.89826466,
+            "value": 19708
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 5208,
+            "cost_index": 19708,
+            "min_spare_links": 0,
+            "nodes": 640,
+            "switches": 145
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 100.01012496650219,
+      "read_ms": 0.3964588977396488,
+      "solve_ms": 5.461625987663865,
+      "stage": "verified",
+      "task_ms": 110.76587,
+      "tasks": {
+        "diagnose-fabric": "sha256:dd1a69888456fce20cd1ad2c4af15fc065232fa10a3a6dd52d9915dd2e8b9af4",
+        "fabric": "sha256:60cef92bf82ec5e4e7db825b8cf31f7e55cf5a4a36e4553565e6e6c769889b15"
+      },
+      "wall_ms": 111.308
+    },
+    "V51045": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1812,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche-hsg (80x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 1280
+      },
+      "label": "NVIDIA / Tyche-hsg (80x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 316473,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 59,
+            "metric": "probes",
+            "ratio": 0.03292411,
+            "value": 1792
+          },
+          "alternative": {
+            "available": 1792,
+            "probes": 1792,
+            "states": 89
+          },
+          "bound": {
+            "lower_bound": 59,
+            "metric": "probes",
+            "ratio": 0.68604651,
+            "value": 86
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 1792,
+            "probes": 86,
+            "states": 89
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 35306,
+            "metric": "cost_index",
+            "ratio": 0.04506996,
+            "value": 783360
+          },
+          "alternative": {
+            "cables": 15360,
+            "cost_index": 783360,
+            "min_spare_links": 0,
+            "nodes": 1280,
+            "switches": 7680
+          },
+          "bound": {
+            "lower_bound": 35306,
+            "metric": "cost_index",
+            "ratio": 0.96440766,
+            "value": 36609
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 10409,
+            "cost_index": 36609,
+            "min_spare_links": 0,
+            "nodes": 1280,
+            "switches": 262
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 78.12850002665073,
+      "read_ms": 0.515041989274323,
+      "solve_ms": 5.049251019954681,
+      "stage": "verified",
+      "task_ms": 87.98279,
+      "tasks": {
+        "diagnose-fabric": "sha256:86a0f1b5799611b247b037dfb56152ac5949d01ffac9d338297244e2aa6c07c2",
+        "fabric": "sha256:3d6881ec7573ab93ecc30822307b7c1e40a5aeab3e20722a28afba8a2e82938a"
+      },
+      "wall_ms": 88.6473
+    },
+    "V51046": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1816,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (GB300)",
+        "devices": 4,
+        "model": "Theia (1x NVIDIA GB300 NVL72)",
+        "owner": "NVIDIA",
+        "units": 4
+      },
+      "label": "NVIDIA / Theia (1x NVIDIA GB300 NVL72)",
+      "local_probe": false,
+      "log_bytes": 330669,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 6,
+            "metric": "probes",
+            "ratio": 0.3,
+            "value": 20
+          },
+          "alternative": {
+            "available": 20,
+            "probes": 20,
+            "states": 10
+          },
+          "bound": {
+            "lower_bound": 6,
+            "metric": "probes",
+            "ratio": 0.85714286,
+            "value": 7
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 20,
+            "probes": 7,
+            "states": 10
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.09517974,
+            "value": 2448
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2448,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 24
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.24893162,
+            "value": 936
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 36,
+            "cost_index": 936,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 9
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.6702511748299,
+      "read_ms": 0.47224992886185646,
+      "solve_ms": 0.06816594395786524,
+      "stage": "verified",
+      "task_ms": 21.42204,
+      "tasks": {
+        "diagnose-fabric": "sha256:34628f66407905cd45d03d4bc874b090c72106e854498bc811ba1a968e6643aa",
+        "fabric": "sha256:b14b9b5e14af512840fc4f1772895b0bd7956e249c2d6aa51d8c6edb1eb066e8"
+      },
+      "wall_ms": 22.0236
+    },
+    "V51047": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1817,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (GB300)",
+        "devices": 4,
+        "model": "Theia (8x NVIDIA GB300 NVL72)",
+        "owner": "NVIDIA",
+        "units": 128
+      },
+      "label": "NVIDIA / Theia (8x NVIDIA GB300 NVL72)",
+      "local_probe": false,
+      "log_bytes": 273833,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 32,
+            "metric": "probes",
+            "ratio": 0.06015038,
+            "value": 532
+          },
+          "alternative": {
+            "available": 532,
+            "probes": 532,
+            "states": 48
+          },
+          "bound": {
+            "lower_bound": 32,
+            "metric": "probes",
+            "ratio": 0.71111111,
+            "value": 45
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 532,
+            "probes": 45,
+            "states": 48
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 3641,
+            "metric": "cost_index",
+            "ratio": 0.04647927,
+            "value": 78336
+          },
+          "alternative": {
+            "cables": 1536,
+            "cost_index": 78336,
+            "min_spare_links": 0,
+            "nodes": 128,
+            "switches": 768
+          },
+          "bound": {
+            "lower_bound": 3641,
+            "metric": "cost_index",
+            "ratio": 0.63387883,
+            "value": 5744
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 1044,
+            "cost_index": 5744,
+            "min_spare_links": 0,
+            "nodes": 128,
+            "switches": 47
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 37.68620698247105,
+      "read_ms": 0.43458305299282074,
+      "solve_ms": 1.581125077791512,
+      "stage": "verified",
+      "task_ms": 42.21554,
+      "tasks": {
+        "diagnose-fabric": "sha256:3dcfd52e14f0cce6eefe0f13c0f1a27dd3dd39e8ce1f3b8ccebef683dd624792",
+        "fabric": "sha256:88dbd83b6f064fb3e9758a29bd184abf3088ab66cbc8cf4fc98c2c02e087cc4f"
+      },
+      "wall_ms": 42.7925
+    },
+    "V51048": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1817,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (GB300)",
+        "devices": 4,
+        "model": "Theia (1x NVIDIA GB300 NVL72)",
+        "owner": "NVIDIA",
+        "units": 18
+      },
+      "label": "NVIDIA / Theia (1x NVIDIA GB300 NVL72)",
+      "local_probe": false,
+      "log_bytes": 243578,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.05873275,
+            "value": 11016
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 11016,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 108
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 20.46608307864517,
+      "read_ms": 0.3725830465555191,
+      "solve_ms": 0.2198339207097888,
+      "stage": "verified",
+      "task_ms": 22.54217,
+      "tasks": {
+        "diagnose-fabric": "sha256:6723e25ec64298490316f6c1671a04631dd870a37bef2a6405d002e4ee5f6b12",
+        "fabric": "sha256:cd650951d9df38fcb0ee2fa0ca2eedc09012dbfeadb01ff43ef0cbe0ef13fe78"
+      },
+      "wall_ms": 23.058
+    },
+    "V51049": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1816,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (GB300)",
+        "devices": 4,
+        "model": "Theia (1x NVIDIA GB300 NVL72)",
+        "owner": "NVIDIA",
+        "units": 2
+      },
+      "label": "NVIDIA / Theia (1x NVIDIA GB300 NVL72)",
+      "local_probe": false,
+      "log_bytes": 26489,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 0.41666667,
+            "value": 12
+          },
+          "alternative": {
+            "available": 12,
+            "probes": 12,
+            "states": 8
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 12,
+            "probes": 5,
+            "states": 8
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.17728758,
+            "value": 1224
+          },
+          "alternative": {
+            "cables": 24,
+            "cost_index": 1224,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 12
+          },
+          "bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.30138889,
+            "value": 720
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 20,
+            "cost_index": 720,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 7
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 18.227459047921002,
+      "read_ms": 0.17270795069634914,
+      "solve_ms": 0.045708962716162205,
+      "stage": "verified",
+      "task_ms": 19.93396,
+      "tasks": {
+        "diagnose-fabric": "sha256:1647d607f6617da8ce296c9f32e22bb245bac9730ffbda29a4742e63fd709fab",
+        "fabric": "sha256:24923fcabb4dfa69a357effd49430c362056e00ab22bef4e452950d63d9ee449"
+      },
+      "wall_ms": 20.2397
+    },
+    "V51050": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1810,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 4
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 503148,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 6,
+            "metric": "probes",
+            "ratio": 0.3,
+            "value": 20
+          },
+          "alternative": {
+            "available": 20,
+            "probes": 20,
+            "states": 10
+          },
+          "bound": {
+            "lower_bound": 6,
+            "metric": "probes",
+            "ratio": 0.85714286,
+            "value": 7
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 20,
+            "probes": 7,
+            "states": 10
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.09517974,
+            "value": 2448
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2448,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 24
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.24893162,
+            "value": 936
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 36,
+            "cost_index": 936,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 9
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 17.701625009067357,
+      "read_ms": 0.6606249371543527,
+      "solve_ms": 0.06212398875504732,
+      "stage": "verified",
+      "task_ms": 19.5045,
+      "tasks": {
+        "diagnose-fabric": "sha256:90f55485707f0c55e45ab1eb87c9f38ab5d20af65881ada7d244907aad08f879",
+        "fabric": "sha256:597ccaa7c4021df770e71c0bf8fcbc18dc0be156c0ceee4c67925ebd7eda7b11"
+      },
+      "wall_ms": 20.3041
+    },
+    "V51051": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1793,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (4x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 64
+      },
+      "label": "NVIDIA / Tyche (4x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 92872,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 22,
+            "metric": "probes",
+            "ratio": 0.08088235,
+            "value": 272
+          },
+          "alternative": {
+            "available": 272,
+            "probes": 272,
+            "states": 34
+          },
+          "bound": {
+            "lower_bound": 22,
+            "metric": "probes",
+            "ratio": 0.70967742,
+            "value": 31
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 272,
+            "probes": 31,
+            "states": 34
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 1921,
+            "metric": "cost_index",
+            "ratio": 0.04904514,
+            "value": 39168
+          },
+          "alternative": {
+            "cables": 768,
+            "cost_index": 39168,
+            "min_spare_links": 0,
+            "nodes": 64,
+            "switches": 384
+          },
+          "bound": {
+            "lower_bound": 1921,
+            "metric": "cost_index",
+            "ratio": 0.50182863,
+            "value": 3828
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 528,
+            "cost_index": 3828,
+            "min_spare_links": 0,
+            "nodes": 64,
+            "switches": 33
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 27.162707992829382,
+      "read_ms": 0.2376250922679901,
+      "solve_ms": 0.7661670679226518,
+      "stage": "verified",
+      "task_ms": 30.17533,
+      "tasks": {
+        "diagnose-fabric": "sha256:6965b13ec4bca37839d912e3d009330e827712351eb3076342f9f31743af79c1",
+        "fabric": "sha256:1afa3e1e597f9a94bb9bb4c6d904631dd1230a16072edcf0baa8155d2f2f892c"
+      },
+      "wall_ms": 30.5581
+    },
+    "V51052": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1824,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (8x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 128
+      },
+      "label": "NVIDIA / Tyche (8x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 57551,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 32,
+            "metric": "probes",
+            "ratio": 0.06015038,
+            "value": 532
+          },
+          "alternative": {
+            "available": 532,
+            "probes": 532,
+            "states": 48
+          },
+          "bound": {
+            "lower_bound": 32,
+            "metric": "probes",
+            "ratio": 0.71111111,
+            "value": 45
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 532,
+            "probes": 45,
+            "states": 48
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 3641,
+            "metric": "cost_index",
+            "ratio": 0.04647927,
+            "value": 78336
+          },
+          "alternative": {
+            "cables": 1536,
+            "cost_index": 78336,
+            "min_spare_links": 0,
+            "nodes": 128,
+            "switches": 768
+          },
+          "bound": {
+            "lower_bound": 3641,
+            "metric": "cost_index",
+            "ratio": 0.63387883,
+            "value": 5744
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 1044,
+            "cost_index": 5744,
+            "min_spare_links": 0,
+            "nodes": 128,
+            "switches": 47
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 37.88420802447945,
+      "read_ms": 0.2025830326601863,
+      "solve_ms": 1.5728329308331013,
+      "stage": "verified",
+      "task_ms": 42.35625,
+      "tasks": {
+        "diagnose-fabric": "sha256:9d5db3a3c50ea06fb8d53e662ade717babd9a6d425d61a44b2f5d20b97fbbdc5",
+        "fabric": "sha256:cc3cdde5ead26434ecd81d307940599ce9569acd3dcedc3806f638b692e24154"
+      },
+      "wall_ms": 42.6899
+    },
+    "V51053": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1811,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (8x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 128
+      },
+      "label": "NVIDIA / Tyche (8x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 273850,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 32,
+            "metric": "probes",
+            "ratio": 0.06015038,
+            "value": 532
+          },
+          "alternative": {
+            "available": 532,
+            "probes": 532,
+            "states": 48
+          },
+          "bound": {
+            "lower_bound": 32,
+            "metric": "probes",
+            "ratio": 0.71111111,
+            "value": 45
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 532,
+            "probes": 45,
+            "states": 48
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 3641,
+            "metric": "cost_index",
+            "ratio": 0.04647927,
+            "value": 78336
+          },
+          "alternative": {
+            "cables": 1536,
+            "cost_index": 78336,
+            "min_spare_links": 0,
+            "nodes": 128,
+            "switches": 768
+          },
+          "bound": {
+            "lower_bound": 3641,
+            "metric": "cost_index",
+            "ratio": 0.63387883,
+            "value": 5744
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 1044,
+            "cost_index": 5744,
+            "min_spare_links": 0,
+            "nodes": 128,
+            "switches": 47
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 38.171166903339326,
+      "read_ms": 0.4155829083174467,
+      "solve_ms": 1.5487909549847245,
+      "stage": "verified",
+      "task_ms": 42.69788,
+      "tasks": {
+        "diagnose-fabric": "sha256:9b54dacf9c16395b755961d364c00b07084993b38188d3ad67927cd71b2aa7de",
+        "fabric": "sha256:c4f7bc657d33742b258c34e1c429d2914dd3a3c569b61b35570e9c39f8f04060"
+      },
+      "wall_ms": 43.2443
+    },
+    "V51054": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1809,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 16
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 22700,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.16666667,
+            "value": 72
+          },
+          "alternative": {
+            "available": 72,
+            "probes": 72,
+            "states": 18
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 72,
+            "probes": 15,
+            "states": 18
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.06444036,
+            "value": 9792
+          },
+          "alternative": {
+            "cables": 192,
+            "cost_index": 9792,
+            "min_spare_links": 0,
+            "nodes": 16,
+            "switches": 96
+          },
+          "bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.34368192,
+            "value": 1836
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 136,
+            "cost_index": 1836,
+            "min_spare_links": 0,
+            "nodes": 16,
+            "switches": 17
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 23.478417075239122,
+      "read_ms": 0.17554196529090405,
+      "solve_ms": 0.18929201178252697,
+      "stage": "verified",
+      "task_ms": 25.60513,
+      "tasks": {
+        "diagnose-fabric": "sha256:b0946bd41c46a5f6a084fdeb8350f2cba6d414e140562adb8340d7f9f117e40e",
+        "fabric": "sha256:c3cbc92964edaae68f708334c7e8444b77f1f3f847204eb5399258bba6ec10d0"
+      },
+      "wall_ms": 25.9022
+    },
+    "V51055": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1794,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 18
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 37928,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.05873275,
+            "value": 11016
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 11016,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 108
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 21.219207905232906,
+      "read_ms": 0.1686670584604144,
+      "solve_ms": 0.21308287978172302,
+      "stage": "verified",
+      "task_ms": 23.29279,
+      "tasks": {
+        "diagnose-fabric": "sha256:c5b3bafc027675b959c4737801dbc546f31e27a78a1afe2852d40404dfc8f45c",
+        "fabric": "sha256:a39d3183ba1e753edfe3804680fbff068a3a92ff7917ed67d5d9e383489a588d"
+      },
+      "wall_ms": 23.6016
+    },
+    "V51056": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1824,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 18
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 36538,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.05873275,
+            "value": 11016
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 11016,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 108
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 22.489583119750023,
+      "read_ms": 0.18087495118379593,
+      "solve_ms": 0.21379103418439627,
+      "stage": "verified",
+      "task_ms": 24.61542,
+      "tasks": {
+        "diagnose-fabric": "sha256:7119a712784d0f0e0f1052e2f2b402d1e300da84c8124c292f2b645a652037a4",
+        "fabric": "sha256:ef309c94470f037643041feeffce0f6a1d1e1940986dacc6b5f8637514905c10"
+      },
+      "wall_ms": 24.9213
+    },
+    "V51057": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1811,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 18
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 238183,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.05873275,
+            "value": 11016
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 11016,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 108
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 22.596248891204596,
+      "read_ms": 0.3805840387940407,
+      "solve_ms": 0.2203331096097827,
+      "stage": "verified",
+      "task_ms": 24.68546,
+      "tasks": {
+        "diagnose-fabric": "sha256:9a36f8522b6d80ddf094f9826682eb6c46a1ac5fd70b66015154d8b6de0475bc",
+        "fabric": "sha256:6d95c1f6ad9317bf0b0bb31377b5da4be39727eea25150e21c93e8539eeac477"
+      },
+      "wall_ms": 25.1943
+    },
+    "V51058": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1793,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 2
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 18332,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 0.41666667,
+            "value": 12
+          },
+          "alternative": {
+            "available": 12,
+            "probes": 12,
+            "states": 8
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 12,
+            "probes": 5,
+            "states": 8
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.17728758,
+            "value": 1224
+          },
+          "alternative": {
+            "cables": 24,
+            "cost_index": 1224,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 12
+          },
+          "bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.30138889,
+            "value": 720
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 20,
+            "cost_index": 720,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 7
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.298751023598015,
+      "read_ms": 0.14466699212789536,
+      "solve_ms": 0.04562397953122854,
+      "stage": "verified",
+      "task_ms": 20.9345,
+      "tasks": {
+        "diagnose-fabric": "sha256:cb816354d9fdbf624dd0f4e155cb92a67652c93038aa9b5ffdb215338eafbcab",
+        "fabric": "sha256:81a8637fbcfde5bfd1cedfd5af9b2cf02080318ed558ddf42837b1f6051942a8"
+      },
+      "wall_ms": 21.2056
+    },
+    "V51059": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1808,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 2
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 16014,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 0.41666667,
+            "value": 12
+          },
+          "alternative": {
+            "available": 12,
+            "probes": 12,
+            "states": 8
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 12,
+            "probes": 5,
+            "states": 8
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.17728758,
+            "value": 1224
+          },
+          "alternative": {
+            "cables": 24,
+            "cost_index": 1224,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 12
+          },
+          "bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.30138889,
+            "value": 720
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 20,
+            "cost_index": 720,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 7
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.322749925777316,
+      "read_ms": 0.16000005416572094,
+      "solve_ms": 0.04449998959898949,
+      "stage": "verified",
+      "task_ms": 21.01958,
+      "tasks": {
+        "diagnose-fabric": "sha256:1b4f75abe6a2128d4717e00300069caaf78dd6416146619225bd41a86f0bec7f",
+        "fabric": "sha256:03307848d1d2eccc94dde0e1155bd1b3bbfefb25896f3a1f240786f465f7c425"
+      },
+      "wall_ms": 21.3135
+    },
+    "V51060": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1823,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 2
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 33841,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 0.41666667,
+            "value": 12
+          },
+          "alternative": {
+            "available": 12,
+            "probes": 12,
+            "states": 8
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 12,
+            "probes": 5,
+            "states": 8
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.17728758,
+            "value": 1224
+          },
+          "alternative": {
+            "cables": 24,
+            "cost_index": 1224,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 12
+          },
+          "bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.30138889,
+            "value": 720
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 20,
+            "cost_index": 720,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 7
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.138541887514293,
+      "read_ms": 0.1674590166658163,
+      "solve_ms": 0.04525098484009504,
+      "stage": "verified",
+      "task_ms": 20.82675,
+      "tasks": {
+        "diagnose-fabric": "sha256:9b2d333215d9b8d5e5e81cf4ebcfc988e597c949c40fd5cf02efd38ecc25a857",
+        "fabric": "sha256:3730f733ffe4d967938ad66292c8a7091f98ed3eaa3e0b0a143664247477ccb6"
+      },
+      "wall_ms": 21.12
+    },
+    "V51061": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 1810,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Tyche (1x NVIDIA GB200 NVL72)",
+        "owner": "NVIDIA",
+        "units": 2
+      },
+      "label": "NVIDIA / Tyche (1x NVIDIA GB200 NVL72)",
+      "local_probe": false,
+      "log_bytes": 26480,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 0.41666667,
+            "value": 12
+          },
+          "alternative": {
+            "available": 12,
+            "probes": 12,
+            "states": 8
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "probes",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 12,
+            "probes": 5,
+            "states": 8
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.17728758,
+            "value": 1224
+          },
+          "alternative": {
+            "cables": 24,
+            "cost_index": 1224,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 12
+          },
+          "bound": {
+            "lower_bound": 217,
+            "metric": "cost_index",
+            "ratio": 0.30138889,
+            "value": 720
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 20,
+            "cost_index": 720,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 7
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.160417024977505,
+      "read_ms": 0.16549997963011265,
+      "solve_ms": 0.04495785105973482,
+      "stage": "verified",
+      "task_ms": 20.77404,
+      "tasks": {
+        "diagnose-fabric": "sha256:030d05f58d8234d0d40b49396c742081dcbc95fc561b3c3afb69f91ecd876031",
+        "fabric": "sha256:00abd412fd3646d9c4b1abd3d564abd9a78cb07de6ac8d19e68de1fc3d2fe833"
+      },
+      "wall_ms": 21.0643
+    },
+    "V51062": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2030,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8580",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "Nebius B200 n1 (8x B200-SXM-180GB)",
+        "owner": "Nebius",
+        "units": 1
+      },
+      "label": "Nebius / Nebius B200 n1 (8x B200-SXM-180GB)",
+      "local_probe": true,
+      "log_bytes": 108772,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.5535000236704946,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.6782
+    },
+    "V51063": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 2029,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8580",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "Nebius B200 n2 (16x B200-SXM-180GB)",
+        "owner": "Nebius",
+        "units": 2
+      },
+      "label": "Nebius / Nebius B200 n2 (16x B200-SXM-180GB)",
+      "local_probe": true,
+      "log_bytes": 112597,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.33333333,
+            "value": 24
+          },
+          "alternative": {
+            "available": 24,
+            "probes": 24,
+            "states": 12
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 24,
+            "probes": 9,
+            "states": 12
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.11376953,
+            "value": 2048
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2048,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 20
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.20438596,
+            "value": 1140
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 40,
+            "cost_index": 1140,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 11
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.96787392999977,
+      "read_ms": 0.5391669692471623,
+      "solve_ms": 0.06520794704556465,
+      "stage": "verified",
+      "task_ms": 21.8265,
+      "tasks": {
+        "diagnose-fabric": "sha256:dee22868d277e2619a48ad73366860c4f78ce4e9e949ed9529272de969f3bda9",
+        "fabric": "sha256:dec94c709a05dd41e32562c001d67a5c7d2c116cacf8cea1494729a71cc8bc26"
+      },
+      "wall_ms": 22.5213
+    },
+    "V51064": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 2029,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8580",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "Nebius B200 n4 (32x B200-SXM-180GB)",
+        "owner": "Nebius",
+        "units": 4
+      },
+      "label": "Nebius / Nebius B200 n4 (32x B200-SXM-180GB)",
+      "local_probe": true,
+      "log_bytes": 482962,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 9,
+            "metric": "probes",
+            "ratio": 0.225,
+            "value": 40
+          },
+          "alternative": {
+            "available": 40,
+            "probes": 40,
+            "states": 14
+          },
+          "bound": {
+            "lower_bound": 9,
+            "metric": "probes",
+            "ratio": 0.81818182,
+            "value": 11
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 40,
+            "probes": 11,
+            "states": 14
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 366,
+            "metric": "cost_index",
+            "ratio": 0.08935547,
+            "value": 4096
+          },
+          "alternative": {
+            "cables": 96,
+            "cost_index": 4096,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 40
+          },
+          "bound": {
+            "lower_bound": 366,
+            "metric": "cost_index",
+            "ratio": 0.26676385,
+            "value": 1372
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 72,
+            "cost_index": 1372,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 13
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 20.95820801332593,
+      "read_ms": 0.9076660498976707,
+      "solve_ms": 0.10116607882082462,
+      "stage": "verified",
+      "task_ms": 22.74892,
+      "tasks": {
+        "diagnose-fabric": "sha256:28c0e4f47cbdfc543cde95b3eaeca9d82f24458890066d4caa7489073fa2a658",
+        "fabric": "sha256:00512a8210276d8bc373c5ca7608d5ed8dfcb5e456e2edf49bb9b3661f84681b"
+      },
+      "wall_ms": 23.8148
+    },
+    "V51065": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1980,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Intel(R) Xeon(R) 6776P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (B300-SXM-270GB)",
+        "devices": 8,
+        "model": "Nebius B300 n1 (8x B300-SXM-270GB)",
+        "owner": "Nebius",
+        "units": 1
+      },
+      "label": "Nebius / Nebius B300 n1 (8x B300-SXM-270GB)",
+      "local_probe": true,
+      "log_bytes": 106100,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.5284169455990195,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.6588
+    },
+    "V51066": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1912,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "Nebius H200 n128 (1024x H200-SXM-141GB)",
+        "owner": "Nebius",
+        "units": 128
+      },
+      "label": "Nebius / Nebius H200 n128 (1024x H200-SXM-141GB)",
+      "local_probe": true,
+      "log_bytes": 1048576,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 44,
+            "metric": "probes",
+            "ratio": 0.04135338,
+            "value": 1064
+          },
+          "alternative": {
+            "available": 1064,
+            "probes": 1064,
+            "states": 67
+          },
+          "bound": {
+            "lower_bound": 44,
+            "metric": "probes",
+            "ratio": 0.6875,
+            "value": 64
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 1064,
+            "probes": 64,
+            "states": 67
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 7182,
+            "metric": "cost_index",
+            "ratio": 0.05479431,
+            "value": 131072
+          },
+          "alternative": {
+            "cables": 3072,
+            "cost_index": 131072,
+            "min_spare_links": 0,
+            "nodes": 128,
+            "switches": 1280
+          },
+          "bound": {
+            "lower_bound": 7182,
+            "metric": "cost_index",
+            "ratio": 0.82665746,
+            "value": 8688
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 2088,
+            "cost_index": 8688,
+            "min_spare_links": 0,
+            "nodes": 128,
+            "switches": 66
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 50.383124966174364,
+      "read_ms": 2.0286249928176403,
+      "solve_ms": 2.3152080830186605,
+      "stage": "verified",
+      "task_ms": 56.25546,
+      "tasks": {
+        "diagnose-fabric": "sha256:32752dfaef8e25c86ece3a6a9d71704b6903efe3ce1eddf09b5f1528efc6649f",
+        "fabric": "sha256:46d79ccebc9065f37ca56e52b973b5f1a2f702d4e0d62047e1ff3882c50a387c"
+      },
+      "wall_ms": 58.4352
+    },
+    "V51067": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1909,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8468",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "Nebius H200 n64 (512x H200-SXM-141GB)",
+        "owner": "Nebius",
+        "units": 64
+      },
+      "label": "Nebius / Nebius H200 n64 (512x H200-SXM-141GB)",
+      "local_probe": true,
+      "log_bytes": 627105,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 32,
+            "metric": "probes",
+            "ratio": 0.06015038,
+            "value": 532
+          },
+          "alternative": {
+            "available": 532,
+            "probes": 532,
+            "states": 48
+          },
+          "bound": {
+            "lower_bound": 32,
+            "metric": "probes",
+            "ratio": 0.71111111,
+            "value": 45
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 532,
+            "probes": 45,
+            "states": 48
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 3641,
+            "metric": "cost_index",
+            "ratio": 0.05555725,
+            "value": 65536
+          },
+          "alternative": {
+            "cables": 1536,
+            "cost_index": 65536,
+            "min_spare_links": 0,
+            "nodes": 64,
+            "switches": 640
+          },
+          "bound": {
+            "lower_bound": 3641,
+            "metric": "cost_index",
+            "ratio": 0.63387883,
+            "value": 5744
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 1044,
+            "cost_index": 5744,
+            "min_spare_links": 0,
+            "nodes": 64,
+            "switches": 47
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 36.550791934132576,
+      "read_ms": 1.3641670811921358,
+      "solve_ms": 1.2060829903930426,
+      "stage": "verified",
+      "task_ms": 40.63217,
+      "tasks": {
+        "diagnose-fabric": "sha256:9051bef544c2ae569457fa106cb8439466fa4b33fc6640cf40e3811934d793d5",
+        "fabric": "sha256:b16c5490cf58d256ce55339206d1a142a03b87a482f4aea201e597ede4e0a2c4"
+      },
+      "wall_ms": 42.1472
+    },
+    "V51068": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1874,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8592+",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "BM.GPU.B200.8",
+        "owner": "Oracle",
+        "units": 1
+      },
+      "label": "Oracle / BM.GPU.B200.8",
+      "local_probe": true,
+      "log_bytes": 465721,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.8809580467641354,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.9992
+    },
+    "V51069": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1874,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8592+",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "BM.GPU.B200.8",
+        "owner": "Oracle",
+        "units": 2
+      },
+      "label": "Oracle / BM.GPU.B200.8",
+      "local_probe": true,
+      "log_bytes": 572338,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.33333333,
+            "value": 24
+          },
+          "alternative": {
+            "available": 24,
+            "probes": 24,
+            "states": 12
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 24,
+            "probes": 9,
+            "states": 12
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.11376953,
+            "value": 2048
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2048,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 20
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.20438596,
+            "value": 1140
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 40,
+            "cost_index": 1140,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 11
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 21.555124898441136,
+      "read_ms": 0.9467910276725888,
+      "solve_ms": 0.06970809772610664,
+      "stage": "verified",
+      "task_ms": 23.42838,
+      "tasks": {
+        "diagnose-fabric": "sha256:b2c7d82b10bdbec415d932bda41f6f1a1991f9e531ff6dbc2c93851e2e330e6f",
+        "fabric": "sha256:cfb4ccfd60d18fcded57018155f216086c7464126d87c902dbf61f29fc8d35b3"
+      },
+      "wall_ms": 24.5385
+    },
+    "V51070": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1874,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8592+",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "BM.GPU.B200.8",
+        "owner": "Oracle",
+        "units": 8
+      },
+      "label": "Oracle / BM.GPU.B200.8",
+      "local_probe": true,
+      "log_bytes": 519269,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.16666667,
+            "value": 72
+          },
+          "alternative": {
+            "available": 72,
+            "probes": 72,
+            "states": 18
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 72,
+            "probes": 15,
+            "states": 18
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.07702637,
+            "value": 8192
+          },
+          "alternative": {
+            "cables": 192,
+            "cost_index": 8192,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 80
+          },
+          "bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.34368192,
+            "value": 1836
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 136,
+            "cost_index": 1836,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 17
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 23.53091712575406,
+      "read_ms": 1.1339159682393074,
+      "solve_ms": 0.163292046636343,
+      "stage": "verified",
+      "task_ms": 25.62192,
+      "tasks": {
+        "diagnose-fabric": "sha256:bf04c3691a81575142d62951e122e960abe2dd4b0773d8d68978876109c5123c",
+        "fabric": "sha256:a7f2f2efb5e126117ce505cec5a02791a465f98eb36c8c7a3656b1cebc079a93"
+      },
+      "wall_ms": 26.9068
+    },
+    "V51071": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1874,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8592+",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "BM.GPU.B200.8",
+        "owner": "Oracle",
+        "units": 9
+      },
+      "label": "Oracle / BM.GPU.B200.8",
+      "local_probe": true,
+      "log_bytes": 356332,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.07020399,
+            "value": 9216
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 9216,
+            "min_spare_links": 0,
+            "nodes": 9,
+            "switches": 90
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 9,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 22.364831995218992,
+      "read_ms": 0.7674159714952111,
+      "solve_ms": 0.21375005599111319,
+      "stage": "verified",
+      "task_ms": 24.45692,
+      "tasks": {
+        "diagnose-fabric": "sha256:28f7d0e37fc92d32b1677a2e1d672f87a62334582d27180406b680fe09c58f8c",
+        "fabric": "sha256:46cc2aaa17d6e2de4e383ed9530a2e34dae2e66090a12fd0947d7ffe7c7d189f"
+      },
+      "wall_ms": 25.3727
+    },
+    "V51072": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1652,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8480+",
+        "cpus": 2,
+        "device_model": "NVIDIA H200-SXM5-141GB",
+        "devices": 8,
+        "model": "D74H-7U",
+        "owner": "Quanta_Cloud_Technology",
+        "units": 1
+      },
+      "label": "Quanta_Cloud_Technology / D74H-7U",
+      "local_probe": false,
+      "log_bytes": 16651,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1508750719949603,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2537
+    },
+    "V51073": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1426,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9755",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI325X 256GB HBM3E",
+        "devices": 8,
+        "model": "D75T-7U",
+        "owner": "Quanta_Cloud_Technology",
+        "units": 1
+      },
+      "label": "Quanta_Cloud_Technology / D75T-7U",
+      "local_probe": false,
+      "log_bytes": 12302,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1609170576557517,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2717
+    },
+    "V51074": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1702,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI355X",
+        "devices": 8,
+        "model": "AS-4126GS-NMR-LCC",
+        "owner": "Supermicro",
+        "units": 1
+      },
+      "label": "Supermicro / AS-4126GS-NMR-LCC",
+      "local_probe": false,
+      "log_bytes": 16350,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.14466699212789536,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2485
+    },
+    "V51075": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 2065,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "unknown",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (GB300)",
+        "devices": 4,
+        "model": "SRS-GB300-NVL72-M1 (18x ARS-121GL-NB3)",
+        "owner": "Supermicro",
+        "units": 18
+      },
+      "label": "Supermicro / SRS-GB300-NVL72-M1 (18x ARS-121GL-NB3)",
+      "local_probe": true,
+      "log_bytes": 346993,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.05873275,
+            "value": 11016
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 11016,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 108
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 21.877459017559886,
+      "read_ms": 0.7385829230770469,
+      "solve_ms": 0.21724996622651815,
+      "stage": "verified",
+      "task_ms": 23.94754,
+      "tasks": {
+        "diagnose-fabric": "sha256:3173eed78d3f3ebc74894345cfa4fd2960a62238043fa1ca98e7d03c9d69621d",
+        "fabric": "sha256:2912f9e005a57cdf9d579b0211029cf7299ac24c1d82acdeaf3622694959f8c0"
+      },
+      "wall_ms": 24.8237
+    },
+    "V51076": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1977,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9755",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "AS-4126GS-NBR-LCC",
+        "owner": "Supermicro",
+        "units": 1
+      },
+      "label": "Supermicro / AS-4126GS-NBR-LCC",
+      "local_probe": true,
+      "log_bytes": 105515,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.5094589432701468,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.6289
+    },
+    "V51077": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1972,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9965",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (B300-SXM-270GB)",
+        "devices": 8,
+        "model": "AS-8126GS-NB3RT",
+        "owner": "Supermicro",
+        "units": 1
+      },
+      "label": "Supermicro / AS-8126GS-NB3RT",
+      "local_probe": true,
+      "log_bytes": 101690,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.49949996173381805,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.6088
+    },
+    "V51078": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1929,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9965",
+        "cpus": 2,
+        "device_model": "AMD Instinct MI325X 256GB HBM3E",
+        "devices": 8,
+        "model": "AS-8126GS-TNMR_8xMI325X",
+        "owner": "Supermicro",
+        "units": 1
+      },
+      "label": "Supermicro / AS-8126GS-TNMR_8xMI325X",
+      "local_probe": false,
+      "log_bytes": 16355,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1648329198360443,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2765
+    },
+    "V51079": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1909,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "AS-A126GS-TNBR",
+        "owner": "Supermicro",
+        "units": 1
+      },
+      "label": "Supermicro / AS-A126GS-TNBR",
+      "local_probe": false,
+      "log_bytes": 19235,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.2292089629918337,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.3452
+    },
+    "V51080": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1980,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) 6787P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "SYS-422GS-NBRT-LCC",
+        "owner": "Supermicro",
+        "units": 1
+      },
+      "label": "Supermicro / SYS-422GS-NBRT-LCC",
+      "local_probe": true,
+      "log_bytes": 109109,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.49654196482151747,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.6122
+    },
+    "V51081": {
+      "allocation_supported": true,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 1868,
+      "comparison": "alias_pending",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) 6787P",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell Ultra GPU (B300-SXM-270GB)",
+        "devices": 8,
+        "model": "SYS-822GS-NB3RT",
+        "owner": "Supermicro",
+        "units": 1
+      },
+      "label": "Supermicro / SYS-822GS-NB3RT",
+      "local_probe": true,
+      "log_bytes": 105743,
+      "observations": 1,
+      "qa": {},
+      "read_ms": 0.49166695680469275,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.6021
+    },
+    "V51082": {
+      "allocation_supported": false,
+      "blocker": "no_multi_node_problem",
+      "blockers": [
+        "no_multi_node_problem"
+      ],
+      "bytes": 2023,
+      "comparison": "no_observation",
+      "extensions": {},
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8570",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+        "owner": "University-of-Florida",
+        "units": 1
+      },
+      "label": "University-of-Florida / HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+      "local_probe": false,
+      "log_bytes": 9821,
+      "observations": 0,
+      "qa": {},
+      "read_ms": 0.1478750491514802,
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.2583
+    },
+    "V51083": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 2024,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8570",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+        "owner": "University-of-Florida",
+        "units": 16
+      },
+      "label": "University-of-Florida / HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+      "local_probe": false,
+      "log_bytes": 258666,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 16,
+            "metric": "probes",
+            "ratio": 0.11428571,
+            "value": 140
+          },
+          "alternative": {
+            "available": 140,
+            "probes": 140,
+            "states": 25
+          },
+          "bound": {
+            "lower_bound": 16,
+            "metric": "probes",
+            "ratio": 0.72727273,
+            "value": 22
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 140,
+            "probes": 22,
+            "states": 25
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 1061,
+            "metric": "cost_index",
+            "ratio": 0.0647583,
+            "value": 16384
+          },
+          "alternative": {
+            "cables": 384,
+            "cost_index": 16384,
+            "min_spare_links": 0,
+            "nodes": 16,
+            "switches": 160
+          },
+          "bound": {
+            "lower_bound": 1061,
+            "metric": "cost_index",
+            "ratio": 0.39767616,
+            "value": 2668
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 268,
+            "cost_index": 2668,
+            "min_spare_links": 0,
+            "nodes": 16,
+            "switches": 24
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 24.857333046384156,
+      "read_ms": 0.4044590750709176,
+      "solve_ms": 0.3175418823957443,
+      "stage": "verified",
+      "task_ms": 27.3285,
+      "tasks": {
+        "diagnose-fabric": "sha256:2d989e322d6af811aba0ef0afc0cbef879329c601c04a0075b17752ce5b15b3b",
+        "fabric": "sha256:e2cab46d580fa982c57eb21f6d746ec9eb6ee2980b4c37497dc5f984487acd7a"
+      },
+      "wall_ms": 27.8543
+    },
+    "V51084": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 2023,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8570",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+        "owner": "University-of-Florida",
+        "units": 2
+      },
+      "label": "University-of-Florida / HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+      "local_probe": false,
+      "log_bytes": 535726,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.33333333,
+            "value": 24
+          },
+          "alternative": {
+            "available": 24,
+            "probes": 24,
+            "states": 12
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 24,
+            "probes": 9,
+            "states": 12
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.11376953,
+            "value": 2048
+          },
+          "alternative": {
+            "cables": 48,
+            "cost_index": 2048,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 20
+          },
+          "bound": {
+            "lower_bound": 233,
+            "metric": "cost_index",
+            "ratio": 0.20438596,
+            "value": 1140
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 40,
+            "cost_index": 1140,
+            "min_spare_links": 0,
+            "nodes": 2,
+            "switches": 11
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 20.490249036811292,
+      "read_ms": 0.700791017152369,
+      "solve_ms": 0.06758386734873056,
+      "stage": "verified",
+      "task_ms": 22.28042,
+      "tasks": {
+        "diagnose-fabric": "sha256:a7ef1379a455b1c0516009053415728cd9df507d20e6d61325e4aed17fd9a8dd",
+        "fabric": "sha256:a82fd8f8b9894c35e2470ae8fd18af68a1a246ba8a87c2a4826d3ed98fb2c56c"
+      },
+      "wall_ms": 23.1112
+    },
+    "V51085": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 2024,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8570",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+        "owner": "University-of-Florida",
+        "units": 32
+      },
+      "label": "University-of-Florida / HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+      "local_probe": false,
+      "log_bytes": 223651,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 22,
+            "metric": "probes",
+            "ratio": 0.08088235,
+            "value": 272
+          },
+          "alternative": {
+            "available": 272,
+            "probes": 272,
+            "states": 34
+          },
+          "bound": {
+            "lower_bound": 22,
+            "metric": "probes",
+            "ratio": 0.70967742,
+            "value": 31
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 272,
+            "probes": 31,
+            "states": 34
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 1921,
+            "metric": "cost_index",
+            "ratio": 0.05862427,
+            "value": 32768
+          },
+          "alternative": {
+            "cables": 768,
+            "cost_index": 32768,
+            "min_spare_links": 0,
+            "nodes": 32,
+            "switches": 320
+          },
+          "bound": {
+            "lower_bound": 1921,
+            "metric": "cost_index",
+            "ratio": 0.50182863,
+            "value": 3828
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 528,
+            "cost_index": 3828,
+            "min_spare_links": 0,
+            "nodes": 32,
+            "switches": 33
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 28.96637504454702,
+      "read_ms": 0.358999939635396,
+      "solve_ms": 0.6336249643936753,
+      "stage": "verified",
+      "task_ms": 31.93029,
+      "tasks": {
+        "diagnose-fabric": "sha256:56f835cefc93cb36bdf44c95cf125eba2283786ddd10e751c576b215bfd0caa5",
+        "fabric": "sha256:552a61c364cc011794dd3de6f658f335a0f8d1562beb31fdfe0ca59aa3478ca4"
+      },
+      "wall_ms": 32.4114
+    },
+    "V51086": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 2023,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8570",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+        "owner": "University-of-Florida",
+        "units": 4
+      },
+      "label": "University-of-Florida / HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+      "local_probe": false,
+      "log_bytes": 321281,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 9,
+            "metric": "probes",
+            "ratio": 0.225,
+            "value": 40
+          },
+          "alternative": {
+            "available": 40,
+            "probes": 40,
+            "states": 14
+          },
+          "bound": {
+            "lower_bound": 9,
+            "metric": "probes",
+            "ratio": 0.81818182,
+            "value": 11
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 40,
+            "probes": 11,
+            "states": 14
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 366,
+            "metric": "cost_index",
+            "ratio": 0.08935547,
+            "value": 4096
+          },
+          "alternative": {
+            "cables": 96,
+            "cost_index": 4096,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 40
+          },
+          "bound": {
+            "lower_bound": 366,
+            "metric": "cost_index",
+            "ratio": 0.26676385,
+            "value": 1372
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 72,
+            "cost_index": 1372,
+            "min_spare_links": 0,
+            "nodes": 4,
+            "switches": 13
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 19.69933300279081,
+      "read_ms": 0.48304093070328236,
+      "solve_ms": 0.09708292782306671,
+      "stage": "verified",
+      "task_ms": 21.49671,
+      "tasks": {
+        "diagnose-fabric": "sha256:0a23d46138afe9e3f7670fec53993261987f2d669208c1be1d7f0ce31251a3a0",
+        "fabric": "sha256:f7bc97c0e21541cd982f6a602e7a91deabf9d24814094bd30e9fbfc40577ec72"
+      },
+      "wall_ms": 22.124
+    },
+    "V51087": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 2024,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8570",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+        "owner": "University-of-Florida",
+        "units": 56
+      },
+      "label": "University-of-Florida / HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+      "local_probe": false,
+      "log_bytes": 184226,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 30,
+            "metric": "probes",
+            "ratio": 0.06410256,
+            "value": 468
+          },
+          "alternative": {
+            "available": 468,
+            "probes": 468,
+            "states": 45
+          },
+          "bound": {
+            "lower_bound": 30,
+            "metric": "probes",
+            "ratio": 0.71428571,
+            "value": 42
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 468,
+            "probes": 42,
+            "states": 45
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 3211,
+            "metric": "cost_index",
+            "ratio": 0.0559954,
+            "value": 57344
+          },
+          "alternative": {
+            "cables": 1344,
+            "cost_index": 57344,
+            "min_spare_links": 0,
+            "nodes": 56,
+            "switches": 560
+          },
+          "bound": {
+            "lower_bound": 3211,
+            "metric": "cost_index",
+            "ratio": 0.60402558,
+            "value": 5316
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 916,
+            "cost_index": 5316,
+            "min_spare_links": 0,
+            "nodes": 56,
+            "switches": 44
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 35.02366703469306,
+      "read_ms": 0.3349999897181988,
+      "solve_ms": 1.0749159846454859,
+      "stage": "verified",
+      "task_ms": 38.93008,
+      "tasks": {
+        "diagnose-fabric": "sha256:c3c4cebf3d5b7405a5deeedb5c5c4b7dbf6c89b2ac75e01da8e0212439cb0d5d",
+        "fabric": "sha256:05e04b86075989e5e6936e31fa0144136d5d51321b83bef633863b1a4d342cf8"
+      },
+      "wall_ms": 39.398
+    },
+    "V51088": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 2023,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8570",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+        "owner": "University-of-Florida",
+        "units": 8
+      },
+      "label": "University-of-Florida / HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+      "local_probe": false,
+      "log_bytes": 231777,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.16666667,
+            "value": 72
+          },
+          "alternative": {
+            "available": 72,
+            "probes": 72,
+            "states": 18
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 72,
+            "probes": 15,
+            "states": 18
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.07702637,
+            "value": 8192
+          },
+          "alternative": {
+            "cables": 192,
+            "cost_index": 8192,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 80
+          },
+          "bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.34368192,
+            "value": 1836
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 136,
+            "cost_index": 1836,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 17
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 22.781624109484255,
+      "read_ms": 0.38187496829777956,
+      "solve_ms": 0.16441603656858206,
+      "stage": "verified",
+      "task_ms": 24.87983,
+      "tasks": {
+        "diagnose-fabric": "sha256:f4561f7ad8de628c9cccd96018ac6eab944bed48c3181cd7f93fa09416222d8b",
+        "fabric": "sha256:72309a60f3af88d1d7a7ec0de0928261b8dc74b178acfd3ccaf34147d05524a3"
+      },
+      "wall_ms": 25.3859
+    },
+    "V51089": {
+      "allocation_supported": false,
+      "blockers": [],
+      "bytes": 2023,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "no_observation",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Intel(R) Xeon(R) Platinum 8570",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+        "owner": "University-of-Florida",
+        "units": 9
+      },
+      "label": "University-of-Florida / HiPerGator NVIDIA DGX B200 (8x B200-SXM-180GB)",
+      "local_probe": false,
+      "log_bytes": 236717,
+      "observations": 0,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.07020399,
+            "value": 9216
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 9216,
+            "min_spare_links": 0,
+            "nodes": 9,
+            "switches": 90
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 9,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 22.775499033741653,
+      "read_ms": 0.3922909963876009,
+      "solve_ms": 0.1820828765630722,
+      "stage": "verified",
+      "task_ms": 24.85583,
+      "tasks": {
+        "diagnose-fabric": "sha256:329536c670e8415b383887b7751e7742dac35414c307b34fb7e27bc98e7131d5",
+        "fabric": "sha256:ed0e6ce0a1fb5d562edfca2b9817816053b8aa50f5332784ecf49911f9170e46"
+      },
+      "wall_ms": 25.3766
+    },
+    "V51090": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1858,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available cloud",
+        "cpu_model": "AMD EPYC 9575F",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (B200-SXM-180GB)",
+        "devices": 8,
+        "model": "Datacrunch-Instant-Cluster-8xB200",
+        "owner": "Verda",
+        "units": 8
+      },
+      "label": "Verda / Datacrunch-Instant-Cluster-8xB200",
+      "local_probe": true,
+      "log_bytes": 509800,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.16666667,
+            "value": 72
+          },
+          "alternative": {
+            "available": 72,
+            "probes": 72,
+            "states": 18
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 72,
+            "probes": 15,
+            "states": 18
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.07702637,
+            "value": 8192
+          },
+          "alternative": {
+            "cables": 192,
+            "cost_index": 8192,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 80
+          },
+          "bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.34368192,
+            "value": 1836
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 136,
+            "cost_index": 1836,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 17
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 24.33475002180785,
+      "read_ms": 1.1363329831510782,
+      "solve_ms": 0.1667090691626072,
+      "stage": "verified",
+      "task_ms": 26.36696,
+      "tasks": {
+        "diagnose-fabric": "sha256:e1d6c6af225d723cb14200f05e0a472ee944e5c19d524e069c5c4e71b6ee8473",
+        "fabric": "sha256:885733bfaced6d9f6dd02567864c859343c1abe42c230ceaf9bda5b0a5b13553"
+      },
+      "wall_ms": 27.6588
+    },
+    "V51091": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1695,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Kinabalu (1x NVIDIA GB200 NVL72)",
+        "owner": "Wiwynn",
+        "units": 18
+      },
+      "label": "Wiwynn / Kinabalu (1x NVIDIA GB200 NVL72)",
+      "local_probe": true,
+      "log_bytes": 166633,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.05873275,
+            "value": 11016
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 11016,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 108
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 18,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 24.06087494455278,
+      "read_ms": 0.6081248866394162,
+      "solve_ms": 0.21408312022686005,
+      "stage": "verified",
+      "task_ms": 26.27188,
+      "tasks": {
+        "diagnose-fabric": "sha256:b839b7d697312bbfbea5d9250cb18fc21d231f60501d4afacd2d8f27831a28b7",
+        "fabric": "sha256:04b302941aaf1bf1e876bb892ee090565d39c39f1d2abec30dd2ef6042daacff"
+      },
+      "wall_ms": 27.0251
+    },
+    "V51092": {
+      "allocation_supported": true,
+      "blockers": [],
+      "bytes": 1696,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "comparison": "alias_pending",
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "fields": {
+        "availability": "Available on-premise",
+        "cpu_model": "Neoverse-V2",
+        "cpus": 2,
+        "device_model": "NVIDIA Blackwell GPU (GB200)",
+        "devices": 4,
+        "model": "Kinabalu (8x NVIDIA GB200 NVL72)",
+        "owner": "Wiwynn",
+        "units": 144
+      },
+      "label": "Wiwynn / Kinabalu (8x NVIDIA GB200 NVL72)",
+      "local_probe": true,
+      "log_bytes": 624729,
+      "observations": 1,
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 33,
+            "metric": "probes",
+            "ratio": 0.055,
+            "value": 600
+          },
+          "alternative": {
+            "available": 600,
+            "probes": 600,
+            "states": 50
+          },
+          "bound": {
+            "lower_bound": 33,
+            "metric": "probes",
+            "ratio": 0.70212766,
+            "value": 47
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 600,
+            "probes": 47,
+            "states": 50
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 4071,
+            "metric": "cost_index",
+            "ratio": 0.04619417,
+            "value": 88128
+          },
+          "alternative": {
+            "cables": 1728,
+            "cost_index": 88128,
+            "min_spare_links": 0,
+            "nodes": 144,
+            "switches": 864
+          },
+          "bound": {
+            "lower_bound": 4071,
+            "metric": "cost_index",
+            "ratio": 0.67001317,
+            "value": 6076
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 1176,
+            "cost_index": 6076,
+            "min_spare_links": 0,
+            "nodes": 144,
+            "switches": 49
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 41.576916933991015,
+      "read_ms": 1.4969579642638564,
+      "solve_ms": 1.8362089758738875,
+      "stage": "verified",
+      "task_ms": 46.7085,
+      "tasks": {
+        "diagnose-fabric": "sha256:92037a32ff623e807ad99110a32508dc4632814a7fcd5080bde89985d3acdc55",
+        "fabric": "sha256:94c8f965597a7118ed6feb5fb259348fd59174c4769f822cd9f7fb026b772e4b"
+      },
+      "wall_ms": 48.3855
+    }
+  },
+  "tasks": 96,
+  "version": "5.1",
+  "wall_s": 1.497803
+}

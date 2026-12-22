@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "state": "assumed",
+  "source_trust": "synthetic-experiment",
+  "basis": "定压试验算子。Kv 等于密度 1000 kg/m³ 的水在阀前后压差 100 kPa 时的体积流量，单位 m³/h。",
+  "properties": {
+    "category": "balancing-valve",
+    "setting": "kv_m3_h_bar",
+    "wetted_material": null,
+    "rated_pressure_kpa": null,
+    "manufacturing_tolerance": null,
+    "uncertainty": null
+  },
+  "limitations": "仅用于已给定有效 Kv 的稳态压降和全关隔离试验。无开度曲线、额定流量、装配、检修和汽蚀依据，不可采购或签核。"
+}

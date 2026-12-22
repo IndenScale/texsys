@@ -1,0 +1,2123 @@
+{
+  "classes": 12,
+  "format": "texsys.capacity.study/1",
+  "frozen": "sha256:b247b9c6a0c908dddbe55807c6e7ef99111861a83af7406d531b4e4ddb45be24",
+  "stages": {
+    "dev": {
+      "ai_named": {
+        "all_verified": 4,
+        "available": 4,
+        "before": 0,
+        "facts": 4,
+        "families": {
+          "recovery": 2,
+          "reserve": 2
+        },
+        "projects": 4,
+        "read": 4,
+        "scored": 4,
+        "solved": 4,
+        "verified": 4
+      },
+      "certificate": "sha256:2e8a7e13778357f75a03f6cd001cdf953d0c284503c7c31b0d677fef372a658c",
+      "content": "sha256:247b7300cc5e1f622491ba08e59a70b7e4776c1fccff9e1a0087eaed88606ecc",
+      "controls": {
+        "entries": {
+          "d60038a45a01124407012-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "d9c6bc2dde8d8989a9bba-reserve": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "dac831db2ff5618ee1a08-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "db3d33cb51c5df604f777-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "dcb80d37a2bbe8c21ff0e-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "dddf52780ee93fff7344d-reserve": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          }
+        },
+        "totals": {
+          "error": 6,
+          "fail": 12,
+          "indeterminate": 6,
+          "pass": 6
+        }
+      },
+      "first": {
+        "admission": {
+          "pass": 7
+        },
+        "classes": 6,
+        "distinct": 7,
+        "documents": 7,
+        "eligible": 7,
+        "engine": "sha256:f01d82c8dab2d969d406a77843032cbfc230c18108c7e02d6d1d315d2fe1a810",
+        "facts": 7,
+        "families": {
+          "recovery": 5,
+          "reserve": 2
+        },
+        "files": 7,
+        "format": "texsys.capacity.generator/1",
+        "product_releases": 0,
+        "read": 7,
+        "variants": 7
+      },
+      "independent_conflicts": {},
+      "initial": {
+        "admission": {
+          "indeterminate": 7
+        },
+        "classes": 0,
+        "documents": 7,
+        "eligible": 0,
+        "eligible_entries": 0,
+        "family_instances": {},
+        "files": 7,
+        "format": "texsys.environment.intake/1",
+        "harbor": true,
+        "materials": 7,
+        "observed": 0,
+        "product_releases": 0,
+        "recognized": 0,
+        "tracks": {},
+        "variants": 0
+      },
+      "legacy": "sha256:a15aaf3e137ca6cbf87e64b1311e3bf05e15de88865780e2187cb96744138cd8",
+      "other": {
+        "all_verified": 3,
+        "available": 3,
+        "before": 0,
+        "facts": 3,
+        "families": {
+          "recovery": 3
+        },
+        "projects": 3,
+        "read": 3,
+        "scored": 3,
+        "solved": 3,
+        "verified": 3
+      },
+      "projects": {
+        "03": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P03"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "04": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P04"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "07": {
+          "ai_label": false,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P07"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "08": {
+          "ai_label": false,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P08"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "14": {
+          "ai_label": false,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P14"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "17": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "reserve"
+          ],
+          "read": true,
+          "records": [
+            "P17"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "20": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "reserve"
+          ],
+          "read": true,
+          "records": [
+            "P20"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        }
+      },
+      "records": {
+        "P03": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202410/t20241009_3915224.htm",
+          "project": "03",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:c25fe755de9cdc9cf2bd303f0b82f6bd7cc2cc251810e8f1303ba08b3fe4c2fa",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:a1ec6b2a67aa0336797e56cff5a3aea2893b41b863e430cd3f42490eaa6060f5",
+                "kind": "enumeration",
+                "lower": 1877400,
+                "total": 1089,
+                "valid": 1084
+              },
+              "checks": {
+                "error": 5,
+                "fail": 12,
+                "indeterminate": 6,
+                "pass": 53
+              },
+              "class_name": "dcb80d37a2bbe8c21ff0e-recovery",
+              "contract": "sha256:3a6e7fe3dd7510d6255269d14a9f332cf41a987021b957a3fd6d722f98b3e713",
+              "first_seen": "dev/dcb80d37a2bbe8c21ff0e-recovery",
+              "identity": "sha256:a1ec6b2a67aa0336797e56cff5a3aea2893b41b863e430cd3f42490eaa6060f5",
+              "name": "dcb80d37a2bbe8c21ff0e-recovery",
+              "novel": true,
+              "other_value": 2237400,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 7020000000
+              },
+              "track": "recovery",
+              "value": 1877400
+            }
+          },
+          "verified": true
+        },
+        "P04": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202504/t20250407_4056755.htm",
+          "project": "04",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:2fd64fe3efd664cb7362c42b729d29366fd13b7cffdca3a17e5300f5f78dfcfd",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:ae89a6741ca15a784d04cae920cad2c98f2fece731580b82fae66d8e6e5f11d0",
+                "kind": "enumeration",
+                "lower": 5593500,
+                "total": 1089,
+                "valid": 1046
+              },
+              "checks": {
+                "error": 5,
+                "fail": 15,
+                "indeterminate": 6,
+                "pass": 50
+              },
+              "class_name": "dac831db2ff5618ee1a08-recovery",
+              "contract": "sha256:ef1fc32f61fd67db4829c78ec96248d1bf7a8ae29b9ef4bc2ff24a78d7e4072b",
+              "first_seen": "dev/dac831db2ff5618ee1a08-recovery",
+              "identity": "sha256:ae89a6741ca15a784d04cae920cad2c98f2fece731580b82fae66d8e6e5f11d0",
+              "name": "dac831db2ff5618ee1a08-recovery",
+              "novel": true,
+              "other_value": 6219300,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 74986000000
+              },
+              "track": "recovery",
+              "value": 5593500
+            }
+          },
+          "verified": true
+        },
+        "P07": {
+          "after": "pass",
+          "ai_label": false,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202401/t20240123_3543694.htm",
+          "project": "07",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:3e6f2b2d24d505652a0bc93930b429db98321db63f6a274f1c7708fc15071cb7",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:49fa90ca3c671e92bb81a092b506b3d9c6195cece0636e83f2bd1b4a14c9c0a9",
+                "kind": "enumeration",
+                "lower": 3356100,
+                "total": 1089,
+                "valid": 1073
+              },
+              "checks": {
+                "error": 5,
+                "fail": 13,
+                "indeterminate": 6,
+                "pass": 52
+              },
+              "class_name": "db3d33cb51c5df604f777-recovery",
+              "contract": "sha256:050dcc71c63255ff05f20dff50eae59a89f8839fcca7331a313a11dc7f0f86cd",
+              "first_seen": "dev/db3d33cb51c5df604f777-recovery",
+              "identity": "sha256:49fa90ca3c671e92bb81a092b506b3d9c6195cece0636e83f2bd1b4a14c9c0a9",
+              "name": "dd071759c2b9c229f9f46-recovery",
+              "novel": false,
+              "other_value": 3981900,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 37493000000
+              },
+              "track": "recovery",
+              "value": 3356100
+            }
+          },
+          "verified": true
+        },
+        "P08": {
+          "after": "pass",
+          "ai_label": false,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202401/t20240118_3539367.htm",
+          "project": "08",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:15e9f0c752a77700a60a86dd455138d9db77b93532f3b8a417fa0d59b3fc327b",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:49fa90ca3c671e92bb81a092b506b3d9c6195cece0636e83f2bd1b4a14c9c0a9",
+                "kind": "enumeration",
+                "lower": 3356100,
+                "total": 1089,
+                "valid": 1073
+              },
+              "checks": {
+                "error": 5,
+                "fail": 13,
+                "indeterminate": 6,
+                "pass": 52
+              },
+              "class_name": "db3d33cb51c5df604f777-recovery",
+              "contract": "sha256:3a97d5f7de9d392f1b63c546d1e468196b57603c52c00469fb63387d6ae3a4f2",
+              "first_seen": "dev/db3d33cb51c5df604f777-recovery",
+              "identity": "sha256:49fa90ca3c671e92bb81a092b506b3d9c6195cece0636e83f2bd1b4a14c9c0a9",
+              "name": "db3d33cb51c5df604f777-recovery",
+              "novel": true,
+              "other_value": 3981900,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 36075000000
+              },
+              "track": "recovery",
+              "value": 3356100
+            }
+          },
+          "verified": true
+        },
+        "P14": {
+          "after": "pass",
+          "ai_label": false,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202203/t20220310_2627457.htm",
+          "project": "14",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:301e49590d5765773e8e7d517e87cb6bcf10f13c296044899618937efb42577c",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:efadb22c73f112fc2cc3af3c8c44c0e83990444160d81c5dc9394022e2ad8fd4",
+                "kind": "enumeration",
+                "lower": 4474800,
+                "total": 1089,
+                "valid": 1061
+              },
+              "checks": {
+                "error": 5,
+                "fail": 15,
+                "indeterminate": 6,
+                "pass": 50
+              },
+              "class_name": "d60038a45a01124407012-recovery",
+              "contract": "sha256:03aa7930a16bce373e2381fe67eff08f6020b7ccd6122185964497d728128181",
+              "first_seen": "dev/d60038a45a01124407012-recovery",
+              "identity": "sha256:efadb22c73f112fc2cc3af3c8c44c0e83990444160d81c5dc9394022e2ad8fd4",
+              "name": "d60038a45a01124407012-recovery",
+              "novel": true,
+              "other_value": 5100600,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 55873000000
+              },
+              "track": "recovery",
+              "value": 4474800
+            }
+          },
+          "verified": true
+        },
+        "P17": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "recovery/no_annual_recovery_value"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.gz.gov.cn/tzgg/xmgg/content/post_10993859.html",
+          "project": "17",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:3366242bcb4100e48c8c28d40a3bca656543c8334d9157ba8a757489b751a6ba",
+          "tasks": {
+            "reserve": {
+              "attained": true,
+              "bound": {
+                "at_previous_w": 14280000,
+                "demand_w": 14400000,
+                "key": "sha256:3a42fe144140ec8e941c49e1651f9aefc9296e23466b955db74aceb1b04427a2",
+                "kind": "discrete_capacity",
+                "lower": 933334,
+                "step_w": 5000,
+                "tiers": [
+                  0,
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "checks": {
+                "error": 5,
+                "fail": 86,
+                "indeterminate": 6,
+                "pass": 41
+              },
+              "class_name": "dddf52780ee93fff7344d-reserve",
+              "contract": "sha256:cfa53e397cd87b0abcb1786998036155210eb3fae15c401a7646665830a871a5",
+              "first_seen": "dev/dddf52780ee93fff7344d-reserve",
+              "identity": "sha256:3a42fe144140ec8e941c49e1651f9aefc9296e23466b955db74aceb1b04427a2",
+              "name": "dddf52780ee93fff7344d-reserve",
+              "novel": true,
+              "other_value": 1000000,
+              "scope": {
+                "racks": [
+                  {
+                    "cooling": "air",
+                    "count": 122,
+                    "w": 30000
+                  },
+                  {
+                    "cooling": "air",
+                    "count": 72,
+                    "w": 15000
+                  },
+                  {
+                    "cooling": "air",
+                    "count": 12,
+                    "w": 5000
+                  },
+                  {
+                    "cooling": "liquid",
+                    "count": 60,
+                    "w": 40000
+                  }
+                ],
+                "total_w": 7200000,
+                "ups": [
+                  {
+                    "count": 32,
+                    "va": 500000
+                  },
+                  {
+                    "count": 2,
+                    "va": 600000
+                  }
+                ]
+              },
+              "track": "reserve",
+              "value": 933334
+            }
+          },
+          "verified": true
+        },
+        "P20": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "recovery/no_annual_recovery_value"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.gz.gov.cn/zmhd/zsk/gcjs/content/post_11067729.html",
+          "project": "20",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:bb0ab751004b0e7b9ea7cb829f8dd9c7d29d0f7b7646cafc76e42ef5e3491a2f",
+          "tasks": {
+            "reserve": {
+              "attained": true,
+              "bound": {
+                "at_previous_w": 13680000,
+                "demand_w": 14136000,
+                "key": "sha256:cb9f1e42bd2465c491479b69e733eda0a5c327719cd52561a35cb656b8af4778",
+                "kind": "discrete_capacity",
+                "lower": 774075,
+                "step_w": 38000,
+                "tiers": [
+                  0
+                ]
+              },
+              "checks": {
+                "error": 5,
+                "fail": 83,
+                "indeterminate": 6,
+                "pass": 44
+              },
+              "class_name": "d9c6bc2dde8d8989a9bba-reserve",
+              "contract": "sha256:c9ef74f148bf269a629c2f8af883434231f84c77e51e72f4c077f2aed68e434e",
+              "first_seen": "dev/d9c6bc2dde8d8989a9bba-reserve",
+              "identity": "sha256:cb9f1e42bd2465c491479b69e733eda0a5c327719cd52561a35cb656b8af4778",
+              "name": "d9c6bc2dde8d8989a9bba-reserve",
+              "novel": true,
+              "other_value": 844445,
+              "scope": {
+                "racks": [
+                  {
+                    "cooling": "liquid",
+                    "count": 186,
+                    "w": 38000
+                  },
+                  {
+                    "cooling": "air",
+                    "count": 46,
+                    "w": 8000
+                  }
+                ],
+                "total_w": 7436000,
+                "ups": [
+                  {
+                    "count": 36,
+                    "va": 600000
+                  }
+                ]
+              },
+              "track": "reserve",
+              "value": 774075
+            }
+          },
+          "verified": true
+        }
+      },
+      "summary": {
+        "all_verified": 7,
+        "available": 7,
+        "before": 0,
+        "distinct": 6,
+        "facts": 7,
+        "families": {
+          "recovery": 5,
+          "reserve": 2
+        },
+        "human_hours": null,
+        "instances": 7,
+        "novel": 6,
+        "pages": 7,
+        "product_specific": 0,
+        "projects": 7,
+        "read": 7,
+        "same_validator": 7,
+        "scored": 7,
+        "solved": 7,
+        "verified": 7
+      },
+      "time": {
+        "cached": 0,
+        "entries": {
+          "D60038A45A01124407012": {
+            "read_ms": 2.24775,
+            "recovery": {
+              "check_ms": 15.00438,
+              "solve_ms": 10.24637
+            },
+            "reused": false,
+            "total_ms": 29.08512
+          },
+          "D9C6BC2DDE8D8989A9BBA": {
+            "read_ms": 1.83404,
+            "reserve": {
+              "check_ms": 196.69929,
+              "solve_ms": 25.78758
+            },
+            "reused": false,
+            "total_ms": 228.88279
+          },
+          "DAC831DB2FF5618EE1A08": {
+            "read_ms": 1.66562,
+            "recovery": {
+              "check_ms": 14.55233,
+              "solve_ms": 8.48375
+            },
+            "reused": false,
+            "total_ms": 25.89496
+          },
+          "DB3D33CB51C5DF604F777": {
+            "read_ms": 1.61125,
+            "recovery": {
+              "check_ms": 15.03446,
+              "solve_ms": 8.26929
+            },
+            "reused": false,
+            "total_ms": 25.91183
+          },
+          "DCB80D37A2BBE8C21FF0E": {
+            "read_ms": 1.65337,
+            "recovery": {
+              "check_ms": 15.274,
+              "solve_ms": 8.35775
+            },
+            "reused": false,
+            "total_ms": 26.73492
+          },
+          "DD071759C2B9C229F9F46": {
+            "read_ms": 1.60367,
+            "recovery": {
+              "check_ms": 14.47958,
+              "solve_ms": 8.16621
+            },
+            "reused": false,
+            "total_ms": 25.33567
+          },
+          "DDDF52780EE93FFF7344D": {
+            "read_ms": 1.07513,
+            "reserve": {
+              "check_ms": 258.17113,
+              "solve_ms": 50.19775
+            },
+            "reused": false,
+            "total_ms": 315.33071
+          }
+        },
+        "export_ms": 231.91483,
+        "inventory_ms": 121.74329,
+        "reused": 0,
+        "total_ms": 1186.05012
+      }
+    },
+    "reserve": {
+      "ai_named": {
+        "all_verified": 6,
+        "available": 6,
+        "before": 0,
+        "facts": 6,
+        "families": {
+          "recovery": 5,
+          "reserve": 1
+        },
+        "projects": 9,
+        "read": 9,
+        "scored": 6,
+        "solved": 6,
+        "verified": 6
+      },
+      "certificate": "sha256:c725b9bc24281ca542d02ddab20f1e61a7a6bf99e495cc9ea10a36b7f7177fbd",
+      "content": "sha256:b67abafac6bec46fa2d10d617dba7a48472868bad470b21a7470d2e001959d87",
+      "controls": {
+        "entries": {
+          "d061a9b732370fcca1e97-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "d1a9eec624e53abd7b5af-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "d1b1f2813ff22f8df03b5-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "d9809a2b8afe20471328c-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "daa161aa7546d8c06f8a4-reserve": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "db9163bed29d19d3a71f5-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "dc09fa83debb548356f9a-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "df48e8e3e31e5be4879ec-recovery": {
+            "error": 1,
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 1
+          }
+        },
+        "totals": {
+          "error": 8,
+          "fail": 16,
+          "indeterminate": 8,
+          "pass": 8
+        }
+      },
+      "first": {
+        "admission": {
+          "indeterminate": 5,
+          "pass": 9
+        },
+        "classes": 8,
+        "distinct": 14,
+        "documents": 14,
+        "eligible": 9,
+        "engine": "sha256:f01d82c8dab2d969d406a77843032cbfc230c18108c7e02d6d1d315d2fe1a810",
+        "facts": 9,
+        "families": {
+          "recovery": 8,
+          "reserve": 1
+        },
+        "files": 14,
+        "format": "texsys.capacity.generator/1",
+        "product_releases": 0,
+        "read": 14,
+        "variants": 9
+      },
+      "independent_conflicts": {},
+      "initial": {
+        "admission": {
+          "indeterminate": 14
+        },
+        "classes": 0,
+        "documents": 14,
+        "eligible": 0,
+        "eligible_entries": 0,
+        "family_instances": {},
+        "files": 14,
+        "format": "texsys.environment.intake/1",
+        "harbor": true,
+        "materials": 14,
+        "observed": 0,
+        "product_releases": 0,
+        "recognized": 0,
+        "tracks": {},
+        "variants": 0
+      },
+      "legacy": "sha256:3862e2690fdcaad5d28478f8739d0dd8f5bf0765957300d26a61af6885ab4066",
+      "other": {
+        "all_verified": 3,
+        "available": 3,
+        "before": 0,
+        "facts": 3,
+        "families": {
+          "recovery": 3
+        },
+        "projects": 4,
+        "read": 4,
+        "scored": 3,
+        "solved": 3,
+        "verified": 3
+      },
+      "projects": {
+        "01": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P01"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "02": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P02"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "05": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P05"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "06": {
+          "ai_label": false,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P06"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "09": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P09"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "10": {
+          "ai_label": false,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P10"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "12": {
+          "ai_label": false,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P12"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "13": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "recovery"
+          ],
+          "read": true,
+          "records": [
+            "P13"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        },
+        "15": {
+          "ai_label": true,
+          "all_verified": false,
+          "available": false,
+          "before": false,
+          "blocks": [
+            "recovery/no_annual_recovery_value",
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": false,
+          "kinds": [],
+          "read": true,
+          "records": [
+            "P11",
+            "P15"
+          ],
+          "scored": false,
+          "solved": false,
+          "verified": false
+        },
+        "16": {
+          "ai_label": false,
+          "all_verified": false,
+          "available": false,
+          "before": false,
+          "blocks": [
+            "recovery/no_annual_recovery_value",
+            "reserve/extra_scoped_inventory"
+          ],
+          "facts": false,
+          "kinds": [],
+          "read": true,
+          "records": [
+            "P16"
+          ],
+          "scored": false,
+          "solved": false,
+          "verified": false
+        },
+        "18": {
+          "ai_label": true,
+          "all_verified": false,
+          "available": false,
+          "before": false,
+          "blocks": [
+            "recovery/no_annual_recovery_value",
+            "reserve/qualified_schedule"
+          ],
+          "facts": false,
+          "kinds": [],
+          "read": true,
+          "records": [
+            "P18"
+          ],
+          "scored": false,
+          "solved": false,
+          "verified": false
+        },
+        "19": {
+          "ai_label": true,
+          "all_verified": false,
+          "available": false,
+          "before": false,
+          "blocks": [
+            "recovery/no_annual_recovery_value",
+            "reserve/rack_watt_balance"
+          ],
+          "facts": false,
+          "kinds": [],
+          "read": true,
+          "records": [
+            "P19"
+          ],
+          "scored": false,
+          "solved": false,
+          "verified": false
+        },
+        "21": {
+          "ai_label": true,
+          "all_verified": true,
+          "available": true,
+          "before": false,
+          "blocks": [],
+          "facts": true,
+          "kinds": [
+            "reserve"
+          ],
+          "read": true,
+          "records": [
+            "P21"
+          ],
+          "scored": true,
+          "solved": true,
+          "verified": true
+        }
+      },
+      "records": {
+        "P01": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202306/t20230630_3150745.htm",
+          "project": "01",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:eb4d9317116c51b8e0ec3fd0e93e550f058fbe88b54fce6ce7ff80c13f9d0312",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:a1ec6b2a67aa0336797e56cff5a3aea2893b41b863e430cd3f42490eaa6060f5",
+                "kind": "enumeration",
+                "lower": 1877400,
+                "total": 1089,
+                "valid": 1084
+              },
+              "checks": {
+                "error": 5,
+                "fail": 12,
+                "indeterminate": 6,
+                "pass": 53
+              },
+              "class_name": "df48e8e3e31e5be4879ec-recovery",
+              "contract": "sha256:989d794892941baad76b35585390585f086a18a63b55ac183a22f5031e172868",
+              "first_seen": "dev/dcb80d37a2bbe8c21ff0e-recovery",
+              "identity": "sha256:a1ec6b2a67aa0336797e56cff5a3aea2893b41b863e430cd3f42490eaa6060f5",
+              "name": "df48e8e3e31e5be4879ec-recovery",
+              "novel": false,
+              "other_value": 2237400,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 9320000000
+              },
+              "track": "recovery",
+              "value": 1877400
+            }
+          },
+          "verified": true
+        },
+        "P02": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202411/t20241122_3948071.htm",
+          "project": "02",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:dbdfe1f8bc4b3196cbcb5d33be35614b7807c499f6f0d35fa5435567a1ca441b",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:d1aca9432749b7156a37f3984f2c17cd1c07fd8717a5be765b530420b9be333c",
+                "kind": "enumeration",
+                "lower": 4474800,
+                "total": 1089,
+                "valid": 1065
+              },
+              "checks": {
+                "error": 5,
+                "fail": 14,
+                "indeterminate": 6,
+                "pass": 51
+              },
+              "class_name": "d1a9eec624e53abd7b5af-recovery",
+              "contract": "sha256:a53cfe4c97d36d22b426f763808b27624f30dba32ef77636c4ba348d144dadc7",
+              "first_seen": "reserve/d1a9eec624e53abd7b5af-recovery",
+              "identity": "sha256:d1aca9432749b7156a37f3984f2c17cd1c07fd8717a5be765b530420b9be333c",
+              "name": "d1a9eec624e53abd7b5af-recovery",
+              "novel": true,
+              "other_value": 4607700,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 51264000000
+              },
+              "track": "recovery",
+              "value": 4474800
+            }
+          },
+          "verified": true
+        },
+        "P05": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202411/t20241118_3944463.htm",
+          "project": "05",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:ca6ace9816299919df24e8cc6707eed4381c58d6b45d07f349a8d4c97d3ddaf6",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:98f6742761955d2849cab6bca2628026ef176cf2e4a2512c74984b51ca3a39e1",
+                "kind": "enumeration",
+                "lower": 5100600,
+                "total": 1089,
+                "valid": 1056
+              },
+              "checks": {
+                "error": 5,
+                "fail": 16,
+                "indeterminate": 6,
+                "pass": 50
+              },
+              "class_name": "dc09fa83debb548356f9a-recovery",
+              "contract": "sha256:754150c522c1fb150dee1d503c5000e723c2236ad9df9ab9e624ea608ded1ac6",
+              "first_seen": "reserve/dc09fa83debb548356f9a-recovery",
+              "identity": "sha256:98f6742761955d2849cab6bca2628026ef176cf2e4a2512c74984b51ca3a39e1",
+              "name": "dc09fa83debb548356f9a-recovery",
+              "novel": true,
+              "other_value": 5593500,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 60380000000
+              },
+              "track": "recovery",
+              "value": 5100600
+            }
+          },
+          "verified": true
+        },
+        "P06": {
+          "after": "pass",
+          "ai_label": false,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202309/t20230920_3262889.htm",
+          "project": "06",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:d285e680f6569a28b19f4ab8e4b20a43a6e272ca44fde725db89fb699798bc3c",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:3799ad1a0f316c954d5c65fcdc9564022244276f94ea378a1d1a102de6d2e3e1",
+                "kind": "enumeration",
+                "lower": 8456700,
+                "total": 1089,
+                "valid": 999
+              },
+              "checks": {
+                "error": 5,
+                "fail": 18,
+                "indeterminate": 6,
+                "pass": 48
+              },
+              "class_name": "db9163bed29d19d3a71f5-recovery",
+              "contract": "sha256:57343b6d069620f4080b759e624b891bb045a89d0691a63b696c19935177cc5b",
+              "first_seen": "reserve/db9163bed29d19d3a71f5-recovery",
+              "identity": "sha256:3799ad1a0f316c954d5c65fcdc9564022244276f94ea378a1d1a102de6d2e3e1",
+              "name": "db9163bed29d19d3a71f5-recovery",
+              "novel": true,
+              "other_value": 8949600,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 118676000000
+              },
+              "track": "recovery",
+              "value": 8456700
+            }
+          },
+          "verified": true
+        },
+        "P09": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202209/t20220930_2828360.htm",
+          "project": "09",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:ca52719c1991b0a0223cc27da1a26fae176e35997af877c256bcb78315a90654",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:fa7f4a2ebb91b8969c08369f6f71f8a64e1f91f7f65a4aa5def0b92de008d256",
+                "kind": "enumeration",
+                "lower": 1251600,
+                "total": 1089,
+                "valid": 1086
+              },
+              "checks": {
+                "error": 5,
+                "fail": 12,
+                "indeterminate": 6,
+                "pass": 53
+              },
+              "class_name": "d061a9b732370fcca1e97-recovery",
+              "contract": "sha256:9adc8fd2273a752ef831855611d2e8d7a5806ae72f19c7e2b66c8d405014b4dc",
+              "first_seen": "reserve/d061a9b732370fcca1e97-recovery",
+              "identity": "sha256:fa7f4a2ebb91b8969c08369f6f71f8a64e1f91f7f65a4aa5def0b92de008d256",
+              "name": "d061a9b732370fcca1e97-recovery",
+              "novel": true,
+              "other_value": 1744500,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 3640000000
+              },
+              "track": "recovery",
+              "value": 1251600
+            }
+          },
+          "verified": true
+        },
+        "P10": {
+          "after": "pass",
+          "ai_label": false,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202404/t20240416_3619976.htm",
+          "project": "10",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:5601344279653c21976843f544d52ad105106b29d7558719fba0c9da2ade7fed",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:ae89a6741ca15a784d04cae920cad2c98f2fece731580b82fae66d8e6e5f11d0",
+                "kind": "enumeration",
+                "lower": 5593500,
+                "total": 1089,
+                "valid": 1046
+              },
+              "checks": {
+                "error": 5,
+                "fail": 15,
+                "indeterminate": 6,
+                "pass": 50
+              },
+              "class_name": "d9809a2b8afe20471328c-recovery",
+              "contract": "sha256:d172b652bd40ef7361ce132552a137997508c14c714fba5867fb8322353e17bc",
+              "first_seen": "dev/dac831db2ff5618ee1a08-recovery",
+              "identity": "sha256:ae89a6741ca15a784d04cae920cad2c98f2fece731580b82fae66d8e6e5f11d0",
+              "name": "d9809a2b8afe20471328c-recovery",
+              "novel": false,
+              "other_value": 6219300,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 73017000000
+              },
+              "track": "recovery",
+              "value": 5593500
+            }
+          },
+          "verified": true
+        },
+        "P11": {
+          "after": "indeterminate",
+          "ai_label": true,
+          "available": false,
+          "before": false,
+          "blockers": [
+            "recovery/no_annual_recovery_value",
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": false,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202405/t20240517_3686830.htm",
+          "project": "15",
+          "read": true,
+          "scored": false,
+          "solved": false,
+          "source": "sha256:7076ee9918c7330434c9e6149c81f0d225ea4edbbba98e0c0896b4e9cc8dec8f",
+          "tasks": {},
+          "verified": false
+        },
+        "P12": {
+          "after": "pass",
+          "ai_label": false,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202211/t20221118_2862585.htm",
+          "project": "12",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:f0205f3ce55d8902b1a8362627b9761075f37d201c7d5e9305b4cc3366efcfe9",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:fa7f4a2ebb91b8969c08369f6f71f8a64e1f91f7f65a4aa5def0b92de008d256",
+                "kind": "enumeration",
+                "lower": 1251600,
+                "total": 1089,
+                "valid": 1086
+              },
+              "checks": {
+                "error": 5,
+                "fail": 12,
+                "indeterminate": 6,
+                "pass": 53
+              },
+              "class_name": "d061a9b732370fcca1e97-recovery",
+              "contract": "sha256:a0fc9f8df7e029d54c9340fd90a6b0f327e0a52c4104fc82ae695e130ead00e6",
+              "first_seen": "reserve/d061a9b732370fcca1e97-recovery",
+              "identity": "sha256:fa7f4a2ebb91b8969c08369f6f71f8a64e1f91f7f65a4aa5def0b92de008d256",
+              "name": "d5564b35951fb42031dcb-recovery",
+              "novel": false,
+              "other_value": 1744500,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 541000000
+              },
+              "track": "recovery",
+              "value": 1251600
+            }
+          },
+          "verified": true
+        },
+        "P13": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202309/t20230920_3262884.htm",
+          "project": "13",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:1f8a5d33e044f63f3ca380b431377d2d3ce5f3d275f854bf419fe619840f56ae",
+          "tasks": {
+            "recovery": {
+              "attained": true,
+              "bound": {
+                "key": "sha256:4e64de644fcef8ae067ed646d513a1b401b9e4e5a28071e434b374b69b828ff7",
+                "kind": "enumeration",
+                "lower": 3356100,
+                "total": 1089,
+                "valid": 1076
+              },
+              "checks": {
+                "error": 5,
+                "fail": 13,
+                "indeterminate": 6,
+                "pass": 52
+              },
+              "class_name": "d1b1f2813ff22f8df03b5-recovery",
+              "contract": "sha256:f8fe507257bd18012b03123843bf33c42ae9422c3af3ba518a5fafe41764ac9d",
+              "first_seen": "reserve/d1b1f2813ff22f8df03b5-recovery",
+              "identity": "sha256:4e64de644fcef8ae067ed646d513a1b401b9e4e5a28071e434b374b69b828ff7",
+              "name": "d1b1f2813ff22f8df03b5-recovery",
+              "novel": true,
+              "other_value": 3489000,
+              "scope": {
+                "equipment": [
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1043,
+                    "height_mm": 1900,
+                    "kw": 453,
+                    "model": "Vertiv XDU 450",
+                    "width_mm": 600
+                  },
+                  {
+                    "approach_mk": 4000,
+                    "depth_mm": 1243,
+                    "height_mm": 2069,
+                    "kw": 1368,
+                    "model": "Vertiv XDU 1350",
+                    "width_mm": 900
+                  }
+                ],
+                "target_kj": 27452000000
+              },
+              "track": "recovery",
+              "value": 3356100
+            }
+          },
+          "verified": true
+        },
+        "P15": {
+          "after": "indeterminate",
+          "ai_label": true,
+          "available": false,
+          "before": false,
+          "blockers": [
+            "recovery/no_annual_recovery_value",
+            "reserve/missing_or_ambiguous_equipment_schedule"
+          ],
+          "facts": false,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202311/t20231101_3292680.htm",
+          "project": "15",
+          "read": true,
+          "scored": false,
+          "solved": false,
+          "source": "sha256:e5841ba1dd4ca99caf9c23f4545a35647f775301601560ad4179280845bcddd6",
+          "tasks": {},
+          "verified": false
+        },
+        "P16": {
+          "after": "indeterminate",
+          "ai_label": false,
+          "available": false,
+          "before": false,
+          "blockers": [
+            "recovery/no_annual_recovery_value",
+            "reserve/extra_scoped_inventory"
+          ],
+          "facts": false,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.gz.gov.cn/tzgg/xmgg/content/post_10888922.html",
+          "project": "16",
+          "read": true,
+          "scored": false,
+          "solved": false,
+          "source": "sha256:ada1412914454d71ed87ad96a9053b12aaa4255e0382dd4ab4d1edd8cddcef85",
+          "tasks": {},
+          "verified": false
+        },
+        "P18": {
+          "after": "indeterminate",
+          "ai_label": true,
+          "available": false,
+          "before": false,
+          "blockers": [
+            "recovery/no_annual_recovery_value",
+            "reserve/qualified_schedule"
+          ],
+          "facts": false,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.gz.gov.cn/tzgg/xmgg/content/post_10974085.html",
+          "project": "18",
+          "read": true,
+          "scored": false,
+          "solved": false,
+          "source": "sha256:06e5d0b5d2d10e361a586a3fd4eed8ea7019985a685664365c0036adb7653d32",
+          "tasks": {},
+          "verified": false
+        },
+        "P19": {
+          "after": "indeterminate",
+          "ai_label": true,
+          "available": false,
+          "before": false,
+          "blockers": [
+            "recovery/no_annual_recovery_value",
+            "reserve/rack_watt_balance"
+          ],
+          "facts": false,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.gz.gov.cn/tzgg/xmgg/content/post_10993848.html",
+          "project": "19",
+          "read": true,
+          "scored": false,
+          "solved": false,
+          "source": "sha256:c69959564db5bf2372d2b5fb7d570cad11a8388715ae8d6115bbcfe96a8abc88",
+          "tasks": {},
+          "verified": false
+        },
+        "P21": {
+          "after": "pass",
+          "ai_label": true,
+          "available": true,
+          "before": false,
+          "blockers": [
+            "recovery/no_annual_recovery_value"
+          ],
+          "facts": true,
+          "independent": [],
+          "legacy_issues": [
+            "format_unknown"
+          ],
+          "location": "https://fgw.gz.gov.cn/zmhd/zsk/gcjs/content/post_11006749.html",
+          "project": "21",
+          "read": true,
+          "scored": true,
+          "solved": true,
+          "source": "sha256:f1d985a6726aad2e30b9ebca9b54517d8bf87902549fd2dca1a1852c2aaca26b",
+          "tasks": {
+            "reserve": {
+              "attained": false,
+              "bound": {
+                "at_previous_w": 13976000,
+                "demand_w": 13996000,
+                "key": "sha256:bf16bf4388045768fe5721d18e51e737fb3f2a5d16ef7d01fbd4a6074ad18255",
+                "kind": "discrete_capacity",
+                "lower": 433334,
+                "step_w": 1000,
+                "tiers": [
+                  0,
+                  1,
+                  2
+                ]
+              },
+              "checks": {
+                "error": 5,
+                "fail": 83,
+                "indeterminate": 6,
+                "pass": 44
+              },
+              "class_name": "daa161aa7546d8c06f8a4-reserve",
+              "contract": "sha256:7596ed8a95fc8e08dc74bb41e522bae995cffccbaf6e913cc7b8d105691d2cc5",
+              "first_seen": "reserve/daa161aa7546d8c06f8a4-reserve",
+              "identity": "sha256:bf16bf4388045768fe5721d18e51e737fb3f2a5d16ef7d01fbd4a6074ad18255",
+              "name": "daa161aa7546d8c06f8a4-reserve",
+              "novel": true,
+              "other_value": 531482,
+              "scope": {
+                "racks": [
+                  {
+                    "cooling": "liquid",
+                    "count": 46,
+                    "w": 45000
+                  },
+                  {
+                    "cooling": "liquid",
+                    "count": 196,
+                    "w": 22000
+                  },
+                  {
+                    "cooling": "air",
+                    "count": 77,
+                    "w": 8000
+                  }
+                ],
+                "total_w": 6998000,
+                "ups": [
+                  {
+                    "count": 52,
+                    "va": 600000
+                  },
+                  {
+                    "count": 12,
+                    "va": 400000
+                  }
+                ]
+              },
+              "track": "reserve",
+              "value": 472223
+            }
+          },
+          "verified": true
+        }
+      },
+      "summary": {
+        "all_verified": 9,
+        "available": 9,
+        "before": 0,
+        "distinct": 8,
+        "facts": 9,
+        "families": {
+          "recovery": 8,
+          "reserve": 1
+        },
+        "human_hours": null,
+        "instances": 9,
+        "novel": 6,
+        "pages": 14,
+        "product_specific": 0,
+        "projects": 13,
+        "read": 13,
+        "same_validator": 9,
+        "scored": 9,
+        "solved": 9,
+        "verified": 9
+      },
+      "time": {
+        "cached": 0,
+        "entries": {
+          "D061A9B732370FCCA1E97": {
+            "read_ms": 2.148,
+            "recovery": {
+              "check_ms": 12.29204,
+              "solve_ms": 9.76004
+            },
+            "reused": false,
+            "total_ms": 25.62308
+          },
+          "D1A9EEC624E53ABD7B5AF": {
+            "read_ms": 1.42754,
+            "recovery": {
+              "check_ms": 13.81971,
+              "solve_ms": 8.35242
+            },
+            "reused": false,
+            "total_ms": 24.69108
+          },
+          "D1B1F2813FF22F8DF03B5": {
+            "read_ms": 1.48625,
+            "recovery": {
+              "check_ms": 12.34833,
+              "solve_ms": 8.01825
+            },
+            "reused": false,
+            "total_ms": 22.70487
+          },
+          "D26C49219DD4F562E2551": {
+            "read_ms": 1.40058,
+            "reused": false,
+            "total_ms": 1.49754
+          },
+          "D2C3DA1EC3EBFB5BA84B2": {
+            "read_ms": 1.42983,
+            "reused": false,
+            "total_ms": 1.51175
+          },
+          "D5564B35951FB42031DCB": {
+            "read_ms": 1.43129,
+            "recovery": {
+              "check_ms": 12.54762,
+              "solve_ms": 7.80292
+            },
+            "reused": false,
+            "total_ms": 22.80062
+          },
+          "D6341A273BF428C19D3D8": {
+            "read_ms": 1.40117,
+            "reused": false,
+            "total_ms": 1.4725
+          },
+          "D94F341639B9111BBA4DE": {
+            "read_ms": 1.07158,
+            "reused": false,
+            "total_ms": 1.1435
+          },
+          "D9809A2B8AFE20471328C": {
+            "read_ms": 1.36242,
+            "recovery": {
+              "check_ms": 11.8725,
+              "solve_ms": 7.89371
+            },
+            "reused": false,
+            "total_ms": 22.02196
+          },
+          "DAA161AA7546D8C06F8A4": {
+            "read_ms": 1.04229,
+            "reserve": {
+              "check_ms": 377.68896,
+              "solve_ms": 818.7125
+            },
+            "reused": false,
+            "total_ms": 1205.49983
+          },
+          "DB9163BED29D19D3A71F5": {
+            "read_ms": 1.49917,
+            "recovery": {
+              "check_ms": 12.58492,
+              "solve_ms": 8.10762
+            },
+            "reused": false,
+            "total_ms": 23.13867
+          },
+          "DBCF37A50334E17910A4B": {
+            "read_ms": 0.98842,
+            "reused": false,
+            "total_ms": 1.10013
+          },
+          "DC09FA83DEBB548356F9A": {
+            "read_ms": 1.53221,
+            "recovery": {
+              "check_ms": 12.828,
+              "solve_ms": 8.2925
+            },
+            "reused": false,
+            "total_ms": 23.71621
+          },
+          "DF48E8E3E31E5BE4879EC": {
+            "read_ms": 1.60529,
+            "recovery": {
+              "check_ms": 12.43175,
+              "solve_ms": 8.17375
+            },
+            "reused": false,
+            "total_ms": 23.16721
+          }
+        },
+        "export_ms": 294.48583,
+        "inventory_ms": 116.13358,
+        "reused": 0,
+        "total_ms": 1965.94179
+      }
+    }
+  }
+}

@@ -1,0 +1,332 @@
+{
+  "dataset": "sha256:c042c8a0160a7a761ceccc831e6b3937e37eaa5f23a343730d82f19eadbfff54",
+  "disagreements": {},
+  "format": "texsys.transfer.adjudication/1",
+  "receipts": {
+    "blind": "sha256:5fedb3681ca50a7d00e618123496b01efca30e8e39a3fd67294fa3fb1acbf02b",
+    "review": "sha256:ee4b9d235184b3d7f5a9dbc2766a4331d3ef325abb3ff617455235e0937280db"
+  },
+  "runs": {
+    "blind": {
+      "attempts": {
+        "fail": 4,
+        "pass": 7,
+        "protocol": 29
+      },
+      "elapsed_s": 300.044,
+      "errors": {
+        "detect_loss": 1,
+        "invalid probe position": 1
+      },
+      "first": {
+        "pass": 4,
+        "protocol": 13
+      },
+      "judged": {
+        "invalid": 4,
+        "valid": 7
+      },
+      "outcomes": {
+        "blind passed": 7,
+        "diagnose solved": 7,
+        "diagnose total": 17,
+        "final fail": 2,
+        "final no submission": 8,
+        "final pass": 7,
+        "repeat_in_or_across_runs": 1,
+        "solved": 7,
+        "submitted": 9
+      },
+      "passes": [
+        [
+          "k01-diagnose-fixture",
+          "sha256:7807a1ebf0f88c3228b8f664e6f8df16bac3f3a5e368dff678f4c49f9304dc88"
+        ],
+        [
+          "r01-diagnose-transfer",
+          "sha256:ebb09aa26d88f629e4bdcd9ce030022d1d7cee8c129d95909a59748bd2b00211"
+        ],
+        [
+          "r02-diagnose-transfer",
+          "sha256:67146fd5820b1ef4fcb5f19e833c8badb79a13dea54565c0e8b63f7b03d88c67"
+        ],
+        [
+          "r03-diagnose-transfer",
+          "sha256:67146fd5820b1ef4fcb5f19e833c8badb79a13dea54565c0e8b63f7b03d88c67"
+        ],
+        [
+          "r05-diagnose-transfer",
+          "sha256:0d6303ef88173431ba484156275386411b9cd37e91bbffb70a5c6d94fb90e3b8"
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          "sha256:a9a42a88b6ff074ca4566ee40950bb08ce98affa73b65a2ee6714e35e716dd99"
+        ],
+        [
+          "r06-diagnose-transfer-02",
+          "sha256:ad5dd8a879d83e33cdfa35835ef2cbfc000d5e7f2c6e0c28fdce4b11b05b9a25"
+        ]
+      ],
+      "quality": [
+        [
+          "k01-diagnose-fixture",
+          0.20833333
+        ],
+        [
+          "r01-diagnose-transfer",
+          0.66666667
+        ],
+        [
+          "r02-diagnose-transfer",
+          0.75
+        ],
+        [
+          "r03-diagnose-transfer",
+          0.75
+        ],
+        [
+          "r05-diagnose-transfer",
+          0.5
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          0.75
+        ],
+        [
+          "r06-diagnose-transfer-02",
+          0.6
+        ]
+      ],
+      "rows": 17,
+      "tokens": {
+        "completion_tokens": 61496,
+        "prompt_tokens": 298250,
+        "total_tokens": 359746
+      }
+    },
+    "review": {
+      "attempts": {
+        "duplicate": 3,
+        "fail": 46,
+        "invalid": 31,
+        "pass": 24
+      },
+      "elapsed_s": 0,
+      "errors": {},
+      "first": {},
+      "judged": {
+        "invalid": 46,
+        "valid": 24
+      },
+      "outcomes": {
+        "from_pass passed": 24
+      },
+      "passes": [
+        [
+          "a03-diagnose-fabric",
+          "sha256:567f6d5af9db2df67d95a073b08ef42770114beea43f75c8683b1c2806c86abd"
+        ],
+        [
+          "a04-diagnose-fabric",
+          "sha256:989f9499c7fa2afb6b3d982054a22149c4dd26144542a6a6a361296608e1a913"
+        ],
+        [
+          "k01-diagnose-fixture",
+          "sha256:83aff42846ce33f59d6f1fe146f86e3ec3e760f2f6fbf658d4da0af1ddeeb438"
+        ],
+        [
+          "k01-diagnose-fixture",
+          "sha256:aec0530f3754ba538e8594223065711875bad0b16730c73c89359413be259c3a"
+        ],
+        [
+          "r01-diagnose-transfer",
+          "sha256:5bbefbdd48c018208b8754ad8c85789a95b37ba854487fb2b138f22992c22834"
+        ],
+        [
+          "r01-diagnose-transfer",
+          "sha256:576ae143c291629741bcdad9106866c750f248f7b85c9c28211a019af8285c99"
+        ],
+        [
+          "r01-diagnose-transfer",
+          "sha256:eeab1b8c666103c60c602ea3656abfc46e6be3cb46e428ae9e0d40cefcd44ff6"
+        ],
+        [
+          "r01-diagnose-transfer",
+          "sha256:335bc7b4df1c3e6a93dd201d437ecb3c56f10b70e812e4b3abbdf5dfb1a51d26"
+        ],
+        [
+          "r01-diagnose-transfer",
+          "sha256:c6fce8a84f025abd81fe78d16d554e4856644415e50bac07e0122c40130c0196"
+        ],
+        [
+          "r01-diagnose-transfer",
+          "sha256:2b20574c8bdc8dc210cda859cc74c1671f113afdb2d89670abacc4f18bc1b849"
+        ],
+        [
+          "r01-diagnose-transfer",
+          "sha256:a2580efbef574c143c43c4a0cd8ac6df88729e6c1f879ee3d84f622ba55038c8"
+        ],
+        [
+          "r02-diagnose-transfer",
+          "sha256:c1e2378f2af7f60d2388f869c03a3473d31191ae637e4360f3a86f2139966106"
+        ],
+        [
+          "r05-diagnose-transfer",
+          "sha256:cf13984a10b8902a8b3e0a0321c09bad1dab117b63ac7def35654f6ce5034061"
+        ],
+        [
+          "r05-diagnose-transfer",
+          "sha256:a159c1060aa3508440313dc7d69e069b78eb100935daf70e0897596c9bfd35a2"
+        ],
+        [
+          "r05-diagnose-transfer",
+          "sha256:46d9212b54b5f8848ca040acd696a31b40fa972bf1ef2c7d35b51df61194ff61"
+        ],
+        [
+          "r05-diagnose-transfer",
+          "sha256:ae44a1cb93cc58234e3020b1554166d9e41d7589b21f8fe9eec7405007ef0e4f"
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          "sha256:e83c42bc60862463eca469e0ebbcfafd39fa4987a5acdca21a2dc618f12aa82a"
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          "sha256:b901cdcd9c2686803893b3036963126c08c32e65836b2deed6302d4d7f519f98"
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          "sha256:4cac4e70ec99c21dc0934da2df78d9ab03c4ad0170ca62c8e97e83c88ce3344c"
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          "sha256:229c49795a288c615d9d544d73df37ad28598cefd246ef703b6453c5656389e6"
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          "sha256:5f577fc8e1bbf9ed02786b4bfacdfe70152abef21e557d672593e49b8f16b4d3"
+        ],
+        [
+          "r06-diagnose-transfer-02",
+          "sha256:1bdf24c8d8bd57ab530decfa897fca41e705bb0cfbfb14096ec2988ea8d2c9ef"
+        ],
+        [
+          "r06-diagnose-transfer-02",
+          "sha256:2c65e9a32333e35cccd592932d4f63180e2c19d7b7cc456ca1025b9e7b2d901b"
+        ],
+        [
+          "r06-diagnose-transfer-02",
+          "sha256:ddff1552d050221e14941a3e28c509291323d3f53db95feda8fdf969bec9cdcd"
+        ]
+      ],
+      "quality": [
+        [
+          "a03-diagnose-fabric",
+          0.68085106
+        ],
+        [
+          "a04-diagnose-fabric",
+          0.68085106
+        ],
+        [
+          "k01-diagnose-fixture",
+          0.83333333
+        ],
+        [
+          "k01-diagnose-fixture",
+          0.83333333
+        ],
+        [
+          "r01-diagnose-transfer",
+          1.0
+        ],
+        [
+          "r01-diagnose-transfer",
+          1.0
+        ],
+        [
+          "r01-diagnose-transfer",
+          1.0
+        ],
+        [
+          "r01-diagnose-transfer",
+          1.0
+        ],
+        [
+          "r01-diagnose-transfer",
+          0.66666667
+        ],
+        [
+          "r01-diagnose-transfer",
+          0.66666667
+        ],
+        [
+          "r01-diagnose-transfer",
+          0.66666667
+        ],
+        [
+          "r02-diagnose-transfer",
+          1.0
+        ],
+        [
+          "r05-diagnose-transfer",
+          1.0
+        ],
+        [
+          "r05-diagnose-transfer",
+          0.5
+        ],
+        [
+          "r05-diagnose-transfer",
+          0.5
+        ],
+        [
+          "r05-diagnose-transfer",
+          0.5
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          1.0
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          1.0
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          0.75
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          0.75
+        ],
+        [
+          "r06-diagnose-transfer-01",
+          0.75
+        ],
+        [
+          "r06-diagnose-transfer-02",
+          0.6
+        ],
+        [
+          "r06-diagnose-transfer-02",
+          0.6
+        ],
+        [
+          "r06-diagnose-transfer-02",
+          0.6
+        ]
+      ],
+      "rows": 26,
+      "tokens": {
+        "completion_tokens": 1959,
+        "prompt_tokens": 117309,
+        "total_tokens": 119268
+      }
+    }
+  },
+  "unique": {
+    "invalid": 49,
+    "valid": 31
+  }
+}

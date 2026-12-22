@@ -1,15 +1,4 @@
-"""PB-09: Blender 5.3 Cycles Metal GPU Renderer for the 5-Layer Representation Pyramid.
-
-Reuses 100% real repository visual & physics assets (zero toy primitives):
-  - Building Shell: ``aidc-steel-hall-36x24x9.usda`` (453 real structural/envelope meshes)
-  - Equipment: real SimReady PDK ``visual.usda`` modules (``supermicro-48u-dlc2-rack`` 46-mesh,
-    ``vertiv-liebert-xdu1350-cdu``, ``vertiv-liebert-cw-300kw-crah``, ``carrier-30xv-500t-air-chiller``,
-    ``tesla-megapack-2xl-bess``, ``cat-3516e-3000kw-genset``, ``elec-lv-switchboard-msb``,
-    ``therm-expansion-tank-buffer``, ``shell-mep-hanger``, ``shell-suspension-rod``)
-  - Overhead MEP: ``blender_scene_utils.build_flanged_elbow_pipe`` (smooth Bezier elbows + ANSI flanges)
-  - L4 Continuum Physics: real NGSolve L3 FEM ``.vtu`` meshes (``coldplate_cht_fields.vtu`` &
-    ``em_thermal_fields.vtu``) rendered via Google Turbo vertex-color shaders + Cycles emission glow.
-"""
+"""Visual-only illustration built from a validated project. No continuum field inference."""
 
 from __future__ import annotations
 
@@ -29,7 +18,6 @@ sys.path.insert(0, str(REPO_ROOT / "showcase" / "src"))
 sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "tools"))
 
-from blender_texsys_addon import _parse_ngsolve_vtu, _turbo_rgb  # noqa: E402
 from texsys_showcase.blender_scene_utils import (  # noqa: E402
   build_flanged_elbow_pipe,
   configure_cycles_metal,
@@ -452,124 +440,6 @@ def _make_moc_wave_material(name: str, *, failing: bool) -> tuple[bpy.types.Mate
   return mat, phase_node
 
 
-def _spawn_real_ngsolve_vtu_mesh(
-  vtu_path: Path,
-  *,
-  name: str,
-  field_name: str,
-  location: tuple[float, float, float],
-  target_size_m: float,
-  rot_xyz_deg: tuple[float, float, float],
-  vmin: float,
-  vmax: float,
-  emission_strength: float,
-  collection: bpy.types.Collection,
-  aspect_y_boost: float = 1.0,
-  anchor_xyz: tuple[float, float, float] | None = None,
-  accent_hex: str = "#FF3B4E",
-) -> bpy.types.Object | None:
-  """Load a REAL NGSolve L3 FEM .vtu mesh, shade with Google Turbo in Cycles, and mount on a clean architectural callout frame."""
-  if not vtu_path.is_file():
-    return None
-  data = _parse_ngsolve_vtu(vtu_path)
-  pts = data["points"]
-  faces = data["faces"]
-  vals = data["fields"].get(field_name)
-  if not pts or not faces or not vals:
-    return None
-
-  xs, ys, zs = [p[0] for p in pts], [p[1] for p in pts], [p[2] for p in pts]
-  cx, cy, cz = 0.5 * (min(xs) + max(xs)), 0.5 * (min(ys) + max(ys)), 0.5 * (min(zs) + max(zs))
-  sx_raw = max(1e-6, max(xs) - min(xs))
-  sy_raw = max(1e-6, (max(ys) - min(ys)) * aspect_y_boost)
-  sz_raw = max(1e-6, max(zs) - min(zs))
-  max_ext = max(sx_raw, sy_raw, sz_raw)
-  scale = target_size_m / max_ext
-
-  norm_pts = [
-    ((p[0] - cx) * scale, (p[1] - cy) * aspect_y_boost * scale, (p[2] - cz) * scale)
-    for p in pts
-  ]
-  mesh = bpy.data.meshes.new(name)
-  mesh.from_pydata(norm_pts, [], faces)
-  mesh.update()
-
-  # Populate real vertex color attribute via Google Turbo colormap (converted sRGB->Linear so AgX preserves rich scientific saturation!)
-  vcol = mesh.color_attributes.new(name="TurboField", type="FLOAT_COLOR", domain="POINT")
-  span = max(1e-6, vmax - vmin)
-  for idx, val in enumerate(vals[: len(norm_pts)]):
-    r, g, b = _turbo_rgb((float(val) - vmin) / span)
-    vcol.data[idx].color = (_srgb_to_linear(r), _srgb_to_linear(g), _srgb_to_linear(b), 1.0)
-
-  mat = bpy.data.materials.new(f"{name}_Mat")
-  mat.use_nodes = True
-  nt = mat.node_tree
-  nt.nodes.clear()
-  out = nt.nodes.new("ShaderNodeOutputMaterial")
-  em = nt.nodes.new("ShaderNodeEmission")
-  em.inputs["Strength"].default_value = emission_strength
-  attr = nt.nodes.new("ShaderNodeAttribute")
-  attr.attribute_name = "TurboField"
-  nt.links.new(attr.outputs["Color"], em.inputs["Color"])
-  nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
-
-  obj = bpy.data.objects.new(name, mesh)
-  obj.location = Vector(location)
-  obj.rotation_euler = tuple(math.radians(a) for a in rot_xyz_deg)
-  obj.data.materials.append(mat)
-  collection.objects.link(obj)
-
-  # Crisp dark-slate architectural callout backing plate + subtle luminous perimeter border
-  pw = sx_raw * scale + 0.16
-  ph = sy_raw * scale + 0.16
-  xf = Matrix.Translation(Vector(location)) @ Euler(tuple(math.radians(a) for a in rot_xyz_deg), "XYZ").to_matrix().to_4x4()
-  bm_bg = bmesh.new()
-  # With rot_x=+90 deg, local +Z faces -Y (toward camera), so place backing plate BEHIND at local Z=-0.032!
-  bmesh.ops.create_cube(bm_bg, size=1.0, matrix=Matrix.Translation((0.0, 0.0, -0.032)) @ Matrix.Diagonal((pw, ph, 0.035, 1.0)))
-  bg_mesh = bpy.data.meshes.new(f"{name}_Backing")
-  bm_bg.to_mesh(bg_mesh)
-  bm_bg.free()
-  bg_obj = bpy.data.objects.new(f"{name}_Backing", bg_mesh)
-  bg_obj.matrix_world = xf
-  bg_obj.data.materials.append(_make_cycles_mat(f"{name}_BackMat", "#0D1524", metallic=0.65, roughness=0.35))
-  collection.objects.link(bg_obj)
-
-  # Thin luminous perimeter border + leader line down to physical parent asset
-  border_mat = _make_cycles_mat(f"{name}_BorderMat", accent_hex, metallic=0.35, roughness=0.25)
-  b_bsdf = next(n for n in border_mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
-  b_bsdf.inputs["Emission Color"].default_value = hex_to_rgba(accent_hex)
-  b_bsdf.inputs["Emission Strength"].default_value = 2.8
-
-  bm_fr = bmesh.new()
-  for sy_bar in (-0.5 * ph - 0.015, 0.5 * ph + 0.015):
-    bmesh.ops.create_cube(bm_fr, size=1.0, matrix=Matrix.Translation((0.0, sy_bar, -0.014)) @ Matrix.Diagonal((pw + 0.04, 0.032, 0.046, 1.0)))
-  for sx_bar in (-0.5 * pw - 0.015, 0.5 * pw + 0.015):
-    bmesh.ops.create_cube(bm_fr, size=1.0, matrix=Matrix.Translation((sx_bar, 0.0, -0.014)) @ Matrix.Diagonal((0.032, ph + 0.04, 0.046, 1.0)))
-  fr_mesh = bpy.data.meshes.new(f"{name}_Border")
-  bm_fr.to_mesh(fr_mesh)
-  bm_fr.free()
-  fr_obj = bpy.data.objects.new(f"{name}_Border", fr_mesh)
-  fr_obj.matrix_world = xf
-  fr_obj.data.materials.append(border_mat)
-  collection.objects.link(fr_obj)
-
-  if anchor_xyz is not None:
-    p0 = xf @ Vector((0.0, -0.5 * ph - 0.02, 0.01))
-    p1 = Vector(anchor_xyz)
-    dv = p1 - p0
-    if dv.length > 0.05:
-      bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=0.018, depth=dv.length, location=0.5 * (p0 + p1))
-      ld = bpy.context.active_object
-      ld.name = f"{name}_Leader"
-      ld.rotation_euler = dv.to_track_quat("Z", "Y").to_euler()
-      ld.data.materials.append(border_mat)
-      for c in list(ld.users_collection):
-        c.objects.unlink(ld)
-      collection.objects.link(ld)
-
-  return obj
-
-
 def _build_candidate_mep_collection(
   cand: dict[str, Any],
   *,
@@ -579,7 +449,8 @@ def _build_candidate_mep_collection(
   buf_proto: list[tuple[bpy.types.Mesh, Matrix]],
   structure: dict[str, Any],
   crisis_mode: bool,
-  is_survivor: bool,
+  surge_within_limit: bool,
+  bus_hot: bool,
 ) -> dict[str, Any]:
   """Build candidate-specific Bezier-swept flanged MEP pipes, busways, hangers, web sleeves & buffer tank."""
   col = _ensure_collection(col_name)
@@ -592,7 +463,7 @@ def _build_candidate_mep_collection(
   drain_mat = _make_cycles_mat(f"{col_name}_drain", "#6D4AA8", metallic=0.35, roughness=0.40)
   bus_cool_mat = _make_cycles_mat(f"{col_name}_bus_cool", "#C27D2C", metallic=0.86, roughness=0.24, coat_weight=0.18)
   bus_hot_mat = _make_cycles_mat(f"{col_name}_bus_hot", "#EF4444", metallic=0.65, roughness=0.26)
-  if crisis_mode and not is_survivor:
+  if crisis_mode and bus_hot:
     bsdf = next(n for n in bus_hot_mat.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
     bsdf.inputs["Emission Color"].default_value = hex_to_rgba("#FF5A1F")
     bsdf.inputs["Emission Strength"].default_value = 3.2
@@ -602,7 +473,7 @@ def _build_candidate_mep_collection(
   s_bsdf.inputs["Emission Color"].default_value = hex_to_rgba("#22D3EE")
   s_bsdf.inputs["Emission Strength"].default_value = 2.6 if crisis_mode else 0.8
 
-  moc_mat, moc_phase_node = _make_moc_wave_material(f"{col_name}_moc_wave", failing=(not is_survivor))
+  moc_mat, moc_phase_node = _make_moc_wave_material(f"{col_name}_moc_wave", failing=(not surge_within_limit))
   pulse_ring_mat = bpy.data.materials.new(f"{col_name}_pulse_ring")
   pulse_ring_mat.use_nodes = True
   p_bsdf = pulse_ring_mat.node_tree.nodes.get("Principled BSDF")
@@ -651,7 +522,7 @@ def _build_candidate_mep_collection(
         collection=col,
       )
       # Add glowing overpressure flange rings along TCS-SUPPLY-A in failing crisis mode
-      if nid == "TCS-SUPPLY-A" and crisis_mode and not is_survivor:
+      if nid == "TCS-SUPPLY-A" and crisis_mode and not surge_within_limit:
         for px in (12.0, 17.6, 20.5, 24.4, 28.0):
           bpy.ops.mesh.primitive_torus_add(
             major_radius=rad * 2.15, minor_radius=0.032, location=(px, 6.7, 4.88 if abs(px - 18.0) > 1.0 and abs(px - 24.0) > 1.0 else 4.55),
@@ -684,7 +555,7 @@ def _build_candidate_mep_collection(
       bm.to_mesh(mesh)
       bm.free()
       obj = bpy.data.objects.new(f"{col_name}_{nid}", mesh)
-      obj.data.materials.append(duct_mat if disc == "hvac" else (bus_hot_mat if (nid == "BUS-A" and crisis_mode and not is_survivor) else bus_cool_mat))
+      obj.data.materials.append(duct_mat if disc == "hvac" else (bus_hot_mat if (nid == "BUS-A" and crisis_mode and bus_hot) else bus_cool_mat))
       col.objects.link(obj)
 
     # Verified AISC DG-2 beam web sleeve collars (glowing cyan stainless rings on BEAM-P1 & BEAM-P2)
@@ -774,7 +645,7 @@ def _configure_lighting(mode: str) -> None:
       bpy.context.scene.collection.objects.link(ao)
     bpy.context.scene.view_settings.exposure = 0.15
   else:
-    # Dramatic dark-slate multiphysics gallery lighting: VTU & MOC fields blaze against richly modeled steel & racks!
+    # Dramatic dark-slate multiphysics gallery lighting: MOC illustrations blaze against richly modeled steel & racks!
     bg.inputs["Color"].default_value = hex_to_rgba("#09101E")
     bg.inputs["Strength"].default_value = 0.14
 
@@ -837,7 +708,7 @@ def _aim_camera(cam_obj: bpy.types.Object, loc: tuple[float, float, float], targ
 
 
 def build_master_scene(trace: dict[str, Any], *, samples: int, width: int, height: int) -> dict[str, Any]:
-  """Assemble the unified SimReady Steel Hall + PDK + Flanged MEP + NGSolve VTU Blender scene once."""
+  """Assemble the unified SimReady Steel Hall + PDK + Flanged MEP Blender scene once."""
   _clear_scene()
   configure_cycles_metal(samples=samples, width=width, height=height, exposure=0.15)
   bpy.context.scene.render.use_persistent_data = True
@@ -846,11 +717,7 @@ def build_master_scene(trace: dict[str, Any], *, samples: int, width: int, heigh
   col_shell = _ensure_collection("Shell_SimReady")
   col_struct = _ensure_collection("Structure_Beams_Firewall")
   col_equip = _ensure_collection("Equipment_SimReady_PDK")
-  col_vtu_fail = _ensure_collection("VTU_Crisis_CandA")
-  col_vtu_safe = _ensure_collection("VTU_Safe_CandC")
-
-  # 1. Import REAL 453-mesh SimReady Steel Hall (aidc-steel-hall-36x24x9.usda)
-  shell_usd = (REPO_ROOT / trace["structure"]["shell_usd"]).resolve()
+  shell_usd = Path(trace["render_assets"]["steel_hall"])
   before = set(bpy.data.objects)
   bpy.ops.wm.usd_import(filepath=str(shell_usd), read_mesh_uvs=True, import_materials=True)
   shell_objs = [o for o in bpy.data.objects if o not in before]
@@ -878,12 +745,10 @@ def build_master_scene(trace: dict[str, Any], *, samples: int, width: int, heigh
     _build_fire_partition_wall(w, col_struct)
 
   # 3. Load REAL SimReady PDK visual.usda Prototypes ONCE & Instantiate Across Hall + Yard
-  asset_map = trace.get("simready_assets") or {}
+  asset_map = trace["render_assets"]
   proto_cache: dict[str, list[tuple[bpy.types.Mesh, Matrix]]] = {}
   for key in ("liquid-rack", "cdu", "crah", "switchgear", "buffer-tank", "chiller", "bess", "genset", "mep-hanger", "suspension-rod"):
-    rel = asset_map.get(key)
-    if rel and (REPO_ROOT / rel).is_file():
-      proto_cache[key], _ = _load_usd_prototype(REPO_ROOT / rel, key)
+    proto_cache[key], _ = _load_usd_prototype(Path(asset_map[key]), key)
 
   rack_a12_objs: list[bpy.types.Object] = []
   for eq in trace["equipment"]:
@@ -899,7 +764,7 @@ def build_master_scene(trace: dict[str, Any], *, samples: int, width: int, heigh
       rot_z_deg=float(eq.get("rot_z_deg", 0.0)),
       collection=col_equip,
     )
-    if eq["id"] == "RACK-A09":
+    if eq["id"] == "RACK-A12":
       rack_a12_objs = spawned
 
   # 4. Build Candidate A (Daylight + Crisis) and Candidate C* (Safe Pareto) Flanged MEP + Hangers + Sleeves
@@ -909,48 +774,19 @@ def build_master_scene(trace: dict[str, Any], *, samples: int, width: int, heigh
   mep_a_day = _build_candidate_mep_collection(
     cand_a, col_name="MEP_CandA_Daylight",
     hanger_proto=proto_cache.get("mep-hanger", []), rod_proto=proto_cache.get("suspension-rod", []),
-    buf_proto=proto_cache.get("buffer-tank", []), structure=trace["structure"], crisis_mode=False, is_survivor=False,
+    buf_proto=proto_cache.get("buffer-tank", []), structure=trace["structure"], crisis_mode=False, surge_within_limit=False, bus_hot=False,
   )
   mep_a_crisis = _build_candidate_mep_collection(
     cand_a, col_name="MEP_CandA_Crisis",
     hanger_proto=proto_cache.get("mep-hanger", []), rod_proto=proto_cache.get("suspension-rod", []),
-    buf_proto=proto_cache.get("buffer-tank", []), structure=trace["structure"], crisis_mode=True, is_survivor=False,
+    buf_proto=proto_cache.get("buffer-tank", []), structure=trace["structure"], crisis_mode=True, surge_within_limit=trace["evaluations"]["cand_a_geo_only"]["S3_moc_water_hammer"]["status"] == "pass",
+    bus_hot=any(d["code"] == "EEO-BUSBAR-EDDY-HOTSPOT" for d in trace["evaluations"]["cand_a_geo_only"]["S4_short_circuit_tcc"]["diagnostics"]),
   )
   mep_c_safe = _build_candidate_mep_collection(
     cand_c, col_name="MEP_CandC_Pareto",
     hanger_proto=proto_cache.get("mep-hanger", []), rod_proto=proto_cache.get("suspension-rod", []),
-    buf_proto=proto_cache.get("buffer-tank", []), structure=trace["structure"], crisis_mode=True, is_survivor=True,
-  )
-
-  # 5. Load REAL NGSolve L3 FEM .vtu Meshes (coldplate_cht_fields.vtu & em_thermal_fields.vtu)
-  cp_vtu = (REPO_ROOT / asset_map.get("coldplate_vtu", "")).resolve()
-  em_vtu = (REPO_ROOT / asset_map.get("busbar_vtu", "")).resolve()
-
-  # Candidate A Crisis VTU: stood face-on toward camera in unobstructed foreground air with leader lines!
-  _spawn_real_ngsolve_vtu_mesh(
-    cp_vtu, name="VTU_Coldplate_CandA", field_name="temp_c",
-    location=(21.7, 4.3, 2.55), target_size_m=2.05, rot_xyz_deg=(90.0, 0.0, 32.0),
-    vmin=42.0, vmax=60.5, emission_strength=1.15, collection=col_vtu_fail,
-    aspect_y_boost=9.5, anchor_xyz=(24.2, 7.2, 2.26), accent_hex="#FF3347",
-  )
-  _spawn_real_ngsolve_vtu_mesh(
-    em_vtu, name="VTU_Busbar_CandA", field_name="abs_B_tesla",
-    location=(14.6, 5.2, 2.65), target_size_m=1.65, rot_xyz_deg=(90.0, 0.0, 26.0),
-    vmin=0.0, vmax=0.0045, emission_strength=1.15, collection=col_vtu_fail,
-    aspect_y_boost=1.0, anchor_xyz=(15.4, 9.0, 3.85), accent_hex="#F59E0B",
-  )
-  # Candidate C* Safe VTU: wide thermal/magnetic headroom range (deep sapphire/cyan/emerald Turbo tones)
-  _spawn_real_ngsolve_vtu_mesh(
-    cp_vtu, name="VTU_Coldplate_CandC", field_name="temp_c",
-    location=(21.7, 4.3, 2.55), target_size_m=2.05, rot_xyz_deg=(90.0, 0.0, 32.0),
-    vmin=40.0, vmax=92.0, emission_strength=0.95, collection=col_vtu_safe,
-    aspect_y_boost=9.5, anchor_xyz=(24.2, 7.2, 2.26), accent_hex="#10B981",
-  )
-  _spawn_real_ngsolve_vtu_mesh(
-    em_vtu, name="VTU_Busbar_CandC", field_name="abs_B_tesla",
-    location=(14.6, 5.2, 2.65), target_size_m=1.65, rot_xyz_deg=(90.0, 0.0, 26.0),
-    vmin=0.0, vmax=0.014, emission_strength=0.95, collection=col_vtu_safe,
-    aspect_y_boost=1.0, anchor_xyz=(15.4, 9.0, 3.85), accent_hex="#06B6D4",
+    buf_proto=proto_cache.get("buffer-tank", []), structure=trace["structure"], crisis_mode=True, surge_within_limit=trace["evaluations"]["cand_c_pareto_star"]["S3_moc_water_hammer"]["status"] == "pass",
+    bus_hot=any(d["code"] == "EEO-BUSBAR-EDDY-HOTSPOT" for d in trace["evaluations"]["cand_c_pareto_star"]["S4_short_circuit_tcc"]["diagnostics"]),
   )
 
   # Red alert beacon glow on RACK-A12 during Candidate A crisis
@@ -972,6 +808,7 @@ def build_master_scene(trace: dict[str, Any], *, samples: int, width: int, heigh
     "mep_a_crisis": mep_a_crisis,
     "mep_c_safe": mep_c_safe,
     "rack_a12_objs": rack_a12_objs,
+    "thermal_alert": {c: any(d["target"] == "RACK-A12" for d in ev["S2_grid_outage_10s"]["diagnostics"]) for c, ev in trace["evaluations"].items()},
     "rack_alert_mat": rack_alert_mat,
   }
 
@@ -992,26 +829,20 @@ def _apply_mode(ctx: dict[str, Any], mode: str, wave_x: float = 20.0) -> None:
     _set_collection_visibility("MEP_CandA_Daylight", True)
     _set_collection_visibility("MEP_CandA_Crisis", False)
     _set_collection_visibility("MEP_CandC_Pareto", False)
-    _set_collection_visibility("VTU_Crisis_CandA", False)
-    _set_collection_visibility("VTU_Safe_CandC", False)
     _set_rack_alert(ctx["rack_a12_objs"], ctx["rack_alert_mat"], False)
   elif mode == "act2_crisis_a":
     _configure_lighting("crisis")
     _set_collection_visibility("MEP_CandA_Daylight", False)
     _set_collection_visibility("MEP_CandA_Crisis", True)
     _set_collection_visibility("MEP_CandC_Pareto", False)
-    _set_collection_visibility("VTU_Crisis_CandA", True)
-    _set_collection_visibility("VTU_Safe_CandC", False)
-    _set_rack_alert(ctx["rack_a12_objs"], ctx["rack_alert_mat"], True)
+    _set_rack_alert(ctx["rack_a12_objs"], ctx["rack_alert_mat"], ctx["thermal_alert"]["cand_a_geo_only"])
     ctx["mep_a_crisis"]["moc_phase_node"].outputs[0].default_value = wave_x
   elif mode == "act3_pareto_c":
     _configure_lighting("crisis")
     _set_collection_visibility("MEP_CandA_Daylight", False)
     _set_collection_visibility("MEP_CandA_Crisis", False)
     _set_collection_visibility("MEP_CandC_Pareto", True)
-    _set_collection_visibility("VTU_Crisis_CandA", False)
-    _set_collection_visibility("VTU_Safe_CandC", True)
-    _set_rack_alert(ctx["rack_a12_objs"], ctx["rack_alert_mat"], False)
+    _set_rack_alert(ctx["rack_a12_objs"], ctx["rack_alert_mat"], ctx["thermal_alert"]["cand_c_pareto_star"])
     ctx["mep_c_safe"]["moc_phase_node"].outputs[0].default_value = wave_x
 
 
@@ -1024,8 +855,8 @@ def render_stills(trace: dict[str, Any], out_dir: Path, *, samples: int, width: 
   shots = [
     ("still_1_hero_interior", "act1_daylight", (31.5, -8.5, 9.8), (18.0, 11.2, 2.7), 30.0, 20.0),
     ("still_2_beam_ubend_closeup", "act1_daylight", (23.2, 0.4, 4.75), (18.2, 7.0, 4.15), 38.0, 20.0),
-    ("still_3_crisis_vtu_moc", "act2_crisis_a", (26.0, -4.0, 4.55), (18.6, 8.0, 3.45), 29.0, 20.5),
-    ("still_4_pareto_c_survivor", "act3_pareto_c", (26.0, -4.0, 4.55), (18.6, 8.0, 3.45), 29.0, 20.5),
+    ("still_3_crisis_moc", "act2_crisis_a", (26.0, -4.0, 4.55), (18.6, 8.0, 3.45), 29.0, 20.5),
+    ("still_4_candidate_c", "act3_pareto_c", (26.0, -4.0, 4.55), (18.6, 8.0, 3.45), 29.0, 20.5),
   ]
   for key, mode, loc, tgt, lens, wx in shots:
     import time as _t
@@ -1074,7 +905,7 @@ def render_sequence(trace: dict[str, Any], out_dir: Path, *, samples: int, width
     bpy.ops.render.render(write_still=True)
   manifest["segments"]["act1b_daylight"] = {"dir": str(d1), "frames": n1}
 
-  # Act 2 (9.0s): Compound Fault Crisis — Traveling 1D MOC Wave + Real NGSolve Coldplate & Busbar VTU Meshes
+  # Act 2 (9.0s): Compound Fault Crisis — MOC illustration
   n2 = max(2, round(9.0 * fps))
   d2 = out_dir / "act2_crisis"
   d2.mkdir(parents=True, exist_ok=True)
@@ -1127,7 +958,15 @@ def main() -> None:
   p.add_argument("--report", default="")
   args = p.parse_args(argv)
 
-  trace = json.loads(Path(args.trace).read_text(encoding="utf-8"))
+  source = Path(args.trace).resolve()
+  trace = json.loads(source.read_text(encoding="utf-8"))
+  if trace.get("engineering_valid") is not False or trace.get("scope") != "synthetic-screen":
+    raise ValueError("Expected a replayed concept projection.")
+  for key, ref in trace["render_assets"].items():
+    path = (source.parent / ref).resolve()
+    if not path.is_relative_to(source.parent / "visuals") or not path.is_file() or path.suffix != ".usda":
+      raise ValueError(f"Invalid staged asset {key}")
+    trace["render_assets"][key] = str(path)
   out_dir = Path(args.out_dir).expanduser().resolve()
   if args.mode == "stills":
     res = render_stills(trace, out_dir, samples=args.samples, width=args.width, height=args.height)

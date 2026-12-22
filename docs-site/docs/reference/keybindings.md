@@ -88,7 +88,7 @@ related:
 | **打开「运行与验证」**    | `Cmd + Shift + D`                      | `Ctrl + Shift + D`                      | 触发四层签核任务并查验 Current/Stale 状态 |
 | **打开扩展视图**          | `Cmd + Shift + X`                      | `Ctrl + Shift + X`                      | 浏览工作台专业插件与扩展状态              |
 | **打开问题 / 输出面板**   | `Cmd + Shift + M` / `Cmd + Shift + U`  | `Ctrl + Shift + M` / `Ctrl + Shift + U` | 直达双锚定错误或运行日志输出              |
-| **切换集成终端 / 新建**   | `Ctrl + \`` / `Ctrl + Shift + \``      | `Ctrl + \`` / `Ctrl + Shift + \``       | 打开或新建交互终端会话                    |
+| **切换集成终端 / 新建**   | `Ctrl + \`` /`Ctrl + Shift + \``      | `Ctrl + \`` /`Ctrl + Shift + \``       | 打开或新建交互终端会话                    |
 | **一键构建 (`build`)**    | `Cmd + Shift + B`                      | `Ctrl + Shift + B`                      | 在集成终端触发 `texsys build` 交付构建    |
 | **切换右侧智能体面板**    | `Option + Cmd + B`                     | `Ctrl + Alt + B`                        | 打开或折叠 AI 智能体协同侧栏              |
 | **新建智能体会话**        | `Cmd + L`                              | `Ctrl + L`                              | 开启一轮干净的新任务对话                  |

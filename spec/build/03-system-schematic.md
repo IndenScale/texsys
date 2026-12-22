@@ -6,14 +6,16 @@
 
 目标为 `hvac:system-schematic`，由 `texsys-hvac-diagram` 注册。输入为项目 source 目录中的 `system.sdl.json`，使用根 Component 的全部叶子 Instance、Port 和 Connection，不依赖 `hvac.json` 或物理 Placement。行为绑定见 [JSON 交换子集](../sdl/02-json-exchange.md#行为定义与参数绑定)。
 
-首次准备本地 ELK 后端：
+在同一工作区根目录准备依赖。
 
 ```bash
 uv sync --locked
-uv run tools/sync_node_tools.py
+bun --bun install --frozen-lockfile --ignore-scripts
 ```
 
-需要本机 Node.js。安装脚本按 package-lock.json 下载锁定的 Node 工具与 React／WASM／ELK 依赖，验证每份归档 SHA-512；构建时验证版本和 bundle SHA-256，执行本地 worker，**构建不联网**。安装锁位于 `packages/diagram-elk/src/texsys_diagram_elk/backend-lock.json`。外部安装可用 `TEXSYS_ELK_ROOT` 指向同版本 ELK 包目录。后端缺失、版本不符或摘要不符时为 `indeterminate`，不得悄悄切换排版器。
+排版与渲染只使用 Bun。工作区由项目锁内的 `packages/diagram` 与 `packages/hvac` 源码位置确定，两者必须一致。ELK 版本和实际执行的单文件摘要取自 `diagram/src/texsys_diagram/backend-lock.json`。React、React DOM 和 Scheduler 按 `hvac/src/texsys_hvac/assets/graphics-lock.json` 逐包校验名称、版本、文件总数及相对路径到 SHA-256 的规范摘要。两份清单均受项目包摘要约束。后端缺失、跨工作区、重定向、改版或摘要不符时为 `indeterminate`。不得从 `TEXSYS_ELK_ROOT`、当前目录、父目录或宿主补齐依赖。
+
+每次调用把已核对字节写入新的隔离目录，只包含图元源码、文案、布局脚本和锁定的运行依赖。禁用自动安装、环境文件和共享编译缓存。布局和出图使用同一图形源码摘要及编译结果。图形代码不引用 IDE。工程图文案随包提供，预览语言不改变源模型和服务器生成的 SVG。
 
 ```bash
 uv run texsys lock --check -p examples/hvac-system-schematic
@@ -52,7 +54,7 @@ uv run texsys build -p examples/hvac-system-schematic --target hvac:system-schem
 
 DiagramDocument 含 target、profile、view、模型摘要、单页、节点、端口、连接、分组／注记空集合、source map、expected projection、图元和后端证据。图面 ID 由根身份、实例身份、端口名、连接端点组成，与坐标及数组顺序分离。连接以端点对寻址。若 SDL 声明显式网络，`nets` 记录 `net:<根部件>.<网络名>`、介质类型和成员图面连接 ID，`source_map` 同时记录网络及连接的源位置。
 
-通用 diagram 包维护投影契约、overlay、几何／语义检查和 draw.io 序列化；hvac-diagram 投影专业事实，hvac-graphics 的 TypeScript 函数解析专业几何，React 复用同一数据渲染 SVG／HTML。diagram-elk 只解析和验证锁定的 ELK 后端；坐标与路由执行与共享几何在同一 Node 进程中完成，避免重复 worker 协议。
+通用 diagram 包维护投影契约、overlay、几何／语义检查和 draw.io 序列化；hvac-diagram 投影专业事实，hvac-graphics 的 TypeScript 函数解析专业几何，React 复用同一数据渲染 SVG／HTML。通用绘图包校验 ELK 后端。坐标、路由与共享几何在同一 Bun 进程中计算。
 
 当前支持冷机、泵、冷却塔、换热器、管段、阀门／止回阀、水箱与接点的概念工程轮廓。版本化物理类型或已知设备族选择图元，先校验端口名称、介质与方向；不兼容时使用保留全部语义端口的中性轮廓。参数化轮廓、包围盒、接管位置、标签锚点由同一纯函数计算，draw.io 不再绘制另一套设备卡片。未接厂商型号目录，presentation_exact=false；概念图元不声称符合某套完整工程制图标准。
 
@@ -60,7 +62,7 @@ scope.results 可指定 build 目录内的固定 results.json 数组。模型与
 
 自动检查覆盖设备／连接完整性、ID 唯一性、端口介质、有限坐标、节点重叠、路由正交、连线端点对齐及穿越设备内部。自动检查没有覆盖所有标签碰撞、线线交叉语义和工程审美，必须保留视觉审核。
 
-`build/build.json` 记录 target、profile、scope、包版本、输入与产物摘要及状态；`system.json` 另记录 ELK／Node 版本、worker／bundle 摘要、布局选项和渲染策略。数字固定到三位小数序列化，同一工具链和输入下产物字节一致。当前使用 Arial／系统中文无衬线字体；没有锁定字体文件和主机字体替换，因此不承诺跨主机像素一致，见 OQ-15。
+`build/build.json` 记录 target、profile、scope、包版本、输入与产物摘要及状态；`system.json` 另记录 ELK／Bun 版本、worker／bundle 摘要、布局选项和渲染策略。数字固定到三位小数序列化，同一工具链和输入下产物字节一致。当前使用 Arial／系统中文无衬线字体；没有锁定字体文件和主机字体替换，因此不承诺跨主机像素一致，见 OQ-15。
 
 ## 人工排版 overlay
 

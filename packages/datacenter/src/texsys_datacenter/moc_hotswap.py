@@ -883,14 +883,31 @@ def run_hotswap_moc(
   header_dn_mm: int | None = None,
   gas_fraction_override: float | None = None,
   private_mode: bool = False,
+  extract_valve_time_s: float | None = None,
+  insert_valve_time_s: float | None = None,
 ) -> dict[str, Any]:
-  """Parameterized 1D MOC tray-hotswap signoff check with memoization."""
-  eff_conc = max(1, min(4, int(concurrency)))
+  """Calibrated tray experiment. Engineering callers must bind both valve times."""
+  if type(concurrency) is not int or not 1 <= concurrency <= 4:
+    raise ValueError("MOC concurrency outside calibrated 1..4 range")
+  if type(dripless_uqd) is not bool or type(private_mode) is not bool:
+    raise ValueError("MOC connector and mode must be booleans")
+  for key, value in (("tank_precharge_kpa", tank_precharge_kpa), ("header_length_m", header_length_m),
+                     ("header_dn_mm", header_dn_mm), ("extract_valve_time_s", extract_valve_time_s),
+                     ("insert_valve_time_s", insert_valve_time_s)):
+    if (value is not None or key == "tank_precharge_kpa") and (
+        type(value) not in (int, float) or not math.isfinite(value) or value <= 0):
+      raise ValueError(f"Invalid MOC input {key}")
+  if gas_fraction_override is not None and not 0 <= gas_fraction_override < 1:
+    raise ValueError("Invalid MOC gas fraction")
+  if (extract_valve_time_s is None) != (insert_valve_time_s is None):
+    raise ValueError("MOC needs both valve times")
+  eff_conc = concurrency
   eff_gas = gas_fraction_override if gas_fraction_override is not None else (0.0018 if private_mode else None)
-  key_len = round(float(header_length_m), 2) if header_length_m is not None else None
-  key_dn = int(header_dn_mm) if header_dn_mm is not None else None
-  key_gas = round(float(eff_gas), 6) if eff_gas is not None else None
-  cache_key = (eff_conc, bool(dripless_uqd), bool(private_mode), key_len, key_dn, key_gas)
+  ext_t = extract_valve_time_s or ((0.12 if private_mode else 0.22) if dripless_uqd else (0.020 if private_mode else 0.045))
+  ins_t = insert_valve_time_s or ((0.14 if private_mode else 0.22) if dripless_uqd else (0.030 if private_mode else 0.055))
+  if not 0.015 <= ext_t <= 1.2 or not 0.015 <= ins_t <= 1.1:
+    raise ValueError("MOC valve time outside the slide and closure model")
+  cache_key = (eff_conc, dripless_uqd, private_mode, header_length_m, header_dn_mm, eff_gas, ext_t, ins_t)
 
   if cache_key not in _MOC_SIM_CACHE:
     pex = extract_rack_physics(
@@ -899,8 +916,6 @@ def run_hotswap_moc(
       header_length_m=header_length_m,
       header_dn_mm=header_dn_mm,
     )
-    ext_t = (0.12 if private_mode else 0.22) if dripless_uqd else (0.020 if private_mode else 0.045)
-    ins_t = (0.14 if private_mode else 0.22) if dripless_uqd else (0.030 if private_mode else 0.055)
     ops = MocHotswapConfig(
       target_trays=tuple(range(9, 9 + eff_conc)),
       extract_valve_time_s=ext_t,
@@ -933,5 +948,10 @@ def run_hotswap_moc(
     "wave_speed_m_s": res["wave_speed_m_s"],
     "dt_moc_ms": res["dt_moc_ms"],
     "whip_length_m": res["whip_length_m"],
+    "extract_valve_time_s": ext_t,
+    "insert_valve_time_s": ins_t,
+    "nominal_supply_pressure_kpa_g": DEFAULT_RACK_GEOMETRY["cdu"]["nominal_supply_pressure_kpa_g"],
+    "precharge_penalty_kpa": pre_pen,
+    "scope": "calibrated-tray-reference-only",
     "failures": failures,
   }

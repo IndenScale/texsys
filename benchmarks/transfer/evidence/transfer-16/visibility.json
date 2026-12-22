@@ -1,0 +1,857 @@
+{
+  "archive": {
+    "archive": "sha256:62de773d21448e612fbb90f8b042130865eef741d21a8e1ecd9159a069074ba7",
+    "bytes": 51306,
+    "files": 300,
+    "fingerprint": "sha256:9f8a44f56c1abdc853d72c22374ce83f5ed5817d0f7130ef43a211812b478fcd"
+  },
+  "counts": {
+    "candidate": 10,
+    "decision": 10,
+    "first_prompt": 10,
+    "pairs": 10,
+    "requests": 10,
+    "responses": 10,
+    "submitted": 10,
+    "trace": 10
+  },
+  "files": {
+    "observation.py": "26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+    "standby/visibility.md": "69c96ede5877fcece13772710104194412758f1f03a36afbed8acd8f441a890c",
+    "standby/visible.py": "5361cb9741524c244567fbf182fd0e9ffc7bfc933eff4b0e7c6e391e5de06544",
+    "visible_model.py": "07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+  },
+  "format": "texsys.observation.audit/1",
+  "inputs": {
+    "initial": {
+      "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+      "manifest": "sha256:653b7918fb3b95ca545987592ff271c9d7dd29f7626f9ce86e3390e1c1a679c4",
+      "max_tokens": 3072,
+      "max_turns": 3,
+      "model": "Qwen4-35B-A3B-oQ8e",
+      "reverse": false,
+      "scripts": {
+        "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+        "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+        "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+        "partition_proof.py": "sha256:bde1f33d6110178fefd83d7e2b080e607a001943ffcb947755ea820ed7353190",
+        "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+        "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+      },
+      "temperature": 0,
+      "trace": "sha256:f734ccaade8b129b24019ccf6f543859c9b2f7bf5646d46c172c898a2b2bcdf2"
+    },
+    "revision": {
+      "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+      "manifest": "sha256:b4a7f26b074886cd4d16d63488cc6cd3d2b1d2a148ccd3d792b5757f1a859e58",
+      "max_tokens": 3072,
+      "max_turns": 3,
+      "model": "Qwen4-35B-A3B-oQ8e",
+      "reverse": true,
+      "scripts": {
+        "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+        "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+        "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+        "partition_proof.py": "sha256:bde1f33d6110178fefd83d7e2b080e607a001943ffcb947755ea820ed7353190",
+        "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+        "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+      },
+      "temperature": 0,
+      "trace": "sha256:1e86e87f4ddca11bb8d4288aca741310c8b4b2e71851f5c2dde2ef71924abb0c"
+    }
+  },
+  "measures": {
+    "initial": {
+      "direct": {
+        "asked": 5,
+        "optimal": 0,
+        "passed": 0,
+        "submitted": 5,
+        "syntax": 0,
+        "turns": 15
+      },
+      "program": {
+        "asked": 5,
+        "optimal": 1,
+        "passed": 1,
+        "submitted": 5,
+        "syntax": 5,
+        "turns": 13
+      }
+    },
+    "revision": {
+      "direct": {
+        "asked": 5,
+        "optimal": 0,
+        "passed": 0,
+        "submitted": 5,
+        "syntax": 0,
+        "turns": 15
+      },
+      "program": {
+        "asked": 5,
+        "optimal": 1,
+        "passed": 1,
+        "submitted": 5,
+        "syntax": 5,
+        "turns": 13
+      }
+    }
+  },
+  "original": "sha256:fbd21c303f99e75dfd9b70cad164edec9e5a68bf27a9c557788912ada2fb570f",
+  "program": "sha256:4963e6d74e903a21eff95a91a3476c4e564b0637cf2aa5069e46e3f18832639f",
+  "tasks": {
+    "sha256:414e61cbdecb50b78b8a70e76999f131bfb6f438eebf59483781fc46d5d1c12a": {
+      "direct": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+          "decision": {
+            "decision": "sha256:8017dab33cea689160249ad12f4a6e1546317449e45ec75d3e355becb65744c3",
+            "failed": [
+              "inventory",
+              "power_balance"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:640685e740a62c8e3e684ae51f773e43bf4e8e175177b45b4ad243a1a7d7ee7f",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d6d2d69bcd1b8dfdf5a68-transfer",
+          "requests": [
+            "sha256:a143d496b4ea8ce857606ab68117eaaa21131a9dad74e8462c822d774b55c65d",
+            "sha256:20dc007897bc0ef2baaec1c20f4cfdaa76ac989cfba66fa73b7dc6a78dd5781d",
+            "sha256:22288a9f783fcef550bcd8a4393c35209aefacfd9649268c10837092581c20dd"
+          ],
+          "responses": [
+            "sha256:aec81c88071d64be10688737e3411068ac8489e266ba5430bd5b6e02dda6e88e",
+            "sha256:2e2bdf45824366466330878555b4ff7818a370f4b3de906e2e530cb462ca9284",
+            "sha256:2e2bdf45824366466330878555b4ff7818a370f4b3de906e2e530cb462ca9284"
+          ],
+          "submitted": 3
+        },
+        "revision": {
+          "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+          "decision": {
+            "decision": "sha256:eb5a13900df0cf39b9c58c3ee49d64e66c0f19cf191f22cd845a0b7797e403a8",
+            "failed": [
+              "inventory",
+              "power_balance"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:50d87e64ae92c639e6a76336db166df34a584ca34d063608d2f835973ecf8b0d",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d78d545980ac5c8d30506-transfer",
+          "requests": [
+            "sha256:a143d496b4ea8ce857606ab68117eaaa21131a9dad74e8462c822d774b55c65d",
+            "sha256:20dc007897bc0ef2baaec1c20f4cfdaa76ac989cfba66fa73b7dc6a78dd5781d",
+            "sha256:22288a9f783fcef550bcd8a4393c35209aefacfd9649268c10837092581c20dd"
+          ],
+          "responses": [
+            "sha256:aec81c88071d64be10688737e3411068ac8489e266ba5430bd5b6e02dda6e88e",
+            "sha256:2e2bdf45824366466330878555b4ff7818a370f4b3de906e2e530cb462ca9284",
+            "sha256:2e2bdf45824366466330878555b4ff7818a370f4b3de906e2e530cb462ca9284"
+          ],
+          "submitted": 3
+        }
+      },
+      "program": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:7f019ae517bc62d2209cb2f50a904d998e7d906a91109f6c8916c07bc2790bbc",
+          "decision": {
+            "decision": "sha256:e054f033d6d73af161156668ca45f646ac5f3766cc89e04a87d7c02a0d6f26f7",
+            "failed": [
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:f03d806e026544e86671461aeed4dea490592040a337164649486d75618016e3",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d6d2d69bcd1b8dfdf5a68-transfer",
+          "requests": [
+            "sha256:8bd9baf152e700d54575578630da9cbc7b9121db60eae292b9a27d950b89becd",
+            "sha256:527d311befe5d7fe968e38f0f892c798e20ea566c14f07547fd5c90454a03b9a",
+            "sha256:01402826da86b1332a0347f6d26b58284fe83aaacd8c48ae7614eaf4ade6af7c"
+          ],
+          "responses": [
+            "sha256:fb0efdfe98c9f4e8107932d86a19421699a3c74fd3b8826e1aa16b639f272200",
+            "sha256:5e967342319d14d226d741c7d239b80ce8daf99814c32ef6b8531a1a176bb92a",
+            "sha256:6247ee62710d59cc1feae7bae2cffd35a62d366831d110dc035e8ff8e0db2550"
+          ],
+          "submitted": 1
+        },
+        "revision": {
+          "candidate": "sha256:7f019ae517bc62d2209cb2f50a904d998e7d906a91109f6c8916c07bc2790bbc",
+          "decision": {
+            "decision": "sha256:a186c514b4d68c28263be81d621069b95f14cfa3cec66bd87ccd12085976ac29",
+            "failed": [
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:a705cc7a1db202081e6e5a91ecc177ba248529abc6753586ba790be7e105690b",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d78d545980ac5c8d30506-transfer",
+          "requests": [
+            "sha256:8bd9baf152e700d54575578630da9cbc7b9121db60eae292b9a27d950b89becd",
+            "sha256:527d311befe5d7fe968e38f0f892c798e20ea566c14f07547fd5c90454a03b9a",
+            "sha256:01402826da86b1332a0347f6d26b58284fe83aaacd8c48ae7614eaf4ade6af7c"
+          ],
+          "responses": [
+            "sha256:fb0efdfe98c9f4e8107932d86a19421699a3c74fd3b8826e1aa16b639f272200",
+            "sha256:5e967342319d14d226d741c7d239b80ce8daf99814c32ef6b8531a1a176bb92a",
+            "sha256:6247ee62710d59cc1feae7bae2cffd35a62d366831d110dc035e8ff8e0db2550"
+          ],
+          "submitted": 1
+        }
+      }
+    },
+    "sha256:6036c6e87c2aabf172618c86744ce3218e060e280ce4530edd3846fcb3f50f5f": {
+      "direct": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:7c007c6c4f2236d049477e381d1197428be95707ab0711ef0de11d4703b76879",
+          "decision": {
+            "decision": "sha256:cab1ae2932bac865346cc2193e8e1552ec1ab832e76834866e09b50b578cdca6",
+            "failed": [
+              "inventory",
+              "power_balance"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:959d980f3fb72241976eeac9a554b824e37c8fdf40b80fd73526893139952b05",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d2fed6290f0b0a765caf2-transfer",
+          "requests": [
+            "sha256:b5d9fdf81a4b0b7e7e79ade84b6c9078300b0f7c7108b1ead487a75d3f9c45df",
+            "sha256:f6e269ffa3b2c5aa0a935d2eb2b4b23ba62e65bcfd8ac681d4563ba08b4bd020",
+            "sha256:ca777c3b335311d57410b757986d4cd8c582701e1ec94148cc1bcc0191a4803a"
+          ],
+          "responses": [
+            "sha256:ebc5e31e9d68a21c91a5887507522f845a8a3d424ed34f7251b77bb17b2e4b53",
+            "sha256:32c5d2b23c59ac84c0bab0788a2f2c593894c1ba35c6d5184fbc9050c64efa56",
+            "sha256:32c5d2b23c59ac84c0bab0788a2f2c593894c1ba35c6d5184fbc9050c64efa56"
+          ],
+          "submitted": 3
+        },
+        "revision": {
+          "candidate": "sha256:7c007c6c4f2236d049477e381d1197428be95707ab0711ef0de11d4703b76879",
+          "decision": {
+            "decision": "sha256:2ba95c171c34c7fcdc3fc1aea3ffc2a6acb635ad8d7ad2c3f42558bc13f48628",
+            "failed": [
+              "inventory",
+              "power_balance"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:d150abc389ab40536860c4141c1b09d68a8639fc7b521fe2adf7162b1c83a55b",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d05af6e893051a7e845b7-transfer",
+          "requests": [
+            "sha256:b5d9fdf81a4b0b7e7e79ade84b6c9078300b0f7c7108b1ead487a75d3f9c45df",
+            "sha256:f6e269ffa3b2c5aa0a935d2eb2b4b23ba62e65bcfd8ac681d4563ba08b4bd020",
+            "sha256:ca777c3b335311d57410b757986d4cd8c582701e1ec94148cc1bcc0191a4803a"
+          ],
+          "responses": [
+            "sha256:ebc5e31e9d68a21c91a5887507522f845a8a3d424ed34f7251b77bb17b2e4b53",
+            "sha256:32c5d2b23c59ac84c0bab0788a2f2c593894c1ba35c6d5184fbc9050c64efa56",
+            "sha256:32c5d2b23c59ac84c0bab0788a2f2c593894c1ba35c6d5184fbc9050c64efa56"
+          ],
+          "submitted": 3
+        }
+      },
+      "program": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:26087b64f7a0ab542cb24cfa4f59d829fa0ecce365ce469f9eca9d3899169d9b",
+          "decision": {
+            "decision": "sha256:ca744e47f6c55cfe114693ce276d86fffc9184e3f02f9c8c12aac4c0f017ff8f",
+            "failed": [
+              "connected_ports",
+              "demand",
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:6271114e11f52aac59091cfdfe8e0c234ce5774b6e3c1da8fc54a458a119e2ff",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d2fed6290f0b0a765caf2-transfer",
+          "requests": [
+            "sha256:80ba30d5358db6b3c5ebbfcb4f8b965e3229361702c8273c626959076b3617fe",
+            "sha256:e4bc20ae8aa3fe3100232fb3a51a11e2a21acc40687342dcc7522e475986a827",
+            "sha256:7519a837dbbd25d128d805dab7d3323a15188de34e29db91955edc5f8be31834"
+          ],
+          "responses": [
+            "sha256:e4a4ba70d83b5603dbe4edf2818b75efc733e29a736dd7e0d1b2fb708415f5e3",
+            "sha256:e00007c39961febcdab9a0d5c00c238acf19b39fa2b88ef3dac49b729bcf4859",
+            "sha256:830e72ac5cf696eb9866646d1177523816ad475033f3e423455e3fab24f4ee6c"
+          ],
+          "submitted": 3
+        },
+        "revision": {
+          "candidate": "sha256:26087b64f7a0ab542cb24cfa4f59d829fa0ecce365ce469f9eca9d3899169d9b",
+          "decision": {
+            "decision": "sha256:1532cf51fe08bf0ea395f724df124d42b3187e5e5d2f8b222473fbbbd19bb868",
+            "failed": [
+              "connected_ports",
+              "demand",
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:71cd2e706f665b9412395850b31a9a6f80d2e41c356f72af7f07bd79926d976e",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d05af6e893051a7e845b7-transfer",
+          "requests": [
+            "sha256:80ba30d5358db6b3c5ebbfcb4f8b965e3229361702c8273c626959076b3617fe",
+            "sha256:e4bc20ae8aa3fe3100232fb3a51a11e2a21acc40687342dcc7522e475986a827",
+            "sha256:7519a837dbbd25d128d805dab7d3323a15188de34e29db91955edc5f8be31834"
+          ],
+          "responses": [
+            "sha256:e4a4ba70d83b5603dbe4edf2818b75efc733e29a736dd7e0d1b2fb708415f5e3",
+            "sha256:e00007c39961febcdab9a0d5c00c238acf19b39fa2b88ef3dac49b729bcf4859",
+            "sha256:830e72ac5cf696eb9866646d1177523816ad475033f3e423455e3fab24f4ee6c"
+          ],
+          "submitted": 3
+        }
+      }
+    },
+    "sha256:96de6ee5c88f1caa0e5c19326619a9e9287014397e82ed05d810ace823e74c46": {
+      "direct": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+          "decision": {
+            "decision": "sha256:53248b50597191f8349de436abfd515185c6a550ca88e2d053dcb3d7cfe147ce",
+            "failed": [
+              "inventory",
+              "power_balance"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:0fbfc0406a9a23c5e9a31000753c294c5dc3ead73c58e9b64b2524ecb19ae6b3",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d8387177c7f6b4005d39b-transfer",
+          "requests": [
+            "sha256:e2695eb2551ed9871a114a6080efd2e32224e654cd76f29fe1cd6415781dba2c",
+            "sha256:0c5c45abc8a7d916e0f2071167c81e84a225dfceeb254959f64381df5f613574",
+            "sha256:737e62260c9da89c4b10962225197b841435d17d789c0d39a1728b08bab03924"
+          ],
+          "responses": [
+            "sha256:eacfc5e1189031f7dc63a93f4eaf64dc75c451adf935b40d2b96f65151d8b0d1",
+            "sha256:2e2bdf45824366466330878555b4ff7818a370f4b3de906e2e530cb462ca9284",
+            "sha256:2e2bdf45824366466330878555b4ff7818a370f4b3de906e2e530cb462ca9284"
+          ],
+          "submitted": 3
+        },
+        "revision": {
+          "candidate": "sha256:bd21852b19fb8b41195bbe3831e76a229a8640f59a72809a3d8af08fa6594c49",
+          "decision": {
+            "decision": "sha256:2c5bd4c7279f3348c52450d58e714dd6c7261c90540f8542ddbe81fd950ed8c7",
+            "failed": [
+              "inventory",
+              "power_balance"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:191eb9fab1cec05df746a852eeada7e7277e0557b2092eb4bc02a7faff9bea0a",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d8602fae66c53cc352eb1-transfer",
+          "requests": [
+            "sha256:e2695eb2551ed9871a114a6080efd2e32224e654cd76f29fe1cd6415781dba2c",
+            "sha256:0c5c45abc8a7d916e0f2071167c81e84a225dfceeb254959f64381df5f613574",
+            "sha256:737e62260c9da89c4b10962225197b841435d17d789c0d39a1728b08bab03924"
+          ],
+          "responses": [
+            "sha256:eacfc5e1189031f7dc63a93f4eaf64dc75c451adf935b40d2b96f65151d8b0d1",
+            "sha256:2e2bdf45824366466330878555b4ff7818a370f4b3de906e2e530cb462ca9284",
+            "sha256:2e2bdf45824366466330878555b4ff7818a370f4b3de906e2e530cb462ca9284"
+          ],
+          "submitted": 3
+        }
+      },
+      "program": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:86babc102cc654149a8145d58ef1658684b92443968423554dcaee0ff7af93f9",
+          "decision": {
+            "decision": "sha256:55b3b5a0126eb51cc4cc39977659f9ab294b4301ef81c067e81e9f42b6f0678a",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:592d122bbb6bc630bd26e2bedc9cc242e1b5a71538900df61ac179e6af6ae85d",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 57000
+          },
+          "name": "d8387177c7f6b4005d39b-transfer",
+          "requests": [
+            "sha256:b00f74623d34b24e75b9942b68ade3839ec834c79962310c38dbdcbdf24f861c"
+          ],
+          "responses": [
+            "sha256:ddd5eb43b30453dc9d64a2a09700c42af21f3cb7320115f0a7a4c53b741f1d5e"
+          ],
+          "submitted": 1
+        },
+        "revision": {
+          "candidate": "sha256:86babc102cc654149a8145d58ef1658684b92443968423554dcaee0ff7af93f9",
+          "decision": {
+            "decision": "sha256:35828d204048ed676db59c6f64843c608d37b026bd97137144292d2a4df1a98f",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:3eb6c2a1fa72cb5ab1f72951b96977b1202f9d3c4d68ffd3dccaeb77aa3a4a25",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 57000
+          },
+          "name": "d8602fae66c53cc352eb1-transfer",
+          "requests": [
+            "sha256:b00f74623d34b24e75b9942b68ade3839ec834c79962310c38dbdcbdf24f861c"
+          ],
+          "responses": [
+            "sha256:ddd5eb43b30453dc9d64a2a09700c42af21f3cb7320115f0a7a4c53b741f1d5e"
+          ],
+          "submitted": 1
+        }
+      }
+    },
+    "sha256:ae9774cb8c38e910a1405d96a09d0e2eeb91f1da6066a3006d492ae67a2918c2": {
+      "direct": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:999dbfb9090253c7405debdbbaf9857cf99e1a6bf4625d27b1b922c7432686e8",
+          "decision": {
+            "decision": "sha256:5af00318957c926c5badab5f9e11bb0d5562d151784e3f84db73b8d829186115",
+            "failed": [
+              "inventory",
+              "power_balance"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:e9171b3bdb2dca132eaee204409850d3a44d5f4a852c677864c3340dff31e82b",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d2c0e37f761f3e773687d-transfer",
+          "requests": [
+            "sha256:be591548b29f70f137bcfb1be5c57488d5becfad8f42647ddbdc3a54ea5a865e",
+            "sha256:3b944706c615787f77eedadd8a2cb831fc6d70d4da6628dd5b170167a112fa0f",
+            "sha256:28a89698a00148cf6fe9f95ed6ddfd2534ed03691c6c5d93cc7eedb7bd7a8749"
+          ],
+          "responses": [
+            "sha256:1248fda7e2a46a5233204abcd003134d8a3683da004961ce713f19bbf42bbbf8",
+            "sha256:9c76a2b245245950f6f9c023f1fb0f6dc2c5dfcf97a980b632a5b04ca7096d11",
+            "sha256:9c76a2b245245950f6f9c023f1fb0f6dc2c5dfcf97a980b632a5b04ca7096d11"
+          ],
+          "submitted": 3
+        },
+        "revision": {
+          "candidate": "sha256:999dbfb9090253c7405debdbbaf9857cf99e1a6bf4625d27b1b922c7432686e8",
+          "decision": {
+            "decision": "sha256:74e1fac2628740ae0f5527e7a15ca8a26ad80ba92e3f335d03554e02aa485bfc",
+            "failed": [
+              "inventory",
+              "power_balance"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:b15139879bd6e78cc6bd211b3fecdb5538898ba41f3b7ac4948201d1864032fe",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d95545b9ac90cdc745585-transfer",
+          "requests": [
+            "sha256:be591548b29f70f137bcfb1be5c57488d5becfad8f42647ddbdc3a54ea5a865e",
+            "sha256:3b944706c615787f77eedadd8a2cb831fc6d70d4da6628dd5b170167a112fa0f",
+            "sha256:28a89698a00148cf6fe9f95ed6ddfd2534ed03691c6c5d93cc7eedb7bd7a8749"
+          ],
+          "responses": [
+            "sha256:1248fda7e2a46a5233204abcd003134d8a3683da004961ce713f19bbf42bbbf8",
+            "sha256:9c76a2b245245950f6f9c023f1fb0f6dc2c5dfcf97a980b632a5b04ca7096d11",
+            "sha256:9c76a2b245245950f6f9c023f1fb0f6dc2c5dfcf97a980b632a5b04ca7096d11"
+          ],
+          "submitted": 3
+        }
+      },
+      "program": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:c99a0bdd411cd46107a740e321e1e6debcd7b992407cf7f2e37f4bbae58dfafa",
+          "decision": {
+            "decision": "sha256:93a50f54343471323fd16e1b5e4ed4178332024b7a6e165f6426fb5dc16592d2",
+            "failed": [
+              "connected_ports",
+              "demand",
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:cf70ffa79f7c3d7e293ca90ef924b87d02fa12cebc809820596305e4f30c86f4",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d2c0e37f761f3e773687d-transfer",
+          "requests": [
+            "sha256:e7e9a61263ef5d3a8477dc87d4c70a20aa131ef3c520d184b318cc87eeae49cf",
+            "sha256:3364d5338ff773e45ae952b4f71f16472feefad38f19841940279f1c6f677110",
+            "sha256:30fe7c4ee6d14c2c2e945fd8ccdef603c31a1b6b58c36f1fdec2b434fd46dc5f"
+          ],
+          "responses": [
+            "sha256:69905608b0b2de1297b3f2531e9d0b748734412ea4a7e26d4746718a4ac16f19",
+            "sha256:74661272026a4a3388249c4724b9d664b5941c9944872820473acc7451ef3c59",
+            "sha256:2c2ac78ddbf66732deb653c4b9f183fa2a365e01f2dfa7e6719743f3ef0740a0"
+          ],
+          "submitted": 2
+        },
+        "revision": {
+          "candidate": "sha256:c99a0bdd411cd46107a740e321e1e6debcd7b992407cf7f2e37f4bbae58dfafa",
+          "decision": {
+            "decision": "sha256:549a9cdd9b2dfa0ed1944ee455b2a499bafcbc53739b205a474342d1c98b2860",
+            "failed": [
+              "connected_ports",
+              "demand",
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:3f75c549aeca62db32de2a864b53e8e2c5eae5804b5c613f8efdc5e82f5c7548",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d95545b9ac90cdc745585-transfer",
+          "requests": [
+            "sha256:e7e9a61263ef5d3a8477dc87d4c70a20aa131ef3c520d184b318cc87eeae49cf",
+            "sha256:3364d5338ff773e45ae952b4f71f16472feefad38f19841940279f1c6f677110",
+            "sha256:30fe7c4ee6d14c2c2e945fd8ccdef603c31a1b6b58c36f1fdec2b434fd46dc5f"
+          ],
+          "responses": [
+            "sha256:69905608b0b2de1297b3f2531e9d0b748734412ea4a7e26d4746718a4ac16f19",
+            "sha256:74661272026a4a3388249c4724b9d664b5941c9944872820473acc7451ef3c59",
+            "sha256:2c2ac78ddbf66732deb653c4b9f183fa2a365e01f2dfa7e6719743f3ef0740a0"
+          ],
+          "submitted": 2
+        }
+      }
+    },
+    "sha256:be0074ad1b07f5f18d6bfd50e630f70880a01d600a9542b6e16453080c0a3e7d": {
+      "direct": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:a36bfb31fb951007b497b1becf9c087e8e33d07d3180702c026f879a1b4b02cf",
+          "decision": {
+            "decision": "sha256:c4c6fa6ff90a1379545e12857535f43bdee3d53bb54f5f07f8ac62f49d3aaeb8",
+            "failed": [
+              "connected_ports",
+              "demand",
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:bba177bee97498f818334cd372fa8c2a350efc196447d2d197c2da8de02a1947",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d8c82080b150f00b0cccf-transfer",
+          "requests": [
+            "sha256:7b2047a30a1e6b785418198852cdad6e0e8e2e849540b30dff1287c50b24b8de",
+            "sha256:7d3fae443ccd796bcc2fa7bb146071b04890f74795a42a2a1b4abdbd6730f931",
+            "sha256:cf3068e6702a748467bb682b7a6d6fa3b8bf598f087d0cc1a4a07ab00da6d05f"
+          ],
+          "responses": [
+            "sha256:9b2cfce369e0bb0b791884f9cc21ac50bbbc3a1bd99a7df0a0b504340109f921",
+            "sha256:9b2cfce369e0bb0b791884f9cc21ac50bbbc3a1bd99a7df0a0b504340109f921",
+            "sha256:9b2cfce369e0bb0b791884f9cc21ac50bbbc3a1bd99a7df0a0b504340109f921"
+          ],
+          "submitted": 3
+        },
+        "revision": {
+          "candidate": "sha256:a36bfb31fb951007b497b1becf9c087e8e33d07d3180702c026f879a1b4b02cf",
+          "decision": {
+            "decision": "sha256:96d7671666acb0ad4004cc7b853aa3ea8a495b0a5e9f89bcfa407fc90f6086e7",
+            "failed": [
+              "connected_ports",
+              "demand",
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:d5f3064a90049b7034029c1d19871863115937c3ecc89faae651f741e5d72d09",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "de642b7744265de5faba9-transfer",
+          "requests": [
+            "sha256:7b2047a30a1e6b785418198852cdad6e0e8e2e849540b30dff1287c50b24b8de",
+            "sha256:7d3fae443ccd796bcc2fa7bb146071b04890f74795a42a2a1b4abdbd6730f931",
+            "sha256:cf3068e6702a748467bb682b7a6d6fa3b8bf598f087d0cc1a4a07ab00da6d05f"
+          ],
+          "responses": [
+            "sha256:9b2cfce369e0bb0b791884f9cc21ac50bbbc3a1bd99a7df0a0b504340109f921",
+            "sha256:9b2cfce369e0bb0b791884f9cc21ac50bbbc3a1bd99a7df0a0b504340109f921",
+            "sha256:9b2cfce369e0bb0b791884f9cc21ac50bbbc3a1bd99a7df0a0b504340109f921"
+          ],
+          "submitted": 3
+        }
+      },
+      "program": {
+        "equal": {
+          "candidate": true,
+          "decision": true,
+          "first_prompt": true,
+          "requests": true,
+          "responses": true,
+          "submitted": true,
+          "trace": true
+        },
+        "initial": {
+          "candidate": "sha256:e504d87b51eda556f5aebf9e8345facb5858fd5aec774361f4e5d8670c5e3481",
+          "decision": {
+            "decision": "sha256:1322a9a119a04d230333064c4c673284b580b3bc93c554e7573f2d6906024a8a",
+            "failed": [
+              "connected_ports",
+              "demand",
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:8d498e5c0ed95362fd31600989df20fd2c525de9a24771e1befb60330809b321",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "d8c82080b150f00b0cccf-transfer",
+          "requests": [
+            "sha256:5c2ea303ee8d4e7abc68f49e0f26b66d227ae2644c3102738e4197a7a365874f",
+            "sha256:9555f76329bec4a15078c2e41401a6be3e97b4c69434a9c14d2588fcfe2906e8",
+            "sha256:3a5ebacc4ffdb4007400b964ddcc28c9b6e8a8472eacf7a716c7ce7203a9dbe9"
+          ],
+          "responses": [
+            "sha256:09810da89abd098739927316912be83244475fb9f1d45af61c1529e2dfefc910",
+            "sha256:672d8e881d9e0829731700a016781d61ff8e766342026fe22700ca44e907e5a3",
+            "sha256:919b7fc089e15485e54669904f7a2c52b62bf83d1ad87544e44917fcf246335f"
+          ],
+          "submitted": 3
+        },
+        "revision": {
+          "candidate": "sha256:e504d87b51eda556f5aebf9e8345facb5858fd5aec774361f4e5d8670c5e3481",
+          "decision": {
+            "decision": "sha256:873b4484cea01d9536b16ccd1f3e9f696fe47c346fb150d32ae71085051419f1",
+            "failed": [
+              "connected_ports",
+              "demand",
+              "primary_ports"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:fd594b15e678a3d429e7f1fde8ebae572117fe366d3b9fd06a9b036c23b8118d",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "name": "de642b7744265de5faba9-transfer",
+          "requests": [
+            "sha256:5c2ea303ee8d4e7abc68f49e0f26b66d227ae2644c3102738e4197a7a365874f",
+            "sha256:9555f76329bec4a15078c2e41401a6be3e97b4c69434a9c14d2588fcfe2906e8",
+            "sha256:3a5ebacc4ffdb4007400b964ddcc28c9b6e8a8472eacf7a716c7ce7203a9dbe9"
+          ],
+          "responses": [
+            "sha256:09810da89abd098739927316912be83244475fb9f1d45af61c1529e2dfefc910",
+            "sha256:672d8e881d9e0829731700a016781d61ff8e766342026fe22700ca44e907e5a3",
+            "sha256:919b7fc089e15485e54669904f7a2c52b62bf83d1ad87544e44917fcf246335f"
+          ],
+          "submitted": 3
+        }
+      }
+    }
+  }
+}

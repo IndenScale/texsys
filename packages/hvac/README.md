@@ -12,7 +12,7 @@
 
 ## 适用范围与运行边界
 
-SciPy 为显式声明的 Python 运行依赖。原理图构建需要本机安装 Bun 或 Node.js 以及锁定的 React、ELK 与 esbuild-wasm；OpenModelica 后端依赖外部 `omc` 二进制配置，包同步不自动安装上述外部运行工具。冷机定 COP、泵定效率与等效冷却塔 UA 等近似假设不因安装本包而升级为厂家实测依据。
+SciPy 为显式声明的 Python 运行依赖。原理图构建使用 Bun。在源码根目录执行 `bun --bun install --frozen-lockfile --ignore-scripts`。程序只从本工作区读取摘要匹配的 React、Scheduler 和 ELK，文案与图元均在本包内。OpenModelica 后端依赖外部 `omc` 二进制配置，包同步不自动安装上述外部运行工具。冷机定 COP、泵定效率与等效冷却塔 UA 等近似假设不因安装本包而升级为厂家实测依据。
 
 ## 发布与包内参考测试
 

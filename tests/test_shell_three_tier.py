@@ -20,7 +20,7 @@ from texsys.asset_tiers import (
 )
 from texsys.cli import app
 from texsys.dependencies import lock_project
-from texsys.mcp_server import TexsysMcpServer
+from cli_process import ProjectMcpRunner as TexsysMcpServer
 from texsys.simready_adapter import inspect_simready_usd
 from texsys_structure.shell import REQUIRED_SHELL_MODULES, build_shell_project, evaluate_shell_project
 
@@ -425,3 +425,4 @@ def test_mounted_simready_cdu_in_shell_positive_and_negative_cases(tmp_path: Pat
   tall_rep = evaluate_shell_project(tall_proj)
   assert tall_rep["engineering_gate_status"] == "fail"
   assert "SHELL-GEO-COLLISION-001" in {v["rule"] for v in tall_rep["violations"]}
+

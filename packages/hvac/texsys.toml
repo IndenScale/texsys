@@ -25,7 +25,7 @@ version = "0.1.0"
 kind = "capability"
 description = "暖通工程能力包：静态检查、源文件格式化、容量与露点设计校核、目标清单、工程图元与系统原理图投影、准稳态水力及集总热动态求解"
 capabilities = ["rules", "formatter", "projection", "graphics", "solver", "engineering"]
-scope = "可复用暖通规则、投影、水力热动态求解与外部求解器适配；图纸渲染仍需本地 Bun/Node.js 及 React/ELK/esbuild 环境，OpenModelica 适配需独立安装 omc。模型近似与公开参考参数不替代具体项目的厂家标定、现场测量或工程责任接受。"
+scope = "可复用暖通规则、投影、水力热动态求解与外部求解器适配；图纸渲染使用本地 Bun 与包内摘要约束的 React、Scheduler 和 ELK，OpenModelica 适配需独立安装 omc。模型近似与公开参考参数不替代具体项目的厂家标定、现场测量或工程责任接受。"
 include = ["README.md", "tests"]
 tests = ["tests"]
 

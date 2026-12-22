@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "kind": "fsm",
+  "model": "facility-transfer-study-v1",
+  "state": "assumed",
+  "source": "研究工况，仅用于仿真。入态时已失去市电，第三冷源隔离，假设循环由独立电源维持。",
+  "safety_critical": true,
+  "initial_state": "BRIDGE",
+  "fail_safe_state": "BLOCKED",
+  "inputs": [
+    { "name": "supply_proved", "unit": "1", "type": "boolean", "default": false },
+    { "name": "flow_proved", "unit": "1", "type": "boolean", "default": false },
+    { "name": "plant_ready", "unit": "1", "type": "boolean", "default": false }
+  ],
+  "outputs": [{ "name": "allow_cooling", "unit": "1", "type": "boolean", "default": false }],
+  "states": {
+    "BRIDGE": { "index": 0, "outputs": { "allow_cooling": false } },
+    "RESTART": { "index": 1, "outputs": { "allow_cooling": false } },
+    "RUN": { "index": 2, "outputs": { "allow_cooling": true } },
+    "BLOCKED": { "index": 3, "is_fail_safe": true, "outputs": { "allow_cooling": false } }
+  },
+  "transitions": [
+    {
+      "id": "flow-lost",
+      "from": ["BRIDGE", "RESTART", "RUN"],
+      "to": "BLOCKED",
+      "priority": 100,
+      "preemptive": true,
+      "guard": {
+        "any": [
+          { "var": "flow_proved", "op": "==", "value": false },
+          { "quality": "flow_proved", "op": "!=", "value": "good" }
+        ]
+      },
+      "reason": "循环未确认或信号质量异常时，禁止投冷。"
+    },
+    {
+      "id": "quality-lost",
+      "from": ["BRIDGE", "RESTART", "RUN"],
+      "to": "BLOCKED",
+      "priority": 95,
+      "preemptive": true,
+      "guard": {
+        "any": [
+          { "quality": "supply_proved", "op": "!=", "value": "good" },
+          { "quality": "plant_ready", "op": "!=", "value": "good" }
+        ]
+      },
+      "reason": "电源或冷源反馈失去有效质量时闭锁。"
+    },
+    {
+      "id": "power-lost",
+      "from": ["RESTART", "RUN"],
+      "to": "BLOCKED",
+      "priority": 90,
+      "preemptive": true,
+      "guard": { "var": "supply_proved", "op": "==", "value": false },
+      "reason": "备用供电确认撤销后闭锁。"
+    },
+    {
+      "id": "not-ready",
+      "from": "RUN",
+      "to": "BLOCKED",
+      "priority": 80,
+      "preemptive": true,
+      "guard": { "var": "plant_ready", "op": "==", "value": false },
+      "reason": "运行中丢失冷源就绪信号后闭锁。"
+    },
+    {
+      "id": "power-returned",
+      "from": "BRIDGE",
+      "to": "RESTART",
+      "priority": 20,
+      "guard": { "var": "supply_proved", "op": "==", "value": true },
+      "reason": "备用供电确认，等待冷源重启反馈。"
+    },
+    {
+      "id": "release",
+      "from": "RESTART",
+      "to": "RUN",
+      "priority": 10,
+      "guard": { "var": "plant_ready", "op": "==", "value": true },
+      "reason": "冷源就绪后允许按功率及排热上限加载。"
+    }
+  ],
+  "safety_invariants": [
+    {
+      "id": "no-unproved-cooling",
+      "description": "投冷须同时具备电源、流量与设备就绪反馈。",
+      "condition": {
+        "any": [
+          { "var": "allow_cooling", "op": "==", "value": false },
+          {
+            "all": [
+              { "var": "flow_proved", "op": "==", "value": true },
+              { "var": "supply_proved", "op": "==", "value": true },
+              { "var": "plant_ready", "op": "==", "value": true }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

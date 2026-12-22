@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "kind": "texsys.row.air-trial",
+  "basis": "synthetic",
+  "scope": "两柜局部启动试算，不含架内风机、挡板和管路占位，不得作整厅热环境签核。",
+  "source": "S2-R1 / air-trial v1，延用 R6 对照工况，非现场测量",
+  "parameters": {
+    "supply": {
+      "value": 2.1,
+      "unit": "m³/s",
+      "source": "R6 送风口 1.4 × 1.2 m，速度 1.25 m/s，按总风量保持",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "supply_temperature": {
+      "value": 20,
+      "unit": "°C",
+      "source": "R6 初温与送风温度",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "aisle_front": {
+      "value": 1.4,
+      "unit": "m",
+      "source": "R6 冷通道假设",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "aisle_back": {
+      "value": 2.2,
+      "unit": "m",
+      "source": "R6 热通道假设",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "ceiling": {
+      "value": 3.6,
+      "unit": "m",
+      "source": "R6 局部计算域",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "density": {
+      "value": 1.18,
+      "unit": "kg/m³",
+      "source": "R6 常物性，未作海拔修正",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "specific_heat": {
+      "value": 1005,
+      "unit": "J/(kg·K)",
+      "source": "R6 常物性",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "viscosity": {
+      "value": 0.000015,
+      "unit": "m²/s",
+      "source": "R6 动黏度",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "expansion": {
+      "value": 0.0034,
+      "unit": "1/K",
+      "source": "R6 浮力近似",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "prandtl": {
+      "value": 0.71,
+      "unit": "1",
+      "source": "R6 分子普朗特数",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "turbulent_prandtl": {
+      "value": 0.85,
+      "unit": "1",
+      "source": "R6 湍流普朗特数",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "intensity": {
+      "value": 0.05,
+      "unit": "1",
+      "source": "R6 入口湍流强度",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "mixing_ratio": {
+      "value": 0.07,
+      "unit": "1",
+      "source": "R6 混合长度与水力直径之比",
+      "uncertainty": null,
+      "tolerance": null
+    },
+    "gravity": {
+      "value": 9.81,
+      "unit": "m/s²",
+      "source": "R6 重力加速度",
+      "uncertainty": null,
+      "tolerance": null
+    }
+  }
+}

@@ -1,0 +1,420 @@
+{
+  "conditional_tasks": 0,
+  "counts": {
+    "partial": 4,
+    "unavailable": 2,
+    "unsupported": 1,
+    "verified": 5
+  },
+  "format": "texsys.transfer.audit/1",
+  "frozen": "sha256:c02071cc66c6a1bd05637b9ea94a3f6175e4e4811c3ad20be62b5231fcb512fc",
+  "material_s": 0.003521,
+  "product_releases": 0,
+  "products": 5,
+  "proposals": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "python": "3.12.16",
+  "selected": "external",
+  "semantic_digest": "sha256:43a52f08d3e9b65c8323801eb134ed87f1eecd2a8c77d99a951bba20601b51d3",
+  "subjects": {
+    "H01": {
+      "blockers": [],
+      "bytes": 455232,
+      "capabilities": [
+        "heat_split"
+      ],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Vertiv 360AI 025",
+      "qa": {
+        "thermal": {
+          "alternate_bound": {
+            "lower_bound": 326,
+            "metric": "cost_index",
+            "ratio": 0.92351275,
+            "value": 353
+          },
+          "alternative": {
+            "cost_index": 353,
+            "nameplate_kw": 2520,
+            "water_flow_kg_s": 77.71866028708133
+          },
+          "bound": {
+            "lower_bound": 326,
+            "metric": "cost_index",
+            "ratio": 0.94492754,
+            "value": 345
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 345,
+            "nameplate_kw": 2470,
+            "water_flow_kg_s": 77.71866028708133
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 7.1257,
+      "read_ms": 59.671,
+      "solve_ms": 40.3948,
+      "split": "external",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:4c52a4d3f275bf399ea8ed974269338472c66c8cdfbaa0992372ee1f34643af5"
+      },
+      "wall_ms": 108.5874,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    "H02": {
+      "blockers": [],
+      "bytes": 367426,
+      "capabilities": [
+        "heat_split"
+      ],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Vertiv 360AI 006",
+      "qa": {
+        "thermal": {
+          "alternate_bound": {
+            "lower_bound": 363,
+            "metric": "cost_index",
+            "ratio": 0.94285714,
+            "value": 385
+          },
+          "alternative": {
+            "cost_index": 385,
+            "nameplate_kw": 2795,
+            "water_flow_kg_s": 95.54066985645933
+          },
+          "bound": {
+            "lower_bound": 363,
+            "metric": "cost_index",
+            "ratio": 0.96286472,
+            "value": 377
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 377,
+            "nameplate_kw": 2745,
+            "water_flow_kg_s": 95.54066985645933
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 6.9615,
+      "read_ms": 85.7151,
+      "solve_ms": 41.3952,
+      "split": "external",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:f3fde8f70f7763c71a92af3a5285f044984961efb7e61242c035c968677f0c30"
+      },
+      "wall_ms": 135.4271,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    "H03": {
+      "blockers": [],
+      "bytes": 411875,
+      "capabilities": [
+        "heat_split"
+      ],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Vertiv 360AI 026",
+      "qa": {
+        "thermal": {
+          "alternate_bound": {
+            "lower_bound": 326,
+            "metric": "cost_index",
+            "ratio": 0.92351275,
+            "value": 353
+          },
+          "alternative": {
+            "cost_index": 353,
+            "nameplate_kw": 2520,
+            "water_flow_kg_s": 77.71866028708133
+          },
+          "bound": {
+            "lower_bound": 326,
+            "metric": "cost_index",
+            "ratio": 0.94492754,
+            "value": 345
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 345,
+            "nameplate_kw": 2470,
+            "water_flow_kg_s": 77.71866028708133
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 7.4461,
+      "read_ms": 56.5942,
+      "solve_ms": 23.7168,
+      "split": "external",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:be850b4ddbd6e0572b7486072b9d3a0811cd73637a1faefc04c0a560599c7d2a"
+      },
+      "wall_ms": 89.0822,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    "H04": {
+      "blockers": [],
+      "bytes": 265882,
+      "capabilities": [
+        "heat_split"
+      ],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Vertiv 360AI 015",
+      "qa": {
+        "thermal": {
+          "alternate_bound": {
+            "lower_bound": 481,
+            "metric": "cost_index",
+            "ratio": 0.94499018,
+            "value": 509
+          },
+          "alternative": {
+            "cost_index": 509,
+            "nameplate_kw": 3650,
+            "water_flow_kg_s": 116.57799043062201
+          },
+          "bound": {
+            "lower_bound": 481,
+            "metric": "cost_index",
+            "ratio": 0.96007984,
+            "value": 501
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 501,
+            "nameplate_kw": 3600,
+            "water_flow_kg_s": 116.57799043062201
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 7.5055,
+      "read_ms": 139.6144,
+      "solve_ms": 21.1688,
+      "split": "external",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:0dfe757f5d922fcced827bca5ba6204c694dfd721b0249f753e114f3879f70f9"
+      },
+      "wall_ms": 169.6368,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    "H05": {
+      "blockers": [
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ],
+      "bytes": 327811,
+      "capabilities": [],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Vertiv 360AI 004",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 120.3133,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 120.6538,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ]
+    },
+    "H06": {
+      "blockers": [
+        "retrieval_failed: 404 text/html; charset=utf-8"
+      ],
+      "format": "pdf",
+      "label": "Vertiv 360AI 300",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.0,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "unavailable",
+      "tasks": {},
+      "wall_ms": 0.0,
+      "warnings": []
+    },
+    "H07": {
+      "blockers": [],
+      "bytes": 580687,
+      "capabilities": [
+        "heat_split"
+      ],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Vertiv 360AI 016",
+      "qa": {
+        "thermal": {
+          "alternate_bound": {
+            "lower_bound": 638,
+            "metric": "cost_index",
+            "ratio": 0.94940476,
+            "value": 672
+          },
+          "alternative": {
+            "cost_index": 672,
+            "nameplate_kw": 4810,
+            "water_flow_kg_s": 155.43732057416267
+          },
+          "bound": {
+            "lower_bound": 638,
+            "metric": "cost_index",
+            "ratio": 0.95508982,
+            "value": 668
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 668,
+            "nameplate_kw": 4790,
+            "water_flow_kg_s": 155.43732057416267
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 5.9924,
+      "read_ms": 307.6383,
+      "solve_ms": 18.6257,
+      "split": "external",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:0db34b0340f4cccfc2665a3b72638d2064cc94f3a7c591e3891623a91ffea2f3"
+      },
+      "wall_ms": 333.4089,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    "H08": {
+      "blockers": [
+        "insufficient_study_bays:liquid:4960000W<4976640W"
+      ],
+      "bytes": 537160,
+      "capabilities": [
+        "heat_split"
+      ],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Vertiv 360AI 020",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 180.3798,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 180.7407,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    "H09": {
+      "blockers": [
+        "conflict_it",
+        "need_single_it_load"
+      ],
+      "bytes": 992523,
+      "capabilities": [],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Schneider Electric RD48",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 406.9688,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 407.2555,
+      "warnings": [
+        "conflict_it",
+        "need_single_it_load"
+      ]
+    },
+    "H10": {
+      "blockers": [
+        "need_single_it_load"
+      ],
+      "bytes": 1543984,
+      "capabilities": [],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Schneider Electric RD47",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 336.5743,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 336.8582,
+      "warnings": [
+        "need_single_it_load"
+      ]
+    },
+    "H11": {
+      "blockers": [
+        "retrieval_failed: 403 text/html"
+      ],
+      "format": "pdf",
+      "label": "Eaton 800 VDC",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.0,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "unavailable",
+      "tasks": {},
+      "wall_ms": 0.0,
+      "warnings": []
+    },
+    "H12": {
+      "blockers": [
+        "need_single_it_load"
+      ],
+      "bytes": 1890763,
+      "capabilities": [],
+      "extensions": {},
+      "format": "pdf",
+      "label": "ABB Tier IV",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 1077.1074,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 1077.4455,
+      "warnings": [
+        "need_single_it_load"
+      ]
+    }
+  },
+  "tasks": 5,
+  "wall_s": 2.9661
+}

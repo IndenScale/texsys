@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import hashlib
+import json
 import math
 from pathlib import Path
 import re
 from typing import Any
 
-from texsys.evidence import canonical_digest, file_digest
+from texsys.evidence import canonical_digest
 
 DERIVATION_SCHEMA_VERSION = 1
 VALID_TRUST_LEVELS = frozenset({"pdk-locked", "derived", "external-solver-attested", "self-reported"})
@@ -62,6 +64,35 @@ def external_solver_value_digest(field_path: str, value: Any, unit: str = "") ->
   return canonical_digest({"field_path": field_path, "value": value, "unit": unit})
 
 
+class MissingSolverEvidence(ValueError):
+  """Required bytes are unavailable. The result cannot be admitted or disproved."""
+
+
+def _unique_fields(pairs):
+  data = {}
+  for key, value in pairs:
+    if key in data:
+      raise ValueError(f"duplicate result key: {key}")
+    data[key] = value
+  return data
+
+
+def _read_solver_file(base: Path, relative: str) -> tuple[bytes, str]:
+  ref = Path(relative)
+  if ref.is_absolute() or ".." in ref.parts or ref.as_posix() != relative or not ref.parts:
+    raise ValueError("external solver source_path must be a canonical project-relative file")
+  path = base / ref
+  if path.resolve() != path:
+    raise ValueError("external solver source_path must not use symlinks")
+  if not path.is_file():
+    raise MissingSolverEvidence(f"external solver record is unavailable: {relative}")
+  try:
+    contents = path.read_bytes()
+  except OSError as error:
+    raise MissingSolverEvidence(f"cannot read external solver record: {relative}") from error
+  return contents, "sha256:" + hashlib.sha256(contents).hexdigest()
+
+
 def external_solver_attestation_record(
   field_path: str,
   value: Any,
@@ -80,18 +111,18 @@ def external_solver_attestation_record(
       raise ValueError(f"external solver attestation requires {name}")
   if not re.fullmatch(r"sha256:[0-9a-f]{64}", attestation["source_digest"]):
     raise ValueError("external solver attestation source_digest must be sha256:<64 hex>")
-  source_path = Path(attestation["source_path"]).expanduser()
-  if not source_path.is_absolute():
-    source_path = (base_dir or Path.cwd()) / source_path
-  try:
-    actual_source_digest = file_digest(source_path)
-  except OSError as error:
-    raise ValueError("external solver attestation source_path must be a readable file") from error
+  if base_dir is None:
+    raise MissingSolverEvidence("external solver requires a project root")
+  base = base_dir.resolve()
+  contents, actual_source_digest = _read_solver_file(base, attestation["source_path"])
   if attestation["source_digest"] != actual_source_digest:
     raise ValueError("external solver attestation source_digest does not match source_path")
   if not re.fullmatch(r"sha256:[0-9a-f]{64}", attestation["value_digest"]):
     raise ValueError("external solver attestation value_digest must be sha256:<64 hex>")
-  if attestation["value_digest"] != external_solver_value_digest(field_path, value, unit):
+  if type(value) not in (float, int) or not math.isfinite(value) or value < 0 or (unit == "V" and value == 0):
+    raise ValueError("external solver attestation requires a finite physical value in range")
+  if (attestation["value_digest"] != external_solver_value_digest(field_path, value, unit)
+      or canonical_digest(attestation.get("value")) != canonical_digest(value)):
     raise ValueError("external solver attestation value_digest does not match the admitted field value")
   if attestation["input_digest"] != expected_input_digest:
     raise ValueError("external solver attestation input_digest does not match the authoritative design")
@@ -104,12 +135,34 @@ def external_solver_attestation_record(
     raise ValueError(f"external solver attestation residual {residual} is outside [0, {max_residual}]")
   if attestation.get("trust_level", "external-solver-attested") != "external-solver-attested":
     raise ValueError("external solver attestation cannot declare another trust level")
+  # The envelope alone cannot bind an arbitrary file to a claimed scalar.
+  if not re.fullmatch(r"sha256:[0-9a-f]{64}", expected_input_digest):
+    raise ValueError("expected input_digest must be sha256:<64 hex>")
+  document = json.loads(contents.decode("utf-8"), object_pairs_hook=_unique_fields)
+  if (not isinstance(document, dict) or document.get("kind") != "texsys.external-solver-result"
+      or type(document.get("schema_version")) is not int or document["schema_version"] != 1):
+    raise ValueError("source_path must contain a texsys.external-solver-result v1 record")
+  version = document.get("solver_version")
+  if not isinstance(version, str) or not version.strip():
+    raise MissingSolverEvidence("external solver record missing solver_version")
+  if attestation["source"] != attestation["source_path"]:
+    raise ValueError("external solver source must identify the actual source_path")
+  _, lock_digest = _read_solver_file(base, "texsys.lock")
+  _, project_digest = _read_solver_file(base, "texsys.toml")
+  expected = {"project_digest": project_digest, "lock_digest": lock_digest, "field_path": field_path,
+              "unit": unit, "input_digest": expected_input_digest, "value": value, "producer": attestation["producer"],
+              "solver_version": attestation.get("solver_version"), "converged": True, "residual": residual}
+  for key, expected_value in expected.items():
+    if key not in document or expected_value is None:
+      raise MissingSolverEvidence(f"external solver record missing {key}")
+    if canonical_digest(document[key]) != canonical_digest(expected_value):
+      raise ValueError(f"external solver result {key} differs from attestation or project")
   return DerivationRecord(
     field_path=field_path,
     value=value,
     unit=unit,
-    producer=f"{attestation['producer']} ({attestation['source']}; {attestation['source_digest']})",
-    upstream_digests=(expected_input_digest, attestation["source_digest"]),
+    producer=f"{attestation['producer']} {version} ({attestation['source']}, {actual_source_digest})",
+    upstream_digests=(expected_input_digest, actual_source_digest, project_digest, lock_digest),
     trust_level="external-solver-attested",
   )
 

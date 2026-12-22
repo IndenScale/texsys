@@ -71,12 +71,8 @@ output/playwright/
 docs-site/.vitepress/cache/
 docs-site/.vitepress/dist/
 
-# Harbor 本地评测原始日志、临时分片目录与 MP4/PNG 大文件（保留汇总榜单）
-benchmarks/harbor/results/*
-!benchmarks/harbor/results/2026-12-10-eval/
-benchmarks/harbor/results/2026-12-10-eval/*
-!benchmarks/harbor/results/2026-12-10-eval/leaderboard.json
-!benchmarks/harbor/results/2026-12-10-eval/leaderboard.md
+# Harbor 回归输出，公开批次由 AIDC-Bench 独立管理
+benchmarks/harbor/results/
 
 # 渲染展示 PNG 与 MP4 导出目录
 output/showcase-*/

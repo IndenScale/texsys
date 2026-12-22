@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>智算中心设计复核 · TexSys</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 30 30" width="30" aria-hidden="true">
+          <path fill="currentColor" d="M2 3h26v6H18v18h-6V9H2zM2 12h7v6H2zm19 0h7v6h-7z" /></svg
+        >TexSys
+      </div>
+      <nav aria-label="设计复核">
+        <button data-page="build">施工与模型</button><button data-page="cae">全站仿真</button
+        ><button data-page="atlas">图纸</button> <button data-page="book">计算书</button
+        ><button data-page="library">族库选型</button><button data-page="review">规范与风险</button>
+      </nav>
+      <a class="meta" href="manifest.json" id="snapshot" target="_blank"></a>
+      <button class="icon" id="theme" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <small>参考设计　 /　合成场地　 /　待专业复核</small>
+          <h1>液冷智算中心</h1>
+        </div>
+        <div id="metrics"></div>
+      </section>
+      <section id="build" class="view">
+        <div class="workspace">
+          <article class="model">
+            <div class="bar">
+              <div class="buttons">
+                <button id="camera" aria-label="切换俯视或轴测">俯视</button>
+                <button id="roof" aria-pressed="false">屋面</button
+                ><button id="walls" aria-pressed="false">围护</button>
+                <button id="fit">复位</button>
+              </div>
+              <div class="buttons">
+                <a href="build/ifc/aidc-coordination.ifc" download>IFC4 ↓</a
+                ><a href="installation.usda" download title="含全场综合几何与逐日工序的 OpenUSD"
+                  >4D USD ↓</a
+                >
+              </div>
+            </div>
+            <div class="viewport">
+              <canvas
+                id="scene"
+                tabindex="0"
+                aria-label="施工三维模型，方向键旋转，加减键缩放"
+              ></canvas>
+              <div id="object" class="label"></div>
+              <div class="hint">拖动旋转　·　滚轮缩放　·　点击查看构件</div>
+            </div>
+            <div class="legend" id="legend"></div>
+            <div class="timeline">
+              <button id="play">回放</button>
+              <div class="scrub" id="day" tabindex="0" role="slider" aria-label="施工日">
+                <i></i>
+              </div>
+              <output id="when"></output>
+            </div>
+          </article>
+          <aside>
+            <div class="bar">
+              <h2>施工进度</h2>
+              <span id="count"></span>
+            </div>
+            <div class="scroll" id="tasks"></div>
+            <div class="note" id="lift"></div>
+          </aside>
+        </div>
+        <footer>
+          <span id="planScope"></span><a href="construction.csv">工序表 ↓</a
+          ><a href="lifts.csv">吊重表 ↓</a><a href="installation.csv">图元工序 ↓</a>
+        </footer>
+      </section>
+      <section id="cae" class="view" hidden>
+        <div class="workspace">
+          <article>
+            <div class="bar">
+              <h2>失电与恢复</h2>
+              <a href="transient.csv">全时序 CSV ↓</a>
+            </div>
+            <div class="plot">
+              <div id="cases" class="buttons"></div>
+              <div id="values" class="values"></div>
+              <svg
+                id="graph"
+                viewBox="0 0 780 325"
+                role="img"
+                aria-label="混合水温和可用冷量曲线"
+              ></svg>
+              <div id="reading"></div>
+              <div class="scrub" id="second" tabindex="0" role="slider" aria-label="仿真采样时点">
+                <i></i>
+              </div>
+            </div>
+          </article>
+          <aside>
+            <div class="bar">
+              <h2>工况复核</h2>
+              <a href="transient.json" target="_blank">计算记录 ↗</a>
+            </div>
+            <div class="scroll padded" id="caseNotes"></div>
+          </aside>
+        </div>
+        <footer id="caeScope"></footer>
+      </section>
+      <section id="atlas" class="view" hidden>
+        <div class="workspace">
+          <article>
+            <div class="bar">
+              <h2 id="drawingName"></h2>
+              <div class="buttons">
+                <a id="full" target="_blank">原图 ↗</a
+                ><a href="drawings.html" target="_blank">打印图册 ↗</a
+                ><a data-print="drawings.pdf" hidden download>A3 PDF ↓</a>
+              </div>
+            </div>
+            <div class="paper"><img id="drawing" alt="当前方案图" /></div>
+          </article>
+          <aside>
+            <div class="bar">
+              <h2>图纸目录</h2>
+              <span id="total"></span>
+            </div>
+            <input type="search" id="find" placeholder="输入图号或图名" aria-label="查找图纸" />
+            <div class="scroll" id="sheets"></div>
+          </aside>
+        </div>
+        <footer id="cad"></footer>
+      </section>
+      <section id="book" class="view" hidden>
+        <div class="workspace">
+          <article>
+            <div class="bar">
+              <h2 id="bookTitle"></h2>
+              <div class="buttons">
+                <a target="_blank" href="calculations.html">打印计算书 ↗</a
+                ><a data-print="calculations.pdf" hidden download>A4 PDF ↓</a>
+              </div>
+            </div>
+            <div class="scroll padded" id="chapter"></div>
+          </article>
+          <aside>
+            <div class="bar"><h2>复核分册</h2></div>
+            <div class="scroll" id="contents"></div>
+          </aside>
+        </div>
+      </section>
+      <section class="view records" id="library" hidden>
+        <article>
+          <div class="bar">
+            <div class="buttons" id="catalogTabs"></div>
+            <a id="csv">下载 CSV ↓</a>
+          </div>
+          <div class="scroll padded" id="parts"></div>
+        </article>
+      </section>
+      <section class="view records" id="review" hidden>
+        <article>
+          <div class="bar">
+            <div class="buttons" id="reviewTabs"></div>
+            <a href="assurance.json" target="_blank">依据记录 ↗</a>
+          </div>
+          <div class="scroll padded" id="rules"></div>
+        </article>
+      </section>
+    </main>
+    <script id="data" type="application/json">
+      /*DATA*/
+    </script>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

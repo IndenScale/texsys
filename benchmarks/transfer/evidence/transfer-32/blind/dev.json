@@ -1,0 +1,143 @@
+{
+  "classes": 340,
+  "counts": {
+    "maximal_sheet_actions": 274272,
+    "optimal_actions": 915,
+    "shifts": 31358277
+  },
+  "domain": "panel",
+  "format": "texsys.blind.offline/1",
+  "goals": {
+    "optimal": {
+      "choices": [
+        {
+          "attempts": 1,
+          "certified": 8919,
+          "classes": 4,
+          "plans": [
+            [
+              2,
+              0,
+              -15,
+              127,
+              182
+            ]
+          ],
+          "records": 6
+        },
+        {
+          "attempts": 2,
+          "certified": 15694,
+          "classes": 7,
+          "plans": [
+            [
+              2,
+              0,
+              -15,
+              127,
+              182
+            ],
+            [
+              2,
+              0,
+              15,
+              172,
+              187
+            ]
+          ],
+          "records": 32
+        },
+        {
+          "attempts": 3,
+          "certified": 22421,
+          "classes": 10,
+          "plans": [
+            [
+              2,
+              0,
+              -15,
+              127,
+              182
+            ],
+            [
+              2,
+              0,
+              15,
+              152,
+              187
+            ],
+            [
+              2,
+              0,
+              15,
+              172,
+              187
+            ]
+          ],
+          "records": 46
+        }
+      ],
+      "coverage_patterns": 294,
+      "frontier": 293,
+      "seal": "sha256:7857e1f2ffef20db1e5975d3cdb7378c90840e3d7382df74ad8be640e775ab5b",
+      "trials": 4192537
+    },
+    "pass": {
+      "choices": [
+        {
+          "attempts": 1,
+          "certified": 758379,
+          "classes": 340,
+          "plans": [
+            [
+              0,
+              -12,
+              -47,
+              580,
+              420
+            ]
+          ],
+          "records": 555
+        },
+        {
+          "attempts": 2,
+          "certified": 758379,
+          "classes": 340,
+          "plans": [
+            [
+              0,
+              -12,
+              -47,
+              580,
+              420
+            ]
+          ],
+          "records": 555
+        },
+        {
+          "attempts": 3,
+          "certified": 758379,
+          "classes": 340,
+          "plans": [
+            [
+              0,
+              -12,
+              -47,
+              580,
+              420
+            ]
+          ],
+          "records": 555
+        }
+      ],
+      "coverage_patterns": 18560,
+      "frontier": 1,
+      "seal": "sha256:b7718ff205bdcee9bae89ec449c5915b42ba8131ee93f574ac3a6bf3f5cfa926",
+      "trials": 1
+    }
+  },
+  "method": "sha256:11bfeb7abd8b68cdf2c6a19e00a3f730cc62f40154a051dc37192557df8da51c",
+  "program": "sha256:808381a1b89e142f1517b1d869c3c17266de27d564b4183602d309159f2d128f",
+  "records": 555,
+  "training": "sha256:d93ea6813155799db0fb48fad7a59fbbe12509906bcb963de067c4760386be32"
+}

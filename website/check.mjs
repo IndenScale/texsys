@@ -202,14 +202,19 @@ for (const route of routes) {
   routeSet.add(route);
   check(documents.has(path.join(dist, route, "index.html")), `内容路由没有构建输出：${route}`);
 }
+const standaloneRoutes = new Set(["/404.html", "/experiments/native-eco/"]);
 check(
-  htmlFiles.length === routeSet.size + 1,
-  "构建页面数量与声明路由不一致（另含一个 404 页面）。",
+  documents.has(path.join(dist, "experiments/native-eco/index.html")),
+  "缺少独立回放页面：/experiments/native-eco/",
+);
+check(
+  htmlFiles.length === routeSet.size + standaloneRoutes.size,
+  "构建页面数量与声明路由不一致（含 404 与独立回放页）。",
 );
 
 // The copy button, raw document and rendered reading view share one publication.
 for (const document of documents.values()) {
-  if (document.route === "/404.html") continue;
+  if (standaloneRoutes.has(document.route)) continue;
   const payload = document.html.match(
     /<script\b[^>]*id="page-markdown"[^>]*>([\s\S]*?)<\/script>/,
   )?.[1];
@@ -356,6 +361,44 @@ try {
   }
 } catch (error) {
   errors.push(`工程证据无法核对：${error.message}`);
+}
+
+try {
+  const ecoDir = path.join(dist, "experiments/native-eco");
+  const ecoCasesText = await readFile(path.join(ecoDir, "cases.json"), "utf8");
+  const ecoHtmlText = await readFile(path.join(ecoDir, "index.html"), "utf8");
+  check(!/\/Users\/|\/private\/|[A-Z]:\\Users\\|texsys-native-eco-/.test(ecoCasesText), "native-eco cases.json 包含本机路径。");
+  check(!/\/Users\/|\/private\/|[A-Z]:\\Users\\|texsys-native-eco-/.test(ecoHtmlText), "native-eco index.html 包含本机路径。");
+  const ecoCases = JSON.parse(ecoCasesText);
+  const embeddedMatch = ecoHtmlText.match(/<script\b[^>]*id="eco-data"[^>]*>([\s\S]*?)<\/script>/);
+  check(Boolean(embeddedMatch), "native-eco index.html 缺少内嵌 #eco-data。");
+  if (embeddedMatch) {
+    check(isDeepStrictEqual(JSON.parse(embeddedMatch[1]), ecoCases), "native-eco 页面内嵌数据与 cases.json 不一致。");
+  }
+  check(ecoCases.matches_expected === true && ecoCases.distinct_derivations === true, "native-eco 数据未通过完整预期校验。");
+  const summary = (ecoCases.cases || []).map((c) => [
+    c.id,
+    c.verdict,
+    c.violations.length,
+    c.unresolved.length,
+    Boolean(c.reference_checks?.ampacity_exceeded),
+  ]);
+  check(
+    isDeepStrictEqual(summary, [
+      ["baseline", "pass", 0, 0, false],
+      ["upgrade", "fail", 5, 0, true],
+      ["partial", "fail", 1, 0, true],
+      ["repaired", "pass", 0, 0, false],
+      ["missing", "indeterminate", 0, 2, false],
+    ]),
+    "native-eco 五状态判定、违例、未决或载流量观察与实算不符。",
+  );
+  for (const media of ["native-eco.mp4", "poster.png"]) {
+    const info = await stat(path.join(ecoDir, media));
+    check(info.isFile() && info.size > 0, `native-eco 缺少非空媒体文件：${media}`);
+  }
+} catch (error) {
+  errors.push(`native-eco 独立回放核对失败：${error.message}`);
 }
 
 if (errors.length) {

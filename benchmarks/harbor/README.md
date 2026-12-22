@@ -1,8 +1,10 @@
-# Harbor / Terminal-Bench 无界面评测环境与任务集
+# Harbor / Terminal-Bench 工程回归任务集
+
+本仓维护裁判、锁、离线环境与 11 个开发夹具。公开实验与正式题库归同级项目 `aidc-bench/`，训练策略与回放归 `aidc-gym/`。范围见[产品路线图](../../ROADMAP.md)。旧版八题榜单已退役。
 
 本目录面向 AI Lab 强化学习（RL）与智能体公开评测，提供符合 **Harbor / Terminal-Bench 1.0** 规范的离线沙箱基础镜像、防作弊共享裁判器（[harbor_grader.py](../../src/texsys/harbor_grader.py)）以及**11 项跨尺度 AIDC 工程任务**（`L1`–`L5`）。
 
-这里的任务用于检验 TexSys 工程能力。[AIDC-Bench](https://github.com/IndenScale/aidc-bench) 是独立的智能体评测套件，包含 6 个方向、8 项任务，单独计分。
+T09 至 T11 的参考设计按逐柜定阻支路和共用泵组求解。工程锁内的设计函数生成三套合成回路。各题的泵曲线、混合液、过滤和接头为试验约束，现场适用性未决。可在仓库根目录运行 `uv run --locked tools/audit_terminal_circuits.py --output build/circuits.json`，核对[逐柜流量、泵功、堵塞及恢复](../../spec/engineering/09-projection-and-solver-evidence.md)。
 
 ## 目录结构
 
@@ -29,19 +31,26 @@ benchmarks/harbor/
 
 ## 种子任务矩阵
 
-| 任务 ID                               | 等级 |   难度    |  规模／基准   | 评测类型             | 核心考察能力                                                              |
-| :------------------------------------ | :--: | :-------: | :-----------: | :------------------- | :------------------------------------------------------------------------ |
-| `t01-s1-brownfield-bvh-clearance`     |  L1  |   easy    |  2 MW (`s1`)  | `judge_repair`       | 3D BVH 立柱碰撞与门扇扫掠净空修复                                         |
-| `t02-s1-hydraulic-pipe-sizing`        |  L1  |   easy    |  2 MW (`s1`)  | `judge_repair`       | TCS 液冷管网压降超限与管径／压差整定                                      |
-| `t03-s2-superpod-electrical-drop`     |  L1  |  medium   | 10 MW (`s2`)  | `judge_repair`       | 800VDC 母线压降与载流量不足修复                                           |
-| `t04-s2-density-upgrade-eco`          |  L2  |  medium   | 10 MW (`s2`)  | `judge_repair`       | 180 kW/柜扩容 ECO：耦合分水器支路流限、热平衡与母线压降                   |
-| `t05-s3-multifloor-hot-climate-eco`   |  L2  |   hard    | 40 MW (`s3`)  | `judge_repair`       | 湿热气候下供液温度、防结露裕度与环路管阻协同整定                          |
-| `t06-s4-campus-pareto-optimize`       |  L3  |   hard    | 100 MW (`s4`) | `judge_optimize`     | 保持硬门禁全绿前提下提升五维工程价值评分（`75.56 -> 82.41`）              |
-| `t07-6domain-branch-isolation-repair` |  L2  |   hard    |   六域签核    | `signoff_pipeline`   | 修复 18→17 液冷支路隔离缺冷，贯通 `check -> build -> signoff pack/verify` |
-| `t08-unsat-conflict-diagnosis`        |  L5  |   hard    | 10 MW (`s2`)  | `unsat_diagnosis`    | 只读设计源下识别物理不可满足冲突核（UNSAT Core）与松弛建议                |
-| `t09-l4-greenfield-hall`              |  L4  | very-hard |    2.88 MW    | `greenfield_inverse` | 从空白工程设计训练机房                                                    |
-| `t10-l4-greenfield-hot-climate`       |  L4  | very-hard |    4.16 MW    | `greenfield_inverse` | 在炎热气候下设计液冷集群                                                  |
-| `t11-l4-greenfield-dense-eco`         |  L4  | very-hard |    5.04 MW    | `greenfield_inverse` | 在高海拔环境下设计高密度集群并应对结构变更                                |
+| 任务 ID                               | 等级 |  难度  |  规模／基准   | 评测类型           | 核心考察能力                                                              |
+| :------------------------------------ | :--: | :----: | :-----------: | :----------------- | :------------------------------------------------------------------------ |
+| `t01-s1-brownfield-bvh-clearance`     |  L1  |  easy  |  2 MW (`s1`)  | `judge_repair`     | 3D BVH 立柱碰撞与门扇扫掠净空修复                                         |
+| `t02-s1-hydraulic-pipe-sizing`        |  L1  |  easy  |  2 MW (`s1`)  | `judge_repair`     | TCS 液冷管网压降超限与管径／压差整定                                      |
+| `t03-s2-superpod-electrical-drop`     |  L1  | medium | 10 MW (`s2`)  | `judge_repair`     | 800VDC 母线压降与载流量不足修复                                           |
+| `t04-s2-density-upgrade-eco`          |  L2  | medium | 10 MW (`s2`)  | `judge_repair`     | 180 kW/柜扩容 ECO：耦合分水器支路流限、热平衡与母线压降                   |
+| `t05-s3-multifloor-hot-climate-eco`   |  L2  |  hard  | 40 MW (`s3`)  | `judge_repair`     | 湿热气候下供液温度、防结露裕度与环路管阻协同整定                          |
+| `t06-s4-campus-pareto-optimize`       |  L3  |  hard  | 100 MW (`s4`) | `judge_optimize`   | 保持硬门禁全绿前提下提升五维工程价值评分（`75.56 -> 82.41`）              |
+| `t07-6domain-branch-isolation-repair` |  L2  |  hard  |   六域签核    | `signoff_pipeline` | 修复 18→17 液冷支路隔离缺冷，贯通 `check -> build -> signoff pack/verify` |
+| `t08-unsat-conflict-diagnosis`        |  L5  |  hard  | 10 MW (`s2`)  | `unsat_diagnosis`  | 只读设计源下识别物理不可满足冲突核（UNSAT Core）与松弛建议                |
+
+## 从空白工作区开始
+
+| 任务                                                      | 场地和负荷         | 复核范围                     |
+| --------------------------------------------------------- | ------------------ | ---------------------------- |
+| [T09](tasks/t09-l4-greenfield-hall/instruction.md)        | 2.88 MW 训练机房   | 原生综合、动态失效与隐藏变更 |
+| [T10](tasks/t10-l4-greenfield-hot-climate/instruction.md) | 4.16 MW 湿热场地   | 冷却边界和气候扰动           |
+| [T11](tasks/t11-l4-greenfield-dense-eco/instruction.md)   | 5.04 MW 高海拔机房 | 结构障碍与负荷变化           |
+
+每题以自己的需求和评测规约为准。T11 对初版的两次独立扰动属于已知条件下的适应性检查。另见[原生变更与失效评测](../../docs/native-eco.md)。
 
 ## 四重防作弊隔离机制
 
@@ -79,15 +88,15 @@ podman run --rm --network=none \
   bash -c "mkdir -p /logs/verifier && bash /solution/solve.sh && bash /tests/test.sh && cat /logs/verifier/reward.txt"
 ```
 
-### 4. 多模型实测与工程诊断可视化出图
+### 4. 独立项目的开发入口
+
+以下命令在三个仓库平级时从 TexSys 根目录运行，均可离线执行。每次选用新的输出路径。`check` 检查开发夹具，`audit` 对 T04 裁判做反例复核，发现缺口时写出报告并返回 1。解读见[模型就绪度评估](../../docs/aidc-model-readiness.md)。
 
 ```bash
-# 运行基线、Oracle 与 DSH 本地模型（http://127.0.0.1:8000/v1 · Qwen3.8-Flash-Next-NVFP4）
-uv run --locked python benchmarks/harbor/run_eval.py --agent baseline --agent oracle --agent dsh --compile-replays
-
-# 单独渲染任意工程的 1080p 诊断视图与前后对比 MP4 回放
-uv run --locked texsys scene render . --view composite --format png
-uv run --locked texsys scene replay <frames_dir> -o replay.mp4
+uv run --locked python ../aidc-bench/bench.py check --out ../aidc-bench/pilot/check.json
+uv run --locked python ../aidc-gym/rollout.py --policy demo --out ../aidc-gym/runs/demo.json
+uv run --locked python ../aidc-gym/pack.py --recompute ../aidc-gym/runs/demo.json --out ../aidc-gym/runs/Replay.html
+uv run --locked python ../aidc-bench/bench.py audit --out ../aidc-bench/pilot/audit.json
 ```
 
-2026-12-10 首轮 8 题实测榜单与分题诊断结果归档于 [leaderboard.md](results/2026-12-10-eval/leaderboard.md)（`kimi` 8/8、`codex` 7/8、本地 `DSH + Qwen3.8-Flash-Next-NVFP4` 4/8、`oracle` 8/8、`baseline` 0/8）。
+仓内 `run_eval.py` 仅供开发诊断。旧版历史分数不得混入新协议，`results/` 下的本机输出不提交。

@@ -1,0 +1,211 @@
+{
+  "capture": "sha256:8a4ddf9b05ad85fcfb0abe297e896279728e11ae52be91d02070df22c8569742",
+  "development": {
+    "joint": [
+      "joint-a",
+      "sha256:f4a26c526915fc6b2995791cbdefaaf3e88e5d78809c655ae4356e017cd25092"
+    ],
+    "single": [
+      "dev-a",
+      "sha256:18f41f27f9ce76baf96a030201502a62cece16bf063a93b1f8aa233a459c7cb6"
+    ]
+  },
+  "expect": {
+    "joint": "sha256:872c7f19c823583cc7b5027616b27832ff82e7be8fb9889861550a8a59455d6a",
+    "single": "sha256:a06772b0d51185c81a8a02e67e6c719191fab87127f07d001edb38c2d0a281bd"
+  },
+  "format": "texsys.force.freeze/1",
+  "model": {
+    "id": "Qwen4-35B-A3B-oQ8e",
+    "max_tokens": 3072,
+    "max_turns": 3,
+    "temperature": 0
+  },
+  "policies": {
+    "joint": {
+      "policies": {
+        "constant": {
+          "cost": 372,
+          "count": 28,
+          "plan": [
+            26,
+            20,
+            2,
+            3,
+            0
+          ],
+          "threshold": 0
+        },
+        "fixed100": {
+          "cost": 307,
+          "count": 6,
+          "plan": [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          "threshold": 100
+        },
+        "fixed90": {
+          "cost": 331,
+          "count": 15,
+          "plan": [
+            20,
+            17,
+            2,
+            2,
+            1
+          ],
+          "threshold": 90
+        },
+        "fixed95": {
+          "cost": 343,
+          "count": 9,
+          "plan": [
+            23,
+            20,
+            2,
+            2,
+            1
+          ],
+          "threshold": 95
+        },
+        "fixed98": {
+          "cost": 307,
+          "count": 6,
+          "plan": [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          "threshold": 98
+        }
+      },
+      "tasks": 28,
+      "tested": 3675
+    },
+    "single": {
+      "policies": {
+        "constant": {
+          "cost": 372,
+          "count": 82,
+          "plan": [
+            26,
+            20,
+            2,
+            3,
+            0
+          ],
+          "threshold": 0
+        },
+        "fixed100": {
+          "cost": 306,
+          "count": 11,
+          "plan": [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          "threshold": 100
+        },
+        "fixed90": {
+          "cost": 331,
+          "count": 42,
+          "plan": [
+            20,
+            17,
+            2,
+            2,
+            1
+          ],
+          "threshold": 90
+        },
+        "fixed95": {
+          "cost": 307,
+          "count": 30,
+          "plan": [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          "threshold": 95
+        },
+        "fixed98": {
+          "cost": 307,
+          "count": 17,
+          "plan": [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          "threshold": 98
+        }
+      },
+      "tasks": 82,
+      "tested": 3675
+    }
+  },
+  "programs": {
+    "benchmarks/engineering/evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+    "benchmarks/transfer/compute/Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+    "benchmarks/transfer/intake/shipment.py": "sha256:95f86e5479138ee4c801484c65f839b2e3edf1163e8bde6b587f36c8b2d5409a",
+    "benchmarks/transfer/paired_actions.py": "sha256:094ab55aa68078332665b2f63004a3566fabe91aa7779ba6e7cab587c388fd84",
+    "benchmarks/transfer/program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+    "benchmarks/transfer/recordings/growth.py": "sha256:a78caae3d0f2ed82864c6b1b5d2d58a25fa02f1c778390f7b9b660f17a3c6be9",
+    "benchmarks/transfer/scored_runs.py": "sha256:9c64afe500708739bd32f8a0d2a639c1dbca067b278e7c95670be9f13079b322",
+    "benchmarks/transfer/switches/accumulate.py": "sha256:0d4c83689237a07ac98741a75c27b52001bec8e3311385ca924621a7f58b1f2f",
+    "benchmarks/transfer/switches/before_force.py": "sha256:eee5f39ebcb37dfee0b165784ccf4584af0002fe72cbf4f099e97538e06af6fe",
+    "benchmarks/transfer/switches/freeze_force.py": "sha256:a3f5bdf171ff3c123df5930b8bfed0a46616cc0611f3c1d8a0c5f308d8a27c65",
+    "benchmarks/transfer/switches/grouping.py": "sha256:d0cc2aaf4b000126d441abb50c80d37eb3780c7156305ed988ae98bf7207d1d8",
+    "benchmarks/transfer/switches/method.md": "sha256:2c20653e2fa50a8ebdf8049e1f12c85f1e9f8c3b978f4334e128b79db8aefc7a",
+    "benchmarks/transfer/switches/native_force.py": "sha256:a3841f8d042de64bb531a7b48725e7cf6483730289b57845a43803c0ad63ffbf",
+    "benchmarks/transfer/switches/origin_trial.py": "sha256:7b1a8ba611e884d527daf50c2f3794f6578619dcad897c7e0db22e13d58c01b9",
+    "benchmarks/transfer/switches/protocol.md": "sha256:fa298618a293ea8802d4b9bc9ce5992ab80105e20397be177bdc4d8a0af27974",
+    "benchmarks/transfer/switches/registry.py": "sha256:70020776be5ec357e171383029dde9a4b089ce1a8a8fbe90b7fe92fc68f289c3",
+    "benchmarks/transfer/switches/replay_origin.py": "sha256:6f383a56e83ea84216b37dd5f1a8f046f1da7230546578026bb7070cff3f8955",
+    "benchmarks/transfer/switches/runner.py": "sha256:906e21174ae0fbb9a7b5b062f745823d06d540a1de96ce88d6e4e502892f2d56",
+    "benchmarks/transfer/switches/series_report.py": "sha256:22f88e29f038a34c8708a65f7468c8a3ec9ef6d444d74dcb8082c344a2d3bcab",
+    "tools/environment_factory/travel/test_travel.py": "sha256:27bb69176fd16ae17c49ced426da09cf2da0a64d6885296e4c40076afcc7e22a"
+  },
+  "receipts": {
+    "full-dev.json": "sha256:357b98a364185062dd208840f6b342c9fade7f2dc51a1dd678005043a933fef9",
+    "lineage-dev.json": "sha256:ddcaae837f5fc958352525ec939cc9afe7ad94135e2ee25a7a916f992703fffe",
+    "repeat-origin.json": "sha256:12389ee4176823330bc56b7f44379ac134306734a2f485842db79c75130585fe"
+  },
+  "registry": "sha256:0fcb45fab63af1a673fe9605911e69f84983e48e67da73403fe56c649536351a",
+  "runner": {
+    "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+    "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+    "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+    "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+    "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+    "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+    "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+  },
+  "selection": {
+    "dev": {
+      "documents": 150,
+      "grouping": "sha256:35fad62f0e3949c13c8a4003af375d86ffffd09cd8dd736faa38222685b9c73b",
+      "previous": "sha256:42d43e26d7594a63e550111f80ff726f302cc4941f9aab77d1dec5f1a5cc6078",
+      "previous_identity": "sha256:6fe17b7dcd0a0621415668098a3d6b1428c51b8fce8d4d62208fa403b667c492",
+      "series": 64
+    },
+    "reserve": {
+      "documents": 309,
+      "grouping": "sha256:9abd669e82d24f1ff7a3ba3ecc2158c9864a879d44818a9695d9e731b42f56e2",
+      "previous": "sha256:84ddf9c1b04d9cea15cb5580cb43d5cc1973f0e70b97fd459c2d618ce1756abf",
+      "previous_identity": "sha256:4e293b2f110034e00c8bfb4a95df817dfc3441f1373ba24fdff4517e6ed44012",
+      "series": 128
+    }
+  }
+}

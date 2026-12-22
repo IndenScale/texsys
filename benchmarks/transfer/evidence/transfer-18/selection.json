@@ -1,0 +1,502 @@
+{
+  "acquired": "sha256:1718b02da4c5036edfdcd66397ed7c83896d73bb1645453dc46bcb1481ff81a4",
+  "archives": {
+    "qmk": {
+      "commit": "8c04f471f6ddb0aefb06230c090d297ef00cfdda",
+      "prefix": "keyboards/",
+      "repo": "qmk/qmk_firmware",
+      "sha256": "c3121e0ff4583a63e9d8bc80989dad76d14e525050b0af0af362fa6b1282ff73"
+    },
+    "via": {
+      "commit": "9a9b0e35ebf2987eea28e195108d9c30ca495a32",
+      "prefix": "v3/",
+      "repo": "the-via/keyboards",
+      "sha256": "51e62a591a123c2b27de550da8423a3da765ea5ccaf801d8615c7910bf15b63a"
+    },
+    "zmk": {
+      "commit": "603bc3c75759ae59ead26d7e772f91157833a2e8",
+      "prefix": "app/boards/shields/",
+      "repo": "zmkfirmware/zmk",
+      "sha256": "0d3173d3d5b7cb27f037b2ba4c03baf4c750f5522ceac5a720bf539ef9159491"
+    }
+  },
+  "format": "texsys.portfolio.selection/1",
+  "ml": "sha256:b6bfc2affb6d243c59b5e9fc5c94bb0e54516a91000f218db65b01704a054a30",
+  "more": {
+    "Q001": {
+      "available": 3350,
+      "family": "xelus",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/xelus/rs60/rev1/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q002": {
+      "available": 3350,
+      "family": "sneakbox",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/sneakbox/lilbae/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q003": {
+      "available": 3350,
+      "family": "4pplet",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/4pplet/waffling60/rev_b/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q004": {
+      "available": 3350,
+      "family": "mecxlabs",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/mecxlabs/mp1/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q005": {
+      "available": 3350,
+      "family": "sirius",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/sirius/unigo66/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q006": {
+      "available": 3350,
+      "family": "rmi_kb",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/rmi_kb/aelith/keyboard.json",
+      "prior_family": true,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q007": {
+      "available": 3350,
+      "family": "kumaokobo",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/kumaokobo/kudox/columner/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q008": {
+      "available": 3350,
+      "family": "fjlabs",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/fjlabs/kyuu/keyboard.json",
+      "prior_family": true,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q009": {
+      "available": 3350,
+      "family": "kprepublic",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/kprepublic/bm40hsrgb/rev2/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q010": {
+      "available": 3350,
+      "family": "handwired",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/handwired/pill60/blackpill_f401/keyboard.json",
+      "prior_family": true,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q011": {
+      "available": 3350,
+      "family": "illuminati",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/illuminati/is0/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q012": {
+      "available": 3350,
+      "family": "gvalchca",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/gvalchca/ga150/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q013": {
+      "available": 3350,
+      "family": "kprepublic",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/kprepublic/cospad/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q014": {
+      "available": 3350,
+      "family": "mode",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/mode/m256wh/keyboard.json",
+      "prior_family": true,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q015": {
+      "available": 3350,
+      "family": "spiderisland",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/spiderisland/split78/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q016": {
+      "available": 3350,
+      "family": "gkeyboard",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/gkeyboard/greatpad/keyboard.json",
+      "prior_family": true,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q017": {
+      "available": 3350,
+      "family": "tweetydabird",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/tweetydabird/lotus58/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q018": {
+      "available": 3350,
+      "family": "nixkeyboards",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/nixkeyboards/day_off/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q019": {
+      "available": 3350,
+      "family": "westfoxtrot",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/westfoxtrot/prophet/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "Q020": {
+      "available": 3350,
+      "family": "nightly_boards",
+      "kind": "qmk",
+      "path": "qmk_firmware/keyboards/nightly_boards/adellein/keyboard.json",
+      "prior_family": false,
+      "repo": "qmk/qmk_firmware",
+      "revision": "8c04f471f6ddb0aefb06230c090d297ef00cfdda"
+    },
+    "V001": {
+      "available": 1645,
+      "family": "ai03",
+      "kind": "via",
+      "path": "keyboards/v3/ai03/equinox/equinox.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V002": {
+      "available": 1645,
+      "family": "bobpad",
+      "kind": "via",
+      "path": "keyboards/v3/bobpad/bobPad.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V003": {
+      "available": 1645,
+      "family": "vertex",
+      "kind": "via",
+      "path": "keyboards/v3/vertex/part_1_75/part_1_75_hs/part_1_75_hs.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V004": {
+      "available": 1645,
+      "family": "eason",
+      "kind": "via",
+      "path": "keyboards/v3/eason/meow65/meow65.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V005": {
+      "available": 1645,
+      "family": "hineybush",
+      "kind": "via",
+      "path": "keyboards/v3/hineybush/h88/h88.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V006": {
+      "available": 1645,
+      "family": "poker87d",
+      "kind": "via",
+      "path": "keyboards/v3/poker87d/poker87d.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V007": {
+      "available": 1645,
+      "family": "kalakos",
+      "kind": "via",
+      "path": "keyboards/v3/kalakos/bahrnob65.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V008": {
+      "available": 1645,
+      "family": "4pplet",
+      "kind": "via",
+      "path": "keyboards/v3/4pplet/waffling60_rev_e_ansi.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V009": {
+      "available": 1645,
+      "family": "horrortroll",
+      "kind": "via",
+      "path": "keyboards/v3/horrortroll/chinese_pcb/devil68_pro/devil68_pro.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V010": {
+      "available": 1645,
+      "family": "keychron",
+      "kind": "via",
+      "path": "keyboards/v3/keychron/v5/iso_encoder.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V011": {
+      "available": 1645,
+      "family": "hineybush",
+      "kind": "via",
+      "path": "keyboards/v3/hineybush/h87a/h87a.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V012": {
+      "available": 1645,
+      "family": "mysticworks",
+      "kind": "via",
+      "path": "keyboards/v3/mysticworks/wyvern.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V013": {
+      "available": 1645,
+      "family": "clueboard",
+      "kind": "via",
+      "path": "keyboards/v3/clueboard/66/clueboard66rev4.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V014": {
+      "available": 1645,
+      "family": "owlab",
+      "kind": "via",
+      "path": "keyboards/v3/owlab/jelly_epoch/jelly_epoch_soldered.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V015": {
+      "available": 1645,
+      "family": "mode",
+      "kind": "via",
+      "path": "keyboards/v3/mode/m65hi/m65hi_alpha.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V016": {
+      "available": 1645,
+      "family": "smoll",
+      "kind": "via",
+      "path": "keyboards/v3/smoll/pw88.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V017": {
+      "available": 1645,
+      "family": "hineybush",
+      "kind": "via",
+      "path": "keyboards/v3/hineybush/ibis/ibis.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V018": {
+      "available": 1645,
+      "family": "controllerworks",
+      "kind": "via",
+      "path": "keyboards/v3/controllerworks/mini42/mini42.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V019": {
+      "available": 1645,
+      "family": "kindakeyboards",
+      "kind": "via",
+      "path": "keyboards/v3/kindakeyboards/conone65/conone65.json",
+      "prior_family": false,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "V020": {
+      "available": 1645,
+      "family": "cannonkeys",
+      "kind": "via",
+      "path": "keyboards/v3/cannonkeys/cerberus_hs/cerberus_hs.json",
+      "prior_family": true,
+      "repo": "the-via/keyboards",
+      "revision": "9a9b0e35ebf2987eea28e195108d9c30ca495a32"
+    },
+    "Z001": {
+      "available": 34,
+      "family": "splitkb_aurora_helix",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/splitkb_aurora_helix",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z002": {
+      "available": 34,
+      "family": "tester_pro_micro",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/tester_pro_micro",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z003": {
+      "available": 34,
+      "family": "splitkb_aurora_sofle",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/splitkb_aurora_sofle",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z004": {
+      "available": 34,
+      "family": "redox",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/redox",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z005": {
+      "available": 34,
+      "family": "zodiark",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/zodiark",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z006": {
+      "available": 34,
+      "family": "posix_pro_micro",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/posix_pro_micro",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z007": {
+      "available": 34,
+      "family": "jiran",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/jiran",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z008": {
+      "available": 34,
+      "family": "clog",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/clog",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z009": {
+      "available": 34,
+      "family": "splitkb_aurora_corne",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/splitkb_aurora_corne",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    },
+    "Z010": {
+      "available": 34,
+      "family": "romac",
+      "kind": "zmk",
+      "path": "zmk/app/boards/shields/romac",
+      "prior_family": false,
+      "repo": "zmkfirmware/zmk",
+      "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8"
+    }
+  },
+  "policies": {
+    "benchmarks/transfer/intake/panel.py": "sha256:681fe7d8321d780a20cb3f34a09dfcbc9736db5bd8daa3a7dff548f92b541cf5",
+    "benchmarks/transfer/mixed/acquire.py": "sha256:54b3f1c36eb1027a4e712181c066c6a4472467f1309abe4c3b4a6d9256636cfd",
+    "benchmarks/transfer/mixed/additional.tsv": "sha256:d664741328319473db78908924aa435e28d43d8f1a0b9b134979d7bba1c3b944",
+    "benchmarks/transfer/mixed/protocol.md": "sha256:609db63fea4f14881ca6aa4e46360665fa116dcfc9829d62daf397f8d54a8920",
+    "benchmarks/transfer/mixed/roster.py": "sha256:2ee275eb54e4aef2dee40f94148565917e2ccf02f56dfca320667994fa276e9e",
+    "benchmarks/transfer/mixed/supplement.md": "sha256:28c50752109dd3ef9748ffce767da65ea1126bfdd6ca7e8fdc6fa80658c755b0",
+    "tools/environment_factory/delivery/partition.py": "sha256:6bddc4e2efa76f6aa43743d2c2d53f23c0b2fb05e908ff065afc70b3f13d35c9",
+    "tools/environment_factory/time_series/series_paths.py": "sha256:4181cf132e2c165b92f38780995c35240dd77a5da18afc114a751a4be246528f"
+  },
+  "prior": {
+    "case11/pool": "sha256:fdaf23c70bbf80cca26919aac97ed7a77594a20ee96c1ad2d6b5380936bfab4f",
+    "geometry10/pool": "sha256:b14d3c8746055d3170d8a9645b6e84b038e03f778ccd1a8aed7099f0fa52cd14",
+    "intake7/freeze": "sha256:cd6e0477dc26b6f668ccf775097ab8a14736addae21ef3e28e783e545c997b39",
+    "intake7/panel": "sha256:35946e0431ffeacbc70b99e947b96053fdef76a04998d4b0fbed25807171e4ed",
+    "intake7/regression": "sha256:c561973c11dbe4aecc1e291bb4543f764fd904461ababfe37a46a1b8c93fc4b3",
+    "keys14/downloads": "sha256:8a4ddf9b05ad85fcfb0abe297e896279728e11ae52be91d02070df22c8569742",
+    "keys14/pool": "sha256:0fcb45fab63af1a673fe9605911e69f84983e48e67da73403fe56c649536351a",
+    "physical8/batch": "sha256:7be1bb9bd89125cf6477b43b66f4c4cc1bbaf23620c518f3543fda7645a7578a",
+    "public9/indexed/snapshot": "sha256:311aa8d5fa5581ff79fb8951771389bc88e2e42df29d2c8abda0a1f16608806f",
+    "registry17/downloads": "sha256:e0a991ee2254860db11f1af59f113281a28d06fcde955e8d57c89c594e147750",
+    "registry17/pool": "sha256:6cd6e0c38a4e2d2f61865164d7d7ef2948ab3899121f4e8058f508592f3bfbf2",
+    "telemetry12/downloads": "sha256:68695319b990fe48cb31605f0a477c1c6352e567287c04ea1658d92448635277"
+  },
+  "salt": "texsys/portfolio/18/holdout/"
+}

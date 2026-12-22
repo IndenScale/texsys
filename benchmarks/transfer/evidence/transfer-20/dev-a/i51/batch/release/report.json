@@ -1,0 +1,96 @@
+{
+  "engine": "sha256:42b2f4c6d05fc1fcf2b15ffcd8bc801502ab338948a6f07c73bde2c10ba0fd7d",
+  "format": "texsys.design.batch/1",
+  "subjects": {
+    "D15A0E92B1FCBF9C54B92": {
+      "admission": "pass",
+      "contract": "sha256:a63a5ff3854eb7202239d4866218589f86585b866dd1c500d597d60ca539fdcb",
+      "controls": 16,
+      "digest": "sha256:9e35d7325576c55f23fc05238db1f669ae41283d90b5c197f921cacfa538fbee",
+      "form": "sha256:865b8465f8d7eb6797b7f98e2f7bb708d7f8e17c36659be3d3ae51fb8da7c045",
+      "metrics": {
+        "cp_sat": {
+          "index": 804,
+          "plan": [
+            7,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 1668,
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 2,
+        "single_false_positive": 5,
+        "single_optimum_lost": true,
+        "single_value": 788,
+        "value": 804
+      },
+      "observation": "sha256:86eb0fed4fb868682a883f41af7baf0b0542f5cb7e320716b56cfb819758db17",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:f4778c581a1424c15f498ad48b93cc5cbf16daf198212ecf87a23d0b3bb55d89"
+      },
+      "stage": "verified",
+      "task": "d15a0e92b1fcbf9c54b92-power"
+    },
+    "D728A4524ADF086550876": {
+      "admission": "pass",
+      "contract": "sha256:d8a04ded433a7bf572f40e60b54d32ab3740d341418f4615325c1da6b8ffac74",
+      "controls": 15,
+      "digest": "sha256:b24a14c2cd362d61e35adfa3f783c65e8ee7ec3e0497cc7023515e5fecf9b9a2",
+      "form": "sha256:80db5ff0f4e2d4a96b9a974389c0741a34509750ee8e21ad12ad87de25ca0949",
+      "metrics": {
+        "cp_sat": {
+          "index": 880,
+          "plan": [
+            8,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 1267,
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 1,
+        "single_false_positive": 0,
+        "single_optimum_lost": false,
+        "single_value": 880,
+        "value": 880
+      },
+      "observation": "sha256:e87e35530bc76294c857e2804a23e65984e8ea06b1ed805680fae998bc1d1a62",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:51a0c8225cab0a62ad05a1b8b3468be14bfcd586bea22ef79f6f5b1392d91610"
+      },
+      "stage": "verified",
+      "task": "d728a4524adf086550876-power"
+    }
+  },
+  "tasks": {
+    "d15a0e92b1fcbf9c54b92-power": {
+      "contract": "sha256:a63a5ff3854eb7202239d4866218589f86585b866dd1c500d597d60ca539fdcb",
+      "form": "sha256:865b8465f8d7eb6797b7f98e2f7bb708d7f8e17c36659be3d3ae51fb8da7c045",
+      "representative": "d15a0e92b1fcbf9c54b92-power",
+      "source": "D15A0E92B1FCBF9C54B92"
+    },
+    "d728a4524adf086550876-power": {
+      "contract": "sha256:d8a04ded433a7bf572f40e60b54d32ab3740d341418f4615325c1da6b8ffac74",
+      "form": "sha256:80db5ff0f4e2d4a96b9a974389c0741a34509750ee8e21ad12ad87de25ca0949",
+      "representative": "d728a4524adf086550876-power",
+      "source": "D728A4524ADF086550876"
+    }
+  }
+}

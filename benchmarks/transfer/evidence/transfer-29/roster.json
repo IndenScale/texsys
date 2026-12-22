@@ -1,0 +1,3471 @@
+{
+  "archive": "sha256:0d3173d3d5b7cb27f037b2ba4c03baf4c750f5522ceac5a720bf539ef9159491",
+  "baseline": {
+    "bounds19/panel/selection.json": "sha256:c50c54d36c63d88fbc03348fe3b9fd163de0a7f8c055a84d2f5646c554d956c6",
+    "mixed18/panel/pool.json": "sha256:6067d941ccd5b16cfcd935818dae75779636840dc95f8d294f71ae6f01a61afb"
+  },
+  "code": "sha256:70632a2568aca0f4613c52122dd7bf9e81998fca26eb2c123a5ed98bf79b581b",
+  "entry": "sha256:3e2b812b371c01bd019f01f6cbc2d6b662d5a21eafcca506ecbb827c7dedc507",
+  "format": "texsys.devices.cohort/1",
+  "known": [
+    "app/boards/shields/a_dux",
+    "app/boards/shields/bat43",
+    "app/boards/shields/bfo9000",
+    "app/boards/shields/boardsource3x4",
+    "app/boards/shields/boardsource5x12",
+    "app/boards/shields/clog",
+    "app/boards/shields/clueboard_california",
+    "app/boards/shields/contra",
+    "app/boards/shields/corne",
+    "app/boards/shields/cradio",
+    "app/boards/shields/crbn",
+    "app/boards/shields/eek",
+    "app/boards/shields/elephant42",
+    "app/boards/shields/ergodash",
+    "app/boards/shields/eternal_keypad",
+    "app/boards/shields/hummingbird",
+    "app/boards/shields/iris",
+    "app/boards/shields/jian",
+    "app/boards/shields/jiran",
+    "app/boards/shields/jorne",
+    "app/boards/shields/knob_goblin",
+    "app/boards/shields/leeloo_micro",
+    "app/boards/shields/lily58",
+    "app/boards/shields/lotus58",
+    "app/boards/shields/m60",
+    "app/boards/shields/microdox",
+    "app/boards/shields/minivan_studio_tester",
+    "app/boards/shields/naked60",
+    "app/boards/shields/nibble",
+    "app/boards/shields/nice_view",
+    "app/boards/shields/osprette",
+    "app/boards/shields/pancake",
+    "app/boards/shields/posix_pro_micro",
+    "app/boards/shields/qaz",
+    "app/boards/shields/quefrency",
+    "app/boards/shields/redox",
+    "app/boards/shields/reviung34",
+    "app/boards/shields/reviung41",
+    "app/boards/shields/romac",
+    "app/boards/shields/romac_plus",
+    "app/boards/shields/snap",
+    "app/boards/shields/splitkb_aurora_corne",
+    "app/boards/shields/splitkb_aurora_helix",
+    "app/boards/shields/splitkb_aurora_lily58",
+    "app/boards/shields/splitkb_aurora_sofle",
+    "app/boards/shields/splitkb_aurora_sweep",
+    "app/boards/shields/tester_pro_micro",
+    "app/boards/shields/tester_rpi_pico",
+    "app/boards/shields/tester_xiao",
+    "app/boards/shields/tidbit",
+    "app/boards/shields/two_percent_milk",
+    "app/boards/shields/waterfowl",
+    "app/boards/shields/zmk_uno",
+    "app/boards/shields/zodiark"
+  ],
+  "lock": "sha256:03b3aaa1c4cb1c506dfb9a81cec79a36ab9890fa1f6766703aaf8f61fedebab4",
+  "metadata": {
+    "app/boards/adafruit/kb2040/adafruit_kb2040.zmk.yml": {
+      "code": "adafruit_kb2040//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:44ab478dd7f86abc445464cffefffef783cb057efcb59dbc4193b225c59f61a0"
+    },
+    "app/boards/adafruit/qt_py_rp2040/adafruit_qt_py_rp2040.zmk.yml": {
+      "code": "adafruit_qt_py_rp2040//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:e7473e58db02a3e9076b6944cdbb20f74cf7af923d26f3bcc4d6afa664b85216"
+    },
+    "app/boards/boardsource/blok/boardsource_blok.zmk.yml": {
+      "code": "boardsource_blok//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:5aedcc9f42de62b1d1cbeba7f4748aaea6a61632701e0a488506920e37f2fb51"
+    },
+    "app/boards/interconnects/arduino_uno/arduino_uno.zmk.yml": {
+      "code": "arduino_uno",
+      "keys": false,
+      "kind": "interconnect",
+      "related": [],
+      "seal": "sha256:10ee7c3e7c0065a3a09210a4615859b0d98eb5b0454d71df0e2bb4f91af5cc37"
+    },
+    "app/boards/interconnects/blackpill/blackpill.zmk.yml": {
+      "code": "blackpill",
+      "keys": false,
+      "kind": "interconnect",
+      "related": [],
+      "seal": "sha256:fbc734526357cae0fcae5704dcf78b520b800e9bbe27e8a7b4d2beb553677a91"
+    },
+    "app/boards/interconnects/makerdiary_nrf52840_m2/makerdiary_nrf52840_m2.zmk.yml": {
+      "code": "makerdiary_nrf52840_m2",
+      "keys": false,
+      "kind": "interconnect",
+      "related": [],
+      "seal": "sha256:d5c047827ebd161b66a46efa290fce17d10f86527cc1ec42a1621a13e967e4df"
+    },
+    "app/boards/interconnects/pro_micro/pro_micro.zmk.yml": {
+      "code": "pro_micro",
+      "keys": false,
+      "kind": "interconnect",
+      "related": [],
+      "seal": "sha256:a976fa136e57166f86872ab7fe23a7f774286ce85ea6dab113dbbdd728c7f03d"
+    },
+    "app/boards/interconnects/seeed_xiao/seeed_xiao.zmk.yml": {
+      "code": "seeed_xiao",
+      "keys": false,
+      "kind": "interconnect",
+      "related": [],
+      "seal": "sha256:6914782164951e1ff1486ac49a1621f395841d594074d4920b6a32a776c9954f"
+    },
+    "app/boards/joric/nrfmicro/nrfmicro_nrf52833.zmk.yml": {
+      "code": "nrfmicro/nrf52833/zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:8f8fb3ca6c0c6d5345abf813fbd2deae8e5ebff3217863efde371678d5a8e021"
+    },
+    "app/boards/joric/nrfmicro/nrfmicro_nrf52840.zmk.yml": {
+      "code": "nrfmicro/nrf52840/zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:9b0ef01bfa7b68607b76713d0d71f8abae9e6c6362dd141204aaddd6523e1018"
+    },
+    "app/boards/joric/nrfmicro/nrfmicro_nrf52840_flipped.zmk.yml": {
+      "code": "nrfmicro/nrf52840/flipped_zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:69028ffe3568e1ce369f2b55fb9e5e722cf7386c0c96a6fc2f476785c446db73"
+    },
+    "app/boards/jpconstantineau/bluemicro840/bluemicro840.zmk.yml": {
+      "code": "bluemicro840//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:bfe69c1ede35d14d2572e65931dce9d7898127c20ca765500faef9f95be50ee4"
+    },
+    "app/boards/kbdfans/tofu65/tofu65.zmk.yml": {
+      "code": "tofu65//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:4e10803944a336491e9e4d4717a6ebc6303530931e933fbe753f93c1b41959e2"
+    },
+    "app/boards/keebio/bdn9/bdn9.zmk.yml": {
+      "code": "bdn9//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:dd3d8996233f99991d6960678d2de63656dde727fd6789e68b699eea983d75be"
+    },
+    "app/boards/keycapsss/puchi_ble/puchi_ble.zmk.yml": {
+      "code": "puchi_ble//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:ac2dab914ed58830ba0abe14dfb640f47a0a325a0b6b3d4a791dac921069f61c"
+    },
+    "app/boards/kinesis/adv360pro/adv360pro.zmk.yml": {
+      "code": "adv360pro",
+      "keys": true,
+      "kind": "board",
+      "related": [
+        "adv360pro_left//zmk",
+        "adv360pro_right//zmk"
+      ],
+      "seal": "sha256:005098adf20515603ecba128b6a13089b3cbf833fe62f44aaedfbe056d36dc33"
+    },
+    "app/boards/lowprokb/corneish_zen/corneish_zen.zmk.yml": {
+      "code": "corneish_zen",
+      "keys": true,
+      "kind": "board",
+      "related": [
+        "corneish_zen_left//zmk",
+        "corneish_zen_right//zmk"
+      ],
+      "seal": "sha256:e274b0bba8e9ff4e9220f598c4858341feb7c6769d8fbed7420591485651d466"
+    },
+    "app/boards/makerdiary/nrf52840_m2/nrf52840_m2.zmk.yml": {
+      "code": "nrf52840_m2//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:d649e6152c8d703fbd8b6b84e8588647fdf7c91a58054560507aefdfa6747ec9"
+    },
+    "app/boards/mechwild/pillbug/pillbug.zmk.yml": {
+      "code": "pillbug//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:90106b358f1d72a653c4c0e23ff6130f532cd94a4667864c4145e92708f27075"
+    },
+    "app/boards/mechwild/s40nc/s40nc.zmk.yml": {
+      "code": "s40nc//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:5fcaf63d2f577ed9e5144a4f9e98d6d8bfa4546aeb647e0369a8a0ab03a627c7"
+    },
+    "app/boards/moergo/glove80/glove80.zmk.yml": {
+      "code": "glove80",
+      "keys": true,
+      "kind": "board",
+      "related": [
+        "glove80_lh",
+        "glove80_rh"
+      ],
+      "seal": "sha256:c411be32a2e58d5c86aac812a6eb58ae82e682f5a857209514f19826c05b520b"
+    },
+    "app/boards/nicekeyboards/nice60/nice60.zmk.yml": {
+      "code": "nice60//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:10212b747c55a47e09b4dc340b1da8105b8cd23cd09d28782d1d7e0b42349a2b"
+    },
+    "app/boards/nicekeyboards/nice_nano/nice_nano.zmk.yml": {
+      "code": "nice_nano//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:ef8138766f05b3b330a1341132da613ca2f69b3c445436cad792b85a6049ec00"
+    },
+    "app/boards/nordic/nrf52840dk/nrf52840dk_nrf52840.zmk.yml": {
+      "code": "nrf52840dk/nrf52840/zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:9e238cf0f784820264598e7a5f2973703e567af61374a90b8f55bef2cc739372"
+    },
+    "app/boards/nordic/nrf5340dk/nrf5340dk_nrf5340_cpuapp.zmk.yml": {
+      "code": "nrf5340dk/nrf5340/cpuapp",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:b3ed9cc12ef3104798d2d278b4db6934383f61481e1c0dd1a6a4e4d8ebd44206"
+    },
+    "app/boards/olkb/planck/planck.zmk.yml": {
+      "code": "planck//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:5ce8ad9b749431a619f8c7dad917fb4660353c2053fb4ddfa0227316b0f69054"
+    },
+    "app/boards/olkb/preonic/preonic.zmk.yml": {
+      "code": "preonic//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:3939efc15f2837ab10439a5f7d7580caf8ad5163854956895f778530d0aa4a39"
+    },
+    "app/boards/pierrechevalier83/ferris/ferris.zmk.yml": {
+      "code": "ferris//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:3ad0a556239add52c40e1ade1de8f2a751f9e03438cceac5ded601c7d049dc5e"
+    },
+    "app/boards/polarityworks/bt60/bt60.zmk.yml": {
+      "code": "bt60//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:43b2037cac56b8428cbf8b7f4d04e0a45f94c2ee0f8fca5591cbb26403081fa8"
+    },
+    "app/boards/polarityworks/bt60/bt60_hs.zmk.yml": {
+      "code": "bt60_hs//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:bc6aa039f167cf9b9bb7df933a652fc08cb33c4234649ae8dfcf27ca01d5ab3c"
+    },
+    "app/boards/polarityworks/bt65/bt65.zmk.yml": {
+      "code": "bt65//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:c89f7236372291fd876d450582cd2904fad5ab8bd3ea12f1f555a7c878c090fd"
+    },
+    "app/boards/polarityworks/bt75/bt75.zmk.yml": {
+      "code": "bt75//zmk",
+      "keys": true,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:a55c121324b1e75f0306d35e72b9551d2fe5aa8d50671d2a307f590563e0accd"
+    },
+    "app/boards/qmk/proton_c/proton_c.zmk.yml": {
+      "code": "proton_c//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:ba0660f8627ec4375a346c884e899b309a887c9c76235d66b846b06de349bc36"
+    },
+    "app/boards/raspberrypi/rpi_pico/rpi_pico.zmk.yml": {
+      "code": "rpi_pico//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:465a3c485c7aaa6a27f8abfd7774fa5d40e9bbc240152eba5b9d2f353791deeb"
+    },
+    "app/boards/seeed/seeeduino_xiao/seeeduino_xiao.zmk.yml": {
+      "code": "seeeduino_xiao//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:1944ea0bcefa695182db4d67a74783a293f31e1ed98d4eeb9867b9315b12fd6a"
+    },
+    "app/boards/seeed/xiao_ble/xiao_ble.zmk.yml": {
+      "code": "xiao_ble//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:4e6569184262268eb21eeaa26b7fa58398bfcbc3ae5f39c8011f4a9cf73cbb1e"
+    },
+    "app/boards/seeed/xiao_rp2040/xiao_rp2040.zmk.yml": {
+      "code": "xiao_rp2040//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:3952052ee224917807b937e8548dd9e5065297372ea16e6c2dccd8796ba363ec"
+    },
+    "app/boards/shields/a_dux/a_dux.zmk.yml": {
+      "code": "a_dux",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "a_dux_left",
+        "a_dux_right"
+      ],
+      "seal": "sha256:bf0c8504536c1bd59a39e2a305ca69a80929848861f36d6a4fe79326b09bec06"
+    },
+    "app/boards/shields/bat43/bat43.zmk.yml": {
+      "code": "bat43",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:952e51ada49aa5076ad5e2943b89f3bbac935b67ec777cf28a048f28e818dd70"
+    },
+    "app/boards/shields/bfo9000/bfo9000.zmk.yml": {
+      "code": "bfo9000",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "bfo9000_left",
+        "bfo9000_right"
+      ],
+      "seal": "sha256:6f677a8192176c9fba4df4f4eaf00da784af5da40dfd9333f80d1643430b6c35"
+    },
+    "app/boards/shields/boardsource3x4/boardsource3x4.zmk.yml": {
+      "code": "boardsource3x4",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:cee291eaaf969dbd23fe88455c985da5cbff00b15ae02741e4bbb6de47589049"
+    },
+    "app/boards/shields/boardsource5x12/boardsource5x12.zmk.yml": {
+      "code": "boardsource5x12",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:63ab15fdd00483eee1e272252a8b033b1386a7f95b249f5c22be589b385773e7"
+    },
+    "app/boards/shields/chalice/chalice.zmk.yml": {
+      "code": "chalice",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:78460e1bd027f57f072359e12882b44c2255dc5d4947f883727508c539cbeca2"
+    },
+    "app/boards/shields/clog/clog.zmk.yml": {
+      "code": "clog",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "clog_left",
+        "clog_right"
+      ],
+      "seal": "sha256:265be5a2f259ab59fab88da6f2f32559c180868fbd134b00684bc44d5ca51eb9"
+    },
+    "app/boards/shields/contra/contra.zmk.yml": {
+      "code": "contra",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:93e293f99bd079475c3000327671c8eed1252042c72c038e562f0a525eb6528b"
+    },
+    "app/boards/shields/corne/corne.zmk.yml": {
+      "code": "corne",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "corne_left",
+        "corne_right"
+      ],
+      "seal": "sha256:f3b570bcd0826c581563d00067573781e44c146d81178f57b3bec9b8d6ec9fe4"
+    },
+    "app/boards/shields/cradio/cradio.zmk.yml": {
+      "code": "cradio",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "cradio_left",
+        "cradio_right"
+      ],
+      "seal": "sha256:4f3df3f3bc1649352d584975c6cd52fd3fdb66d1b6f0a8a97476d2f4f6fe6f3e"
+    },
+    "app/boards/shields/crbn/crbn.zmk.yml": {
+      "code": "crbn",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:41b4a2d56d7547c92f7fe0df7d5253c951cc7f6ce8512161bec6fc56b8c256a0"
+    },
+    "app/boards/shields/eek/eek.zmk.yml": {
+      "code": "eek",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:60acc52dcd7e120220ac2649237457419f35173fbf5395ab45ed87135d3f9f56"
+    },
+    "app/boards/shields/elephant42/elephant42.zmk.yml": {
+      "code": "elephant42",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "elephant42_left",
+        "elephant42_right"
+      ],
+      "seal": "sha256:f82308a095dabd676b5eb8841d7b725084c9a53ee50fdf72524b9d00276fcc91"
+    },
+    "app/boards/shields/ergodash/ergodash.zmk.yml": {
+      "code": "ergodash",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "ergodash_left",
+        "ergodash_right"
+      ],
+      "seal": "sha256:ccda1039c9fc3f5f69175407a7934373165ce2dd9337d8f5ad1e1017ad2064d4"
+    },
+    "app/boards/shields/eternal_keypad/eternal_keypad.zmk.yml": {
+      "code": "eternal_keypad",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:11acfd9de0e9cb4983089296a24fea8c72ebf77faff2ad6c2f85898441a580e1"
+    },
+    "app/boards/shields/eternal_keypad/eternal_keypad_lefty.zmk.yml": {
+      "code": "eternal_keypad_lefty",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:ad167327484685df7e2e0287e6915624586a5debebcea374bb8bcd5e739e78ae"
+    },
+    "app/boards/shields/fourier/fourier.zmk.yml": {
+      "code": "fourier",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "fourier_left",
+        "fourier_right"
+      ],
+      "seal": "sha256:dc52fc61e3ef47b4673315b0052e0ec1ba2ce4cdfdb0ef36adaaf09e494546f8"
+    },
+    "app/boards/shields/helix/helix.zmk.yml": {
+      "code": "helix",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "helix_left",
+        "helix_right"
+      ],
+      "seal": "sha256:15982d091784f01335e15a4d7dbf2504951edc81329f1657bd58a5b923c06a6e"
+    },
+    "app/boards/shields/hummingbird/hummingbird.zmk.yml": {
+      "code": "hummingbird",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:621ba0b2b01df945bdfed92c9e46e5bd7bc14c75ce5a046341a6fde89f34e50e"
+    },
+    "app/boards/shields/iris/iris.zmk.yml": {
+      "code": "iris",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "iris_left",
+        "iris_right"
+      ],
+      "seal": "sha256:6ec602a87fc1c45bde7f5d13478c3cc1659b2213a072b056e12ddb444dd77bc2"
+    },
+    "app/boards/shields/jian/jian.zmk.yml": {
+      "code": "jian",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "jian_left",
+        "jian_right"
+      ],
+      "seal": "sha256:f82ded1cdd2bb77ab01df8fb64a6b0b11e7fb470a1dadd0725ca0aa3c846be41"
+    },
+    "app/boards/shields/jiran/jiran.zmk.yml": {
+      "code": "jiran",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "jiran_left",
+        "jiran_right"
+      ],
+      "seal": "sha256:31403dcf7255b5c05fa4c7868e9e6b490f38402c1ad1e365c22ec409666f42a1"
+    },
+    "app/boards/shields/jorne/jorne.zmk.yml": {
+      "code": "jorne",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "jorne_left",
+        "jorne_right"
+      ],
+      "seal": "sha256:aa56494cf5fb5048f9d093cc6da5d69bcf5af64432f9e17946155e7efb827b48"
+    },
+    "app/boards/shields/knob_goblin/knob_goblin.zmk.yml": {
+      "code": "knob_goblin",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:e05406185966823abcaddb4ace671bae82cd32e8ac65066c610e18d5b82ba535"
+    },
+    "app/boards/shields/kyria/kyria.zmk.yml": {
+      "code": "kyria",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "kyria_left",
+        "kyria_right"
+      ],
+      "seal": "sha256:c073665c367bdd28e3a3d5e6b3c45528e2f71a97667a1f2328cd8f097a8362df"
+    },
+    "app/boards/shields/kyria/kyria_rev2.zmk.yml": {
+      "code": "kyria_rev2",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "kyria_rev2_left",
+        "kyria_rev2_right"
+      ],
+      "seal": "sha256:2c1a1394f4fcad80574a6c66890f3a34bb44d1cff3e82d036022950503477b4a"
+    },
+    "app/boards/shields/kyria/kyria_rev3.zmk.yml": {
+      "code": "kyria_rev3",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "kyria_rev3_left",
+        "kyria_rev3_right"
+      ],
+      "seal": "sha256:b59a88f1d243df8dfbcf4b68ff597ebdc7e53bac9fb3cb1d5173e77c49b7626a"
+    },
+    "app/boards/shields/leeloo/leeloo.zmk.yml": {
+      "code": "leeloo",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "leeloo_left",
+        "leeloo_right"
+      ],
+      "seal": "sha256:57dabe226ec960b75b8f942c97c19e2489266dbe9e7dc7edf82086d6322574c8"
+    },
+    "app/boards/shields/leeloo/leeloo_rev2.zmk.yml": {
+      "code": "leeloo_rev2",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "leeloo_rev2_left",
+        "leeloo_rev2_right"
+      ],
+      "seal": "sha256:8dc248a20646b3c24c62cc4cc7ecfbb6314fab7e5d551509386ea0ac84df49dd"
+    },
+    "app/boards/shields/leeloo_micro/leeloo_micro.zmk.yml": {
+      "code": "leeloo_micro",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "leeloo_micro_left",
+        "leeloo_micro_right"
+      ],
+      "seal": "sha256:111731e29f86e5ad53883aa50b9f6ff9693b88c5a6a7b15cb747d2f0ba5d807f"
+    },
+    "app/boards/shields/lily58/lily58.zmk.yml": {
+      "code": "lily58",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "lily58_left",
+        "lily58_right"
+      ],
+      "seal": "sha256:e8d2baa60dc781d7c34d9e138e4e54f0bf93ad842354b610cda68e8266970fc8"
+    },
+    "app/boards/shields/lotus58/lotus58.zmk.yml": {
+      "code": "lotus58",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "lotus58_left",
+        "lotus58_right"
+      ],
+      "seal": "sha256:bf34235d2118490783a71b569f8c55f07a02d0480a6ee91e536a496d49f4fb2c"
+    },
+    "app/boards/shields/m60/m60.zmk.yml": {
+      "code": "m60",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:5866556e0528570e7ef4120f00a751420560ec9bef3dcf763f516aebd09ba476"
+    },
+    "app/boards/shields/microdox/microdox.zmk.yml": {
+      "code": "microdox",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "microdox_left",
+        "microdox_right"
+      ],
+      "seal": "sha256:7ebe385d14c55b99ade693ccce44b232ecf7f96079d9c0265bb65c1deca6a239"
+    },
+    "app/boards/shields/microdox/microdox_v2.zmk.yml": {
+      "code": "microdox_v2",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "microdox_v2_left",
+        "microdox_v2_right"
+      ],
+      "seal": "sha256:7a244d30b1f9e969796e85640c4f3c3146c6417ca81a51e9f12e34ff043c4583"
+    },
+    "app/boards/shields/murphpad/murphpad.zmk.yml": {
+      "code": "murphpad",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:b58aa01a666c499bf96ae732237868b60dbf7148758082b2aedc08b017c8380d"
+    },
+    "app/boards/shields/naked60/naked60.zmk.yml": {
+      "code": "naked60",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:44687773bcac5560b1153eabe5457be11e3f427eb986021dc15a9643860d2d9e"
+    },
+    "app/boards/shields/nibble/nibble.zmk.yml": {
+      "code": "nibble",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:1bddccd6e5e0f9c5727f32fa7ba878cd5b2cc6ec71b70d421043bb00e2a2dd7e"
+    },
+    "app/boards/shields/nice_view/nice_view.zmk.yml": {
+      "code": "nice_view",
+      "keys": false,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:1c19f0ee000c56b3b04bb2038b6e21468e62e0b9aadb193464e7644586017897"
+    },
+    "app/boards/shields/nice_view_adapter/nice_view_adapter.zmk.yml": {
+      "code": "nice_view_adapter",
+      "keys": false,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:6fa55916200ea1b4fb1de3473997d8b50857852b71a8d0994b06ba5cfb025a62"
+    },
+    "app/boards/shields/osprette/osprette.zmk.yml": {
+      "code": "osprette",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:49800523a1c566dbcf9972ba8a198db7fc53d588d1d94b7106d6de64e6f31d7c"
+    },
+    "app/boards/shields/pancake/pancake.zmk.yml": {
+      "code": "pancake",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:ef96b5ab934dd7f81f7939f361bd40f6fabc93e55d95d893caac5e7ccc991e13"
+    },
+    "app/boards/shields/qaz/qaz.zmk.yml": {
+      "code": "qaz",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:b50f7a6b352f6663f70633a2d580cc360569679b3040dca1a1e09da0ad9c7bd4"
+    },
+    "app/boards/shields/quefrency/quefrency.zmk.yml": {
+      "code": "quefrency",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "quefrency_left",
+        "quefrency_right"
+      ],
+      "seal": "sha256:698d7becaab0aabca2dc04b78abc71b69a39abdae3a96072cba9006a0f1c9028"
+    },
+    "app/boards/shields/redox/redox.zmk.yml": {
+      "code": "redox",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "redox_left",
+        "redox_right"
+      ],
+      "seal": "sha256:d0b368373cdeeca563c55a4f52a1f4ae15ad71c0cd7e107c74d62fb066d9bf14"
+    },
+    "app/boards/shields/reviung34/reviung34.zmk.yml": {
+      "code": "reviung34",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:af1eb676e60e13a970fec3258c2a03b311d50cfdb911931902d2cd85c9d6a048"
+    },
+    "app/boards/shields/reviung41/reviung41.zmk.yml": {
+      "code": "reviung41",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:fac2a6b1b0db5c932ec38a7950e37c970c6b2ebdab1bda66f10148a2e16b3eef"
+    },
+    "app/boards/shields/reviung5/reviung5.zmk.yml": {
+      "code": "reviung5",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:a2a5fd9970d7d2096cabbb9e4279e1222e678aa6b0b5e6b4c40badd92833f3f7"
+    },
+    "app/boards/shields/reviung53/reviung53.zmk.yml": {
+      "code": "reviung53",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:b9aa7048ad555bcc2190569ba28415c1add1d2cb7f82f49b21452790e6c594cb"
+    },
+    "app/boards/shields/romac/romac.zmk.yml": {
+      "code": "romac",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:eb5c4209975ff00b32cd907810587aeb7a6961914be66b90fb5bcb81c21d3938"
+    },
+    "app/boards/shields/romac_plus/romac_plus.zmk.yml": {
+      "code": "romac_plus",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:b9f1e568ae8a32b8a3c0ba7807ec0682205a9e7f21204dacfb3a89b2347d265b"
+    },
+    "app/boards/shields/snap/snap.zmk.yml": {
+      "code": "snap",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "snap_left",
+        "snap_right"
+      ],
+      "seal": "sha256:56f6f4410b6b6977f6b344b7ea72555fc65c10c482a48ea03e89ee5b85d7b33f"
+    },
+    "app/boards/shields/sofle/sofle.zmk.yml": {
+      "code": "sofle",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "sofle_left",
+        "sofle_right"
+      ],
+      "seal": "sha256:6c6a516bbf592ae1dd2b3ee1f66a0fc313ae2ec3cc68ab20bbce2978f92e58cb"
+    },
+    "app/boards/shields/splitkb_aurora_corne/splitkb_aurora_corne.zmk.yml": {
+      "code": "splitkb_aurora_corne",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "splitkb_aurora_corne_left",
+        "splitkb_aurora_corne_right"
+      ],
+      "seal": "sha256:14dfc5d009962c71ad990be4419e75edbed7ef2d398a1ad043370a8f0a4d7519"
+    },
+    "app/boards/shields/splitkb_aurora_helix/splitkb_aurora_helix.zmk.yml": {
+      "code": "splitkb_aurora_helix",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "splitkb_aurora_helix_left",
+        "splitkb_aurora_helix_right"
+      ],
+      "seal": "sha256:56a43c801e348f64032e2b5fc0e6ced3b2bb4783ee0c5e4a5e6a0a7eda085536"
+    },
+    "app/boards/shields/splitkb_aurora_lily58/splitkb_aurora_lily58.zmk.yml": {
+      "code": "splitkb_aurora_lily58",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "splitkb_aurora_lily58_left",
+        "splitkb_aurora_lily58_right"
+      ],
+      "seal": "sha256:a485e75eb3d31153b30f3573ade4354eff178632e55eaa3a5db4f77a8220e1db"
+    },
+    "app/boards/shields/splitkb_aurora_sofle/splitkb_aurora_sofle.zmk.yml": {
+      "code": "splitkb_aurora_sofle",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "splitkb_aurora_sofle_left",
+        "splitkb_aurora_sofle_right"
+      ],
+      "seal": "sha256:ac1e25af2ef26f49eb52b5ad7f128bf81d7e995100995dec3326cc7a1216f715"
+    },
+    "app/boards/shields/splitkb_aurora_sweep/splitkb_aurora_sweep.zmk.yml": {
+      "code": "splitkb_aurora_sweep",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "splitkb_aurora_sweep_left",
+        "splitkb_aurora_sweep_right"
+      ],
+      "seal": "sha256:d0105528656b8805954d1fb8455491dc6e709ee0e11403b96d0bc4ad837e5f58"
+    },
+    "app/boards/shields/splitreus62/splitreus62.zmk.yml": {
+      "code": "splitreus62",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "splitreus62_left",
+        "splitreus62_right"
+      ],
+      "seal": "sha256:ae3a7b15950fefc28f162017e6ab76cc60baa559e17293598b18de413bc20eec"
+    },
+    "app/boards/shields/tester_pro_micro/tester_pro_micro.zmk.yml": {
+      "code": "tester_pro_micro",
+      "keys": false,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:4b6707e44993daf173a5dcfcb0cc591088df42da56b1d3457d2a2962c5f744d5"
+    },
+    "app/boards/shields/tester_rpi_pico/tester_rpi_pico.zmk.yml": {
+      "code": "tester_rpi_pico",
+      "keys": false,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:bb9dbc9e6867511fdd42eb72cca86139c33c64de6f63dd7a3ff212bf911e3e3e"
+    },
+    "app/boards/shields/tester_xiao/tester_xiao.zmk.yml": {
+      "code": "tester_xiao",
+      "keys": false,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:5aeb964d94908edb049be977a6b4a996009153410bc5638cede50d20c979d6f7"
+    },
+    "app/boards/shields/tg4x/tg4x.zmk.yml": {
+      "code": "tg4x",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:d8d15d224efdf8466299adbf4fc1bcd4a27e8ffe286a7f95fc42364a90f6a84d"
+    },
+    "app/boards/shields/tidbit/tidbit.zmk.yml": {
+      "code": "tidbit",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:103e1033fca5138adff206e0e0e088c826b418c49f9b7b3cbdac2a6f318f48ca"
+    },
+    "app/boards/shields/two_percent_milk/two_percent_milk.zmk.yml": {
+      "code": "two_percent_milk",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:99e99659988ab4bb9f8a68e5bb155d8a0d8f3243833fb80e60cae6c2ca728d5d"
+    },
+    "app/boards/shields/waterfowl/waterfowl.zmk.yml": {
+      "code": "waterfowl",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "waterfowl_left",
+        "waterfowl_right"
+      ],
+      "seal": "sha256:5bcea59f907acfa5e0954185b0feeee52445e1abacf8210b75dc111697c6389a"
+    },
+    "app/boards/shields/zmk_uno/zmk_uno.zmk.yml": {
+      "code": "zmk_uno",
+      "keys": true,
+      "kind": "shield",
+      "related": [],
+      "seal": "sha256:a0da6d42633e5cffed4f601095799e47f07d5cbfd73ca8a8361abad8274b35a1"
+    },
+    "app/boards/shields/zodiark/zodiark.zmk.yml": {
+      "code": "zodiark",
+      "keys": true,
+      "kind": "shield",
+      "related": [
+        "zodiark_left",
+        "zodiark_right"
+      ],
+      "seal": "sha256:efb49e30188d4829094705206e3565598381eab732d91abf1b5d630537e2a110"
+    },
+    "app/boards/sparkfun/pro_micro_rp2040/sparkfun_pro_micro_rp2040.zmk.yml": {
+      "code": "sparkfun_pro_micro_rp2040//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:760ca0f5c32e85d32a6e56ba41c7a1b7815cb41f34c5f4195ec5626edb5a9ab5"
+    },
+    "app/boards/waveshare/rp2040_zero/rp2040_zero.zmk.yml": {
+      "code": "rp2040_zero//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:13f48a24b2b8687afe76f5ae68da31781c50e4b257253dc1efac4b4d41d6d6ed"
+    },
+    "app/boards/weact/blackpill_f401cc/blackpill_f401cc.zmk.yml": {
+      "code": "blackpill_f401cc//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:03a4087e054784e279d5ccee3fecd9c949de4ad96609d8ba5fd0e0d039255d4f"
+    },
+    "app/boards/weact/blackpill_f401ce/blackpill_f401ce.zmk.yml": {
+      "code": "blackpill_f401ce//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:2abfd2afcfd7c52d3eb48c6fe324d4dd577b63b23d44670340615c475947145e"
+    },
+    "app/boards/weact/blackpill_f411ce/blackpill_f411ce.zmk.yml": {
+      "code": "blackpill_f411ce//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:8aba5b16df586d143b792a496ee6ef40c5e62d5f8b0a5c905f813f6acb6cc8e7"
+    },
+    "app/boards/zhiayang/mikoto/mikoto.zmk.yml": {
+      "code": "mikoto//zmk",
+      "keys": false,
+      "kind": "board",
+      "related": [],
+      "seal": "sha256:0250897a1e5658cad4c89aa1860e5d4e4634fa12f92c19ea52808923969096a1"
+    }
+  },
+  "protocol": "sha256:8015af89f51ceaf38664c1cbd1e91818a576bfbf0b21a2439de9557f1967e793",
+  "records": {
+    "Z0ca5a9e88eb72f447dc5": {
+      "component": "sha256:1bdffa2bdd9f3e5f43932808439d98049c1680b98e67288467969884fbf08891",
+      "composite": false,
+      "files": {
+        "qaz-layouts.dtsi": {
+          "bytes": 9834,
+          "seal": "sha256:6a97d04cc365989013e5514a8cb11c08d593459a803fef3fa26e5b1547fd1e12"
+        },
+        "qaz.keymap": {
+          "bytes": 2148,
+          "seal": "sha256:0b7df2cab291f6e690fef3e35dc6fc843b675ce8a19956208b6eca5c632ce348"
+        },
+        "qaz.overlay": {
+          "bytes": 2593,
+          "seal": "sha256:53fc711623a938c1f75b82896df19b0f9e77e36c1e7643896aab774814401534"
+        },
+        "qaz.zmk.yml": {
+          "bytes": 152,
+          "seal": "sha256:b50f7a6b352f6663f70633a2d580cc360569679b3040dca1a1e09da0ad9c7bd4"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/qaz/qaz.zmk.yml"
+      ],
+      "path": "app/boards/shields/qaz",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z0eada9d3dcadbea9c096": {
+      "component": "sha256:912986afdde2a9e29c987d3cf285f2d2c0b402bdda5ebc139b2abbc9a1a5a2fb",
+      "composite": false,
+      "files": {
+        "contra.keymap": {
+          "bytes": 2207,
+          "seal": "sha256:ad39d9db57954fb19b9ccaa607f00abfb6380d442aee95684b3eb39ddd69b3a8"
+        },
+        "contra.overlay": {
+          "bytes": 2012,
+          "seal": "sha256:7c4c41cc2303f735b6dba91809408ebcf6f20b7331bc3ca7d9033e0d265268d3"
+        },
+        "contra.zmk.yml": {
+          "bytes": 147,
+          "seal": "sha256:93e293f99bd079475c3000327671c8eed1252042c72c038e562f0a525eb6528b"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/contra/contra.zmk.yml"
+      ],
+      "path": "app/boards/shields/contra",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z1334086aa71bef52377a": {
+      "component": "sha256:2b56c223874ba150dfcfa5a6dafb2d9fd6a9f5f931ac72cb5bb39e6753a45ad5",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 1025,
+          "seal": "sha256:76408ef2ebd33bd1bd6bfaeb15b04de2ce6f1e84f0d1a3ad8f700508e6c7be4f"
+        },
+        "boards/nrfmicro_nrf52840_zmk_1_1_0.overlay": {
+          "bytes": 1025,
+          "seal": "sha256:76408ef2ebd33bd1bd6bfaeb15b04de2ce6f1e84f0d1a3ad8f700508e6c7be4f"
+        },
+        "boards/nrfmicro_nrf52840_zmk_1_3_0.overlay": {
+          "bytes": 1025,
+          "seal": "sha256:76408ef2ebd33bd1bd6bfaeb15b04de2ce6f1e84f0d1a3ad8f700508e6c7be4f"
+        },
+        "sofle.dtsi": {
+          "bytes": 3191,
+          "seal": "sha256:9089bcb543b2db29dc62250441ccd4b25d3fdcd7db23294c3f3ff8c17aba8b51"
+        },
+        "sofle.keymap": {
+          "bytes": 6906,
+          "seal": "sha256:bb69d00b78da6b079b506f1a69bedfad22ba8352e7d765af1c5250f4531a5cc4"
+        },
+        "sofle.zmk.yml": {
+          "bytes": 254,
+          "seal": "sha256:6c6a516bbf592ae1dd2b3ee1f66a0fc313ae2ec3cc68ab20bbce2978f92e58cb"
+        },
+        "sofle_left.overlay": {
+          "bytes": 435,
+          "seal": "sha256:819ab7e5a14cd9c81762d8755ad30e24be2663d6617b00fc067e85ed9df8fb8f"
+        },
+        "sofle_right.overlay": {
+          "bytes": 483,
+          "seal": "sha256:f272b0d56349dd63020196f97b96d41f9a790e1078ac8e3a305aac089099f410"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/sofle/sofle.zmk.yml"
+      ],
+      "path": "app/boards/shields/sofle",
+      "phase": "second",
+      "seen": false
+    },
+    "Z188c03b4b0cfe269fe38": {
+      "component": "sha256:1013715a68a9b30058a05ccb73a62283aff22086c35bd633f1fc05ec0323f697",
+      "composite": false,
+      "files": {
+        "bat43.keymap": {
+          "bytes": 2467,
+          "seal": "sha256:b0cf8c8989496c8a07e4274c3f39325a91ea5c93306131ddca57edafaf67eaa4"
+        },
+        "bat43.overlay": {
+          "bytes": 1886,
+          "seal": "sha256:90f0dd55efe75cc50962dab6eaaf8cac938dd9d9875a38f2cf650a4c58dd9153"
+        },
+        "bat43.zmk.yml": {
+          "bytes": 131,
+          "seal": "sha256:952e51ada49aa5076ad5e2943b89f3bbac935b67ec777cf28a048f28e818dd70"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/bat43/bat43.zmk.yml"
+      ],
+      "path": "app/boards/shields/bat43",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z1ab576f55224842a66d5": {
+      "component": "sha256:e32eec83d882ad6d30a3508a93aa8e76e2f62f48200dde6ff46fe489ef66938e",
+      "composite": false,
+      "files": {
+        "bt75.keymap": {
+          "bytes": 11485,
+          "seal": "sha256:ceb461a494f24e445eacd40a52a55f32d4e47ee9371eeff82c3e6bf9ecbf5868"
+        },
+        "bt75.zmk.yml": {
+          "bytes": 199,
+          "seal": "sha256:a55c121324b1e75f0306d35e72b9551d2fe5aa8d50671d2a307f590563e0accd"
+        },
+        "bt75_nrf52840_zmk.dts": {
+          "bytes": 3624,
+          "seal": "sha256:617687030c7c314485dc6d633e082082805f99a4316b79ad009e1c01d80e0e84"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/polarityworks/bt75/bt75.zmk.yml"
+      ],
+      "path": "app/boards/polarityworks/bt75",
+      "phase": "second",
+      "seen": false
+    },
+    "Z1afc1158a7cd6e02bdc0": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "helix.dtsi": {
+          "bytes": 2025,
+          "seal": "sha256:7d110abbd1d09286b3a37e8ceffed33f1e9fb5ae1d6c162d37ecefde9857e419"
+        },
+        "helix.keymap": {
+          "bytes": 8028,
+          "seal": "sha256:3bed860a5cf7bb2b358894dcb746fc37c6df1a658088a557fea0620e07da568c"
+        },
+        "helix.zmk.yml": {
+          "bytes": 211,
+          "seal": "sha256:15982d091784f01335e15a4d7dbf2504951edc81329f1657bd58a5b923c06a6e"
+        },
+        "helix_left.overlay": {
+          "bytes": 447,
+          "seal": "sha256:2293b23bd8652f0aa02e41566994e2f2ebaa65eda41249aa1bce1158a066ebe8"
+        },
+        "helix_right.overlay": {
+          "bytes": 494,
+          "seal": "sha256:462cf2ae7edc97836c39a6913c005a8faa78664ec65ed1c94ad2d0e796ec2b3b"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/helix/helix.zmk.yml"
+      ],
+      "path": "app/boards/shields/helix",
+      "phase": "dev",
+      "seen": false
+    },
+    "Z1c7b853297e1239de0cf": {
+      "component": "sha256:16989e7b4ae89a0a090551862848bc98d7446e791982bcb33f65c11264568457",
+      "composite": true,
+      "files": {
+        "adv360pro-layouts.dtsi": {
+          "bytes": 5879,
+          "seal": "sha256:01cfc0cab9c7339d185dc7c762bf294d4e6ed1cf88a2cc5ff794c9f4b2c8e6ab"
+        },
+        "adv360pro-pinctrl.dtsi": {
+          "bytes": 619,
+          "seal": "sha256:a77fdd0be7d3a0350981835a7b35f3a997e124ac9c738d4b7b4be09c6c44f5c0"
+        },
+        "adv360pro.dtsi": {
+          "bytes": 4385,
+          "seal": "sha256:b992bc9bc047c8ddea3bff69836bcde3643c5dd4d58c18c049e3426a3381da30"
+        },
+        "adv360pro.keymap": {
+          "bytes": 4382,
+          "seal": "sha256:1384e448e19c4879a38ea4bad5d92ca24c4c85fc126d28dfe4aafb215cbad272"
+        },
+        "adv360pro.zmk.yml": {
+          "bytes": 272,
+          "seal": "sha256:005098adf20515603ecba128b6a13089b3cbf833fe62f44aaedfbe056d36dc33"
+        },
+        "adv360pro_left_nrf52840_zmk.dts": {
+          "bytes": 1052,
+          "seal": "sha256:01ab4c6901607ae1f7880220439263d7cb431de1e78c66f34d0d03b8e23dfab3"
+        },
+        "adv360pro_right_nrf52840_zmk.dts": {
+          "bytes": 1106,
+          "seal": "sha256:b0d9a35f6257f0a88275a896497b0d28f7651bb2af7dbad2a48c7be70f099e4e"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/kinesis/adv360pro/adv360pro.zmk.yml"
+      ],
+      "path": "app/boards/kinesis/adv360pro",
+      "phase": "first",
+      "seen": false
+    },
+    "Z1e0a9785c9653e1c37e9": {
+      "component": "sha256:1c6de152c24ef5b1f1e60d5e46bebee87876133740672e55ee0275f9bed9e6b5",
+      "composite": true,
+      "files": {
+        "glove80-layouts.dtsi": {
+          "bytes": 6175,
+          "seal": "sha256:476485bc434448ba3abefd1bd5f02ea303755091fb08727e970305368a9af4dd"
+        },
+        "glove80.dtsi": {
+          "bytes": 3036,
+          "seal": "sha256:bcd6b854e460a6a866a6feaa131df266b4cf9ffbdd33bd391150295ad1fc7b15"
+        },
+        "glove80.keymap": {
+          "bytes": 7320,
+          "seal": "sha256:c3e0737e09549249f26a79bb282dfa0373fd41bfd8de09bde48a5257a668696c"
+        },
+        "glove80.zmk.yml": {
+          "bytes": 217,
+          "seal": "sha256:c411be32a2e58d5c86aac812a6eb58ae82e682f5a857209514f19826c05b520b"
+        },
+        "glove80_lh-pinctrl.dtsi": {
+          "bytes": 1028,
+          "seal": "sha256:d27b34713fd6a456069d35e04a0e70983c6ca77a9ac34e726dec5b88809d8058"
+        },
+        "glove80_lh.dts": {
+          "bytes": 3105,
+          "seal": "sha256:e62f2549c73b100c95e1f30d9959f2d68dc3ed4444a88b6a16c72a9a167a4d19"
+        },
+        "glove80_lh.keymap": {
+          "bytes": 112,
+          "seal": "sha256:af9313457ce41a70a45de1033a25102658822d49865a5daa16a22061df9baff8"
+        },
+        "glove80_rh-pinctrl.dtsi": {
+          "bytes": 1030,
+          "seal": "sha256:9ff4ab16f3acb0ac79565bb55578dd47baa820d0269e01137af0347cb092b76a"
+        },
+        "glove80_rh.dts": {
+          "bytes": 3206,
+          "seal": "sha256:fdab558d61eb88b37853b5fe846ccaffb85aaa0913dc1faad897ab88dbec1aa8"
+        },
+        "glove80_rh.keymap": {
+          "bytes": 112,
+          "seal": "sha256:af9313457ce41a70a45de1033a25102658822d49865a5daa16a22061df9baff8"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/moergo/glove80/glove80.zmk.yml"
+      ],
+      "path": "app/boards/moergo/glove80",
+      "phase": "first",
+      "seen": false
+    },
+    "Z1f18ecc9eb461918700d": {
+      "component": "sha256:c68e8ca0671eed9c00d50662c0f39923c6e0d97de684e39f425855117939994d",
+      "composite": false,
+      "files": {
+        "romac.keymap": {
+          "bytes": 1037,
+          "seal": "sha256:e0bd71d35a51ab4019bd6ff51b3ba6673102e6a7723570580da2107e0f4d8619"
+        },
+        "romac.overlay": {
+          "bytes": 800,
+          "seal": "sha256:9cb751b6fb57101676b453ea0903b9375014de4280fead34296cfce242325e9b"
+        },
+        "romac.zmk.yml": {
+          "bytes": 159,
+          "seal": "sha256:eb5c4209975ff00b32cd907810587aeb7a6961914be66b90fb5bcb81c21d3938"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/romac/romac.zmk.yml"
+      ],
+      "path": "app/boards/shields/romac",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z200a39d594592f1ed634": {
+      "component": "sha256:6e53c3ee25f51cb4432a173db58ba14a46745eaa2140deb476864b8b0275c20d",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 978,
+          "seal": "sha256:62fe6ae853c48c28cad6ee33e3428ad97b663051ca310e1cf7f6a4b4d0d35dc0"
+        },
+        "splitkb_aurora_lily58.dtsi": {
+          "bytes": 2612,
+          "seal": "sha256:1445bcad82f5a7cbc9fc8e6032d74154db052deff8f76defd1a72cc3ff87e5ba"
+        },
+        "splitkb_aurora_lily58.keymap": {
+          "bytes": 4775,
+          "seal": "sha256:ea176b4f3cfc3fbda9ed2e33f424a42867d400a3a9d8a32c58c754cac3e31aec"
+        },
+        "splitkb_aurora_lily58.zmk.yml": {
+          "bytes": 289,
+          "seal": "sha256:a485e75eb3d31153b30f3573ade4354eff178632e55eaa3a5db4f77a8220e1db"
+        },
+        "splitkb_aurora_lily58_left.overlay": {
+          "bytes": 1054,
+          "seal": "sha256:06a1fa7d06fab2055470b405611ef8d9143095a54b28ab91e863223beb3ab98a"
+        },
+        "splitkb_aurora_lily58_right.overlay": {
+          "bytes": 1100,
+          "seal": "sha256:37f4ec3fb7647cbae9722188ab9e879a62917e3da6f5a7de85d3426375dff197"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/splitkb_aurora_lily58/splitkb_aurora_lily58.zmk.yml"
+      ],
+      "path": "app/boards/shields/splitkb_aurora_lily58",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z25fcce829d17ce088ee4": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "chalice.keymap": {
+          "bytes": 2721,
+          "seal": "sha256:087bf66c0da6d2bd4b3d02c466a75e7f376581ac1aa5b064e7811a3a131068f2"
+        },
+        "chalice.overlay": {
+          "bytes": 3044,
+          "seal": "sha256:a6c6627d7d387834a7953081ddc267a736deea7641ffad4623826dc2be6cf95c"
+        },
+        "chalice.zmk.yml": {
+          "bytes": 165,
+          "seal": "sha256:78460e1bd027f57f072359e12882b44c2255dc5d4947f883727508c539cbeca2"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/chalice/chalice.zmk.yml"
+      ],
+      "path": "app/boards/shields/chalice",
+      "phase": "dev",
+      "seen": false
+    },
+    "Z29305c8a749a0a11385c": {
+      "component": "sha256:14b1287d3d00fc290a74727010f791d41f3a3086ad8346fbcca4fd2442fb4bed",
+      "composite": true,
+      "files": {
+        "fourier.dtsi": {
+          "bytes": 1529,
+          "seal": "sha256:928c1247f8f2ab23050c46f2f10b7791f71c01927d08e5fa50749af7393fca88"
+        },
+        "fourier.keymap": {
+          "bytes": 4081,
+          "seal": "sha256:0740557badf4b5ff19b4d877cc7429a5c3c75fa16e71706e82747f91abe321b3"
+        },
+        "fourier.zmk.yml": {
+          "bytes": 190,
+          "seal": "sha256:dc52fc61e3ef47b4673315b0052e0ec1ba2ce4cdfdb0ef36adaaf09e494546f8"
+        },
+        "fourier_left.overlay": {
+          "bytes": 460,
+          "seal": "sha256:eb9c412f9e82aa02bee3b34538a15ff263bc46a2d3519e4d6a7ff08eb45ae51b"
+        },
+        "fourier_right.overlay": {
+          "bytes": 559,
+          "seal": "sha256:53504c12bf696ac123ec7667a40ce71615676ed6e007af36aa568239f4c33ff1"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/fourier/fourier.zmk.yml"
+      ],
+      "path": "app/boards/shields/fourier",
+      "phase": "second",
+      "seen": false
+    },
+    "Z2d7a3ba3c97836e993f7": {
+      "component": "sha256:a22fabe3c7ae30a24026b363ee66943c102c9add545ff1e33d87e24710f0fa36",
+      "composite": true,
+      "files": {
+        "leeloo.dtsi": {
+          "bytes": 112,
+          "seal": "sha256:65e1190bc6caafc4895a8508f691eac029124a086085ff4d0e7ed52e84c9e781"
+        },
+        "leeloo.keymap": {
+          "bytes": 3401,
+          "seal": "sha256:04fda3970eb9afc4b8e9bbc3e36ccc31d456394b9f8bf238e1e68b5f85478a5d"
+        },
+        "leeloo.zmk.yml": {
+          "bytes": 225,
+          "seal": "sha256:57dabe226ec960b75b8f942c97c19e2489266dbe9e7dc7edf82086d6322574c8"
+        },
+        "leeloo_common.dtsi": {
+          "bytes": 3104,
+          "seal": "sha256:bfb61c8391c5c6a9c6ca2c01caf71de92113d39bf6cc38e0264e6fee2c95fd75"
+        },
+        "leeloo_left.overlay": {
+          "bytes": 442,
+          "seal": "sha256:a12b997e6fca762e36d700c01f6eaa4341631e7d636e7ceffe0e8a225d2c75f9"
+        },
+        "leeloo_rev2.dtsi": {
+          "bytes": 112,
+          "seal": "sha256:65e1190bc6caafc4895a8508f691eac029124a086085ff4d0e7ed52e84c9e781"
+        },
+        "leeloo_rev2.keymap": {
+          "bytes": 3604,
+          "seal": "sha256:dad0dc7c495f3a3af324715df4b87487f8112db4d5af2f0a4943de6409278513"
+        },
+        "leeloo_rev2.zmk.yml": {
+          "bytes": 257,
+          "seal": "sha256:8dc248a20646b3c24c62cc4cc7ecfbb6314fab7e5d551509386ea0ac84df49dd"
+        },
+        "leeloo_rev2_left.overlay": {
+          "bytes": 447,
+          "seal": "sha256:7aa47c5ad5769b16e1f51e6c3f6c42d40b5fdf569c80ff9a3ca3bd50e7e6972a"
+        },
+        "leeloo_rev2_right.overlay": {
+          "bytes": 495,
+          "seal": "sha256:16717cb82fc40358d50146636ecaaa6e304abec95f3ae8b57a41fd2348cfc2e8"
+        },
+        "leeloo_right.overlay": {
+          "bytes": 490,
+          "seal": "sha256:5e84037209a181a91c0857d47f88e34f22d5d5c5c25c0b1737bc8e604e41d333"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/leeloo/leeloo.zmk.yml",
+        "app/boards/shields/leeloo/leeloo_rev2.zmk.yml"
+      ],
+      "path": "app/boards/shields/leeloo",
+      "phase": "first",
+      "seen": false
+    },
+    "Z2f7a7a7380d831691259": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "jorne-layouts.dtsi": {
+          "bytes": 4613,
+          "seal": "sha256:20ab5c0ce877d5ac464f69f6d2642681aa84bf3e87fcc0134898046179717811"
+        },
+        "jorne.dtsi": {
+          "bytes": 4073,
+          "seal": "sha256:4afc90a1bc944c594fc387e5055924d13361f3fd170fcce5e21cfbaeb616f380"
+        },
+        "jorne.keymap": {
+          "bytes": 5197,
+          "seal": "sha256:2f233c23d28ac7e3388786108562d029c36f0503bc66eeae7ac7ff3cc0bf76c3"
+        },
+        "jorne.zmk.yml": {
+          "bytes": 227,
+          "seal": "sha256:aa56494cf5fb5048f9d093cc6da5d69bcf5af64432f9e17946155e7efb827b48"
+        },
+        "jorne_left.overlay": {
+          "bytes": 404,
+          "seal": "sha256:2fe973206d0ab329e7c13fa41db41d840b238693df2cb6ece82b755b6c341953"
+        },
+        "jorne_right.overlay": {
+          "bytes": 545,
+          "seal": "sha256:91c2b974ebdd80baa6da4be633a8277adc09b8cc884886acb6f76ad2cd658b7e"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/jorne/jorne.zmk.yml"
+      ],
+      "path": "app/boards/shields/jorne",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z3246fbd52988750d07b1": {
+      "component": "sha256:104087ad8712df98d9d0fdb7aa2216f288306bfbe1eb84ec3e39d50f70da123c",
+      "composite": false,
+      "files": {
+        "reviung5.keymap": {
+          "bytes": 2952,
+          "seal": "sha256:503ff3932959a1f67d4641e06424147d3c15636a99b46784a1188dce1762f229"
+        },
+        "reviung5.overlay": {
+          "bytes": 1385,
+          "seal": "sha256:94ac479a95e7f897819af9685a0238a8e40d60179906712c235c3ad4a6c7146b"
+        },
+        "reviung5.zmk.yml": {
+          "bytes": 184,
+          "seal": "sha256:a2a5fd9970d7d2096cabbb9e4279e1222e678aa6b0b5e6b4c40badd92833f3f7"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/reviung5/reviung5.zmk.yml"
+      ],
+      "path": "app/boards/shields/reviung5",
+      "phase": "first",
+      "seen": false
+    },
+    "Z330759c3c5f63fe33943": {
+      "component": "sha256:22d4587b609159a439d34433a5a0743e52a13c15e4e749f96ca57f25b37fd2d9",
+      "composite": false,
+      "files": {
+        "naked60.keymap": {
+          "bytes": 8301,
+          "seal": "sha256:1b33b3686da63367db1a86d53050738ded409f33220c081f31d3a80a3589600a"
+        },
+        "naked60.overlay": {
+          "bytes": 1383,
+          "seal": "sha256:287abc854a6a204f8559aaccfe0de3162d7c0a9c30ed87c5fb8df0e2cec6529e"
+        },
+        "naked60.zmk.yml": {
+          "bytes": 142,
+          "seal": "sha256:44687773bcac5560b1153eabe5457be11e3f427eb986021dc15a9643860d2d9e"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/naked60/naked60.zmk.yml"
+      ],
+      "path": "app/boards/shields/naked60",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z330d73d964f95263c07d": {
+      "component": "sha256:b88b7030823d1ed597cdecd0ca7b903334a47f3af62b9c17e3e09d9415b0738b",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 947,
+          "seal": "sha256:ded785c94f401491fa8b7b7bcd0a4ee1bb66ae7e2439670d0971e55348ffaa9d"
+        },
+        "reviung53.keymap": {
+          "bytes": 7621,
+          "seal": "sha256:e254078801ac8d73c0af4c8468ccc39e2706ec5c71c804ba811d6d0c0d0c1476"
+        },
+        "reviung53.overlay": {
+          "bytes": 1923,
+          "seal": "sha256:0690867dc30ed2230e713ea94eab1223201d8de7b4e517529a4f9d5ee82997e2"
+        },
+        "reviung53.zmk.yml": {
+          "bytes": 175,
+          "seal": "sha256:b9aa7048ad555bcc2190569ba28415c1add1d2cb7f82f49b21452790e6c594cb"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/reviung53/reviung53.zmk.yml"
+      ],
+      "path": "app/boards/shields/reviung53",
+      "phase": "first",
+      "seen": false
+    },
+    "Z361b0ae38498e858b325": {
+      "component": "sha256:e96e36c838cf8d01e312ea17b2e6a2eb1cc86292929a2475ed975072e8415ae1",
+      "composite": true,
+      "files": {
+        "quefrency.dtsi": {
+          "bytes": 1314,
+          "seal": "sha256:a6e60de01393e57bee34301a4f0b0f5b909bcc0699eab23ca09118ac7ac10a0b"
+        },
+        "quefrency.keymap": {
+          "bytes": 3420,
+          "seal": "sha256:7e61b0a7023fa78e8c9e42b523e32ce153c2e2789e1e7be4077ce255174e5355"
+        },
+        "quefrency.zmk.yml": {
+          "bytes": 219,
+          "seal": "sha256:698d7becaab0aabca2dc04b78abc71b69a39abdae3a96072cba9006a0f1c9028"
+        },
+        "quefrency_left.overlay": {
+          "bytes": 1116,
+          "seal": "sha256:a3a7c6da4bb7de7086bedbb01f5532df01fd05fc5406313dfb15f0ee3250e111"
+        },
+        "quefrency_right.overlay": {
+          "bytes": 1257,
+          "seal": "sha256:0e4cbe1fa742330ad9e57c6debdeee8c4ef60ef08d4404f7da12a47b0f7ba05d"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/quefrency/quefrency.zmk.yml"
+      ],
+      "path": "app/boards/shields/quefrency",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z3abf5713d3612dd83646": {
+      "component": "sha256:728860c1842239de0e56e0c43e6ce1ba3653fdacb6b45d475fe2f6f609c22eff",
+      "composite": true,
+      "files": {
+        "zodiark.dtsi": {
+          "bytes": 3248,
+          "seal": "sha256:25ee048de3bc8f4b62fdf18d33fa7ada98f5ce18d3ab6870f207fe38eb3aaf16"
+        },
+        "zodiark.keymap": {
+          "bytes": 5312,
+          "seal": "sha256:97bdfe89ca759b5c5236df225ba7d8277f9fcc7591324de5adc394e527be4e35"
+        },
+        "zodiark.zmk.yml": {
+          "bytes": 250,
+          "seal": "sha256:efb49e30188d4829094705206e3565598381eab732d91abf1b5d630537e2a110"
+        },
+        "zodiark_left.overlay": {
+          "bytes": 490,
+          "seal": "sha256:f2d8cba7688a2dff6c619fc78954a958ac08c027b79bdacba98961109af61bb9"
+        },
+        "zodiark_right.overlay": {
+          "bytes": 538,
+          "seal": "sha256:194f13954fcc0acd56ad0b3384c2ed4e241749269abc2f2210c372d40b52677f"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/zodiark/zodiark.zmk.yml"
+      ],
+      "path": "app/boards/shields/zodiark",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z46b1f9e46b4edfa2d236": {
+      "component": "sha256:7de21d70a1c7f01eb3a50672d1b6d1c2696cc3570d54372909e135796ee78e7b",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 990,
+          "seal": "sha256:af8f2a4f368c277596b49e9be3d326d7ff995aa9513c72f524bcfd4e280869c3"
+        },
+        "murphpad-layout.dtsi": {
+          "bytes": 7804,
+          "seal": "sha256:740ad6677046a1b1e5defa3112bf3dea882314c55d05295cb3df4ab306750d22"
+        },
+        "murphpad.keymap": {
+          "bytes": 2624,
+          "seal": "sha256:282b286d04e74a761078bf69d6fbcf831f643f98cf2b3f2de8076ec843f7a6ea"
+        },
+        "murphpad.overlay": {
+          "bytes": 3963,
+          "seal": "sha256:84317590eb9d99d75053e94d55a5cd72c690efe3eeffe99b6fa14752c8c9d654"
+        },
+        "murphpad.zmk.yml": {
+          "bytes": 201,
+          "seal": "sha256:b58aa01a666c499bf96ae732237868b60dbf7148758082b2aedc08b017c8380d"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/murphpad/murphpad.zmk.yml"
+      ],
+      "path": "app/boards/shields/murphpad",
+      "phase": "first",
+      "seen": false
+    },
+    "Z4b80e840947c48a1a47d": {
+      "component": "sha256:e11392b737449df5eaadd7704b379d12b4e78b7ba25465a73cd97db8759895df",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:7c2212a4a26f5b922b8b34dc19b32ee79152650993c24157188098b4ce6cc85a"
+        },
+        "tg4x.keymap": {
+          "bytes": 2298,
+          "seal": "sha256:eca30959aaee132189e4f80d582b0abfa652e8acb258bf40cf371293d77810d5"
+        },
+        "tg4x.overlay": {
+          "bytes": 1873,
+          "seal": "sha256:6377e2ac830fbab811da13f2e4d9aca77c47bb57c745c860250193f7c8fdebde"
+        },
+        "tg4x.zmk.yml": {
+          "bytes": 131,
+          "seal": "sha256:d8d15d224efdf8466299adbf4fc1bcd4a27e8ffe286a7f95fc42364a90f6a84d"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/tg4x/tg4x.zmk.yml"
+      ],
+      "path": "app/boards/shields/tg4x",
+      "phase": "first",
+      "seen": false
+    },
+    "Z4ca090184b9f92e1e1f7": {
+      "component": "sha256:c0c64a65c9e45970a3bfb5c60e2a908d6d06a8074874131921ca8b30b5418d13",
+      "composite": true,
+      "files": {
+        "clog.dtsi": {
+          "bytes": 2020,
+          "seal": "sha256:acc2707e8c283a835f530e5a689a33ac4a760c33331fff81a6e22cb95f209cf8"
+        },
+        "clog.keymap": {
+          "bytes": 3736,
+          "seal": "sha256:711b1cf03104c3ecb0e0d3d5d5d75a2d22c468cbeadee32c3a5803a66061ad15"
+        },
+        "clog.zmk.yml": {
+          "bytes": 168,
+          "seal": "sha256:265be5a2f259ab59fab88da6f2f32559c180868fbd134b00684bc44d5ca51eb9"
+        },
+        "clog_left.overlay": {
+          "bytes": 107,
+          "seal": "sha256:ae439bb2c2a38f80aee58e1c69794c95ad1554f1a7e1082b9d4229eff9817574"
+        },
+        "clog_right.overlay": {
+          "bytes": 155,
+          "seal": "sha256:17f4373eddedc2a7551afaf845625b56d085696ca52a53b0045423534c947364"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/clog/clog.zmk.yml"
+      ],
+      "path": "app/boards/shields/clog",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z5221e082f55873244156": {
+      "component": "sha256:4868b47342498a24d1d7eccc40337297560dc6e44f3a0d9d59b8f0f2fd74161c",
+      "composite": false,
+      "files": {
+        "crbn.keymap": {
+          "bytes": 3213,
+          "seal": "sha256:b3324b5b807b387de9fae7c0397b647b6741e745ae288bd52f3cad82b2b52b74"
+        },
+        "crbn.overlay": {
+          "bytes": 2404,
+          "seal": "sha256:196b8b311751f15acb0d21e1f1978bf88707097d9dc3fccb9beadda974eac7f8"
+        },
+        "crbn.zmk.yml": {
+          "bytes": 183,
+          "seal": "sha256:41b4a2d56d7547c92f7fe0df7d5253c951cc7f6ce8512161bec6fc56b8c256a0"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/crbn/crbn.zmk.yml"
+      ],
+      "path": "app/boards/shields/crbn",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z54376bf92ec863e3aa60": {
+      "component": "sha256:1f758021c1780a51521da03813d07724446969711baf99b72f8235377fb28c81",
+      "composite": false,
+      "files": {
+        "bdn9-layouts.dtsi": {
+          "bytes": 918,
+          "seal": "sha256:fc8cfddf08b435cf7eed88bc9f69a5e77f3b5190ca2fe7e4d42a6917f879da4d"
+        },
+        "bdn9.keymap": {
+          "bytes": 930,
+          "seal": "sha256:8ab3ed12b26e60717d52d359c640a31bbd48b80b8c8d4981142490f234b6ba76"
+        },
+        "bdn9.zmk.yml": {
+          "bytes": 279,
+          "seal": "sha256:dd3d8996233f99991d6960678d2de63656dde727fd6789e68b699eea983d75be"
+        },
+        "bdn9_stm32f072xb_zmk.dts": {
+          "bytes": 3896,
+          "seal": "sha256:9e3934d79ab7ef65ebe61a126bf71282fe8319fbaea9d8c2fea1b5af1d7dad66"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/keebio/bdn9/bdn9.zmk.yml"
+      ],
+      "path": "app/boards/keebio/bdn9",
+      "phase": "first",
+      "seen": false
+    },
+    "Z5ff8a94b88c7d10a785a": {
+      "component": "sha256:13dc0f254f5c98fba49be3042f67ee2b33e872f35078a5f2518e19d1701743ec",
+      "composite": true,
+      "files": {
+        "leeloo_micro.dtsi": {
+          "bytes": 2706,
+          "seal": "sha256:939fbb7258df92114736ee58b1586df27a8e179712a0fe7934c73f691bdc15ed"
+        },
+        "leeloo_micro.keymap": {
+          "bytes": 5675,
+          "seal": "sha256:f62d0925bffa93168b4b1ece2b4dcbbd5a4f9423526f54ed986c7d810d582e01"
+        },
+        "leeloo_micro.zmk.yml": {
+          "bytes": 269,
+          "seal": "sha256:111731e29f86e5ad53883aa50b9f6ff9693b88c5a6a7b15cb747d2f0ba5d807f"
+        },
+        "leeloo_micro_left.overlay": {
+          "bytes": 405,
+          "seal": "sha256:6933428b5210b3da73a799d4c989a33d71cc876bb3cef28f3ae087325f4917b2"
+        },
+        "leeloo_micro_right.overlay": {
+          "bytes": 453,
+          "seal": "sha256:1ce088fe6db068a32d8b38805b0dc2b732b711e7e8f3888396e96536a9e648ea"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/leeloo_micro/leeloo_micro.zmk.yml"
+      ],
+      "path": "app/boards/shields/leeloo_micro",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z61af0699b87064d6541a": {
+      "component": "sha256:2753199472e57768a385b3cb27f3fd3b3a6e75ff483eec856a0d75d9b0f9203e",
+      "composite": false,
+      "files": {
+        "pancake.keymap": {
+          "bytes": 3423,
+          "seal": "sha256:4861ae1d42fe3e9862567f0463ee2696e0d79b8cf0578341e5fb18f1ad2afd5e"
+        },
+        "pancake.overlay": {
+          "bytes": 1164,
+          "seal": "sha256:aad85cffabdb90385421eda4370b9adb9fee9657e6a41d57d6260805d925b246"
+        },
+        "pancake.zmk.yml": {
+          "bytes": 186,
+          "seal": "sha256:ef96b5ab934dd7f81f7939f361bd40f6fabc93e55d95d893caac5e7ccc991e13"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/pancake/pancake.zmk.yml"
+      ],
+      "path": "app/boards/shields/pancake",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z6382f1de54ab1ca69cc8": {
+      "component": "sha256:7f16dadbb240969dbab17bf6108eec47fc7b14bf63b1621d889f2decbd5dac2a",
+      "composite": false,
+      "files": {
+        "boardsource3x4-layouts.dtsi": {
+          "bytes": 2625,
+          "seal": "sha256:4600dfbbafaf1e88ecd5c05c16aa34e3c2334bc6a805d028c7bbec4d1381e0bf"
+        },
+        "boardsource3x4.keymap": {
+          "bytes": 1224,
+          "seal": "sha256:ad632afa28b52856d1d05661f5cdb17a381502e1f265d24b5c7232aa964c7506"
+        },
+        "boardsource3x4.overlay": {
+          "bytes": 1644,
+          "seal": "sha256:bf99e8b0d8036f1760a7aff3b9954270d657e64f5c9f33c2b289bd6159d1405d"
+        },
+        "boardsource3x4.zmk.yml": {
+          "bytes": 192,
+          "seal": "sha256:cee291eaaf969dbd23fe88455c985da5cbff00b15ae02741e4bbb6de47589049"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/boardsource3x4/boardsource3x4.zmk.yml"
+      ],
+      "path": "app/boards/shields/boardsource3x4",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z67aecc586cbc6d49e675": {
+      "component": "sha256:91dd198ef05478ae5cdafdc85a43d6b2129c745bd67c14acc864ea6a260406c6",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:80888f77c88d470d8cb0bb0e7fd87f0b9e21b74a320a6b72df2eda41f6fde9aa"
+        },
+        "tidbit.keymap": {
+          "bytes": 1827,
+          "seal": "sha256:7ac61a236fde5cb1188978048b7084a9e2422df3c14932652c81133be66996f5"
+        },
+        "tidbit.overlay": {
+          "bytes": 3628,
+          "seal": "sha256:61d2bff7d1c86bf8d27e26428904ad505bb2426f126955470697c49be5ee3e4c"
+        },
+        "tidbit.zmk.yml": {
+          "bytes": 159,
+          "seal": "sha256:103e1033fca5138adff206e0e0e088c826b418c49f9b7b3cbdac2a6f318f48ca"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/tidbit/tidbit.zmk.yml"
+      ],
+      "path": "app/boards/shields/tidbit",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z71a4e0ff0bb99faa2fc8": {
+      "component": "sha256:ef24c13afe54451d646e4e06dc4041f1153fa7eb06b2423694fc59d309711762",
+      "composite": true,
+      "files": {
+        "corneish_zen.dtsi": {
+          "bytes": 3741,
+          "seal": "sha256:c57903dec2ed0dfbdfaa2deff898b97612938e447addb5ca885e639adc2f2578"
+        },
+        "corneish_zen.keymap": {
+          "bytes": 3177,
+          "seal": "sha256:c962f117156a9061058dc57f40200b58e719da0458d4df2a739d2c5c47121fc5"
+        },
+        "corneish_zen.zmk.yml": {
+          "bytes": 308,
+          "seal": "sha256:e274b0bba8e9ff4e9220f598c4858341feb7c6769d8fbed7420591485651d466"
+        },
+        "corneish_zen_left_nrf52840_zmk.dts": {
+          "bytes": 112,
+          "seal": "sha256:15b8d37880b76bc2c748746e730b9077ff44c60b699ada952ce9431819fcf1c0"
+        },
+        "corneish_zen_left_nrf52840_zmk_1_0_0.overlay": {
+          "bytes": 3045,
+          "seal": "sha256:672a6890dc623ed498452bb8f20416a995d639ba751687df21cd84639da9fd19"
+        },
+        "corneish_zen_left_nrf52840_zmk_2_0_0.overlay": {
+          "bytes": 2270,
+          "seal": "sha256:4596c6966f9d3bb8d5d90e898a19f3f838fa935518cd75d963268d2732e7a568"
+        },
+        "corneish_zen_right_nrf52840_zmk.dts": {
+          "bytes": 112,
+          "seal": "sha256:15b8d37880b76bc2c748746e730b9077ff44c60b699ada952ce9431819fcf1c0"
+        },
+        "corneish_zen_right_nrf52840_zmk_1_0_0.overlay": {
+          "bytes": 3150,
+          "seal": "sha256:6c5e886fb5bb0fe1fe8ea1e3068682d21f26c0d526eb7498eb8902ca28b7be59"
+        },
+        "corneish_zen_right_nrf52840_zmk_2_0_0.overlay": {
+          "bytes": 2370,
+          "seal": "sha256:8e7e1db6d2cee062cd416ba4900db747d66476078ef3ed8b45e0d626ccd696c9"
+        },
+        "custom_status_screen.h": {
+          "bytes": 153,
+          "seal": "sha256:72edc99cb7873af645f76aec9826c54ea2695d1e4522ef6cff3e39b50b88ec8b"
+        },
+        "widgets/battery_status.h": {
+          "bytes": 402,
+          "seal": "sha256:4f39f5717d4acb398e8523e31b379020da47f745fe931773673075818c445d29"
+        },
+        "widgets/layer_status.h": {
+          "bytes": 391,
+          "seal": "sha256:9dcce7fc833d6b9fd6c2269433c29dfa40a48f1cfb3d59d7575ed294fefbf7fe"
+        },
+        "widgets/output_status.h": {
+          "bytes": 396,
+          "seal": "sha256:b06b164f84d8cccd5643da7bba63f489a7a7048c4f8b8a6d8a728df810019c76"
+        },
+        "widgets/peripheral_status.h": {
+          "bytes": 454,
+          "seal": "sha256:63bc6b41dc7ce11529ef88df3e66c51c138836ed10fe5876e2b40669a273409a"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/lowprokb/corneish_zen/corneish_zen.zmk.yml"
+      ],
+      "path": "app/boards/lowprokb/corneish_zen",
+      "phase": "first",
+      "seen": false
+    },
+    "Z75022f52a40f7af9a5e6": {
+      "component": "sha256:bf0ad77a99751774c4adca04ef572956d32e208d26cb8f3379f6a1df23e18aa8",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 981,
+          "seal": "sha256:7af20ce67c0d138b119e055e84ff9c998376f31a09903bf2a2f22f31ec714577"
+        },
+        "nibble.keymap": {
+          "bytes": 2342,
+          "seal": "sha256:78c949683587f8bc4bfd2b8ffaba86934567620b73f48f844736daf0af3b3848"
+        },
+        "nibble.overlay": {
+          "bytes": 2426,
+          "seal": "sha256:b7bb631623ca28a15972b383a84b59887b12130740b47c71a35eea49cf8dc5de"
+        },
+        "nibble.zmk.yml": {
+          "bytes": 140,
+          "seal": "sha256:1bddccd6e5e0f9c5727f32fa7ba878cd5b2cc6ec71b70d421043bb00e2a2dd7e"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/nibble/nibble.zmk.yml"
+      ],
+      "path": "app/boards/shields/nibble",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z757dc8bafd16864c7958": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "elephant42.dtsi": {
+          "bytes": 1676,
+          "seal": "sha256:32848a5fdfe7c669248fe6ea1e3fa8408356ab7df3d6a4844b0de1db0a4f5d78"
+        },
+        "elephant42.keymap": {
+          "bytes": 2501,
+          "seal": "sha256:8bd60c1f109654b7be613d4ba358dbbb3aba93a01159d252ef1ca5c1e2772821"
+        },
+        "elephant42.zmk.yml": {
+          "bytes": 246,
+          "seal": "sha256:f82308a095dabd676b5eb8841d7b725084c9a53ee50fdf72524b9d00276fcc91"
+        },
+        "elephant42_left.overlay": {
+          "bytes": 408,
+          "seal": "sha256:8a163859fb2e748c9bd06b3cb36f44ce969cf89ec756da201c174c6758039384"
+        },
+        "elephant42_right.overlay": {
+          "bytes": 456,
+          "seal": "sha256:d98a6039fa545aefb06b9dc3236a3fc129eda165424a1e35e3babfeb9005aa33"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/elephant42/elephant42.zmk.yml"
+      ],
+      "path": "app/boards/shields/elephant42",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z7685f71a3675d9b97b56": {
+      "component": "sha256:d7da8ed55da3fc2f5ef8d15d3ac09032c5a05ce0abb2380e03e0735e55883dc7",
+      "composite": false,
+      "files": {
+        "planck.keymap": {
+          "bytes": 2501,
+          "seal": "sha256:1cac89fa42f7355e50db20a977db7666a6ae0f80edb1ff6df3afdc3858b92e68"
+        },
+        "planck.zmk.yml": {
+          "bytes": 213,
+          "seal": "sha256:5ce8ad9b749431a619f8c7dad917fb4660353c2053fb4ddfa0227316b0f69054"
+        },
+        "planck_stm32f303xc_zmk.dts": {
+          "bytes": 4747,
+          "seal": "sha256:f034cf3df90a615b7e0fcb1a221a9a60744652c10ce19f1e0ce19cbbc3d4be5d"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/olkb/planck/planck.zmk.yml"
+      ],
+      "path": "app/boards/olkb/planck",
+      "phase": "second",
+      "seen": false
+    },
+    "Z77dc5c88729017aa0b36": {
+      "component": "sha256:258d97bfbdb90933c748ae728a4ba418b53fec2aece0ee4537c1489b7f13705d",
+      "composite": true,
+      "files": {
+        "a_dux-layouts.dtsi": {
+          "bytes": 2857,
+          "seal": "sha256:ca567dbc66bdf609f30aaf5a677db4e79300327b12e3abb81adbd6687f901f68"
+        },
+        "a_dux.dtsi": {
+          "bytes": 2072,
+          "seal": "sha256:d010c368101a4cba734d08f9870dab25b4510e5dcf2e9da434bda43c76d6a331"
+        },
+        "a_dux.keymap": {
+          "bytes": 827,
+          "seal": "sha256:43b15f94c1adc4b4a14462e404a2109f738c56d5d8a5c186c8169e5afdd44ead"
+        },
+        "a_dux.zmk.yml": {
+          "bytes": 208,
+          "seal": "sha256:bf0c8504536c1bd59a39e2a305ca69a80929848861f36d6a4fe79326b09bec06"
+        },
+        "a_dux_left.overlay": {
+          "bytes": 108,
+          "seal": "sha256:932916b13656c88d76c503e3c7431e9dcbdf5d31773056b44c1ea85ffa50013d"
+        },
+        "a_dux_right.overlay": {
+          "bytes": 156,
+          "seal": "sha256:42a53c76630482b7916a9b73ba4c632f38eaf82ef29e616398d36d575ac5c970"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/a_dux/a_dux.zmk.yml"
+      ],
+      "path": "app/boards/shields/a_dux",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z7c3f981d2b4bec88c934": {
+      "component": "sha256:2876b09c3dad715826ac0a1b7a870df0ca9ad1e235caa1632ebbfd701b2b4528",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 977,
+          "seal": "sha256:7c71f2669e4066a3074a34e6910db72b14a4205f705ac17d132514d554e3dc21"
+        },
+        "splitkb_aurora_helix.dtsi": {
+          "bytes": 2637,
+          "seal": "sha256:9249bfd90529ab2d314ffdaa05b4b172ee2358e85e3bdcc08a62383d642ffc69"
+        },
+        "splitkb_aurora_helix.keymap": {
+          "bytes": 9020,
+          "seal": "sha256:52dc59ac0206dc330598e5b125e70b5e3320447e6966e3d83d25295d3dece891"
+        },
+        "splitkb_aurora_helix.zmk.yml": {
+          "bytes": 311,
+          "seal": "sha256:56a43c801e348f64032e2b5fc0e6ced3b2bb4783ee0c5e4a5e6a0a7eda085536"
+        },
+        "splitkb_aurora_helix_left.overlay": {
+          "bytes": 1022,
+          "seal": "sha256:6ee1022cf238e49f78f20bcc55f0d67c71ab5fefa5de231a03605ce58ccef697"
+        },
+        "splitkb_aurora_helix_right.overlay": {
+          "bytes": 1127,
+          "seal": "sha256:2783c9383a675f388c6d75215a0f25a5f0a141dd34aca2af319b989add9bd99c"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/splitkb_aurora_helix/splitkb_aurora_helix.zmk.yml"
+      ],
+      "path": "app/boards/shields/splitkb_aurora_helix",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z81bcbf907a4882792c3f": {
+      "component": "sha256:7832d1cbf9973bad7277df65f9c1702a453a20b9c5205b5f00e881d85cdc50ff",
+      "composite": true,
+      "files": {
+        "iris.dtsi": {
+          "bytes": 1955,
+          "seal": "sha256:671f0c257c5ef2cc29c21ffc88f7fe396a3cadc0af6442a4d41fd68bc838fbf6"
+        },
+        "iris.keymap": {
+          "bytes": 4378,
+          "seal": "sha256:6a78c3be75e9e580926c8272af2e5ee07951d31c2b0eb66e757a5d94a5acc773"
+        },
+        "iris.zmk.yml": {
+          "bytes": 243,
+          "seal": "sha256:6ec602a87fc1c45bde7f5d13478c3cc1659b2213a072b056e12ddb444dd77bc2"
+        },
+        "iris_left.overlay": {
+          "bytes": 408,
+          "seal": "sha256:f7315fc09d9603d529c43a6ff5c48931e0c84281cf3ba3db7c09274d94d1c62e"
+        },
+        "iris_right.overlay": {
+          "bytes": 455,
+          "seal": "sha256:e1d782f0bf64c44e6cb41dec966f26c7d33dc721687f6b666b897cb6aa828f73"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/iris/iris.zmk.yml"
+      ],
+      "path": "app/boards/shields/iris",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z8293b0d2b7ae6ce3a9a9": {
+      "component": "sha256:5fc88ff486bc6bdaf6fcb641af3843f0ffff8a388e279a1c8130ca814d1da7a5",
+      "composite": true,
+      "files": {
+        "waterfowl.dtsi": {
+          "bytes": 3507,
+          "seal": "sha256:3daf1bde34cdbe38cbee9bed0fb6dd0a10870aba302f46e3d699bcd672d52b40"
+        },
+        "waterfowl.keymap": {
+          "bytes": 7624,
+          "seal": "sha256:57590af07d3a446d25139e24de2e8cd303dd216974e3e55a149c0edf7843e0e5"
+        },
+        "waterfowl.zmk.yml": {
+          "bytes": 227,
+          "seal": "sha256:5bcea59f907acfa5e0954185b0feeee52445e1abacf8210b75dc111697c6389a"
+        },
+        "waterfowl_left.overlay": {
+          "bytes": 459,
+          "seal": "sha256:721c4cfad0d1d6e81bd83ab73f9e3532a6cb48663c79a1fda82a08c8a367ef9c"
+        },
+        "waterfowl_right.overlay": {
+          "bytes": 508,
+          "seal": "sha256:16757b4f89eebb07300dcfa5142730927eae4c0079341e548f827b3bbf110b6e"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/waterfowl/waterfowl.zmk.yml"
+      ],
+      "path": "app/boards/shields/waterfowl",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z860a65bceafd5235e722": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "corne.dtsi": {
+          "bytes": 3076,
+          "seal": "sha256:f6d8138b708f870f4b61688f41a0a3b99fda11bd11a284508e60e66349950df4"
+        },
+        "corne.keymap": {
+          "bytes": 3268,
+          "seal": "sha256:5467ed0a7d38c815aeae0e97fdab2c62043c65aba29d63569986afcdb5d71937"
+        },
+        "corne.zmk.yml": {
+          "bytes": 230,
+          "seal": "sha256:f3b570bcd0826c581563d00067573781e44c146d81178f57b3bec9b8d6ec9fe4"
+        },
+        "corne_left.overlay": {
+          "bytes": 397,
+          "seal": "sha256:a595c7c87e7d107b2947cad14d6c81924134571d217d8491b9e868d2a4ca0b0f"
+        },
+        "corne_right.overlay": {
+          "bytes": 495,
+          "seal": "sha256:bf87863720a03a1aae6d211e912fdaa0b51617eb624d7f2ef8e92d5a05ece11a"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/corne/corne.zmk.yml"
+      ],
+      "path": "app/boards/shields/corne",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z868a02fb8bfa7b939998": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "romac_plus.dtsi": {
+          "bytes": 1407,
+          "seal": "sha256:26f4186184bb68888f805fc586510208dc4ef7ac2f35e6d3ad8f77c71984c1fb"
+        },
+        "romac_plus.keymap": {
+          "bytes": 1189,
+          "seal": "sha256:b245b0923cc55e917feeebb8c0504a7bd22551c69c46a353939ca0e80d7c1810"
+        },
+        "romac_plus.overlay": {
+          "bytes": 520,
+          "seal": "sha256:c8df5d0374bb2830dc4b8bc7998a8f0f83e9e9ac961da1ef0774f4f4d8aae2d1"
+        },
+        "romac_plus.zmk.yml": {
+          "bytes": 157,
+          "seal": "sha256:b9f1e568ae8a32b8a3c0ba7807ec0682205a9e7f21204dacfb3a89b2347d265b"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/romac_plus/romac_plus.zmk.yml"
+      ],
+      "path": "app/boards/shields/romac_plus",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z87791f5b9302d79a74b5": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "splitkb_aurora_corne.dtsi": {
+          "bytes": 3192,
+          "seal": "sha256:8719b3e111dbb143859d18e9906a857de1e8933e92523aa8c41c5dfe139e625e"
+        },
+        "splitkb_aurora_corne.keymap": {
+          "bytes": 3268,
+          "seal": "sha256:5467ed0a7d38c815aeae0e97fdab2c62043c65aba29d63569986afcdb5d71937"
+        },
+        "splitkb_aurora_corne.zmk.yml": {
+          "bytes": 284,
+          "seal": "sha256:14dfc5d009962c71ad990be4419e75edbed7ef2d398a1ad043370a8f0a4d7519"
+        },
+        "splitkb_aurora_corne_left.overlay": {
+          "bytes": 964,
+          "seal": "sha256:61207e881fa45f12a31b9720b02eb7a54765bdab8017d10830e6d0a6d1f1d998"
+        },
+        "splitkb_aurora_corne_right.overlay": {
+          "bytes": 1059,
+          "seal": "sha256:09ee3840fdc81348ef22c2415f117007556fc67ef2952ccc9bf76b293a42d6de"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/splitkb_aurora_corne/splitkb_aurora_corne.zmk.yml"
+      ],
+      "path": "app/boards/shields/splitkb_aurora_corne",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z8fc0fe8f175c88b88caf": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "splitkb_aurora_sweep.dtsi": {
+          "bytes": 1993,
+          "seal": "sha256:3fd8e47067f5fbae597101ee5576c402b9665d2f3f8d30707922e7474f30d690"
+        },
+        "splitkb_aurora_sweep.keymap": {
+          "bytes": 3294,
+          "seal": "sha256:1f33d06edfbc25522d8f195c741248b2234561a04b3cfae5c4bac189c527120e"
+        },
+        "splitkb_aurora_sweep.zmk.yml": {
+          "bytes": 284,
+          "seal": "sha256:d0105528656b8805954d1fb8455491dc6e709ee0e11403b96d0bc4ad837e5f58"
+        },
+        "splitkb_aurora_sweep_left.overlay": {
+          "bytes": 1156,
+          "seal": "sha256:cc5ab254e29dec647a13d3a17b8f9094a6d1a440bf47af24cf07a364b36010c7"
+        },
+        "splitkb_aurora_sweep_right.overlay": {
+          "bytes": 1204,
+          "seal": "sha256:5cf7e3d7133152742a85d02c26e06facff3667fc7755ff3372b080215cb9b1c6"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/splitkb_aurora_sweep/splitkb_aurora_sweep.zmk.yml"
+      ],
+      "path": "app/boards/shields/splitkb_aurora_sweep",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z991fa1cb7ce53b3f4063": {
+      "component": "sha256:3496564fcd3734933a919450331d2a4195f267789c3a372476b5fc41287c2908",
+      "composite": false,
+      "files": {
+        "bt60.zmk.yml": {
+          "bytes": 230,
+          "seal": "sha256:43b2037cac56b8428cbf8b7f4d04e0a45f94c2ee0f8fca5591cbb26403081fa8"
+        },
+        "bt60_1_0_0.dtsi": {
+          "bytes": 806,
+          "seal": "sha256:59617c9566348a84b9fafda09de10c788779665678944406bb82f0e3072e37de"
+        },
+        "bt60_1_0_0.keymap": {
+          "bytes": 11661,
+          "seal": "sha256:5b4215b8df29c0b5b4addabd53c66ddebefa9a10926540257f9747d2a3e679f8"
+        },
+        "bt60_2_0_0.keymap": {
+          "bytes": 12571,
+          "seal": "sha256:fbaf67849cd9a9b0598a485626feeca5f72a3072a4ff65bbe85909bacf46cb62"
+        },
+        "bt60_hs.keymap": {
+          "bytes": 2483,
+          "seal": "sha256:e329531f75438883f70e68743a4ffd05f046ce1e841c3e9148922354a33c4c6f"
+        },
+        "bt60_hs.zmk.yml": {
+          "bytes": 176,
+          "seal": "sha256:bc6aa039f167cf9b9bb7df933a652fc08cb33c4234649ae8dfcf27ca01d5ab3c"
+        },
+        "bt60_hs_nrf52840_zmk.dts": {
+          "bytes": 2292,
+          "seal": "sha256:0afd518f27ea705a623eb44e1aa0bbc01ae271a1df78d7f2e23d5799d95f0b5f"
+        },
+        "bt60_nrf52840_zmk.dts": {
+          "bytes": 1542,
+          "seal": "sha256:1d6e2958cbb4560692983577c20f8f20512fb5affce5bbcf083000f1c9526583"
+        },
+        "bt60_nrf52840_zmk_1_0_0.overlay": {
+          "bytes": 5082,
+          "seal": "sha256:608a5892e11f77375a06037cf51a1155bb1e0fbd966dbadbcedd7b497c55ad79"
+        },
+        "bt60_nrf52840_zmk_2_0_0.overlay": {
+          "bytes": 3700,
+          "seal": "sha256:eb625fa27295e79967050b77d127b9c2260f1a8c0ba6c5c8eb93adbbc897fb13"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/polarityworks/bt60/bt60.zmk.yml",
+        "app/boards/polarityworks/bt60/bt60_hs.zmk.yml"
+      ],
+      "path": "app/boards/polarityworks/bt60",
+      "phase": "second",
+      "seen": false
+    },
+    "Z9dc9c2882db607ddc147": {
+      "component": "sha256:455055c09586087f5cf5e2041df0af323673cf9fc299e32ca7ef9c622b7e88f5",
+      "composite": false,
+      "files": {
+        "osprette.keymap": {
+          "bytes": 3736,
+          "seal": "sha256:68550a425c74eb3e133f1c3f8ee429b54427124440f33a950d54e793bedc772e"
+        },
+        "osprette.overlay": {
+          "bytes": 1779,
+          "seal": "sha256:ef76c610aff3128e1ff3018f0ba370a3d9e8186b890907cc1ac3f52c05d3dc63"
+        },
+        "osprette.zmk.yml": {
+          "bytes": 142,
+          "seal": "sha256:49800523a1c566dbcf9972ba8a198db7fc53d588d1d94b7106d6de64e6f31d7c"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/osprette/osprette.zmk.yml"
+      ],
+      "path": "app/boards/shields/osprette",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z9f1d0901c760d6fbb370": {
+      "component": "sha256:b4a569e30855a035a8b73edfea218a35051c9e215d1268ae3712256109efc23f",
+      "composite": true,
+      "files": {
+        "bfo9000.dtsi": {
+          "bytes": 1926,
+          "seal": "sha256:e73138b6facf6c04cdc4886f36c5d2c3a1540cdb7d12511122c12c024fde5882"
+        },
+        "bfo9000.keymap": {
+          "bytes": 4683,
+          "seal": "sha256:58aee91134661662ee62dd322456f68aa57030c1fe947041735d8589a3d8d754"
+        },
+        "bfo9000.zmk.yml": {
+          "bytes": 232,
+          "seal": "sha256:6f677a8192176c9fba4df4f4eaf00da784af5da40dfd9333f80d1643430b6c35"
+        },
+        "bfo9000_left.overlay": {
+          "bytes": 536,
+          "seal": "sha256:60486e13f4d9c5568b62fb975d3a3e9b8de51293709ac488852071301f8f9a15"
+        },
+        "bfo9000_right.overlay": {
+          "bytes": 583,
+          "seal": "sha256:9737620d607d0b05d0fb430f2471758c528777bc04ac3564e8bb00201ced3bf3"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/bfo9000/bfo9000.zmk.yml"
+      ],
+      "path": "app/boards/shields/bfo9000",
+      "phase": "dev",
+      "seen": true
+    },
+    "Z9fabb7384c02a9543b03": {
+      "component": "sha256:f38eb7ae81d9490e9bb38bdc3276bd1767e0e94a2d1e15fdb4ca1a07c8b2f5e7",
+      "composite": false,
+      "files": {
+        "nice60-pinctrl.dtsi": {
+          "bytes": 360,
+          "seal": "sha256:d45d508d6d2dcc1f3978ac64242c551158dfddad5794e76483620f08e302c5f4"
+        },
+        "nice60.keymap": {
+          "bytes": 3181,
+          "seal": "sha256:cbfd5a3cf5f7ff8dd97618f5500d33d722eed6b36604eeb54c65fe7bf565fbe6"
+        },
+        "nice60.zmk.yml": {
+          "bytes": 177,
+          "seal": "sha256:10212b747c55a47e09b4dc340b1da8105b8cd23cd09d28782d1d7e0b42349a2b"
+        },
+        "nice60_nrf52840_zmk.dts": {
+          "bytes": 4878,
+          "seal": "sha256:032174db215915d01c34d481528a076347c75f740d6038b2a8b9d0b56d7bd66a"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/nicekeyboards/nice60/nice60.zmk.yml"
+      ],
+      "path": "app/boards/nicekeyboards/nice60",
+      "phase": "first",
+      "seen": false
+    },
+    "Za3ded51796396f9214ad": {
+      "component": "sha256:9c395d0b7e3d6c93ed63ab5166781a2a6c030c56c87a655ce712ecf5c60ad29f",
+      "composite": false,
+      "files": {
+        "knob_goblin.keymap": {
+          "bytes": 1321,
+          "seal": "sha256:d876170059502c27708b39bb3edd9a5d426a5fa53714cbee7414eb8b6317a20e"
+        },
+        "knob_goblin.overlay": {
+          "bytes": 2084,
+          "seal": "sha256:fd4989ae9328fbad2acbf90f56559084771d119faa45962c6e141cf1a73a73f1"
+        },
+        "knob_goblin.zmk.yml": {
+          "bytes": 179,
+          "seal": "sha256:e05406185966823abcaddb4ace671bae82cd32e8ac65066c610e18d5b82ba535"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/knob_goblin/knob_goblin.zmk.yml"
+      ],
+      "path": "app/boards/shields/knob_goblin",
+      "phase": "dev",
+      "seen": true
+    },
+    "Za7bdf31e92ea56b07b49": {
+      "component": "sha256:f2e335557d734efe827136c99235316abc2e9113f7da80ed155ec09e1425fa96",
+      "composite": false,
+      "files": {
+        "reviung34-layouts.dtsi": {
+          "bytes": 6116,
+          "seal": "sha256:805d117cf9ac437d1360323870e196a91bcf5774f6cfff0e1278db6db65bffe6"
+        },
+        "reviung34.keymap": {
+          "bytes": 3022,
+          "seal": "sha256:d4ad92ad6b48dc8e71a82ab1271668f211a7d58463ec2ced3322f1c43b5d5461"
+        },
+        "reviung34.overlay": {
+          "bytes": 2234,
+          "seal": "sha256:00dae67f2ca931ea694d2215905d638cea42abe1bfa044b512b581d0233ed735"
+        },
+        "reviung34.zmk.yml": {
+          "bytes": 175,
+          "seal": "sha256:af1eb676e60e13a970fec3258c2a03b311d50cfdb911931902d2cd85c9d6a048"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/reviung34/reviung34.zmk.yml"
+      ],
+      "path": "app/boards/shields/reviung34",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zabd45a7d6a9628842d73": {
+      "component": "sha256:c2158b5c40c8396c3e3378d944447ca97ac824362120ee5f5e5540dc9a257793",
+      "composite": false,
+      "files": {
+        "boardsource5x12.keymap": {
+          "bytes": 7713,
+          "seal": "sha256:774a47959de2ff05bf762c561c1d785e3759549f52e4f7eb0354cf760c8919cd"
+        },
+        "boardsource5x12.overlay": {
+          "bytes": 2187,
+          "seal": "sha256:3218c573a9397b74e9ef8123dd0c1b360ca150e1c7592da5965339b64db3ec6c"
+        },
+        "boardsource5x12.zmk.yml": {
+          "bytes": 185,
+          "seal": "sha256:63ab15fdd00483eee1e272252a8b033b1386a7f95b249f5c22be589b385773e7"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/boardsource5x12/boardsource5x12.zmk.yml"
+      ],
+      "path": "app/boards/shields/boardsource5x12",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zae79d8e34e3ef89abb10": {
+      "component": "sha256:5337d334d58469e65482dd11dfd3b406a3228b82744857e2d73949aeb4de6a0c",
+      "composite": true,
+      "files": {
+        "cradio.dtsi": {
+          "bytes": 1984,
+          "seal": "sha256:a2aebb00f81b70ba0cdd4afe4447bea61f7c26ae6f3274a913ccf41f60dc6fe8"
+        },
+        "cradio.keymap": {
+          "bytes": 11361,
+          "seal": "sha256:6c6e43e4b2f05e7935f080510586f715229dd374c12c593d32ad592c3e44cbd3"
+        },
+        "cradio.zmk.yml": {
+          "bytes": 221,
+          "seal": "sha256:4f3df3f3bc1649352d584975c6cd52fd3fdb66d1b6f0a8a97476d2f4f6fe6f3e"
+        },
+        "cradio_left.overlay": {
+          "bytes": 109,
+          "seal": "sha256:35f373dbb334a4e3b4cb8cff46528b25a408dafadfb18e6e10c3031adbe3c295"
+        },
+        "cradio_right.overlay": {
+          "bytes": 157,
+          "seal": "sha256:859b4be4ad23b56984af4b642855b72877fbb10f775f7bfa0672a9c4c1a91760"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/cradio/cradio.zmk.yml"
+      ],
+      "path": "app/boards/shields/cradio",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zaf1fa397af80e976ef81": {
+      "component": "sha256:e6787ecd3f36725eaeb8588e33ed55f33bc16e204dab767b31e4390afac3509a",
+      "composite": true,
+      "files": {
+        "jian.dtsi": {
+          "bytes": 3729,
+          "seal": "sha256:b34bee089bc67cae0b7225d0d845a5514febb6c2044487f7fdfdab43ba14b40c"
+        },
+        "jian.keymap": {
+          "bytes": 5197,
+          "seal": "sha256:2f233c23d28ac7e3388786108562d029c36f0503bc66eeae7ac7ff3cc0bf76c3"
+        },
+        "jian.zmk.yml": {
+          "bytes": 180,
+          "seal": "sha256:f82ded1cdd2bb77ab01df8fb64a6b0b11e7fb470a1dadd0725ca0aa3c846be41"
+        },
+        "jian_left.overlay": {
+          "bytes": 403,
+          "seal": "sha256:2128b01aa025ea842a97a447525b7d3b1fd269eb229cf2e823c7c761db3f8ad1"
+        },
+        "jian_right.overlay": {
+          "bytes": 546,
+          "seal": "sha256:8edbc6c05dfb95ec32925b56aad4351c3ce70aac2fba7e7c57a2892260c724bf"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/jian/jian.zmk.yml"
+      ],
+      "path": "app/boards/shields/jian",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zbf2e13cf36ee59dfac22": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "boards/nrfmicro_nrf52840_flipped_zmk_1_1_0.overlay": {
+          "bytes": 979,
+          "seal": "sha256:b8f1794c5de4a4bfc650f376f58f6a7e7260624ff26c834f5a8de98c93aa0bbd"
+        },
+        "boards/nrfmicro_nrf52840_zmk_1_1_0.overlay": {
+          "bytes": 979,
+          "seal": "sha256:b8f1794c5de4a4bfc650f376f58f6a7e7260624ff26c834f5a8de98c93aa0bbd"
+        },
+        "boards/nrfmicro_nrf52840_zmk_1_3_0.overlay": {
+          "bytes": 979,
+          "seal": "sha256:b8f1794c5de4a4bfc650f376f58f6a7e7260624ff26c834f5a8de98c93aa0bbd"
+        },
+        "kyria-layouts.dtsi": {
+          "bytes": 8346,
+          "seal": "sha256:48f778ce93c57b2b1a68a5bc95bc886a10b101594faf1a85ce0bb39562a53321"
+        },
+        "kyria.dtsi": {
+          "bytes": 3027,
+          "seal": "sha256:2c82055ea39fa5ab7a77c38e18946cec5fbf9c57554e7111d7cc4d0f7569e010"
+        },
+        "kyria.keymap": {
+          "bytes": 2953,
+          "seal": "sha256:d1b5f62cd0e0e450666f670367dae2941129168cb14e8be253c0aeff67ec58c2"
+        },
+        "kyria.zmk.yml": {
+          "bytes": 251,
+          "seal": "sha256:c073665c367bdd28e3a3d5e6b3c45528e2f71a97667a1f2328cd8f097a8362df"
+        },
+        "kyria_common.dtsi": {
+          "bytes": 1240,
+          "seal": "sha256:5e9fe0c220de569bc1a059fdacd30333bca940d91deeeb2a0dbe980d662a7364"
+        },
+        "kyria_left.overlay": {
+          "bytes": 524,
+          "seal": "sha256:d28e50f49738b4269f541eeb1ffaae50e9448d6d38e9046d9eba280765954074"
+        },
+        "kyria_rev2.dtsi": {
+          "bytes": 2749,
+          "seal": "sha256:24634bc6ed84e4d196b67436f37acd82f9004136053c818fa8b12873452073b1"
+        },
+        "kyria_rev2.keymap": {
+          "bytes": 2953,
+          "seal": "sha256:d1b5f62cd0e0e450666f670367dae2941129168cb14e8be253c0aeff67ec58c2"
+        },
+        "kyria_rev2.zmk.yml": {
+          "bytes": 260,
+          "seal": "sha256:2c1a1394f4fcad80574a6c66890f3a34bb44d1cff3e82d036022950503477b4a"
+        },
+        "kyria_rev2_left.overlay": {
+          "bytes": 802,
+          "seal": "sha256:f79de41184427e600b9832e61d96a2a81d3643bc40be8630428f7c1e097bc015"
+        },
+        "kyria_rev2_right.overlay": {
+          "bytes": 901,
+          "seal": "sha256:435b1dda18d29cee1085b32f622403b25f8772fc16831feba4b2d3d32f61062c"
+        },
+        "kyria_rev3.dtsi": {
+          "bytes": 1730,
+          "seal": "sha256:95e4ddcc46e63eaf9d222d2e64cb80398362140648027dd686331d2ea55d2c78"
+        },
+        "kyria_rev3.keymap": {
+          "bytes": 3378,
+          "seal": "sha256:f6d0c116d183745479ff03a146c1e3d9ec8346d9ddfca22b41bd28971e677daf"
+        },
+        "kyria_rev3.zmk.yml": {
+          "bytes": 271,
+          "seal": "sha256:b59a88f1d243df8dfbcf4b68ff597ebdc7e53bac9fb3cb1d5173e77c49b7626a"
+        },
+        "kyria_rev3_left.overlay": {
+          "bytes": 708,
+          "seal": "sha256:3ef1d3dab6cd19a9efe7697bbd5cc9871faf28c8f2eb305cec35054dd7ab9e78"
+        },
+        "kyria_rev3_right.overlay": {
+          "bytes": 761,
+          "seal": "sha256:ecd758c624b41a3215069cedec2780da895a83a2cce63efdfb56d3ed7172ef9f"
+        },
+        "kyria_right.overlay": {
+          "bytes": 624,
+          "seal": "sha256:bfe6f9878cedae9eb31e0938558eae2e302b69cee275f8671e0c49364598d09a"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/kyria/kyria.zmk.yml",
+        "app/boards/shields/kyria/kyria_rev2.zmk.yml",
+        "app/boards/shields/kyria/kyria_rev3.zmk.yml"
+      ],
+      "path": "app/boards/shields/kyria",
+      "phase": "dev",
+      "seen": false
+    },
+    "Zbf32ed20bec85c800d4a": {
+      "component": "sha256:4b5037271e11070f5e4270db16b7906f60d7278468a419c03fe0c604648bd3b0",
+      "composite": false,
+      "files": {
+        "tofu65.keymap": {
+          "bytes": 5680,
+          "seal": "sha256:aa4dae8d4acc28937149b5a2ef0dfb53c7a1ee462be7211dcaf1180bc1a29d31"
+        },
+        "tofu65.zmk.yml": {
+          "bytes": 184,
+          "seal": "sha256:4e10803944a336491e9e4d4717a6ebc6303530931e933fbe753f93c1b41959e2"
+        },
+        "tofu65_rp2040_zmk.dts": {
+          "bytes": 4332,
+          "seal": "sha256:14550c246e1b1719a56c70fcf11fd288aecb664bb28918796cec5a73af6273dd"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/kbdfans/tofu65/tofu65.zmk.yml"
+      ],
+      "path": "app/boards/kbdfans/tofu65",
+      "phase": "second",
+      "seen": false
+    },
+    "Zc2037c5961fcfd61afd2": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "redox-layouts.dtsi": {
+          "bytes": 5531,
+          "seal": "sha256:acd40c73d2a0e2d11e7cfb6a0e8af01c50e31355542152f2c0a8cc29db43f8e6"
+        },
+        "redox.dtsi": {
+          "bytes": 2273,
+          "seal": "sha256:753e5c1fc44d42542b649e00e9892bf542acd7357c4bcc5fcde8c4b2f6651881"
+        },
+        "redox.keymap": {
+          "bytes": 7058,
+          "seal": "sha256:da0256c2fca49c546a0c0a55e653a5aa24fe520ff13097eb3881efee1fde31a3"
+        },
+        "redox.zmk.yml": {
+          "bytes": 196,
+          "seal": "sha256:d0b368373cdeeca563c55a4f52a1f4ae15ad71c0cd7e107c74d62fb066d9bf14"
+        },
+        "redox_left.overlay": {
+          "bytes": 447,
+          "seal": "sha256:1d38cf151aff4b2c26e5828eb5c0d5c54e2a1aadf5c864e819b49f47b422f89a"
+        },
+        "redox_right.overlay": {
+          "bytes": 494,
+          "seal": "sha256:608517e66ea426e177ef0e548c95929b66c21fb82cdcc039d042508ef5bf8774"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/redox/redox.zmk.yml"
+      ],
+      "path": "app/boards/shields/redox",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zc2f3e6544b4a783d886b": {
+      "component": "sha256:a597eb1437f0b838376ca4e63d21bf74fe7d1684a4e4beb4309797f7a6c07a43",
+      "composite": false,
+      "files": {
+        "m60.keymap": {
+          "bytes": 2470,
+          "seal": "sha256:208d53018347eb45f2ea84d79f7312a4708b3f44d22cf0a423937e0dee43ece3"
+        },
+        "m60.overlay": {
+          "bytes": 2678,
+          "seal": "sha256:e93aeb617a4e531fb20d3e216e56f6159946a5403aba5f674e6d07e6ae7bbc2e"
+        },
+        "m60.zmk.yml": {
+          "bytes": 182,
+          "seal": "sha256:5866556e0528570e7ef4120f00a751420560ec9bef3dcf763f516aebd09ba476"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/m60/m60.zmk.yml"
+      ],
+      "path": "app/boards/shields/m60",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zc56ea551eedc0d921275": {
+      "component": "sha256:298a0854f325742215016d843a59c2b6d04c977937763b54279af114c3c1efcd",
+      "composite": false,
+      "files": {
+        "s40nc.keymap": {
+          "bytes": 2897,
+          "seal": "sha256:1efa79db4375cf3f420b07ff04ca0a6d30e0267f4288a8a49005068ff572e3dd"
+        },
+        "s40nc.zmk.yml": {
+          "bytes": 136,
+          "seal": "sha256:5fcaf63d2f577ed9e5144a4f9e98d6d8bfa4546aeb647e0369a8a0ab03a627c7"
+        },
+        "s40nc_nrf52840_zmk.dts": {
+          "bytes": 3506,
+          "seal": "sha256:c26058db7e8e028e59605d0eb7e6f990dd76a65becbe94473ba8aa62bd720b89"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/mechwild/s40nc/s40nc.zmk.yml"
+      ],
+      "path": "app/boards/mechwild/s40nc",
+      "phase": "second",
+      "seen": false
+    },
+    "Zd34d9faf6d7677854e93": {
+      "component": "sha256:a03bd794a4ae8f995d3dd6363f71483f912ff2618bce628316553d740e7ca40d",
+      "composite": false,
+      "files": {
+        "hummingbird-layouts.dtsi": {
+          "bytes": 2475,
+          "seal": "sha256:5bff86e297e2e4202391be69e0352c219d0d6502a74e0502347d3101a5603770"
+        },
+        "hummingbird.keymap": {
+          "bytes": 3742,
+          "seal": "sha256:0e9ac853fbbe25d4c3873e2176ae56c39aa20e99f03d09a4b613ee08eae6666c"
+        },
+        "hummingbird.overlay": {
+          "bytes": 1584,
+          "seal": "sha256:4317f3f8c6c11b55fe5a47e9c5fc076a22a1a16de8f4084c42a3c0d54a60bfc1"
+        },
+        "hummingbird.zmk.yml": {
+          "bytes": 159,
+          "seal": "sha256:621ba0b2b01df945bdfed92c9e46e5bd7bc14c75ce5a046341a6fde89f34e50e"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/hummingbird/hummingbird.zmk.yml"
+      ],
+      "path": "app/boards/shields/hummingbird",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zd825f27583baf5129d47": {
+      "component": "sha256:902c62759970a44dfa04cad24564fe203308a9e786b18a9afadce814769f1768",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 947,
+          "seal": "sha256:a7d95cf0d8fc8ba40602e98feb03c48831fff9edce6daeba0bf55bf9312b3d50"
+        },
+        "reviung41.keymap": {
+          "bytes": 4563,
+          "seal": "sha256:6a497ff31217ecfd85daade8bdaefa32e1b1d9df03eed8b0497abecdf62d75b0"
+        },
+        "reviung41.overlay": {
+          "bytes": 1822,
+          "seal": "sha256:3798661d82c056db9cecd19c81c46c9047929b798eabaa1cf60162dcfcf2a439"
+        },
+        "reviung41.zmk.yml": {
+          "bytes": 172,
+          "seal": "sha256:fac2a6b1b0db5c932ec38a7950e37c970c6b2ebdab1bda66f10148a2e16b3eef"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/reviung41/reviung41.zmk.yml"
+      ],
+      "path": "app/boards/shields/reviung41",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zda7c7f34b8a1df9ff534": {
+      "component": "sha256:210980dd2b60be0ed77013460c9d2a732d156b0ec7b66ae34fb04550004e2794",
+      "composite": true,
+      "files": {
+        "lotus58-layouts.dtsi": {
+          "bytes": 4696,
+          "seal": "sha256:9b85e3ffc0c047c6534411490f62802df629e2b6bd8b7dfc7cad68b003a50805"
+        },
+        "lotus58.dtsi": {
+          "bytes": 3210,
+          "seal": "sha256:b76ffe06b91512203806d43296b227c48793ec84d5237f74dfe91bd45a7495d1"
+        },
+        "lotus58.keymap": {
+          "bytes": 5965,
+          "seal": "sha256:0004baffa2ff0cb294ea6eca48e2e6bfc0c5aebc92923adb0227515808d5bed4"
+        },
+        "lotus58.zmk.yml": {
+          "bytes": 242,
+          "seal": "sha256:bf34235d2118490783a71b569f8c55f07a02d0480a6ee91e536a496d49f4fb2c"
+        },
+        "lotus58_left.overlay": {
+          "bytes": 447,
+          "seal": "sha256:2083298ad0b0fac7ff32fb4b9d1e4c3f858b127d6b35dfb35c3d8b102e932f93"
+        },
+        "lotus58_right.overlay": {
+          "bytes": 495,
+          "seal": "sha256:0d54cc1dc3941df1110ac3259475ff76d5136aed2852a3ed99cf48c7d4aa6fa2"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/lotus58/lotus58.zmk.yml"
+      ],
+      "path": "app/boards/shields/lotus58",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zdab7e90e2458af60a0a7": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "lily58.dtsi": {
+          "bytes": 2900,
+          "seal": "sha256:20c566e865433aff1668b42fe0ac6a8088d1e14952d1c33ac29ced8df670b51d"
+        },
+        "lily58.keymap": {
+          "bytes": 4750,
+          "seal": "sha256:4d1fb4906b42bc72d4824f0a96ef9784e42f1b0d6864baf43c6cd8426936fd4c"
+        },
+        "lily58.zmk.yml": {
+          "bytes": 221,
+          "seal": "sha256:e8d2baa60dc781d7c34d9e138e4e54f0bf93ad842354b610cda68e8266970fc8"
+        },
+        "lily58_left.overlay": {
+          "bytes": 439,
+          "seal": "sha256:8caff331163af26226e09ca40b244d8ebcbc37e9998ec46a355688682d6962b0"
+        },
+        "lily58_right.overlay": {
+          "bytes": 445,
+          "seal": "sha256:82c4977abf015b8bf9e4b1147b9c6e8262e263caaa101c458cc656cf43741eaf"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/lily58/lily58.zmk.yml"
+      ],
+      "path": "app/boards/shields/lily58",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zdb1b3527bfd549a787ff": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "eternal_keypad.dtsi": {
+          "bytes": 1691,
+          "seal": "sha256:75c86b8239b9942225f1bb5e3318f6dcdaefa0b9381e0554fe946535adc4d308"
+        },
+        "eternal_keypad.keymap": {
+          "bytes": 2171,
+          "seal": "sha256:8e449f1c312bc910fbf95273e8d3cb7c8651f3d160c20769d3232c7dc591221d"
+        },
+        "eternal_keypad.overlay": {
+          "bytes": 117,
+          "seal": "sha256:a8eb00dfc9f4f1ae6e0d713ee556734cf3033116e71cd1cf59c4c0199920b52e"
+        },
+        "eternal_keypad.zmk.yml": {
+          "bytes": 171,
+          "seal": "sha256:11acfd9de0e9cb4983089296a24fea8c72ebf77faff2ad6c2f85898441a580e1"
+        },
+        "eternal_keypad_lefty.keymap": {
+          "bytes": 2171,
+          "seal": "sha256:6c7652a477ea1bf77299062710c0f0c2b669eddff14d4b148d0df5e22db694e5"
+        },
+        "eternal_keypad_lefty.overlay": {
+          "bytes": 116,
+          "seal": "sha256:c8bb6fafa950501f30ae9cf0e160fa7fc2fa73345a5c6ebeba363a41e7226487"
+        },
+        "eternal_keypad_lefty.zmk.yml": {
+          "bytes": 183,
+          "seal": "sha256:ad167327484685df7e2e0287e6915624586a5debebcea374bb8bcd5e739e78ae"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/eternal_keypad/eternal_keypad.zmk.yml",
+        "app/boards/shields/eternal_keypad/eternal_keypad_lefty.zmk.yml"
+      ],
+      "path": "app/boards/shields/eternal_keypad",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zdd7a1b02525041b847f0": {
+      "component": "sha256:c9eb71f8d27fe994178d63f64d949ded73e58bbaaedc0063c71e614785d61b17",
+      "composite": false,
+      "files": {
+        "eek.keymap": {
+          "bytes": 2971,
+          "seal": "sha256:b7fd20b6bd420d9a6bb58d24fc5dac976e5ff4d89a03a5f1ae1a0221d7fbbf0a"
+        },
+        "eek.overlay": {
+          "bytes": 1662,
+          "seal": "sha256:1097b7e6679a1c47abab4396e0d1d7eb03a1a7bfc7fea74884b0fa331ceabf61"
+        },
+        "eek.zmk.yml": {
+          "bytes": 134,
+          "seal": "sha256:60acc52dcd7e120220ac2649237457419f35173fbf5395ab45ed87135d3f9f56"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/eek/eek.zmk.yml"
+      ],
+      "path": "app/boards/shields/eek",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zddfbd27b5ff48400ab8b": {
+      "component": "sha256:8e1b06231c9e632cc88a0c6158467a801eb94563dfb6c76f615e5404fd7ed6b5",
+      "composite": false,
+      "files": {
+        "ferris.keymap": {
+          "bytes": 3668,
+          "seal": "sha256:1df25417abb04732a35f931875e5dc01104cd275b5efe07998e04f2728f0ae19"
+        },
+        "ferris.zmk.yml": {
+          "bytes": 171,
+          "seal": "sha256:3ad0a556239add52c40e1ade1de8f2a751f9e03438cceac5ded601c7d049dc5e"
+        },
+        "ferris_stm32f072xb_zmk.dts": {
+          "bytes": 4676,
+          "seal": "sha256:3fd2a4592854f16df8a0da67c15e2dff2666f6b23dc5243d261093f736dac28b"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/pierrechevalier83/ferris/ferris.zmk.yml"
+      ],
+      "path": "app/boards/pierrechevalier83/ferris",
+      "phase": "second",
+      "seen": false
+    },
+    "Zdf1f466faf50564e166d": {
+      "component": "sha256:51ae3f3e4d24ac33f6a2e91611c5375a47d5d5b84beaef4305ce180979801687",
+      "composite": false,
+      "files": {
+        "bt65.keymap": {
+          "bytes": 13224,
+          "seal": "sha256:dbc7d7567de7b940370cf9e212b0279b914ab6a825dceb12213c01adb7ea4e03"
+        },
+        "bt65.zmk.yml": {
+          "bytes": 196,
+          "seal": "sha256:c89f7236372291fd876d450582cd2904fad5ab8bd3ea12f1f555a7c878c090fd"
+        },
+        "bt65_nrf52840_zmk.dts": {
+          "bytes": 4162,
+          "seal": "sha256:da2e3fe9695def6ea71f37e2922fd67661c2c61da7068158f017f2e255b73066"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/polarityworks/bt65/bt65.zmk.yml"
+      ],
+      "path": "app/boards/polarityworks/bt65",
+      "phase": "second",
+      "seen": false
+    },
+    "Zdf3668b140d04647a788": {
+      "component": "sha256:678fd4e90617e987ccfdb4877d6187522aa8489ef23bee7f14cc433002c0f870",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 981,
+          "seal": "sha256:c6a69293664d70d2ccf5af8a36f715c6c3aa1b89ccc9ce68d3d1c4eaaf7a9d77"
+        },
+        "snap.dtsi": {
+          "bytes": 3202,
+          "seal": "sha256:9af0692e1aed9b5f3ecc19786904bd18736ac085865fc344112b7c6173632dd9"
+        },
+        "snap.keymap": {
+          "bytes": 2945,
+          "seal": "sha256:63b6e8015af892c3d0494efe2403b0fca2d22b0900d9ca7dbb0890e82564b712"
+        },
+        "snap.zmk.yml": {
+          "bytes": 218,
+          "seal": "sha256:56f6f4410b6b6977f6b344b7ea72555fc65c10c482a48ea03e89ee5b85d7b33f"
+        },
+        "snap_left.overlay": {
+          "bytes": 880,
+          "seal": "sha256:38a1adfa0c40cb9563dd97ad24cc92d3c7f5702d92972dca2bcfe81c507205a7"
+        },
+        "snap_right.overlay": {
+          "bytes": 1191,
+          "seal": "sha256:6792a3abbd868b0ec0b111883938d5fed816afd8d598ed64ca4c5ee2c27c079b"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/snap/snap.zmk.yml"
+      ],
+      "path": "app/boards/shields/snap",
+      "phase": "dev",
+      "seen": true
+    },
+    "Ze9c4ae2b4dd578b9ad35": {
+      "component": "sha256:c19a7879068c2f9d92c6eb8cc7092ca1428ee9e7348f0ff9e4308ba0c9467977",
+      "composite": true,
+      "files": {
+        "jiran-layouts.dtsi": {
+          "bytes": 5749,
+          "seal": "sha256:9d64656afab27c820d5f262b7987f871a59c9cfb77b6639afef4cebb5750255e"
+        },
+        "jiran.dtsi": {
+          "bytes": 4111,
+          "seal": "sha256:e07fc810ccbbcf483a28e210e7d29691721b70b9fd38df5fe7b59fbf3a554a89"
+        },
+        "jiran.keymap": {
+          "bytes": 1874,
+          "seal": "sha256:715cc962beb49f6dc5cafa1fb6bed32879104f59196b5d0442af0e48f5c05e87"
+        },
+        "jiran.zmk.yml": {
+          "bytes": 182,
+          "seal": "sha256:31403dcf7255b5c05fa4c7868e9e6b490f38402c1ad1e365c22ec409666f42a1"
+        },
+        "jiran_left.overlay": {
+          "bytes": 404,
+          "seal": "sha256:34cc5cac09e8b6f0bc803f0c397f9f9e4224ff66ba3d0f734494da79797a26bb"
+        },
+        "jiran_right.overlay": {
+          "bytes": 538,
+          "seal": "sha256:6a56746b58427877608f2196143060c957729a1e40398cf11af78f0a3bc6a31a"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/jiran/jiran.zmk.yml"
+      ],
+      "path": "app/boards/shields/jiran",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zea6e5dee7c6b64b8918a": {
+      "component": "sha256:af0035b31e5831763cbddd0d257332382c9eab55615975b380690e313188b199",
+      "composite": false,
+      "files": {
+        "boards/nrf52840dk_nrf52840.overlay": {
+          "bytes": 1522,
+          "seal": "sha256:f799ae810f7b2b47e17fcf9bce3f85b994565a0fa3f07bac4ff499ec6947ca0c"
+        },
+        "zmk_uno-layouts.dtsi": {
+          "bytes": 846,
+          "seal": "sha256:647fae8bcf3d0cf90de48e1082038769d12e52b291517deeedb41f11d7c5ef8b"
+        },
+        "zmk_uno.dtsi": {
+          "bytes": 3611,
+          "seal": "sha256:df11929dd39b858355b92bc94f0250414e232ca1804aabc349c0c7043122d909"
+        },
+        "zmk_uno.keymap": {
+          "bytes": 815,
+          "seal": "sha256:b673f334423a12d8b71167100203d1e54a26769f13337fe59dad9e658c78f318"
+        },
+        "zmk_uno.overlay": {
+          "bytes": 1351,
+          "seal": "sha256:6082fec3d292ef09c6fdbbf32c117b5da284b7fac4f3fd3ecfb42cad3539f207"
+        },
+        "zmk_uno.zmk.yml": {
+          "bytes": 178,
+          "seal": "sha256:a0da6d42633e5cffed4f601095799e47f07d5cbfd73ca8a8361abad8274b35a1"
+        },
+        "zmk_uno_split-layouts.dtsi": {
+          "bytes": 1332,
+          "seal": "sha256:c842f6fed3c3e9ef480ed8d064c58f25c53747c9feef2cfb225728b219b00ffa"
+        },
+        "zmk_uno_split.dtsi": {
+          "bytes": 1611,
+          "seal": "sha256:0d2098df65aa0ed4ef0eff5036b4fc0328be7771b187c4a93c6d3d60fa1643b4"
+        },
+        "zmk_uno_split.keymap": {
+          "bytes": 934,
+          "seal": "sha256:ab8490d7aeb71198bb872541d30c24cc03c603f760ecf49ad00e8c12042da0a0"
+        },
+        "zmk_uno_split_left.overlay": {
+          "bytes": 157,
+          "seal": "sha256:12b3ee911cbb4e10f85cd16329d971987fdee7a05df9f4be92839c810ee0a5c3"
+        },
+        "zmk_uno_split_right.overlay": {
+          "bytes": 269,
+          "seal": "sha256:887f146d24e8a7399a06f01ee765735604634908c83c35d18fd4514d3f8b0d15"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/zmk_uno/zmk_uno.zmk.yml"
+      ],
+      "path": "app/boards/shields/zmk_uno",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zee2b5b2a68eff44fca51": {
+      "component": "sha256:25f3a8403299254cdd2fd2796d26a82adee91b32843c823c3e172e87918f5fa6",
+      "composite": false,
+      "files": {
+        "preonic.keymap": {
+          "bytes": 4818,
+          "seal": "sha256:2d6fb84fc5dde7efb2a0b7ba4c6f19ded59a5d24684ba98dbd9f49eaee980a54"
+        },
+        "preonic.zmk.yml": {
+          "bytes": 202,
+          "seal": "sha256:3939efc15f2837ab10439a5f7d7580caf8ad5163854956895f778530d0aa4a39"
+        },
+        "preonic_stm32f303xc_zmk.dts": {
+          "bytes": 4917,
+          "seal": "sha256:d926d8312b6e0affc523781d5e0911dee7af6e01ce063f20ddf6e867752c68af"
+        }
+      },
+      "kind": "board",
+      "labels": [
+        "app/boards/olkb/preonic/preonic.zmk.yml"
+      ],
+      "path": "app/boards/olkb/preonic",
+      "phase": "second",
+      "seen": false
+    },
+    "Zef8d770681d73bc2e767": {
+      "component": "sha256:4aeece395ec992ce36211802fa36b7f2db7e49c75776946ab5d3a5cd2c667593",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:64dae36330fa51fe7b459fec9c26ada2a0967e69f48550de256afe116dc4f663"
+        },
+        "microdox.dtsi": {
+          "bytes": 555,
+          "seal": "sha256:82181692cb8e618e4b42fc6a59d63977e5f9cd01a276c56722a5cb833b6278e4"
+        },
+        "microdox.keymap": {
+          "bytes": 3834,
+          "seal": "sha256:fe615f6b9e52a5151cb07644a9359c136674f42eba0a007a12b9a4071092fe5e"
+        },
+        "microdox.zmk.yml": {
+          "bytes": 238,
+          "seal": "sha256:7ebe385d14c55b99ade693ccce44b232ecf7f96079d9c0265bb65c1deca6a239"
+        },
+        "microdox_common.dtsi": {
+          "bytes": 1462,
+          "seal": "sha256:9bc58352110fd7318cbfaf44bc9bdcb149702b32ee18d7770e80ae5871fb2a8a"
+        },
+        "microdox_left.overlay": {
+          "bytes": 364,
+          "seal": "sha256:32fa1290e614812c30493fb28cb6d532303ccbfcba9e454e697367e35b2ebc2b"
+        },
+        "microdox_right.overlay": {
+          "bytes": 458,
+          "seal": "sha256:532ebd748bf7401a5d4f6792ef7c286b174d8fea32dc4ed4905c8bff8cb813ef"
+        },
+        "microdox_v2.dtsi": {
+          "bytes": 259,
+          "seal": "sha256:87cb62a51d8d58f971b375a36d9e156a1b4a5318a59ea79057217f3918cbec45"
+        },
+        "microdox_v2.zmk.yml": {
+          "bytes": 250,
+          "seal": "sha256:7a244d30b1f9e969796e85640c4f3c3146c6417ca81a51e9f12e34ff043c4583"
+        },
+        "microdox_v2_left.overlay": {
+          "bytes": 639,
+          "seal": "sha256:976ec34e7e238880a493b8f654321fbaffce9921a058a1eebd627f14e0767415"
+        },
+        "microdox_v2_right.overlay": {
+          "bytes": 730,
+          "seal": "sha256:7af8073663a5222c222e5b9d168b3765bf576e852471c274ce75f1a6b99f16d1"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/microdox/microdox.zmk.yml",
+        "app/boards/shields/microdox/microdox_v2.zmk.yml"
+      ],
+      "path": "app/boards/shields/microdox",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zefae5ce30748685aa33f": {
+      "component": "sha256:455cbd559b9dc4d3d765ced6b4ef4ab5d8a6073a481e74624fbaabd8c26c870c",
+      "composite": true,
+      "files": {
+        "splitreus62.dtsi": {
+          "bytes": 2071,
+          "seal": "sha256:f89c51ddd11bf90d8ab272c20b5760c769ed45db1f8cfac2f0922abe9c186825"
+        },
+        "splitreus62.keymap": {
+          "bytes": 1745,
+          "seal": "sha256:04bc4981f4aebe5b3047d7af92372a035d235159043a39e731d35b1269aad3df"
+        },
+        "splitreus62.zmk.yml": {
+          "bytes": 201,
+          "seal": "sha256:ae3a7b15950fefc28f162017e6ab76cc60baa559e17293598b18de413bc20eec"
+        },
+        "splitreus62_left.overlay": {
+          "bytes": 517,
+          "seal": "sha256:2644d3895f0767ec6e934994d506684882aaf3ce2f10f12dd9778499c9bb0c81"
+        },
+        "splitreus62_right.overlay": {
+          "bytes": 564,
+          "seal": "sha256:4cfebca3f2bec33b12e818ba804397db95eec3d0a22ac4c33b905d4165473750"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/splitreus62/splitreus62.zmk.yml"
+      ],
+      "path": "app/boards/shields/splitreus62",
+      "phase": "second",
+      "seen": false
+    },
+    "Zf404d5e3b7ebae2deed3": {
+      "component": "sha256:cac8b55f931c1e64851aa2fa3f147faf647f22e534bbda216b805699127702a8",
+      "composite": true,
+      "files": {
+        "ergodash.dtsi": {
+          "bytes": 2793,
+          "seal": "sha256:1d6b8de1c476bff59b7905f2e151edc8f53bdb12aab1e1809122e90cf0e73be8"
+        },
+        "ergodash.keymap": {
+          "bytes": 8030,
+          "seal": "sha256:6d0b79cd6dafd8171453bca07237fa9686e9f6f6aa1a31314b4dabbeca6fd13d"
+        },
+        "ergodash.zmk.yml": {
+          "bytes": 185,
+          "seal": "sha256:ccda1039c9fc3f5f69175407a7934373165ce2dd9337d8f5ad1e1017ad2064d4"
+        },
+        "ergodash_left.overlay": {
+          "bytes": 112,
+          "seal": "sha256:78a6a587bbe38ce0168049ae00f515da85a711597520571582639fcb0c5ee2e4"
+        },
+        "ergodash_right.overlay": {
+          "bytes": 158,
+          "seal": "sha256:190210aa34b238c39ecac7111c2d26409cfccb57799d1731b36ba0c1d20daf3b"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/ergodash/ergodash.zmk.yml"
+      ],
+      "path": "app/boards/shields/ergodash",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zfcd9dcdc97e1ff703209": {
+      "component": "sha256:2876b09c3dad715826ac0a1b7a870df0ca9ad1e235caa1632ebbfd701b2b4528",
+      "composite": true,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 977,
+          "seal": "sha256:7c71f2669e4066a3074a34e6910db72b14a4205f705ac17d132514d554e3dc21"
+        },
+        "splitkb_aurora_sofle.dtsi": {
+          "bytes": 2645,
+          "seal": "sha256:22500f3878fbda6970a90d823756abc9e3596fc1449fe7e85b91dfabf592a8ca"
+        },
+        "splitkb_aurora_sofle.keymap": {
+          "bytes": 5053,
+          "seal": "sha256:2b44c1f7983bf9e155a348bf230e0fa32c9353b5a2007609bbf15f7215c83a6e"
+        },
+        "splitkb_aurora_sofle.zmk.yml": {
+          "bytes": 322,
+          "seal": "sha256:ac1e25af2ef26f49eb52b5ad7f128bf81d7e995100995dec3326cc7a1216f715"
+        },
+        "splitkb_aurora_sofle_left.overlay": {
+          "bytes": 1028,
+          "seal": "sha256:fc0f2cbd345eb38d6279d702874c6a45c04381479c4d3f0d69fdff093b6898f4"
+        },
+        "splitkb_aurora_sofle_right.overlay": {
+          "bytes": 1074,
+          "seal": "sha256:255793e0ef2b8364988def6f28fab51da2a4d2f48c8a168a5a603e9e3e710a03"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/splitkb_aurora_sofle/splitkb_aurora_sofle.zmk.yml"
+      ],
+      "path": "app/boards/shields/splitkb_aurora_sofle",
+      "phase": "dev",
+      "seen": true
+    },
+    "Zfd52d5bdfefec97b55d9": {
+      "component": "sha256:91dd198ef05478ae5cdafdc85a43d6b2129c745bd67c14acc864ea6a260406c6",
+      "composite": false,
+      "files": {
+        "boards/nice_nano_nrf52840_zmk.overlay": {
+          "bytes": 979,
+          "seal": "sha256:80888f77c88d470d8cb0bb0e7fd87f0b9e21b74a320a6b72df2eda41f6fde9aa"
+        },
+        "boards/nrfmicro_nrf52840_flipped_zmk_1_1_0.overlay": {
+          "bytes": 979,
+          "seal": "sha256:a1417e5b6ae0739ce96b14cb1da3aada9e54c0865b35ae1632568420bb50c05e"
+        },
+        "boards/nrfmicro_nrf52840_zmk_1_1_0.overlay": {
+          "bytes": 981,
+          "seal": "sha256:785093c9195d90750897585b621e455b2de955766cf096fe7dbde8fc134ccf7d"
+        },
+        "boards/nrfmicro_nrf52840_zmk_1_3_0.overlay": {
+          "bytes": 981,
+          "seal": "sha256:785093c9195d90750897585b621e455b2de955766cf096fe7dbde8fc134ccf7d"
+        },
+        "two_percent_milk.keymap": {
+          "bytes": 405,
+          "seal": "sha256:24378d23fab2fb68e3d1e3e3e9d931f2230104b1d51bb95ccfaa279632cc2af6"
+        },
+        "two_percent_milk.overlay": {
+          "bytes": 399,
+          "seal": "sha256:0511eafc070c3b0f765583fe00921a141cd2a1872f6b40b7629aec573840b3fa"
+        },
+        "two_percent_milk.zmk.yml": {
+          "bytes": 196,
+          "seal": "sha256:99e99659988ab4bb9f8a68e5bb155d8a0d8f3243833fb80e60cae6c2ca728d5d"
+        }
+      },
+      "kind": "shield",
+      "labels": [
+        "app/boards/shields/two_percent_milk/two_percent_milk.zmk.yml"
+      ],
+      "path": "app/boards/shields/two_percent_milk",
+      "phase": "dev",
+      "seen": true
+    }
+  },
+  "revision": "603bc3c75759ae59ead26d7e772f91157833a2e8",
+  "stats": {
+    "dev": {
+      "catalogue": 54,
+      "components": 36,
+      "documents": 270,
+      "families": 50,
+      "previously_used": 47,
+      "roles": {
+        "shield": 50
+      },
+      "siblings": 27
+    },
+    "first": {
+      "catalogue": 11,
+      "components": 10,
+      "documents": 66,
+      "families": 10,
+      "previously_used": 0,
+      "roles": {
+        "board": 5,
+        "shield": 5
+      },
+      "siblings": 4
+    },
+    "second": {
+      "catalogue": 12,
+      "components": 11,
+      "documents": 49,
+      "families": 11,
+      "previously_used": 0,
+      "roles": {
+        "board": 8,
+        "shield": 3
+      },
+      "siblings": 3
+    }
+  },
+  "toolchain": "10ba6d0cb38bc3d258775d27982f707599320085"
+}

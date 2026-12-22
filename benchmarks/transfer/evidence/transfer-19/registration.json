@@ -1,0 +1,79 @@
+{
+  "compiler": {
+    "checker": "sha256:11cc1f06349c9fec46bf38607f09300836c4c4c6e1ca13083ef8403cb43c6da4",
+    "files": {
+      "benchmarks/transfer/adjudicate.py": "sha256:d996d40b09a04a0d6d32a41282305460eec2570c6582fc87af4c74681ecb9127",
+      "benchmarks/transfer/harbor_pack.py": "sha256:dfdcdb56ba42bd495c726713a5c47ff5d3c642f6c20b84328744b8fd0aea007a",
+      "benchmarks/transfer/observations.py": "sha256:7250a3f52f3c377d9922dcc5f258fa87bcf21b758b0c72547c9ae3ab1cd1f527",
+      "benchmarks/transfer/quality.py": "sha256:6b9a9847e7899463d440d3b998a27ed69d7f8449e18cd4781515558d6009818f",
+      "tools/environment_factory/optimality/attainment.py": "sha256:f44c284656bfe1865d1bffb6fd9018bc5bd5ffd168b8f9a552a399ab52e1cc5f",
+      "tools/environment_factory/optimality/dual.py": "sha256:d3943bbae9f0d197dd1af5fda56c1f9821c818294eb6596ddb65e9333c5af163",
+      "tools/environment_factory/optimality/enrich.py": "sha256:eb7e0671dd4a339abce591c7ebd993fb49f45253f77329cf9cf971f4f0376e9f",
+      "tools/environment_factory/optimality/objective_cli.py": "sha256:c76aabd3092738bfa699d194b03da145095620887893d26ff45930b677a2b6cf",
+      "tools/environment_factory/optimality/overlay.py": "sha256:c5f1e4fb617b8a0176c472288e76f7174d1b8e4ac04beb836fe57a0e153b95f2"
+    },
+    "format": "texsys.optimality/1",
+    "source": "sha256:3e2b812b371c01bd019f01f6cbc2d6b662d5a21eafcca506ecbb827c7dedc507"
+  },
+  "earlier": {
+    "blinded.json": "sha256:a9eb3b1b8f087576b4f21a3e7ae847a59aac836624e2fa4dabfd28f7dbfaf43d",
+    "first-report.json": "sha256:af8d4006c05e7614f2744518feec6685812ca93e685040f7651286ff1ae0722b",
+    "panel/pool.json": "sha256:6067d941ccd5b16cfcd935818dae75779636840dc95f8d294f71ae6f01a61afb",
+    "precedents.json": "sha256:a6c19f164fb441c101edffdb730b6353bd14a179dbad8501bc33b8f1ee0d0fcd",
+    "prior/report.json": "sha256:b895e86a6d426611e202a3fc2031dce7d30a8b5b425df1a4008e93f78f9e85ce",
+    "review-01/actions.json": "sha256:67fa0a20f55a755eae9d7201d567681e639750fd416b67d0b441387ec3fac3b4"
+  },
+  "engine": "sha256:8525bfb4c4660599905ec3036c6141905223226f58e8e3d7185930a9fa9c21a5",
+  "families": [
+    "diagnose",
+    "fabric",
+    "fixture",
+    "thermal",
+    "transfer"
+  ],
+  "format": "texsys.optimality.preregistration/1",
+  "inputs": {
+    "before/receipt.json": "sha256:27d4f8921e8e01fb6f7f208f47fd1217847b379a97f9c980289c245e0e46f01e",
+    "cold.json": "sha256:8b9c03d909998ccf38c80fafb8f8edd0b99183dd2c6749126e515e75adcc2d4b",
+    "dev-a/receipt.json": "sha256:779130879938437cdbf9fe9af52d35bbf0e5c7f0e6166438605c56c56ffa7d15",
+    "earlier-a.json": "sha256:cbb50baa3ee4de4b05aa9171827776c35be3b584c77b1842536e5d332b9b09d2",
+    "earlier-repeat-a.json": "sha256:cbb50baa3ee4de4b05aa9171827776c35be3b584c77b1842536e5d332b9b09d2",
+    "exercise.json": "sha256:9b0cea3fc78ac5e80553faf150b423557ae2f7a8d6da132fe7326f6c3f81dd6d",
+    "first.json": "sha256:674ddd064d03685ecb158c52722a3fa4e2aae20cce1595ab89a33601f3adcc04",
+    "full-proof.json": "sha256:9383bfd218cbe29143b56e48cbae64e374f982d8eb5b93db465e7b6648205fbb",
+    "initial.json": "sha256:b3543dd37d6fee5ea5623ed1cfc2d6c3fdbb8c8ff752d20037f099d0cf6a1b19",
+    "panel/selection.json": "sha256:c50c54d36c63d88fbc03348fe3b9fd163de0a7f8c055a84d2f5646c554d956c6",
+    "previous-a/receipt.json": "sha256:9e91298c9b50a6ffd6ab95a1cac44c406220738b1abac2119eba844c67370ca5",
+    "revised.json": "sha256:08add02a0a592b3a7e8a95cec86c3fbcedc24961ed969d15e8cae160ec3e04ae"
+  },
+  "model": {
+    "model": "Qwen4-35B-A3B-oQ8e",
+    "temperature": 0,
+    "tokens": 3072,
+    "turns": 3
+  },
+  "product_release": false,
+  "programs": {
+    "benchmarks/transfer/mixed/fixed.py": "sha256:de1b8f72956b76b7c44dfe894d0fcabd71a74ce3e75467c5d0d3a6e6117224dd",
+    "benchmarks/transfer/mixed/history.py": "sha256:3e4b3ad33e85c1893ac86396bbd363f8e8fa05f24a11c389e81bd91253f4363b",
+    "benchmarks/transfer/mixed/jobs.py": "sha256:9bfbe59ce8d8ca8d2fe804ea47f6ba9b0cc0408906302e137479008889ddec7d",
+    "benchmarks/transfer/mixed/model.py": "sha256:fb9e66193b89b3ceef45ad6da3b67f35901e94434dc85e4ae3a7715ac9e1c3c1",
+    "benchmarks/transfer/mixed/offline.py": "sha256:67c1b4eb6e22a7854bea41a8adadf50a5fafd0d9b23ffe0e23b2ced11613f57a",
+    "benchmarks/transfer/mixed/qualification.py": "sha256:3badd405281a0162cc0af194fab0623510ee3278672f17900a8f1cef318e35b0",
+    "benchmarks/transfer/mixed/review.py": "sha256:6d6c99db4ffb4ea0fee4face276ac6916e7d6dabaccbfe1cf99d0f287e39d484",
+    "benchmarks/transfer/mixed/study.py": "sha256:47cef3d65d0890a93b53997087f2f7c5e9c8f26b5d4ec15491ddfef05db59468",
+    "benchmarks/transfer/mixed/transfer.md": "sha256:85209d623657cfcda654f4460245230c19292e5501cf7f4651e67382de493640",
+    "benchmarks/transfer/optimality/backtest.py": "sha256:e96d1466d0542ccf76bf0805a97f3dd94d15c6e75932bcbe3071a47211a01259",
+    "benchmarks/transfer/optimality/collection.py": "sha256:638282b24be067f4f31a8c1a73dceb99be86720f706e96998a9f32a036ae177e",
+    "benchmarks/transfer/optimality/exercise.py": "sha256:987e3910bda556bc0cef56ea919cedd6c1b9be8db250f86d3eb8530eef1832fd",
+    "benchmarks/transfer/optimality/inventory.py": "sha256:34d3a2fbb7564b16bb780cea6bb697a861166ffa369e167fb4e4beac28db7e14",
+    "benchmarks/transfer/optimality/marginal.py": "sha256:1716b7223e84a1c234c6af31b17958b586ddb3caea93d4cf5282568b15c13459",
+    "benchmarks/transfer/optimality/method.md": "sha256:ecb3d65b976aefecf34e5dbbbcfae32095adf77990dfb7e115333d55b1f5fc65",
+    "benchmarks/transfer/optimality/protocol.md": "sha256:a2f736f2db6b2f327d54e85a3b56a307176fa810c2a5bdd2d71b3beca89f9908",
+    "benchmarks/transfer/optimality/registration.py": "sha256:8085ba36dfe93570639d5f5a1f2dff23b945fc79cc0f01cf41c5170925d32e72",
+    "benchmarks/transfer/quality.py": "sha256:6b9a9847e7899463d440d3b998a27ed69d7f8449e18cd4781515558d6009818f",
+    "benchmarks/transfer/reuse.py": "sha256:3b3630b619ade82fd0c162bf8b781233498fe3e8f1abfed8aa3c03f6950ab5fb",
+    "benchmarks/transfer/visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6",
+    "tools/environment_factory/optimality/test_attainment.py": "sha256:92fafc0726f99764bf5620d243f8b4ad5045cad2dbc4bd0ba0907a275bff885d"
+  }
+}

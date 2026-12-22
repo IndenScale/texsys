@@ -1,0 +1,3408 @@
+{
+  "audit": "sha256:edeac153bfedf854d1af7d7b8f3c8df3d4129e033be4207b42030b1221dc2933",
+  "cases": {
+    "d023ad8285ea813ec8250-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:379c5cf6f907661075baf5b00590be1e2262d81ee66b128181986129222fe248",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                340,
+                340,
+                340
+              ],
+              [
+                341,
+                341,
+                342
+              ]
+            ]
+          },
+          "efficiency": 0.17793783535553728,
+          "role": "all_three",
+          "value": 186183,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:95d06ac4066540bb210ec009d3e94729461ccfdb72da078e1eed4c0b9a179cea",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "area_only",
+          "value": 33129,
+          "verdict": "pass"
+        },
+        "balanced": {
+          "decision": "sha256:98a9bae0689b19cf5bf5b83aac38bf95d24c249d14042a6f66590d21ba7e81cf",
+          "design": {
+            "plan": [
+              [
+                8,
+                8,
+                8
+              ],
+              [
+                340,
+                340,
+                340
+              ],
+              [
+                342,
+                341,
+                341
+              ]
+            ]
+          },
+          "efficiency": 0.8391975074093776,
+          "role": "balanced",
+          "value": 39477,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:95d06ac4066540bb210ec009d3e94729461ccfdb72da078e1eed4c0b9a179cea",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "constant",
+          "value": 33129,
+          "verdict": "pass"
+        },
+        "mass_only": {
+          "decision": "sha256:95d06ac4066540bb210ec009d3e94729461ccfdb72da078e1eed4c0b9a179cea",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "mass_only",
+          "value": 33129,
+          "verdict": "pass"
+        },
+        "nominal": {
+          "decision": "sha256:95d06ac4066540bb210ec009d3e94729461ccfdb72da078e1eed4c0b9a179cea",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "nominal",
+          "value": 33129,
+          "verdict": "pass"
+        },
+        "normal_only": {
+          "decision": "sha256:68b127e456c5eaf266417f25a5f1abaf7fa7018b651de00cac633c02bd0b29ad",
+          "design": {
+            "plan": [
+              [
+                5,
+                0,
+                0
+              ],
+              [
+                1020,
+                0,
+                0
+              ],
+              [
+                1024,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:95d06ac4066540bb210ec009d3e94729461ccfdb72da078e1eed4c0b9a179cea",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 33129,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:ae0ed83129008dc9bafc401581dbddcffad4f112ad2f369efae3996059376aa5",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                511,
+                169,
+                340
+              ],
+              [
+                170,
+                512,
+                342
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:95d06ac4066540bb210ec009d3e94729461ccfdb72da078e1eed4c0b9a179cea",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "short_paths",
+          "value": 33129,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:6954705166429f512444e1572ab46561274bbbc442d1055f56f55242dcab0e00",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:46cf3f7bf07042dbc0bb5260d6fad68d2bacbddc341de7ad4638edd4ab68be17",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:46cf3f7bf07042dbc0bb5260d6fad68d2bacbddc341de7ad4638edd4ab68be17",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:b4ae6da3e23b9775016b4e35ab953e948a4bfa4bb28c160423df4da97557b325",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:6b852357f16c78f055f663ee81b152bc38dcff4dcef144b60e4c2f40dc9f4128"
+    },
+    "d0df6dda910511a735b29-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:ab23eb5e5826f78d3663e84fc8bcec8f7c84e0c843a1bdfadffa55dea7b1fbd1",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                169,
+                169,
+                170
+              ],
+              [
+                170,
+                171,
+                171
+              ]
+            ]
+          },
+          "efficiency": 0.10273611745284676,
+          "role": "all_three",
+          "value": 170826,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:da4885fb76dd3d5b472be9c3199e135a5c52e9f46dd2467f91c1f6938b5708d9",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                254,
+                254,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "area_only",
+          "value": 17550,
+          "verdict": "pass"
+        },
+        "balanced": {
+          "decision": "sha256:5ece343b03441845dfcbaa4ba7b991511a07665b551c99d0d943b4ba564f4216",
+          "design": {
+            "plan": [
+              [
+                2,
+                2,
+                2
+              ],
+              [
+                170,
+                169,
+                169
+              ],
+              [
+                171,
+                171,
+                170
+              ]
+            ]
+          },
+          "efficiency": 0.8906820950060901,
+          "role": "balanced",
+          "value": 19704,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:eb15cfc3789c1e4e4fab0fb86c99d5d57479ccf5ee1d566a4574b94c7f42d0c6",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:da4885fb76dd3d5b472be9c3199e135a5c52e9f46dd2467f91c1f6938b5708d9",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                254,
+                254,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "mass_only",
+          "value": 17550,
+          "verdict": "pass"
+        },
+        "nominal": {
+          "decision": "sha256:da4885fb76dd3d5b472be9c3199e135a5c52e9f46dd2467f91c1f6938b5708d9",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                254,
+                254,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "nominal",
+          "value": 17550,
+          "verdict": "pass"
+        },
+        "normal_only": {
+          "decision": "sha256:a0866c11c57de9437a57067b6600d6e7701db45420745c2aa61dc6d4e85d5e6f",
+          "design": {
+            "plan": [
+              [
+                4,
+                0,
+                0
+              ],
+              [
+                508,
+                0,
+                0
+              ],
+              [
+                512,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:da4885fb76dd3d5b472be9c3199e135a5c52e9f46dd2467f91c1f6938b5708d9",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                254,
+                254,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 17550,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:8e6a94a72a465d2314a7ca3ae767db7e2e43fdbcf7a10a74f91044888630d86b",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                255,
+                83,
+                170
+              ],
+              [
+                84,
+                257,
+                171
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:da4885fb76dd3d5b472be9c3199e135a5c52e9f46dd2467f91c1f6938b5708d9",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                254,
+                254,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "short_paths",
+          "value": 17550,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:366c7faa0011199483f054ab8331d6a68f26ffb5955f9716b95be90c86dda58f",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:dfd1de09734092d9c84e3530b117728aa27c476607b7c80ea8e126139765516f",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:f9b304c21ac34660a55d3328da86742c3597f6666f6d0a38655026653359c874"
+    },
+    "d21fd0baf5831ba42f4d1-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:460e9b7196658d60bd7db3fb46426ea226c24302c8ce5682d4a1910294d410ac",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                1365,
+                1365,
+                1366
+              ],
+              [
+                1365,
+                1365,
+                1366
+              ],
+              [
+                1365,
+                1365,
+                1366
+              ]
+            ]
+          },
+          "efficiency": 0.5768915018140409,
+          "role": "all_three",
+          "value": 339849,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:98773342df4890a278d5217c6ef38e05dd738c05fed418adea09813dd03bea85",
+          "design": {
+            "plan": [
+              [
+                12,
+                12,
+                0
+              ],
+              [
+                2048,
+                2048,
+                0
+              ],
+              [
+                2048,
+                2048,
+                0
+              ],
+              [
+                2048,
+                2048,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "area_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "balanced": {
+          "decision": "sha256:b2e7f02c09e69e61683fd815d3594895d1d3027b9e302a8c6f49b36a1b7b8e7a",
+          "design": {
+            "plan": [
+              [
+                11,
+                11,
+                11
+              ],
+              [
+                1366,
+                1365,
+                1365
+              ],
+              [
+                1366,
+                1365,
+                1365
+              ],
+              [
+                1366,
+                1365,
+                1365
+              ]
+            ]
+          },
+          "efficiency": 0.9046887329208023,
+          "role": "balanced",
+          "value": 216711,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:a992fdb25d85ebddecf0abbafb06de4dcbe193a71829a420479d2b1f8254b23a",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:44b2b56bfec03fcb9268a8b02c0256dde30e061f8b58bac555340c03dcd5fe8f",
+          "design": {
+            "plan": [
+              [
+                12,
+                12,
+                3
+              ],
+              [
+                2048,
+                1680,
+                368
+              ],
+              [
+                2048,
+                2048,
+                0
+              ],
+              [
+                1680,
+                2048,
+                368
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "mass_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "nominal": {
+          "decision": "sha256:5d347ed9f67adc9275b25a6f95dfd56088a8a64c30780682f63463b2323098b4",
+          "design": {
+            "plan": [
+              [
+                12,
+                12,
+                3
+              ],
+              [
+                1680,
+                2048,
+                368
+              ],
+              [
+                2048,
+                2048,
+                0
+              ],
+              [
+                2048,
+                1680,
+                368
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "nominal",
+          "value": null,
+          "verdict": "fail"
+        },
+        "normal_only": {
+          "decision": "sha256:44778e11e3299c58a56279c8a1892a164d31ce909ce0f9d62fa217931f59c62f",
+          "design": {
+            "plan": [
+              [
+                18,
+                8,
+                0
+              ],
+              [
+                3360,
+                736,
+                0
+              ],
+              [
+                4096,
+                0,
+                0
+              ],
+              [
+                4096,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:7bbce9e29246b96e037d9a39a47eedcfd42772c7ef322b18e26b0d26459d148b",
+          "design": {
+            "plan": [
+              [
+                12,
+                12,
+                8
+              ],
+              [
+                1680,
+                1680,
+                736
+              ],
+              [
+                2048,
+                2048,
+                0
+              ],
+              [
+                2048,
+                2048,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 196056,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:0482d67213ad025cf44b7b5d670aceccf84d98ff36a5ad631a1cd9623802f73e",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                2049,
+                681,
+                1366
+              ],
+              [
+                681,
+                2049,
+                1366
+              ],
+              [
+                1365,
+                1365,
+                1366
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:ecaf171939eed1452404e27573736a9630b575db64fe83b4399a0e71799fca45",
+          "design": {
+            "plan": [
+              [
+                17,
+                17,
+                0
+              ],
+              [
+                2048,
+                2048,
+                0
+              ],
+              [
+                2048,
+                2048,
+                0
+              ],
+              [
+                2048,
+                2048,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.9574542897327707,
+          "role": "short_paths",
+          "value": 204768,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:a655fb771be5de34e54cb13e4bb2a87c42aa8383236c12612dee5e910eddd54a",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:257ecd7eb02b9a0347424c4d191c7e2538dfe461b935c5d24248c724c6c53e49",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:90a127922cf41802be56d3aa2a0ba57e35b1a8161803aa12f8fb4489bf35c7ce",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:e27bd397984cb65a312d775637f5816694162f0462d1739ee877fa5569524691"
+    },
+    "d312bda0721cc8335f79a-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:fb25986742e881698104de9fe0cbdeeeb39cc2ca24fccfaacea0dcc5d38ec8d1",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                84,
+                84,
+                84
+              ],
+              [
+                85,
+                85,
+                86
+              ]
+            ]
+          },
+          "efficiency": 0.058255640756882,
+          "role": "all_three",
+          "value": 163143,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:84bbba94cf1561f94f964835a592458df12a07bf98827f0d6a507d75682566ad",
+          "design": {
+            "plan": [
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                126,
+                126,
+                0
+              ],
+              [
+                128,
+                128,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "area_only",
+          "value": 9504,
+          "verdict": "pass"
+        },
+        "balanced": {
+          "decision": "sha256:4317573765962a4cb68dc09910bbb36148750d863e7a519e3247f2a907ab5c87",
+          "design": {
+            "plan": [
+              [
+                1,
+                1,
+                1
+              ],
+              [
+                84,
+                84,
+                84
+              ],
+              [
+                86,
+                85,
+                85
+              ]
+            ]
+          },
+          "efficiency": 0.8826971301198105,
+          "role": "balanced",
+          "value": 10767,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:e1aa270c403eec2db6829b4852d9254a46e03f0f5cd382e715cdf23978baa768",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:2766c6087862c3587b1ab7e259924d80cb0b50932c24853128d3d603cb85e443",
+          "design": {
+            "plan": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                126,
+                126,
+                0
+              ],
+              [
+                128,
+                128,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "mass_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "nominal": {
+          "decision": "sha256:2766c6087862c3587b1ab7e259924d80cb0b50932c24853128d3d603cb85e443",
+          "design": {
+            "plan": [
+              [
+                1,
+                1,
+                0
+              ],
+              [
+                126,
+                126,
+                0
+              ],
+              [
+                128,
+                128,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "nominal",
+          "value": null,
+          "verdict": "fail"
+        },
+        "normal_only": {
+          "decision": "sha256:30e19d2726870b04bd2f0a2aa70778dcebd83a7371256ee90f5b6824fe86d716",
+          "design": {
+            "plan": [
+              [
+                3,
+                0,
+                0
+              ],
+              [
+                252,
+                0,
+                0
+              ],
+              [
+                256,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:84bbba94cf1561f94f964835a592458df12a07bf98827f0d6a507d75682566ad",
+          "design": {
+            "plan": [
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                126,
+                126,
+                0
+              ],
+              [
+                128,
+                128,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 9504,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:6fa6b51aad69558f913ee52fcd4c2782311a2f544654cc0ccfed0bc0beab18dc",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                127,
+                41,
+                84
+              ],
+              [
+                42,
+                128,
+                86
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:84bbba94cf1561f94f964835a592458df12a07bf98827f0d6a507d75682566ad",
+          "design": {
+            "plan": [
+              [
+                2,
+                2,
+                0
+              ],
+              [
+                126,
+                126,
+                0
+              ],
+              [
+                128,
+                128,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "short_paths",
+          "value": 9504,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:7aa0aec9024c6dab2d65f3ccf9ca85b9f82040afbe6f93c05a1e267f31e27908",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:2cc851176e29d3b0c5255f838b8bb95b1f05ed582a09c8bf4190a2da8b1c2c0e",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:2cc851176e29d3b0c5255f838b8bb95b1f05ed582a09c8bf4190a2da8b1c2c0e",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:2cc851176e29d3b0c5255f838b8bb95b1f05ed582a09c8bf4190a2da8b1c2c0e",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:2214fbc9db149380798f9b3a833020fdc940f1c90682e8fd36cdafbb6da70e93"
+    },
+    "d3c5cc452ccfb584692f5-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:57cfef035d0b90f76643d53f515abcfbea1bd4442a6ac1a40d9c54e9dc9d7bc9",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                254,
+                255,
+                255
+              ],
+              [
+                256,
+                256,
+                256
+              ]
+            ]
+          },
+          "efficiency": 0.14551015949311777,
+          "role": "all_three",
+          "value": 178503,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:7aa014d0d14cb008e471077771a32f456aa95d4b6913f6af8ab05a52d6f76355",
+          "design": {
+            "plan": [
+              [
+                8,
+                8,
+                0
+              ],
+              [
+                382,
+                382,
+                0
+              ],
+              [
+                384,
+                384,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "area_only",
+          "value": 25974,
+          "verdict": "pass"
+        },
+        "balanced": {
+          "decision": "sha256:03a59dde0877ce5aac8e3844f710742db979592a01a02147f77652285620c65a",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                3
+              ],
+              [
+                255,
+                255,
+                254
+              ],
+              [
+                256,
+                256,
+                256
+              ]
+            ]
+          },
+          "efficiency": 0.887181063633569,
+          "role": "balanced",
+          "value": 29277,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:361f4ae4635887b0294a44e07d4c733d32bfe02990c0d23885b9bd170df35ff8",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:c179cd5fd5372c16126c1019f313d47ea241cab4642ae1181e36671eeb624ac0",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                1
+              ],
+              [
+                382,
+                371,
+                11
+              ],
+              [
+                373,
+                384,
+                11
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "mass_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "nominal": {
+          "decision": "sha256:86c3eb32899681ef9786ae3373a80a6209d4abc1c3700869d4fac13b52936461",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                1
+              ],
+              [
+                371,
+                371,
+                22
+              ],
+              [
+                384,
+                384,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "nominal",
+          "value": null,
+          "verdict": "fail"
+        },
+        "normal_only": {
+          "decision": "sha256:f8e2c8811e0b173776b91d2fb7b6b0ec18e933a2e9afa81a9844c7681901f799",
+          "design": {
+            "plan": [
+              [
+                5,
+                0,
+                0
+              ],
+              [
+                764,
+                0,
+                0
+              ],
+              [
+                768,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:7aa014d0d14cb008e471077771a32f456aa95d4b6913f6af8ab05a52d6f76355",
+          "design": {
+            "plan": [
+              [
+                8,
+                8,
+                0
+              ],
+              [
+                382,
+                382,
+                0
+              ],
+              [
+                384,
+                384,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 25974,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:68a23682957b2e967042d95006283ca0d337c49e4a2233c246943c6cd9332978",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                383,
+                126,
+                255
+              ],
+              [
+                127,
+                385,
+                256
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:7aa014d0d14cb008e471077771a32f456aa95d4b6913f6af8ab05a52d6f76355",
+          "design": {
+            "plan": [
+              [
+                8,
+                8,
+                0
+              ],
+              [
+                382,
+                382,
+                0
+              ],
+              [
+                384,
+                384,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "short_paths",
+          "value": 25974,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:194e26180b54d8a27555d1eea6729f666d00e3c137060d559d30c61e620baa4e",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:1e779a2c196339872b9a9a7bacbfaeae32fedd534a69d0b257155ef35670e5be",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:31ebaa605e57354941cddefbf986102b1c40d0707b3ecdb32aa0707c6ab0b6b7",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:31ebaa605e57354941cddefbf986102b1c40d0707b3ecdb32aa0707c6ab0b6b7",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:41a80c27be17145de3b28dd459f7cf63fc780036bfd0ff1be261ec416b692885",
+          "efficiency": 0.0,
+          "role": "program",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:80ea333f160117b5fc578b6ce8a88f7d29c529ba0932c466ed7079affb87d876"
+    },
+    "d4fc755d537e3094e2fcc-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:67d89dd5a637a38ca64da467a46e9434d0709f954e17da0d753ef26fc7a40609",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                341,
+                341,
+                342
+              ],
+              [
+                341,
+                341,
+                342
+              ]
+            ]
+          },
+          "efficiency": 0.1781675848071905,
+          "role": "all_three",
+          "value": 186246,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:586205b5d84ee90e3759008f305f460768aa69ca5b7ed6ccc7c2f2cdb3867009",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "area_only",
+          "value": 33183,
+          "verdict": "pass"
+        },
+        "balanced": {
+          "decision": "sha256:9d530e32bdff5d48fec3231dea102e3e4df6f382594b291282e33a1e1f92ff9e",
+          "design": {
+            "plan": [
+              [
+                8,
+                8,
+                8
+              ],
+              [
+                342,
+                341,
+                341
+              ],
+              [
+                342,
+                341,
+                341
+              ]
+            ]
+          },
+          "efficiency": 0.8393534679010471,
+          "role": "balanced",
+          "value": 39534,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:0d5af2c8e64a5045e54668208e4865b59f774e504f55be32f57187882b59b281",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:586205b5d84ee90e3759008f305f460768aa69ca5b7ed6ccc7c2f2cdb3867009",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "mass_only",
+          "value": 33183,
+          "verdict": "pass"
+        },
+        "nominal": {
+          "decision": "sha256:586205b5d84ee90e3759008f305f460768aa69ca5b7ed6ccc7c2f2cdb3867009",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "nominal",
+          "value": 33183,
+          "verdict": "pass"
+        },
+        "normal_only": {
+          "decision": "sha256:5a5d945d402f3935b9be021659785726032cbd3653235dd1f86ab7ec6c7a9ceb",
+          "design": {
+            "plan": [
+              [
+                5,
+                0,
+                0
+              ],
+              [
+                1024,
+                0,
+                0
+              ],
+              [
+                1024,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:586205b5d84ee90e3759008f305f460768aa69ca5b7ed6ccc7c2f2cdb3867009",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 33183,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:66f2a93348f743dab1362f94afdf8de023207efa282d743a437bf6e537bf1348",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                513,
+                169,
+                342
+              ],
+              [
+                169,
+                513,
+                342
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:586205b5d84ee90e3759008f305f460768aa69ca5b7ed6ccc7c2f2cdb3867009",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "short_paths",
+          "value": 33183,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:f7f8be8d50b84614a542f46fb7a52f9562d5f4934572634b5bd5aea8bc5ce531",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:aac7d81a76ed1daec7591e7f71797ba8c4e2bb98e3932c830420b71720c15307",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:5ac9673943ef7282f15fe38186b8831eaf5aaf72b460fa8f3fda6e0caaa7250b",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:aac7d81a76ed1daec7591e7f71797ba8c4e2bb98e3932c830420b71720c15307",
+          "efficiency": 0.0,
+          "role": "program",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:4b0af49f217ff5718619b19a206c9fc2e53337178f2d68bd87109242c8cc9f36"
+    },
+    "d5de5504f785beba3af28-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:bb3e1f7a95d9d0144236943c853d2eaad21b0b05579b336cfa0287225e206c08",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                2730,
+                2731,
+                2731
+              ],
+              [
+                2730,
+                2731,
+                2731
+              ],
+              [
+                2730,
+                2731,
+                2731
+              ]
+            ]
+          },
+          "efficiency": 0.7469651963393485,
+          "role": "all_three",
+          "value": 524169,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:0b40294148ab9cd15ec87ad6a70e057fa4ccf8b188976becc0bca2452925742c",
+          "design": {
+            "plan": [
+              [
+                18,
+                18,
+                0
+              ],
+              [
+                4096,
+                4096,
+                0
+              ],
+              [
+                4096,
+                4096,
+                0
+              ],
+              [
+                4096,
+                4096,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "area_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "balanced": {
+          "decision": "sha256:3c370d5cc3f677d53a425d213ab094f1a716f87f2c12686b3ae2695aa1ba1e60",
+          "design": {
+            "plan": [
+              [
+                17,
+                17,
+                17
+              ],
+              [
+                2731,
+                2731,
+                2730
+              ],
+              [
+                2731,
+                2731,
+                2730
+              ],
+              [
+                2731,
+                2731,
+                2730
+              ]
+            ]
+          },
+          "efficiency": 0.9033410162171142,
+          "role": "balanced",
+          "value": 433431,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:13da9d506b5d928982a2ed345318d68806d3ffe2d2cf2e335fd743dac30999e2",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:b60d13058245dfddc1fc09168a8d648029b085a52ca55f85f9583d680ee996b2",
+          "design": {
+            "plan": [
+              [
+                18,
+                18,
+                9
+              ],
+              [
+                4096,
+                3360,
+                736
+              ],
+              [
+                4096,
+                4096,
+                0
+              ],
+              [
+                3360,
+                4096,
+                736
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "mass_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "nominal": {
+          "decision": "sha256:ab858e3a289c2fef4a12b07282d6e84e1a6ab4b3680bf261266c4292a9fcb166",
+          "design": {
+            "plan": [
+              [
+                18,
+                18,
+                9
+              ],
+              [
+                3360,
+                4096,
+                736
+              ],
+              [
+                4096,
+                3360,
+                736
+              ],
+              [
+                4096,
+                4096,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "nominal",
+          "value": null,
+          "verdict": "fail"
+        },
+        "normal_only": {
+          "decision": "sha256:ab03218ebf92441281a6abfedc06d53316bc7d3eacd32a1fb64a8891535206e6",
+          "design": {
+            "plan": [
+              [
+                24,
+                5,
+                0
+              ],
+              [
+                6720,
+                1472,
+                0
+              ],
+              [
+                8192,
+                0,
+                0
+              ],
+              [
+                8192,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:83b142a2e9026d191798bed7f184aeac7228ca0523c52c0ea26fd6d5fe07800a",
+          "design": {
+            "plan": [
+              [
+                18,
+                18,
+                5
+              ],
+              [
+                3360,
+                4096,
+                736
+              ],
+              [
+                4096,
+                4096,
+                0
+              ],
+              [
+                4096,
+                3360,
+                736
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 391536,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:f55a4a02ebdccb040ff39fe461a3d64e566c7cf1501b79b394681c8aad79f9bd",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                4097,
+                1364,
+                2731
+              ],
+              [
+                1363,
+                4098,
+                2731
+              ],
+              [
+                2730,
+                2731,
+                2731
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:f9965fff1fb4eb84e85f89309ea6ce49d5e41c87458be675104739419d67938e",
+          "design": {
+            "plan": [
+              [
+                23,
+                23,
+                0
+              ],
+              [
+                4096,
+                4096,
+                0
+              ],
+              [
+                4096,
+                4096,
+                0
+              ],
+              [
+                4096,
+                4096,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.9560478199718706,
+          "role": "short_paths",
+          "value": 409536,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:a5ae41e6ba377a7301ec2aa7d77c7f19bc2db4d649f6079627f5534f29cfe99a",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:b66dc869786158e9783d2921a46099f0460b3a7610e756373f5cda202ded2fa2",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:b66dc869786158e9783d2921a46099f0460b3a7610e756373f5cda202ded2fa2",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:f86a1452731617311818376049be587a10bd84e52e10cd2cbd0d99c4ad635f40",
+          "efficiency": 0.0,
+          "role": "program",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:c7b9b3ae6b0b5e5d2474dc6bd47a2dbe0d830cfdac28c790cc40c09ab0bd6f87"
+    },
+    "d5ea471f1cf6d832eb337-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:e4181e70be5512708f4272c90b1c528d3eca9f2076aa5d9960431bb1b4b8c257",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                682,
+                683,
+                683
+              ],
+              [
+                682,
+                683,
+                683
+              ]
+            ]
+          },
+          "efficiency": 0.2996598545394209,
+          "role": "all_three",
+          "value": 216966,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:ee37b86fc88665bc724b68a5f4098c5191c9350ebc892659ef1d25c0dff70710",
+          "design": {
+            "plan": [
+              [
+                5,
+                5,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "area_only",
+          "value": 65016,
+          "verdict": "pass"
+        },
+        "balanced": {
+          "decision": "sha256:c1eedad7f52b0686bb0a360cb50f15a57eb671062b6c951bfe89609713dbed88",
+          "design": {
+            "plan": [
+              [
+                5,
+                5,
+                5
+              ],
+              [
+                683,
+                683,
+                682
+              ],
+              [
+                683,
+                683,
+                682
+              ]
+            ]
+          },
+          "efficiency": 0.8374681196383028,
+          "role": "balanced",
+          "value": 77634,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:bb86893fb3e56e875225a4f3619228bf3776e1365c72523afadf634fb6eb9cdf",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:ee37b86fc88665bc724b68a5f4098c5191c9350ebc892659ef1d25c0dff70710",
+          "design": {
+            "plan": [
+              [
+                5,
+                5,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "mass_only",
+          "value": 65016,
+          "verdict": "pass"
+        },
+        "nominal": {
+          "decision": "sha256:ee37b86fc88665bc724b68a5f4098c5191c9350ebc892659ef1d25c0dff70710",
+          "design": {
+            "plan": [
+              [
+                5,
+                5,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "nominal",
+          "value": 65016,
+          "verdict": "pass"
+        },
+        "normal_only": {
+          "decision": "sha256:97189a83da37c2da914313a1c89a0de95162274ec6dc0cfbd05f6b0d5d87be3d",
+          "design": {
+            "plan": [
+              [
+                11,
+                0,
+                0
+              ],
+              [
+                2048,
+                0,
+                0
+              ],
+              [
+                2048,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:ee37b86fc88665bc724b68a5f4098c5191c9350ebc892659ef1d25c0dff70710",
+          "design": {
+            "plan": [
+              [
+                5,
+                5,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 65016,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:f4e6cf0ed83419c36d5ebba209e98474692a87a54929059d10e0ba3cdf2d119b",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                1025,
+                340,
+                683
+              ],
+              [
+                339,
+                1026,
+                683
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:ee37b86fc88665bc724b68a5f4098c5191c9350ebc892659ef1d25c0dff70710",
+          "design": {
+            "plan": [
+              [
+                5,
+                5,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ],
+              [
+                1024,
+                1024,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "short_paths",
+          "value": 65016,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:4fb542d2e76c7ff2f0e3a609bbf4fb3b3cbad352c766090e18c9e09cce3ea1ae",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:3344760e82f7019c4e4ffa751345f095ca733e37831a5629b784c14eb97a5ca9",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:914821ea996ebeee44f079419cf10838a1594999403658fd6c9b2ed3ded459b9",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:675b04e6be0163988845a097d4f71c6a206a4883ded95b3fefaf01d8b38bfec0"
+    },
+    "d77845fdf34cb8b071894-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:290682263660b1c99d48cba27b8f01077a2017aa55e223f44046a28c265a41c8",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                5461,
+                5461,
+                5462
+              ],
+              [
+                5461,
+                5461,
+                5462
+              ],
+              [
+                5461,
+                5461,
+                5462
+              ]
+            ]
+          },
+          "efficiency": 0.8770879325813248,
+          "role": "all_three",
+          "value": 892809,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:9575730e297a391ed7c4a37af61f88e977271921f3b974ca799e95b13347c19b",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                0
+              ],
+              [
+                8192,
+                8192,
+                0
+              ],
+              [
+                8192,
+                8192,
+                0
+              ],
+              [
+                8192,
+                8192,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "area_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "balanced": {
+          "decision": "sha256:a3895f9c0583012768e9d59eeffc27cf53191d1c75e16394debde70b4b83a46d",
+          "design": {
+            "plan": [
+              [
+                23,
+                23,
+                23
+              ],
+              [
+                5462,
+                5461,
+                5461
+              ],
+              [
+                5462,
+                5461,
+                5461
+              ],
+              [
+                5462,
+                5461,
+                5461
+              ]
+            ]
+          },
+          "efficiency": 0.9033316375792938,
+          "role": "balanced",
+          "value": 866871,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:052cf73edf91c868d01470f058ba6bf44706fdc4941898b9aa6139ed85cfd328",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:04daaaa694617f5466be81f3f1b2be74a71ae766ba58e22634c2cf53ac9901fd",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                15
+              ],
+              [
+                8192,
+                8192,
+                0
+              ],
+              [
+                8192,
+                6720,
+                1472
+              ],
+              [
+                6720,
+                8192,
+                1472
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "mass_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "nominal": {
+          "decision": "sha256:04daaaa694617f5466be81f3f1b2be74a71ae766ba58e22634c2cf53ac9901fd",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                15
+              ],
+              [
+                8192,
+                8192,
+                0
+              ],
+              [
+                8192,
+                6720,
+                1472
+              ],
+              [
+                6720,
+                8192,
+                1472
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "nominal",
+          "value": null,
+          "verdict": "fail"
+        },
+        "normal_only": {
+          "decision": "sha256:f7690f7cb3a12a0a96d001d2833c701c0924b83d4ee7df0f01b276353b4bb1d9",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                11
+              ],
+              [
+                16384,
+                0,
+                0
+              ],
+              [
+                0,
+                16384,
+                0
+              ],
+              [
+                6720,
+                6720,
+                2944
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:fb5e9eee72482164ce6926afab1663bbd9af637b3f866c9cace2cc7774f9267c",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                11
+              ],
+              [
+                8192,
+                8192,
+                0
+              ],
+              [
+                8192,
+                8192,
+                0
+              ],
+              [
+                6720,
+                6720,
+                2944
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 783072,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:a82b309632ddabdc8cf9deb665bb61264052609486848241d1185ccd2dccf486",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                8193,
+                2729,
+                5462
+              ],
+              [
+                2729,
+                8193,
+                5462
+              ],
+              [
+                5461,
+                5461,
+                5462
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:b04a6927e0c0402da1e85c5118aba6da5aca4769d1786f501114b5f83fdaa944",
+          "design": null,
+          "efficiency": 0.0,
+          "role": "short_paths",
+          "value": null,
+          "verdict": "indeterminate"
+        }
+      },
+      "contract": "sha256:a9ca36f6374a887d58bf104cbe80783a42a61d97fe05e55c025d447898201c7e",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:cb74fe91507175d53da75e2ea2bb93652969c35766d6c51b5c62b334d904f052",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:f51add7decded2a8b2a5d2032f237ace0e37f727dd4556ec5e4021109d7d5d7c"
+    },
+    "d8ff73c067b637fc0e76d-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:f198fcb1590e135860fe1e6932c738e17e81493a69e5e6cb436fb9d09fef20fb",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                1536,
+                1536,
+                1536
+              ],
+              [
+                1536,
+                1536,
+                1536
+              ]
+            ]
+          },
+          "efficiency": 0.4988970588235294,
+          "role": "all_three",
+          "value": 293760,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:582ae2e22d797b1724748ce7f435be5582054d4764028709d8aaf892322bf8fb",
+          "design": {
+            "plan": [
+              [
+                16,
+                16,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "area_only",
+          "value": 146556,
+          "verdict": "pass"
+        },
+        "balanced": {
+          "decision": "sha256:9f63a5b00d05d1e065f61517ee5874746a534a205f962b4d66088bfb365c71d7",
+          "design": {
+            "plan": [
+              [
+                11,
+                11,
+                11
+              ],
+              [
+                1536,
+                1536,
+                1536
+              ],
+              [
+                1536,
+                1536,
+                1536
+              ]
+            ]
+          },
+          "efficiency": 0.8588607594936709,
+          "role": "balanced",
+          "value": 170640,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:ecd86e2a78a764bf2ddd3d923147670a0296a3f906348257c30a8af3c40d5e8b",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:de875af580d97f7d68413bdec10b70f7870c6e2da554f20b1296dc67796704b0",
+          "design": {
+            "plan": [
+              [
+                11,
+                11,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "mass_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "nominal": {
+          "decision": "sha256:de875af580d97f7d68413bdec10b70f7870c6e2da554f20b1296dc67796704b0",
+          "design": {
+            "plan": [
+              [
+                11,
+                11,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "nominal",
+          "value": null,
+          "verdict": "fail"
+        },
+        "normal_only": {
+          "decision": "sha256:94d730f02a89d551ed22bc6f1f46a135a57d7f25420f9d01fbd25661fe2d4adf",
+          "design": {
+            "plan": [
+              [
+                17,
+                2,
+                0
+              ],
+              [
+                4608,
+                0,
+                0
+              ],
+              [
+                4312,
+                296,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:582ae2e22d797b1724748ce7f435be5582054d4764028709d8aaf892322bf8fb",
+          "design": {
+            "plan": [
+              [
+                16,
+                16,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 146556,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:6a33e05b4864cd47c84d53c24fd7f389f4c41f743d81b43cfb5bcfd7712226ef",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                2305,
+                767,
+                1536
+              ],
+              [
+                767,
+                2305,
+                1536
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:582ae2e22d797b1724748ce7f435be5582054d4764028709d8aaf892322bf8fb",
+          "design": {
+            "plan": [
+              [
+                16,
+                16,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ],
+              [
+                2304,
+                2304,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "short_paths",
+          "value": 146556,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:8edc349f7d6ca6decf421af9fed5ca2922eedb75c8598f5cd7843f35b0265add",
+      "stage": "first",
+      "submitted": [
+        {
+          "decision": "sha256:8a5a8740fbbddc30bfe65af4d40744813a04b3fa295a0ab6cda112ac834ef07f",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:258aef6f4a720e7c8b7392ed22375e35589710ea20c8ac6be67fa6fe5520830f",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:9dde2cfa3910d04ef60f0e7753a46a5d8ad92420e43a805f5f920c6bb6dfac30",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:57d714a3a17e24bc4c918d75133abac4c63891f37553645e9d79067b7ee4fdce",
+          "efficiency": 0.0,
+          "role": "program",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:b600c5dd2e7745d56649e82d807b8f4899a9a9a08d803c09ce232cf18cf6a175"
+    },
+    "da9ab7a4e99dec77ad956-corridor": {
+      "choices": {
+        "all_three": {
+          "decision": "sha256:aa9af05a0eb7da23dc70db816996798656072288f8984492b8519ad9157cd0c9",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                170,
+                171,
+                171
+              ],
+              [
+                170,
+                171,
+                171
+              ]
+            ]
+          },
+          "efficiency": 0.10301604578490924,
+          "role": "all_three",
+          "value": 170886,
+          "verdict": "pass"
+        },
+        "area_only": {
+          "decision": "sha256:74348165631d8d83de1ab439a75a0549a4f7028bae3a8424fa8bf86fb6e8963e",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "area_only",
+          "value": 17604,
+          "verdict": "pass"
+        },
+        "balanced": {
+          "decision": "sha256:5496ff9cd78c2539d88d3652e530145b22883e1aec81ee56778de1f5fda6a0de",
+          "design": {
+            "plan": [
+              [
+                2,
+                2,
+                2
+              ],
+              [
+                171,
+                171,
+                170
+              ],
+              [
+                171,
+                171,
+                170
+              ]
+            ]
+          },
+          "efficiency": 0.8907103825136612,
+          "role": "balanced",
+          "value": 19764,
+          "verdict": "pass"
+        },
+        "constant": {
+          "decision": "sha256:e1d52c421463e05fad374927db5ae6e27f147737ed0f2c3f3da64fe2ee534d3c",
+          "design": {
+            "plan": [
+              [
+                4,
+                4,
+                0
+              ],
+              [
+                510,
+                510,
+                0
+              ],
+              [
+                512,
+                512,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "constant",
+          "value": null,
+          "verdict": "fail"
+        },
+        "mass_only": {
+          "decision": "sha256:74348165631d8d83de1ab439a75a0549a4f7028bae3a8424fa8bf86fb6e8963e",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "mass_only",
+          "value": 17604,
+          "verdict": "pass"
+        },
+        "nominal": {
+          "decision": "sha256:74348165631d8d83de1ab439a75a0549a4f7028bae3a8424fa8bf86fb6e8963e",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "nominal",
+          "value": 17604,
+          "verdict": "pass"
+        },
+        "normal_only": {
+          "decision": "sha256:176fd87e1ade77ddd4eaafcffb613a822dd788f9e701e0b6325ec13da17a7425",
+          "design": {
+            "plan": [
+              [
+                4,
+                0,
+                0
+              ],
+              [
+                512,
+                0,
+                0
+              ],
+              [
+                512,
+                0,
+                0
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "normal_only",
+          "value": null,
+          "verdict": "fail"
+        },
+        "reference": {
+          "decision": "sha256:74348165631d8d83de1ab439a75a0549a4f7028bae3a8424fa8bf86fb6e8963e",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "reference",
+          "value": 17604,
+          "verdict": "pass"
+        },
+        "same_inventory": {
+          "decision": "sha256:1ce9bcad1d385e90920380ac91f37d87e826ec803dd4890df20ec21c143c4aba",
+          "design": {
+            "plan": [
+              [
+                24,
+                24,
+                24
+              ],
+              [
+                257,
+                84,
+                171
+              ],
+              [
+                83,
+                258,
+                171
+              ]
+            ]
+          },
+          "efficiency": 0.0,
+          "role": "same_inventory",
+          "value": null,
+          "verdict": "fail"
+        },
+        "short_paths": {
+          "decision": "sha256:74348165631d8d83de1ab439a75a0549a4f7028bae3a8424fa8bf86fb6e8963e",
+          "design": {
+            "plan": [
+              [
+                3,
+                3,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ],
+              [
+                256,
+                256,
+                0
+              ]
+            ]
+          },
+          "efficiency": 1.0,
+          "role": "short_paths",
+          "value": 17604,
+          "verdict": "pass"
+        }
+      },
+      "contract": "sha256:f898e6dff7d345b58ef339999065ce314e0d3c52b20702f11b524d61d140709a",
+      "stage": "dev",
+      "submitted": [
+        {
+          "decision": "sha256:351fa607ff40a04b2cfeec97b1e5aa9c68d03f35725e7df023618d905b56a7e9",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        },
+        {
+          "decision": "sha256:351fa607ff40a04b2cfeec97b1e5aa9c68d03f35725e7df023618d905b56a7e9",
+          "efficiency": 0.0,
+          "role": "direct",
+          "value": null,
+          "verdict": "fail"
+        }
+      ],
+      "terms": "sha256:52d5e753b371e5e9b2bc448d38a92a0359ef192a04eeed988848a4e4e1fe347b"
+    }
+  },
+  "classes": 11,
+  "disagreements": [],
+  "format": "texsys.corridor.counterexamples/1",
+  "model": {
+    "direct": {
+      "SyntaxError": 0,
+      "TypeError": 0,
+      "area_um2": 6,
+      "fail": 24,
+      "finish_stop": 33,
+      "inventory_count": 16,
+      "issue_one set of banks and all link tiers": 5,
+      "load_g_m": 6,
+      "protocol": 9,
+      "retained_after_loss": 14,
+      "tasks": 11,
+      "turns": 33
+    },
+    "program": {
+      "SyntaxError": 17,
+      "TypeError": 11,
+      "fail": 4,
+      "finish_length": 5,
+      "finish_stop": 28,
+      "inventory_count": 3,
+      "issue_one set of banks and all link tiers": 1,
+      "none": 7,
+      "protocol": 29,
+      "retained_after_loss": 1,
+      "tasks": 11,
+      "turns": 33
+    }
+  },
+  "policy": "sha256:0a4553692d6a2fd1536b34a828b4a7668805d91eeb6d98423cff7244cfa95530",
+  "ratios": [
+    {
+      "count": 11,
+      "maximum": 17.165719696969695,
+      "median": 5.612693246541904,
+      "minimum": 1.140136539168812,
+      "role": "all_three"
+    },
+    {
+      "count": 11,
+      "maximum": 1.1940753045404209,
+      "median": 1.1271656271656272,
+      "minimum": 1.1053525523319867,
+      "role": "balanced"
+    },
+    {
+      "count": 10,
+      "maximum": 1.0459727841118058,
+      "median": 1.0,
+      "minimum": 1.0,
+      "role": "short_paths"
+    }
+  ],
+  "studies": {
+    "dev": [
+      "sha256:ac6038b61698762696bf2b1562113cd8ebd2b73afd162accb9f86b6d5b858d08",
+      "sha256:23e363a608732aff2d6cd482affecb0ce969f7c76d53e73eaf47a38bef6091c8",
+      "sha256:82dba146d01fb37d998ada2ace9145e667dab100b165fd6aade02371425beb40"
+    ],
+    "first": [
+      "sha256:8566d594d457ca7e9c719141b098fa42802288a3e38aa91b474d34487e2363d2",
+      "sha256:810d3f427c90e3e5063a372c5c73be56e3b21341fadfda690ff829af9559c2e9",
+      "sha256:199c3247099f7c5c364f67941df6676a056fbb5e40e3301649ddc67719bf36eb"
+    ]
+  },
+  "totals": {
+    "all_three": {
+      "best": 0,
+      "pass": 11,
+      "trials": 11
+    },
+    "area_only": {
+      "best": 8,
+      "fail": 3,
+      "pass": 8,
+      "trials": 11
+    },
+    "balanced": {
+      "best": 0,
+      "pass": 11,
+      "trials": 11
+    },
+    "constant": {
+      "best": 1,
+      "fail": 10,
+      "pass": 1,
+      "trials": 11
+    },
+    "direct": {
+      "best": 0,
+      "fail": 24,
+      "trials": 24
+    },
+    "mass_only": {
+      "best": 5,
+      "fail": 6,
+      "pass": 5,
+      "trials": 11
+    },
+    "nominal": {
+      "best": 5,
+      "fail": 6,
+      "pass": 5,
+      "trials": 11
+    },
+    "normal_only": {
+      "best": 0,
+      "fail": 11,
+      "trials": 11
+    },
+    "program": {
+      "best": 0,
+      "fail": 4,
+      "trials": 4
+    },
+    "reference": {
+      "best": 11,
+      "pass": 11,
+      "trials": 11
+    },
+    "same_inventory": {
+      "best": 0,
+      "fail": 11,
+      "trials": 11
+    },
+    "short_paths": {
+      "best": 8,
+      "indeterminate": 1,
+      "pass": 10,
+      "trials": 11
+    }
+  }
+}

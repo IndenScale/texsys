@@ -1,0 +1,41 @@
+version = 1
+
+# Each document belongs to exactly one role in an explicit dossier.
+[equipment]
+role = "type"
+kind = "node"
+key = "uid"
+group = "nodeset"
+modules = "gpu_devices"
+network = "pdu"
+
+[module]
+identity = "device"
+maker = "vendor"
+model = "model"
+memory_bytes = "memory"
+limit = "power_default_limit"
+units = ["mW", "W", "kW"]
+
+[connection]
+key = "uid"
+outlet = "port"
+role = "kind"
+instrument = ["wattmetre-only"]
+
+[source]
+role = "type"
+kind = "pdu"
+key = "uid"
+loads = "ports"
+member = "uid"
+
+[exercise]
+budget_mw = 3200000
+periods = 3
+per_jobs = 4
+max_population = 256
+max_connectors = 32
+max_modules = 32
+max_devices = 4096
+max_groups = 128

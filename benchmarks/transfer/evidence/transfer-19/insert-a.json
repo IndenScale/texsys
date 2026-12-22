@@ -1,0 +1,1684 @@
+{
+  "by_source": {
+    "i51": {
+      "build": {
+        "max_ms": 14418.4941,
+        "median_ms": 13360.3682,
+        "min_ms": 12937.0545,
+        "n": 3,
+        "sum_ms": 40715.9168
+      },
+      "copy": {
+        "max_ms": 0.164,
+        "median_ms": 0.1538,
+        "min_ms": 0.1403,
+        "n": 3,
+        "sum_ms": 0.4581
+      },
+      "proof": {
+        "max_ms": 11166.5064,
+        "median_ms": 10851.5142,
+        "min_ms": 10273.3579,
+        "n": 3,
+        "sum_ms": 32291.3785
+      },
+      "total": {
+        "max_ms": 25585.1722,
+        "median_ms": 24212.0333,
+        "min_ms": 23210.5943,
+        "n": 3,
+        "sum_ms": 73007.7998
+      }
+    },
+    "qmk": {
+      "build": {
+        "max_ms": 16295.4114,
+        "median_ms": 14734.5345,
+        "min_ms": 14682.9048,
+        "n": 3,
+        "sum_ms": 45712.8507
+      },
+      "copy": {
+        "max_ms": 0.559,
+        "median_ms": 0.4634,
+        "min_ms": 0.2455,
+        "n": 3,
+        "sum_ms": 1.2679
+      },
+      "proof": {
+        "max_ms": 12087.6747,
+        "median_ms": 11980.1991,
+        "min_ms": 11472.6835,
+        "n": 3,
+        "sum_ms": 35540.5573
+      },
+      "total": {
+        "max_ms": 28276.1965,
+        "median_ms": 26771.0614,
+        "min_ms": 26207.4837,
+        "n": 3,
+        "sum_ms": 81254.7416
+      }
+    },
+    "t40": {
+      "build": {
+        "max_ms": 16759.3471,
+        "median_ms": 15238.4126,
+        "min_ms": 14896.3871,
+        "n": 3,
+        "sum_ms": 46894.1468
+      },
+      "copy": {
+        "max_ms": 0.2607,
+        "median_ms": 0.2565,
+        "min_ms": 0.2046,
+        "n": 3,
+        "sum_ms": 0.7218
+      },
+      "proof": {
+        "max_ms": 11938.6682,
+        "median_ms": 11896.7221,
+        "min_ms": 11168.5258,
+        "n": 3,
+        "sum_ms": 35003.9161
+      },
+      "total": {
+        "max_ms": 28656.3413,
+        "median_ms": 27177.3135,
+        "min_ms": 26065.2026,
+        "n": 3,
+        "sum_ms": 81898.8574
+      }
+    },
+    "t41": {
+      "build": {
+        "max_ms": 20140.1988,
+        "median_ms": 18641.7649,
+        "min_ms": 14835.9421,
+        "n": 3,
+        "sum_ms": 53617.9058
+      },
+      "copy": {
+        "max_ms": 0.488,
+        "median_ms": 0.2267,
+        "min_ms": 0.2106,
+        "n": 3,
+        "sum_ms": 0.9253
+      },
+      "proof": {
+        "max_ms": 12477.2598,
+        "median_ms": 11760.4247,
+        "min_ms": 11590.9136,
+        "n": 3,
+        "sum_ms": 35828.5981
+      },
+      "total": {
+        "max_ms": 32617.688,
+        "median_ms": 30402.7,
+        "min_ms": 26427.1088,
+        "n": 3,
+        "sum_ms": 89447.4968
+      }
+    },
+    "via": {
+      "build": {
+        "max_ms": 15876.2988,
+        "median_ms": 15503.5678,
+        "min_ms": 14917.5832,
+        "n": 3,
+        "sum_ms": 46297.4498
+      },
+      "copy": {
+        "max_ms": 0.602,
+        "median_ms": 0.5991,
+        "min_ms": 0.303,
+        "n": 3,
+        "sum_ms": 1.5041
+      },
+      "proof": {
+        "max_ms": 14447.4584,
+        "median_ms": 12623.8321,
+        "min_ms": 11829.8485,
+        "n": 3,
+        "sum_ms": 38901.139
+      },
+      "total": {
+        "max_ms": 29951.3502,
+        "median_ms": 27706.7683,
+        "min_ms": 27542.04,
+        "n": 3,
+        "sum_ms": 85200.1585
+      }
+    },
+    "zmk": {
+      "build": {
+        "max_ms": 15292.3629,
+        "median_ms": 15259.8764,
+        "min_ms": 5338.7394,
+        "n": 3,
+        "sum_ms": 35890.9787
+      },
+      "copy": {
+        "max_ms": 0.8422,
+        "median_ms": 0.8255,
+        "min_ms": 0.6189,
+        "n": 3,
+        "sum_ms": 2.2866
+      },
+      "proof": {
+        "max_ms": 12420.5966,
+        "median_ms": 11993.5042,
+        "min_ms": 11773.7584,
+        "n": 3,
+        "sum_ms": 36187.8592
+      },
+      "total": {
+        "max_ms": 27681.344,
+        "median_ms": 27286.7234,
+        "min_ms": 17113.1455,
+        "n": 3,
+        "sum_ms": 72081.2129
+      }
+    }
+  },
+  "cold_equal": true,
+  "format": "texsys.optimality.insertion/1",
+  "history": [
+    {
+      "change": {},
+      "counts": {
+        "certified": 173,
+        "classes": 103,
+        "contracts": 173,
+        "forms": 103,
+        "groups": 380,
+        "improved": 51,
+        "observed": 240,
+        "packages": 103,
+        "verified": 121,
+        "with_tasks": 121
+      },
+      "evidence": {
+        "data": "sha256:4e8b10d84592d8f44d2afa4fe5279fc9a7034ac8a1674a37aa7b729781851c7f",
+        "proofs": "sha256:a8e3fa118fa1719e471496ce46d1dabead59abc4269fd68a22bd41b860ed4543",
+        "tasks": "sha256:87b955e3a6a870887d13990cf33dbaa9aa7c132a3f47bead09bac76d73c7101e"
+      },
+      "group": {},
+      "key": null,
+      "kind": null,
+      "milliseconds": {
+        "build": 16460.5957,
+        "copy": 0.0022,
+        "proof": 10268.3707,
+        "total": 26728.9796
+      },
+      "modes": {
+        "declaration": "cold",
+        "recording": "cold"
+      },
+      "receipt": "sha256:54f410acd769a853e11007355ba51eaeb5b613902c7fc0a52b1279560928bca1",
+      "scope": "sha256:e4330a119e602e178dbd62e37d7e464a1913f4e6cb3058aa717c4cd2e9216709",
+      "status": null
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 1,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 173,
+        "classes": 103,
+        "contracts": 173,
+        "forms": 103,
+        "groups": 381,
+        "improved": 51,
+        "observed": 241,
+        "packages": 103,
+        "verified": 121,
+        "with_tasks": 121
+      },
+      "evidence": {
+        "data": "sha256:4e8b10d84592d8f44d2afa4fe5279fc9a7034ac8a1674a37aa7b729781851c7f",
+        "proofs": "sha256:a8e3fa118fa1719e471496ce46d1dabead59abc4269fd68a22bd41b860ed4543",
+        "tasks": "sha256:87b955e3a6a870887d13990cf33dbaa9aa7c132a3f47bead09bac76d73c7101e"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "Acecd643803c4b27a681435db",
+        "files": 1,
+        "issues": [
+          "no_multi_node_problem"
+        ],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [
+                "no_multi_node_problem"
+              ],
+              "observed": true,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "inference",
+                "multi_node": false,
+                "observation": "no_log"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "Geb6a2dd7e64a37bd2a45",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "Geb6a2dd7e64a37bd2a45",
+      "kind": "i51",
+      "milliseconds": {
+        "build": 13360.3682,
+        "copy": 0.1403,
+        "proof": 10851.5142,
+        "total": 24212.0333
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:1226aa7dccfad5dce2d591e4893342700f9680381bf240dff8efb80bb8e45ad8",
+      "scope": "sha256:92a8bb65b01bdb611da5b240274e94be0c3a38be682884aee71e8a9c7b3c140f",
+      "status": "indeterminate"
+    },
+    {
+      "change": {
+        "certified": 2,
+        "classes": 0,
+        "contracts": 2,
+        "forms": 0,
+        "groups": 1,
+        "improved": 1,
+        "observed": 1,
+        "packages": 0,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 175,
+        "classes": 103,
+        "contracts": 175,
+        "forms": 103,
+        "groups": 382,
+        "improved": 52,
+        "observed": 242,
+        "packages": 103,
+        "verified": 122,
+        "with_tasks": 122
+      },
+      "evidence": {
+        "data": "sha256:63562a5b6adf81e2d53faaa50b6fecc77080e0953abfb7492c4475a7992b08da",
+        "proofs": "sha256:982bc761a38270ee99a7aaeecf372fda676ffb6799dd4f6613e7deebdc702a9f",
+        "tasks": "sha256:87b955e3a6a870887d13990cf33dbaa9aa7c132a3f47bead09bac76d73c7101e"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "Adc67497391c70ec9f4e524dd",
+        "files": 1,
+        "issues": [],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "inference",
+                "multi_node": true,
+                "observation": "no_log"
+              },
+              "tasks": [
+                "DF6046D31F8C503B93F66/diagnose-fabric",
+                "DF6046D31F8C503B93F66/fabric"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "Gc72eda379425a01c7e4b",
+        "tasks": [
+          "declaration/DF6046D31F8C503B93F66/diagnose-fabric",
+          "declaration/DF6046D31F8C503B93F66/fabric"
+        ],
+        "verified": true
+      },
+      "key": "Gc72eda379425a01c7e4b",
+      "kind": "i51",
+      "milliseconds": {
+        "build": 12937.0545,
+        "copy": 0.164,
+        "proof": 10273.3579,
+        "total": 23210.5943
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:4d8508c7e5993b2aefc5f097f6a8fef9ba2bad77617c7c7566a13921aaeb88c7",
+      "scope": "sha256:f07812091401df5529e0df97233e7aebc27bf5a59a8c87a83025920f7242ce29",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 1,
+        "classes": 1,
+        "contracts": 1,
+        "forms": 1,
+        "groups": 1,
+        "improved": 0,
+        "observed": 1,
+        "packages": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 176,
+        "classes": 104,
+        "contracts": 176,
+        "forms": 104,
+        "groups": 383,
+        "improved": 52,
+        "observed": 243,
+        "packages": 104,
+        "verified": 123,
+        "with_tasks": 123
+      },
+      "evidence": {
+        "data": "sha256:411801c68becc2ad71fa5f6fb173cd8eeeed6a5c08b3326e6130cb8d7accb61f",
+        "proofs": "sha256:16c4b15f7fa394766d5488479ec245a2467faf6c828158178e12a0a66e01bf2e",
+        "tasks": "sha256:66178e46da78449a05773ba676fd02a8912f91c88c27dc175bf3dfc1328ee616"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "A0297773f714b56a21b45c003",
+        "files": 1,
+        "issues": [],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "qmk"
+              },
+              "tasks": [
+                "D5F57FD528E859CC4B921/fixture"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "G01fa184290e7143db307",
+        "tasks": [
+          "declaration/D5F57FD528E859CC4B921/fixture"
+        ],
+        "verified": true
+      },
+      "key": "G01fa184290e7143db307",
+      "kind": "qmk",
+      "milliseconds": {
+        "build": 14734.5345,
+        "copy": 0.2455,
+        "proof": 11472.6835,
+        "total": 26207.4837
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:d284de65bfc1f54461ec3b4348f5eefd65643a779702765ef782941583ef142f",
+      "scope": "sha256:2c8a42738d859338091df061a2180adcda520870d6457c3a90f5d556ce9ac1ef",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 0,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 176,
+        "classes": 104,
+        "contracts": 176,
+        "forms": 104,
+        "groups": 384,
+        "improved": 52,
+        "observed": 243,
+        "packages": 104,
+        "verified": 123,
+        "with_tasks": 123
+      },
+      "evidence": {
+        "data": "sha256:411801c68becc2ad71fa5f6fb173cd8eeeed6a5c08b3326e6130cb8d7accb61f",
+        "proofs": "sha256:16c4b15f7fa394766d5488479ec245a2467faf6c828158178e12a0a66e01bf2e",
+        "tasks": "sha256:66178e46da78449a05773ba676fd02a8912f91c88c27dc175bf3dfc1328ee616"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "Afc03c2f162bff5c498df817c",
+        "files": 1,
+        "issues": [
+          "outside_availability"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [
+                "outside_availability"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "training"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "Gc22a8da8d9710152fea8",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "Gc22a8da8d9710152fea8",
+      "kind": "t40",
+      "milliseconds": {
+        "build": 14896.3871,
+        "copy": 0.2607,
+        "proof": 11168.5258,
+        "total": 26065.2026
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:54bc79cd699f42dc62ce8512a48ed806276a5c830b6a9a19e4a75a1752cbb604",
+      "scope": "sha256:c5612aa39e2f2f9bc007863bf37aad5e33f41329bc75734617180680898292eb",
+      "status": "indeterminate"
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 0,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 176,
+        "classes": 104,
+        "contracts": 176,
+        "forms": 104,
+        "groups": 385,
+        "improved": 52,
+        "observed": 243,
+        "packages": 104,
+        "verified": 123,
+        "with_tasks": 123
+      },
+      "evidence": {
+        "data": "sha256:411801c68becc2ad71fa5f6fb173cd8eeeed6a5c08b3326e6130cb8d7accb61f",
+        "proofs": "sha256:16c4b15f7fa394766d5488479ec245a2467faf6c828158178e12a0a66e01bf2e",
+        "tasks": "sha256:66178e46da78449a05773ba676fd02a8912f91c88c27dc175bf3dfc1328ee616"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "Aa52fb4a94df62af2caf13e14",
+        "files": 1,
+        "issues": [
+          "ambiguous_cpu_model"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [
+                "ambiguous_cpu_model"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "inference"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "G9ab1ae951f4f33ff66c5",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "G9ab1ae951f4f33ff66c5",
+      "kind": "i51",
+      "milliseconds": {
+        "build": 14418.4941,
+        "copy": 0.1538,
+        "proof": 11166.5064,
+        "total": 25585.1722
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:55a5a7e835fe05a455d9e8b01c8ee402233ba085655db9a94b3692ab54fec082",
+      "scope": "sha256:814c982b889028ca41a31d9bc60c9fbe6b9bf29fbf576cac8d84c514bec6f552",
+      "status": "indeterminate"
+    },
+    {
+      "change": {
+        "certified": 2,
+        "classes": 2,
+        "contracts": 2,
+        "forms": 2,
+        "groups": 1,
+        "improved": 1,
+        "observed": 1,
+        "packages": 2,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 178,
+        "classes": 106,
+        "contracts": 178,
+        "forms": 106,
+        "groups": 386,
+        "improved": 53,
+        "observed": 244,
+        "packages": 106,
+        "verified": 124,
+        "with_tasks": 124
+      },
+      "evidence": {
+        "data": "sha256:e5b218390a090a3ec380b16dc515c38e96dc2c59e14f59248257f272530c419f",
+        "proofs": "sha256:7dac28e8f85620d436a2b1c5d2af66fd9a97fb4bf9933ae0689713c38b92253b",
+        "tasks": "sha256:9dce7f44fcfe8cd2c0ae539107a477654fcf246ddf1d409c9aa5da5a5478ee1b"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "A7fb20153a843b6a2df21f368",
+        "files": 1,
+        "issues": [],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "training",
+                "multi_node": true,
+                "observation": "no_log"
+              },
+              "tasks": [
+                "DCB9161DD0EFB6C420CA3/diagnose-fabric",
+                "DCB9161DD0EFB6C420CA3/fabric"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "Gce1fa7fff170b0c6e7ed",
+        "tasks": [
+          "declaration/DCB9161DD0EFB6C420CA3/diagnose-fabric",
+          "declaration/DCB9161DD0EFB6C420CA3/fabric"
+        ],
+        "verified": true
+      },
+      "key": "Gce1fa7fff170b0c6e7ed",
+      "kind": "t41",
+      "milliseconds": {
+        "build": 14835.9421,
+        "copy": 0.2267,
+        "proof": 11590.9136,
+        "total": 26427.1088
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:e5a59e626956f57545e16a4445bf9e8f101f14d1a6d049dddb90c16ee73c0e7b",
+      "scope": "sha256:5ad669f936fee02373ec8b7420bd1c31ecd271411422314f56a73f476e588e92",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 1,
+        "classes": 1,
+        "contracts": 1,
+        "forms": 1,
+        "groups": 1,
+        "improved": 0,
+        "observed": 1,
+        "packages": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 179,
+        "classes": 107,
+        "contracts": 179,
+        "forms": 107,
+        "groups": 387,
+        "improved": 53,
+        "observed": 245,
+        "packages": 107,
+        "verified": 125,
+        "with_tasks": 125
+      },
+      "evidence": {
+        "data": "sha256:4dc9c34afe013f9ae033fbda4b5856d308b44d225033abc32a368c9a1734853e",
+        "proofs": "sha256:58e8ff22e007539faae431054f8b2beee7a0d9bc7481a883d871587d574099d2",
+        "tasks": "sha256:68af2503d385115ff796d2c13ccc8b4f3cefbd425abb133dcc15022cd5b178a7"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "Af37a3cec22dd25516328a793",
+        "files": 1,
+        "issues": [],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "via"
+              },
+              "tasks": [
+                "D175C4CF841A303D5E58C/fixture"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "G0391797b223ba195b39f",
+        "tasks": [
+          "declaration/D175C4CF841A303D5E58C/fixture"
+        ],
+        "verified": true
+      },
+      "key": "G0391797b223ba195b39f",
+      "kind": "via",
+      "milliseconds": {
+        "build": 15503.5678,
+        "copy": 0.303,
+        "proof": 14447.4584,
+        "total": 29951.3502
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:84a62c20eee13dec158353c35f746e0aca89d5a1c0ad1843f04507ccd3ab09b3",
+      "scope": "sha256:c7c7fd84c87a9a413903e25363a420a3b9aebfbcc53965b1dc16873e5b816094",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 0,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 179,
+        "classes": 107,
+        "contracts": 179,
+        "forms": 107,
+        "groups": 388,
+        "improved": 53,
+        "observed": 245,
+        "packages": 107,
+        "verified": 125,
+        "with_tasks": 125
+      },
+      "evidence": {
+        "data": "sha256:4dc9c34afe013f9ae033fbda4b5856d308b44d225033abc32a368c9a1734853e",
+        "proofs": "sha256:58e8ff22e007539faae431054f8b2beee7a0d9bc7481a883d871587d574099d2",
+        "tasks": "sha256:68af2503d385115ff796d2c13ccc8b4f3cefbd425abb133dcc15022cd5b178a7"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "A2e825691c3c71ea8ca4cd4d5",
+        "files": 1,
+        "issues": [
+          "outside_availability"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [
+                "outside_availability"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "training"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "Gbf70dfa53aa1673aafdc",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "Gbf70dfa53aa1673aafdc",
+      "kind": "t40",
+      "milliseconds": {
+        "build": 16759.3471,
+        "copy": 0.2565,
+        "proof": 11896.7221,
+        "total": 28656.3413
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:c1b35bfac7163c1ee38e90dd52da4db29d7597c8fa2ccfe0a2152490d46ce0ea",
+      "scope": "sha256:c317badfc0d5ff6ac9dec07364ced6feb1eb5248791a699c1df08b25628485a9",
+      "status": "indeterminate"
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 1,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 179,
+        "classes": 107,
+        "contracts": 179,
+        "forms": 107,
+        "groups": 389,
+        "improved": 53,
+        "observed": 246,
+        "packages": 107,
+        "verified": 125,
+        "with_tasks": 125
+      },
+      "evidence": {
+        "data": "sha256:4dc9c34afe013f9ae033fbda4b5856d308b44d225033abc32a368c9a1734853e",
+        "proofs": "sha256:58e8ff22e007539faae431054f8b2beee7a0d9bc7481a883d871587d574099d2",
+        "tasks": "sha256:68af2503d385115ff796d2c13ccc8b4f3cefbd425abb133dcc15022cd5b178a7"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "A272c4408a9ac6da8771e619c",
+        "files": 1,
+        "issues": [
+          "no_multi_node_problem"
+        ],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [
+                "no_multi_node_problem"
+              ],
+              "observed": true,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "training",
+                "multi_node": false,
+                "observation": "no_log"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "Gb2199ed3bd737a031f3a",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "Gb2199ed3bd737a031f3a",
+      "kind": "t40",
+      "milliseconds": {
+        "build": 15238.4126,
+        "copy": 0.2046,
+        "proof": 11938.6682,
+        "total": 27177.3135
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:87b25d2ec458322a5ec9d5e19c23002afd188a3a2fadb55d3330793081def537",
+      "scope": "sha256:2ec2c319bbd76ed6083b4c5eff91649523a875ea9b374a4762fd5753569fbfc0",
+      "status": "indeterminate"
+    },
+    {
+      "change": {
+        "certified": 1,
+        "classes": 1,
+        "contracts": 1,
+        "forms": 1,
+        "groups": 1,
+        "improved": 0,
+        "observed": 1,
+        "packages": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 180,
+        "classes": 108,
+        "contracts": 180,
+        "forms": 108,
+        "groups": 390,
+        "improved": 53,
+        "observed": 247,
+        "packages": 108,
+        "verified": 126,
+        "with_tasks": 126
+      },
+      "evidence": {
+        "data": "sha256:b1e53f02d4ebf121900408882c5d5c5b4ac2f6f523804d649b05f4926798618b",
+        "proofs": "sha256:c68fa14500bba117bc68b97815e71bb6498b501e6f9ed32522086369e259c976",
+        "tasks": "sha256:da2f99abbee9c6e3f2d8a24c2288c2cc37d6c75574c46f6b604cf40895e464a4"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "Aa5568e19199ad732ad4d11e3",
+        "files": 1,
+        "issues": [],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "via"
+              },
+              "tasks": [
+                "D15AF4B2FB6AAE3BC6BB9/fixture"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "G08579be6f31abfa5195b",
+        "tasks": [
+          "declaration/D15AF4B2FB6AAE3BC6BB9/fixture"
+        ],
+        "verified": true
+      },
+      "key": "G08579be6f31abfa5195b",
+      "kind": "via",
+      "milliseconds": {
+        "build": 14917.5832,
+        "copy": 0.602,
+        "proof": 12623.8321,
+        "total": 27542.04
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:d9fa551d9b23bdb138bc8e93763edef2f4089798080c99a008d7ac2ac3caa28a",
+      "scope": "sha256:aaf9824a55fd231da3ac01ed6d7bac5382a6422a24e90a05a2caa7d13e3e55da",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 2,
+        "classes": 0,
+        "contracts": 2,
+        "forms": 0,
+        "groups": 1,
+        "improved": 1,
+        "observed": 1,
+        "packages": 0,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 182,
+        "classes": 108,
+        "contracts": 182,
+        "forms": 108,
+        "groups": 391,
+        "improved": 54,
+        "observed": 248,
+        "packages": 108,
+        "verified": 127,
+        "with_tasks": 127
+      },
+      "evidence": {
+        "data": "sha256:ecd023f030f15ee870211d9e5534aa4ee28160449b0754017ea139ab899f0a0a",
+        "proofs": "sha256:57189dd5a375cb959ec4f154cee9ab094c59da96153a291269719cae19f250e5",
+        "tasks": "sha256:da2f99abbee9c6e3f2d8a24c2288c2cc37d6c75574c46f6b604cf40895e464a4"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "Aeba219da455b4e2786d5acbc",
+        "files": 1,
+        "issues": [],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "training",
+                "multi_node": true,
+                "observation": "no_log"
+              },
+              "tasks": [
+                "D56AD246252D2819856FD/diagnose-fabric",
+                "D56AD246252D2819856FD/fabric"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "G069540c8247420d58997",
+        "tasks": [
+          "declaration/D56AD246252D2819856FD/diagnose-fabric",
+          "declaration/D56AD246252D2819856FD/fabric"
+        ],
+        "verified": true
+      },
+      "key": "G069540c8247420d58997",
+      "kind": "t41",
+      "milliseconds": {
+        "build": 20140.1988,
+        "copy": 0.2106,
+        "proof": 12477.2598,
+        "total": 32617.688
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:49d2c561d5c5937ad4626017e2ffe3fab9a723e85f46fe1cac429a8ba9d697d8",
+      "scope": "sha256:ee4a9b68fa7963a95b005d93a323000f76e6904641dcb48a3204f584e66e0c00",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 0,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 182,
+        "classes": 108,
+        "contracts": 182,
+        "forms": 108,
+        "groups": 392,
+        "improved": 54,
+        "observed": 248,
+        "packages": 108,
+        "verified": 127,
+        "with_tasks": 127
+      },
+      "evidence": {
+        "data": "sha256:ecd023f030f15ee870211d9e5534aa4ee28160449b0754017ea139ab899f0a0a",
+        "proofs": "sha256:57189dd5a375cb959ec4f154cee9ab094c59da96153a291269719cae19f250e5",
+        "tasks": "sha256:da2f99abbee9c6e3f2d8a24c2288c2cc37d6c75574c46f6b604cf40895e464a4"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "Af56bbca0e3960ae7a01ce1c7",
+        "files": 1,
+        "issues": [
+          "outside_availability"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [
+                "outside_availability"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "training"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "G1cb6f603d69f53045e06",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "G1cb6f603d69f53045e06",
+      "kind": "t41",
+      "milliseconds": {
+        "build": 18641.7649,
+        "copy": 0.488,
+        "proof": 11760.4247,
+        "total": 30402.7
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:7b8e55be4c937781edc3cdea5b8a39f248da578e58eac811d0a0955921eefc73",
+      "scope": "sha256:e3d5cefb9e86e47059375f9e9078976869d834081391e3dfd565ee7be3103a1d",
+      "status": "indeterminate"
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 0,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 182,
+        "classes": 108,
+        "contracts": 182,
+        "forms": 108,
+        "groups": 393,
+        "improved": 54,
+        "observed": 248,
+        "packages": 108,
+        "verified": 127,
+        "with_tasks": 127
+      },
+      "evidence": {
+        "data": "sha256:ecd023f030f15ee870211d9e5534aa4ee28160449b0754017ea139ab899f0a0a",
+        "proofs": "sha256:57189dd5a375cb959ec4f154cee9ab094c59da96153a291269719cae19f250e5",
+        "tasks": "sha256:da2f99abbee9c6e3f2d8a24c2288c2cc37d6c75574c46f6b604cf40895e464a4"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "A370f881f1c0e8560826e50e7",
+        "files": 1,
+        "issues": [
+          "unhandled_medium"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "recording": {
+            "source.raw": {
+              "issues": [
+                "unhandled_medium"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {},
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "G2c359e43edef248c50d2",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "G2c359e43edef248c50d2",
+      "kind": "zmk",
+      "milliseconds": {
+        "build": 5338.7394,
+        "copy": 0.6189,
+        "proof": 11773.7584,
+        "total": 17113.1455
+      },
+      "modes": {
+        "declaration": "unchanged",
+        "recording": "incremental"
+      },
+      "receipt": "sha256:5b25545d8e47d51529dcad26c7723adca59a074f749568adb8ea8474a35edb13",
+      "scope": "sha256:07d9abe416ebfd4806dbc46f32fa284feb7a2d2aac0d88efe7baca813f4e8786",
+      "status": "indeterminate"
+    },
+    {
+      "change": {
+        "certified": 1,
+        "classes": 1,
+        "contracts": 1,
+        "forms": 1,
+        "groups": 1,
+        "improved": 0,
+        "observed": 1,
+        "packages": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 183,
+        "classes": 109,
+        "contracts": 183,
+        "forms": 109,
+        "groups": 394,
+        "improved": 54,
+        "observed": 249,
+        "packages": 109,
+        "verified": 128,
+        "with_tasks": 128
+      },
+      "evidence": {
+        "data": "sha256:a0284a3402a21896b58d0882cc7c41cd91f2a3bfe30eee48e67f7f7b24824529",
+        "proofs": "sha256:d80003c4892e57067e79e543e10781cc00f6ac846057aab60ce0d90281051dc2",
+        "tasks": "sha256:97f644eca4a86fd1672448e6d41eb92ea4824a24ab4c6df6bd2fa894f3e8309f"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "A07357b3d426eccdc3a769e68",
+        "files": 1,
+        "issues": [],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "qmk"
+              },
+              "tasks": [
+                "D1E66ABCA45378FEAC971/fixture"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "G00dca06a67609dfc76ff",
+        "tasks": [
+          "declaration/D1E66ABCA45378FEAC971/fixture"
+        ],
+        "verified": true
+      },
+      "key": "G00dca06a67609dfc76ff",
+      "kind": "qmk",
+      "milliseconds": {
+        "build": 14682.9048,
+        "copy": 0.4634,
+        "proof": 12087.6747,
+        "total": 26771.0614
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:3537378ada46e0a3974b69bb3833fd71a6febf218deb6f2b81d18e4534280a9c",
+      "scope": "sha256:a16efefa463608ba9a11242ef158832381d735f2ffe05943e85174bb1bc32b3e",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 0,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 183,
+        "classes": 109,
+        "contracts": 183,
+        "forms": 109,
+        "groups": 395,
+        "improved": 54,
+        "observed": 249,
+        "packages": 109,
+        "verified": 128,
+        "with_tasks": 128
+      },
+      "evidence": {
+        "data": "sha256:a0284a3402a21896b58d0882cc7c41cd91f2a3bfe30eee48e67f7f7b24824529",
+        "proofs": "sha256:d80003c4892e57067e79e543e10781cc00f6ac846057aab60ce0d90281051dc2",
+        "tasks": "sha256:97f644eca4a86fd1672448e6d41eb92ea4824a24ab4c6df6bd2fa894f3e8309f"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "A60ca7df73164828bf7cca569",
+        "files": 1,
+        "issues": [
+          "format_unknown"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [
+                "format_unknown"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "unrecognized"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "G019326f5e97426987036",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "G019326f5e97426987036",
+      "kind": "qmk",
+      "milliseconds": {
+        "build": 16295.4114,
+        "copy": 0.559,
+        "proof": 11980.1991,
+        "total": 28276.1965
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:991be2e1795a2aecc5ca2374b1947c05fdc79fa107953198aca978f3c86fb2c8",
+      "scope": "sha256:31baebe6e5c1ad208bd8b122dce96045aeb5e3f21adaaae62397cb2a11fc8d24",
+      "status": "indeterminate"
+    },
+    {
+      "change": {
+        "certified": 1,
+        "classes": 1,
+        "contracts": 1,
+        "forms": 1,
+        "groups": 1,
+        "improved": 0,
+        "observed": 1,
+        "packages": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 184,
+        "classes": 110,
+        "contracts": 184,
+        "forms": 110,
+        "groups": 396,
+        "improved": 54,
+        "observed": 250,
+        "packages": 110,
+        "verified": 129,
+        "with_tasks": 129
+      },
+      "evidence": {
+        "data": "sha256:d1e7d71687ef56f73635d89b181af652e89f22dbd78d4e996914abb0292853a8",
+        "proofs": "sha256:4135c1024c50ee7fd145ac8059ac76110bd05b8f16270a5418640ad175a7b8c1",
+        "tasks": "sha256:0f69b042113612687cd4b47fafa718bc97aed679751c7d19e847ce2f8162c94c"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "A0e068b05be18e92a006462e4",
+        "files": 1,
+        "issues": [],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "source.raw": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "via"
+              },
+              "tasks": [
+                "D3C069D08652495775E28/fixture"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "G08b9436916a85100fd88",
+        "tasks": [
+          "declaration/D3C069D08652495775E28/fixture"
+        ],
+        "verified": true
+      },
+      "key": "G08b9436916a85100fd88",
+      "kind": "via",
+      "milliseconds": {
+        "build": 15876.2988,
+        "copy": 0.5991,
+        "proof": 11829.8485,
+        "total": 27706.7683
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:2c44d152ca4cfe23eebe7fb8735d5d7cda50f1bc7386f787e2ac69bdc979ef0b",
+      "scope": "sha256:57a090693d95368b600d1cbe87fa728aacbdb1d58ea4d457223763e42dad3681",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 1,
+        "classes": 1,
+        "contracts": 1,
+        "forms": 1,
+        "groups": 1,
+        "improved": 0,
+        "observed": 1,
+        "packages": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "counts": {
+        "certified": 185,
+        "classes": 111,
+        "contracts": 185,
+        "forms": 111,
+        "groups": 397,
+        "improved": 54,
+        "observed": 251,
+        "packages": 111,
+        "verified": 130,
+        "with_tasks": 130
+      },
+      "evidence": {
+        "data": "sha256:1e61dbf6a4c2024633051f16af0c3d5d4ea028d0ba1cf86fab3a55a9459866b1",
+        "proofs": "sha256:4a30a779615f193304c0a52f42626a69ab2b4c73962aa145c6f2dcc135848e5d",
+        "tasks": "sha256:c083ead37a267e2b9e0dace68c14e5e81e5beee670e3866655c0c80695333bdd"
+      },
+      "group": {
+        "admission": "pass",
+        "alias": "A3a7072bf5e21a733d9fd87b8",
+        "files": 3,
+        "issues": [
+          "additional_unscoped_material"
+        ],
+        "observed": true,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "splitkb_aurora_sweep.dtsi": {
+              "issues": [],
+              "observed": true,
+              "scope": "material",
+              "solved": true,
+              "status": "pass",
+              "support": {
+                "medium": "zmk"
+              },
+              "tasks": [
+                "DCAF84EAFC6D6187E2230/fixture"
+              ],
+              "verified": true
+            }
+          }
+        },
+        "solved": true,
+        "source": "G255b3e133e53b0f598e8",
+        "tasks": [
+          "declaration/DCAF84EAFC6D6187E2230/fixture"
+        ],
+        "verified": true
+      },
+      "key": "G255b3e133e53b0f598e8",
+      "kind": "zmk",
+      "milliseconds": {
+        "build": 15292.3629,
+        "copy": 0.8255,
+        "proof": 11993.5042,
+        "total": 27286.7234
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:ca2c4ddb45dd176ce5895cadd98412bfc3913c308caa4b140221aadbfe4ce4fc",
+      "scope": "sha256:1c13a245fdf6e9feafb33f0833e1187d6aa7cfbc658c93265cbb9ba980fe0a50",
+      "status": "pass"
+    },
+    {
+      "change": {
+        "certified": 0,
+        "classes": 0,
+        "contracts": 0,
+        "forms": 0,
+        "groups": 1,
+        "improved": 0,
+        "observed": 0,
+        "packages": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "counts": {
+        "certified": 185,
+        "classes": 111,
+        "contracts": 185,
+        "forms": 111,
+        "groups": 398,
+        "improved": 54,
+        "observed": 251,
+        "packages": 111,
+        "verified": 130,
+        "with_tasks": 130
+      },
+      "evidence": {
+        "data": "sha256:1e61dbf6a4c2024633051f16af0c3d5d4ea028d0ba1cf86fab3a55a9459866b1",
+        "proofs": "sha256:4a30a779615f193304c0a52f42626a69ab2b4c73962aa145c6f2dcc135848e5d",
+        "tasks": "sha256:c083ead37a267e2b9e0dace68c14e5e81e5beee670e3866655c0c80695333bdd"
+      },
+      "group": {
+        "admission": "indeterminate",
+        "alias": "A3d0e3514e95fbc9fdee61ad0",
+        "files": 2,
+        "issues": [
+          "additional_unscoped_material",
+          "zmk_multiple_transforms"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "qaz.overlay": {
+              "issues": [
+                "zmk_multiple_transforms"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "zmk"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "G41316375350ed09c373a",
+        "tasks": [],
+        "verified": false
+      },
+      "key": "G41316375350ed09c373a",
+      "kind": "zmk",
+      "milliseconds": {
+        "build": 15259.8764,
+        "copy": 0.8422,
+        "proof": 12420.5966,
+        "total": 27681.344
+      },
+      "modes": {
+        "declaration": "incremental",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:5a8a997ec8ddafd648a812c01e14d0cd670af9b0cb843a98beaac38042533ed3",
+      "scope": "sha256:1262a74b9130498ba38a36bb38dd7244f7a8ed248396db5e59f614213633dc9f",
+      "status": "indeterminate"
+    }
+  ],
+  "human_seconds": null,
+  "method": "sha256:1716b7223e84a1c234c6af31b17958b586ddb3caea93d4cf5282568b15c13459",
+  "outcomes": {
+    "indeterminate": 9,
+    "pass": 9
+  },
+  "overall": {
+    "build": {
+      "max_ms": 20140.1988,
+      "median_ms": 15077.9979,
+      "min_ms": 5338.7394,
+      "n": 18,
+      "sum_ms": 269129.2486
+    },
+    "copy": {
+      "max_ms": 0.8422,
+      "median_ms": 0.2818,
+      "min_ms": 0.1403,
+      "n": 18,
+      "sum_ms": 7.1638
+    },
+    "proof": {
+      "max_ms": 14447.4584,
+      "median_ms": 11863.2853,
+      "min_ms": 10273.3579,
+      "n": 18,
+      "sum_ms": 213753.4482
+    },
+    "total": {
+      "max_ms": 32617.688,
+      "median_ms": 27232.0184,
+      "min_ms": 17113.1455,
+      "n": 18,
+      "sum_ms": 482890.267
+    }
+  },
+  "overlay": "sha256:9578b009566786de10257209f5454ddf7a97e7bf4fcfd050e71f1ec6a96c9efd",
+  "registration": "sha256:733f8701830f5db4648d728f0f694377187c345dbd19ce55ec9f5475fe63cbc6",
+  "selection": "sha256:c2d3d8d6610b9ee16299bfdb7efaa00bf1d1cad26fac953a23a2744f69b825e9"
+}

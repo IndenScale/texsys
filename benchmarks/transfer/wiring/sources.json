@@ -1,0 +1,714 @@
+{
+  "schema": "texsys.transfer.sources/1",
+  "snapshot": "sha256:6314d93b3f3587fb97ccf9ffa3bde84c8e136d439e45693f3fd2f0dd1a1c475e",
+  "archives": {
+    "qmk": {
+      "repo": "qmk/qmk_firmware",
+      "commit": "8c04f471f6ddb0aefb06230c090d297ef00cfdda",
+      "sha256": "c3121e0ff4583a63e9d8bc80989dad76d14e525050b0af0af362fa6b1282ff73",
+      "prefix": "keyboards/"
+    }
+  },
+  "subjects": [
+    {
+      "id": "W001",
+      "label": "QMK · varanidae",
+      "locator": "varanidae",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W002",
+      "label": "QMK · gopolar/gg86",
+      "locator": "gopolar/gg86",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W003",
+      "label": "QMK · nomis/rpi_pico_25x1",
+      "locator": "nomis/rpi_pico_25x1",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W004",
+      "label": "QMK · smithrune/magnus/m75s",
+      "locator": "smithrune/magnus/m75s",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W005",
+      "label": "QMK · io_mini1800",
+      "locator": "io_mini1800",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W006",
+      "label": "QMK · draytronics/elise_v2",
+      "locator": "draytronics/elise_v2",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W007",
+      "label": "QMK · spaceman/2_milk",
+      "locator": "spaceman/2_milk",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W008",
+      "label": "QMK · bluebell/swoop",
+      "locator": "bluebell/swoop",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W009",
+      "label": "QMK · pica40/rev1",
+      "locator": "pica40/rev1",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W010",
+      "label": "QMK · owlab/spring",
+      "locator": "owlab/spring",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W011",
+      "label": "QMK · splitography",
+      "locator": "splitography",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W012",
+      "label": "QMK · aidansmithdotdev/fine40",
+      "locator": "aidansmithdotdev/fine40",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W013",
+      "label": "QMK · function96/v1",
+      "locator": "function96/v1",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W014",
+      "label": "QMK · kraken_jones/pteron56",
+      "locator": "kraken_jones/pteron56",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W015",
+      "label": "QMK · handwired/daishi",
+      "locator": "handwired/daishi",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W016",
+      "label": "QMK · checkerboards/quark_squared",
+      "locator": "checkerboards/quark_squared",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W017",
+      "label": "QMK · lily58/rev1",
+      "locator": "lily58/rev1",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W018",
+      "label": "QMK · nibiria/stream15",
+      "locator": "nibiria/stream15",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W019",
+      "label": "QMK · kingly_keys/ave/staggered",
+      "locator": "kingly_keys/ave/staggered",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W020",
+      "label": "QMK · mb44",
+      "locator": "mb44",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W021",
+      "label": "QMK · tau4",
+      "locator": "tau4",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W022",
+      "label": "QMK · handwired/petruziamini",
+      "locator": "handwired/petruziamini",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W023",
+      "label": "QMK · handwired/tsubasa",
+      "locator": "handwired/tsubasa",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W024",
+      "label": "QMK · qpockets/eggman",
+      "locator": "qpockets/eggman",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W025",
+      "label": "QMK · zj68",
+      "locator": "zj68",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W026",
+      "label": "QMK · idank/spankbd",
+      "locator": "idank/spankbd",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W027",
+      "label": "QMK · nemui",
+      "locator": "nemui",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W028",
+      "label": "QMK · basketweave",
+      "locator": "basketweave",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W029",
+      "label": "QMK · beekeeb/piantor_pro",
+      "locator": "beekeeb/piantor_pro",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W030",
+      "label": "QMK · handwired/6key",
+      "locator": "handwired/6key",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W031",
+      "label": "QMK · handwired/zergo",
+      "locator": "handwired/zergo",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W032",
+      "label": "QMK · holyswitch/lightweight65",
+      "locator": "holyswitch/lightweight65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W033",
+      "label": "QMK · handwired/108key_trackpoint",
+      "locator": "handwired/108key_trackpoint",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W034",
+      "label": "QMK · cosmo65",
+      "locator": "cosmo65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W035",
+      "label": "QMK · handwired/snatchpad",
+      "locator": "handwired/snatchpad",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W036",
+      "label": "QMK · handwired/tkk",
+      "locator": "handwired/tkk",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W037",
+      "label": "QMK · typek",
+      "locator": "typek",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W038",
+      "label": "QMK · handwired/stream_cheap/2x4",
+      "locator": "handwired/stream_cheap/2x4",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W039",
+      "label": "QMK · nack",
+      "locator": "nack",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W040",
+      "label": "QMK · rect44",
+      "locator": "rect44",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W041",
+      "label": "QMK · 30wer",
+      "locator": "30wer",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W042",
+      "label": "QMK · archetype/minervalx",
+      "locator": "archetype/minervalx",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W043",
+      "label": "QMK · joshajohnson/hub16",
+      "locator": "joshajohnson/hub16",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W044",
+      "label": "QMK · jd45",
+      "locator": "jd45",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W045",
+      "label": "QMK · sx60",
+      "locator": "sx60",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W046",
+      "label": "QMK · pmk/recore/v3",
+      "locator": "pmk/recore/v3",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W047",
+      "label": "QMK · keysofkings/twokey",
+      "locator": "keysofkings/twokey",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W048",
+      "label": "QMK · knops/mini",
+      "locator": "knops/mini",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W049",
+      "label": "QMK · pteropus",
+      "locator": "pteropus",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W050",
+      "label": "QMK · 5keys",
+      "locator": "5keys",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W051",
+      "label": "QMK · relapsekb/or87",
+      "locator": "relapsekb/or87",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W052",
+      "label": "QMK · handwired/ergo_v_1",
+      "locator": "handwired/ergo_v_1",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W053",
+      "label": "QMK · hineybush/h08_ocelot",
+      "locator": "hineybush/h08_ocelot",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W054",
+      "label": "QMK · handwired/twig/twig50",
+      "locator": "handwired/twig/twig50",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W055",
+      "label": "QMK · hfdkb/ac001",
+      "locator": "hfdkb/ac001",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W056",
+      "label": "QMK · zicodia/tklfrlnrlmlao",
+      "locator": "zicodia/tklfrlnrlmlao",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W057",
+      "label": "QMK · db/db63",
+      "locator": "db/db63",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W058",
+      "label": "QMK · handwired/t111",
+      "locator": "handwired/t111",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W059",
+      "label": "QMK · rainkeebs/delilah",
+      "locator": "rainkeebs/delilah",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W060",
+      "label": "QMK · lucid/kbd8x_hs",
+      "locator": "lucid/kbd8x_hs",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W061",
+      "label": "QMK · punk75",
+      "locator": "punk75",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W062",
+      "label": "QMK · fancytech/fancyalice66",
+      "locator": "fancytech/fancyalice66",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W063",
+      "label": "QMK · dj505/picolx",
+      "locator": "dj505/picolx",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W064",
+      "label": "QMK · ck60i",
+      "locator": "ck60i",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W065",
+      "label": "QMK · longnald/corin",
+      "locator": "longnald/corin",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W066",
+      "label": "QMK · haverworks/theseus75",
+      "locator": "haverworks/theseus75",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W067",
+      "label": "QMK · mini_mighty/kbd",
+      "locator": "mini_mighty/kbd",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W068",
+      "label": "QMK · qwertykeys/qk100/ansi",
+      "locator": "qwertykeys/qk100/ansi",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W069",
+      "label": "QMK · converter/m0110_usb",
+      "locator": "converter/m0110_usb",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W070",
+      "label": "QMK · handwired/iso85k",
+      "locator": "handwired/iso85k",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W071",
+      "label": "QMK · cbkbd/coffeevan",
+      "locator": "cbkbd/coffeevan",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W072",
+      "label": "QMK · monarch",
+      "locator": "monarch",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W073",
+      "label": "QMK · lfkeyboards/smk65/revb",
+      "locator": "lfkeyboards/smk65/revb",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W074",
+      "label": "QMK · kikkou",
+      "locator": "kikkou",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W075",
+      "label": "QMK · plx",
+      "locator": "plx",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W076",
+      "label": "QMK · citrus/erdnuss65",
+      "locator": "citrus/erdnuss65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W077",
+      "label": "QMK · exclusive/e85/hotswap",
+      "locator": "exclusive/e85/hotswap",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W078",
+      "label": "QMK · vinhcatba/uncertainty",
+      "locator": "vinhcatba/uncertainty",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W079",
+      "label": "QMK · kv/revt",
+      "locator": "kv/revt",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W080",
+      "label": "QMK · handwired/lovelive9",
+      "locator": "handwired/lovelive9",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W081",
+      "label": "QMK · inland/mk47",
+      "locator": "inland/mk47",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W082",
+      "label": "QMK · pearl",
+      "locator": "pearl",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W083",
+      "label": "QMK · dm9records/plaid",
+      "locator": "dm9records/plaid",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W084",
+      "label": "QMK · reversestudio/decadepad",
+      "locator": "reversestudio/decadepad",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W085",
+      "label": "QMK · mariorion_v25/prod",
+      "locator": "mariorion_v25/prod",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W086",
+      "label": "QMK · soy20",
+      "locator": "soy20",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W087",
+      "label": "QMK · akko/5087",
+      "locator": "akko/5087",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W088",
+      "label": "QMK · mtbkeys/mtb60/solder",
+      "locator": "mtbkeys/mtb60/solder",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W089",
+      "label": "QMK · flashquark/horizon_z",
+      "locator": "flashquark/horizon_z",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W090",
+      "label": "QMK · mini_ten_key_plus",
+      "locator": "mini_ten_key_plus",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W091",
+      "label": "QMK · theone",
+      "locator": "theone",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W092",
+      "label": "QMK · rpiguy9907/fistbnmp",
+      "locator": "rpiguy9907/fistbnmp",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W093",
+      "label": "QMK · feels/feels65",
+      "locator": "feels/feels65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W094",
+      "label": "QMK · genone/eclipse_65",
+      "locator": "genone/eclipse_65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W095",
+      "label": "QMK · metamechs/timberwolf",
+      "locator": "metamechs/timberwolf",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W096",
+      "label": "QMK · somei70",
+      "locator": "somei70",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W097",
+      "label": "QMK · papercranekeyboards/gerald65",
+      "locator": "papercranekeyboards/gerald65",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W098",
+      "label": "QMK · macroflow_original",
+      "locator": "macroflow_original",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W099",
+      "label": "QMK · handwired/videowriter",
+      "locator": "handwired/videowriter",
+      "source": "qmk",
+      "split": "external"
+    },
+    {
+      "id": "W100",
+      "label": "QMK · handwired/mechboards_micropad",
+      "locator": "handwired/mechboards_micropad",
+      "source": "qmk",
+      "split": "external"
+    }
+  ]
+}

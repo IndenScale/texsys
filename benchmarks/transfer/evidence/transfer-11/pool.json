@@ -1,0 +1,4453 @@
+{
+  "format": "texsys.source.git/1",
+  "programs": {
+    "acquire.py": "sha256:b74e0c311849cbce593f01b6fdc2283e082d49f26dc5f40382d746af982058f7",
+    "collect.py": "sha256:fc7433bae94d12df49bf99604a43fbaefc33c64a787336470150fde9cc77e87b",
+    "panel.json": "sha256:35946e0431ffeacbc70b99e947b96053fdef76a04998d4b0fbed25807171e4ed",
+    "panel.py": "sha256:681fe7d8321d780a20cb3f34a09dfcbc9736db5bd8daa3a7dff548f92b541cf5",
+    "protocol.md": "sha256:187f2175432dc399d36265f2198c495a39ac1e2f99fc794cf76ac21348170dfb",
+    "repositories.tsv": "sha256:1ead956579df3cfcd2219f01eba12866501a2019e687a8b31dbd0862d248a7b5",
+    "sources.json": "sha256:b43c9cc34d263090d58ad65784778dcd3afa0cc81b816e731dd571c22ed2dcdc"
+  },
+  "records": {
+    "R001": {
+      "branch": "main",
+      "entries": {
+        "3D-print/Bottom Cover.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "446ee71a0c48b9854d1f817909be6084de8edf79",
+          "seal": "sha256:46ff22c9050e18167d8fcd742556f97d7014b95bcd6221595e810a4b759267cc",
+          "size": 32684
+        },
+        "3D-print/Case Bottom - No Encoders.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2bf17d544f029ecb7de76165cfa3589864b634b3",
+          "seal": "sha256:2245b07bd27724b3d83ab3258d49be345ccc9b2032a9b405dbd0df320c384077",
+          "size": 80284
+        },
+        "3D-print/Case Bottom.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "02c17e237e8179055f95e4a574ebb1ab210e6a00",
+          "seal": "sha256:f0b3fb309b97f24c37c85a77211a3f073abcf2ae655686e842b732a7d1765577",
+          "size": 97884
+        },
+        "3D-print/Case Top.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ecbb6144d6c27528520d02aeb497ecf9c26ae279",
+          "seal": "sha256:d5d05951c6639d899e8bcc90e22034564607d11061fdc48fcab433b21e659ed5",
+          "size": 126484
+        },
+        "3D-print/case-preview.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8c90ffd05331392ceb4efb56483523ffba591921",
+          "size": 90000
+        },
+        "3D-print/print-bed.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7395598cf57382cd418367838bf2e3809dd877ea",
+          "size": 145734
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "04951b13292feb64b1cfafb899baf8345343d35b",
+          "seal": "sha256:e34154ef8a71695a43a4f8fcc1f5b7fcae6acde70367dbecf1cbf797d8fb3432",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3f7de84626ee41ee3b7e91ec98f4ceedf43334b9",
+          "seal": "sha256:27961f99362a80ab211fa896ea18e36b43316b120dce9d049631017b27395226",
+          "size": 1077
+        }
+      },
+      "family": "bamfk-1",
+      "repository": "keebio/bamfk-1-case",
+      "revision": "5af51c982befdba15623437c4b8f871ecc4a3afc",
+      "split": "reserve",
+      "tree": "sha256:bdaaf8a66912e770c0f69e3619fa3c481f7fabf6bf59f7918f62acb920914de2"
+    },
+    "R002": {
+      "branch": "master",
+      "entries": {
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "50193c276d8e5ec6b6ece177893f107abd598cf2",
+          "seal": "sha256:560edc0650df217942916afc967661fed0ca738f84af14a2e6592ef87bb79514",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c8e759ace2b3c6280dec7bb4affc36c4ada4dc20",
+          "seal": "sha256:5da65e4c72f4942ae5dbbc78f5eb7a31f4ccada0f0141ce98d7a2b36e29eedd4",
+          "size": 812
+        },
+        "rev1/BDN9 Mid Layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8e42c5edbed279ae0949356da217ec054ff8dd97",
+          "seal": "sha256:1b2fc8ddadedbd39fb77fc137455e240c97267d10259e30712eeb22c3736629f",
+          "size": 113084
+        },
+        "rev1/bdn9-bottom.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8fb56d1aea62beb636c3814ca2819a1bf7d38dd3",
+          "seal": "sha256:7f337bdad89e549ef3fbea0c5438fc4fd572ae51499d64b7862fe30093dd2bc2",
+          "size": 54621
+        },
+        "rev1/bdn9-top.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cd3bec873200af00c423dcf639f8f72726282ce6",
+          "seal": "sha256:1295f7ebbe6d6644d97a17ebb1203c3e2afed2994999388059c25f3c6a0268e4",
+          "size": 127801
+        },
+        "rev1/bdn9.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "108132367c19eda50d0e7500d492f9558543ae07",
+          "seal": "sha256:002432da9c63b23e6530acfb52f179f9553f05d986fef69622f864a97acb616e",
+          "size": 152999
+        },
+        "rev2/BDN9 Rev 2 Mid Layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7eeec860c96fefe7be89346ee0fad0f92a62bdea",
+          "seal": "sha256:28c0de6b16ab1082d32516082b74fc568f0c53440045c9bf41d4b9201cfe624b",
+          "size": 75284
+        },
+        "rev2/BDN9 Rev 2 Top Shell - 3 Encoders.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8bde8a95cb8cd48409a6ed956af339042aca7b60",
+          "seal": "sha256:c609ec20ad67f011342fa4baacaa81379fdf2b86775e5c2e719356209f768305",
+          "size": 254084
+        },
+        "rev2/BDN9 Rev 2 Top Shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9a1777e8de9c760a4fe46b4afceec14a772d135d",
+          "seal": "sha256:02d479c292ee9f484e87d1668595cbcc95ffc022ba4efbe616a502957edbba37",
+          "size": 129284
+        },
+        "rev2/bdn9-rev2-bottom.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b1d3b422344ac09d5d7549965351c930b7c77aa4",
+          "seal": "sha256:fb0d742802acf9e32bf5e6e0db3419403237f0e0a650598ade8c84c8798d4b59",
+          "size": 44732
+        },
+        "rev2/bdn9-rev2-mid-enlarged.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "39e71b018fb5f2cba4901828ae3cd1719410df55",
+          "seal": "sha256:72f45d59e73a7d6a6ae0ae50c218d29e6b9bfcde30ad0ef0d43c0e9f902fab8c",
+          "size": 3621
+        },
+        "rev2/bdn9-rev2-switch-plate-1.5mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cd3bec873200af00c423dcf639f8f72726282ce6",
+          "seal": "sha256:1295f7ebbe6d6644d97a17ebb1203c3e2afed2994999388059c25f3c6a0268e4",
+          "size": 127801
+        },
+        "rev2/bdn9-rev2-switch-plate-5mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bf2cc310011f084c31a5bb66e4cfb7521ca8a52a",
+          "seal": "sha256:e34c2557ec8d15383854fdbaf162cddacc2130cc289bcaa743029fb1caa5e92a",
+          "size": 58608
+        },
+        "rev2/bdn9-rev2-top.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "72a856047465eccefaa1c1372d2f0e87dc891d24",
+          "seal": "sha256:8b1e3debff137fda352d1959aac7e406b7d81ea6c3f9d3cbbadcdd000bb7dbc5",
+          "size": 3219
+        },
+        "rev2/bdn9-rev2.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ce17143385ac7a43a6d6b11545fd111333c6c517",
+          "seal": "sha256:6a6473af636eaddb57eb5d36e59c6004812aa1675d6b670d919125841fc383e7",
+          "size": 19743458
+        }
+      },
+      "family": "bdn9",
+      "repository": "keebio/BDN9-case",
+      "revision": "6d0f5b31ff9e04200a5562ef37e2ee0891a52e36",
+      "split": "dev",
+      "tree": "sha256:a42101cb7aa83f5c9edc2841dab1784d9b731858a91b5d5587414f639bb989fd"
+    },
+    "R003": {
+      "branch": "main",
+      "entries": {
+        "LICENSE.txt": {
+          "extension": ".txt",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b78491fb4180df3d7c4f6a271a2e3086dd79a73c",
+          "seal": "sha256:9b291ff74808ee9da74467b6c8c6e1c1f2224251cfa0ee799357afe5cc71a118",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f14d6cbc2a13223a22430e08d0ff85a6d534e233",
+          "seal": "sha256:37fcd25065daa740851a7db460f1a5b13a4400c654f92c547787b882baf8e954",
+          "size": 157
+        },
+        "bfo-6x9-bottom.kicad_pcb": {
+          "extension": ".kicad_pcb",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7ff50bde2ca2105b5b745a432e8f761f927f2c1a",
+          "seal": "sha256:bdd015a6dd247bd4a782610056a1de671677a542b645f68b6e1aeebdb32ae253",
+          "size": 488613
+        },
+        "bfo-6x9-bottom.kicad_prl": {
+          "extension": ".kicad_prl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bd543b2772ae612593f0be1a2cd93d35bcf15481",
+          "size": 1070
+        },
+        "bfo-6x9-bottom.kicad_pro": {
+          "extension": ".kicad_pro",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6223d418dfd75ef8de0e22ef03832dea2e86f561",
+          "size": 5199
+        },
+        "bfo-6x9-bottom.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3cf934df1cbdf4cab08ca7edc58aacb108683bc1",
+          "size": 135106
+        },
+        "bfo-6x9-top.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2b24ca14a630d9682729a4773e682ff5226eb956",
+          "size": 163756
+        },
+        "bfo-6x9.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "53e40a2a8a0ef4850e8412bef03e6394dbbee10d",
+          "seal": "sha256:a234e51c61dc3843107c55f149eec8529b9ec4ad248e02a9183638e3c500a63d",
+          "size": 115060
+        },
+        "bfo-6x9.kicad_pcb": {
+          "extension": ".kicad_pcb",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bc9144ae7cb3aba7b16560964fe50fc201303547",
+          "seal": "sha256:c22cb8e3f0ce12fc383df7b3c95022f6b021f95076de1e2091fe8a848140ae05",
+          "size": 911496
+        },
+        "bfo-6x9.kicad_prl": {
+          "extension": ".kicad_prl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "468b2ffe6eb82a413102261d16ec3fb21ca1d9e6",
+          "size": 1100
+        },
+        "bfo-6x9.kicad_pro": {
+          "extension": ".kicad_pro",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4d246d2d478f92875c220bb88dc140bd222b36b7",
+          "size": 5174
+        },
+        "bfo-6x9.kicad_sch": {
+          "extension": ".kicad_sch",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1d1e8347ee14dcefbf295e5c51c92185c89263b0",
+          "size": 109
+        },
+        "bfo-6x9.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f769b04b46982ef2e2b112b90f9d145bd04da9bd",
+          "seal": "sha256:2d68aa41cc2c84d3812fe2f5fa6b0e11e92cf93dd23299bcb356de34daa8a034",
+          "size": 3398
+        }
+      },
+      "family": "bfo-9000",
+      "repository": "keebio/bfo-9000-case",
+      "revision": "4a28bfaa35e9d9f33aa1ae1a80c5233731cb3a42",
+      "split": "reserve",
+      "tree": "sha256:48b2947023e80cf0fb6085ffc66f9787209ac172a87340ffdc79c8c320c6fcd8"
+    },
+    "R004": {
+      "branch": "main",
+      "entries": {
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0b4203702e78d17e83524b90ce4f4dfdea6cbefc",
+          "seal": "sha256:9c422f931b324313939177b7329be23628cca67e5cfa05d2abfe6769bb984676",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7d4780a8cc93b67fae10f431ce3dfbdcbb860ad7",
+          "seal": "sha256:4b622164558971df43ca24f5f42c98583fb9785a8d5e63c76c938c731ceb4402",
+          "size": 1136
+        },
+        "enclosed/Cepstrum Left Mid.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8f0756a344438acf3416869896851e27e24a7a83",
+          "seal": "sha256:3fe8420cea98e13b77ac4e9ab2d513fd0a38225f62c474a44954a6c8571ef787",
+          "size": 126084
+        },
+        "enclosed/Cepstrum Left Top.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0a3c415a5ac9006f407af3f04fde2f317ae3dbc0",
+          "seal": "sha256:2d05622ebfa905a887d57025885e8b3aebc16fdf0bd1ae745f428f35a28dea2a",
+          "size": 182384
+        },
+        "enclosed/Cepstrum Right Mid.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b46209c1547881bb28356661aca948c38a1f9c74",
+          "seal": "sha256:44f2087bc446728193b3848dd0a55860b24440da133a5ea2f16721bafbc5569b",
+          "size": 126084
+        },
+        "enclosed/Cepstrum Right Top.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bd43cb7ce43e8681e79ee2299850b473c39df219",
+          "seal": "sha256:dd86e2b9a6f187d1ee0dcf3f3606612a675ff2cdc6d463ca4e5ea7ad6435127e",
+          "size": 172084
+        },
+        "images/mid-only-case.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b699ebb9f7fad1ca78112287adc4300baa0f635c",
+          "size": 420904
+        },
+        "images/two-part-case.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "af0792ef3b31e13c5ba261da414f29830f0ad234",
+          "size": 453402
+        },
+        "mid-only/Cepstrum Mid-Only Left No Macro Clear.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9ba13f6c95d278ca86afadb2a3c847d4c6dbc2dd",
+          "seal": "sha256:e82e95c30b214bbe245199e281f68f441f29c8fd653c65061f749d1f9dea8bb8",
+          "size": 128184
+        },
+        "mid-only/Cepstrum Mid-Only Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "599e6a0c43b5293d1de49cfc5c2026b82425ba4f",
+          "seal": "sha256:9f90229aa0d0eb3d7ea252ce22ab44274b34cbd62ca8e04fb22774a18b976fb3",
+          "size": 104984
+        },
+        "mid-only/Cepstrum Mid-Only Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "004207be34eb1ee982360fc17408ee2ceb8b8b29",
+          "seal": "sha256:eaa573f700531fd60c073e0d74422bcb0efd208a7bd0885d85be535a77889a19",
+          "size": 104584
+        },
+        "mid-only/Cepstrum Mid-Only Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f8f52bee70f751bbf985525abcecf2c61c07e1ee",
+          "seal": "sha256:4af05b9984288204dc92b638055b3eda8ab904ae9d7da4c4efabc3aacbecd18e",
+          "size": 107184
+        },
+        "mid-only/Left Mid Clear.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1e49b64a5c7b9c48e1b6824604d68766eff455db",
+          "seal": "sha256:d013a1e35979ba55c24d32910dc81b8a2c44a97ce7b6fcfb915f398da4731806",
+          "size": 127784
+        },
+        "mid-only/Right Mid Clear.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "602fbc3c6200e52ad38a7ea5c80711a8ff62f92c",
+          "seal": "sha256:059d0cb6d80853ccf7b9098dbbdfc19200afe98f78ea33a05be4d72d390eb333",
+          "size": 130384
+        },
+        "pcb-step/cepstrum-rev1-left.step.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f530aa142edbb8f2ece2de24fc88c14b2f289be2",
+          "size": 3303698
+        },
+        "pcb-step/cepstrum-rev1-right.step.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "562a8dae9a5574d18b188617078658d3608aef15",
+          "size": 3569191
+        },
+        "plates/Cepstrum Left Bottom Plate No Macro.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6937c44f4a85a4d82d5ed91a692b56e4b14947a2",
+          "seal": "sha256:ac22f7e112cc1b47752a1823ad2cef823aab68746a8f5f43d250eb486353ce0a",
+          "size": 2405
+        },
+        "plates/Cepstrum Left Bottom Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e3f6006ee3c536a7e69209055297bde503ea10c6",
+          "seal": "sha256:0beb1184d45f0ffc01a96d2fbc45f6e040a3f5c45d91954fe970812af1b0e995",
+          "size": 5970
+        },
+        "plates/Cepstrum Left Switch Plate No Macro.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7948e6df04d1121736ec5ba5db8f2cc2105cd163",
+          "seal": "sha256:43a9d0bad5b29d2cf5414a4af3456ab8f64ff00129f99324c7d6b7611cb38126",
+          "size": 28446
+        },
+        "plates/Cepstrum Left Switch Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9b3dd9cd040131564ecf5d73725af9e0799ac57c",
+          "seal": "sha256:3b81a54b884810bdbdd4b0edcf92949441cf02373bb5f35dd9ff9825ff7def5d",
+          "size": 34346
+        },
+        "plates/Cepstrum Right Bottom Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "dc416056e17828db0125fc902df2ff733daa2ab6",
+          "seal": "sha256:036fa213ae800a0fc3e1a3eb45d104901ea4136802fd712e20aa6b3be66e8078",
+          "size": 5937
+        },
+        "plates/Cepstrum Right Switch Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "fc7694a9c83871fa54a38693936295775dc3f584",
+          "seal": "sha256:adba04cf61ff282d458008d92f6c3ff45ef383563e31bef51efd59bb50fea232",
+          "size": 36711
+        }
+      },
+      "family": "cepstrum",
+      "repository": "keebio/cepstrum-case",
+      "revision": "cda6cb2f461799549484790000f2561f840bdd29",
+      "split": "reserve",
+      "tree": "sha256:ed101d90394769e311a707097f4b92cc5197b491aecd6cfafdc86f2e2e504687"
+    },
+    "R005": {
+      "branch": "main",
+      "entries": {
+        "Chiri 3x5 Plate Support.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "216b9d1b8bf7ecb4fad68b7309a65cfdcdf5de7c",
+          "seal": "sha256:73b031f831a36b88972a24270e09cf1a6ed77048b7e49da0e1ecf8a26b20ddfc",
+          "size": 14070
+        },
+        "Chiri 3x5 Switch Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "843c76cfd548886380298b165369a777f00d513a",
+          "seal": "sha256:67dd663718dedeef70e3722459381de1fd401dc38d32fd45365810fb54886aa1",
+          "size": 8821
+        },
+        "Chiri 3x6 Plate Support.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "272a385a33db4eaa1abca0bafde91151e05a0687",
+          "seal": "sha256:8be21871e0e83606bfe22db58048ff208c3f4496c676dcc2330cc34784e2f3c2",
+          "size": 15263
+        },
+        "Chiri 3x6 Switch Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bf539957bfaffbe80ecb599b2e6dba08d84c7bfa",
+          "seal": "sha256:57f61e17541f4a4e9c3617e785b9635e074faa88f63640eefef4163f8f7a27a1",
+          "size": 15330
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3ae528db3c9e5d3438c7d2ecaabd56e98db3808f",
+          "seal": "sha256:3671070e3e5f0236d8cbb68a917a2b1f70896e54b50f6ab1871006cb0cbefc9d",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a7b943ff595e9e4f92300cf1ecebd8458271c532",
+          "seal": "sha256:a7d94690de2ec54f44029608074090acb4829c2434f7dd4b2f526fe6a585e95b",
+          "size": 1781
+        },
+        "printable/Chiri CE 3x5 Left Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "384cb20ceb719fb61c0974029662578abec67067",
+          "seal": "sha256:5b1adc1eab4948fb7d6d19817c96514e2c86e66f607d06828dce85ab7561c0f5",
+          "size": 81884
+        },
+        "printable/Chiri CE 3x5 Left Tray - 4.5mm Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "57291396dfb94858fee2f990093f41a89db39a92",
+          "seal": "sha256:a5b42601b1dd2d24cbf4bb3387c4fcc4f2538c8557e13c13f2771b87aab832b3",
+          "size": 383484
+        },
+        "printable/Chiri CE 3x5 Left Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d751faf26c34ca9c9797654a434165230e998ad3",
+          "seal": "sha256:ab87c9c8898193eb40a8f9e856d2ae6d6887c0bd2ab8319a38a31568fc6edc9c",
+          "size": 383484
+        },
+        "printable/Chiri CE 3x5 Right Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f1c3d9b4de176fcd5e7a073654dea6252fe76d4a",
+          "seal": "sha256:2fc386ff7bd0326770313c1e1e3dee9ebce3b2d94d0fa3b3dd0bf36443f487c5",
+          "size": 81884
+        },
+        "printable/Chiri CE 3x5 Right Tray - 4.5mm Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8a44c3b72cc6833b6d2a6bd15f5c68f10fd29f7d",
+          "seal": "sha256:3d12e3ab24b08f794cfb9bd781b73e95d33c5a21c5a07dd9c7be86d3bc93cace",
+          "size": 383484
+        },
+        "printable/Chiri CE 3x5 Right Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "17b684f7b75fc8f5813316d293762917d31faecc",
+          "seal": "sha256:5bddbae10d5224178327655bfed554321e1639ad5813d086bce5073c0b922f32",
+          "size": 383484
+        },
+        "printable/Chiri CE 3x6 Left Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6b17ceb2dec095fd400db9afcbfc5f443b0c6bae",
+          "seal": "sha256:85b66512a40ddcd0042f4a0f981b294e84c71120b8da999b5459e7595b7f553f",
+          "size": 96584
+        },
+        "printable/Chiri CE 3x6 Left Tray - 4.5mm Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "dca8485d139fe6cf6c933220dbdf1587b69a102f",
+          "seal": "sha256:a27a6a534b6c1f0185bdb21e5c5615a581875d670e8484e944d80a107696fa0b",
+          "size": 455384
+        },
+        "printable/Chiri CE 3x6 Left Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "251a68b49588ad79c7a9ebbd33646294ef5271b6",
+          "seal": "sha256:eaaf981346b158e3a4f76d12acf2d84a09ddd68f6247fec246167bc89b8b9a73",
+          "size": 455384
+        },
+        "printable/Chiri CE 3x6 Right Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3104f11f87375850cc3b8c674686b8b9dbb04d8e",
+          "seal": "sha256:06f7fa91008ce6313c9fc2f067fa6ed440b3174da36f304e504bbfafdb69a681",
+          "size": 96584
+        },
+        "printable/Chiri CE 3x6 Right Tray - 4.5mm Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "719d85262193e38b3ce08f4d2251cca8f9da41ad",
+          "seal": "sha256:c326a4e41a32567cd2636b318b0e14b3463067c0b0d3bd74518fa93d59fc40ba",
+          "size": 455384
+        },
+        "printable/Chiri CE 3x6 Right Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "fb86c07dbd3d158a1a809898ee0b665992bfb56b",
+          "seal": "sha256:65ae8b16cfc9f8d4b41ffa0eed56a78d8989d7120a681f1680d9f09d4e6db585",
+          "size": 455384
+        }
+      },
+      "family": "chiri",
+      "repository": "keebio/chiri-ce-case",
+      "revision": "6bceaebe2674b0ab088bd8678419c5aa5d963cec",
+      "split": "reserve",
+      "tree": "sha256:5c7dc0925ac28697fe77e1418e7b01379a21762a20ff9eff52b383626aecb0a9"
+    },
+    "R006": {
+      "branch": "main",
+      "entries": {
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b78491fb4180df3d7c4f6a271a2e3086dd79a73c",
+          "seal": "sha256:9b291ff74808ee9da74467b6c8c6e1c1f2224251cfa0ee799357afe5cc71a118",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6881fadf36d1248656cfde985dca4af0650c1b34",
+          "seal": "sha256:78f96d1a2ff910aed84d3c0db7997ee07b86aeabe52146814bb34d78c23049b6",
+          "size": 1289
+        },
+        "images/chocopad-version.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1bbd261468b1398bccae5043d28de68d6caac37b",
+          "size": 211454
+        },
+        "rev2-X1/Mid Layer Rev. 2 X1.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2af54e61c379edb513ae5c1dbd04b57229924215",
+          "seal": "sha256:138e3832ce6938cb1e09d915617f05eeca59f8addb3e01eaf0a4f2dee88f6ebd",
+          "size": 56484
+        },
+        "rev2-X1/Top Shell Rev. 2 X1.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "889eb39e1ef80160a99076c3c5bde54b23dd852d",
+          "seal": "sha256:56fb3ee0429b4af63367ed1e102b8ec6f55cc68f58d65ce95cc826818527be2c",
+          "size": 52484
+        },
+        "rev2-X2/Mid Layer Rev. 2 X2.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ffa2ea4b9068b2e0c5ba5d6c9080e95e27facc0a",
+          "seal": "sha256:711cbb458ef72aa05545d75e04a8ea8d3283f90275fd00875031b3096d40b70e",
+          "size": 56084
+        },
+        "rev2-X2/Top Shell Rev. 2 X2.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "827c9a58ffc7077df96ebc405f3f3fba2950d0e9",
+          "seal": "sha256:d2221e8ecc7081fa823d46c53df2ba87a4989f26b00a694bf2492756c3062ffb",
+          "size": 52884
+        }
+      },
+      "family": "chocopad",
+      "repository": "keebio/chocopad-case",
+      "revision": "7cc8afc695443acf0d16c43ad1dd7b01a855a706",
+      "split": "reserve",
+      "tree": "sha256:c15ddddb33432c47eeb04eb91c8d2b45dae84d51e27aa178b8c49d0318716570"
+    },
+    "R007": {
+      "branch": "main",
+      "entries": {
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a00df299f07edcfcd15fdc92d294cf194a2da0f8",
+          "seal": "sha256:8d541823f5d86a89bbad39a021bb976dd0353c37db710f8cd91836f229e49140",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "deaa45bce3cf7abaff4428bade1ef35f37253c6a",
+          "seal": "sha256:2275778993b9503222db683cf208396a4b2c5580b2a1857c811f4df6d769e9c9",
+          "size": 689
+        },
+        "dsp40-bottom.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5bdb95244e7f6b0fa5b0030216c941af2d2f7bac",
+          "seal": "sha256:ea96ad4e0a195e329f5d23f748ebf2775f0e635f04e7a3696461e7b10cfa60b2",
+          "size": 3470
+        },
+        "dsp40-mid-layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ffdd57312900d6357a963befdfc5d6459ef5cba6",
+          "seal": "sha256:7e4581557084d22b43adca49ac1cb941e4909e34cae9d2532c32dc401f71290f",
+          "size": 155084
+        },
+        "dsp40-ortho.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c4b184cc4fd7e196f89f40cab76f1fc857c9173e",
+          "seal": "sha256:cdf09c32f839cd757a1b11c3236aa76538cdb64ce779e2a41c5b7710db3258fa",
+          "size": 117793
+        },
+        "dsp40-staggered.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2870ceb699b3dc45adf166cfec8fa3fe3ef9951b",
+          "seal": "sha256:d66af83ef7eead5700a5b72d17ab2b344c05fc6af4bfbe9cabed0e64c6c059b1",
+          "size": 14608
+        },
+        "dsp40-top-shell-with-encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d6707ae47b79c146a4fe1dffcdd352bc8f86129e",
+          "seal": "sha256:b1172b7129ecd7d8416c5cde37c2c70b9c689bc675b4c0504d8b011260b92ba9",
+          "size": 221184
+        },
+        "dsp40-top-shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "251f5083cf4fb1fce8c867f1d4ddf1eea234dc8f",
+          "seal": "sha256:47d8f2c8a53374ec7dca8ace0ea8429e5cada06849c1b2614a2eb98ce9244bc7",
+          "size": 184084
+        }
+      },
+      "family": "dsp40",
+      "repository": "keebio/dsp40-case",
+      "revision": "e91d14632d7096d746efe5c5bb632d05db18c08e",
+      "split": "reserve",
+      "tree": "sha256:f7c2529463833490cbf23068a54da6632303b3af1f815405900ec4a3a5f26e50"
+    },
+    "R008": {
+      "branch": "main",
+      "entries": {
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a00df299f07edcfcd15fdc92d294cf194a2da0f8",
+          "seal": "sha256:8d541823f5d86a89bbad39a021bb976dd0353c37db710f8cd91836f229e49140",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c56fc4a5c10de94e9711d193ad906bdb38152ec0",
+          "seal": "sha256:532976e2d033f28fb6805480843aa5052f4885a3d6e41f2dc77a1a6565447339",
+          "size": 1433
+        },
+        "acrylic/Top Layer for Left Acrylic.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "66c85a711e1bf3c58c2f80b83e72452074079c20",
+          "seal": "sha256:ba2c3a43b702d031a1cbf7a9126bb655c7523ef2917f39859135dbb6f80895ce",
+          "size": 349684
+        },
+        "acrylic/Top Layer for Right Acrylic.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7d66f847d06482c2249cf1aa282120718ea43af8",
+          "seal": "sha256:a197886c7160250b24d68fbe33c51ab37a9f4bbbdd1df88fe64b9f45819c6bb6",
+          "size": 287584
+        },
+        "acrylic/mid-acrylic.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9382d50d204eb0af35827cc050e8373a3325e76f",
+          "seal": "sha256:1980a91311524f9ebde85d98c5bc1a183ec45e28b25e6170c5a3c116d6f0fdc3",
+          "size": 4856
+        },
+        "enclosed-case/Bottom Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b321ef9843cbf8f3f5fa6474c21432bb5fba06d5",
+          "seal": "sha256:f08dbd413c168f91895628cbef3d97734d5acbc093ef843eb2a63a7f0b8bb02e",
+          "size": 235784
+        },
+        "enclosed-case/Bottom Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e6f2e28e03448d888b1c65aa2c70442a282f6a89",
+          "seal": "sha256:0254a9131b6c1d980e2977b3b45255acda01265860f103d240eaa3097a282b13",
+          "size": 235784
+        },
+        "enclosed-case/Top Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "98f01e1407c46005c377d4b714b7753b26cc34f7",
+          "seal": "sha256:24dec047c93a0b377b6cc8f0e21fc29d29d7fe812f5953395c15ec0af6e6ed85",
+          "size": 282484
+        },
+        "enclosed-case/Top Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "821de220b311b82ac09f7c4864a3b30bdf663605",
+          "seal": "sha256:93159984ea8c18dffa5119de26f0dbc792b002b94f2440151b84ab1789d09616",
+          "size": 242584
+        },
+        "images/foldkb-acrylic-top.jpeg": {
+          "extension": ".jpeg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f7b9b9015a610e0202f0b7c1cb6b49fe25752297",
+          "size": 329838
+        },
+        "images/foldkb-enclosed.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5d8fb89ec0fbf07d6b19b6d45d885669d4c1869a",
+          "size": 558912
+        },
+        "plates/foldkb-bottom-plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "845f3744364c58bcffb2b22f66eb7551fbfe0a1d",
+          "seal": "sha256:d33beb9c936d6b710f4164f6bd356b5bc9081dca00a4ee2fa919e968eb882fdf",
+          "size": 3738
+        },
+        "plates/foldkb-switch-plate-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7bbb204275fcd1fe335b3d8090ddc345fbfb00f6",
+          "seal": "sha256:62211223a43455a238e31f5e47cc63fa3738fd314887629e554fac12535852c0",
+          "size": 13171
+        },
+        "plates/foldkb-switch-plate-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4444fef9493c772a99f0a4239781fd89c1a916ae",
+          "seal": "sha256:685c8253a5de85f6f9d311c3eb7d501215d48f61e156c97447a2474fa32544b1",
+          "size": 126397
+        }
+      },
+      "family": "foldkb",
+      "repository": "keebio/foldkb-case",
+      "revision": "fbd0501b2093943d1efcce4b388cd12ec5ace647",
+      "split": "dev",
+      "tree": "sha256:ff9173fd1660f99f29da0b58a184e5406912742ca954ff99d5ca054cb3dad545"
+    },
+    "R009": {
+      "branch": "master",
+      "entries": {
+        "Fourier Left Angled Bottom.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1ec49c8122bc8697f378e9ce27dbd4996d68f222",
+          "seal": "sha256:73e71b2e3e90d77981f8d192e52dd3ab7201ef705aaa0ab51c57b1db0c7bfa1f",
+          "size": 70784
+        },
+        "Fourier Left Hi-Pro Top.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e3da9c1bec6ee98c92c9800f067426c9bd76e4bf",
+          "seal": "sha256:af63a6c65b1892f074e54aed4c85a3ddd70c661d41b9503ce10871e25f53c1bc",
+          "size": 142084
+        },
+        "Fourier Left Mid - Enclosed Middle.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "472d1c925dd38be0124fe774e0177b0ebbcea942",
+          "seal": "sha256:d6eee6a1313fc24dc7f34a6699b92712a4ac2a0081f137ff48a8080691aa2205",
+          "size": 53684
+        },
+        "Fourier Left Mid - Open Middle.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "fbca9b706c67db98351d85cd2cf18ad01fd514fc",
+          "seal": "sha256:98ae454a7401145bd3a4fbc47d92df1fb735ed8e9191b594defcdbe7a3baba0b",
+          "size": 43284
+        },
+        "Fourier Right Angled Bottom.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "22dffdcb19af40bc6a4f4b91201c1ca9e37d2d63",
+          "seal": "sha256:c9558d3c8b3bb042bb83bf7842c6788933b557c3a46e49314d182fdc50c8cc15",
+          "size": 68384
+        },
+        "Fourier Right Hi-Pro Top.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "be4cc161e7dd1d841876561b33c99ea07e7ec112",
+          "seal": "sha256:90a8791276bbcd9526f1775a5c7b565dc1420e3db2411c965497d2b938cd8837",
+          "size": 112784
+        },
+        "Fourier Right Mid - Enclosed Middle.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6ed297aa4d9986e7702b0704bca5d337eff7769c",
+          "seal": "sha256:1c2da9b399d6685c76e3dd8b33a8eb67fe2261bd1a6931f8dff51ef8c757965f",
+          "size": 86684
+        },
+        "Fourier Right Mid - Open Middle.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3f034408c730f5e74acfdb3b16f9431c1aea1408",
+          "seal": "sha256:0729fa08c879ae155ebd9cf2d0ab756d567c185c50baae159409d190331984c4",
+          "size": 43684
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a3cc66d585dd7d61aaa1adedcd72444153deac40",
+          "seal": "sha256:4a77bc17e5a276301b99b590ea44a69a0638f7e9b0f3c3245fe1a16d794e0e2e",
+          "size": 1063
+        },
+        "fourier-plates.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d1fa87e026c24f5c2122799577bf7599ec206156",
+          "seal": "sha256:16e7cdf36c07f463f7d888f8cbc27d319613c980b29b75622818d1e348bb7698",
+          "size": 136683
+        }
+      },
+      "family": "fourier",
+      "repository": "keebio/fourier-case",
+      "revision": "20684f7780e24051532d9bda6fa974063338e771",
+      "split": "reserve",
+      "tree": "sha256:dbe054bb99b1a46ba748338c2fea0065d9e7618def9c989e0c6b0f407a647e9c"
+    },
+    "R010": {
+      "branch": "main",
+      "entries": {
+        "Iris AE Bottom Drawing Rev3.pdf": {
+          "extension": ".pdf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c092dec2a7ecb1f0a495863d8e19d7b2a9bb2689",
+          "seal": "sha256:0dd2320ecd2294493c1340e543e4ce672f614a2a73829cefa80be42c29cfd00a",
+          "size": 215791
+        },
+        "Iris AE Bottom Left Rev3.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a291238c9336e36a2e46b1d9cbc101a2da01c75a",
+          "seal": "sha256:8751686c274fc388fe76fd1f1ab41815ff40dbe7bee6c6c4ae0f713622fbb458",
+          "size": 1153858
+        },
+        "Iris AE Bottom Right Rev3.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "132ce0f116c578f60275556109ba1869513adef1",
+          "seal": "sha256:0801d754a53c4e4fc94e32960ee6f53e3232f484db881b3f0f587558ad204ab0",
+          "size": 1155283
+        },
+        "Iris AE Insert Left.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6e68546015811fea965fe4bf3b18a2075215f92e",
+          "seal": "sha256:e827dba4ec3d608fecc626cc44c48dc14f838ee30f1093df530b0781f653d9bc",
+          "size": 205753
+        },
+        "Iris AE Insert Right.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2051b660e53d6b81137b1c6a324f546d1e6aa5ef",
+          "seal": "sha256:a1c93ed22bd5a40c9e1b4fb7f7848867e3eb9b1defbd1535794b629e337ec4f0",
+          "size": 204600
+        },
+        "Iris AE Top Drawing Rev3.pdf": {
+          "extension": ".pdf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ee46d6baab0f5da61a57dba8d5a47603846d35d8",
+          "seal": "sha256:955460904c9d4f46a667c4f1e975c90cfd588dd2b5c8bb0db5b7f7cd71cf0f7f",
+          "size": 201215
+        },
+        "Iris AE Top Left Rev3.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3a991737b88ef1fb433c690677915bda095dcb27",
+          "seal": "sha256:47d83121e7c38611edaebee39a008428565e050a0ae29a1ad21ba27cf3b82622",
+          "size": 535869
+        },
+        "Iris AE Top Right Rev3.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e8c5b03de004c85933b97212bc280bffe0a319b4",
+          "seal": "sha256:85fd5a4cd519a0e6e654929ed4b42f0dc7f52a1c2728bbb996475772e244f032",
+          "size": 538120
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0b4203702e78d17e83524b90ce4f4dfdea6cbefc",
+          "seal": "sha256:9c422f931b324313939177b7329be23628cca67e5cfa05d2abfe6769bb984676",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a2966c6ca35ddf4fe3e06b3b6b621244bb0c9d5d",
+          "seal": "sha256:0ebe204e1f003a5eac31c47485f7b689133a9b89970fc8bd0e4385352cb3135f",
+          "size": 1684
+        },
+        "images/iris-ae-green.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c4fd77a591bee17e04f054d4a3e0fdf1d46b6009",
+          "size": 250094
+        },
+        "images/jlccnc-order.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a815fbea833dde31276b456df63e4fb11fd2dea1",
+          "size": 86303
+        },
+        "iris-ae-switch-plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "305ecc30be2efa9ffa9a9fa09a5d6f6657c4aa58",
+          "seal": "sha256:a4d425634981cbd8cdacfa019dbae6a22e90a9a0a525d09db7044192e82f4da3",
+          "size": 12601
+        }
+      },
+      "family": "iris",
+      "repository": "keebio/iris-ae-case",
+      "revision": "5d2b1ac08c5a4a263709f7c1ac38f409bd75a0d7",
+      "split": "dev",
+      "tree": "sha256:4c695dec2917c57ef335e991d2c47d239f402be9de5e96c79120a91c84b782f3"
+    },
+    "R011": {
+      "branch": "master",
+      "entries": {
+        ".github/FUNDING.yml": {
+          "extension": ".yml",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f79a21e340ebae1b81b2fefa84ce11c08fc8cd2b",
+          "size": 17
+        },
+        "Iris Bottom Plate SKUF Alignment Guide.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "559b2f61ce83c5be82ab4c999e2761dc52f98a0c",
+          "seal": "sha256:471ec36f604530316bcd4a6395c4445b28cb7bf1e04f32d62ae92665877ea057",
+          "size": 179384
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0b4203702e78d17e83524b90ce4f4dfdea6cbefc",
+          "seal": "sha256:9c422f931b324313939177b7329be23628cca67e5cfa05d2abfe6769bb984676",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d263d5f0821e66bfe65ad50170a03ae61aa20b35",
+          "seal": "sha256:e60611fac6c88cd610b76b0b60d5564ec04e93befb8c713329011176bb85e7ef",
+          "size": 5221
+        },
+        "community-made/3d-print-case/README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a2db27828d985dff18f35133b6be5abab804e1ef",
+          "seal": "sha256:5961498570dc90e0b9af8b1c19b37fdff2d04f7839d60ea907aa0fc8c7b7dae8",
+          "size": 5273
+        },
+        "community-made/3d-print-case/iris_case.scad": {
+          "extension": ".scad",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ffb5bf8201d084c04bef0b16db6e349f41d978a8",
+          "seal": "sha256:ae26a8671e9e2ee83fd964e2f76775919c31475d6b7f7ccedf9fa19436fff767",
+          "size": 18977
+        },
+        "community-made/3d-print-case/readme-images/case-exploded.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2c4c47fcde8761f5e8d17c963e83de2d4e16badb",
+          "size": 66536
+        },
+        "community-made/README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "77c978cd9d9d9baf52d10823f7dac6a0cce902f2",
+          "seal": "sha256:7a68f54cf8c5f86c06745b628029c044c26778b7172bda2f70d8544b060b69f3",
+          "size": 532
+        },
+        "images/iris-bottom-plate.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "be91bf13160b4fb990c4214ccc0248e8231de6ef",
+          "size": 19646
+        },
+        "images/iris-middle-layer.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "48aa4c398eaf59741a20174517bd99bbc46bbe31",
+          "size": 25232
+        },
+        "images/iris-switch-plate.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "735188c2ddd70ffa9996993057dda6186a51f461",
+          "size": 28857
+        },
+        "legacy-edition-LE/Iris LE Middle Layer - Ergodox Tent Kit for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0b6536279b8906fd78fd974a18cd226e3ddc26df",
+          "seal": "sha256:7f642617925d3ab7ce6c731b1325cc3d540d9828e939f6b4bcf3295f7ce89f74",
+          "size": 449384
+        },
+        "legacy-edition-LE/Iris LE Middle Layer - Normal for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6b9718fd372b37eb4a680399523fd3a776aff3a1",
+          "seal": "sha256:252ad224cf8b65437668f824aff9198f32efdb4b22723b480842e3dd90fd9ee9",
+          "size": 375484
+        },
+        "legacy-edition-LE/README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "897d69bbee5e26f6746cd728f56ec459ca6da8fb",
+          "seal": "sha256:bcf54555e8e1414b6f0bc8a11b32f5a31a31e8d43193579454597768f61f0cc5",
+          "size": 1222
+        },
+        "legacy-edition-LE/iris-rev3-bottom-plate.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "08228b9becfe96f4bf73e257d0d3124e1b71d20a",
+          "seal": "sha256:a149f18f30f3ecc1600873c601c264cb0ccbcb2a64d7554b0686184b542f33c7",
+          "size": 754510
+        },
+        "legacy-edition-LE/iris-rev3-bottom-plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3e9f5660e84670c4670a8fa7e19513c592f61a4d",
+          "seal": "sha256:7c3687e8704237cc86d705c5e89e7fb8ab42630992f9d679b1ea05ae4d23be2d",
+          "size": 54971
+        },
+        "legacy-edition-LE/iris-switch-plate-1.5mm-thick.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b668f690eebc65e873bbf9abc348e7629f493616",
+          "seal": "sha256:3a4b92c58332257154699002c09a76f3928d236be1ac95ed67933bb74df5ceda",
+          "size": 1623269
+        },
+        "legacy-edition-LE/iris-switch-plate-3mm-thick.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "dd3fe6326726b1b5459525289057690444abb676",
+          "seal": "sha256:e48348a8d9acb46952ed0e9800450894455a646cb6a5d7a0274455bd8a078073",
+          "size": 1626304
+        },
+        "legacy-edition-LE/iris-switch-plate-3mm-thick.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "79e691186bc4e76f7d29fa3124a52f22a4220f77",
+          "seal": "sha256:d5805dd32725193f78881acc03a6c685d61b874c60a5eb5ff308a2493a78a550",
+          "size": 213183
+        },
+        "legacy-edition-LE/iris-switch-plate-3mm-thick.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "049b3807b7fcee395406cc44adf1b3502c5b7a76",
+          "seal": "sha256:d299f5bffd1c753b70dc9b32fe728903a4fb2d522486ccfd20ad319a5aa56e3b",
+          "size": 971363
+        },
+        "legacy-edition-LE/iris-switch-plate-choc.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "dc506c715fd63b2449ac4f0667d6b186470d1208",
+          "seal": "sha256:0f7d6755a9b9c1b776d4be3eeb2520054dad4e58220be12332164e0fa7375dba",
+          "size": 1618768
+        },
+        "legacy-edition-LE/iris-switch-plate-choc.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "43b871152f8ae8aa65003f40bc1b84c2ef480fc6",
+          "seal": "sha256:50e69a4572d14d84c886f78cce7177a47774101d763eef85257f5f095baaff8f",
+          "size": 955535
+        },
+        "legacy-edition-LE/iris-switch-plate_left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3daccce4abb0ae7a48c2941c4c051e2cfccef81d",
+          "seal": "sha256:f5b83715884e0207df3fb1898ebf9db923d65f6160d6e8400bb2e7be8d3b8a20",
+          "size": 899537
+        },
+        "legacy-edition-LE/iris-switch-plate_right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8ad81a218c56a408d560086624238a67840e21a5",
+          "seal": "sha256:95c73cddeefdeaeb88494a0e4afe4e409f7ce400127774c9b638e81bc33fbdef",
+          "size": 898634
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris Hi-Pro Top - Full Cover, shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a40aec31f4a4758f594ba88ff8df846a6d6352ac",
+          "seal": "sha256:d1c150f7f03e1fc4207001d1f56589fe2afaf373deb13d0a669dc8280ba2461b",
+          "size": 6041284
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris Hi-Pro Top - Thin Rim.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bd556ec89dc2ac31e27fe47ff2a36d98fa4cf318",
+          "seal": "sha256:0680f6fc04b0283710ab874dc21209cd3e0913bd76afde9ee5ea19bfb438acd7",
+          "size": 2605284
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris R3 Middle Layer - 2 Piece.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "53f030ed02be251a1befb6d489ca579fc07d503e",
+          "seal": "sha256:b557c88a22649a5ee3dcd02ec0de3f7b35735c958237b47ebcd5a0c7525e3b93",
+          "size": 66684
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris R3 Middle Layer - Ergodox Tent Kit for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "55c52e6b5000a2ad06bd700927a927336c21f228",
+          "seal": "sha256:3de5ab7c868669e4ff5d45a380dee9791cc6a2901660e2f83f33d3d93346cf68",
+          "size": 153684
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris R3 Middle Layer - Ergodox Tent Kit for 3mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "25d535d8b0d4af863574aa3e87e82543aa81cd9a",
+          "seal": "sha256:43069d058d6dfb9ec58efd3888e95c999c9be885cfa9fe1917670787b6c1bd99",
+          "size": 235084
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris R3 Middle Layer - Normal for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ce8d1ce8994f25cc5747ca298d53b2b47b5eb567",
+          "seal": "sha256:3b98fcafb9c16aa9dbea393358f9d58c0a5f18ed6b04b72724c7a8aabfcdc004",
+          "size": 205584
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris R3 Middle Layer - Normal for 3mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6f8c0c8de39eb94fb7b14786c11ec3ab5f28793a",
+          "seal": "sha256:52daf8df93f63ab5749446a3e7a4d3d15ab1f501d675632b6a4c95db33540203",
+          "size": 205084
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris R3 Middle Layer - Tented for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "44de46670a6a5f1d6a0519efa9ad9439a72da93d",
+          "seal": "sha256:6d4f0a244bb8191c90094cac2b33add03b295272e2ec4c69c058e76f05c546d6",
+          "size": 293184
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris R4 Middle Layer - Ergodox Tent Kit for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7534291937c3da426d541e1e8994e34a940debbf",
+          "seal": "sha256:dead151068ecbf04eb2baeab7fc2ebf4e1aa7f8dc0ac66ff734e8a90d93ed053",
+          "size": 786184
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris R4 Middle Layer - Ergodox Tent Kit for 3mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "99771b2d7812717049d1c0076e81fc0d4a0f4e18",
+          "seal": "sha256:e8ef8e1e82217bd6f76ca9d226a074861814e2bf99836c3792b628ef6b18b88e",
+          "size": 302684
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris Top Shell Rev. 4 - With Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a5fa43988525a3657dccc6c1e447154ace70851a",
+          "seal": "sha256:2946b7837d44547611673456a29fcbf346d75d1e7bbf3b3f85c53ad53e33afda",
+          "size": 631284
+        },
+        "legacy-edition-LE/non-plate-enclosed/Iris Top Shell Rev. 4.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "235b6ebc640c31df42b077158c1b66f5444718a5",
+          "seal": "sha256:30129f357c7a7b1e23620cd58dadf69daa825b7a1beb355a80268f781bc9af16",
+          "size": 614884
+        },
+        "legacy-edition-LE/non-plate-enclosed/iris-rev3-middle-layer-tented_193x144.263mm.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6e66e0ef13f63083bda701c75aa3a974d06aebd0",
+          "seal": "sha256:adfc3b34a604a70a2460ae1105b1474d5ed2961a2b9d7bb7937c5399d9f85d81",
+          "size": 792671
+        },
+        "legacy-edition-LE/non-plate-enclosed/iris-rev3-middle-layer_153.45x133.67mm.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4646757d5040be2eb72d6b727b8014626ee5df0c",
+          "seal": "sha256:799413afa89560d400623958d8f5db37d13dbeca25ab73167b501c6a8f574c76",
+          "size": 758221
+        },
+        "legacy-edition-LE/non-plate-enclosed/iris-rev4-left-middle-layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "990f924c17bba61624bfdebd3a71f6c20f34eb05",
+          "seal": "sha256:daf3e07bbcbdd9e7a44f4d664e5140fbbbecd9ecf0416bd576fc3e82ccdb31f1",
+          "size": 729184
+        },
+        "legacy-edition-LE/non-plate-enclosed/iris-rev4-right-middle-layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c93e7459a87a829396af485d59c964869e76ea25",
+          "seal": "sha256:42d8c98895f1ed170eae858e29c09ee25c06bcb8c387f46e6cff479657fd415f",
+          "size": 729984
+        },
+        "legacy-edition-LE/non-plate-enclosed/iris-top-rim.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1e58a459f9f816d4b3bdfdc44ecd177eb2a72dfd",
+          "seal": "sha256:54dd1209b242bf833dc759869dbe461620facdb7b01c9b2d26c2232dba7f779e",
+          "size": 1610380
+        },
+        "older-designs/interior-plates/Iris Middle Layer for Interior Screw Plates.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "48217e863d2b77f548f2ebf644dce411877aa0ed",
+          "seal": "sha256:8bfef8895269d40bb16c4e5c2f8d68301a8dcff374e3fc7c0175f5bfcddf586a",
+          "size": 74984
+        },
+        "older-designs/interior-plates/iris-bottom-interior.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "56a97c60922a6e6cbfd53d6569b776c425235965",
+          "seal": "sha256:4516089360bca3f8f5aabd13a7dd39772a7603a16c362d8f2eccb6804cd398bd",
+          "size": 52005
+        },
+        "older-designs/interior-plates/iris-bottom-interior.eps": {
+          "extension": ".eps",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "57ba700958da2fd51549a3b1e6245d60207dbf50",
+          "size": 525242
+        },
+        "older-designs/interior-plates/iris-top-interior.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6329cb7aeace47867c6aa5cd35f53dec27ef9d1f",
+          "seal": "sha256:337e768dfe4c20b71417cbfcd1f3d9eff3c69db36fbe110d6a24cb0a76686755",
+          "size": 85912
+        },
+        "older-designs/interior-plates/iris-top-interior.eps": {
+          "extension": ".eps",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f0d7aca754c43f83620ce010e19d3c4579d69f18",
+          "size": 593406
+        },
+        "older-designs/rev2-only/Iris Middle Tented - Two Piece.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "369575d8d93157a0d5a9c041e95e1bf59f23827e",
+          "seal": "sha256:3b2bd7bf00fa6ed9e4e683a80c94cb77929942bf02162b2801e0cc8b4ff74338",
+          "size": 126484
+        },
+        "older-designs/rev2-only/Iris R2 Middle Layer - Ergodox Tent Kit.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "74f035836c01b20c0ef1158ab0ad22899af7bc38",
+          "seal": "sha256:30f9c6ff093cbda6d8b36061a87bb7363cbea732579a6bcfd8ef2af3f9bd1749",
+          "size": 110084
+        },
+        "older-designs/rev2-only/Iris R2 Middle Layer - Single Piece.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cc0a39eac0e392d13854b36a5eac68027eada436",
+          "seal": "sha256:fa30667f33ea4304db631eed7bb9f64ad8a1c7859ffe2edadabbe5e1712180aa",
+          "size": 77684
+        },
+        "older-designs/rev2-only/Iris R2 Middle Layer - Two Piece.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "475f04710c871dcdcc6b5c4e4b1a29b243e26a6b",
+          "seal": "sha256:7612ffce53349c5398296eda327d02532910ae5b51b4ca80cee1b07cad721fe5",
+          "size": 70984
+        },
+        "older-designs/rev2-only/Iris R2 Thin Shell Tenting.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6fd43d279000e2814110ac6857caf9575e2dbc21",
+          "seal": "sha256:aeee51a082e9db58528f4e29e4965e61db63bc3c8417e815b3673a36b26eabe0",
+          "size": 660484
+        },
+        "older-designs/rev2-only/Iris R2 Thin Shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9d594e1f64a3f27d7304903690594273f3518982",
+          "seal": "sha256:b225ec16b44a614dd7e5ee5f1329fcadae8d08d9c175a3ab4a943573b0a3e215",
+          "size": 581884
+        },
+        "older-designs/rev2-only/iris-bottom-plate.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bb3f54fa3d80021059a4c1554c3eb84ae79d3f49",
+          "seal": "sha256:01f0c66d32e487c7ba9056346b3d4163f36f8deea7062b5ae41b9a892260e4af",
+          "size": 1605613
+        },
+        "older-designs/rev2-only/iris-bottom-plate.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f677e842f48f8fe17a045112d0137fa918cd4996",
+          "seal": "sha256:101293571a76bfd38e9ae662e0785c60f0fd65484fb66af91850d971a43c66b1",
+          "size": 954439
+        },
+        "older-designs/rev2-only/iris-middle-layer.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "757dff7b3c952b0ce861b69ae7de88ffb40f3734",
+          "seal": "sha256:a933b7606154ea65214ce3fa3cd16e79a2c54070cd61f2a5bfab14bc180ea84c",
+          "size": 1610890
+        },
+        "older-designs/rev2-only/iris-rev2-bottom_left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f7a4f15797df15a19d449d2c7b1ee87d27cb9b1b",
+          "seal": "sha256:fb492302d5b89be2fef857920efa012cc886da370ada343116f20f87a4a36230",
+          "size": 996477
+        },
+        "older-designs/rev2-only/iris-rev2-bottom_right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ab32e80e993b5302adfee135ade45498fc2fa907",
+          "seal": "sha256:52938682c92979cf243975c9e34c36081aa00d1083b0903e6c0439ffa25016cc",
+          "size": 297524
+        },
+        "pcb-step/iris-rev5-left.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6651effba8e5de7f4d186bcdea3958f1fbe3519c",
+          "seal": "sha256:f1ee735f2fb3db4ee36027a3a4ba0f49f9970b3219f06ef9666079b81dc64dc2",
+          "size": 8152246
+        },
+        "pcb-step/iris-rev5-right.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2df461216722beea8ba449b67b534244c0d0228b",
+          "seal": "sha256:e1e48154255a214a1c5633a3d78806622116f141196b5c80250b880cc98ad829",
+          "size": 9250199
+        },
+        "pcb-step/iris-rev6-left.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3aac50609a515a47689cdf06bfdc36e3198e6484",
+          "seal": "sha256:79115cbeda57ecc87143a783b3740e277afed77b3f46bb340a7a5a5c274a29c3",
+          "size": 9035802
+        },
+        "pcb-step/iris-rev6-right.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "87d3b8db84b250e48ec78f1be801fd8cc5a5aa9b",
+          "seal": "sha256:005a89f6e15ef1826f76126904770a91508916f35cd5c5e7f33e2ec5f3dd3155",
+          "size": 9494969
+        },
+        "phoenix-edition-PE/Iris PE 1u Adapter for 3mm Plates.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4d83dc2b46a53674f844c6e1b834c4385aba6960",
+          "seal": "sha256:2fae5c256e58707f6d98a1934e74c33660291f27f56b914462e219f9e6dc074a",
+          "size": 6084
+        },
+        "phoenix-edition-PE/Iris PE Middle Layer - Ergodox Tent Kit No Lip for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ba344926e924b1c7387210abdf6219abbac14f27",
+          "seal": "sha256:dc045851009515aed16d03a49d59639faaf927fc471a55f456a404cce80f66a0",
+          "size": 272984
+        },
+        "phoenix-edition-PE/Iris PE Middle Layer - Ergodox Tent Kit for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "292e5f358be58d8be278e35bdf2b58e77b6ce456",
+          "seal": "sha256:29606febb007f9fac9293cf7c88e12a238367ac2cfe3a49bf6eacc5393c44166",
+          "size": 502784
+        },
+        "phoenix-edition-PE/Iris PE Middle Layer - Ergodox Tent Kit for 3mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8001f4e74b07d6e39c1b6b0dbd953f9da8dcd479",
+          "seal": "sha256:aef3699ec9c34094cf1c96edde63b53eb1ce76977b602e17ffe8b59c23c6ac64",
+          "size": 273584
+        },
+        "phoenix-edition-PE/Iris PE Middle Layer - Normal No Lip for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "04d57d67fdc2e05629b661b07358aa7ddf4a2ef2",
+          "seal": "sha256:0dabc74a0473edd7dfb844b0f66b40424a988f77b1c03a801a158771b858060b",
+          "size": 197884
+        },
+        "phoenix-edition-PE/Iris PE Middle Layer - Normal for 1.5mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "765e620f9ff9e96597fa61a82a818fb5961030fe",
+          "seal": "sha256:454fafbff6febf51262d28c4e52d79ce049d5b99e3f69c46e13f9d4692e41256",
+          "size": 426084
+        },
+        "phoenix-edition-PE/Iris PE Middle Layer - Normal for 3mm Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0c0f2990bcd835ea5b6574e70f408701a851a700",
+          "seal": "sha256:e00387f2096c0f925fc07b04a3c7f5c7b5732127efe7f16955eaad321badcc6d",
+          "size": 197884
+        },
+        "phoenix-edition-PE/Iris PE Top Shell for 1.5mm plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "31e9a4dbe66a93057e2bd9d1994de16850ebf701",
+          "seal": "sha256:4a05a6a696b753bb62a5ea375789fa85e81b1b62967ec1816dde8967e599ead6",
+          "size": 589084
+        },
+        "phoenix-edition-PE/Iris PE Top Shell for 3mm plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "825f8b996477dd7860ba5eeadd7d29e5f641ca2b",
+          "seal": "sha256:c3bd7746d04a1d8d7b3565d4b4a54f48433f2a89a7b2e570c923a751b12ddeac",
+          "size": 589584
+        },
+        "phoenix-edition-PE/Iris PE Top Shell with Encoder for 1.5mm plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b77cde2594974946c93a1754668b7deb4b545e97",
+          "seal": "sha256:af03a04108b0eee7565a94ea0f964f9318a1de02159e08ecd4d9cd798bf63e81",
+          "size": 602884
+        },
+        "phoenix-edition-PE/Iris PE Top Shell with Encoder for 3mm plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "35e5bce10d662d739fdaa7f930c48ef164499599",
+          "seal": "sha256:8205bcc4ce1d0f09be25b3d66226db4bea7f0c17dc7962270ebcad6e8e624857",
+          "size": 603384
+        },
+        "phoenix-edition-PE/README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "83115fa8748250fbad082aa31524cd183ad9a975",
+          "seal": "sha256:ed088757efb0e2c135c705ed8895c3efada2d79cfee805edaf5363b54f47086e",
+          "size": 576
+        },
+        "phoenix-edition-PE/f360/Iris LE Mid v42.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "18a02d18c34d4df3529cf29bd6387635ab1028aa",
+          "size": 2525760
+        },
+        "phoenix-edition-PE/f360/Iris LE-PE Top Shell v15.f3d": {
+          "extension": ".f3d",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e3c7c4707fee79565e5c869e8b3ef71aad68f29d",
+          "size": 2155499
+        },
+        "phoenix-edition-PE/f360/Iris PE Mid Layer v30.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b0a1b7f294dc2820f92ecf96bbf7cfb0ce421637",
+          "size": 4924248
+        },
+        "phoenix-edition-PE/images/adapter-bottom.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ea79a90ca0ac12206097640b0b5d8b3c97aeab43",
+          "size": 951941
+        },
+        "phoenix-edition-PE/images/adapter-top.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2ae548dc1aa268aa4dde98d6106f53d600e8e82c",
+          "size": 655831
+        },
+        "phoenix-edition-PE/iris-PE-bottom-plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e17a3562a728a59765af5f685b09e2813ccd3eff",
+          "seal": "sha256:9df6c8db6218eb2e31beec53e4d32498d0850b40e08d2aca9b61e9e184d0c29b",
+          "size": 54954
+        },
+        "phoenix-edition-PE/iris-PE-mid-layer-acrylic.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b476729bec9bc31b97c93cd100d3a0cc6ef8589f",
+          "seal": "sha256:be370c15d70cf56668736e79e5b3d35687ea6180afb607fc8b88c542531250a9",
+          "size": 113386
+        },
+        "phoenix-edition-PE/iris-PE-mid-normal.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "de0f9a16e4818249cae160dfde370950fc1f8783",
+          "seal": "sha256:f226da9b95c03271ac0c8abe1c3004e0d9fcc0f1af4c2a777390574f002f864d",
+          "size": 28260
+        },
+        "phoenix-edition-PE/iris-PE-mid-tented.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1c4aa43ac82aca6f32bce96591c699f2ab181e7a",
+          "seal": "sha256:636ef18011fde77b843a54dad546bfa504412daadcea790d68cb9e2e6b9e4f4e",
+          "size": 29915
+        },
+        "phoenix-edition-PE/iris-PE-switch-plate-choc.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5242502f814a9f53e5a90d2bd56a6e586abf106e",
+          "seal": "sha256:4fe14caac7a177add0c4c36dfaafda6cdc96e5c0307689fcc4208cf7775b176c",
+          "size": 84599
+        },
+        "phoenix-edition-PE/iris-PE-switch-plate-mx-1u-only.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "93a477b99f36bd045c0ae82536d19d5f9b9190c6",
+          "seal": "sha256:4d057f1dc73b6c760f97035ccc1fffddc676493c67e0463fc61111aefdc1b3f6",
+          "size": 33580
+        },
+        "phoenix-edition-PE/iris-PE-switch-plate-mx-3mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ac6b2c0bf643089fafab0c1cbace3ccebb302fb7",
+          "seal": "sha256:91ff544c2f941e414e4b98d686c5ae8e71bc64d3cc3b6048c7eaef258349dfb3",
+          "size": 113969
+        },
+        "phoenix-edition-PE/iris-PE-switch-plate-mx-alps-3mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "79b1144f97abba3ce055fe2e3759def1334eb4c6",
+          "seal": "sha256:6c3d85932591d60d4cead9b6f2a7bc349d81285f2f00831c10719e93f601e03c",
+          "size": 34052
+        },
+        "phoenix-edition-PE/iris-PE-switch-plate-mx-alps.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3b1cfee122bdecc5612181c910aa1a5f7a872e95",
+          "seal": "sha256:a33456b86b9a6d5ba5663e8485cf4ea1e2910013988123135822fd0ea990fce7",
+          "size": 207753
+        },
+        "references/iris-plate-design.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e7540e96a12382d65d406379449d37af20719c2d",
+          "seal": "sha256:cfec203e3041d49ad688f27171993f38fed9c9376c3e98fef02c207772678df3",
+          "size": 1018434
+        },
+        "tenting-kit/ErgoDox-style Toothed Tenting Leg Adapter.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "46bbb7b91cd6b964cbc6b5d6a5d7224e7dc4b03a",
+          "seal": "sha256:e3a954687071f8b11cdcabc5f18f0043814ad28e7392b8cd82aa42d2184ef40a",
+          "size": 70184
+        },
+        "tenting-kit/ErgoDox-style Toothed Tenting Leg.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ab8d1efbfa5c5a8d8a5ba2399eb0164498cef0c9",
+          "seal": "sha256:866f08ea7163f354a9a24b2f39f33cc576ba59828325405fdede0f6fdf70eeeb",
+          "size": 135684
+        },
+        "tenting-kit/Installing Ergodox-style Legs on Iris (Rev 6) Keyboard.pdf": {
+          "extension": ".pdf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "697d23d22649e261314dbb5e7bd1f2cb08677948",
+          "seal": "sha256:72483838abc2a372a4d0de0393569a593491db61d2a0c613a1d39c67f84583ac",
+          "size": 5307183
+        }
+      },
+      "family": "iris",
+      "repository": "keebio/iris-case",
+      "revision": "bc6efd51c8a0d76d114c5f0736851e7e1d831fc3",
+      "split": "dev",
+      "tree": "sha256:c6ca28d9b0fa105bdb0840c463d6bee987430432c620e6b0459bf160c47bf54a"
+    },
+    "R012": {
+      "branch": "main",
+      "entries": {
+        "Iris CE Plate Support.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3f424b780e6ad571c4bc9bb89dc3af66d5b90916",
+          "seal": "sha256:32d8c4ac49bf5ca05e0475557bc58c009ae163bd37dcade776afe0f92c0b1caf",
+          "size": 21844
+        },
+        "Iris CE Switch Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "890743e4e6c3336b92b00065aacff20ad8bb5ab7",
+          "seal": "sha256:49f75f2589a025e5c4b45b75d60a0f730ac0711bae44e370473ddc78ead5fc34",
+          "size": 15011
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3ae528db3c9e5d3438c7d2ecaabd56e98db3808f",
+          "seal": "sha256:3671070e3e5f0236d8cbb68a917a2b1f70896e54b50f6ab1871006cb0cbefc9d",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a8cc40e3ab7544af6425bb4827e94cb64fd0714a",
+          "seal": "sha256:4f288b3c90846ed429f9db5e5a178fb7d5fad870a5779a1f1a1ffbc1a06e9808",
+          "size": 2110
+        },
+        "experimental/Iris CE Tripod Mount Adapter.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "447653b549225434478980e4572279cc843fb21d",
+          "seal": "sha256:3e17d21631ce48cffdbab3c892ec898622100d04a8fd91f832a8597feedd71ec",
+          "size": 1023884
+        },
+        "pcb-step/iris_ce-rev1-left.step.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cca503e4950fd3a6ed7d7d966490ac78bf1de8be",
+          "size": 2670767
+        },
+        "pcb-step/iris_ce-rev1-right.step.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "57fdd2335ed7f3d55234cd76045e503df27fa7bc",
+          "size": 2670717
+        },
+        "printable/Iris CE Left Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8656078440ef323d2c9b9e9c3bd7827d36d0ec1f",
+          "seal": "sha256:64a86e0aa1ed3e3f1112bd6f867fa30bfbac382286c5349d923837c627a3cee9",
+          "size": 109784
+        },
+        "printable/Iris CE Left Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "749c9f4f3dff6ee62610570854da82cda60f03d5",
+          "seal": "sha256:aaa52e0259ac289dde95e59b9fa44c4944f4ed72fd078811e1b8be1e37a00252",
+          "size": 447384
+        },
+        "printable/Iris CE Right Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5e982719d5b3aaa33765cb4284d6f4f903626621",
+          "seal": "sha256:8d21565573ef361214dc97fc3865e965786125db398f09af7814d8394b5121ec",
+          "size": 109784
+        },
+        "printable/Iris CE Right Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "363aaab21e8e59562ed7f9f6f38126d79542425f",
+          "seal": "sha256:93d73bd6148617e15169b6318db653f7d073b5e55cc89990835c3ad16e7e3704",
+          "size": 447484
+        }
+      },
+      "family": "iris",
+      "repository": "keebio/iris-ce-case",
+      "revision": "26940c6b0779d0a2a000d1bffb75d468eeeac34a",
+      "split": "dev",
+      "tree": "sha256:491db010bffd749232708b09ba45ddaed4afa11b3a3162c88475d4c9473e17c0"
+    },
+    "R013": {
+      "branch": "main",
+      "entries": {
+        "Iris LM Foam Tray Liner.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5659d2c79e31e09f8d830784cef9d269a2fb0b91",
+          "seal": "sha256:bcf0bed8f98e158dc2c0aff3f58cfc7da7b9d3de28e5c73c1b8752ced3752c2a",
+          "size": 5229
+        },
+        "Iris LM Plate Support - 1mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "98cf75f43d706b4bda079cb3a7d3f8918ebc33dd",
+          "seal": "sha256:b0b233712fd3b760f9f3ef76d5df144bdfe20b4438a65a1c9d74d510535d7ef6",
+          "size": 11334
+        },
+        "Iris LM Silicone Tray Liner.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f43b79b5a5ae6f7b642e4ee98d937a0b941d33db",
+          "seal": "sha256:5b2ee2f13104159c31bd030bd9618696c0bd7865b265ed93054d27a5256853a4",
+          "size": 83449
+        },
+        "Iris LM Switch Plate - 1.2mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "65b058741c4622d8c25c996f5bb5a579961fbd9a",
+          "seal": "sha256:d3159df2b356b1c92ba43f3e2309d270429aaf60d7fec72815539f6fcf7930b3",
+          "size": 11002
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3ae528db3c9e5d3438c7d2ecaabd56e98db3808f",
+          "seal": "sha256:3671070e3e5f0236d8cbb68a917a2b1f70896e54b50f6ab1871006cb0cbefc9d",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ef62302f6d1dbbbfaf7d4288ba404ca367a4a2a8",
+          "seal": "sha256:0432ee29245ba7a9604bb8a88429c69d8a247c13a4cf63c79a600f7bfb473a28",
+          "size": 1644
+        },
+        "images/IMG_3803.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "89b9b360eb748082b505eb72a3cfccc9e6afdc67",
+          "size": 194397
+        },
+        "images/IMG_3804.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c31e5fd0c074d2ac4701c452a7dac4008e4d12c8",
+          "size": 142079
+        },
+        "printable/Iris LM Left Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5aad476db2d097f318cd31d37fba24326aa70d59",
+          "seal": "sha256:6d33a8ef341e198b9132e07fa2ce2392e4ca7fbae8d4163bd129da4d57c24c9a",
+          "size": 94084
+        },
+        "printable/Iris LM Left Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e8f83e323ebcacce115c8049a41b453c3f02bbc2",
+          "seal": "sha256:d036fb540046e32e14b8dc53bda64c9d5b756c224671c38a92984a85cb3473f6",
+          "size": 360984
+        },
+        "printable/Iris LM Right Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "976defc2e55f1fd2290957a2c396e143be8d9e2d",
+          "seal": "sha256:2da851283ad7aadeba8ab357ddb9177e703bc5e5c8aac4c0112df6f0d42a54c0",
+          "size": 94084
+        },
+        "printable/Iris LM Right Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9026207dc4376e085fdc248f5554d1f13a5c879d",
+          "seal": "sha256:b0ff1910e2afb7c06d91da9485947e9859988580d90463630bc23b640fd26d2e",
+          "size": 384984
+        }
+      },
+      "family": "iris",
+      "repository": "keebio/iris-lm-case",
+      "revision": "c7169008ea52bf9fe3c689e2ae17c62fbcf1519c",
+      "split": "dev",
+      "tree": "sha256:3549e88eb470438180d0ecda50babd1559cbf4f0f5f3d0d00a464574ac031aa0"
+    },
+    "R014": {
+      "branch": "main",
+      "entries": {
+        "Iris SE Switch Plate ESD - 1.6mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3d35c4710e876f455f8646e1904697d78ff8f7e2",
+          "seal": "sha256:3f8fec8b7bfaba9785ccecf634b7b5fd642594dd6fb3d9137e8b6786ad3a642f",
+          "size": 41236
+        },
+        "Iris SE Switch Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "933be33c27e009867d47bf0a541232e1ae0a43c4",
+          "seal": "sha256:4839a6470bde183f3e515241bffaf3cec39a4231c14725ce2781da3aca379c37",
+          "size": 17258
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9d60a1c727b1f5e4076ff2148b391660cce7a25a",
+          "seal": "sha256:90749c179672667052e09ca4935d261b305beafd33642459960683ecb3e58074",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "73bac7d3d6a320a6e4fd2fbeb60a52ca56f6e8fa",
+          "seal": "sha256:17c82bfc771acc6c4699e725bfdc61cff46addcdbe11d9186b3bec38c5910041",
+          "size": 2193
+        },
+        "images/IMG_6201.jpeg": {
+          "extension": ".jpeg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "72404d201e740ed4225c20c9203539bdebde98f3",
+          "size": 1437396
+        },
+        "printable/Iris SE Left Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9d2f56e6e3cbff2ab7be9ada536b925c06b77e43",
+          "seal": "sha256:c2e2742c2f9ca297809c0c9cb35ed34e87651ba5b7f2efdafc4e2168d337c2b6",
+          "size": 81484
+        },
+        "printable/Iris SE Left Tray - Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3946715110b4e9032b9d126aa6c89d7495d283e4",
+          "seal": "sha256:0563c42ee6d41a18682ac115db324e0fc6237773a2aaf4ac8f9e48a9a99173cc",
+          "size": 1037784
+        },
+        "printable/Iris SE Left Tray - No Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "068495a20bc82f8747e2dc610855f17643362761",
+          "seal": "sha256:7d2194acd26987e265cf5196c8863e495f5e870c693d36ed52521f7115216548",
+          "size": 534884
+        },
+        "printable/Iris SE Right Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ee213d5ee815b4ba3f6eb167740fc866abc5b058",
+          "seal": "sha256:aeb4653b40e85a93bffed80d12b1833b76794c8c2b9e859336db05ef54676d28",
+          "size": 81484
+        },
+        "printable/Iris SE Right Tray - Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "16247f447408ee013228cc171a89b47c11482099",
+          "seal": "sha256:da511809a6625ca45d1d3ef43a21bbc75f804f092d9839c343544d18be004dec",
+          "size": 597184
+        },
+        "printable/Iris SE Right Tray - No Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a14ccc864b01538325baba2cb84202912c4e846a",
+          "seal": "sha256:fae45c55cfb4a579865ac78d91ccd556dc26d5c11f4aaaf57c00f47df6622006",
+          "size": 532984
+        }
+      },
+      "family": "iris",
+      "repository": "keebio/iris-se-case",
+      "revision": "692a5ac7e8e15953dfb2df192f1c0d61c5edd24f",
+      "split": "dev",
+      "tree": "sha256:0580f536e08e06610a41a454293098066ab946fc3f4bb065649e2093331ccddf"
+    },
+    "R015": {
+      "branch": "main",
+      "entries": {
+        "KBO-5000 PCB STEP Files.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6b3b87f08e933a6c42083cbd9f54499320464dfd",
+          "size": 3225193
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a00df299f07edcfcd15fdc92d294cf194a2da0f8",
+          "seal": "sha256:8d541823f5d86a89bbad39a021bb976dd0353c37db710f8cd91836f229e49140",
+          "size": 1063
+        },
+        "Mid Layer - Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8e7ab71f543eb979fb56abd5777ecc3468fb4a90",
+          "seal": "sha256:fa1e2bab3206cb458e521b5080489d3fea4d0bb6b951198f7c18a4ab9ddce617",
+          "size": 259084
+        },
+        "Mid Layer - Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "02a5a053b2574f6b5ec3245e421c43538f109186",
+          "seal": "sha256:a46385e791de2ec815d8cc0697900d19a47e4f39b9d208e58bdf37d4b1711577",
+          "size": 257684
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "270125b613d1d85b665e193594f16b3951c1b833",
+          "seal": "sha256:492afe12e0b1a359cacc43b1b89a9309c9bc043d89511584f57c0cf1aee029f8",
+          "size": 853
+        },
+        "Top Shell - Left - 1.25-0.5u blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3d6b3cdcfa305569570b88980f7f32ef0658af1e",
+          "seal": "sha256:e8926a53f45d82382355694f274fe15f9da3ae14416eb8ee0b3220e986dcd641",
+          "size": 323084
+        },
+        "Top Shell - Left with Encoder - 1.25-0.5u blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c5f7333f9d8dc80960ef8096118489203ac47778",
+          "seal": "sha256:dd4e006c4d07306d72537f526789e710dcdace81b4a7b62ab2f426f5de03a133",
+          "size": 325184
+        },
+        "Top Shell - Left with Encoder - 1.5-0.5u blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f522bd23d803201f07211cbd9559e3266259f34a",
+          "seal": "sha256:dc5fe84376db12ba22d73ee16a17160072f7029f7e470638624b0025c951e91a",
+          "size": 325184
+        },
+        "Top Shell - Left with Encoder - 1.5-1u blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9d77a1d5176a1fc2eb8f1f87017156dd26439431",
+          "seal": "sha256:84dd175a6d2e6ac34c60818de0c7e1f2c17dd12fed8dad4cda1674e8eb4ad18f",
+          "size": 324684
+        },
+        "Top Shell - Left with Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6c95aed433c2686eb0714ba5154b7f72c800c16b",
+          "seal": "sha256:011b0b81c08a1ecf2ae6fb057cf338a0450d2ba7de322bb80f40ed5c8c2e1e51",
+          "size": 303084
+        },
+        "Top Shell - Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0786d5f0052ba2ff913393a174cb0c8775b61c96",
+          "seal": "sha256:f0b763f76eb55ef98f639d412f2313e0c27c4847751f3cc46bb717ce3ad0c89d",
+          "size": 300984
+        },
+        "Top Shell - Right 1.75u Shift with 1 Encoder - 0.5u blocker-1.25.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "559ddc2d18be446c535616704afbefdbc4cf287a",
+          "seal": "sha256:a6d1413e27870291377153d4b008c9485eb0492a3d6128c25b7ba4be18fbf499",
+          "size": 409784
+        },
+        "Top Shell - Right 1.75u Shift with 1 Encoders.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "674e37f28a20e4b8317624510030c9b60f5d3c69",
+          "seal": "sha256:d6e0a341c3ce7fac552b880de79b0508153495316e762b83b43284bab5e4014b",
+          "size": 388684
+        },
+        "Top Shell - Right 1.75u Shift with 2 Encoders - 0.5u blocker-1.5.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9dc4d45de1da2bec969de00bde1d484a6e739471",
+          "seal": "sha256:dc10f6b9f8d6659205a536f678bcd102f3d321083adf0c809dd0ae6a01bbbc65",
+          "size": 422084
+        },
+        "Top Shell - Right 1.75u Shift with 2 Encoders.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "74528d60652b900d19dbd38c14191203451507ec",
+          "seal": "sha256:8104997f366b52b78ee75bc8b904e21e105fe2a458126c44515cd462d1c61667",
+          "size": 414984
+        },
+        "Top Shell - Right 1.75u Shift.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7faa877e920502a676a629652981c891380c5c1c",
+          "seal": "sha256:69f5b61bc540689a5f2fe81de15a1c4fadba9ce2f07f86c62da54761a1a4a77c",
+          "size": 362484
+        },
+        "Top Shell - Right 2.25u Shift with 1 Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6140e4b8bc0583e296463bbf665e3bf37352b554",
+          "seal": "sha256:c99badd7eedab670d2c2222ba3f861c58ce1d8677da374f95e371888397fcd9e",
+          "size": 386184
+        },
+        "Top Shell - Right 2.25u Shift with 2 Encoders.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7a149817f32cf58fc1f4b9d03e2a64fb325f1077",
+          "seal": "sha256:c362d18967607a04d7ee0e62685ef05ef9068052a8f2552e257ac9d8158c07ae",
+          "size": 412484
+        },
+        "Top Shell - Right 2.25u Shift.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "789ee78d33e3fad0c71424d07c63fab0ef247588",
+          "seal": "sha256:f5ab84a7b9d531ea3ee9e15451527f9066b90d627f5042a45cb9746f1cf1db92",
+          "size": 359984
+        },
+        "bottom-plate-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e26ecc5ea6f0fde31324aa1162f5868d8cf1c347",
+          "seal": "sha256:28b9a43fb60f3c3742f691d9559157845d5c3ce5dcbc03eb4289fc9664d92f5e",
+          "size": 4368
+        },
+        "bottom-plate-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "619c95c26528d4fd7565ab2dea63710076c6a42e",
+          "seal": "sha256:1cc042efbdfc0efe06fb1ab0b75e1b9fb0083193c454a68968e488c3a99ddb82",
+          "size": 4284
+        },
+        "switch-plate-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5812c3a12e611aac7eb83cf5f105ae3d3f823f28",
+          "seal": "sha256:f158ea128be7cd1902bba8e0aa7c5bbd1bce26c8e96b8aadef9f677128633e27",
+          "size": 14606
+        },
+        "switch-plate-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "dcb881e296443f31c17768d150e018e7b2b5b3bd",
+          "seal": "sha256:5b7eab90bce7d2256bee57ee5fe3cc51b316a2e339b714627bc4969ae2f10353",
+          "size": 17756
+        }
+      },
+      "family": "kbo-5000",
+      "repository": "keebio/kbo-5000-case",
+      "revision": "2995ffce25b946933dda647ffc757caecc9faf5d",
+      "split": "dev",
+      "tree": "sha256:8086c52c8c7d026b7645967dd4146775ac36da1194f5ec2d99f07b267fda6351"
+    },
+    "R016": {
+      "branch": "main",
+      "entries": {
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6075cafd2c3ec0263f0e503b7d4066cacb8cd52c",
+          "seal": "sha256:8d658caca65086f710cc5c99e0d7c3345cef43d9deee129906ed86a2c4f09de3",
+          "size": 672
+        }
+      },
+      "family": "-",
+      "repository": "keebio/keebio-cases",
+      "revision": "25523c764142417211dd946839891512d647931c",
+      "split": "catalog",
+      "tree": "sha256:22f9356142ffbfb4b29901c07798d965c83e457af9261474a5c7447e71b09e04"
+    },
+    "R017": {
+      "branch": "master",
+      "entries": {
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a3cc66d585dd7d61aaa1adedcd72444153deac40",
+          "seal": "sha256:4a77bc17e5a276301b99b590ea44a69a0638f7e9b0f3c3245fe1a16d794e0e2e",
+          "size": 1063
+        },
+        "Laplace Angled Bottom.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4d99937447a3114dc5968e81868af6f8034487fd",
+          "seal": "sha256:8c67517beb1625fda5a5c72f7db6444ec6bf9a469880f8d43a1da8d7255c73d5",
+          "size": 146784
+        },
+        "Laplace Hi-Pro Top.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8a0d7b250e03dac21853956b5a3e83fbfbef8752",
+          "seal": "sha256:3c561e11b1e0feecae7d5aa3e4eeb29c30aa160af3dd7a5280d54a09f365b442",
+          "size": 315784
+        },
+        "Laplace Mid.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c0b7633e3d865078c6edb928fd8386ef4974f0d1",
+          "seal": "sha256:aa6a28f9c307e8e62edfcc082ec60c72e5d50d11f120af11e4cf31a7b9b66423",
+          "size": 58184
+        }
+      },
+      "family": "laplace",
+      "repository": "keebio/laplace-case",
+      "revision": "9dc168d57d7fb9130066bafd43106dccdffad7ad",
+      "split": "reserve",
+      "tree": "sha256:e9c3a568a4b61ce157cb2974b3125f0a2ba5c2f1b51d7c754681b325f2175959"
+    },
+    "R018": {
+      "branch": "master",
+      "entries": {
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0ef7a982c941d621dc14864e2d84802ba7d32840",
+          "seal": "sha256:efbc2ca7ddb40e671f4b9bf2e50a77b73d7551a508c91338c02f9400b87d9954",
+          "size": 3247
+        },
+        "lets-split/bottom-layer.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7a554d835cc554f6926c32f6998a92225538c3be",
+          "seal": "sha256:efff3911cd413857360ea590c7937bd21f14ab8a33b436231c037eda738de5f3",
+          "size": 953549
+        },
+        "lets-split/middle-layer.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "69c1f3afed3c838b061a9aaf47c18827df53ce69",
+          "seal": "sha256:0e76af83273d69e054bfa4b457b5f6d5bbb5de293cf98efe9768a01754e0f8a8",
+          "size": 1606327
+        },
+        "lets-split/middle-layer.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "027b3a111a40f9c3461d1567a5fc8bde89c4f7c7",
+          "seal": "sha256:8e2803653984b157a795fdaaac7367a0bb5822aa4cd35ea83e5d9650f4498afd",
+          "size": 956053
+        },
+        "lets-split/sandwich-split.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1deb9caa3140916854c86c12136681cb31b4aac9",
+          "seal": "sha256:72ab767d696295030f5d08cd89252330a83af42e15f62432de4fc560c4c18b88",
+          "size": 406283
+        },
+        "lets-split/sandwich-split.eps": {
+          "extension": ".eps",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "780eef8dafdbafbe18aece5a1c90662f598987c1",
+          "size": 6855158
+        },
+        "lets-split/sandwich-split.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bafa5bcc415571d181d340d89d07fea5304d0777",
+          "seal": "sha256:4ef0f7d8d2576ce7b8c9284713bbb4d6107430b4aa6e98e29386e3ee3d1de5b2",
+          "size": 910690
+        },
+        "lets-split/switch-layer.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "be6adfac99ff711591b52a7da21fa1f9b749cdb0",
+          "seal": "sha256:d42e22f8cc690c5c2166cc17c2474378f237c816a4243dfce17f970bf1c0f122",
+          "size": 1618789
+        },
+        "lets-split/switch-layer.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6cbacfd0f2f7207461c14761e90becbce322f9ed",
+          "seal": "sha256:72b8f6fc44ddbd7898fed752b473dbb2f116d9529021d6f6afa850ee24eb0379",
+          "size": 960781
+        },
+        "levinson/Levinson - Ergodox Tent.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6bf6ab118b74bc3cae6acc1f3ddde5219169931a",
+          "seal": "sha256:5e830c688399ec879296cbb8a762f476fc7787f7ba7eeb0de530acfa42ac97a6",
+          "size": 104784
+        },
+        "levinson/Levinson - Middle Layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "18c6e7a35a2f2447c6a2256a64227b6e20b50138",
+          "seal": "sha256:b94483cf4975d4d13f26a0c5f887dd39d36713c114efdad2aa570bb3fda059e5",
+          "size": 70684
+        },
+        "levinson/Levinson - Top Shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "da06f826600ac65b7e5e195420bddc8630db88f1",
+          "seal": "sha256:5e7bc9b807a2f828b6572d6d053f4083d669fbea90b314dd115dcfba1b11ca74",
+          "size": 130084
+        },
+        "levinson/Levinson Mid Layer - Internal Screw Case.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6cbf188b9f438a2eb9a0e475af9da344ac5e14eb",
+          "seal": "sha256:c1b14a7f18d1ca6ee4b829ec382e8d09fa575d680f8511874a6d0fcbebe872c3",
+          "size": 78884
+        },
+        "levinson/levinson-bottom.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "259cd4eb9ad60287a22dfbd34bb03b67d2790e38",
+          "seal": "sha256:4fe30be41101c2240e5838f5213590b292004e07d1a338a845098b82f9478ea8",
+          "size": 41607
+        },
+        "levinson/levinson-bottom.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e7ec74ef21dec0665b2d3f88412347a4a9176f57",
+          "seal": "sha256:afd5c10b8b25b9f4cc83d7de3d3e7a6ef2f778a8023899c7697eb84b47bb6182",
+          "size": 4209
+        },
+        "levinson/levinson-middle-tent.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c2c1aa98fd6a80083ea3df77dd7210b92fe6986d",
+          "seal": "sha256:f6fd957360cf770ae3a9eb0fd88d2d7e99b7f9e6526362cdc6652d8b7c794020",
+          "size": 53271
+        },
+        "levinson/levinson-middle.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5a7a5c7d41ad2b72add3fa676f1f949f8fe9c1a3",
+          "seal": "sha256:611cf605c78cc69434b5c4283c5ec180f746aeb60299791fe66153d090980ddb",
+          "size": 45509
+        },
+        "levinson/levinson-middle.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "285b7a9c314c3c49b1e183271895cf5233a769f1",
+          "seal": "sha256:102ed1758c147cb27b29f810da4756391bff2fa648d5863670d1a380bdb35da1",
+          "size": 34745
+        },
+        "levinson/levinson-switch.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a281d45a8360d674c5fd9b01442de1a1203f6b48",
+          "seal": "sha256:1459cc6dcf9cafb809a8393774484f1b242ea997cd2a3df9ed245b7cc0aecc9d",
+          "size": 60850
+        },
+        "levinson/levinson-switch.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ac1cdfac1a36cbbe9c94b098547b3c1a7529a5e7",
+          "seal": "sha256:755a53d2ebcb63744ef42d902d6bf36886eec6fa914c7d56ae75802ec9ce9e7f",
+          "size": 13732
+        },
+        "license.txt": {
+          "extension": ".txt",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "871f428dcfa9aee4aa8604c9773fd93a3afcf367",
+          "seal": "sha256:f541532f2dfe9d3e90f95083d0e904a11607e54c76136fe501035b344d15d391",
+          "size": 1069
+        },
+        "preview.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0882eba12e7e229cf09025ed12b034877529c236",
+          "size": 122213
+        }
+      },
+      "family": "lets-split-levinson",
+      "repository": "keebio/lets-split-levinson-case",
+      "revision": "e76fccac8d259de70456aa885871d4f2c2043cff",
+      "split": "dev",
+      "tree": "sha256:3268c8ba1fb630a564eeb2e7c681e049a82655bcdaad3ee3674c30bf0a51f6e4"
+    },
+    "R019": {
+      "branch": "master",
+      "entries": {
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d2219fefe72f47a75945c71f808b35f77ac8caa0",
+          "seal": "sha256:aec1383481f8896a4c1430c182b840a0aaedbb1f6c90f312447f24d6cae38ba4",
+          "size": 5138
+        },
+        "enclosed-case/Nyquist Bottom Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "be7082876051564bdf4f1160a4f393e21321c95a",
+          "seal": "sha256:526dc0ca50c4a76f4b8153903e6f4534d3427d412444b952101e5ca530599268",
+          "size": 4891
+        },
+        "enclosed-case/Nyquist Mid Layer Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f719068cfa90b834ab1a4888ce177977ee364d3b",
+          "seal": "sha256:b54ad51e1d7442e8fffdf9b5f0aae436b17310599a4693b634dd69b1221fa605",
+          "size": 155484
+        },
+        "enclosed-case/Nyquist Mid Layer Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "02e5f83dc0f714fc5180c5eb6c96d3ad89999769",
+          "seal": "sha256:ea8e7ff1d7ba31c7be1e1f60812126554687e362d0bfb0dfd7e7b38b4fc9d0c9",
+          "size": 161284
+        },
+        "enclosed-case/Nyquist Switch Plate 1u-only.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "fb0273c59adddc3198cbcc6a8aa1e7d309ecd751",
+          "seal": "sha256:38df65a04be4e527da400bb374011410cfe885fe15703b393b4df6fc93718e7d",
+          "size": 22391
+        },
+        "enclosed-case/Nyquist Switch Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "19e7a5b2225dba00aba3b3db6f69c041cd51c73b",
+          "seal": "sha256:5b2320ed319ab859839a52f52b57be92b4fba7b99ea290e4ff25a8d0919d27fb",
+          "size": 23015
+        },
+        "enclosed-case/Nyquist Top Shell - Chamfered.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "714f7e2b29d39e4854aad78bcd5b4ce733ee8565",
+          "seal": "sha256:547cd51c57384458003331ebfd83f8bd89dfec663992f84fa8b443c8b0dc2a70",
+          "size": 85284
+        },
+        "enclosed-case/Nyquist Top Shell - Filleted.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0085e3ef79d4b8184e117350b0984f02ead7e9e4",
+          "seal": "sha256:2cf0414bd189f5ffc0e98d9d2899e4e1a2b976d1e4f0326128cccc4ba014c5ff",
+          "size": 171284
+        },
+        "exterior-screws/Nyquist Top Shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "06c005e13b7662219e95d389de38ca6aac2662b7",
+          "seal": "sha256:a498388d50d38a750b6fe3d72d2d0b35cd9ace7da3214026c26e879f3e420f54",
+          "size": 293384
+        },
+        "exterior-screws/P1-nyquist-middle.eps": {
+          "extension": ".eps",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "599ff717ece1e09c960b7726421ca845c9f089a2",
+          "size": 3779330
+        },
+        "exterior-screws/P2-nyquist-v1-ponoko.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d9d222cdd48afff04ae129d819c3fd8a11e9ff7b",
+          "seal": "sha256:10317dce97af080b19972bb47baa81efb1b2baed1857df3a6ef5e8c135ac836a",
+          "size": 475082
+        },
+        "exterior-screws/P2-nyquist-v1-ponoko.eps": {
+          "extension": ".eps",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2c55672d177b4e012fb3d0faa2921268274627f0",
+          "size": 1353122
+        },
+        "exterior-screws/bottom-layer.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "740b7b54a10a194b9d0628e6ee116662a922da78",
+          "seal": "sha256:15df42e22f01107164a6e0776624315fe331f89416c4153ab2b7babee0fba35e",
+          "size": 9029
+        },
+        "exterior-screws/middle-layer-tent-4-screws.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "222ef438e99ba7b6c8d45b6cba607e5478bee450",
+          "seal": "sha256:dd5f95f84a9eeee9dad3a937f6ce5e723ae07aae2e560a96e2ce4c7c5dc68bd2",
+          "size": 73845
+        },
+        "exterior-screws/middle-layer-tent.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a793095bc84158d1c08175b362b244b67249aa53",
+          "seal": "sha256:3229ab94bb95053c82378ea5e9c74ae07602737eff7f50e0854a9d522a6edcbc",
+          "size": 21575
+        },
+        "exterior-screws/middle-layer.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "18d3ffe9177df1c088aa8493057988936604b5ad",
+          "seal": "sha256:a99a9364ba2de3e4dfefafd6e28c0ab685aebbcc3b9a7fbbb01ddd937192516b",
+          "size": 13674
+        },
+        "exterior-screws/switch-layer-1u.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "370511dd5c3d60d3add08289cfc6c10a8a8ba89a",
+          "seal": "sha256:c7280097c28e107b724af23bde4ff3e447bf969a0bd1a3c0ef4fca4a695ac04e",
+          "size": 16415
+        },
+        "exterior-screws/switch-layer-2u.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e04c2f0f81d9b19ad46bbd41d4140afa6173f4ca",
+          "seal": "sha256:6d1ceb66e4fc5a1531cda1125c6409ba62d839a968684685fdad74a646f4dbdc",
+          "size": 14430
+        },
+        "exterior-screws/switch-layer-universal.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "10781b68ddb72e8a2b42880d106c526c70170787",
+          "seal": "sha256:d1ce0a1e50d032223c0c321f34f67c7c9528ae18db494349104346a77bc5d374",
+          "size": 13930
+        },
+        "exterior-screws/top-layer.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "10361fdfbcfc8e84e8de6e4b15dbd6c32b204cb4",
+          "seal": "sha256:72b2ca73efde731d61bc0e70657951dc925a09be6abbec796ecd44575fa2f152",
+          "size": 9163
+        },
+        "images/enclosed-left-mid.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d567fd85f01b597dc7963ccc65840338ae015fca",
+          "size": 270319
+        },
+        "images/enclosed-top-chamfer.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f3981d949bdf5baf5fe6b8bbc1107c8443908974",
+          "size": 230529
+        },
+        "interior-screws/bottom-layer.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "555a478a38f59d07e2857bc5f097f107c0ec0a1c",
+          "seal": "sha256:3553449d36d4651d3e125a68d09001f63a5a0a6038d5930f25249e28137de091",
+          "size": 35288
+        },
+        "interior-screws/switch-layer-1u.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "607eac41fdfbc973e892f14a365ee727805f9141",
+          "seal": "sha256:c6a8a452074074e058f3aeddd9ca70e639e4ef2711bde5b51a242145fc822a0f",
+          "size": 44263
+        },
+        "interior-screws/switch-layer-universal.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a6a8389982e168ba110170631aca18456318248a",
+          "seal": "sha256:6f5ed222fe15f09d7fd9a804a608064d78a2a69a8d798c0926b1fc03bb206342",
+          "size": 43933
+        },
+        "jeffeb3_case/Nyquist_Case-case_left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2e5da1334e3996ae2fd66515316c14e04ef648f9",
+          "seal": "sha256:7518fd92c3e650d845922a3f041060089a6dc73fd94a04da8b8fc3ba9f5016e3",
+          "size": 2702254
+        },
+        "jeffeb3_case/Nyquist_Case-case_right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e0c8e436c71d663cfef361da24c6f9990fc9fdcd",
+          "seal": "sha256:e32ed12e7997d1f28af5a650080e7e563b74f75f27969013d00f9d780ae27da1",
+          "size": 2617386
+        },
+        "jeffeb3_case/Nyquist_Case-peg_12.5.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "230d839a15cbf03d60a4dfb984a2200b5303a102",
+          "seal": "sha256:c29f2d210abfc5a4abb567b7f37a13c203876f11c4f4d3fe3d5030ed195ee574",
+          "size": 1796661
+        },
+        "jeffeb3_case/Nyquist_Case-peg_15.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a143e2bbc14f0d237b2cdb3f422bbe5d4e77a8fa",
+          "seal": "sha256:427cbf60b7386df31e1bb2b2f82c1c60f089c6bd2f521a705d274e1bc2526b14",
+          "size": 1792876
+        },
+        "jeffeb3_case/Nyquist_Case-peg_20.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "fb79b16c2b053aaaed9c848ae0439a67b0d430df",
+          "seal": "sha256:ca5173fac93b882cbd9b8fc0eb5f0a7ba8ef2013de66950f05c2ac8f7028e6e3",
+          "size": 1793202
+        },
+        "jeffeb3_case/Nyquist_Case-peg_25.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1f8d079a93dfe39c7c974ba78cf3af2a985395db",
+          "seal": "sha256:ba3a0e08ec6c23dc11d91c67f37437833303831ac58f6cebeb4dc4060132e822",
+          "size": 1793012
+        },
+        "jeffeb3_case/Nyquist_Case-peg_5.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b76f575631acbc1bb9e36e4c62277853a5fdbc0f",
+          "seal": "sha256:35a7f0a57d916441832f0c36dc53229ceb3ec14981f7daf2d52cd71dfb8dd42b",
+          "size": 1587585
+        },
+        "jeffeb3_case/Nyquist_Case-peg_7.2.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c19d38c4df888cd9dc30842bcc771186fbf7599c",
+          "seal": "sha256:0ba955f606f7dbb2a72a30c84c561697a4aa07b216643123d9a0a406dcb0d302",
+          "size": 1676935
+        },
+        "jeffeb3_case/README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "76426a065adf4fa5e7f1b66fa1e3089431f3875d",
+          "seal": "sha256:74953b1a8cabc66efdc75131f07c549b132cc6af4ee36b7efc7bcae10d42244e",
+          "size": 3100
+        },
+        "jeffeb3_case/images/bottom.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "17158c8595843a489ed01556f0864cf015bb0729",
+          "size": 3921967
+        },
+        "jeffeb3_case/images/full_top.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "11f8a7f64f01bff917c34d8b567934cd37437833",
+          "size": 1827463
+        },
+        "jeffeb3_case/images/pegs.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "af442deef73ef5700c4f2601250fa0dab3ef7ad2",
+          "size": 805638
+        },
+        "jeffeb3_case/images/smile.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1590d63e52e830394a9a2c478d250aaa8f583fb2",
+          "size": 875516
+        },
+        "license.txt": {
+          "extension": ".txt",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "401c77940896afb08537834f2871dbcef3ef6ddb",
+          "seal": "sha256:613b43403155453a45eb8cc2672d17a15157a3fd1bd7ade6e5a2cfd6f2b2864c",
+          "size": 1069
+        },
+        "pcb-outlines/nyquist-rev3-left-brd.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8a81718d400bc2c27025a7587f5cf4724e9cdafc",
+          "seal": "sha256:b825dffed253cd437977bd4cc65bcefafdc6dcafd7961a01f0b4c500fb364030",
+          "size": 44398
+        },
+        "pcb-outlines/nyquist-rev3-right-brd.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e1e3f92f3b7d61b2737acb39076faedc9ad31197",
+          "seal": "sha256:ce2f240f1414d2f279b84a1184061888e5c1ce499d7334255ccc03118f53a3a0",
+          "size": 30441
+        },
+        "pcb-step/nyquist-rev-3.5-left.step.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a81faa1588e5a72d344819c5e43b7fbe59aeaf7c",
+          "size": 1331486
+        },
+        "pcb-step/nyquist-rev-3.5-right.step.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "978996ac7d89408eb4f9bff7124d931be061d1b9",
+          "size": 1287558
+        }
+      },
+      "family": "nyquist",
+      "repository": "keebio/nyquist-case",
+      "revision": "c0f2d919f55e21b71fb57ae814940dae72bb4d2d",
+      "split": "dev",
+      "tree": "sha256:34df3238a6ed2a30be2e14274ecadde657297ac8211ba7b8c61566c4d055ac96"
+    },
+    "R020": {
+      "branch": "main",
+      "entries": {
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6fa9e4d5c6c897d88379b8980ffed28ad694df67",
+          "seal": "sha256:0aa062f15388badb595f4af3a4c18965dce2eb8198ec40fdaa59583545e17ca6",
+          "size": 1063
+        },
+        "Nyquist LM 4-Row Switch Plate - 1.2mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d7393531fa942d16c2d33ba2c91ff0bc10bcd889",
+          "seal": "sha256:4be8c815d039b8857f0426d50315c38c2718ee5569417eb3d4d79c8e29fb619a",
+          "size": 31377
+        },
+        "Nyquist LM 4-Row Switch Support - 1.0mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9e810575f0623288b434dc7d46b971e7b7ae581d",
+          "seal": "sha256:014e18ea508dbdded3166d6ebf8e641e2ad0959f927edef1a76f2a13d20f0209",
+          "size": 30682
+        },
+        "Nyquist LM 4-Row Tray Liner.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1629a110e542e099fd05a3f1cfcf28a1f680cb16",
+          "seal": "sha256:3cc69b97f64997fdbb9fe9780a8dfae2373724443afeb62d37cd83f4a3fbfb5f",
+          "size": 38411
+        },
+        "Nyquist LM 5-Row Switch Plate - 1.2mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6c7d9e9e3b2f8e84161282bcf6d3d7b364774c92",
+          "seal": "sha256:6a93e3f68dd7d9a34130c5ff47605f9fd925dfc56b2db4df1920f74aa4b0500b",
+          "size": 33227
+        },
+        "Nyquist LM 5-Row Switch Support - 1.0mm.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e3aa5d7e5af697ccbc5d3ae772eae21ee7a8b2d5",
+          "seal": "sha256:d0a654f620f48daabf3c04404a2ee6cebe7cd3d53a10c19687faea51bf28a171",
+          "size": 32233
+        },
+        "Nyquist LM 5-Row Tray Liner.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e0c0f1813d2e01d941c2fe3dff92a52d41f91fa6",
+          "seal": "sha256:553fb262835c731bd0a75af493cb857ff52472e70eea25ccbabe05ad3761bd1a",
+          "size": 38382
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8cc7c008b32353aaf53e3f8fc85f045d83018740",
+          "seal": "sha256:a339092e7cfc94fe8336b55ed115077d67ec418b94a350091006449be302d539",
+          "size": 1524
+        },
+        "printable/Nyquist LM 4-Row Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2f1d53c9fa96d21d865be56a67884808fe0fb485",
+          "seal": "sha256:da8d3802d53634584a1a7f1bf9cb388ade8674d91a2a6068078ad10b8dcd52e8",
+          "size": 84484
+        },
+        "printable/Nyquist LM 4-Row Tray - Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "145efce835c82c7067a67cd129c44abac6b37813",
+          "seal": "sha256:0632d28d62e4dc7eeef955067d6ed42ac1b7dea3940dca008ded6aa4e221f61b",
+          "size": 278484
+        },
+        "printable/Nyquist LM 4-Row Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cb85a986fc6f253a36287b5a5fcd975638ff7848",
+          "seal": "sha256:1c3e3647dbf7f84e188742561ee663a5843f8a49977b61f954ae71c04172a523",
+          "size": 297684
+        },
+        "printable/Nyquist LM 5-Row Switch Plate.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "fa1d80a8124de14412c0e51de3137f2cca80379d",
+          "seal": "sha256:fbd4cc1b089a165140cabd85589c52ff170aec56861643eadb28b7115b8659a0",
+          "size": 94484
+        },
+        "printable/Nyquist LM 5-Row Tray - Heatset Inserts.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "63ecdb60a8cf7ed84c17456e975e910894e69702",
+          "seal": "sha256:cdbb719ab71821cb5a71c517e25a3d881e2a6fca3f8a0f3349fa7a8593d8d441",
+          "size": 277884
+        },
+        "printable/Nyquist LM 5-Row Tray.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ecf1139bc46bb2868c933e75b92e6b22015f4356",
+          "seal": "sha256:3c932a03c746ff245c5a2cdc1c46d083ee7ddc1f9047e1eb1a2440c5acf801dd",
+          "size": 297084
+        }
+      },
+      "family": "nyquist",
+      "repository": "keebio/nyquist-lm-case",
+      "revision": "bc0cd27fa1cf5df80018f7069a8d33ff5e5245a0",
+      "split": "dev",
+      "tree": "sha256:f8c7ee5fcf15efbff20c609bfe0906c5cd533726a809fb34c6330438e7fac69c"
+    },
+    "R021": {
+      "branch": "master",
+      "entries": {
+        ".github/FUNDING.yml": {
+          "extension": ".yml",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e6f0015964764ca4ba390c3d9d6eb67bc3590248",
+          "size": 720
+        },
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a3cc66d585dd7d61aaa1adedcd72444153deac40",
+          "seal": "sha256:4a77bc17e5a276301b99b590ea44a69a0638f7e9b0f3c3245fe1a16d794e0e2e",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "daf577d30711716a41dde83ac186e5462da7c7c4",
+          "seal": "sha256:a75a0fbca8cbf3214a0a3ba8acc73ace44970d965ee7eadebf82b9b444de4f10",
+          "size": 810
+        },
+        "enclosed-case/Bottom Wedge - Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9eb129adfa9c2a9e0510b2baa13421ee0855cda0",
+          "seal": "sha256:f80fbf901fa966681075f0cdf7c46ff440bde2a15f30e8a811057e3e9dd51bfa",
+          "size": 174784
+        },
+        "enclosed-case/Bottom Wedge - Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e16ef618082eb6cc310a4d283de8559a0f903211",
+          "seal": "sha256:b87a4a1f4a677200517eea2868a34f1f18b6c5aef81207497d0edff2b5e7ad10",
+          "size": 158884
+        },
+        "enclosed-case/Bottom Wedge - Right 60.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2ec0daa68216771959c965c5e7bd71d3bb85b95e",
+          "seal": "sha256:02eb142973b72959da12ced9c1677615087d191185d799be32628499be3f9d1d",
+          "size": 170184
+        },
+        "enclosed-case/Bottom Wedge - Right 65.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d7a8e13ba53249f6152d913528ca3680240b894d",
+          "seal": "sha256:eb38fffa4b0c55a631e9a24aceb166904191a41e0ca621c2be6a41e71f65c537",
+          "size": 168984
+        },
+        "enclosed-case/Filleted Top Shells/Quefrency Top Shells All - Fillet.f3d": {
+          "extension": ".f3d",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "dc85def1ff6080054f9d398ee405fe4b2afa6b1a",
+          "size": 1224009
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Left 60.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "272339a3f2f9943e1997ad5219cf28d18c7d5b72",
+          "seal": "sha256:7b5b24a26b278d969cc17d33557270a5c6d0a93f4b868f29ae9f77b6881dc236",
+          "size": 112084
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Left Macro with Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1e0d0ca1bc010eaf60f1d5be10b6c56b4f5db598",
+          "seal": "sha256:e7e2adc049feb6f7abef4ca35581ee43313aa1f67108e5933a1d766a94c74617",
+          "size": 152384
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9c0618c47f1b17e5699531b414f9a4a1df66188d",
+          "seal": "sha256:28b522d123b28cfd2f1e9c80520f2a9c70b2d5a136bcf7cdfa5632323d060a5f",
+          "size": 135784
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Right 60 with Blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "79f9c6d33231a9c4ce4f5f7863257ce70f75998c",
+          "seal": "sha256:9aa0407fd9259ed74ae71038e68a2615b61fa386942d5d4c7e0f0a8058dddf6c",
+          "size": 123584
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Right 60.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f91ce1065899a618f64ebc2566401fd9d5087839",
+          "seal": "sha256:1385e41f7fc8bec2827580a3499f913ccb5fc076bb4d85e92d10d6b56a43cfe7",
+          "size": 113184
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Right 65 for Rev. 4 Proto.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f740051d25b1489a97307c3c5f4a435e8681575e",
+          "seal": "sha256:f47387828498e860e6fb3a9add2cfef19acba80ebaa696b33c3618d95693661b",
+          "size": 202784
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Right 65 with Blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f866c585b8888a3413ef2f7706a07fa0de41aaad",
+          "seal": "sha256:3a3953abe59fc1273f9505c48bbf0096e885e1f897442a60c5cc09a6506c2b0d",
+          "size": 125084
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Right 65 with Encoder and Blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "19f1c7171397e1377c10849bc9e9bb3e44f1d38d",
+          "seal": "sha256:4f0292e94d0ead84e3d13ea92360312af90f60f402b8956a4aeb5d80731795f1",
+          "size": 141884
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Right 65 with Encoder for Rev. 4 Proto.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d4ad635d87ce1dba05c45776c9a096ac93860ab4",
+          "seal": "sha256:5ecf6123436f9452937e0deb9a68661e9d87a9a457ac50d6c90dae3ee5aca7f6",
+          "size": 215784
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Right 65 with Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "49677d202978e07d07ad854412b29e0a7edb8184",
+          "seal": "sha256:e4f3d729b5f2a5179a6998eb0f47d6a750b5e0e5bc40078fdcb999c99654f80a",
+          "size": 131484
+        },
+        "enclosed-case/Filleted Top Shells/Top Shell - Right 65.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b54e67322ea228c73174b68c6ef29c2472319ba5",
+          "seal": "sha256:10669e14796afa54fc6fbc36a76ee0b893b15d41631a5ac224cb008cf475fba7",
+          "size": 114684
+        },
+        "enclosed-case/Mid Layer - Rev. 3-5 - Left Macro Tenting.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f86f51441d52f0ed0987553c2a2ee7e090f17532",
+          "seal": "sha256:8e7564ec15a7b3c0840a28c3a5471657720b7552dcf552618307b211bed0bf9d",
+          "size": 274284
+        },
+        "enclosed-case/Mid Layer - Rev. 3-5 - Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f90b91dce191423fbc7c1ebf9bb64cef83c4aa45",
+          "seal": "sha256:4358a7553a43c989e1c0c4bb53a0a40aa5b7c0904646cc4b3dd1d1bce34b8feb",
+          "size": 252084
+        },
+        "enclosed-case/Mid Layer - Rev. 3-5 - Left No Macro Tenting.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9c71ddba7578106ef05a760927705e6d038e06e1",
+          "seal": "sha256:91c94fbfc0b6c56a8514d1eb020e2915519e2f0ac19a97bc48f2955ba7d5e003",
+          "size": 277584
+        },
+        "enclosed-case/Mid Layer - Rev. 3-5 - Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6682451ddd4711aa917e560040316fad80ae139f",
+          "seal": "sha256:70ba6b77b9b05f977a10c6d8a867bc78d2696b1dab09c706ada6e1543ef226bf",
+          "size": 234684
+        },
+        "enclosed-case/Mid Layer - Rev. 3-6 - Right 60.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6c24f52a1dd7e03cd8c45a4360a89063209f8d87",
+          "seal": "sha256:37205816ef445ed126b0fc05b29f0a878d4e783f719444621dbde8c9757e31e8",
+          "size": 194284
+        },
+        "enclosed-case/Mid Layer - Rev. 3-6 - Right 65 Tenting.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b447321b53f8c6cf744c6ebcb9e81a4cb1e8daa2",
+          "seal": "sha256:d1dd364806ed816cb8c75c14f4d1170f1054320c34de76785f2382747ec208f1",
+          "size": 237284
+        },
+        "enclosed-case/Mid Layer - Rev. 3-6 - Right 65.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f133143d9845a522c72296003ae6f36d6fc634a0",
+          "seal": "sha256:0d11eeb1a786bc20ffd7e0f816fbedd678ac25be11e440dc6561ab397071b35e",
+          "size": 194284
+        },
+        "enclosed-case/Mid Layer - Rev. 6 - Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d1b42ed5f1a198afe1aea953d30fafb9d65eeb39",
+          "seal": "sha256:a0e59531f90f28619c9bef773903b23754c161b17c19cf5c49a8137e086dad38",
+          "size": 241784
+        },
+        "enclosed-case/Mid Layer - Rev. 6 - Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bcfaf10d22e587f1b8d2eabc2eb1857a38433ae3",
+          "seal": "sha256:2b89da78307a449655d8b4f4881e1eef8a14e4a2dabbc92f29595753a6151f9b",
+          "size": 242784
+        },
+        "enclosed-case/Quefrency Top Shells All - Chamfer.f3d": {
+          "extension": ".f3d",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6cc5547961c778b7d980f27cf05e970d31a73a84",
+          "size": 1465259
+        },
+        "enclosed-case/README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3f77ba39348a09665b6eadb7ef3ca3e80eb8e374",
+          "seal": "sha256:feaf70535e2cc357dd872783650ce95631311ee1b4d22823c76ff0b86968a5e0",
+          "size": 1116
+        },
+        "enclosed-case/Rev. 2/Mid Layer - Left Macro for Rev. 2.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4c910619beb0b019a818afe5a41481fdcae007bb",
+          "seal": "sha256:3e31a7d000b7d8182cb60246a78aa531d0264f0e95e7d08882efb5aed8d57710",
+          "size": 226984
+        },
+        "enclosed-case/Rev. 2/Mid Layer - Left No Macro for Rev. 2.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e633d2a4596e17415efdf089ca6c526deb9e536a",
+          "seal": "sha256:74ab4c386e120069bccf761931e56cebe67661c5623fce8e3c13d57eee28b839",
+          "size": 234284
+        },
+        "enclosed-case/Rev. 2/Mid Layer - Right 60 for Rev. 2.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ab61c3ea6d5220fd827098f58b37d4539dfe96d3",
+          "seal": "sha256:ed2b5eab270b16dfe08f029332484c2a43980f39afd2b0d8ea52471aeb22e6ae",
+          "size": 242684
+        },
+        "enclosed-case/Rev. 2/Mid Layer - Right 65 for Rev. 2.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ddb187af49fa9f92dbc8594c4cbec220813a1bda",
+          "seal": "sha256:75d0a2f09113652af9018f9be7a90f5ead521bd96dcc809d0632ac13885b828e",
+          "size": 216984
+        },
+        "enclosed-case/Rev. 4 Proto/Mid Layer - Right 65 for Rev. 4 Proto.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "50a0f10c3ed6db69a95af73044eff559b8c33687",
+          "seal": "sha256:2152cf70dc7e34b481688b15b90e104bfa909135a2a93c86913659d12a1bebf0",
+          "size": 203884
+        },
+        "enclosed-case/Top Shell - Left Macro and Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6b1a00fe6cd1fd5497b87cadc448deb2291c2f57",
+          "seal": "sha256:e2076bc8567f78e725ec95a7307812435a9ddc4fceda4b3ea045e61deba34c18",
+          "size": 104884
+        },
+        "enclosed-case/Top Shell - Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "967e75caf9857ace64586e7fd8442b3dd795a242",
+          "seal": "sha256:cb9cda0c4934a1f2825fb14ba50c6a1fb0ecae7d522881c8ebb745df0061e07f",
+          "size": 88284
+        },
+        "enclosed-case/Top Shell - Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c283dbbad6b65b4e2b701af1d957eaf8415356b3",
+          "seal": "sha256:ff0aedce72cc7a6dfd20a905e3f86dfd30d2554d0d9f74abdf037405149a4a82",
+          "size": 69684
+        },
+        "enclosed-case/Top Shell - Right 60 and Blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c770b61e5445f85d55b131148cbc25de0a5d06a6",
+          "seal": "sha256:94e0e831809832ac21dbe18b111b2255ad0810288eaaf016166b639ad279cffb",
+          "size": 84884
+        },
+        "enclosed-case/Top Shell - Right 60.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b634f2877eb78e9b1b1cdc0798715b39c48af26c",
+          "seal": "sha256:6ff8a4707af21fd02bc3656eb7115548a6744ce9082c3700c4d1d07e46ab3a5c",
+          "size": 74484
+        },
+        "enclosed-case/Top Shell - Right 65 and Blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "30aadf6049db550b5502752a8d46fac9dd870e36",
+          "seal": "sha256:92311e528ecca83959fec67f3786fd6b136089d5e2f8f260139da8d1cd37b87f",
+          "size": 84884
+        },
+        "enclosed-case/Top Shell - Right 65 with Encoder and Blocker.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1fbab6e63b50e7dd422103891872cb340d6a35b4",
+          "seal": "sha256:38fb20dfddcb1dd92d8aba5c1521ab46976befc45061f728e417e5d1eb40c7aa",
+          "size": 101684
+        },
+        "enclosed-case/Top Shell - Right 65 with Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "007f7da26f9b897826481a2a701eafbf7aebad14",
+          "seal": "sha256:c901123b1c7f12856df939f2f6080fff55bf4f9e2955fdd68140daf70f23cbc3",
+          "size": 91284
+        },
+        "enclosed-case/Top Shell - Right 65.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9861c82d7ba70d0d194a6608be23ec4fe221886e",
+          "seal": "sha256:75a2d5c7d23792132f9a616b57fa46c0dee8a50b04371d5dce525d3f24740643",
+          "size": 74484
+        },
+        "images/rev3-shells.jpeg": {
+          "extension": ".jpeg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f7ddd7f177001435783a566b2eeadd8b83e9f06b",
+          "size": 92057
+        },
+        "old/README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "eb25a72f9334b297958d63adbab7e193536da720",
+          "seal": "sha256:41fd1adb90653fca35d62103f9a9a5449e78fe2938c3d16dd52b0df758e15214",
+          "size": 816
+        },
+        "old/rev1/Quefrency 65 Right Middle Layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b197ca02eb1ab4dc09ad58e8ea6607d2160198b4",
+          "seal": "sha256:516b8bc589707ad71f1a4fc6e4fe36afe2d68ca8e3a5f825399119db6b86924d",
+          "size": 64684
+        },
+        "old/rev1/Quefrency Left Macro Middle Layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "326cc30c9e1de5377144e7e08e7b1536981c22ff",
+          "seal": "sha256:da6449325ce63c2e765fdd01debd410a71833ce20c5e0aca66a6ef57227a7d2a",
+          "size": 52484
+        },
+        "old/rev1/Quefrency Left Mid - Shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "fd736652db0f4ea68db990e226a4eebb8469b575",
+          "seal": "sha256:5c947643b8966b5e0a5658cc1b03454505e8413455dd9fd1b20f22dc0f3e98b4",
+          "size": 373184
+        },
+        "old/rev1/Quefrency Left Middle Layer - Shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9251f500cc53dc911657e0bb0ee88af8fe0167ca",
+          "seal": "sha256:08e8e818c750fef875cef63bc97f0b4555f2bd7b72bbf5968ecd3b394c9d3d84",
+          "size": 354284
+        },
+        "old/rev1/Quefrency Left Middle Layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cdc6a3c56c9221e0917bdb5684aa251fab1c4a1c",
+          "seal": "sha256:640dc53bffda0dd093e99835af5bb57ff0939f8627117fc2c75b68156293326e",
+          "size": 53884
+        },
+        "old/rev1/Quefrency Right Middle Layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8daaa8036c418eb7816112ce97e2a1dfd01e1c2c",
+          "seal": "sha256:9f24e7a66f56fe2826aeb2fd0d5e0ba6a8a78400f9cb8610c7e9104a9a9c1898",
+          "size": 61884
+        },
+        "old/rev1/quefrency-65-design.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d356e75a08e7ef2bc229842f04d5abbc10ac12e5",
+          "seal": "sha256:0ce52102bcda004f5b0a5e865ac07b2bb1049b8b2f07ec2892fb381e3f7c4ed7",
+          "size": 793651
+        },
+        "old/rev1/quefrency-design.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0a429fd904b199c6f9483883f90e559d1328fa72",
+          "seal": "sha256:8cd20c0517ad707b904f9d72ce23a3db89585d6b989db6ba50e70a5a998b722e",
+          "size": 798096
+        },
+        "old/rev1/quefrency-macro-design.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a42ccb7d71fbbbe3a235dbe6cb3c38894c00c84b",
+          "seal": "sha256:4e095f6cb8e75e8d39bb1c3f6fb6ed7ee69abe05779b77045b1a381b2325767f",
+          "size": 802355
+        },
+        "old/rev2/3mm Plates/switch-plate-3mm-left-macro.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f8c99ff47a40c7cdeb96bc33a0564497b4b2115c",
+          "seal": "sha256:8d53a88787fa2571b5173ef9a0bd7c31dbaaf192a48322d58f49e776517144e9",
+          "size": 101692
+        },
+        "old/rev2/3mm Plates/switch-plate-3mm-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4cba75ff3d985698ef404366c83e8e18026bbfdc",
+          "seal": "sha256:a9ed376ab06b57314c56d833c650f615dbcb1f0a14b69a7171efded7ed3891df",
+          "size": 87027
+        },
+        "old/rev2/3mm Plates/switch-plate-3mm-right-65.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4b96463b52fabe1b8d0e92b4b73e8dcd92a1402f",
+          "seal": "sha256:506662e5e63279515324020db5f870c90d7e85eb9063afbeaee29714524379cd",
+          "size": 103346
+        },
+        "old/rev2/3mm Plates/switch-plate-3mm-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "bcc9dd459c58e62553057b3dc272b5f485b2fd21",
+          "seal": "sha256:65f5472454e7d637c637bebc1e24aa53c9651378cf5f26807a41f55426f2ed40",
+          "size": 96385
+        },
+        "old/rev2/5mm Plates/switch-plate-5mm-left-macro.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b3d1d9ef677906fd17da197085a51d5ca3d9d3a8",
+          "seal": "sha256:7028cf23568c82cf46acb653cb98ff9316fefdbfb22f7ee847896b256a6a4b73",
+          "size": 111859
+        },
+        "old/rev2/5mm Plates/switch-plate-5mm-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8bc77f067f8b0d5028102679cee0909152c30a7c",
+          "seal": "sha256:6eda0954b513654b604c4767d99874d7af4bbf490dc017da57e5eeaf0cfdb4de",
+          "size": 97079
+        },
+        "old/rev2/5mm Plates/switch-plate-5mm-right-65.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5445a0abc427dcbe9fbdb9e210166991099f110f",
+          "seal": "sha256:8d37f214cf375620f8caf79f3e4956412b2ca61023c4b5d65e3568f9d3a06c6a",
+          "size": 118411
+        },
+        "old/rev2/5mm Plates/switch-plate-5mm-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9f5bf407f07ff0cf49325725695f9fd5d16ee394",
+          "seal": "sha256:cb85300fc0e371d65d4049a39084aabcce365257cd7a2cb2b70fd5d73800cea4",
+          "size": 111476
+        },
+        "old/rev2/Mid - Left 60.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c03379313cd00f0e6b8d76b4613116c4a54fd36c",
+          "seal": "sha256:a6887ad36d4c6e1b9f8678dd4924ebf6a15bffc3c7d9d999214039df74a816b1",
+          "size": 158084
+        },
+        "old/rev2/Mid - Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "54b1459e28d3ef02065c7ec368cbc6bb1a6ccd3f",
+          "seal": "sha256:ae64ece28bcc403d062982b954718dd78f03602751b50eab5e057d9a35e66e43",
+          "size": 165184
+        },
+        "old/rev2/Mid - Right 60.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1810932123d8c4a7b104f636ce6509236596e186",
+          "seal": "sha256:076f0fcf767785580393cd57e0fb4f8c7c9c2523f5df0cbad2766cbbf23d8bf9",
+          "size": 152984
+        },
+        "old/rev2/Mid - Right 65.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "65f5132d2a6d19440b3eb06a8f5ab4a4ff3bd00c",
+          "seal": "sha256:cb76f339284fd4998f3165c87347f79685d9c5a6aadbf539d67e1639bc8074f4",
+          "size": 148284
+        },
+        "old/rev2/Top Shell - Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "33a2a45e9ec147f9e64d0666af6577e38c61cb86",
+          "seal": "sha256:e98b6219000fba484eb06e2953a2753369f116f249d31c2fa1605784e15b2635",
+          "size": 386584
+        },
+        "old/rev2/Top Shell - Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4aee747ad3adfddc14d5bea06b850aa6ccdd055b",
+          "seal": "sha256:73c4fc04c7099d58c5cab57ea9c663f1ef6e54602839af2817568faa9f4e3d16",
+          "size": 328884
+        },
+        "old/rev2/Top Shell - Right 60.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ec090e6d4acde344d9a347a32e9c532d101fb061",
+          "seal": "sha256:115b9d327eeefc0a9d15eac696bf29cf0be2c8a1e334c84abfb92e4d7ca25afb",
+          "size": 355884
+        },
+        "old/rev2/Top Shell - Right 65.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4cd237461bb4b9faef598497a85c41df94b4f2e8",
+          "seal": "sha256:49caf5555efcad8b08b6950ad562990e8322e0c7196d320c93a64e1259d6c4c0",
+          "size": 360684
+        },
+        "old/rev2/bottom-plate-left-macro.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c47c12c4d871cd785a76807317e01b1e3103b8d6",
+          "seal": "sha256:3bd04fa2be70c2ce40c9696b616816bc00b4a5cdede6a1527ceb7ac01f5e9265",
+          "size": 50314
+        },
+        "old/rev2/bottom-plate-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b4bae0b34f1811838da91650274daa8fee77ec46",
+          "seal": "sha256:6800592e1e0bb8f448e49116d7cdd330dff1ff5ae5626a857925fc99aa049908",
+          "size": 48836
+        },
+        "old/rev2/bottom-plate-right-65.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "71e3027ebe07145a34a6bf7412a6075763745087",
+          "seal": "sha256:578386eb964c68f8b84c7a05b70d3d4a6cc138e6dc2c4a2966777ec39b87aa0b",
+          "size": 49888
+        },
+        "old/rev2/bottom-plate-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8fc8755c09bf8a79316c253952df7d4a85e37797",
+          "seal": "sha256:066fa952845fe072136b51743259daed20d37ebe166cf7552003d3493cfd18d1",
+          "size": 49889
+        },
+        "old/rev2/mid-layer-left-macro.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1f6540582e07212b5d533aa6deb1653e25b14179",
+          "seal": "sha256:9b6a961867ff948b00ee0f3b7fa4dc99991e4a0a3f9f07b0daa850788e5199c0",
+          "size": 60965
+        },
+        "old/rev2/mid-layer-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "842e56c368e2aad7ffcaabcfd383ec70eae81633",
+          "seal": "sha256:2fa9d6347a109eda191506f434d4cedaa77e8bd9257745c3c9efcd4014f147fa",
+          "size": 54445
+        },
+        "old/rev2/mid-layer-right-65.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a7627bf0c273b375e89d544c33ffba607b982950",
+          "seal": "sha256:08c40da78205468975726e58baf2b0483a424f5729b9252b6bd4f9d47a163eec",
+          "size": 55715
+        },
+        "old/rev2/mid-layer-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "039d76ee846fe7c5d5612abd46122c031d60bbaf",
+          "seal": "sha256:1e88789a40e04db92b57ae13415a405d4fae461b31ad4f4db7986a4e77d32642",
+          "size": 55749
+        },
+        "old/rev2/quefrency-rev2.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1cb3d594762792bef3aae181011386866a686a48",
+          "seal": "sha256:8292cc2f3eb86190de043f7bfbbe763eeaad054f298d0e51b3f177b95cfbe6ea",
+          "size": 1104838
+        },
+        "old/rev2/top-shell-left-macro.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0387bef2b176578368615ecf39ef7fbe14e33eaf",
+          "seal": "sha256:e5cb33edebed21a19d8d8bf6ec180496b20f93d64e8de4739b4061828fae9913",
+          "size": 47686
+        },
+        "old/rev2/top-shell-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d2c6af2858eaae3d7e5bf6b2402954649f3c6927",
+          "seal": "sha256:3f41bfc67202db358f2602176e0e5a3aefd62872328dd3156f111d16c3e40a00",
+          "size": 44378
+        },
+        "old/rev2/top-shell-right-65.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "afc02e32e0266e87a1fa3aada2e4f2207bbb57a6",
+          "seal": "sha256:e4a95a36030beaac9be599ed94f3f9efc5f86a8d470121faaeb99d94bde007f1",
+          "size": 45619
+        },
+        "old/rev2/top-shell-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c4614a8eb8b76b4b97c46604f41c4e65273dc3be",
+          "seal": "sha256:e902197df90755eb6b289af962dcb25f8c1c0ab21617465358e82a920617eeb6",
+          "size": 45616
+        },
+        "pcb-step/quefrency-rev4.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f4fd6e86560131c00d509d77621802127eb46b92",
+          "size": 4090750
+        },
+        "pcb-step/quefrency-rev6.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ed9f3f5d78396ec1c5959316b8fa98c7a5d34b6d",
+          "size": 2599888
+        },
+        "plates/switch-plate-blockered-right-60.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "37594db3eb4bd727aad1722ec0438d1c1afad5bf",
+          "seal": "sha256:c95a3ae5ec22c54758b9cd7fe9a7ea86c781753bc866effa5724134fa2f88c30",
+          "size": 118178
+        },
+        "plates/switch-plate-blockered-right-65.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "16cd182b55f55083f4ed5bc43e0949ba44210f04",
+          "seal": "sha256:1e22f06eca1fb5688ba28e870e392c4996529449be7adb0d27bc2a86ad6a5890",
+          "size": 108928
+        },
+        "plates/switch-plate-left-macro.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "89c609799f2c1f89ce320ae17f6b00ed36608523",
+          "seal": "sha256:3433c9fb59dbd8619d810da906b3a79c76c5927c04901b66be5092295c159e86",
+          "size": 128458
+        },
+        "plates/switch-plate-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4994c17f2e713a4780edd6124d6964b191991a35",
+          "seal": "sha256:0708b43a77c2acb5616090412b32052ca609ff4e0d08c46d50662ae85405739d",
+          "size": 108609
+        },
+        "plates/switch-plate-right-65.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5876c982efb445a81d465ab923283e88c7c5278d",
+          "seal": "sha256:abfe7850cec2773d1470c4aa8d740351f379664122b0314dd6cb5ad73c21a14e",
+          "size": 126609
+        },
+        "plates/switch-plate-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "410899d72a8c0e89b77c4d919a577b899c780de1",
+          "seal": "sha256:c83ab991360744684765e38500761b2ebcfecf17bcb260d691134a9ff627f43c",
+          "size": 117982
+        }
+      },
+      "family": "quefrency",
+      "repository": "keebio/quefrency-case",
+      "revision": "83783501d2c75c18d459b1bfa697465c8fb4b076",
+      "split": "dev",
+      "tree": "sha256:fdc663070a9322a29c2ac7ef4756fae0abc7d82a10ae964e2e28647a8d8b480b"
+    },
+    "R022": {
+      "branch": "master",
+      "entries": {
+        ".github/FUNDING.yml": {
+          "extension": ".yml",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f79a21e340ebae1b81b2fefa84ce11c08fc8cd2b",
+          "size": 17
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "12b9863a17c457d5e276849219a1f4b52c8c8ef5",
+          "seal": "sha256:efc95d701177ff2d6a28775d11b9fa729adf3bdc21ba19086c6ee5032236f7fb",
+          "size": 1494
+        },
+        "SKUF Alignment Guide.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "61d12da27d0474c57ae42d84a259ec477a3aeb57",
+          "seal": "sha256:94e6efcb23aa21e64723abe176d1a7e4eac7b9508a462776a5c4c66647a8e7a4",
+          "size": 47684
+        },
+        "enclosed-case/Mid Layer - Rev 1 Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "10c89f796e5dfa0739e358aa2930a6c7f9447718",
+          "seal": "sha256:4a96104a28decbc504140e9db042148379e1fa42b00749f5db88d86653753b04",
+          "size": 1551484
+        },
+        "enclosed-case/Mid Layer - Rev 1 Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "eabd4ce60bc8866417bb5a1d22468a6b7fa73327",
+          "seal": "sha256:2386e1c23c568b3db0587f44235357dbbe32b8b1eddebf6d41d5ef60ce9aeec2",
+          "size": 269784
+        },
+        "enclosed-case/Mid Layer - Rev 1 Right No Right Column.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "511f85d634d5cadedf1411a677a71439ba2a8a7b",
+          "seal": "sha256:6b8963c7f6338badcafb137d09d2b9c5cb9030fb1fdd0ca3675de9736b8540eb",
+          "size": 246984
+        },
+        "enclosed-case/Mid Layer - Rev 1 Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4261ba60d4711deb18d412dd02faace451886102",
+          "seal": "sha256:b3e793dbdb03bcc916c96f145e5582476eeebddcfce38e266e4414569e332f73",
+          "size": 244584
+        },
+        "enclosed-case/Mid Layer - Rev 2 Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9d76d7076b3517a291e407e918e1ae0ce7f5dbd4",
+          "seal": "sha256:73c08ade578372208af1ef41bf955737d1cc6561a470aee3772e39ae7ce53dec",
+          "size": 1333884
+        },
+        "enclosed-case/Mid Layer - Rev 2 Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3f333419d5c30ae9c2bd5309377b6bbb0d2f511b",
+          "seal": "sha256:acc8ca4fd75684a640c1b042b36529b9eb35996e0a37540249bd376584b46529",
+          "size": 1611284
+        },
+        "enclosed-case/Mid Layer - Rev 2 Right No Right Column.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7eb415ae0a9163e5502a9848a87d7b1b274ed983",
+          "seal": "sha256:92e5b9cc6da7056553175c0b5f9f393840d21e62d2782cb98c1562e01d7f3a58",
+          "size": 173084
+        },
+        "enclosed-case/Mid Layer - Rev 2-4 Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4b3dc4e2fd5173ca32698b7a98eb7ceb1153a05c",
+          "seal": "sha256:e0470b44fef8ef92d1db42f28f369e16b843c7bc3b498331f47a8b82075903de",
+          "size": 171484
+        },
+        "enclosed-case/Mid Layer - Rev 3-4 Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3ea2d98d625cbd68ade8aa177eea08d0090607ad",
+          "seal": "sha256:16e7afb65bc5761c5361e8dbcd090a214b4e2f6ac9eeda43e99fba4f41752a16",
+          "size": 179284
+        },
+        "enclosed-case/Mid Layer - Rev 3-4 Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "beaea2a33268fcc13eb4d3e5f37d26b9f8a2bfbc",
+          "seal": "sha256:afa9e71c78e6258a08346f008faa958da3cb3f4d6d9843f97662f465f1f9bba2",
+          "size": 178684
+        },
+        "enclosed-case/README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6f02282e8021227c16f3ebd614d6bf2357a706f3",
+          "seal": "sha256:3c72252a0138ad33f68547b5d45e2dedcc52854f5fb9e20d9748cceb94865497",
+          "size": 79
+        },
+        "enclosed-case/Top Shell - Left Macro with Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cb5fd12375e2508b7781674c1bfe75613ae8c6e0",
+          "seal": "sha256:a761d0545434658366ca7893d6130fb28d1a0cc9be3b93862734867713154f2d",
+          "size": 191884
+        },
+        "enclosed-case/Top Shell - Left Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a5b82e7e72428790f49237833de7e1899fee8206",
+          "seal": "sha256:5c3bfce93a7c5f61a79eda3da76f2f78cf9f4dc0166fe039fe9abb2ffb1fda70",
+          "size": 193384
+        },
+        "enclosed-case/Top Shell - Left No Macro.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "59b4df1ce119e50ca39efd8f63c2445985c580d6",
+          "seal": "sha256:0fc762ed72a5ffa51961eb249b01c39eb2020cc74b44e215bc53e1d60a72f513",
+          "size": 147984
+        },
+        "enclosed-case/Top Shell - Right No Right Column.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c32571898bdaeb38dbb54bd7997df5a79e0da122",
+          "seal": "sha256:ff73c073e60b2f93c7714f382ffb224cc7342e9a215e314e90bb0532e5b14bb8",
+          "size": 176484
+        },
+        "enclosed-case/Top Shell - Right with Encoder.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "2ee27544d37e765909a668dc5529d2ce617c9ff8",
+          "seal": "sha256:d541dfa9ad1658094c52833abde73aebb677f430ab2d24f75112fbf996449b28",
+          "size": 189884
+        },
+        "enclosed-case/Top Shell - Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d68c4a42d282680c570aa6bf8c624f06061ba1d3",
+          "seal": "sha256:eeaf4d3927018f7a925a2ba3969195889defb3267d551ec74bae69e706edf638",
+          "size": 177384
+        },
+        "enclosed-case/f3d/Mid Layer - Left Full Rev 2 v5.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9bfa17bfe0caac9f8e8491111473cfce397d1e6b",
+          "size": 785495
+        },
+        "enclosed-case/f3d/Mid Layer - Left No Macro Rev 2 v3.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "14fa97062aff8944c865715736c5d9665c7470e5",
+          "size": 1349247
+        },
+        "enclosed-case/f3d/Mid Layer - Right Full Rev 2 v10.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "15c35fc4b815ec80a089f5a43fa89d647691d9f9",
+          "size": 657331
+        },
+        "enclosed-case/f3d/Mid Layer - Right Rev 2 No Right Column v2.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "7a938c72bf1babb0a0d9a97e93ac49c991ae0edc",
+          "size": 805427
+        },
+        "enclosed-case/f3d/Mid Layers - Rev. 1 v38.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "size": 0
+        },
+        "enclosed-case/f3d/Top Shell - Left Full v19.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3df5881257262b8b42bbfbfb8b13b16caec2f3e2",
+          "size": 724986
+        },
+        "enclosed-case/f3d/Top Shell - Left No Macro - Chamfer v2.f3d": {
+          "extension": ".f3d",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "8aeedb4ea0c8a3cbd79046aa31d49ead09a6dab2",
+          "size": 270098
+        },
+        "enclosed-case/f3d/Top Shell - Right Full - Chamfer v2.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "28eb069f8b47ccd0f6297f59cba949be2d3d7afc",
+          "size": 492909
+        },
+        "enclosed-case/f3d/Top Shell - Right Full Blocker v3.f3z": {
+          "extension": ".f3z",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "50786e41c7634d4a1736a31b4bd5e22276b78c16",
+          "size": 755247
+        },
+        "images/sinc-enclosed.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4c38971a5367e28ee1daf84b158141e52e56ba85",
+          "size": 351731
+        },
+        "images/skuf-align.jpg": {
+          "extension": ".jpg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0a07f6f66b7e398953a3b32795891480effde61f",
+          "size": 156579
+        },
+        "older-design/Mid - Left Full.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a991a762089638a11cfa6bd64cd004fbcd84e736",
+          "seal": "sha256:91421f329118992191301ca600c7b45d1fcecf0337f8a239122bbe0fb2e04531",
+          "size": 179884
+        },
+        "older-design/Mid - Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "176cc5a5ca80d42c60eb9c8441081d14ed28332d",
+          "seal": "sha256:d4dad8ecc3fea48971b672ef049d8bf20a4d292b624138151f4a3c173950cc28",
+          "size": 177584
+        },
+        "older-design/Mid - Right Full.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "35717b71d184ac7d67f63df26c858bc13f5e69e8",
+          "seal": "sha256:cc84fb6b9ea73a92d285ae22d18635519e5335c93955e1b7c68aa9d7616d789f",
+          "size": 154484
+        },
+        "older-design/Mid - Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ecc7ae755040995b45376314382c5d70b06d0d02",
+          "seal": "sha256:8afb4828054c385935d511af96a0c6f5537e0fc2bd6b8e9b7e74e6fb9077986c",
+          "size": 154484
+        },
+        "older-design/Top Shell - Left Full.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "1ed62c7b2ffa26cb6c1f60ba80e8733d631430a7",
+          "seal": "sha256:e82240439a176385f4b7b4166a54f889e6c6935c0cf04b200bbcd7fa52bff792",
+          "size": 511384
+        },
+        "older-design/Top Shell - Left.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "85f7c956e0513457b1ccc2fbc162b618ebcf6be2",
+          "seal": "sha256:f22c4257c5841f8b221bc19a251806ba3fd6b28d83533709bc8e8d54709ebc75",
+          "size": 422484
+        },
+        "older-design/Top Shell - Right Full.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "6d1baa5e40ac2e43de15aaa3ddbe2bda05cbde9b",
+          "seal": "sha256:64c3a12439de8185d1e53f79926c3d65701f2ce03adce5d2e2c203087e0db6a1",
+          "size": 457284
+        },
+        "older-design/Top Shell - Right.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b81660038e282537ed5eadc0e1dcb3d1231ff9ce",
+          "seal": "sha256:81ccae406fcd080eb159eeceea3a28c22eb7ee15a712198c6d11707e0cb699f4",
+          "size": 453284
+        },
+        "older-design/sinc-mid-layer-left-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "229080f5b76d4fe6dc8e2cb7ec74030a20a5add7",
+          "seal": "sha256:a75445e45742b720abcca9c5e23902eeaa187788a9b49d09c380eeb535f47257",
+          "size": 60097
+        },
+        "older-design/sinc-mid-layer-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "785184452297bc578af0d42f289f69ab46b40c8d",
+          "seal": "sha256:289d8332e10d502a973e3b57c436c9f2a430e18de1ad377d941e04d035038b66",
+          "size": 58874
+        },
+        "older-design/sinc-mid-layer-right-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "3f041caf1e3e8111e5b953dab56f300617d4423c",
+          "seal": "sha256:61f1bbf71c86b7255c8000fb476c4fe2206b73cb0b5e68fe668927da0a301641",
+          "size": 57855
+        },
+        "older-design/sinc-mid-layer-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d2f7db4a9c2a84bad5a34f56dc07df38b3e97b00",
+          "seal": "sha256:8768bd15101f433cd4f4021932ca506200728b44ed5c331f3795859eff18c8fd",
+          "size": 57832
+        },
+        "older-design/sinc-top-shell-left-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a7f49984581fb8d4430b3a42188016863da1cc04",
+          "seal": "sha256:f93a0bc4882b241375dfc4b90670de26790e6ed4bb73cd9f57dbb5ac66edc3e3",
+          "size": 56297
+        },
+        "older-design/sinc-top-shell-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a4b56d67f54f552849668f58eee8f227e466837a",
+          "seal": "sha256:6f16b1cce8d20d9c2ac3782527b1cb197a323ad7d529b1527e455131b694877d",
+          "size": 52547
+        },
+        "older-design/sinc-top-shell-right-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "26398a8af74488d1b2fb5c2ddf6636f209a7a4a4",
+          "seal": "sha256:5b279addc8b84202cbde3248ca2a5e2cf986bc75445d06cf3cce9f243d591065",
+          "size": 52402
+        },
+        "older-design/sinc-top-shell-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "f7dc5020509174fa92851df5752fe62089590bc4",
+          "seal": "sha256:2dc16c652688f350b563441401023181174526cff5667f302c6285c5577e920a",
+          "size": 52185
+        },
+        "pcb-step/sinc-rev1-left.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9d9b9a8598f9667976294c209ce2c263c1e197ea",
+          "seal": "sha256:77a6ea1deeb4064caf8bbe84b41addcd565165f7ac9b146ea3c2004519bb84ce",
+          "size": 9889427
+        },
+        "pcb-step/sinc-rev1-right.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ba72510317ee71eca2d857f2893e028abbae83cf",
+          "seal": "sha256:1ba11b717765014f3302b9e811f973a107bf21ff8d459f1426869d2b25e1ec44",
+          "size": 9010819
+        },
+        "pcb-step/sinc-rev2-left.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9fae431827ac11ced7a83434df8adedac75e6312",
+          "seal": "sha256:cffea81b618bba1a21c400f3f2dffb1340eb24820ead0d31f7faca4d7bb587a9",
+          "size": 10925509
+        },
+        "pcb-step/sinc-rev2-right.step": {
+          "extension": ".step",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "5cf846f451aa65da54ad9aa10f4c0ebc7605ae41",
+          "seal": "sha256:5f2a3476b0bb79fa4176239380f1f387b5a77f16e19f886ff64526fdf207aa65",
+          "size": 9077813
+        },
+        "pcb-step/sinc-rev4-left.step.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4286a959073248406af4d19f916cdec16a8b7e4a",
+          "size": 3594503
+        },
+        "pcb-step/sinc-rev4-right.step.zip": {
+          "extension": ".zip",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "aeb4eb606cda47482ac0c5303d252284371b9d24",
+          "size": 3036649
+        },
+        "plates/5mm-plate/sinc-switch-plate-5mm-left-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cead3e0cf3cb4023377333131798c12208b1c4a1",
+          "seal": "sha256:415f7b41ae762c2a2ca7d4523d2ef9e30d5d0dfbb73236f3a2fbac2f5c1bff75",
+          "size": 154833
+        },
+        "plates/5mm-plate/sinc-switch-plate-5mm-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9508c8a0349ece5c65a08334f575794b4b80534e",
+          "seal": "sha256:9455197d7c1334f2da78114408fe919835172a3df880c6988af2aa911532cdbc",
+          "size": 132894
+        },
+        "plates/5mm-plate/sinc-switch-plate-5mm-right-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "4821fa3b455041d7378e2b56edd48303f1010527",
+          "seal": "sha256:ca40b9ec76c64eecba91db68c5228a1e27593387a198e5df03a69cdad7b69b15",
+          "size": 159011
+        },
+        "plates/5mm-plate/sinc-switch-plate-5mm-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "d26803296cbcd3fe37660fd66dea79b5a459e1fb",
+          "seal": "sha256:d28bad51d7fc486c8ccf096543b86d6ceaf4443e5e81cddbc3fa686107ee7175",
+          "size": 148041
+        },
+        "plates/sinc-bottom-plate-left-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "73afd599c83559c9bfac1f89c4d8e40ab5e6af36",
+          "seal": "sha256:e28f32a28a22e5a89bfaf1356136074fada8b3a469d3d1cf35bc4acffdb208ec",
+          "size": 52110
+        },
+        "plates/sinc-bottom-plate-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "01e080845f7d5025dfa5d1c578b3392e3577dc38",
+          "seal": "sha256:8350d260c359ee7e07f91d49953f0082f591f3da9be2db2554922b091f970530",
+          "size": 50863
+        },
+        "plates/sinc-bottom-plate-right-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "971f2e3e65e4fc53f2ddbda947be3e39994f8ca8",
+          "seal": "sha256:b4127400ab944dddb6718b0c59cf676f7db520f0cd40c35fca475c0c7a43ed9a",
+          "size": 52152
+        },
+        "plates/sinc-bottom-plate-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "c9c69401cf848e82cf900f16999c39cda00833bb",
+          "seal": "sha256:5d8bc4c459e5e5a5f66d6d7e25bdc7f542ebe72fd14017d05d2b7bb56aedf524",
+          "size": 52119
+        },
+        "plates/sinc-design.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "dd04345d43e8ca6ba8b35a8c93ab88e457eefa21",
+          "seal": "sha256:c28d358cc1de5c4bf436057908a23bc925a3e048964761bdc5545d1b5d30f89a",
+          "size": 3039618
+        },
+        "plates/sinc-switch-plate-left-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "277c1c69d92cc6f12a9607eda2e314bbad83cb5f",
+          "seal": "sha256:90d4775fb918ed88bc083b62e2e1a425664b8afd69ad9be486ffcc966ed415e8",
+          "size": 145584
+        },
+        "plates/sinc-switch-plate-left.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "799171813792af43be6e38638fa8cbf9012f5070",
+          "seal": "sha256:84a7c41497cc2431041144c1cf5b34b4b6fdad87876d89e5977747ac0fdac555",
+          "size": 124122
+        },
+        "plates/sinc-switch-plate-right-full.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "51776882d5732e619fb06f3358bdda02011ad647",
+          "seal": "sha256:7a35d4a6b4e7033574ac4a864d9912604bdd4fe086c47fccd65e9d0916ab4a3c",
+          "size": 142354
+        },
+        "plates/sinc-switch-plate-right.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b36e1c384bd5443e2191880df37c5d1b9389d611",
+          "seal": "sha256:186ab8f2881b63cee486b69a0a80da63cbdd43986073d9b83a146e3418477366",
+          "size": 131296
+        }
+      },
+      "family": "sinc",
+      "repository": "keebio/sinc-case",
+      "revision": "64e8e218c30dc7da148478f828704832e4c422c7",
+      "split": "reserve",
+      "tree": "sha256:c81dddf49f346a18b60c71c36de43be73cc41ac24c0c5e371ddf3079328c7e8c"
+    },
+    "R023": {
+      "branch": "master",
+      "entries": {
+        "LICENSE": {
+          "extension": "",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "0b4203702e78d17e83524b90ce4f4dfdea6cbefc",
+          "seal": "sha256:9c422f931b324313939177b7329be23628cca67e5cfa05d2abfe6769bb984676",
+          "size": 1063
+        },
+        "README.md": {
+          "extension": ".md",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "ea1fdea2e6a5f9877db5af03b28932ce90a867f3",
+          "seal": "sha256:bc0edaa788d09627e19c451847bdbce863ac2af65f0de566677a5a7c686fadce",
+          "size": 2955
+        },
+        "images/viterbi-bottom.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9cf69790b68563af99a997bff2c2a91cfd16bffa",
+          "size": 14072
+        },
+        "images/viterbi-switch.png": {
+          "extension": ".png",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "65551f808375ac0764ff563f4eacb23464fff64e",
+          "size": 16768
+        },
+        "old/viterbi-bottom.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "b1687614f3fad8a550fd14d15c01db56cdb27697",
+          "seal": "sha256:1d7bf18a4b7c8bea4bf855688ca35d40438563bd4be6170d385958b611f3a1ed",
+          "size": 46186
+        },
+        "old/viterbi-bottom.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "879ab1ce5de60aca9319339a34579dcccd1e1c65",
+          "seal": "sha256:4b34891678ca00fdb3c2c2cf35c6c6ec11834bb69fc2ffadb1cacf2fdafba0d2",
+          "size": 11033
+        },
+        "old/viterbi-middle.SLDPRT": {
+          "extension": ".sldprt",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "742076351c286a8cd3513b94d1095b60a31023db",
+          "size": 281274
+        },
+        "old/viterbi-middle.STL": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "9cf67809167a6d77c8fc076052aab58daef701a1",
+          "seal": "sha256:d95fcfcfa93e107e1990243eb0211ee7496a720f85b72916b0f1b2f4527ddc07",
+          "size": 71484
+        },
+        "old/viterbi-middle.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "207c2ba22b9c009f1e817d381c159cd68f4aeb2e",
+          "seal": "sha256:756ebe6abc0dcc4bb9639bd9131ae7d324ca2225f71f060801d4bf7a48fac162",
+          "size": 47574
+        },
+        "old/viterbi-middle.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "be2c45614923b912992bde0e87d55170cc1fac8a",
+          "seal": "sha256:4846d992d3aa579e3ea0b8d129da6e732ea2eff57aebebd0e54de15f0d963fcf",
+          "size": 20668
+        },
+        "old/viterbi-middle.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "90e7ee87c6ee2d8193afe5413eb40f092b113069",
+          "seal": "sha256:9eaa3ece6cfc50b59e09da02cd9460b76e70af735f42f79c05a444c1e1f9e022",
+          "size": 34951
+        },
+        "old/viterbi-switch.ai": {
+          "extension": ".ai",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "58159760e5fc59f6a0dbec6e2b0394a3a860cbbb",
+          "seal": "sha256:43bc62eff37fc03c7531bbf6151b4ed79a1869a02783b8c3eea16f709424f80b",
+          "size": 68802
+        },
+        "old/viterbi-switch.svg": {
+          "extension": ".svg",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "a04923f70021b696c83a23dd28a7d038aadb9aa0",
+          "seal": "sha256:bc19a153b612328d6d961341155e05dc51f436bbb68bfd6ff14605734e684a33",
+          "size": 19565
+        },
+        "rev2/Viterbi Bottom Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "806e0166c0950daeb1dc3c282ba9a13756b7174e",
+          "seal": "sha256:2ffe96dd4feb38da2b363151c369511f93e5e934f11186a532c6e83f39453d71",
+          "size": 568204
+        },
+        "rev2/Viterbi Mid Layer.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cd06f932467cf74ff2bbc0b001c73d40b86df664",
+          "seal": "sha256:fd7efcb51ef3fb2b6af2419d91b7ce00d15b7af88896499617494ee537b915b8",
+          "size": 103084
+        },
+        "rev2/Viterbi Switch Plate.dxf": {
+          "extension": ".dxf",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "992faa037f63f01254a4a544f5e78ec242fa8420",
+          "seal": "sha256:feadc0195e6d62ee98123fb51912b994dd7359dd45c713f7271d8d63566c0102",
+          "size": 366013
+        },
+        "rev2/Viterbi Top Shell.stl": {
+          "extension": ".stl",
+          "kind": "blob",
+          "mode": "100644",
+          "oid": "cf4b8508952e8540203aaf8ae7f173577cfb5920",
+          "seal": "sha256:d97e8e36f9a90defd51af2c87a44ed4f6af761ad7b50f16a312ac2faecb219cb",
+          "size": 68884
+        }
+      },
+      "family": "viterbi",
+      "repository": "keebio/viterbi-case",
+      "revision": "6331fa8e01507485d6a8a109e821aae8baf16f96",
+      "split": "reserve",
+      "tree": "sha256:c2d10a6cdeb11131adca9fb0e0b60ad38db57e67d937f506a6e5f5df50b3b267"
+    }
+  }
+}

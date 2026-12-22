@@ -1,0 +1,20 @@
+Design direct contact input capacity for a new keyboard in the declared range.
+Return plan as six integers, each 0 through 5, in study.form.labels order.
+The first three are counts of 8, 16 and 24 bit parts on bus A, the next three
+are corresponding counts on bus B. Allow one channel per switch up to
+observed.large. For one body the channels are pooled. For two bodies use a
+separate local bus on each body. Either side must support the larger half of
+a balanced division, rounding up. No remote channel can fill a local shortage.
+
+On each bus every part needs a distinct address from that bus's selectors.
+Each 24 bit part requires decimal 34 or 35. Both other types may take any
+available selector. Reads issue the write address, command, read address
+and one data byte per eight inputs. Use 9 clock ticks per byte including
+ACK or NACK and 4 more ticks per part. The independent windows allow 205
+ticks on A and 225 on B. These are ideal scheduled wire budgets. This does
+not guarantee end to end latency, debounce or electrical integrity.
+
+Minimize the dot product of plan with study.form.tariff. The condition table
+has rows [id, unit, coefficients, fixed terms, minimum, maximum]. Look up named
+numbers in study.parameters. Add the fixed terms to the dot product for that
+row. Bounds are inclusive and "*" leaves that side open.

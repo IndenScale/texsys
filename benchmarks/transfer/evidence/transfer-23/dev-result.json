@@ -1,0 +1,3944 @@
+{
+  "cold": true,
+  "engine": "sha256:3cb5c28d1a27d8fc46cffd67a2b560dfa70ce7115d90c3da08dc5b873c5de723",
+  "format": "texsys.corridor.outcomes/1",
+  "groups": {
+    "A2b6e5e7cf157c1d3e3b1": {
+      "available": 10,
+      "charts": [
+        {
+          "location": "table/0",
+          "origin": "sha256:879b1d29a9fc264acf140e21bc60cdd5dbe5c63d2cd434e0c2c468fb00486d9d",
+          "reason": "core_cable_mismatch",
+          "rows": 5,
+          "shape": "sha256:179c361f0ffafbdec5550a0695bb08524c0f9d1a393f5aac53362ac61143a7ed",
+          "structure": "sha256:f0efdab0b575d308ec08859ccb352d2b44cd4b2a81ae4d9cea0fd5d8b7b0e8d4"
+        },
+        {
+          "location": "table/0",
+          "origin": "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f",
+          "rows": 4,
+          "shape": "sha256:72684fc7dfd9104f6c2acecfed9f06d9e3df5acc7b6b5320b38edea901fd8d86",
+          "structure": "sha256:f1d443729e5d6f1e53e8d1f46bc648e3927213d78f1dfa63305808a7a160971c"
+        }
+      ],
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "representative": "d6431c8855f3cf3cf57cb-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D9519EC86634850257C07",
+          "task": "d9519ec86634850257c07-corridor",
+          "work": {
+            "audit_ms": 5.8705,
+            "compile_ms": 0.07658,
+            "observation_ms": 0.28683,
+            "solution_ms": 37.31621,
+            "total_ms": 43.56762
+          }
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "representative": "d23157e58ea78d66758ae-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D5B05B0D11B260B35F224",
+          "task": "d5b05b0d11b260b35f224-corridor",
+          "work": {
+            "audit_ms": 4.69237,
+            "compile_ms": 0.02933,
+            "observation_ms": 0.31217,
+            "solution_ms": 41.82329,
+            "total_ms": 46.86892
+          }
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "representative": "d09a010dbb11ca5f9f4e1-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D1622E43853BD7D08642C",
+          "task": "d1622e43853bd7d08642c-corridor",
+          "work": {
+            "audit_ms": 5.56313,
+            "compile_ms": 0.02225,
+            "observation_ms": 0.24563,
+            "solution_ms": 40.11471,
+            "total_ms": 45.95658
+          }
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:e8426756298eaeb5da9cef49d7232fb8acb869a3d153e5f63743930f413da25f/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "representative": "d2a5d74e80620ef0c76e5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DD899C6A4FC8B87BC3D3A",
+          "task": "dd899c6a4fc8b87bc3d3a-corridor",
+          "work": {
+            "audit_ms": 5.903,
+            "compile_ms": 0.01938,
+            "observation_ms": 0.28,
+            "solution_ms": 42.73758,
+            "total_ms": 48.94971
+          }
+        }
+      },
+      "conflicts": {
+        "core_cable_mismatch": 1
+      },
+      "evidence": "sha256:bcc21aeb09e07fe41b54c38e64d143039c9c2718983899d79410a789dad18ef7",
+      "prior": {
+        "admission": "indeterminate",
+        "alias": "A269af2dc61c274911a3d6044",
+        "files": 10,
+        "issues": [
+          "need_physical_node_and_package_cardinality"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "A2b6e5e7cf157c1d3e3b1.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A4b3d139f264c96dbaed9.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A5eb9a2de87dfd21d8222.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A660599fad249dfd53646.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A767e8c2cf8d45c4b23a0.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A77b1223568b0616eef9d.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Aaa05248c275e15f0ff3e.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ac0e783bab5f8ee5fe951.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ae88bf662a1344fe03413.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Aff7e06abcf533218b44f.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "A2b6e5e7cf157c1d3e3b1",
+        "tasks": [],
+        "verified": false
+      },
+      "projected": 4,
+      "projection_ms": 142.93071,
+      "reason": null,
+      "status": "pass",
+      "wanted": 10
+    },
+    "A4a50ef86d71f3ddb6ffe": {
+      "available": 1,
+      "charts": [
+        {
+          "location": "page/19/table/1",
+          "origin": "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4",
+          "rows": 4,
+          "shape": "sha256:f34dfb94d0a720123d9e9d21be983434c34b56c0f8be20602294e17188a0ab8e",
+          "structure": "sha256:8dd546c9abc26443f0d99a049d4b5a0f0e4af074244c7581da86b5da88440924"
+        }
+      ],
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4/page/19/table/1",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "representative": "d6431c8855f3cf3cf57cb-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D6431C8855F3CF3CF57CB",
+          "task": "d6431c8855f3cf3cf57cb-corridor",
+          "work": {
+            "audit_ms": 5.37712,
+            "compile_ms": 0.03558,
+            "observation_ms": 0.29492,
+            "solution_ms": 63.16738,
+            "total_ms": 68.88717
+          }
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4/page/19/table/1",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "representative": "d23157e58ea78d66758ae-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D5257D5A4D646246E5F02",
+          "task": "d5257d5a4d646246e5f02-corridor",
+          "work": {
+            "audit_ms": 6.33825,
+            "compile_ms": 0.03671,
+            "observation_ms": 0.34013,
+            "solution_ms": 42.34433,
+            "total_ms": 49.07363
+          }
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4/page/19/table/1",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "representative": "d09a010dbb11ca5f9f4e1-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DB8C06ABF1298C4C640F1",
+          "task": "db8c06abf1298c4c640f1-corridor",
+          "work": {
+            "audit_ms": 4.53808,
+            "compile_ms": 0.031,
+            "observation_ms": 0.34746,
+            "solution_ms": 38.18708,
+            "total_ms": 43.11362
+          }
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:ff48b18f7db26cdaced6285fa35f422bdac29d9f9e8456830fe81232ea0bd2d4/page/19/table/1",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "representative": "d2a5d74e80620ef0c76e5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DE0C7A38448D414615193",
+          "task": "de0c7a38448d414615193-corridor",
+          "work": {
+            "audit_ms": 5.27563,
+            "compile_ms": 0.01887,
+            "observation_ms": 0.21671,
+            "solution_ms": 41.91979,
+            "total_ms": 47.44008
+          }
+        }
+      },
+      "conflicts": {},
+      "evidence": "sha256:9400df5a8ce293c411f6576c5980645154dac6fdbd45edf465ca43f38051739e",
+      "prior": {
+        "admission": "indeterminate",
+        "alias": "A2226fe5547ddf6bfc78e13b1",
+        "files": 1,
+        "issues": [
+          "need_single_it_load"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "A4a50ef86d71f3ddb6ffe.pdf": {
+              "issues": [
+                "need_single_it_load"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "pdf"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "A4a50ef86d71f3ddb6ffe",
+        "tasks": [],
+        "verified": false
+      },
+      "projected": 4,
+      "projection_ms": 324.04775,
+      "reason": null,
+      "status": "pass",
+      "wanted": 1
+    },
+    "A907937d16f295434dddb": {
+      "available": 9,
+      "charts": [
+        {
+          "location": "table/1",
+          "origin": "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404",
+          "rows": 4,
+          "shape": "sha256:d161b3afabdc07352250c0a77c8998d70d5ecc7dbcd18743881d8f17dbb69873",
+          "structure": "sha256:9a11b7c88c86977fe4f102022e55fc61f4d6b70555033625ca99f6ccef470779"
+        }
+      ],
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404/table/1",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "representative": "d6431c8855f3cf3cf57cb-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D8B4F4E9BB64EDCFAB66F",
+          "task": "d8b4f4e9bb64edcfab66f-corridor",
+          "work": {
+            "audit_ms": 4.58175,
+            "compile_ms": 0.03917,
+            "observation_ms": 0.41387,
+            "solution_ms": 37.69262,
+            "total_ms": 42.74425
+          }
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404/table/1",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "representative": "d23157e58ea78d66758ae-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D80CACCFAD1752082769A",
+          "task": "d80caccfad1752082769a-corridor",
+          "work": {
+            "audit_ms": 5.41104,
+            "compile_ms": 0.02883,
+            "observation_ms": 0.31508,
+            "solution_ms": 40.6435,
+            "total_ms": 46.41121
+          }
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404/table/1",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "representative": "d09a010dbb11ca5f9f4e1-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D09A010DBB11CA5F9F4E1",
+          "task": "d09a010dbb11ca5f9f4e1-corridor",
+          "work": {
+            "audit_ms": 5.11783,
+            "compile_ms": 0.03267,
+            "observation_ms": 0.30725,
+            "solution_ms": 64.44771,
+            "total_ms": 69.92142
+          }
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:188c2b2a15498df51e15fdc9cba5795356d59eb336df9919e666395e3b063404/table/1",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "representative": "d2a5d74e80620ef0c76e5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DAC267B9ED7BFB1AC43DB",
+          "task": "dac267b9ed7bfb1ac43db-corridor",
+          "work": {
+            "audit_ms": 7.03417,
+            "compile_ms": 0.02879,
+            "observation_ms": 0.45533,
+            "solution_ms": 46.05904,
+            "total_ms": 53.59108
+          }
+        }
+      },
+      "conflicts": {},
+      "evidence": "sha256:806a7a516fef3544339160e5c20ab39539345b479bbb9712e8aba7578d5bdfa3",
+      "prior": {
+        "admission": "indeterminate",
+        "alias": "A38ee2934a0529f9b0c37994a",
+        "files": 9,
+        "issues": [
+          "need_physical_node_and_package_cardinality"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "A411444c7d2231951968d.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A4ca258d55dbe7312500f.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A7376bd1c506124ba44d8.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A837d40a28fe56bb3e23c.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A8bfddcdd061369bb427d.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A907937d16f295434dddb.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A9d629d6003b87c6c0f3d.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Aba37d70d70fc56d67bfc.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ae45df1530f571095acd7.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "A907937d16f295434dddb",
+        "tasks": [],
+        "verified": false
+      },
+      "projected": 4,
+      "projection_ms": 74.10454,
+      "reason": null,
+      "status": "pass",
+      "wanted": 9
+    },
+    "A99008475c2deedb2c896": {
+      "available": 40,
+      "charts": [],
+      "claims": {},
+      "conflicts": {},
+      "evidence": "sha256:9705cdd0c14f15dcbfd83bc4a5c4dcf4473a9bad21e92cdffd623871d4ac6980",
+      "prior": {
+        "admission": "indeterminate",
+        "alias": "Aca3dc74130aaae5b1cd8b7c6",
+        "files": 40,
+        "issues": [
+          "need_physical_node_and_package_cardinality"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "A022b9961cacbf3620baa.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A0c1e54802bde85d4907e.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A101d25cf3c451324b60d.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A1b5718b0ddd406e3f234.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A1c1b40b23d8d70d9ab18.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A29dae407d08cd7e7da72.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A2a7a98d599ec50bc19a6.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A330410159ae54710da3a.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A3d6c99c2c8691c0640b6.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A42bf4911bc1bf3a6d1ba.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A42c56baf6ef4dcf1a7cf.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A4517612880fff19cec2a.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A4a01ea4aec1ad0835124.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A52e2e3db7470ac641f72.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A58395cd8133c83e3f920.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A58fb02d0767917609eed.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A59c5b74505b7df2e77e5.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A5fdf0972197e81a7c719.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A6160d7fff9bca5216d7e.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A6269ad47b723d0155aaf.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A6845dbda93392979747c.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A6b4344f8fc58fbe9036f.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A78be6b99648a6fec006a.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A7c42101b24f78fc77d01.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A859a0846a34ad26b1bd0.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A8dffd1ea0c03e1d42545.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A9490550642b79f974edd.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A99008475c2deedb2c896.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A9b419aa05741c407d19f.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A9fd4b042feb1541e0fa7.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Abecb5e7ad4f9c9e6bf3d.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ad03f50f882321bd980cd.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ad18f42bd708581280bdb.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ad5b744e6607485ba6e22.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ad9ef6b5c0cc28dfd7ebd.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Adb2a099b03cbff1ab8a8.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Adc440743013301f02e2c.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ade677b7f0e2342de02a6.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ae3c15d50fd3b09469348.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Af0d179e18e61404466aa.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "A99008475c2deedb2c896",
+        "tasks": [],
+        "verified": false
+      },
+      "projected": 0,
+      "projection_ms": 305.22596,
+      "reason": "no_supported_network_table",
+      "status": "indeterminate",
+      "wanted": 40
+    },
+    "Aae992709dc1cb373e62c": {
+      "available": 1,
+      "charts": [],
+      "claims": {},
+      "conflicts": {},
+      "evidence": "sha256:dc3b8b5bf1becea17aef8487fc4244f01cc684bcc3b3d8d419f0fd4e477cb6f1",
+      "prior": {
+        "admission": "indeterminate",
+        "alias": "A056c6bbebdeeb984a6904a1e",
+        "files": 1,
+        "issues": [
+          "ambiguous_visibility"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "standby": {
+            "": {
+              "issues": [
+                "ambiguous_visibility"
+              ],
+              "observed": false,
+              "scope": "whole_lot",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {},
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "Aae992709dc1cb373e62c",
+        "tasks": [],
+        "verified": false
+      },
+      "projected": 0,
+      "projection_ms": 42.35583,
+      "reason": "no_supported_network_table",
+      "status": "indeterminate",
+      "wanted": 1
+    },
+    "Ac7c46ff78b36dff232a9": {
+      "available": 7,
+      "charts": [],
+      "claims": {},
+      "conflicts": {},
+      "evidence": "sha256:6e6e30b731a7e94ea6ffa69588c076cd302af5d919aa37c8c5a9fdca43c11d0d",
+      "prior": {
+        "admission": "indeterminate",
+        "alias": "Ae609e7443b26c39e6a5230b6",
+        "files": 7,
+        "issues": [
+          "conflict_site_accelerators",
+          "need_physical_node_and_package_cardinality"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "A064d207de7e6790d269c.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A41755ad1341d014f2986.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A66325c3a50db9f931128.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A96d2cb8f3e73ffad591c.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A9c9e236a8c0187ddb58b.html": {
+              "issues": [
+                "conflict_site_accelerators",
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ac7c46ff78b36dff232a9.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Acb94d28ba8812af45c39.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "Ac7c46ff78b36dff232a9",
+        "tasks": [],
+        "verified": false
+      },
+      "projected": 0,
+      "projection_ms": 35.82,
+      "reason": "no_supported_network_table",
+      "status": "indeterminate",
+      "wanted": 7
+    },
+    "Acde3057263802ec9afc9": {
+      "available": 10,
+      "charts": [
+        {
+          "location": "table/0",
+          "origin": "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05",
+          "rows": 4,
+          "shape": "sha256:72684fc7dfd9104f6c2acecfed9f06d9e3df5acc7b6b5320b38edea901fd8d86",
+          "structure": "sha256:f1d443729e5d6f1e53e8d1f46bc648e3927213d78f1dfa63305808a7a160971c"
+        },
+        {
+          "location": "table/0",
+          "origin": "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080",
+          "rows": 6,
+          "shape": "sha256:b976e29ab60a40dfdf7baf82869919d260042336daf122d730d6cb6522e80de2",
+          "structure": "sha256:fe4cba66d06e0a9c06a2a6e5ba806d3e66bdd364dd94b41cf61f441964d5465c"
+        }
+      ],
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "representative": "d6431c8855f3cf3cf57cb-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DDC3F2C01ACB9FF70028A",
+          "task": "ddc3f2c01acb9ff70028a-corridor",
+          "work": {
+            "audit_ms": 4.75325,
+            "compile_ms": 0.02071,
+            "observation_ms": 0.30396,
+            "solution_ms": 33.25446,
+            "total_ms": 38.33975
+          }
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "representative": "d23157e58ea78d66758ae-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D4EF65681F1AF99817509",
+          "task": "d4ef65681f1af99817509-corridor",
+          "work": {
+            "audit_ms": 5.87496,
+            "compile_ms": 0.03158,
+            "observation_ms": 0.37338,
+            "solution_ms": 41.65321,
+            "total_ms": 47.94479
+          }
+        },
+        "case-2479db8493dbc10d3396d211": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                512
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 512,
+              "leaves": 16,
+              "nodes": 64,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:1f76b4deb287655cbc0f00e08f7dbb107b64982994a32fa46ea6d8f2e623a371",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e47daccd7257fab31e18558514f1eb9eae5208479c65589299e93067c6e94da8",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17604
+              },
+              "mass_only": {
+                "choice": "sha256:e47daccd7257fab31e18558514f1eb9eae5208479c65589299e93067c6e94da8",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17604
+              },
+              "nominal": {
+                "choice": "sha256:e47daccd7257fab31e18558514f1eb9eae5208479c65589299e93067c6e94da8",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17604
+              },
+              "normal_only": {
+                "choice": "sha256:a09bca1e8b6a026accc1e012dd5879214d480906516314c9742bd5ab77b50104",
+                "rejected": true,
+                "underpriced": 2856,
+                "value": 14748
+              }
+            },
+            "alternative": 170886,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17604
+          },
+          "representative": "d0f09725cb3cfcd305e23-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D0F09725CB3CFCD305E23",
+          "task": "d0f09725cb3cfcd305e23-corridor",
+          "work": {
+            "audit_ms": 4.87508,
+            "compile_ms": 0.02896,
+            "observation_ms": 0.31937,
+            "solution_ms": 67.02325,
+            "total_ms": 72.25946
+          }
+        },
+        "case-50b4ec22b8090e039670a333": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                16384
+              ],
+              [
+                "leaf_spine",
+                16384
+              ],
+              [
+                "spine_core",
+                16384
+              ]
+            ],
+            "scale": {
+              "cores": 256,
+              "gpus": 16384,
+              "leaves": 512,
+              "nodes": 2048,
+              "spines": 512,
+              "units": 64
+            }
+          },
+          "form": "sha256:2ed30c824810d9671135699b88d726282d2e020a3bd01c86354a78077a42ced5",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              5
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:008d3ff2abd0fae62c827fbd9b58a060d450acf53ebac4ce8c2e56ed1bc85e56",
+                "rejected": true,
+                "underpriced": 26208,
+                "value": 756864
+              },
+              "mass_only": {
+                "choice": "sha256:2475a87f9d739f07d745325c0c663863d922e61ff30296cb1f6701fca7d78074",
+                "rejected": true,
+                "underpriced": 2880,
+                "value": 780192
+              },
+              "nominal": {
+                "choice": "sha256:2475a87f9d739f07d745325c0c663863d922e61ff30296cb1f6701fca7d78074",
+                "rejected": true,
+                "underpriced": 2880,
+                "value": 780192
+              },
+              "normal_only": {
+                "choice": "sha256:e8eaa2314bd15919dfb38df6f4d79333510cb0e764e100fd6f71d196629c3d04",
+                "rejected": true,
+                "underpriced": 0,
+                "value": 783072
+              }
+            },
+            "alternative": 892809,
+            "choices": 15625,
+            "feasible": 50,
+            "optimal": 1,
+            "value": 783072
+          },
+          "representative": "d9259245196cd79e5efde-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DA95814689FBE10EE2952",
+          "task": "da95814689fbe10ee2952-corridor",
+          "work": {
+            "audit_ms": 7.62029,
+            "compile_ms": 0.02267,
+            "observation_ms": 0.27912,
+            "solution_ms": 47.40929,
+            "total_ms": 55.34237
+          }
+        },
+        "case-547a66d108587a7bc14fdce4": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                1024
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1024,
+              "leaves": 32,
+              "nodes": 128,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:00a5af548948db2810e137e4fbca04947bb1a6c1e85ed26c5e73d41fb41b4bd8",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "mass_only": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "nominal": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "normal_only": {
+                "choice": "sha256:d4620cbd9ea7bee27a16f8ad8ae6797649e41e32bf7319c3045cc95c30fc43ee",
+                "rejected": true,
+                "underpriced": 4287,
+                "value": 28896
+              }
+            },
+            "alternative": 186246,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33183
+          },
+          "representative": "d8eb4f0eef40ea06a1ec8-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D8EB4F0EEF40EA06A1EC8",
+          "task": "d8eb4f0eef40ea06a1ec8-corridor",
+          "work": {
+            "audit_ms": 4.53208,
+            "compile_ms": 0.02571,
+            "observation_ms": 0.30996,
+            "solution_ms": 68.33133,
+            "total_ms": 73.21096
+          }
+        },
+        "case-6615ad3ed3c14e51417ed068": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                8192
+              ],
+              [
+                "leaf_spine",
+                8192
+              ],
+              [
+                "spine_core",
+                8192
+              ]
+            ],
+            "scale": {
+              "cores": 128,
+              "gpus": 8192,
+              "leaves": 256,
+              "nodes": 1024,
+              "spines": 256,
+              "units": 32
+            }
+          },
+          "form": "sha256:675bffc827eec5eb7aa067ad1f1605c6d7105721e3e63d0fd57ad01547ac5b2a",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              4
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e40d61f18bc4a2268f90a3a720f9bfd02a6491a0bbd7afb9dc057f1d24c7c8a6",
+                "rejected": true,
+                "underpriced": 13104,
+                "value": 378432
+              },
+              "mass_only": {
+                "choice": "sha256:04901b2344b2a963c0bdfa04ca61cefd7b213394dfae55c28d2c8d6e775983ed",
+                "rejected": true,
+                "underpriced": 1440,
+                "value": 390096
+              },
+              "nominal": {
+                "choice": "sha256:f0c39ba1f8bce602285b3e93dd77ed95accaa7613a765116464168a2d5a5ccea",
+                "rejected": true,
+                "underpriced": 1440,
+                "value": 390096
+              },
+              "normal_only": {
+                "choice": "sha256:5aed2464502a919d7314e154e583f0974d7322dda4640bf13486620ff9d354a7",
+                "rejected": true,
+                "underpriced": 45336,
+                "value": 346200
+              }
+            },
+            "alternative": 524169,
+            "choices": 15625,
+            "feasible": 764,
+            "optimal": 1,
+            "value": 391536
+          },
+          "representative": "d000c7dac53babfc4000b-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DA135F4F4652AC362B973",
+          "task": "da135f4f4652ac362b973-corridor",
+          "work": {
+            "audit_ms": 6.1195,
+            "compile_ms": 0.0335,
+            "observation_ms": 0.29792,
+            "solution_ms": 59.91383,
+            "total_ms": 66.37904
+          }
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "representative": "d09a010dbb11ca5f9f4e1-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DBFBB211C97968F197CD3",
+          "task": "dbfbb211c97968f197cd3-corridor",
+          "work": {
+            "audit_ms": 5.36667,
+            "compile_ms": 0.02075,
+            "observation_ms": 0.24388,
+            "solution_ms": 38.00592,
+            "total_ms": 43.64517
+          }
+        },
+        "case-af4dc1921ddd6d7134f85606": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                2048
+              ],
+              [
+                "leaf_spine",
+                2048
+              ]
+            ],
+            "scale": {
+              "gpus": 2048,
+              "leaves": 64,
+              "nodes": 256,
+              "spines": 32,
+              "units": 8
+            }
+          },
+          "form": "sha256:044a5de4ea9d10d63abcd6f129b0bb10c6b195610886798ae211c43b1dcad094",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "mass_only": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "nominal": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "normal_only": {
+                "choice": "sha256:a6c303bfe01b93ce39820a7da65d6fe1f12f56f94d1b42fc00f4c3ef3bab667d",
+                "rejected": true,
+                "underpriced": 7224,
+                "value": 57792
+              }
+            },
+            "alternative": 216966,
+            "choices": 15625,
+            "feasible": 10870,
+            "optimal": 1,
+            "value": 65016
+          },
+          "representative": "d3272c1e01f6eab0b939f-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DEE4760E8CB162CD2421E",
+          "task": "dee4760e8cb162cd2421e-corridor",
+          "work": {
+            "audit_ms": 4.58754,
+            "compile_ms": 0.01946,
+            "observation_ms": 0.25954,
+            "solution_ms": 43.77263,
+            "total_ms": 48.64908
+          }
+        },
+        "case-b4478893979dcfb57292b8cf": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                4096
+              ],
+              [
+                "leaf_spine",
+                4096
+              ],
+              [
+                "spine_core",
+                4096
+              ]
+            ],
+            "scale": {
+              "cores": 64,
+              "gpus": 4096,
+              "leaves": 128,
+              "nodes": 512,
+              "spines": 128,
+              "units": 16
+            }
+          },
+          "form": "sha256:9eaf77a5558cf12b5b395d516c3e7f60fd3c4f78a45284480aff8861423f90b7",
+          "locations": [
+            [
+              "sha256:b00f1781afedbab65754e2a28e1784ae3bb46dc4ff9c84424b09c7c44fc7b080/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:b142e0581bc2f69062c2860102783277b7312fabd951aeaafd1717a8585da174",
+                "rejected": true,
+                "underpriced": 6840,
+                "value": 189216
+              },
+              "mass_only": {
+                "choice": "sha256:51680967ff73c0305b068ce2c10fb62ccffe294ab9f1d8adbce236f6f89f0de6",
+                "rejected": true,
+                "underpriced": 1008,
+                "value": 195048
+              },
+              "nominal": {
+                "choice": "sha256:77fdd19abffdd1badf83a1478b0f6914531be714020d4aa640b8b31a533fecaa",
+                "rejected": true,
+                "underpriced": 1008,
+                "value": 195048
+              },
+              "normal_only": {
+                "choice": "sha256:acf8187c322ecc18ce66443b13fa0de3726acba08cccfa2fe6d68c7c813e1cd6",
+                "rejected": true,
+                "underpriced": 22716,
+                "value": 173340
+              }
+            },
+            "alternative": 339849,
+            "choices": 15625,
+            "feasible": 3297,
+            "optimal": 1,
+            "value": 196056
+          },
+          "representative": "d3c1c0581dfe4683b67c0-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D60ECC8654635D6238850",
+          "task": "d60ecc8654635d6238850-corridor",
+          "work": {
+            "audit_ms": 6.18587,
+            "compile_ms": 0.02958,
+            "observation_ms": 0.28192,
+            "solution_ms": 57.31254,
+            "total_ms": 63.81996
+          }
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:9377dec9c7a3106713ee32159af4cb412788c60f39e2d5a0cf0e2ed4e8b77b05/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "representative": "d2a5d74e80620ef0c76e5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D2A5D74E80620EF0C76E5",
+          "task": "d2a5d74e80620ef0c76e5-corridor",
+          "work": {
+            "audit_ms": 5.85717,
+            "compile_ms": 0.02592,
+            "observation_ms": 0.28571,
+            "solution_ms": 71.15783,
+            "total_ms": 77.33992
+          }
+        }
+      },
+      "conflicts": {},
+      "evidence": "sha256:34cff878a1031bf9e870063caf97ea317314e053d27c47875f4dc8ef8f87ce32",
+      "prior": {
+        "admission": "indeterminate",
+        "alias": "Af129191615c28b9141927722",
+        "files": 10,
+        "issues": [
+          "need_physical_node_and_package_cardinality"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "A5a7c74a73febfadc4ccd.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A803d43081b95cee74668.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A831088a6edefd10100f2.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A8a67e07a0ea3d98f09e7.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Aa41ac00072ffd498c898.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Abb44ba80bf00f99ca24c.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ac30e3d3dc334109f6c46.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Acde3057263802ec9afc9.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ad47045b4f63fa703eb61.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Af959f7d9ca0f2048ebb1.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "Acde3057263802ec9afc9",
+        "tasks": [],
+        "verified": false
+      },
+      "projected": 10,
+      "projection_ms": 63.46254,
+      "reason": null,
+      "status": "pass",
+      "wanted": 10
+    },
+    "Ad4ccc63819ce534dded7": {
+      "available": 10,
+      "charts": [
+        {
+          "location": "table/0",
+          "origin": "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec",
+          "rows": 4,
+          "shape": "sha256:72684fc7dfd9104f6c2acecfed9f06d9e3df5acc7b6b5320b38edea901fd8d86",
+          "structure": "sha256:f1d443729e5d6f1e53e8d1f46bc648e3927213d78f1dfa63305808a7a160971c"
+        },
+        {
+          "location": "table/0",
+          "origin": "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b",
+          "rows": 5,
+          "shape": "sha256:29fae10591c999ffb43ce158ebbb31f95ed2aa14f9bbe5afe3e01a5e58795975",
+          "structure": "sha256:6528e412990f69d2bbcc969a863c6324b582a4e4e0f4bc45eceb8f0c42472036"
+        }
+      ],
+      "claims": {
+        "case-14ea6860b8cc6f8b54d483da": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                252
+              ],
+              [
+                "leaf_spine",
+                256
+              ]
+            ],
+            "scale": {
+              "gpus": 248,
+              "leaves": 8,
+              "nodes": 31,
+              "spines": 4,
+              "units": 1
+            }
+          },
+          "form": "sha256:6d9ff65f7250a9c51dda91b6040b0df03ffa1235fc176665453b240d5bda8826",
+          "locations": [
+            [
+              "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e9f5a29194f71395be0fb7c8275b5530666430cc23562021fb342f08b795cadd",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 9504
+              },
+              "mass_only": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "nominal": {
+                "choice": "sha256:80267f441a56f05d09389238e7f5b9d049b41ccf3b34103fddcec028b72185b3",
+                "rejected": true,
+                "underpriced": 756,
+                "value": 8748
+              },
+              "normal_only": {
+                "choice": "sha256:0399d069e28d53b868b157719484c6460fa0a7dc1f72c660dec4f40c52aff535",
+                "rejected": true,
+                "underpriced": 1728,
+                "value": 7776
+              }
+            },
+            "alternative": 163143,
+            "choices": 15625,
+            "feasible": 15411,
+            "optimal": 1,
+            "value": 9504
+          },
+          "representative": "d6431c8855f3cf3cf57cb-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DDB0744355A5925A61376",
+          "task": "ddb0744355a5925a61376-corridor",
+          "work": {
+            "audit_ms": 5.88204,
+            "compile_ms": 0.01929,
+            "observation_ms": 0.23213,
+            "solution_ms": 33.965,
+            "total_ms": 40.10933
+          }
+        },
+        "case-1d9b5f2ec774874c53a16b43": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                1020
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1016,
+              "leaves": 32,
+              "nodes": 127,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:dd57b6a2d8e1ff5f6a3f348fea7f9ab4950e8f714de771a0ef92b0c0f273198d",
+          "locations": [
+            [
+              "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "mass_only": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "nominal": {
+                "choice": "sha256:0430d74b5a664c29b259a65cad32eec9e4208a56644fb981d2460a61330d4c54",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33129
+              },
+              "normal_only": {
+                "choice": "sha256:a0f602605973eb4397f93e6dbc765498157c5e8c8d130d56655a4589e565a90c",
+                "rejected": true,
+                "underpriced": 4281,
+                "value": 28848
+              }
+            },
+            "alternative": 186183,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33129
+          },
+          "representative": "d23157e58ea78d66758ae-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D23157E58EA78D66758AE",
+          "task": "d23157e58ea78d66758ae-corridor",
+          "work": {
+            "audit_ms": 4.49133,
+            "compile_ms": 0.03254,
+            "observation_ms": 0.33429,
+            "solution_ms": 65.94254,
+            "total_ms": 70.81617
+          }
+        },
+        "case-50b4ec22b8090e039670a333": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                16384
+              ],
+              [
+                "leaf_spine",
+                16384
+              ],
+              [
+                "spine_core",
+                16384
+              ]
+            ],
+            "scale": {
+              "cores": 256,
+              "gpus": 16384,
+              "leaves": 512,
+              "nodes": 2048,
+              "spines": 512,
+              "units": 64
+            }
+          },
+          "form": "sha256:2ed30c824810d9671135699b88d726282d2e020a3bd01c86354a78077a42ced5",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              4
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:008d3ff2abd0fae62c827fbd9b58a060d450acf53ebac4ce8c2e56ed1bc85e56",
+                "rejected": true,
+                "underpriced": 26208,
+                "value": 756864
+              },
+              "mass_only": {
+                "choice": "sha256:2475a87f9d739f07d745325c0c663863d922e61ff30296cb1f6701fca7d78074",
+                "rejected": true,
+                "underpriced": 2880,
+                "value": 780192
+              },
+              "nominal": {
+                "choice": "sha256:2475a87f9d739f07d745325c0c663863d922e61ff30296cb1f6701fca7d78074",
+                "rejected": true,
+                "underpriced": 2880,
+                "value": 780192
+              },
+              "normal_only": {
+                "choice": "sha256:e8eaa2314bd15919dfb38df6f4d79333510cb0e764e100fd6f71d196629c3d04",
+                "rejected": true,
+                "underpriced": 0,
+                "value": 783072
+              }
+            },
+            "alternative": 892809,
+            "choices": 15625,
+            "feasible": 50,
+            "optimal": 1,
+            "value": 783072
+          },
+          "representative": "d9259245196cd79e5efde-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D9259245196CD79E5EFDE",
+          "task": "d9259245196cd79e5efde-corridor",
+          "work": {
+            "audit_ms": 6.25333,
+            "compile_ms": 0.02837,
+            "observation_ms": 0.29275,
+            "solution_ms": 57.22758,
+            "total_ms": 63.81267
+          }
+        },
+        "case-547a66d108587a7bc14fdce4": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                1024
+              ],
+              [
+                "leaf_spine",
+                1024
+              ]
+            ],
+            "scale": {
+              "gpus": 1024,
+              "leaves": 32,
+              "nodes": 128,
+              "spines": 16,
+              "units": 4
+            }
+          },
+          "form": "sha256:00a5af548948db2810e137e4fbca04947bb1a6c1e85ed26c5e73d41fb41b4bd8",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              0
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "mass_only": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "nominal": {
+                "choice": "sha256:1757ed0dca18cbaed00310bc5b1dea2b25663e10394b7e4834ec3d81b436cef9",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 33183
+              },
+              "normal_only": {
+                "choice": "sha256:d4620cbd9ea7bee27a16f8ad8ae6797649e41e32bf7319c3045cc95c30fc43ee",
+                "rejected": true,
+                "underpriced": 4287,
+                "value": 28896
+              }
+            },
+            "alternative": 186246,
+            "choices": 15625,
+            "feasible": 13916,
+            "optimal": 1,
+            "value": 33183
+          },
+          "representative": "d8eb4f0eef40ea06a1ec8-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "DC7B2960D44AA87D4678D",
+          "task": "dc7b2960d44aa87d4678d-corridor",
+          "work": {
+            "audit_ms": 4.58437,
+            "compile_ms": 0.02246,
+            "observation_ms": 0.25829,
+            "solution_ms": 41.30975,
+            "total_ms": 46.18479
+          }
+        },
+        "case-6615ad3ed3c14e51417ed068": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                8192
+              ],
+              [
+                "leaf_spine",
+                8192
+              ],
+              [
+                "spine_core",
+                8192
+              ]
+            ],
+            "scale": {
+              "cores": 128,
+              "gpus": 8192,
+              "leaves": 256,
+              "nodes": 1024,
+              "spines": 256,
+              "units": 32
+            }
+          },
+          "form": "sha256:675bffc827eec5eb7aa067ad1f1605c6d7105721e3e63d0fd57ad01547ac5b2a",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              3
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:e40d61f18bc4a2268f90a3a720f9bfd02a6491a0bbd7afb9dc057f1d24c7c8a6",
+                "rejected": true,
+                "underpriced": 13104,
+                "value": 378432
+              },
+              "mass_only": {
+                "choice": "sha256:04901b2344b2a963c0bdfa04ca61cefd7b213394dfae55c28d2c8d6e775983ed",
+                "rejected": true,
+                "underpriced": 1440,
+                "value": 390096
+              },
+              "nominal": {
+                "choice": "sha256:f0c39ba1f8bce602285b3e93dd77ed95accaa7613a765116464168a2d5a5ccea",
+                "rejected": true,
+                "underpriced": 1440,
+                "value": 390096
+              },
+              "normal_only": {
+                "choice": "sha256:5aed2464502a919d7314e154e583f0974d7322dda4640bf13486620ff9d354a7",
+                "rejected": true,
+                "underpriced": 45336,
+                "value": 346200
+              }
+            },
+            "alternative": 524169,
+            "choices": 15625,
+            "feasible": 764,
+            "optimal": 1,
+            "value": 391536
+          },
+          "representative": "d000c7dac53babfc4000b-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D000C7DAC53BABFC4000B",
+          "task": "d000c7dac53babfc4000b-corridor",
+          "work": {
+            "audit_ms": 6.47179,
+            "compile_ms": 0.0515,
+            "observation_ms": 0.31342,
+            "solution_ms": 75.19083,
+            "total_ms": 82.04929
+          }
+        },
+        "case-a191729f91e697eff2eaee49": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                508
+              ],
+              [
+                "leaf_spine",
+                512
+              ]
+            ],
+            "scale": {
+              "gpus": 504,
+              "leaves": 16,
+              "nodes": 63,
+              "spines": 8,
+              "units": 2
+            }
+          },
+          "form": "sha256:05be778f9d5d3e9e6cedde296ae329aca1875298ce49c9c094ba7aeec286e501",
+          "locations": [
+            [
+              "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "mass_only": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "nominal": {
+                "choice": "sha256:76b620b17d24eb3320ed9a9fd60854f843f9fde69a0179ab5a338c2cc020e535",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 17550
+              },
+              "normal_only": {
+                "choice": "sha256:053cea1f41c2c61003ef7e222e6b442d565057d71bcd1ff3d276ef49408517cf",
+                "rejected": true,
+                "underpriced": 2850,
+                "value": 14700
+              }
+            },
+            "alternative": 170826,
+            "choices": 15625,
+            "feasible": 15074,
+            "optimal": 1,
+            "value": 17550
+          },
+          "representative": "d09a010dbb11ca5f9f4e1-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D1EB2501C9F8EB3B1AA37",
+          "task": "d1eb2501c9f8eb3b1aa37-corridor",
+          "work": {
+            "audit_ms": 5.97608,
+            "compile_ms": 0.04558,
+            "observation_ms": 0.52529,
+            "solution_ms": 41.47479,
+            "total_ms": 48.03571
+          }
+        },
+        "case-af4dc1921ddd6d7134f85606": {
+          "blocker": null,
+          "controls": 15,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                2048
+              ],
+              [
+                "leaf_spine",
+                2048
+              ]
+            ],
+            "scale": {
+              "gpus": 2048,
+              "leaves": 64,
+              "nodes": 256,
+              "spines": 32,
+              "units": 8
+            }
+          },
+          "form": "sha256:044a5de4ea9d10d63abcd6f129b0bb10c6b195610886798ae211c43b1dcad094",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              1
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "mass_only": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "nominal": {
+                "choice": "sha256:0b4ed5ad3086882490475ca1bf57dc47f187afb719be9642a7a3418bcf00af55",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 65016
+              },
+              "normal_only": {
+                "choice": "sha256:a6c303bfe01b93ce39820a7da65d6fe1f12f56f94d1b42fc00f4c3ef3bab667d",
+                "rejected": true,
+                "underpriced": 7224,
+                "value": 57792
+              }
+            },
+            "alternative": 216966,
+            "choices": 15625,
+            "feasible": 10870,
+            "optimal": 1,
+            "value": 65016
+          },
+          "representative": "d3272c1e01f6eab0b939f-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D3272C1E01F6EAB0B939F",
+          "task": "d3272c1e01f6eab0b939f-corridor",
+          "work": {
+            "audit_ms": 4.173,
+            "compile_ms": 0.02863,
+            "observation_ms": 0.32921,
+            "solution_ms": 68.40346,
+            "total_ms": 72.949
+          }
+        },
+        "case-b4478893979dcfb57292b8cf": {
+          "blocker": null,
+          "controls": 18,
+          "facts": {
+            "populations": [
+              [
+                "node_leaf",
+                4096
+              ],
+              [
+                "leaf_spine",
+                4096
+              ],
+              [
+                "spine_core",
+                4096
+              ]
+            ],
+            "scale": {
+              "cores": 64,
+              "gpus": 4096,
+              "leaves": 128,
+              "nodes": 512,
+              "spines": 128,
+              "units": 16
+            }
+          },
+          "form": "sha256:9eaf77a5558cf12b5b395d516c3e7f60fd3c4f78a45284480aff8861423f90b7",
+          "locations": [
+            [
+              "sha256:d838a10fdc7dfbb740f81bb31ec9a27e7b47de2435e4dd152f61b56631c2475b/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:b142e0581bc2f69062c2860102783277b7312fabd951aeaafd1717a8585da174",
+                "rejected": true,
+                "underpriced": 6840,
+                "value": 189216
+              },
+              "mass_only": {
+                "choice": "sha256:51680967ff73c0305b068ce2c10fb62ccffe294ab9f1d8adbce236f6f89f0de6",
+                "rejected": true,
+                "underpriced": 1008,
+                "value": 195048
+              },
+              "nominal": {
+                "choice": "sha256:77fdd19abffdd1badf83a1478b0f6914531be714020d4aa640b8b31a533fecaa",
+                "rejected": true,
+                "underpriced": 1008,
+                "value": 195048
+              },
+              "normal_only": {
+                "choice": "sha256:acf8187c322ecc18ce66443b13fa0de3726acba08cccfa2fe6d68c7c813e1cd6",
+                "rejected": true,
+                "underpriced": 22716,
+                "value": 173340
+              }
+            },
+            "alternative": 339849,
+            "choices": 15625,
+            "feasible": 3297,
+            "optimal": 1,
+            "value": 196056
+          },
+          "representative": "d3c1c0581dfe4683b67c0-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D3C1C0581DFE4683B67C0",
+          "task": "d3c1c0581dfe4683b67c0-corridor",
+          "work": {
+            "audit_ms": 7.55775,
+            "compile_ms": 0.03217,
+            "observation_ms": 0.39633,
+            "solution_ms": 72.14012,
+            "total_ms": 80.14379
+          }
+        },
+        "case-ddbd7e76c97624da957718ad": {
+          "blocker": null,
+          "controls": 17,
+          "facts": {
+            "populations": [
+              [
+                "compute_ufm",
+                764
+              ],
+              [
+                "leaf_spine",
+                768
+              ]
+            ],
+            "scale": {
+              "gpus": 760,
+              "leaves": 24,
+              "nodes": 95,
+              "spines": 16,
+              "units": 3
+            }
+          },
+          "form": "sha256:152a74b3248b325c0b9a3cb2ba07e969df63580f2d228ab39ec5293cc0164709",
+          "locations": [
+            [
+              "sha256:97f360018afcefed1740ee11214dc17f67ff56f7f4a635596f85c1fb1af03bec/table/0",
+              2
+            ]
+          ],
+          "metrics": {
+            "ablations": {
+              "area_only": {
+                "choice": "sha256:8b56c915df79e011ad155560def011799e54a0f153ad8c51427aa4d84884ca36",
+                "rejected": false,
+                "underpriced": 0,
+                "value": 25974
+              },
+              "mass_only": {
+                "choice": "sha256:bfc66f0b52815e0647a7fe1db78c475341e291f4365bd8a58a91e86dd6a274d1",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "nominal": {
+                "choice": "sha256:ce8699811cf12329e8e7dd996be4bc9f4c64965ec0e7d70b5d01b6f0a88eac5a",
+                "rejected": true,
+                "underpriced": 153,
+                "value": 25821
+              },
+              "normal_only": {
+                "choice": "sha256:f01b523489c0f0c6301f223792d034375fb0e25d6902c0426aa0db50e6f1a911",
+                "rejected": true,
+                "underpriced": 3270,
+                "value": 22704
+              }
+            },
+            "alternative": 178503,
+            "choices": 15625,
+            "feasible": 14673,
+            "optimal": 1,
+            "value": 25974
+          },
+          "representative": "d2a5d74e80620ef0c76e5-corridor",
+          "stage": "verified",
+          "status": "pass",
+          "subject": "D7AD395248F1894CD457B",
+          "task": "d7ad395248f1894cd457b-corridor",
+          "work": {
+            "audit_ms": 5.26325,
+            "compile_ms": 0.02254,
+            "observation_ms": 0.27308,
+            "solution_ms": 48.82467,
+            "total_ms": 54.39367
+          }
+        }
+      },
+      "conflicts": {},
+      "evidence": "sha256:7ca09d4672b0d9d5cd1e9bce2115adf10d1b7ad31f1c5a58917d00e5f91552d9",
+      "prior": {
+        "admission": "indeterminate",
+        "alias": "Af461c6db1910cca2d04728a5",
+        "files": 10,
+        "issues": [
+          "need_physical_node_and_package_cardinality"
+        ],
+        "observed": false,
+        "product_release": false,
+        "records": {
+          "declaration": {
+            "A321937ad6d21a85c9cbe.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "A355b2f9c2c636ef1edaa.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ab1aa0e4d958276130d15.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ab854f0d71f324b3f20a9.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Abc29dca55a40e9fb194e.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ac305b05c4f0fa1ae7f19.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ac7ab17bd4fe1e87f5ddd.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ac8073e0990a67fbdf78b.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ad4ccc63819ce534dded7.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            },
+            "Ad95d29cbed123433568e.html": {
+              "issues": [
+                "need_physical_node_and_package_cardinality"
+              ],
+              "observed": false,
+              "scope": "material",
+              "solved": false,
+              "status": "indeterminate",
+              "support": {
+                "medium": "html"
+              },
+              "tasks": [],
+              "verified": false
+            }
+          }
+        },
+        "solved": false,
+        "source": "Ad4ccc63819ce534dded7",
+        "tasks": [],
+        "verified": false
+      },
+      "projected": 9,
+      "projection_ms": 97.79675,
+      "reason": null,
+      "status": "pass",
+      "wanted": 10
+    }
+  },
+  "ms": 3425.34813,
+  "pack_ms": 528.26529,
+  "phase": "dev",
+  "policy": "sha256:c57e2061e6dbaf017a0a455fde4b3a75bf970f240b851d1f189fcad396023389",
+  "prior": "sha256:5517296000b69ceb0628d28d9aee958622532d2c1ba1e9ce7fdc50f10966d8df",
+  "receipt": "sha256:4632bd486010f90b2db3a415172d7a06169c4e7c71a5cdbf3c4baaa9f1fd2517",
+  "seal": "sha256:5e983b9c42608a1599b822015fbacfad0e4ba7b7dcfafa34a9fe8e8071f77896",
+  "seconds_human": null,
+  "source": "sha256:4c555f4e33626ec7dfa059e9ab64104d4d66fda5bffb658104d5fdae90a1a9ca",
+  "summary": {
+    "acquired": 8,
+    "alerts": {
+      "core_cable_mismatch": 1
+    },
+    "before": 0,
+    "blocked": {},
+    "claims": 31,
+    "classes": 10,
+    "controls": 503,
+    "dedicated_admitted": 0,
+    "facts": 5,
+    "failures": {
+      "no_supported_network_table": 3
+    },
+    "files": 88,
+    "issued": 5,
+    "product_release": false,
+    "recalculation": {
+      "area_only": 3,
+      "mass_only": 5,
+      "nominal": 5,
+      "normal_only": 10
+    },
+    "registered": 8,
+    "requests": 88,
+    "reuse": 31,
+    "stages": {
+      "verified": 31
+    },
+    "tasks": 31
+  }
+}

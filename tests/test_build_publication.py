@@ -1,12 +1,60 @@
+import hashlib
 from pathlib import Path
 
+import pytest
+
 from texsys import build_records
-from texsys.evidence import write_json
+from texsys.evidence import file_digest, write_json
 from texsys.execution import build_project
+from texsys.project import ProjectError
 from texsys.studio.preview import ProjectPreview
 from texsys.targets import Artifact, TargetDefinition, TargetResult
 
 from test_targets import FakePackage, copied_project, read_build
+
+
+def test_streamed_snapshot_rejects_changed_bytes_without_leaving_a_partial_file(tmp_path, monkeypatch):
+  source, destination = tmp_path / "large", tmp_path / "snapshot"
+  content = bytes(range(256)) * 4097
+  source.write_bytes(content)
+  digest = "sha256:" + hashlib.sha256(content).hexdigest()
+
+  def no_bulk_read(path):
+    pytest.fail(f"Unexpected whole-file read of {path}")
+
+  monkeypatch.setattr(Path, "read_bytes", no_bulk_read)
+  assert file_digest(source) == digest
+  with pytest.raises(ProjectError, match="changed while reading"):
+    build_records._copy_verified(source, destination, "wrong")
+  assert not destination.exists()
+  build_records._copy_verified(source, destination, digest)
+  assert file_digest(destination) == digest
+  source.write_bytes(b"changed")
+  with pytest.raises(ProjectError, match="conflict"):
+    build_records._copy_verified(source, destination, file_digest(source))
+  assert file_digest(destination) == digest
+
+
+def test_corrupt_second_cache_file_discards_the_whole_stage_before_rebuild(tmp_path, monkeypatch):
+  root = copied_project(tmp_path)
+
+  def pair(ctx):
+    assert not list(ctx.build_path.iterdir())
+    artifacts = []
+    for name in ("one", "two"):
+      (ctx.build_path / name).write_text(name)
+      artifacts.append(Artifact(name, f"build/{name}"))
+    return TargetResult(artifacts=tuple(artifacts))
+
+  package = FakePackage((TargetDefinition("pair", "fake", "1", pair),))
+  monkeypatch.setattr("texsys.execution.project_packages", lambda root: (package,))
+  first = read_build(build_project(root, ("pair",)))
+  key = first["targets"][0]["cache_key"].removeprefix("sha256:")
+  (root / "build/.cache/targets" / key / "files/build/two").write_text("broken")
+  second = read_build(build_project(root, ("pair",)))
+  assert second["status"] == "pass"
+  assert second["targets"][0]["execution"] == "executed"
+  assert read_build(build_project(root, ("pair",)))["targets"][0]["execution"] == "cached"
 
 
 def test_failed_rebuild_preserves_open_artifact_and_publishes_independent_branch(tmp_path, monkeypatch):

@@ -7,10 +7,9 @@ import { fileURLToPath } from "node:url";
 const root = process.argv[2];
 const elkPath = process.argv[3];
 const require = createRequire(path.join(root, "package.json"));
-const esbuild = require("esbuild-wasm");
+if (typeof globalThis.Bun === "undefined") throw new Error("Bun is required");
 const ELK = require(elkPath);
 function createElk() {
-  if (typeof globalThis.Bun === "undefined") return new ELK();
   const savedSelf = globalThis.self;
   try {
     delete globalThis.self;
@@ -23,6 +22,9 @@ const assets = path.dirname(fileURLToPath(import.meta.url));
 const request = JSON.parse(fs.readFileSync(0, "utf8"));
 if (request.schema_version !== 1) throw new Error("Unsupported graphics worker protocol.");
 const inputs = [
+  "graphics-lock.json",
+  "locale.ts",
+  "analysis.ts",
   "types.ts",
   "symbols.ts",
   "graphics.tsx",
@@ -34,49 +36,23 @@ const inputs = [
 ];
 const hash = crypto.createHash("sha256");
 for (const name of inputs) hash.update(name).update(fs.readFileSync(path.join(assets, name)));
-for (const name of ["react", "react-dom", "esbuild-wasm"])
-  hash.update(fs.readFileSync(path.join(root, "node_modules", name, "package.json")));
+hash.update(fs.readFileSync(elkPath));
+hash.update(Bun.version);
 const sourceDigest = hash.digest("hex");
-const cache = path.join(root, "build", ".graphics-cache", sourceDigest);
-fs.mkdirSync(cache, { recursive: true });
 
 async function compile(entry, platform, filename) {
-  const destination = path.join(cache, filename);
-  if (!fs.existsSync(destination)) {
-    let contents;
-    if (typeof globalThis.Bun !== "undefined") {
-      const built = await globalThis.Bun.build({
-        entrypoints: [path.join(assets, entry)],
-        target: platform === "node" ? "node" : "browser",
-        format: platform === "node" ? "cjs" : "iife",
-        minify: true,
-        define: { "process.env.NODE_ENV": '"production"' },
-      });
-      if (!built.success) {
-        throw new Error(built.logs.map((item) => item.message).join("\n") || "Bun.build failed");
-      }
-      contents = Buffer.from(await built.outputs[0].arrayBuffer());
-    } else {
-      const result = esbuild.buildSync({
-        entryPoints: [path.join(assets, entry)],
-        absWorkingDir: assets,
-        bundle: true,
-        platform,
-        format: platform === "node" ? "cjs" : "iife",
-        target: "es2022",
-        jsx: "automatic",
-        nodePaths: [path.join(root, "node_modules")],
-        write: false,
-        minify: true,
-        define: { "process.env.NODE_ENV": '"production"' },
-        legalComments: "inline",
-      });
-      contents = result.outputFiles[0].contents;
-    }
-    const temporary = destination + "." + process.pid;
-    fs.writeFileSync(temporary, contents);
-    fs.renameSync(temporary, destination);
+  const destination = path.join(root, filename);
+  const built = await Bun.build({
+    entrypoints: [path.join(assets, entry)],
+    target: platform,
+    format: platform === "node" ? "cjs" : "iife",
+    minify: true,
+    define: { "process.env.NODE_ENV": '"production"' },
+  });
+  if (!built.success || built.outputs.length !== 1) {
+    throw new Error(built.logs.map((item) => item.message).join("\n") || "Bun.build failed");
   }
+  fs.writeFileSync(destination, Buffer.from(await built.outputs[0].arrayBuffer()), { flag: "wx" });
   return destination;
 }
 
@@ -88,8 +64,8 @@ const metadata = {
   source_digest: `sha256:${sourceDigest}`,
   react: require("react/package.json").version,
   react_dom: require("react-dom/package.json").version,
-  esbuild: esbuild.version,
-  node_version: process.version,
+  bun_version: Bun.version,
+  scheduler: require("scheduler/package.json").version,
   server_digest: `sha256:${crypto.createHash("sha256").update(fs.readFileSync(serverFile)).digest("hex")}`,
 };
 

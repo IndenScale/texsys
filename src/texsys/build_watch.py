@@ -5,20 +5,17 @@ import time
 import tomllib
 
 from texsys.build_records import BuildBusy
+from texsys.evidence import file_stamp
 from texsys.formal import _load_json
 from texsys.project import ProjectError, inspect_project
 from texsys.project_operations import run_project_operation
 from texsys.snapshots import build_input_paths
 
-InputSignature = tuple[tuple[Path, int, int, int, int], ...]
+InputSignature = tuple[tuple[Path, tuple[int, ...]], ...]
 
 
 def _signature(paths) -> InputSignature:
-  signatures = []
-  for path in paths:
-    stat = path.stat()
-    signatures.append((path, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns))
-  return tuple(signatures)
+  return tuple((path, file_stamp(path.stat())) for path in paths)
 
 
 def _observe(root: Path) -> tuple[InputSignature, str | None]:
@@ -33,7 +30,7 @@ def _observe(root: Path) -> tuple[InputSignature, str | None]:
 
 
 def _check_syntax(root: Path, paths: InputSignature) -> None:
-  for path, *_ in paths:
+  for path, _ in paths:
     try:
       if path.suffix == ".json":
         _load_json(path.read_text(encoding="utf-8"))

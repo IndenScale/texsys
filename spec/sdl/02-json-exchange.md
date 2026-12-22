@@ -153,7 +153,9 @@ v2 允许在 Connection 和 Net 上声明 `parameters` 及 `bindings`。携带�
   "id": "Feeder1",
   "from": "Board.out",
   "to": "Load.in",
-  "parameters": { "length": { "value": 20, "unit": "m", "state": "known", "source": "schedule/1" } },
+  "parameters": {
+    "length": { "value": 20, "unit": "m", "state": "known", "source": "schedule/1" }
+  },
   "bindings": { "tray": "Tray1" }
 }
 ```

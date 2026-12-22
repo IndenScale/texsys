@@ -7,7 +7,7 @@ from pathlib import Path
 import shutil
 
 from texsys.formal import _load_json
-from texsys.mcp_server import TexsysMcpServer
+from cli_process import ProjectMcpRunner as TexsysMcpServer
 from texsys_datacenter.cosim import load_official_pdk_liberties
 from texsys_datacenter.synthesis import (
   evaluate_candidate,
@@ -42,7 +42,7 @@ def _call_mcp(server: TexsysMcpServer, name: str, arguments: dict) -> dict:
 
 def test_evaluate_candidate_matches_legacy_7knob_and_runs_dual_loop():
   raw, intent = _load_sample_intent()
-  libs = load_official_pdk_liberties(REPO_ROOT)
+  libs = load_official_pdk_liberties(INTENT_PATH.parent.parent)
 
   knobs = {
     "candidate_id": "LEGACY-CHECK",
@@ -83,7 +83,7 @@ def test_evaluate_candidate_matches_legacy_7knob_and_runs_dual_loop():
 
 def test_open_topology_heterogeneous_groups_2n_and_ring_busway_pass():
   _, intent = _load_sample_intent()
-  libs = load_official_pdk_liberties(REPO_ROOT)
+  libs = load_official_pdk_liberties(INTENT_PATH.parent.parent)
 
   base_spec = {
     "candidate_id": "OPEN-RADIAL-N1",
@@ -154,7 +154,7 @@ def test_open_topology_heterogeneous_groups_2n_and_ring_busway_pass():
 
 def test_slow_loop_failure_returns_precise_unsat_core_and_sensitivity_hints():
   _, intent = _load_sample_intent()
-  libs = load_official_pdk_liberties(REPO_ROOT)
+  libs = load_official_pdk_liberties(INTENT_PATH.parent.parent)
 
   # Fast loop passes, but tiny buffer_tank_m3=6.0 + aggressive PID fails slow-loop outage & hunting!
   fragile_spec = {
@@ -204,7 +204,7 @@ def test_copper_cliff_and_busway_drc_failure_produces_actionable_unsat_and_gradi
   raw["limits"]["max_pue"] = 1.15
   raw["limits"]["max_busway_vdrop_pct"] = 0.25
   tight_intent = parse_synthesis_intent(raw)
-  libs = load_official_pdk_liberties(REPO_ROOT)
+  libs = load_official_pdk_liberties(INTENT_PATH.parent.parent)
 
   bad_spec = {
     "candidate_id": "CLIFF-DRC-FAIL",
@@ -232,7 +232,7 @@ def test_copper_cliff_and_busway_drc_failure_produces_actionable_unsat_and_gradi
 
 def test_missing_pdk_and_out_of_range_inputs_enforce_four_state_discipline(tmp_path: Path):
   _, intent = _load_sample_intent()
-  libs = load_official_pdk_liberties(REPO_ROOT)
+  libs = load_official_pdk_liberties(INTENT_PATH.parent.parent)
   valid_spec = {
     "row_count": 4,
     "aisle_width_m": 1.8,
@@ -291,7 +291,7 @@ def test_backward_compatible_run_dual_loop_synthesis():
     "fws_supply_temps_c": [22.0],
     "pid_profiles": ["balanced"],
   }
-  report = run_dual_loop_synthesis(parse_synthesis_intent(raw), repo_root=REPO_ROOT, top_k=4)
+  report = run_dual_loop_synthesis(parse_synthesis_intent(raw), repo_root=INTENT_PATH.parent.parent, top_k=4)
   assert report["status"] == "pass"
   assert report["fast_loop"]["evaluated_count"] == 4
   assert report["slow_loop"]["rejected_by_slow_loop_count"] >= 1
@@ -303,6 +303,10 @@ def test_mcp_evaluate_candidate_tool_end_to_end(tmp_path: Path):
   proj = tmp_path / "aidc-ws"
   (proj / "src").mkdir(parents=True)
   shutil.copy2(INTENT_PATH, proj / "src" / "aidc.intent.json")
+  from texsys.dependencies import lock_project
+  manifest = (INTENT_PATH.parent.parent / "texsys.toml").read_text()
+  (proj / "texsys.toml").write_text(manifest.replace("../../packages/", f"{REPO_ROOT}/packages/"))
+  lock_project(proj)
   empty_pdk = tmp_path / "empty-pdk"
   empty_pdk.mkdir()
 
@@ -360,7 +364,7 @@ def test_mcp_evaluate_candidate_tool_end_to_end(tmp_path: Path):
   assert fail_res["data"]["status"] == "fail"
   assert fail_res["data"]["unsat_core"]["conflict_count"] >= 1
 
-  # 3. Missing PDK root inside workspace -> indeterminate
+  # 3. External PDK directory may never replace this project closure.
   indet_res = _call_mcp(
     server,
     "texsys_sysda_evaluate_candidate",
@@ -370,8 +374,7 @@ def test_mcp_evaluate_candidate_tool_end_to_end(tmp_path: Path):
       "topology_spec": {"row_count": 4, "aisle_width_m": 1.8},
     },
   )
-  assert indet_res["isError"] is False
-  assert indet_res["data"]["status"] == "indeterminate"
+  assert indet_res["isError"] is True
 
   # 4. Path traversal outside MCP server root must be rejected
   esc_res = _call_mcp(

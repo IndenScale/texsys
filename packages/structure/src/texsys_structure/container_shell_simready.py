@@ -26,11 +26,15 @@ from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade, Vt
 from texsys.evidence import canonical_digest, write_json
 from texsys.formal import _load_json
 from texsys.simready_adapter import inspect_simready_usd
-from texsys_structure.occt_brep_library import BrepPartGeometry, build_part_brep, export_assembly_step
+from texsys_structure.projection_checks import merge_projection, verify_ifc_projection
+from texsys_structure.occt_brep_library import BrepPartGeometry, build_part_brep, export_assembly_step, mesh_fidelity
 from texsys_structure.shell import _ec3_ky, _iso834_protected_steel_temp
 
 STEEL_DENSITY_KG_M3 = 7850.0
 ROCKWOOL_DENSITY_KG_M3 = 100.0
+# Project FMEA target INV-STR-001 for this reference model. The original
+# 1.25 multiplier is retained in the report as a discrepancy, not a rating.
+LIFT_FACTOR = 1.5
 
 
 @dataclass(frozen=True)
@@ -137,9 +141,9 @@ def _box_mesh(origin: tuple[float, float, float], size: tuple[float, float, floa
 
 
 def _resolve_shell_geometry(spec: dict[str, Any]) -> tuple[ContainerPreset, dict[str, float]]:
-  shell_cfg = spec.get("shell") or {}
-  preset_key = str(shell_cfg.get("preset", "iso_40ft_hc"))
-  base = SHELL_PRESETS.get(preset_key, SHELL_PRESETS["iso_40ft_hc"])
+  shell_cfg = spec["shell"]
+  preset_key = shell_cfg["preset"]
+  base = SHELL_PRESETS[preset_key]
   preset = ContainerPreset(
     preset_id=preset_key,
     label=str(shell_cfg.get("label", base.label)),
@@ -708,8 +712,8 @@ def _run_pynite_container_frame(
   ):
     model.add_member(name, n1, n2, "CortenA", sec)
 
-  # Distributed gross payload along both bottom longitudinal rails (1.25x dynamic lifting factor)
-  q_rail_n_m = (gross_mass_kg * 9.81 * 1.25) / (2.0 * L)
+  # Uniform gross load shared by both rails. No sling or local attachment model.
+  q_rail_n_m = (gross_mass_kg * 9.81 * LIFT_FACTOR) / (2.0 * L)
   for mname in ("BL1", "BL2", "BR1", "BR2"):
     model.add_member_dist_load(mname, "Fz", -q_rail_n_m, -q_rail_n_m, case="Lift")
 
@@ -761,6 +765,12 @@ def _run_pynite_container_frame(
 
   return {
     "solver": "Pynite-FEModel3D",
+    "lift_basis": {
+      "factor": LIFT_FACTOR, "legacy_factor": 1.25,
+      "source": "spec/standards/invariants-registry.json#INV-STR-001",
+      "scope": "reference only: four corners, equal rail loads; rigging and local attachments not verified",
+      "rail_load_n_m": q_rail_n_m,
+    },
     "midspan_deflection_mm": defl_mm,
     "allowable_deflection_mm": allow_defl_mm,
     "corner_post_axial_kn": round(post_axial / 1000.0, 2),
@@ -786,6 +796,7 @@ def _build_ifc4x3_and_occt_clash(
   f = ifcopenshell.file(schema="IFC4X3")
   proj = ifcopenshell.api.run("root.create_entity", f, ifc_class="IfcProject", name=project_name)
   proj.GlobalId = _guid("project")
+  proj.Description = input_digest
   ifcopenshell.api.run("unit.assign_unit", f, length={"is_metric": True, "raw": "METRE"})
   ctx = ifcopenshell.api.run("context.add_context", f, context_type="Model")
   body = ifcopenshell.api.run("context.add_context", f, context_type="Model", context_identifier="Body", target_view="MODEL_VIEW", parent=ctx)
@@ -812,6 +823,7 @@ def _build_ifc4x3_and_occt_clash(
     prod = ifcopenshell.api.run("root.create_entity", f, ifc_class=ifc_cls, name=eid, predefined_type=predef)
     guid = _guid(f"part:{eid}")
     prod.GlobalId = guid
+    prod.Tag = str(part["sku"])
     if predef == "USERDEFINED":
       prod.ObjectType = str(part["role"]).upper().replace("-", "_")
     ifcopenshell.api.run("spatial.assign_container", f, products=[prod], relating_structure=storey)
@@ -971,7 +983,7 @@ def _write_simready_container_usd(
   ext_parts = [p for p in parts if p["layer"] == "external"]
   int_parts = [p for p in parts if p["layer"] != "external"]
   _write_mesh_payload(payload_dir / "external.usda", ext_parts, rep="promo_mesh", eng_valid=False, add_physics=False)
-  _write_mesh_payload(payload_dir / "internal.usda", int_parts, rep="engineering_brep", eng_valid=True, add_physics=True)
+  _write_mesh_payload(payload_dir / "internal.usda", int_parts, rep="promo_mesh", eng_valid=False, add_physics=False)
 
   # Properties sublayer (SimReady aif:core:* + aif:spec:*)
   prop_st = Usd.Stage.CreateInMemory()
@@ -1071,6 +1083,54 @@ def _write_simready_container_usd(
   return root_usd
 
 
+def _container_input_gaps(spec: dict[str, Any]) -> list[dict[str, Any]]:
+  """Do not invent a container, its occupants, extra masses or a fire rating."""
+  gaps = []
+
+  def missing(rule, target, field):
+    gaps.append({"rule": rule, "target": target, "reason": "missing-or-invalid-container-input",
+                 "field": field, "message": f"{target}: required {field} is missing or invalid."})
+
+  def number(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+  shell = spec.get("shell") if isinstance(spec.get("shell"), dict) else {}
+  fitout = spec.get("fitout") if isinstance(spec.get("fitout"), dict) else {}
+  if not isinstance(shell.get("preset"), str) or shell["preset"] not in SHELL_PRESETS:
+    missing("CNT-STRUCT-PYNITE-001", "container_frame", "shell.preset")
+  if fitout.get("profile") not in VALID_FITOUT_PROFILES:
+    missing("CNT-WEIGHT-001", "container_mass", "fitout.profile")
+  if not number(shell.get("fire_rating_hours")) or shell["fire_rating_hours"] <= 0:
+    missing("CNT-FIRE-001", "rockwool_fire_lining", "shell.fire_rating_hours")
+  for key in ("length_m", "width_m", "height_m", "floor_stack_m", "roof_stack_m", "wall_lining_m",
+              "raised_floor_m", "max_gross_weight_kg", "min_aisle_m", "stack_tiers", "cross_member_count"):
+    if key not in shell:
+      continue
+    value = shell[key]
+    if (not number(value) or value < 0 or (value == 0 and key != "raised_floor_m")
+        or (key in {"stack_tiers", "cross_member_count"} and type(value) is not int)):
+      missing("CNT-STRUCT-PYNITE-001", "container_frame", "shell." + key)
+  extras = fitout.get("extra_equipment", [])
+  if not isinstance(extras, list):
+    missing("CNT-WEIGHT-001", "container_mass", "fitout.extra_equipment")
+    return gaps
+  seen = set()
+  for i, extra in enumerate(extras):
+    identity = extra.get("id") if isinstance(extra, dict) else None
+    if not isinstance(identity, str) or not identity.strip() or identity in seen:
+      missing("CNT-OCCT-CLASH-001", f"fitout.extra_equipment[{i}]", "id")
+      continue
+    seen.add(identity)
+    if not number(extra.get("mass_kg")) or extra["mass_kg"] <= 0:
+      missing("CNT-WEIGHT-001", identity, "mass_kg")
+    for key in ("origin_m", "size_m"):
+      vector = extra.get(key)
+      if (not isinstance(vector, list) or len(vector) != 3
+          or not all(number(v) and (key == "origin_m" or v > 0) for v in vector)):
+        missing("CNT-OCCT-CLASH-001", identity, key)
+  return gaps
+
+
 def _evaluate_container_internal(project_root: Path, *, spec_file: str = "src/container.spec.json") -> tuple[dict[str, Any], ContainerPreset | None, dict[str, float], str, list[dict[str, Any]], Any | None, dict[str, float]]:
   root = project_root.expanduser().resolve()
   spec_path = root / spec_file
@@ -1091,12 +1151,13 @@ def _evaluate_container_internal(project_root: Path, *, spec_file: str = "src/co
     )
 
   spec = _load_json(spec_path.read_text(encoding="utf-8"))
+  unresolved = _container_input_gaps(spec)
+  if unresolved:
+    return ({"schema_version": 1, "status": "indeterminate", "input_digest": canonical_digest(spec),
+             "violations": [], "unresolved": unresolved}, None, {}, "", [], None, {})
   preset, interior = _resolve_shell_geometry(spec)
-  profile = str((spec.get("fitout") or {}).get("profile", "liquid_cooling_it"))
+  profile = spec["fitout"]["profile"]
   violations: list[dict[str, Any]] = []
-  unresolved: list[dict[str, Any]] = []
-  if profile not in VALID_FITOUT_PROFILES:
-    unresolved.append({"reason": "unknown-fitout-profile", "target": profile, "message": f"Unsupported fitout profile '{profile}'."})
 
   shell_parts = _build_shell_parts(preset, interior)
   fitout_parts = _build_fitout_parts(profile, preset, interior)
@@ -1113,13 +1174,13 @@ def _evaluate_container_internal(project_root: Path, *, spec_file: str = "src/co
         "predef": "USERDEFINED",
         "origin_m": [float(v) for v in extra["origin_m"]],
         "size_m": [float(v) for v in extra["size_m"]],
-        "mass_kg": float(extra.get("mass_kg", 100.0)),
+        "mass_kg": float(extra["mass_kg"]),
         "color": list(extra.get("color", [0.4, 0.5, 0.6])),
       }
     )
 
   all_parts = shell_parts + fitout_parts
-  input_digest = canonical_digest({"spec": spec, "part_count": len(all_parts)})
+  input_digest = canonical_digest({"spec": spec, "parts": all_parts, "lift_factor": LIFT_FACTOR})
 
   # 1. Gross Weight & Center-of-Gravity Balance Check
   shell_tare_kg = round(sum(p["mass_kg"] for p in shell_parts), 2)
@@ -1167,7 +1228,7 @@ def _evaluate_container_internal(project_root: Path, *, spec_file: str = "src/co
     )
 
   # 3. Pynite 3D Structural Lifting / Stacking & ISO 834 Fire Check
-  fire_hours = float((spec.get("shell") or {}).get("fire_rating_hours", 1.5))
+  fire_hours = float(spec["shell"]["fire_rating_hours"])
   pynite_res = _run_pynite_container_frame(preset, gross_mass_kg, fire_hours, violations)
 
   # 4. IFC4X3 & OCCT 3D Clash Check
@@ -1175,7 +1236,7 @@ def _evaluate_container_internal(project_root: Path, *, spec_file: str = "src/co
     str(spec.get("project_name", root.name)), all_parts, input_digest, violations
   )
 
-  status = "indeterminate" if unresolved else ("fail" if violations else "pass")
+  status = "fail" if violations else ("indeterminate" if unresolved else "pass")
   report = {
     "schema_version": 1,
     "project_name": str(spec.get("project_name", root.name)),
@@ -1234,6 +1295,14 @@ def _build_container_bom(parts: list[dict[str, Any]]) -> dict[str, Any]:
   }
 
 
+def container_ifc_basis(parts):
+  return [{key: p[key] for key in ("id", "sku", "ifc_class", "origin_m", "size_m")} for p in parts]
+
+
+def review_container_ifc(path, input_digest, schedule):
+  return verify_ifc_projection(path, input_digest, schedule, "CNT-IFC-001", "CONTAINER")
+
+
 def build_container_shell_simready(
   project_root: Path,
   *,
@@ -1241,8 +1310,6 @@ def build_container_shell_simready(
   output_dir: str = "build/container-simready",
 ) -> dict[str, Any]:
   """Build full modular Container Shell + Fit-Out SimReady OpenUSD package, IFC4X3 (EXPRESS+OCCT), BOM, and report."""
-  import ifcopenshell.validate
-
   root = project_root.expanduser().resolve()
   report, preset, interior, profile, parts, ifc_file, occt_volumes = _evaluate_container_internal(root, spec_file=spec_file)
   if report["status"] == "error" or preset is None or ifc_file is None:
@@ -1254,24 +1321,19 @@ def build_container_shell_simready(
 
   ifc_path = out_path / "container.ifc"
   ifc_file.write(str(ifc_path))
-  logger = ifcopenshell.validate.json_logger()
-  ifcopenshell.validate.validate(str(ifc_path), logger, express_rules=True)
-  express_errors = [
-    {k: (str(v) if k == "instance" else v) for k, v in stmt.items()} if isinstance(stmt, dict) else str(stmt)
-    for stmt in logger.statements
-  ]
-  ifc_val = {
-    "schema": "IFC4X3",
-    "ifc_path": str(ifc_path),
-    "entity_count": len(occt_volumes),
-    "express_valid": len(express_errors) == 0,
-    "express_errors": express_errors,
-  }
-  if not ifc_val["express_valid"]:
-    report["status"] = "fail"
-    _add_violation(report["violations"], "CNT-IFC-001", "container.ifc", f"IFC4X3 EXPRESS errors: {express_errors}")
+  ifc_val = review_container_ifc(ifc_path, report["input_digest"], container_ifc_basis(parts))
+  merge_projection(report, "ifc_validation", ifc_val)
 
-  brep_parts = [build_part_brep(p) for p in parts]
+  try:
+    brep_parts = [build_part_brep(p) for p in parts]
+    fidelity = {p.part_id: mesh_fidelity(p.mesh, float(p.shape.mass)) for p in brep_parts}
+    if len(fidelity) != len(parts) or any(v["status"] != "pass" for v in fidelity.values()):
+      raise RuntimeError("Unverified or duplicate positioned display mesh")
+  except (RuntimeError, ValueError) as error:
+    report["status"] = "error"
+    report.setdefault("unresolved", []).append({"target": "container.display", "reason": "invalid-display-tessellation",
+                                                "message": str(error)})
+    return report
   brep_by_id = {bp.part_id: bp for bp in brep_parts}
   step_path = out_path / "container.step"
   step_info = export_assembly_step(brep_parts, step_path)
@@ -1280,12 +1342,12 @@ def build_container_shell_simready(
   simready_insp = inspect_simready_usd(root_usd)
   bom = _build_container_bom(parts)
 
-  report["ifc_validation"] = ifc_val
   report["step_export"] = {
     **step_info,
     "step_path": step_path.relative_to(root).as_posix(),
   }
   report["brep_mesh_summary"] = {
+    "display_only": True, "part_fidelity": fidelity,
     "backend": "netgen-occt-7.8.1",
     "part_count": len(brep_parts),
     "total_vertices": sum(bp.mesh.vertex_count for bp in brep_parts),

@@ -68,14 +68,38 @@ class BrepPartGeometry:
 _CANONICAL_CACHE: dict[tuple[Any, ...], tuple[occ.TopoDS_Shape, TessellatedMesh]] = {}
 
 
-def _round_key(*vals: Any) -> tuple[Any, ...]:
-  out: list[Any] = []
-  for v in vals:
-    if isinstance(v, float):
-      out.append(round(v, 4))
-    else:
-      out.append(v)
-  return tuple(out)
+def _shape_key(*vals: Any) -> tuple[Any, ...]:
+  """A sub-millimetre change still invalidates the exact shape and its display mesh."""
+  return vals
+
+
+def mesh_fidelity(mesh: TessellatedMesh, solid_m3: float) -> dict[str, Any]:
+  """Count unmatched directed edges and compare the signed triangle integral with the source solid."""
+  if not math.isfinite(solid_m3) or solid_m3 <= 0.0:
+    raise ValueError("Missing positive OCCT volume")
+  if not mesh.points or not mesh.face_vertex_counts or any(n != 3 for n in mesh.face_vertex_counts):
+    raise ValueError("Expected non-empty triangle mesh")
+  points = np.asarray(mesh.points, dtype=np.float64)
+  faces = np.asarray(mesh.face_vertex_indices, dtype=np.int64).reshape((mesh.triangle_count, 3))
+  if (points.shape != (mesh.vertex_count, 3) or not np.isfinite(points).all()
+      or np.min(faces) < 0 or np.max(faces) >= len(points)):
+    raise ValueError("Invalid triangle coordinates or indices")
+  edges = np.concatenate((faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]))
+  # Each undirected edge must be used once in each direction, including component seams.
+  keys = np.sort(edges, axis=1)
+  codes = keys[:, 0] * len(points) + keys[:, 1]
+  _, groups, counts = np.unique(codes, return_inverse=True, return_counts=True)
+  balance = np.bincount(groups, weights=np.sign(edges[:, 1] - edges[:, 0]))
+  bad_edges = int(np.count_nonzero((counts != 2) | (balance != 0)))
+  corners = (points - points.mean(axis=0))[faces]
+  a, b, c = corners[:, 0], corners[:, 1], corners[:, 2]
+  degenerate = int(np.count_nonzero(np.linalg.norm(np.cross(b - a, c - a), axis=1) <= 2e-11))
+  volume = float(np.einsum("ij,ij->", a, np.cross(b, c)) / 6.0)
+  error = abs(volume - solid_m3) / solid_m3
+  return {"status": "pass" if not (bad_edges or degenerate) and error <= 0.01 else "fail",
+          "unpaired_edges": bad_edges, "degenerate_faces": degenerate, "signed_mesh_m3": volume,
+          "occt_solid_m3": solid_m3, "relative_volume_error": error, "triangle_count": len(faces),
+          "scope": "display-only", "relative_volume_limit": 0.01}
 
 
 def _fuse_all(shapes: list[occ.TopoDS_Shape]) -> occ.TopoDS_Shape:
@@ -119,9 +143,8 @@ def tessellate_shape(
       tris_list.append((valid[0], valid[1], valid[2]))
       tris_list.append((valid[0], valid[2], valid[3]))
 
-  # Filter out degenerate triangles and non-finite coordinates
-  if not np.all(np.isfinite(coords)):
-    coords = np.nan_to_num(coords, nan=0.0, posinf=0.0, neginf=0.0)
+  if not np.all(np.isfinite(coords)) or not tris_list:
+    raise RuntimeError("Invalid OCCT mesh coordinates or connectivity")
 
   tris = np.asarray(tris_list, dtype=np.int64)
   v0 = coords[tris[:, 0]]
@@ -909,143 +932,143 @@ def _build_canonical_for_part(part: dict[str, Any]) -> tuple[occ.TopoDS_Shape, T
   curv = 1.25
 
   if role == "corrugated-wall":
-    key = _round_key("corrugated-wall", dx, dy, dz)
+    key = _shape_key("corrugated-wall", dx, dy, dz)
     def builder():
       return make_corrugated_panel(dx, dy, dz, orientation="wall_x")
     maxh = max(0.8, dz * 0.6)
   elif role == "front-wall":
-    key = _round_key("front-wall", dx, dy, dz)
+    key = _shape_key("front-wall", dx, dy, dz)
     def builder():
       return make_corrugated_panel(dx, dy, dz, orientation="wall_y")
     maxh = max(0.8, dz * 0.6)
   elif role == "corrugated-roof":
-    key = _round_key("corrugated-roof", dx, dy, dz)
+    key = _shape_key("corrugated-roof", dx, dy, dz)
     def builder():
       return make_corrugated_panel(dx, dy, dz, orientation="roof")
     maxh = max(1.0, dy * 0.6)
   elif role == "corner-casting":
-    key = _round_key("corner-casting", dx, dy, dz)
+    key = _shape_key("corner-casting", dx, dy, dz)
     def builder():
       return make_iso1161_corner_casting(dx, dy, dz)
     maxh = 0.12
     curv = 1.1
   elif role == "cargo-door":
     hinge_low = pid.endswith("_L")
-    key = _round_key("cargo-door", dx, dy, dz, hinge_low)
+    key = _shape_key("cargo-door", dx, dy, dz, hinge_low)
     def builder():
       return make_cargo_door_leaf(dx, dy, dz, hinge_at_low_y=hinge_low)
     maxh = 0.65
   elif role == "escape-door":
-    key = _round_key("escape-door", dx, dy, dz)
+    key = _shape_key("escape-door", dx, dy, dz)
     def builder():
       return make_escape_door(dx, dy, dz)
     maxh = 0.55
   elif role == "rain-hood-louver":
-    key = _round_key("rain-hood-louver", dx, dy, dz)
+    key = _shape_key("rain-hood-louver", dx, dy, dz)
     def builder():
       return make_rain_hood_louver(dx, dy, dz)
     maxh = 0.35
   elif role == "dn150-flange":
-    key = _round_key("dn150-flange", dx, dy, dz)
+    key = _shape_key("dn150-flange", dx, dy, dz)
     def builder():
       return make_dn150_bolted_flange(dx, dy, dz)
     maxh = 0.12
     curv = 1.15
   elif role == "utility-interface-box":
-    key = _round_key("utility-interface-box", dx, dy, dz)
+    key = _shape_key("utility-interface-box", dx, dy, dz)
     def builder():
       return make_utility_tap_box(dx, dy, dz)
     maxh = 0.45
   elif role == "corner-post":
-    key = _round_key("corner-post", dx, dy, dz)
+    key = _shape_key("corner-post", dx, dy, dz)
     def builder():
       return make_rhs_hollow_section(dx, dy, dz, axis="z", wall_t=0.012)
     maxh = 0.8
   elif role == "bottom-side-rail":
-    key = _round_key("bottom-side-rail", dx, dy, dz)
+    key = _shape_key("bottom-side-rail", dx, dy, dz)
     def builder():
       return make_c_channel_beam(dx, dy, dz, axis="x")
     maxh = 1.2
   elif role == "top-side-rail":
-    key = _round_key("top-side-rail", dx, dy, dz)
+    key = _shape_key("top-side-rail", dx, dy, dz)
     def builder():
       return make_rhs_hollow_section(dx, dy, dz, axis="x", wall_t=0.008)
     maxh = 1.2
   elif role == "floor-cross-member":
-    key = _round_key("floor-cross-member", dx, dy, dz)
+    key = _shape_key("floor-cross-member", dx, dy, dz)
     def builder():
       return make_c_channel_beam(dx, dy, dz, axis="y")
     maxh = 0.85
   elif role == "overhead-mep-rail":
-    key = _round_key("overhead-mep-rail", dx, dy, dz)
+    key = _shape_key("overhead-mep-rail", dx, dy, dz)
     def builder():
       return make_c_channel_beam(dx, dy, dz, axis="x")
     maxh = 1.2
   elif role in ("subfloor-deck", "thermal-fire-lining", "ceiling-fire-lining", "raised-access-floor"):
-    key = _round_key("beveled-panel", dx, dy, dz)
+    key = _shape_key("beveled-panel", dx, dy, dz)
     def builder():
       return make_beveled_panel(dx, dy, dz)
     maxh = max(1.2, max(dx, dy, dz) * 0.5)
   elif role in ("liquid-cooled-rack", "air-cooled-rack", "battery-rack"):
     u_slots = 18 if role == "liquid-cooled-rack" else 42
-    key = _round_key("it-rack", dx, dy, dz, u_slots)
+    key = _shape_key("it-rack", dx, dy, dz, u_slots)
     def builder():
       return make_it_rack(dx, dy, dz, u_slots=u_slots)
     maxh = 0.65
   elif role == "rack-manifold":
-    key = _round_key("rack-manifold", dx, dy, dz)
+    key = _shape_key("rack-manifold", dx, dy, dz)
     def builder():
       return make_rack_manifold(dx, dy, dz)
     maxh = 0.30
     curv = 1.05
   elif role == "buffer-tank":
-    key = _round_key("buffer-tank", dx, dy, dz)
+    key = _shape_key("buffer-tank", dx, dy, dz)
     def builder():
       return make_buffer_tank(dx, dy, dz)
     maxh = 0.35
     curv = 1.2
   elif role == "micron-filter":
-    key = _round_key("micron-filter", dx, dy, dz)
+    key = _shape_key("micron-filter", dx, dy, dz)
     def builder():
       return make_micron_filter(dx, dy, dz)
-    maxh = 0.22
-    curv = 1.15
+    maxh = 0.04
+    curv = 4.5
   elif role == "fws-pipe":
-    key = _round_key("fws-pipe", dx, dy, dz)
+    key = _shape_key("fws-pipe", dx, dy, dz)
     def builder():
       return make_fws_pipe_assembly(dx, dy, dz)
     maxh = 0.55
     curv = 1.15
   elif role == "cable-tray":
-    key = _round_key("cable-tray", dx, dy, dz)
+    key = _shape_key("cable-tray", dx, dy, dz)
     def builder():
       return make_cable_tray_ladder(dx, dy, dz)
     maxh = 0.80
   elif role in ("shaped-busbar", "dc-busbar"):
-    key = _round_key("bent-busbar", dx, dy, dz)
+    key = _shape_key("bent-busbar", dx, dy, dz)
     def builder():
       return make_bent_copper_busbar(dx, dy, dz)
     maxh = 0.55
   elif role == "busway":
-    key = _round_key("busway", dx, dy, dz)
+    key = _shape_key("busway", dx, dy, dz)
     def builder():
       return make_overhead_busway(dx, dy, dz)
     maxh = 0.85
   elif role == "fire-suppression":
-    key = _round_key("fire-suppression", dx, dy, dz)
+    key = _shape_key("fire-suppression", dx, dy, dz)
     def builder():
       return make_fire_suppression_skid(dx, dy, dz)
     maxh = 0.30
     curv = 1.15
   elif role in ("dry-transformer", "phase-shift-transformer"):
-    key = _round_key("dry-transformer", dx, dy, dz)
+    key = _shape_key("dry-transformer", dx, dy, dz)
     def builder():
       return make_dry_transformer(dx, dy, dz)
     maxh = 0.45
     curv = 1.15
   else:
     with_pipes = role in ("cdu", "crah", "bess-chiller")
-    key = _round_key("industrial-cabinet", dx, dy, dz, with_pipes)
+    key = _shape_key("industrial-cabinet", dx, dy, dz, with_pipes)
     def builder():
       return make_industrial_cabinet(dx, dy, dz, with_pipes=with_pipes)
     maxh = 0.65
@@ -1055,7 +1078,13 @@ def _build_canonical_for_part(part: dict[str, Any]) -> tuple[occ.TopoDS_Shape, T
     return cached
 
   shape = builder()
-  mesh = tessellate_shape(shape, maxh=maxh, curvaturesafety=curv)
+  for safety in dict.fromkeys((curv, max(curv, 4.5), max(curv, 6.5))):
+    mesh = tessellate_shape(shape, maxh=maxh, curvaturesafety=safety)
+    diagnostics = mesh_fidelity(mesh, float(shape.mass))
+    if diagnostics["status"] == "pass":
+      break
+  else:
+    raise RuntimeError(f"{pid}: incomplete OCCT display tessellation: {diagnostics}")
   _CANONICAL_CACHE[key] = (shape, mesh)
   return shape, mesh
 

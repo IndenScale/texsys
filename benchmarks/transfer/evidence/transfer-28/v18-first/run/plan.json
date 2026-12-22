@@ -1,0 +1,48 @@
+{
+  "groups": {
+    "A956e6e33fe8b21fbf3e7e43d": {
+      "inputs": "sha256:535069dcdf8c773025c35d5eca1cf80d21e973ea051c5ad6372a97271b83efad",
+      "issues": [],
+      "lanes": {
+        "recording": {
+          "annual.xlsx": {
+            "bytes": 42166,
+            "original": "annual.xlsx",
+            "seal": "sha256:e56694738f05a0b3872d9392fc5759e0ae47b224c32936dee4bcda7932c6882b"
+          }
+        }
+      },
+      "projection": {},
+      "roles": {
+        "annual.xlsx": "container"
+      },
+      "source": "root",
+      "unused": []
+    }
+  },
+  "manifest": {
+    "bytes": 42166,
+    "counts": {},
+    "entries": {
+      "annual.xlsx": {
+        "bytes": 42166,
+        "seal": "sha256:e56694738f05a0b3872d9392fc5759e0ae47b224c32936dee4bcda7932c6882b"
+      }
+    },
+    "file_bound": 67108864,
+    "format": "texsys.material.partition/1",
+    "held": {},
+    "policy": "sha256:6bddc4e2efa76f6aa43743d2c2d53f23c0b2fb05e908ff065afc70b3f13d35c9",
+    "ready": [
+      "annual.xlsx"
+    ]
+  },
+  "multiple": false,
+  "views": {
+    "recording": {
+      "files": 1,
+      "groups": 1,
+      "signature": "sha256:b24dd990106318fb3ab911212fc13f9d3e7b5fa42b9520c1f0fc3cbbb338a570"
+    }
+  }
+}

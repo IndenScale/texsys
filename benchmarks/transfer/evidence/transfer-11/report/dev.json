@@ -1,0 +1,1474 @@
+{
+  "engine": "sha256:df146dd38bf57fa6464008a8dae5d81f366011e3a9fff50d9691aa420f78a5cd",
+  "format": "texsys.design.batch/1",
+  "subjects": {
+    "D010CFABB707FE1357B21": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:abfe7850cec2773d1470c4aa8d740351f379664122b0314dd6cb5ad73c21a14e"
+      },
+      "stage": "input"
+    },
+    "D0165CFB6F111D75A4923": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:fb0d742802acf9e32bf5e6e0db3419403237f0e0a650598ade8c84c8798d4b59"
+      },
+      "stage": "input"
+    },
+    "D0197906DE7B70E3F01E0": {
+      "admission": "indeterminate",
+      "blocker": "zero_length_edge",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:9b6a961867ff948b00ee0f3b7fa4dc99991e4a0a3f9f07b0daa850788e5199c0"
+      },
+      "stage": "input"
+    },
+    "D04D96110BADEF0A62EE3": {
+      "admission": "indeterminate",
+      "blocker": "no_explicit_unit",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:95c73cddeefdeaeb88494a0e4afe4e409f7ce400127774c9b638e81bc33fbdef"
+      },
+      "stage": "input"
+    },
+    "D1014AA66B2205CEDB094": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:e4a95a36030beaac9be599ed94f3f9efc5f86a8d470121faaeb99d94bde007f1"
+      },
+      "stage": "input"
+    },
+    "D10394A42FD2413DD4950": {
+      "admission": "indeterminate",
+      "blocker": "no_complete_acquisition",
+      "digest": "sha256:2ed3fdae5ffec80fea0b5e981e9e4245f44daa73ca97eecb1b2ef4219f23b32c",
+      "observation": "sha256:7e08ac1c56f32b467cae226944937a0512c95d0e6eb05572d1c0ce4d19604dc0",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:5b7eab90bce7d2256bee57ee5fe3cc51b316a2e339b714627bc4969ae2f10353"
+      },
+      "stage": "compiled"
+    },
+    "D10AC95910E5E128BBDB6": {
+      "admission": "pass",
+      "contract": "sha256:d6bac377c7079b427caf7bb78c8cd69e91e03c96ff418497f344a395199ac740",
+      "controls": 18,
+      "digest": "sha256:de6cd66b7ffb77fddd2c62dd3fbf6429b0a3e93a41140fcfdae7fca7327ed734",
+      "form": "sha256:7aac3d05a99ef7eb0467a88e018870cb90768187b1f251e6dd7b8809e344ea35",
+      "metrics": {
+        "center_additional": 12007,
+        "distinct": "sha256:198f6180b292dc85dba4a00fda92f194386d85ee0d290c7b584c4b15d0848903",
+        "images_at_best": 3,
+        "minimum_images": 3,
+        "nominal_additional": 594,
+        "optimal_ms": 2676,
+        "solver": {
+          "cost": 2676,
+          "plan": [
+            8,
+            7,
+            6
+          ]
+        },
+        "subsets": 22818,
+        "valid": 2451
+      },
+      "observation": "sha256:f2599a761c0b3cb7c7c294d54b76479946c7d89bac48ca5e3cca8957ce4c77bc",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:d0a654f620f48daabf3c04404a2ee6cebe7cd3d53a10c19687faea51bf28a171"
+      },
+      "stage": "verified",
+      "task": "d10ac95910e5e128bbdb6-survey"
+    },
+    "D14BEFF6DF20BBA3CE214": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:506662e5e63279515324020db5f870c90d7e85eb9063afbeaee29714524379cd"
+      },
+      "stage": "input"
+    },
+    "D1C03600AF8CB7B62AA68": {
+      "admission": "pass",
+      "contract": "sha256:1ccab0dccfb09f53df25b5647633d2a08c420ef54ceafe3e45f56b7df8928a5c",
+      "controls": 17,
+      "digest": "sha256:da2b15c713f398effdd2a56279f0e86a8836acb581f4278a08ebeea55fad2f18",
+      "form": "sha256:5049219d5456420c427f0adea8a8fb0c7ac1a1989e58694326ec0fe6a3ac8c28",
+      "metrics": {
+        "center_additional": 955,
+        "distinct": "sha256:e6866c2df1788e2418f990004f90bf55e7b16aff38c213a75c951de91c502401",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3724,
+        "solver": {
+          "cost": 3724,
+          "plan": [
+            4,
+            5,
+            8,
+            10,
+            9
+          ]
+        },
+        "subsets": 22818,
+        "valid": 1309
+      },
+      "observation": "sha256:7ec07d6dd0c452a9a76fa9fdffd1fd76f63fcde8035c60e20cbc4bdc1f1b1031",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:4fe14caac7a177add0c4c36dfaafda6cdc96e5c0307689fcc4208cf7775b176c"
+      },
+      "stage": "verified",
+      "task": "d1c03600af8cb7b62aa68-survey"
+    },
+    "D2AB457955EEC6E52EF4C": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a9ed376ab06b57314c56d833c650f615dbcb1f0a14b69a7171efded7ed3891df"
+      },
+      "stage": "input"
+    },
+    "D2B0EB7EACCFA85DB3C94": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:0708b43a77c2acb5616090412b32052ca609ff4e0d08c46d50662ae85405739d"
+      },
+      "stage": "input"
+    },
+    "D2B78064A3E4B31C4FC1B": {
+      "admission": "indeterminate",
+      "blocker": "no_nontrivial_exercise",
+      "digest": "sha256:7cf13d5e04343eb7a06c605c399311d3a248fdfe17b56aa2b2c81e1bde3c65b0",
+      "metrics": {
+        "center_additional": 3526,
+        "distinct": "sha256:b8b30fa3c5597af6553eb21bb8107ce6a387336d40fb5989c99f3f1872166ee8",
+        "images_at_best": 1,
+        "minimum_images": 1,
+        "nominal_additional": 1486,
+        "optimal_ms": 1420,
+        "solver": {
+          "cost": 1420,
+          "plan": [
+            7
+          ]
+        },
+        "subsets": 22818,
+        "valid": 10932
+      },
+      "observation": "sha256:f40e11c0bb109d6c4d50a75aaeeeb9cd6cd5da859b2a6ce69f07c66a65bbea76",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:014e18ea508dbdded3166d6ebf8e641e2ad0959f927edef1a76f2a13d20f0209"
+      },
+      "stage": "solved"
+    },
+    "D2C467A2FBB629D826460": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:be370c15d70cf56668736e79e5b3d35687ea6180afb607fc8b88c542531250a9"
+      },
+      "stage": "input"
+    },
+    "D2CFD8CB50E2757D6671B": {
+      "admission": "indeterminate",
+      "blocker": "nested_or_multiple_stock",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:f226da9b95c03271ac0c8abe1c3004e0d9fcc0f1af4c2a777390574f002f864d"
+      },
+      "stage": "input"
+    },
+    "D2D9B91A4B86BFF12C77A": {
+      "admission": "indeterminate",
+      "blocker": "degenerate_or_self_crossing_trace",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:6c3d85932591d60d4cead9b6f2a7bc349d81285f2f00831c10719e93f601e03c"
+      },
+      "stage": "input"
+    },
+    "D2DCC4B933A5C817A482B": {
+      "admission": "indeterminate",
+      "blocker": "unsupported_entity_HATCH",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:6800592e1e0bb8f448e49116d7cdd330dff1ff5ae5626a857925fc99aa049908"
+      },
+      "stage": "input"
+    },
+    "D31E63A4D34D065961B14": {
+      "admission": "indeterminate",
+      "blocker": "no_nontrivial_exercise",
+      "digest": "sha256:0b1baa34671c14b118a58628e0e79144f5c1080b7934cb19c6060aa5c4f3d8f7",
+      "metrics": {
+        "center_additional": 8158,
+        "distinct": "sha256:e68e933f4cf65ed7a360b01871a92b0afcd2a8b70eda284c188fdeb43be30b91",
+        "images_at_best": 1,
+        "minimum_images": 1,
+        "nominal_additional": 0,
+        "optimal_ms": 1420,
+        "solver": {
+          "cost": 1420,
+          "plan": [
+            7
+          ]
+        },
+        "subsets": 22818,
+        "valid": 9908
+      },
+      "observation": "sha256:ee7cd1e2664e7a1fc245f5690d7f02bfe5c22bbbe4fff76e9d2917d8eb3da5aa",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:8b1e3debff137fda352d1959aac7e406b7d81ea6c3f9d3cbbadcdd000bb7dbc5"
+      },
+      "stage": "solved"
+    },
+    "D346A83E8C96DF7D87515": {
+      "admission": "pass",
+      "contract": "sha256:24acfecdc340c4a874fe9420aa5a8d28282c6873771c02569d7e5e98ca4326ff",
+      "controls": 17,
+      "digest": "sha256:00430e8b58082481848fdb8d5700b8b43a27a2cc688451a22e3efa8a40bbc510",
+      "form": "sha256:809c89261f7fcc38c1d10257414f14965773fa1e764910d0ae4ba8c51a4148b6",
+      "metrics": {
+        "center_additional": 10225,
+        "distinct": "sha256:6b871d2573981a1a3f7525b67791869110bbe3ae2b8fa8db5a34877bc83ed369",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3564,
+        "solver": {
+          "cost": 3564,
+          "plan": [
+            4,
+            5,
+            8,
+            10,
+            6
+          ]
+        },
+        "subsets": 22818,
+        "valid": 2193
+      },
+      "observation": "sha256:f92be039c1829e2445bb93a77d825c02f850ae6e7a24ccdda36b10f30c074136",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:32d8c4ac49bf5ca05e0475557bc58c009ae163bd37dcade776afe0f92c0b1caf"
+      },
+      "stage": "verified",
+      "task": "d346a83e8c96df7d87515-survey"
+    },
+    "D3FBFBF6CBF3106A0CCB3": {
+      "admission": "indeterminate",
+      "blocker": "no_nontrivial_exercise",
+      "digest": "sha256:7dd229765ab9443b1e5fb4a7acf6d10772b088e7c04baaec90cf2ad893fb0682",
+      "metrics": {
+        "center_additional": 0,
+        "distinct": "sha256:68a42ff1f6a02a578d3382d3fbe63557ff89f6d35c4d8ceb267052a463c8646e",
+        "images_at_best": 1,
+        "minimum_images": 1,
+        "nominal_additional": 0,
+        "optimal_ms": 1420,
+        "solver": {
+          "cost": 1420,
+          "plan": [
+            7
+          ]
+        },
+        "subsets": 22818,
+        "valid": 12418
+      },
+      "observation": "sha256:18c74adaf7de4ae964ec3c185d96f088a257eb2b4912737b97346ae552762b0d",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:1295f7ebbe6d6644d97a17ebb1203c3e2afed2994999388059c25f3c6a0268e4"
+      },
+      "stage": "solved"
+    },
+    "D43617FA83EF0B030A050": {
+      "admission": "pass",
+      "contract": "sha256:d35fdf6f41d63a58d0aa9b13f78c7dbeeb08c98ffd77595c8efd986de4e92ff9",
+      "controls": 18,
+      "digest": "sha256:4f65ad3cf30cd621bd2475cf17df14098f448dfe810c3a7d9a6e13dff93d0ec7",
+      "form": "sha256:0f9da036efe1600c2595b0bf150a64e1fd5d6c5cf0e90e1594ea6317c424adf9",
+      "metrics": {
+        "center_additional": 1930,
+        "distinct": "sha256:8af66b1fb7e8f55abd8b83675004e3b0ff10299936df2b548aaa8a703be78cb8",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 1930,
+        "optimal_ms": 3526,
+        "solver": {
+          "cost": 3526,
+          "plan": [
+            3,
+            10,
+            11,
+            8,
+            4
+          ]
+        },
+        "subsets": 22818,
+        "valid": 3499
+      },
+      "observation": "sha256:58f7d4de502b800fe720b674804ca7ba157f0560108ba8088d9f5b2b4739ebcd",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:52938682c92979cf243975c9e34c36081aa00d1083b0903e6c0439ffa25016cc"
+      },
+      "stage": "verified",
+      "task": "d43617fa83ef0b030a050-survey"
+    },
+    "D47162F7B0E60E6838D9C": {
+      "admission": "indeterminate",
+      "blocker": "not_text_dxf",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:955460904c9d4f46a667c4f1e975c90cfd588dd2b5c8bb0db5b7f7cd71cf0f7f"
+      },
+      "stage": "input"
+    },
+    "D49643B47BA0FEB2368BC": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:e5cb33edebed21a19d8d8bf6ec180496b20f93d64e8de4739b4061828fae9913"
+      },
+      "stage": "input"
+    },
+    "D4BD6501953345F0DC014": {
+      "admission": "pass",
+      "contract": "sha256:e4bf1fbef6b1260b6ea0365dfc8deb420419ea8725c44ea8874459fc851cc710",
+      "controls": 18,
+      "digest": "sha256:be64a5319e2400a7dd7f864e159814aa9838d49cbbb19819581e341bbf4ab29c",
+      "form": "sha256:27550f472e7b51dd3dcafdae9100d13e037270ae3c56a96af7333821cb623554",
+      "metrics": {
+        "center_additional": 4322,
+        "distinct": "sha256:bc1ec498454c6b0ab94c2a3cec8c539e16a80ccf5917aa450c3bf79f1aaeac70",
+        "images_at_best": 2,
+        "minimum_images": 2,
+        "nominal_additional": 2096,
+        "optimal_ms": 2190,
+        "solver": {
+          "cost": 2190,
+          "plan": [
+            4,
+            10
+          ]
+        },
+        "subsets": 22818,
+        "valid": 11367
+      },
+      "observation": "sha256:16293773ceaee03a97a66e24f47c9d3ec4cf17e5f880a7396736fe7eaf5d3a30",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:bcf0bed8f98e158dc2c0aff3f58cfc7da7b9d3de28e5c73c1b8752ced3752c2a"
+      },
+      "stage": "verified",
+      "task": "d4bd6501953345f0dc014-survey"
+    },
+    "D5117FC1ABAB1A9CB704D": {
+      "admission": "pass",
+      "contract": "sha256:14b20ffcc6f55be07597d8353691ddcfe444b9398e907db64d371b11dcdf295c",
+      "controls": 17,
+      "digest": "sha256:0bb108cc5d596905e09b61ef50b57aeeb912bd154e6645b092c681dd8eb99974",
+      "form": "sha256:5049219d5456420c427f0adea8a8fb0c7ac1a1989e58694326ec0fe6a3ac8c28",
+      "metrics": {
+        "center_additional": 4705,
+        "distinct": "sha256:e6866c2df1788e2418f990004f90bf55e7b16aff38c213a75c951de91c502401",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3724,
+        "solver": {
+          "cost": 3724,
+          "plan": [
+            4,
+            5,
+            8,
+            10,
+            9
+          ]
+        },
+        "subsets": 22818,
+        "valid": 1309
+      },
+      "observation": "sha256:811ce9e015c2fa043f184ae51aa1a654f9b1d2737e413cbf5061c3c463dab854",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:4839a6470bde183f3e515241bffaf3cec39a4231c14725ce2781da3aca379c37"
+      },
+      "stage": "verified",
+      "task": "d5117fc1abab1a9cb704d-survey"
+    },
+    "D590FABE7FEF97E87BE8B": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:8d37f214cf375620f8caf79f3e4956412b2ca61023c4b5d65e3568f9d3a06c6a"
+      },
+      "stage": "input"
+    },
+    "D5A05D248F2F06E233DAA": {
+      "admission": "indeterminate",
+      "blocker": "unsupported_entity_HATCH",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:066fa952845fe072136b51743259daed20d37ebe166cf7552003d3493cfd18d1"
+      },
+      "stage": "input"
+    },
+    "D5AE193A89922AB1B44FE": {
+      "admission": "indeterminate",
+      "blocker": "not_text_dxf",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:0dd2320ecd2294493c1340e543e4ce672f614a2a73829cefa80be42c29cfd00a"
+      },
+      "stage": "input"
+    },
+    "D6572DA11CE6DD433AB29": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:cb85300fc0e371d65d4049a39084aabcce365257cd7a2cb2b70fd5d73800cea4"
+      },
+      "stage": "input"
+    },
+    "D65F8FE718E0E057E291B": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:c83ab991360744684765e38500761b2ebcfecf17bcb260d691134a9ff627f43c"
+      },
+      "stage": "input"
+    },
+    "D71F76556A8C0D498331B": {
+      "admission": "indeterminate",
+      "blocker": "unsupported_entity_HATCH",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:3f8fec8b7bfaba9785ccecf634b7b5fd642594dd6fb3d9137e8b6786ad3a642f"
+      },
+      "stage": "input"
+    },
+    "D77200E4704EE0E03397A": {
+      "admission": "pass",
+      "contract": "sha256:75aef764d3d95d6e9ccbc268e90ea284819c98c093c2673a16ad9f899b3b3d33",
+      "controls": 16,
+      "digest": "sha256:ec65a9ffa976d102f67a448b5439413f49432b3583cfd4be9b26e9e1fcf8226e",
+      "form": "sha256:de6a20a4a62f9a8c4d1311362ab7c798f30fb75e610c638a1118e27a3d725a41",
+      "metrics": {
+        "center_additional": 0,
+        "distinct": "sha256:c30ee4c3393cd87a0fe96fdc67dd4ad35128d8f99598509b85610a6ab7ac6b93",
+        "images_at_best": 4,
+        "minimum_images": 4,
+        "nominal_additional": 0,
+        "optimal_ms": 3507,
+        "solver": {
+          "cost": 3507,
+          "plan": [
+            9,
+            11,
+            5,
+            0
+          ]
+        },
+        "subsets": 22818,
+        "valid": 3975
+      },
+      "observation": "sha256:7be58c3799455954f31f1c46293508f745ea19ef471d4d95465e4b0a111dd409",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:28b9a43fb60f3c3742f691d9559157845d5c3ce5dcbc03eb4289fc9664d92f5e"
+      },
+      "stage": "verified",
+      "task": "d77200e4704ee0e03397a-survey"
+    },
+    "D77CAD6C66A65ADBC4B16": {
+      "admission": "pass",
+      "contract": "sha256:fa565c4a0c810e30adb2cda251ebefbd5b272e75692629fd8deeae7627a762f9",
+      "controls": 16,
+      "digest": "sha256:40179a1986d7197aa8ebe85184a12abd1313cb8973d12e5b76188e9f55abc1fb",
+      "form": "sha256:8ec5c1848e2189e93d70337d4b2f7a616edcaac3a6f7f01f6750899845c83e18",
+      "metrics": {
+        "center_additional": 0,
+        "distinct": "sha256:ff7a887127d0d41d29a04d61937c210488b795a848aff5ccaed8844aa1ab367a",
+        "images_at_best": 6,
+        "minimum_images": 6,
+        "nominal_additional": 0,
+        "optimal_ms": 4239,
+        "solver": {
+          "cost": 4239,
+          "plan": [
+            0,
+            4,
+            5,
+            11,
+            10,
+            9
+          ]
+        },
+        "subsets": 22818,
+        "valid": 1037
+      },
+      "observation": "sha256:d753b793a073e049bb8cfcf9cbcb7733a4a513eba3ec60616109d6f78227d0fe",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:526dc0ca50c4a76f4b8153903e6f4534d3427d412444b952101e5ca530599268"
+      },
+      "stage": "verified",
+      "task": "d77cad6c66a65adbc4b16-survey"
+    },
+    "D78BCF56A3B611F2C6CF5": {
+      "admission": "indeterminate",
+      "blocker": "degenerate_or_self_crossing_trace",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:685c8253a5de85f6f9d311c3eb7d501215d48f61e156c97447a2474fa32544b1"
+      },
+      "stage": "input"
+    },
+    "D80F1ED5DE3BCEEE957F7": {
+      "admission": "pass",
+      "contract": "sha256:37418a41ddcdb700c2827f7268c167b6540573ddab60b21a34192d0563e40997",
+      "controls": 17,
+      "digest": "sha256:c71a777482b041b7bcd129455e73751b72d195e6a7a7206a302e2b60097e7372",
+      "form": "sha256:88c763e7dd3cc773669b9a55e73087687ef8526e5227a6571d15d31d379e9fd6",
+      "metrics": {
+        "center_additional": 3386,
+        "distinct": "sha256:9ef1281a2f09d64af2d10887faa1e503da5c58294da462817d396b1b4b05816c",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3686,
+        "solver": {
+          "cost": 3686,
+          "plan": [
+            4,
+            5,
+            10,
+            9,
+            6
+          ]
+        },
+        "subsets": 22818,
+        "valid": 1309
+      },
+      "observation": "sha256:eac9013634737a5f8e7697f3641c3ec7709b6322fca6bddf53237d46305c9ada",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a4d425634981cbd8cdacfa019dbae6a22e90a9a0a525d09db7044192e82f4da3"
+      },
+      "stage": "verified",
+      "task": "d80f1ed5de3bceee957f7-survey"
+    },
+    "D816A727F5FC08BE0C48B": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:3f41bfc67202db358f2602176e0e5a3aefd62872328dd3156f111d16c3e40a00"
+      },
+      "stage": "input"
+    },
+    "D83FFA2EF4E46ABE4130E": {
+      "admission": "indeterminate",
+      "blocker": "no_nontrivial_exercise",
+      "digest": "sha256:663991d21c64ce8be9cab6d9bb0d65d5c3a84dba8e97489ffd5cb1b1ea531a48",
+      "metrics": {
+        "center_additional": 0,
+        "distinct": "sha256:d8e46a9ea6a3ec9e7af46637db35d3e7e5cc35abd7310c21f97df43f670c0230",
+        "images_at_best": 1,
+        "minimum_images": 1,
+        "nominal_additional": 0,
+        "optimal_ms": 1420,
+        "solver": {
+          "cost": 1420,
+          "plan": [
+            7
+          ]
+        },
+        "subsets": 22818,
+        "valid": 20984
+      },
+      "observation": "sha256:f8319bc62045fc53fe6227a17aa33e27dfea2de2e4bf8325850c92d0b05fe28a",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:7f337bdad89e549ef3fbea0c5438fc4fd572ae51499d64b7862fe30093dd2bc2"
+      },
+      "stage": "solved"
+    },
+    "D8752D6AAC738D5906E4B": {
+      "admission": "pass",
+      "contract": "sha256:d1d20993591c3f3d660d446d9cb4812c8e94d1a6fbc5422383e0fb1010e6c36d",
+      "controls": 17,
+      "digest": "sha256:92f7cdedc66a30d9746f38263c080fea5c22f47e9f6619e93f61ce1cdbedf99f",
+      "form": "sha256:904c05ced5f26ce1f36892bffb93e18e7c3ff9a5f92229cfff74e54a9cf9da7f",
+      "metrics": {
+        "center_additional": 1229,
+        "distinct": "sha256:7eb342fb4cdd69d1188a8c68a190ca3082cb5e71e13b4c511583879febb9ba40",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3543,
+        "solver": {
+          "cost": 3543,
+          "plan": [
+            6,
+            10,
+            8,
+            5,
+            0
+          ]
+        },
+        "subsets": 22818,
+        "valid": 5120
+      },
+      "observation": "sha256:5423e3bd25df3a27ee9c2158f4e3946550c3eaf00169b17fb00cbfc84cbd24f5",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:9df6c8db6218eb2e31beec53e4d32498d0850b40e08d2aca9b61e9e184d0c29b"
+      },
+      "stage": "verified",
+      "task": "d8752d6aac738d5906e4b-survey"
+    },
+    "D876B5D95C235EE72ED7C": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:e902197df90755eb6b289af962dcb25f8c1c0ab21617465358e82a920617eeb6"
+      },
+      "stage": "input"
+    },
+    "D88EC306E33A7C4DA2DE7": {
+      "admission": "indeterminate",
+      "blocker": "no_explicit_unit",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:f5b83715884e0207df3fb1898ebf9db923d65f6160d6e8400bb2e7be8d3b8a20"
+      },
+      "stage": "input"
+    },
+    "D8AEAABE02FD355352F29": {
+      "admission": "pass",
+      "contract": "sha256:7088972e5fbb619fa4c3ae7788ddd25c749724aade7f203699ffdaeae56fb4f6",
+      "controls": 18,
+      "digest": "sha256:8662eb4275ae606c7cf110e935fa521c5d18998458da7042b321e418304afba4",
+      "form": "sha256:da9fb69fd0b03c4123f6b2d4779a20fd45aca8ecc96cd1597f97e9c935d39e85",
+      "metrics": {
+        "center_additional": 373,
+        "distinct": "sha256:c59a74c948902d6766437d7532201b3e76e8cfbe77f1a1cedf28017b9ebe2f79",
+        "images_at_best": 6,
+        "minimum_images": 6,
+        "nominal_additional": 373,
+        "optimal_ms": 4393,
+        "solver": {
+          "cost": 4393,
+          "plan": [
+            6,
+            9,
+            11,
+            2,
+            1,
+            0
+          ]
+        },
+        "subsets": 22818,
+        "valid": 362
+      },
+      "observation": "sha256:f6dc36514aa5ec0f0908951ceb5f406d41457ece50938d1bd4289dbcb43cdde8",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:1cc042efbdfc0efe06fb1ab0b75e1b9fb0083193c454a68968e488c3a99ddb82"
+      },
+      "stage": "verified",
+      "task": "d8aeaabe02fd355352f29-survey"
+    },
+    "D8C6B693630267DF81AD8": {
+      "admission": "indeterminate",
+      "blocker": "no_complete_acquisition",
+      "digest": "sha256:f4bb9508d99d0fd2226d5df142238d8791a6c3ac39ef0f54e52cd46a44e940ea",
+      "observation": "sha256:548a63f25f8995f6e76433e2639775bdfc881d825f5fe910a7a2da7a742ed559",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:f158ea128be7cd1902bba8e0aa7c5bbd1bce26c8e96b8aadef9f677128633e27"
+      },
+      "stage": "compiled"
+    },
+    "D8EE26D93893B772965EA": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:65f5472454e7d637c637bebc1e24aa53c9651378cf5f26807a41f55426f2ed40"
+      },
+      "stage": "input"
+    },
+    "D8FC634EA67C4780C7767": {
+      "admission": "indeterminate",
+      "blocker": "zero_length_edge",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:d5805dd32725193f78881acc03a6c685d61b874c60a5eb5ff308a2493a78a550"
+      },
+      "stage": "input"
+    },
+    "D903BD7794C0F404B4981": {
+      "admission": "indeterminate",
+      "blocker": "nested_or_multiple_stock",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:636ef18011fde77b843a54dad546bfa504412daadcea790d68cb9e2e6b9e4f4e"
+      },
+      "stage": "input"
+    },
+    "D9AD3C5C33488A0D03A3E": {
+      "admission": "indeterminate",
+      "blocker": "unsupported_entity_HATCH",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:3bd04fa2be70c2ce40c9696b616816bc00b4a5cdede6a1527ceb7ac01f5e9265"
+      },
+      "stage": "input"
+    },
+    "D9D1410D11FE27165C4B7": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:8d53a88787fa2571b5173ef9a0bd7c31dbaaf192a48322d58f49e776517144e9"
+      },
+      "stage": "input"
+    },
+    "DA0F606B7888DDDAE6DCD": {
+      "admission": "indeterminate",
+      "blocker": "no_nontrivial_exercise",
+      "digest": "sha256:657541a2160852b0b002a50e66afa8e03725a22d9cc0098e8a456efbfc3235a3",
+      "metrics": {
+        "center_additional": 0,
+        "distinct": "sha256:d8e46a9ea6a3ec9e7af46637db35d3e7e5cc35abd7310c21f97df43f670c0230",
+        "images_at_best": 1,
+        "minimum_images": 1,
+        "nominal_additional": 0,
+        "optimal_ms": 1420,
+        "solver": {
+          "cost": 1420,
+          "plan": [
+            7
+          ]
+        },
+        "subsets": 22818,
+        "valid": 20984
+      },
+      "observation": "sha256:4659f44f177ae19270da35a910e61df6a52acf0c5a16860657ddb6604c2993a3",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:72f45d59e73a7d6a6ae0ae50c218d29e6b9bfcde30ad0ef0d43c0e9f902fab8c"
+      },
+      "stage": "solved"
+    },
+    "DA1E5B932651D7332D84F": {
+      "admission": "pass",
+      "contract": "sha256:e218288984d85e042b5f4d2f98efeb6ebb1b65c3d24816bd825174a683dfc674",
+      "controls": 17,
+      "digest": "sha256:53cc380ccc38490aa1382a5cae67df0492af3082cb2fe94aeedafc0e7cb7a537",
+      "form": "sha256:267de4e8c872a732ebec28bf14955594aa5bc0fa9299369cf3287c9ac4a19675",
+      "metrics": {
+        "center_additional": 365,
+        "distinct": "sha256:1d453e49dbfb2a2a5a56023eb7dcee7db1de6a05c50bbc9b78a9c9955ee46091",
+        "images_at_best": 6,
+        "minimum_images": 6,
+        "nominal_additional": 0,
+        "optimal_ms": 4264,
+        "solver": {
+          "cost": 4264,
+          "plan": [
+            3,
+            9,
+            10,
+            11,
+            5,
+            4
+          ]
+        },
+        "subsets": 22818,
+        "valid": 214
+      },
+      "observation": "sha256:318700f31d91431589779d9b92da9dea851b1e148cb5203465b4070bc0c778f3",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:1e22f06eca1fb5688ba28e870e392c4996529449be7adb0d27bc2a86ad6a5890"
+      },
+      "stage": "verified",
+      "task": "da1e5b932651d7332d84f-survey"
+    },
+    "DA52C538439FBE0CA7E27": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:6eda0954b513654b604c4767d99874d7af4bbf490dc017da57e5eeaf0cfdb4de"
+      },
+      "stage": "input"
+    },
+    "DAA9D15B69D249B2D1E78": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:1e88789a40e04db92b57ae13415a405d4fae461b31ad4f4db7986a4e77d32642"
+      },
+      "stage": "input"
+    },
+    "DAC84114C0895F5288843": {
+      "admission": "pass",
+      "contract": "sha256:94a674a00674675ce03a0a3856007f1d077d131243e7406d2f1c452dcdd31986",
+      "controls": 17,
+      "digest": "sha256:4d1f652f69cad7d29356602c677f6d6b7a9aa6c6e6b1602eefdb8417b382c7a3",
+      "form": "sha256:2dcbe55c4a592ee9c4ae91ac708f66f8bb49a1dd58e013bd681f5ee805a114ef",
+      "metrics": {
+        "center_additional": 554,
+        "distinct": "sha256:7b68f648dedf9d5e403712b3a71aa3dbabc687497d720d26d8ab9a8dc6de6951",
+        "images_at_best": 6,
+        "minimum_images": 6,
+        "nominal_additional": 0,
+        "optimal_ms": 4264,
+        "solver": {
+          "cost": 4264,
+          "plan": [
+            3,
+            9,
+            10,
+            11,
+            5,
+            4
+          ]
+        },
+        "subsets": 22818,
+        "valid": 214
+      },
+      "observation": "sha256:c2ddb4d2db5606a8206e2bd6bf80726cc6a1860c0438167bc5b89f0c3b17c389",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:62211223a43455a238e31f5e47cc63fa3738fd314887629e554fac12535852c0"
+      },
+      "stage": "verified",
+      "task": "dac84114c0895f5288843-survey"
+    },
+    "DB4449CBA6227B19930B6": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:7c3687e8704237cc86d705c5e89e7fb8ab42630992f9d679b1ea05ae4d23be2d"
+      },
+      "stage": "input"
+    },
+    "DB62AEB5F2C2E1E54C01C": {
+      "admission": "indeterminate",
+      "blocker": "unclosed_or_unused_edge",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a33456b86b9a6d5ba5663e8485cf4ea1e2910013988123135822fd0ea990fce7"
+      },
+      "stage": "input"
+    },
+    "DBA26FEF9800786E0A61E": {
+      "admission": "pass",
+      "contract": "sha256:32a6cfab39420b54211dd75f4931279a66f6741d6ec03eecdf815188eabf4fe9",
+      "controls": 17,
+      "digest": "sha256:4fd9b8635d1fd3dab16e6d692c07ebdb51071fe5621cd247cc0f7b48abcd8d10",
+      "form": "sha256:809c89261f7fcc38c1d10257414f14965773fa1e764910d0ae4ba8c51a4148b6",
+      "metrics": {
+        "center_additional": 6382,
+        "distinct": "sha256:6b871d2573981a1a3f7525b67791869110bbe3ae2b8fa8db5a34877bc83ed369",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3564,
+        "solver": {
+          "cost": 3564,
+          "plan": [
+            4,
+            5,
+            8,
+            10,
+            6
+          ]
+        },
+        "subsets": 22818,
+        "valid": 2193
+      },
+      "observation": "sha256:7bdf39bb1aa357304330c9bcbd5bf43bd94fcafe92014cbb1c448e6ad6797abf",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:49f75f2589a025e5c4b45b75d60a0f730ac0711bae44e370473ddc78ead5fc34"
+      },
+      "stage": "verified",
+      "task": "dba26fef9800786e0a61e-survey"
+    },
+    "DBA3A081903FE94687E7A": {
+      "admission": "pass",
+      "contract": "sha256:fadec5425aabc4b62aa3f6095b5fe0e22dbc791aa39bb41be63a7917f6d1364c",
+      "controls": 17,
+      "digest": "sha256:d22480e1401dc9dd47742cd682703d49caf815bd312af3da3c219a624814d86b",
+      "form": "sha256:5049219d5456420c427f0adea8a8fb0c7ac1a1989e58694326ec0fe6a3ac8c28",
+      "metrics": {
+        "center_additional": 1993,
+        "distinct": "sha256:e6866c2df1788e2418f990004f90bf55e7b16aff38c213a75c951de91c502401",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3724,
+        "solver": {
+          "cost": 3724,
+          "plan": [
+            4,
+            5,
+            8,
+            10,
+            9
+          ]
+        },
+        "subsets": 22818,
+        "valid": 1309
+      },
+      "observation": "sha256:68eed38d7ea75b301316a4eb9edd94c4d4bb9165c5ae9f0e33e2a690b36364fd",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:b0b233712fd3b760f9f3ef76d5df144bdfe20b4438a65a1c9d74d510535d7ef6"
+      },
+      "stage": "verified",
+      "task": "dba3a081903fe94687e7a-survey"
+    },
+    "DBBD3B01EB3DCA50DA0F9": {
+      "admission": "pass",
+      "contract": "sha256:7f7fbbc27b1ecf60277b7688e8dd156bff0d140126ae9bcf6073d70b63228b61",
+      "controls": 17,
+      "digest": "sha256:3a29ebad98548ae30b747f6d1156b9aeac4baf5381ea426eea3cf788868dfbb2",
+      "form": "sha256:52f7da09aebd9d5f42a4e7f8b5473a2bae46610e07a1c0c151ea2c15067d36e9",
+      "metrics": {
+        "center_additional": 812,
+        "distinct": "sha256:1b35493f25c72a2025cac59319b6ca93c8b437a0dfdba2b2d7a9ef36122b3006",
+        "images_at_best": 6,
+        "minimum_images": 6,
+        "nominal_additional": 0,
+        "optimal_ms": 4264,
+        "solver": {
+          "cost": 4264,
+          "plan": [
+            4,
+            5,
+            11,
+            10,
+            9,
+            3
+          ]
+        },
+        "subsets": 22818,
+        "valid": 142
+      },
+      "observation": "sha256:71c9fbbb4f7b005634bc6f7b1a5528cff9e5f0a0010ad6507b03f1684e730f0e",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:38df65a04be4e527da400bb374011410cfe885fe15703b393b4df6fc93718e7d"
+      },
+      "stage": "verified",
+      "task": "dbbd3b01eb3dca50da0f9-survey"
+    },
+    "DC055F2915807318B1B95": {
+      "admission": "indeterminate",
+      "blocker": "unsupported_entity_HATCH",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:578386eb964c68f8b84c7a05b70d3d4a6cc138e6dc2c4a2966777ec39b87aa0b"
+      },
+      "stage": "input"
+    },
+    "DC10250F670EEDAF61FFB": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:3433c9fb59dbd8619d810da906b3a79c76c5927c04901b66be5092295c159e86"
+      },
+      "stage": "input"
+    },
+    "DC2BC543D121A8F285B5B": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:91ff544c2f941e414e4b98d686c5ae8e71bc64d3cc3b6048c7eaef258349dfb3"
+      },
+      "stage": "input"
+    },
+    "DC2CAD3A5B01A531B013B": {
+      "admission": "indeterminate",
+      "blocker": "nested_or_multiple_stock",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:1980a91311524f9ebde85d98c5bc1a183ec45e28b25e6170c5a3c116d6f0fdc3"
+      },
+      "stage": "input"
+    },
+    "DC87B2B6526E54681DB8C": {
+      "admission": "indeterminate",
+      "blocker": "no_explicit_unit",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:fb492302d5b89be2fef857920efa012cc886da370ada343116f20f87a4a36230"
+      },
+      "stage": "input"
+    },
+    "DD14406225123EDB70068": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:08c40da78205468975726e58baf2b0483a424f5729b9252b6bd4f9d47a163eec"
+      },
+      "stage": "input"
+    },
+    "DD1A734CBCAFFA3B80D81": {
+      "admission": "indeterminate",
+      "blocker": "unsupported_entity_HATCH",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:6a93e3f68dd7d9a34130c5ff47605f9fd925dfc56b2db4df1920f74aa4b0500b"
+      },
+      "stage": "input"
+    },
+    "DD9347800D07F79778501": {
+      "admission": "pass",
+      "contract": "sha256:523f026ae29c988dd95a0e1a25d8a965aaa861ff3738244bdc0dfab8a156b83c",
+      "controls": 17,
+      "digest": "sha256:471676c30aefc30463a70ad276a39e43b1dd5a701f57387f41dac6d2946b9c5b",
+      "form": "sha256:88c763e7dd3cc773669b9a55e73087687ef8526e5227a6571d15d31d379e9fd6",
+      "metrics": {
+        "center_additional": 3939,
+        "distinct": "sha256:9ef1281a2f09d64af2d10887faa1e503da5c58294da462817d396b1b4b05816c",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3686,
+        "solver": {
+          "cost": 3686,
+          "plan": [
+            4,
+            5,
+            10,
+            9,
+            6
+          ]
+        },
+        "subsets": 22818,
+        "valid": 1309
+      },
+      "observation": "sha256:c4682b4753dcb768cb396ef6c6089e49c44018f2195c9ebbb3e2e2d336841dd0",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:d3159df2b356b1c92ba43f3e2309d270429aaf60d7fec72815539f6fcf7930b3"
+      },
+      "stage": "verified",
+      "task": "dd9347800d07f79778501-survey"
+    },
+    "DDAF33E67C70E34BA732F": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:7028cf23568c82cf46acb653cb98ff9316fefdbfb22f7ee847896b256a6a4b73"
+      },
+      "stage": "input"
+    },
+    "DDAFD4E16A6CDAE4DB6C0": {
+      "admission": "indeterminate",
+      "blocker": "unsupported_entity_HATCH",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:4be8c815d039b8857f0426d50315c38c2718ee5569417eb3d4d79c8e29fb619a"
+      },
+      "stage": "input"
+    },
+    "DE33B6699EE44EC26E4D3": {
+      "admission": "pass",
+      "contract": "sha256:cbfe83c5870eb20fe4d400b9e2b882a953a020b0a7acb9d97ab2e3efc80b226f",
+      "controls": 17,
+      "digest": "sha256:12b22ba79093eae4ae46c8dc1cd5a9200243f403bc81c7ae12dd440f0db8a199",
+      "form": "sha256:52f7da09aebd9d5f42a4e7f8b5473a2bae46610e07a1c0c151ea2c15067d36e9",
+      "metrics": {
+        "center_additional": 812,
+        "distinct": "sha256:1b35493f25c72a2025cac59319b6ca93c8b437a0dfdba2b2d7a9ef36122b3006",
+        "images_at_best": 6,
+        "minimum_images": 6,
+        "nominal_additional": 0,
+        "optimal_ms": 4264,
+        "solver": {
+          "cost": 4264,
+          "plan": [
+            4,
+            5,
+            11,
+            10,
+            9,
+            3
+          ]
+        },
+        "subsets": 22818,
+        "valid": 142
+      },
+      "observation": "sha256:bbc9489ae7c550842c156bf6d7e1679560e36b60a2753e2c758af6f56fd5a42b",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:5b2320ed319ab859839a52f52b57be92b4fba7b99ea290e4ff25a8d0919d27fb"
+      },
+      "stage": "verified",
+      "task": "de33b6699ee44ec26e4d3-survey"
+    },
+    "DF07FD3435CD9CE792818": {
+      "admission": "pass",
+      "contract": "sha256:44b019f99a1d6e0383a40a136b2b7178888f421ecde2fdbd2dd06a2f3133077a",
+      "controls": 17,
+      "digest": "sha256:d7c431a7af0119199760e0c6ccd12420ad181813253466c3108a5bec0edd8802",
+      "form": "sha256:66aee6f87b62bf13d539bd4b61e3a32cb725534275eda355dd1301f99834294b",
+      "metrics": {
+        "center_additional": 588,
+        "distinct": "sha256:946ae13d29e2661b08158c26e574f42a695975697d1cf46bd80c0667c9e59588",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 0,
+        "optimal_ms": 3564,
+        "solver": {
+          "cost": 3564,
+          "plan": [
+            4,
+            5,
+            8,
+            10,
+            6
+          ]
+        },
+        "subsets": 22818,
+        "valid": 1676
+      },
+      "observation": "sha256:664d18c11fd3e9caa0a3fbb3d50baae7540fa36ed26300c5db32f2ad653816e0",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:4d057f1dc73b6c760f97035ccc1fffddc676493c67e0463fc61111aefdc1b3f6"
+      },
+      "stage": "verified",
+      "task": "df07fd3435cd9ce792818-survey"
+    },
+    "DF71598F63113C31CECCB": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:e34c2557ec8d15383854fdbaf162cddacc2130cc289bcaa743029fb1caa5e92a"
+      },
+      "stage": "input"
+    },
+    "DF819103B25793EC8A800": {
+      "admission": "pass",
+      "contract": "sha256:3387a27bdddf7621244c0a64fd059d72a2cf7da7b3de08ca12f5fd88cf0d10b7",
+      "controls": 18,
+      "digest": "sha256:79fd2cf9eda90799e1c5d924679eec8ff127907cb5c8841a83474e257e4c5f4d",
+      "form": "sha256:e20566c255b4ea037e56be4920c1101e59aa5218f2cd27fd751aa28442e21240",
+      "metrics": {
+        "center_additional": 227,
+        "distinct": "sha256:6e130f1b08c5688fc5b02b1bf16f4ab2575995c110016e720382b8acdaaadb1f",
+        "images_at_best": 5,
+        "minimum_images": 5,
+        "nominal_additional": 227,
+        "optimal_ms": 3873,
+        "solver": {
+          "cost": 3873,
+          "plan": [
+            0,
+            5,
+            11,
+            10,
+            9
+          ]
+        },
+        "subsets": 22818,
+        "valid": 2089
+      },
+      "observation": "sha256:b445525e38ec3839eb945bdf1f2c31ff689b069f314525eaef70306a9cccdce3",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:d33beb9c936d6b710f4164f6bd356b5bc9081dca00a4ee2fa919e968eb882fdf"
+      },
+      "stage": "verified",
+      "task": "df819103b25793ec8a800-survey"
+    },
+    "DF844996A00228EB48A4A": {
+      "admission": "pass",
+      "contract": "sha256:c16a284696f32f1dd7316b5f9ad8f58681299f483a9a05ff699b4dc8ca4b6975",
+      "controls": 17,
+      "digest": "sha256:a79a46c217afdbc03940518296059bd58941872a93f439d745ddb6af1e185992",
+      "form": "sha256:8eca1f1c57b61aed8b6a61d4a3bd5caa9abce5eb7af781b10979f0686e59cf24",
+      "metrics": {
+        "center_additional": 687,
+        "distinct": "sha256:dc1f6ac1140a77eb02f8f46a68472769cea4fb43eb3ba84102aaec3e3ebf70d4",
+        "images_at_best": 6,
+        "minimum_images": 6,
+        "nominal_additional": 0,
+        "optimal_ms": 4239,
+        "solver": {
+          "cost": 4239,
+          "plan": [
+            0,
+            4,
+            5,
+            11,
+            10,
+            9
+          ]
+        },
+        "subsets": 22818,
+        "valid": 214
+      },
+      "observation": "sha256:915164f5f259244d80c2638ec6830eafbbaaaa844bac599c214d4a1d1df944d5",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:c95a3ae5ec22c54758b9cd7fe9a7ea86c781753bc866effa5724134fa2f88c30"
+      },
+      "stage": "verified",
+      "task": "df844996a00228eb48a4a-survey"
+    },
+    "DFE1D28945BBE4C081A57": {
+      "admission": "indeterminate",
+      "blocker": "outside_flat_stock_size",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:2fa9d6347a109eda191506f434d4cedaa77e8bd9257745c3c9efcd4014f147fa"
+      },
+      "stage": "input"
+    }
+  },
+  "tasks": {
+    "d10ac95910e5e128bbdb6-survey": {
+      "contract": "sha256:d6bac377c7079b427caf7bb78c8cd69e91e03c96ff418497f344a395199ac740",
+      "form": "sha256:7aac3d05a99ef7eb0467a88e018870cb90768187b1f251e6dd7b8809e344ea35",
+      "representative": "d10ac95910e5e128bbdb6-survey",
+      "source": "D10AC95910E5E128BBDB6"
+    },
+    "d1c03600af8cb7b62aa68-survey": {
+      "contract": "sha256:1ccab0dccfb09f53df25b5647633d2a08c420ef54ceafe3e45f56b7df8928a5c",
+      "form": "sha256:5049219d5456420c427f0adea8a8fb0c7ac1a1989e58694326ec0fe6a3ac8c28",
+      "representative": "d1c03600af8cb7b62aa68-survey",
+      "source": "D1C03600AF8CB7B62AA68"
+    },
+    "d346a83e8c96df7d87515-survey": {
+      "contract": "sha256:24acfecdc340c4a874fe9420aa5a8d28282c6873771c02569d7e5e98ca4326ff",
+      "form": "sha256:809c89261f7fcc38c1d10257414f14965773fa1e764910d0ae4ba8c51a4148b6",
+      "representative": "d346a83e8c96df7d87515-survey",
+      "source": "D346A83E8C96DF7D87515"
+    },
+    "d43617fa83ef0b030a050-survey": {
+      "contract": "sha256:d35fdf6f41d63a58d0aa9b13f78c7dbeeb08c98ffd77595c8efd986de4e92ff9",
+      "form": "sha256:0f9da036efe1600c2595b0bf150a64e1fd5d6c5cf0e90e1594ea6317c424adf9",
+      "representative": "d43617fa83ef0b030a050-survey",
+      "source": "D43617FA83EF0B030A050"
+    },
+    "d4bd6501953345f0dc014-survey": {
+      "contract": "sha256:e4bf1fbef6b1260b6ea0365dfc8deb420419ea8725c44ea8874459fc851cc710",
+      "form": "sha256:27550f472e7b51dd3dcafdae9100d13e037270ae3c56a96af7333821cb623554",
+      "representative": "d4bd6501953345f0dc014-survey",
+      "source": "D4BD6501953345F0DC014"
+    },
+    "d5117fc1abab1a9cb704d-survey": {
+      "contract": "sha256:14b20ffcc6f55be07597d8353691ddcfe444b9398e907db64d371b11dcdf295c",
+      "form": "sha256:5049219d5456420c427f0adea8a8fb0c7ac1a1989e58694326ec0fe6a3ac8c28",
+      "representative": "d1c03600af8cb7b62aa68-survey",
+      "source": "D5117FC1ABAB1A9CB704D"
+    },
+    "d77200e4704ee0e03397a-survey": {
+      "contract": "sha256:75aef764d3d95d6e9ccbc268e90ea284819c98c093c2673a16ad9f899b3b3d33",
+      "form": "sha256:de6a20a4a62f9a8c4d1311362ab7c798f30fb75e610c638a1118e27a3d725a41",
+      "representative": "d77200e4704ee0e03397a-survey",
+      "source": "D77200E4704EE0E03397A"
+    },
+    "d77cad6c66a65adbc4b16-survey": {
+      "contract": "sha256:fa565c4a0c810e30adb2cda251ebefbd5b272e75692629fd8deeae7627a762f9",
+      "form": "sha256:8ec5c1848e2189e93d70337d4b2f7a616edcaac3a6f7f01f6750899845c83e18",
+      "representative": "d77cad6c66a65adbc4b16-survey",
+      "source": "D77CAD6C66A65ADBC4B16"
+    },
+    "d80f1ed5de3bceee957f7-survey": {
+      "contract": "sha256:37418a41ddcdb700c2827f7268c167b6540573ddab60b21a34192d0563e40997",
+      "form": "sha256:88c763e7dd3cc773669b9a55e73087687ef8526e5227a6571d15d31d379e9fd6",
+      "representative": "d80f1ed5de3bceee957f7-survey",
+      "source": "D80F1ED5DE3BCEEE957F7"
+    },
+    "d8752d6aac738d5906e4b-survey": {
+      "contract": "sha256:d1d20993591c3f3d660d446d9cb4812c8e94d1a6fbc5422383e0fb1010e6c36d",
+      "form": "sha256:904c05ced5f26ce1f36892bffb93e18e7c3ff9a5f92229cfff74e54a9cf9da7f",
+      "representative": "d8752d6aac738d5906e4b-survey",
+      "source": "D8752D6AAC738D5906E4B"
+    },
+    "d8aeaabe02fd355352f29-survey": {
+      "contract": "sha256:7088972e5fbb619fa4c3ae7788ddd25c749724aade7f203699ffdaeae56fb4f6",
+      "form": "sha256:da9fb69fd0b03c4123f6b2d4779a20fd45aca8ecc96cd1597f97e9c935d39e85",
+      "representative": "d8aeaabe02fd355352f29-survey",
+      "source": "D8AEAABE02FD355352F29"
+    },
+    "da1e5b932651d7332d84f-survey": {
+      "contract": "sha256:e218288984d85e042b5f4d2f98efeb6ebb1b65c3d24816bd825174a683dfc674",
+      "form": "sha256:267de4e8c872a732ebec28bf14955594aa5bc0fa9299369cf3287c9ac4a19675",
+      "representative": "da1e5b932651d7332d84f-survey",
+      "source": "DA1E5B932651D7332D84F"
+    },
+    "dac84114c0895f5288843-survey": {
+      "contract": "sha256:94a674a00674675ce03a0a3856007f1d077d131243e7406d2f1c452dcdd31986",
+      "form": "sha256:2dcbe55c4a592ee9c4ae91ac708f66f8bb49a1dd58e013bd681f5ee805a114ef",
+      "representative": "dac84114c0895f5288843-survey",
+      "source": "DAC84114C0895F5288843"
+    },
+    "dba26fef9800786e0a61e-survey": {
+      "contract": "sha256:32a6cfab39420b54211dd75f4931279a66f6741d6ec03eecdf815188eabf4fe9",
+      "form": "sha256:809c89261f7fcc38c1d10257414f14965773fa1e764910d0ae4ba8c51a4148b6",
+      "representative": "d346a83e8c96df7d87515-survey",
+      "source": "DBA26FEF9800786E0A61E"
+    },
+    "dba3a081903fe94687e7a-survey": {
+      "contract": "sha256:fadec5425aabc4b62aa3f6095b5fe0e22dbc791aa39bb41be63a7917f6d1364c",
+      "form": "sha256:5049219d5456420c427f0adea8a8fb0c7ac1a1989e58694326ec0fe6a3ac8c28",
+      "representative": "d1c03600af8cb7b62aa68-survey",
+      "source": "DBA3A081903FE94687E7A"
+    },
+    "dbbd3b01eb3dca50da0f9-survey": {
+      "contract": "sha256:7f7fbbc27b1ecf60277b7688e8dd156bff0d140126ae9bcf6073d70b63228b61",
+      "form": "sha256:52f7da09aebd9d5f42a4e7f8b5473a2bae46610e07a1c0c151ea2c15067d36e9",
+      "representative": "dbbd3b01eb3dca50da0f9-survey",
+      "source": "DBBD3B01EB3DCA50DA0F9"
+    },
+    "dd9347800d07f79778501-survey": {
+      "contract": "sha256:523f026ae29c988dd95a0e1a25d8a965aaa861ff3738244bdc0dfab8a156b83c",
+      "form": "sha256:88c763e7dd3cc773669b9a55e73087687ef8526e5227a6571d15d31d379e9fd6",
+      "representative": "d80f1ed5de3bceee957f7-survey",
+      "source": "DD9347800D07F79778501"
+    },
+    "de33b6699ee44ec26e4d3-survey": {
+      "contract": "sha256:cbfe83c5870eb20fe4d400b9e2b882a953a020b0a7acb9d97ab2e3efc80b226f",
+      "form": "sha256:52f7da09aebd9d5f42a4e7f8b5473a2bae46610e07a1c0c151ea2c15067d36e9",
+      "representative": "dbbd3b01eb3dca50da0f9-survey",
+      "source": "DE33B6699EE44EC26E4D3"
+    },
+    "df07fd3435cd9ce792818-survey": {
+      "contract": "sha256:44b019f99a1d6e0383a40a136b2b7178888f421ecde2fdbd2dd06a2f3133077a",
+      "form": "sha256:66aee6f87b62bf13d539bd4b61e3a32cb725534275eda355dd1301f99834294b",
+      "representative": "df07fd3435cd9ce792818-survey",
+      "source": "DF07FD3435CD9CE792818"
+    },
+    "df819103b25793ec8a800-survey": {
+      "contract": "sha256:3387a27bdddf7621244c0a64fd059d72a2cf7da7b3de08ca12f5fd88cf0d10b7",
+      "form": "sha256:e20566c255b4ea037e56be4920c1101e59aa5218f2cd27fd751aa28442e21240",
+      "representative": "df819103b25793ec8a800-survey",
+      "source": "DF819103B25793EC8A800"
+    },
+    "df844996a00228eb48a4a-survey": {
+      "contract": "sha256:c16a284696f32f1dd7316b5f9ad8f58681299f483a9a05ff699b4dc8ca4b6975",
+      "form": "sha256:8eca1f1c57b61aed8b6a61d4a3bd5caa9abce5eb7af781b10979f0686e59cf24",
+      "representative": "df844996a00228eb48a4a-survey",
+      "source": "DF844996A00228EB48A4A"
+    }
+  }
+}

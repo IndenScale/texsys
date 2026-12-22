@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "scope": "T04 直管段与网络的试配映射，实物规格和未建模长度待工程师复核",
+  "extra_bindings": [{ "segment_id": "TCS-RING-S", "network_pipe_id": "HDR-S" }],
+  "trial_hose": {
+    "rack": "SU1-RK01",
+    "port": "tcs_supply",
+    "basis": "从锁内机柜后部供液口沿端口法向水平引出，再以族最小弯曲半径转向正上方，试接北侧管段。用于空间与长度筛选，不替代分支管网或接管图。"
+  },
+  "trial_insulation": {
+    "role": "primary",
+    "basis": "仅比较一次侧族表的绝热及护套厚度能否占用二次侧既有径向余量，不移用一次侧管材、管径、干重或热工参数。"
+  },
+  "trial_lap_joint": {
+    "ref": "@electrical/elec-busbar-lap-joint",
+    "basis": "交流母排试配。相邻节每相各设一个搭接副，接触电阻取锁内标称点，未核实并排效应和现场接触压力。"
+  },
+  "solver_reference": {
+    "roughness_mm": 0.045,
+    "state": "assumed",
+    "source": "domain-rc/src/texsys_domain_rc/network_solvers.py 的稳态管网默认粗糙度，仅复核求解器数值，不作现场依据"
+  },
+  "sensitivity": {
+    "length_factor": 1.05,
+    "stackup_step_mm": 0.01,
+    "stackup_basis": "在正、负方向最小剩余行程处各试算一次，再额外加 0.01 mm，独立验证边界拒绝。该步长仅为合成扰动，不是制造能力或测量精度。",
+    "basis": "单变量合成扰动，沿北段轴向将起点向外移动 5%，保留原先未映射的长度。不修改工程源，不计作通过方案。"
+  }
+}

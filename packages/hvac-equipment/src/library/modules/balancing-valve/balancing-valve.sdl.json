@@ -1,0 +1,15 @@
+{
+  "schema_version": 2,
+  "root": "FixedKvBalancingValve",
+  "components": {
+    "FixedKvBalancingValve": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "fluid_in": { "direction": "in", "kind": "liquid-coolant", "max_connections": 1 },
+        "fluid_out": { "direction": "out", "kind": "liquid-coolant", "max_connections": 1 }
+      }
+    }
+  }
+}

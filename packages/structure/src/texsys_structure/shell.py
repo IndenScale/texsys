@@ -14,7 +14,8 @@ from Pynite import FEModel3D
 from pxr import Gf, Sdf, Usd, UsdGeom
 
 from texsys.asset_tiers import evaluate_tolerance_chain, inspect_three_tier_module
-from texsys.evidence import canonical_digest, write_json
+from texsys.evidence import canonical_digest, file_digest, write_json
+from texsys.locked_assets import locked_catalog
 from texsys.formal import _load_json
 from texsys.geometry import REPRESENTATION_ENGINEERING_BREP, validate_engineering_provenance
 from texsys.providers import make_provider_namespace
@@ -95,13 +96,6 @@ def _add_violation(
   **extra: Any,
 ) -> None:
   violations.append({"rule": rule, "domain": "SHELL", "target": target, "message": message, **extra})
-
-
-def _resolve_structure_modules_dir(project_root: Path) -> Path:
-  local = project_root / "packages" / "structure" / "src" / "library" / "modules"
-  if local.is_dir():
-    return local
-  return Path(__file__).resolve().parents[1] / "library" / "modules"
 
 
 def _ec3_ky(temp_c: float) -> float:
@@ -253,7 +247,6 @@ def _check_three_tier_assets(
   violations: list[dict[str, Any]],
   unresolved: list[dict[str, Any]],
 ) -> dict[str, Any]:
-  modules_dir = _resolve_structure_modules_dir(project_root)
   declared = study.get("modules")
   if not isinstance(declared, list) or not declared:
     unresolved.append({
@@ -263,6 +256,7 @@ def _check_three_tier_assets(
     })
     return {"status": "indeterminate", "checked": 0, "missing": list(REQUIRED_SHELL_MODULES), "modules": {}}
 
+  catalog = locked_catalog(project_root, declared, "structure", __file__)
   missing_req = [slug for slug in REQUIRED_SHELL_MODULES if slug not in declared]
   if missing_req:
     _add_violation(
@@ -276,8 +270,8 @@ def _check_three_tier_assets(
   results: dict[str, Any] = {}
   all_ok = not missing_req
   for slug in declared:
-    mod_path = modules_dir / str(slug)
-    if not mod_path.is_dir():
+    mod_path = catalog.get(slug)
+    if mod_path is None:
       all_ok = False
       _add_violation(violations, "SHELL-MOD-002", str(slug), f"Shell module directory not found: {mod_path}")
       continue
@@ -827,7 +821,7 @@ def _evaluate_shell_internal(
       [],
     )
 
-  input_digest = canonical_digest(study)
+  input_digest = canonical_digest({"study": study, "lock": file_digest(root / "texsys.lock")})
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
 

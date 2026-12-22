@@ -23,7 +23,8 @@ from uuid import NAMESPACE_URL, uuid5
 from Pynite import FEModel3D
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade, Vt
 
-from texsys.evidence import canonical_digest, write_json
+from texsys.evidence import canonical_digest, file_digest, write_json
+from texsys_structure.projection_checks import finding, merge_projection, projection_result, verify_ifc_projection
 from texsys.formal import _load_json
 from texsys.simready_adapter import inspect_simready_usd
 from texsys_structure.shell import _ec3_ky, _iso834_protected_steel_temp
@@ -587,6 +588,34 @@ def _parse_c_section(obj: dict[str, Any], path: str, unresolved: list[dict[str, 
 # Pynite 3D Portal Frame + Purlin + Crane + ISO 834 Fire Structural Verifier
 # ---------------------------------------------------------------------------
 
+def verify_portal_equilibrium(data: dict[str, Any]) -> dict[str, Any]:
+  """Recompute SLS vertical equilibrium from independent load takeoff and unrounded nodal reactions."""
+  rule = "HALL-STEEL-003"
+  target = "portal_frame"
+  row = {"rule": rule, "domain": "STEEL-HALL", "target": target}
+  report = {"status": "indeterminate", "violations": [], "unresolved": [], "error_pct": None}
+  try:
+    reactions, loads = data["reactions_kn"], data["gravity_kn"]
+    if (data["combination"] != "SLS_GRAV" or set(reactions) != {"N_LB", "N_RB"}
+        or set(loads) != {"roof_dead", "roof_live_or_snow", "mep", "columns", "rafters"}
+        or any(type(v) not in (float, int) or not math.isfinite(v) for v in [*reactions.values(), *loads.values()])
+        or any(v < 0 for v in loads.values()) or sum(loads.values()) <= 0):
+      raise ValueError
+  except (KeyError, TypeError, ValueError, AttributeError):
+    report["unresolved"].append({**row, "reason": "missing-portal-equilibrium-basis",
+                                 "message": "SLS_GRAV requires both signed base reactions and the complete gravity takeoff."})
+    return report
+  load, reaction = math.fsum(loads.values()), math.fsum(reactions.values())
+  residual = reaction - load
+  error = abs(residual) / load * 100
+  report.update(status="pass", applied_kn=load, reaction_kn=reaction, residual_kn=residual, error_pct=error,
+                input_digest=canonical_digest(data))
+  if error >= 1.0:
+    report["status"] = "fail"
+    report["violations"].append({**row, "message": f"Vertical equilibrium error {error:.6g}% >= 1.0%."})
+  return report
+
+
 def _solve_portal_frame_pynite(
   *,
   span_m: float,
@@ -704,13 +733,24 @@ def _solve_portal_frame_pynite(
   rafter_defl_limit_mm = (span_m * 1000.0) / rafter_defl_ratio
   col_drift_limit_mm = (eave_height_m * 1000.0) / 180.0
 
-  # Vertical equilibrium check under SLS_GRAV
-  applied_vert_kn = (
-    2.0 * rafter_len * (q_dead_member + q_mep_member + sw_raf + q_live_member)
-    + 2.0 * eave_height_m * sw_col
-  )
-  rxn_vert_kn = m.nodes["N_LB"].RxnFY["SLS_GRAV"] + m.nodes["N_RB"].RxnFY["SLS_GRAV"]
-  equil_err_pct = abs(rxn_vert_kn - applied_vert_kn) / max(applied_vert_kn, 1e-6) * 100.0
+  # Independent takeoff on horizontal projected area. No reuse of the FE element line loads.
+  steel_kn_m3 = STEEL_DENSITY_KG_M3 * 9.80665 / 1000
+  equilibrium_input = {
+    "combination": "SLS_GRAV",
+    "gravity_kn": {
+      "roof_dead": span_m * bay_spacing_m * dead_kpa,
+      "roof_live_or_snow": span_m * bay_spacing_m * max(live_kpa, snow_kpa),
+      "mep": mep_point_kn * mep_points_per_frame,
+      "columns": 2 * eave_height_m * col.area_m2 * steel_kn_m3,
+      "rafters": span_m * math.hypot(1, roof_slope) * raf.area_m2 * steel_kn_m3,
+    },
+    "reactions_kn": {},
+  }
+  for support in ("N_LB", "N_RB"):
+    reaction = m.nodes[support].RxnFY.get("SLS_GRAV")
+    if reaction is not None and math.isfinite(reaction):
+      equilibrium_input["reactions_kn"][support] = float(reaction)
+  equilibrium = verify_portal_equilibrium(equilibrium_input)
 
   # ISO 834 protected steel fire temperature & EN 1993-1-2 strength reduction
   governing_apv = max(col.section_factor_per_m, raf.section_factor_per_m)
@@ -738,10 +778,12 @@ def _solve_portal_frame_pynite(
     "rafter_defl_limit_mm": round(float(rafter_defl_limit_mm), 2),
     "eave_sls_drift_mm": round(float(eave_dx_mm), 2),
     "column_drift_limit_mm": round(float(col_drift_limit_mm), 2),
-    "equilibrium_applied_kn": round(float(applied_vert_kn), 2),
-    "equilibrium_reaction_kn": round(float(rxn_vert_kn), 2),
-    "equilibrium_error_pct": round(float(equil_err_pct), 4),
-    "equilibrium_conserved": bool(equil_err_pct < 1.0),
+    "equilibrium_input": equilibrium_input,
+    "equilibrium": equilibrium,
+    "equilibrium_applied_kn": equilibrium.get("applied_kn"),
+    "equilibrium_reaction_kn": equilibrium.get("reaction_kn"),
+    "equilibrium_error_pct": equilibrium["error_pct"],
+    "equilibrium_conserved": equilibrium["status"] == "pass",
     "fire_duration_hours": float(fire_hours),
     "fire_steel_temp_c": round(float(steel_temp_c), 1),
     "fire_ky": round(float(ky), 4),
@@ -2101,6 +2143,9 @@ def _write_simready_hall_package(
   ]
   world = UsdGeom.Xform.Define(root_stage, "/World")
   w_prim = world.GetPrim()
+  w_prim.CreateAttribute("texsys:sourceDigest", Sdf.ValueTypeNames.String, custom=True).Set(bom["input_digest"])
+  w_prim.CreateAttribute("texsys:representation", Sdf.ValueTypeNames.Token, custom=True).Set("promo_mesh")
+  w_prim.CreateAttribute("texsys:engineeringValid", Sdf.ValueTypeNames.Bool, custom=True).Set(False)
   root_stage.SetDefaultPrim(w_prim)
   w_prim.GetPayloads().AddPayload("./payloads/external.usda", "/World")
   w_prim.GetPayloads().AddPayload("./payloads/internal.usda", "/World")
@@ -2181,10 +2226,85 @@ def _aggregate_bom(parts: list[PartRecord], input_digest: str) -> dict[str, Any]
   }
 
 
+def hall_stage_basis(spec, cps, bom):
+  return {
+    "model_number": str(spec.get("model_number", spec.get("hall_id", "steel-hall-shell"))),
+    "weight_kg": bom["summary"]["total_mass_kg"],
+    "interfaces": {_prim_token(c.name): {"connection_type": c.connection_type, "position_m": list(c.position_m),
+                                         "normal": list(c.normal)} for c in cps},
+  }
+
+
+def review_hall_stage(path, input_digest, basis):
+  """Check the delivered stack, including missing layers and world-space service interfaces."""
+  check = projection_result("HALL-SIMREADY-001", "STEEL-HALL", path.name, input_digest, "hall-simready")
+  check.update(aif_compliant=False, payload_count=0, sublayer_count=0, connection_point_count=0)
+  if not input_digest or not basis.get("interfaces") or not path.is_file():
+    return finding(check, "indeterminate", "missing-stage-basis", "Missing source, interfaces or stage.")
+  stem = path.stem
+  layers = [f"{stem}_{kind}.usda" for kind in ("Properties", "ConnectionPoints", "Materials", "Physics")]
+  payloads = ["payloads/external.usda", "payloads/internal.usda"]
+  files = [path.name, *layers, *payloads]
+  check["schedule_digest"] = canonical_digest(basis)
+  try:
+    for rel in files:
+      f = path.parent / rel
+      if f.resolve() != f.absolute():
+        return finding(check, "fail", "linked-stage-layer", f"Linked USD layer: {rel}.")
+      if not f.is_file():
+        return finding(check, "indeterminate", "missing-stage-layer", f"Missing USD layer: {rel}.", layer=rel)
+    check["files"] = {rel: file_digest(path.parent / rel) for rel in files}
+    check["artifact_digest"] = canonical_digest(check["files"])
+    data = inspect_simready_usd(path)
+    if data["status"] == "error":
+      return finding(check, "error", "usd-inspection-error", str(data["issues"]))
+    check.update(aif_compliant=data["aif_compliant"], payload_count=len(data["payloads"]),
+                 sublayer_count=len(data["sublayers"]), connection_point_count=len(data["connection_points"]))
+    if not data["aif_compliant"]:
+      finding(check, "fail", "invalid-stage-aif", f"Invalid SimReady metadata: {data['issues']}")
+    if (data["representation"] != "promo_mesh" or data["engineering_valid"] is not False
+        or data["source_digest"] != input_digest):
+      finding(check, "fail", "stage-source-drift", "Incorrect stage source or representation.")
+    if (data["sublayers"] != ["./" + name for name in layers]
+        or sorted((p["asset_path"], p["target_path"]) for p in data["payloads"]) !=
+        sorted(("./" + name, "/World") for name in payloads)):
+      finding(check, "fail", "stage-composition-drift", "Layer or payload identity differs from projection.")
+    core = data["aif_core"]
+    if core.get("aif:core:modelNumber") != basis["model_number"]:
+      finding(check, "fail", "stage-model-drift", "AIF model number differs from source.")
+    weight = core.get("aif:core:weight")
+    if not isinstance(weight, (int, float)) or not math.isclose(weight, basis["weight_kg"], rel_tol=1e-7, abs_tol=0.005):
+      finding(check, "fail", "stage-mass-drift", "AIF weight differs from source takeoff.")
+    expected = basis["interfaces"]
+    actual = {c["name"]: c for c in data["connection_points"]}
+    if len(actual) != check["connection_point_count"] or actual.keys() != expected.keys():
+      finding(check, "fail", "stage-interface-inventory", "Exported interface identities differ from the design.")
+    for key in sorted(actual.keys() & expected.keys()):
+      item, ref = actual[key], expected[key]
+      if (item["connection_type"] != ref["connection_type"] or item["purpose"] != "guide"
+          or item["prim_path"] != "/World/ConnectionPoints/" + key
+          or any(not isinstance(item.get(k), list) or len(item[k]) != 3
+                 or not math.dist(item[k], ref[k]) <= 1e-6 for k in ("normal", "position_m"))):
+        finding(check, "fail", "stage-interface-drift", f"{key}: wrong interface type, position or normal.", member=key)
+    if any(file_digest(path.parent / rel) != dg for rel, dg in check["files"].items()):
+      finding(check, "error", "stage-changed-during-validation", "Stage changed during verification.")
+  except Exception as exc:
+    finding(check, "error", "stage-validation-error", f"{type(exc).__name__}: {exc}")
+  return check
+
+
+def hall_ifc_basis(parts):
+  return [{"id": p.part_id, "sku": p.sku, "ifc_class": p.ifc_class, "origin_m": list(p.aabb_min),
+           "size_m": [b - a for a, b in zip(p.aabb_min, p.aabb_max, strict=True)]} for p in parts if not p.is_fastener]
+
+
+def review_hall_ifc(path, input_digest, schedule):
+  return verify_ifc_projection(path, input_digest, schedule, "HALL-IFC-001", "STEEL-HALL")
+
+
 def _export_hall_ifc4x3(ifc_path: Path, hall_id: str, input_digest: str, parts: list[PartRecord]) -> dict[str, Any]:
   import ifcopenshell
   import ifcopenshell.api
-  import ifcopenshell.validate
 
   project_key = hashlib.sha256(input_digest.encode("utf-8")).hexdigest()[:16]
   f = ifcopenshell.file(schema="IFC4X3")
@@ -2198,6 +2318,7 @@ def _export_hall_ifc4x3(ifc_path: Path, hall_id: str, input_digest: str, parts: 
 
   proj = ifcopenshell.api.run("root.create_entity", f, ifc_class="IfcProject", name=hall_id)
   proj.GlobalId = _guid("project")
+  proj.Description = input_digest
   ifcopenshell.api.run("unit.assign_unit", f, length={"is_metric": True, "raw": "METRE"})
   ctx = ifcopenshell.api.run("context.add_context", f, context_type="Model")
   body = ifcopenshell.api.run("context.add_context", f, context_type="Model", context_identifier="Body", target_view="MODEL_VIEW", parent=ctx)
@@ -2216,11 +2337,12 @@ def _export_hall_ifc4x3(ifc_path: Path, hall_id: str, input_digest: str, parts: 
     if p.is_fastener:
       continue
     ox, oy, oz = float(p.aabb_min[0]), float(p.aabb_min[1]), float(p.aabb_min[2])
-    dx = max(0.01, float(p.aabb_max[0]) - ox)
-    dy = max(0.01, float(p.aabb_max[1]) - oy)
-    dz = max(0.01, float(p.aabb_max[2]) - oz)
+    dx, dy, dz = (float(b) - float(a) for a, b in zip(p.aabb_min, p.aabb_max, strict=True))
+    if min(dx, dy, dz) <= 0 or not all(math.isfinite(v) for v in (dx, dy, dz)):
+      raise ValueError(f"Missing positive coordination bounds for {p.part_id}")
     ent = ifcopenshell.api.run("root.create_entity", f, ifc_class=p.ifc_class, name=p.part_id)
     ent.GlobalId = _guid(p.part_id)
+    ent.Tag = p.sku
     created_entities.append(ent)
     rect = f.create_entity(
       "IfcRectangleProfileDef",
@@ -2260,21 +2382,11 @@ def _export_hall_ifc4x3(ifc_path: Path, hall_id: str, input_digest: str, parts: 
     )
   if created_entities:
     ifcopenshell.api.run("spatial.assign_container", f, relating_structure=storey, products=created_entities)
-  exported = len(created_entities)
 
   ifc_path.parent.mkdir(parents=True, exist_ok=True)
   f.write(str(ifc_path))
 
-  logger = ifcopenshell.validate.json_logger()
-  ifcopenshell.validate.validate(str(ifc_path), logger, express_rules=True)
-  errors = [str(s) for s in logger.statements]
-  return {
-    "schema": "IFC4X3",
-    "ifc_path": str(ifc_path),
-    "entity_count": exported,
-    "express_valid": len(errors) == 0,
-    "express_errors": errors,
-  }
+  return review_hall_ifc(ifc_path, input_digest, hall_ifc_basis(parts))
 
 
 # ---------------------------------------------------------------------------
@@ -2426,8 +2538,8 @@ def _evaluate_steel_hall_core(
     _viol("HALL-STEEL-002", "portal_rafter", f"Ridge deflection {struct_res['ridge_sls_deflection_mm']:.1f} mm > limit {struct_res['rafter_defl_limit_mm']:.1f} mm.")
   if struct_res["eave_sls_drift_mm"] > struct_res["column_drift_limit_mm"]:
     _viol("HALL-STEEL-002", "portal_column", f"Eave lateral drift {struct_res['eave_sls_drift_mm']:.1f} mm > limit {struct_res['column_drift_limit_mm']:.1f} mm.")
-  if not struct_res["equilibrium_conserved"]:
-    _viol("HALL-STEEL-003", "portal_frame", f"Vertical equilibrium error {struct_res['equilibrium_error_pct']:.2f}% >= 1.0%.")
+  violations.extend(struct_res["equilibrium"]["violations"])
+  unresolved.extend(struct_res["equilibrium"]["unresolved"])
   if struct_res["fire_utilization"] > 1.0:
     _viol("HALL-FIRE-001", "fireproofing", f"ISO 834 {fire_hours:.1f}h fire steel temp={struct_res['fire_steel_temp_c']:.1f}°C, utilization={struct_res['fire_utilization']:.3f} > 1.0.")
 
@@ -2476,7 +2588,7 @@ def _evaluate_steel_hall_core(
     _viol("HALL-MESH-001", "geometry", f"Non-watertight meshes detected: {mesh_stats['non_watertight_prims'][:5]}")
 
   bom = _aggregate_bom(parts, input_digest)
-  status = "fail" if violations else "pass"
+  status = "fail" if violations else "indeterminate" if unresolved else "pass"
 
   report = {
     "schema_version": 1,
@@ -2529,38 +2641,17 @@ def build_steel_hall_simready(
   usd_files = _write_simready_hall_package(
     out_path, hall_id, spec, mesh_entries, parts, cps, report["structural_verification"], bom,
   )
-  simready_check = inspect_simready_usd(Path(usd_files["root_usd"]))
-  if simready_check["status"] != "pass" or not simready_check.get("aif_compliant"):
-    report["status"] = "fail"
-    report["violations"].append({
-      "rule": "HALL-SIMREADY-001",
-      "domain": "STEEL-HALL",
-      "target": usd_files["root_usd"],
-      "message": f"SimReady AIF inspection failed: {simready_check.get('issues')}",
-    })
+  basis = hall_stage_basis(spec, cps, bom)
+  simready_check = review_hall_stage(Path(usd_files["root_usd"]), report["input_digest"], basis)
+  merge_projection(report, "simready_inspection", simready_check)
 
   ifc_path = out_path / f"{hall_id}.ifc"
   ifc_val = _export_hall_ifc4x3(ifc_path, hall_id, report["input_digest"], parts)
-  if not ifc_val["express_valid"]:
-    report["status"] = "fail"
-    report["violations"].append({
-      "rule": "HALL-IFC-001",
-      "domain": "STEEL-HALL",
-      "target": str(ifc_path),
-      "message": f"IFC4X3 EXPRESS validation failed: {ifc_val['express_errors'][:3]}",
-    })
+  merge_projection(report, "ifc_validation", ifc_val)
 
   bom_path = out_path / f"{hall_id}.bom.json"
   rep_path = out_path / f"{hall_id}.report.json"
 
-  report["simready_inspection"] = {
-    "status": simready_check["status"],
-    "aif_compliant": simready_check["aif_compliant"],
-    "payload_count": len(simready_check["payloads"]),
-    "sublayer_count": len(simready_check["sublayers"]),
-    "connection_point_count": len(simready_check["connection_points"]),
-  }
-  report["ifc_validation"] = ifc_val
   report["artifacts"] = {
     "root_usd": Path(usd_files["root_usd"]).relative_to(root).as_posix(),
     "properties_usd": Path(usd_files["properties_usd"]).relative_to(root).as_posix(),

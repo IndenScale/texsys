@@ -1,0 +1,1536 @@
+{
+  "analysis": "post-hoc",
+  "archives": {
+    "transfer16-original.tar.gz": {
+      "archive": "sha256:6aa3ed9d0f6838874032455746bbe5435bb531f744fbd0981800e37becf687f3",
+      "bytes": 21908,
+      "files": 123,
+      "fingerprint": "sha256:2669c7175a197a0a180ce2d3e10d859c4bc28fdef19f853011ef90cd563d6e34"
+    },
+    "transfer16-prototype.tar.gz": {
+      "archive": "sha256:3a224212abab9a633303b59f71f5682ad5ecfa2636e74e84a2f8767a1551f961",
+      "bytes": 218453,
+      "files": 229,
+      "fingerprint": "sha256:ca0afb9b1a23876c98b6da9a352efd5b62293e369acdf3dc81d65e6b102eef02"
+    },
+    "transfer16-repeat.tar.gz": {
+      "archive": "sha256:5507a80f4d8cdfff16167cec310dfe7aeeb0d25d81e7aad1afc61ea80fa00421",
+      "bytes": 42705,
+      "files": 247,
+      "fingerprint": "sha256:7f84de329305482cc1132d0b3690281079520209d95f9147c31d3dc2df138b8a"
+    }
+  },
+  "engine": {
+    "harbor": {
+      "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+      "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+      "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+      "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+      "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+      "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+    },
+    "incremental": "sha256:d3f2f5f23a1f67d471449bf64f7e9905905cd426a3abc57699c2ec1b2cdb6556",
+    "material": {
+      "collection": "sha256:ae29df28a8be07edc8f387eb6e73e3025a2cd60f9149deeedf3cfb3c1e42cf52",
+      "domain": {
+        "dependencies": {
+          "core": {
+            "dependencies": {
+              "board": {
+                "adapter": {
+                  "observe.py": "sha256:dc3b19963c47e9c9be028bbad4b3b3459e1515d08ea3ea979b1528b27fcd9ab1",
+                  "pyproject.toml": "sha256:3fda2821a65ac24ba7d8014ac2a307ac9dc2d2b8d5bf52b0c376f42c5b16e877",
+                  "read_boards.py": "sha256:573fd93737e38bb5762f0c3a5519daa32b6356555639e74866ca4f9ec58422f5",
+                  "uv.lock": "sha256:6e004de4a5c2ed5b120d27d954fb08681a38ef61e2372512d154e34d48fecd7a"
+                },
+                "image": "a631b980993976a4247ab0c76b973811a497353f969aecbc0a40fb5460cd1aa5",
+                "kicad": "9.0.2+dfsg-1",
+                "plugin": {
+                  "__init__.py": "sha256:c55da0ab0c028c993c3d42a800bd0c88e23202cdc1dc9118477ebcea7d4cec36",
+                  "__main__.py": "sha256:28fab37257ffc355e0b9e87e2c6b9c142270f7cce7da6a6dc5ae874075602b08",
+                  "_version.py": "sha256:0420de70324f84bf988b6eddfdc00863b888245c01afc00bbcbdefc8be152e0c",
+                  "board_builder.py": "sha256:8ad6394ef629811567b89d4e73d5d426b326f3fcfbca3457a6a126b20bb74de2",
+                  "board_modifier.py": "sha256:3cf4c410e57c44e4d47fced69547693c2ce8b9e9ffc5753611989de079098315",
+                  "builders_commons.py": "sha256:ca100423c8a50c514d68fc83d25368b2b92d86f6b4b87a75022bde9fdcb86ca6",
+                  "connection_preset.py": "sha256:63efb06dd7bb2a9a1e89c927ce7475773fb26b23a9e5b1a46d4a130009c2799b",
+                  "defaults.py": "sha256:76afe3deb175c08cc739c70dad591c08e5d13fdf0b6758dd1b2071c30207051c",
+                  "dialog_helper.py": "sha256:5d9f6fd2771d751629b19249219bdbe10981edc1546bc672b3142f5c49abd035",
+                  "edge_generator.py": "sha256:c342006970e41b66a146c5d541aa2a81f323e64c98e9a1bc1eba9277b27d0e1c",
+                  "element_position.py": "sha256:55bee745e6402f8ba46e825bc23e445417dd66ebd52fc77399988d114f57504e",
+                  "error_dialog.py": "sha256:029fd1cb2e198a079f5f32572c5346a23334d7be05b6925eaecce3fec70ff866",
+                  "footprint_loader.py": "sha256:ae7dd7f82c335b6a9baae80f5fd5b9f5c8e8e9c8e32b84bf1a62ba9c9a83b6b0",
+                  "help_dialog.py": "sha256:0b91af99fbc10e4ae4c7d7383113558bdae4289b5f0c791648b24d4088c31c18",
+                  "kbplacer_dialog.py": "sha256:e61a9f2244a46ad67ba9f670503049fc7afe6e6febf2b30eae4181a38dfe9341",
+                  "kbplacer_plugin.py": "sha256:2ba6166b73d5ffd941219cd1319e35e7d4feb8bc4faddc3b025a9906540066ed",
+                  "key_placer.py": "sha256:16c2123e4c462cbb60dc433698b4cd300ccec422c74faa66e89233132653ebbe",
+                  "kle_serial.py": "sha256:df300b0170eb8dc8824660551f1c6b6e2dfa0a0bfd4131611e1bd131fef5a2d5",
+                  "led_schematic_builder.py": "sha256:b851ea9be647e957194edaa9addaf62673cd2ebb6d50b08e7c654ff41bd96209",
+                  "lzstring.py": "sha256:c9db4a20465dfa1117e5c9793e0f0b27d48d0737cf25b951bd3c25b7a8a54580",
+                  "pair_pads.py": "sha256:8b5680417592c93ae0d067529060fd066168572ee3e3998432d0cca985869dcf",
+                  "plugin_error.py": "sha256:ffc52dc504444c83e084ffc5c73e7fd3cf777928595afcafcce6cfd8637f4267",
+                  "preset_format.py": "sha256:a89be4cc41fca4a0f1726d4fc41419ac466f315581415461b9820b57f30dcbf8",
+                  "project_builder.py": "sha256:f8eab42dd0f01bf71aa75ec834ff2109edd0c8b2e84e38690446baa06f709e99",
+                  "schematic_builder.py": "sha256:fa4446012ac44784032215d249c9c5e88c998b7fa88b4faafcac81fe99b415a7",
+                  "schematic_project.py": "sha256:81c705f57748d537db9e5cad85bd7992ac2a03feb085b6724a8a0a921b76e19b",
+                  "template_copier.py": "sha256:98ffe05f8d5bfb6893c4138763e21e2b04a622287b60d9a33337ecd643fc8630",
+                  "warning_dialog.py": "sha256:cac9ccdcbd969e41028a825884312d3fd042f95679c1323dd0a3a0373f3036c9"
+                }
+              },
+              "files": {
+                "benchmarks/engineering/build.py": "sha256:6657febd6014df16a1b751cc0777dfe142a63697fefff2b8c9a17129e6b68497",
+                "benchmarks/engineering/runtime/Containerfile": "sha256:5275b122100f81e60dd3e0596c7c9517cedd2c4a628c53df317591b83465a2c0",
+                "benchmarks/engineering/runtime/pyproject.toml": "sha256:c1c16982d2435556237e9ec477ed824daf7ce3c7ee81736a750ba2828ca79282",
+                "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+                "benchmarks/transfer/harbor_pack.py": "sha256:dfdcdb56ba42bd495c726713a5c47ff5d3c642f6c20b84328744b8fd0aea007a",
+                "benchmarks/transfer/measure.py": "sha256:c14e6a709e24eb865e6a363cd35c601f8cc37448af3871a34dd4f81e11c72980",
+                "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+                "benchmarks/transfer/questions.py": "sha256:c7bb64bb50e67dc1ef0823739e66cafdabe63770b64f7376076d8c15a88b8a57",
+                "benchmarks/transfer/score.py": "sha256:5f0ab5f98b6b83c46aa8fe29a494858a89900112aed09509bf3d120a4ed6648a",
+                "benchmarks/transfer/structured/profile.toml": "sha256:0b288216b36e5226cf02a119f1227f8ce595a9228043f19af84bbec8d8a7d9da",
+                "src/texsys/__init__.py": "sha256:88fcea4716d57fe6d62b892af9d2ffb93cfb5e5afad1cdc140ff94344f2cf762",
+                "src/texsys/environments/__init__.py": "sha256:e1a4e8d1aaaa236d602f31e324c17bd53ad5d29f75577eff806ea6b5344f577b",
+                "src/texsys/environments/__main__.py": "sha256:8d1d50eb4badc3529d7fa981ecc81c1e7f58d537e7e35c0b5732f5d4993317b2",
+                "src/texsys/environments/contracts.py": "sha256:05d2e1765b280ebf826b7fd8f9adcd462fe211d6feac5a10c9513775ca0c420a",
+                "src/texsys/environments/diagnostics.py": "sha256:c9bc1d2c43e4d0458bdf9d72555e2a4a1d5fe5d8c25642757c4b96a81d793d9f",
+                "src/texsys/environments/verify.py": "sha256:08afe6b29ee5793ff44fc9acdc96e219dd7fc6fa639af4bb34a731d2d38a6f5c",
+                "src/texsys/evidence.py": "sha256:c9a77e28d4ff84fd6d0e70364ccca22109d6ef76f24b8856434bb17e19ac229f",
+                "src/texsys/status.py": "sha256:481fca589f04065e2d867476395e1b12ea544133d985a902194af58167ff243a",
+                "src/texsys/strict_json.py": "sha256:832ab13cabc96d0a3336bfb192acad226edf016b7e5b7805f8dfa76b169b0ffb",
+                "tools/environment_factory/allocation.py": "sha256:58c4f95f410db5283b8573c8435d1b76e8d18e1e4c6c66bacec9f3c59fd34ce1",
+                "tools/environment_factory/challenge.py": "sha256:641dd0f5af4f319c6cde9bbbb23645c43cdaf5698d29e6f0ecd1d319c70affe4",
+                "tools/environment_factory/columns.toml": "sha256:1a1d31f1014976065df09c368d3507a66490cab7d6819ba5c399cafcddac50f5",
+                "tools/environment_factory/compile.py": "sha256:76b81c7b24017e2e109e97d3720af575d957846a81ea57beac3b8e672e646248",
+                "tools/environment_factory/construct.py": "sha256:6f79a17cbcf8df70eaec93e2066cd94c3362d8b5013a26e7664a7d689af566c2",
+                "tools/environment_factory/contacts.py": "sha256:80b21669e4b7684069c08fc1ea9c40c3472333fcd7a25b46bd4c9428d375ca16",
+                "tools/environment_factory/inbox/material.py": "sha256:c7e89a29dc6f2acd2dd40ca54bb3474a8ec9ab294ac6749f3ec49af788337132",
+                "tools/environment_factory/inbox/pipeline.py": "sha256:36547a74c42f5065ee8b28f693802a57a2353038809d208c59d4f80ae0dcb9a1",
+                "tools/environment_factory/inbox/produce.py": "sha256:874b21c1da30ee03213049f83c1826dd68b72ab3aba38a31cf85ec6369169e8f",
+                "tools/environment_factory/inbox/profiles.toml": "sha256:fb46367b2609c790dfa5962a485fdee6822a810d362ddaaf66ce387492fae637",
+                "tools/environment_factory/inbox/pyproject.toml": "sha256:1bdc815c2f2ef689eacecd69c11b3f9ff1100741aec0c914d905a552678feea4",
+                "tools/environment_factory/inbox/sensing.py": "sha256:176184a9cd541eeee46a3bf372e9c29c54b86997f91fe568e3bfa538c40d5fd7",
+                "tools/environment_factory/inbox/uv.lock": "sha256:ed7ad08408c0b6222268cf4e92c86f627b07a35e342173d0c8be3a2d0082b6a9",
+                "tools/environment_factory/intake.py": "sha256:1646df69546f971ff1df2a58cde049c5011bb6f4884ffb2c3f952a1b97ae7ff0",
+                "tools/environment_factory/issue.py": "sha256:f1df202bed0a3762bc310544dfc7c83af8c7ce9240171e87d9dc3cd1080a4706",
+                "tools/environment_factory/native/circuits.py": "sha256:1d2bcc5e1032721a703fc1e063e91fcaf7c60d7ce4976aa4d2d7facebdf98cb0",
+                "tools/environment_factory/native/observe.py": "sha256:dc3b19963c47e9c9be028bbad4b3b3459e1515d08ea3ea979b1528b27fcd9ab1",
+                "tools/environment_factory/native/pyproject.toml": "sha256:3fda2821a65ac24ba7d8014ac2a307ac9dc2d2b8d5bf52b0c376f42c5b16e877",
+                "tools/environment_factory/native/read_boards.py": "sha256:573fd93737e38bb5762f0c3a5519daa32b6356555639e74866ca4f9ec58422f5",
+                "tools/environment_factory/native/uv.lock": "sha256:6e004de4a5c2ed5b120d27d954fb08681a38ef61e2372512d154e34d48fecd7a",
+                "tools/environment_factory/resources.py": "sha256:2531a4bd429870e7fe5a502d8ec04c5dc632ed4ed004a1f8e7afa80544607395",
+                "tools/environment_factory/scope.py": "sha256:75ea7e91e1c2879d42163ef49c2d821ddbc02373fa1f1403c37501b432d323fc",
+                "tools/environment_factory/system_records.py": "sha256:e45c2cb97f70833f221f5b63e11ac4f629e5d2ceb63eeeae8edc4f469742a25b",
+                "tools/environment_factory/table_reader.py": "sha256:025bb90a455ec292ffc12a4a4a11fa00d66c32dcfaf0f7450026ca07361723ca"
+              },
+              "format": "texsys.environment.intake/1"
+            },
+            "files": {
+              "tools/environment_factory/assemblies/association.py": "sha256:b0603246c58c5e1d4bdcc2a9cb1da502c9dc600fc2353e201eb84a4473c6bc55",
+              "tools/environment_factory/assemblies/batch_score.py": "sha256:eedf65e00d3efd9fe82a60a30b44c2763001239a7e92e34d7fd8417c80ac7d29",
+              "tools/environment_factory/assemblies/bootstrap.py": "sha256:32b472160f628c15580e542189efa7af14ab1444e19be7bbbdbd99db93987ac4",
+              "tools/environment_factory/assemblies/compose.py": "sha256:80a70e2d6208725d18af9090f8f2446c63cc6c9e5aa85590b751b196a8763d1b",
+              "tools/environment_factory/assemblies/controls_window.py": "sha256:01522e577e1033b0b599c0c176a197a14b82b16eaa636ed4a16ea417c511c947",
+              "tools/environment_factory/assemblies/dossier.py": "sha256:737a98be2e1cf775723488fd0164961567d6f81e4564e4e6870b6f4eebda3f2b",
+              "tools/environment_factory/assemblies/harbor_output.py": "sha256:bb66f1dd741fea59fa444c4c3fe83cab00346994a0b1343ab0dee02c2d235ca8",
+              "tools/environment_factory/assemblies/optimize.py": "sha256:cbcde0c42de7fd206892db53de76f2636dacc222b36d5abff1141a6c2d813331",
+              "tools/environment_factory/assemblies/pyproject.toml": "sha256:93281f7d28db80c69ac373e4ff6d739396ce1bd9a330ed5fe5532a21aca410c9",
+              "tools/environment_factory/assemblies/roles.toml": "sha256:543573a373320d72e855402f8620ffbce3ea6c976804bede60f403e9d0893396",
+              "tools/environment_factory/assemblies/uv.lock": "sha256:b8c8645b6bcbea70a59906246e6eb4f975f7c3a9c840299231e6f94d08c1607f",
+              "tools/environment_factory/assemblies/window.py": "sha256:ac779898ea5c0508d8b977a8544071c4325d2265e8ae2b42e42dca51d5a05dc7"
+            },
+            "format": "texsys.dossier/1"
+          },
+          "support": {
+            "tools/environment_factory/delivery/material_sets.py": "sha256:062cc5d7e30b54e6af470c031da4b05ecbadc8c17b7eea664a84618d17cd32e1",
+            "tools/environment_factory/delivery/partition.py": "sha256:6bddc4e2efa76f6aa43743d2c2d53f23c0b2fb05e908ff065afc70b3f13d35c9",
+            "tools/environment_factory/delivery/source_batch.py": "sha256:ae29df28a8be07edc8f387eb6e73e3025a2cd60f9149deeedf3cfb3c1e42cf52",
+            "tools/environment_factory/sizing/linear.py": "sha256:f3923e0d600439ee2c00f355c5d90cebf590460be18992fc836d38d2c0830032",
+            "tools/environment_factory/sizing/optimizer.py": "sha256:9851aed50031cb57fb342ada09e4631467c364f8b02925fae59516687e236fc2",
+            "tools/environment_factory/standby/bank_design.py": "sha256:39a7216afc39b5469bfaea4eb91124fd372f124762ba075e8a2d5a8a6cb7affc",
+            "tools/environment_factory/standby/nameplates.py": "sha256:11b1ad13d1289a4b7fa3e7c5bafe5fab228834c90cce7a763831d66614715b5c",
+            "tools/environment_factory/standby/read_schedule.py": "sha256:fea3d1fb29647f5f66f1180a07cb8c5696416857a66b80991155c0654a5a4a0e",
+            "tools/environment_factory/time_series/pyproject.toml": "sha256:5ecc07fb6e69a16b8bcb9f05d427ee6dd4ecf51f0db205a558f5fa84c4317fb9",
+            "tools/environment_factory/time_series/series_paths.py": "sha256:4181cf132e2c165b92f38780995c35240dd77a5da18afc114a751a4be246528f",
+            "tools/environment_factory/time_series/uv.lock": "sha256:03b3aaa1c4cb1c506dfb9a81cec79a36ab9890fa1f6766703aaf8f61fedebab4"
+          }
+        },
+        "modules": {
+          "tools/environment_factory/delivery/batches.py": "sha256:e2a03048df1c2cf22f66c85df08aaac7750bad14a53d0ee2cf0920928489c1d8",
+          "tools/environment_factory/delivery/delivery.py": "sha256:a3d91dd9ba41b095ed20e1a9cb3266af37febc5cd9400015bf157cf578de9fad",
+          "tools/environment_factory/delivery/qualified.py": "sha256:8e2ead8d593c51d97d5b063fa6970097f91a6d7ea111020406ce64677a867a06",
+          "tools/environment_factory/standby/changeover.py": "sha256:c59303b3dfb5ea9958ae9c5cdec1fc41d19fee2a17dd68b99403170d45ff6e4f",
+          "tools/environment_factory/standby/partition_proof.py": "sha256:bde1f33d6110178fefd83d7e2b080e607a001943ffcb947755ea820ed7353190",
+          "tools/environment_factory/standby/service.py": "sha256:5d71b0149e442ee9a19abc53150118186c363e9abad8bc322f44c3ed64d888ee"
+        },
+        "scope": {
+          "family": "changeover",
+          "project": "balanced-changeover",
+          "title": "Three-bank service allocation under an outage",
+          "version": "16.0.0"
+        },
+        "version": "texsys.design.batch/1"
+      },
+      "format": "texsys.source.collection/1",
+      "inventory": "sha256:6bddc4e2efa76f6aa43743d2c2d53f23c0b2fb05e908ff065afc70b3f13d35c9"
+    },
+    "policy": {
+      "id": "Qwen4-35B-A3B-oQ8e",
+      "max_tokens": 3072,
+      "max_turns": 3,
+      "temperature": 0
+    },
+    "scripts": {
+      "benchmarks/engineering/evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+      "benchmarks/transfer/compute/Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+      "benchmarks/transfer/intake/shipment.py": "sha256:95f86e5479138ee4c801484c65f839b2e3edf1163e8bde6b587f36c8b2d5409a",
+      "benchmarks/transfer/lot_study.py": "sha256:29252a8bbcc4a0846942d200bc55649f9d47f3e1080a3011b8a152f33cf3f145",
+      "benchmarks/transfer/observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+      "benchmarks/transfer/paired_actions.py": "sha256:094ab55aa68078332665b2f63004a3566fabe91aa7779ba6e7cab587c388fd84",
+      "benchmarks/transfer/program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+      "benchmarks/transfer/review_metrics.py": "sha256:ee2316a4f13b4827c3dd34f4094d56a2801439ed1283c42825032c42588dcd07",
+      "benchmarks/transfer/scored_runs.py": "sha256:9c64afe500708739bd32f8a0d2a639c1dbca067b278e7c95670be9f13079b322",
+      "benchmarks/transfer/standby/stability.py": "sha256:2a01e6bd8a21ca5887d20fdc98d9fe65a276e5d56bf59421471318636eebd183"
+    }
+  },
+  "format": "texsys.trace.stability/1",
+  "metrics": {
+    "initial": {
+      "direct": {
+        "connected_ports": 1,
+        "demand": 1,
+        "designs": 5,
+        "inventory": 4,
+        "optimal": 0,
+        "passed": 0,
+        "power_balance": 4,
+        "primary_ports": 1,
+        "submitted": 5,
+        "syntax": 0,
+        "turns": 15
+      },
+      "program": {
+        "connected_ports": 2,
+        "demand": 2,
+        "designs": 5,
+        "inventory": 3,
+        "optimal": 2,
+        "passed": 2,
+        "power_balance": 3,
+        "primary_ports": 2,
+        "submitted": 5,
+        "syntax": 9,
+        "turns": 14
+      }
+    },
+    "revision": {
+      "direct": {
+        "connected_ports": 3,
+        "demand": 3,
+        "designs": 5,
+        "inventory": 2,
+        "optimal": 0,
+        "passed": 0,
+        "power_balance": 2,
+        "primary_ports": 3,
+        "submitted": 5,
+        "syntax": 0,
+        "turns": 15
+      },
+      "program": {
+        "connected_ports": 3,
+        "demand": 2,
+        "designs": 5,
+        "optimal": 0,
+        "passed": 0,
+        "primary_ports": 3,
+        "submitted": 4,
+        "syntax": 10,
+        "turns": 15
+      }
+    }
+  },
+  "runs": {
+    "initial": [
+      {
+        "direct": {
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "source": "sha256:653b7918fb3b95ca545987592ff271c9d7dd29f7626f9ce86e3390e1c1a679c4",
+          "trace": "sha256:4d65f76aedb22a9054b94ebabe833705c0fbbf0fc0554dabc9450b4c782d75a0"
+        },
+        "program": {
+          "adapter": "sha256:9da729db3eca21981e65dfdc750292dcec3465969d8565b826eb519186a14c67",
+          "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+          "instrument": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "source": "sha256:653b7918fb3b95ca545987592ff271c9d7dd29f7626f9ce86e3390e1c1a679c4",
+          "trace": "sha256:c889e08b807bd36d5abda49d37ca6f81a20373b3daae950e7efee098097728e2"
+        }
+      },
+      {
+        "direct": {
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "source": "sha256:653b7918fb3b95ca545987592ff271c9d7dd29f7626f9ce86e3390e1c1a679c4",
+          "trace": "sha256:405ef815bb83207efe3d03d5fd4a600c4dee84f8427df71899cb44b6e1dd30af"
+        },
+        "program": {
+          "adapter": "sha256:9da729db3eca21981e65dfdc750292dcec3465969d8565b826eb519186a14c67",
+          "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+          "instrument": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "source": "sha256:653b7918fb3b95ca545987592ff271c9d7dd29f7626f9ce86e3390e1c1a679c4",
+          "trace": "sha256:7687641b5fa0687d57a128a07a247e0e927ed9a63e198b779e22113a4caad068"
+        }
+      }
+    ],
+    "revision": [
+      {
+        "direct": {
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "source": "sha256:b4a7f26b074886cd4d16d63488cc6cd3d2b1d2a148ccd3d792b5757f1a859e58",
+          "trace": "sha256:fe5b69c9df9869ef69c72e2394ef52ddaabb3fc142d4f10463bc078618670c41"
+        },
+        "program": {
+          "adapter": "sha256:9da729db3eca21981e65dfdc750292dcec3465969d8565b826eb519186a14c67",
+          "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+          "instrument": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "source": "sha256:b4a7f26b074886cd4d16d63488cc6cd3d2b1d2a148ccd3d792b5757f1a859e58",
+          "trace": "sha256:dac400a80d59e4187234deeebb5eb8f71873843c1e732b87a9e6693f08b6c4bd"
+        }
+      },
+      {
+        "direct": {
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "source": "sha256:b4a7f26b074886cd4d16d63488cc6cd3d2b1d2a148ccd3d792b5757f1a859e58",
+          "trace": "sha256:f27d51fa52130acc1af18fa8cbb6f250cf6d8118e4d7a830d286909f5d065d9e"
+        },
+        "program": {
+          "adapter": "sha256:9da729db3eca21981e65dfdc750292dcec3465969d8565b826eb519186a14c67",
+          "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+          "instrument": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "source": "sha256:b4a7f26b074886cd4d16d63488cc6cd3d2b1d2a148ccd3d792b5757f1a859e58",
+          "trace": "sha256:843b49600698860717cae9358809c360109cacae2558567f250d9dc738c04806"
+        }
+      }
+    ]
+  },
+  "sets": {
+    "initial": [
+      [
+        "dev-02",
+        "sha256:388b8d3f58fa6d367217de78c8d01e6bbfd22762fe176449480b2444f76d7332"
+      ],
+      [
+        "preview-agent",
+        "dev"
+      ]
+    ],
+    "revision": [
+      [
+        "dev-04",
+        "sha256:fb6b2ea9a8a47e6ad31a86412ab1c681b04334adeda4c6cb63c23112c0604be2"
+      ],
+      [
+        "agent",
+        "dev"
+      ]
+    ]
+  },
+  "summary": {
+    "cross_checked": 20,
+    "different_candidate": 8,
+    "different_hard": 3,
+    "different_request": 10,
+    "different_response": 8,
+    "identical": 20,
+    "pairs": 10,
+    "repeated": 20,
+    "turns_checked": 118
+  },
+  "tasks": {
+    "sha256:414e61cbdecb50b78b8a70e76999f131bfb6f438eebf59483781fc46d5d1c12a": {
+      "comparison": {
+        "direct": {
+          "candidate": false,
+          "hard": false,
+          "request": true,
+          "response": false
+        },
+        "program": {
+          "candidate": true,
+          "hard": true,
+          "request": true,
+          "response": true
+        }
+      },
+      "fields": [
+        "code",
+        "contract",
+        "origin",
+        "subject"
+      ],
+      "initial": {
+        "name": "d6d2d69bcd1b8dfdf5a68-transfer",
+        "position": 2,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:52ca023a3e147fa0dcf6ad2c284b9a85c9c791990faa9be181ccb563f3f2c316",
+            "cross": "sha256:eb5a13900df0cf39b9c58c3ee49d64e66c0f19cf191f22cd845a0b7797e403a8",
+            "repeat": "sha256:52ca023a3e147fa0dcf6ad2c284b9a85c9c791990faa9be181ccb563f3f2c316",
+            "repeat_identical": true,
+            "request": "sha256:e376d97254d19e65b1b7aa17ed7bf49dc86ad7a43e0f9800a300d143c3d083e2",
+            "response": "sha256:aec81c88071d64be10688737e3411068ac8489e266ba5430bd5b6e02dda6e88e",
+            "result": {
+              "decision": "sha256:8017dab33cea689160249ad12f4a6e1546317449e45ec75d3e355becb65744c3",
+              "failed": [
+                "inventory",
+                "power_balance"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:640685e740a62c8e3e684ae51f773e43bf4e8e175177b45b4ad243a1a7d7ee7f",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  7,
+                  8,
+                  7,
+                  8,
+                  7,
+                  7
+                ]
+              ]
+            },
+            "chain": "sha256:a0269d3a28b108ceb3b4b6034c693426506a4cb26aa01e6b1ba34653d2478ba9",
+            "cross": "sha256:a2b2af1a0e0ec833c618a111f7b7c4d9a9cf4328e846d8ad124ffae8c728d23a",
+            "repeat": "sha256:a0269d3a28b108ceb3b4b6034c693426506a4cb26aa01e6b1ba34653d2478ba9",
+            "repeat_identical": true,
+            "request": "sha256:2b631181390263eb6259a0de815125b93f4c7785c89f8d33e3f05146019827cd",
+            "response": "sha256:97febec746ae38b095f0e93b34046ea5ca493612eed9395b0876ab95c8d38900",
+            "result": {
+              "decision": "sha256:b1957e7e032477ba9f7f165e4ccff7dc95325e71ec63bb42ec9ebad0b09d0e1c",
+              "failed": [],
+              "gap": 0,
+              "issue": null,
+              "merit": "sha256:944515a4ecefabb373f605671c9e79862623f091a5ee824e7ecf53ebf9c68840",
+              "rewards": {
+                "at_bound": 1,
+                "efficiency": 1.0,
+                "reward": 1
+              },
+              "status": "pass",
+              "value": 60500
+            },
+            "submitted": 3,
+            "syntax": 2,
+            "turns": 3
+          }
+        }
+      },
+      "revision": {
+        "name": "d78d545980ac5c8d30506-transfer",
+        "position": 1,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:ff1918f2c11e01cc0019d56e985b3c347e6fed6c42589dd06190fe26caebc8a7",
+            "cross": "sha256:8017dab33cea689160249ad12f4a6e1546317449e45ec75d3e355becb65744c3",
+            "repeat": "sha256:ff1918f2c11e01cc0019d56e985b3c347e6fed6c42589dd06190fe26caebc8a7",
+            "repeat_identical": true,
+            "request": "sha256:a7e46ef82c8b44e04abde19a1540379e0e950fe0a66a78f22c64f24d160b7c3e",
+            "response": "sha256:aec81c88071d64be10688737e3411068ac8489e266ba5430bd5b6e02dda6e88e",
+            "result": {
+              "decision": "sha256:eb5a13900df0cf39b9c58c3ee49d64e66c0f19cf191f22cd845a0b7797e403a8",
+              "failed": [
+                "inventory",
+                "power_balance"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:50d87e64ae92c639e6a76336db166df34a584ca34d063608d2f835973ecf8b0d",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  44,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:c8c7b0e90cc1b45d91b0a99f9828f015e27f7bd246c1896bf33a65d014176082",
+            "cross": "sha256:3d2ac129c50e57207f1f9bd943a80c99032abcd11934aa838fd390021131b9c0",
+            "repeat": "sha256:c8c7b0e90cc1b45d91b0a99f9828f015e27f7bd246c1896bf33a65d014176082",
+            "repeat_identical": true,
+            "request": "sha256:92d6828265143235544e4a6661edca3f91c65108b0df0fdc289eaa9c49491240",
+            "response": "sha256:82e2d5f344e5502394d8a2aab1d3d92d0a695b30fc268532c550283dcf5f8211",
+            "result": {
+              "decision": "sha256:aa976525fb653a88f0356836346f948810852cf484aa17782053b11a2ddeb7ed",
+              "failed": [
+                "connected_ports",
+                "demand",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:237189007d50f41ccb047c4b3b4ea776c2f2ca7084e2fed4a93df29fc29e30d9",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 2,
+            "turns": 3
+          }
+        }
+      }
+    },
+    "sha256:6036c6e87c2aabf172618c86744ce3218e060e280ce4530edd3846fcb3f50f5f": {
+      "comparison": {
+        "direct": {
+          "candidate": true,
+          "hard": false,
+          "request": true,
+          "response": true
+        },
+        "program": {
+          "candidate": true,
+          "hard": true,
+          "request": true,
+          "response": true
+        }
+      },
+      "fields": [
+        "code",
+        "contract",
+        "origin",
+        "subject"
+      ],
+      "initial": {
+        "name": "d2fed6290f0b0a765caf2-transfer",
+        "position": 1,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:c02664d7617b199552caa24cb4429d24c35e7f250ea4f0021a3590587cb37762",
+            "cross": "sha256:2ba95c171c34c7fcdc3fc1aea3ffc2a6acb635ad8d7ad2c3f42558bc13f48628",
+            "repeat": "sha256:c02664d7617b199552caa24cb4429d24c35e7f250ea4f0021a3590587cb37762",
+            "repeat_identical": true,
+            "request": "sha256:2e92737675a7bf8321b3ccca3347c86c44c2555d01f5a8a82a50a342f263300f",
+            "response": "sha256:b11ec8b0ab20c354621f3e67154f31391689a14546c062e030b619547a29eeba",
+            "result": {
+              "decision": "sha256:cab1ae2932bac865346cc2193e8e1552ec1ab832e76834866e09b50b578cdca6",
+              "failed": [
+                "inventory",
+                "power_balance"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:959d980f3fb72241976eeac9a554b824e37c8fdf40b80fd73526893139952b05",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:054efa7cfabb07037cde059834b4abd68f11cda37af4b516f88d62beb473bc34",
+            "cross": "sha256:2ba95c171c34c7fcdc3fc1aea3ffc2a6acb635ad8d7ad2c3f42558bc13f48628",
+            "repeat": "sha256:054efa7cfabb07037cde059834b4abd68f11cda37af4b516f88d62beb473bc34",
+            "repeat_identical": true,
+            "request": "sha256:6ee620bc65452bbfbe2d408428e2280766722c93f08a57bcb587956388240c78",
+            "response": "sha256:67cfb920166c26bbb7e9341f72cff71f8a83de1fa16f4c1d770af715ac8f9888",
+            "result": {
+              "decision": "sha256:cab1ae2932bac865346cc2193e8e1552ec1ab832e76834866e09b50b578cdca6",
+              "failed": [
+                "inventory",
+                "power_balance"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:959d980f3fb72241976eeac9a554b824e37c8fdf40b80fd73526893139952b05",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 2,
+            "turns": 3
+          }
+        }
+      },
+      "revision": {
+        "name": "d05af6e893051a7e845b7-transfer",
+        "position": 0,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  6
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  9
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  4
+                ]
+              ]
+            },
+            "chain": "sha256:0ba9d341ae4b3f521d4a2955800e8875016f485164ef7c475b79234a6078a847",
+            "cross": "sha256:dffac8e16f554c8bd6441cfbfd2812a0414a8bd0e3e176efff0d616984702db6",
+            "repeat": "sha256:0ba9d341ae4b3f521d4a2955800e8875016f485164ef7c475b79234a6078a847",
+            "repeat_identical": true,
+            "request": "sha256:d737c0a78ab4709ff8fbe02ed93a676dd8e6692043e0b83b5f5802216e6d0ee5",
+            "response": "sha256:1e709dc93def3d2c09523d453b53e4242fd95b0971962df2e6dd38236986baaf",
+            "result": {
+              "decision": "sha256:66c95c1d8381eb6bdee34de224ed82336ebb02063e4d1da26c87a4a59465007d",
+              "failed": [
+                "connected_ports",
+                "demand",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:36fec4a9c681ea73a0bd93b2c182988469031abf41e1190eb5b43824cdaaf68c",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": null,
+            "chain": "sha256:ab5b3f35eff98d0958bb1efc295ed5bbd0cf9192c064d89d7535ba374698d9bf",
+            "cross": "sha256:22d4606673ce3bedbe4ce8213aa2b3d6436b174200f164f9871610732ab745a4",
+            "repeat": "sha256:ab5b3f35eff98d0958bb1efc295ed5bbd0cf9192c064d89d7535ba374698d9bf",
+            "repeat_identical": true,
+            "request": "sha256:ba09392fce9f4711321fc1d3d133532b8e504e1b304b9b72513adfa62d08b957",
+            "response": "sha256:342c745b9df2f9896a332a49aaf9b007b27f2202ca6c9183fbf3e685e24b0b13",
+            "result": {
+              "decision": "sha256:a72b8e9701c2d19df312c72d215933aef5985f4795b70f01a2089dc256f090bb",
+              "failed": [],
+              "gap": null,
+              "issue": "no submission",
+              "merit": "sha256:5f9c8ae1995b34afb38ea5d2a1b363b639a4dc2380fe6d1898784b59e93816b1",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "indeterminate",
+              "value": null
+            },
+            "submitted": null,
+            "syntax": 3,
+            "turns": 3
+          }
+        }
+      }
+    },
+    "sha256:96de6ee5c88f1caa0e5c19326619a9e9287014397e82ed05d810ace823e74c46": {
+      "comparison": {
+        "direct": {
+          "candidate": true,
+          "hard": false,
+          "request": true,
+          "response": false
+        },
+        "program": {
+          "candidate": true,
+          "hard": true,
+          "request": true,
+          "response": true
+        }
+      },
+      "fields": [
+        "code",
+        "contract",
+        "origin",
+        "subject"
+      ],
+      "initial": {
+        "name": "d8387177c7f6b4005d39b-transfer",
+        "position": 3,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:4804f2f320c4f7868a1c32213357a3970819f0fc0c4bf7d4a1595fcf29c05a48",
+            "cross": "sha256:2c5bd4c7279f3348c52450d58e714dd6c7261c90540f8542ddbe81fd950ed8c7",
+            "repeat": "sha256:4804f2f320c4f7868a1c32213357a3970819f0fc0c4bf7d4a1595fcf29c05a48",
+            "repeat_identical": true,
+            "request": "sha256:25450c92fe0aa9b15c18533237374498832402a5f2a24cfab58042535d39a5f4",
+            "response": "sha256:eacfc5e1189031f7dc63a93f4eaf64dc75c451adf935b40d2b96f65151d8b0d1",
+            "result": {
+              "decision": "sha256:53248b50597191f8349de436abfd515185c6a550ca88e2d053dcb3d7cfe147ce",
+              "failed": [
+                "inventory",
+                "power_balance"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:0fbfc0406a9a23c5e9a31000753c294c5dc3ead73c58e9b64b2524ecb19ae6b3",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  7,
+                  6,
+                  6,
+                  6,
+                  6,
+                  6
+                ]
+              ]
+            },
+            "chain": "sha256:d582fed403bb400a3532ce3436648b0ce0dde1bcbb144e4a36048397c9c2cf12",
+            "cross": "sha256:35828d204048ed676db59c6f64843c608d37b026bd97137144292d2a4df1a98f",
+            "repeat": "sha256:d582fed403bb400a3532ce3436648b0ce0dde1bcbb144e4a36048397c9c2cf12",
+            "repeat_identical": true,
+            "request": "sha256:b1c9bc4b19b65cc71cf27cb208c4a1126a79f0456a666a1de5e111c31b94e528",
+            "response": "sha256:2f0943db0fd30f25f01ee7b793ff675ebea95e9efeeb5bc91ad0c5fcf0a1124b",
+            "result": {
+              "decision": "sha256:55b3b5a0126eb51cc4cc39977659f9ab294b4301ef81c067e81e9f42b6f0678a",
+              "failed": [],
+              "gap": 0,
+              "issue": null,
+              "merit": "sha256:592d122bbb6bc630bd26e2bedc9cc242e1b5a71538900df61ac179e6af6ae85d",
+              "rewards": {
+                "at_bound": 1,
+                "efficiency": 1.0,
+                "reward": 1
+              },
+              "status": "pass",
+              "value": 57000
+            },
+            "submitted": 2,
+            "syntax": 1,
+            "turns": 2
+          }
+        }
+      },
+      "revision": {
+        "name": "d8602fae66c53cc352eb1-transfer",
+        "position": 2,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  13,
+                  0,
+                  0,
+                  0,
+                  0,
+                  24
+                ]
+              ]
+            },
+            "chain": "sha256:a1cff53575c6fb1bd4cd9ed5aa70610fad8df4cc695bfe759bf1aeed14c5b00c",
+            "cross": "sha256:ccf3436178ff90117f739b218021a7f1cbef66c4639fef4fc338fc45e1405c4e",
+            "repeat": "sha256:a1cff53575c6fb1bd4cd9ed5aa70610fad8df4cc695bfe759bf1aeed14c5b00c",
+            "repeat_identical": true,
+            "request": "sha256:d86078ca5c8786f29d8cf6c3f71f019a01f42c7e24bbed3b8414dda717b174f2",
+            "response": "sha256:eacfc5e1189031f7dc63a93f4eaf64dc75c451adf935b40d2b96f65151d8b0d1",
+            "result": {
+              "decision": "sha256:914a42f3751c56b588439a47478f8f4641ed66518cdf105dd3721ef67cea5d83",
+              "failed": [
+                "connected_ports",
+                "demand",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:8c3fa779b1bc2cce290009fc4c2be9e9f8e68e5e6ba4ed3c7e6bcedc52fe3c5e",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  12,
+                  12,
+                  13,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:c3bbc55b9c65742c8083709c20ed08562431b974be3a1cf0e96ad44901a26d8b",
+            "cross": "sha256:a23d42ec8b5565d494ad359cc3e14e61dff8131d3ee5c139a5e5c40aa6616d8d",
+            "repeat": "sha256:c3bbc55b9c65742c8083709c20ed08562431b974be3a1cf0e96ad44901a26d8b",
+            "repeat_identical": true,
+            "request": "sha256:e7b44764a6c0b88519e89835973152a33f8e25771b4ea631ec827fddca2810c1",
+            "response": "sha256:06a3a4fdb46021bdc8b28334ba76da124e9fc78f12b434f68d295322fb5e3aae",
+            "result": {
+              "decision": "sha256:d52efda9993a873700bb455fcefe71eb0afacb8e634f317c98ba9ddc9abe5e41",
+              "failed": [
+                "connected_ports",
+                "demand",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:6bc043054ca5b0f906bd93ff1b1fd17a36b109e1def1c618dc9184d9b201786c",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 2,
+            "turns": 3
+          }
+        }
+      }
+    },
+    "sha256:ae9774cb8c38e910a1405d96a09d0e2eeb91f1da6066a3006d492ae67a2918c2": {
+      "comparison": {
+        "direct": {
+          "candidate": false,
+          "hard": false,
+          "request": true,
+          "response": true
+        },
+        "program": {
+          "candidate": true,
+          "hard": false,
+          "request": true,
+          "response": true
+        }
+      },
+      "fields": [
+        "code",
+        "contract",
+        "origin",
+        "subject"
+      ],
+      "initial": {
+        "name": "d2c0e37f761f3e773687d-transfer",
+        "position": 0,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:720189536b23b9709925dce35ae9348281df43ca2259f6664ed5a4b72bb0b681",
+            "cross": "sha256:74e1fac2628740ae0f5527e7a15ca8a26ad80ba92e3f335d03554e02aa485bfc",
+            "repeat": "sha256:720189536b23b9709925dce35ae9348281df43ca2259f6664ed5a4b72bb0b681",
+            "repeat_identical": true,
+            "request": "sha256:c8dca4e8a7e179a5084dbfc3c190ceafba1e5bd57859fb7f5604ce2e7a3981f4",
+            "response": "sha256:f2e81b4af633811ef6e3349fdc5cfae4baead10fca9850a7a312cbc1b79b0c7a",
+            "result": {
+              "decision": "sha256:5af00318957c926c5badab5f9e11bb0d5562d151784e3f84db73b8d829186115",
+              "failed": [
+                "inventory",
+                "power_balance"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:e9171b3bdb2dca132eaee204409850d3a44d5f4a852c677864c3340dff31e82b",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  10,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  11,
+                  1,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  5,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  6,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:f3eae76ebf5cd99de185c15c67c9f9447b2e5cc9004f9c325af866a0b04b09a2",
+            "cross": "sha256:3612a9ce84d25a57d883618d55034d0758effa7550bc086d829115a029d72bb8",
+            "repeat": "sha256:f3eae76ebf5cd99de185c15c67c9f9447b2e5cc9004f9c325af866a0b04b09a2",
+            "repeat_identical": true,
+            "request": "sha256:8d0e779b1a03c31b3c7c94ded308f30872d61829fac31d222a5208b2a964d596",
+            "response": "sha256:fd65ce740f3936995afd9ee40753f4a19570f2bc56a6df9348b5d2b13cab26da",
+            "result": {
+              "decision": "sha256:38b2e03b6c4b552a52782d49d9deb51df5702c8a4115a9faac0a9ee995fec819",
+              "failed": [
+                "connected_ports",
+                "demand",
+                "inventory",
+                "power_balance",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:5042afb47b98617e9282df95d2d0db1e0037c0d9dc175d606dfe31d7d5512e0e",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 2,
+            "turns": 3
+          }
+        }
+      },
+      "revision": {
+        "name": "d95545b9ac90cdc745585-transfer",
+        "position": 3,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:1394eb700a8738e99255271dae011175e1a059af6857a7550444b555139cd3cd",
+            "cross": "sha256:5af00318957c926c5badab5f9e11bb0d5562d151784e3f84db73b8d829186115",
+            "repeat": "sha256:1394eb700a8738e99255271dae011175e1a059af6857a7550444b555139cd3cd",
+            "repeat_identical": true,
+            "request": "sha256:470d85ea9bb647b39bf5ed45c6e11840774a3d8d25309154377c16eaa0dd9c5e",
+            "response": "sha256:c7bc840b3c7e9e10f753f2ea977e8ff9a2bafb05979cd9132a71b9e34a6da6c8",
+            "result": {
+              "decision": "sha256:74e1fac2628740ae0f5527e7a15ca8a26ad80ba92e3f335d03554e02aa485bfc",
+              "failed": [
+                "inventory",
+                "power_balance"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:b15139879bd6e78cc6bd211b3fecdb5538898ba41f3b7ac4948201d1864032fe",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            "chain": "sha256:0df30edb4f0f477a4e39f16502c5f1e093e349329fa2f286fb0a67064c847a55",
+            "cross": "sha256:ab7f0ab8d97b8055b98c1fa868d252778c064dd3030c6ce649f4b88aab6ac229",
+            "repeat": "sha256:0df30edb4f0f477a4e39f16502c5f1e093e349329fa2f286fb0a67064c847a55",
+            "repeat_identical": true,
+            "request": "sha256:f20795cf570525a3485bebb73c9f1dd0a5d64133e1c96b3f10ec234269989cc8",
+            "response": "sha256:fb8a0bb49737127b8d07d91e77c23affa4fd700ee39d20b3f875b647e043e1d6",
+            "result": {
+              "decision": "sha256:0d938065d031e1a0e85d0c44acde06cd49e5798fafb393f3aaf39dbc46c1818f",
+              "failed": [
+                "connected_ports",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:4a13d094b6cd74d0809b416961ee87dfd4b87062ddb345dc33e32fa1c4279c04",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 1,
+            "turns": 3
+          }
+        }
+      }
+    },
+    "sha256:be0074ad1b07f5f18d6bfd50e630f70880a01d600a9542b6e16453080c0a3e7d": {
+      "comparison": {
+        "direct": {
+          "candidate": true,
+          "hard": false,
+          "request": true,
+          "response": true
+        },
+        "program": {
+          "candidate": true,
+          "hard": false,
+          "request": true,
+          "response": true
+        }
+      },
+      "fields": [
+        "code",
+        "contract",
+        "origin",
+        "subject"
+      ],
+      "initial": {
+        "name": "d8c82080b150f00b0cccf-transfer",
+        "position": 4,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  16
+                ]
+              ]
+            },
+            "chain": "sha256:a8d59a37836b85185c0db4e879e5238febbc915d39d2ede62a375bf88953b851",
+            "cross": "sha256:fe3e6ec04d1ac8d3c4749c1950c93c4130f9fd0619a89a6446ba983d4d583f39",
+            "repeat": "sha256:a8d59a37836b85185c0db4e879e5238febbc915d39d2ede62a375bf88953b851",
+            "repeat_identical": true,
+            "request": "sha256:37c9cbbdcf7fec5f4cfd68e9c2abb4f372be9ebfb11a4e25aef18a3b51205bd9",
+            "response": "sha256:140ba8fe56aaeb46fd798610866fe2d4a7597c4c3959aa1593acc1fbc694a707",
+            "result": {
+              "decision": "sha256:39eb9d490532d19189d8a99b5d200820c77a982e31ad91f96a553750e55ba29f",
+              "failed": [
+                "connected_ports",
+                "demand",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:eb3940265147f4367d542275c54e2efd104d72c5aabdf4a4c4bd8f66fb72e926",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  1,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  6,
+                  6,
+                  0,
+                  4,
+                  6
+                ]
+              ]
+            },
+            "chain": "sha256:f89312baced2b23d9142c35a8d283b107ac242d5f6c97177b44b6e1d06f9fa3f",
+            "cross": "sha256:196b4cefc81f49b62fc7c26d82dfa0622616215887a0beb45c755f357e91c202",
+            "repeat": "sha256:f89312baced2b23d9142c35a8d283b107ac242d5f6c97177b44b6e1d06f9fa3f",
+            "repeat_identical": true,
+            "request": "sha256:5e01403c7b3425b846dd72a4276050c56898e20290704efd6281697b53a89f84",
+            "response": "sha256:baa0ff27e0d88f9201d383e81f2c552104400c0d6a164c33046ecca578ee317f",
+            "result": {
+              "decision": "sha256:5f9c5b5f68bd9a13692bbfd544ae71d9540eb31e185cc54b44166eb3dbc12ad6",
+              "failed": [
+                "connected_ports",
+                "demand",
+                "inventory",
+                "power_balance",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:204d087dc49cebe6c83ab6cffa41e3b36340131c6e8e319ea73f79ffef6a387b",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 2,
+            "turns": 3
+          }
+        }
+      },
+      "revision": {
+        "name": "de642b7744265de5faba9-transfer",
+        "position": 4,
+        "records": {
+          "direct": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0,
+                  16,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:a3a1f6a6db80d80cab7b7243a0c3eaf25f0f851201f3d42b00ba1e4867bfc82a",
+            "cross": "sha256:c4c6fa6ff90a1379545e12857535f43bdee3d53bb54f5f07f8ac62f49d3aaeb8",
+            "repeat": "sha256:a3a1f6a6db80d80cab7b7243a0c3eaf25f0f851201f3d42b00ba1e4867bfc82a",
+            "repeat_identical": true,
+            "request": "sha256:ad051c320fbd0277986017c9a3aa345061dc8224ef38bd48fd97ecc016dbbf6c",
+            "response": "sha256:9b2cfce369e0bb0b791884f9cc21ac50bbbc3a1bd99a7df0a0b504340109f921",
+            "result": {
+              "decision": "sha256:96d7671666acb0ad4004cc7b853aa3ea8a495b0a5e9f89bcfa407fc90f6086e7",
+              "failed": [
+                "connected_ports",
+                "demand",
+                "primary_ports"
+              ],
+              "gap": null,
+              "issue": null,
+              "merit": "sha256:d5f3064a90049b7034029c1d19871863115937c3ecc89faae651f741e5d72d09",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 0,
+            "turns": 3
+          },
+          "program": {
+            "candidate": {
+              "plan": [
+                [
+                  0,
+                  16,
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0,
+                  0,
+                  0
+                ]
+              ]
+            },
+            "chain": "sha256:dc9545a9604e4850b1abe1410a90274ac6313b82a59864a3c86e7d81f4939002",
+            "cross": "sha256:573319a97592b87e07bebdb83c03c04dd2f62eebda56018364499c1579a228e7",
+            "repeat": "sha256:dc9545a9604e4850b1abe1410a90274ac6313b82a59864a3c86e7d81f4939002",
+            "repeat_identical": true,
+            "request": "sha256:4bf6323953e08b95a810be736dd2618439a2ce2ba43bc839b64014f5289037cb",
+            "response": "sha256:7895b9973157e8b77345cb9a9d3d9ee9ebaba1763d9d92f4fd60dc7181c106db",
+            "result": {
+              "decision": "sha256:efbc0847b29d180a94a21028f85f0eb0e071370fde5f6369027599f3c3ba3480",
+              "failed": [],
+              "gap": null,
+              "issue": "invalid pair count",
+              "merit": "sha256:b431e5a400d503e093ec780efb4cdcf466fc3491c38b3062d6fcc357fb165f6f",
+              "rewards": {
+                "at_bound": 0,
+                "efficiency": 0.0,
+                "reward": 0
+              },
+              "status": "fail",
+              "value": null
+            },
+            "submitted": 3,
+            "syntax": 2,
+            "turns": 3
+          }
+        }
+      }
+    }
+  }
+}

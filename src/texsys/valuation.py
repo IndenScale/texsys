@@ -204,7 +204,7 @@ def extract_unsat_core(
   violations: list[dict[str, Any]],
   var_dependency_map: dict[str, tuple[str, ...]] | None = None,
 ) -> dict[str, Any]:
-  """Distill rule violations into a minimal conflict core with coupled design variables."""
+  """Group observed violations and dependency hints. No minimality or infeasibility proof is performed."""
   if not violations:
     return {
       "conflict_count": 0,

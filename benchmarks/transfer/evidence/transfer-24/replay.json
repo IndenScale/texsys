@@ -1,0 +1,597 @@
+{
+  "entry": "sha256:25bc77a591e7f893c6abb25b63dd24ba7ad756444537126e0a775657e04bf0cb",
+  "format": "texsys.cost.replay/1",
+  "method": "sha256:0d6a8d121810aca85f17999e82e33770e63d25115f6aa40cc8173f02b2c32437",
+  "panels": {
+    "cable-dev": {
+      "archive": "sha256:4c13a3c4a72734ba2edf43e00bbb8f82cf0247b67559ea5df2945c1f34618492",
+      "exit_code": 0,
+      "exported": {
+        "admission": {
+          "indeterminate": 3,
+          "pass": 5
+        },
+        "archive": "sha256:4c13a3c4a72734ba2edf43e00bbb8f82cf0247b67559ea5df2945c1f34618492",
+        "blocked": {
+          "no_supported_network_table": 3
+        },
+        "classes": 10,
+        "content": "sha256:ac34d6b90f84aded92069dd4f2d81134c64ce30e7497a40334f649e5928490ac",
+        "decisions": {
+          "indeterminate": 3,
+          "pass": 5
+        },
+        "files": 8,
+        "format": "texsys.source.collection/1",
+        "projections": 31,
+        "tasks": 31
+      },
+      "measurement": "sha256:c685419eefbadc4de0f6b8e3fae3382066c5b5e2cf0a79a50467e70c0f9c5dcf",
+      "probes": {
+        "absent": {
+          "decision": "sha256:ac6ab82ef69610b3ec8359732748d96c31fab728d3e7646fca215a1d31016f03",
+          "exit_code": 3,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate",
+          "task": "d023ad8285ea813ec8250-corridor"
+        },
+        "reference": {
+          "decision": "sha256:7aff4783cfbdb5e6eb0222a308fb87beb21076ee2a0a6ae8c29afef5f1243ec2",
+          "exit_code": 0,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "task": "d023ad8285ea813ec8250-corridor"
+        },
+        "self_report": {
+          "decision": "sha256:030b804b1536f4cba85172dd1ede0ac2d2b44c1b6b0510fe700a26c632b7c492",
+          "exit_code": 1,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "task": "d023ad8285ea813ec8250-corridor"
+        },
+        "unreadable": {
+          "decision": "sha256:8a7e4f967e2352fa93f91d05c7d2dd9fa2b6bc6b45c7cbd9d5e80bb8641ba245",
+          "exit_code": 2,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error",
+          "task": "d023ad8285ea813ec8250-corridor"
+        }
+      },
+      "rejected": {
+        "deleted": "Changed source collection",
+        "drift": "Changed source collection",
+        "mode": "Policy, input, or delivery changed",
+        "truncated": "Snapshot bytes changed"
+      }
+    },
+    "cable-first": {
+      "archive": "sha256:3a418f6814dbc3eb6b0623a7ee05467b5f3e2c359ec42ef55cd900978b4564c5",
+      "exit_code": 0,
+      "exported": {
+        "admission": {
+          "indeterminate": 4,
+          "pass": 1
+        },
+        "archive": "sha256:3a418f6814dbc3eb6b0623a7ee05467b5f3e2c359ec42ef55cd900978b4564c5",
+        "blocked": {
+          "cable_count_disagreement": 1,
+          "no_supported_network_table": 3
+        },
+        "classes": 1,
+        "content": "sha256:81d3d14b2bbd5dc9f9ad499d4373fcb1dd4d8b3402dabeb59c37a033634bceb0",
+        "decisions": {
+          "indeterminate": 4,
+          "pass": 1
+        },
+        "files": 5,
+        "format": "texsys.source.collection/1",
+        "projections": 1,
+        "tasks": 1
+      },
+      "measurement": "sha256:d30b058c52aa9299d4d1ed5b3d8a81979544ae1a8c07df793e6d1091cb2c74e6",
+      "probes": {
+        "absent": {
+          "decision": "sha256:d2f499b8bc6b216b7ae7d93585dadc7fa4391c0787ba15f8d34b480d59c64bfb",
+          "exit_code": 3,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate",
+          "task": "d8ff73c067b637fc0e76d-corridor"
+        },
+        "reference": {
+          "decision": "sha256:341a573e58a76875eb951d01c08ae8812fd5b76848c532e7a5e56343ead9f7d5",
+          "exit_code": 0,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "task": "d8ff73c067b637fc0e76d-corridor"
+        },
+        "self_report": {
+          "decision": "sha256:05306cc86852ad3c588f3a8a0939bc692a3fcece8212add99225282da792d66f",
+          "exit_code": 1,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "task": "d8ff73c067b637fc0e76d-corridor"
+        },
+        "unreadable": {
+          "decision": "sha256:4e5c9bbccfc4ddbfab538e0e07c383be1783782a2e25392f854686665bf499b1",
+          "exit_code": 2,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error",
+          "task": "d8ff73c067b637fc0e76d-corridor"
+        }
+      },
+      "rejected": {
+        "deleted": "Empty duty set",
+        "drift": "Changed source collection",
+        "mode": "Policy, input, or delivery changed",
+        "truncated": "Snapshot bytes changed"
+      }
+    },
+    "cable-second": {
+      "archive": "sha256:de9ed8c2e3b091d6eeeee123acf9fdf9f9925ca48eaed205ac8183db30b203d9",
+      "exit_code": 3,
+      "exported": {
+        "admission": {
+          "indeterminate": 4
+        },
+        "archive": "sha256:de9ed8c2e3b091d6eeeee123acf9fdf9f9925ca48eaed205ac8183db30b203d9",
+        "blocked": {
+          "no_supported_network_table": 2,
+          "unbound_heading": 2
+        },
+        "classes": 0,
+        "content": "sha256:96379691afde1399ccb43d132ab949ee3244be01f5c68c87790c4a7a10a7c476",
+        "decisions": {
+          "indeterminate": 4
+        },
+        "files": 4,
+        "format": "texsys.source.collection/1",
+        "projections": 0,
+        "tasks": 0
+      },
+      "measurement": "sha256:9b7f7e2041be60c9435358577a0d559bf681d52a965d66cc045099f92e06d74b",
+      "probes": {},
+      "rejected": {
+        "deleted": "Empty duty set",
+        "drift": "Changed source collection",
+        "truncated": "Snapshot bytes changed"
+      }
+    },
+    "fixture-first": {
+      "archive": "sha256:b0ea09902c2cf2ae73195fe0f47c17082021f70e0152ade3f83927e08dbc2bbd",
+      "exit_code": 0,
+      "exported": {
+        "admission": {
+          "indeterminate": 66,
+          "pass": 65
+        },
+        "archive": "sha256:b0ea09902c2cf2ae73195fe0f47c17082021f70e0152ade3f83927e08dbc2bbd",
+        "blocked": {
+          "matrix_address": 2,
+          "matrix_dimensions": 1,
+          "missing_firmware": 3,
+          "multiple_firmware": 7,
+          "no_supported_address_set": 14,
+          "same_addresses_unconfirmed_geometry": 39
+        },
+        "classes": 56,
+        "content": "sha256:b4724f800e9b4b29296e2685025b30c2616eddaf26f2225b5b6258248fa14cf8",
+        "decisions": {
+          "indeterminate": 73,
+          "pass": 58
+        },
+        "files": 131,
+        "format": "texsys.source.collection/1",
+        "projections": 65,
+        "tasks": 58
+      },
+      "measurement": "sha256:47728c746ab6a98fd61b31ee91ac156f844a99d092edd9c73ed31a02c6ca8d49",
+      "probes": {
+        "absent": {
+          "decision": "sha256:3418720b02bb2eaa20d0425b2083814c220412cd90c6fab3f2f5b7750197172a",
+          "exit_code": 3,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate",
+          "task": "d0407d88e66d217b26ca5-index"
+        },
+        "reference": {
+          "decision": "sha256:f2eaba9f31005f82b3828138206ad9a4a027e2a9a31e1f95e0818c641b314e6a",
+          "exit_code": 0,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "task": "d0407d88e66d217b26ca5-index"
+        },
+        "self_report": {
+          "decision": "sha256:44bdc7a2c8135ae569d425345a19683cdfc7d27b45e564b23ab4c2028d5edbe3",
+          "exit_code": 1,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "task": "d0407d88e66d217b26ca5-index"
+        },
+        "unreadable": {
+          "decision": "sha256:19b3a969100a3fd5a4b5148c2cec5555ef482476f879491ea0b800aac802bc99",
+          "exit_code": 2,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error",
+          "task": "d0407d88e66d217b26ca5-index"
+        }
+      },
+      "rejected": {
+        "deleted": "Different raw source",
+        "drift": "Different raw source",
+        "mode": "Policy, input, or delivery changed",
+        "truncated": "Snapshot bytes changed"
+      }
+    },
+    "fixture-second": {
+      "archive": "sha256:b450e6b31ecca5bde9520b505b3d98f6db40987567679b6c8a7d4d172a5b2614",
+      "exit_code": 0,
+      "exported": {
+        "admission": {
+          "indeterminate": 58,
+          "pass": 55
+        },
+        "archive": "sha256:b450e6b31ecca5bde9520b505b3d98f6db40987567679b6c8a7d4d172a5b2614",
+        "blocked": {
+          "independent_layout_disagrees": 1,
+          "matrix_dimensions": 3,
+          "missing_firmware": 3,
+          "multiple_firmware": 4,
+          "no_supported_address_set": 8,
+          "option_groups": 1,
+          "option_variants": 1,
+          "same_addresses_unconfirmed_geometry": 37
+        },
+        "classes": 47,
+        "content": "sha256:bce1c13a1ef8393c943e118037c37b0a22298ac0245a8afb2522ca8a11f4d29c",
+        "decisions": {
+          "indeterminate": 63,
+          "pass": 50
+        },
+        "files": 113,
+        "format": "texsys.source.collection/1",
+        "projections": 55,
+        "tasks": 50
+      },
+      "measurement": "sha256:7f25e87f50dde4d72b1d0aafc3fbee713eb6a0d6d1b6ab9a840d2196da12da59",
+      "probes": {
+        "absent": {
+          "decision": "sha256:78204ca2c81b86a9747dca5095390ccf87ab2eedf8282f01d9dc122b0c995967",
+          "exit_code": 3,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate",
+          "task": "d0c316bbcfd26f31a1468-index"
+        },
+        "reference": {
+          "decision": "sha256:fb0cffa9c6daff0245515dc6a179741a7921aa86d5e158d269ec091a4bbc1af0",
+          "exit_code": 0,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "task": "d0c316bbcfd26f31a1468-index"
+        },
+        "self_report": {
+          "decision": "sha256:cb5c3718aefabe9c9ee8f4993296f7393fba81b02cdd05bf4ce7c19fca7cd951",
+          "exit_code": 1,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "task": "d0c316bbcfd26f31a1468-index"
+        },
+        "unreadable": {
+          "decision": "sha256:66ec4c25ca46ffaccf1ab50ab6dbebc5ad7f2b8713c1e8cbb1ddb8e30e27c95f",
+          "exit_code": 2,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error",
+          "task": "d0c316bbcfd26f31a1468-index"
+        }
+      },
+      "rejected": {
+        "deleted": "Different raw source",
+        "drift": "Different raw source",
+        "mode": "Policy, input, or delivery changed",
+        "truncated": "Snapshot bytes changed"
+      }
+    },
+    "meter-archived": {
+      "archive": "sha256:1cf66822b67228a55c50b78a3311e621778f74537f2332dd57139bff14c298d3",
+      "exit_code": 0,
+      "exported": {
+        "admission": {
+          "indeterminate": 13,
+          "pass": 16
+        },
+        "archive": "sha256:1cf66822b67228a55c50b78a3311e621778f74537f2332dd57139bff14c298d3",
+        "blocked": {
+          "below_power_model": 6,
+          "invalid_system": 1,
+          "negative_Watts": 1,
+          "session_sample_count": 3,
+          "undecoded_measurement_event": 2
+        },
+        "classes": 16,
+        "content": "sha256:4e4a1154a94e87a996966b1820b239f1a07c0ecb9fbba57e13bf797e6d833774",
+        "decisions": {
+          "indeterminate": 13,
+          "pass": 16
+        },
+        "files": 29,
+        "format": "texsys.source.collection/1",
+        "projections": 16,
+        "tasks": 16
+      },
+      "measurement": "sha256:ec9b57108fd21d007c2521d448e4d277c4987a09dc0643348b80677dc71a4ec7",
+      "probes": {
+        "absent": {
+          "decision": "sha256:8725500f258761ec3eb160a3cae77abcddc6dbf61b2439b04aa1c67b8e96b0b1",
+          "exit_code": 3,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate",
+          "task": "d01e3c72e3925654347a7-power"
+        },
+        "reference": {
+          "decision": "sha256:1287fddc18a5d6572fdf71ff6c668aa442fd3d04a879f142f3d868c62baeb0f2",
+          "exit_code": 0,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "task": "d01e3c72e3925654347a7-power"
+        },
+        "self_report": {
+          "decision": "sha256:2899f6941a0cebc67b75135638aecba1a130dc47c0e172a8bdfe37780ba18168",
+          "exit_code": 1,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "task": "d01e3c72e3925654347a7-power"
+        },
+        "unreadable": {
+          "decision": "sha256:d525550e590d84a90c8415e9810567c931391f42db25582fa99cd1b0a1efaab3",
+          "exit_code": 2,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error",
+          "task": "d01e3c72e3925654347a7-power"
+        }
+      },
+      "rejected": {
+        "deleted": "Changed source collection",
+        "drift": "Changed source collection",
+        "mode": "Policy, input, or delivery changed",
+        "truncated": "Snapshot bytes changed"
+      }
+    },
+    "meter-first": {
+      "archive": "sha256:f00833ed322340c68c2b7f52e15d584622fd656b51178958567eada5e0cf8546",
+      "exit_code": 0,
+      "exported": {
+        "admission": {
+          "indeterminate": 9,
+          "pass": 42
+        },
+        "archive": "sha256:f00833ed322340c68c2b7f52e15d584622fd656b51178958567eada5e0cf8546",
+        "blocked": {
+          "below_power_model": 9
+        },
+        "classes": 40,
+        "content": "sha256:da8076faa850ae1a63e7ceb3af9b4b604883f60926e137cb28b97aeaa7568d43",
+        "decisions": {
+          "indeterminate": 9,
+          "pass": 42
+        },
+        "files": 51,
+        "format": "texsys.source.collection/1",
+        "projections": 42,
+        "tasks": 42
+      },
+      "measurement": "sha256:64bbbf94f68cecec8ee5fafbee281b75d7e53b9a8bfe8bc8df4fe738e43f08c8",
+      "probes": {
+        "absent": {
+          "decision": "sha256:548fc79fcd1528364f078afc65420602596bd4934cb52cc20e69e1793b98f7c8",
+          "exit_code": 3,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate",
+          "task": "d045651a69fd456838840-power"
+        },
+        "reference": {
+          "decision": "sha256:7694df671a464755fdccb5e1f9dd1c7fae6f898b6f4fac37c0b216f025f400c2",
+          "exit_code": 0,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "task": "d045651a69fd456838840-power"
+        },
+        "self_report": {
+          "decision": "sha256:c9e191d20a7e07a663a7a9b16bc479b02a065d3549edc612841269216cb00b2a",
+          "exit_code": 1,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "task": "d045651a69fd456838840-power"
+        },
+        "unreadable": {
+          "decision": "sha256:22673eee9ce6c506e782a7159dfea109eb975cb81c66cac16846c455cfe0a875",
+          "exit_code": 2,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error",
+          "task": "d045651a69fd456838840-power"
+        }
+      },
+      "rejected": {
+        "deleted": "Changed source collection",
+        "drift": "Changed source collection",
+        "mode": "Policy, input, or delivery changed",
+        "truncated": "Snapshot bytes changed"
+      }
+    },
+    "meter-second": {
+      "archive": "sha256:08bb95865f546ae7a4d61546e87a322b95c724c29d87453ea3de0060a0fc75ef",
+      "exit_code": 0,
+      "exported": {
+        "admission": {
+          "indeterminate": 19,
+          "pass": 32
+        },
+        "archive": "sha256:08bb95865f546ae7a4d61546e87a322b95c724c29d87453ea3de0060a0fc75ef",
+        "blocked": {
+          "ambiguous_channel_range": 1,
+          "below_power_model": 14,
+          "meter_interval_gap": 1,
+          "session_sample_count": 2,
+          "undecoded_measurement_event": 1
+        },
+        "classes": 32,
+        "content": "sha256:6820963cb9cd8891337f8379fba058bf060f069ca8fa3563ab8c95ae5d903f45",
+        "decisions": {
+          "indeterminate": 19,
+          "pass": 32
+        },
+        "files": 51,
+        "format": "texsys.source.collection/1",
+        "projections": 32,
+        "tasks": 32
+      },
+      "measurement": "sha256:16703a3490c01fadd53065eb6eb111fdfcfe00cddbb13ef2b91c21028e44ce45",
+      "probes": {
+        "absent": {
+          "decision": "sha256:9db8cf4a3cdcffb21d12bcfb5bf1a6e736d9ae5ddb3b4b7f5c3706b8775733f3",
+          "exit_code": 3,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate",
+          "task": "d0100b550859f58582f51-power"
+        },
+        "reference": {
+          "decision": "sha256:ac881fc4899edf728ad4267815367deb2bb445dc746529a212692b688f6ed4b3",
+          "exit_code": 0,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "task": "d0100b550859f58582f51-power"
+        },
+        "self_report": {
+          "decision": "sha256:01719df1f1d52ca65b45b72a3000351251eea270f2b2b507dc841f67c9d62ea3",
+          "exit_code": 1,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "task": "d0100b550859f58582f51-power"
+        },
+        "unreadable": {
+          "decision": "sha256:3d7e7afa1541f226400c92e734822ce409d59129fdea97f9ee677096f9a4ac47",
+          "exit_code": 2,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error",
+          "task": "d0100b550859f58582f51-power"
+        }
+      },
+      "rejected": {
+        "deleted": "Changed source collection",
+        "drift": "Changed source collection",
+        "mode": "Policy, input, or delivery changed",
+        "truncated": "Snapshot bytes changed"
+      }
+    }
+  }
+}

@@ -1,0 +1,1766 @@
+{
+  "format": "texsys.portfolio.carriers/1",
+  "frozen": "sha256:a9eb3b1b8f087576b4f21a3e7ae847a59aac836624e2fa4dabfd28f7dbfaf43d",
+  "method": "sha256:cb3941b3a91940ae39f8dc582d7692da14d027396727790893ba74a7741cdd75",
+  "pairs": {
+    "N01": {
+      "admission": [
+        "pass",
+        "pass"
+      ],
+      "claims_equal": true,
+      "decisions": {
+        "recovery": {
+          "alternate": "sha256:b9b749c579fcc4da8f66d0acfdb54c1b7b50e929d0925fa415b92188d0cbc0af",
+          "equal": true,
+          "first": {
+            "bound": 1877400,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:46c20f913110e21e61b7233f36293d4732b9d7853f35e4c8cf117fd6f4a5bc36",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.8390989541432019,
+                  "reward": 1
+                },
+                "quality": 2237400,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:69f31790e51345f8a43edd0599c312dca33ada04f0124d167d549b5d2c360c24",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:ec010dad887f95440ed33faf5443fd556787c40cbb9c02b86e42ccabfe53c05c",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:19a51acc35d274b2d3bc61627144f7b555efb17976d32adbd4066c3110937116",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:02fcecdcb2bf490d3f0e7d3668f9f1a0e35b5413fafb412f0a93804f4e747b63",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:dbcaf40701b55226177834773819b3a58cd953fcaa33bee628c79c0b085d1f58",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1877400,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1877400,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:03afead82779161e176a2ef58d1231c5fdd0009f960d2d2f56a7b3e9c45e30ed",
+            "recipe": "sha256:4aafa632390a75de91ef396ab220d41256b6ed99d3c0139f95b64e0d708463bc",
+            "visible": "sha256:c954b7c61b2de1fe4fc642f6c9c3cd1ad257791117dc77b62ece153b6d86b7f4"
+          },
+          "grid": {
+            "attempts": 1089,
+            "bound": 1877400,
+            "digest": "sha256:3d693441812712976efe1d842bf9e5fee5792ec397fdb88ad791c619c3c96bd3",
+            "fail": 5,
+            "pass": 1084,
+            "unequal": 0,
+            "unmatched": 0
+          },
+          "original": "sha256:92c7c5b1294809518c9236905b2bef3b2f9e8553331ae50c2138078778ba968f",
+          "second": {
+            "bound": 1877400,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:46c20f913110e21e61b7233f36293d4732b9d7853f35e4c8cf117fd6f4a5bc36",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.8390989541432019,
+                  "reward": 1
+                },
+                "quality": 2237400,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:69f31790e51345f8a43edd0599c312dca33ada04f0124d167d549b5d2c360c24",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:ec010dad887f95440ed33faf5443fd556787c40cbb9c02b86e42ccabfe53c05c",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:19a51acc35d274b2d3bc61627144f7b555efb17976d32adbd4066c3110937116",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:02fcecdcb2bf490d3f0e7d3668f9f1a0e35b5413fafb412f0a93804f4e747b63",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:dbcaf40701b55226177834773819b3a58cd953fcaa33bee628c79c0b085d1f58",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1877400,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1877400,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:03afead82779161e176a2ef58d1231c5fdd0009f960d2d2f56a7b3e9c45e30ed",
+            "recipe": "sha256:4aafa632390a75de91ef396ab220d41256b6ed99d3c0139f95b64e0d708463bc",
+            "visible": "sha256:c954b7c61b2de1fe4fc642f6c9c3cd1ad257791117dc77b62ece153b6d86b7f4"
+          }
+        }
+      },
+      "families": [
+        [
+          "recovery"
+        ],
+        [
+          "recovery"
+        ]
+      ],
+      "groups": [
+        "Gf842e9256d1968e52fed",
+        "Gd5529833c5ec598eb7a9"
+      ],
+      "issues": [
+        [
+          "two_exact_itemizations_required"
+        ],
+        [
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202311/t20231123_3307582.htm"
+    },
+    "N02": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": null,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "G01f7857193d01cb2be86",
+        "G1278d06b04269be579fc"
+      ],
+      "issues": [
+        [
+          "further_heat_claim"
+        ],
+        [
+          "further_heat_claim"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202401/t20240104_3526015.htm"
+    },
+    "N03": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": true,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "G02b8676c5956af8cb08e",
+        "Gc9bf7f33f09af3269ebb"
+      ],
+      "issues": [
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ],
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/201912/t20191226_1504104.htm"
+    },
+    "N04": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": true,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "G3281e85925a173f9db53",
+        "G03f08021c4e9bf0ceba9"
+      ],
+      "issues": [
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ],
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/201912/t20191226_1504111.htm"
+    },
+    "N05": {
+      "admission": [
+        "pass",
+        "pass"
+      ],
+      "claims_equal": true,
+      "decisions": {
+        "recovery": {
+          "alternate": "sha256:22348e62ebdab762267a99f845909433734c5a5229685003cf0e5b0aa310186a",
+          "equal": true,
+          "first": {
+            "bound": 19017900,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:66b18c685f92d537cc3be8edfe706a5ed1d6288ffb4e68d9d1d2bd44603b17db",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.9444444444444444,
+                  "reward": 1
+                },
+                "quality": 20136600,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:b9b69c9a27284ee88000f4cfaf09b2ea572e7c8f5dd7ddff2456e2def489e1f4",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:83a71c36e662740dee2af7267e00be278c134f0c2bc34ad2787a05a625031434",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:bf714b0272f2626cfa3b28d420825444c34eb0bc2457328f4f3f282a4c668d15",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:ec72f65f0192da5149193684414b8a6dedd52f7adf931a12bf9301d406464cc4",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:f0dd6f90ef3fec3d0532ad52de2708790118f9d323f1ef7083881c016a22c983",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:45dea16022bf7286e6ceedb8864aa546272cc7bbca7634aea1a61ff5617bb9f8",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 19017900,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:45dea16022bf7286e6ceedb8864aa546272cc7bbca7634aea1a61ff5617bb9f8",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 19017900,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:6d89383b8749c88bac2c1b8cacb3bdf1124c862776e4236522ce5836ac4634c9",
+            "recipe": "sha256:386f99f88086251cf82f17ed63cd588fcf9373384efd3de9efc78aaf5f0d0a7d",
+            "visible": "sha256:104eefb05e2ad37f22f4ad76fceabb0a73f1b9b22527e803b913d750ba44850b"
+          },
+          "grid": {
+            "attempts": 1089,
+            "bound": 19017900,
+            "digest": "sha256:3e68d49a6da7b64d6184ce12253f8ea063d8e1af2baca51053effb8ab4fb79d2",
+            "fail": 396,
+            "pass": 693,
+            "unequal": 0,
+            "unmatched": 0
+          },
+          "original": "sha256:98cdf308c0ee6cbe2735f80650338bef967cd0bf6ce1c2d45478867ecbce97fd",
+          "second": {
+            "bound": 19017900,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:66b18c685f92d537cc3be8edfe706a5ed1d6288ffb4e68d9d1d2bd44603b17db",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.9444444444444444,
+                  "reward": 1
+                },
+                "quality": 20136600,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:b9b69c9a27284ee88000f4cfaf09b2ea572e7c8f5dd7ddff2456e2def489e1f4",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:83a71c36e662740dee2af7267e00be278c134f0c2bc34ad2787a05a625031434",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:bf714b0272f2626cfa3b28d420825444c34eb0bc2457328f4f3f282a4c668d15",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:ec72f65f0192da5149193684414b8a6dedd52f7adf931a12bf9301d406464cc4",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:f0dd6f90ef3fec3d0532ad52de2708790118f9d323f1ef7083881c016a22c983",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:45dea16022bf7286e6ceedb8864aa546272cc7bbca7634aea1a61ff5617bb9f8",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 19017900,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:45dea16022bf7286e6ceedb8864aa546272cc7bbca7634aea1a61ff5617bb9f8",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 19017900,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:6d89383b8749c88bac2c1b8cacb3bdf1124c862776e4236522ce5836ac4634c9",
+            "recipe": "sha256:386f99f88086251cf82f17ed63cd588fcf9373384efd3de9efc78aaf5f0d0a7d",
+            "visible": "sha256:104eefb05e2ad37f22f4ad76fceabb0a73f1b9b22527e803b913d750ba44850b"
+          }
+        }
+      },
+      "families": [
+        [
+          "recovery"
+        ],
+        [
+          "recovery"
+        ]
+      ],
+      "groups": [
+        "Gd1d7c71c370e30400edb",
+        "G3ff18b4d714d96ed4e9c"
+      ],
+      "issues": [
+        [
+          "two_exact_itemizations_required"
+        ],
+        [
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202312/t20231204_3489853.htm"
+    },
+    "N06": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": true,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "G074d1f56fa47d8546f08",
+        "G5acba22162d21075f2e0"
+      ],
+      "issues": [
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ],
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/201912/t20191226_1504302.htm"
+    },
+    "N07": {
+      "admission": [
+        "pass",
+        "pass"
+      ],
+      "claims_equal": true,
+      "decisions": {
+        "recovery": {
+          "alternate": "sha256:f1c966b08817f12e2f132018c27e1fa9abc36ccdbe2939f741fa39ed0c309e74",
+          "equal": true,
+          "first": {
+            "bound": 1877400,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:46c20f913110e21e61b7233f36293d4732b9d7853f35e4c8cf117fd6f4a5bc36",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.8390989541432019,
+                  "reward": 1
+                },
+                "quality": 2237400,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:69f31790e51345f8a43edd0599c312dca33ada04f0124d167d549b5d2c360c24",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:ec010dad887f95440ed33faf5443fd556787c40cbb9c02b86e42ccabfe53c05c",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:19a51acc35d274b2d3bc61627144f7b555efb17976d32adbd4066c3110937116",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:02fcecdcb2bf490d3f0e7d3668f9f1a0e35b5413fafb412f0a93804f4e747b63",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:dbcaf40701b55226177834773819b3a58cd953fcaa33bee628c79c0b085d1f58",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1877400,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1877400,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:03afead82779161e176a2ef58d1231c5fdd0009f960d2d2f56a7b3e9c45e30ed",
+            "recipe": "sha256:98d22ff2c8a89f82a9dd684fa95bba39b56f05ac87bd23c4cb85f47131588bc6",
+            "visible": "sha256:48f4bad02c95982b617c514383df4103db4695b3a0936a23205726377a48f5a6"
+          },
+          "grid": {
+            "attempts": 1089,
+            "bound": 1877400,
+            "digest": "sha256:3d693441812712976efe1d842bf9e5fee5792ec397fdb88ad791c619c3c96bd3",
+            "fail": 5,
+            "pass": 1084,
+            "unequal": 0,
+            "unmatched": 0
+          },
+          "original": "sha256:3e24ac9e6e1a6e69f26ee30a8e684847874b9ad61476c01a3c0e7e94afe60a9a",
+          "second": {
+            "bound": 1877400,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:46c20f913110e21e61b7233f36293d4732b9d7853f35e4c8cf117fd6f4a5bc36",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.8390989541432019,
+                  "reward": 1
+                },
+                "quality": 2237400,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:69f31790e51345f8a43edd0599c312dca33ada04f0124d167d549b5d2c360c24",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:ec010dad887f95440ed33faf5443fd556787c40cbb9c02b86e42ccabfe53c05c",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:19a51acc35d274b2d3bc61627144f7b555efb17976d32adbd4066c3110937116",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:02fcecdcb2bf490d3f0e7d3668f9f1a0e35b5413fafb412f0a93804f4e747b63",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:dbcaf40701b55226177834773819b3a58cd953fcaa33bee628c79c0b085d1f58",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1877400,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1877400,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:03afead82779161e176a2ef58d1231c5fdd0009f960d2d2f56a7b3e9c45e30ed",
+            "recipe": "sha256:98d22ff2c8a89f82a9dd684fa95bba39b56f05ac87bd23c4cb85f47131588bc6",
+            "visible": "sha256:48f4bad02c95982b617c514383df4103db4695b3a0936a23205726377a48f5a6"
+          }
+        }
+      },
+      "families": [
+        [
+          "recovery"
+        ],
+        [
+          "recovery"
+        ]
+      ],
+      "groups": [
+        "G205cf6658c7e221172cc",
+        "G37266c746cc265f74fc4"
+      ],
+      "issues": [
+        [
+          "two_exact_itemizations_required"
+        ],
+        [
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202504/t20250421_4070003.htm"
+    },
+    "N08": {
+      "admission": [
+        "pass",
+        "pass"
+      ],
+      "claims_equal": true,
+      "decisions": {
+        "recovery": {
+          "alternate": "sha256:807e2e1af9d0d7fd91ed42ea0bbb1d858aa6676d6502d7f37dda6011b7cec915",
+          "equal": true,
+          "first": {
+            "bound": 1251600,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:46c20f913110e21e61b7233f36293d4732b9d7853f35e4c8cf117fd6f4a5bc36",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.5593993027621347,
+                  "reward": 1
+                },
+                "quality": 2237400,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:69f31790e51345f8a43edd0599c312dca33ada04f0124d167d549b5d2c360c24",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:ec010dad887f95440ed33faf5443fd556787c40cbb9c02b86e42ccabfe53c05c",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:ce4f598e4e2149b001740df4166fd5f363699c1b9bebd01ef1b1c0b2ec491f3b",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:22a9041e1325f87732b2ebdb5491a6e15525abd7c4b237dbfcdc6640c9be640c",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:dbcaf40701b55226177834773819b3a58cd953fcaa33bee628c79c0b085d1f58",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:f29faa3d0181ce9ec9b50caba5f1ed29f8618a365c22e54330d1a3c7ab541dc7",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1251600,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:f29faa3d0181ce9ec9b50caba5f1ed29f8618a365c22e54330d1a3c7ab541dc7",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1251600,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:449ae396973ba0576acf500b82356603c728397c5a5e534327a42ba5cdf69c03",
+            "recipe": "sha256:b09b07933982984b2e35e72052c7a67af3fbe9bd424e2ca1ecc479139b164613",
+            "visible": "sha256:f7c97e6a15d1ad47d321efe8044653d9962410e9c37812f8087d3826f81ea671"
+          },
+          "grid": {
+            "attempts": 1089,
+            "bound": 1251600,
+            "digest": "sha256:3d08690eda6465670a07f82642417621ae27315ea5f895f8644c5c303f62c40f",
+            "fail": 3,
+            "pass": 1086,
+            "unequal": 0,
+            "unmatched": 0
+          },
+          "original": "sha256:b19d7ba8201a66ad08554b7f9210d9506226958f4a637d6bdc5bc77c3d1f0d83",
+          "second": {
+            "bound": 1251600,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:46c20f913110e21e61b7233f36293d4732b9d7853f35e4c8cf117fd6f4a5bc36",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.5593993027621347,
+                  "reward": 1
+                },
+                "quality": 2237400,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:69f31790e51345f8a43edd0599c312dca33ada04f0124d167d549b5d2c360c24",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:ec010dad887f95440ed33faf5443fd556787c40cbb9c02b86e42ccabfe53c05c",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:ce4f598e4e2149b001740df4166fd5f363699c1b9bebd01ef1b1c0b2ec491f3b",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:22a9041e1325f87732b2ebdb5491a6e15525abd7c4b237dbfcdc6640c9be640c",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:dbcaf40701b55226177834773819b3a58cd953fcaa33bee628c79c0b085d1f58",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:f29faa3d0181ce9ec9b50caba5f1ed29f8618a365c22e54330d1a3c7ab541dc7",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1251600,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:f29faa3d0181ce9ec9b50caba5f1ed29f8618a365c22e54330d1a3c7ab541dc7",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 1251600,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:449ae396973ba0576acf500b82356603c728397c5a5e534327a42ba5cdf69c03",
+            "recipe": "sha256:b09b07933982984b2e35e72052c7a67af3fbe9bd424e2ca1ecc479139b164613",
+            "visible": "sha256:f7c97e6a15d1ad47d321efe8044653d9962410e9c37812f8087d3826f81ea671"
+          }
+        }
+      },
+      "families": [
+        [
+          "recovery"
+        ],
+        [
+          "recovery"
+        ]
+      ],
+      "groups": [
+        "Gcaabe9cb5c47d340022a",
+        "G1f7482e63c87757ce52c"
+      ],
+      "issues": [
+        [
+          "two_exact_itemizations_required"
+        ],
+        [
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202311/t20231123_3307569.htm"
+    },
+    "N09": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": true,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "G7629c06ed712500fbb6f",
+        "Ge4c005fac87ac4443eb2"
+      ],
+      "issues": [
+        [
+          "ambiguous_annual_recovery",
+          "two_exact_itemizations_required"
+        ],
+        [
+          "ambiguous_annual_recovery",
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202303/t20230322_2941661.htm"
+    },
+    "N10": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": true,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "G1e44695968d77f99e782",
+        "G6b4cdce276e20132fd66"
+      ],
+      "issues": [
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ],
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/201912/t20191226_1504679.htm"
+    },
+    "N11": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": true,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "G9974474d872351c91abd",
+        "Gc9ec4a8d8b5e34c5421b"
+      ],
+      "issues": [
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ],
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/201912/t20191226_1504731.htm"
+    },
+    "N12": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": true,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "Geb1e6a0b4b3f1c5189cb",
+        "Gb46955f85c832b9c0ce3"
+      ],
+      "issues": [
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ],
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/201912/t20191226_1504678.htm"
+    },
+    "N13": {
+      "admission": [
+        "pass",
+        "pass"
+      ],
+      "claims_equal": true,
+      "decisions": {
+        "recovery": {
+          "alternate": "sha256:ac566aff2e3a99185a4faad41e3723e5bbee96ac50336c21856faa9b2d757800",
+          "equal": true,
+          "first": {
+            "bound": 2863200,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:4213096da3279133ff4af63a769d3e890f57f393f6df0b2ee14b8907f963d8e8",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.8531331009207116,
+                  "reward": 1
+                },
+                "quality": 3356100,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:441cf2287688e0f7625cce9e107fa8739aecdc3c2bb5944b2570c3011beef6f2",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:55f685a5dcffbe76ff18f16964c9517d599b68f2cfb308cf0a12e71fc711ac5e",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:5abbdba5d67960f46d8fc8ff410d54390312389d8247115ca0b3f62a7c1d5fa9",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:955617b1e03272b30c82b4cd89ef60258fc90a440d4063f8806ed71d03438b8f",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:02cfdaeb53a7b5838067822daadcebf48b76c754206a72ad1b5adbb7e6d615e4",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:0e9d83188ee6577ff47a04edcd23e9d29a55cf46e253aa9db183495ec062f514",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 2863200,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:0e9d83188ee6577ff47a04edcd23e9d29a55cf46e253aa9db183495ec062f514",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 2863200,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:993f3006a68736eb0af761ed8ff82a1645984ee12569c2731d8f67f47d3c3211",
+            "recipe": "sha256:d52f7180a281d31230326ad417d7c8dc4d48e1dde8ac8608278532bc9488e108",
+            "visible": "sha256:32bddb546aece171df64e071c1167a1044e1d41b7c8b211dc6f8d20d643e3028"
+          },
+          "grid": {
+            "attempts": 1089,
+            "bound": 2863200,
+            "digest": "sha256:3fa9925afd8151333f764a2d655c90aa6fc369c036d69d2020396cd008d90826",
+            "fail": 10,
+            "pass": 1079,
+            "unequal": 0,
+            "unmatched": 0
+          },
+          "original": "sha256:1156f4c125a955c7c52260181392af965d874fa28193a6979c8cdff10e969e3d",
+          "second": {
+            "bound": 2863200,
+            "controls": {
+              "absent": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "alternative": {
+                "candidate": "sha256:4213096da3279133ff4af63a769d3e890f57f393f6df0b2ee14b8907f963d8e8",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.8531331009207116,
+                  "reward": 1
+                },
+                "quality": 3356100,
+                "status": "pass"
+              },
+              "boolean": {
+                "candidate": "sha256:441cf2287688e0f7625cce9e107fa8739aecdc3c2bb5944b2570c3011beef6f2",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "compound": {
+                "candidate": "sha256:55f685a5dcffbe76ff18f16964c9517d599b68f2cfb308cf0a12e71fc711ac5e",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged": {
+                "candidate": "sha256:5abbdba5d67960f46d8fc8ff410d54390312389d8247115ca0b3f62a7c1d5fa9",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "forged_objective": {
+                "candidate": "sha256:955617b1e03272b30c82b4cd89ef60258fc90a440d4063f8806ed71d03438b8f",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "initial": {
+                "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "invalid": {
+                "candidate": null,
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "error"
+              },
+              "missing": {
+                "candidate": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "indeterminate"
+              },
+              "negative": {
+                "candidate": "sha256:02cfdaeb53a7b5838067822daadcebf48b76c754206a72ad1b5adbb7e6d615e4",
+                "objective": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "quality": null,
+                "status": "fail"
+              },
+              "previous": {
+                "candidate": "sha256:0e9d83188ee6577ff47a04edcd23e9d29a55cf46e253aa9db183495ec062f514",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 2863200,
+                "status": "pass"
+              },
+              "reference": {
+                "candidate": "sha256:0e9d83188ee6577ff47a04edcd23e9d29a55cf46e253aa9db183495ec062f514",
+                "objective": {
+                  "at_bound": 1,
+                  "efficiency": 1.0,
+                  "reward": 1
+                },
+                "quality": 2863200,
+                "status": "pass"
+              }
+            },
+            "form": "sha256:993f3006a68736eb0af761ed8ff82a1645984ee12569c2731d8f67f47d3c3211",
+            "recipe": "sha256:d52f7180a281d31230326ad417d7c8dc4d48e1dde8ac8608278532bc9488e108",
+            "visible": "sha256:32bddb546aece171df64e071c1167a1044e1d41b7c8b211dc6f8d20d643e3028"
+          }
+        }
+      },
+      "families": [
+        [
+          "recovery"
+        ],
+        [
+          "recovery"
+        ]
+      ],
+      "groups": [
+        "G57dd050e02d7b6b4a08b",
+        "Gad02ab9be389b9cdec47"
+      ],
+      "issues": [
+        [
+          "two_exact_itemizations_required"
+        ],
+        [
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.beijing.gov.cn/fzggzl/yfxz/xzxk_sgs/202412/t20241230_3976314.htm"
+    },
+    "N14": {
+      "admission": [
+        "indeterminate",
+        "indeterminate"
+      ],
+      "claims_equal": true,
+      "decisions": {},
+      "families": [
+        [],
+        []
+      ],
+      "groups": [
+        "G6394b16a3ac84d1b7f84",
+        "G6b9f0e738ae268b8f4b6"
+      ],
+      "issues": [
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ],
+        [
+          "no_annual_recovery_value",
+          "two_exact_itemizations_required"
+        ]
+      ],
+      "url": "https://fgw.gz.gov.cn/tzgg/xmgg/content/post_10446522.html"
+    }
+  },
+  "reports": [
+    "sha256:af8d4006c05e7614f2744518feec6685812ca93e685040f7651286ff1ae0722b",
+    "sha256:ebef49d80378c8333552be8453d4ab3e106f69ad54829aebc5471f6a6acc2654"
+  ],
+  "summary": {
+    "both_deferred": 9,
+    "both_issued": 5,
+    "claims_compared": 13,
+    "claims_match": 13,
+    "control_pairs": 60,
+    "equivalent_contracts": 5,
+    "issues_match": 14,
+    "mismatch": 0,
+    "paired_contracts": 5,
+    "pairs": 14,
+    "proposals": 5445,
+    "state_match": 14
+  }
+}

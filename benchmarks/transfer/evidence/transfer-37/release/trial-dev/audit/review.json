@@ -1,0 +1,3666 @@
+{
+  "archives": {
+    "texsys-harbor-v37-registered-dev.tar.gz": {
+      "archive": "sha256:cc660ab01044a4d2496a85acb398b41f71c8c0bc60927651311968ed8ac001b9",
+      "bytes": 495730,
+      "files": 496,
+      "fingerprint": "sha256:867472804c7f39cae2431d040b1d517f9a4d2ca683331287490d024cd737dea2"
+    },
+    "transfer-37-registered-model-dev.tar.gz": {
+      "archive": "sha256:e7b03e7da04218ef74d3ba7ebaf4418cb3493a5b9d197efad16026e118cf31fb",
+      "bytes": 37772,
+      "files": 212,
+      "fingerprint": "sha256:294cf0b63de09a7f5f83c5a10ac415cbe02035f6001b9c3f67c10597bc1e1213"
+    }
+  },
+  "engine": {
+    "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+    "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+    "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+    "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+    "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+    "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+    "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+  },
+  "format": "texsys.design.trials-review/1",
+  "groups": {
+    "dev": {
+      "actions": {
+        "d02bf84ae027562ad00d3-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  58,
+                  64,
+                  59,
+                  65
+                ]
+              ]
+            },
+            "decision": "sha256:67c4e14d920e46c13913fcec081826a1f0518f35046cb8c34b0df419dfff31d4",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:b2739551793c4051db8395a50f72a88229f57f25d026d9127c067be285501c05",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:d2fd22d5f1e38324d23f5e91bf965b2e91a2aa9501e894ad771e6a130a28d131",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:d7123d41b048ed458c068de3019f1842654b86c74c0d0c904740c1ac098f4003",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:171e5fce0ecf7f0dfec7b5dd71c84e063f34372292a0774a7a8dec039570a4fc",
+            "completion_tokens": 6158,
+            "decision": "sha256:318b4d734d3da18ed45b309d2908f780e4da8b9310e338f9be3b0564592642f1",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "decision": "sha256:318b4d734d3da18ed45b309d2908f780e4da8b9310e338f9be3b0564592642f1",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:73059c36050c02cf3ef3a7775d386a2854549470291078fd5fe2a39a34474d3a",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3080 (char 3079)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3088 (char 3087)",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:73059c36050c02cf3ef3a7775d386a2854549470291078fd5fe2a39a34474d3a",
+            "original_index": 1,
+            "prompt_tokens": 8231,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 14.581,
+            "status": "fail",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                -12,
+                8,
+                6,
+                [
+                  40,
+                  42,
+                  44,
+                  46,
+                  48,
+                  50,
+                  52,
+                  54,
+                  56,
+                  120,
+                  122,
+                  71,
+                  73,
+                  75,
+                  77,
+                  79,
+                  81,
+                  83,
+                  85,
+                  87,
+                  89,
+                  91
+                ]
+              ]
+            },
+            "decision": "sha256:427d1c79af71be66a70e18d19b7fab88a48e0be15285b3ed8d139a3bbbe298a2",
+            "failed": [],
+            "gap": 3,
+            "issue": null,
+            "merit": "sha256:095f5f14166435611788e46d19d4e6ad5ffd13ed54fef7bfd219e809e6bfe844",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.961038961038961,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 77
+          },
+          "nop": {
+            "decision": "sha256:cdefc6efcac79abe4776ac5bf54495e692c1faa83c7d51d3a1025381d2dbc1cf",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:c31762d6fb4872d9d0a887a68bca48cbaf67dad3e3c7b8f656c831c78119ac58",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:bc3697655520dda08359c373f5ff3519bdd580ac157f68fcc4bc762ee2b5ea9c",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:694e53ee34869a2c72196d2e877a61899cf7d38b1dd02bd26d391123c1c74869",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 74
+          },
+          "program": {
+            "chain": "sha256:41b4aa18404252939e09ef64e9f0d3a3d0291a1ab076c179714cae5b03f299c9",
+            "completion_tokens": 6415,
+            "decision": "sha256:1fbdcc8a5a1fee2911545f698344e885456bc6156534631ac9d7eef24c207be8",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "SyntaxError at line 3",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:1fbdcc8a5a1fee2911545f698344e885456bc6156534631ac9d7eef24c207be8",
+                "failed": [],
+                "finish": "stop",
+                "gap": null,
+                "issue": "mount and one command list per configuration",
+                "merit": "sha256:2d7dc1f48186d02154c583e18a81ace7fec08e623d1edb9d00323b8338928aae",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              }
+            ],
+            "issue": "mount and one command list per configuration",
+            "merit": "sha256:2d7dc1f48186d02154c583e18a81ace7fec08e623d1edb9d00323b8338928aae",
+            "original_index": 3,
+            "prompt_tokens": 8091,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 25.103,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                8,
+                0,
+                0,
+                []
+              ]
+            },
+            "decision": "sha256:318b4d734d3da18ed45b309d2908f780e4da8b9310e338f9be3b0564592642f1",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:73059c36050c02cf3ef3a7775d386a2854549470291078fd5fe2a39a34474d3a",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          }
+        },
+        "d1c5a6b253d71aa2dadd1-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  12,
+                  14,
+                  22,
+                  5,
+                  7,
+                  15,
+                  23
+                ]
+              ]
+            },
+            "decision": "sha256:9da3c8f7e0e409c6e99826511314ea9da17e7b4d5bdcde2f90f0945f1f8b661b",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:44e75ac0a626e4c74cc3ba4e0a1c4e8dc0d2dbb9567eec3645f145944ecdb911",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 13
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:78158b31a2807fc4fd7ff2bcce954780de285b0cdfcc61e3c1f896bd01f1f29a",
+            "failed": [],
+            "gap": null,
+            "issue": "stroke encoding",
+            "merit": "sha256:43bd3ec1ae7b8184a994256c70ee3a4eedb90c0dd62fcdd86e379ca468fa75fc",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:3f0447bb67e409fdb0e53464ac7dca6c9bcf1aa01693a94b40167c7008d3de30",
+            "completion_tokens": 1442,
+            "decision": "sha256:96d8f7590ac8e3f2383e8e0f61a1c6776d2faeaf380aef0765b276e4072bfb67",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "Expecting value: line 1 column 1 (char 0)",
+                "status": "protocol"
+              },
+              {
+                "finish": "stop",
+                "reason": "Submit design or a non-empty edits map for an existing design.",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:96d8f7590ac8e3f2383e8e0f61a1c6776d2faeaf380aef0765b276e4072bfb67",
+                "failed": [],
+                "finish": "stop",
+                "gap": null,
+                "issue": "stroke encoding",
+                "merit": "sha256:a494448c9159467ccda5902066c2395a65dc87744af207a1403961176d2397ca",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              }
+            ],
+            "issue": "stroke encoding",
+            "merit": "sha256:a494448c9159467ccda5902066c2395a65dc87744af207a1403961176d2397ca",
+            "original_index": 3,
+            "prompt_tokens": 3229,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 5.608,
+            "status": "fail",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  12,
+                  14,
+                  22,
+                  5,
+                  7,
+                  15,
+                  23
+                ]
+              ]
+            },
+            "decision": "sha256:9da3c8f7e0e409c6e99826511314ea9da17e7b4d5bdcde2f90f0945f1f8b661b",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:44e75ac0a626e4c74cc3ba4e0a1c4e8dc0d2dbb9567eec3645f145944ecdb911",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 13
+          },
+          "nop": {
+            "decision": "sha256:f99f2cb1cad46d4198461dd13339ce5b89fe4e3a1a0b9b05b70d1e58419332a2",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:5756340fba8b7be7eb1e8415f79ba7a53fe590e3ccba4a2ab5ec6bb61f9dbdbc",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:1fcb337c50dfb369674f1ea23e7a67ef646361f68ecd472dedf743e65195b051",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:1200edf2b2ac83435b5ef3dd78f944880a49ad0b4d2ae42c923456ef45301492",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 13
+          },
+          "program": {
+            "chain": "sha256:4e663382d2064d8b2a94b77f7b3a681755bd5861b58c980a4416089233d2358c",
+            "completion_tokens": 788,
+            "decision": "sha256:d9aa4188c3aa7e542f23f7907fef52a2c0988fcabae1d9159366c874e834fb05",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:d9aa4188c3aa7e542f23f7907fef52a2c0988fcabae1d9159366c874e834fb05",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:8e069be2415d8b3af0133a231bc5fe09b0c95fcbfcad42b752743f4b9f5f1847",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:8e069be2415d8b3af0133a231bc5fe09b0c95fcbfcad42b752743f4b9f5f1847",
+            "original_index": 3,
+            "prompt_tokens": 3183,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 4.961,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                -8,
+                8,
+                0,
+                [
+                  4,
+                  10,
+                  6,
+                  12,
+                  14,
+                  20
+                ]
+              ]
+            },
+            "decision": "sha256:2df9ac5242e3a87e2dd9511a1aa4307c9bcc09979967581556768447ec016340",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:64bd9b0b95f00a92ebc6601ef6553672528c8d8820170a45ad5e81a831671c18",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 13
+          }
+        },
+        "d1edc035ff4d15681b7c5-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  8,
+                  16,
+                  20,
+                  32,
+                  34,
+                  44,
+                  46,
+                  58,
+                  60,
+                  70,
+                  5,
+                  9,
+                  11,
+                  17,
+                  21,
+                  23,
+                  35,
+                  47,
+                  59,
+                  61,
+                  71
+                ]
+              ]
+            },
+            "decision": "sha256:6a06985facfafcb7507f451b770b02323af991d6fb2f3854ff5ea19c9404e482",
+            "failed": [],
+            "gap": 4,
+            "issue": null,
+            "merit": "sha256:27e6d0a1a4687c90cff44d156fd203afba47c750f0687b95553f20eb7598a5e0",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 40
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:2734766dc2f4a5f9341cda2f9e89a13b8e71498230b619ee1da078dc2f3073cf",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:2fffff4271ddd4aa09e549ba826b1d3c0dc58973232fcd8ffc476dbfb7ad7221",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:ede30e7df28a118988dc537b643e8ccc810c3de8307124c8e10dd34fdaf014da",
+            "completion_tokens": 6158,
+            "decision": "sha256:e1ea44c708323d933e51fa242c335b47b0a2b665e589525d78951f5a8ae78aca",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "decision": "sha256:e1ea44c708323d933e51fa242c335b47b0a2b665e589525d78951f5a8ae78aca",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:c37b8f1f4155fda6eb6deec574fb849f96bed663c8680d750c9625b1d27ece24",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3080 (char 3079)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3872 (char 3871)",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:c37b8f1f4155fda6eb6deec574fb849f96bed663c8680d750c9625b1d27ece24",
+            "original_index": 1,
+            "prompt_tokens": 4751,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 14.323,
+            "status": "fail",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                8,
+                8,
+                8,
+                [
+                  0,
+                  4,
+                  8,
+                  12,
+                  16,
+                  20,
+                  24,
+                  36,
+                  48,
+                  54,
+                  58,
+                  60,
+                  66,
+                  1,
+                  5,
+                  7,
+                  13,
+                  17,
+                  19,
+                  25,
+                  37,
+                  49,
+                  55,
+                  59,
+                  61,
+                  67
+                ]
+              ]
+            },
+            "decision": "sha256:97e369c3f543ee2b8cb65a81cb5d5c88bcddca9100d9e8dfb825bab444440e1a",
+            "failed": [],
+            "gap": 2,
+            "issue": null,
+            "merit": "sha256:1e8029f55560c345e956f9e4a936dce526ae5ffe71d8e082596d306809b69bb1",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9473684210526315,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 38
+          },
+          "nop": {
+            "decision": "sha256:b5a196c82af70b7d9145ee7127ba42417e73e151205d37780d14769f69ffc596",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:8eb3ab66f0e50fcd75cc2b4f17ad3f32a4550e4c313ba8b205c7f0e761b7212a",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:7065b59e27f63b496495eacfc29d3c51d5f34f7c0cf0fca2ff3391651e228d41",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:9027e03d209180a7edd757f379a206e59b7b9770be0958e9b521d8c5598973b0",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 36
+          },
+          "program": {
+            "chain": "sha256:a073b563836e6caa71991c20e3ad3196a0f96ff167ffdcbc96faba148f367c1f",
+            "completion_tokens": 2383,
+            "decision": "sha256:b5a196c82af70b7d9145ee7127ba42417e73e151205d37780d14769f69ffc596",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 9",
+                "status": "protocol"
+              },
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              }
+            ],
+            "issue": "no submission",
+            "merit": "sha256:8eb3ab66f0e50fcd75cc2b4f17ad3f32a4550e4c313ba8b205c7f0e761b7212a",
+            "original_index": null,
+            "prompt_tokens": 4611,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 11.427,
+            "status": "indeterminate",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                -8,
+                8,
+                0,
+                [
+                  4,
+                  26,
+                  6,
+                  28,
+                  8,
+                  30,
+                  10,
+                  32,
+                  16,
+                  38,
+                  18,
+                  40,
+                  20,
+                  42,
+                  22,
+                  44,
+                  34,
+                  56,
+                  46,
+                  68
+                ]
+              ]
+            },
+            "decision": "sha256:3e63590939df12d596e66ce6460b4c1f5656670218b99147a15e36a09310b62a",
+            "failed": [],
+            "gap": 4,
+            "issue": null,
+            "merit": "sha256:7df92fe5075e987d9dc80d65be04ffe1709898d083f2683d7645f9e88fbb88c5",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 40
+          }
+        },
+        "d2c034fe465379bb65850-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  92,
+                  91
+                ]
+              ]
+            },
+            "decision": "sha256:4914dadf872ee7b3cd4c86b175031fed5fc6d2a28571b21002076260d4f48876",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:d32ab2a2c0f8a1ae8aa45f74a650f0b0d99d8e4c6cf2f763bf2c653c6c988cc3",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:6c7a3d18fb3ce4cb3610c7fecf02cc2da3fdf24af7eaa270045e607a1f1176ac",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:29f7585aa7407f20fd4d049ed9c2954f27643083e4d4c76d3dfb152c5a944f1e",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:48db171fef3d2ae61ef13a596fcce7f3c27bf8d4f7314bf0debd1be92d3751a1",
+            "completion_tokens": 6158,
+            "decision": "sha256:71c1d5b5941072d0fbdd72aa14dfe3891a1ee0b4e446fee69b78d1becaa5337f",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "decision": "sha256:71c1d5b5941072d0fbdd72aa14dfe3891a1ee0b4e446fee69b78d1becaa5337f",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:f75779d643bda265b531e8fd8d9f16562e06d51ec1d013c6eb0fb7129346a63f",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3106 (char 3105)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3090 (char 3089)",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:f75779d643bda265b531e8fd8d9f16562e06d51ec1d013c6eb0fb7129346a63f",
+            "original_index": 1,
+            "prompt_tokens": 5135,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 14.843,
+            "status": "fail",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                12,
+                8,
+                8,
+                [
+                  0,
+                  4,
+                  8,
+                  12,
+                  16,
+                  20,
+                  50,
+                  54,
+                  58,
+                  62,
+                  66,
+                  1,
+                  5,
+                  9,
+                  13,
+                  15,
+                  19,
+                  51,
+                  55,
+                  59,
+                  63,
+                  65
+                ]
+              ]
+            },
+            "decision": "sha256:3a97a384d68663ad8ba9dc1b036c55bbbb400a5a20053f434cff536d2137f682",
+            "failed": [],
+            "gap": 2,
+            "issue": null,
+            "merit": "sha256:a05cebbfead1ca6452a1ce7d39f8969d68f7162fe695779fbe552ecc3f417f81",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9583333333333334,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 48
+          },
+          "nop": {
+            "decision": "sha256:b8f3a8b63375a96bfd4e81061c9b00163a1da87c3e9d2fd8e263383b5c17e4e5",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:2802141c02239c66194ed37dd1d3b926c3bbc742d44f6a9f5aad726b0ba28b1a",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:569520241c9d23d5dd5c9e7f561c68b4b30c637ff96205da7355d5d825ceee83",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:c5d0daaf172249d51138723b92ac9492b966ce9074718a83f51ccf730f5828bf",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 46
+          },
+          "program": {
+            "chain": "sha256:8900118d56e626586d60de455b091e35996221e9580328ca644d37e875299927",
+            "completion_tokens": 4640,
+            "decision": "sha256:ebbfa5f6d10039a20cfdeeefda32feba821c18df04dfeea20a36dd1125d20aa5",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "SyntaxError at line 4",
+                "status": "protocol"
+              },
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:ebbfa5f6d10039a20cfdeeefda32feba821c18df04dfeea20a36dd1125d20aa5",
+                "failed": [],
+                "finish": "stop",
+                "gap": null,
+                "issue": "stroke encoding",
+                "merit": "sha256:6eb88fb3e6117dcb8347b76096a1a713772c7e589c2b17ce10267c2dfccfc194",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              }
+            ],
+            "issue": "stroke encoding",
+            "merit": "sha256:6eb88fb3e6117dcb8347b76096a1a713772c7e589c2b17ce10267c2dfccfc194",
+            "original_index": 3,
+            "prompt_tokens": 4995,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 21.76,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                8,
+                0,
+                0,
+                []
+              ]
+            },
+            "decision": "sha256:71c1d5b5941072d0fbdd72aa14dfe3891a1ee0b4e446fee69b78d1becaa5337f",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:f75779d643bda265b531e8fd8d9f16562e06d51ec1d013c6eb0fb7129346a63f",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          }
+        },
+        "d2cef9b54b40c693f0ddf-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  12,
+                  20,
+                  5,
+                  7,
+                  21
+                ]
+              ]
+            },
+            "decision": "sha256:d8ecabe4f213a4cdc9e3e565a985bf34e786537e919f15306f8ee15dadd77518",
+            "failed": [],
+            "gap": 1,
+            "issue": null,
+            "merit": "sha256:75e503e1370ede142da5dd56bdbb849d20d70e04456d72f5264e8facf32db762",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9333333333333333,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 15
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:f9c2560d83c68421408c7a6206f49fe60423ea94e2cdd2088b1502ca9e76ccbb",
+            "failed": [],
+            "gap": null,
+            "issue": "stroke encoding",
+            "merit": "sha256:e882a95158774f2551468a328d3cae1a24d669a9e34a20661707fff49a46a350",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:a5c8d7d188063d904437f34fa6075345a6b369288fa811b084e53b12cc8178d3",
+            "completion_tokens": 9216,
+            "decision": "sha256:96831189884d83c80248aebb9f83c2c94167436e7bc71f804dc76b04a114cb41",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3872 (char 3871)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3872 (char 3871)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3134 (char 3133)",
+                "status": "protocol"
+              }
+            ],
+            "issue": "no submission",
+            "merit": "sha256:a56bce5fb40e5201ad91a132f14cb25ad871c1778188275a66a7c850ad0ffbcf",
+            "original_index": null,
+            "prompt_tokens": 3297,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 21.475,
+            "status": "indeterminate",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                0,
+                8,
+                8,
+                [
+                  1,
+                  9,
+                  11,
+                  17,
+                  19,
+                  25
+                ]
+              ]
+            },
+            "decision": "sha256:a59ae5df1306a98da51d12160b5ba55e36ba12887de626938a8f5c989d61456b",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:2f8238bb75a2699b6d785386b60a0c749544b15766460dcd4186555af3bb6fd0",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 14
+          },
+          "nop": {
+            "decision": "sha256:96831189884d83c80248aebb9f83c2c94167436e7bc71f804dc76b04a114cb41",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:a56bce5fb40e5201ad91a132f14cb25ad871c1778188275a66a7c850ad0ffbcf",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:a59ae5df1306a98da51d12160b5ba55e36ba12887de626938a8f5c989d61456b",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:2f8238bb75a2699b6d785386b60a0c749544b15766460dcd4186555af3bb6fd0",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 14
+          },
+          "program": {
+            "chain": "sha256:4cd05856bc1ec2c29bb4c555cbbe9d0811e8a1a93a062e67563cb5dadb485e4b",
+            "completion_tokens": 2048,
+            "decision": "sha256:8fa9666a3a6414ea493cca5bb84bb462828766d8b0bd1c973d780a2ede9b913c",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 4",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:8fa9666a3a6414ea493cca5bb84bb462828766d8b0bd1c973d780a2ede9b913c",
+                "failed": [],
+                "finish": "stop",
+                "gap": null,
+                "issue": "mount and one command list per configuration",
+                "merit": "sha256:1f9b948c09349924f0012640cadbc41d55b2811a0993c00598e707d4aea80296",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 4",
+                "status": "protocol"
+              }
+            ],
+            "issue": "mount and one command list per configuration",
+            "merit": "sha256:1f9b948c09349924f0012640cadbc41d55b2811a0993c00598e707d4aea80296",
+            "original_index": 2,
+            "prompt_tokens": 3354,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 9.629,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                8,
+                8,
+                0,
+                [
+                  0,
+                  10,
+                  8,
+                  18,
+                  16,
+                  24
+                ]
+              ]
+            },
+            "decision": "sha256:743e3e2048bd27cb1e34ee008bbfc85ed70867775dacb2002459505dda579175",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:55b5f072aac45b9fe863962d58eefa4159519635f2b7f0d3b703dd792e2ffdf2",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 14
+          }
+        },
+        "d6869acc93b13a480b7b3-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  8,
+                  12,
+                  16,
+                  20,
+                  24,
+                  52,
+                  54,
+                  60,
+                  64,
+                  68,
+                  72,
+                  82,
+                  110,
+                  5,
+                  9,
+                  13,
+                  17,
+                  21,
+                  25,
+                  27,
+                  55,
+                  61,
+                  65,
+                  69,
+                  73,
+                  83,
+                  111
+                ]
+              ]
+            },
+            "decision": "sha256:322fed97e7568f8d3c5649d50645484010189126b6d6d781fb530732787c7056",
+            "failed": [],
+            "gap": 6,
+            "issue": null,
+            "merit": "sha256:a9bdbde23eded4a4ad08b5a6f8ccac89b45afe3f2363ab1b32d9cb33b3c6b42d",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8909090909090909,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 55
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:3b6b8be618980412c99a44f78c900b15a42e48247b383a2faa5a8711943cdfdc",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:ae0cacfca69fdaeb462e2bb2fa3e1061879f5e807f886a608358b9d9167b937e",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:3a3ab47db557419bda8460247f31cec494fde6fc84463e87e41d97352e3348ea",
+            "completion_tokens": 6158,
+            "decision": "sha256:63598cf7cbc353dc13d7a5912c4250edf25a1e390f1be1b37b00e71e41bd1d38",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "decision": "sha256:63598cf7cbc353dc13d7a5912c4250edf25a1e390f1be1b37b00e71e41bd1d38",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:080f3e6bf0d6c42a4487486654831e68daf1f4154ab829f3732c34c277c8d576",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3872 (char 3871)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3880 (char 3879)",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:080f3e6bf0d6c42a4487486654831e68daf1f4154ab829f3732c34c277c8d576",
+            "original_index": 1,
+            "prompt_tokens": 5585,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 15.168,
+            "status": "fail",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                -14,
+                8,
+                6,
+                [
+                  5,
+                  7,
+                  9,
+                  11,
+                  13,
+                  15,
+                  17,
+                  19,
+                  21,
+                  23,
+                  25,
+                  27,
+                  31,
+                  33,
+                  35,
+                  37,
+                  39,
+                  41,
+                  43,
+                  45,
+                  47,
+                  49,
+                  51,
+                  53,
+                  55,
+                  81,
+                  83,
+                  109
+                ]
+              ]
+            },
+            "decision": "sha256:f4cf0f48c3e7ee80a66d06a323babd777a78b325053e46533680a6edb46b4b07",
+            "failed": [],
+            "gap": 5,
+            "issue": null,
+            "merit": "sha256:2fc85a4724db255b49048265131b7103cda45c1978fae3616f226dd124538feb",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9074074074074074,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 54
+          },
+          "nop": {
+            "decision": "sha256:d4b4462834c6afa40425e4da37e4c8ec52285e98a00c3b7e63db76883b5a11b2",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:1e515b12a3bdd8efae2496caa3405dde770545136a0d3ab185e8003865ab1420",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:293fcdfd2c5d78e3ffbfdafafabab865a4749a08ab79f0f4f3d59d572c240ade",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:9c656c2ccf886fcea191e19c147e0361417a280436224e05558e3490db33a37a",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 49
+          },
+          "program": {
+            "chain": "sha256:08470dc3f41b9781903a52ccc37f1bead593c168b7976febf055a56a1225c7ca",
+            "completion_tokens": 5876,
+            "decision": "sha256:35bd86d0a1a06fe8b88aa17a9a38b9a315408480d99f56fbc2c9b22785b7126f",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 3",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:35bd86d0a1a06fe8b88aa17a9a38b9a315408480d99f56fbc2c9b22785b7126f",
+                "failed": [],
+                "finish": "stop",
+                "gap": null,
+                "issue": "mount and one command list per configuration",
+                "merit": "sha256:e72f41bff2626d221ee543d3cc2b0721fdcb50b68082a7ee2ab5b4f8b9541fb0",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "length",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              }
+            ],
+            "issue": "mount and one command list per configuration",
+            "merit": "sha256:e72f41bff2626d221ee543d3cc2b0721fdcb50b68082a7ee2ab5b4f8b9541fb0",
+            "original_index": 2,
+            "prompt_tokens": 6152,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 20.796,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                -8,
+                8,
+                0,
+                [
+                  4,
+                  30,
+                  6,
+                  32,
+                  8,
+                  34,
+                  10,
+                  36,
+                  12,
+                  38,
+                  14,
+                  40,
+                  16,
+                  42,
+                  18,
+                  44,
+                  20,
+                  46,
+                  22,
+                  48,
+                  24,
+                  50,
+                  26,
+                  52,
+                  54,
+                  80,
+                  82,
+                  108
+                ]
+              ]
+            },
+            "decision": "sha256:afd8d2824ee413f2978822dc3b4bd22af4579ddf2d02958cff148120b3e3bcc8",
+            "failed": [],
+            "gap": 5,
+            "issue": null,
+            "merit": "sha256:7a77372bae8773708f65d2f0e1fe5e7b7bec5f1f824be4a6b79684f7168b53da",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9074074074074074,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 54
+          }
+        },
+        "d7cf4b5b0c19e6f9a3570-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                []
+              ]
+            },
+            "decision": "sha256:08c32f9a2c60f8091ef59e11aa24db3a8b91f7221d07caf4db22dc04ae05e0b3",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:792cdcf60bceb18629fc851ad8e527e640630d2e08364fb0c438194e26011d46",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:ed2dc27162d2fe775736ec278d60c8d2a282889167b4973ae1907c8418257160",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:d0eaa7b266f6debed1de9ee0c53ac48be3c717f0a8e64a76a049f71afec0f0ab",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:6b351ec3fb4c297daec8bd06173857d7847155464651d74d5fb416b773acc83e",
+            "completion_tokens": 5035,
+            "decision": "sha256:965d32c9878ef320aa1254e1b55e840f55141abb468636cace791698bfd12296",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "decision": "sha256:965d32c9878ef320aa1254e1b55e840f55141abb468636cace791698bfd12296",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:0440940c734bf0590a79fe856ef2bdf8b119d45ac90998d055aebf7cc9b6b5e6",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "stop",
+                "reason": "Submit design or a non-empty edits map for an existing design.",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3092 (char 3091)",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:0440940c734bf0590a79fe856ef2bdf8b119d45ac90998d055aebf7cc9b6b5e6",
+            "original_index": 1,
+            "prompt_tokens": 4575,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 11.936,
+            "status": "fail",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                16,
+                0,
+                8,
+                [
+                  4,
+                  12,
+                  20,
+                  22,
+                  28,
+                  30,
+                  52,
+                  68,
+                  70,
+                  5,
+                  7,
+                  13,
+                  15,
+                  23,
+                  31,
+                  53,
+                  55,
+                  71
+                ]
+              ]
+            },
+            "decision": "sha256:6f8a0ce4f100e19d2f6a83b118c4ace4bb436fd4218bfebe4076a72eeb13b48c",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:341bc5abf91b0710d23fd7c5f93fa47f78c9f65ad0fee5de0f9471b72158eb57",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 38
+          },
+          "nop": {
+            "decision": "sha256:260cfe5d7badd639e8270831273e9a3d7681f2f5d8f8241ed4b3899ff53d1f6a",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:4751ff1885b80fbb2cd5a1c5ea88eb2db5fc527bd64c0119517deb9209a894f4",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:d561836fbfd2dd6a6e37a93ead9ccc630612220aae5260d2474f81b665dce650",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:23fc7840ace17bc0655a4eea9e2ffb87dd8e9d1d0cb7f8582bdf5e673ec14c4b",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 38
+          },
+          "program": {
+            "chain": "sha256:032076d13225a6a009b65129ba184e5332f2984259e37d4c05f53899e69b3421",
+            "completion_tokens": 3112,
+            "decision": "sha256:965d32c9878ef320aa1254e1b55e840f55141abb468636cace791698bfd12296",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "SyntaxError at line 3",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:965d32c9878ef320aa1254e1b55e840f55141abb468636cace791698bfd12296",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:0440940c734bf0590a79fe856ef2bdf8b119d45ac90998d055aebf7cc9b6b5e6",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "stop",
+                "reason": "Expected function design(record)",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:0440940c734bf0590a79fe856ef2bdf8b119d45ac90998d055aebf7cc9b6b5e6",
+            "original_index": 2,
+            "prompt_tokens": 4495,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 16.087,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                24,
+                0,
+                0,
+                [
+                  4,
+                  18,
+                  6,
+                  20,
+                  12,
+                  26,
+                  14,
+                  28,
+                  52,
+                  66,
+                  54,
+                  68
+                ]
+              ]
+            },
+            "decision": "sha256:03a2218afe2855ba232c33cc280a08f461f1078fe0983d542c16aa55e2d12cb1",
+            "failed": [],
+            "gap": 2,
+            "issue": null,
+            "merit": "sha256:8536aec69dbdb3adef6041daa3165c13672ec8c00e911875ad198b5c1e90d887",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.95,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 40
+          }
+        },
+        "d994cd3f5ca763ec9b16c-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  8,
+                  10,
+                  14,
+                  18,
+                  28,
+                  38,
+                  5,
+                  9,
+                  15,
+                  19,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:47b18ca97769b93e70e019dd919b962d55680a9ba695ddaafa748223822c1ca3",
+            "failed": [],
+            "gap": 4,
+            "issue": null,
+            "merit": "sha256:af01f14c714cda50e552fd934c562dd2d4e0adbabfd8b7fc6afa87df5f342888",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8620689655172413,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 29
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:6b154bda9e3774b3930cb9f32aec32bd2201ef090e2aed6464aa87d4ebd59f9b",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:ccbc332d8117a4e17e9a4cf47a74a980c37db7044c728efb47973501859850cc",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:4e7136c135a63d8c8380982815c03d9f4642a1e470268077ce73173ef054c42a",
+            "completion_tokens": 9216,
+            "decision": "sha256:741701351b4887b5cb1d5ec89f52a9927f68cfe8690623158fdcb23edc0b44f2",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 4336 (char 4335)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3872 (char 3871)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3880 (char 3879)",
+                "status": "protocol"
+              }
+            ],
+            "issue": "no submission",
+            "merit": "sha256:bfa20c3b09d43ba549ad58a810168da49a3212237c1133486449ac5dc6e75526",
+            "original_index": null,
+            "prompt_tokens": 3992,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 21.464,
+            "status": "indeterminate",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                16,
+                8,
+                8,
+                [
+                  0,
+                  4,
+                  8,
+                  10,
+                  14,
+                  20,
+                  28,
+                  42,
+                  48,
+                  1,
+                  9,
+                  11,
+                  13,
+                  21,
+                  23,
+                  43
+                ]
+              ]
+            },
+            "decision": "sha256:0da6ea1c1717eb571f704eee18332c57f690e1bb0cf312b33cf6b539704bf691",
+            "failed": [],
+            "gap": 2,
+            "issue": null,
+            "merit": "sha256:c7b409d34bdd3b024cd77845e02b0c4b4cc30c661fdc528e527bd4b032b1b114",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9259259259259259,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 27
+          },
+          "nop": {
+            "decision": "sha256:741701351b4887b5cb1d5ec89f52a9927f68cfe8690623158fdcb23edc0b44f2",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:bfa20c3b09d43ba549ad58a810168da49a3212237c1133486449ac5dc6e75526",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:fcf90fd6a5005fcb6602ae461500ac8fea728b0880e757eaf82545f793af9557",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:701a9b3f6470c9e02898571492e88183354688f6906b83b2ad88e4757281172b",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 25
+          },
+          "program": {
+            "chain": "sha256:c4ee71a6bdddb86997e80dda875307f4286deda63cd5e161817aaa066bceeaa2",
+            "completion_tokens": 4985,
+            "decision": "sha256:db9d456bfe1fecce309d9d889c53db3d1427f0b6342dc1f2e7549b25e66c0619",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 4",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:db9d456bfe1fecce309d9d889c53db3d1427f0b6342dc1f2e7549b25e66c0619",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:7fd92f2baaecedff817d2f1e9e11c622d6e553076dbe088d112b3b436329f428",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "length",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:7fd92f2baaecedff817d2f1e9e11c622d6e553076dbe088d112b3b436329f428",
+            "original_index": 2,
+            "prompt_tokens": 3976,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 15.192,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                -24,
+                8,
+                0,
+                [
+                  10,
+                  26,
+                  12,
+                  28,
+                  16,
+                  30,
+                  18,
+                  32,
+                  36,
+                  50,
+                  38,
+                  52
+                ]
+              ]
+            },
+            "decision": "sha256:7788d196f9c1dda6d33e9af2c2654d70c62f46c7e7cd52ef481696ae0ee5964d",
+            "failed": [],
+            "gap": 3,
+            "issue": null,
+            "merit": "sha256:80f01a67974c4f71605e8505185f186267ca54746f671b39db86ee6287f48931",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8928571428571429,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 28
+          }
+        },
+        "d9e026bf278c6c94dca5f-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  8,
+                  18,
+                  5,
+                  9,
+                  19
+                ]
+              ]
+            },
+            "decision": "sha256:7f2b231579ed6e4f7ff2747e209f2c6552b0f542bd4e721a520ca0f22a52f064",
+            "failed": [],
+            "gap": 1,
+            "issue": null,
+            "merit": "sha256:cc97d5dc9ee7b4dbb3ba47770d58b2c992a98644e3632a3aff82b1c3d0e9e6fa",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9230769230769231,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 13
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:edc86f2862bca0b1fa1c706620dfaf44a7062f8159ca79e442af010b49f720e1",
+            "failed": [],
+            "gap": null,
+            "issue": "stroke encoding",
+            "merit": "sha256:3746ec1fff34c5282deddb2175356b462099cbad4b7e1e6d273865ba1d0f0745",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:fe5069410aaf30802d7963dfb29cc740644734d02e5a70aba58a16cefe30f687",
+            "completion_tokens": 3537,
+            "decision": "sha256:9092a737fb7b117604ecc17e8e7ea37cfbad9d9691a4f3e42dff015fb840b4ec",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "Expecting value: line 1 column 1 (char 0)",
+                "status": "protocol"
+              },
+              {
+                "finish": "stop",
+                "reason": "Submit design or a non-empty edits map for an existing design.",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3262 (char 3261)",
+                "status": "protocol"
+              }
+            ],
+            "issue": "no submission",
+            "merit": "sha256:3e8e13a04d63e2e0ea87c946bd8bef6cee92881f768c3b4be63d1b8108513d01",
+            "original_index": null,
+            "prompt_tokens": 3187,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 7.309,
+            "status": "indeterminate",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                -14,
+                8,
+                6,
+                [
+                  5,
+                  7,
+                  9,
+                  13,
+                  15,
+                  17
+                ]
+              ]
+            },
+            "decision": "sha256:f971cc2fb882111646a60b98b8f3f63be5b040e02682afe54748ff28e1598617",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:c182349566a74e04101638b6f6fb0fa1f86dce02dbfece3d61e587fc43611cf9",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 12
+          },
+          "nop": {
+            "decision": "sha256:9092a737fb7b117604ecc17e8e7ea37cfbad9d9691a4f3e42dff015fb840b4ec",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:3e8e13a04d63e2e0ea87c946bd8bef6cee92881f768c3b4be63d1b8108513d01",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:8dc08b9e397ac82f31e12863f7c46403041363d1f3d4720fd639a5568bfd2ea6",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:b0d86a3184d8ee1c82f33c7cd1dcc89c5450ba894b7ef8e727449d8d7549e5b2",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 12
+          },
+          "program": {
+            "chain": "sha256:10c1cb58ece355d4e86b0c168b7699c744f294d0651fa02bb85d7f4140d8b612",
+            "completion_tokens": 3512,
+            "decision": "sha256:911db5b1ca40eca9c2088d7274e883cc582a249ee83bf4cd2f3bb36e3ebe7990",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:911db5b1ca40eca9c2088d7274e883cc582a249ee83bf4cd2f3bb36e3ebe7990",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:ca6ea9ea4d6c24dbc89c3088f75c69483e554622ef9e243659524dcfb0f1a7ce",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "length",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:ca6ea9ea4d6c24dbc89c3088f75c69483e554622ef9e243659524dcfb0f1a7ce",
+            "original_index": 2,
+            "prompt_tokens": 3193,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 10.124,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                -8,
+                8,
+                0,
+                [
+                  4,
+                  12,
+                  6,
+                  14,
+                  8,
+                  16
+                ]
+              ]
+            },
+            "decision": "sha256:f4a7b113d2ddb47841ec872803685629fec3f967ae5362f80fee58cdf337cbca",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:e0480f0252ea481aea07c3811526b8d9cf8a0a549990b49fe2dab3e21a67cc4d",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 12
+          }
+        },
+        "dd410d049203ffcc89ef1-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  8,
+                  30,
+                  34,
+                  36,
+                  5,
+                  9,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:d6ea13714348f614b0b3854f8d8d0f5a8449a7ac621db60c47966d7ee0d4f66d",
+            "failed": [],
+            "gap": 1,
+            "issue": null,
+            "merit": "sha256:499f5c4e6288f806b729d0aff8129bc2feef4debb6eb763134a4b3428473fb39",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9615384615384616,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 26
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:d0fb26df89078421d3d1cae11257a08f0bd4751a5784114629e8d922d28caa99",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:6ed4b315486aeb9d3e2dd45d2f090b41b5ccbe8728b95eb85910bed58a2afb13",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 25
+          },
+          "direct": {
+            "chain": "sha256:eac6b731dcb9bc705ec0e5a117786b8aa0b34cfa5b2f01d86b0f98ab3ae719f6",
+            "completion_tokens": 6235,
+            "decision": "sha256:9c215f7a92f63453f2b5b7574fd8e9343a0389a989673f9a6aff1a39d3d5d9a6",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 1 (char 0)",
+                "status": "protocol"
+              },
+              {
+                "finish": "stop",
+                "reason": "Submit design or a non-empty edits map for an existing design.",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3880 (char 3879)",
+                "status": "protocol"
+              }
+            ],
+            "issue": "no submission",
+            "merit": "sha256:54c60b7a3c9b036c09120657ae31f96c05fb0c73b0847aed755f9c7d4dbf968c",
+            "original_index": null,
+            "prompt_tokens": 3811,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 20.008,
+            "status": "indeterminate",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  8,
+                  30,
+                  34,
+                  36,
+                  5,
+                  9,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:d6ea13714348f614b0b3854f8d8d0f5a8449a7ac621db60c47966d7ee0d4f66d",
+            "failed": [],
+            "gap": 1,
+            "issue": null,
+            "merit": "sha256:499f5c4e6288f806b729d0aff8129bc2feef4debb6eb763134a4b3428473fb39",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9615384615384616,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 26
+          },
+          "nop": {
+            "decision": "sha256:9c215f7a92f63453f2b5b7574fd8e9343a0389a989673f9a6aff1a39d3d5d9a6",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:54c60b7a3c9b036c09120657ae31f96c05fb0c73b0847aed755f9c7d4dbf968c",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:d0fb26df89078421d3d1cae11257a08f0bd4751a5784114629e8d922d28caa99",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:6ed4b315486aeb9d3e2dd45d2f090b41b5ccbe8728b95eb85910bed58a2afb13",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 25
+          },
+          "program": {
+            "chain": "sha256:e7a7474d2af7baa9ad97b39992a060051edb811d1c2008cc9f3d4135e47e3fa2",
+            "completion_tokens": 1887,
+            "decision": "sha256:4d7107cdcac89282fe25debf9c8982f2b106212eacd9949adb544675e2e7a5f2",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 4",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:4d7107cdcac89282fe25debf9c8982f2b106212eacd9949adb544675e2e7a5f2",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:f90ab96a51b53786391909ce2729f40767cedda4e8dd25567ebcbc3f169be359",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "stop",
+                "reason": "TypeError at line unknown",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:f90ab96a51b53786391909ce2729f40767cedda4e8dd25567ebcbc3f169be359",
+            "original_index": 2,
+            "prompt_tokens": 3817,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 9.163,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                8,
+                0,
+                0,
+                []
+              ]
+            },
+            "decision": "sha256:4d7107cdcac89282fe25debf9c8982f2b106212eacd9949adb544675e2e7a5f2",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:f90ab96a51b53786391909ce2729f40767cedda4e8dd25567ebcbc3f169be359",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          }
+        },
+        "dd7c3c6f35d34c2aff263-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  12,
+                  14,
+                  26,
+                  5,
+                  7,
+                  15,
+                  27
+                ]
+              ]
+            },
+            "decision": "sha256:c28fe448580aafed5ad238ac5cd635bf0aab27d9b77c49150f89c9d541b354c2",
+            "failed": [],
+            "gap": 1,
+            "issue": null,
+            "merit": "sha256:234b5f1502361ccfb5fd24d31c4af0cfc6f63bc8652f6c1edb3d592eda517933",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9444444444444444,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 18
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:24efcc6b47f38d6707533cd4b7d4484e5d330cccc34700d929455ec1604529bd",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:9763627a52d560c853047f7617a5452d363f7a9fbe0f084cdd81f119d2fa38ea",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:43eaf8e8be4d33d152c1b401b3b8d9117c94b0a98fea8a99f9f7c53659373474",
+            "completion_tokens": 6536,
+            "decision": "sha256:8ae9ad97878f01e698f07b35a07deb0d25254f58d401675a1a0441cd244bf1b4",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3872 (char 3871)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3084 (char 3083)",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:8ae9ad97878f01e698f07b35a07deb0d25254f58d401675a1a0441cd244bf1b4",
+                "failed": [],
+                "finish": "stop",
+                "gap": null,
+                "issue": "stroke encoding",
+                "merit": "sha256:5a0bf5bf5aef5fa5c11f6e86b420f726c0c4d325fa1a7daa4aa15177ac9a2a8b",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              }
+            ],
+            "issue": "stroke encoding",
+            "merit": "sha256:5a0bf5bf5aef5fa5c11f6e86b420f726c0c4d325fa1a7daa4aa15177ac9a2a8b",
+            "original_index": 3,
+            "prompt_tokens": 3464,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 15.199,
+            "status": "fail",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                0,
+                8,
+                8,
+                [
+                  1,
+                  9,
+                  11,
+                  17,
+                  19,
+                  23,
+                  25,
+                  33
+                ]
+              ]
+            },
+            "decision": "sha256:9aba34f1740a5aa2a5d8c74e7cc12cac2612e1ea8ccf57e096b39565d5be3106",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:773b41c5a3c495ef757cf79ac089a705cc5b979670609c69e9de880c7dc95783",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 17
+          },
+          "nop": {
+            "decision": "sha256:6e8ce0308fb1f185d6b60c4e5d50cd63be9b07978dd87c3d8012e4db40907f8d",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:3706b3c41f53959a985befeb2d38b3b8039ae4050f957a551cfd7b28e9b1a6d5",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:9aba34f1740a5aa2a5d8c74e7cc12cac2612e1ea8ccf57e096b39565d5be3106",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:773b41c5a3c495ef757cf79ac089a705cc5b979670609c69e9de880c7dc95783",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 17
+          },
+          "program": {
+            "chain": "sha256:9753bea528a6f16ff232f28fc0d14a4475be80073a147011b9e5348c7402addb",
+            "completion_tokens": 1215,
+            "decision": "sha256:e81b9fd874ce979e9c6f8d8e3f11a0d1717052782ab45f4250060869fe960348",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:e81b9fd874ce979e9c6f8d8e3f11a0d1717052782ab45f4250060869fe960348",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:12c40f1321a0ff1bfcd02b4c6d9ad1389e930dee539d85cb71b189e17f405c47",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:12c40f1321a0ff1bfcd02b4c6d9ad1389e930dee539d85cb71b189e17f405c47",
+            "original_index": 3,
+            "prompt_tokens": 3396,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 6.431,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                8,
+                8,
+                0,
+                [
+                  0,
+                  10,
+                  8,
+                  18,
+                  16,
+                  24,
+                  22,
+                  32
+                ]
+              ]
+            },
+            "decision": "sha256:4b54bcdd33b6970fb3e37a2f24009a25479c1ed89c63f535729c8e776fd295df",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:0c8f7f06bdcd4eb802d9070a8082bc1868768ab24c492c019512d5b15d4a9999",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 17
+          }
+        },
+        "de1c9aa2c555445da164e-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  78,
+                  77
+                ]
+              ]
+            },
+            "decision": "sha256:ad871a429507683dceba751392b3fbf82ff057c803bdcff3cde342172a0708f1",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:8f9426429b573c9143f136f98535274935968e86d4eb261bd7e416c4eca1dee1",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:507025e1a1da2f841603d6e4d4fdee8dbc50b078c9a3dc22d91020cab8783ed0",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:6c30556a187e01dcd3c4cec7b8111ecd6f025175591d1853e7e0b9792d356805",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:51fc3393174d41aa2dde8cb130c3eb4a5a1cfdfd827c41f64ede1ae44153c5b9",
+            "completion_tokens": 6729,
+            "decision": "sha256:c1f4336f36a10cbbbc542d7fe71180f638d05e15d74c6120557e49803b178dda",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "Expecting value: line 1 column 1 (char 0)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3872 (char 3871)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3080 (char 3079)",
+                "status": "protocol"
+              }
+            ],
+            "issue": "no submission",
+            "merit": "sha256:04e9d8e7f4022cbdd180c90c9f7ac4ecb825c2605d84607a5e15578623f84a25",
+            "original_index": null,
+            "prompt_tokens": 4779,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 16.62,
+            "status": "indeterminate",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                -12,
+                8,
+                6,
+                [
+                  8,
+                  10,
+                  12,
+                  14,
+                  16,
+                  18,
+                  20,
+                  22,
+                  68,
+                  29,
+                  31,
+                  33,
+                  35,
+                  37,
+                  39,
+                  41,
+                  43,
+                  45
+                ]
+              ]
+            },
+            "decision": "sha256:ca01b3e123b49922df65e42b456eacf563ecd9ca78dcb5f37410885272cb9408",
+            "failed": [],
+            "gap": 3,
+            "issue": null,
+            "merit": "sha256:682325f4533aa73181e641aae1f4e43584b44c38f9a0597ecbb54bf6a858e533",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9318181818181818,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 44
+          },
+          "nop": {
+            "decision": "sha256:c1f4336f36a10cbbbc542d7fe71180f638d05e15d74c6120557e49803b178dda",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:04e9d8e7f4022cbdd180c90c9f7ac4ecb825c2605d84607a5e15578623f84a25",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:7b80268e4700484b5b734f0881a2892794d202c1c778b3ae17062e6999bc3ba7",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:dbd4349289c6e1e7d93681566b7e89bd63d560a7626053dac65c962a4fa12272",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 41
+          },
+          "program": {
+            "chain": "sha256:8aef886a73360d2df8fe8af16e5a8f3b0e938d7c00933022d2189d0732458f28",
+            "completion_tokens": 613,
+            "decision": "sha256:3efcb88dcde7d9c0ef2b60ac33ca976b2a3ad028616fed7acd5bf8fb58d86bcb",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "history": [
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 3",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:3efcb88dcde7d9c0ef2b60ac33ca976b2a3ad028616fed7acd5bf8fb58d86bcb",
+                "failed": [
+                  "cycle_budget"
+                ],
+                "finish": "stop",
+                "gap": null,
+                "issue": null,
+                "merit": "sha256:07acb89b5aa111ba5bc0a2c41317d6a0ccc208847f7fb5404a5d1a24ae8a4d43",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "stop",
+                "reason": "Expected function design(record)",
+                "status": "protocol"
+              }
+            ],
+            "issue": null,
+            "merit": "sha256:07acb89b5aa111ba5bc0a2c41317d6a0ccc208847f7fb5404a5d1a24ae8a4d43",
+            "original_index": 2,
+            "prompt_tokens": 4777,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 4.093,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                8,
+                0,
+                0,
+                []
+              ]
+            },
+            "decision": "sha256:3efcb88dcde7d9c0ef2b60ac33ca976b2a3ad028616fed7acd5bf8fb58d86bcb",
+            "failed": [
+              "cycle_budget"
+            ],
+            "gap": null,
+            "issue": null,
+            "merit": "sha256:07acb89b5aa111ba5bc0a2c41317d6a0ccc208847f7fb5404a5d1a24ae8a4d43",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          }
+        },
+        "df883f8d3f343a88aacd7-registered": {
+          "common": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  8,
+                  20,
+                  22,
+                  40,
+                  44,
+                  54,
+                  5,
+                  9,
+                  11,
+                  23,
+                  41,
+                  45,
+                  55
+                ]
+              ]
+            },
+            "decision": "sha256:4578acd2a350e2f537a31a373259a6ae12a11f090a10e9ef0be04f205e379c26",
+            "failed": [],
+            "gap": 2,
+            "issue": null,
+            "merit": "sha256:14c6bd7c2e03f11fb4176aed4a3bafe9cdb0aa6330fea8540836a15114186a65",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9259259259259259,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 27
+          },
+          "constant": {
+            "choice": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "decision": "sha256:3e5294db70de96e88ffbc014930906c5aec6336c4725edc9350fa05e346eeda9",
+            "failed": [],
+            "gap": null,
+            "issue": "second tip misses the target center",
+            "merit": "sha256:d7dfa81f7f4804d29d455bde81fdf25b8137a1c0726ce09ea97dfff3c2978dac",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "value": null
+          },
+          "direct": {
+            "chain": "sha256:2cc33a0700fb312a0755a76a9e448e4510b2cd867c44c665260dbdf681eef18d",
+            "completion_tokens": 9216,
+            "decision": "sha256:8b3caafaa178e22a33d646fccaac3c853550e2dceacbcc0720d8ad5e77dbffad",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3080 (char 3079)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting value: line 1 column 3080 (char 3079)",
+                "status": "protocol"
+              },
+              {
+                "finish": "length",
+                "reason": "Expecting ',' delimiter: line 1 column 3088 (char 3087)",
+                "status": "protocol"
+              }
+            ],
+            "issue": "no submission",
+            "merit": "sha256:c1058703d1c5e7f58c24e50152e2d298d36ff97e7e57bdab5e62f2e472e85a58",
+            "original_index": null,
+            "prompt_tokens": 3965,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 20.573,
+            "status": "indeterminate",
+            "value": null
+          },
+          "greedy": {
+            "choice": {
+              "plan": [
+                -14,
+                8,
+                6,
+                [
+                  5,
+                  7,
+                  9,
+                  11,
+                  15,
+                  17,
+                  19,
+                  21,
+                  41,
+                  43,
+                  45,
+                  49,
+                  51,
+                  53
+                ]
+              ]
+            },
+            "decision": "sha256:a0d1181db69f6b992f0a3f622456675f91da92cf90aa8edfda1f35ab5de9a0c4",
+            "failed": [],
+            "gap": 1,
+            "issue": null,
+            "merit": "sha256:cb503df8f055459aec770ba2be0e844df5075b932a98c40d5f6db0934e8e63b5",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9615384615384616,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 26
+          },
+          "nop": {
+            "decision": "sha256:8b3caafaa178e22a33d646fccaac3c853550e2dceacbcc0720d8ad5e77dbffad",
+            "failed": [],
+            "gap": null,
+            "issue": "no submission",
+            "merit": "sha256:c1058703d1c5e7f58c24e50152e2d298d36ff97e7e57bdab5e62f2e472e85a58",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "value": null
+          },
+          "oracle": {
+            "decision": "sha256:943a460c67576e9a7473af17fcf5043e55ed70b64406085ca081353f4c2fd7d4",
+            "failed": [],
+            "gap": 0,
+            "issue": null,
+            "merit": "sha256:d094694e2653fc728fab49c2ecc8e6cc8efcf79e4b742a80f4c275e571604524",
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 25
+          },
+          "program": {
+            "chain": "sha256:8b77add01c4c7ba41db68b077eacb28ddcf5faada5c114cb37f0e8228256ff9b",
+            "completion_tokens": 5512,
+            "decision": "sha256:3d6d14d3a2e129061a3b7f97358e547c2a8e1d8317f5c9bcf4e3e56efa2e0697",
+            "failed": [],
+            "gap": null,
+            "history": [
+              {
+                "finish": "length",
+                "reason": "SyntaxError at line 1",
+                "status": "protocol"
+              },
+              {
+                "decision": "sha256:3d6d14d3a2e129061a3b7f97358e547c2a8e1d8317f5c9bcf4e3e56efa2e0697",
+                "failed": [],
+                "finish": "stop",
+                "gap": null,
+                "issue": "stroke encoding",
+                "merit": "sha256:b90bbf46d7f745ebeba94cf281d666541e6c323afef48cb9683392f9bc296752",
+                "rewards": {
+                  "at_bound": 0,
+                  "efficiency": 0.0,
+                  "reward": 0
+                },
+                "status": "fail",
+                "value": null
+              },
+              {
+                "finish": "stop",
+                "reason": "SyntaxError at line 4",
+                "status": "protocol"
+              }
+            ],
+            "issue": "stroke encoding",
+            "merit": "sha256:b90bbf46d7f745ebeba94cf281d666541e6c323afef48cb9683392f9bc296752",
+            "original_index": 2,
+            "prompt_tokens": 4115,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "seconds": 22.851,
+            "status": "fail",
+            "value": null
+          },
+          "rigid": {
+            "choice": {
+              "plan": [
+                -8,
+                8,
+                0,
+                [
+                  4,
+                  14,
+                  6,
+                  16,
+                  8,
+                  18,
+                  10,
+                  20,
+                  40,
+                  48,
+                  42,
+                  50,
+                  44,
+                  52
+                ]
+              ]
+            },
+            "decision": "sha256:38e6ffc28a0d4b3dd58c1c71996a63f668f60939dc04c310dc83b13b57ef7392",
+            "failed": [],
+            "gap": 1,
+            "issue": null,
+            "merit": "sha256:fadd27520c1e89f36935280953234ccfc873964b1425dbb284784ab55cccafc8",
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9615384615384616,
+              "reward": 1
+            },
+            "status": "pass",
+            "value": 26
+          }
+        }
+      },
+      "dataset": "sha256:e5f8a81cd27d35be7f3aa240dc69d573312780798157f9999f54080973652374",
+      "parents": {
+        "constant": {
+          "manifest": "sha256:c35ff559d84b9f1c7b68d6e8b668bdba937fe818bb655ff271a1fe0464a75425",
+          "protocol": "sha256:f7a506e2f62f95042397cdfa19ec26679e0c003362548531300709ea605fea18",
+          "settings": {
+            "distinct": 13,
+            "plan": {
+              "plan": [
+                -16,
+                8,
+                8,
+                [
+                  4,
+                  6,
+                  10,
+                  30,
+                  32,
+                  36,
+                  3,
+                  7,
+                  11,
+                  31,
+                  35,
+                  39
+                ]
+              ]
+            },
+            "records": 13,
+            "support": 1
+          }
+        },
+        "direct": {
+          "mode": "direct",
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "observations": "sha256:e5f8a81cd27d35be7f3aa240dc69d573312780798157f9999f54080973652374",
+          "program": {
+            "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+            "detent_bound.py": "sha256:185dcae7700f42179a7d2f91817405533cdbf336938c554405f6c519942869a7",
+            "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+            "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+            "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+            "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+          },
+          "trace": "sha256:ddde62b98260a94a8c6b0a8f427fcee7c43edfb7a0340a7eafaa1116ba6ef5be"
+        },
+        "program": {
+          "mode": "program",
+          "model": "Qwen4-35B-A3B-oQ8e",
+          "observations": "sha256:e5f8a81cd27d35be7f3aa240dc69d573312780798157f9999f54080973652374",
+          "program": {
+            "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+            "detent_bound.py": "sha256:185dcae7700f42179a7d2f91817405533cdbf336938c554405f6c519942869a7",
+            "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+            "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+            "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+            "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+          },
+          "trace": "sha256:ddde62b98260a94a8c6b0a8f427fcee7c43edfb7a0340a7eafaa1116ba6ef5be"
+        }
+      },
+      "replays": {
+        "constant": "sha256:25dcff7a93a6e1b2497d97f1b58e29cd617011185753a8bb80635c23f4ee2851",
+        "direct": "sha256:18f825acb419c9a34dd5097fb65564b549b1b38a815080b9bbcc28adaf635a6e",
+        "program": "sha256:d16f48999e323013146e6e8aff2d9eb621c67f3fd46a6e08c2f8adf617589fcc"
+      }
+    }
+  },
+  "inputs": "sha256:c35ff559d84b9f1c7b68d6e8b668bdba937fe818bb655ff271a1fe0464a75425",
+  "protocol": "sha256:f7a506e2f62f95042397cdfa19ec26679e0c003362548531300709ea605fea18",
+  "results": {
+    "dev": {
+      "paired": {
+        "gained": 0,
+        "gained_optimum": 0,
+        "lost": 0,
+        "lost_optimum": 0,
+        "neither": 13,
+        "paired": 13
+      },
+      "summary": {
+        "common": {
+          "conditional_efficiency": 0.9268107938606023,
+          "decisions": {
+            "fail": 4,
+            "pass": 9
+          },
+          "failed_rules": {
+            "cycle_budget": 4
+          },
+          "mean_reward_efficiency": 0.6416382419034939,
+          "n": 13,
+          "optimal": 1,
+          "passed": 9,
+          "thresholds": {
+            "0": 9,
+            "100": 1,
+            "90": 7,
+            "95": 2,
+            "98": 1
+          }
+        },
+        "constant": {
+          "conditional_efficiency": 1.0,
+          "decisions": {
+            "fail": 12,
+            "pass": 1
+          },
+          "failed_rules": {},
+          "mean_reward_efficiency": 0.07692307692307693,
+          "n": 13,
+          "optimal": 1,
+          "passed": 1,
+          "thresholds": {
+            "0": 1,
+            "100": 1,
+            "90": 1,
+            "95": 1,
+            "98": 1
+          }
+        },
+        "direct": {
+          "attempts": {
+            "fail": 7,
+            "protocol": 32
+          },
+          "completion_tokens": 81794,
+          "conditional_efficiency": null,
+          "decisions": {
+            "fail": 7,
+            "indeterminate": 6
+          },
+          "failed_rules": {
+            "cycle_budget": 5
+          },
+          "first_pass": 0,
+          "mean_reward_efficiency": 0.0,
+          "n": 13,
+          "optimal": 0,
+          "passed": 0,
+          "prompt_tokens": 58001,
+          "seconds": 199.107,
+          "thresholds": {
+            "0": 0,
+            "100": 0,
+            "90": 0,
+            "95": 0,
+            "98": 0
+          },
+          "truncated": 25
+        },
+        "greedy": {
+          "conditional_efficiency": 0.9657668579733357,
+          "decisions": {
+            "pass": 13
+          },
+          "failed_rules": {},
+          "mean_reward_efficiency": 0.9657668579733357,
+          "n": 13,
+          "optimal": 5,
+          "passed": 13,
+          "thresholds": {
+            "0": 13,
+            "100": 5,
+            "90": 13,
+            "95": 9,
+            "98": 5
+          }
+        },
+        "nop": {
+          "conditional_efficiency": null,
+          "decisions": {
+            "indeterminate": 13
+          },
+          "failed_rules": {},
+          "mean_reward_efficiency": 0.0,
+          "n": 13,
+          "optimal": 0,
+          "passed": 0,
+          "thresholds": {
+            "0": 0,
+            "100": 0,
+            "90": 0,
+            "95": 0,
+            "98": 0
+          }
+        },
+        "oracle": {
+          "conditional_efficiency": 1.0,
+          "decisions": {
+            "pass": 13
+          },
+          "failed_rules": {},
+          "mean_reward_efficiency": 1.0,
+          "n": 13,
+          "optimal": 13,
+          "passed": 13,
+          "thresholds": {
+            "0": 13,
+            "100": 13,
+            "90": 13,
+            "95": 13,
+            "98": 13
+          }
+        },
+        "program": {
+          "attempts": {
+            "fail": 12,
+            "protocol": 27
+          },
+          "completion_tokens": 42986,
+          "conditional_efficiency": null,
+          "decisions": {
+            "fail": 12,
+            "indeterminate": 1
+          },
+          "failed_rules": {
+            "cycle_budget": 7
+          },
+          "first_pass": 0,
+          "mean_reward_efficiency": 0.0,
+          "n": 13,
+          "optimal": 0,
+          "passed": 0,
+          "prompt_tokens": 58155,
+          "seconds": 177.617,
+          "thresholds": {
+            "0": 0,
+            "100": 0,
+            "90": 0,
+            "95": 0,
+            "98": 0
+          },
+          "truncated": 8
+        },
+        "rigid": {
+          "conditional_efficiency": 0.9568670013114458,
+          "decisions": {
+            "fail": 4,
+            "pass": 9
+          },
+          "failed_rules": {
+            "cycle_budget": 4
+          },
+          "mean_reward_efficiency": 0.6624463855233086,
+          "n": 13,
+          "optimal": 4,
+          "passed": 9,
+          "thresholds": {
+            "0": 9,
+            "100": 4,
+            "90": 8,
+            "95": 6,
+            "98": 4
+          }
+        }
+      }
+    }
+  },
+  "standalone": {
+    "protected": {
+      "error": 13,
+      "fail": 169,
+      "indeterminate": 33,
+      "pass": 71
+    },
+    "public": {
+      "error": 13,
+      "fail": 130,
+      "indeterminate": 26,
+      "pass": 39
+    }
+  }
+}

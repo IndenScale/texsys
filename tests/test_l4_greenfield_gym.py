@@ -65,15 +65,26 @@ def test_greenfield_slow_loop_catches_aggressive_pid_and_small_buffer(tmp_path: 
   design_path = ws / "src" / "derived-design.json"
   base_doc = json.loads(design_path.read_text(encoding="utf-8"))
 
-  # Case A: Aggressive PID causes parallel CDU hydraulic hunting / oscillation
+  # The uncapped command reaches the pump uncertainty band before a complete oscillation window.
   aggr_doc = json.loads(json.dumps(base_doc))
   aggr_doc["controls"] = {"cdu_pid": {"profile": "aggressive"}}
   design_path.write_text(json.dumps(aggr_doc, indent=2), encoding="utf-8")
   res_aggr = grade_harbor_task(ws, spec_path, tmp_path / "logs-aggr")
   assert res_aggr.reward == 0.0
   assert res_aggr.payload["passed"] is False
-  assert res_aggr.payload["slow_loop"]["status"] == "fail"
-  assert res_aggr.payload["slow_loop"]["failures"]
+  assert res_aggr.payload["slow_loop"]["status"] == "indeterminate"
+  assert any("dual-pump-uncertainty-crosses-limit" in f for f in res_aggr.payload["slow_loop"]["failures"])
+
+  # Exercise the original high gains and delay inside the full 18–34 C pump envelope.
+  aggr_doc["controls"]["cdu_pid"] = {
+    "profile": "custom", "kp": 1.6, "ki": 0.32, "kd": 0.0, "output_min": 0.20, "output_max": 0.94,
+    "deadband": 0.0, "max_rate_per_s": 0.8, "dead_time_s": 7.0,
+  }
+  design_path.write_text(json.dumps(aggr_doc, indent=2), encoding="utf-8")
+  bounded = grade_harbor_task(ws, spec_path, tmp_path / "logs-aggr-limited")
+  assert bounded.reward == 0.0 and not bounded.payload["passed"]
+  assert bounded.payload["slow_loop"]["status"] == "fail"
+  assert any("parallel-cdu-hydraulic-hunting" in f for f in bounded.payload["slow_loop"]["failures"])
 
   # Case B: Tiny buffer tank fails 10 s utility outage ride-through
   small_buf_doc = json.loads(json.dumps(base_doc))

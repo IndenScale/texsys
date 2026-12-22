@@ -1,0 +1,485 @@
+{
+  "format": "texsys.source_stress/1",
+  "test": "sha256:2c4449321ea2dbcfab3c12187697ed74028f4eac74818e0103e6931de55cf40d",
+  "counts": {
+    "correct": 45
+  },
+  "engine": {
+    "acceptance.py": "sha256:7005f899ee6060771e9a8f8eb507fc53b9488e56b3ddcfd774fb3a3b2961f530",
+    "challenge.py": "sha256:641dd0f5af4f319c6cde9bbbb23645c43cdaf5698d29e6f0ecd1d319c70affe4",
+    "compile.py": "sha256:76b81c7b24017e2e109e97d3720af575d957846a81ea57beac3b8e672e646248",
+    "construct.py": "sha256:6f79a17cbcf8df70eaec93e2066cd94c3362d8b5013a26e7664a7d689af566c2",
+    "contacts.py": "sha256:80b21669e4b7684069c08fc1ea9c40c3472333fcd7a25b46bd4c9428d375ca16",
+    "ground.py": "sha256:cafd85e62229c6ff19ec5eca4b0e353bcc659ff5270eaedc2925e7c1629a6e10",
+    "intake.py": "sha256:1646df69546f971ff1df2a58cde049c5011bb6f4884ffb2c3f952a1b97ae7ff0",
+    "locate.py": "sha256:804c054789f01ee859e940cc421d50032ea890f2979ac81b61b5d5a0a8c513d6",
+    "predict.py": "sha256:628ffddbbdbe856a5568dda8fa508e1c519abfed06c1f46495a356fbf2da2638",
+    "resources.py": "sha256:2531a4bd429870e7fe5a502d8ec04c5dc632ed4ed004a1f8e7afa80544607395",
+    "scope.py": "sha256:75ea7e91e1c2879d42163ef49c2d821ddbc02373fa1f1403c37501b432d323fc"
+  },
+  "rows": [
+    {
+      "source": "html",
+      "case": "same section",
+      "expected": true,
+      "observed": true,
+      "status": "correct",
+      "flags": []
+    },
+    {
+      "source": "html",
+      "case": "new section",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "mixed_section_claims"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "new subarea",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "mixed_section_claims"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "contradictory total",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "site_package_total_mismatch"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "training example",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "logical",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "logical_device_is_not_a_package",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "quantity approximately",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "quantity roughly",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "quantity more than",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "quantity at most",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "quantity up to",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "quantity about",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "quantity fewer than",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "quantity an estimated",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "vertical table",
+      "expected": true,
+      "observed": true,
+      "status": "correct",
+      "flags": [
+        "independent_scopes_not_a_site_total"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "qualified on 27 accelerated nodes",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "qualified on a subset of nodes",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "qualified optional",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "qualified per socket",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "qualified virtual",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "qualified maximum",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "qualified on request",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "explicit total 700",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "partition_total_mismatch"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "explicit total 1,152",
+      "expected": true,
+      "observed": true,
+      "status": "correct",
+      "flags": [
+        "independent_scopes_not_a_site_total"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "explicit total up to 1,152",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "hardware identifies section",
+      "expected": true,
+      "observed": true,
+      "status": "correct",
+      "flags": [
+        "independent_scopes_not_a_site_total"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "unidentified quantity",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "aggregate vs capacity",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "conflicting card rows",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "mixed card nodes",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    {
+      "source": "html",
+      "case": "unrelated forecast",
+      "expected": true,
+      "observed": true,
+      "status": "correct",
+      "flags": []
+    },
+    {
+      "source": "pdf",
+      "case": "active with reserve",
+      "expected": true,
+      "observed": true,
+      "status": "correct",
+      "flags": []
+    },
+    {
+      "source": "pdf",
+      "case": "unreconciled bounded row",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "unresolved_rack_limit"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "apparent power only",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "apparent_power_separate",
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "different active power",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "conflict_ups",
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "invalid decimal rating",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "fractional_rack_rating",
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "different total",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "missing standby",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "capacity range",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "multiple_operating_states"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "closed heat",
+      "expected": true,
+      "observed": true,
+      "status": "correct",
+      "flags": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "mix above one",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "mix from different page",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "unqualified denominator",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "nameplate differs",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ]
+    },
+    {
+      "source": "pdf",
+      "case": "bounded nameplate",
+      "expected": false,
+      "observed": false,
+      "status": "correct",
+      "flags": [
+        "unresolved_rack_limit"
+      ]
+    }
+  ]
+}

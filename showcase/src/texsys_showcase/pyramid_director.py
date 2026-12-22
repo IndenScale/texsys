@@ -1,17 +1,4 @@
-"""PB-09: Headless Hybrid Cinema Director for the 5-Layer Representation Pyramid.
-
-Orchestrates the 30-second 1080p benchmark film combining:
-  - Act 1a (5.0s @ 24fps): PB-06 white-background CAD engineering sheet + 4-agent concurrency cursors
-    rendered via Bun + headless Google Chrome CDP.
-  - Act 1b (7.0s): 2D->3D architectural lift into the real SimReady 36x24x9m Steel Hall & 24x 45-part
-    Supermicro 48U DLC-2 racks + ANSI flanged under-beam U-bends via Blender 5.3 Cycles Metal GPU.
-  - Act 2  (9.0s): Compound Fault S2 crisis with animated 1D MOC water-hammer shockwave + real NGSolve
-    L3 FEM `.vtu` meshes (`coldplate_cht_fields.vtu` & `em_thermal_fields.vtu`).
-  - Act 3  (9.0s): Counterfactual Parallel Universe synchronized split-screen (Left Cand A Failing vs
-    Right Cand C* Pareto Survivor with glowing cyan AISC DG-2 beam web sleeves & 24 m3 buffer vessel).
-
-Enforces ``validate_pyramid_trace()`` anti-forgery gate before launching any render process.
-"""
+"""Render a locked conceptual comparison. Only the validated project and its visual assets enter Blender."""
 
 from __future__ import annotations
 
@@ -24,7 +11,9 @@ import sys
 from typing import Any
 
 from texsys.cad_sheet_projector import project_cad_sheet_svg
-from texsys.pyramid_trace import validate_pyramid_trace
+from tempfile import mkdtemp
+from texsys.pyramid_source import materialize_visual_assets, require
+from texsys.pyramid_trace import load_pyramid_trace, select_candidate
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -38,6 +27,7 @@ def render_pyramid_film(
   output_mp4: Path,
   *,
   work_dir: Path | None = None,
+  workspace: Path | None = None,
   blender_fps: int = 12,
   output_fps: int = 24,
   samples: int = 16,
@@ -51,19 +41,25 @@ def render_pyramid_film(
   if not trace_path.is_file():
     raise FileNotFoundError(f"PyramidSpaceTrace not found: {trace_path}")
 
-  trace = json.loads(trace_path.read_text(encoding="utf-8"))
-  validate_pyramid_trace(trace)
+  trace = load_pyramid_trace(trace_path, workspace=workspace)
+  for cid in ("cand_a_geo_only", "cand_c_pareto_star"):
+    select_candidate(trace, cid)
 
   output_mp4 = output_mp4.expanduser().resolve()
   output_mp4.parent.mkdir(parents=True, exist_ok=True)
   wdir = (work_dir or (output_mp4.parent / "_pyramid_render_work")).expanduser().resolve()
   wdir.mkdir(parents=True, exist_ok=True)
 
-  # 1. Ensure PB-06 CAD plan SVG exists for Candidate A
-  if cad_svg_path is None or not cad_svg_path.is_file():
-    cad_svg_path = wdir / "mep_plan_cand_a.svg"
-    svg_text = project_cad_sheet_svg(trace, kind="mep-plan", candidate_id="cand_a_geo_only")
-    cad_svg_path.write_text(svg_text, encoding="utf-8")
+  svg_text = project_cad_sheet_svg(trace, kind="mep-plan", candidate_id="cand_a_geo_only")
+  if cad_svg_path is not None:
+    require(cad_svg_path.read_text(encoding="utf-8") == svg_text, "CAD overlay does not match this trace.")
+  staged = Path(mkdtemp(prefix="inputs-", dir=wdir))
+  cad_svg_path = staged / "mep_plan_cand_a.svg"
+  cad_svg_path.write_text(svg_text, encoding="utf-8")
+  assets = materialize_visual_assets(trace.workspace, trace["simready_assets"], staged / "visuals")
+  trace_path = staged / "render-input.json"
+  trace_path.write_text(json.dumps({**trace, "render_assets": {k: str(p.relative_to(staged)) for k, p in assets.items()}}),
+                        encoding="utf-8")
 
   blender_script = REPO_ROOT / "tools" / "render_pyramid_blender.py"
   cad_hud_script = REPO_ROOT / "tools" / "render_cad_hud_overlay.mjs"
@@ -227,7 +223,7 @@ def render_pyramid_film(
   for label, ts in (
     ("kf_1_act1a_cad", "2.6"),
     ("kf_2_act1b_daylight_3d", "8.2"),
-    ("kf_3_act2_crisis_vtu", "15.5"),
+    ("kf_3_act2_outage", "15.5"),
     ("kf_4_act3_split_universe", "24.5"),
   ):
     kf_path = keyframe_dir / f"{label}.png"
@@ -249,6 +245,7 @@ def cli_main(argv: list[str] | None = None) -> int:
   p = argparse.ArgumentParser(prog="texsys-showcase", description="Render PB-09 Representation Pyramid benchmark film")
   sub = p.add_subparsers(dest="cmd", required=True)
   rp = sub.add_parser("render-pyramid", help="Render hybrid CAD + Blender Cycles Metal GPU pyramid film")
+  rp.add_argument("--project", type=Path, help="Source project for a trace outside build/")
   rp.add_argument("--trace", required=True, help="Path to *.pyrtrace.json")
   rp.add_argument("--out", required=True, help="Output MP4 path")
   rp.add_argument("--samples", type=int, default=16, help="Cycles samples per frame")
@@ -262,6 +259,7 @@ def cli_main(argv: list[str] | None = None) -> int:
       res = render_pyramid_film(
         Path(args.trace),
         Path(args.out),
+        workspace=args.project,
         blender_fps=args.blender_fps,
         samples=args.samples,
         stills_only=args.stills_only,

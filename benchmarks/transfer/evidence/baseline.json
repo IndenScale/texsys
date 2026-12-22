@@ -1,0 +1,293 @@
+{
+  "builtin": {
+    "digest": "5ba81afc912cbc9fe616daf2ef617949ecd55404280baf544084db26603c37c4",
+    "names": [
+      "rack-recovery",
+      "cooling-restart",
+      "rack-cost",
+      "unequal-racks",
+      "matrix-repair",
+      "socket-jig",
+      "impact-fit",
+      "firmware-remap",
+      "nine-key-layout"
+    ],
+    "read": []
+  },
+  "format": "texsys.transfer.baseline/1",
+  "frozen": "sha256:6314d93b3f3587fb97ccf9ffa3bde84c8e136d439e45693f3fd2f0dd1a1c475e",
+  "inventory": 2009,
+  "regressions": {
+    "aidc-service": {
+      "digest": "sha256:a3cface95eeefc16bdb88408acbea99a67c22cc9b747637f8ad378d29a7663e3",
+      "issue": null,
+      "metrics": {
+        "cost": 8116113.584,
+        "it_kw": 360,
+        "max_loss_kw": 0.3794117899386271,
+        "peak_c": 36.64504498006099,
+        "tank_l": 6000
+      },
+      "observed": 91,
+      "required": 91,
+      "status": "pass"
+    },
+    "keyboard-matrix": {
+      "digest": "sha256:b932ccdb6946b45a77969c20fd9cf09124112868c0e263eeb88750e5edcc883b",
+      "issue": null,
+      "metrics": {
+        "cost": 109.34,
+        "latency_ms": 6.47,
+        "min_bottom_mm": 0.9626615267456826,
+        "plate_mass_g": 4.098230444801925
+      },
+      "observed": 166,
+      "required": 166,
+      "status": "pass"
+    }
+  },
+  "source_bound": 0,
+  "source_manifest": "b43c9cc34d263090d58ad65784778dcd3afa0cc81b816e731dd571c22ed2dcdc",
+  "subjects": {
+    "A01": {
+      "bound_tasks": [],
+      "origin": "4137ebc912f21c449f50c542e7dbab95f4e36a84ca45eddd080150d51406fcf9",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A02": {
+      "bound_tasks": [],
+      "origin": "c8404a8492bcec1a630cc6a6e6747dac1e14cd2878863712c152d93eacec1d7d",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A03": {
+      "bound_tasks": [],
+      "origin": "f9439e2a23e9c998cc97004ca53ee862b86a099ed57cddbfec63c5e3704f4029",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A04": {
+      "bound_tasks": [],
+      "origin": "74610b6c8303cdb5c83f305965e789e2802bde481b4c2d49a1f2ef1d8a7bb0b2",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A05": {
+      "bound_tasks": [],
+      "origin": "27d4524312f25b60e10f57c4bd9f2d0869a9997a0d294a066aae79731a8c5cfb",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A06": {
+      "bound_tasks": [],
+      "origin": "11f3ed80b5c2450d927c41503f95b8a988d714d747ec266c3ab9054b59a41bae",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A07": {
+      "bound_tasks": [],
+      "origin": "da8667b778e77fa1cb921a0720344cda50c8b7d854cade756ea499fd2aea205f",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A08": {
+      "bound_tasks": [],
+      "origin": "edc3d2d5663c146c30c71715c6f081116995c8727cccf2962382d5325c3c6a5e",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A09": {
+      "bound_tasks": [],
+      "origin": "48260f3d90163cdfe07d6be3d9d028f769965a68e5cec9552c3aa1144386afdf",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "A10": {
+      "bound_tasks": [],
+      "origin": "53c68f533b1ba041ae1da10608b18103b6640722337d6afdd6043a2e50710ddb",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K01": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/planck/rev6",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K02": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/ergodox_ez/base",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K03": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/adafruit/macropad",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K04": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/keychron/v10/ansi_encoder",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K05": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/crkbd/rev1",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K06": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/gmmk/pro/rev2/iso",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K07": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/kinesis/stapelberg",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K08": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/keebio/quefrency/rev5",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K09": {
+      "bound_tasks": [],
+      "origin": "9a9b0e35ebf2987eea28e195108d9c30ca495a32/v3/wuque/ikki68_aurora/ikki68_aurora.json",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K10": {
+      "bound_tasks": [],
+      "origin": "9a9b0e35ebf2987eea28e195108d9c30ca495a32/v3/cannonkeys/satisfaction75_rev2/satisfaction75_rev2.json",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K11": {
+      "bound_tasks": [],
+      "origin": "603bc3c75759ae59ead26d7e772f91157833a2e8/app/boards/shields/lily58",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K12": {
+      "bound_tasks": [],
+      "origin": "603bc3c75759ae59ead26d7e772f91157833a2e8/app/boards/shields/reviung41",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K13": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/handwired/dactyl_manuform/5x6",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K14": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/bastardkb/charybdis/3x5/blackpill",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K15": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/hhkb/ansi/32u4",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K16": {
+      "bound_tasks": [],
+      "origin": "8c04f471f6ddb0aefb06230c090d297ef00cfdda/keyboards/gboards/georgi",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K17": {
+      "bound_tasks": [],
+      "origin": "9a9b0e35ebf2987eea28e195108d9c30ca495a32/v3/viktus/osav2_numpad_topre/osav2_numpad_topre.json",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K18": {
+      "bound_tasks": [],
+      "origin": "9a9b0e35ebf2987eea28e195108d9c30ca495a32/v3/fancytech/fancyalice66.json",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K19": {
+      "bound_tasks": [],
+      "origin": "603bc3c75759ae59ead26d7e772f91157833a2e8/app/boards/shields/cradio",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "K20": {
+      "bound_tasks": [],
+      "origin": "603bc3c75759ae59ead26d7e772f91157833a2e8/app/boards/shields/tidbit",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R01": {
+      "bound_tasks": [],
+      "origin": "3330ddd8e303388816e3ca8ed114b76a9c82e923c5b7c318b00ed1322de3c77f",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R02": {
+      "bound_tasks": [],
+      "origin": "5253c862393f455d15e8d8e0e52fee1b3c8f2ea1c2410726a38f17a7edd9907c",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R03": {
+      "bound_tasks": [],
+      "origin": "7925fbb44f19493174441476d218a82bc9a50029ebeab05584324fb99d7ac7c0",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R04": {
+      "bound_tasks": [],
+      "origin": "41fd879bc4f17e5868395e9201ead9cd692e862421a05ab36210c147d5ade9d0",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R05": {
+      "bound_tasks": [],
+      "origin": "83cba735db390a8831f4b9ec8cb896d246650106e3b574660b8d12084bc13b15",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R06": {
+      "bound_tasks": [],
+      "origin": "8dfd1823a0faa989034549600357319d0e959d67d858975c8c55496d6b867802",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R07": {
+      "bound_tasks": [],
+      "origin": "8de518988a7fbb05e047d4ea627a82f13842f1f6a633352e53516d9aeb00f10c",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R08": {
+      "bound_tasks": [],
+      "origin": "5d55d136481887737ca0a24d7f8dd669ff78f8d5f62f0733ddababb924cc3435",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R09": {
+      "bound_tasks": [],
+      "origin": "7f7c4753fb4570bd34380ba8dff2edfee0d2a6ef35eef60ac0022e3b5dc257dd",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    },
+    "R10": {
+      "bound_tasks": [],
+      "origin": "d3ea59a0f37a71ec627df8a6248d1ece8204181f88abc601ad2ca50279dafb1e",
+      "read": [],
+      "reason": "no_source_entrypoint"
+    }
+  }
+}

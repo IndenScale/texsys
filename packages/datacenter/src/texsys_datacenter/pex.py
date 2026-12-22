@@ -6,6 +6,9 @@ from dataclasses import dataclass
 import math
 from typing import Any
 
+from texsys.evidence import finite_scalar
+from texsys.status import combine_statuses
+
 LVS_OPEN_ROUTE_CODE = "LVS-OPEN-ROUTE"
 
 _DEFAULT_PG25_RHO = 1024.0
@@ -123,7 +126,7 @@ def _swamee_jain_f(re: float, rel_rough: float) -> float:
 
 
 def _crane_ft(dn_mm: int) -> float:
-  d_m = max(0.015, dn_mm / 1000.0)
+  d_m = dn_mm / 1000.0
   rel = _DEFAULT_ROUGHNESS_M / d_m
   return 0.25 / (math.log10(max(1e-12, rel / 3.7)) ** 2)
 
@@ -141,7 +144,9 @@ def _analyze_polyline_geometry(
   net_id: str,
   connected: bool = True,
 ) -> tuple[float, int, int, float]:
-  if not connected or len(waypoints) < 2:
+  if (not isinstance(net_id, str) or not net_id.strip() or connected is not True
+      or not isinstance(waypoints, (list, tuple)) or len(waypoints) < 2
+      or any(not isinstance(p, (list, tuple)) or len(p) != 3 or not all(map(finite_scalar, p)) for p in waypoints)):
     raise OpenRouteLvsError(f"L2 route {net_id!r} is open or has fewer than 2 connected waypoints.", net_id=net_id)
   total_len = 0.0
   b90 = 0
@@ -149,8 +154,9 @@ def _analyze_polyline_geometry(
   pts = [(float(p[0]), float(p[1]), float(p[2])) for p in waypoints]
   for i in range(len(pts) - 1):
     seg = math.dist(pts[i], pts[i + 1])
-    if math.isfinite(seg) and seg > 1e-6:
-      total_len += seg
+    if not math.isfinite(seg) or seg <= 1e-6:
+      raise OpenRouteLvsError(f"Invalid segment {i} of {net_id!r}.", net_id=net_id)
+    total_len += seg
   if total_len <= 1e-5:
     raise OpenRouteLvsError(f"L2 route {net_id!r} has zero physical length.", net_id=net_id)
   for i in range(1, len(pts) - 1):
@@ -181,7 +187,11 @@ def extract_hydraulic_pex(
   nominal_chf_ratio: float = 1.48,
 ) -> HydraulicPexMetrics:
   total_len, b90, b45, elev_delta = _analyze_polyline_geometry(waypoints, net_id=net_id, connected=connected)
-  inner_d_m = max(0.020, (dn_mm / 1000.0) * 0.94)
+  if (type(dn_mm) is not int or dn_mm <= 0
+      or any(type(x) is not int or x < 0 for x in (ubend_count, reducer_count))
+      or any(not finite_scalar(x) or x <= 0 for x in (mass_flow_kg_s, pump_head_kpa, nominal_chf_ratio))):
+    raise ValueError(f"PEX-HYDRAULIC-INPUT: {net_id}")
+  inner_d_m = (dn_mm / 1000.0) * 0.94
   area_m2 = 0.25 * math.pi * inner_d_m * inner_d_m
   vol_flow_m3_s = mass_flow_kg_s / _DEFAULT_PG25_RHO
   vel = vol_flow_m3_s / area_m2
@@ -198,15 +208,17 @@ def extract_hydraulic_pex(
   dp_friction_kpa = (f_darcy * (total_len / inner_d_m) * q_dyn_pa) / 1000.0
   dp_minor_kpa = (k_minor_total * q_dyn_pa) / 1000.0
   dp_static_kpa = (_DEFAULT_PG25_RHO * _GRAVITY * elev_delta) / 1000.0
-  dp_total_kpa = dp_friction_kpa + dp_minor_kpa + max(0.0, dp_static_kpa)
+  dp_total_kpa = dp_friction_kpa + dp_minor_kpa + dp_static_kpa
 
   wall_t = 0.0028 if dn_mm <= 100 else (0.0034 if dn_mm <= 150 else 0.0040)
   wave_speed = _moc_wave_speed(inner_d_m, wall_t_m=wall_t)
   reflection_s = (2.0 * total_len) / max(1.0, wave_speed)
-  joukowsky_dp_kpa = (_DEFAULT_PG25_RHO * wave_speed * vel * 0.145) / 1000.0
+  # Instantaneous full stop. Pa -> kPa only. Finite closure is a separate transient.
+  joukowsky_dp_kpa = (_DEFAULT_PG25_RHO * wave_speed * vel) / 1000.0
 
-  avail_for_branch = max(25.0, pump_head_kpa - dp_total_kpa)
-  flow_ratio = math.sqrt(avail_for_branch / max(25.0, pump_head_kpa))
+  # Reference head ratio at imposed flow, not a solved branch discharge.
+  avail_for_branch = max(0.0, pump_head_kpa - dp_total_kpa)
+  flow_ratio = math.sqrt(avail_for_branch / pump_head_kpa)
   chf_margin = nominal_chf_ratio * (flow_ratio ** 0.72)
 
   return HydraulicPexMetrics(
@@ -241,19 +253,22 @@ def extract_electrical_pex(
   waypoints: list[tuple[float, float, float]] | tuple[tuple[float, float, float], ...],
   rated_current_a: float,
   line_voltage_v: float = 415.0,
-  cross_section_mm2: float = 520.0,
-  phase_spacing_mm: float = 14.0,
+  cross_section_mm2: float,
+  phase_spacing_mm: float,
   ambient_c: float = 35.0,
   connected: bool = True,
 ) -> ElectricalPexMetrics:
   total_len, b90, b45, _ = _analyze_polyline_geometry(waypoints, net_id=net_id, connected=connected)
   total_bends = b90 + b45
 
-  area_m2 = max(1e-6, cross_section_mm2 * 1e-6)
+  if (any(not finite_scalar(x) or x <= 0 for x in (rated_current_a, line_voltage_v, cross_section_mm2, phase_spacing_mm))
+      or not finite_scalar(ambient_c) or ambient_c <= -273.15 or phase_spacing_mm < 8.0):
+    raise ValueError(f"PEX-ELECTRICAL-INPUT: {net_id}")
+  area_m2 = cross_section_mm2 * 1e-6
   temp_factor = 1.0 + _CU_ALPHA_TEMP * ((ambient_c + 35.0) - 20.0)
   r_dc_ohm = (_CU_RHO_OHM_M * temp_factor * total_len) / area_m2
   r_joint_ohm = total_bends * 8.5e-5
-  proximity_factor = 1.06 + 0.52 * ((18.0 / max(8.0, phase_spacing_mm)) ** 2)
+  proximity_factor = 1.06 + 0.52 * ((18.0 / phase_spacing_mm) ** 2)
   r_ac_ohm = r_dc_ohm * proximity_factor + r_joint_ohm
   x_ohm = (7.2e-5 + 1.2e-6 * math.log(max(2.0, phase_spacing_mm))) * total_len
   z_ohm = math.hypot(r_ac_ohm, x_ohm)
@@ -261,7 +276,7 @@ def extract_electrical_pex(
   pf = 0.95
   sin_phi = math.sqrt(max(0.0, 1.0 - pf * pf))
   v_drop_v = math.sqrt(3.0) * rated_current_a * (r_ac_ohm * pf + x_ohm * sin_phi)
-  v_drop_pct = (v_drop_v / max(1.0, line_voltage_v)) * 100.0
+  v_drop_pct = (v_drop_v / line_voltage_v) * 100.0
 
   r_per_m = r_ac_ohm / max(1e-6, total_len)
   eddy_loss_w_m = 3.0 * (rated_current_a ** 2) * r_per_m * (1.0 + 0.14 * total_bends)
@@ -288,35 +303,51 @@ def extract_electrical_pex(
 def run_full_loop_pex(
   *,
   routes: list[dict[str, Any]],
-  hydraulic_flow_kg_s: float = 24.5,
-  electrical_current_a: float = 1580.0,
-  phase_spacing_mm: float = 14.0,
+  hydraulic_flow_kg_s: float | None = None,
+  electrical_current_a: float | None = None,
+  phase_spacing_mm: float | None = None,
   pump_head_kpa: float = 210.0,
 ) -> dict[str, Any]:
   hydraulic_results: list[dict[str, Any]] = []
   electrical_results: list[dict[str, Any]] = []
   diagnostics: list[dict[str, Any]] = []
 
+  seen = set()
+  def missing(target, field):
+    diagnostics.append({"code": "PEX-MISSING-INPUT", "severity": "indeterminate", "target": target, "field": field,
+                        "message": f"Missing declared {field} for {target}."})
+
   for route in routes:
-    net_id = str(route.get("net_id") or "")
+    net_id = route.get("net_id")
+    if not isinstance(net_id, str) or not net_id.strip() or net_id in seen:
+      raise ValueError(f"PEX-NET-IDENTITY: {net_id!r}")
+    seen.add(net_id)
     disc = str(route.get("discipline") or "").lower()
     pts = route.get("waypoints") or []
-    connected = bool(route.get("connected", True))
-    if not connected or len(pts) < 2:
+    if route.get("connected") is False or len(pts) < 2:
       raise OpenRouteLvsError(f"Disconnected L2 route stub detected: {net_id!r}", net_id=net_id)
-
+    if route.get("connected") is not True:
+      missing(net_id, "connected")
+      continue
     if disc in ("tcs", "fws", "hydraulic", "hvac-water", "piping"):
+      flow = route.get("mass_flow_kg_s", hydraulic_flow_kg_s)
+      if flow is None or route.get("dn_mm") is None:
+        missing(net_id, "mass_flow_kg_s" if flow is None else "dn_mm")
+        continue
       metrics = extract_hydraulic_pex(
         net_id=net_id,
         waypoints=pts,
-        dn_mm=int(route.get("dn_mm") or 150),
-        mass_flow_kg_s=float(route.get("mass_flow_kg_s") or hydraulic_flow_kg_s),
-        ubend_count=int(route.get("ubend_count") or 0),
-        reducer_count=int(route.get("reducer_count") or 0),
-        connected=connected,
+        dn_mm=route["dn_mm"],
+        mass_flow_kg_s=flow,
+        ubend_count=route.get("ubend_count", 0),
+        reducer_count=route.get("reducer_count", 0),
+        connected=True,
         pump_head_kpa=pump_head_kpa,
       )
-      hydraulic_results.append(metrics.as_dict())
+      hydraulic_results.append({**metrics.as_dict(), "imposed_flow_kg_s": flow, "solved_flow_kg_s": None})
+      if metrics.dp_total_kpa >= pump_head_kpa:
+        diagnostics.append({"code": "PEX-HEAD-EXHAUSTED", "severity": "error", "target": net_id,
+                            "message": f"Required {metrics.dp_total_kpa:.3f} kPa exhausts {pump_head_kpa:g} kPa."})
       if metrics.coldplate_chf_margin < 1.15:
         diagnostics.append({
           "code": "TRC-CHF-MARGIN-LOW",
@@ -329,15 +360,16 @@ def run_full_loop_pex(
           ),
         })
     elif disc in ("electrical", "power", "busway"):
-      metrics = extract_electrical_pex(
-        net_id=net_id,
-        waypoints=pts,
-        rated_current_a=float(route.get("rated_current_a") or electrical_current_a),
-        cross_section_mm2=float(route.get("cross_section_mm2") or 520.0),
-        phase_spacing_mm=float(route.get("phase_spacing_mm") or phase_spacing_mm),
-        connected=connected,
-      )
-      electrical_results.append(metrics.as_dict())
+      inputs = {"rated_current_a": route.get("rated_current_a", electrical_current_a),
+                "cross_section_mm2": route.get("cross_section_mm2"),
+                "phase_spacing_mm": route.get("phase_spacing_mm", phase_spacing_mm)}
+      absent = [key for key, value in inputs.items() if value is None]
+      if absent:
+        for key in absent:
+          missing(net_id, key)
+        continue
+      metrics = extract_electrical_pex(net_id=net_id, waypoints=pts, **inputs, connected=True)
+      electrical_results.append({**metrics.as_dict(), "imposed_current_a": inputs["rated_current_a"]})
       if metrics.hotspot_temp_c > 95.0:
         diagnostics.append({
           "code": "EEO-BUSBAR-EDDY-HOTSPOT",
@@ -347,19 +379,30 @@ def run_full_loop_pex(
           "message": f"PEX back-annotation: {net_id} eddy hotspot {metrics.hotspot_temp_c:.1f} C > 95.0 C.",
         })
 
-  status = "fail" if any(d["severity"] == "error" for d in diagnostics) else "pass"
+    elif disc not in ("drainage", "hvac"):
+      missing(net_id, "supported discipline")
+  if not (hydraulic_results or electrical_results):
+    missing("network", "hydraulic or electrical branches")
+  screen = combine_statuses(("fail" if d["severity"] == "error" else d["severity"] for d in diagnostics
+                             if d["severity"] in {"error", "indeterminate"}), empty="pass")
+  # Polylines do not supply nodal balances or a pump/system operating point.
+  status = combine_statuses([screen, "indeterminate"])
   return {
     "schema_version": 1,
     "status": status,
+    "screen_status": screen,
+    "scope": "imposed-load branch estimates only",
     "hydraulic": hydraulic_results,
     "electrical": electrical_results,
     "summary": {
       "hydraulic_branches": len(hydraulic_results),
       "electrical_branches": len(electrical_results),
-      "total_hydraulic_dp_kpa": round(sum(h["dp_total_kpa"] for h in hydraulic_results), 3),
-      "min_coldplate_chf_margin": round(min((h["coldplate_chf_margin"] for h in hydraulic_results), default=2.0), 4),
-      "max_busbar_hotspot_c": round(max((e["hotspot_temp_c"] for e in electrical_results), default=45.0), 2),
-      "conservation_balanced": True,
+      "sum_branch_dp_kpa": round(sum(h["dp_total_kpa"] for h in hydraulic_results), 3) if hydraulic_results else None,
+      "min_coldplate_chf_margin": min((h["coldplate_chf_margin"] for h in hydraulic_results), default=None),
+      "max_busbar_hotspot_c": max((e["hotspot_temp_c"] for e in electrical_results), default=None),
+      "conservation_balanced": None,
+      "conservation_status": "indeterminate",
+      "reason": "PEX-NODAL-BALANCES-UNSOLVED",
     },
     "diagnostics": diagnostics,
   }

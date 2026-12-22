@@ -23,7 +23,7 @@ class TexSysGymEnv:
   """Lazy SPI proxy for the registered ``texsys.rl_envs`` environment class."""
 
   def __new__(cls, *args: Any, **kwargs: Any) -> Any:
-    return load_rl_env_provider().TexSysGymEnv(*args, **kwargs)
+    return load_rl_env_provider(workspace=kwargs.get("repo_root")).TexSysGymEnv(*args, **kwargs)
 
 
 def ScenarioSpec(*args: Any, **kwargs: Any) -> Any:

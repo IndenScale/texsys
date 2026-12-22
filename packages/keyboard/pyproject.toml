@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texsys-keyboard"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["texsys"]
+
+[project.entry-points."texsys.assessment"]
+keyboard = "texsys_keyboard:provider"
+
+[project.entry-points."texsys.assessment.projection"]
+keyboard = "texsys_keyboard.drawings:provider"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["texsys_keyboard*"]
+
+[tool.uv.sources]
+texsys = { workspace = true }

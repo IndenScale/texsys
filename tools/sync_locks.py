@@ -12,7 +12,9 @@ import shutil
 import sys
 import tempfile
 
-from texsys.dependencies import LOCK_NAME, _dependency_specs, _lock_text, _read_manifest, lock_project
+import tomlkit
+
+from texsys.dependencies import LOCK_NAME, _dependency_specs, _lock_text, lock_project
 from texsys.project import ProjectError
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -58,61 +60,52 @@ def _process_project(project_root: Path, *, write: bool) -> tuple[Path, str | No
     return project_root, str(error)
 
 
-def _compute_harbor_digests(task_dir: Path) -> tuple[str, dict[str, str]]:
-  """Resolve current locked digests for a Harbor task without altering its /opt/texsys paths."""
-  ws_src = task_dir / "environment" / "workspace"
-  local_pkgs = (REPO_ROOT / "packages").resolve().as_posix() + "/"
-  with tempfile.TemporaryDirectory(prefix=f"sync-harbor-{task_dir.name}-") as tmp:
-    ws_tmp = Path(tmp) / "workspace"
-    shutil.copytree(ws_src, ws_tmp, ignore=shutil.ignore_patterns("build", ".texsys", "__pycache__"))
-    for filename in ("texsys.toml", "texsys.lock"):
-      target = ws_tmp / filename
-      if target.is_file():
-        target.write_text(
-          target.read_text(encoding="utf-8").replace("/opt/texsys/packages/", local_pkgs),
-          encoding="utf-8",
-        )
-    locked = lock_project(ws_tmp)
-    # Resolve contents locally, but serialize paths relative to the Harbor container.
-    root = Path("/workspace")
-    specs = _dependency_specs(_read_manifest(ws_src), root)
-    packages = tuple(
-      replace(pkg, root=Path("/opt/texsys/packages") / pkg.root.relative_to(local_pkgs))
-      for pkg in locked.packages
-    )
-    return _lock_text(specs, packages, root), {pkg.name: pkg.digest for pkg in packages}
+def _harbor_lock(task_dir: Path) -> str:
+  """Resolve real package bytes, serialize paths relative to the container's /workspace."""
+  source = task_dir / "environment" / "workspace"
+  manifest = tomlkit.parse((source / "texsys.toml").read_text(encoding="utf-8"))
+  container = Path("/workspace")
+  specs = _dependency_specs(manifest, container)
+  with tempfile.TemporaryDirectory(prefix="sync-harbor-") as tmp:
+    workspace = Path(tmp) / "workspace"
+    shutil.copytree(source, workspace, ignore=shutil.ignore_patterns("build", ".texsys", "__pycache__"))
+    path = workspace / "texsys.toml"
+    path.write_text(path.read_text(encoding="utf-8").replace(
+      "/opt/texsys/packages/", f"{REPO_ROOT}/packages/"
+    ), encoding="utf-8")
+    locked = lock_project(workspace)
+    relocated = []
+    for package in locked.packages:
+      if package.source != "path" or package.root != REPO_ROOT / "packages" / package.name:
+        raise ProjectError(f"Unexpected Harbor package location: {package.name}")
+      relocated.append(replace(package, root=Path("/opt/texsys/packages") / package.name))
+    return _lock_text(specs, tuple(relocated), container, manifest["project"].get("pdk_sources"))
 
 
 def _process_harbor_task(task_dir: Path, *, write: bool) -> tuple[Path, str | None]:
   try:
-    lock_text, digests = _compute_harbor_digests(task_dir)
-    lock_path = task_dir / "environment" / "workspace" / LOCK_NAME
+    text = _harbor_lock(task_dir)
+    workspace = task_dir / "environment" / "workspace"
+    lock_path = workspace / LOCK_NAME
     spec_path = task_dir / "tests" / "grader_spec.json"
-
     spec_doc = json.loads(spec_path.read_text(encoding="utf-8"))
-
+    manifest = tomlkit.parse((workspace / "texsys.toml").read_text(encoding="utf-8"))
+    expected = spec_doc["expected_manifest"]
+    if any(expected.get(k) != manifest.get(k) for k in ("project", "dependencies")):
+      return task_dir, "Harbor manifest declarations disagree with the verifier."
+    digests = {entry["name"]: entry["digest"] for entry in tomlkit.parse(text)["packages"]}
+    hashes = spec_doc["initial_file_hashes"]
+    if hashes["texsys.toml"] != _sha256_file(workspace / "texsys.toml"):
+      return task_dir, "Unexpected change to Harbor project manifest."
     if not write:
-      if lock_path.read_text(encoding="utf-8") != lock_text:
-        return task_dir, "Harbor texsys.lock is out of date."
-      expected_locked = (spec_doc.get("expected_manifest") or {}).get("locked_packages") or {}
-      for name, expected in expected_locked.items():
-        if name in digests and expected != "*" and expected != digests[name]:
-          return task_dir, f"Harbor grader_spec.json locked_packages mismatch for {name}."
-      init_hashes = spec_doc.get("initial_file_hashes") or {}
-      if init_hashes.get(LOCK_NAME) != _sha256_file(lock_path):
-        return task_dir, "Harbor grader_spec.json initial_file_hashes['texsys.lock'] is out of date."
+      if lock_path.read_text(encoding="utf-8") != text or expected["locked_packages"] != digests:
+        return task_dir, "Harbor lock or exact verifier package closure is out of date."
+      if hashes[LOCK_NAME] != _sha256_file(lock_path):
+        return task_dir, "Harbor grader_spec.json lock hash is out of date."
       return task_dir, None
-
-    lock_path.write_text(lock_text, encoding="utf-8")
-
-    expected_manifest = spec_doc.setdefault("expected_manifest", {})
-    expected_locked = expected_manifest.setdefault("locked_packages", {})
-    for name in list(expected_locked):
-      if name in digests and expected_locked[name] != "*":
-        expected_locked[name] = digests[name]
-    init_hashes = spec_doc.setdefault("initial_file_hashes", {})
-    if LOCK_NAME in init_hashes:
-      init_hashes[LOCK_NAME] = _sha256_file(lock_path)
+    lock_path.write_text(text, encoding="utf-8")
+    expected["locked_packages"] = digests
+    hashes[LOCK_NAME] = _sha256_file(lock_path)
     spec_path.write_text(json.dumps(spec_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return task_dir, None
   except Exception as error:

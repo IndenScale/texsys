@@ -77,7 +77,7 @@ uv run --locked texsys schema export -o .vscode/schemas
 | 顶层属性         | 类型                 | 中文说明                                                                             |
 | :--------------- | :------------------- | :----------------------------------------------------------------------------------- |
 | `$schema`        | `string`             | 可选 JSON Schema 校验地址，用于编辑器智能提示。                                      |
-| `schema_version` | `integer (常量 `1`)` | 数据模式版本号（整数）。                                                             |
+| `schema_version` | `integer (常量`1`)` | 数据模式版本号（整数）。                                                             |
 | `component`      | `string`             | 该布局文件所属的 SDL 组件名称。                                                      |
 | `frame`          | `object`             | 空间坐标参考系、长度单位（`m`）与垂直朝向轴（`Z`）。                                 |
 | `placements`     | `object`             | 按实例路径索引的位姿记录集合，支持 `fixed`/`partial`/`unplaced` 及 `detached_from`。 |
@@ -91,7 +91,7 @@ uv run --locked texsys schema export -o .vscode/schemas
 | 顶层属性         | 类型                 | 中文说明                                                                       |
 | :--------------- | :------------------- | :----------------------------------------------------------------------------- |
 | `$schema`        | `string`             | 可选 JSON Schema 校验地址，用于编辑器智能提示。                                |
-| `schema_version` | `integer (常量 `1`)` | 数据模式版本号（整数）。                                                       |
+| `schema_version` | `integer (常量`1`)` | 数据模式版本号（整数）。                                                       |
 | `discipline`     | `string`             | 路由所属工程专业（`hvac`、`electrical`、`optical`、`plumbing`）。              |
 | `routes`         | `array`              | 三维路由条目数组，每条包含 `id`、`entity_id`、`waypoints` 及可选 `prim_path`。 |
 
@@ -139,7 +139,7 @@ uv run --locked texsys schema export -o .vscode/schemas
 | 顶层属性         | 类型                 | 中文说明                                                     |
 | :--------------- | :------------------- | :----------------------------------------------------------- |
 | `$schema`        | `string`             | 可选 JSON Schema 校验地址，用于编辑器智能提示。              |
-| `schema_version` | `integer (常量 `1`)` | 数据模式版本号（整数）。                                     |
+| `schema_version` | `integer (常量`1`)` | 数据模式版本号（整数）。                                     |
 | `suite`          | `string`             | 结构化字段。                                                 |
 | `profiles`       | `object`             | 自定义需求验证档位及包含层级集合。                           |
 | `budgets`        | `array`              | 可复用工程指标预算限值清单（含比较算子、限值与单位）。       |
@@ -154,7 +154,7 @@ uv run --locked texsys schema export -o .vscode/schemas
 | 顶层属性               | 类型                 | 中文说明                                                      |
 | :--------------------- | :------------------- | :------------------------------------------------------------ |
 | `$schema`              | `string`             | 可选 JSON Schema 校验地址，用于编辑器智能提示。               |
-| `schema_version`       | `integer (常量 `1`)` | 数据模式版本号（整数）。                                      |
+| `schema_version`       | `integer (常量`1`)` | 数据模式版本号（整数）。                                      |
 | `deck_id`              | `string`             | 签核卷宗唯一标识符。                                          |
 | `title`                | `string`             | 签核卷宗或规范标题。                                          |
 | `milestone`            | `string`             | 所属工程设计里程碑标识。                                      |
@@ -177,8 +177,8 @@ uv run --locked texsys schema export -o .vscode/schemas
 | 顶层属性            | 类型                  | 中文说明                                                           |
 | :------------------ | :-------------------- | :----------------------------------------------------------------- |
 | `$schema`           | `string`              | 可选 JSON Schema 校验地址，用于编辑器智能提示。                    |
-| `schema_version`    | `integer (常量 `1`)`  | 数据模式版本号（整数）。                                           |
-| `kind`              | `string (常量 `fsm`)` | 声明式契约类型常量标识。                                           |
+| `schema_version`    | `integer (常量`1`)`  | 数据模式版本号（整数）。                                           |
+| `kind`              | `string (常量`fsm`)` | 声明式契约类型常量标识。                                           |
 | `model`             | `string`              | 控制或状态机模型名称。                                             |
 | `state`             | `string`              | 模型参数证据状态（`known`、`calibrated-reference` 或 `assumed`）。 |
 | `source`            | `string`              | 模型与参数的公开文献、标准或设计依据出处。                         |
@@ -201,8 +201,8 @@ uv run --locked texsys schema export -o .vscode/schemas
 | 顶层属性           | 类型                            | 中文说明                                           |
 | :----------------- | :------------------------------ | :------------------------------------------------- |
 | `$schema`          | `string`                        | 可选 JSON Schema 校验地址，用于编辑器智能提示。    |
-| `schema_version`   | `integer (常量 `1`)`            | 数据模式版本号（整数）。                           |
-| `kind`             | `string (常量 `control-graph`)` | 声明式契约类型常量标识。                           |
+| `schema_version`   | `integer (常量`1`)`            | 数据模式版本号（整数）。                           |
+| `kind`             | `string (常量`control-graph`)` | 声明式契约类型常量标识。                           |
 | `duration_s`       | `number`                        | 控制图仿真总时长（秒）。                           |
 | `step_size_s`      | `number`                        | 基础推进步长（秒）。                               |
 | `step_mode`        | `string`                        | 多组件步进耦合模式（`jacobi` 或 `gauss-seidel`）。 |
@@ -221,8 +221,8 @@ uv run --locked texsys schema export -o .vscode/schemas
 | 顶层属性             | 类型                       | 中文说明                                                           |
 | :------------------- | :------------------------- | :----------------------------------------------------------------- |
 | `$schema`            | `string`                   | 可选 JSON Schema 校验地址，用于编辑器智能提示。                    |
-| `schema_version`     | `integer (常量 `1`)`       | 数据模式版本号（整数）。                                           |
-| `kind`               | `string (常量 `mpc-spec`)` | 声明式契约类型常量标识。                                           |
+| `schema_version`     | `integer (常量`1`)`       | 数据模式版本号（整数）。                                           |
+| `kind`               | `string (常量`mpc-spec`)` | 声明式契约类型常量标识。                                           |
 | `model`              | `string`                   | 控制或状态机模型名称。                                             |
 | `state`              | `string`                   | 模型参数证据状态（`known`、`calibrated-reference` 或 `assumed`）。 |
 | `source`             | `string`                   | 模型与参数的公开文献、标准或设计依据出处。                         |

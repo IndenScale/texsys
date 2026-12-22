@@ -21,7 +21,7 @@
 | `steel-hall-simready-shell/`   | 36 m × 24 m × 9 m 单层双坡门式刚架钢结构厂房 SimReady OpenUSD Shell（真型钢水密网格、PBR、Physics、AIF、IFC4X3 与实件 BOM）                                |
 | `aidc-sysda-synthesis/`        | 基于 `aidc.intent.json` 的快循环帕累托 P&R 综合与慢循环多灰盒故障穿越签核                                                                                  |
 | `aidc-judge-benchmarks/`       | 多尺度 AIDC 六域约束校验、企业单调阈值覆盖与五维工程估值基准算例集                                                                                         |
-| `datacenter-reference-design/` | 模块化数据中心多专业参考设计（108 张同源工程图页、三维场景、IFC 协调与 FWS 水力提取）                                                                      |
+| `datacenter-reference-design/` | 模块化数据中心多专业参考设计（109 张 A3 同源工程图页、6 份原生可编辑 DXF、三维场景、IFC 协调与 FWS 水力提取）                                              |
 | `datacenter-hybrid-unit/`      | A/B 配电、风液混合冷却工况与 W 型楼承板概念单元                                                                                                            |
 | `domain-rc/`                   | 六域规则检查（ERC / FRC / TRC / SRC / CRC / LRC）与派生设备 BOM 独立验证用例                                                                               |
 | `tray-hotswap-multiphysics/`   | 液冷计算托盘带电热插拔盲插快换接头的多物理场瞬态耦合算例                                                                                                   |
@@ -75,7 +75,7 @@ uv run texsys sim --kind event -p examples/hvac-cold-station
 `hvac-system-schematic` 独立于物理布置示例：由专业投影包、共享前端工程图元与通用绘图包组合，没有虚构设备原点，也不把回水支路伪装成额外的泵。五个叶子设备和十二个端口形成两条闭合水环路。
 
 ```bash
-uv run tools/sync_node_tools.py
+bun --bun install --frozen-lockfile --ignore-scripts
 uv run texsys lock --check -p examples/hvac-system-schematic
 uv run texsys sync -p examples/hvac-system-schematic
 uv run texsys build -p examples/hvac-system-schematic

@@ -1,0 +1,42 @@
+{
+  "batch_timing": "sha256:dbf403f75340aa7ec2a9de2f2abf97738cbad7782bd35c0947b9832ff757579b",
+  "content": "sha256:9f2e8f1c2fe9ba205e6989d122abe41b5a84495be115ef58ccb8eedbf22c434c",
+  "engine": "sha256:012fb30dae7e9e30d9d98027a42065f41bd719d5c5a06e614b78ec4e7f1aac91",
+  "format": "texsys.annual.run/1",
+  "phase": "first",
+  "report": "sha256:3451e1cc02dece478c7b30a5bb0e57abc8a8e7f9bb65081a8d66cfebd734cdc2",
+  "source": "sha256:785f3c2a31e16b8306d3189f66497871db9daa8d648bfe061c801ce0b52b3623",
+  "stats": {
+    "admission": {
+      "indeterminate": 50,
+      "pass": 21
+    },
+    "blockers": {
+      "it_average": 2,
+      "missing_facility_kw": 2,
+      "missing_heat_c": 1,
+      "no_feasible_configuration": 15,
+      "no_rejected_heat": 4,
+      "outside_annual_balance": 5,
+      "source_temperature": 21
+    },
+    "classes": 21,
+    "delivery": {
+      "classes": 21,
+      "content": "sha256:82a1126b7671fad292e332feae720aec9d24d9025506d31058246af999642124"
+    },
+    "documents": 71,
+    "engine": "sha256:15dad1eae33a6b7478ada06a7c3595b83b26d8df1c354fc24cb28e2faf664cf8",
+    "files": 71,
+    "format": "texsys.design.batch/1",
+    "materials": 71,
+    "product_releases": 0,
+    "records": 21,
+    "stages": {
+      "compiled": 15,
+      "input": 35,
+      "verified": 21
+    }
+  },
+  "timing": "sha256:f9db6af788a539052fee0814a45bbb4053c5e3fb5d8dca7e8fe2ea7dc1ee16f3"
+}

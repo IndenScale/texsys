@@ -1,0 +1,39 @@
+seed = "texsys/interchange/31/"
+max_groups = 800
+previous = "sha256:3e2b812b371c01bd019f01f6cbc2d6b662d5a21eafcca506ecbb827c7dedc507"
+protocol = "sha256:5973e97ba1b7e75461a93509e8312b0808026ba94fbabdf3c4392a5144e998c7"
+
+[archives.netbox]
+repository = "netbox-community/devicetype-library"
+revision = "c42266a9adb1222dd245a389cd94e5e5607f504b"
+digest = "sha256:605c623ebb5363487f00b882ce304c0564acb0b000e8e9aa08f1453a1cb8673f"
+[[archives.netbox.members]]
+kind = "device"
+path = '^device-types/([^/]+)/[^/]+\.ya?ml$'
+group = 1
+[[archives.netbox.members]]
+kind = "rack"
+path = '^rack-types/([^/]+)/[^/]+\.ya?ml$'
+group = 1
+
+[archives.split]
+repository = "jhelvy/splitKbCompare"
+revision = "03382445fc54d248b9c252c45a4af65275945b74"
+digest = "sha256:8d35fda2ffbbee1ae90ae9b279df8d1b724bdf5316ecb7576a10e08a5bd8022f"
+[[archives.split.members]]
+kind = "print"
+path = '^data/keyboards\.csv$'
+names = ["id", "name"]
+links = ["url_source","url_store"]
+attachments = '^images/(?:pdf/(?:a4|letter)|png|raw)/([^/]+)\.[^./]+$'
+key = "id"
+
+[archives.boards]
+repository = "mmccoyd/split-keyboards"
+revision = "58cfe6a1ee88cd404a4f6640280b2cf5c3ddf112"
+digest = "sha256:8b0b66aee68edbb67569053426e8738a652b669883e00eb1d53a3b128e978017"
+[[archives.boards.members]]
+kind = "gallery"
+path = '^(dish|ergo|ortho|other|traditional)\.csv$'
+names = ["Name"]
+links = ["Website"]

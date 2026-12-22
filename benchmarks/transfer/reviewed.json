@@ -1,0 +1,732 @@
+{
+  "format": "texsys.transfer.reviewed/1",
+  "method": "独立路径复查冻结快照，在第三版输出后整理。人工判读由本轮代理完成，未做外部双盲复标。仅供事后审计，禁止供编译、提示或出题使用。",
+  "subjects": {
+    "A01": {
+      "level": "closed",
+      "position": "GPU partition > node types",
+      "note": "两种显存规格的 1,536 和 256 个节点只合并同一物理卡数，排除 CPU 分区。",
+      "family": "fabric",
+      "objects": [
+        [
+          1792,
+          4
+        ]
+      ]
+    },
+    "A02": {
+      "level": "closed",
+      "position": "System overview > GPU aggregate",
+      "note": "按 63,744 个 GPU 包核数，双瓦片独立可见性不增加封装数。",
+      "family": "fabric",
+      "objects": [
+        [
+          10624,
+          6
+        ]
+      ]
+    },
+    "A03": {
+      "level": "closed",
+      "position": "System overview > Frontier nodes",
+      "note": "77 个机柜各有 128 节点，每节点四个 MI250X，八个逻辑设备不参与核数。",
+      "family": "fabric",
+      "objects": [
+        [
+          9856,
+          4
+        ]
+      ]
+    },
+    "A04": {
+      "level": "closed",
+      "position": "Compute node > H200",
+      "note": "全系统 6,128 卡。",
+      "family": "fabric",
+      "objects": [
+        [
+          766,
+          8
+        ]
+      ]
+    },
+    "A05": {
+      "level": "closed",
+      "position": "Eos > DGX H100",
+      "note": "设备总量 4,608，跳过另一台机器的数字。",
+      "family": "fabric",
+      "objects": [
+        [
+          576,
+          8
+        ]
+      ]
+    },
+    "A06": {
+      "level": "missing",
+      "position": "Colossus > infrastructure",
+      "note": "初期和扩容有两个 GPU 总量，未给出同一期节点配置。",
+      "family": "fabric",
+      "objects": []
+    },
+    "A07": {
+      "level": "closed",
+      "position": "Booster > hardware table 1",
+      "note": "首张表定义 3,456 个加速节点，每节点 4 卡。第二张表只描述 CPU。",
+      "family": "fabric",
+      "objects": [
+        [
+          3456,
+          4
+        ]
+      ]
+    },
+    "A08": {
+      "level": "closed",
+      "position": "Phase 1 and Phase 2 > hardware",
+      "note": "两期分别 168 和 5,280 个 GH200，分开验算。",
+      "family": "fabric",
+      "objects": [
+        [
+          42,
+          4
+        ],
+        [
+          1320,
+          4
+        ]
+      ]
+    },
+    "A09": {
+      "level": "missing",
+      "position": "TOP500 > El Capitan",
+      "note": "给出了混合核心数和型号，缺少节点配置。LLNL 原链接无法取回。",
+      "family": "fabric",
+      "objects": []
+    },
+    "A10": {
+      "level": "missing",
+      "position": "Prometheus > architecture",
+      "note": "远期目标和量级描述不能固定在用设备数。",
+      "family": "fabric",
+      "objects": []
+    },
+    "X01": {
+      "level": "pair",
+      "position": "LUMI-G > GPU nodes",
+      "note": "调度器看见的 8 个逻辑设备来自 4 个物理包。",
+      "family": "fabric",
+      "objects": [
+        [
+          2978,
+          4
+        ]
+      ]
+    },
+    "X02": {
+      "level": "pair",
+      "position": "Booster design > compute nodes",
+      "note": "标准加速节点和 GH200 单节点清单，未见同一总量核对。",
+      "family": "fabric",
+      "objects": [
+        [
+          5884,
+          4
+        ]
+      ]
+    },
+    "X03": {
+      "level": "pair",
+      "position": "Grace Hopper compute nodes",
+      "note": "GH 分区每节点 1 张 H200，另有 256 个 GG 节点。",
+      "family": "fabric",
+      "objects": [
+        [
+          600,
+          1
+        ]
+      ]
+    },
+    "X04": {
+      "level": "pair",
+      "position": "HPC resources > GPU types",
+      "note": "按子表分组。后两组使用西班牙语节点名称，硬件字段为 Blackwell，不能与 1,120 个节点汇总。",
+      "family": "fabric",
+      "objects": [
+        [
+          1120,
+          4
+        ],
+        [
+          336,
+          4
+        ],
+        [
+          144,
+          4
+        ]
+      ]
+    },
+    "X05": {
+      "level": "closed",
+      "position": "Overview + Polaris Compute Nodes > GPU",
+      "note": "总量栏 2,240。排除登录节点和显存行。",
+      "family": "fabric",
+      "objects": [
+        [
+          560,
+          4
+        ]
+      ]
+    },
+    "X06": {
+      "level": "pair",
+      "position": "Hardware > Dell XE9640",
+      "note": "清单中 256 台服务器，每台 4 张实体卡。",
+      "family": "fabric",
+      "objects": [
+        [
+          256,
+          4
+        ]
+      ]
+    },
+    "X07": {
+      "level": "pair",
+      "position": "1.2 Compute node configuration",
+      "note": "按 240 节点与 GPU 规格表推得 960 张，未找到独立总量。",
+      "family": "fabric",
+      "objects": [
+        [
+          240,
+          4
+        ]
+      ]
+    },
+    "X08": {
+      "level": "ratio",
+      "position": "RSC today > DGX A100",
+      "note": "760 台和 6,080 张为同一句陈述。8 为条件推导值，未见每台独立清单。",
+      "family": "fabric",
+      "objects": [
+        [
+          760,
+          8
+        ]
+      ]
+    },
+    "X09": {
+      "level": "missing",
+      "position": "System > OpenAI",
+      "note": "只有 10,000 张卡与每台网络速率等系统资料。",
+      "family": "fabric",
+      "objects": []
+    },
+    "X10": {
+      "level": "scope",
+      "position": "System > CS-2",
+      "note": "晶圆级架构，不能将等效 GPU 性能当作库存。",
+      "family": "fabric",
+      "objects": []
+    },
+    "X11": {
+      "level": "missing",
+      "position": "MLPerf > scale records",
+      "note": "训练任务用卡规模不能充作设备总量。",
+      "family": "fabric",
+      "objects": []
+    },
+    "X12": {
+      "level": "ratio",
+      "position": "III-B > nodes and IV > reduction",
+      "note": "节点数量为约数，1,250 从 10,000 及每节点八卡推导。分开处理存储节点。",
+      "family": "fabric",
+      "objects": [
+        [
+          1250,
+          8
+        ]
+      ]
+    },
+    "U01": {
+      "level": "approximate",
+      "position": "Summit Nodes",
+      "note": "原文节点数量约为 4,600。不能按精确整机数出题。",
+      "family": "fabric",
+      "objects": []
+    },
+    "U02": {
+      "level": "pair",
+      "position": "GPU nodes > hardware groups",
+      "note": "五组按硬件型号和显存分开。不能混计服务单元和 GPU 数量。",
+      "family": "fabric",
+      "objects": [
+        [
+          10,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          24,
+          8
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          9,
+          8
+        ]
+      ]
+    },
+    "U03": {
+      "level": "conflict",
+      "position": "System configuration + change log",
+      "note": "当前清单与历史条目出现不同节点数。946 是表内节点总量，3,784 是 GPU 总量，每节点数仍需同一版本依据。",
+      "family": "fabric",
+      "objects": []
+    },
+    "U04": {
+      "level": "closed",
+      "position": "Node specifications > A40 A100 H200",
+      "note": "逐表核查四组同质节点。额外一台为 8+1 异构卡，不能合并。",
+      "family": "fabric",
+      "objects": [
+        [
+          100,
+          4
+        ],
+        [
+          100,
+          4
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ]
+    },
+    "U05": {
+      "level": "closed",
+      "position": "Lux overview + compute nodes",
+      "note": "总数 4,032。按物理包引用，每节点 64 个计算芯粒不增加封装量。全机库存未承诺同一调度域。",
+      "family": "fabric",
+      "objects": [
+        [
+          504,
+          8
+        ]
+      ]
+    },
+    "U06": {
+      "level": "pair",
+      "position": "Hardware > Dell XE8545",
+      "note": "取同一硬件列表中的服务器与单台 A100 卡数。",
+      "family": "fabric",
+      "objects": [
+        [
+          90,
+          4
+        ]
+      ]
+    },
+    "U07": {
+      "level": "missing",
+      "position": "Cambridge-1 > architecture",
+      "note": "80 台 DGX，原页缺少单机和物理 GPU 总量。",
+      "family": "fabric",
+      "objects": []
+    },
+    "U08": {
+      "level": "closed",
+      "position": "Sophia overview > Table 1",
+      "note": "24 台共 192 张。22 和 2 为显存子组，不是额外节点。",
+      "family": "fabric",
+      "objects": [
+        [
+          24,
+          8
+        ]
+      ]
+    },
+    "U09": {
+      "level": "missing",
+      "position": "Under the hood > clusters",
+      "note": "每套 24,576 卡，无分节点清单，两套不能直接合并。",
+      "family": "fabric",
+      "objects": []
+    },
+    "U10": {
+      "level": "pair",
+      "position": "Hardware Details > Accelerators/node",
+      "note": "只有 36 个可视化节点配卡，630 是另一个范围。",
+      "family": "fabric",
+      "objects": [
+        [
+          36,
+          2
+        ]
+      ]
+    },
+    "U11": {
+      "level": "pair",
+      "position": "Booster overview + node configuration",
+      "note": "分组交换网络描述中的 48 是每组节点数，不能替换集群总数。",
+      "family": "fabric",
+      "objects": [
+        [
+          936,
+          4
+        ]
+      ]
+    },
+    "U12": {
+      "level": "scope",
+      "position": "Project Ceiba > Superchips",
+      "note": "混合 GB300 与 GB200，单一型号数与整机节点数不可混用。",
+      "family": "fabric",
+      "objects": []
+    },
+    "R01": {
+      "level": "closed",
+      "position": "PDF 5,7,8",
+      "note": "功率用第 7 页有功铭牌值。第 2 页另列 kVA，不混算。",
+      "family": "transfer",
+      "objects": [
+        [
+          3720,
+          2,
+          2000,
+          [
+            [
+              32,
+              100
+            ],
+            [
+              16,
+              25
+            ],
+            [
+              8,
+              15
+            ]
+          ]
+        ]
+      ]
+    },
+    "R02": {
+      "level": "closed",
+      "position": "PDF 2,4,6,7",
+      "note": "与 R05 在本模板下输入相同。",
+      "family": "transfer",
+      "objects": [
+        [
+          7392,
+          3,
+          3000,
+          [
+            [
+              48,
+              132
+            ],
+            [
+              48,
+              22
+            ]
+          ]
+        ]
+      ]
+    },
+    "R03": {
+      "level": "closed",
+      "position": "PDF 2,4,6,7",
+      "note": "与 P01 在本模板下输入相同。",
+      "family": "transfer",
+      "objects": [
+        [
+          7536,
+          3,
+          3000,
+          [
+            [
+              48,
+              142
+            ],
+            [
+              48,
+              15
+            ]
+          ]
+        ]
+      ]
+    },
+    "R04": {
+      "level": "multistate",
+      "position": "PDF 3,6,8",
+      "note": "负荷在 10,414 至 11,408 kW 间变化。需要分工况取容量。",
+      "family": null,
+      "objects": []
+    },
+    "R05": {
+      "level": "closed",
+      "position": "PDF 2,4,6,7",
+      "note": "测量等效任务重复率。",
+      "family": "transfer",
+      "objects": [
+        [
+          7392,
+          3,
+          3000,
+          [
+            [
+              48,
+              132
+            ],
+            [
+              48,
+              22
+            ]
+          ]
+        ]
+      ]
+    },
+    "R06": {
+      "level": "closed",
+      "position": "PDF 3,5,12,14,16,18",
+      "note": "新建和改造分开展开。",
+      "family": "transfer",
+      "objects": [
+        [
+          10440,
+          3,
+          3750,
+          [
+            [
+              40,
+              246
+            ],
+            [
+              8,
+              45
+            ],
+            [
+              8,
+              20
+            ],
+            [
+              4,
+              15
+            ],
+            [
+              2,
+              10
+            ]
+          ]
+        ],
+        [
+          6150,
+          3,
+          2500,
+          [
+            [
+              10,
+              246
+            ],
+            [
+              2,
+              45
+            ],
+            [
+              2,
+              20
+            ],
+            [
+              2,
+              15
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              176,
+              20
+            ]
+          ]
+        ]
+      ]
+    },
+    "R07": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "按明确公布的 IT 负荷和冷热占比。",
+      "family": "thermal",
+      "objects": [
+        [
+          340,
+          70,
+          30
+        ]
+      ]
+    },
+    "R08": {
+      "level": "conflict",
+      "position": "PDF 1",
+      "note": "柜表 489 kW，标称 484 kW，单空气回路。",
+      "family": null,
+      "objects": []
+    },
+    "R09": {
+      "level": "conflict",
+      "position": "PDF 1",
+      "note": "柜表 1,176 kW，IT 为 1.2 MW，可能涉及取整，未授权默认误差。",
+      "family": null,
+      "objects": []
+    },
+    "R10": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "两个模块合计功率，按总量交叉核算。",
+      "family": "thermal",
+      "objects": [
+        [
+          4992,
+          78,
+          22
+        ]
+      ]
+    },
+    "P01": {
+      "level": "closed",
+      "position": "PDF 2,4,6,7",
+      "note": "与 R03 在当前模板下输入相同。",
+      "family": "transfer",
+      "objects": [
+        [
+          7536,
+          3,
+          3000,
+          [
+            [
+              48,
+              142
+            ],
+            [
+              48,
+              15
+            ]
+          ]
+        ]
+      ]
+    },
+    "P02": {
+      "level": "multistate",
+      "position": "PDF 3,6,8",
+      "note": "两组 3+1，14,424 至 17,210 kW，不能套用一个电源组。",
+      "family": null,
+      "objects": []
+    },
+    "P03": {
+      "level": "multistate",
+      "position": "PDF 3,6,8",
+      "note": "多工况，见同系列设计 R04。",
+      "family": null,
+      "objects": []
+    },
+    "P04": {
+      "level": "bounded",
+      "position": "PDF 10,12,14,16",
+      "note": "部分支持柜为上限值，原文没有逐柜固定有功负荷。",
+      "family": null,
+      "objects": []
+    },
+    "P05": {
+      "level": "conflict",
+      "position": "PDF 1",
+      "note": "柜表 368 kW，标称 358 kW。",
+      "family": null,
+      "objects": []
+    },
+    "P06": {
+      "level": "conflict",
+      "position": "PDF 1",
+      "note": "柜表 357 kW，标称 358 kW。",
+      "family": null,
+      "objects": []
+    },
+    "P07": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "两模块热负荷按总功率分配。",
+      "family": "thermal",
+      "objects": [
+        [
+          2352,
+          76,
+          24
+        ]
+      ]
+    },
+    "P08": {
+      "level": "conflict",
+      "position": "PDF 1",
+      "note": "柜表 497.6 kW，标称 484 kW。",
+      "family": null,
+      "objects": []
+    },
+    "P09": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "两模块合计核对。",
+      "family": "thermal",
+      "objects": [
+        [
+          2512,
+          77,
+          23
+        ]
+      ]
+    },
+    "P10": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "四模块合计核对。",
+      "family": "thermal",
+      "objects": [
+        [
+          5024,
+          77,
+          23
+        ]
+      ]
+    },
+    "P11": {
+      "level": "outside",
+      "position": "PDF 1",
+      "note": "资料完整，当前研究工况中 32 个位置不能提供单故障后所需的总冷量。",
+      "family": "thermal",
+      "objects": [
+        [
+          9984,
+          78,
+          22
+        ]
+      ]
+    },
+    "P12": {
+      "level": "conflict",
+      "position": "PDF 1",
+      "note": "柜表 1,176 kW，标称 1.2 MW，与 R09 同类。",
+      "family": null,
+      "objects": []
+    }
+  }
+}

@@ -4,11 +4,11 @@
 
 ## 一次运行全部示例
 
-在仓库根目录，需要 uv 和 Node.js：
+在仓库根目录使用 uv 和 Bun。
 
 ```bash
 uv sync --locked
-uv run tools/sync_node_tools.py
+bun --bun install --frozen-lockfile --ignore-scripts
 uv run texsys lock --check -p examples/hvac-dynamic-station
 uv run examples/build-deliverables/run.py all
 ```

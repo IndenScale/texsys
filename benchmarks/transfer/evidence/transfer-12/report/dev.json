@@ -1,0 +1,724 @@
+{
+  "engine": "sha256:d2c6a573267c336949baeb1e167b4f83d825fe9636780aa8bf926e99624883fd",
+  "format": "texsys.design.batch/1",
+  "subjects": {
+    "D02ED260E04B544629DA0": {
+      "admission": "pass",
+      "contract": "sha256:1eef0eba719f80c8d03b6f22b0108cdebefa9c98514157efd3323c222c5ac4cb",
+      "controls": 18,
+      "digest": "sha256:05507c224efca340bb073435e7362cff5476e9dcadcfdeed626cee9d100f63f8",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2249,
+        "first_relaxations": {
+          "average": 61,
+          "empty": 44,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 3,
+        "single_false_positive": 3,
+        "single_optimum_lost": false,
+        "single_value": 678,
+        "value": 678
+      },
+      "observation": "sha256:69d607e61394b569c2bb5cd62daaa9812337a8c3e0e84343c3a8049b5f941b38",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:637ef7cbddc5925d373793b34ff9f5b5dd99016786dbef7104142b6e6ec5bc7b"
+      },
+      "stage": "verified",
+      "task": "d02ed260e04b544629da0-envelope"
+    },
+    "D05B6E26E8C67D68051A0": {
+      "admission": "indeterminate",
+      "blocker": "time_or_delimiter",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:8655697964fbe75df117eb84d4740e1534d72b4150d45e20a740b4cd619cd584"
+      },
+      "stage": "input"
+    },
+    "D161E1A050A200AB46D35": {
+      "admission": "pass",
+      "contract": "sha256:6926d8e95db7bc3541851ac5d097919596bd94e8358b8a6f6f2e2a8cd0aa6148",
+      "controls": 19,
+      "digest": "sha256:6e39b05bd186629fb5f9f462d174cb0081f541956bc5a975bf72fb89b5b28ecc",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2249,
+        "first_relaxations": {
+          "average": 163,
+          "empty": 36,
+          "loss": 0,
+          "rate": 66,
+          "seam": 0,
+          "stock": 0
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 7,
+        "single_false_positive": 477,
+        "single_optimum_lost": true,
+        "single_value": 594,
+        "value": 678
+      },
+      "observation": "sha256:b458128ac03317d38d2e26711d1f3f33344d3a8d33798b3bf7592f61b278410a",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:1500fa86a4889565cb2d66a18a0bca326d37882da18539badcc73d32518cd0bf"
+      },
+      "stage": "verified",
+      "task": "d161e1a050a200ab46d35-envelope"
+    },
+    "D1C50A6645A3A6CB86C27": {
+      "admission": "pass",
+      "contract": "sha256:8f5d60243248c2398cf23c03cb67dc5786b518af21d0d1a3d2b9600b4680a103",
+      "controls": 20,
+      "digest": "sha256:d24ebd68c22a36436a4cb57d1024eb556980694db12554ef42c447a051b22af2",
+      "form": "sha256:707c7d7c6b96f82b7bac6bd036fa72a13c47d51812180558996a5e6c0d024b83",
+      "metrics": {
+        "cp_sat": {
+          "index": 722,
+          "plan": [
+            6,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2180,
+        "first_relaxations": {
+          "average": 106,
+          "empty": 29,
+          "loss": 0,
+          "rate": 0,
+          "seam": 5,
+          "stock": 38
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 4,
+        "single_false_positive": 9,
+        "single_optimum_lost": false,
+        "single_value": 722,
+        "value": 722
+      },
+      "observation": "sha256:a789f812c18f6fa8570fed6d39a7f3d1adb5175997836e39a50f4bc09fbe17f0",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:ac6c6091fb78049672b46f081949bef12a27ad07256987b7f7424e81a2940e73"
+      },
+      "stage": "verified",
+      "task": "d1c50a6645a3a6cb86c27-envelope"
+    },
+    "D23402456F29A92EF6CCF": {
+      "admission": "pass",
+      "contract": "sha256:31eb35889671f92ce57a69ebc0303caedc6995ba0911a2aacf1b0ff2d0167a1d",
+      "controls": 19,
+      "digest": "sha256:b24b6c6a3d3cade98aba848c793a9a07ba0567b17348a442a45b507d128e2132",
+      "form": "sha256:fb59015d3a959f3d72dcf662346f3fbecc3960233ac02581d910b7d11338caab",
+      "metrics": {
+        "cp_sat": {
+          "index": 705,
+          "plan": [
+            6,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "feasible": 2221,
+        "first_relaxations": {
+          "average": 74,
+          "empty": 37,
+          "loss": 0,
+          "rate": 0,
+          "seam": 5,
+          "stock": 12
+        },
+        "optimal": 2,
+        "plans": 4032,
+        "scenarios": 1,
+        "single_false_positive": 0,
+        "single_optimum_lost": false,
+        "single_value": 705,
+        "value": 705
+      },
+      "observation": "sha256:4eae938fef3543c54d03cd22f6c71d5f7c3ba0bd0b3f1ef368173602c7a8ddf2",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:59c848d6a242ab6fe5c3cc6955428ccd8f7566c895587c4b0878d1f1471ad798"
+      },
+      "stage": "verified",
+      "task": "d23402456f29a92ef6ccf-envelope"
+    },
+    "D3787FACBBEBE2909BD65": {
+      "admission": "indeterminate",
+      "blocker": "time_or_delimiter",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:c934843eb07d2e204c01421d2c9031394d2d5402eb8795483c95ddeb320f0f49"
+      },
+      "stage": "input"
+    },
+    "D4128047B71FA4C92F558": {
+      "admission": "pass",
+      "contract": "sha256:5e079abf5645f3792610331054da7f0d0c27a6d726a8a9aa3e990d6c45b63356",
+      "controls": 17,
+      "digest": "sha256:4bda1ceb0736fe5b78d5d0cde5af6ea8620f415b78cccaa718d9566345f089f5",
+      "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+      "metrics": {
+        "cp_sat": {
+          "index": 688,
+          "plan": [
+            6,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2233,
+        "first_relaxations": {
+          "average": 62,
+          "empty": 40,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 1,
+        "single_false_positive": 0,
+        "single_optimum_lost": false,
+        "single_value": 688,
+        "value": 688
+      },
+      "observation": "sha256:72c46517fd8f46df9641f804c5f4fabda9fd06813725e21c95780a187ba22833",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:9dc1a4a411f88b06dab3672118f4307b70bfc626696f81db749b3fb7c052f9e4"
+      },
+      "stage": "verified",
+      "task": "d4128047b71fa4c92f558-envelope"
+    },
+    "D8062504FEA72B0106262": {
+      "admission": "pass",
+      "contract": "sha256:e5fbfcc342a498c88896588173dd1b1631285ade3e1c79f89689130a2d41a53c",
+      "controls": 18,
+      "digest": "sha256:b76dc92f7b0fc6455c2adcb785cbfa58d6b2b3727834ab7e81f6323c5a27d08f",
+      "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+      "metrics": {
+        "cp_sat": {
+          "index": 688,
+          "plan": [
+            6,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2233,
+        "first_relaxations": {
+          "average": 49,
+          "empty": 49,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 2,
+        "single_false_positive": 31,
+        "single_optimum_lost": true,
+        "single_value": 678,
+        "value": 688
+      },
+      "observation": "sha256:e8f4bae2f6609720908cd95628ca65e30a8130ef2d5ececd83dad66c9c02a577",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a63d99575d177eccc5f1270d5fe9adaa212ba585bf78947296a0d9341a153bb4"
+      },
+      "stage": "verified",
+      "task": "d8062504fea72b0106262-envelope"
+    },
+    "D819497A0B566689D5FD0": {
+      "admission": "pass",
+      "contract": "sha256:e250f5e5554030643a98e7bfda415cc0a5c7d9f5eccf6308486aeb1aea08acc2",
+      "controls": 18,
+      "digest": "sha256:48fc83b4dca535505e4290f2e5e6f22b5b257fc589a68494c20df5a257ab355c",
+      "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+      "metrics": {
+        "cp_sat": {
+          "index": 688,
+          "plan": [
+            6,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2233,
+        "first_relaxations": {
+          "average": 64,
+          "empty": 30,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 2,
+        "single_false_positive": 16,
+        "single_optimum_lost": true,
+        "single_value": 678,
+        "value": 688
+      },
+      "observation": "sha256:58e854996bb329affe8575c27a336e42d8eff8d53919b13bee6f15db1587723c",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:25921e7588a1e1b3187f4723b57f46d216119a01c0449e182afb78932cfe70d8"
+      },
+      "stage": "verified",
+      "task": "d819497a0b566689d5fd0-envelope"
+    },
+    "D97FC2BDF20A88AE597C0": {
+      "admission": "pass",
+      "contract": "sha256:abfd96ebe7b5037ffdedd4f8f6bf515ab074bc3399c2c17422a7eb8b4ac89c8d",
+      "controls": 19,
+      "digest": "sha256:6d7dc3187f31b4284d3be6fa8752558896ebf3fe7a2e0671a72f7f5ba3c123b2",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2249,
+        "first_relaxations": {
+          "average": 53,
+          "empty": 91,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 7
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 6,
+        "single_false_positive": 65,
+        "single_optimum_lost": false,
+        "single_value": 678,
+        "value": 678
+      },
+      "observation": "sha256:e30bb2ed5b5855623a94135662b82cf49012595b9ba326210384a0fe2225c3ce",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:d297ff78fbfc8608e573c6775eeacef897d2ab2a80cf69fab494ab05072f8314"
+      },
+      "stage": "verified",
+      "task": "d97fc2bdf20a88ae597c0-envelope"
+    },
+    "DA8E44F77FE954A812527": {
+      "admission": "pass",
+      "contract": "sha256:8fcc2514c04498ebbdc6caf388b29b29293d55a22931b769cd189dddb04e2786",
+      "controls": 20,
+      "digest": "sha256:32a72d0136d893b0005951420759c8f6827c35398bdbb7ad2829ff6d336aef8a",
+      "form": "sha256:7bf8942ab52450d21da8dcc8fe1f40c679f20ab51ee33150e17e540903c70be4",
+      "metrics": {
+        "cp_sat": {
+          "index": 723,
+          "plan": [
+            6,
+            2,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "feasible": 2176,
+        "first_relaxations": {
+          "average": 105,
+          "empty": 29,
+          "loss": 0,
+          "rate": 0,
+          "seam": 5,
+          "stock": 37
+        },
+        "optimal": 2,
+        "plans": 4032,
+        "scenarios": 3,
+        "single_false_positive": 14,
+        "single_optimum_lost": true,
+        "single_value": 717,
+        "value": 723
+      },
+      "observation": "sha256:e75f9967d4f8fe1bc72aac1d96bddc9f4d0c4d6cb3351159e229e4d30f3c945f",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:de9448847022679a9bf476f9ef405701ecd2743ba1af6c9db339597472370fd5"
+      },
+      "stage": "verified",
+      "task": "da8e44f77fe954a812527-envelope"
+    },
+    "DBAA480118E701B1E49DA": {
+      "admission": "pass",
+      "contract": "sha256:e00141ca222a91245803c3d9ac058f9e7ca7c9d62d76f4ca195bf3b83f94d5b8",
+      "controls": 19,
+      "digest": "sha256:c1333a0ad30a024fa3b5957eedd63a854f4eddc2746be4a52d57c91e97730111",
+      "form": "sha256:ca67b84b9223b47780cbab7cec7e2a3353f579a0da23728f0450c99fce01d0a6",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2256,
+        "first_relaxations": {
+          "average": 71,
+          "empty": 53,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 8
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 2,
+        "single_false_positive": 40,
+        "single_optimum_lost": false,
+        "single_value": 678,
+        "value": 678
+      },
+      "observation": "sha256:987cc8fc1ee3ac954896b6e3589b9afe05e3b1329af918642456012c4023d8bf",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:132fcd247a5d3521ba124c2b9495ee576cf59e633cae0b915b4d141e31d86d1f"
+      },
+      "stage": "verified",
+      "task": "dbaa480118e701b1e49da-envelope"
+    },
+    "DBC46DAC93C2FBED19847": {
+      "admission": "indeterminate",
+      "blocker": "time_or_delimiter",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a589e6ce4793e7e8a3a12f4ff4246187341684967a0049da7ecb4c08139f1f8a"
+      },
+      "stage": "input"
+    },
+    "DC28EBBAE47C2D31CAD22": {
+      "admission": "pass",
+      "contract": "sha256:b3dda5bf7ffb2d4774e8a7f84878f0a7b88dacceb15f02378655e63624452915",
+      "controls": 21,
+      "digest": "sha256:d0e6c2c10edffc8b3b4b106ec05104c063f1d63222b6f9a1f3c0925c85766913",
+      "form": "sha256:b899658747abf4a79582faf66ea87a394b1cbd3e03b69893f2723dddcc5a76be",
+      "metrics": {
+        "cp_sat": {
+          "index": 760,
+          "plan": [
+            6,
+            5,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 1948,
+        "first_relaxations": {
+          "average": 276,
+          "empty": 16,
+          "loss": 8,
+          "rate": 11,
+          "seam": 0,
+          "stock": 38
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 7,
+        "single_false_positive": 89,
+        "single_optimum_lost": true,
+        "single_value": 733,
+        "value": 760
+      },
+      "observation": "sha256:0728102dadfe812e6202ddc4725765201d1dec938078087df3b7c843f15ee441",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:56a48dd66382896890dfc2e4940ec90f894bb85795ee8e85ea2708dda05796bf"
+      },
+      "stage": "verified",
+      "task": "dc28ebbae47c2d31cad22-envelope"
+    },
+    "DCEA5A2D83373C10A67CE": {
+      "admission": "pass",
+      "contract": "sha256:d3809f27123937919d281ea18ec562fce8f0a27c522be2afc23a1672d99a6cb2",
+      "controls": 18,
+      "digest": "sha256:968db28ad230008121c5f3b7c09dcd713e84a115b57926dc1ea264f7c6a10f79",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2249,
+        "first_relaxations": {
+          "average": 61,
+          "empty": 46,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 3,
+        "single_false_positive": 3,
+        "single_optimum_lost": false,
+        "single_value": 678,
+        "value": 678
+      },
+      "observation": "sha256:5f9216d3ee37e52f7897fa63a6ddac266b73bf892385ff4cd35cce8c9420eb35",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a962005bd20dc80a8dc5cb4e0fec4c0bb959543f8f5c77afe9d1ecc9ba1608a9"
+      },
+      "stage": "verified",
+      "task": "dcea5a2d83373c10a67ce-envelope"
+    },
+    "DE0FC27003F03824359FB": {
+      "admission": "pass",
+      "contract": "sha256:3b74e7c6bb64ce8ffd60cfd1bd0ae111115b33250645e1466a0dcdad923eb9ae",
+      "controls": 19,
+      "digest": "sha256:18b570a34037d6d798d3a7baba0fe6868825f6809742f28f536a392746bac265",
+      "form": "sha256:3dc7e54451d8502bb00c0e86a920cce1acbf8d04aac61c4f9b51122592c49d8d",
+      "metrics": {
+        "cp_sat": {
+          "index": 696,
+          "plan": [
+            6,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2185,
+        "first_relaxations": {
+          "average": 439,
+          "empty": 0,
+          "loss": 0,
+          "rate": 76,
+          "seam": 0,
+          "stock": 122
+        },
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 8,
+        "single_false_positive": 247,
+        "single_optimum_lost": true,
+        "single_value": 659,
+        "value": 696
+      },
+      "observation": "sha256:6d65112e51e571004b5bf811c1c46509a4a15d76f129e3a7c80369780c413d02",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:605dceffb389e36d88ba11840dbd19c37cb1ebe12bb50f3a044c254b3c4b0981"
+      },
+      "stage": "verified",
+      "task": "de0fc27003f03824359fb-envelope"
+    },
+    "DED612857A1111EF1AEB4": {
+      "admission": "indeterminate",
+      "blocker": "time_or_delimiter",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:634aceabde3f337457f80a121ceb22807a4130b082e97d1e83e0ec1cee18a57c"
+      },
+      "stage": "input"
+    }
+  },
+  "tasks": {
+    "d02ed260e04b544629da0-envelope": {
+      "contract": "sha256:1eef0eba719f80c8d03b6f22b0108cdebefa9c98514157efd3323c222c5ac4cb",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "representative": "d02ed260e04b544629da0-envelope",
+      "source": "D02ED260E04B544629DA0"
+    },
+    "d161e1a050a200ab46d35-envelope": {
+      "contract": "sha256:6926d8e95db7bc3541851ac5d097919596bd94e8358b8a6f6f2e2a8cd0aa6148",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "representative": "d02ed260e04b544629da0-envelope",
+      "source": "D161E1A050A200AB46D35"
+    },
+    "d1c50a6645a3a6cb86c27-envelope": {
+      "contract": "sha256:8f5d60243248c2398cf23c03cb67dc5786b518af21d0d1a3d2b9600b4680a103",
+      "form": "sha256:707c7d7c6b96f82b7bac6bd036fa72a13c47d51812180558996a5e6c0d024b83",
+      "representative": "d1c50a6645a3a6cb86c27-envelope",
+      "source": "D1C50A6645A3A6CB86C27"
+    },
+    "d23402456f29a92ef6ccf-envelope": {
+      "contract": "sha256:31eb35889671f92ce57a69ebc0303caedc6995ba0911a2aacf1b0ff2d0167a1d",
+      "form": "sha256:fb59015d3a959f3d72dcf662346f3fbecc3960233ac02581d910b7d11338caab",
+      "representative": "d23402456f29a92ef6ccf-envelope",
+      "source": "D23402456F29A92EF6CCF"
+    },
+    "d4128047b71fa4c92f558-envelope": {
+      "contract": "sha256:5e079abf5645f3792610331054da7f0d0c27a6d726a8a9aa3e990d6c45b63356",
+      "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+      "representative": "d4128047b71fa4c92f558-envelope",
+      "source": "D4128047B71FA4C92F558"
+    },
+    "d8062504fea72b0106262-envelope": {
+      "contract": "sha256:e5fbfcc342a498c88896588173dd1b1631285ade3e1c79f89689130a2d41a53c",
+      "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+      "representative": "d4128047b71fa4c92f558-envelope",
+      "source": "D8062504FEA72B0106262"
+    },
+    "d819497a0b566689d5fd0-envelope": {
+      "contract": "sha256:e250f5e5554030643a98e7bfda415cc0a5c7d9f5eccf6308486aeb1aea08acc2",
+      "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+      "representative": "d4128047b71fa4c92f558-envelope",
+      "source": "D819497A0B566689D5FD0"
+    },
+    "d97fc2bdf20a88ae597c0-envelope": {
+      "contract": "sha256:abfd96ebe7b5037ffdedd4f8f6bf515ab074bc3399c2c17422a7eb8b4ac89c8d",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "representative": "d02ed260e04b544629da0-envelope",
+      "source": "D97FC2BDF20A88AE597C0"
+    },
+    "da8e44f77fe954a812527-envelope": {
+      "contract": "sha256:8fcc2514c04498ebbdc6caf388b29b29293d55a22931b769cd189dddb04e2786",
+      "form": "sha256:7bf8942ab52450d21da8dcc8fe1f40c679f20ab51ee33150e17e540903c70be4",
+      "representative": "da8e44f77fe954a812527-envelope",
+      "source": "DA8E44F77FE954A812527"
+    },
+    "dbaa480118e701b1e49da-envelope": {
+      "contract": "sha256:e00141ca222a91245803c3d9ac058f9e7ca7c9d62d76f4ca195bf3b83f94d5b8",
+      "form": "sha256:ca67b84b9223b47780cbab7cec7e2a3353f579a0da23728f0450c99fce01d0a6",
+      "representative": "dbaa480118e701b1e49da-envelope",
+      "source": "DBAA480118E701B1E49DA"
+    },
+    "dc28ebbae47c2d31cad22-envelope": {
+      "contract": "sha256:b3dda5bf7ffb2d4774e8a7f84878f0a7b88dacceb15f02378655e63624452915",
+      "form": "sha256:b899658747abf4a79582faf66ea87a394b1cbd3e03b69893f2723dddcc5a76be",
+      "representative": "dc28ebbae47c2d31cad22-envelope",
+      "source": "DC28EBBAE47C2D31CAD22"
+    },
+    "dcea5a2d83373c10a67ce-envelope": {
+      "contract": "sha256:d3809f27123937919d281ea18ec562fce8f0a27c522be2afc23a1672d99a6cb2",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "representative": "d02ed260e04b544629da0-envelope",
+      "source": "DCEA5A2D83373C10A67CE"
+    },
+    "de0fc27003f03824359fb-envelope": {
+      "contract": "sha256:3b74e7c6bb64ce8ffd60cfd1bd0ae111115b33250645e1466a0dcdad923eb9ae",
+      "form": "sha256:3dc7e54451d8502bb00c0e86a920cce1acbf8d04aac61c4f9b51122592c49d8d",
+      "representative": "de0fc27003f03824359fb-envelope",
+      "source": "DE0FC27003F03824359FB"
+    }
+  }
+}

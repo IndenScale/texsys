@@ -12,19 +12,21 @@ import CoolProp.CoolProp as CP
 import CoolProp.HumidAirProp as HA
 import pandapipes as pp
 
-from texsys.asset_tiers import evaluate_tolerance_chain, inspect_three_tier_module
-from texsys.evidence import canonical_digest, write_json
+from texsys.asset_tiers import inspect_three_tier_module, record_tolerance_assessment
+from texsys.evidence import canonical_digest, file_digest, write_json
+from texsys.locked_assets import locked_catalog
+from texsys.project import ProjectError
+from texsys.status import combine_statuses
 from texsys.formal import _load_json
-from texsys.geometry import REPRESENTATION_ENGINEERING_BREP, validate_engineering_provenance
+from texsys.geometry import native_geometry_issue, validate_engineering_provenance
 from texsys.providers import make_provider_namespace
 from texsys.simready_adapter import export_simready_scene_bundle
-from texsys_hvac.airflow_cfd_openfoam import openfoam_available, run_l3_airflow_cfd
+from texsys_hvac.airflow_cfd_openfoam import openfoam_available, run_qualified_airflow_cfd
 from texsys_hvac.coldplate_fem_ngsolve import (
   run_l3_coldplate_fem,
   solver_available as ngsolve_available,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
 
 THERMAL_CATEGORY_TO_IFC: dict[str, tuple[str, str, str]] = {
   "coldplate": ("IfcHeatExchanger", "USERDEFINED", "Texsys_Thermal"),
@@ -50,23 +52,6 @@ def _guid(seed: str) -> str:
   import ifcopenshell.guid
 
   return ifcopenshell.guid.compress(uuid5(NAMESPACE_URL, f"texsys-thermal:{seed}").hex)
-
-
-def _discover_pdk_catalog(project_root: Path) -> dict[str, Path]:
-  catalog: dict[str, Path] = {}
-  search_roots = [
-    REPO_ROOT / "packages" / "hvac-equipment" / "src" / "library" / "modules",
-    REPO_ROOT / "packages" / "aidc-vendor-pdk" / "src" / "library" / "modules",
-    REPO_ROOT / "packages" / "ocp-pdk" / "src" / "library" / "modules",
-    project_root / "pdk-overlays",
-  ]
-  for base in search_roots:
-    if not base.is_dir():
-      continue
-    for mod_dir in sorted(base.iterdir()):
-      if mod_dir.is_dir() and (mod_dir / "module.toml").is_file():
-        catalog[mod_dir.name] = mod_dir
-  return catalog
 
 
 def _load_module_bundle(mod_dir: Path) -> dict[str, Any]:
@@ -95,12 +80,74 @@ def _collect_referenced_slugs(study: dict[str, Any]) -> list[str]:
   return sorted(slugs)
 
 
+_WETTED_ROLES = ("coldplate", "uqd", "manifold", "filter", "cdu", "tcs_hose")
+
+
+def _thermal_boundary_gaps(study: dict[str, Any], pdk: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+  """Check field evidence before invoking property calls or substituting operating conditions."""
+  gaps = []
+
+  def missing(rule: str, target: str, field: str) -> None:
+    gaps.append({"rule": rule, "target": target, "field": field, "reason": "missing-evidence",
+                 "message": f"{target} needs valid evidence for {field}."})
+
+  env = study.get("environment") or {}
+  loops = study.get("coolant_loops") or {}
+  for source, fields, rule, target in (
+    (study.get("it_load") or {}, ("liquid_cooling_fraction",), "THM-AIR-BALANCE-001", "room_air_crah"),
+    (env, ("room_temp_c", "room_rh_pct", "atm_pressure_pa"), "THM-DEWPOINT-001", "tcs_loop"),
+    (loops, ("tcs_supply_c", "dewpoint_margin_k"), "THM-DEWPOINT-001", "tcs_loop"),
+    (env, ("outdoor_winter_min_c",), "THM-FREEZE-001", "fws_loop"),
+    (loops, ("fws_glycol_mass_frac", "fws_supply_c"), "THM-FREEZE-001", "fws_loop"),
+    (env, ("outdoor_summer_db_c", "outdoor_summer_rh_pct"), "THM-JUNCTION-001", "gpu_junction_chain"),
+    (loops, ("actual_hose_bend_radius_mm", "max_pipe_velocity_m_s"), "THM-HYDRAULIC-001", "tcs_hydraulics"),
+    (loops, ("min_manifold_flow_ratio",), "THM-MALDIST-001", "rack_manifold_18u"),
+    (loops, ("tcs_static_precharge_bar",), "THM-NPSH-001", "cdu_pump"),
+  ):
+    for field in fields:
+      value = source.get(field)
+      if (type(value) not in (int, float) or not math.isfinite(value)
+          or field.endswith("_rh_pct") and not 0 < value <= 100
+          or field in ("atm_pressure_pa", "dewpoint_margin_k", "max_pipe_velocity_m_s") and value <= 0
+          or field == "liquid_cooling_fraction" and not 0 < value < 1
+          or field == "min_manifold_flow_ratio" and not 0 < value <= 1):
+        missing(rule, target, field)
+
+  fluid = loops.get("fws_fluid")
+  if not isinstance(fluid, str) or not fluid.strip():
+    missing("THM-FREEZE-001", "fws_loop", "fws_fluid")
+  elif type(loops.get("fws_glycol_mass_frac")) in (float, int):
+    try:
+      _coolprop_fluid_name(fluid, loops["fws_glycol_mass_frac"])
+    except _MissingEvidence:
+      missing("THM-FREEZE-001", "fws_loop", "fws_fluid/fws_glycol_mass_frac")
+
+  refs = study.get("equipment_refs") or {}
+  for role in _WETTED_ROLES:
+    slug = refs.get(f"{role}_slug")
+    props = pdk.get(slug, {}).get("specification", {}).get("properties", {})
+    material = props.get("wetted_material")
+    if not isinstance(material, str) or not material.strip():
+      missing("THM-GALVANIC-001", "tcs_wetted_materials", f"{slug}.wetted_material" if slug else f"{role}_slug")
+  supplemental = study.get("tcs_wetted_materials")
+  if "tcs_wetted_materials" in study and (
+    not isinstance(supplemental, list) or not supplemental or any(not isinstance(v, str) or not v.strip() for v in supplemental)
+  ):
+    missing("THM-GALVANIC-001", "tcs_wetted_materials", "tcs_wetted_materials")
+  return gaps
+
+
 def _coolprop_fluid_name(fluid_spec: str, glycol_mass_frac: float) -> str:
   low = fluid_spec.lower()
-  if "pg" in low or "mpg" in low or "glycol" in low:
-    frac = min(0.60, max(0.05, glycol_mass_frac))
-    return f"INCOMP::MPG[{frac:.2f}]"
-  return "Water"
+  if low in ("pg", "mpg", "propylene-glycol") or (low.startswith("pg") and low[2:].isdigit()):
+    if low[2:].isdigit() and not math.isclose(int(low[2:]) / 100.0, glycol_mass_frac):
+      raise _MissingEvidence("fws-glycol-label-conflict")
+    if not 0.05 <= glycol_mass_frac <= 0.6:
+      raise _MissingEvidence("fws-glycol-out-of-range")
+    return f"INCOMP::MPG[{glycol_mass_frac}]"
+  if low == "water" and glycol_mass_frac == 0:
+    return "Water"
+  raise _MissingEvidence("unknown-fws-fluid")
 
 
 def _evaluate_coolprop_and_psychrometrics(
@@ -111,19 +158,19 @@ def _evaluate_coolprop_and_psychrometrics(
   env = study.get("environment") or {}
   fluid_cfg = study.get("coolant_loops") or {}
 
-  room_t_c = float(env.get("room_temp_c", 24.0))
-  room_rh = min(0.99, max(0.05, float(env.get("room_rh_pct", 50.0)) / 100.0))
-  atm_pa = float(env.get("atm_pressure_pa", 101325.0))
-  out_db_c = float(env.get("outdoor_summer_db_c", 35.0))
-  out_rh = min(0.99, max(0.05, float(env.get("outdoor_summer_rh_pct", 45.0)) / 100.0))
-  out_winter_c = float(env.get("outdoor_winter_min_c", -5.0))
+  room_t_c = env["room_temp_c"]
+  room_rh = env["room_rh_pct"] / 100.0
+  atm_pa = env["atm_pressure_pa"]
+  out_db_c = env["outdoor_summer_db_c"]
+  out_rh = env["outdoor_summer_rh_pct"] / 100.0
+  out_winter_c = env["outdoor_winter_min_c"]
 
   room_dp_c = float(HA.HAPropsSI("D", "T", room_t_c + 273.15, "R", room_rh, "P", atm_pa)) - 273.15
   out_wb_c = float(HA.HAPropsSI("B", "T", out_db_c + 273.15, "R", out_rh, "P", atm_pa)) - 273.15
 
-  tcs_supply_c = float(fluid_cfg.get("tcs_supply_c", 32.0))
-  dewpoint_margin_req_k = float(fluid_cfg.get("dewpoint_margin_k", 3.0))
-  dewpoint_margin_actual_k = round(tcs_supply_c - room_dp_c, 2)
+  tcs_supply_c = fluid_cfg["tcs_supply_c"]
+  dewpoint_margin_req_k = fluid_cfg["dewpoint_margin_k"]
+  dewpoint_margin_actual_k = tcs_supply_c - room_dp_c
   if dewpoint_margin_actual_k < dewpoint_margin_req_k:
     _add_violation(
       violations,
@@ -133,14 +180,14 @@ def _evaluate_coolprop_and_psychrometrics(
     )
 
   # FWS glycol freeze-point & cold-start viscosity check
-  fws_fluid_type = str(fluid_cfg.get("fws_fluid", "PG25"))
-  fws_glycol_frac = float(fluid_cfg.get("fws_glycol_mass_frac", 0.25))
+  fws_fluid_type = fluid_cfg["fws_fluid"]
+  fws_glycol_frac = fluid_cfg["fws_glycol_mass_frac"]
   fws_cp_name = _coolprop_fluid_name(fws_fluid_type, fws_glycol_frac)
   if fws_cp_name == "Water":
     fws_freeze_c = 0.0
   else:
     fws_freeze_c = float(CP.PropsSI("T_freeze", fws_cp_name)) - 273.15
-  freeze_margin_k = round(out_winter_c - fws_freeze_c, 2)
+  freeze_margin_k = out_winter_c - fws_freeze_c
   if freeze_margin_k < 3.0:
     _add_violation(
       violations,
@@ -155,7 +202,7 @@ def _evaluate_coolprop_and_psychrometrics(
   tcs_mu = float(CP.PropsSI("V", "T", t_tcs_k, "P", 3.0e5, "Water"))
   tcs_psat_bar = float(CP.PropsSI("P", "T", t_tcs_k, "Q", 0, "Water")) / 1.0e5
 
-  fws_t_c = float(fluid_cfg.get("fws_supply_c", 26.0))
+  fws_t_c = fluid_cfg["fws_supply_c"]
   fws_rho = float(CP.PropsSI("D", "T", fws_t_c + 273.15, "P", 3.5e5, fws_cp_name))
   fws_cp = float(CP.PropsSI("C", "T", fws_t_c + 273.15, "P", 3.5e5, fws_cp_name))
   fws_mu = float(CP.PropsSI("V", "T", fws_t_c + 273.15, "P", 3.5e5, fws_cp_name))
@@ -170,7 +217,8 @@ def _evaluate_coolprop_and_psychrometrics(
     "outdoor_summer_wb_c": round(out_wb_c, 2),
     "outdoor_winter_min_c": out_winter_c,
     "fws_fluid": fws_cp_name,
-    "fws_freeze_point_c": round(fws_freeze_c, 2),
+    "fws_freeze_point_c": fws_freeze_c,
+    "fws_freeze_margin_k": freeze_margin_k,
     "tcs_rho_kg_m3": round(tcs_rho, 2),
     "tcs_cp_j_kgk": round(tcs_cp, 1),
     "tcs_mu_pa_s": round(tcs_mu, 6),
@@ -228,21 +276,21 @@ def _evaluate_pandapipes_and_hydraulics(
   tcs_return_c = round(float(net.res_heat_exchanger["t_to_k"].iloc[0]) - 273.15, 2)
 
   # Add UQD/BMQC + 25um micron filter + coldplate branch pressure drop
-  filter_beh = (pdk.get("therm-micron-filter-25um", {}) or {}).get("behavior", {})
-  cp_beh = (pdk.get("therm-microchannel-coldplate", {}) or {}).get("behavior", {})
-  uqd_beh = (pdk.get("therm-uqd-quick-disconnect", {}) or {}).get("behavior", {})
-  filter_dp_bar = float(loops.get("filter_dp_kpa", filter_beh.get("fouled_dp_kpa", 45.0))) / 100.0
-  cp_dp_bar = float(loops.get("coldplate_dp_kpa", cp_beh.get("dp_kpa_at_nominal", 38.0))) / 100.0
-  kv_uqd = float(uqd_beh.get("kv_m3h_bar", 2.08))
+  filter_beh = pdk[study["equipment_refs"]["filter_slug"]]["behavior"]
+  cp_beh = pdk[study["equipment_refs"]["coldplate_slug"]]["behavior"]
+  uqd_beh = pdk[study["equipment_refs"]["uqd_slug"]]["behavior"]
+  filter_dp_bar = float(loops.get("filter_dp_kpa", filter_beh["fouled_dp_kpa"])) / 100.0
+  cp_dp_bar = float(loops.get("coldplate_dp_kpa", cp_beh["dp_kpa_at_nominal"])) / 100.0
+  kv_uqd = float(uqd_beh["kv_m3h_bar"])
   n_racks = max(1, int(it_cfg.get("rack_count", 12)))
   n_trays = max(1, int(it_cfg.get("trays_per_rack", 18)))
   tray_q_m3h = (tcs_mdot_kg_s / props["tcs_rho_kg_m3"] * 3600.0) / (n_racks * n_trays)
   uqd_pair_dp_bar = 2.0 * ((tray_q_m3h / max(kv_uqd, 0.1)) ** 2)
   total_tcs_dp_bar = round(dp_pipe_bar + filter_dp_bar + cp_dp_bar + uqd_pair_dp_bar, 4)
 
-  hose_beh = (pdk.get("therm-epdm-hose-tcs", {}) or {}).get("behavior", {})
-  hose_pn_bar = float(hose_beh.get("pn_bar", 10.0))
-  hose_min_bend = float(hose_beh.get("min_bend_radius_mm", 180.0))
+  hose_beh = pdk[study["equipment_refs"]["tcs_hose_slug"]]["behavior"]
+  hose_pn_bar = float(hose_beh["pn_bar"])
+  hose_min_bend = float(hose_beh["min_bend_radius_mm"])
   actual_hose_bend = float(loops.get("actual_hose_bend_radius_mm", 220.0))
   max_vel = float(loops.get("max_pipe_velocity_m_s", 3.0))
 
@@ -255,9 +303,9 @@ def _evaluate_pandapipes_and_hydraulics(
     )
 
   # Pump NPSH cavitation check at suction
-  cdu_beh = (pdk.get("therm-cdu-plate-hx-2mw", {}) or {}).get("behavior", {})
-  npshr_m = float(loops.get("pump_npshr_m", cdu_beh.get("npshr_m", 2.8)))
-  p_suction_abs_bar = max(0.2, tcs_static_bar + 1.01325 - filter_dp_bar * 0.5)
+  cdu_beh = pdk[study["equipment_refs"]["cdu_slug"]]["behavior"]
+  npshr_m = float(loops.get("pump_npshr_m", cdu_beh["npshr_m"]))
+  p_suction_abs_bar = tcs_static_bar + study["environment"]["atm_pressure_pa"] / 1e5 - filter_dp_bar * 0.5
   npsha_m = round(((p_suction_abs_bar - props["tcs_psat_bar"]) * 1.0e5) / (props["tcs_rho_kg_m3"] * 9.81), 2)
   if npsha_m < npshr_m + 0.5:
     _add_violation(
@@ -307,27 +355,45 @@ def _evaluate_water_hammer_moc(
   pdk: dict[str, dict[str, Any]],
   violations: list[dict[str, Any]],
 ) -> dict[str, Any]:
-  """1D Method of Characteristics (MOC) water-hammer surge pressure wave on rapid valve closure."""
+  """Compare pressure extrema on three Courant-matched time steps."""
+  runs = [_moc_grid(study, hyd, props, pdk, segments) for segments in (12, 24, 48)]
+  fine = dict(runs[-1])
+  delta = max(abs(runs[-1][key] - runs[-2][key]) for key in ("p_min_bar", "p_peak_bar"))
+  margin = min(fine["pn_limit_bar"] - fine["p_peak_bar"], fine["p_min_bar"] - 0.2)
+  if margin < 0:
+    _add_violation(
+      violations, "THM-WATERHAMMER-001", "water_hammer_moc",
+      f"Pressure extrema {fine['p_min_bar']:.3f} to {fine['p_peak_bar']:.3f} bar outside [0.2, {fine['pn_limit_bar']}] bar.",
+    )
+  return {
+    **fine, "time_step_study": runs, "last_delta_bar": delta,
+    "status": "fail" if margin < 0 else "pass" if delta < min(0.05, margin) else "indeterminate",
+  }
+
+
+def _moc_grid(
+  study: dict[str, Any], hyd: dict[str, Any], props: dict[str, Any], pdk: dict[str, dict[str, Any]], segments: int,
+) -> dict[str, Any]:
   wh = study.get("water_hammer") or {}
-  pipe_beh = (pdk.get("therm-insulated-pipe-fws", {}) or {}).get("behavior", {})
-  hose_beh = (pdk.get("therm-epdm-hose-tcs", {}) or {}).get("behavior", {})
+  pipe_beh = pdk[study["equipment_refs"]["fws_pipe_slug"]]["behavior"]
+  hose_beh = pdk[study["equipment_refs"]["tcs_hose_slug"]]["behavior"]
 
   length_m = float(wh.get("pipe_length_m", 45.0))
-  d_m = float(pipe_beh.get("dn_mm", 150.0)) / 1000.0
-  e_wall_m = float(pipe_beh.get("wall_mm", 4.5)) / 1000.0
-  e_mod_pa = float(pipe_beh.get("youngs_modulus_gpa", 193.0)) * 1.0e9
+  d_m = float(pipe_beh["dn_mm"]) / 1000.0
+  e_wall_m = float(pipe_beh["wall_mm"]) / 1000.0
+  e_mod_pa = float(pipe_beh["youngs_modulus_gpa"]) * 1.0e9
   k_bulk_pa = 2.15e9
   rho = props["tcs_rho_kg_m3"]
   # Korteweg wave speed a = sqrt((K/rho) / (1 + (K*D)/(E*e)))
   a_pipe = math.sqrt((k_bulk_pa / rho) / (1.0 + (k_bulk_pa * d_m) / max(e_mod_pa * e_wall_m, 1.0)))
-  a_eff = float(wh.get("wave_speed_m_s", min(a_pipe, float(hose_beh.get("wave_speed_m_s", 380.0)) * 1.6)))
+  a_eff = float(wh.get("wave_speed_m_s", min(a_pipe, float(hose_beh["wave_speed_m_s"]) * 1.6)))
   v0 = float(wh.get("initial_velocity_m_s", hyd["tcs_header_velocity_m_s"]))
   t_close_s = max(0.01, float(wh.get("valve_closure_s", 0.6)))
   p0_bar = float(wh.get("operating_pressure_bar", 4.0))
-  pn_limit_bar = float(wh.get("max_allowable_surge_bar", hose_beh.get("pn_bar", 10.0)))
+  pn_limit_bar = float(wh.get("max_allowable_surge_bar", hose_beh["pn_bar"]))
 
-  # Explicit 1D MOC grid (N=12 reaches)
-  n_seg = 12
+  # Courant number one. Refine space and time together.
+  n_seg = segments
   dx = length_m / n_seg
   dt = dx / a_eff
   n_steps = max(25, int(math.ceil((2.5 * t_close_s + 4.0 * length_m / a_eff) / dt)))
@@ -359,16 +425,11 @@ def _evaluate_water_hammer_moc(
     h_max = max(h_max, max(h))
     h_min = min(h_min, min(h))
 
-  p_peak_bar = round((h_max * rho * g) / 1.0e5, 3)
-  p_min_bar = round((h_min * rho * g) / 1.0e5, 3)
-  if p_peak_bar > pn_limit_bar or p_min_bar < 0.2:
-    _add_violation(
-      violations,
-      "THM-WATERHAMMER-001",
-      "water_hammer_moc",
-      f"MOC water-hammer transient failed: P_peak={p_peak_bar:.2f} bar (limit {pn_limit_bar:.1f}), P_min={p_min_bar:.2f} bar (cavitation < 0.2 bar).",
-    )
+  p_peak_bar = h_max * rho * g / 1e5
+  p_min_bar = h_min * rho * g / 1e5
   return {
+    "dt_s": dt,
+    "segments": segments,
     "wave_speed_m_s": round(a_eff, 1),
     "valve_closure_s": t_close_s,
     "p_peak_bar": p_peak_bar,
@@ -397,21 +458,42 @@ def _evaluate_junction_air_transient_galvanic(
   gpu_die_w = float(it_cfg.get("gpu_die_power_w", 1400.0))
 
   # End-to-end junction thermal chain (outdoor -> FWS -> CDU approach -> TCS -> maldistribution -> coldplate + TIM)
-  cp_beh = (pdk.get("therm-microchannel-coldplate", {}) or {}).get("behavior", {})
-  cdu_beh = (pdk.get("therm-cdu-plate-hx-2mw", {}) or {}).get("behavior", {})
-  dc_beh = (pdk.get("therm-dry-cooler-adiabatic", {}) or {}).get("behavior", {})
-  ch_beh = (pdk.get("therm-chiller-centrifugal", {}) or {}).get("behavior", {})
+  cp_beh = pdk[study["equipment_refs"]["coldplate_slug"]]["behavior"]
+  cdu_beh = pdk[study["equipment_refs"]["cdu_slug"]]["behavior"]
+  dc_beh = pdk[study["equipment_refs"]["dry_cooler_slug"]]["behavior"]
+  ch_beh = pdk[study["equipment_refs"]["chiller_slug"]]["behavior"]
 
   plume_rise_k = float(rej_cfg.get("outdoor_plume_recirculation_k", 2.0))
   eff_out_wb = props["outdoor_summer_wb_c"] + plume_rise_k
-  approach_outdoor = float(rej_cfg.get("outdoor_approach_k", dc_beh.get("adiabatic_approach_k", 4.0)))
-  cdu_approach = float(rej_cfg.get("cdu_approach_k", cdu_beh.get("approach_k", 3.5)))
+  approach_outdoor = float(rej_cfg.get("outdoor_approach_k", dc_beh["adiabatic_approach_k"]))
+  cdu_approach = float(rej_cfg.get("cdu_approach_k", cdu_beh["approach_k"]))
   t_fws_achieved = eff_out_wb + approach_outdoor
   t_tcs_achieved = max(hyd["tcs_supply_c"], t_fws_achieved + cdu_approach)
   t_tcs_mean_starved = t_tcs_achieved + (hyd["tcs_return_c"] - hyd["tcs_supply_c"]) / max(hyd["manifold_min_flow_ratio"], 0.5) * 0.65
 
-  r_cp = float(cp_beh.get("r_th_k_per_kw", 11.5))
-  r_tim = float(cp_beh.get("r_tim_k_per_kw", 4.2))
+  cfg = study["l3_coldplate_fem"]
+  slug = study["equipment_refs"]["coldplate_slug"]
+  sim = pdk[slug]["simulation"]
+  layers = [item for item in sim["ancillaries"] if item.get("role") == "thermal-interface"]
+  if len(layers) != 1:
+    raise _MissingEvidence(f"{slug}:thermal-interface")
+  params = layers[0]["physical_params"]
+  for key in ("thickness_mm", "k_w_mk"):
+    if type(params.get(key)) not in (float, int) or not math.isfinite(params[key]) or params[key] <= 0:
+      raise _MissingEvidence(f"{slug}:thermal-interface.{key}")
+    if cfg.get(f"tim_{key}", params[key]) != params[key]:
+      raise _MissingEvidence(f"TIM-PDK-CONFLICT:{key}")
+  if cfg["coolant_pressure_basis"] != "gauge" or cfg["max_junction_c"] != it_cfg["max_junction_c"]:
+    raise _MissingEvidence("INCONSISTENT-COLDPLATE-BOUNDARY")
+  if cfg["chf_limit_w_cm2"] > cp_beh["chf_limit_w_cm2"]:
+    raise _MissingEvidence("CHF-LIMIT-ABOVE-PDK")
+  if cfg["die_width_mm"] <= 0 or cfg["die_depth_mm"] <= 0:
+    raise _MissingEvidence("invalid-die-area")
+  r_cp = float(cp_beh["r_th_k_per_kw"])
+  area_mm2 = cfg["die_width_mm"] * cfg["die_depth_mm"]
+  r_tim = params["thickness_mm"] * 1e6 / (params["k_w_mk"] * area_mm2)
+  if gpu_die_w > cp_beh["rated_q_w"]:
+    _add_violation(violations, "THM-COLDPLATE-RATING-001", slug, f"{gpu_die_w} W > {cp_beh['rated_q_w']} W reference rating")
   t_junction_c = round(t_tcs_mean_starved + (gpu_die_w / 1000.0) * (r_cp + r_tim), 2)
   max_tj_c = float(it_cfg.get("max_junction_c", 85.0))
   if t_junction_c > max_tj_c:
@@ -423,20 +505,20 @@ def _evaluate_junction_air_transient_galvanic(
     )
 
   # Cooling electrical power & WUE
-  free_cooling_active = props["outdoor_summer_db_c"] <= float(ch_beh.get("free_cooling_switch_c", 14.0))
-  fan_kw = float(dc_beh.get("fan_power_kw", 52.0)) * (q_total_kw / max(float(dc_beh.get("rated_kw", 2500.0)), 1.0))
+  free_cooling_active = props["outdoor_summer_db_c"] <= float(ch_beh["free_cooling_switch_c"])
+  fan_kw = float(dc_beh["fan_power_kw"]) * (q_total_kw / max(float(dc_beh["rated_kw"]), 1.0))
   pump_kw = (hyd["tcs_mass_flow_kg_s"] * hyd["tcs_total_dp_bar"] * 1.0e5) / (props["tcs_rho_kg_m3"] * 0.72 * 1000.0) * 1.6
-  chiller_kw = 0.0 if (free_cooling_active or str(rej_cfg.get("mode", "adiabatic-dry-cooler")) == "adiabatic-dry-cooler") else (q_total_kw / float(ch_beh.get("nominal_cop", 6.4)))
-  crah_beh = (pdk.get("therm-crah-air-handler", {}) or {}).get("behavior", {})
+  chiller_kw = 0.0 if (free_cooling_active or str(rej_cfg.get("mode", "adiabatic-dry-cooler")) == "adiabatic-dry-cooler") else (q_total_kw / float(ch_beh["nominal_cop"]))
+  crah_beh = pdk[study["equipment_refs"]["crah_slug"]]["behavior"]
   crah_count = max(1, int(air_cfg.get("crah_count", 2)))
-  crah_fan_kw = float(crah_beh.get("fan_power_kw", 14.5)) * crah_count * (q_air_kw / max(float(crah_beh.get("rated_sensible_kw", 350.0)) * crah_count, 1.0))
+  crah_fan_kw = float(crah_beh["fan_power_kw"]) * crah_count * (q_air_kw / max(float(crah_beh["rated_sensible_kw"]) * crah_count, 1.0))
   cooling_power_kw = round(fan_kw + pump_kw + chiller_kw + crah_fan_kw, 2)
   pue_cooling = round(1.0 + cooling_power_kw / max(q_total_kw, 1.0), 4)
-  wue_peak = round(float(dc_beh.get("wue_l_per_kwh_peak", 0.28)) * (q_liq_kw / max(q_total_kw, 1.0)), 3)
+  wue_peak = round(float(dc_beh["wue_l_per_kwh_peak"]) * (q_liq_kw / max(q_total_kw, 1.0)), 3)
 
   # Air-side CRAH sensible capacity & airflow balance
-  crah_cap_kw = float(crah_beh.get("rated_sensible_kw", 350.0)) * crah_count
-  crah_airflow_m3s = float(crah_beh.get("airflow_m3_s", 22.0)) * crah_count
+  crah_cap_kw = float(crah_beh["rated_sensible_kw"]) * crah_count
+  crah_airflow_m3s = float(crah_beh["airflow_m3_s"]) * crah_count
   air_dt_k = float(air_cfg.get("target_air_dt_k", 12.0))
   req_airflow_m3s = round((q_air_kw * 1000.0) / (1.18 * 1005.0 * max(air_dt_k, 1.0)), 2)
   if q_air_kw > crah_cap_kw or req_airflow_m3s > crah_airflow_m3s:
@@ -448,8 +530,8 @@ def _evaluate_junction_air_transient_galvanic(
     )
 
   # Transient GPU pulse & N+1 outage ride-through using buffer tank thermal capacitance
-  buf_beh = (pdk.get("therm-expansion-tank-buffer", {}) or {}).get("behavior", {})
-  buf_vol_m3 = float(tr_cfg.get("buffer_volume_m3", buf_beh.get("buffer_volume_m3", 3.5)))
+  buf_beh = pdk[study["equipment_refs"]["buffer_tank_slug"]]["behavior"]
+  buf_vol_m3 = float(tr_cfg.get("buffer_volume_m3", buf_beh["buffer_volume_m3"]))
   outage_s = float(tr_cfg.get("chiller_outage_ride_through_s", 20.0))
   pulse_mult = float(tr_cfg.get("gpu_pulse_multiplier", 1.25))
   c_th_j_k = buf_vol_m3 * props["tcs_rho_kg_m3"] * props["tcs_cp_j_kgk"]
@@ -465,12 +547,11 @@ def _evaluate_junction_air_transient_galvanic(
     )
 
   # Galvanic compatibility check across TCS wetted materials
-  wetted = list(study.get("tcs_wetted_materials") or [])
-  if not wetted:
-    for slug in ("therm-microchannel-coldplate", "therm-uqd-quick-disconnect", "therm-rack-manifold-18u", "therm-micron-filter-25um", "therm-cdu-plate-hx-2mw", "therm-epdm-hose-tcs"):
-      mat = ((pdk.get(slug, {}) or {}).get("specification") or {}).get("properties", {}).get("wetted_material")
-      if mat:
-        wetted.append(str(mat))
+  # Supplemental installed materials extend the locked equipment list and cannot suppress it.
+  wetted = [
+    pdk[study["equipment_refs"][f"{role}_slug"]]["specification"]["properties"]["wetted_material"]
+    for role in _WETTED_ROLES
+  ] + list(study.get("tcs_wetted_materials") or [])
   has_al = any("al" in m.lower() or "aluminum" in m.lower() for m in wetted)
   has_cu_ss = any(tok in m.lower() for m in wetted for tok in ("cu", "copper", "ss316", "ss304"))
   if has_al and has_cu_ss:
@@ -486,7 +567,16 @@ def _evaluate_junction_air_transient_galvanic(
 
   return {
     "gpu_die_power_w": gpu_die_w,
-    "tcs_coldplate_mean_c": round(t_tcs_mean_starved, 2),
+    "tcs_coldplate_mean_c": t_tcs_mean_starved,
+    "coldplate_slug": study["equipment_refs"]["coldplate_slug"],
+    "tim": {
+      **params, "name": layers[0]["name"], "material": layers[0]["material"],
+      "source": "simulation.json#/ancillaries", "simulation_digest": canonical_digest(sim),
+      "r_tim_k_per_kw": r_tim, "area_mm2": area_mm2,
+      "unused_behavior_r_tim_k_per_kw": cp_beh.get("r_tim_k_per_kw"),
+      "scope": "full die coverage, through-thickness conduction, no additional interface resistance",
+    },
+    "coolant_pressure_abs_bar": study["coolant_loops"]["tcs_static_precharge_bar"] + study["environment"]["atm_pressure_pa"] / 1e5,
     "tcs_supply_bar": float((study.get("coolant_loops") or {}).get("tcs_static_precharge_bar", 2.2)),
     "t_junction_steady_c": t_junction_c,
     "t_junction_transient_c": t_j_transient_c,
@@ -518,13 +608,18 @@ def _evaluate_tolerances_and_geometry(
   import ifcopenshell.util.shape
 
   tol_reports: list[dict[str, Any]] = []
+
+  def assess(chain, owner, origin):
+    record_tolerance_assessment(chain, owner, origin, "THM-TOLERANCE-001", "THERMAL",
+                                tol_reports, violations, unresolved)
+
   for slug, bundle in sorted(pdk.items()):
-    for chain in (bundle.get("geometry_engineering") or {}).get("tolerances", []) or []:
-      cid = f"{slug}:{chain['chain_id']}"
-      res = evaluate_tolerance_chain(chain)
-      tol_reports.append({"id": cid, "status": res["status"], "worst_case_margin_mm": res.get("worst_case_margin_mm")})
-      if res["status"] != "pass":
-        _add_violation(violations, "THM-TOLERANCE-001", cid, f"Tolerance stack-up '{cid}' failed: {res.get('reason')}.")
+    chains = (bundle.get("geometry_engineering") or {}).get("tolerances", [])
+    if isinstance(chains, list):
+      for chain in chains:
+        assess(chain, slug, "family")
+    else:
+      assess(None if chains is None else "invalid-list", slug, "family")
 
   layout = study.get("geometry_layout") or {}
   entities = layout.get("entities") or []
@@ -553,18 +648,19 @@ def _evaluate_tolerances_and_geometry(
 
   for idx, ent in enumerate(entities):
     eid = str(ent.get("id", f"thm_{idx}"))
-    rep = str(ent.get("representation", REPRESENTATION_ENGINEERING_BREP))
+    if "tolerance_chain" in ent:
+      assess(ent["tolerance_chain"], eid, "instance")
+    rep = ent.get("representation")
     prov_err = validate_engineering_provenance(rep, "thermal_geometry", "IfcOpenShell-OCCT")
-    if prov_err is not None:
-      _add_violation(violations, "THM-GEO-BREP-001", eid, f"{eid}: invalid engineering B-rep ({prov_err.error_code}): {prov_err.diagnostics}")
+    issue = native_geometry_issue(ent)
+    status = issue["status"] if issue else prov_err.status if prov_err else "pass"
+    if status == "indeterminate":
+      unresolved.append({"reason": "missing-geometry-provenance", "target": eid,
+                         "message": issue["message"] if issue else f"{eid}: {prov_err.diagnostics}"})
       continue
-    if ent.get("tolerance_chain"):
-      override = dict(ent["tolerance_chain"])
-      res = evaluate_tolerance_chain(override)
-      cid = f"{eid}:{override.get('chain_id', 'override')}"
-      tol_reports.append({"id": cid, "status": res["status"], "worst_case_margin_mm": res.get("worst_case_margin_mm")})
-      if res["status"] != "pass":
-        _add_violation(violations, "THM-TOLERANCE-001", cid, f"Tolerance stack-up '{cid}' failed: {res.get('reason')}.")
+    if status != "pass":
+      _add_violation(violations, "THM-GEO-BREP-001", eid, f"{eid}: inadmissible engineering geometry ({rep!r}).")
+      continue
 
     ox, oy, oz = (float(v) for v in ent["origin_m"])
     dx, dy, dz = (float(v) for v in ent["size_m"])
@@ -644,7 +740,30 @@ def _evaluate_tolerances_and_geometry(
   return {"status": "evaluated", "geometry_engine": "IfcOpenShell-OCCT", "tolerances": tol_reports, "collisions": collisions}, f, occt_volumes
 
 
-def _evaluate_thermal_internal(
+def _evaluate_thermal_internal(project_root: Path, **kwargs: Any) -> tuple[dict[str, Any], Any | None, dict[str, float], dict[str, dict[str, Any]]]:
+  try:
+    return _solve_thermal_project(project_root, **kwargs)
+  except Exception as exc:
+    # Preserve a machine-readable error at the public API and CLI boundary.
+    missing = isinstance(exc, (KeyError, _MissingEvidence))
+    return {
+      "schema_version": 1,
+      "engineering_gate_status": "indeterminate" if missing else "error",
+      "l3_fem_status": "indeterminate", "l3_cfd_status": "indeterminate",
+      "violations": [],
+      "unresolved": [{
+        "reason": "missing-evidence" if missing else "dependency-invalid" if isinstance(exc, ProjectError) else "execution-error",
+        "target": str(exc.args[0]) if missing else "thermal",
+        "message": f"{type(exc).__name__}: {exc}",
+      }],
+    }, None, {}, {}
+
+
+class _MissingEvidence(ValueError):
+  """A required physical input is absent or outside the supported model."""
+
+
+def _solve_thermal_project(
   project_root: Path,
   *,
   study_file: str = "src/thermal.study.json",
@@ -654,6 +773,8 @@ def _evaluate_thermal_internal(
 ) -> tuple[dict[str, Any], Any | None, dict[str, float], dict[str, dict[str, Any]]]:
   root = project_root.expanduser().resolve()
   study_path = root / study_file
+  if study_path.resolve() != study_path or not study_path.is_relative_to(root):
+    raise ProjectError("Study must be a project-local file.")
   if not study_path.is_file():
     return {
       "schema_version": 1,
@@ -665,8 +786,11 @@ def _evaluate_thermal_internal(
     }, None, {}, {}
 
   study = _load_json(study_path.read_text(encoding="utf-8"))
-  catalog = _discover_pdk_catalog(root)
   referenced = _collect_referenced_slugs(study)
+  if not (root / "texsys.lock").is_file():
+    raise ProjectError("Missing texsys.lock")
+  lock_digest = file_digest(root / "texsys.lock")
+  catalog = locked_catalog(root, referenced, "hvac", __file__)
   violations: list[dict[str, Any]] = []
   unresolved: list[dict[str, Any]] = []
   pdk_bundles: dict[str, dict[str, Any]] = {}
@@ -674,29 +798,71 @@ def _evaluate_thermal_internal(
 
   for slug in referenced:
     if slug not in catalog:
-      unresolved.append({"reason": "missing-pdk-module", "target": slug, "message": f"Referenced PDK module '{slug}' not found."})
-      continue
+      raise _MissingEvidence(f"missing-pdk-module:{slug}")
     bundle = _load_module_bundle(catalog[slug])
     pdk_bundles[slug] = bundle
     tier = bundle["tier_audit"]
-    spec_state = str((bundle.get("specification") or {}).get("state", "calibrated-reference"))
+    spec_state = bundle["specification"].get("state")
+    if not spec_state or not bundle["simulation"]:
+      raise _MissingEvidence(f"{slug}:specification-or-simulation")
     if not tier.get("three_tier_complete") or spec_state == "uncalibrated":
       _add_violation(violations, "THM-PDK-TIER-001", slug, f"PDK module '{slug}' failed three-tier/calibration gate.")
     pdk_digest_payload[slug] = {
       "spec": bundle["specification"],
+      "simulation": bundle["simulation"],
+      "module": file_digest(catalog[slug] / "module.toml"),
       "behavior": bundle["behavior"],
       "eng": bundle["geometry_engineering"],
       "liberty": bundle["liberty"],
     }
 
-  input_digest = canonical_digest({"study": study, "pdk": pdk_digest_payload})
+  sources = {
+    "study": canonical_digest(study), "texsys.lock": lock_digest,
+    "pdk": {slug: {k: canonical_digest(v) for k, v in assets.items()} for slug, assets in pdk_digest_payload.items()},
+  }
+  input_digest = canonical_digest(sources)
+  missing_boundaries = _thermal_boundary_gaps(study, pdk_bundles)
+  if missing_boundaries:
+    return {
+      "schema_version": 1, "project_name": study.get("project_name", root.name), "study_file": study_file,
+      "source_digests": sources, "input_digest": input_digest, "referenced_modules": referenced,
+      "engineering_gate_status": "fail" if violations else "indeterminate",
+      "l3_fem_status": "indeterminate", "l3_cfd_status": "indeterminate",
+      "unresolved": unresolved + missing_boundaries, "violations": violations, "checks": {},
+    }, None, {}, pdk_bundles
+  roles = {
+    "coldplate": "coldplate", "uqd": "quick-disconnect", "manifold": "rack-manifold",
+    "filter": "micron-filter", "cdu": "cdu", "tcs_hose": "flexible-hose", "fws_pipe": "insulated-pipe",
+    "dry_cooler": "dry-cooler", "chiller": "chiller", "crah": "crah", "buffer_tank": "buffer-tank",
+  }
+  for role, category in roles.items():
+    slug = study["equipment_refs"][f"{role}_slug"]
+    bundle = pdk_bundles[slug]
+    if bundle["behavior"].get("category") != category:
+      raise _MissingEvidence(f"unexpected-equipment-role:{role}:{slug}")
+  manifold = pdk_bundles[study["equipment_refs"]["manifold_slug"]]["behavior"]
+  if manifold["branch_count"] != study["it_load"]["trays_per_rack"]:
+    _add_violation(violations, "THM-MANIFOLD-PORTS-001", study["equipment_refs"]["manifold_slug"], "Tray and manifold branch counts differ.")
+  for section, keys in {
+    "coolant_loops": ("tcs_mass_flow_kg_s", "tcs_header_dn_mm", "tcs_one_way_length_m", "tcs_pump_head_bar", "manifold_header_dn_mm"),
+    "it_load": ("rack_count", "trays_per_rack", "gpu_die_power_w", "total_it_kw"),
+    "transient_fault": ("buffer_volume_m3", "chiller_outage_ride_through_s"),
+    "water_hammer": ("pipe_length_m", "valve_closure_s"),
+  }.items():
+    for key in keys:
+      value = study[section][key]
+      if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+        raise _MissingEvidence(f"{section}.{key}")
   props_res = _evaluate_coolprop_and_psychrometrics(study, violations)
   hyd_res = _evaluate_pandapipes_and_hydraulics(study, props_res, pdk_bundles, violations)
   wh_res = _evaluate_water_hammer_moc(study, hyd_res, props_res, pdk_bundles, violations)
   chain_res = _evaluate_junction_air_transient_galvanic(study, props_res, hyd_res, pdk_bundles, violations)
   geo_res, ifc_file, occt_volumes = _evaluate_tolerances_and_geometry(study, pdk_bundles, input_digest, violations, unresolved)
 
-  if run_l3_fem and ngsolve_available():
+  if chain_res["gpu_die_power_w"] > pdk_bundles[chain_res["coldplate_slug"]]["behavior"]["rated_q_w"]:
+    l3_fem_status = "indeterminate"
+    l3_fem_res = {"status": "indeterminate", "reason": "above-rated-heat-load"}
+  elif run_l3_fem and ngsolve_available():
     l3_fem_res = run_l3_coldplate_fem(study, chain_res, output_dir=l3_output_dir)
     l3_fem_status = str(l3_fem_res["status"])
     violations.extend(l3_fem_res.get("violations", []))
@@ -705,25 +871,35 @@ def _evaluate_thermal_internal(
     l3_fem_res = {"status": "indeterminate", "reason": "l3-coldplate-fem-not-executed"}
 
   if run_l3_cfd and openfoam_available():
-    l3_cfd_res = run_l3_airflow_cfd(study, chain_res, output_dir=l3_output_dir)
+    l3_cfd_res = run_qualified_airflow_cfd(study, chain_res, output_dir=l3_output_dir)
     l3_cfd_status = str(l3_cfd_res["status"])
     violations.extend(l3_cfd_res.get("violations", []))
   else:
     l3_cfd_status = "indeterminate"
     l3_cfd_res = {"status": "indeterminate", "reason": "l3-openfoam-cfd-not-executed"}
 
-  if unresolved:
-    gate = "indeterminate"
-  elif violations:
-    gate = "fail"
-  else:
-    gate = "pass"
+  cfd_required = study.get("l3_airflow_cfd", {}).get("required")
+  if type(cfd_required) is not bool:
+    unresolved.append({"target": "l3_airflow_cfd.required", "reason": "missing-required-scope"})
+  required = {"coldplate_fem": l3_fem_res, "water_hammer_moc": wh_res}
+  if cfd_required is not False or run_l3_cfd:
+    required["airflow_cfd"] = l3_cfd_res
+  for name, check in required.items():
+    check["input_digest"] = input_digest
+    if check["status"] in {"indeterminate", "error"}:
+      unresolved.append({"target": name, "reason": check.get("reason") or "missing-convergence-evidence"})
+  gate = combine_statuses([
+    *(r["status"] for r in geo_res["tolerances"]),
+    "fail" if violations else "indeterminate" if unresolved else "pass",
+    *(check["status"] for check in required.values()),
+  ])
 
   report = {
     "schema_version": 1,
     "project_name": str(study.get("project_name", root.name)),
     "study_file": study_file,
     "input_digest": input_digest,
+    "source_digests": sources,
     "engineering_gate_status": gate,
     "l3_fem_status": l3_fem_status,
     "l3_cfd_status": l3_cfd_status,
@@ -749,6 +925,12 @@ def _evaluate_thermal_internal(
       "occt_entity_count": len(occt_volumes),
     },
   }
+  if (
+    canonical_digest(_load_json(study_path.read_text(encoding="utf-8"))) != sources["study"]
+    or file_digest(root / "texsys.lock") != lock_digest
+    or locked_catalog(root, referenced, "hvac", __file__) != catalog
+  ):
+    raise ProjectError("Study or dependency inputs changed during execution.")
   return report, ifc_file, occt_volumes, pdk_bundles
 
 
@@ -886,7 +1068,8 @@ def build_thermal_project(
   )
 
   bom = _build_thermal_bom(study, pdk_bundles)
-  vtk_rel = (out_path / "coldplate_cht_fields.vtu").relative_to(root).as_posix() if (out_path / "coldplate_cht_fields.vtu").is_file() else None
+  vtk_file = report["checks"]["l3_coldplate_fem"].get("vtk_field_file")
+  vtk_rel = Path(vtk_file).relative_to(root).as_posix() if vtk_file and Path(vtk_file).is_file() else None
   handoff = {
     "schema_version": 1,
     "l3_fem_status": report["l3_fem_status"],

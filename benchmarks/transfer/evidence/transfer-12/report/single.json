@@ -1,0 +1,672 @@
+{
+  "engine": "sha256:f1bae63a8617162c11c5a42095f26f917730bd32dfe256662e06e5c5118db760",
+  "format": "texsys.design.batch/1",
+  "subjects": {
+    "D02ED260E04B544629DA0": {
+      "admission": "pass",
+      "contract": "sha256:b7fb7cd6264a4f63c3a9e4b9ea74aac7c52731a1b36f757cef841067231e8fa3",
+      "controls": 17,
+      "digest": "sha256:bfc15834c5b34744aa7feed76daa2eac5bde791bed24f276c04bfbe411c36731",
+      "form": "sha256:80c70cbc47e0514c530707a3fc581d7e8b3264116500ba7c1a646f912b787d6c",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2252,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 61,
+          "empty": 44,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "value": 678
+      },
+      "observation": "sha256:b489197926e9b7db9a9916d7388133707f780705c55408f319052f3616c2cc53",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:637ef7cbddc5925d373793b34ff9f5b5dd99016786dbef7104142b6e6ec5bc7b"
+      },
+      "stage": "verified",
+      "task": "d02ed260e04b544629da0-cycle"
+    },
+    "D05B6E26E8C67D68051A0": {
+      "admission": "indeterminate",
+      "blocker": "time_or_delimiter",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:8655697964fbe75df117eb84d4740e1534d72b4150d45e20a740b4cd619cd584"
+      },
+      "stage": "input"
+    },
+    "D161E1A050A200AB46D35": {
+      "admission": "pass",
+      "contract": "sha256:68ba922db6935e061c5eedaa1394e98c8e0f066040f7be2a9d89c854f4b596f7",
+      "controls": 18,
+      "digest": "sha256:2c4bf398fb92c4ff877be79c3ab14d375cd1eeb9d9e796d5c212749775855623",
+      "form": "sha256:bbd2abb13c81757f737bb75e7ba37d5580ead5f7721c9410eaa1c437d9c457fd",
+      "metrics": {
+        "cp_sat": {
+          "index": 594,
+          "plan": [
+            5,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "feasible": 2726,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 163,
+          "empty": 36,
+          "loss": 0,
+          "rate": 66,
+          "seam": 0,
+          "stock": 0
+        },
+        "value": 594
+      },
+      "observation": "sha256:ea1dd32708236dd2f599eef96055ebb0337b75b2d645af9013144dba23fe52b3",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:1500fa86a4889565cb2d66a18a0bca326d37882da18539badcc73d32518cd0bf"
+      },
+      "stage": "verified",
+      "task": "d161e1a050a200ab46d35-cycle"
+    },
+    "D1C50A6645A3A6CB86C27": {
+      "admission": "pass",
+      "contract": "sha256:0b5edda1f3cc179ad4bb1896c0c7d7b55e2c0bdef65a12e327b26e64afadc1ed",
+      "controls": 19,
+      "digest": "sha256:5b252bb6e55abf4c20d8aa2db9371071aa1978d4897a1c5209c685130782eb3b",
+      "form": "sha256:de70ca11c0a29cc46675ef68be82df230ccba6f346277ed7057f0b9a78adf0e3",
+      "metrics": {
+        "cp_sat": {
+          "index": 722,
+          "plan": [
+            6,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2189,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 106,
+          "empty": 29,
+          "loss": 0,
+          "rate": 0,
+          "seam": 5,
+          "stock": 38
+        },
+        "value": 722
+      },
+      "observation": "sha256:373dbddd623c96e0d1db43d3ceeb7413ccc14f5b8aa9453e7df916ed08d89465",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:ac6c6091fb78049672b46f081949bef12a27ad07256987b7f7424e81a2940e73"
+      },
+      "stage": "verified",
+      "task": "d1c50a6645a3a6cb86c27-cycle"
+    },
+    "D23402456F29A92EF6CCF": {
+      "admission": "pass",
+      "contract": "sha256:c4be8a2738c76ff227f3d0468326b736e74c01e37122199a9351df83774e01d9",
+      "controls": 19,
+      "digest": "sha256:d2f7aefb1bcd4e4f9ea28e6e48dc86b3c0ec2fa11c00ab301f1380efc6a6069e",
+      "form": "sha256:fb59015d3a959f3d72dcf662346f3fbecc3960233ac02581d910b7d11338caab",
+      "metrics": {
+        "cp_sat": {
+          "index": 705,
+          "plan": [
+            6,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "feasible": 2221,
+        "optimal": 2,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 74,
+          "empty": 37,
+          "loss": 0,
+          "rate": 0,
+          "seam": 5,
+          "stock": 12
+        },
+        "value": 705
+      },
+      "observation": "sha256:143a25d7b7fb8686f5cfe65b32a5353143cb41ab6c5ef261aa727c12f9bced78",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:59c848d6a242ab6fe5c3cc6955428ccd8f7566c895587c4b0878d1f1471ad798"
+      },
+      "stage": "verified",
+      "task": "d23402456f29a92ef6ccf-cycle"
+    },
+    "D3787FACBBEBE2909BD65": {
+      "admission": "indeterminate",
+      "blocker": "time_or_delimiter",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:c934843eb07d2e204c01421d2c9031394d2d5402eb8795483c95ddeb320f0f49"
+      },
+      "stage": "input"
+    },
+    "D4128047B71FA4C92F558": {
+      "admission": "pass",
+      "contract": "sha256:74a3c909539938eb8d64497696f79e9b705d5214a0c91c77d7d18eb86bc2d947",
+      "controls": 17,
+      "digest": "sha256:746a3ea5c3dbd9a3083a6a34b39b35d191f364b45bd87894a4979856ecaf79d8",
+      "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+      "metrics": {
+        "cp_sat": {
+          "index": 688,
+          "plan": [
+            6,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2233,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 62,
+          "empty": 40,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "value": 688
+      },
+      "observation": "sha256:5f0130f6bade4569760a67e990d98d8dcb5d4e5f4e20d5ba0734b3c1b3f81be0",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:9dc1a4a411f88b06dab3672118f4307b70bfc626696f81db749b3fb7c052f9e4"
+      },
+      "stage": "verified",
+      "task": "d4128047b71fa4c92f558-cycle"
+    },
+    "D8062504FEA72B0106262": {
+      "admission": "pass",
+      "contract": "sha256:2e42ca992a0e61cf24d932dbaa716a932a6470bb98e37bf1c8f8ce4037b9a998",
+      "controls": 17,
+      "digest": "sha256:cd8a901ee10b1118797cb2849c7250683512511ac9df26a04e1e2b613b9c66bf",
+      "form": "sha256:9a5d7a5ef7409366ad686abfae42faa890cc4e3d48888fb975c884ee793e05ec",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2264,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 49,
+          "empty": 49,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "value": 678
+      },
+      "observation": "sha256:8de6976dbc86f9adde1037ec760efe3260101dca4a6c184e48e922bc2bd00807",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a63d99575d177eccc5f1270d5fe9adaa212ba585bf78947296a0d9341a153bb4"
+      },
+      "stage": "verified",
+      "task": "d8062504fea72b0106262-cycle"
+    },
+    "D819497A0B566689D5FD0": {
+      "admission": "pass",
+      "contract": "sha256:b4be4e3300b6ff5a0d367ed01fc4cfdb8f5df603c7819f1859daa9d76e54ca5c",
+      "controls": 17,
+      "digest": "sha256:e45ba1858bb636bea71af1cca6f10bd770cb05caf2fea0b571047eb747bef632",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2249,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 64,
+          "empty": 30,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "value": 678
+      },
+      "observation": "sha256:6580a1e1cb7141e49d0753fb114304df9e33be17a8a9619ea230c6f81e32e6bf",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:25921e7588a1e1b3187f4723b57f46d216119a01c0449e182afb78932cfe70d8"
+      },
+      "stage": "verified",
+      "task": "d819497a0b566689d5fd0-cycle"
+    },
+    "D97FC2BDF20A88AE597C0": {
+      "admission": "pass",
+      "contract": "sha256:1211739ef41a41cdf348ff12360d66e5324cae49c443c89a0f3b99b9f1e1d0ff",
+      "controls": 18,
+      "digest": "sha256:ee51bda070bb18d951d2a177d50112601c0a723e8427e5171a0790682af1da2e",
+      "form": "sha256:1b413fbc9e5183ca9ba5c89697a1be07422703bbd5549ea8a76475f191bc46da",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2314,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 53,
+          "empty": 91,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 7
+        },
+        "value": 678
+      },
+      "observation": "sha256:5766f1c627e1624e467bfb784ac1582e887308a62a0668c55c1ad9b0566f9c1c",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:d297ff78fbfc8608e573c6775eeacef897d2ab2a80cf69fab494ab05072f8314"
+      },
+      "stage": "verified",
+      "task": "d97fc2bdf20a88ae597c0-cycle"
+    },
+    "DA8E44F77FE954A812527": {
+      "admission": "pass",
+      "contract": "sha256:ffdcd4cc0591e0924ee6348be6f4fa3580133057a7e9c73ae5e229e2bb2f7621",
+      "controls": 19,
+      "digest": "sha256:a280bdc018d9dd5da1d39ef483a3884883f7655283e709ee4f28eb5c956f6b2c",
+      "form": "sha256:be1a5bf5efa97cf7c7d85bbcf24206b93b4ba6e40993e44ad8c354303a988607",
+      "metrics": {
+        "cp_sat": {
+          "index": 717,
+          "plan": [
+            6,
+            2,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "feasible": 2190,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 105,
+          "empty": 29,
+          "loss": 0,
+          "rate": 0,
+          "seam": 5,
+          "stock": 37
+        },
+        "value": 717
+      },
+      "observation": "sha256:3e394312f52b406aefa70c5c0cf581f8a16c46fb2cfc3b83c4b4a511d95a9bf0",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:de9448847022679a9bf476f9ef405701ecd2743ba1af6c9db339597472370fd5"
+      },
+      "stage": "verified",
+      "task": "da8e44f77fe954a812527-cycle"
+    },
+    "DBAA480118E701B1E49DA": {
+      "admission": "pass",
+      "contract": "sha256:d689294e68839a6aab363c50dc59199db2eb471004cc8ec9345e1ec357b681de",
+      "controls": 18,
+      "digest": "sha256:48c7caf75883eeaa782e77be2958459559d34c4516802a3faf0039e93e62aa01",
+      "form": "sha256:61083d4c5ab6b88a163fbd79342ac1ced130d9025043e9a341fb32a69430d251",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2296,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 71,
+          "empty": 53,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 8
+        },
+        "value": 678
+      },
+      "observation": "sha256:c943b51832e168ac50a7ccfe3848dcd2c1863781800af7dcb0269fc237a9610f",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:132fcd247a5d3521ba124c2b9495ee576cf59e633cae0b915b4d141e31d86d1f"
+      },
+      "stage": "verified",
+      "task": "dbaa480118e701b1e49da-cycle"
+    },
+    "DBC46DAC93C2FBED19847": {
+      "admission": "indeterminate",
+      "blocker": "time_or_delimiter",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a589e6ce4793e7e8a3a12f4ff4246187341684967a0049da7ecb4c08139f1f8a"
+      },
+      "stage": "input"
+    },
+    "DC28EBBAE47C2D31CAD22": {
+      "admission": "pass",
+      "contract": "sha256:114aa2be6afe5eb03d666ad36fb06dfcf0056f410efaab37695ac95fa0aa1169",
+      "controls": 20,
+      "digest": "sha256:92a4f1e236b323e219ed1c33b6610178502943ebc3b40e86f7aa3f301cb98059",
+      "form": "sha256:d0b61964c7c17307ef57051587986b6f291a75257c8af9f2e9c42989265f9e88",
+      "metrics": {
+        "cp_sat": {
+          "index": 733,
+          "plan": [
+            6,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "feasible": 2037,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 276,
+          "empty": 16,
+          "loss": 8,
+          "rate": 11,
+          "seam": 0,
+          "stock": 38
+        },
+        "value": 733
+      },
+      "observation": "sha256:2793f500526592a46de22ef79a1b75bf7e9f0b900addb6b16183aa91177a5bfb",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:56a48dd66382896890dfc2e4940ec90f894bb85795ee8e85ea2708dda05796bf"
+      },
+      "stage": "verified",
+      "task": "dc28ebbae47c2d31cad22-cycle"
+    },
+    "DCEA5A2D83373C10A67CE": {
+      "admission": "pass",
+      "contract": "sha256:92af825157a7149d60bb1565b81c5eab07aa9c2688edfb3685f8cde198095c39",
+      "controls": 17,
+      "digest": "sha256:164cfdbec420c284af453ccd8b79f81801b7d775e5bf2aa28e4fafe0ab2c1142",
+      "form": "sha256:2b7e846a52582b115b35082aecf3dd4a90e17062dd1c7789f75f73153a8f5fa3",
+      "metrics": {
+        "cp_sat": {
+          "index": 678,
+          "plan": [
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 2252,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 61,
+          "empty": 46,
+          "loss": 0,
+          "rate": 0,
+          "seam": 0,
+          "stock": 0
+        },
+        "value": 678
+      },
+      "observation": "sha256:17e83b832b724a817325213ec9a1a61596b252ca3470aba8300aa04748644656",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:a962005bd20dc80a8dc5cb4e0fec4c0bb959543f8f5c77afe9d1ecc9ba1608a9"
+      },
+      "stage": "verified",
+      "task": "dcea5a2d83373c10a67ce-cycle"
+    },
+    "DE0FC27003F03824359FB": {
+      "admission": "pass",
+      "contract": "sha256:faab15b6e10760ca3798ad3070335c74352ad5ce66f049197aec8e921b986969",
+      "controls": 18,
+      "digest": "sha256:5cb1fe49f1bdb9806bba3b9362cb7db5246a3ab3a3881553041b363cd36361e4",
+      "form": "sha256:580bccbb79608f53c01e8a974d6047b1a97b0fb9aaa8e3a3ee7de81d7acac0c7",
+      "metrics": {
+        "cp_sat": {
+          "index": 659,
+          "plan": [
+            5,
+            4,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1
+          ]
+        },
+        "feasible": 2432,
+        "optimal": 1,
+        "plans": 4032,
+        "relaxed_only": {
+          "average": 439,
+          "empty": 0,
+          "loss": 0,
+          "rate": 76,
+          "seam": 0,
+          "stock": 122
+        },
+        "value": 659
+      },
+      "observation": "sha256:165ed5a5a03492f8f4fce8bc3cea1d14cd02583abbbcb76e3f9e1af7e0572f17",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:605dceffb389e36d88ba11840dbd19c37cb1ebe12bb50f3a044c254b3c4b0981"
+      },
+      "stage": "verified",
+      "task": "de0fc27003f03824359fb-cycle"
+    },
+    "DED612857A1111EF1AEB4": {
+      "admission": "indeterminate",
+      "blocker": "time_or_delimiter",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:634aceabde3f337457f80a121ceb22807a4130b082e97d1e83e0ec1cee18a57c"
+      },
+      "stage": "input"
+    }
+  },
+  "tasks": {
+    "d02ed260e04b544629da0-cycle": {
+      "contract": "sha256:b7fb7cd6264a4f63c3a9e4b9ea74aac7c52731a1b36f757cef841067231e8fa3",
+      "form": "sha256:80c70cbc47e0514c530707a3fc581d7e8b3264116500ba7c1a646f912b787d6c",
+      "representative": "d02ed260e04b544629da0-cycle",
+      "source": "D02ED260E04B544629DA0"
+    },
+    "d161e1a050a200ab46d35-cycle": {
+      "contract": "sha256:68ba922db6935e061c5eedaa1394e98c8e0f066040f7be2a9d89c854f4b596f7",
+      "form": "sha256:bbd2abb13c81757f737bb75e7ba37d5580ead5f7721c9410eaa1c437d9c457fd",
+      "representative": "d161e1a050a200ab46d35-cycle",
+      "source": "D161E1A050A200AB46D35"
+    },
+    "d1c50a6645a3a6cb86c27-cycle": {
+      "contract": "sha256:0b5edda1f3cc179ad4bb1896c0c7d7b55e2c0bdef65a12e327b26e64afadc1ed",
+      "form": "sha256:de70ca11c0a29cc46675ef68be82df230ccba6f346277ed7057f0b9a78adf0e3",
+      "representative": "d1c50a6645a3a6cb86c27-cycle",
+      "source": "D1C50A6645A3A6CB86C27"
+    },
+    "d23402456f29a92ef6ccf-cycle": {
+      "contract": "sha256:c4be8a2738c76ff227f3d0468326b736e74c01e37122199a9351df83774e01d9",
+      "form": "sha256:fb59015d3a959f3d72dcf662346f3fbecc3960233ac02581d910b7d11338caab",
+      "representative": "d23402456f29a92ef6ccf-cycle",
+      "source": "D23402456F29A92EF6CCF"
+    },
+    "d4128047b71fa4c92f558-cycle": {
+      "contract": "sha256:74a3c909539938eb8d64497696f79e9b705d5214a0c91c77d7d18eb86bc2d947",
+      "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+      "representative": "d4128047b71fa4c92f558-cycle",
+      "source": "D4128047B71FA4C92F558"
+    },
+    "d8062504fea72b0106262-cycle": {
+      "contract": "sha256:2e42ca992a0e61cf24d932dbaa716a932a6470bb98e37bf1c8f8ce4037b9a998",
+      "form": "sha256:9a5d7a5ef7409366ad686abfae42faa890cc4e3d48888fb975c884ee793e05ec",
+      "representative": "d8062504fea72b0106262-cycle",
+      "source": "D8062504FEA72B0106262"
+    },
+    "d819497a0b566689d5fd0-cycle": {
+      "contract": "sha256:b4be4e3300b6ff5a0d367ed01fc4cfdb8f5df603c7819f1859daa9d76e54ca5c",
+      "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+      "representative": "d819497a0b566689d5fd0-cycle",
+      "source": "D819497A0B566689D5FD0"
+    },
+    "d97fc2bdf20a88ae597c0-cycle": {
+      "contract": "sha256:1211739ef41a41cdf348ff12360d66e5324cae49c443c89a0f3b99b9f1e1d0ff",
+      "form": "sha256:1b413fbc9e5183ca9ba5c89697a1be07422703bbd5549ea8a76475f191bc46da",
+      "representative": "d97fc2bdf20a88ae597c0-cycle",
+      "source": "D97FC2BDF20A88AE597C0"
+    },
+    "da8e44f77fe954a812527-cycle": {
+      "contract": "sha256:ffdcd4cc0591e0924ee6348be6f4fa3580133057a7e9c73ae5e229e2bb2f7621",
+      "form": "sha256:be1a5bf5efa97cf7c7d85bbcf24206b93b4ba6e40993e44ad8c354303a988607",
+      "representative": "da8e44f77fe954a812527-cycle",
+      "source": "DA8E44F77FE954A812527"
+    },
+    "dbaa480118e701b1e49da-cycle": {
+      "contract": "sha256:d689294e68839a6aab363c50dc59199db2eb471004cc8ec9345e1ec357b681de",
+      "form": "sha256:61083d4c5ab6b88a163fbd79342ac1ced130d9025043e9a341fb32a69430d251",
+      "representative": "dbaa480118e701b1e49da-cycle",
+      "source": "DBAA480118E701B1E49DA"
+    },
+    "dc28ebbae47c2d31cad22-cycle": {
+      "contract": "sha256:114aa2be6afe5eb03d666ad36fb06dfcf0056f410efaab37695ac95fa0aa1169",
+      "form": "sha256:d0b61964c7c17307ef57051587986b6f291a75257c8af9f2e9c42989265f9e88",
+      "representative": "dc28ebbae47c2d31cad22-cycle",
+      "source": "DC28EBBAE47C2D31CAD22"
+    },
+    "dcea5a2d83373c10a67ce-cycle": {
+      "contract": "sha256:92af825157a7149d60bb1565b81c5eab07aa9c2688edfb3685f8cde198095c39",
+      "form": "sha256:2b7e846a52582b115b35082aecf3dd4a90e17062dd1c7789f75f73153a8f5fa3",
+      "representative": "dcea5a2d83373c10a67ce-cycle",
+      "source": "DCEA5A2D83373C10A67CE"
+    },
+    "de0fc27003f03824359fb-cycle": {
+      "contract": "sha256:faab15b6e10760ca3798ad3070335c74352ad5ce66f049197aec8e921b986969",
+      "form": "sha256:580bccbb79608f53c01e8a974d6047b1a97b0fb9aaa8e3a3ee7de81d7acac0c7",
+      "representative": "de0fc27003f03824359fb-cycle",
+      "source": "DE0FC27003F03824359FB"
+    }
+  }
+}

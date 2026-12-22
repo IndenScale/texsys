@@ -1,0 +1,95 @@
+{
+  "account": {
+    "direct": {
+      "after_protocol": 0,
+      "calls": 3,
+      "failed_cycles": 1,
+      "improved": 0,
+      "judged": 1,
+      "no_design": 0,
+      "optimal": 0,
+      "passed": 0,
+      "protocol": 2,
+      "repeated": 0,
+      "tasks": 1,
+      "truncated": 2,
+      "weak_pass": 0
+    },
+    "program": {
+      "after_protocol": 0,
+      "calls": 3,
+      "failed_cycles": 1,
+      "improved": 0,
+      "judged": 1,
+      "no_design": 0,
+      "optimal": 0,
+      "passed": 0,
+      "protocol": 2,
+      "repeated": 0,
+      "syntax": 2,
+      "tasks": 1,
+      "truncated": 1,
+      "weak_pass": 0
+    }
+  },
+  "details": {
+    "d5af0ae1a0f90b229b75d-index": {
+      "form": "sha256:a70bfc658409b1bb5f796bc595c076c1305ff2a5162e6436a52b7ee18d1e0154",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:113ea2588d6057ce88ffcd8c6a21d77896f942f92d7c3ffa9203773887c2dc92",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "cycles"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:113ea2588d6057ce88ffcd8c6a21d77896f942f92d7c3ffa9203773887c2dc92",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "cycles"
+            ]
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    }
+  },
+  "format": "texsys.responses/1",
+  "input": "sha256:9fb20787bd0c7a153843aaffa887d47df5002172e1ea8337302ff7c437536d62",
+  "methods": {
+    "benchmarks/transfer/response_audit.py": "sha256:4e9849496bf1faf0715e4ca4b154d232e5722dac6896a648fb99afd81ef3a99d",
+    "benchmarks/transfer/verified_runs.py": "sha256:98a2f8ffdbf24838ec6f31b1b6912d66d8e012c6be9865ab5a5abb6ffe5be4d2",
+    "tools/environment_factory/annual/service_study.py": "sha256:588b3d750a0158d0dd9a545e4afda469e21e9e739fae5b105d8f52f00bf70e1a",
+    "tools/environment_factory/crossviews/fixture_faults.py": "sha256:0b1e8ae3fe8a40ed7622a62deb63b4ebd2eed2345a5a38c9da33edb58b8fe474",
+    "tools/environment_factory/finite/choices.py": "sha256:e98662b08696408332bc77cbbf3cf58372452b2ebc10eb064402bd5a8637f2be"
+  }
+}

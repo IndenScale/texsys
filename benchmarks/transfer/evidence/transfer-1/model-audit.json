@@ -1,0 +1,158 @@
+{
+  "dataset": "sha256:04fa6154192133786a65f1270c24146f03b2feeed3b1218628ca833f42979f00",
+  "disagreements": {},
+  "format": "texsys.transfer.adjudication/1",
+  "receipts": {
+    "blind": "sha256:5020010ed8bc8d8a2177f50ddbda7b1fc1c8261f931bd7bc8a047a7855a24abb",
+    "challenge": "sha256:45d696f909c5c79ca9d962533fe73ebc78bb9fc63759949f79f727a851e0d53f",
+    "challenge_reference": "sha256:f39469d2dde2ef25e16336f4ad2321960e14116dfdf5ac865c6df8edf9797540"
+  },
+  "runs": {
+    "blind": {
+      "attempts": {
+        "fail": 54,
+        "pass": 4,
+        "protocol": 30
+      },
+      "elapsed_s": 115.363,
+      "errors": {
+        "frame outside owner limit": 2,
+        "heat_duty": 2,
+        "inventory count": 3,
+        "leaf_ports": 3,
+        "node_balance": 1,
+        "one frame per logical contact": 6,
+        "one_per_column": 7,
+        "one_per_row": 3,
+        "positive quantities and port limits": 2,
+        "surviving_cut": 3,
+        "train_capacity": 1
+      },
+      "first": {
+        "fail": 4,
+        "pass": 2,
+        "protocol": 25
+      },
+      "judged": {
+        "invalid": 54,
+        "valid": 4
+      },
+      "outcomes": {
+        "blind passed": 4,
+        "fabric solved": 0,
+        "fabric total": 5,
+        "final fail": 26,
+        "final no submission": 1,
+        "final pass": 4,
+        "fixture solved": 4,
+        "fixture total": 20,
+        "repeat_in_or_across_runs": 7,
+        "solved": 4,
+        "submitted": 30,
+        "thermal solved": 0,
+        "thermal total": 2,
+        "transfer solved": 0,
+        "transfer total": 4
+      },
+      "passes": [
+        [
+          "k03-fixture",
+          "sha256:0eef3d491c78a5d1682b060ceff35a67d15e36078f078761fe74b33b1d044797"
+        ],
+        [
+          "k16-fixture",
+          "sha256:7c55c87b742b24a75479752904ed0c86b6caa5834866bdc056a805f73c24ea18"
+        ],
+        [
+          "k17-fixture",
+          "sha256:d446c1d39faaafcd3058215e8f6c20594d6b799208e69e325483bca639653ed5"
+        ],
+        [
+          "k19-fixture",
+          "sha256:6a1c32a862a730b87e5b85c3aea7682d6b2983d045d8a3bdc3dc810261133456"
+        ]
+      ],
+      "quality": [],
+      "rows": 31,
+      "tokens": {
+        "completion_tokens": 41702,
+        "prompt_tokens": 109247,
+        "total_tokens": 150949
+      }
+    },
+    "challenge": {
+      "attempts": {
+        "invalid action": 12
+      },
+      "elapsed_s": 0,
+      "errors": {},
+      "first": {},
+      "judged": {},
+      "outcomes": {},
+      "passes": [],
+      "quality": [],
+      "rows": 4,
+      "tokens": {
+        "completion_tokens": 1655,
+        "prompt_tokens": 2543,
+        "total_tokens": 4198
+      }
+    },
+    "challenge_reference": {
+      "attempts": {
+        "fail": 8,
+        "invalid action": 67,
+        "pass": 24
+      },
+      "elapsed_s": 0,
+      "errors": {},
+      "first": {},
+      "judged": {
+        "invalid": 8,
+        "valid": 6
+      },
+      "outcomes": {
+        "from_pass passed": 6,
+        "repeat_in_or_across_runs": 2,
+        "unchanged": 18
+      },
+      "passes": [
+        [
+          "r07-thermal",
+          "sha256:d3849447f516e6160d7425c2c74577103289c6dfc8d7350371dc95a456cd3428"
+        ],
+        [
+          "r07-thermal",
+          "sha256:a4a8f4be522970fa28e689f1e26fb890cfd2fdf51f518fbbda6a34e5b34cb75c"
+        ],
+        [
+          "r07-thermal",
+          "sha256:fb4d533c2f84eb54c50708626d1da4256c71f9d56c02073f97623279d32c693e"
+        ],
+        [
+          "r10-thermal",
+          "sha256:3d099d9742be2ba9705f6836f7353380879f6d3d8021d02a1b3543abe55b7931"
+        ],
+        [
+          "r10-thermal",
+          "sha256:3d099d9742be2ba9705f6836f7353380879f6d3d8021d02a1b3543abe55b7931"
+        ],
+        [
+          "r10-thermal",
+          "sha256:3d099d9742be2ba9705f6836f7353380879f6d3d8021d02a1b3543abe55b7931"
+        ]
+      ],
+      "quality": [],
+      "rows": 31,
+      "tokens": {
+        "completion_tokens": 18327,
+        "prompt_tokens": 25578,
+        "total_tokens": 43905
+      }
+    }
+  },
+  "unique": {
+    "invalid": 55,
+    "valid": 8
+  }
+}

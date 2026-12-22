@@ -1,0 +1,733 @@
+{
+  "engine": "sha256:e15636a9a7d7d61045b356973087cd1093b3317ae4fc39fced112b9a56f1ecce",
+  "facilities": [
+    "E6180b547b8ec6c9d",
+    "E74fb3a3e83dc83df",
+    "E9fc1238463f8583b",
+    "Eade2e8ce88d75483",
+    "Eb2fc1eb49c74fe6a",
+    "Ed5b0dce3c85c0b58",
+    "Ef18fc513a88c6df9",
+    "Ef3c3173c37355581"
+  ],
+  "format": "texsys.registry.before/1",
+  "intake": "sha256:e0a991ee2254860db11f1af59f113281a28d06fcde955e8d57c89c594e147750",
+  "measures": {
+    "acquisition": {
+      "attempt_ms": 129642.191,
+      "bytes": 24993962,
+      "files": 99
+    },
+    "blockers": {
+      "active_or_locked_document": 5,
+      "aggregate_disagrees": 1,
+      "changed_context": 2,
+      "contradictory_registration": 3,
+      "empty_activity": 6,
+      "input_unit_case_or_rate": 1,
+      "no_unambiguous_electrical_tier": 5,
+      "one_electrical_capacity": 3,
+      "one_generator_schedule": 5,
+      "unspecified_quantity_context": 2
+    },
+    "boundaries": {
+      "electrical_output": 2,
+      "thermal_input": 6
+    },
+    "classes": [
+      "sha256:2a7a43f56bdfcec74b2698355f29eed5f4ff84e415d098d24ad7a13c80cece3f",
+      "sha256:2ae5be5e17609ac7826080b3e4b2eee9e3159b3d56af58594fd5fe73a0ce4e4f",
+      "sha256:4f6cc91a72b1db6e8f0cbc7d62677a7a82e98520e7adb1d20a8d8614f60de8a0",
+      "sha256:75bd7d93fcc01980d9a10609c45132f2611f390330d095c2bf9ffb47c644aace",
+      "sha256:7f7cd096bb90187e222fd330a8bb5dc553bc1f7a109a1145864672f95b672c1d",
+      "sha256:a936a4696497424ff020922e5749bf2a3024fd5a7c19b3b0ed9bae2fa071c322",
+      "sha256:bb22077c987ebe4ff24092ddbc3b22dc884c1a8b6f4e1fef141920a830fbbbf0",
+      "sha256:d01c835f134449c742644ef01215983005fd52b029da203b4d323d8bd3bf8da5"
+    ],
+    "cohort": "dev",
+    "cold_ms": 2539.78054,
+    "counts": {
+      "baseline": 0,
+      "executable": 8,
+      "projected": 8,
+      "received": 41,
+      "registrations": 41,
+      "tasks": 8,
+      "with_new_form": 8
+    },
+    "groups": {
+      "CEC": {
+        "baseline": 0,
+        "executable": 2,
+        "projected": 2,
+        "received": 12,
+        "registrations": 12,
+        "tasks": 2,
+        "with_new_form": 2
+      },
+      "EA": {
+        "baseline": 0,
+        "executable": 6,
+        "projected": 6,
+        "received": 29,
+        "registrations": 29,
+        "tasks": 6,
+        "with_new_form": 6
+      }
+    },
+    "human_s": null,
+    "individual_implementations": 0,
+    "novel": [
+      "sha256:2a7a43f56bdfcec74b2698355f29eed5f4ff84e415d098d24ad7a13c80cece3f",
+      "sha256:2ae5be5e17609ac7826080b3e4b2eee9e3159b3d56af58594fd5fe73a0ce4e4f",
+      "sha256:4f6cc91a72b1db6e8f0cbc7d62677a7a82e98520e7adb1d20a8d8614f60de8a0",
+      "sha256:75bd7d93fcc01980d9a10609c45132f2611f390330d095c2bf9ffb47c644aace",
+      "sha256:7f7cd096bb90187e222fd330a8bb5dc553bc1f7a109a1145864672f95b672c1d",
+      "sha256:a936a4696497424ff020922e5749bf2a3024fd5a7c19b3b0ed9bae2fa071c322",
+      "sha256:bb22077c987ebe4ff24092ddbc3b22dc884c1a8b6f4e1fef141920a830fbbbf0",
+      "sha256:d01c835f134449c742644ef01215983005fd52b029da203b4d323d8bd3bf8da5"
+    ],
+    "origin": "sha256:085b7899ab34a3fcdfcfa2f7e9a6b62dddf2afb35c84d61d95c97a4c602ee5c3",
+    "records": {
+      "E01d000e8e1b2bb02": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "no_unambiguous_electrical_tier"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E0385b37b7fa19ad2": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "one_electrical_capacity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E1be0e0c22be67c03": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "input_unit_case_or_rate"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E2ca96003a01b63a6": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "active_or_locked_document"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E30afa3d4c1e7259c": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "changed_context"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E3a330843cca095c0": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "one_electrical_capacity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E59e69912a94a197b": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "active_or_locked_document"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E6180b547b8ec6c9d": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [],
+        "status": "pass",
+        "work": {
+          "dd671533c048dd7b8530e-transfer": {
+            "contract": "sha256:2fc51536b41d91518a762746792e600be14d8348550139e07aec071487539b5a",
+            "form": "sha256:4f6cc91a72b1db6e8f0cbc7d62677a7a82e98520e7adb1d20a8d8614f60de8a0",
+            "inputs": {
+              "boundary": "thermal_input",
+              "tiers": [
+                [
+                  21,
+                  8877
+                ]
+              ]
+            },
+            "metrics": {
+              "alternative": "pass",
+              "attained": true,
+              "contrast": 106524,
+              "lower": 97647,
+              "program": "sha256:2a1cce5381826018127a2b513a3cf5b04410b1d7fedb073358e1b78ba047e9d3",
+              "proof": null,
+              "search": "pass",
+              "solver_bound": 97647,
+              "value": 97647
+            }
+          }
+        }
+      },
+      "E74fb3a3e83dc83df": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [],
+        "status": "pass",
+        "work": {
+          "de642b7744265de5faba9-transfer": {
+            "contract": "sha256:dcec17d449ab83b95a238b5aef2b7a476547e4d74fd25f5b988d8859d541093f",
+            "form": "sha256:bb22077c987ebe4ff24092ddbc3b22dc884c1a8b6f4e1fef141920a830fbbbf0",
+            "inputs": {
+              "boundary": "thermal_input",
+              "tiers": [
+                [
+                  1,
+                  1150
+                ],
+                [
+                  16,
+                  7010
+                ]
+              ]
+            },
+            "metrics": {
+              "alternative": "pass",
+              "attained": true,
+              "contrast": 63090,
+              "lower": 57230,
+              "program": "sha256:27caddaa8df06b17f6ebcd73b2d1fe4f03d1248a8a5b0ca3b9180fe0f1bb6b9c",
+              "proof": null,
+              "search": "pass",
+              "solver_bound": 57230,
+              "value": 57230
+            }
+          }
+        }
+      },
+      "E7a08ea12a422438a": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "empty_activity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E7b2ca93cd505932b": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "empty_activity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E7e2ccf5f093a4ed8": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "changed_context"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E85490eea1776f4fc": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "active_or_locked_document"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E85a63799e382e7fb": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "no_unambiguous_electrical_tier"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E87d4707c513a6dbf": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "no_unambiguous_electrical_tier"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E890418ab4bc66a11": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "empty_activity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E8e7c2b9e7d3afc9b": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "one_generator_schedule"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E98703b2f1a288a55": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "one_electrical_capacity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E9ab938ef56d8071b": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "one_generator_schedule"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "E9fc1238463f8583b": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [],
+        "status": "pass",
+        "work": {
+          "d8602fae66c53cc352eb1-transfer": {
+            "contract": "sha256:252fe8367490fe97beab0edd751aa74795e6b7a32f05f9e0c54a6272e219f29c",
+            "form": "sha256:7f7cd096bb90187e222fd330a8bb5dc553bc1f7a109a1145864672f95b672c1d",
+            "inputs": {
+              "boundary": "electrical_output",
+              "tiers": [
+                [
+                  37,
+                  3000
+                ]
+              ]
+            },
+            "metrics": {
+              "alternative": "pass",
+              "attained": true,
+              "contrast": 60000,
+              "lower": 57000,
+              "program": "sha256:a076482b8ee8a20aacb6dc016de837807ce877117f599dde5177c6858728da50",
+              "proof": null,
+              "search": "pass",
+              "solver_bound": 57000,
+              "value": 57000
+            }
+          }
+        }
+      },
+      "Eade2e8ce88d75483": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [],
+        "status": "pass",
+        "work": {
+          "d6807301793601a02beb1-transfer": {
+            "contract": "sha256:33d974e1b6307c48ef209984b0eae91141b64a22d458be592fced33204fa06c6",
+            "form": "sha256:d01c835f134449c742644ef01215983005fd52b029da203b4d323d8bd3bf8da5",
+            "inputs": {
+              "boundary": "thermal_input",
+              "tiers": [
+                [
+                  32,
+                  6290
+                ]
+              ]
+            },
+            "metrics": {
+              "alternative": "pass",
+              "attained": true,
+              "contrast": 113220,
+              "lower": 100640,
+              "program": "sha256:fb18a75ecd821273d2b6646e0720da9af2f9884af0b90ed56f696a7b28eaf1a7",
+              "proof": null,
+              "search": "pass",
+              "solver_bound": 100640,
+              "value": 100640
+            }
+          }
+        }
+      },
+      "Eaf754444229aeb13": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "empty_activity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Eaff7cd08088d9d09": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "contradictory_registration"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Eb2fc1eb49c74fe6a": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [],
+        "status": "pass",
+        "work": {
+          "d05af6e893051a7e845b7-transfer": {
+            "contract": "sha256:e917e896bdefeb64a5f64c900bfef80f277e6683c96142821d590804bda7ae35",
+            "form": "sha256:a936a4696497424ff020922e5749bf2a3024fd5a7c19b3b0ed9bae2fa071c322",
+            "inputs": {
+              "boundary": "thermal_input",
+              "tiers": [
+                [
+                  1,
+                  510
+                ],
+                [
+                  1,
+                  590
+                ],
+                [
+                  6,
+                  3340
+                ],
+                [
+                  9,
+                  3740
+                ],
+                [
+                  4,
+                  4400
+                ]
+              ]
+            },
+            "metrics": {
+              "alternative": "pass",
+              "attained": true,
+              "contrast": 41520,
+              "lower": 36200,
+              "program": "sha256:b2fdb601c1a39556244e21637fbf43f61dd57fc6722875910ff9b45ff41c1f01",
+              "proof": {
+                "coupled_options": 252,
+                "lower": 36340,
+                "survivor_options": 12,
+                "transitions": 420
+              },
+              "search": "pass",
+              "solver_bound": 36340,
+              "value": 36340
+            }
+          }
+        }
+      },
+      "Eb5d3e13033795f5a": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "one_generator_schedule"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Eba52b8348faf565b": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "contradictory_registration"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ec225f684cc55d046": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "contradictory_registration"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ec2d074680c5fa182": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "no_unambiguous_electrical_tier"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ec7e76bdd46d6d9d3": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "one_generator_schedule"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ecb943bf60127cf61": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "empty_activity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ecebe220a3322ce2b": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [
+          "no_unambiguous_electrical_tier"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ecff90733304d752f": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "unspecified_quantity_context"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ed1555ff2bcf64eac": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "active_or_locked_document"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ed42c9b2f7fcaeb87": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "one_generator_schedule"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ed5b0dce3c85c0b58": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [],
+        "status": "pass",
+        "work": {
+          "da14165521c71d2da10ef-transfer": {
+            "contract": "sha256:2f3669748f08bdd5de8abaf6ad3c8bbd40d4d4909ca4b3684443b5d58b19bdbd",
+            "form": "sha256:2a7a43f56bdfcec74b2698355f29eed5f4ff84e415d098d24ad7a13c80cece3f",
+            "inputs": {
+              "boundary": "thermal_input",
+              "tiers": [
+                [
+                  12,
+                  6000
+                ]
+              ]
+            },
+            "metrics": {
+              "alternative": "pass",
+              "attained": true,
+              "contrast": 42000,
+              "lower": 36000,
+              "program": "sha256:51362b12d9160eda6ee36519bf4e9e6664934ccd56de118c327aa3cff2d3bb79",
+              "proof": null,
+              "search": "pass",
+              "solver_bound": 36000,
+              "value": 36000
+            }
+          }
+        }
+      },
+      "Edad16fa80d304fcf": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "active_or_locked_document"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Edd9f88bab7abcb52": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "empty_activity"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ef18fc513a88c6df9": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [],
+        "status": "pass",
+        "work": {
+          "d95545b9ac90cdc745585-transfer": {
+            "contract": "sha256:e545d52a8085c67903618e21b20b8d1457614f3555739ac01fa4fec544e24f19",
+            "form": "sha256:2ae5be5e17609ac7826080b3e4b2eee9e3159b3d56af58594fd5fe73a0ce4e4f",
+            "inputs": {
+              "boundary": "thermal_input",
+              "tiers": [
+                [
+                  10,
+                  2700
+                ],
+                [
+                  12,
+                  3600
+                ],
+                [
+                  5,
+                  3900
+                ],
+                [
+                  6,
+                  5100
+                ]
+              ]
+            },
+            "metrics": {
+              "alternative": "pass",
+              "attained": true,
+              "contrast": 71400,
+              "lower": 60300,
+              "program": "sha256:c475dde70562f7a2d6fa19e8620c3349594e0a6290bb951c298b963b63af1a2b",
+              "proof": null,
+              "search": "pass",
+              "solver_bound": 60300,
+              "value": 60300
+            }
+          }
+        }
+      },
+      "Ef3c3173c37355581": {
+        "files": 1,
+        "group": "CEC",
+        "reasons": [],
+        "status": "pass",
+        "work": {
+          "d78d545980ac5c8d30506-transfer": {
+            "contract": "sha256:b405119c58292c59f1f12e8bb58692054ba6ccefa9b36fa1a5d5567ce60c3f0a",
+            "form": "sha256:75bd7d93fcc01980d9a10609c45132f2611f390330d095c2bf9ffb47c644aace",
+            "inputs": {
+              "boundary": "electrical_output",
+              "tiers": [
+                [
+                  44,
+                  2750
+                ]
+              ]
+            },
+            "metrics": {
+              "alternative": "pass",
+              "attained": true,
+              "contrast": 66000,
+              "lower": 60500,
+              "program": "sha256:86a14cda267e41a76816c691a3559d3ec654475e087efaf5271950c1fb1cab72",
+              "proof": null,
+              "search": "pass",
+              "solver_bound": 60500,
+              "value": 60500
+            }
+          }
+        }
+      },
+      "Ef438369a1f585d69": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "unspecified_quantity_context"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      },
+      "Ef694177e35a23839": {
+        "files": 3,
+        "group": "EA",
+        "reasons": [
+          "aggregate_disagrees"
+        ],
+        "status": "indeterminate",
+        "work": {}
+      }
+    },
+    "runtime": [
+      "sha256:1b6eaa7021f1411afefddb540855aa829c9bc058d011838234ed5ed7a6d1a29c"
+    ],
+    "template_reuse": 8
+  },
+  "program": "sha256:10ae10032b60b198ce057689935a25cb677ae6fa01b9f9b538f1a64e8e7adc36",
+  "registered": {
+    "E01d000e8e1b2bb02": "CEC",
+    "E0385b37b7fa19ad2": "CEC",
+    "E1be0e0c22be67c03": "EA",
+    "E2ca96003a01b63a6": "EA",
+    "E30afa3d4c1e7259c": "CEC",
+    "E3a330843cca095c0": "CEC",
+    "E59e69912a94a197b": "EA",
+    "E6180b547b8ec6c9d": "EA",
+    "E74fb3a3e83dc83df": "EA",
+    "E7a08ea12a422438a": "EA",
+    "E7b2ca93cd505932b": "EA",
+    "E7e2ccf5f093a4ed8": "CEC",
+    "E85490eea1776f4fc": "EA",
+    "E85a63799e382e7fb": "CEC",
+    "E87d4707c513a6dbf": "CEC",
+    "E890418ab4bc66a11": "EA",
+    "E8e7c2b9e7d3afc9b": "EA",
+    "E98703b2f1a288a55": "CEC",
+    "E9ab938ef56d8071b": "EA",
+    "E9fc1238463f8583b": "CEC",
+    "Eade2e8ce88d75483": "EA",
+    "Eaf754444229aeb13": "EA",
+    "Eaff7cd08088d9d09": "EA",
+    "Eb2fc1eb49c74fe6a": "EA",
+    "Eb5d3e13033795f5a": "EA",
+    "Eba52b8348faf565b": "EA",
+    "Ec225f684cc55d046": "EA",
+    "Ec2d074680c5fa182": "CEC",
+    "Ec7e76bdd46d6d9d3": "EA",
+    "Ecb943bf60127cf61": "EA",
+    "Ecebe220a3322ce2b": "CEC",
+    "Ecff90733304d752f": "EA",
+    "Ed1555ff2bcf64eac": "EA",
+    "Ed42c9b2f7fcaeb87": "EA",
+    "Ed5b0dce3c85c0b58": "EA",
+    "Edad16fa80d304fcf": "EA",
+    "Edd9f88bab7abcb52": "EA",
+    "Ef18fc513a88c6df9": "EA",
+    "Ef3c3173c37355581": "CEC",
+    "Ef438369a1f585d69": "EA",
+    "Ef694177e35a23839": "EA"
+  },
+  "registry": "sha256:6cd6e0c38a4e2d2f61865164d7d7ef2948ab3899121f4e8058f508592f3bfbf2"
+}

@@ -1,0 +1,2075 @@
+{
+  "alignment": {
+    "aligned": 30,
+    "different_coordinates": 2
+  },
+  "claims": {
+    "Z0ca5a9e88eb72f447dc5": {
+      "claims": {
+        "app/boards/shields/qaz/qaz.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z0eada9d3dcadbea9c096": {
+      "claims": {
+        "app/boards/shields/contra/contra.zmk.yml": {
+          "comparisons": {
+            "declaration/D705DEC96AE400A4F7316/fixture": {
+              "added": 0,
+              "current_optimum": 12,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:a51349faa6caa486e702a3f345b827239a631c061cbeff04f299b06a5e05159a",
+              "new_decision": "sha256:10f9aed43056631a1e0937e8f351acfbd5477e3700766838705787eb59c0e989",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:4ace22533db0246d7ca8d3180b32b5b49b5bf7fdad86f62000b88f76a4ff89cc",
+              "old_decision": "sha256:6be9ddf6023201aab2ff2f3a9c4a629755b03b150f2f7a845aec59e49193f30b",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 12,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D705DEC96AE400A4F7316/fixture"
+      ]
+    },
+    "Z188c03b4b0cfe269fe38": {
+      "claims": {},
+      "legacy": []
+    },
+    "Z1afc1158a7cd6e02bdc0": {
+      "claims": {
+        "app/boards/shields/helix/helix.zmk.yml": {
+          "comparisons": {
+            "declaration/D40CE2FD1639EAE60D65F/fixture": {
+              "added": 0,
+              "current_optimum": 7,
+              "legacy_reason": {
+                "collisions": 30,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:e9a72add44e61caf9efeabb402c18225618260d9cef273ef075ab2dcfb94b928",
+              "new_decision": "sha256:c3db76256d44334515816702c1f10b3f344543513c0d3d1993a86d6469c9ef21",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 23
+              },
+              "old": "sha256:47796996cc21901dd1b16c88217049d54bdd3a1e3c74d84481a1eb68dc4cf41d",
+              "old_decision": "sha256:7aa2c36c15db08e764e7a2ada5cc97f68f4569a6a1c2c625096c361956ca6f40",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 14,
+              "removed": 206,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D40CE2FD1639EAE60D65F/fixture"
+      ]
+    },
+    "Z1f18ecc9eb461918700d": {
+      "claims": {
+        "app/boards/shields/romac/romac.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z200a39d594592f1ed634": {
+      "claims": {
+        "app/boards/shields/splitkb_aurora_lily58/splitkb_aurora_lily58.zmk.yml": {
+          "comparisons": {
+            "declaration/DF2D449407B52BBA2EAC9/fixture": {
+              "added": 0,
+              "current_optimum": 6,
+              "legacy_reason": {
+                "collisions": 28,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:ca4e6fc7e510594b108bb0d083b6dd6c9a67c5f13eced122d152072fec93729f",
+              "new_decision": "sha256:930560ee7723005db50f4937cb6300605d3e7955d084d91104802e23efef61f3",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 18
+              },
+              "old": "sha256:6573458b9f9027c0bbda315a0021739277d38852e9b984a5504a03bb6c2388ab",
+              "old_decision": "sha256:7bb6cfc007a0387da4963b322cd5e64de4f61b3cc6ae13a8481e1bdd6aa113d1",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 12,
+              "removed": 169,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DF2D449407B52BBA2EAC9/fixture"
+      ]
+    },
+    "Z25fcce829d17ce088ee4": {
+      "claims": {
+        "app/boards/shields/chalice/chalice.zmk.yml": {
+          "comparisons": {
+            "declaration/D8F82AEFE0DD007503161/fixture": {
+              "added": 0,
+              "current_optimum": 10,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:6e6c90dd1c9a6db63cfcab8a1687771b90886e25ae64771dae1130a44230e7b4",
+              "new_decision": "sha256:e1aac224c977161aa584c4e6b87f06f701b9dbea0f5952395f81206cf3714238",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:3c1a990c6af67ab7aaba1d03eafec6aac12d2e3318c6bed245e60695187da570",
+              "old_decision": "sha256:05324b54924977ce9bd4d1ce11432fd2a3d5a2b3148caf7060d57188f53d13fa",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 10,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D8F82AEFE0DD007503161/fixture"
+      ]
+    },
+    "Z2f7a7a7380d831691259": {
+      "claims": {
+        "app/boards/shields/jorne/jorne.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z330759c3c5f63fe33943": {
+      "claims": {
+        "app/boards/shields/naked60/naked60.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z361b0ae38498e858b325": {
+      "claims": {
+        "app/boards/shields/quefrency/quefrency.zmk.yml": {
+          "comparisons": {
+            "declaration/DE87BBA4820885877A389/fixture": {
+              "added": 0,
+              "current_optimum": 8,
+              "legacy_reason": {
+                "collisions": 29,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:ed38b83b04308ea3be1104271df4260b377b21b9c7a9c2de476560d50d78b112",
+              "new_decision": "sha256:aeb92fa0ba12222e8130fba1f7c8611d5ab561853d3335e4f4d9597330530b9a",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 18
+              },
+              "old": "sha256:595376f07c6f58f23babe5034ea0be67eebb565a419990868bd14eddef1ae5a3",
+              "old_decision": "sha256:756c453c0e18a2b32714feb547417bc72768a8262e0d13c43db24a7f12cd2bcc",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 14,
+              "removed": 228,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DE87BBA4820885877A389/fixture"
+      ]
+    },
+    "Z3abf5713d3612dd83646": {
+      "claims": {},
+      "legacy": []
+    },
+    "Z4ca090184b9f92e1e1f7": {
+      "claims": {
+        "app/boards/shields/clog/clog.zmk.yml": {
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z5221e082f55873244156": {
+      "claims": {
+        "app/boards/shields/crbn/crbn.zmk.yml": {
+          "comparisons": {
+            "declaration/D21D92E1AB4AF3C3F3B5E/fixture": {
+              "added": 0,
+              "current_optimum": 12,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:6ee158b7f4f5d0ec445fb93a7485bd22bfedd1b7cec79d03467883c219fa3658",
+              "new_decision": "sha256:216f412b5c4374370379cfe8d6cf4027863448c3ec12efd0e1cf8f914d1a7ab7",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:6d42d9704090bf9ebd869dc89e1a120d3cfd9d9c9400fd5a24d1ee68c2436c85",
+              "old_decision": "sha256:aaa26669d379fc765ae1347db680e10203d7c6fdc8a7e4760c9634a230d8e6ff",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 12,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D21D92E1AB4AF3C3F3B5E/fixture"
+      ]
+    },
+    "Z5ff8a94b88c7d10a785a": {
+      "claims": {
+        "app/boards/shields/leeloo_micro/leeloo_micro.zmk.yml": {
+          "comparisons": {
+            "declaration/DC0E1D2B8E27D0EBC8412/fixture": {
+              "added": 0,
+              "current_optimum": 5,
+              "legacy_reason": {
+                "collisions": 20,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:c469f5b7055bbb13de512703a90124b00e12c9c5bac11c1263d0d96eaa2cece4",
+              "new_decision": "sha256:c3a26e2d06a711c1083795eefa2cf9c9c42c2dce7d0d83f7c622f3b00d0a3946",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 12
+              },
+              "old": "sha256:554e51ecd8111ea71bd580aa16bbb9a2ae0ce1a7a99c3a92b19ba660b6a3575d",
+              "old_decision": "sha256:50defeb4d3a64712e787ce46829732123629515deb084d930887dfeaf101316b",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 10,
+              "removed": 100,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DC0E1D2B8E27D0EBC8412/fixture"
+      ]
+    },
+    "Z61af0699b87064d6541a": {
+      "claims": {
+        "app/boards/shields/pancake/pancake.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z6382f1de54ab1ca69cc8": {
+      "claims": {
+        "app/boards/shields/boardsource3x4/boardsource3x4.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z67aecc586cbc6d49e675": {
+      "claims": {
+        "app/boards/shields/tidbit/tidbit.zmk.yml": {
+          "comparisons": {
+            "declaration/DDDAA9B49FA1575390E38/fixture": {
+              "added": 0,
+              "current_optimum": 5,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:f7509b1097ef705f991f0a2f86dc920bd3f0ddd92ac8438a4074ac7a871e1e92",
+              "new_decision": "sha256:d915ce5be7e3d238c88ccb0863295800e10f4cd7c9367fa2b9ac4df0681b5430",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:5485a7c85db0a124481f19150a6fd158aadc1f84ed4acfe30bb1561d66c1a514",
+              "old_decision": "sha256:296085a7fafe50db581e0cd1d468e61150556e809240b3743ede950594334c55",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 5,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DDDAA9B49FA1575390E38/fixture"
+      ]
+    },
+    "Z75022f52a40f7af9a5e6": {
+      "claims": {},
+      "legacy": [
+        "declaration/DD9FE51B218AA185D0510/fixture"
+      ]
+    },
+    "Z757dc8bafd16864c7958": {
+      "claims": {
+        "app/boards/shields/elephant42/elephant42.zmk.yml": {
+          "comparisons": {
+            "declaration/D42857C9B056FADF4DC26/fixture": {
+              "added": 0,
+              "current_optimum": 6,
+              "legacy_reason": {
+                "collisions": 19,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:5ebf29ffac101b71670c93c8ec23783dc08ff4351553fdcd3ce2edd3ea63038f",
+              "new_decision": "sha256:fed86455fbd8f3caa9c18693ea26a959a4d59912b7ed071037df211a580d98c6",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 12
+              },
+              "old": "sha256:9f495fb57231037108b7546af644b31a938d466e34697e83fe994f644edaea65",
+              "old_decision": "sha256:ebe6fbd68a54ebfc2642c0fd83fbe18664819e4f75991c250010b7e9153fb66b",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 12,
+              "removed": 113,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D42857C9B056FADF4DC26/fixture"
+      ]
+    },
+    "Z77dc5c88729017aa0b36": {
+      "claims": {
+        "app/boards/shields/a_dux/a_dux.zmk.yml": {
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z7c3f981d2b4bec88c934": {
+      "claims": {
+        "app/boards/shields/splitkb_aurora_helix/splitkb_aurora_helix.zmk.yml": {
+          "comparisons": {
+            "declaration/D3ABE154CCD46198321B0/fixture": {
+              "added": 0,
+              "current_optimum": 7,
+              "legacy_reason": {
+                "collisions": 30,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:f02ad6db7e589c7bfecfbb32f7c06924d771bc984597b1156f01103cb986a801",
+              "new_decision": "sha256:5d22df980c1288abb7e8581e07a1280f5818d9f2a3dccc5553810acf3f770541",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 23
+              },
+              "old": "sha256:8976eaa99c96d3eff7ed1649efe752eb43308d2cf196a61c052bd2d9b9fa6a2d",
+              "old_decision": "sha256:256b0ba56a78cf6e599d06a8923f85e8672c66a06555af900298d1ed0684b073",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 14,
+              "removed": 206,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D3ABE154CCD46198321B0/fixture"
+      ]
+    },
+    "Z81bcbf907a4882792c3f": {
+      "claims": {},
+      "legacy": []
+    },
+    "Z8293b0d2b7ae6ce3a9a9": {
+      "claims": {
+        "app/boards/shields/waterfowl/waterfowl.zmk.yml": {
+          "comparisons": {
+            "declaration/DE13C79EC4778251DC3C3/fixture": {
+              "added": 0,
+              "current_optimum": 5,
+              "legacy_reason": {
+                "collisions": 20,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:9e630fa25c4a02bbde8683f1fbfc34fb2dad27253038c31ddb563835dc6f76df",
+              "new_decision": "sha256:12ad2b709a3ae112cdbd35deb270753258b00da86e06dc1455b23abc7564b0fb",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 12
+              },
+              "old": "sha256:04287d3c8ce5e367d770bd37a619fd6a951409101f31d65968c7e7c7f28013de",
+              "old_decision": "sha256:cb9c54dc626dee802a70b64b7dac9f9b0ff2af3a06b27c4b583d9c5e319deea2",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 10,
+              "removed": 100,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DE13C79EC4778251DC3C3/fixture"
+      ]
+    },
+    "Z860a65bceafd5235e722": {
+      "claims": {
+        "app/boards/shields/corne/corne.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z868a02fb8bfa7b939998": {
+      "claims": {
+        "app/boards/shields/romac_plus/romac_plus.zmk.yml": {
+          "comparisons": {
+            "declaration/D9E180886EBC0B7ECDBC0/fixture": {
+              "added": 0,
+              "current_optimum": 4,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:11d788a9988bdc6fc6cf5552bce6bad30f66fc122986e0f842059b206b7cecd2",
+              "new_decision": "sha256:7294379b3e3117bb9d7b1c58fbe58a791699d869d6cf8ce6b7b6039ba1e514e0",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:cc138aca3621fd122250b6ae78ac8b2b0431c04377eeb7ffc0ecd8c3fa61e31a",
+              "old_decision": "sha256:9a5b91d1381115c60f50cbad14d3105edca33325f4e209ffd093c2344d2170f9",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 4,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D9E180886EBC0B7ECDBC0/fixture"
+      ]
+    },
+    "Z87791f5b9302d79a74b5": {
+      "claims": {
+        "app/boards/shields/splitkb_aurora_corne/splitkb_aurora_corne.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Z8fc0fe8f175c88b88caf": {
+      "claims": {
+        "app/boards/shields/splitkb_aurora_sweep/splitkb_aurora_sweep.zmk.yml": {
+          "comparisons": {
+            "declaration/DCAF84EAFC6D6187E2230/fixture": {
+              "added": 0,
+              "current_optimum": 5,
+              "legacy_reason": {
+                "collisions": 16,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:56175ae88ea87f76f2d36f402c7b1dc6a2f1c1e3d0005d2a06dac6393af40e9c",
+              "new_decision": "sha256:c6d852e7e8485fa3a5a5b2f9c8f73642fdd878fb6d46fe62ba5ff5abd9aeff54",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 10
+              },
+              "old": "sha256:b2875a6db9bb8920c9a7c446c5193bc04910ee70977d7ed3456cd3920905023f",
+              "old_decision": "sha256:45ccaa0378bdef89e5ccc1761d7c3dcc0f37c64eac215215b88b5a6d3fa62a9a",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 10,
+              "removed": 79,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DCAF84EAFC6D6187E2230/fixture"
+      ]
+    },
+    "Z9dc9c2882db607ddc147": {
+      "claims": {
+        "app/boards/shields/osprette/osprette.zmk.yml": {
+          "comparisons": {
+            "declaration/DBDB14AECDB57B24B96A1/fixture": {
+              "added": 0,
+              "current_optimum": 10,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:c70cf457fd92d5b21b5c481508072cc204858359a729734acd9e6b3b889f77a2",
+              "new_decision": "sha256:04977799541a567f5785adc976f1208ff11b76ff704ff58ae21ee87149dd30f7",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:5bb0375024ee3c664ed6478ce3c731434370ce74cd650168cec26592984ca38f",
+              "old_decision": "sha256:3a7148347f48812535eb38da0a593fbbfbed1be378567c4ea106245777e00bdf",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 10,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DBDB14AECDB57B24B96A1/fixture"
+      ]
+    },
+    "Z9f1d0901c760d6fbb370": {
+      "claims": {
+        "app/boards/shields/bfo9000/bfo9000.zmk.yml": {
+          "comparisons": {
+            "declaration/DC2E03FBE47A5FA3B4CA9/fixture": {
+              "added": 0,
+              "current_optimum": 9,
+              "legacy_reason": {
+                "collisions": 54,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:1d0c8208d98e8d5f76e68c93c44faba4cbf2a76267583479383a6e05095fa3b4",
+              "new_decision": "sha256:39fff16b068ce52667a73f8b63b07897800f52eca07bd24c2afbf1e171a1384e",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 42
+              },
+              "old": "sha256:8afb991627471053222b75d5248bf877457d38c3bdafc09b77071df42f2d9dff",
+              "old_decision": "sha256:0e94f26a2a4e73e7cbc1d6f89db876b53445c4583eeacca1d4ee0aeb0ff8b0dd",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 18,
+              "removed": 486,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DC2E03FBE47A5FA3B4CA9/fixture"
+      ]
+    },
+    "Za3ded51796396f9214ad": {
+      "claims": {
+        "app/boards/shields/knob_goblin/knob_goblin.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Za7bdf31e92ea56b07b49": {
+      "claims": {
+        "app/boards/shields/reviung34/reviung34.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Zabd45a7d6a9628842d73": {
+      "claims": {
+        "app/boards/shields/boardsource5x12/boardsource5x12.zmk.yml": {
+          "comparisons": {
+            "declaration/D6A8286FD2F4030F03834/fixture": {
+              "added": 0,
+              "current_optimum": 12,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:2036605ba8c3b976b36a32ffe057ef800340d2a90144e85c676f28d0fb218661",
+              "new_decision": "sha256:b332fe848b8343a52a21581457be5552e143990f33620b485c6c71b382c63e49",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:936b045d8b984b7ba2013e2adcbf3648cce372c43d730a1af8da6a4c12d81aa8",
+              "old_decision": "sha256:ae899670b9384a5469b4d3fe8669ef460e4e4790c316520c21b554eb6d19e543",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 12,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D6A8286FD2F4030F03834/fixture"
+      ]
+    },
+    "Zae79d8e34e3ef89abb10": {
+      "claims": {
+        "app/boards/shields/cradio/cradio.zmk.yml": {
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Zaf1fa397af80e976ef81": {
+      "claims": {
+        "app/boards/shields/jian/jian.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Zbf2e13cf36ee59dfac22": {
+      "claims": {
+        "app/boards/shields/kyria/kyria.zmk.yml": {
+          "comparisons": {
+            "declaration/DBE293AC5249330EA35B7/fixture": {
+              "old": "sha256:e149ace6bc169a20817a320e47cb9e828058f0835db0bead5c3e0d107959f64b",
+              "state": "different_coordinates"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        },
+        "app/boards/shields/kyria/kyria_rev2.zmk.yml": {
+          "comparisons": {
+            "declaration/DBE293AC5249330EA35B7/fixture": {
+              "old": "sha256:e149ace6bc169a20817a320e47cb9e828058f0835db0bead5c3e0d107959f64b",
+              "state": "different_coordinates"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        },
+        "app/boards/shields/kyria/kyria_rev3.zmk.yml": {
+          "comparisons": {
+            "declaration/DBE293AC5249330EA35B7/fixture": {
+              "added": 0,
+              "current_optimum": 7,
+              "legacy_reason": {
+                "collisions": 22,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:50973f4a2757fa4007c6808f4e2c4db1be620e15799be97fec9bfe5c8bd3e19f",
+              "new_decision": "sha256:4b87f244356079d3b85ca94161ba9414c552c3eb2eb3240c64ee01e1d6b5388e",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 16
+              },
+              "old": "sha256:e149ace6bc169a20817a320e47cb9e828058f0835db0bead5c3e0d107959f64b",
+              "old_decision": "sha256:c1dbf3923a16de6890696b0a21381b70471b385cac11ce274f6e4bdbd2e52bec",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 14,
+              "removed": 157,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DBE293AC5249330EA35B7/fixture"
+      ]
+    },
+    "Zc2037c5961fcfd61afd2": {
+      "claims": {
+        "app/boards/shields/redox/redox.zmk.yml": {
+          "comparisons": {
+            "declaration/DE057D1050807132E9CEA/fixture": {
+              "added": 0,
+              "current_optimum": 7,
+              "legacy_reason": {
+                "collisions": 35,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:ffa068c5f2857e7968603e25019655c0889597ab7e33b9bbf1b0060e3f418992",
+              "new_decision": "sha256:0e4ac09477979f4a5e69650d85d603cc232a80067fa6c676039d6301d838a9fb",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 25
+              },
+              "old": "sha256:e849e3c0ddc93427ea5fce7f425984970333267e7dc98008a32d61fa4317509b",
+              "old_decision": "sha256:1bb192142018642db893e7954afec49fa8133406242ae05ba7c3109829d3a82e",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 14,
+              "removed": 245,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DE057D1050807132E9CEA/fixture"
+      ]
+    },
+    "Zc2f3e6544b4a783d886b": {
+      "claims": {
+        "app/boards/shields/m60/m60.zmk.yml": {
+          "comparisons": {
+            "declaration/DB968BBC40D3793678A73/fixture": {
+              "added": 0,
+              "current_optimum": 8,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:c2d63c6f412db3d840f9a40a6d0eeaf2d10306d9fee9138a535b167b5061ad67",
+              "new_decision": "sha256:b809b9f6b5b25af50ebe0e5eb9de569ab2141c5068661514fc612b2551ccdf0e",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:c68df431be041484faa15183033a1c5863b8978d79f36dd2d1dcd807e335d32a",
+              "old_decision": "sha256:839443703fe2da04f07d4fb9160b9277577621cdde50d88cff6f229116ff5f4d",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 8,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DB968BBC40D3793678A73/fixture"
+      ]
+    },
+    "Zd34d9faf6d7677854e93": {
+      "claims": {
+        "app/boards/shields/hummingbird/hummingbird.zmk.yml": {
+          "comparisons": {
+            "declaration/DEC33438C72AD85CBF466/fixture": {
+              "added": 0,
+              "current_optimum": 6,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:6816481d058fe6fcd22baed858060b11ae0609ba73d40ee31a8f9043cde51b66",
+              "new_decision": "sha256:363ea00e39b058e9f1ee0b07ddb45f92024169da96739f674ae8bc83c730be59",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:2c9414c33fcd047669bb532e4de705c7b8cdbc5714159df8895af828af97c9fe",
+              "old_decision": "sha256:cd7dc9425fc7525a4ddb45f6303228108886157fa1db42703697c87da2f04505",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 6,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DEC33438C72AD85CBF466/fixture"
+      ]
+    },
+    "Zd825f27583baf5129d47": {
+      "claims": {
+        "app/boards/shields/reviung41/reviung41.zmk.yml": {
+          "comparisons": {
+            "declaration/D5FA3636A40F17F7B9367/fixture": {
+              "added": 0,
+              "current_optimum": 7,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:d2849e3dfb367e9b10b59c656422d1afa6feb9404c4b360a4fecbb0e6350c4d4",
+              "new_decision": "sha256:49331b49f6a14e7dd54975fe92d0e4f61dcae1f9186760155f2fb17923c56c92",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:de2e34b2e81ed6f223b2ca5e14586603aeeb16efa4bc758d65d28011de31941b",
+              "old_decision": "sha256:e96b99bf3ed35e58cbf121a069f12724dd4e546ea9e2edae34cd139632951ae9",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 7,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D5FA3636A40F17F7B9367/fixture"
+      ]
+    },
+    "Zda7c7f34b8a1df9ff534": {
+      "claims": {
+        "app/boards/shields/lotus58/lotus58.zmk.yml": {
+          "comparisons": {
+            "declaration/D666BA30BB2109E956264/fixture": {
+              "added": 0,
+              "current_optimum": 6,
+              "legacy_reason": {
+                "collisions": 30,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:8a565c6bc20484b52924ce816eb81d703fd6176b4952c8605f0c027508850854",
+              "new_decision": "sha256:9a21fd98ea32ba53f6b379cb327d0cb2c2301f85a724b3d3cb7e281533645374",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 20
+              },
+              "old": "sha256:a868ca3ae829f97687ee0205ee304ece0eb5e3533a8e0dcb600e3f0afceee091",
+              "old_decision": "sha256:40b7a81d161fd6a509434d72b19c3eb12ec1605319e741c6ff4bcb3d25df9f5f",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 12,
+              "removed": 180,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D666BA30BB2109E956264/fixture"
+      ]
+    },
+    "Zdab7e90e2458af60a0a7": {
+      "claims": {
+        "app/boards/shields/lily58/lily58.zmk.yml": {
+          "comparisons": {
+            "declaration/DA204DE721E8283699861/fixture": {
+              "added": 0,
+              "current_optimum": 6,
+              "legacy_reason": {
+                "collisions": 28,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:b22889a357ba5464f741fa55083785d356b86f8df6fa01068684b9c4270a03ca",
+              "new_decision": "sha256:9f8f8405e5edd4fbf80b99b91e36924d46b8664a3ffb756a320c9630307e3173",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 18
+              },
+              "old": "sha256:cd394dde46798a6100331224cc818bf72ec46bafb44241d86b7abc2f32d568e1",
+              "old_decision": "sha256:042f179f3601d6b6fdc2909b1a336f4346233454f9e40f53b7422bb71954fb69",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 12,
+              "removed": 169,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/DA204DE721E8283699861/fixture"
+      ]
+    },
+    "Zdb1b3527bfd549a787ff": {
+      "claims": {
+        "app/boards/shields/eternal_keypad/eternal_keypad.zmk.yml": {
+          "comparisons": {
+            "declaration/D9E96BE78C87D18A3DD76/fixture": {
+              "added": 0,
+              "current_optimum": 8,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:cd2c9590940f5775e390bc5917e5497e6f50af6c0f963cef60bfe294a432b8c3",
+              "new_decision": "sha256:5bfc42c1d6e1060a542722d50ce8ee518c0b296122e879ddac0f2af0741b3194",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:1dc8b166210b1f0caab9fb0eda813921572e8592585be36d02442ab637342198",
+              "old_decision": "sha256:fc56c53a1d2265cbf3aaea5c401325c4946b67f698c94dc907c073c1dc7e8a70",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 8,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        },
+        "app/boards/shields/eternal_keypad/eternal_keypad_lefty.zmk.yml": {
+          "comparisons": {
+            "declaration/D9E96BE78C87D18A3DD76/fixture": {
+              "added": 0,
+              "current_optimum": 8,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:ca97454eaa3a7de24fc8014920749f7449a09c85f96613b56aa03c58645b1954",
+              "new_decision": "sha256:5bfc42c1d6e1060a542722d50ce8ee518c0b296122e879ddac0f2af0741b3194",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:1dc8b166210b1f0caab9fb0eda813921572e8592585be36d02442ab637342198",
+              "old_decision": "sha256:2c882c37956c65642390524356d22866951e0ab2b0b2d6115b68e175d3119255",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 8,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D9E96BE78C87D18A3DD76/fixture"
+      ]
+    },
+    "Zdd7a1b02525041b847f0": {
+      "claims": {
+        "app/boards/shields/eek/eek.zmk.yml": {
+          "comparisons": {
+            "declaration/D31D46CADF068B07C35D7/fixture": {
+              "added": 0,
+              "current_optimum": 10,
+              "legacy_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "mechanical_copy": "pass",
+              "new": "sha256:118e567c4e77882ac3f06d77cc591ef8428a94f71102bb98c10f98da81dbaa80",
+              "new_decision": "sha256:63073f381a423adb3efb4c542202a64295676ebedb2f118544aa484937a588a5",
+              "new_on_old": "pass",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 0
+              },
+              "old": "sha256:a3d01f1fa39ea987b5961080e1bd55cf884ee5254bf6651ee891fe9b17afce29",
+              "old_decision": "sha256:cbc25fa9c496e71bdfca60ddd6099b4c6a771f9d74cc8093bda1c962725cb7ed",
+              "old_on_new": "pass",
+              "old_optimal": 1,
+              "prior_optimum": 10,
+              "removed": 0,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D31D46CADF068B07C35D7/fixture"
+      ]
+    },
+    "Zdf3668b140d04647a788": {
+      "claims": {},
+      "legacy": [
+        "declaration/DA331901E7ECD27EA8A25/fixture"
+      ]
+    },
+    "Ze9c4ae2b4dd578b9ad35": {
+      "claims": {
+        "app/boards/shields/jiran/jiran.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Zea6e5dee7c6b64b8918a": {
+      "claims": {
+        "app/boards/shields/zmk_uno/zmk_uno.zmk.yml": {
+          "comparisons": {},
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "layer-0": "keymap_span",
+            "same_pin_both_views-0": "shared_pin",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    },
+    "Zef8d770681d73bc2e767": {
+      "claims": {
+        "app/boards/shields/microdox/microdox.zmk.yml": {
+          "comparisons": {
+            "declaration/D34574D85B045E2B6E1D5/fixture": {
+              "added": 0,
+              "current_optimum": 5,
+              "legacy_reason": {
+                "collisions": 17,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:42a8c9de3e8f85a53d32d9a048736ac5ef3139b4e589a76a6708b724aa4a1110",
+              "new_decision": "sha256:8995ded41d470ab0f901e20467002bedb46e1bc61c314949afcd8eff29899f13",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 9
+              },
+              "old": "sha256:b9b74ad87068f735bbf1b63d57488382fca6659a7ed5fc1a8bba047c9b756bc1",
+              "old_decision": "sha256:f3cd830f54a546ac444c28dbaaa84ef0a269bcdb742a505cf64b22f66975ebea",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 10,
+              "removed": 84,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        },
+        "app/boards/shields/microdox/microdox_v2.zmk.yml": {
+          "comparisons": {
+            "declaration/D34574D85B045E2B6E1D5/fixture": {
+              "added": 0,
+              "current_optimum": 5,
+              "legacy_reason": {
+                "collisions": 17,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:c00ee060940daac87ae9ce106806f03f9dea56793ddb1d3bbc8d03105a97909a",
+              "new_decision": "sha256:8995ded41d470ab0f901e20467002bedb46e1bc61c314949afcd8eff29899f13",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 9
+              },
+              "old": "sha256:b9b74ad87068f735bbf1b63d57488382fca6659a7ed5fc1a8bba047c9b756bc1",
+              "old_decision": "sha256:a529878b2bb3ab79250890046ca5b2b33a81b92dbb74f0904cfe7d80e179962b",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 10,
+              "removed": 84,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D34574D85B045E2B6E1D5/fixture"
+      ]
+    },
+    "Zf404d5e3b7ebae2deed3": {
+      "claims": {
+        "app/boards/shields/ergodash/ergodash.zmk.yml": {
+          "comparisons": {
+            "declaration/D4A02D175D3C228A33E78/fixture": {
+              "added": 0,
+              "current_optimum": 7,
+              "legacy_reason": {
+                "collisions": 35,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:284e29e1b7f303bef19184f5c96516e81f83047ec736fc9a25891b6e02064cc9",
+              "new_decision": "sha256:a4c724a6d48f6110340e792be863dc618266f3fc57bda5a0cfc61069fda86578",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 25
+              },
+              "old": "sha256:69a0b3837cd37994c2feddac6b1cc88f8a54b3a8a52075c830c8280ae6058115",
+              "old_decision": "sha256:9c737402fba1036089374c487db4c4246604add3625b511ce4f84658a51c8c32",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 14,
+              "removed": 245,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D4A02D175D3C228A33E78/fixture"
+      ]
+    },
+    "Zfcd9dcdc97e1ff703209": {
+      "claims": {
+        "app/boards/shields/splitkb_aurora_sofle/splitkb_aurora_sofle.zmk.yml": {
+          "comparisons": {
+            "declaration/D73155716E7AC36B87EC6/fixture": {
+              "added": 0,
+              "current_optimum": 6,
+              "legacy_reason": {
+                "collisions": 30,
+                "outside": 0
+              },
+              "mechanical_copy": "fail",
+              "new": "sha256:73e6b7a33504e9f5221a0b0126f1a7ea2399c6fb49c1041be00d1ed04c5a346b",
+              "new_decision": "sha256:1ac188d8589a2d7701ef9626b6998848452463feccc32feaea635e986b5e9230",
+              "new_on_old": "fail",
+              "new_reason": {
+                "collisions": 0,
+                "outside": 20
+              },
+              "old": "sha256:a8a261e6c7601c3ef00742787fc475c5082de44bd0955cc09aaf051aac115c8e",
+              "old_decision": "sha256:4fe63a3eb2b3b904a41d52f6f1b1157ab2adcc62f69843f871a15a2735d96ced",
+              "old_on_new": "fail",
+              "old_optimal": 0,
+              "prior_optimum": 12,
+              "removed": 180,
+              "reordered": false,
+              "state": "aligned"
+            }
+          },
+          "escaped": {},
+          "stopped": {
+            "cell_count-0": "physical_readback",
+            "cell_count-1": "physical_readback",
+            "controller_alias-0": "controller_readback",
+            "controller_alias-1": "controller_readback",
+            "duplicated_map-0": "duplicate_position",
+            "duplicated_map-1": "duplicate_position",
+            "extra-0": "shared_position",
+            "extra-1": "shared_position",
+            "layer-0": "keymap_span",
+            "layer-1": "keymap_span",
+            "missing-0": "missing_position",
+            "missing-1": "missing_position",
+            "same_pin_both_views-0": "shared_pin",
+            "same_pin_both_views-1": "shared_pin",
+            "translation-0": "native_map_disagreement",
+            "translation-1": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": [
+        "declaration/D73155716E7AC36B87EC6/fixture"
+      ]
+    },
+    "Zfd52d5bdfefec97b55d9": {
+      "claims": {
+        "app/boards/shields/two_percent_milk/two_percent_milk.zmk.yml": {
+          "escaped": {},
+          "stopped": {
+            "controller_alias-0": "controller_readback",
+            "layer-0": "keymap_span",
+            "translation-0": "native_map_disagreement"
+          }
+        }
+      },
+      "legacy": []
+    }
+  },
+  "format": "texsys.device.controls/1",
+  "initial": "sha256:31b55c09e4eeac08bb0869e6e41d2972fb8c27c98453cb2ea120b2052f00698f",
+  "missing": {
+    "after": "sha256:13256fe57a9be75b68c815a526580a4ae15712b156c68903ecf3d07413df7441",
+    "blocked": {
+      "partial_or_changed_family": 45
+    },
+    "count": 45,
+    "new": {
+      "Z0ca5a9e88eb72f447dc5": "indeterminate",
+      "Z0eada9d3dcadbea9c096": "indeterminate",
+      "Z1afc1158a7cd6e02bdc0": "indeterminate",
+      "Z1f18ecc9eb461918700d": "indeterminate",
+      "Z200a39d594592f1ed634": "indeterminate",
+      "Z25fcce829d17ce088ee4": "indeterminate",
+      "Z2f7a7a7380d831691259": "indeterminate",
+      "Z330759c3c5f63fe33943": "indeterminate",
+      "Z361b0ae38498e858b325": "indeterminate",
+      "Z4ca090184b9f92e1e1f7": "indeterminate",
+      "Z5221e082f55873244156": "indeterminate",
+      "Z5ff8a94b88c7d10a785a": "indeterminate",
+      "Z61af0699b87064d6541a": "indeterminate",
+      "Z6382f1de54ab1ca69cc8": "indeterminate",
+      "Z67aecc586cbc6d49e675": "indeterminate",
+      "Z757dc8bafd16864c7958": "indeterminate",
+      "Z77dc5c88729017aa0b36": "indeterminate",
+      "Z7c3f981d2b4bec88c934": "indeterminate",
+      "Z8293b0d2b7ae6ce3a9a9": "indeterminate",
+      "Z860a65bceafd5235e722": "indeterminate",
+      "Z868a02fb8bfa7b939998": "indeterminate",
+      "Z87791f5b9302d79a74b5": "indeterminate",
+      "Z8fc0fe8f175c88b88caf": "indeterminate",
+      "Z9dc9c2882db607ddc147": "indeterminate",
+      "Z9f1d0901c760d6fbb370": "indeterminate",
+      "Za3ded51796396f9214ad": "indeterminate",
+      "Za7bdf31e92ea56b07b49": "indeterminate",
+      "Zabd45a7d6a9628842d73": "indeterminate",
+      "Zae79d8e34e3ef89abb10": "indeterminate",
+      "Zaf1fa397af80e976ef81": "indeterminate",
+      "Zbf2e13cf36ee59dfac22": "indeterminate",
+      "Zc2037c5961fcfd61afd2": "indeterminate",
+      "Zc2f3e6544b4a783d886b": "indeterminate",
+      "Zd34d9faf6d7677854e93": "indeterminate",
+      "Zd825f27583baf5129d47": "indeterminate",
+      "Zda7c7f34b8a1df9ff534": "indeterminate",
+      "Zdab7e90e2458af60a0a7": "indeterminate",
+      "Zdb1b3527bfd549a787ff": "indeterminate",
+      "Zdd7a1b02525041b847f0": "indeterminate",
+      "Ze9c4ae2b4dd578b9ad35": "indeterminate",
+      "Zea6e5dee7c6b64b8918a": "indeterminate",
+      "Zef8d770681d73bc2e767": "indeterminate",
+      "Zf404d5e3b7ebae2deed3": "indeterminate",
+      "Zfcd9dcdc97e1ff703209": "indeterminate",
+      "Zfd52d5bdfefec97b55d9": "indeterminate"
+    },
+    "old": {
+      "Z0ca5a9e88eb72f447dc5": [],
+      "Z0eada9d3dcadbea9c096": [],
+      "Z1afc1158a7cd6e02bdc0": [
+        "declaration/D40CE2FD1639EAE60D65F/fixture"
+      ],
+      "Z1f18ecc9eb461918700d": [],
+      "Z200a39d594592f1ed634": [
+        "declaration/DF2D449407B52BBA2EAC9/fixture"
+      ],
+      "Z25fcce829d17ce088ee4": [
+        "declaration/D8F82AEFE0DD007503161/fixture"
+      ],
+      "Z2f7a7a7380d831691259": [],
+      "Z330759c3c5f63fe33943": [],
+      "Z361b0ae38498e858b325": [
+        "declaration/DE87BBA4820885877A389/fixture"
+      ],
+      "Z4ca090184b9f92e1e1f7": [],
+      "Z5221e082f55873244156": [],
+      "Z5ff8a94b88c7d10a785a": [
+        "declaration/DC0E1D2B8E27D0EBC8412/fixture"
+      ],
+      "Z61af0699b87064d6541a": [],
+      "Z6382f1de54ab1ca69cc8": [],
+      "Z67aecc586cbc6d49e675": [
+        "declaration/DDDAA9B49FA1575390E38/fixture"
+      ],
+      "Z757dc8bafd16864c7958": [
+        "declaration/D42857C9B056FADF4DC26/fixture"
+      ],
+      "Z77dc5c88729017aa0b36": [],
+      "Z7c3f981d2b4bec88c934": [
+        "declaration/D3ABE154CCD46198321B0/fixture"
+      ],
+      "Z8293b0d2b7ae6ce3a9a9": [
+        "declaration/DE13C79EC4778251DC3C3/fixture"
+      ],
+      "Z860a65bceafd5235e722": [],
+      "Z868a02fb8bfa7b939998": [
+        "declaration/D9E180886EBC0B7ECDBC0/fixture"
+      ],
+      "Z87791f5b9302d79a74b5": [],
+      "Z8fc0fe8f175c88b88caf": [
+        "declaration/DCAF84EAFC6D6187E2230/fixture"
+      ],
+      "Z9dc9c2882db607ddc147": [],
+      "Z9f1d0901c760d6fbb370": [
+        "declaration/DC2E03FBE47A5FA3B4CA9/fixture"
+      ],
+      "Za3ded51796396f9214ad": [],
+      "Za7bdf31e92ea56b07b49": [],
+      "Zabd45a7d6a9628842d73": [],
+      "Zae79d8e34e3ef89abb10": [],
+      "Zaf1fa397af80e976ef81": [],
+      "Zbf2e13cf36ee59dfac22": [
+        "declaration/DBE293AC5249330EA35B7/fixture"
+      ],
+      "Zc2037c5961fcfd61afd2": [
+        "declaration/DE057D1050807132E9CEA/fixture"
+      ],
+      "Zc2f3e6544b4a783d886b": [],
+      "Zd34d9faf6d7677854e93": [],
+      "Zd825f27583baf5129d47": [
+        "declaration/D5FA3636A40F17F7B9367/fixture"
+      ],
+      "Zda7c7f34b8a1df9ff534": [
+        "declaration/D666BA30BB2109E956264/fixture"
+      ],
+      "Zdab7e90e2458af60a0a7": [
+        "declaration/DA204DE721E8283699861/fixture"
+      ],
+      "Zdb1b3527bfd549a787ff": [
+        "declaration/D9E96BE78C87D18A3DD76/fixture"
+      ],
+      "Zdd7a1b02525041b847f0": [],
+      "Ze9c4ae2b4dd578b9ad35": [],
+      "Zea6e5dee7c6b64b8918a": [],
+      "Zef8d770681d73bc2e767": [
+        "declaration/D34574D85B045E2B6E1D5/fixture"
+      ],
+      "Zf404d5e3b7ebae2deed3": [
+        "declaration/D4A02D175D3C228A33E78/fixture"
+      ],
+      "Zfcd9dcdc97e1ff703209": [
+        "declaration/D73155716E7AC36B87EC6/fixture"
+      ],
+      "Zfd52d5bdfefec97b55d9": []
+    },
+    "prior": "sha256:c602d2f0469efa8903cf9324b6aae80c4b6d182979a62fd47cb8de285c96a231",
+    "removed": {
+      "Z0ca5a9e88eb72f447dc5": "qaz.overlay",
+      "Z0eada9d3dcadbea9c096": "contra.overlay",
+      "Z1afc1158a7cd6e02bdc0": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z1f18ecc9eb461918700d": "romac.overlay",
+      "Z200a39d594592f1ed634": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z25fcce829d17ce088ee4": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z2f7a7a7380d831691259": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z330759c3c5f63fe33943": "naked60.overlay",
+      "Z361b0ae38498e858b325": "quefrency_left.overlay",
+      "Z4ca090184b9f92e1e1f7": "clog_left.overlay",
+      "Z5221e082f55873244156": "crbn.overlay",
+      "Z5ff8a94b88c7d10a785a": "leeloo_micro_left.overlay",
+      "Z61af0699b87064d6541a": "pancake.overlay",
+      "Z6382f1de54ab1ca69cc8": "boardsource3x4.overlay",
+      "Z67aecc586cbc6d49e675": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z757dc8bafd16864c7958": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z77dc5c88729017aa0b36": "a_dux_left.overlay",
+      "Z7c3f981d2b4bec88c934": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z8293b0d2b7ae6ce3a9a9": "waterfowl_left.overlay",
+      "Z860a65bceafd5235e722": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z868a02fb8bfa7b939998": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z87791f5b9302d79a74b5": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z8fc0fe8f175c88b88caf": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Z9dc9c2882db607ddc147": "osprette.overlay",
+      "Z9f1d0901c760d6fbb370": "bfo9000_left.overlay",
+      "Za3ded51796396f9214ad": "knob_goblin.overlay",
+      "Za7bdf31e92ea56b07b49": "reviung34.overlay",
+      "Zabd45a7d6a9628842d73": "boardsource5x12.overlay",
+      "Zae79d8e34e3ef89abb10": "cradio_left.overlay",
+      "Zaf1fa397af80e976ef81": "jian_left.overlay",
+      "Zbf2e13cf36ee59dfac22": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Zc2037c5961fcfd61afd2": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Zc2f3e6544b4a783d886b": "m60.overlay",
+      "Zd34d9faf6d7677854e93": "hummingbird.overlay",
+      "Zd825f27583baf5129d47": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Zda7c7f34b8a1df9ff534": "lotus58_left.overlay",
+      "Zdab7e90e2458af60a0a7": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Zdb1b3527bfd549a787ff": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Zdd7a1b02525041b847f0": "eek.overlay",
+      "Ze9c4ae2b4dd578b9ad35": "jiran_left.overlay",
+      "Zea6e5dee7c6b64b8918a": "zmk_uno.overlay",
+      "Zef8d770681d73bc2e767": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Zf404d5e3b7ebae2deed3": "ergodash_left.overlay",
+      "Zfcd9dcdc97e1ff703209": "boards/nice_nano_nrf52840_zmk.overlay",
+      "Zfd52d5bdfefec97b55d9": "boards/nice_nano_nrf52840_zmk.overlay"
+    }
+  },
+  "phase": "dev",
+  "study": "sha256:b2e755277f14713ede103c0807e2e761900acead6fbf72a51b0e401771477b4c"
+}

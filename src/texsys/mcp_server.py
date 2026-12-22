@@ -996,7 +996,7 @@ class TexsysMcpServer:
     if name == "texsys_sysda_evaluate_candidate":
       from texsys.providers import load_synthesis_provider
 
-      synthesis_provider = load_synthesis_provider()
+      synthesis_provider = load_synthesis_provider(workspace=target_root)
 
       topology_spec = arguments.get("topology_spec")
       if not isinstance(topology_spec, dict):
@@ -1025,30 +1025,19 @@ class TexsysMcpServer:
           intent_payload = json.loads(found_file.read_text(encoding="utf-8"))
 
       raw_pdk_root = arguments.get("pdk_root")
-      resolved_pdk_root: Path | None = None
-      if isinstance(raw_pdk_root, str) and raw_pdk_root.strip():
-        cand_pdk = Path(raw_pdk_root.strip())
-        resolved_pdk_root = cand_pdk.resolve() if cand_pdk.is_absolute() else (target_root / cand_pdk).resolve()
-        if not resolved_pdk_root.is_relative_to(self.root):
-          raise ProjectError("pdk_root must reside inside the MCP server workspace root.")
-      elif (target_root / "packages" / "hvac-equipment").is_dir():
-        resolved_pdk_root = target_root
-      else:
-        builtin_repo = Path(__file__).resolve().parents[2]
-        if (builtin_repo / "packages" / "hvac-equipment").is_dir():
-          resolved_pdk_root = builtin_repo
-
+      if raw_pdk_root and (target_root / str(raw_pdk_root)).resolve() != target_root.resolve():
+        raise ProjectError("Another project cannot supply the PDK.")
       return synthesis_provider.evaluate_candidate(
         topology_spec,
         intent_payload,
         run_slow_loop=bool(arguments.get("run_slow_loop", True)),
-        repo_root=resolved_pdk_root,
+        repo_root=target_root,
       )
 
     if name == "texsys_shell_evaluate":
       from texsys.providers import load_shell_provider
 
-      shell_provider = load_shell_provider()
+      shell_provider = load_shell_provider(workspace=target_root)
       study_file = str(arguments.get("study_file") or "src/shell.study.json")
       if bool(arguments.get("write_artifacts", False)):
         out_dir = str(arguments.get("output_dir") or "build/shell")
@@ -1058,7 +1047,7 @@ class TexsysMcpServer:
     if name == "texsys_power_evaluate":
       from texsys.providers import load_power_provider
 
-      power_provider = load_power_provider()
+      power_provider = load_power_provider(workspace=target_root)
       study_file = str(arguments.get("study_file") or "src/power.study.json")
       run_l3 = bool(arguments.get("run_l3_fem", True))
       if bool(arguments.get("write_artifacts", False)):
@@ -1069,7 +1058,7 @@ class TexsysMcpServer:
     if name == "texsys_thermal_evaluate":
       from texsys.providers import load_thermal_provider
 
-      thermal_provider = load_thermal_provider()
+      thermal_provider = load_thermal_provider(workspace=target_root)
       study_file = str(arguments.get("study_file") or "src/thermal.study.json")
       run_l3_fem = bool(arguments.get("run_l3_fem", True))
       if bool(arguments.get("write_artifacts", False)):
@@ -1086,7 +1075,7 @@ class TexsysMcpServer:
     if name == "texsys_container_evaluate":
       from texsys.providers import load_shell_provider
 
-      shell_provider = load_shell_provider()
+      shell_provider = load_shell_provider(workspace=target_root)
       spec_file = str(arguments.get("spec_file") or "src/container.spec.json")
       if bool(arguments.get("write_artifacts", False)):
         out_dir = str(arguments.get("output_dir") or "build/container-simready")
@@ -1096,7 +1085,7 @@ class TexsysMcpServer:
     if name == "texsys_fire_lightning_evaluate":
       from texsys.providers import load_fire_lightning_provider
 
-      fl_provider = load_fire_lightning_provider()
+      fl_provider = load_fire_lightning_provider(workspace=target_root)
       study_file = arguments.get("study_file")
       if study_file:
         return fl_provider.evaluate_fire_lightning_project(target_root, study_file=str(study_file))
@@ -1116,7 +1105,7 @@ class TexsysMcpServer:
         if not resolved_dir.is_relative_to(self.root):
           raise ProjectError("vtu_output_dir must reside inside the MCP server workspace root.")
         vtu_dir = resolved_dir
-      return load_seismic_nvh_provider().evaluate_seismic_nvh_suite(study, output_dir=vtu_dir)
+      return load_seismic_nvh_provider(workspace=target_root).evaluate_seismic_nvh_suite(study, output_dir=vtu_dir)
 
     if name == "texsys_simready_inspect":
       from texsys.simready_adapter import inspect_simready_usd

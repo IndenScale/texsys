@@ -1,0 +1,1522 @@
+{
+  "cases": {
+    "d02ed260e04b544629da0-envelope": {
+      "contract": "sha256:af0cdf6d1b70386dad7de8de5c7493750776281e639a1ef4a45cc4045e1b0541",
+      "probes": {
+        "change": {
+          "facts": "sha256:f9242091c1faf421f52085c30ebee0df9f932cd0cafd217f83d840a4d2468060",
+          "input": "sha256:fdaa0f08bd5f1f3c210fb9d9521beb83fd52dc07d31f1545ef29fc7c36510922",
+          "status": "accepted",
+          "trace": "sha256:3a144665530c2885383fd50fcbad25166c4e250e31f17127d3886f6aa56686e3"
+        },
+        "conflict": {
+          "input": "sha256:64b16a349e9286baf8abfa1c9606951f436f3477c8f358217be0bdfc080a0482",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:0d7dd54af023505748d80fc3625f666c1c73f6f6ff5e5eea10c5002749a98ee4",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:f280121e17f21f948e585af0127284208739b90bc1c5e786ba72978412230b91",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:cf8c60838e59a2f05267019480c7e9931156ad2ded9eb717ed2182b17e6448b8",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:42367c3646dadead362d0583cc820e288b938f50f95f14e080530c9def66c99d",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:e4b9c8d53558ac08ef40eb97153a5bbec5a16e52347c2036cdb3d2a17f6612d2",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:872e32ea114b9237c06cbff02a7f39518d82379dd709c7992d7aaef924da370f",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:aed2bcff6e1d71f6fe712818442fc83539ce46b74c62172c3f87c1ee2c322b7e",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:32f27eb30e1efa2cb3fd867a1448ff874c9a8f03f063b8afd12098d1ed189762",
+          "input": "sha256:c26f3ca388edf359a014ea5b076a123943214face7a2ec7ff48ca2de26c25b9c",
+          "status": "accepted",
+          "trace": "sha256:8cd3b3320ba35ab801ed5470bcc0863ab5011466524893aa7a14de4168defd81"
+        },
+        "plain": {
+          "facts": "sha256:32f27eb30e1efa2cb3fd867a1448ff874c9a8f03f063b8afd12098d1ed189762",
+          "input": "sha256:ee5bda0affd8681d020aea5becc51b21298a74deffe44083922a87ffa07cac05",
+          "status": "accepted",
+          "trace": "sha256:ad5f92206b8421a9507fb44127c5e3661a7d26710bc55afb9344a53a0e5d62a8"
+        },
+        "repeated": {
+          "input": "sha256:af48b002801bcddbeb0e85021f8c77bd63f26ea117778e8f3ca21bbd51460930",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:8befa3a4754d10afe0341294a78693409e29a6b005d84744109671f683948ff2",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:32f27eb30e1efa2cb3fd867a1448ff874c9a8f03f063b8afd12098d1ed189762",
+          "input": "sha256:975e1e4ab2e48d8a1398ed649d384903d5d71880fba6be8b17d82b00345dfe80",
+          "status": "accepted",
+          "trace": "sha256:091e576b60136a5b8400dcc795b2239eea41165d3279b52d6de41969e317a8e6"
+        },
+        "shift": {
+          "facts": "sha256:32f27eb30e1efa2cb3fd867a1448ff874c9a8f03f063b8afd12098d1ed189762",
+          "input": "sha256:2a5d9248f2289f48eab5914c4e7b72be7372a8e88baafd969adacfea74621760",
+          "status": "accepted",
+          "trace": "sha256:ac8b90583e8337e2ecfc92561267d49d09d88578f1ce63024dbd49f78bd339c8"
+        },
+        "tiny": {
+          "input": "sha256:9e91bc4edb80821e85127ba646c6c28b03975b9737a5d332a0b52d2471682d85",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:2d1407d97450dfa3aae0141284df0fde15488477e2b9b3276cfc93254f421f90",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "d161e1a050a200ab46d35-envelope": {
+      "contract": "sha256:3e9658cab689ffc31212d39e06907022b86c62454ce1d610f19e3a50056da7e1",
+      "probes": {
+        "change": {
+          "facts": "sha256:b03ceb5ec3b26dc00df8b8ec8c5c1dc852ac014cf9f58f36062fa710f8fa9d06",
+          "input": "sha256:b1e404fe1f3509eabd968288cad475431e8fb28bf4a7c07bbae74d91c2af0cd7",
+          "status": "accepted",
+          "trace": "sha256:9e26204472fb1f6b13448e27b9868b83d401309160ee0b43d292a9817939f601"
+        },
+        "conflict": {
+          "input": "sha256:889f05b1e603a2816e419df369d8846b044b389eb7da09483e7f1fa0f0115786",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:4938d465f1cacf8f9fe67e2bc5ae17d09c53e0b03e69578cf5ad05772d9709d7",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:910fecb77310c56f04c31ffdfea414c3a2e68a53807bdfd25a1e49c9b88eeeac",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:3a27467e0d58ec6bfd717f4804afd56d385973f86b65ced24a9e7ea120f6cc15",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:5d9ee74286af2a1ae6ccac547534805c4c24274b752f2cc5da706615dcd885fd",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:0ba7fd2ab8acb45a7ae6987ba882ce0e47d3c498be52b7fddca9f7af27625c81",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:47d12cd24b531e4b7162c463d62b73d8892c4648a8067e0a2b8804d6be5c4020",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:d9ae1b0851a04cf93534f0536f01438c9c6e73a7bda67f6a83f4c82bf898e566",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:7427da02cfcb02cebedff427a047ffba91a9520788d659c2fa79c2c7cecf7db9",
+          "input": "sha256:c353750dc53681e043cc3903b3d60400b6b384a63c5712962980f0b6c06beb54",
+          "status": "accepted",
+          "trace": "sha256:c2c6d90a2abe1c4c972efd7bb26542c105a9bef2f76ff38ea9f079caa49bb5c7"
+        },
+        "plain": {
+          "facts": "sha256:7427da02cfcb02cebedff427a047ffba91a9520788d659c2fa79c2c7cecf7db9",
+          "input": "sha256:cd3e8915affbd8f6615892d28d4970e298a0380544e629f46cd1b51e37cef738",
+          "status": "accepted",
+          "trace": "sha256:d2556e200429b97953367e67e7a606e8ffd3048f3fea350639da17edb78c3db9"
+        },
+        "repeated": {
+          "input": "sha256:31b16052e95b4d426cff0b6022592cd46cc55c16e1c6231819b33184e1d2ff57",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:b86ebd0ed7e5bceabca46323fa39bc6e037616e2acec3a5823a9e90274ad41f6",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:7427da02cfcb02cebedff427a047ffba91a9520788d659c2fa79c2c7cecf7db9",
+          "input": "sha256:204d0c02d8a3b0e42574a12ee7f0ca4f049c78829826c6c4d7a02fa2a614f877",
+          "status": "accepted",
+          "trace": "sha256:f5966c174d278cebd82fec91f3de0c8e147e37dc03f166f836a529e8a1916afd"
+        },
+        "shift": {
+          "facts": "sha256:7427da02cfcb02cebedff427a047ffba91a9520788d659c2fa79c2c7cecf7db9",
+          "input": "sha256:9ed7bd767dda509a1bbf3956b19167726e42361d8b0a2a475b207e7552cb01e7",
+          "status": "accepted",
+          "trace": "sha256:2e8492a0722b75572e42eb7477e82771ea39537f6fcacd298b28098c21599dd0"
+        },
+        "tiny": {
+          "input": "sha256:736579303301c32478ceb63e3c887d0bb31b1db4a664c6d1debda7bc532ca5cf",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:1ce16d4a53bf13d5c7546ba4b49918e05f93428b175ee5039379cc5eb4814fe7",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "d1c50a6645a3a6cb86c27-envelope": {
+      "contract": "sha256:dadcb286b9c8fd8bcc55d68905e4991859b6557367e9c00d8f934b70105b33d4",
+      "probes": {
+        "change": {
+          "facts": "sha256:57ec457435e6084d5de37bdc436e3be83cd6caf82a3d641469f9f30856cae9b3",
+          "input": "sha256:e05f7d208a35a498846ce6e6a033badc099380d28e9819cb3e354ce6336d461d",
+          "status": "accepted",
+          "trace": "sha256:3a449220ec38ded889116ca06d81bbdaff1f2949ded6014d2c932c131e6a3610"
+        },
+        "conflict": {
+          "input": "sha256:60ff58dda060d3d98ea35afc8047f6c0f199094dd735d72c47926c8f4937b338",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:2c2c03c38154a2f5319dc7735a1022e2b9f46cf32a3901e4783ea99aa611daaa",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:c33b82af6ed9c0901026636cd9c68a17b75ceec44934bfc5177a828fbd3da9f1",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:be37c9f58b736f6a4682b3da8cbd46eed454c6c93a19619162a5282895474d64",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:62350c19044f9d442a147075c9b58d1a470deceda25b5d07bcd458e1deca4f73",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:148059820fe03b7a935f356ce6fee22a5da87314d4638d6f5c329023d8289a62",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:ae14e713a1f999936c0436977262078f844a2a914f14a36b482af3bc9737c3f9",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:0294413491394574aa4357d25703f68d1a13f833b8ece7f99f5e656d10b5e2ed",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:6ab710bb86605b35b5d370ee5a3104b3e4a42226e034cb20edd27ad0986a0ddd",
+          "input": "sha256:6a3f14e1e71c70f03ee7d138f8bf40a7a388deff85e358ff5f2be55a4235cd3c",
+          "status": "accepted",
+          "trace": "sha256:24adfc6609403c07a4feba292484de9cf9803dc7180b8496f422c20259c6b751"
+        },
+        "plain": {
+          "facts": "sha256:6ab710bb86605b35b5d370ee5a3104b3e4a42226e034cb20edd27ad0986a0ddd",
+          "input": "sha256:e24692f35140f1ff235893da73fcbee788c10c98d5aae69215f55fe85582f9e6",
+          "status": "accepted",
+          "trace": "sha256:ea896dbd2a71c5ca9641ed809dcc9b241a7c270bdfd28b72abd38e794558b138"
+        },
+        "repeated": {
+          "input": "sha256:d0426a5cd808d7eb7648758b9f3ba9e57e02d42b147e66c75a996ee27a4b6966",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:5f1e5d519721798dda86b4837b9af69c384090d8245257f3611bc474d3f91285",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:6ab710bb86605b35b5d370ee5a3104b3e4a42226e034cb20edd27ad0986a0ddd",
+          "input": "sha256:4ff669658803379189fd6f3bf361bcf2909e5001c524e3310135569d2d25df9a",
+          "status": "accepted",
+          "trace": "sha256:3edc4a5765cbab9615e4c3397cba51b3e6cf439b6c15c3f4db90df9e34fd2da2"
+        },
+        "shift": {
+          "facts": "sha256:6ab710bb86605b35b5d370ee5a3104b3e4a42226e034cb20edd27ad0986a0ddd",
+          "input": "sha256:a487818a686c47563425902e0827a40c99ac1d32fda825e1259ce57cae95d73c",
+          "status": "accepted",
+          "trace": "sha256:7d4391aff4070f9f24ada497ed8ff73a2ecaa26eb419c98bd9f1eb5210daf0a0"
+        },
+        "tiny": {
+          "input": "sha256:6d3bca7977f6e7cc40f06166f3de2bd44c37ebf4ee3400e9fc9ac303d87a1f06",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:8bab239c86a97278fd54b02507eae6704caf8ddf65d00253515fab313210b6fe",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "d23402456f29a92ef6ccf-envelope": {
+      "contract": "sha256:0161e822a8e55881ab3a7eb5ef57528b02b9f645ef038a73303d591b22baa93d",
+      "probes": {
+        "change": {
+          "facts": "sha256:91d5a3db336644e20731a332bc5962f4de74e05ac8313087bf003cdeaaf84826",
+          "input": "sha256:2d082ee7425165be94b166a11e8a16900da60891ee670f70d95f234e341f2e18",
+          "status": "accepted",
+          "trace": "sha256:e04073266c686f54a28ffddb61b619b5fb047f80410d974ad1be45a3618376d6"
+        },
+        "conflict": {
+          "input": "sha256:c230c6b7455789b039ef96411e1b509f38d10d982263b3c6c3a97da94e60688b",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:baa1bf51d142346d3ea7f4fe9f05a130a3ccf2ff263b7e201582f68642fa72b2",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:7e6fe986bb17e1e470e5552ba3137f0cf1a54ae68cd39f6aa4dfd253a7918e48",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:02359392b0b81d13ff71ae07fe7b51a5a6f5a22258d1fdfdf6d48060b91eb21e",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:32b169bb06e6ccb7080afeb6834935df8cb23e3e7a6ac90d63e72ddcabf26c61",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:4c16bacd61864b93c45baf5758eca2866609f9bcfa9836b347a25bce02448d4b",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:dc9a6391fef0d94ef27f03de834a326f65277fabae3cb2493fa97fb072c36d98",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:07039691f8252396d92e8aa9b97dc2f233be4ef979494a9cb87387def763c689",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:4eae938fef3543c54d03cd22f6c71d5f7c3ba0bd0b3f1ef368173602c7a8ddf2",
+          "input": "sha256:163c060587e41e95f657b74ad9c020f954236032774cb8aaa03bfb51a4b5f32d",
+          "status": "accepted",
+          "trace": "sha256:ab71dc16ff2ddbb54fe2aed940c53c5299df7f6419e49c1727a0352c2d16ecf0"
+        },
+        "plain": {
+          "facts": "sha256:4eae938fef3543c54d03cd22f6c71d5f7c3ba0bd0b3f1ef368173602c7a8ddf2",
+          "input": "sha256:d8d34ecf153da5946d1c2109d332ab3e0fe5207a37d8b792205599b1a22041f9",
+          "status": "accepted",
+          "trace": "sha256:8c66abd6039d888066c0845c809a4e5aa2fcbad35c87aa1e1a9822cdf7e85cb5"
+        },
+        "repeated": {
+          "input": "sha256:b48140456c32387ba91566b04888e4fc7dd3bab3173d015ac89fecb1fccc8532",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:528022a76595aa054236223f0896d2674b9c78d30adcaf63900312afe84c88d4",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:4eae938fef3543c54d03cd22f6c71d5f7c3ba0bd0b3f1ef368173602c7a8ddf2",
+          "input": "sha256:512e5d5ab24452cb1255c23360c9105d415eb9bb063198f1127b3529486484bc",
+          "status": "accepted",
+          "trace": "sha256:ee0d643b6fa5ef2b7bb5890c363df8af93b8b437528e66ca3f8f716bceaa331b"
+        },
+        "shift": {
+          "facts": "sha256:4eae938fef3543c54d03cd22f6c71d5f7c3ba0bd0b3f1ef368173602c7a8ddf2",
+          "input": "sha256:e0b91a87f79876f7c748acd6d64e5fda99f85203dd7e66938765226842717703",
+          "status": "accepted",
+          "trace": "sha256:1e162c5f11498876bed13872d843b215407ac9ae40145419453e2f4f462fff77"
+        },
+        "tiny": {
+          "input": "sha256:3c485971411188da22fa0f2d9481a1cd8d5b463196dc2b54d8d17e1d481644ae",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:982b07e800753eb885c91b12a8bf9815d3c04416b7a0f910a549084d97cf6a04",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "d4128047b71fa4c92f558-envelope": {
+      "contract": "sha256:ca6606c60469569715b45e7b301bba473909987e55986606390e39c31ecf26c5",
+      "probes": {
+        "change": {
+          "facts": "sha256:3c4cfdde056a950c3d874145f9aee8c7770ef5d3ff21ec897e75ba8fdcb98bbe",
+          "input": "sha256:70afd58f03929b2fbb80a4551e8850ba0b9bf558eae94ee43a44b53b94d33f87",
+          "status": "accepted",
+          "trace": "sha256:8faca151fcfe85b5e7168b60dc837a675674dbc02affa619530b257c634fe091"
+        },
+        "conflict": {
+          "input": "sha256:12425b61f0aad09a4737c653cec9a3822b2f3914c04eaa8742cd29d12e2e2ce6",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:128e896a8b4c665c394bc01c5492de75df0bc0a2e480e6fa3f98f57a7494dac1",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:d15e0201b18878843baeb5004ac4adce815a3ab9bcbf8b84bf9365633716a1f6",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:65535977bbbc9a51c82c7303365c49c4b9ee094d3d1d1152685edc989f947111",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:a54f033e3eb7309bec97f23723b8dcc1c1dcf59f4fb6b6744756d1e7e27c8d6f",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:040b4040e425864db03638edf541586ea3a9ce38c79f6f179a4a1a71c4feae98",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:efb5d6de422ed53a3d04af9dbddf84fde5cce7a9c357851f1abe2abd869f6312",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:fba0599bc40c1af9c0c165beed637aacfdb6ad5721817b70e7a4a72e9806a7a5",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:72c46517fd8f46df9641f804c5f4fabda9fd06813725e21c95780a187ba22833",
+          "input": "sha256:62a1f30d72a1b77f04f0447a265376105aa7a29dcc3d4721bafabff40087ba39",
+          "status": "accepted",
+          "trace": "sha256:f1254a6ed007897508915025d360ab151080c91dc381e2584484b089c00c3277"
+        },
+        "plain": {
+          "facts": "sha256:72c46517fd8f46df9641f804c5f4fabda9fd06813725e21c95780a187ba22833",
+          "input": "sha256:95b18d11a22f742d89d201c31466522714353da1eeac3b73a8cc97da9dde28ae",
+          "status": "accepted",
+          "trace": "sha256:2536b66604ba2faddfa639f08f1cad0e6a8c759a4c5a65d52a1146fb813092c8"
+        },
+        "repeated": {
+          "input": "sha256:e1e4e0785ffb17c9330fd62bc4d1c86601837ae299d1175975e6c289dece552e",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:25cae3d893b08894b7b39fa5a95607e107cb50a2dd35df5784b6501691684338",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:72c46517fd8f46df9641f804c5f4fabda9fd06813725e21c95780a187ba22833",
+          "input": "sha256:bb9ceeece2503dbd8e3be7b2d1266d29870e96b4f59956eadc853d136c19d4b1",
+          "status": "accepted",
+          "trace": "sha256:0c0b7f51a2e65e0c74d128dfbdb3209dd308b14f81a6039bcc5705280c39edd6"
+        },
+        "shift": {
+          "facts": "sha256:72c46517fd8f46df9641f804c5f4fabda9fd06813725e21c95780a187ba22833",
+          "input": "sha256:15dd9eab556fdba0843cd947c35e4a6bc709771b3b216997ca5cca279436b86e",
+          "status": "accepted",
+          "trace": "sha256:174b51c8d7bf63c3be1af21d9984d156947244ed9fabbe6877300c73d9787b1b"
+        },
+        "tiny": {
+          "input": "sha256:b456c09c9409eea6fdc6f729f8d31605cba6225842c1f889bc20577eb7def2af",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:4c1d7bc0b59133117b3fb879dedd41443deb41ea1a095441f582295c1b5acf79",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "d8062504fea72b0106262-envelope": {
+      "contract": "sha256:9b3b8e48d59e615b2e84ed776d6a10e803f6689e5d1635ebf23ff3d7249c109c",
+      "probes": {
+        "change": {
+          "facts": "sha256:f1b75f94ccf965d3adab55d749e70cb24d11041d3bbd109016872fa1f2401e7c",
+          "input": "sha256:0a7af7692022372116b4a8908e400d2e297913efec204e8425db545aa0f8b6b3",
+          "status": "accepted",
+          "trace": "sha256:8c2d36dcf93bbf625a62a6de3c10e415b2a76b0d9a334d055aad18a5cea5a786"
+        },
+        "conflict": {
+          "input": "sha256:fbf1a2fad335672896f07f4c5f217c96018d887af675d8c4a88c3130c34e0c0c",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:7a165e6637b4ab634b4de8c8049ca31d8aecfdf0a0f642b82d1e72497bc2d58f",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:7f9a1570074787806d356325e89c0b0428942dfb02e87d29341e46740288e373",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:8f2246eda9e30d43d849fdec3c836a290be6f8f49410b8d47900d13669aaadd7",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:556427e1dff94a130da950e3f299e26b6e53d0b9789cd8eaf028f6b814efc6ac",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:161526e773b028ec29a49687dc8aef28b5ff8e3b5f8b6b18962e518fb49e2728",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:cef64bb475befae9a9ae3fb552ba3a4da5fac0f8a4a392d18d0600af6f023d23",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:e8bf1bfcdd814f4219a6143abea73e9e63cfb04ee84c53ed95dd1a0f97234f27",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:76141c6b65141d287dda5cf30c4e2cadc5c023127a94bc25bf828cdef0af1c96",
+          "input": "sha256:22d37ad53fa8d91e3d3ed9eb15c4a0c8405b940071c1e6a0297cfc09c112ceba",
+          "status": "accepted",
+          "trace": "sha256:161f24832b6fbdcc686e84db7215de9075b8b8392dbc490209f50990af4f0c9c"
+        },
+        "plain": {
+          "facts": "sha256:76141c6b65141d287dda5cf30c4e2cadc5c023127a94bc25bf828cdef0af1c96",
+          "input": "sha256:6fa6d3592b4393f38272d8507618e5d53541aa15b24ce20c3f8a6bc171677080",
+          "status": "accepted",
+          "trace": "sha256:27e1a6b272554ef6a34fcb3029f883141bb890098114e8e2f4006f0347b46884"
+        },
+        "repeated": {
+          "input": "sha256:9e82177a5c9893dd8e77f35d68fe74ca051925bff9deac410f769661b94dd01c",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:d282aee6c50098d739159dcf198647e509bfab1651548d1bdcebdb0120333709",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:76141c6b65141d287dda5cf30c4e2cadc5c023127a94bc25bf828cdef0af1c96",
+          "input": "sha256:c4f90607b17999638b06034c3af1fcc9306370bb17f1da02597f9c89f3ebdacd",
+          "status": "accepted",
+          "trace": "sha256:da6e7226854740e3584b6147878dc00017932460642b9f5dce38758fd4c1c157"
+        },
+        "shift": {
+          "facts": "sha256:76141c6b65141d287dda5cf30c4e2cadc5c023127a94bc25bf828cdef0af1c96",
+          "input": "sha256:6b19d10b81a6ce9845c43059992327134e95f7b4aaf7bd2c8203a820f749be48",
+          "status": "accepted",
+          "trace": "sha256:7ee8e1b48188beee233e29be8c5babe15340628d930eab77365a237612acd9b8"
+        },
+        "tiny": {
+          "input": "sha256:50098916df30c0acf7c0a9c6782fe916a63ecc815e03dccdbf84478926b5ff41",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:fa12efc0b4c708fa0c8ac94dc11c91fbd9fdc299303ecaf397f6285e682cb096",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "d819497a0b566689d5fd0-envelope": {
+      "contract": "sha256:40bc0f59e1af05752454189032536f838add6425bc1aa5ed05bdb64e1ce81f28",
+      "probes": {
+        "change": {
+          "facts": "sha256:3e90ba41610418cc5aa10345a0f31a4a093f18492f1db9ccc75691a2dca85bca",
+          "input": "sha256:19e5a917afea98581239f67e0495b53292e4bd0e0d0d6741aa2e25931d8a9f59",
+          "status": "accepted",
+          "trace": "sha256:217a6ec36215e8b01525c829b61f1d25f957a43bcb5b7e382225708840e80080"
+        },
+        "conflict": {
+          "input": "sha256:dd7a7c60eb23677041da64d3e266d02f027347836c9e3466e64133765751af70",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:57611393de5f0fe9fc69158d16a87db5ec52c7f6956056094a1f50a805f23d12",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:a7396365c9174baf61e8e447cab0c130044a70c26eb81782400aedccb4a052c8",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:4d9a34c999bea4e2a0d7872a9357068e8a8e1dbd362d5bbd1c2c040806dba42f",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:da14a0cc14666f0616c63d3e9b578e822acecbcf2621469e4d6d95f08e8a9759",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:49a9ad15089e83a2fad108c90f2d6ed9b54d37f0ace41eea2e26fd40778f93dd",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:b4dd1f20f259333ddaa71537907c83421828021b51a0b81f7d53a607cd4e69ca",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:79df3b5dec34187c94d36b8a2669eb50c81dfc007e0208bc582f46fde00ee704",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:8d7732a7fc4a5038d2a789b62bb26572b75ea463a9973640eb9765c633231d49",
+          "input": "sha256:ac05d991172a9e4120c7bd813a2f22402f2015358a6807724ad7e68c8bf57292",
+          "status": "accepted",
+          "trace": "sha256:ae4d25af42c65b470e71f68853732f274edabf974602dce55c14d498527516de"
+        },
+        "plain": {
+          "facts": "sha256:8d7732a7fc4a5038d2a789b62bb26572b75ea463a9973640eb9765c633231d49",
+          "input": "sha256:93ff0e15d1f1d1de9dc586b5cef322443cd25acfb08801fc41dc058a7b6b1528",
+          "status": "accepted",
+          "trace": "sha256:96752b864bf52f56b24f0f2478fa2d6117c70020534ef7d8fd0798e2d1858946"
+        },
+        "repeated": {
+          "input": "sha256:59b1ad0c149900a38ab506bf0a6a2741a8a80e56c6f3caea0765bd41d1459429",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:8e557a76f368bcbdfcf012e2b5240f3cfb0b971c4eee6449776932d654354e49",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:8d7732a7fc4a5038d2a789b62bb26572b75ea463a9973640eb9765c633231d49",
+          "input": "sha256:6f9ad6f8dc844f9cffd9e1cd696e24d01ac0f00af39e4d8f4d784406c31fe1a5",
+          "status": "accepted",
+          "trace": "sha256:7fdeed644f574a1095c59c50f7360550445e078d084ec386e90606178f526863"
+        },
+        "shift": {
+          "facts": "sha256:8d7732a7fc4a5038d2a789b62bb26572b75ea463a9973640eb9765c633231d49",
+          "input": "sha256:04586f0204994bc4d7221cfe7738810b678c7ed1fd6e409d246955253bca2ffb",
+          "status": "accepted",
+          "trace": "sha256:1a69696930753aac6671ed0cd6fc679c9626240a0414b2623acb7e12ab9b0886"
+        },
+        "tiny": {
+          "input": "sha256:d89317482cb8462dde3b0e1c293f521fc7576e8b947dded3ec7308d96380e325",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:ddb9d82d7b33f151e3ec553f4fbe463c85febb5a9a050e02ae32e02a774ffec7",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "d97fc2bdf20a88ae597c0-envelope": {
+      "contract": "sha256:439ad47851f53e3bf8d23e171498ccbe5016f7cd2d9b6a4c22c5eab5e3c710d5",
+      "probes": {
+        "change": {
+          "facts": "sha256:63b66988965db3f04d4f7ea98ebbc7cc48f92c72bf31be9d2c575e5eeb46ebea",
+          "input": "sha256:e157fc469dc54ee891f81a29405b9159191b51ca6bb61093aca5f2424eb2b88d",
+          "status": "accepted",
+          "trace": "sha256:8003be45be51bb0580605b3ffeb0bd07f6526e77ae3bf4f525d772878c0b7d9a"
+        },
+        "conflict": {
+          "input": "sha256:37e63d6d382efd9206c7ece475fa41a343239001ef43db19f1647a9cb3921558",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:f0f132cd5db9262eaff3216fd0989b63ab3a7a39c74d937fbe752acb9d8866cc",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:1e2a5a90db8666a9868368d1d4205259af17b8ecc05adb5ac186f0fe92332394",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:2b377773523aa3ea301c79165ba93f993dcd850db477237b9968522ce8f9cbae",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:831078f421d49c9fa7dc7c8a96a931f36bf1e6b1e714fe123673c6a7d37f9cc0",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:a4a13a7ffa15f7b9da22b2747242e99ed305b2c5fa81270baa9bb669a142d1ba",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:a2e2b56f2beef44501c171d62a069009e7fdce14d611a98214815ed54601f0d3",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:6ed80b99f5bea3f6c164d1a94b7b06048f36be491ae40445928bdfe5c428147e",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:87e66c1289848f0c384cc19b73f725c1955206f2903abe994546158e0733af06",
+          "input": "sha256:1e703731055b7d34af1186470d8a4de90112d025f12f4bfb467a2cd50c5badf5",
+          "status": "accepted",
+          "trace": "sha256:b99d1738961b3306a6672de2924b7f4e25f6dd4e80fb61b59e1a7776495c94a4"
+        },
+        "plain": {
+          "facts": "sha256:87e66c1289848f0c384cc19b73f725c1955206f2903abe994546158e0733af06",
+          "input": "sha256:aff8933a49aa577b1a05fab4561aa42841233ce9ececcf1d43c8ba5ab96891d6",
+          "status": "accepted",
+          "trace": "sha256:c0068375e66f95ab707f8e97324581a9ece7ff38e7400b23318263c3c848afef"
+        },
+        "repeated": {
+          "input": "sha256:4cdfc710ccebfeb15291643960c035fc1541d89cd6aed24e20e1a59ff728814d",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:5152fcd3d4b4b292f9cc482532b90e394b193690fb40e94c92f8d74d108768d3",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:87e66c1289848f0c384cc19b73f725c1955206f2903abe994546158e0733af06",
+          "input": "sha256:3afb4d56d7f10932e0009a353045182467debbbbd6483e9fa340c4ca7a18d6f2",
+          "status": "accepted",
+          "trace": "sha256:35586b019e7e81d6d71ebcad74e096306b4c7b6dd303127389e685204912eb4b"
+        },
+        "shift": {
+          "facts": "sha256:87e66c1289848f0c384cc19b73f725c1955206f2903abe994546158e0733af06",
+          "input": "sha256:a0f974d2e1fe3a2436b1ac9221e6b2e1dbc1637ede7c58597ce81dde407e46da",
+          "status": "accepted",
+          "trace": "sha256:0081c21683384ccbf0d71dd06226c62dd41e3eeda01ee3dfb9bd4da9e4214f91"
+        },
+        "tiny": {
+          "input": "sha256:b930be82313b0263227793030d33d43d5abeee5ffab6cd975ef342485bc010a1",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:dfef822a272af4a5b0847abd10108fbd4a553b20ac3e7b73a351ca72d8fe8a4a",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "da8e44f77fe954a812527-envelope": {
+      "contract": "sha256:8fd71f1f8623c7994b6d2159d95b73fc4362bcae1afab4531a546bef5fe32f69",
+      "probes": {
+        "change": {
+          "facts": "sha256:e20d833173aee4bd886a711f640576d82e365cc6081bee4bd433377cfbe6b66f",
+          "input": "sha256:bef498e00fad65f8856016c53e063b61394461ff2a8daca9d880437c8ab190d4",
+          "status": "accepted",
+          "trace": "sha256:1eb86e2f6e8b3cafdbb5ff7c9a14de132d66629d9b90f759664def0860b89a64"
+        },
+        "conflict": {
+          "input": "sha256:0471751fc729d99d3fb1d0602621087ab9d780ca9d0fe1c0184bb9381c5a8b47",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:fea95157c629210c5b47fd2844234f1d97dc07d412432970645d5b0df0ead1be",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:51981d09a720206d7891560b6be2792c61d885a0406e98134265c34ae0a2bdc6",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:f08acc01a219f79f98dd3f2492a325bafc5879fc811de3b2709406224c4a29bd",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:50a807cfa41fdc9b8beac1b8a03af19356c4abab5c68fa829999fb2b28f33e53",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:947732cff5ff9cc62380059e743606323eeb6a9c859fb2d32f70b6ebe30abf66",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:b2cf3e284d7f3532dca21a6fb3cd8d135f3296c1dea65208ecdef5bb9597ee47",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:e95dc00ee67af018b9e24f4360519ffbbb591d5c41ce498db1940e7f08d06df5",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:adb661a68f240f00174a8f04db8ea232aa1d2fc02e4923f277552a25d93cbcce",
+          "input": "sha256:c7e994eb9772ca2a63b94bb02959afd30e77077bfb94cc4ba0f5c8e21794a5b3",
+          "status": "accepted",
+          "trace": "sha256:98d01168b7b6992a1e9f133901cd95f8efffd3d5b67fe60ebd2d37656fbe4743"
+        },
+        "plain": {
+          "facts": "sha256:adb661a68f240f00174a8f04db8ea232aa1d2fc02e4923f277552a25d93cbcce",
+          "input": "sha256:4caa7dfd11620c01b107b53c7e30fffb3d34dc12521e5268818287c575f2cef5",
+          "status": "accepted",
+          "trace": "sha256:2f1016d1def38a95b19b673026c98a7bb2c08f1d74aab54af1ef1cf0694cf9c2"
+        },
+        "repeated": {
+          "input": "sha256:844957573b7633a8a84ce8cbf549703c1600036bf81524a877cd4911c09c5198",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:b047502a19a21754527f8b7db34588be96d8312bf94457239cc2839152296f09",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:adb661a68f240f00174a8f04db8ea232aa1d2fc02e4923f277552a25d93cbcce",
+          "input": "sha256:07b00006554d7b7762204f5aaf10dcce67963f1101926571c8956648b6d307b7",
+          "status": "accepted",
+          "trace": "sha256:d6a2226400608649d9e61e84e88d3f3dff981fa670918a4af809093504199f63"
+        },
+        "shift": {
+          "facts": "sha256:adb661a68f240f00174a8f04db8ea232aa1d2fc02e4923f277552a25d93cbcce",
+          "input": "sha256:abad104dc0263f60f9c5a5a4c4d98bd9b4ad134137423c11931ca18a73899176",
+          "status": "accepted",
+          "trace": "sha256:e49259446c10b3311a33eaa8cbb01d46202fab6daa1170954868ba322047fce3"
+        },
+        "tiny": {
+          "input": "sha256:a76c62301585f48a11f2abf1f6c8a25b8c3af1a1493753428888c41177c7ac92",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:ebb878de0c9c29112814d3d316c18fed80a07414fa356ae53a9bb2c6a4766ba7",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "dbaa480118e701b1e49da-envelope": {
+      "contract": "sha256:5d598910d0e13635bf42cf46b42b0443fe76d7cf9e179a84a41617a6103b9654",
+      "probes": {
+        "change": {
+          "facts": "sha256:4def631d798d3bd2bd54091330b583eb954bd1eb0f66d6d24c209a7ba47f4184",
+          "input": "sha256:7bbbb55c3518a831f099a9f7b78a06de53404b58c251534002640c7f4f208920",
+          "status": "accepted",
+          "trace": "sha256:4116086ecbb55bbe500b3955dcd09dc1ea85d2e648233a2fc1aa8e09e308b07f"
+        },
+        "conflict": {
+          "input": "sha256:a6bcd02f18fb2f111d5e20d391c1f765150b3dbf940a06c5282a484440e68c42",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:d0d59f75bb1dfaf13df0bbc41fa840263927af243ab2e5097b121a1163848dca",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:d8f57be85acc9926ba969f224ea9755ab70a1a38aed7ffc5b71bba9eb53c008f",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:489836950fe918bbad47bd391da4dfb9109cc8e40162865bca8c546f89af984e",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:423973a95bbcf483e5495337496382397e7cac0582e0e779b6ed170abc1ad78c",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:5b12c48cc721e7863935d9b7f6f77df0cddf5c3419c6de290a8fde505afb994a",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:b12f3b44319c0d8421424df1d9c824ee07978bc566d33622a117c6d63a91a820",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:540c029609af0d1505790e6019d7bc903b1550b8b1a7738c4473acc168f601dd",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:95f47918cb825ae8dc60fc448bf98e17e9d3206ad3133038f5d2f4ff0b958390",
+          "input": "sha256:f1f14c09e0f39144ae6b72907b1b7d82e3c482324168049ea3f996a2add577d8",
+          "status": "accepted",
+          "trace": "sha256:77ecd56ed3e4581e73717cc68c2bee40c9b2c7bc3be3fa11908b61d7d93672e6"
+        },
+        "plain": {
+          "facts": "sha256:95f47918cb825ae8dc60fc448bf98e17e9d3206ad3133038f5d2f4ff0b958390",
+          "input": "sha256:a7d68aa5a2139d72cf8c2eca0dc4d714fd5e24f28f70a655f12c4eef8aa8f2dc",
+          "status": "accepted",
+          "trace": "sha256:4d637b50991d1da926a9cd4c9cfd751f1775a79c87104ba778eef2e0b06ab46c"
+        },
+        "repeated": {
+          "input": "sha256:5eb929216d5328f0770f90e9a4fcf05fbe23562225568257bb9334e5d1bde627",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:d3031bd5d94f09dc65946bed826d3069c2d8ae87f713471595cf38d4d8ba0891",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:95f47918cb825ae8dc60fc448bf98e17e9d3206ad3133038f5d2f4ff0b958390",
+          "input": "sha256:f866e3c19219771752baf3a1455368f00841f22b5f61c9a9d5ba27c91fa0dbba",
+          "status": "accepted",
+          "trace": "sha256:17855fc12df8962847fbfc74debcd59fd0f4ac3710ac5d45edb879abfd47713f"
+        },
+        "shift": {
+          "facts": "sha256:95f47918cb825ae8dc60fc448bf98e17e9d3206ad3133038f5d2f4ff0b958390",
+          "input": "sha256:fe4744ebd44b2ea6716cff8789ae30e485cfe3962da99fdd25a71e8137a1a033",
+          "status": "accepted",
+          "trace": "sha256:3972db2fd83e4f2ae1d955d4848d53492a68658d70ba194c40bab8e3f07a7666"
+        },
+        "tiny": {
+          "input": "sha256:6691aab08d5de0456017f52b858ec22d7eae615dde5509d670f83f1fffe16b49",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:188e73376165708720400c6899bf5b728fd7911ca63e62a1047feef8f54d55ec",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "dc28ebbae47c2d31cad22-envelope": {
+      "contract": "sha256:10ed09c4846d81afc8d27609c2e17857d77773ceb6df8193839e436b1d6004c2",
+      "probes": {
+        "change": {
+          "facts": "sha256:ba7fc2f23e9a4fa08a6d85941d858fc1a997fab1eaa3b5c556f5a7ffdcb4b48c",
+          "input": "sha256:d600f9fdfd7379a3a015882ed48ffd40e04f7846ee63f5f0060c54bbcd61f86d",
+          "status": "accepted",
+          "trace": "sha256:a5490df56a1a8b757df46f4e7ee77650b2693fec41f1d0fae2038c1722dbcdbd"
+        },
+        "conflict": {
+          "input": "sha256:aa9bf5e055abdd852c7840d0c1d462115f66b794595ea13319d63aec61b54d57",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:0331a3b05e949441c4d387c7ccf5f8887a61cbc6ef372b3cb7a685729f6b2d4e",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:08bca112196656a0d5b1a522de473433cce9a75ccb4050e67381840cb821f86d",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:eb16fe0aeabe0b21ccd9d601f04e2ff5fe240a927e690478fde213c70692ea29",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:826aea49c4084cc08a35574c75997ffc69df3655722373004c1a13327441ff15",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:d793b8df3fa3a5cce2ab5dc5573e018757cb95b481bb44820bfa8f9d97822c07",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:625289421a912bf7d1e047ad655ca255ed3f33d463490a72354ac78780b096ba",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:2f4624b653e58d439ea4f98be0828e6c06aa24a751f9b98189f7386a4ab73276",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:3c4466f818fa4e0fc34123ef9e456048aecd8c5ac086eec58048731d3406d816",
+          "input": "sha256:176a7d79756ba187c1255237ff4a82adcca3ef62150cc80670076c357e220cdd",
+          "status": "accepted",
+          "trace": "sha256:712d297f89269486dba6f231ad884c67c95e748c9d5088818e9409f00346ba37"
+        },
+        "plain": {
+          "facts": "sha256:3c4466f818fa4e0fc34123ef9e456048aecd8c5ac086eec58048731d3406d816",
+          "input": "sha256:fba8e05a1073b2ead144f7a8282f74868e6666c15a9abd9673c64288d6edaca9",
+          "status": "accepted",
+          "trace": "sha256:841ce892fdbad7508423e00206e144deef44668b873fa0d1b87da60eb4ae9e07"
+        },
+        "repeated": {
+          "input": "sha256:407e5c4834447830c8e20a03ababc30c2475e4ca444372bb685db22974940947",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:b524c9f0c7d2f6922185a40317be0ac1a180fe43d9c4432228e3913cae213682",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:3c4466f818fa4e0fc34123ef9e456048aecd8c5ac086eec58048731d3406d816",
+          "input": "sha256:b81e991f45bee0c337e29afc3693829d062a06fe42b26e1862db1609c1710257",
+          "status": "accepted",
+          "trace": "sha256:da94d344b22cecefae36a2cb0055d48f43287cf803d4eac933d0c0ce2516767d"
+        },
+        "shift": {
+          "facts": "sha256:3c4466f818fa4e0fc34123ef9e456048aecd8c5ac086eec58048731d3406d816",
+          "input": "sha256:3df4065b982cc7b921c3c82f63e0ff219ab6a70774f937c55103c319a5cacf10",
+          "status": "accepted",
+          "trace": "sha256:c840ad12efa2a9514041b2b00659f34c79f89c7198e8669d4a8501921b20cfef"
+        },
+        "tiny": {
+          "input": "sha256:f0caf3c70e6aa0d322ad7dc983f852e1b3d4ddb903ee6f6debbf054e103d0457",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:c25dfac4e5c209a204f4217b9a070557e2c81ce73b59e3644eb7d476f122aac9",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "dcea5a2d83373c10a67ce-envelope": {
+      "contract": "sha256:eb60cbc8aa7a6e44bb7e419d5609aba73d6cedaec357ef5e319506ec8d3ac643",
+      "probes": {
+        "change": {
+          "facts": "sha256:f8519aa736cb293673a32e294f8219a316c0589b56ad2258da88eaf38a1cd6b3",
+          "input": "sha256:0e4886b5e7ed6f3c05d8263c93337eb989ebd70e2ad8937765c44455785a5f07",
+          "status": "accepted",
+          "trace": "sha256:6ca6a55d55287d284bf8ba81b67fe50edba718503c1d09bb1714e79b18257808"
+        },
+        "conflict": {
+          "input": "sha256:34f7fef8d7ef95d131991aa9ef58a205d99b624f465ffcccb88db9dc80138574",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:acf4fd3aaab1ab8bec5d9d9184900e9a951f5358fe6cacb3c06d87d92712cedf",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:6358e6fee443e8c948ab433597b4d5642ab2a13f0e4d60d55d32c478773187e3",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:ed4cd4a3f5b2925b8c3293a83563915a63003f275716324a7068b44429ffb6c9",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:fcc0187d1721cff8439e361abc348d90a79ebf045240833d7c40c517567152ba",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:960be60245152f79eb54d41f66e4b1016b5220afcfc4fed388d0f56f803bebae",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:0277bce14ac3844ea15aa089af857a4de8f11e445d7e88949b6b94c1bb46080b",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:29b8152e99795dc108fe5bf252316d07b200aa5e3f871e143d78e010f33e81c4",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:4b1b607c567ac1e0d7fed9d6017838cb4c38e2e64e117440c6868b994024addd",
+          "input": "sha256:d152c939efb07bba1d49e283dd6d899c4d59cb6059826c290a11d17eb51b8eca",
+          "status": "accepted",
+          "trace": "sha256:896a2bfb4f4f3aa57ec895c42fdc7431ffd3479ad2a02f09fe057d09d2b4a283"
+        },
+        "plain": {
+          "facts": "sha256:4b1b607c567ac1e0d7fed9d6017838cb4c38e2e64e117440c6868b994024addd",
+          "input": "sha256:5a3af3dc599d33647239bc048e27b7a3611f5b8e13d039d11f4474ee84facfbf",
+          "status": "accepted",
+          "trace": "sha256:ebb705185de4543801d76a55ba01bf484f173b003773b130ec7c90e6a0251295"
+        },
+        "repeated": {
+          "input": "sha256:015222283952ca54f24135aa621b13fe80256309cc05e619daa2893f88cfafb0",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:b404d07b500f903506d4d80a58694305e1cf87b2df35803c1dea6b7b6b74ab33",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:4b1b607c567ac1e0d7fed9d6017838cb4c38e2e64e117440c6868b994024addd",
+          "input": "sha256:1ad9260111ac1c06b9604407f841ef1999c398ea46ca7b6e75e26eef12b21249",
+          "status": "accepted",
+          "trace": "sha256:9cd71bf5260bfdd30a845620bc7b92985074a0d440c174751341fc08ee039bf7"
+        },
+        "shift": {
+          "facts": "sha256:4b1b607c567ac1e0d7fed9d6017838cb4c38e2e64e117440c6868b994024addd",
+          "input": "sha256:202d38edb78dd8fc4b18385d0576258cbaa01afe003f6746590ce6c3564f48d6",
+          "status": "accepted",
+          "trace": "sha256:ba4b9cf139b0890000b22358a6e93436825a20db348f97f49abb4f76326068a6"
+        },
+        "tiny": {
+          "input": "sha256:c78df3f5c2588fb6f61d6a05083b612abe729ec6edd7c567c197a30f0f9aad38",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:7c0fab6ef7651cc17f2b6af5d4c5b29c75e8f6c6cef9d6746d83640cf4ab14dc",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    },
+    "de0fc27003f03824359fb-envelope": {
+      "contract": "sha256:0bce79a932223a30933521fb7315debd6fb995c88148812337be6fc12782cbd9",
+      "probes": {
+        "change": {
+          "facts": "sha256:1bd3d679b2f974fdebdb35b7cc13d50ee141cc7980ec18182a91c334ec1f7379",
+          "input": "sha256:1aa8f957068ceae855d534a6a54909134c33c6275b6c389b82e557013b9317ce",
+          "status": "accepted",
+          "trace": "sha256:715400d7393f0419bffba641424f0429defc2be81dea35defbacda6546bd9103"
+        },
+        "conflict": {
+          "input": "sha256:24dae48d63df2143a256e04d8d70ff6271cf70d9d2c35788668c19037921069e",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "dimension": {
+          "input": "sha256:5dcf47cbab939c5319fb90d0b81cd9a344db264fc411515450cd92a26347f2bb",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "gap": {
+          "input": "sha256:d2e02a9b87226946469bc3354400cec7a5fe05386719dbd82729befa9507541b",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "invalid": {
+          "input": "sha256:8e867f5d31f5da255f74384179ec4ac5299734d1eba83f01697d7814d103c10f",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "jitter": {
+          "input": "sha256:743ce97616c469e074d7733ba6e0a0f856ac90ee76dd3cae6d7476dbd1853ae0",
+          "issue": "off_grid",
+          "status": "indeterminate"
+        },
+        "missing": {
+          "input": "sha256:c1a031b7c05fe734a0fcf7de1a0060eb4c3eaf2326d25f73b43e20f8f8e95df4",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "negative": {
+          "input": "sha256:31bbf48b2b9dc42463efd613d82b9a06121bde97d5ab1bfa2603911ce40c7faf",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "none": {
+          "input": "sha256:c3fe2b962a77cc25cae0f71b2a5d4f87713288cb7e3ec58bdd11376d2fd0eea2",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "order": {
+          "facts": "sha256:84583e4f4a6aad22f595af9bb173f65781dae5206d3fbc5b98c330a08dcdd269",
+          "input": "sha256:bb2121dc3f82ad566c0d8c8e586ae0d74517e5723757aea5a82674f0ce4d0740",
+          "status": "accepted",
+          "trace": "sha256:59e3f62553095ff9e531a5e169bad716dad44ae79fe81c56aa78abffb01a5416"
+        },
+        "plain": {
+          "facts": "sha256:84583e4f4a6aad22f595af9bb173f65781dae5206d3fbc5b98c330a08dcdd269",
+          "input": "sha256:b2d8cfe6071036428df2e8f8ce9a03d61c9f0853c81d4a0f0e8f8d299549d82c",
+          "status": "accepted",
+          "trace": "sha256:37577a7165189ad7dd350bf5aa8e332087c75e1992217d952abcf21313f726a6"
+        },
+        "repeated": {
+          "input": "sha256:f02f38b2a5efed4a2635f9e631917612492a27da0382fda857c5afd72477f616",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        },
+        "reverse": {
+          "input": "sha256:321111771b8cd1882ad40e9ba6f681485e8b2034ac1a181c619f1c5d5fc1dc83",
+          "issue": "time_reversal",
+          "status": "indeterminate"
+        },
+        "same": {
+          "facts": "sha256:84583e4f4a6aad22f595af9bb173f65781dae5206d3fbc5b98c330a08dcdd269",
+          "input": "sha256:d5f04ec7dc90ba746d0c6908a320dcf49563a04d5fdd9493f660224aa1bbe266",
+          "status": "accepted",
+          "trace": "sha256:c35c714c25b7410db2e46e63f5bb9151013f2cfc8a80b80a161419f96d265c10"
+        },
+        "shift": {
+          "facts": "sha256:84583e4f4a6aad22f595af9bb173f65781dae5206d3fbc5b98c330a08dcdd269",
+          "input": "sha256:470e2475f15fb6c9255072956647c4c1676cd5c17f95cb8f45219046361bf9f0",
+          "status": "accepted",
+          "trace": "sha256:ec309b8b0ec54a49af22fc302a13a857e55660b42636f9b35e6400692c716aca"
+        },
+        "tiny": {
+          "input": "sha256:e6ea650ef91467cddbfcaccce31c149321fb7eaef79baac5bb11c6cfc47620e6",
+          "issue": "explicit_power_meter",
+          "status": "indeterminate"
+        },
+        "zero": {
+          "input": "sha256:2e0f5ee93ffd712038cd06b301c920ba8d4ff1abbfb2f4752c5159faa5ff7d49",
+          "issue": "no_complete_positive_window",
+          "status": "indeterminate"
+        }
+      }
+    }
+  },
+  "format": "texsys.meter.probes/1",
+  "program": "sha256:958db499d61687809d65e31b18dff3328ba37bba0cdbe6e2ea097098ef86bffb",
+  "release": "sha256:725f587920b2b979a6029f02ca613cb88578a533b79292bf48450bcaabb9ea55",
+  "rounding": {
+    "input": "Time,Heat load [W]\n2020-01-01 00:00:00,100.0000000000000000000000000001\n2020-01-01 00:10:00,100.0000000000000000000000000001\n2020-01-01 00:20:00,100.0000000000000000000000000001\n2020-01-01 00:30:00,100.0000000000000000000000000001\n2020-01-01 00:40:00,100.0000000000000000000000000001\n2020-01-01 00:50:00,100.0000000000000000000000000001\n2020-01-01 01:00:00,100.0000000000000000000000000001\n2020-01-01 01:10:00,100.0000000000000000000000000001\n2020-01-01 01:20:00,100.0000000000000000000000000001\n2020-01-01 01:30:00,100.0000000000000000000000000001\n2020-01-01 01:40:00,100.0000000000000000000000000001\n2020-01-01 01:50:00,100.0000000000000000000000000001\n2020-01-01 02:00:00,100.0000000000000000000000000001\n2020-01-01 02:10:00,100.0000000000000000000000000001\n2020-01-01 02:20:00,100.0000000000000000000000000001\n2020-01-01 02:30:00,100.0000000000000000000000000001\n2020-01-01 02:40:00,100.0000000000000000000000000001\n2020-01-01 02:50:00,100.0000000000000000000000000001\n2020-01-01 03:00:00,100.0000000000000000000000000001\n2020-01-01 03:10:00,100.0000000000000000000000000001\n2020-01-01 03:20:00,100.0000000000000000000000000001\n2020-01-01 03:30:00,100.0000000000000000000000000001\n2020-01-01 03:40:00,100.0000000000000000000000000001\n2020-01-01 03:50:00,100.0000000000000000000000000001\n2020-01-01 04:00:00,100.0000000000000000000000000001\n2020-01-01 04:10:00,100.0000000000000000000000000001\n2020-01-01 04:20:00,100.0000000000000000000000000001\n2020-01-01 04:30:00,100.0000000000000000000000000001\n2020-01-01 04:40:00,100.0000000000000000000000000001\n2020-01-01 04:50:00,100.0000000000000000000000000001\n2020-01-01 05:00:00,100.0000000000000000000000000001\n2020-01-01 05:10:00,100.0000000000000000000000000001\n2020-01-01 05:20:00,100.0000000000000000000000000001\n2020-01-01 05:30:00,100.0000000000000000000000000001\n2020-01-01 05:40:00,100.0000000000000000000000000001\n2020-01-01 05:50:00,100.0000000000000000000000000001\n",
+    "outcomes": {
+      "corrected": {
+        "decision": {
+          "candidate": "sha256:e5da5fada19bc8aa17510e9d042c691cd202816a854c164a0c4522c4e29b5c59",
+          "checks": [
+            {
+              "actual": {
+                "begin_dJ": 216000,
+                "end_dJ": 432000,
+                "received_dJ": 216000,
+                "recovered_dJ": 0
+              },
+              "objects": [
+                0
+              ],
+              "required": {
+                "equal": true
+              },
+              "rule": "periodic",
+              "status": "fail"
+            },
+            {
+              "actual": {
+                "requested_w": 101,
+                "service_w": 100,
+                "storage_w": 1
+              },
+              "objects": [
+                0,
+                0
+              ],
+              "required": {
+                "limit_w": 0
+              },
+              "rule": "instantaneous",
+              "status": "fail"
+            },
+            {
+              "actual": {
+                "end_dJ": 432000,
+                "requested_w": 101,
+                "service_w": 100
+              },
+              "objects": [
+                0,
+                35
+              ],
+              "required": {
+                "limit_dJ": 0
+              },
+              "rule": "inventory",
+              "status": "fail"
+            }
+          ],
+          "contract": "sha256:c293e66c647bc43ebe4d8cc67c93fb4752ae3632f1cbfa26851ab1d6e798fcea",
+          "digest": "sha256:1cbc02d4c2048c733063ed707b78df26d3fa625dd92bcc9520c5f84b99f22e6d",
+          "format": "texsys.environment.score/1",
+          "issue": null,
+          "metrics": {},
+          "product_release": false,
+          "quality": null,
+          "reward": 0,
+          "status": "fail"
+        },
+        "facts": {
+          "kind": "incident_heat",
+          "scenarios": [
+            [
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101,
+              101
+            ]
+          ],
+          "step_s": 600
+        },
+        "quality": {
+          "bound": 798,
+          "certificate": "sha256:041597a60df21fa9cbf38b96f93a53fe855064ebdeb019846f8b87ba61343981",
+          "contract": "sha256:c293e66c647bc43ebe4d8cc67c93fb4752ae3632f1cbfa26851ab1d6e798fcea",
+          "decision": "sha256:1cbc02d4c2048c733063ed707b78df26d3fa625dd92bcc9520c5f84b99f22e6d",
+          "digest": "sha256:fcea1c09250195db6879daaf134dc6eea023cd50b30b11195f4767f1982f5fe7",
+          "exact_ratio": null,
+          "format": "texsys.efficiency/1",
+          "gap": null,
+          "quality_available": false,
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail",
+          "value": null
+        }
+      },
+      "previous": {
+        "decision": {
+          "candidate": "sha256:e5da5fada19bc8aa17510e9d042c691cd202816a854c164a0c4522c4e29b5c59",
+          "checks": [
+            {
+              "actual": {
+                "begin_dJ": 0,
+                "end_dJ": 0,
+                "received_dJ": 0,
+                "recovered_dJ": 0
+              },
+              "objects": [
+                0
+              ],
+              "required": {
+                "equal": true
+              },
+              "rule": "periodic",
+              "status": "pass"
+            },
+            {
+              "actual": {
+                "requested_w": 100,
+                "service_w": 100,
+                "storage_w": 0
+              },
+              "objects": [
+                0,
+                0
+              ],
+              "required": {
+                "limit_w": 0
+              },
+              "rule": "instantaneous",
+              "status": "pass"
+            },
+            {
+              "actual": {
+                "end_dJ": 0,
+                "requested_w": 100,
+                "service_w": 100
+              },
+              "objects": [
+                0,
+                0
+              ],
+              "required": {
+                "limit_dJ": 0
+              },
+              "rule": "inventory",
+              "status": "pass"
+            }
+          ],
+          "contract": "sha256:158f98dd3e2afd50d177a260591888458c04cd78bda0abad6302024374269c32",
+          "digest": "sha256:00690c9efdb4e5516bb34bfa5a0d5f19ac34cc3b18fbce5780e1fbc42eebf26f",
+          "format": "texsys.environment.score/1",
+          "issue": null,
+          "metrics": {
+            "index": 770
+          },
+          "product_release": false,
+          "quality": {
+            "direction": "min",
+            "metric": "index",
+            "unit": "study_cost",
+            "value": 770
+          },
+          "reward": 1,
+          "status": "pass"
+        },
+        "facts": {
+          "kind": "incident_heat",
+          "scenarios": [
+            [
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100,
+              100
+            ]
+          ],
+          "step_s": 600
+        },
+        "quality": {
+          "bound": 770,
+          "certificate": "sha256:757cc1e84b2f4b125230b795a6f94ab5816c26df870622586e670240b08acf86",
+          "contract": "sha256:158f98dd3e2afd50d177a260591888458c04cd78bda0abad6302024374269c32",
+          "decision": "sha256:00690c9efdb4e5516bb34bfa5a0d5f19ac34cc3b18fbce5780e1fbc42eebf26f",
+          "digest": "sha256:46f612cea951f620d4774b4e451c3c6bd1c323d69a73fbdd9c8c1ffd36cc70e3",
+          "exact_ratio": [
+            1,
+            1
+          ],
+          "format": "texsys.efficiency/1",
+          "gap": 0,
+          "quality_available": true,
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass",
+          "value": 770
+        }
+      }
+    },
+    "proposal": {
+      "plan": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "split": "dev"
+}

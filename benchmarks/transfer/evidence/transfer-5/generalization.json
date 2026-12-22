@@ -1,0 +1,267 @@
+{
+  "certificates": "sha256:2b5f66f13d62cd717517ba0635d9f831d3cbe8f93b5d380e0788aac9ed899999",
+  "classes": {
+    "all_feasible": 425,
+    "any_feasible": 427,
+    "no_feasible": 47
+  },
+  "evaluation": "sha256:bea0627e888a6fcb5279221b15359b9ddb768631eb2419796a75d5ba239e45bc",
+  "format": "texsys.transfer.generalization/1",
+  "groups": {
+    "experiment": {
+      "families": {
+        "diagnose": {
+          "at_bound": 4,
+          "feasible_within_10_percent": 4,
+          "median_bound_ratio": 0.777778,
+          "outcomes": {
+            "pass": 250
+          },
+          "total": 250
+        },
+        "fabric": {
+          "at_bound": 21,
+          "feasible_within_10_percent": 27,
+          "median_bound_ratio": 1.0,
+          "outcomes": {
+            "action_error": 2,
+            "fail": 5,
+            "indeterminate": 1,
+            "pass": 27
+          },
+          "total": 35
+        },
+        "fixture": {
+          "at_bound": 114,
+          "feasible_within_10_percent": 233,
+          "median_bound_ratio": 0.9375,
+          "outcomes": {
+            "action_error": 47,
+            "pass": 336
+          },
+          "total": 383
+        },
+        "thermal": {
+          "at_bound": 0,
+          "feasible_within_10_percent": 0,
+          "median_bound_ratio": 0.824176,
+          "outcomes": {
+            "fail": 9,
+            "pass": 1
+          },
+          "total": 10
+        },
+        "transfer": {
+          "at_bound": 1,
+          "feasible_within_10_percent": 1,
+          "median_bound_ratio": 1.0,
+          "outcomes": {
+            "fail": 6,
+            "pass": 1
+          },
+          "total": 7
+        }
+      },
+      "overall": {
+        "at_bound": 140,
+        "feasible_within_10_percent": 265,
+        "median_bound_ratio": 0.866667,
+        "outcomes": {
+          "action_error": 49,
+          "fail": 20,
+          "indeterminate": 1,
+          "pass": 615
+        },
+        "total": 685
+      }
+    },
+    "external": {
+      "families": {
+        "diagnose": {
+          "at_bound": 4,
+          "feasible_within_10_percent": 4,
+          "median_bound_ratio": 0.777778,
+          "outcomes": {
+            "pass": 233
+          },
+          "total": 233
+        },
+        "fabric": {
+          "at_bound": 20,
+          "feasible_within_10_percent": 22,
+          "median_bound_ratio": 1.0,
+          "outcomes": {
+            "fail": 5,
+            "pass": 22
+          },
+          "total": 27
+        },
+        "fixture": {
+          "at_bound": 106,
+          "feasible_within_10_percent": 223,
+          "median_bound_ratio": 0.9375,
+          "outcomes": {
+            "action_error": 44,
+            "pass": 320
+          },
+          "total": 364
+        },
+        "thermal": {
+          "at_bound": 0,
+          "feasible_within_10_percent": 0,
+          "median_bound_ratio": null,
+          "outcomes": {
+            "fail": 8
+          },
+          "total": 8
+        },
+        "transfer": {
+          "at_bound": 0,
+          "feasible_within_10_percent": 0,
+          "median_bound_ratio": null,
+          "outcomes": {
+            "fail": 1
+          },
+          "total": 1
+        }
+      },
+      "overall": {
+        "at_bound": 130,
+        "feasible_within_10_percent": 249,
+        "median_bound_ratio": 0.875,
+        "outcomes": {
+          "action_error": 44,
+          "fail": 14,
+          "pass": 575
+        },
+        "total": 633
+      }
+    },
+    "new_classes": {
+      "families": {
+        "diagnose": {
+          "at_bound": 1,
+          "feasible_within_10_percent": 1,
+          "median_bound_ratio": 0.777778,
+          "outcomes": {
+            "pass": 177
+          },
+          "total": 177
+        },
+        "fabric": {
+          "at_bound": 16,
+          "feasible_within_10_percent": 18,
+          "median_bound_ratio": 1.0,
+          "outcomes": {
+            "fail": 4,
+            "pass": 18
+          },
+          "total": 22
+        },
+        "fixture": {
+          "at_bound": 72,
+          "feasible_within_10_percent": 164,
+          "median_bound_ratio": 0.9375,
+          "outcomes": {
+            "action_error": 37,
+            "pass": 231
+          },
+          "total": 268
+        },
+        "thermal": {
+          "at_bound": 0,
+          "feasible_within_10_percent": 0,
+          "median_bound_ratio": null,
+          "outcomes": {
+            "fail": 7
+          },
+          "total": 7
+        }
+      },
+      "overall": {
+        "at_bound": 89,
+        "feasible_within_10_percent": 183,
+        "median_bound_ratio": 0.870833,
+        "outcomes": {
+          "action_error": 37,
+          "fail": 11,
+          "pass": 426
+        },
+        "total": 474
+      }
+    },
+    "same_class": {
+      "families": {
+        "diagnose": {
+          "at_bound": 0,
+          "feasible_within_10_percent": 0,
+          "median_bound_ratio": 0.673684,
+          "outcomes": {
+            "pass": 4
+          },
+          "total": 4
+        },
+        "fixture": {
+          "at_bound": 2,
+          "feasible_within_10_percent": 4,
+          "median_bound_ratio": 0.888889,
+          "outcomes": {
+            "action_error": 4,
+            "pass": 9
+          },
+          "total": 13
+        },
+        "transfer": {
+          "at_bound": 0,
+          "feasible_within_10_percent": 0,
+          "median_bound_ratio": null,
+          "outcomes": {
+            "fail": 1
+          },
+          "total": 1
+        }
+      },
+      "overall": {
+        "at_bound": 2,
+        "feasible_within_10_percent": 4,
+        "median_bound_ratio": 0.875,
+        "outcomes": {
+          "action_error": 4,
+          "fail": 1,
+          "pass": 13
+        },
+        "total": 18
+      }
+    }
+  },
+  "new_classes": 474,
+  "original_classes": 44,
+  "runner": "sha256:29e47552e2b87c97b73163ba6d400973079fc93dffd838ff43a6555b5ff97954",
+  "study": "sha256:5f1cf0ecdf3939758f29888df748f18c1a3c10cb5314fbbf79c255c7612debbf",
+  "variation": {
+    "Z064/fixture": [
+      [
+        "Y037/fixture",
+        "pass"
+      ],
+      [
+        "Z064/fixture",
+        "action_error"
+      ]
+    ],
+    "Z080/fixture": [
+      [
+        "Y182/fixture",
+        "action_error"
+      ],
+      [
+        "Z080/fixture",
+        "action_error"
+      ],
+      [
+        "Z091/fixture",
+        "pass"
+      ]
+    ]
+  }
+}

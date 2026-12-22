@@ -1,0 +1,308 @@
+{
+  "add_ms": {
+    "last": 107.4399,
+    "maximum": 17038.8405,
+    "median": 2500.5973,
+    "p90": 17038.8405,
+    "total": 46909.2228
+  },
+  "baseline": "sha256:e975762ec9571e3bf5df90d6d49e82d7917321db7c4b109a3e5faf5dc4947f50",
+  "bytes": 1034839988,
+  "cold_ms": 43076.13225,
+  "documents": 38,
+  "engine": "sha256:b9eddd0e452710e921140018595d56f3494fac136d98704e62a2feee4d7f312b",
+  "format": "texsys.production.measurement/1",
+  "human_time_s": null,
+  "kind": "meter",
+  "order": [
+    "esif",
+    "frontier",
+    "demonstrator",
+    "laboratory",
+    "tunnel",
+    "mp_system",
+    "legacy_room",
+    "former"
+  ],
+  "partition": "dev",
+  "product_gain": 0,
+  "program": "sha256:3f45e1f7cd9b28716d70668d0b18ab3457402dc9f157906214523eff6c163367",
+  "projections": 28,
+  "protocol": "sha256:25ea6e3ff0ed5483f3501e03308bf78a81ecce6a6d1daccc78e071172671e957",
+  "publish_ms": 2180.3396,
+  "release": {
+    "content": "sha256:4b6853b2117142d45d92a829b6cb5149922b20c97d625d10502fbff2d8a2efbb",
+    "counts": {
+      "classes": 21,
+      "decisions": {
+        "indeterminate": 22,
+        "pass": 16
+      },
+      "documents": 38,
+      "effective": 5,
+      "lots": 8,
+      "tasks": 28
+    },
+    "delivery": {
+      "classes": 21,
+      "content": "sha256:c5066b3e021400252606269fab6b49a186a68cb0ea28a4b24e019d7602cb69eb"
+    },
+    "harbor_ms": 957.0727,
+    "index": "sha256:fc5698ea53c954f1b7c8ffbe36eaecb24389c810a90797014f63069f9d3e7acd",
+    "initial_verify_ms": 562.9791,
+    "ms": 2179.8816
+  },
+  "start_ms": 7.9746,
+  "steps": {
+    "demonstrator": {
+      "compile_ms": 3988.21713,
+      "content": "sha256:ff34131c2d67d47e732eddbde6cf5b8dfb68508b01cf1c3df9e232afab7c8ff5",
+      "counts": {
+        "classes": 16,
+        "decisions": {
+          "indeterminate": 9,
+          "pass": 14
+        },
+        "documents": 23,
+        "effective": 3,
+        "lots": 3,
+        "tasks": 23
+      },
+      "delta": {
+        "classes": 8,
+        "documents": 6,
+        "effective": 1,
+        "tasks": 10
+      },
+      "finish_ms": 1.1802,
+      "lot": "demonstrator",
+      "ms": 4153.3007,
+      "prepare_ms": 21.2306,
+      "previous": "sha256:53e7a00779d56bf3ec1375e5cf1e2a961a2119fcc7c2dc1947702578a0f7a5fa",
+      "reused": false,
+      "scan_ms": 14.6653,
+      "unit": "sha256:5e172c313edf8cd139acd883d4152b05d10a2fff4c3f1d8355b6d40eff850d4f",
+      "validated_scope": "incoming",
+      "wall_ms": 4175.8852
+    },
+    "esif": {
+      "compile_ms": 9298.87554,
+      "content": "sha256:9cf228d669c3a98851135c590f23a1bb20042029701fb4b18c50bcd9a3fb27eb",
+      "counts": {
+        "classes": 7,
+        "decisions": {
+          "indeterminate": 4,
+          "pass": 12
+        },
+        "documents": 16,
+        "effective": 1,
+        "lots": 1,
+        "tasks": 12
+      },
+      "delta": {
+        "classes": 7,
+        "documents": 16,
+        "effective": 1,
+        "tasks": 12
+      },
+      "finish_ms": 2.4218,
+      "lot": "esif",
+      "ms": 9501.2474,
+      "prepare_ms": 18.8515,
+      "previous": "sha256:30271f5be6ce1c22627706e45fab1e04e1fd5f5369e0efbfe6985a21ac731950",
+      "reused": false,
+      "scan_ms": 16.7792,
+      "unit": "sha256:06fd4bda3b97787f522b0f4850bed54a13031a2f76929f990fa054e13816efb2",
+      "validated_scope": "incoming",
+      "wall_ms": 9522.7266
+    },
+    "former": {
+      "compile_ms": 66.72417,
+      "content": "sha256:fc5698ea53c954f1b7c8ffbe36eaecb24389c810a90797014f63069f9d3e7acd",
+      "counts": {
+        "classes": 21,
+        "decisions": {
+          "indeterminate": 22,
+          "pass": 16
+        },
+        "documents": 38,
+        "effective": 5,
+        "lots": 8,
+        "tasks": 28
+      },
+      "delta": {
+        "classes": 0,
+        "documents": 2,
+        "effective": 0,
+        "tasks": 0
+      },
+      "finish_ms": 0.5849,
+      "lot": "former",
+      "ms": 105.356,
+      "prepare_ms": 1.263,
+      "previous": "sha256:0f60470a839c1c8fde29e678458dfe13d18b51fb90cc151ad309cb27093cc132",
+      "reused": false,
+      "scan_ms": 6.4705,
+      "unit": "sha256:c351737054bce74152d648b96eb07a8880f3688a13554ebf7a2638cf8bca2b17",
+      "validated_scope": "incoming",
+      "wall_ms": 107.4399
+    },
+    "frontier": {
+      "compile_ms": 16944.39046,
+      "content": "sha256:53e7a00779d56bf3ec1375e5cf1e2a961a2119fcc7c2dc1947702578a0f7a5fa",
+      "counts": {
+        "classes": 8,
+        "decisions": {
+          "indeterminate": 4,
+          "pass": 13
+        },
+        "documents": 17,
+        "effective": 2,
+        "lots": 2,
+        "tasks": 13
+      },
+      "delta": {
+        "classes": 1,
+        "documents": 1,
+        "effective": 1,
+        "tasks": 1
+      },
+      "finish_ms": 0.8415,
+      "lot": "frontier",
+      "ms": 17025.4605,
+      "prepare_ms": 12.3845,
+      "previous": "sha256:9cf228d669c3a98851135c590f23a1bb20042029701fb4b18c50bcd9a3fb27eb",
+      "reused": false,
+      "scan_ms": 16.9716,
+      "unit": "sha256:5be83f1a9cecce013f4890cabb0d589f634f24282e65a14d2bbd33e887d3e506",
+      "validated_scope": "incoming",
+      "wall_ms": 17038.8405
+    },
+    "laboratory": {
+      "compile_ms": 13409.69379,
+      "content": "sha256:6433419042d19685b484c3513ad2aa6185b0c53ffc1fa33a571d5308e22bbd6d",
+      "counts": {
+        "classes": 19,
+        "decisions": {
+          "indeterminate": 18,
+          "pass": 15
+        },
+        "documents": 33,
+        "effective": 4,
+        "lots": 4,
+        "tasks": 26
+      },
+      "delta": {
+        "classes": 3,
+        "documents": 10,
+        "effective": 1,
+        "tasks": 3
+      },
+      "finish_ms": 11.9685,
+      "lot": "laboratory",
+      "ms": 14346.7544,
+      "prepare_ms": 434.3615,
+      "previous": "sha256:ff34131c2d67d47e732eddbde6cf5b8dfb68508b01cf1c3df9e232afab7c8ff5",
+      "reused": false,
+      "scan_ms": 289.9578,
+      "unit": "sha256:2a8d7ead0e290250a680e5aaa1e24bd1798e005f5b29345ed25a9208938cfc8f",
+      "validated_scope": "incoming",
+      "wall_ms": 14793.2319
+    },
+    "legacy_room": {
+      "compile_ms": 16.59108,
+      "content": "sha256:0f60470a839c1c8fde29e678458dfe13d18b51fb90cc151ad309cb27093cc132",
+      "counts": {
+        "classes": 21,
+        "decisions": {
+          "indeterminate": 20,
+          "pass": 16
+        },
+        "documents": 36,
+        "effective": 5,
+        "lots": 7,
+        "tasks": 28
+      },
+      "delta": {
+        "classes": 0,
+        "documents": 1,
+        "effective": 0,
+        "tasks": 0
+      },
+      "finish_ms": 0.3108,
+      "lot": "legacy_room",
+      "ms": 51.8983,
+      "prepare_ms": 0.6075,
+      "previous": "sha256:6e5ac776ea55804fa7caa0d8cbdc8fccc64c700e41e5df3ee6e45a624f3cc0b6",
+      "reused": false,
+      "scan_ms": 6.0886,
+      "unit": "sha256:733925d476248282304fc3a8820cf0a78df192175c9bffcad6e0ae505b8f1593",
+      "validated_scope": "incoming",
+      "wall_ms": 52.9611
+    },
+    "mp_system": {
+      "compile_ms": 458.74042,
+      "content": "sha256:6e5ac776ea55804fa7caa0d8cbdc8fccc64c700e41e5df3ee6e45a624f3cc0b6",
+      "counts": {
+        "classes": 21,
+        "decisions": {
+          "indeterminate": 19,
+          "pass": 16
+        },
+        "documents": 35,
+        "effective": 5,
+        "lots": 6,
+        "tasks": 28
+      },
+      "delta": {
+        "classes": 0,
+        "documents": 1,
+        "effective": 0,
+        "tasks": 0
+      },
+      "finish_ms": 6.2312,
+      "lot": "mp_system",
+      "ms": 719.8857,
+      "prepare_ms": 99.0,
+      "previous": "sha256:1b8a4d7dd7c10d9bb846ea1001cbba5667000e488183babe26ca4c97a1e69124",
+      "reused": false,
+      "scan_ms": 79.1368,
+      "unit": "sha256:26ffb05bb60d9dfd6c720468af8a78bcb0cda88f214e42ca4814f32d01dfab05",
+      "validated_scope": "incoming",
+      "wall_ms": 825.3094
+    },
+    "tunnel": {
+      "compile_ms": 317.28654,
+      "content": "sha256:1b8a4d7dd7c10d9bb846ea1001cbba5667000e488183babe26ca4c97a1e69124",
+      "counts": {
+        "classes": 21,
+        "decisions": {
+          "indeterminate": 18,
+          "pass": 16
+        },
+        "documents": 34,
+        "effective": 5,
+        "lots": 5,
+        "tasks": 28
+      },
+      "delta": {
+        "classes": 2,
+        "documents": 1,
+        "effective": 1,
+        "tasks": 2
+      },
+      "finish_ms": 0.2883,
+      "lot": "tunnel",
+      "ms": 389.5732,
+      "prepare_ms": 2.8568,
+      "previous": "sha256:6433419042d19685b484c3513ad2aa6185b0c53ffc1fa33a571d5308e22bbd6d",
+      "reused": false,
+      "scan_ms": 6.5525,
+      "unit": "sha256:fef1c57fa4b33543eceae55ab9963f9992c19463f3faef2ac4df94aca4375731",
+      "validated_scope": "incoming",
+      "wall_ms": 392.8282
+    }
+  },
+  "tasks": 28,
+  "total_ms": 49097.537
+}

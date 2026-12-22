@@ -1,0 +1,5099 @@
+{
+  "counts": {
+    "fail": 44,
+    "no_terminal": 94,
+    "pass": 22,
+    "unrecovered": 224
+  },
+  "format": "texsys.protocol.terminal/1",
+  "policy": {
+    "paired_resource.py": "sha256:2dd9098b7b10d7bf22cc555b66ba7e1789165f1196f64403252bf1bb81f3fe6a",
+    "request_replay.py": "sha256:e3e4c1f07641b524d3122c0e89678d93a0de20b83b3a691a0767c9a0ce6b782d",
+    "terminal_design.py": "sha256:2ff651b0f0fc3ad71ee573979c15d7f4d829bf600145a43ccbc3491ee1010f2f"
+  },
+  "requests": "sha256:0caf44648196884dc8306eab94b8a5270131178558d3829637daabdcee79f552",
+  "results": {
+    "sha256:01114d2efb29ad4444560e58f84cacfb408ccc4a8102751106fa88691a24b60f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d41266fd4e296f227d3b3-twinpanel"
+    },
+    "sha256:02a8d343f845b596c8987343b84f9176dc9f707d250e9a8119b569fe4966b431": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            22,
+            142,
+            122
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:84ef0b482481f72930fdde71ab992d30e172b335f8d604a0a791f103ce2c2603"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d465d8dfd5e10a74ff618-twinpanel"
+    },
+    "sha256:02f9a8b49a11c899d2a2b4c52d515cdfe1ae3f0039dbfb0f002eb224c966862c": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d5aa4ca5b2b6a339a1ad0-coldreserve"
+    },
+    "sha256:0467d52ccbe7e03780d425801546284c4e4a39bbb59a5d092bab02a041ca5519": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d07ad0817b29c9728928a-twinpanel"
+    },
+    "sha256:048405927c1dfc08e4013467e227b4d292103cfc59b1d2a03685b8a3f5cdd30b": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d0ac9fab934d5551a322d-coldreserve"
+    },
+    "sha256:04e72e372a886be07bb59dbcffeae1d2489c86b6031c51f29cfaa76fbf755c54": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dd8ab59bd7c61dd457c13-twinpanel"
+    },
+    "sha256:0633c2f25c771bdde3df73b6b8d126534e7df310532d8c12831f20e1370de62f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3a3cf318e827fe63563a-twinpanel"
+    },
+    "sha256:07a2c79a4d7c552f0a176c270cf8f6275f5df7a726c9bb0862b16c763b466306": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "daaacc0d8840dd9f57c36-twinpanel"
+    },
+    "sha256:09205433ab260a043ed24368bb6ff41f381c15fe67f3613a901f39eeb682ab99": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "de1dcc5cc6baecb71063d-twinpanel"
+    },
+    "sha256:0980cfd0d81a6631d5555b595c0069bffae534ae24d7238a2b476626770bfe80": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc5a9952cd2b70130150f-twinpanel"
+    },
+    "sha256:0b29ce6c5e8a88588f89a0f4bb31ce5e1b104862570b96ddbd571aa474ae507d": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d506460fec709201e0b94-twinpanel"
+    },
+    "sha256:0ba6f07431eb88cc106ab67a60e23de74afa045afd9a0bf79e7ca560aa0ea4cb": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d04c049f365fc44d7a65e-twinpanel"
+    },
+    "sha256:0cafade55f7c8420a4215baca518852760e3373ec131701be48acade6df8e16c": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1220098e8fdc665af9f3-twinpanel"
+    },
+    "sha256:0cbd2f21c73ffc62c0698626cfb7a3d2a526e2d02619bbec452ecd1f7dc3e136": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            2,
+            0,
+            18,
+            207,
+            192
+          ]
+        },
+        "optimal": true,
+        "status": "pass",
+        "verdict": "sha256:fd7615570f100bb3100ed74e1d2cc25dcccb5183ce36a4e414faff97db4864b8"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d3cf2fc9384e351abe6c5-twinpanel"
+    },
+    "sha256:0d2b54c22dcd673748c5b7abc63b624c2621e8856e9a149c425fb8cd4aedd2ac": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dffcbe22e811dfa62b083-twinpanel"
+    },
+    "sha256:0d8d5722e7d863d34851b77c840c614c8ee5c3c9cf7a76364b3c533e39cc9660": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            50,
+            50
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:d72da71a1d20e219e2333c2f5a8ade7da97d32f62bdc2832cc73f1798186faa4"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "def279c9db23c5cdfb35c-twinpanel"
+    },
+    "sha256:0e1ef3d5ccac7b159cf979d18c05fb68ef4bf6d0f5410fc5149b709eec190680": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "da7d93e49da3fe11fef12-twinpanel"
+    },
+    "sha256:0f0c57bb920cb915b810c3f62ab21a34c17c4e5e5b437cbb102667f972305cf8": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d26d698250789726e70e7-twinpanel"
+    },
+    "sha256:0fb6f883f2fdb2c1e69657fa0ee141bb40434766caf590f3c6aa78f2f128fe2d": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dc6d5bb7a16c584117d9d-twinpanel"
+    },
+    "sha256:0fbc9100a72cc132b9ebe72761d68235a63d754bb324137138a67ef46efe417f": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d8924ac1544e76bc2237b-twinpanel"
+    },
+    "sha256:108b7e090b277f7c3139739e3270a0ea1118b5d33bb8fb8f22043fc5ca0271fa": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "def279c9db23c5cdfb35c-twinpanel"
+    },
+    "sha256:109475ccff0e983bc57759deaf7634179c86619f91d64a8c03b864b1f8ceee8a": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d3d842cc6b92c7a5eb013-twinpanel"
+    },
+    "sha256:10aa91299ce39b64a2999c885875a06e62ba400176be336f4f419fb4420a7388": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "da9dab543aa7a4bdb708b-twinpanel"
+    },
+    "sha256:1111776c5da584665a2acd7d4c36c521048250c2117d9ed5b4b7d22420215001": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            17,
+            162,
+            212
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:3f730fb42aa4b11fafdd8fd71f9b4e71a161cf391d9776533edcc168dcef577b"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d800621ac7f070f30b737-twinpanel"
+    },
+    "sha256:113a28b4fbdee621aea8ba1f0d9f0bc5b204440f7bf98fca55139bb3cfc3788c": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d50e12ba87f113eebf951-twinpanel"
+    },
+    "sha256:1293750c582c09e6736f9ca41885285dec9654a80c5442560f879d6969427b25": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d5ca8a27eb77915cbd99d-twinpanel"
+    },
+    "sha256:155e43b04587cec6e7095cec8f17fd3c1c356d7fbca061bd0cc7319bfc4866ea": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "deece7a544e3297d622a5-twinpanel"
+    },
+    "sha256:159272d3ef38a0f7d882ac9de2a10fa2731e8d8f1db38fba906d5903481f4b2c": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            58,
+            0,
+            580,
+            100
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:157573031bd215697533d497dc8bab3a0a848935054f750bd43d6f7817dcce14"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d83c4840e027a6ad715e9-twinpanel"
+    },
+    "sha256:16dcc57fce8c5262fa415bbc7f73a2078d2e99df653dfd811a9ce89b2edcba31": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dbff6c6a2ef06966d9a21-coldreserve"
+    },
+    "sha256:1be6feb5e388493baed198fdb2378659ff382e8f7a90f349e0d346d678700d87": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "daaacc0d8840dd9f57c36-twinpanel"
+    },
+    "sha256:1c4318515f7bb65dd554c764db11bfe589948e7a73dbb74488c03f25c6cc3d33": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "de7b7727ebd36184ccfdd-twinpanel"
+    },
+    "sha256:1cb839f29cc21df12738f9d651f4e083edf3f917229d22fe168a216d1897f4d3": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "defd0294f1207a2a86c31-twinpanel"
+    },
+    "sha256:1cbbe2e454d147c40f945d76cd332b20d703567d39382b2286c98c25d15aab30": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            250,
+            236
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:931faa0f852f99f09ee178e46342c962b3b9d7c3d0b6849c4a02a4dc5e80d381"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "df314075c50f9e4b7e804-twinpanel"
+    },
+    "sha256:1cd6a76b7ce700e2c6d8171e85aa1518af6e98dde5aa13b19bab9d1a0af898a2": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            59,
+            0,
+            307,
+            147
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:790734e09d7ce6aa1a85200df2bfa60e7c6f1b845a261c5c5f4e4a2e5848548a"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d3a25e38947d52f0f6216-twinpanel"
+    },
+    "sha256:1eb6abaa8dc4075473f8087bc952e31907fac549b4a81a1da8d681a4a6e270fe": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "ddc01e7eb90d22c84b147-twinpanel"
+    },
+    "sha256:1f02a63f4aebdf727097cf945ef2d7495f687a3505abc79d231e99267ad94f26": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d5ca8a27eb77915cbd99d-twinpanel"
+    },
+    "sha256:2008f2e2cb55ccc21f7390c4e8f23da94a021fe2e07e2e1c7dbcd8a01c36af23": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "de0e0bde14359082e2919-twinpanel"
+    },
+    "sha256:215139f0d22a0262b5821d421d26a5e17a8270be8171617642bdb3bcf120f10b": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "da7d93e49da3fe11fef12-twinpanel"
+    },
+    "sha256:219bf53d49a5489dff0b015c878cd7555863282d945896381bdf0295eef76276": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "df426c1daeba7b3abdfcc-twinpanel"
+    },
+    "sha256:225ca7355c57e2a4d6a6921d49774ec6be0fb938d9361b6ef415bd4234d9b64f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d4057be17d2a1435c58d5-twinpanel"
+    },
+    "sha256:22dd347dfcb602f22f8976dfa7bdf3eed53f8bf66a97bd253df4eeb40e7cce1a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d5d85108715d9d5017ca3-twinpanel"
+    },
+    "sha256:24d02d41a7e32d4aeb971647d491c496b051bce61d67ab86d1197a90eeb1ceec": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d47486e62b68476e3cb4e-twinpanel"
+    },
+    "sha256:24ebc87d3cba083693f07646d5562099aaba3f22497dad47101bf21252f95ae7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "df3699e20637030ed1026-twinpanel"
+    },
+    "sha256:260576f0ecbb64e883acd4cba48364824c4fe0273e2a2125803e287cbbffa16a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dea4a43e3e2be581bcecc-twinpanel"
+    },
+    "sha256:263a0d83b1333ecc43cc71c9fed9bd742cb1f0edb375bf29e7fc76400fe284d3": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1a9a8cb4c5224afaf826-twinpanel"
+    },
+    "sha256:266b5ab76e3cbb7eda8050768e39ba348dfb0cf2ccdafc69d91e1e3f76d63893": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dcd17e028aeabfa358727-twinpanel"
+    },
+    "sha256:26b0ad5421b67e850b7697476cd87d91575b41bd9e13805d1580991c8bf41689": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "da2d0bc1bfd10858af0c8-twinpanel"
+    },
+    "sha256:2761d288ed37254866b7616e1823c1c4db809f47306deeec583ba1a4fd405988": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "df426c1daeba7b3abdfcc-twinpanel"
+    },
+    "sha256:28635e1c5d9b4b74677475d11fe5467bbe4e508fe57fe795b9d2e7eb5f545f71": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3cf2fc9384e351abe6c5-twinpanel"
+    },
+    "sha256:289c6840bb13c9c6446d24c58085a38c1293550c45a0950b96402a0cb38ebe29": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            282,
+            227
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:c2ee8db3889e51d0ab79ffbe0e194d7aeef6f6bd2b09282778dc81b705bb2d1b"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "deece7a544e3297d622a5-twinpanel"
+    },
+    "sha256:28dfa0b869e16aa4906723eb9b55aa5c7538a1e7e2d549bd7fb19e115bbb4519": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "ddaba536032cc25b0283b-twinpanel"
+    },
+    "sha256:2aad9269778bc24fd9e6b71bb7c4b4ab7c38bace9647ac5fd1d19a80e866096c": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1dbe60234ccea4844888-twinpanel"
+    },
+    "sha256:2b99855f44b833a6370aa24466876217b3551fe239db1ab888af5d5f4aec6dc7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1cbd29ea8fe2c68dc2af-twinpanel"
+    },
+    "sha256:2bb1826e17e7eec4efdb4dd09ee5f0bd5133b714a1a6964ddb70c76944077560": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "da2d0bc1bfd10858af0c8-twinpanel"
+    },
+    "sha256:2d55ec2f4872adf6788e3f8e2cdb3a6914ce9dec6fcd7b18883e96516f7cb423": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "no_terminal",
+      "task": "df426c1daeba7b3abdfcc-twinpanel"
+    },
+    "sha256:2d706997abd89e8065e92e452ef2210b1f29897e447809c1b3a0006ccb104a4f": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            25,
+            177,
+            189
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:0bb41522cf881438e0778441b473b197356f5043733aac4aeee026dca3043e16"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d30b6f3706ba3cac3a94d-twinpanel"
+    },
+    "sha256:2ee736c73aaf7a93abef752a15425c0e25b8928173785f4607d91966b9b91bb1": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d0a48b87f7a11a9ab8f89-twinpanel"
+    },
+    "sha256:2f6e9f673b75827cd21880dc79e6b921c40e57ed8aa628ea2c72693889391ce4": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            11,
+            0,
+            122,
+            52
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:2d4a9a686836439bf8d2dd6cc3be08d2668153e37efb399af25154de89455935"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d1bfdd14bc2bc4d4be6de-twinpanel"
+    },
+    "sha256:2fcb812465e1c8ecec5eb1f4f21631de0fbd0a3a45d09e3193dbdfee5aff81f5": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d0ac9fab934d5551a322d-coldreserve"
+    },
+    "sha256:30bec529fe0b8cf845ab0d226cc69e72c69c26fbbee4125c950bc57fd0748262": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d443ffd6df4e5df3e59d2-twinpanel"
+    },
+    "sha256:30f82ccade42b71436a6feaedc99f3cb200d6b911602537d4361fd77bff4c8da": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1cbd29ea8fe2c68dc2af-twinpanel"
+    },
+    "sha256:30febe3e5da6210a695f5f3c40521f8fb1d97a6f1771364c46ff53fe46a184f2": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dd8ab59bd7c61dd457c13-twinpanel"
+    },
+    "sha256:3333eb615c1004ed8741dcc581f23d790efd654d4e96144438c6eedcd1a62a1c": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc89877f3224bc9327e86-twinpanel"
+    },
+    "sha256:342c828b4eeceb49aa733bec8ae0924cdfb6b8a5e7964ac09e20c9a63bae6175": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            11,
+            0,
+            342,
+            102
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:c15cd5e151b78275f695f9ea68e03d1bfdf39b4eba6a90385d676ce1e3ceeb6b"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dead841daed997d71d336-twinpanel"
+    },
+    "sha256:346ff2a5d87de635f8576811cae9f4739ce9f9b5537d5d0cfd60c6c8c0a1e2ce": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d27601d02ee826aa108bd-twinpanel"
+    },
+    "sha256:3477283036701294600f72944d3ab991b84993fa7b2ed4a85fbbc8afdd46783e": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d49b33d23594f61c350b0-twinpanel"
+    },
+    "sha256:3630a1f86116fcef34c3a445679cc6932f3dfff051ab478179ae0d287ded3425": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            30,
+            0,
+            306,
+            56
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:4e32bec404753c0b052b3987477b1e705f6b9bed77f49eaf0677ee374b2c07b1"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d251b1f38c39cf9eb6d2b-twinpanel"
+    },
+    "sha256:376c7544ef081c0563b8f1c7ad0b74758ec16e194dac091cbd1573b3109004b0": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            2,
+            0,
+            2,
+            137,
+            112
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:53bb7e8a8d0d572dc8e38e23db4be1776eda14eae5584cafc6ae772ea2972b74"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d7742898eee04aed01302-twinpanel"
+    },
+    "sha256:39fb77b6bf161c525e6f08f15e6a049d11cc2c74e969b803c1ba2afd2e67a298": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "ddc01e7eb90d22c84b147-twinpanel"
+    },
+    "sha256:3a03f7e2f782df51f6c8dbcfc90562557c15cff9b2e84a4ab21617a367a6b7b1": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d8924ac1544e76bc2237b-twinpanel"
+    },
+    "sha256:3a967a864a7c5c13834f4762846f3be483e555fed9b517f750dfc447f4d7d16d": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d36e9a6e422427c5d293e-twinpanel"
+    },
+    "sha256:3beaa91950a2b74de2711c4e13fae4de9d5ca31a1fc684ef3c0aee98819988fa": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d47486e62b68476e3cb4e-twinpanel"
+    },
+    "sha256:3c1aa0d2376b68b3c736c01d48685ef88892042cb6ec9978b1c7effe4fc6d6d2": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d3883f453c7e4ba327fb4-twinpanel"
+    },
+    "sha256:3c8b5a0e81264b1a95d4d83fbd652872aa6df59cca92f42aa47f7a32a549a9b5": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dd9cdf7b63810379cc241-twinpanel"
+    },
+    "sha256:3d7cfe26c99865b9edfb388a9505ad97f588235afcc1f4f1632ec8c2c8d6e0a2": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d4057be17d2a1435c58d5-twinpanel"
+    },
+    "sha256:3e74052170efa25f7abbde8b6f7869b4b7960909935485399873070620c0ef8d": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "ddda2ca0d078ee9a13f7d-twinpanel"
+    },
+    "sha256:4152d585e4f6c0dd74313963485f3ac1b1b8a03e08c45ae31ddc1b9050bad529": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dcd17e028aeabfa358727-twinpanel"
+    },
+    "sha256:41648761d5301e1084558717c3a16253260760f140d42b9bcd5e7ed0ce64aaaf": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            36,
+            0,
+            357,
+            192
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:8631c74fe30411d2a3354ac2895961654dbd818dc905fe20f124a9dbe656c9f2"
+      },
+      "role": "direct",
+      "state": "pass",
+      "task": "de04d3928ca4a6d87479a-twinpanel"
+    },
+    "sha256:4278396f4fde2e772fbe7a85b661a1e05918c0090e475c8c7653b601d8e4291a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "def279c9db23c5cdfb35c-twinpanel"
+    },
+    "sha256:42aa01a93337afa15c03d81216ad58c2ebcba4069ea8fc277a1af1c99a4a87db": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "deece7a544e3297d622a5-twinpanel"
+    },
+    "sha256:430380143bebc614eab9f10eeedbf830505274243b33186eaa4b4a2b88bbbd46": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            1,
+            0,
+            172,
+            112
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:5f6f7655c96df7638fac6466bd2f43c6220e222a0126d4212f5a332a6493a983"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dc62aa712cf8362f23c9f-twinpanel"
+    },
+    "sha256:43978c987cd7f8d9a0d28c36c5a643f6a7cab1b80de94be1fe741cb82942b924": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d32d0bcc832456ee89bf1-coldreserve"
+    },
+    "sha256:441468429adb188aedc2e452b8b9085ace8f836c2b5dad08ce7107595750879d": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d0fb81f2ba0f8bfead291-coldreserve"
+    },
+    "sha256:443d9043d8f79336b27d4069fc0c01eac2c55cb0e63af438699b1ab7ccfe978f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d8debdfb70c56b5984876-twinpanel"
+    },
+    "sha256:44c5438a75343e70482d35c32551f81548d1fc4324a1e329e24fbacc8309daaa": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d8cd2e0a14c6f0229d62b-twinpanel"
+    },
+    "sha256:45dd869cce2aa3316f744ce43437c677f6b5f9f1701994060e2a5c8bd91b0bc4": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d4bb0ae29dc43c49339c3-twinpanel"
+    },
+    "sha256:45f39bc208b8092d8f43c1c73839308d3e2c29ec5039ae7d135b9e04886670a9": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d2af265581bc562bef476-twinpanel"
+    },
+    "sha256:46584c4135caaa860fda69ac7f5e2309087b9b22c3fcda22a92bb1b00c91fd24": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dcd17e028aeabfa358727-twinpanel"
+    },
+    "sha256:46d77f563c7b7fe14adaf4f1f8bb563152d489cb675d282940ab1f55d9a40659": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d465d89a55ec6de6afa13-twinpanel"
+    },
+    "sha256:4706d34e38c2c9964defb5d1d6ee1ddf0ebcd89353d2234cb408b5ffb2d947f4": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            20,
+            122,
+            112
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:ad3fb9d3dc8a6aa49c2d15f4473da1cff7e07991e4944ca162ee713875308d0f"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dbbdb11e7382ec5cb35d8-twinpanel"
+    },
+    "sha256:47da2fa7cb54faacad582a99e3bfcd69e85f1d39adc35ed35f85f0a57e400991": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d8debdfb70c56b5984876-twinpanel"
+    },
+    "sha256:4853ff4b11a85f1b0b144f992c9c973fe586bda754fa99f373b80332eb7bdea5": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d276a321e61eb30f67411-twinpanel"
+    },
+    "sha256:48acffa91bd38963e65f67480c5c75ff7cc9f69d216cc9907de9bd8caefa6802": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            27,
+            0,
+            294,
+            119
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:8b8d40adeff3a53901cd9f0d1c25701bb574b3c40706bb2d983d7ff5cc344529"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "db39657fe1e867fa654b0-twinpanel"
+    },
+    "sha256:4a800225a15a5b73a4e7f17c3647d39859625faf8ebd415b63b308dc27347029": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3a25e38947d52f0f6216-twinpanel"
+    },
+    "sha256:4abfaee8e8c62eada7ec65b7ba828f941153479d1cacdaa31c86c6b8c4b94127": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d26f276322eb5c8901bdf-twinpanel"
+    },
+    "sha256:4b6c818f8729d7b19da295000ef1b474b22e9f6074d9140870363295df056d3f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d7fd9757b39435457edea-twinpanel"
+    },
+    "sha256:4b705a162f5c089239a423a250c3214d8f845f943bf9edc577563f3c5df6537f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "de3303cdddd06b7b1a5ea-twinpanel"
+    },
+    "sha256:4b940bf36c9f169a975b4f8ab513d1ce4175eec3f3c8489e5bc8686900a81832": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d6ae82331a48c56e76f22-twinpanel"
+    },
+    "sha256:4bba03f3167ade98c8bcde0f34cd957ec3a63d490fefc4cb3f65165b3a63e34f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dbe05c0390cad39b9c77c-twinpanel"
+    },
+    "sha256:4daec6d9055b52bfde4652132513fc4548b25b0538a1d7215faf3d36cc0b10aa": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:e7eefe9283f968bd095a9d0b813797687f616dd845d92a118bff62171d9c998c"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "d5aa4ca5b2b6a339a1ad0-coldreserve"
+    },
+    "sha256:4e94254e365169510793f0e9d7cc763b9c9e364d9b42fc841ac785ed80e1d149": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d819da732c2ddd4b31d4f-twinpanel"
+    },
+    "sha256:4ee678512c07705cd40cc3b6888df36b09f601fe8c2bcd0bcee9ac5e418335f6": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc0f960a5fbcc08c8108b-twinpanel"
+    },
+    "sha256:50955e91f3bfbe83208d0deb74fda8226b15e9bf9c33cecd605924fa0fac58bd": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            28,
+            0,
+            292,
+            87
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:d1583bee84c90c5e052676d5ad9b3071c53f3d8b0b71ad25680d396a69a758a4"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d4057be17d2a1435c58d5-twinpanel"
+    },
+    "sha256:50ac6b2b67c76cffd2f0b23814179ed345dd6ba4671ccbdcaf58e54f84780871": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            2,
+            0,
+            20,
+            127,
+            212
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:d8dc7c6739fb410734483bf73a505476eabc908ae5497fce2e92de94885b0e02"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d5d85108715d9d5017ca3-twinpanel"
+    },
+    "sha256:514349c5509e81ce55dfb8ff60d71c2a37a2b9451a38de3ca242463581737cb8": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d26d698250789726e70e7-twinpanel"
+    },
+    "sha256:5176f4bdefb4efca7ee297a58193addf455ce534373cac85b6c13fed60e7a843": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "df04c8763ca3fc2097720-twinpanel"
+    },
+    "sha256:5267006ba9c797fefbed3145081d2b621410738825cc5f4d112c0723e4a45b2b": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d597ac56d0c68b783c112-twinpanel"
+    },
+    "sha256:5271421506c38c15c849515452c50063d463e68d67005f354ae03c0a71397e55": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d633ae190289fdb7d5da6-coldreserve"
+    },
+    "sha256:535189fb1c9959bdf56e9e00c7e917acfc62bf1cd38e5b96ea098cf93986f7d0": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d506460fec709201e0b94-twinpanel"
+    },
+    "sha256:540668b454e7b499e1df66b272796a0d14e4497453a0b55cc0908940ea403c63": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d83484b4229d6d63db541-twinpanel"
+    },
+    "sha256:54f303cc8f4ca0f95443332079e7b9165713031a32ce8307f570590cd8fdb10a": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "df04c8763ca3fc2097720-twinpanel"
+    },
+    "sha256:556aa70ae40c17956c11797b9ad6a784019aac30f621e3e5df545f15df65c3a9": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d36e9a6e422427c5d293e-twinpanel"
+    },
+    "sha256:55ddcb6c9d5a193f7a66c367bee6bbd045a38d7c6a95240c299808d4196abb96": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            47,
+            0,
+            482,
+            127
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:7996cd39a686bd59f55711311d146d6d7df28a1ffa9fc132af9a487466d4f939"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "dd9cdf7b63810379cc241-twinpanel"
+    },
+    "sha256:56f6eb2770c6cdb631a1283881301254e332ce3610128b48ff3d1b7d75d40ea8": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            0,
+            21,
+            137,
+            227
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:9c549c62198c32840c097b21914145cfdd86d225828c777fa23719338d477ef7"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "df456a9630df975e88d0a-twinpanel"
+    },
+    "sha256:579734541aefb651933dd95aef30fc5679729bc5e1268e66d7ca5dbbd04418c2": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1a9a8cb4c5224afaf826-twinpanel"
+    },
+    "sha256:57f3cc4edf53eda23125195700c39511c9c3148847d9f471b0ee7e6a20385701": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d4bb0ae29dc43c49339c3-twinpanel"
+    },
+    "sha256:58246534952647cf59d2df5e8e0c4d946532080bb6a002cde3bc039482f0076e": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dc6e240402f85a8ec1519-twinpanel"
+    },
+    "sha256:582fc203d26615bcb0a72a9bd8fa2e1e646266f98d92d4aedc96920b3908663b": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d5d85108715d9d5017ca3-twinpanel"
+    },
+    "sha256:5871f7402f9357b5bf1a8b5629b5e1e70191fddbe39060b4187999cd19afd276": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d94f0441ac34f556aa468-twinpanel"
+    },
+    "sha256:588e0e249b653a2416bb1b880229d6f7d0e1a603df82af37cf15d379ab81ccc6": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            3,
+            14,
+            1,
+            0
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:18ebc53a893d49b10e70f2e5dab93c5ce52aef256c32c9b7ba8ccbbc00e2d5bf"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dbff6c6a2ef06966d9a21-coldreserve"
+    },
+    "sha256:5a4a4f4254b4f19853c618e71f256c0ed2ee67e0dfc0904e9254718be7eba70a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dd9cdf7b63810379cc241-twinpanel"
+    },
+    "sha256:5ab03303fe9cfdb7a70606ce58cea995fee23115224fcb3c75bf83fac98287dc": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d0fa08a157629c20de181-coldreserve"
+    },
+    "sha256:5b7cd00ffb7ada9f3ca27088523e73db77384d0cd5422de0e44a5572230468f6": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d49b33d23594f61c350b0-twinpanel"
+    },
+    "sha256:5bf913010ea6ce2b97c7c94eaedf87213a66185e3d147231341b9fb34628b4dd": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d36e9a6e422427c5d293e-twinpanel"
+    },
+    "sha256:5c2ec84378bc6a2845478ede1baa7d7e7d690b86e31dad55f7f6bb8b6c53162e": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            22,
+            149,
+            242
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:c636c7c4920c3fc129de5782c2613c6156f62475f9217f9fc7fcad661b848595"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "de1dcc5cc6baecb71063d-twinpanel"
+    },
+    "sha256:5c5115f56b43f200398d14670869ba0f524643fba3ea809a21326b2dd2d638fd": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dca9cf7c2e6577615d47e-twinpanel"
+    },
+    "sha256:5d70c87c6a19a9af35173c25acb2f428a8f8dee93593a5f26f7a4742ffe671dd": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "df3699e20637030ed1026-twinpanel"
+    },
+    "sha256:5e9583911499e119ef76ad0f5eb362ce763a0a71386f79c7848b696c05c14180": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dc7413774498a6ec0b6ad-twinpanel"
+    },
+    "sha256:5f83fd51d98d6b41f45c80270ee5a2c6f554f61dff2780a5f509c478ea383f67": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d136f5d10425b743ef8c4-coldreserve"
+    },
+    "sha256:616770e9ebe4215d9c92663d5035078806b63610645e295cceb07632f2256202": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3210bfc6ca7f87ed5ff4-coldreserve"
+    },
+    "sha256:616f6a128de4b3794c343f0fae26f7514547251c1f26d76d050e50d80cef98e0": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dd3e636959c4221c42569-twinpanel"
+    },
+    "sha256:62471e2789d054af5529a0e15d4ae40c02aaf2cf5f3a32c0a2ca469a0e6ae7f4": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            0,
+            19,
+            107,
+            202
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:9aa34f8a86a79d82691d66de65aad088605c1962cfa4d3a17c77bf4db69d02c0"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "de0e0bde14359082e2919-twinpanel"
+    },
+    "sha256:63b9398f420cb71c50145f412de1f0c9849a6bc5b2cc163f87856e0d5fa137c5": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d57860f6aa0d078bc1039-twinpanel"
+    },
+    "sha256:64c7d4e640cde0a8bbeff1cda7b70adeffd11b7f5ff295b8f006a6df1df8212b": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d57860f6aa0d078bc1039-twinpanel"
+    },
+    "sha256:64c8fcb2ba358120bb9eb06984099a7c3b3fd9cd752447c1ad1cb2fe0d9b1680": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dad6ac9713fe7a6eb87ae-twinpanel"
+    },
+    "sha256:6502c51bff7c45e4770a50ad474d665e6c3c9e86c64e4b64473b5c09039fde99": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "de04d3928ca4a6d87479a-twinpanel"
+    },
+    "sha256:66c069c0f81acfd8c2b2aa2393cbc1f8c6eb983aac0ab6538b514c6242647213": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            54,
+            0,
+            552,
+            112
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:4e154e018e20a4869133944a9e59f9d7ea54ac7beff8475985f6d41f9386623f"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d5f6da3c908bdec4b7f8d-twinpanel"
+    },
+    "sha256:671b160e58bf06a431c34236dfc96c00887a2fc0bcbff38294bfe7cc756a0c79": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "ddda2ca0d078ee9a13f7d-twinpanel"
+    },
+    "sha256:688c09cc1fddff032ee63ae072857d9d4085a5ee65b488400d7c3bbd20d45123": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            0,
+            15,
+            267,
+            342
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:18405fe96dfbd0c6dfb18d40b49c194f0b6973bdda490f79a7ef52984851eb53"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d94f0441ac34f556aa468-twinpanel"
+    },
+    "sha256:6a1ebf628adc804ebe99ef28a6c8d74cedfeebfad5da520ef06f0549161dfe94": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dbbdb11e7382ec5cb35d8-twinpanel"
+    },
+    "sha256:6b431b2eeb68f19ccc8ccc680d03a8307b8b423b82b5744efef8cc138ff5e47d": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d443ffd6df4e5df3e59d2-twinpanel"
+    },
+    "sha256:6c0338c565056ab84b1b8638dcffe32a3675f42c44a7d122cce8a524aae2604e": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3883f453c7e4ba327fb4-twinpanel"
+    },
+    "sha256:6cd8023e0935b93062f862c14eeda85a7506d0c1cdb82287a8a1823f8f692880": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dab8dcdeea0e3e6b5880d-twinpanel"
+    },
+    "sha256:6d5bec6158883ee9da2aa4cd0437e5d3ada89bc033473d3419b4c38aec95edb6": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d276a321e61eb30f67411-twinpanel"
+    },
+    "sha256:6d99669537b95478dd603b338d94d99bd9d198c7142ea96e61c54c5b7a6661b6": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            25,
+            247,
+            262
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:4f10c4082062c81e514b245269087128ae16150b6688e4b71dce111c276e3134"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d07ad0817b29c9728928a-twinpanel"
+    },
+    "sha256:6db7e33eab6c590765cef78eb4da0f4872ea086a76d8b2843c755e2b1e1e02cd": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "da2d0bc1bfd10858af0c8-twinpanel"
+    },
+    "sha256:6dba0518763c3b5a3886b7d07f68a969e358626ff9ae6580869366ff111937dd": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1df4f40281f22c0c4ef3-coldreserve"
+    },
+    "sha256:7002a82ae6ec2777e3f2f176b34ef663d7246c4a86b1cee5337713b13bd1c7ed": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dad6ac9713fe7a6eb87ae-twinpanel"
+    },
+    "sha256:708a9747c6f09471fae52520f9b97645e8809f0ee8fd36f6b647adc469740257": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "da9dab543aa7a4bdb708b-twinpanel"
+    },
+    "sha256:70c86e59f01b3d3f8f236b9ebef218d0ca08c54737b55b226c9c6c5c7eac4431": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "dc7413774498a6ec0b6ad-twinpanel"
+    },
+    "sha256:71fa51545fed55e58781b04be4b23ea7bbf275b60a42ddb06b4f6c5a4ad9631a": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d3881f5ad550c6b58318d-twinpanel"
+    },
+    "sha256:72959df1b4b5ec76d28d572fdde7809bf68b403fc1ccf82c2e18d336420f6f89": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc5a9952cd2b70130150f-twinpanel"
+    },
+    "sha256:7344ecc8b8e925bad7e3d498a3d13e8dd6fbf41bf6245b0e7668753f27cb6c25": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            -22,
+            0,
+            212,
+            122
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:b7c079583b7e6d999f5017767ebef66879ac2635821137c9a5194595be797d3b"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "ddaba536032cc25b0283b-twinpanel"
+    },
+    "sha256:73a673375a35defa28573d6d1207bc23fa0e39ba6c24cdb23634a516ff66a80a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d7742898eee04aed01302-twinpanel"
+    },
+    "sha256:7543337afcf6340f58e4cc5fffe230b80fcce3dfbc93ad016a224d9bef98ba4b": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "df314075c50f9e4b7e804-twinpanel"
+    },
+    "sha256:7631f36658e5d24778e2e478a09b582e1f5c94c6e07a8b4ca70d05267aa9c380": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d681feb0dbc002ac5ea35-twinpanel"
+    },
+    "sha256:76b62b77b99a8bfee650b48d652e793039370ec02b910c5606f582ebff814021": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dead841daed997d71d336-twinpanel"
+    },
+    "sha256:772fc526aa21e73f867cbb0d0ef885672085e9c4dd36d94573d75950adddcdf7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "daaacc0d8840dd9f57c36-twinpanel"
+    },
+    "sha256:781f4bf83535d67a1174f06621111a84b9bd21310e5cec837f477a55dbe1d883": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d111a788b879e2bf2f0f0-twinpanel"
+    },
+    "sha256:79ed8a21bd40508cde2238e78d1653c83568246cbd0d9d744d12c623d2ba5ecf": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dbe05c0390cad39b9c77c-twinpanel"
+    },
+    "sha256:7a09c8bc3aa4068e2eab463efb1263c413e985eabdc72cae10fe6b4d34e4bc96": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d72844289894d04ace2b8-twinpanel"
+    },
+    "sha256:7b008b41e213bd47cc8c4eefa6d16538badf57e9d10f99a584d2378c134e6f03": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d9a141d271b4877fc8b6d-twinpanel"
+    },
+    "sha256:7c52e7b7c45732bfabfed456205ea14a375d008f3a170eb0312933439050f824": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d558b7b6e1743727d2b6e-coldreserve"
+    },
+    "sha256:7d28ddf5b6311fdf74f05e41e4b461e357cae2c364f32b2824800cfda73053e6": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dffcbe22e811dfa62b083-twinpanel"
+    },
+    "sha256:7d390693231108edce870ccd7e0067e72b2eb7450c654529eb666dc2239c2008": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d2cecd7f0c8ae810f3ef4-twinpanel"
+    },
+    "sha256:7d694f882a73dfc5904009c17066fdb2c49f96d79369c7b69c0830c3a9b18d8e": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d136f5d10425b743ef8c4-coldreserve"
+    },
+    "sha256:7d92a3837b8575d0c2de240082fdf711dba021c2e21316fc053d8a421b1ed270": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            24,
+            102,
+            252
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:a4864ef2f263868e88deea3df2b1b96ad789b58de104dc4ca1297e37cc2ddbfd"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d57aae4c4b1601217ca9c-twinpanel"
+    },
+    "sha256:7da0cf75c7ecf6d3f886cf2f307a1d4f93c1c26382ff10e732eda30f8be70f42": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc6d5bb7a16c584117d9d-twinpanel"
+    },
+    "sha256:7e7ce1c517805dc1d0bdfdcae69ee8136f0a0eab1a48851e3d1ff5b84e1732fe": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d5369ee677db8e9b072b8-coldreserve"
+    },
+    "sha256:7f094e61c6c6c96de2cc7f9432ba7f7d83a3c03e22dce938cb2844855fafc63e": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "db1f961b50745ddfca2ed-twinpanel"
+    },
+    "sha256:7f39979b061291ad9dbb6d6c71c69908c694a6ee2e061b728524ac7ef4e773ea": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d0a48b87f7a11a9ab8f89-twinpanel"
+    },
+    "sha256:7fa1c3fa97b38171f37fcedfa8dc9b88f86e80fef6daca8709394cf08fcd4a63": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d819da732c2ddd4b31d4f-twinpanel"
+    },
+    "sha256:7fb0a34a9ff58439fceb0a0efaf49e8a10a57d855b0d40d4aca84a555085b684": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            192,
+            177
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:e87a86e141a05c5bb6b4595d7cccaca5c6509bfb8eb2cde756e35070138a5a5e"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "de04d3928ca4a6d87479a-twinpanel"
+    },
+    "sha256:7fb175043aa58eee9d0727e7e6447770b2081964a7ffd9e7d826bbee685b7fd0": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d2cecd7f0c8ae810f3ef4-twinpanel"
+    },
+    "sha256:8095f674d55ac6e79d575ee317658b009616c9ec1fa91762e1cebe624864229c": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3b3599d0837e447aa9ca-coldreserve"
+    },
+    "sha256:818504b33786b1979c58fc55fe87612e67e65fcb6e6634e543adfb6e6f3a61e7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "ddaba536032cc25b0283b-twinpanel"
+    },
+    "sha256:82168b5370a78188355492cabefa8811cafb6346d3850c5b8a508edec595026c": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d75b76356aa734a0a93b7-twinpanel"
+    },
+    "sha256:838514cec9869d826ce72dcbeed13fe84f9e766ddf7caa86285f910d0733ada8": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "da7d93e49da3fe11fef12-twinpanel"
+    },
+    "sha256:83cd0b04eade77008d7deff0783a61b9d2a22d1a587f376df7e48975edfd4b15": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d8924ac1544e76bc2237b-twinpanel"
+    },
+    "sha256:843ce5c33e846808ff2c3dff49b87cb4c879e5395288ff992f5e65c9d059ad53": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "de0e0bde14359082e2919-twinpanel"
+    },
+    "sha256:8574f97ad64f19338981a3f4083325bf77ae6cbca55b46fb56a4429208ce4a1a": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d5369ee677db8e9b072b8-coldreserve"
+    },
+    "sha256:8597d8c4f9245b42dd8fd10992d2bb313dfc1da167942511ee81891f87b45af7": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:873075f4c36907ca60de5ed4ecf8b17fe0b9a5488e76dd8bf62a6d12a6d7e5d8"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "d32d0bcc832456ee89bf1-coldreserve"
+    },
+    "sha256:85a49b12c3b452cea79d296472aad378cd94973374848dfea1c3fe5c30572a46": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d39989accf1810e4a0d43-twinpanel"
+    },
+    "sha256:85e4c73a874a85d2401369247d1b2aff3fcddb6e5adc7dcfa5c06b1298e5e949": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "ddda2ca0d078ee9a13f7d-twinpanel"
+    },
+    "sha256:867f205429e668e437a09773f8138bb63563212430d99b8cc8173ebec208761d": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            22,
+            177,
+            232
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:906ae2662f667fba77c781d922cd4a82293410b91159fe5991e9392637166655"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d04c049f365fc44d7a65e-twinpanel"
+    },
+    "sha256:86b651a8f6ed35a415b50bb4dae5678e905b6102e518fe09899e2c1aaeb638ae": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d558b7b6e1743727d2b6e-coldreserve"
+    },
+    "sha256:86f28a75cb6cd6b5eb8ab8ac7b153bf42ac2a096b66757def2f10f6aa97d20b7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "de04d3928ca4a6d87479a-twinpanel"
+    },
+    "sha256:8757ea7bd5f7ef6355a98607ae47215711f398a785331b3803428b5b36ad18a3": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d587686515b95087f84c8-twinpanel"
+    },
+    "sha256:87866485e3d431c18da84c507a8a579fc2c3e04076affea34df84c53b4b46e39": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d57860f6aa0d078bc1039-twinpanel"
+    },
+    "sha256:8873a5e84b9d2fa60b8a897ba59f897d732ffa6e4ff7477016e43a9d1f8d33a4": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dbe05c0390cad39b9c77c-twinpanel"
+    },
+    "sha256:88995523c040ec88f0ee891a71ed9021541300560d6a376c5a68b1ab6c1f7dd1": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d465d89a55ec6de6afa13-twinpanel"
+    },
+    "sha256:88c7e95b351a508088ade6f8e102787f0b2524d911d115896a2c035ee38bbfbe": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d0a48b87f7a11a9ab8f89-twinpanel"
+    },
+    "sha256:89228782b9b6215de44728db033b22995d66841ff2d03a0fe0ef5a3f83a3119c": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dce160e07f7a72d15abd7-coldreserve"
+    },
+    "sha256:8a5361deeaf02e0efe6df5c59c946ef48d0ca8662ed0f7fc4e89e2b3ba563681": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            312,
+            167
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:85a324ebd4424071e3b3653487a3a1bca07f29a431b5f22db4078e4c2c8080ed"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dc5a9952cd2b70130150f-twinpanel"
+    },
+    "sha256:8af90fe38d22391158ad770270709e5cdcab2f37bdc196c8844ee41719c7ae96": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1759fc7125cf8c5120eb-twinpanel"
+    },
+    "sha256:8d61fea91caebf29b9f63dd0ad5c1a1a24b52472e22cc87a05f4fa254ebee169": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            0,
+            22,
+            280,
+            220
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:9bf3af372a3c131f20a575f5168a8e267f7b74038c6cfd3cce6603e289c785b8"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "dee33c9ed6d0a80681d57-twinpanel"
+    },
+    "sha256:8df8c66f07264572d0d5c48eae07fbb353bc133af3e56aa44d82d90ab319a677": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "df314075c50f9e4b7e804-twinpanel"
+    },
+    "sha256:8e1dc4eb3443ca577f6cd8021b69f90675f54e38d09e17f5599fe122466e3e4a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "df04c8763ca3fc2097720-twinpanel"
+    },
+    "sha256:8f7c7cc133803005832f3d240e50d5ddd8ad1b1733c9baf15323f4fe508eace5": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d9a141d271b4877fc8b6d-twinpanel"
+    },
+    "sha256:8fa65e4506211538cf9e6efa873edf4d467ee1291702543474f35ceef314fe59": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            25,
+            0,
+            262,
+            107
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:c35a5649186768c8198a76853884a3cdcc4fd652acb2d429b5f95f8eb4f2ee5c"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d465d89a55ec6de6afa13-twinpanel"
+    },
+    "sha256:90a1b4334f537f796e8b45dfc112021434fb349222d61738b66ef3d4d1033344": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "db39657fe1e867fa654b0-twinpanel"
+    },
+    "sha256:90a458e2b063f9569ff343aeba170cced8ddbc62ebfb3824310fe261803ccd54": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d44bb2d3779108351878b-twinpanel"
+    },
+    "sha256:90f559ebf8d213df7f459dbe8e963862b5aeb0f579f54a3420c143f499e82263": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc62aa712cf8362f23c9f-twinpanel"
+    },
+    "sha256:927187ac82376fa765b26b3d4fa9443956b83351060035c975ba50d3d2737b46": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            252,
+            236
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:8e4ec26258b404f2889b5faaaf463a4ead6c9b2718a8ad3da2f8cfc22b75361f"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d27601d02ee826aa108bd-twinpanel"
+    },
+    "sha256:9288496218db163b0a340ae4570405263dd37979af5012acb7920a2950cffd5a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d30b6f3706ba3cac3a94d-twinpanel"
+    },
+    "sha256:930e478c77688825575a0cf2b07560dfae7585287c6943b3b2e0d4d28109a7c5": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            205,
+            180
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:277b70c27c870684891e8f088e19ca164a7c5e217183bac5bfcbbe158780ce7e"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d41266fd4e296f227d3b3-twinpanel"
+    },
+    "sha256:94040bd6fd583ddf9bdfc15b6772917272b2b321c0f559d15202b40b029e8d49": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dce160e07f7a72d15abd7-coldreserve"
+    },
+    "sha256:94083753be53dbe86b9a3b3fbd27a5b1573f22d2f93508759c2e209194f012d7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc6e240402f85a8ec1519-twinpanel"
+    },
+    "sha256:9445c78aadd6adfd189c03fd41798169c1425f75c9d283ea7329c4ab172afeb8": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d587686515b95087f84c8-twinpanel"
+    },
+    "sha256:94a8f3f9efe848b6da1938e2ed954786618ed048363969d607becc2ebf521b31": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            23,
+            145,
+            175
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:3cb0b054bec531f097235eba6a542d86c57223e25116e71f282c09207f3753e9"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d7fd9757b39435457edea-twinpanel"
+    },
+    "sha256:94ddfbe5b16a4556aeed594e52c0b1ec15305036651ba405883c1e8277339515": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "df456a9630df975e88d0a-twinpanel"
+    },
+    "sha256:951fca96fc044c39759f2b413eb4484d0dbec55dd4c7421509efdae3b7e4aa2b": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d7a2853f5f8f5d8ef85ea-twinpanel"
+    },
+    "sha256:97e96539ceb684456e400977ecad69a7c40a17237b221f840182570bc02d5301": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3881f5ad550c6b58318d-twinpanel"
+    },
+    "sha256:9816409169d596d27ae98e1ea1ff1843e93287358e37f160b77fee998ccbf60f": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d98d5f555e9bb5314e09b-coldreserve"
+    },
+    "sha256:98b4a038479ba3dc6f77358f88196cebf5ad0799379a42468000b6b5b3f2239c": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc6d5bb7a16c584117d9d-twinpanel"
+    },
+    "sha256:99ba62b556da8ec4d83dd5b309b942c3a2ab1e207557b23df936403026550f74": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d17fbb823400b6a5625fb-twinpanel"
+    },
+    "sha256:99eb20f2310067bd3232f631551af168afd3ad8cdd5ca7abb6b649e7d8e95beb": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3147705dc3de586832cb-twinpanel"
+    },
+    "sha256:9a185cb9e783f118dcb0004abcaed06be9e7d4c28cba489ce78c7f62a51b9f10": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d98d5f555e9bb5314e09b-coldreserve"
+    },
+    "sha256:9cac6f362e44032ff65227a731f9b723388e488450942073a3222e51ee2d514f": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d75b76356aa734a0a93b7-twinpanel"
+    },
+    "sha256:9d01c04537cce7784d3ea121e13bbc61278bedfd24e03c24f53b178a0551279d": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            300,
+            310
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:053ef3ed9ab0f7649280ae2e1db2f3f3a299f8a8bc50215f1778812101519f3a"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "dad6ac9713fe7a6eb87ae-twinpanel"
+    },
+    "sha256:9da33f19894fde674c4045fc0389f7aeae28d64904d4e8f4f9f110f1f6137570": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d164037fd12f4b60bba65-twinpanel"
+    },
+    "sha256:9db78d50d14f764d3e5558b73c52b1ad3c948f72d50253aab1ed62108be16517": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d164037fd12f4b60bba65-twinpanel"
+    },
+    "sha256:9e88f53caf598cff117665384c58275a5b085c9cdcbb10fcf6490db6700b53c6": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d111a788b879e2bf2f0f0-twinpanel"
+    },
+    "sha256:9f22bffab1356cab8d3d0250d711e8c615d15502a24cbf285e8d467366f288d9": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d32d0bcc832456ee89bf1-coldreserve"
+    },
+    "sha256:9f90846080b901872418d4d43a99ac207a983591b3a4a9b5545fe46937ccf1d9": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d681feb0dbc002ac5ea35-twinpanel"
+    },
+    "sha256:a03fb245bfd459d3be6e63ccd98184aad2fd695f36b2a784c5eb199c28dcbfac": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d5aa4ca5b2b6a339a1ad0-coldreserve"
+    },
+    "sha256:a28b6a2330512f4de151b6c4c1f473d423eb818f759bda63cd802e1b8b0a3c4b": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            0,
+            23,
+            240,
+            262
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:2b577f697247e0bbb6c096ab1e1f696060d5b59472649989bef1d916d4b488b1"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "d27601d02ee826aa108bd-twinpanel"
+    },
+    "sha256:a44f52a705f532446cbf390a8ac1260afd5d3b8effdb1a70c72bf2e13dd3fbcd": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc0f960a5fbcc08c8108b-twinpanel"
+    },
+    "sha256:a49ac13949cb0cc34f5b335b3d63cb14b6f83a16c25f8ace0c685cc815f6b2ae": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d2af265581bc562bef476-twinpanel"
+    },
+    "sha256:a5297a91b2a090f6f47484316183143f8df81d5a06e7ca505d86b86776528372": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "ddefad25726bf1471345f-twinpanel"
+    },
+    "sha256:a559141da1840632182c52cc975fcf345047b1fb0420a9cbe5a4b36e9303ef93": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3a25e38947d52f0f6216-twinpanel"
+    },
+    "sha256:a5e3e3cb907bdefc13545fd3319cfe1a6813d028b70ec1a1e0c46e2a3d27d29a": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            167,
+            322
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:ec43ea1e51082e5fd907ea03da480230f5be658e499574463148762f67d5e7da"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "dbe05c0390cad39b9c77c-twinpanel"
+    },
+    "sha256:a61bb0e40875c9ecff35d32dd5042c4f52ac7393ce6d72697f7b7144dc4ad0b0": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "da577836a9eb39273f8ed-coldreserve"
+    },
+    "sha256:a6d9eb47a761eeeb281609b2f430cb3927b2e4fe3cd78f55a3ff0df9ff185214": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            2,
+            0,
+            9,
+            72,
+            102
+          ]
+        },
+        "optimal": true,
+        "status": "pass",
+        "verdict": "sha256:5e0cc07db51c57fc66aab8fbc34191ad6817096be8150f20661a73ad4ef80f0b"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d5b7f0169f9b57f29eb13-twinpanel"
+    },
+    "sha256:a6fa7fc1b2e0a464846223da05884ecd0ef6c7104a9f0c726ed204903b7f3ebe": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d0fa08a157629c20de181-coldreserve"
+    },
+    "sha256:a7125baad279815444b6ea57dc09a31b8983ae06c1b67437b33f67f0794e3f29": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "df456a9630df975e88d0a-twinpanel"
+    },
+    "sha256:a7ae2374a11c73510cdd4d3caceb5d104e4ebe4e73c33886b867f225f832df71": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d8cd2e0a14c6f0229d62b-twinpanel"
+    },
+    "sha256:a7ee64d8031b2c7b8f35a6268d6a0cd1f7090a7c522e0c8c4b0b30204b943181": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d89831d9382089e59551e-twinpanel"
+    },
+    "sha256:a85611571bc10e62cd99e842c268d78f4aa6af4ac1e4aa7070c99ae82bacaa0f": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            1,
+            21,
+            162,
+            122
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:a4da3ec7b7eb7cc72bb04f9c932cdb51ac0afa37b8d7dda5693b93eb684117c1"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d49b33d23594f61c350b0-twinpanel"
+    },
+    "sha256:a890724d81fa9605741860d1ce2adf9794f3fdc916bf5759e2bcad16704d74f6": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dca9cf7c2e6577615d47e-twinpanel"
+    },
+    "sha256:a9f242b24f46055a84f6eba5330269962e81b0f9ff60ebb0804424558812b73f": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d44bb2d3779108351878b-twinpanel"
+    },
+    "sha256:aa97e21b8ad0cc91887c705ac4c07e4d0141ac8c3a5740160974e6776a3f8345": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d6ae82331a48c56e76f22-twinpanel"
+    },
+    "sha256:aaa113dec1d5e4db0c756ff01f74c3b2f325151748889a020769b31cf12a3dd8": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d0a48b87f7a11a9ab8f89-twinpanel"
+    },
+    "sha256:aab9852ddd22fe355ad72e33cd60b7327d36f985fd35fc0907cf5b56031d1270": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d83c4840e027a6ad715e9-twinpanel"
+    },
+    "sha256:abf79bcab341f413fca911b7c06e655874a7893be3200cff452aae7dbbb219bb": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "ddefad25726bf1471345f-twinpanel"
+    },
+    "sha256:ac0af9688de8cf98bea23260204e61e39e9488b16e5032f73e1148054ec144e2": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            52,
+            532,
+            402
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:12a3f06aeceab54b61d37f000626d0c9a94e40534572a8ed1a6095874704ac5f"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d700fa7f7b051ad9c0ab6-twinpanel"
+    },
+    "sha256:ad1bdc6328bffed7c5c0cd8761b1b956a633ba040044395a765ef47fd48c59fd": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc89877f3224bc9327e86-twinpanel"
+    },
+    "sha256:ad9e432e65550f4cc69843e79a7b8761e6014e375c296cb5ed48bc8799e8246a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "defd0294f1207a2a86c31-twinpanel"
+    },
+    "sha256:af74000b22a31d41f90330bedaa25215f9ccf5d7348de0c77233c51ad07aff62": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dca9cf7c2e6577615d47e-twinpanel"
+    },
+    "sha256:afed439dd0d518a465626bc069d60c990e2ede5d43c7a54868e952d16065a043": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d465d8dfd5e10a74ff618-twinpanel"
+    },
+    "sha256:b0b1fda58dd50ba018028761fbc74d468426846d8ebaabd533f25fdd04777748": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d47486e62b68476e3cb4e-twinpanel"
+    },
+    "sha256:b30eb375bb092d58ea8b38027ed3ed7ddaf092a915db26ddf3fb901bea1dea8c": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d42f152d78758ee4e0743-twinpanel"
+    },
+    "sha256:b31b5f8a5b46b2f3f903f9078a93bb8ee1166e38c7d3ebccb61e9ba923415373": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dea4a43e3e2be581bcecc-twinpanel"
+    },
+    "sha256:b34efbca97691732ede83a66de824f4141d3ad870d9b514e5042dc0170bc9de1": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d17fbb823400b6a5625fb-twinpanel"
+    },
+    "sha256:b3aadd8278566c0f1d69b636e8d524987d5c2dc89122e25ec6655e65c53d02c8": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d11c05735e33b185cf164-twinpanel"
+    },
+    "sha256:b4195b2585079e9f60e0ae8b7bc1b02778dfe942ce4560fd0bda97161719496a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d17fbb823400b6a5625fb-twinpanel"
+    },
+    "sha256:b42e3372f97ca73791841c341fea4464aedfc6d9688de561bb0967a9f562f321": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "de3303cdddd06b7b1a5ea-twinpanel"
+    },
+    "sha256:b4d399666e45b66364fecaf2014624acc20ffd5b88dcf987e7723a28e4110908": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "deece7a544e3297d622a5-twinpanel"
+    },
+    "sha256:b4e61833ca9f1a3274e3f7ffa7693c6d1354b5889253cc78ac8c5c7508e49369": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            2,
+            0,
+            28,
+            157,
+            292
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:730cea79d65cf492b380132570494f387daa44b4fded55b478617edcd188bb28"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "daaacc0d8840dd9f57c36-twinpanel"
+    },
+    "sha256:b5471ec530894ebaecf9862b605c54b36606e72afc0827a5e30451c2ef4f0a5d": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d57860f6aa0d078bc1039-twinpanel"
+    },
+    "sha256:b619f1a2c87d5529d8501f43ad72a8a88350fff472b906c756fdb4c2a2520cbf": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "defd0294f1207a2a86c31-twinpanel"
+    },
+    "sha256:b62d824be66da672f8a9a1d10af0e2adc73402a63244c2c74f9e2237c73f8b49": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3881f5ad550c6b58318d-twinpanel"
+    },
+    "sha256:b644692aa2339c7416fcd2d464f869902a0ad1a84d904d703fd42d2829bd4664": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d27601d02ee826aa108bd-twinpanel"
+    },
+    "sha256:b6ead9575db2b1fedce6b0fb15c6d04d8f59e664b72cdb30df4a125073060206": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d842f62902b014b95afa6-twinpanel"
+    },
+    "sha256:b7dd9125767d6cd4d0f16065e82b9504bfa10039805b4dae8c646ea00fd8e928": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d1e8c531e25b71a8ee082-twinpanel"
+    },
+    "sha256:b8814ebba8960ce0f8746c64a8af625021028f0509e73d091c2dcdb1e1b59125": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dab8dcdeea0e3e6b5880d-twinpanel"
+    },
+    "sha256:b89c066e596fc9a3a787a321ac186c0b30e05f865e29c2f06d276411ae16864a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d7a2853f5f8f5d8ef85ea-twinpanel"
+    },
+    "sha256:b957ddf1b67c902799a06ff7ab367a1c67c839a48ded9ce34f57665b50309374": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            21,
+            250,
+            145
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:f6e60d45d07ec5f9e07894a7dfd9e8f34551c3f2cc360b6c43524d2b8d356a6b"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dee33c9ed6d0a80681d57-twinpanel"
+    },
+    "sha256:baa7124b812ce7acaf270bd157f9d98dc5a747f5d5f344182d95f3734e93b139": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d3210bfc6ca7f87ed5ff4-coldreserve"
+    },
+    "sha256:badabf5b726fdf57efe8fe361fd9bc10a4b288350ad40a8c63430d2222894fcd": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d83c4840e027a6ad715e9-twinpanel"
+    },
+    "sha256:bb02fe3e6fcbcf64dff20c3f93211cd9e62e144993f72b9f5ab5069508b39250": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d42f152d78758ee4e0743-twinpanel"
+    },
+    "sha256:bc7e1d16d5cba0171457f93961793d27302108abf4e5c48468b99185195f9274": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d99effcd418370730042d-twinpanel"
+    },
+    "sha256:bc91ce35dc12daea96cf631060caf9a3eea8ebf95899372e2f34e02ddd81727f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1e8c531e25b71a8ee082-twinpanel"
+    },
+    "sha256:bd9d540e1f1c5a73e1d1234f3eff5e3a1360988caf9d3809f7f484610908584c": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d39989accf1810e4a0d43-twinpanel"
+    },
+    "sha256:bde49be13fceac4eba5bd47a160cca3df427a6f86c9e830b577a733737c7633b": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "de7b7727ebd36184ccfdd-twinpanel"
+    },
+    "sha256:be88be57eadd15c0a381a6bd8e32f9529c0e74eabf02b3ca5c8f614b6eff55c6": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d50e12ba87f113eebf951-twinpanel"
+    },
+    "sha256:be933f6a61875b6e46fc3d2a3aaf7ee4d62bee01f0a6df795a9cce34926baece": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            27,
+            0,
+            282,
+            132
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:3b5c5e4bf9dd377cde7f70bffb044be5fb91d92239a5bedafc22c4e2533cdec8"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d3147705dc3de586832cb-twinpanel"
+    },
+    "sha256:c02b6ab059427bdfd37465192c4f5e682e8e7701a2a5e2a28f31a9d0b76d4b89": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            1,
+            37,
+            0,
+            200,
+            262
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:c43db6eeceba748e5ac622ff66f40e803af4f2b29bcb8a5d403aade448c3c415"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "d3d842cc6b92c7a5eb013-twinpanel"
+    },
+    "sha256:c099f0ef4e5879da7d5bfb9b38f01bd7b59af883d4e30050e2b5ea53a8d60b61": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d26f276322eb5c8901bdf-twinpanel"
+    },
+    "sha256:c1878d46715a5047821f4395e07bd02358a53c96270eff827f54d78bf3eb79b0": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d443ffd6df4e5df3e59d2-twinpanel"
+    },
+    "sha256:c246469c3662b2e30889d64bdb1bc33c2efc51e1dd94c6a67847e38cc5091d6a": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "da577836a9eb39273f8ed-coldreserve"
+    },
+    "sha256:c2720a074858a845b4c57b026dfd3b57a4e47b56d081367fb65a5225f9241f61": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "db39657fe1e867fa654b0-twinpanel"
+    },
+    "sha256:c29ad7e08fd4b8ed0a009cacdadbb6fa45b6fbcca3a5d5b24258b3f882d2e529": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3147705dc3de586832cb-twinpanel"
+    },
+    "sha256:c2b150452f47fa722fabc503f75c94c6ccaa2b65c451963d0ac14e75ea349e09": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d5d85108715d9d5017ca3-twinpanel"
+    },
+    "sha256:c31a4482a54faa354e97fa78668193c219cdf8556cfbea7dfb9da5e955465d32": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            11,
+            110,
+            137
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:f4c4f5f6c40b37e8b5d6a06bc4bac3ab5f2861495d4fc99a05cbb99fbfbe8a0d"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "dc6f787d6619d5b306a9b-twinpanel"
+    },
+    "sha256:c369bea5540d1d2df1711be1a8825bde5902b907ae2c94f16da3df5585d7a8b5": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d50e12ba87f113eebf951-twinpanel"
+    },
+    "sha256:c392ae11ef871b2db9d65a8b2ec96baa947a8d5777e9aeaa0cc245c17b2aa76d": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            31,
+            357,
+            322
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:c658ce062f535e3daf6aea2f10a7d92d132886e75b0072a8e7fd5f088da9a7fe"
+      },
+      "role": "direct",
+      "state": "pass",
+      "task": "d44bb2d3779108351878b-twinpanel"
+    },
+    "sha256:c5f37729db39b654083a83eb0ab9242ac05c2aa7d559232211e9b149115cb6c1": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1dbe60234ccea4844888-twinpanel"
+    },
+    "sha256:c6f4f9bdc5481fd84986e199113ea06c48ec09ba951d1d165cd8a585043008c0": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d558b7b6e1743727d2b6e-coldreserve"
+    },
+    "sha256:c726e864b17ae8bccdd8a9c16e8820fec95303b3eb2ec6168181589c642e6bf4": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            280,
+            280
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:c67ee28e1eb62ca1642d6c23b0ac096ff128bf0de97e77dcc9630946e6666f57"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "d700fa7f7b051ad9c0ab6-twinpanel"
+    },
+    "sha256:c7589871948bcf5246abadf57bc92ce673a1168894a5a6fcd0849392c1efdb0b": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            242,
+            212
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:a09ffe03db1b23df667b4aa555f06755ec1e87f6246059e61cf8f44b62af354b"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d65ec88dadae4ec5115a7-twinpanel"
+    },
+    "sha256:c7fcb61387a52d0bb2b12f09509b1839d9a5cbb34f63a9852ef0cdebc7a8b60d": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            23,
+            0,
+            242,
+            87
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:1052647465e749c25be519df7ffc6f60c8a3da0c96b85a402b4e4d4214892bd4"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d842f62902b014b95afa6-twinpanel"
+    },
+    "sha256:c81b43ecca81a5593f3537365d7d4bb12468abb13f0370918bf33d63b1398309": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dffcbe22e811dfa62b083-twinpanel"
+    },
+    "sha256:c81cacd5c2a060b50b1ce7f613d60020b29e5b8cce8e9177bfceb68c6ac2dd8c": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            290,
+            302,
+            602
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:8c7da10c163fad0236a9db101d62596c4eddc60ff1be616d6b44a96400caa4db"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dc75aa02f6e5574acf2e4-twinpanel"
+    },
+    "sha256:c89827e59d6fee2d2203e409281e7a0fff1fda13cb10736875de6686fe211670": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d3147705dc3de586832cb-twinpanel"
+    },
+    "sha256:c9214bced885418d6ec448319130df61eb853fe29e61effe6ab212009af3aaba": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d164037fd12f4b60bba65-twinpanel"
+    },
+    "sha256:c92cc3c8c0ea85061307a4c20133506925ce67338b3cde7c8b806f7890776928": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "df3699e20637030ed1026-twinpanel"
+    },
+    "sha256:c97579d869c3534f560ac333cd475603e3f3ca960f9a260f1383709ee74b5fa0": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d26d698250789726e70e7-twinpanel"
+    },
+    "sha256:cac940a3fdcf7be516832c9662621a3cefa2d1343d4126702720a7280e30fd12": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d3f272f44c29f5070632b-twinpanel"
+    },
+    "sha256:cb93d448cf389f37fae61e5391e97617b15ad0968bab0299ad8b964c4aea6174": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d800621ac7f070f30b737-twinpanel"
+    },
+    "sha256:cbf8fad3bce1e72cf6c51961d52b89586e0989a710bd99cb96b7225606d5753a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d276a321e61eb30f67411-twinpanel"
+    },
+    "sha256:ccfd802cbfe45edbc70c4dd7c06e59d5b6e9aee068c4c785562e8d2002bdc35d": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1e8c531e25b71a8ee082-twinpanel"
+    },
+    "sha256:cd4fb6b415708cb3a84a1998588af9934f9385896ac642f864e3b14de153f400": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3cf2fc9384e351abe6c5-twinpanel"
+    },
+    "sha256:cdd2d01767a0718512246bd4801a134d163e2cf0c1dd79c5984345dc280407c2": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "ddefad25726bf1471345f-twinpanel"
+    },
+    "sha256:ceeca572d1001e0ef70cb7f231a3cae20d06c7bdd05f740292e41860f0f4a57d": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "de7b7727ebd36184ccfdd-twinpanel"
+    },
+    "sha256:d49b2e9d9b9ca1edc12d991e24b345f7e9369dba3d32f94627fd0d5f93159de6": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d72844289894d04ace2b8-twinpanel"
+    },
+    "sha256:d5119ccbdd1a48d76cc565e8990ff4f9cf36f191d36a53d7569b3eb7c7baf335": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dd8ab59bd7c61dd457c13-twinpanel"
+    },
+    "sha256:d5a37255a2cfd7e43df9e7e2dc8fbd42acd1e3a7b26fc5ea4767c965ce2b2af0": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d0fb81f2ba0f8bfead291-coldreserve"
+    },
+    "sha256:d5c8b0747d08be686e3c6443924935bcd05f980bd9dd1780a93f484f482aedcc": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dda0702093ea34a8e31bf-twinpanel"
+    },
+    "sha256:d5cf9e4f7981573f3b90fe17e66fb09087fb880272f52d25df05978d96ef4768": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d465d8dfd5e10a74ff618-twinpanel"
+    },
+    "sha256:d62cd81a14ccbd2fb002d907ee27c9148198a74c26d2d9cd8736e1d6dbafec61": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            45,
+            246,
+            237
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:412c1e6a0ef6e1e2101629f517d61f1e9bc75807ccd36d88fe2418a4d4061e6e"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d681feb0dbc002ac5ea35-twinpanel"
+    },
+    "sha256:d72f10aa07e6d00ce151c21350f95fceb4429bfe63b8855db6e918b4e67260c8": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d597ac56d0c68b783c112-twinpanel"
+    },
+    "sha256:d73634d64b53940dfb8b89821f4906cf6d0d784d20a08d34b544f4083f2de221": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "df426c1daeba7b3abdfcc-twinpanel"
+    },
+    "sha256:d7bafca83fbc48ddbb512fc3adb129e0ff1b8938e93195bbec3243dce44675de": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc7413774498a6ec0b6ad-twinpanel"
+    },
+    "sha256:d930a1d3e8a2120abce86082d903bbe7557f7fd1d9d48995be5f44de16c48659": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dda0702093ea34a8e31bf-twinpanel"
+    },
+    "sha256:d9f99e88712e26c33204cf44b639765e17c3c7c894e67c812a956873ed32bb61": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            5,
+            0,
+            57,
+            50
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:9b0e068fe7f06bbbfac42336ba2800268c784665a238fedd0dad2a1c02db656b"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dd97b59b2d0081ef9b5cb-twinpanel"
+    },
+    "sha256:da18e3bf7739762e3a2840e009cc882c8631a8ff0dd8ea7458651724842a215a": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d2b3458ef23cd2a66a7ba-twinpanel"
+    },
+    "sha256:da625bf228186f3252d22c751ef8583c000ea8b86d7118e5766e7f60f6723793": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc6f787d6619d5b306a9b-twinpanel"
+    },
+    "sha256:da78504a5084b30fdf0fe68c0c5735cf930f4fdc2fa405330f59ce8a8c184b87": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            14,
+            0,
+            222,
+            152
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:abd42f872e8e3a53d82e251c9c0dd3c5866da0206a13719413dcf62a07475451"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d111a788b879e2bf2f0f0-twinpanel"
+    },
+    "sha256:dad8ae4ed8bcccbf89a5503881e34d434d87276d69a3a175ac83eccf0ea4e512": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d1dbe60234ccea4844888-twinpanel"
+    },
+    "sha256:db7fb00fe0c5d7f06e91a0f9f73e3e67eab5af498e66332fc9f832bf7abf30b7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d8debdfb70c56b5984876-twinpanel"
+    },
+    "sha256:db9cfe2d157a27fe1ae4fe2edee9d5319eb9136ff50ac6031bc4f14e630707c7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc6e240402f85a8ec1519-twinpanel"
+    },
+    "sha256:dd6a7cd9345784d860abec364e8b9eea2793ed93ec7312dd5cc0629e81809b00": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "dd3e636959c4221c42569-twinpanel"
+    },
+    "sha256:dd83b2ff8aa2728e16144291bf3b65e062d943ef0664611ca0a932627eed48db": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            50,
+            50
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:416a1c83a75976bed185607bd87ea94c310a4cc6ba6f35b872634f0a03a208bc"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d1cbd29ea8fe2c68dc2af-twinpanel"
+    },
+    "sha256:e032e1aeac20daece5f6c96f827fc3ff79003994e9bae5849dc56697c340d8b6": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dea4a43e3e2be581bcecc-twinpanel"
+    },
+    "sha256:e055d178a9cac562d2b379729c56ee4db68bf4d8f69f555dc0129886ee9fffed": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d0fa08a157629c20de181-coldreserve"
+    },
+    "sha256:e066b4150d007c90ea50501ac0e64c719d9f2e7d5f48356637148a9835a68d7d": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d9a141d271b4877fc8b6d-twinpanel"
+    },
+    "sha256:e07426750e304b1c0ce1415bd5530e42878e52f4ca73c4c8d5ab434eba825a65": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1759fc7125cf8c5120eb-twinpanel"
+    },
+    "sha256:e0e21ae7116357c63f8448f44d2ba11cced978ecb0504c216b8b759d26e774c3": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3a3cf318e827fe63563a-twinpanel"
+    },
+    "sha256:e1c1b18a15525b9e0c1d6f068114a296797c15d7e191feff56983667176b7d93": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            -20,
+            152,
+            212
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:d60cd2cfe962aa12ff2a6ea89cbdae3690161c1556b124163ff8787d4553ee09"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "d49b33d23594f61c350b0-twinpanel"
+    },
+    "sha256:e21c3e9560fe1f4fc5559bd46f18511b3ef961d5ccb98858eda29766d5ecc571": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            19,
+            132,
+            202
+          ]
+        },
+        "optimal": false,
+        "status": "pass",
+        "verdict": "sha256:d66dd7f6411b337a4325046e20525751dc3f6e8789cf10546847369e685005c2"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d72844289894d04ace2b8-twinpanel"
+    },
+    "sha256:e2502587d49c8461b750dacf7d78326e317179431214c407481afd10eabb09ce": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "db1f961b50745ddfca2ed-twinpanel"
+    },
+    "sha256:e2d05fa8efbf934e6dbc414a2a7aed2a382aa3b7a651e2440350f282fada32a7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dcb9ed7a9e8ec97033a10-twinpanel"
+    },
+    "sha256:e341420f31d714ff98494ed78e05a080ff33c161de765b67a14472e18b9f8ca2": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc7413774498a6ec0b6ad-twinpanel"
+    },
+    "sha256:e3474a7db4ce7500c819a9c8c52581bc290dd3f23a9fcf772da17ea641efeae7": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dc0f960a5fbcc08c8108b-twinpanel"
+    },
+    "sha256:e35b58208f60a3bd7a69c495c75e1e049f94aa620adffad055befd42cb642ade": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            29,
+            302,
+            297
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:7148acd62e9f696f26cfe26e532f00779ad78fe83fddb3e2fe3755f0c7eee05b"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "d83484b4229d6d63db541-twinpanel"
+    },
+    "sha256:e533ad5c5a0719f8a9760f830669799c13168e29aa96860257b58cbfa9f2903d": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d57aae4c4b1601217ca9c-twinpanel"
+    },
+    "sha256:e57f9128a2119b09c51dee7c7842055ec5e41fb8e9f9763bd81b5a4593ab55a2": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dcb9ed7a9e8ec97033a10-twinpanel"
+    },
+    "sha256:e5849a927fcd078645641277626b27033f5f1894e3802c19008ad32e632d7f0e": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d6ae82331a48c56e76f22-twinpanel"
+    },
+    "sha256:e6cc0e8a0d4fefb02dba6bfe2303ead95f4bae675b5ea2c53b8586caa6bd0d7f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3f272f44c29f5070632b-twinpanel"
+    },
+    "sha256:e74ddab2ac7ca34f51a874d29e9537bc17fedafb6f38bb843707ba9ddbadfc45": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d30b6f3706ba3cac3a94d-twinpanel"
+    },
+    "sha256:e77a59af89d7b846df775ea290a840132e8d9d29efba101abb67a81ed1e3ce5b": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "de3303cdddd06b7b1a5ea-twinpanel"
+    },
+    "sha256:e7eca0278532e25aafd263059863caaca9c2e556ac1c4c61db37f84214414a07": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dc75aa02f6e5574acf2e4-twinpanel"
+    },
+    "sha256:e81eab7dfae0ec9cd69bb666804c39d24e46e9cd75f1b01252a7ddca1595e3cf": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            312,
+            600
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:e54911d1e843c67bb2e199a06a8bb04ec57473f25e3adf0044e82dd76d6b6c01"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "dad6ac9713fe7a6eb87ae-twinpanel"
+    },
+    "sha256:e92bde27c37aff6ba5bf6fd7c36fb75d822e1a22317333e2be3a62d313dccc4f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d2af265581bc562bef476-twinpanel"
+    },
+    "sha256:e93d2a0e5dcca426ec682cc4567d32a23b0cb1334fe3deb3704e72be1f73624d": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "d17fbb823400b6a5625fb-twinpanel"
+    },
+    "sha256:e9fe9410d83af0d1804021316a7a013aad167fd26a52d1eec4e72441f687e24f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d7742898eee04aed01302-twinpanel"
+    },
+    "sha256:ea05e5cd3a26013af0f4ec12dc0276c6aba99c65a8b300fc4e549f235f20948f": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "ddc01e7eb90d22c84b147-twinpanel"
+    },
+    "sha256:eb119324bd9fcaa075208489b1bf96e7641e035443903b04bb5aefacc291b5b9": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d1220098e8fdc665af9f3-twinpanel"
+    },
+    "sha256:eb42c8442990012fa60d45c1dcaeb32f67fa45f85329834fec052d749a8bd5b0": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d800621ac7f070f30b737-twinpanel"
+    },
+    "sha256:eca7a712d8582339d2fdaf8fe162ccf7cced4f3f7c6e721e993d620b0b1c5cf9": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d3b3599d0837e447aa9ca-coldreserve"
+    },
+    "sha256:edd5723bc3aa1836ca3f0d7e24f95f8b8b16deff9a644a95cbe9e37b9f232901": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "dbff6c6a2ef06966d9a21-coldreserve"
+    },
+    "sha256:edddd20665a225b721a5831059bfc49692a92d6eb03a493885e3a21b23bf05f9": {
+      "cohort": "survey33",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d5aa4ca5b2b6a339a1ad0-coldreserve"
+    },
+    "sha256:ef3272aae7a3994abd7edda0be4a1a1e74012385036e6af3cde98e3701b1f42a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d819da732c2ddd4b31d4f-twinpanel"
+    },
+    "sha256:f040715fa95edee0acd31c440df4f803d664e53f770b9b81a47ca503cbdc5a8e": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d4bb0ae29dc43c49339c3-twinpanel"
+    },
+    "sha256:f0ffe633a38c41f6c204c32e5299a2192ecffc4458c30598e710b677d43bcff7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d1220098e8fdc665af9f3-twinpanel"
+    },
+    "sha256:f11eac67f46bf1e9874a995bf6db29d5bcacbaa6778def8921fd8623c5ab3f32": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d597ac56d0c68b783c112-twinpanel"
+    },
+    "sha256:f1b0f21e1159dfe09b312da1d3e1c2cc8785a4e6f13401738b721cac09b41059": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:24fa0c6cda2c33c115e0ef0c84e43371a0c2dd7da70d4cd20c61d018d12de1eb"
+      },
+      "role": "direct",
+      "state": "fail",
+      "task": "d0fb81f2ba0f8bfead291-coldreserve"
+    },
+    "sha256:f1d136cbcff18d2b1f914ec35eb020fa11f52863b2df7abaf671542be130a6be": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d89831d9382089e59551e-twinpanel"
+    },
+    "sha256:f2134e60cc8e3d03d27a391d47cf63c4355986dc1f68fe8ce0bbf66b6a0b2fc1": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "da9dab543aa7a4bdb708b-twinpanel"
+    },
+    "sha256:f343aa5eebd39474af70a6868d2113c7ee6f1c2cc41b24ab6e94107c6598baee": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d2b3458ef23cd2a66a7ba-twinpanel"
+    },
+    "sha256:f35d72c15fdceedddd37906401c05d3250cb8c9856af4da8ed1986044f73865e": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d04c049f365fc44d7a65e-twinpanel"
+    },
+    "sha256:f3ae1b81e36d24ed243895ec857bb0fc84449ed6cd849f991bbcf541cc89bbdb": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d42f152d78758ee4e0743-twinpanel"
+    },
+    "sha256:f3ca7c8617f63f206e703e1bc653edbf8d5b60922a7cdc956779b49642a4f156": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d1a9a8cb4c5224afaf826-twinpanel"
+    },
+    "sha256:f3dcca8e9c020bb9a5ae0272b9c77a5f3ef68395c972c55633b089e034bd2e92": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            2,
+            0,
+            -20,
+            112,
+            212
+          ]
+        },
+        "optimal": true,
+        "status": "pass",
+        "verdict": "sha256:05654cb5487dd8dfa6db54235b33d332547122a3bc008421575c959da33b344c"
+      },
+      "role": "program",
+      "state": "pass",
+      "task": "d01da87e9aa2028aa53dc-twinpanel"
+    },
+    "sha256:f40002b0ea93bd04fc38c38c93fd0ace9015f3502d2ffc11ea417e92e9ab5880": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d700fa7f7b051ad9c0ab6-twinpanel"
+    },
+    "sha256:f5f9a1c3c350cdfc1c5807106b15bc40b172d777c9125bf4a5503477080b46a9": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "second",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d65ec88dadae4ec5115a7-twinpanel"
+    },
+    "sha256:f6c663f2b02c742b0d3053f5005b3a4c354ed6f6dac8f68518f986c90adead20": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d633ae190289fdb7d5da6-coldreserve"
+    },
+    "sha256:f7762a162fb7f5a437d756ce65ec03368059b0dcd340e708c3bae8ddf31bc1b2": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "dc89877f3224bc9327e86-twinpanel"
+    },
+    "sha256:f7b967424f68f841abed4a09b3008d5c4b947fbe476427371a5578541deead47": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d700fa7f7b051ad9c0ab6-twinpanel"
+    },
+    "sha256:f85fc4aea23ee8ffc5ed78dceba5c2400095b44c27c6840aec685fc8a2ba02ff": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d506460fec709201e0b94-twinpanel"
+    },
+    "sha256:f94e0c5fb920ff1ad9ea523d77e895ed3397eae816266571f2911b5573756086": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d7a2853f5f8f5d8ef85ea-twinpanel"
+    },
+    "sha256:f9a147ae536bb4bb2dc7cd6d1e10f3e96366c4ab0534dc7b66d4c93a3dee1d3a": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "unrecovered",
+      "task": "dbbdb11e7382ec5cb35d8-twinpanel"
+    },
+    "sha256:f9b9cc648f0abe7894d6e11f3b8f1c9885cf6d3df94e9c5726a0be436bc07cc7": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d01da87e9aa2028aa53dc-twinpanel"
+    },
+    "sha256:fa95c4a99e4b1bea9bb11c293a83a8efa650b56e8fe49c0c22b0e582ff632c98": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "direct",
+      "state": "no_terminal",
+      "task": "dc5a9952cd2b70130150f-twinpanel"
+    },
+    "sha256:fcdde26741fc675df4a89cb153f807b4242e8664d27e372c85ac66f9dc5ef43d": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d8cd2e0a14c6f0229d62b-twinpanel"
+    },
+    "sha256:fcf2974e10a016fee7c00fc849c37b1d5a510231cfa4d2df6bc3dd53ba7c30d5": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d1759fc7125cf8c5120eb-twinpanel"
+    },
+    "sha256:fe1de63efacf2a295e9f846a3f8c8432d0396cad5b66eac3efc9d54f91c77eec": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": true,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d5ca8a27eb77915cbd99d-twinpanel"
+    },
+    "sha256:fe415f425cb5bc3ef1f97e527fa301492874f48372df2068a2dc46372c29434b": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": {
+        "design": {
+          "plan": [
+            0,
+            0,
+            22,
+            247,
+            182
+          ]
+        },
+        "optimal": false,
+        "status": "fail",
+        "verdict": "sha256:2f6c85af3e974b8b86db17cdedab8797df997a4cf62355de6707bd0b64ae14d2"
+      },
+      "role": "program",
+      "state": "fail",
+      "task": "df314075c50f9e4b7e804-twinpanel"
+    },
+    "sha256:fe7c311967bc4bc99c59e1acc463c05ca2b7c42403ece0228da86fd9190703f6": {
+      "cohort": "survey33",
+      "exact": true,
+      "index": 1,
+      "phase": "dev",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d1df4f40281f22c0c4ef3-coldreserve"
+    },
+    "sha256:fea50522ff3641abbe465e8f6df0b6c172a5cfd96002aeaf366f4413ebb090f3": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "dd3e636959c4221c42569-twinpanel"
+    },
+    "sha256:ff1b7293f66f8165aa86a93c427e450a6c91dc763ed2969eef859ddfaa3eba78": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 2,
+      "phase": "first",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "d57aae4c4b1601217ca9c-twinpanel"
+    },
+    "sha256:ff7aa2ac661d78c61c1df7c6c350815848c33ac112cd2179aa1bc428d7eaa995": {
+      "cohort": "links32",
+      "exact": false,
+      "index": 3,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "unrecovered",
+      "task": "de1dcc5cc6baecb71063d-twinpanel"
+    },
+    "sha256:ffbe54d05a3d24ba65b673019e21fe99a3e4abb2fb14aa185632120a7c51203a": {
+      "cohort": "links32",
+      "exact": true,
+      "index": 1,
+      "phase": "second",
+      "prior_pass": false,
+      "replay": null,
+      "role": "program",
+      "state": "no_terminal",
+      "task": "d587686515b95087f84c8-twinpanel"
+    }
+  }
+}

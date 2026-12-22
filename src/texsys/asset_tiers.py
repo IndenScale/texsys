@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 import math
 from pathlib import Path
 from typing import Any
@@ -92,7 +92,7 @@ class ToleranceChainSpec:
   datum_ref: str
   contributors: tuple[ToleranceContributor, ...]
   compensation: ToleranceCompensation
-  allowable_gap_min_mm: float = 0.0
+  allowable_gap_min_mm: float | None = None
   allowable_gap_max_mm: float | None = None
 
 
@@ -335,7 +335,13 @@ def validate_engineering_geometry(geom_json: dict[str, Any], usd_path: Path | No
 
 def _parse_tolerance_chain(raw: ToleranceChainSpec | dict[str, Any]) -> tuple[ToleranceChainSpec | None, str | None, str | None]:
   if isinstance(raw, ToleranceChainSpec):
-    return raw, None, None
+    raw = asdict(raw)
+    raw["contributors"] = list(raw["contributors"]) if isinstance(raw["contributors"], tuple) else raw["contributors"]
+    for key in ("allowable_gap_min_mm", "allowable_gap_max_mm"):
+      if raw[key] is None:
+        del raw[key]
+  if raw is None:
+    return None, "indeterminate", "Tolerance chain missing."
   if not isinstance(raw, dict):
     return None, "error", "Tolerance chain must be a ToleranceChainSpec or dict."
 
@@ -345,10 +351,14 @@ def _parse_tolerance_chain(raw: ToleranceChainSpec | dict[str, Any]) -> tuple[To
   raw_contribs = raw.get("contributors")
   raw_comp = raw.get("compensation")
   if not isinstance(chain_id, str) or not chain_id.strip():
-    return None, "error", "Tolerance chain missing chain_id."
+    return None, "indeterminate", "Tolerance chain missing chain_id."
   if not isinstance(datum_ref, str) or not datum_ref.strip():
     return None, "indeterminate", f"{chain_id}: missing datum_ref."
-  if not isinstance(raw_contribs, list) or not raw_contribs:
+  if raw_contribs is not None and not isinstance(raw_contribs, list):
+    return None, "error", f"{chain_id}: contributors must be a list."
+  if raw_comp is not None and not isinstance(raw_comp, dict):
+    return None, "error", f"{chain_id}: compensation must be an object."
+  if not raw_contribs:
     return None, "indeterminate", f"{chain_id}: missing tolerance contributors."
   if not isinstance(raw_comp, dict):
     return None, "indeterminate", f"{chain_id}: missing compensation specification."
@@ -358,15 +368,19 @@ def _parse_tolerance_chain(raw: ToleranceChainSpec | dict[str, Any]) -> tuple[To
     if not isinstance(item, dict):
       return None, "error", f"{chain_id}: contributors[{idx}] must be an object."
     name = item.get("name")
-    nom = item.get("nominal_mm", 0.0)
+    nom = item.get("nominal_mm")
     plus = item.get("plus_mm")
     minus = item.get("minus_mm")
     cat = item.get("category", "manufacturing")
     dist = item.get("distribution", "normal")
     if not isinstance(name, str) or not name.strip():
       return None, "error", f"{chain_id}: contributors[{idx}] missing name."
-    if not (_is_finite_number(nom) and _is_finite_number(plus) and _is_finite_number(minus)):
-      return None, "indeterminate", f"{chain_id}: contributor {name!r} missing finite nominal/plus/minus mm."
+    if any(c.name == name for c in contribs):
+      return None, "error", f"{chain_id}: duplicate contributor {name!r}."
+    if any(v is None for v in (nom, plus, minus)):
+      return None, "indeterminate", f"{chain_id}: contributor {name!r} missing nominal/plus/minus mm."
+    if not all(_is_finite_number(v) for v in (nom, plus, minus)):
+      return None, "error", f"{chain_id}: contributor {name!r} requires finite measurements."
     if float(plus) < 0.0 or float(minus) < 0.0:
       return None, "error", f"{chain_id}: contributor {name!r} plus_mm and minus_mm must be non-negative magnitudes."
     contribs.append(
@@ -385,15 +399,22 @@ def _parse_tolerance_chain(raw: ToleranceChainSpec | dict[str, Any]) -> tuple[To
   c_minus = raw_comp.get("minus_mm")
   if not isinstance(mech, str) or not mech.strip():
     return None, "indeterminate", f"{chain_id}: compensation missing mechanism."
+  if c_plus is None or c_minus is None:
+    return None, "indeterminate", f"{chain_id}: compensation missing plus_mm/minus_mm."
   if not (_is_finite_number(c_plus) and _is_finite_number(c_minus)):
-    return None, "indeterminate", f"{chain_id}: compensation missing finite plus_mm/minus_mm."
+    return None, "error", f"{chain_id}: compensation requires finite measurements."
   if float(c_plus) < 0.0 or float(c_minus) < 0.0:
     return None, "error", f"{chain_id}: compensation plus_mm/minus_mm must be non-negative."
 
-  gap_min = raw.get("allowable_gap_min_mm", 0.0)
+  bounds = [raw[k] for k in ("allowable_gap_min_mm", "allowable_gap_max_mm") if k in raw]
+  if any(bound is None for bound in bounds):
+    return None, "indeterminate", f"{chain_id}: declared allowable gap bound missing."
+  if not all(_is_finite_number(v) for v in bounds):
+    return None, "error", f"{chain_id}: invalid allowable gap bounds."
   gap_max = raw.get("allowable_gap_max_mm")
-  if not _is_finite_number(gap_min) or (gap_max is not None and not _is_finite_number(gap_max)):
-    return None, "error", f"{chain_id}: invalid allowable_gap bounds."
+  gap_min = raw.get("allowable_gap_min_mm", 0.0 if gap_max is not None else None)
+  if gap_max is not None and gap_min > gap_max:
+    return None, "error", f"{chain_id}: reversed allowable gap bounds."
 
   return (
     ToleranceChainSpec(
@@ -406,7 +427,7 @@ def _parse_tolerance_chain(raw: ToleranceChainSpec | dict[str, Any]) -> tuple[To
         plus_mm=float(c_plus),
         minus_mm=float(c_minus),
       ),
-      allowable_gap_min_mm=float(gap_min),
+      allowable_gap_min_mm=float(gap_min) if gap_min is not None else None,
       allowable_gap_max_mm=float(gap_max) if gap_max is not None else None,
     ),
     None,
@@ -416,57 +437,29 @@ def _parse_tolerance_chain(raw: ToleranceChainSpec | dict[str, Any]) -> tuple[To
 
 def evaluate_tolerance_chain(chain: ToleranceChainSpec | dict[str, Any]) -> dict[str, Any]:
   """Evaluate worst-case and RSS tolerance stack-up against compensation mechanism limits."""
+  chain_id = (chain.get("chain_id") or chain.get("id")) if isinstance(chain, dict) else getattr(chain, "chain_id", None)
   parsed, err_status, err_msg = _parse_tolerance_chain(chain)
   if parsed is None:
     return {
-      "chain_id": chain.get("chain_id") if isinstance(chain, dict) else None,
+      "chain_id": chain_id,
       "status": err_status or "error",
       "reason": err_msg,
       "worst_case_closed": False,
       "rss_closed": False,
     }
-
-  if not parsed.contributors:
-    return {
-      "chain_id": parsed.chain_id,
-      "status": "indeterminate",
-      "reason": f"{parsed.chain_id}: no contributors supplied.",
-      "worst_case_closed": False,
-      "rss_closed": False,
-    }
-
-  for c in parsed.contributors:
-    if not (_is_finite_number(c.nominal_mm) and _is_finite_number(c.plus_mm) and _is_finite_number(c.minus_mm)):
-      return {
-        "chain_id": parsed.chain_id,
-        "status": "indeterminate",
-        "reason": f"{parsed.chain_id}: non-finite tolerance on {c.name!r}.",
-        "worst_case_closed": False,
-        "rss_closed": False,
-      }
-    if c.plus_mm < 0.0 or c.minus_mm < 0.0:
-      return {
-        "chain_id": parsed.chain_id,
-        "status": "error",
-        "reason": f"{parsed.chain_id}: negative tolerance magnitude on {c.name!r}.",
-        "worst_case_closed": False,
-        "rss_closed": False,
-      }
-
   comp = parsed.compensation
-  if not (_is_finite_number(comp.plus_mm) and _is_finite_number(comp.minus_mm)) or comp.plus_mm < 0.0 or comp.minus_mm < 0.0:
-    return {
-      "chain_id": parsed.chain_id,
-      "status": "error",
-      "reason": f"{parsed.chain_id}: invalid compensation bounds.",
-      "worst_case_closed": False,
-      "rss_closed": False,
-    }
-
-  wc_plus = sum(abs(c.plus_mm) for c in parsed.contributors)
-  wc_minus = sum(abs(c.minus_mm) for c in parsed.contributors)
-  rss_plus = math.sqrt(sum(c.plus_mm ** 2 for c in parsed.contributors))
-  rss_minus = math.sqrt(sum(c.minus_mm ** 2 for c in parsed.contributors))
+  wc_plus = sum(c.plus_mm for c in parsed.contributors)
+  wc_minus = sum(c.minus_mm for c in parsed.contributors)
+  rss_plus = math.hypot(*(c.plus_mm for c in parsed.contributors))
+  rss_minus = math.hypot(*(c.minus_mm for c in parsed.contributors))
+  nominal_sum = sum(c.nominal_mm for c in parsed.contributors)
+  low, high = nominal_sum - wc_minus, nominal_sum + wc_plus
+  lower_margin = low - parsed.allowable_gap_min_mm if parsed.allowable_gap_min_mm is not None else None
+  upper_margin = parsed.allowable_gap_max_mm - high if parsed.allowable_gap_max_mm is not None else None
+  margins = [m for m in (lower_margin, upper_margin) if m is not None]
+  if not all(math.isfinite(v) for v in (low, high, *margins)):
+    return {"chain_id": chain_id, "status": "error", "reason": "Tolerance stack-up overflow.",
+            "worst_case_closed": False, "rss_closed": False}
 
   margin_plus = comp.plus_mm - wc_plus
   margin_minus = comp.minus_mm - wc_minus
@@ -476,15 +469,14 @@ def evaluate_tolerance_chain(chain: ToleranceChainSpec | dict[str, Any]) -> dict
   wc_closed = wc_plus <= comp.plus_mm + 1e-9 and wc_minus <= comp.minus_mm + 1e-9
   rss_closed = rss_plus <= comp.plus_mm + 1e-9 and rss_minus <= comp.minus_mm + 1e-9
 
-  gap_ok = True
-  nominal_sum = sum(c.nominal_mm for c in parsed.contributors)
-  if parsed.allowable_gap_max_mm is not None:
-    if (nominal_sum - wc_minus < parsed.allowable_gap_min_mm - 1e-9) or (
-      nominal_sum + wc_plus > parsed.allowable_gap_max_mm + 1e-9
-    ):
-      gap_ok = False
-
-  passed = wc_closed and gap_ok
+  gap_ok = all(m >= -1e-9 for m in margins)
+  failures = []
+  if not wc_closed:
+    failures.append(f"Worst-case stackup (+{wc_plus:.6g}/-{wc_minus:.6g} mm) exceeds compensation "
+                    f"(+{comp.plus_mm:.6g}/-{comp.minus_mm:.6g} mm).")
+  if not gap_ok:
+    failures.append(f"Gap [{low:.6g}, {high:.6g}] mm outside allowable gap "
+                    f"[{parsed.allowable_gap_min_mm}, {parsed.allowable_gap_max_mm}] mm.")
   return {
     "chain_id": parsed.chain_id,
     "description": parsed.description,
@@ -500,13 +492,35 @@ def evaluate_tolerance_chain(chain: ToleranceChainSpec | dict[str, Any]) -> dict
     "rss_margin_mm": round(rss_margin, 3),
     "worst_case_closed": wc_closed,
     "rss_closed": rss_closed,
-    "gap_window_ok": gap_ok,
-    "status": "pass" if passed else "fail",
-    "reason": None if passed else (
-      f"Worst-case stackup (+{wc_plus:.2f}/-{wc_minus:.2f} mm) exceeds compensation "
-      f"(+{comp.plus_mm:.2f}/-{comp.minus_mm:.2f} mm) or allowable gap."
-    ),
+    "nominal_sum_mm": nominal_sum,
+    "worst_case_interval_mm": [low, high],
+    "compensation_margin_plus_mm": margin_plus,
+    "compensation_margin_minus_mm": margin_minus,
+    "gap_lower_margin_mm": lower_margin,
+    "gap_upper_margin_mm": upper_margin,
+    "gap_window_checked": bool(margins),
+    "gap_window_ok": gap_ok if margins else None,
+    "status": "fail" if failures else "pass",
+    "reason": " ".join(failures) or None,
   }
+
+
+def record_tolerance_assessment(
+  chain: Any, owner: str, origin: str, rule: str, domain: str,
+  reports: list[dict], violations: list[dict], unresolved: list[dict],
+) -> None:
+  """Preserve family checks independently of additional, instance-specific limits."""
+  result = evaluate_tolerance_chain(chain)
+  target = f"{owner}:{result.get('chain_id') or 'unspecified'}"
+  reports.append({"id": target, "origin": origin, **result})
+  if result["status"] == "pass":
+    return
+  finding = {"rule": rule, "domain": domain, "target": target, "message": result["reason"]}
+  if result["status"] == "fail":
+    violations.append(finding)
+  else:
+    reason = "invalid-tolerance-input" if result["status"] == "error" else "missing-tolerance-basis"
+    unresolved.append({**finding, "reason": reason})
 
 
 def validate_simulation_asset(sim_json: dict[str, Any]) -> dict[str, Any]:

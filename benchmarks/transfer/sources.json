@@ -1,0 +1,307 @@
+{
+  "schema": "texsys.transfer.sources/1",
+  "snapshot": "sha256:6314d93b3f3587fb97ccf9ffa3bde84c8e136d439e45693f3fd2f0dd1a1c475e",
+  "archives": {
+    "qmk": {
+      "repo": "qmk/qmk_firmware",
+      "commit": "8c04f471f6ddb0aefb06230c090d297ef00cfdda",
+      "sha256": "c3121e0ff4583a63e9d8bc80989dad76d14e525050b0af0af362fa6b1282ff73",
+      "prefix": "keyboards/"
+    },
+    "via": {
+      "repo": "the-via/keyboards",
+      "commit": "9a9b0e35ebf2987eea28e195108d9c30ca495a32",
+      "sha256": "51e62a591a123c2b27de550da8423a3da765ea5ccaf801d8615c7910bf15b63a",
+      "prefix": "v3/"
+    },
+    "zmk": {
+      "repo": "zmkfirmware/zmk",
+      "commit": "603bc3c75759ae59ead26d7e772f91157833a2e8",
+      "sha256": "0d3173d3d5b7cb27f037b2ba4c03baf4c750f5522ceac5a720bf539ef9159491",
+      "prefix": "app/boards/shields/"
+    }
+  },
+  "subjects": [
+    {
+      "id": "K01",
+      "split": "dev",
+      "label": "OLKB Planck Rev 6",
+      "source": "qmk",
+      "locator": "planck/rev6"
+    },
+    {
+      "id": "K02",
+      "split": "dev",
+      "label": "ErgoDox EZ Base",
+      "source": "qmk",
+      "locator": "ergodox_ez/base"
+    },
+    {
+      "id": "K03",
+      "split": "dev",
+      "label": "Adafruit MacroPad",
+      "source": "qmk",
+      "locator": "adafruit/macropad"
+    },
+    {
+      "id": "K04",
+      "split": "dev",
+      "label": "Keychron V10 ANSI",
+      "source": "qmk",
+      "locator": "keychron/v10/ansi_encoder"
+    },
+    {
+      "id": "K05",
+      "split": "dev",
+      "label": "Corne Rev 1",
+      "source": "qmk",
+      "locator": "crkbd/rev1"
+    },
+    {
+      "id": "K06",
+      "split": "dev",
+      "label": "GMMK Pro Rev 2 ISO",
+      "source": "qmk",
+      "locator": "gmmk/pro/rev2/iso"
+    },
+    {
+      "id": "K07",
+      "split": "dev",
+      "label": "Kinesis Stapelberg",
+      "source": "qmk",
+      "locator": "kinesis/stapelberg"
+    },
+    {
+      "id": "K08",
+      "split": "dev",
+      "label": "Keebio Quefrency Rev 5",
+      "source": "qmk",
+      "locator": "keebio/quefrency/rev5"
+    },
+    {
+      "id": "K09",
+      "split": "dev",
+      "label": "IKKI68 Aurora",
+      "source": "via",
+      "locator": "wuque/ikki68_aurora/ikki68_aurora.json"
+    },
+    {
+      "id": "K10",
+      "split": "dev",
+      "label": "Satisfaction75 Rev 2",
+      "source": "via",
+      "locator": "cannonkeys/satisfaction75_rev2/satisfaction75_rev2.json"
+    },
+    {
+      "id": "K11",
+      "split": "dev",
+      "label": "Lily58",
+      "source": "zmk",
+      "locator": "lily58"
+    },
+    {
+      "id": "K12",
+      "split": "dev",
+      "label": "Reviung41",
+      "source": "zmk",
+      "locator": "reviung41"
+    },
+    {
+      "id": "K13",
+      "split": "reserve",
+      "label": "Dactyl ManuForm 5×6",
+      "source": "qmk",
+      "locator": "handwired/dactyl_manuform/5x6"
+    },
+    {
+      "id": "K14",
+      "split": "reserve",
+      "label": "Charybdis 3×5 Blackpill",
+      "source": "qmk",
+      "locator": "bastardkb/charybdis/3x5/blackpill"
+    },
+    {
+      "id": "K15",
+      "split": "reserve",
+      "label": "HHKB ANSI 32U4",
+      "source": "qmk",
+      "locator": "hhkb/ansi/32u4"
+    },
+    {
+      "id": "K16",
+      "split": "reserve",
+      "label": "Gboards Georgi",
+      "source": "qmk",
+      "locator": "gboards/georgi"
+    },
+    {
+      "id": "K17",
+      "split": "reserve",
+      "label": "Viktus OSA V2 Topre Numpad",
+      "source": "via",
+      "locator": "viktus/osav2_numpad_topre/osav2_numpad_topre.json"
+    },
+    {
+      "id": "K18",
+      "split": "reserve",
+      "label": "FancyAlice66",
+      "source": "via",
+      "locator": "fancytech/fancyalice66.json"
+    },
+    {
+      "id": "K19",
+      "split": "reserve",
+      "label": "Cradio",
+      "source": "zmk",
+      "locator": "cradio"
+    },
+    {
+      "id": "K20",
+      "split": "reserve",
+      "label": "Tidbit",
+      "source": "zmk",
+      "locator": "tidbit"
+    },
+    {
+      "id": "A01",
+      "split": "dev",
+      "label": "NERSC Perlmutter",
+      "source": "html",
+      "locator": "https://docs.nersc.gov/systems/perlmutter/architecture/"
+    },
+    {
+      "id": "A02",
+      "split": "dev",
+      "label": "ALCF Aurora",
+      "source": "html",
+      "locator": "https://docs.alcf.anl.gov/aurora/"
+    },
+    {
+      "id": "A03",
+      "split": "dev",
+      "label": "OLCF Frontier",
+      "source": "html",
+      "locator": "https://docs.olcf.ornl.gov/systems/frontier_user_guide.html"
+    },
+    {
+      "id": "A04",
+      "split": "dev",
+      "label": "AIST ABCI 3.0",
+      "source": "html",
+      "locator": "https://docs.abci.ai/v3/en/system-overview/"
+    },
+    {
+      "id": "A05",
+      "split": "dev",
+      "label": "NVIDIA Eos",
+      "source": "html",
+      "locator": "https://blogs.nvidia.com/blog/eos/"
+    },
+    {
+      "id": "A06",
+      "split": "dev",
+      "label": "xAI Colossus",
+      "source": "html",
+      "locator": "https://nvidianews.nvidia.com/news/spectrum-x-ethernet-networking-xai-colossus"
+    },
+    {
+      "id": "A07",
+      "split": "reserve",
+      "label": "CINECA Leonardo",
+      "source": "html",
+      "locator": "https://docs.hpc.cineca.it/hpc/leonardo.html"
+    },
+    {
+      "id": "A08",
+      "split": "reserve",
+      "label": "Isambard-AI",
+      "source": "html",
+      "locator": "https://docs.isambard.ac.uk/specs/"
+    },
+    {
+      "id": "A09",
+      "split": "reserve",
+      "label": "LLNL El Capitan",
+      "source": "html",
+      "locator": "https://www.top500.org/resources/top-systems/el-capitan-doennsallnl/",
+      "unavailable": "https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/hardware-overview"
+    },
+    {
+      "id": "A10",
+      "split": "reserve",
+      "label": "Meta Prometheus",
+      "source": "html",
+      "locator": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/"
+    },
+    {
+      "id": "R01",
+      "split": "dev",
+      "label": "Schneider Electric RD89",
+      "source": "pdf",
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD89DS&p_File_Name=RD89DSR0-B300.pdf&p_enDocType=Application+Notes"
+    },
+    {
+      "id": "R02",
+      "split": "dev",
+      "label": "Schneider Electric RD109",
+      "source": "pdf",
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD109DSR0_EN&p_File_Name=RD109DSR13-GB200.pdf&p_enDocType=Application+Notes"
+    },
+    {
+      "id": "R03",
+      "split": "dev",
+      "label": "Schneider Electric RD111",
+      "source": "pdf",
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD111DSR0&p_File_Name=RD111DSR3-GB300.pdf&p_enDocType=Application+Notes"
+    },
+    {
+      "id": "R04",
+      "split": "dev",
+      "label": "Schneider Electric RD115",
+      "source": "pdf",
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD115DSR0"
+    },
+    {
+      "id": "R05",
+      "split": "reserve",
+      "label": "Schneider Electric RD108",
+      "source": "pdf",
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD108DSR0&p_File_Name=RD108DSR7-GB200.pdf&p_enDocType=Application+Notes"
+    },
+    {
+      "id": "R06",
+      "split": "reserve",
+      "label": "Schneider Electric RD120",
+      "source": "pdf",
+      "locator": "https://download.se.com/files?p_Doc_Ref=RD120DSR0&p_enDocType=Application+Notes"
+    },
+    {
+      "id": "R07",
+      "split": "dev",
+      "label": "Vertiv 360AI RD017",
+      "source": "pdf",
+      "locator": "https://www.vertiv.com/48ec69/globalassets/documents/ai-hub-reference-design/vertiv-360ai-reference-design---rd0017.pdf"
+    },
+    {
+      "id": "R08",
+      "split": "dev",
+      "label": "Vertiv 360AI RD024",
+      "source": "pdf",
+      "locator": "https://www.vertiv.com/4992c1/globalassets/documents/brochures/vertiv-360ai-reference-design-024.pdf"
+    },
+    {
+      "id": "R09",
+      "split": "reserve",
+      "label": "Vertiv 360AI RD019",
+      "source": "pdf",
+      "locator": "https://www.vertiv.com/493394/globalassets/documents/ai-hub-reference-design/vertiv-360ai-reference-design---rd0019.pdf"
+    },
+    {
+      "id": "R10",
+      "split": "reserve",
+      "label": "Vertiv 360AI RD028",
+      "source": "pdf",
+      "locator": "https://www.vertiv.com/48ec2d/globalassets/campaigns/ai-hub/vertiv-reference-design-028-ds-en-na-sl-80246-web.pdf"
+    }
+  ]
+}

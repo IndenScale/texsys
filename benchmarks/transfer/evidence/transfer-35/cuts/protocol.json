@@ -1,0 +1,87 @@
+{
+  "baseline": {
+    "distinct": 200,
+    "plan": {
+      "plan": [
+        0,
+        0,
+        -20,
+        300,
+        210
+      ]
+    },
+    "records": 276,
+    "support": 8
+  },
+  "blind": {
+    "choice": {
+      "plan": [
+        0,
+        0,
+        -34,
+        514,
+        352
+      ]
+    },
+    "classes": 653,
+    "mean_efficiency": [
+      13914965,
+      59072992
+    ],
+    "optimal": 0,
+    "support": 653
+  },
+  "engine": "sha256:8939116941f85ea9f9438d3d6973b44574becbe560698f4e51c2b8b18a0d15ae",
+  "format": "texsys.clearance.trials/1",
+  "issuer": "sha256:97e58f8600e20fb35e1b7129b59e63b55ab76033a5df8f67e8111c809ce2bbec",
+  "known": {
+    "archived": "sha256:cb36baf10004bf1e34ff0c14968bb1ecf2ed5048b803ff0abeaf9da3247ea637",
+    "dev": "sha256:b0f4fa74818c4df67d36b61cdf8de95bae72a3163937f52539001a5f63c63396"
+  },
+  "model": {
+    "engine": {
+      "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+      "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+      "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+      "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+      "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+      "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+    },
+    "format": "texsys.quality.paired/1",
+    "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+    "max_tokens": 3072,
+    "max_turns": 3,
+    "methods": {
+      "enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "review_metrics.py": "sha256:ee2316a4f13b4827c3dd34f4094d56a2801439ed1283c42825032c42588dcd07",
+      "scored_runs.py": "sha256:9c64afe500708739bd32f8a0d2a639c1dbca067b278e7c95670be9f13079b322"
+    },
+    "model": "Qwen4-35B-A3B-oQ8e",
+    "sampler": "sha256:41dee59077b81014b2205461cd75931783fa64874150e5cb58d536d75d3ae599",
+    "scripts": {
+      "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+      "cut_bound.py": "sha256:ffb0783f069f38db1146c0841b8ad0dc4094baf67fefa04e0e5676f6b0deaaf5",
+      "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+      "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+      "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+      "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+    },
+    "temperature": 0
+  },
+  "programs": {
+    "benchmarks/transfer/answer_capture.py": "sha256:f616a4246eb3973f230c3e157a854a016c02f8e2bc1d6c9288ceadc25fae294b",
+    "benchmarks/transfer/intake/shipment.py": "sha256:95f86e5479138ee4c801484c65f839b2e3edf1163e8bde6b587f36c8b2d5409a",
+    "benchmarks/transfer/paired_quality.py": "sha256:41dee59077b81014b2205461cd75931783fa64874150e5cb58d536d75d3ae599",
+    "benchmarks/transfer/stock/clearance.md": "sha256:96cc8c004ed213b2eb42a78974b8b1a1fd5ac395d75dd52ff944a8105ec38281",
+    "benchmarks/transfer/stock/cut_inputs.py": "sha256:5232b1bad485e387b418066a74d3f2f2941b1ed17eff0a5c12f76e9e5012e56e",
+    "benchmarks/transfer/stock/cut_trials.py": "sha256:184938329f5f6f9eda52e33f2c44c2377a372f4d9fed43657e0acbf17c3bd3de",
+    "benchmarks/transfer/stock/test_cut_trials.py": "sha256:13bd07f24a2b9e9b0ca09191adaf43d940c889c4f1e18d517a6020461c2d9e67",
+    "benchmarks/transfer/stock/trial.md": "sha256:f653d116c8cac7633ae95f3d18459e461be592a399a5fd0e71d80857bae399b1",
+    "benchmarks/transfer/verified_runs.py": "sha256:98a2f8ffdbf24838ec6f31b1b6912d66d8e012c6be9865ab5a5abb6ffe5be4d2",
+    "tools/environment_factory/scoped/cluster.py": "sha256:a17c00143bc4a1c88a3be005af54b7de9e8f905958802627258a4fab39314673",
+    "tools/environment_factory/scoped/traced.py": "sha256:26e2e808b2403c302a19f8737200eac713dc6c2ff5e03d77599a05c440c81f63",
+    "tools/environment_factory/scoped/trial_set.py": "sha256:300a655fad8893e482904b541270e9ea530511dd70455aecf5f22ca27bbbd86c"
+  },
+  "sample": 32
+}

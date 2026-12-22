@@ -1,0 +1,177 @@
+{
+  "assembly": [
+    "sha256:de921171a7ec6e38e2fc567591bfd57fce1c95de066a30e9db35250be0526e69",
+    "sha256:d9e6dcd1e9469e879fb938182475257d9cd1fcaf9bf5d7f652115ae3c37886e3"
+  ],
+  "before": "sha256:0d27363df9dbbd17a0096c08e8453335f200432f4cc9e5f7673a794eb67c9a66",
+  "engine": "sha256:d45d03384da05f971dd698e066471d5f9cc9768f0d8aee4361edbf08d0054ae6",
+  "format": "texsys.device.reissued/1",
+  "main": "sha256:3fbe2446c636e22f76ca8829d2901f171ac88e1a8a4b7f3effe00d9e54d53a17",
+  "part": "first",
+  "policy": "sha256:45dcc9a398ed262baa6fb50ad8221a7478d233bb55f3bc83ec27a61e9eb347f8",
+  "rows": {
+    "Z1c7b853297e1239de0cf": {
+      "after": "indeterminate",
+      "before": "indeterminate",
+      "cause": "rotated_layout",
+      "current": {},
+      "different": [],
+      "lost": [],
+      "old": {}
+    },
+    "Z1e0a9785c9653e1c37e9": {
+      "after": "indeterminate",
+      "before": "indeterminate",
+      "cause": "rotated_layout",
+      "current": {},
+      "different": [],
+      "lost": [],
+      "old": {}
+    },
+    "Z2d7a3ba3c97836e993f7": {
+      "after": "indeterminate",
+      "before": "indeterminate",
+      "cause": "missing_physical_keys",
+      "current": {},
+      "different": [],
+      "lost": [],
+      "old": {}
+    },
+    "Z3246fbd52988750d07b1": {
+      "after": "indeterminate",
+      "before": "indeterminate",
+      "cause": "missing_physical_keys",
+      "current": {},
+      "different": [],
+      "lost": [],
+      "old": {}
+    },
+    "Z330d73d964f95263c07d": {
+      "after": "indeterminate",
+      "before": "indeterminate",
+      "cause": "missing_physical_keys",
+      "current": {},
+      "different": [],
+      "lost": [],
+      "old": {}
+    },
+    "Z46b1f9e46b4edfa2d236": {
+      "after": "pass",
+      "before": "pass",
+      "cause": null,
+      "current": {
+        "app/boards/shields/murphpad/murphpad.zmk.yml": {
+          "cause": null,
+          "form": "sha256:db869f319ec935907145257d65c1fe4ed8ee1389ce74bbdee847d1b2c63b3c4c",
+          "observed": "sha256:eb9110c61ce1d11ef78e6e4f329e08d6ab8fcf08341c7c0010052ed83765c28f",
+          "status": "pass"
+        }
+      },
+      "different": [],
+      "lost": [],
+      "old": {
+        "app/boards/shields/murphpad/murphpad.zmk.yml": {
+          "cause": null,
+          "form": "sha256:db869f319ec935907145257d65c1fe4ed8ee1389ce74bbdee847d1b2c63b3c4c",
+          "observed": "sha256:eb9110c61ce1d11ef78e6e4f329e08d6ab8fcf08341c7c0010052ed83765c28f",
+          "status": "pass"
+        }
+      }
+    },
+    "Z4b80e840947c48a1a47d": {
+      "after": "indeterminate",
+      "before": "indeterminate",
+      "cause": "keymap_span",
+      "current": {},
+      "different": [],
+      "lost": [],
+      "old": {}
+    },
+    "Z54376bf92ec863e3aa60": {
+      "after": "indeterminate",
+      "before": "indeterminate",
+      "cause": "outside_declared_grid",
+      "current": {},
+      "different": [],
+      "lost": [],
+      "old": {}
+    },
+    "Z71a4e0ff0bb99faa2fc8": {
+      "after": "indeterminate",
+      "before": "indeterminate",
+      "cause": "rotated_layout",
+      "current": {},
+      "different": [],
+      "lost": [],
+      "old": {}
+    },
+    "Z9fabb7384c02a9543b03": {
+      "after": "pass",
+      "before": "pass",
+      "cause": null,
+      "current": {
+        "app/boards/nicekeyboards/nice60/nice60.zmk.yml": {
+          "cause": null,
+          "form": "sha256:f29b072cd79c4a4cfd2887de55f1beb3a2c629cfc1ce0fd1a8f96fba53607912",
+          "observed": "sha256:5f30b8b4d749c16ed3ee96725b6e47e2f9a454e05900b8def39c417ad6aef999",
+          "status": "pass"
+        }
+      },
+      "different": [],
+      "lost": [],
+      "old": {
+        "app/boards/nicekeyboards/nice60/nice60.zmk.yml": {
+          "cause": null,
+          "form": "sha256:f29b072cd79c4a4cfd2887de55f1beb3a2c629cfc1ce0fd1a8f96fba53607912",
+          "observed": "sha256:5f30b8b4d749c16ed3ee96725b6e47e2f9a454e05900b8def39c417ad6aef999",
+          "status": "pass"
+        }
+      }
+    }
+  },
+  "stamp": "sha256:55c9e6a22628101ff8185ea501eda95b56a875ca4c4b9157d5e3abb1f6c59813",
+  "stats": {
+    "admission": {
+      "indeterminate": 8,
+      "pass": 2
+    },
+    "blocked": {
+      "keymap_span": 1,
+      "missing_physical_keys": 3,
+      "outside_declared_grid": 1,
+      "rotated_layout": 3
+    },
+    "classes": 2,
+    "decisions": {
+      "indeterminate": 8,
+      "pass": 2
+    },
+    "files": 10,
+    "format": "texsys.source.collection/1",
+    "projections": 2,
+    "tasks": 2
+  },
+  "summary": {
+    "admission": {
+      "pass": 2
+    },
+    "blockers": {},
+    "classes": 2,
+    "delivery": {
+      "classes": 2,
+      "content": "sha256:b782118025e20fc5e20dcac8beed871897e6a4eb51a94d344df87b3783df8efc"
+    },
+    "documents": 2,
+    "engine": "sha256:30099f40c09e2de0fc97440d1634e03a33693f1f60dc106a4795a429f8fe1447",
+    "files": 2,
+    "format": "texsys.design.batch/1",
+    "materials": 2,
+    "product_releases": 0,
+    "records": 2,
+    "stages": {
+      "verified": 2
+    }
+  },
+  "timing": 239.37275,
+  "track": "fixture"
+}

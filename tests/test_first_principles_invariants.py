@@ -100,17 +100,24 @@ def test_every_invariant_has_required_fields() -> None:
             f"{inv_id}: empty more_flexible_than_code"
         )
 
+        assert isinstance(inv.get("review_scope"), str) and inv["review_scope"].strip()
         rule_ids = inv.get("rule_ids")
-        assert (
-            isinstance(rule_ids, list)
-            and len(rule_ids) >= 1
-            and all(isinstance(r, str) and r.strip() for r in rule_ids)
-        ), f"{inv_id}: empty rule_ids"
+        fields = inv.get("result_fields", [])
+        assert isinstance(rule_ids, list) and isinstance(fields, list)
+        assert bool(rule_ids) != bool(fields), f"{inv_id}: require either rules or result fields"
+        assert not fields, f"{inv_id}: all registered failure modes require explicit rules"
+        if inv_id == "INV-STR-005":
+            assert set(rule_ids) == {"AIDC_LATERAL_BEARING", "AIDC_LATERAL_SLIDING", "AIDC_LATERAL_CONTACT"}
+        if inv_id == "INV-SPA-005":
+            assert set(rule_ids) == {"EGR-EXIT-ACCESS-001", "EGR-COMMON-ACCESS-001", "EGR-CLEAR-WIDTH-001", "EGR-SHARED-CAPACITY-001"}
+        keys = rule_ids or fields
+        assert len(set(keys)) == len(keys) and all(isinstance(k, str) and k.strip() for k in keys)
 
         solver = inv.get("solver_mapping")
         assert isinstance(solver, dict), f"{inv_id}: missing solver_mapping"
         assert isinstance(solver.get("package"), str) and solver["package"].strip()
         assert isinstance(solver.get("module"), str) and solver["module"].strip()
+        assert set(solver.get("rule_modules", {})) <= set(rule_ids)
         assert solver.get("tier") in VALID_TIERS, f"{inv_id}: invalid solver tier {solver.get('tier')}"
 
 
@@ -135,6 +142,16 @@ def test_markdown_and_registry_one_to_one_consistency() -> None:
         start = match.end()
         end = matches[idx + 1].start() if idx + 1 < len(matches) else len(md_text)
         section = md_text[start:end]
+        item = data["invariants"][idx]
+        assert match.group(0).endswith(item["title"])
+        assert item["review_scope"] in section
+        assert f"`{item['fmea']['severity']}`" in section
+        mapping = section.split("可执行规则 ID 与求解器映射", 1)[1].split("复核边界", 1)[0]
+        assert re.findall(r"`([^`]+)`", mapping) == [
+            *(item["rule_ids"] or item["result_fields"]),
+            item["solver_mapping"]["module"],
+            item["solver_mapping"]["tier"],
+        ], inv_id
         assert "第一性原理物理方程与边界" in section, f"{inv_id}: missing physics section in markdown"
         assert "失效模式与后果分级（FMEA）" in section, f"{inv_id}: missing FMEA section in markdown"
         assert "比国标更严格" in section, f"{inv_id}: missing stricter-than-code note in markdown"

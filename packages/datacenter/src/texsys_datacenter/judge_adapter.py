@@ -9,6 +9,9 @@ from typing import Any
 from texsys.evidence import canonical_digest
 from texsys.formal import _load_json
 from texsys.overlays import OverlayBundle
+from texsys.locked_assets import locked_package_roots
+from texsys.project import ProjectError, inspect_project
+from texsys.status import combine_statuses
 
 from .valuation_aidc import (
   AIDC_WEIGHT_PROFILES,
@@ -18,17 +21,11 @@ from .valuation_aidc import (
 )
 
 
-def _get_compile_and_verify():
-  try:
-    from texsys_domain_rc.derived_pipeline import compile_and_verify_derived_design
-    return compile_and_verify_derived_design
-  except ModuleNotFoundError:
-    import sys
-    cand = Path(__file__).resolve().parents[3] / "domain-rc" / "src"
-    if cand.is_dir() and str(cand) not in sys.path:
-      sys.path.insert(0, str(cand))
-    from texsys_domain_rc.derived_pipeline import compile_and_verify_derived_design
-    return compile_and_verify_derived_design
+def _get_compile_and_verify(root: Path):
+  if "domain-rc" not in locked_package_roots(root):
+    raise ProjectError("JUDGE-PROVIDER-MISSING: domain-rc is not in the verified project closure.")
+  from texsys_domain_rc.derived_pipeline import compile_and_verify_derived_design
+  return compile_and_verify_derived_design
 
 
 DEFAULT_AIDC_RULE_THRESHOLDS: dict[str, dict[str, Any]] = {
@@ -78,6 +75,8 @@ class DatacenterJudgeProvider:
       cand = src / name
       if not cand.is_file():
         continue
+      if cand.is_symlink() or src.is_symlink() or not cand.resolve().is_relative_to(root.resolve()):
+        raise ProjectError(f"Design input must be a regular project source: {name}")
       document = _load_json(cand.read_text(encoding="utf-8"))
       if not isinstance(document, dict):
         raise ValueError(f"Judge design input must be a JSON object: {cand}")
@@ -103,6 +102,36 @@ class DatacenterJudgeProvider:
       return DesignDocumentSource(cand, document, metadata)
     return None
 
+  def assess_design_source(self, root: Path, design_doc: dict, metadata: dict) -> dict:
+    """Re-select from project sources. A supplied authority flag is never sufficient."""
+    project = inspect_project(root)
+    source_dir = project.source if project else "src"
+    selected = self.find_design_document(root, source_dir)
+    target = selected.metadata["path"] if selected else source_dir
+    digest = canonical_digest(design_doc)
+    result = {"status": "pass", "design_digest": digest, "violations": [], "unresolved": []}
+    required = {"path", "filename", "priority", "source_kind", "authority", "document_digest",
+                "selected_by_priority", "lower_priority_inputs_present"}
+    if not selected or not required <= metadata.keys():
+      reason = "missing-source-metadata" if selected else "missing-design-source"
+      result["status"] = "indeterminate"
+      result["unresolved"].append({
+        "rule": "JUDGE-SOURCE-AUTHORITY-001", "domain": "TRUST", "target": target, "reason": reason,
+        "message": "The selected source or its identity evidence is missing.",
+        "missing": sorted(required - metadata.keys()),
+      })
+    elif canonical_digest(metadata) != canonical_digest(selected.metadata) or digest != selected.metadata["document_digest"]:
+      result["status"] = "fail"
+      result["violations"].append({
+        "rule": "JUDGE-SOURCE-AUTHORITY-001", "domain": "TRUST", "target": target, "reason": "source-mismatch",
+        "message": "Submitted design or provenance differs from the current project selection.",
+        "selected_digest": selected.metadata["document_digest"], "supplied_digest": digest,
+        "mismatched_fields": sorted(k for k in metadata.keys() | selected.metadata.keys()
+                                    if k not in metadata or k not in selected.metadata or
+                                    canonical_digest(metadata[k]) != canonical_digest(selected.metadata[k])),
+      })
+    return result
+
   def verify(
     self,
     root: Path,
@@ -113,8 +142,18 @@ class DatacenterJudgeProvider:
     external_solver_bundles: dict[str, dict[str, Any]] | None = None,
     design_source: dict[str, Any] | None = None,
   ) -> dict[str, Any]:
+    if mode not in {"fast", "full", "strict-derived"}:
+      raise ProjectError(f"Unsupported AIDC verification mode: {mode!r}")
     strict = mode == "strict-derived"
     source_metadata = dict(design_source or {})
+    if design_source is not None:
+      identity = self.assess_design_source(root, design_doc, source_metadata)
+      if identity["status"] != "pass":
+        return {
+          **identity, "schema_version": 1, "kind": "derived-6domain-verification",
+          "strict_derived": strict, "raw_status": identity["status"], "derivation_manifest": None,
+          "domain_results": {}, "design_source": source_metadata, "policy_warnings": [],
+        }
     authoritative = source_metadata.get("authority") == "authoritative-derived-input"
     if design_source is None:
       authoritative = design_doc.get("kind") == "aidc-derived-design"
@@ -194,7 +233,7 @@ class DatacenterJudgeProvider:
       "normalized_document_digest": canonical_digest(design_doc),
       "compatibility_mode": "intent-normalized-legacy" if not authoritative else "authoritative-derived-input",
     }
-    compile_and_verify_derived_design = _get_compile_and_verify()
+    compile_and_verify_derived_design = _get_compile_and_verify(root)
     res = compile_and_verify_derived_design(
       design_doc,
       pdk_overlays=overlays.pdk_overlays,
@@ -258,7 +297,9 @@ class DatacenterJudgeProvider:
         active_violations.append(v)
 
     raw_status = res["status"]
-    final_status = "fail" if active_violations else ("indeterminate" if unresolved else "pass")
+    # A waiver is a review record. It cannot erase the solver's error, missing basis or physical breach.
+    final_status = combine_statuses([raw_status, "fail" if violations else "pass",
+                                     "indeterminate" if unresolved else "pass"])
     return {
       **res,
       "raw_status": raw_status,
@@ -266,6 +307,7 @@ class DatacenterJudgeProvider:
       "violations": active_violations,
       "waived_violations": waived_violations,
       "applied_rules": rules,
+      "overlay_digest": overlays.digest(),
       "design_source": source_metadata,
       "policy_warnings": compatibility_warnings + extra_rule_warnings + list(res.get("policy_warnings") or []),
     }
@@ -280,6 +322,17 @@ class DatacenterJudgeProvider:
     weather_epw: Path | None = None,
     climate_profile: str = "temperate",
   ) -> dict[str, Any]:
+    source = verification_result.get("design_source") or {}
+    stale = (source.get("document_digest") != canonical_digest(design_doc)
+             or verification_result.get("design_digest") != source.get("normalized_document_digest")
+             or verification_result.get("overlay_digest") != overlays.digest())
+    if not stale and "path" in source:
+      selected = {k: v for k, v in source.items() if k not in {"normalized_document_digest", "compatibility_mode"}}
+      stale = self.assess_design_source(root, design_doc, selected)["status"] != "pass"
+    if stale or verification_result.get("status") in {"indeterminate", "error"}:
+      return {"hard_gate": False, "total_score_100": 0.0, "diagnostic_score_100": 0.0,
+              "policy_warnings": [{"rule": "VALUATION-STALE-INPUT" if stale else "VALUATION-MISSING-BASIS",
+                                   "target": "verification", "message": "No current verified design for valuation."}]}
     racks = design_doc.get("racks") or []
     if racks:
       it_kw = sum(float(r.get("power_kw", 120.0)) for r in racks)
@@ -294,10 +347,14 @@ class DatacenterJudgeProvider:
     domain_res = verification_result.get("domain_results") or {}
     hyd_sol = domain_res.get("hydraulic_network") or {}
     pipes = (hyd_sol.get("pipes") or {}).values()
-    max_dp = max((float(p.get("dp_kpa", 0.0)) for p in pipes), default=float(site.get("tcs_dp_kpa", 95.0)))
     elec_sol = domain_res.get("electrical_network") or {}
-    buses = (elec_sol.get("buses") or {}).values()
-    max_vdrop = max((float(b.get("v_drop_pct", 0.0)) for b in buses), default=1.1)
+    if (not hyd_sol.get("converged") or not pipes or verification_result.get("unresolved")
+        or not elec_sol.get("converged") or not elec_sol.get("buses")):
+      return {"hard_gate": False, "total_score_100": 0.0, "diagnostic_score_100": 0.0,
+              "policy_warnings": [{"rule": "VALUATION-MISSING-BASIS", "target": "verification",
+                                   "message": "No valuation without the required physical evidence."}]}
+    max_dp = max(float(p["dp_kpa"]) for p in pipes)
+    max_vdrop = max(float(b["v_drop_pct"]) for b in elec_sol["buses"].values())
 
     ic = design_doc.get("interconnect_summary") or {}
     val_input = {
@@ -308,8 +365,8 @@ class DatacenterJudgeProvider:
       "air_racks": int(design_doc.get("air_rack_count", 0)),
       "tcs_supply_c": float(site.get("tcs_supply_c", 32.0)),
       "fws_supply_c": float(site.get("fws_supply_c", 22.0)),
-      "tcs_dp_kpa": max_dp if max_dp > 0 else 95.0,
-      "busway_vdrop_pct": max_vdrop if max_vdrop > 0 else 1.1,
+      "tcs_dp_kpa": max_dp,
+      "busway_vdrop_pct": max_vdrop,
       "floor_load_kpa": float(site.get("floor_load_kpa", 12.0)),
       "copper_links": int(ic.get("copper_links", liq_racks * 16)),
       "aoc_links": int(ic.get("aoc_links", 0)),
@@ -326,7 +383,8 @@ class DatacenterJudgeProvider:
     }
 
     weather_series = parse_epw_weather(weather_epw) if weather_epw is not None else None
-    hard_gate = verification_result.get("status") == "pass"
+    hard_gate = (verification_result.get("status") == verification_result.get("raw_status") == "pass"
+                 and not verification_result.get("violations") and not verification_result.get("waived_violations"))
     val_res = evaluate_aidc_5d_valuation(
       val_input,
       hard_gate=hard_gate,

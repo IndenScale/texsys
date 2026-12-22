@@ -1,0 +1,407 @@
+{
+  "dataset": "sha256:96de888dcda4051452583acb1d19f9e7f238b82685a474ef41f8619655310729",
+  "disagreements": {},
+  "format": "texsys.transfer.adjudication/1",
+  "receipts": {
+    "blind": "sha256:2367ef4a508b94c5c37e3cf8aea8cb98e687e1949f3eaa44dd9539e71d94826b",
+    "review": "sha256:546ddd501c07e16bdf5a823fb824b94a604fe7993cf8056cf2c00f1925f1bd6e"
+  },
+  "runs": {
+    "blind": {
+      "attempts": {
+        "fail": 68,
+        "pass": 3,
+        "protocol": 34
+      },
+      "elapsed_s": 295.018,
+      "errors": {
+        "frame outside owner limit": 1,
+        "heat_duty": 1,
+        "inventory count": 5,
+        "leaf_ports": 5,
+        "node_balance": 1,
+        "one frame per logical contact": 8,
+        "one_per_column": 7,
+        "one_per_row": 3,
+        "package_separation": 1,
+        "positive quantities and port limits": 1,
+        "surviving_cut": 7,
+        "train_capacity": 1
+      },
+      "first": {
+        "fail": 7,
+        "protocol": 28
+      },
+      "judged": {
+        "invalid": 68,
+        "valid": 3
+      },
+      "outcomes": {
+        "blind passed": 3,
+        "fabric solved": 0,
+        "fabric total": 8,
+        "final fail": 31,
+        "final no submission": 1,
+        "final pass": 3,
+        "fixture solved": 2,
+        "fixture total": 19,
+        "repeat_in_or_across_runs": 9,
+        "solved": 3,
+        "submitted": 34,
+        "thermal solved": 1,
+        "thermal total": 2,
+        "transfer solved": 0,
+        "transfer total": 6
+      },
+      "passes": [
+        [
+          "k16-fixture",
+          "sha256:7c55c87b742b24a75479752904ed0c86b6caa5834866bdc056a805f73c24ea18"
+        ],
+        [
+          "k17-fixture",
+          "sha256:66904f0b79969ebebdfff93da414a75cd4070ddae2e024a294ea022de9a25fa6"
+        ],
+        [
+          "r10-thermal",
+          "sha256:9b848814b0c23526783b4360e38292d947ee4d840d04685b19c720299a30b804"
+        ]
+      ],
+      "quality": [
+        [
+          "k16-fixture",
+          0.85714286
+        ],
+        [
+          "k17-fixture",
+          1.0
+        ],
+        [
+          "r10-thermal",
+          0.77566964
+        ]
+      ],
+      "rows": 35,
+      "tokens": {
+        "completion_tokens": 46341,
+        "prompt_tokens": 134278,
+        "total_tokens": 180619
+      }
+    },
+    "review": {
+      "attempts": {
+        "duplicate": 17,
+        "fail": 130,
+        "invalid": 80,
+        "pass": 35
+      },
+      "elapsed_s": 0,
+      "errors": {},
+      "first": {},
+      "judged": {
+        "invalid": 130,
+        "valid": 35
+      },
+      "outcomes": {
+        "from_fail passed": 5,
+        "from_pass passed": 30,
+        "no_valid_response": 2,
+        "repeat_in_or_across_runs": 2
+      },
+      "passes": [
+        [
+          "a05-fabric",
+          "sha256:cf5c7394bdf3f88c4c6b8718388878cc09be94265b3007d6eb15bbc69ac82954"
+        ],
+        [
+          "a05-fabric",
+          "sha256:c22e77932e31ab7021c24ecebbc00cb5aed8e404f665c894bccfdf838fd919b4"
+        ],
+        [
+          "a08-fabric-01",
+          "sha256:548be46e0b976f3e759cf0b400437243241acabde57ccfcd750f2bb0e5636b6e"
+        ],
+        [
+          "a08-fabric-01",
+          "sha256:10a38b1958dd334be2217e66b7f4cdf2e411049ec7f611c3486a52a0d76f2e7f"
+        ],
+        [
+          "a08-fabric-01",
+          "sha256:10a38b1958dd334be2217e66b7f4cdf2e411049ec7f611c3486a52a0d76f2e7f"
+        ],
+        [
+          "a08-fabric-01",
+          "sha256:7bc97b218e989d8467017a2babe68626f45173e4c077033e79dffb36ed2cbea4"
+        ],
+        [
+          "a08-fabric-01",
+          "sha256:73586f3aca43012cd53a5a68b9af42fef46f78a9c07bff9ef600dc87f07e930f"
+        ],
+        [
+          "k03-fixture",
+          "sha256:82d4314095af913ae171ed717eccff447518ba2ae8f7bff2e1e056d18bc52406"
+        ],
+        [
+          "k04-fixture",
+          "sha256:cbed10f309004bd53a5b552ca8e066c5832730183776df3dce1fcf16bff2d031"
+        ],
+        [
+          "k04-fixture",
+          "sha256:f1f9b025e41f1b0460879f6703f834eef71e7ce0f4feb333ff88f2b314cbfe70"
+        ],
+        [
+          "k05-fixture",
+          "sha256:ad77e2211f3c39ab0ad20ba69dd665af5de387514ae741682de9363f337cebc3"
+        ],
+        [
+          "k09-fixture",
+          "sha256:dd4210ccc2d57b243fbf480b19a3d65be73df656e1aa5c835aabc4573fe239a1"
+        ],
+        [
+          "k09-fixture",
+          "sha256:817348cc04af50eb10e22d4b9537ed847f7f556798824e2db27ac368ab01c767"
+        ],
+        [
+          "k10-fixture",
+          "sha256:3f538805f3c77af039959f41c809b75bba37a2dd63df891573579a1a8dc16366"
+        ],
+        [
+          "k10-fixture",
+          "sha256:0c230b1f18261283eb199a47a74866a6311e0f3ae5fb8fd1b3a7dd17a1d367be"
+        ],
+        [
+          "k10-fixture",
+          "sha256:e1218f2c1781be452bce6dac7e9ad8addcf30915a575343380d6bd1facf58cf9"
+        ],
+        [
+          "k11-fixture",
+          "sha256:f03854e83e11abb4220acf4265fad54bf9c57c6cda6bc5bceba02303f718d4eb"
+        ],
+        [
+          "k11-fixture",
+          "sha256:33d9a148ec54218ecd0f3bd9515e8c5a16989271f3ca45239c391939d3a493a6"
+        ],
+        [
+          "k11-fixture",
+          "sha256:1ba0b5a45e3cf8da3239a0eba74c32206121ed4588ee809776253107bffb3558"
+        ],
+        [
+          "k13-fixture",
+          "sha256:cb8d96b38d9970a16990953ce511c3f5427e45cee84ea37b273e2f86432fcd91"
+        ],
+        [
+          "k14-fixture",
+          "sha256:0f845f5fe285840f48467483938f9affc7c8b5b02e9f95d0e0e8094a5038c811"
+        ],
+        [
+          "k17-fixture",
+          "sha256:98a3815bdbcb5bfe2ca17afa470b8640bc4ca07e23bdc21ba2036155943e773d"
+        ],
+        [
+          "k17-fixture",
+          "sha256:957292d9c401e9aab3d7f360fa17087c35623145469cbbf12bd59a8fafa39e82"
+        ],
+        [
+          "r01-transfer",
+          "sha256:28a669d9f624a1642c02c5c2a75b03c8fde731511fe34dfdd41dd6081dabbbd7"
+        ],
+        [
+          "r01-transfer",
+          "sha256:6dc80fe7caacd06f2b71c2bab9a6dc04619d0596b5a857f718d43b1dd60d252f"
+        ],
+        [
+          "r01-transfer",
+          "sha256:3737f1f29320f758ace77e37975f7edf2efdb55f865e4f3a3f77b7828609bcc8"
+        ],
+        [
+          "r02-transfer",
+          "sha256:143a768d273b6e3d8419a6d1ac63b6e6994ab8b80b6c24d8293ec47220ff4f0d"
+        ],
+        [
+          "r02-transfer",
+          "sha256:766260557dcf967b88978bfa3e1ce2b63f5c9285ecf26e665391e7a9f37b836f"
+        ],
+        [
+          "r03-transfer",
+          "sha256:ea495d55e0add4d1d824cab9f918623d417094087d787c361f18c0cc9051084c"
+        ],
+        [
+          "r03-transfer",
+          "sha256:2a20ace5e44f00a01d00fce6fa9dc6a4bddf960be66618c56cd166a043d8e69d"
+        ],
+        [
+          "r06-transfer-02",
+          "sha256:06b9bf82ee53e259c7ea22c48a30e632385def7672211abc9d0937ab099c2578"
+        ],
+        [
+          "r06-transfer-02",
+          "sha256:9b0780980d710dfa6a5ac3bc14997a25b61966c66dac9275bafe5be3c930c307"
+        ],
+        [
+          "r07-thermal",
+          "sha256:3a017044c3758a049f08fe5638d4c0624f781fdcaeab742c52d24e49b73a9b18"
+        ],
+        [
+          "r07-thermal",
+          "sha256:75cc9a394e974a4ed7160c0a739e3568e64b57a9828b2ff5b1a68da7804add8e"
+        ],
+        [
+          "r10-thermal",
+          "sha256:9afa8bfa305c85c0ff7f88ec47319c64e62d9e011661ce0ee780b89b0639ccb8"
+        ]
+      ],
+      "quality": [
+        [
+          "a05-fabric",
+          0.94046068
+        ],
+        [
+          "a05-fabric",
+          0.94037716
+        ],
+        [
+          "a08-fabric-01",
+          0.40721311
+        ],
+        [
+          "a08-fabric-01",
+          0.40721311
+        ],
+        [
+          "a08-fabric-01",
+          0.40721311
+        ],
+        [
+          "a08-fabric-01",
+          0.39254109
+        ],
+        [
+          "a08-fabric-01",
+          0.39266519
+        ],
+        [
+          "k03-fixture",
+          1.0
+        ],
+        [
+          "k04-fixture",
+          0.94117647
+        ],
+        [
+          "k04-fixture",
+          0.94117647
+        ],
+        [
+          "k05-fixture",
+          1.0
+        ],
+        [
+          "k09-fixture",
+          0.94117647
+        ],
+        [
+          "k09-fixture",
+          0.94117647
+        ],
+        [
+          "k10-fixture",
+          1.0
+        ],
+        [
+          "k10-fixture",
+          1.0
+        ],
+        [
+          "k10-fixture",
+          1.0
+        ],
+        [
+          "k11-fixture",
+          0.92307692
+        ],
+        [
+          "k11-fixture",
+          0.92307692
+        ],
+        [
+          "k11-fixture",
+          0.92307692
+        ],
+        [
+          "k13-fixture",
+          0.92307692
+        ],
+        [
+          "k14-fixture",
+          1.0
+        ],
+        [
+          "k17-fixture",
+          0.83333333
+        ],
+        [
+          "k17-fixture",
+          0.83333333
+        ],
+        [
+          "r01-transfer",
+          0.94897959
+        ],
+        [
+          "r01-transfer",
+          0.94897959
+        ],
+        [
+          "r01-transfer",
+          0.96875
+        ],
+        [
+          "r02-transfer",
+          0.94915254
+        ],
+        [
+          "r02-transfer",
+          0.94915254
+        ],
+        [
+          "r03-transfer",
+          0.94649586
+        ],
+        [
+          "r03-transfer",
+          0.94649586
+        ],
+        [
+          "r06-transfer-02",
+          0.89246844
+        ],
+        [
+          "r06-transfer-02",
+          0.89246844
+        ],
+        [
+          "r07-thermal",
+          0.49586777
+        ],
+        [
+          "r07-thermal",
+          0.48
+        ],
+        [
+          "r10-thermal",
+          0.79519451
+        ]
+      ],
+      "rows": 69,
+      "tokens": {
+        "completion_tokens": 37987,
+        "prompt_tokens": 74949,
+        "total_tokens": 112936
+      }
+    }
+  },
+  "unique": {
+    "invalid": 188,
+    "valid": 37
+  }
+}

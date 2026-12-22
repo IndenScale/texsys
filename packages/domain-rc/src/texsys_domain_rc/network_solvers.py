@@ -12,12 +12,18 @@ G_M_S2 = 9.80665
 
 
 def colebrook_white_friction(reynolds: float, rel_roughness: float) -> float:
-  """Compute Darcy friction factor via laminar Hagen-Poiseuille or Colebrook-White iteration."""
-  if reynolds <= 1e-6:
-    return 0.064
-  if reynolds < 2300.0:
-    return 64.0 / max(reynolds, 1.0)
-  # Haaland explicit approximation as initial guess, followed by 5 Colebrook fixed-point iterations
+  """Darcy factor with an explicitly provisional transition in frictional pressure loss."""
+  if reynolds == 0:
+    return 0.0
+  if reynolds < 0 or not math.isfinite(reynolds):
+    raise ValueError("Invalid Reynolds number")
+  if reynolds <= 2300:
+    return 64.0 / reynolds
+  if reynolds < 4000:
+    # Interpolate f*Re², proportional to pressure. The mixture is not a calibrated friction law.
+    t = (reynolds - 2300) / 1700
+    return ((1 - t) * 64 * 2300 + t * 4000**2 * colebrook_white_friction(4000, rel_roughness)) / reynolds**2
+  # Haaland initial guess followed by six Colebrook fixed-point iterations.
   term = (rel_roughness / 3.7) ** 1.11 + 6.9 / reynolds
   inv_sqrt_f = -1.8 * math.log10(max(1e-12, term))
   f = max(0.005, 1.0 / (inv_sqrt_f * inv_sqrt_f))
@@ -42,7 +48,6 @@ def _pipe_resistance_coeff(
   vel = abs(flow_m3_s) / max(area, 1e-12)
   re = rho_kg_m3 * vel * diameter_m / max(mu_pa_s, 1e-9)
   f = colebrook_white_friction(re, roughness_m / max(diameter_m, 1e-6))
-  # Smooth quadratic regularization near zero flow for Jacobian conditioning
   k_total = f * (length_m / max(diameter_m, 1e-6)) + k_minor
   sign_q = 1.0 if flow_m3_s >= 0.0 else -1.0
   dp_pa = sign_q * k_total * 0.5 * rho_kg_m3 * vel * vel
@@ -77,14 +82,31 @@ def solve_hydraulic_network(
     - shutoff_head_m: float
     - curve_c_m_per_m3s2: float (H(Q) = shutoff_head_m - c * Q^2)
     - speed_ratio: float (default 1.0)
-    - npsh_required_m: float (default 3.0)
+    - npsh_required_m: float (required for margin)
   """
+  if not nodes or not pipes:
+    raise ValueError("Hydraulic network requires nonempty nodes and pipes.")
+  for objects in (nodes, pipes, pumps or []):
+    if len({item["id"] for item in objects}) != len(objects):
+      raise ValueError("Duplicate hydraulic object identity.")
+  for pipe in pipes:
+    if any(type(pipe[k]) not in (float, int) or not math.isfinite(pipe[k]) or pipe[k] <= 0
+           for k in ("length_m", "diameter_mm")):
+      raise ValueError(f"Invalid pipe length or bore: {pipe['id']}")
+    for field in ("roughness_mm", "k_minor"):
+      value = pipe.get(field, 0.0)
+      if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
+        raise ValueError(f"Invalid {field}: {pipe['id']}")
   fluid = dict(fluid or {})
   rho = float(fluid.get("density_kg_m3", 1015.0))
   mu = float(fluid.get("viscosity_pa_s", 1.15e-3))
   cp_kj_kg_k = float(fluid.get("cp_kj_kg_k", 3.92))
-  p_vapor_kpa = float(fluid.get("vapor_pressure_kpa", 5.0))
+  p_vapor_kpa = fluid.get("vapor_pressure_kpa")
+  if p_vapor_kpa is not None and (type(p_vapor_kpa) not in (int, float) or not math.isfinite(p_vapor_kpa) or p_vapor_kpa < 0):
+    raise ValueError("Invalid absolute vapor pressure.")
   p_atm_kpa = float(fluid.get("atm_pressure_kpa", 101.325))
+  if any(not math.isfinite(v) or v <= 0 for v in (rho, mu, cp_kj_kg_k, p_atm_kpa)):
+    raise ValueError("Nonpositive or nonfinite hydraulic fluid properties.")
 
   node_map: dict[str, dict[str, Any]] = {}
   junction_ids: list[str] = []
@@ -98,7 +120,9 @@ def solve_hydraulic_network(
       if "head_m" in n and n["head_m"] is not None:
         fixed_heads[nid] = float(n["head_m"])
       else:
-        p_kpa = float(n.get("pressure_kpa", 150.0))
+        if type(n.get("pressure_kpa")) not in (int, float) or not math.isfinite(n["pressure_kpa"]):
+          raise ValueError(f"Missing or invalid pressure boundary: {nid}")
+        p_kpa = float(n["pressure_kpa"])
         fixed_heads[nid] = elev + (p_kpa * 1000.0) / (rho * G_M_S2)
     else:
       junction_ids.append(nid)
@@ -108,6 +132,15 @@ def solve_hydraulic_network(
 
   pumps = list(pumps or [])
   active_pipes = [p for p in pipes if not bool(p.get("closed", False))]
+  reachable = set(fixed_heads)
+  edges = [(str(p["from_node"]), str(p["to_node"])) for p in [*active_pipes, *pumps]]
+  while True:
+    more = {n for edge in edges if reachable.intersection(edge) for n in edge} - reachable
+    if not more:
+      break
+    reachable.update(more)
+  if not reachable.issubset(node_map) or set(junction_ids) - reachable:
+    raise ValueError("Hydraulic network has unknown or disconnected nodes.")
   j_idx = {nid: i for i, nid in enumerate(junction_ids)}
   n_j = len(junction_ids)
 
@@ -123,40 +156,50 @@ def solve_hydraulic_network(
       q_m3_s = math.sqrt((h0 - dh_req) / c_coeff)
       return q_m3_s, h0 - c_coeff * q_m3_s * q_m3_s, 0.0, 0.0
 
-    length_m = max(1e-4, float(edge["length_m"]))
-    d_m = max(1e-3, float(edge["diameter_mm"]) / 1000.0)
+    length_m = float(edge["length_m"])
+    d_m = float(edge["diameter_mm"]) / 1000.0
     rough_m = float(edge.get("roughness_mm", 0.045)) / 1000.0
     k_minor = float(edge.get("k_minor", 0.0))
     if edge.get("kv_m3_h_bar") is not None:
-      kv = max(1e-4, float(edge["kv_m3_h_bar"]))
+      kv = float(edge["kv_m3_h_bar"])
+      if not math.isfinite(kv) or kv <= 0:
+        raise ValueError(f"Invalid valve Kv: {edge['id']}")
       area = math.pi * (0.5 * d_m) ** 2
-      # K_valve = 2 * dP / (rho * v^2) where dP=1e5 Pa at Q=kv/3600 m3/s
+      # Kv is referenced to water at 1 bar. Actual pressure loss scales with specific gravity.
       q_ref = kv / 3600.0
       v_ref = q_ref / area
-      k_minor += 2.0e5 / max(1e-6, rho * v_ref * v_ref)
+      k_minor += 2.0e5 / (1000.0 * v_ref * v_ref)
 
     dh = h_from - h_to
     if abs(dh) <= 1e-12:
       return 0.0, 0.0, 0.0, 0.0
 
-    # Solve sign(dh)*|dh| = dp(Q)/(rho*g) via 1D fixed-point / Newton iteration
     dp_target = dh * rho * G_M_S2
     area = math.pi * (0.5 * d_m) ** 2
-    # Initial guess with f=0.02
-    k_est = 0.02 * (length_m / d_m) + k_minor
-    q = (1.0 if dp_target >= 0 else -1.0) * area * math.sqrt(
-      2.0 * abs(dp_target) / max(1e-6, rho * max(1e-4, k_est))
-    )
-    for _ in range(20):
-      vel = abs(q) / area
-      re = rho * vel * d_m / max(mu, 1e-9)
-      f = colebrook_white_friction(re, rough_m / d_m)
-      k_tot = max(1e-5, f * (length_m / d_m) + k_minor)
-      q_new = (1.0 if dp_target >= 0 else -1.0) * area * math.sqrt(2.0 * abs(dp_target) / (rho * k_tot))
-      if abs(q_new - q) <= 1e-13 * max(1.0, abs(q_new)):
-        q = q_new
-        break
-      q = q_new
+    # Invert positive pressure loss. Laminar loss is linear in speed, including at zero flow.
+    scale = mu / (rho * d_m)
+    low, high = 2300 * scale, 4000 * scale
+    linear = 32 * mu * length_m / d_m**2
+    high_dp = 0.5 * rho * high**2 * colebrook_white_friction(4000, rough_m / d_m) * length_m / d_m
+    b = 0.5 * rho * k_minor
+    dp = abs(dp_target)
+    if dp <= high_dp + b * high**2:
+      a = linear
+      rhs = dp
+      if dp > linear * low + b * low**2:
+        a = (high_dp - linear * low) / (high - low)
+        rhs = dp + low * (a - linear)
+      speed = 2 * rhs / (a + math.sqrt(a * a + 4 * b * rhs))
+    else:
+      speed = math.sqrt(2.0 * dp / (rho * (0.02 * length_m / d_m + k_minor)))
+      for _ in range(30):
+        f = colebrook_white_friction(max(4000, speed / scale), rough_m / d_m)
+        updated = math.sqrt(2.0 * dp / (rho * (f * length_m / d_m + k_minor)))
+        if abs(updated - speed) <= 1e-12 * max(1.0, updated):
+          speed = updated
+          break
+        speed = updated
+    q = math.copysign(speed * area, dp_target)
     dp_pa, vel, re = _pipe_resistance_coeff(
       length_m=length_m,
       diameter_m=d_m,
@@ -220,13 +263,12 @@ def solve_hydraulic_network(
     }
 
   pipe_results: dict[str, Any] = {}
-  raw_pipe_flows: dict[str, float] = {}
   total_dp_sum = 0.0
   for edge in pipes:
     pid = str(edge["id"])
     if bool(edge.get("closed", False)):
       pipe_results[pid] = {
-        "closed": True,
+        "closed": True, "from_node": edge["from_node"], "to_node": edge["to_node"],
         "flow_lpm": 0.0,
         "flow_kg_s": 0.0,
         "velocity_m_s": 0.0,
@@ -236,18 +278,19 @@ def solve_hydraulic_network(
       continue
     u, v = str(edge["from_node"]), str(edge["to_node"])
     q, dp_pa, vel, re = _edge_flow(edge, _node_head(u), _node_head(v), is_pump=False)
-    raw_pipe_flows[pid] = q
     dp_kpa = abs(dp_pa) / 1000.0
     total_dp_sum += dp_kpa
     pipe_results[pid] = {
       "closed": False,
       "from_node": u,
       "to_node": v,
-      "flow_lpm": round(q * 60000.0, 4),
+      "kv_m3_h_bar": edge.get("kv_m3_h_bar"),
+      "flow_lpm": float(q * 60000.0),
       "flow_kg_s": round(q * rho, 5),
       "velocity_m_s": round(vel, 4),
       "dp_kpa": round(dp_kpa, 4),
       "reynolds": round(re, 1),
+      "friction_regime": "laminar" if re <= 2300 else "turbulent" if re >= 4000 else "transition-trial",
       "heat_capacity_10k_kw": round(abs(q) * rho * cp_kj_kg_k * 10.0, 2),
     }
 
@@ -264,33 +307,27 @@ def solve_hydraulic_network(
     hu, hv = _node_head(u), _node_head(v)
     q, dh_m, _, _ = _edge_flow(pmp, hu, hv, is_pump=True)
     suction_abs_kpa = node_results[u]["pressure_kpa_abs"]
-    npsha_m = ((suction_abs_kpa - p_vapor_kpa) * 1000.0) / (rho * G_M_S2)
-    npshr_m = float(pmp.get("npsh_required_m", 3.0))
+    npsha_m = None if p_vapor_kpa is None else ((suction_abs_kpa - p_vapor_kpa) * 1000.0) / (rho * G_M_S2)
+    npshr_m = pmp.get("npsh_required_m")
+    if npshr_m is not None and (type(npshr_m) not in (int, float) or not math.isfinite(npshr_m) or npshr_m <= 0):
+      raise ValueError(f"Invalid NPSH requirement: {pmid}")
     pump_results[pmid] = {
       "flow_lpm": round(q * 60000.0, 4),
       "head_added_m": round(dh_m, 4),
       "dp_added_kpa": round(dh_m * rho * G_M_S2 / 1000.0, 3),
-      "npsh_available_m": round(npsha_m, 3),
+      "suction_abs_kpa": suction_abs_kpa,
+      "npsh_available_m": None if npsha_m is None else round(npsha_m, 3),
       "npsh_required_m": npshr_m,
-      "npsh_margin_m": round(npsha_m - npshr_m, 3),
+      "npsh_margin_m": None if None in (npsha_m, npshr_m) else round(npsha_m - npshr_m, 3),
     }
 
   max_mass_residual_kg_s = float(np.max(np.abs(final_res)) * rho) if len(final_res) else 0.0
   # Check loop head closure across every active pipe against unrounded solved flows
   max_head_residual_pa = 0.0
   for edge in active_pipes:
-    pid = str(edge["id"])
     u, v = str(edge["from_node"]), str(edge["to_node"])
-    q = raw_pipe_flows[pid]
-    dp_pa, _, _ = _pipe_resistance_coeff(
-      length_m=max(1e-4, float(edge["length_m"])),
-      diameter_m=max(1e-3, float(edge["diameter_mm"]) / 1000.0),
-      roughness_m=float(edge.get("roughness_mm", 0.045)) / 1000.0,
-      k_minor=float(edge.get("k_minor", 0.0)),
-      flow_m3_s=q,
-      rho_kg_m3=rho,
-      mu_pa_s=mu,
-    )
+    # The residual must include the same valve loss as the edge equation.
+    _, dp_pa, _, _ = _edge_flow(edge, _node_head(u), _node_head(v), is_pump=False)
     dh_actual = (_node_head(u) - _node_head(v)) * rho * G_M_S2
     max_head_residual_pa = max(max_head_residual_pa, abs(dh_actual - dp_pa))
 
@@ -303,7 +340,10 @@ def solve_hydraulic_network(
   return {
     "schema_version": 1,
     "kind": "hydraulic-network-solution",
-    "converged": max_mass_residual_kg_s < 1e-6,
+    "converged": bool(active_pipes and (not n_j or sol.success) and
+                      max_mass_residual_kg_s < 1e-6 and max_head_residual_pa < 0.1),
+    "transition_pipes": sorted(pid for pid, result in pipe_results.items()
+                               if result.get("friction_regime") == "transition-trial"),
     "max_mass_residual_kg_s": max_mass_residual_kg_s,
     "max_head_residual_pa": max_head_residual_pa,
     "nodes": node_results,
@@ -333,8 +373,19 @@ def solve_electrical_network(
   bus_idx = {bid: i for i, bid in enumerate(bus_ids)}
   bus_meta = {str(b["id"]): b for b in buses}
   n_b = len(bus_ids)
+  if not sources or len(bus_idx) != n_b or len({b["id"] for b in branches}) != len(branches):
+    raise ValueError("Electrical network requires sources and unambiguous buses and branches.")
   if n_b == 0:
     raise ValueError("Electrical network requires at least one bus.")
+  for group, key in ((buses, "base_kv"), (branches, "r_ohm"), (loads, "p_kw")):
+    for row in group:
+      value = row.get(key)
+      if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+        raise ValueError(f"Invalid electrical {key}: {row.get('id')}")
+  for source in sources:
+    value = source.get("r_thevenin_ohm")
+    if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+      raise ValueError(f"Missing or invalid source resistance: {source.get('id')}")
 
   # Build complex Y_bus (for AC/DC unified representation, X=0 for DC)
   Y_bus = np.zeros((n_b, n_b), dtype=complex)
@@ -342,7 +393,7 @@ def solve_electrical_network(
     if bool(br.get("open", False)):
       continue
     u, v = bus_idx[str(br["from_bus"])], bus_idx[str(br["to_bus"])]
-    r = max(1e-7, float(br["r_ohm"]))
+    r = float(br["r_ohm"])
     x = float(br.get("x_ohm", 0.0))
     z = complex(r, x)
     y = 1.0 / z
@@ -360,7 +411,7 @@ def solve_electrical_network(
     base_v = float(bus_meta[b_id]["base_kv"]) * 1000.0
     is_dc = str(bus_meta[b_id].get("kind", "ac-3ph")).lower() == "dc"
     v_ln = base_v * float(src.get("v_pu", 1.0)) * (1.0 if is_dc else (1.0 / math.sqrt(3.0)))
-    r_th = max(1e-7 if is_dc else 1e-6, float(src.get("r_thevenin_ohm", 0.002)))
+    r_th = float(src["r_thevenin_ohm"])
     x_th = 0.0 if is_dc else float(src.get("x_thevenin_ohm", 0.015))
     y_th = 1.0 / complex(r_th, x_th)
     Y_bus[idx, idx] += y_th
@@ -376,9 +427,10 @@ def solve_electrical_network(
   V_node = Z_bus @ I_src
   converged = False
   # Weak DC networks can approach the high-voltage branch slowly.
-  # Retain the AC iteration contract and never iterate past voltage collapse.
+  # Stop before division by a collapsed voltage.
   dc_only = all(meta.get("kind") == "dc" for meta in bus_meta.values())
-  for _ in range(256 if dc_only else 25):
+  residual_v = None
+  for iteration in range(1, (256 if dc_only else 100) + 1):
     if dc_only and (not np.isfinite(V_node).all() or np.min(V_node.real) < 1.0):
       break
     I_load = np.zeros(n_b, dtype=complex)
@@ -388,20 +440,23 @@ def solve_electrical_network(
       p_w = float(ld["p_kw"]) * 1000.0
       is_dc = str(bus_meta[b_id].get("kind", "ac-3ph")).lower() == "dc"
       v_cur = V_node[idx]
-      if abs(v_cur) < 1.0:
-        continue
+      if abs(v_cur) < 1.0 or (is_dc and v_cur.real <= 0):
+        raise ValueError(f"No physical load voltage at {b_id}.")
       if is_dc:
         i_ld = p_w / v_cur.real
         I_load[idx] -= complex(i_ld, 0.0)
       else:
-        pf = max(0.5, min(1.0, float(ld.get("pf", 0.95))))
+        pf = float(ld.get("pf", 0.95))
+        if not 0 < pf <= 1:
+          raise ValueError(f"Power factor outside (0, 1]: {b_id}")
         q_var = p_w * math.tan(math.acos(pf))
         s_per_phase = complex(p_w, q_var) / 3.0
         I_load[idx] -= np.conj(s_per_phase / v_cur)
     V_next = Z_bus @ (I_src + I_load)
-    if float(np.max(np.abs(V_next - V_node))) < 1e-6:
-      V_node = V_next
+    residual_v = float(np.max(np.abs(V_next - V_node)))
+    if residual_v < 1e-10:
       converged = True
+      V_node = V_next
       break
     V_node = V_next
 
@@ -442,6 +497,8 @@ def solve_electrical_network(
       "kind": "dc" if is_dc else "ac-3ph",
       "base_kv": float(meta["base_kv"]),
       "voltage_v": round(v_mag * (1.0 if is_dc else math.sqrt(3.0)), 3),
+      "thevenin_r_ohm": float(z_th_bus.real),
+      "thevenin_x_ohm": float(z_th_bus.imag),
       "voltage_pu": round(v_pu, 5),
       "v_drop_pct": round(v_drop_pct, 4),
       "transient_min_pu": round(v_transient_pu, 5),
@@ -458,17 +515,19 @@ def solve_electrical_network(
     u_bid, v_bid = str(br["from_bus"]), str(br["to_bus"])
     u, v = bus_idx[u_bid], bus_idx[v_bid]
     is_dc = str(bus_meta[u_bid].get("kind", "ac-3ph")).lower() == "dc"
-    z = complex(max(1e-7, float(br["r_ohm"])), float(br.get("x_ohm", 0.0)))
+    z = complex(float(br["r_ohm"]), float(br.get("x_ohm", 0.0)))
     i_br = (V_node[u] - V_node[v]) / z
     i_mag = abs(i_br)
     loss_w = (i_mag * i_mag) * float(br["r_ohm"]) * (1.0 if is_dc else 3.0)
     total_loss_kw += loss_w / 1000.0
-    ampacity = float(br.get("ampacity_a", 1e9))
+    rating = br.get("ampacity_a")
+    ampacity = float(rating) if type(rating) in (int, float) and math.isfinite(rating) and rating > 0 else None
     branch_results[brid] = {
       "open": False,
-      "current_a": round(i_mag, 3),
+      "current_a": float(i_mag),
+      "ampacity_a": ampacity,
       "loss_kw": round(loss_w / 1000.0, 4),
-      "loading_pct": round(100.0 * i_mag / max(ampacity, 1e-6), 2),
+      "loading_pct": float(100.0 * i_mag / ampacity) if ampacity is not None else None,
     }
 
   return {
@@ -476,6 +535,8 @@ def solve_electrical_network(
     "kind": "electrical-network-solution",
     "converged": converged and bool(np.isfinite(V_node).all()),
     **({"dc_bus_volts": {k: float(V_node[i].real) for i, k in enumerate(bus_ids)}} if include_dc_state else {}),
+    "iterations": iteration,
+    "fixed_point_residual_v": residual_v,
     "min_voltage_pu": round(min_pu_observed, 5),
     "max_fault_ik_ka": round(max_fault_ka, 3),
     "total_distribution_loss_kw": round(total_loss_kw, 4),

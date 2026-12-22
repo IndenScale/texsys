@@ -70,21 +70,33 @@
     "tcs_hose_slug": "therm-epdm-hose-tcs",
     "buffer_tank_slug": "therm-expansion-tank-buffer"
   },
+  "legacy_discrepancies": {
+    "tim_thickness_mm": 0.1,
+    "tim_k_w_mk": 12.0,
+    "basis": "Previous study and FEM constants, superseded by the locked thermal-interface ancillary for this reference run"
+  },
   "l3_coldplate_fem": {
     "die_width_mm": 52.0,
     "die_depth_mm": 52.0,
-    "tim_thickness_mm": 0.1,
+    "die_thickness_mm": 0.8,
+    "coldplate_width_mm": 76.0,
+    "base_thickness_mm": 3.0,
+    "stress_free_temp_c": 25.0,
+    "coolant_pressure_basis": "gauge",
+    "assumption_basis": "Reference section, clamp temperature and empirical film inherited from the 2D model. No installed contact data.",
     "microchannel_h_eff_w_m2k": 65000.0,
     "chf_limit_w_cm2": 180.0,
     "max_junction_c": 85.0,
     "max_thermal_stress_mpa": 180.0
   },
   "l3_airflow_cfd": {
+    "required": true,
+    "image_digest": "sha256:1d382c2fcc6084f6431cf404d1661120fba7a334815073e50b171502918a810a",
     "supply_temp_c": 20.0,
     "supply_velocity_m_s": 1.25,
     "max_rack_inlet_c": 27.0,
     "max_shi": 0.25,
-    "iterations": 80
+    "iterations": 1000
   },
   "geometry_layout": {
     "allowed_contact_pairs": [],

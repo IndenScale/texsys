@@ -1,0 +1,1796 @@
+{
+  "acquisition_ms": {
+    "raw": 23172.646792023443,
+    "sheets": 5359.138457919471
+  },
+  "decision_overlap": {
+    "exact": 0,
+    "feasibility": 0,
+    "rank": 0
+  },
+  "duplicates": {
+    "raw": {
+      "cross_split": [],
+      "distinct": {
+        "dev": 26,
+        "reserve": 41
+      },
+      "totals": {
+        "dev": 28,
+        "reserve": 42
+      }
+    },
+    "sheets": {
+      "cross_split": [],
+      "distinct": {
+        "dev": 27,
+        "reserve": 50
+      },
+      "totals": {
+        "dev": 29,
+        "reserve": 51
+      }
+    }
+  },
+  "format": "texsys.fixtures.account/1",
+  "freeze": "sha256:689f5cc60c637c2fb5380bf1e4f6ca02b5726383e34d4bec7bf343e1fc9697fb",
+  "groups": {
+    "dev": {
+      "blocking_products": {
+        "different_sheet_stronger_match": 0,
+        "insufficient_pdf_matches": 1,
+        "invalid_perforated_face": 1,
+        "no_certified_perforated_face": 2
+      },
+      "instances": {
+        "all": 44022,
+        "center_additional": 8218,
+        "considered_forms": {
+          "exact": 20,
+          "feasibility": 20,
+          "rank": 20
+        },
+        "examples": 22,
+        "full_vertex_cases": 55040,
+        "max_residual_atto_n": 39080,
+        "nominal_additional": 3,
+        "uniform_expected_pass": 0.004716133668702839,
+        "valid": 208
+      },
+      "layouts": {
+        "65%": {
+          "eligible": 2,
+          "input": 3
+        },
+        "75%": {
+          "eligible": 3,
+          "input": 4
+        },
+        "80%": {
+          "eligible": 7,
+          "input": 9
+        }
+      },
+      "policy": {
+        "constant": {
+          "examples": 20,
+          "failed_checks": {
+            "edge_clearance_um": 1,
+            "reaction_capacity_n": 10,
+            "reaction_preload_n": 12
+          },
+          "mean_efficiency": 0.22473606256602371,
+          "optimal": 0,
+          "passed": 5,
+          "statuses": {
+            "fail": 15,
+            "pass": 5
+          }
+        },
+        "direct": {
+          "answers": 20,
+          "completion_tokens": 3800,
+          "examples": 20,
+          "failed_checks": {
+            "reaction_capacity_n": 19,
+            "reaction_preload_n": 19
+          },
+          "first_pass": 0,
+          "mean_efficiency": 0.0,
+          "optimal": 0,
+          "passed": 0,
+          "prompt_tokens": 95431,
+          "statuses": {
+            "fail": 20
+          },
+          "timing": {
+            "count": 20,
+            "max_ms": 3380.0,
+            "median_ms": 1070.5,
+            "p95_ms": 3240.0,
+            "sum_ms": 34128.0
+          },
+          "turns": {
+            "fail": 43,
+            "protocol": 17
+          }
+        },
+        "nominal": {
+          "examples": 20,
+          "failed_checks": {
+            "reaction_preload_n": 1
+          },
+          "mean_efficiency": 0.95,
+          "optimal": 19,
+          "passed": 19,
+          "statuses": {
+            "fail": 1,
+            "pass": 19
+          }
+        },
+        "nop": {
+          "examples": 20,
+          "failed_checks": {},
+          "mean_efficiency": 0.0,
+          "optimal": 0,
+          "passed": 0,
+          "statuses": {
+            "indeterminate": 20
+          }
+        },
+        "oracle": {
+          "examples": 20,
+          "failed_checks": {},
+          "mean_efficiency": 1.0,
+          "optimal": 20,
+          "passed": 20,
+          "statuses": {
+            "pass": 20
+          }
+        },
+        "program": {
+          "answers": 16,
+          "completion_tokens": 69052,
+          "examples": 20,
+          "failed_checks": {
+            "edge_clearance_um": 1,
+            "reaction_capacity_n": 1,
+            "reaction_preload_n": 3
+          },
+          "first_pass": 2,
+          "mean_efficiency": 0.34257558478990535,
+          "optimal": 5,
+          "passed": 7,
+          "prompt_tokens": 79060,
+          "statuses": {
+            "fail": 9,
+            "indeterminate": 4,
+            "pass": 7
+          },
+          "timing": {
+            "count": 20,
+            "max_ms": 30530.0,
+            "median_ms": 13303.5,
+            "p95_ms": 29676.0,
+            "sum_ms": 285143.0
+          },
+          "turns": {
+            "fail": 14,
+            "pass": 7,
+            "protocol": 32
+          }
+        },
+        "widest": {
+          "examples": 20,
+          "failed_checks": {
+            "edge_clearance_um": 2,
+            "reaction_capacity_n": 3,
+            "reaction_preload_n": 8
+          },
+          "mean_efficiency": 0.4518723200266185,
+          "optimal": 1,
+          "passed": 10,
+          "statuses": {
+            "fail": 10,
+            "pass": 10
+          }
+        }
+      },
+      "primary": {
+        "all": 39974,
+        "center_additional": 7455,
+        "considered_forms": {
+          "exact": 20,
+          "feasibility": 20,
+          "rank": 20
+        },
+        "examples": 20,
+        "full_vertex_cases": 48384,
+        "max_residual_atto_n": 39080,
+        "nominal_additional": 3,
+        "uniform_expected_pass": 0.004570158102766798,
+        "valid": 183
+      },
+      "scopes": {
+        "D001": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "C1",
+          "layout": "80%",
+          "layout_text": "TKL / 80% / ANSI",
+          "milliseconds": 648.0305,
+          "native": true,
+          "product": "C1",
+          "source": "sha256:852f1754e81a16e845059126cf8a6f7e028d5b632d02501c7554a301dbaffcbb",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g8932b03d227174b60c42-support"
+          ]
+        },
+        "D007": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "L1",
+          "layout": "75%",
+          "layout_text": "75% (compact)",
+          "milliseconds": 1239.40687,
+          "native": false,
+          "product": "L1",
+          "source": "sha256:81718f9c952d4e01fb2263557a67b333bac3dd691933c8956ecffc2f1ce2fea0",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g99e9393c6ca73d76542b-support"
+          ]
+        },
+        "D008": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "L3",
+          "layout": "80%",
+          "layout_text": "80% TKL",
+          "milliseconds": 707.6895,
+          "native": false,
+          "product": "L3",
+          "source": "sha256:091453b4696e38e55dc78cafad95cdf6f127b41942e86188fa1cb64c24b60411",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g1ef15c256c87d96c7b93-support"
+          ]
+        },
+        "D012": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "Q3",
+          "layout": "80%",
+          "layout_text": "TKL / 80% (87-key)",
+          "milliseconds": 418.36708,
+          "native": false,
+          "product": "Q3 HE",
+          "source": "sha256:6ed1d851fb3c83815b9e1312e6b608bcac21d8012a02141b944225ba142f4067",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gb90f691bf98013ca9f7c-support"
+          ]
+        },
+        "D014": {
+          "admission": "pass",
+          "all_drawings": false,
+          "barriers": {
+            "different_sheet_stronger_match": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q1",
+          "layout": "75%",
+          "layout_text": "75%",
+          "milliseconds": 3024.63708,
+          "native": false,
+          "product": "Q1 Max",
+          "source": "sha256:925ed71174eb636b4e74a76e7f8b8e7edea633e6f56336e5cd7625e0cd061f82",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gd4491d0c88ba3699b807-support",
+            "g3c48dd1d15c572dc7cb0-support"
+          ]
+        },
+        "D018": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q2",
+          "layout": "65%",
+          "layout_text": "65%",
+          "milliseconds": 1159.57229,
+          "native": true,
+          "product": "Q2 Max",
+          "source": "sha256:32081fdd777c681ccae6d9105e2a59c431fcf75be25fc73b3b9966f1053246e8",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gb6b7c6797b092d5c4617-support",
+            "geb87e467dd09d121079b-support"
+          ]
+        },
+        "D019": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "Q3",
+          "layout": "80%",
+          "layout_text": "80% TKL",
+          "milliseconds": 2410.14633,
+          "native": false,
+          "product": "Q3 Max",
+          "source": "sha256:ee84da131b7fe1ea7c0b838a43db3758ed8f052e940525d19b5c2c7ff4243341",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gb4f8cd4222f44e049602-support",
+            "ged98ae0870ba54983470-support"
+          ]
+        },
+        "D023": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "invalid_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q1",
+          "layout": "75%",
+          "layout_text": "75% (82-key)",
+          "milliseconds": 298.33979,
+          "native": false,
+          "product": "Q1 Pro",
+          "source": "sha256:3481ca4bab959fdc2411b6b1ee538b8b0f09427c83e2a8b83fb8034e393864c6",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D025": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "insufficient_pdf_matches": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q2",
+          "layout": "65%",
+          "layout_text": "65% (68-key)",
+          "milliseconds": 407.49821,
+          "native": false,
+          "product": "Q2 Pro",
+          "source": "sha256:7265604b3244d8e5eaca02c3b2903ed5299d80b33f88e1a6fb6e194a39bbb692",
+          "stages": [
+            "input",
+            "geometry"
+          ],
+          "tasks": []
+        },
+        "D026": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "Q3",
+          "layout": "80%",
+          "layout_text": "TKL / 80% (87-key)",
+          "milliseconds": 641.60271,
+          "native": false,
+          "product": "Q3 Pro",
+          "source": "sha256:50ed7c30287116ec3da79b56984a44f7279eddd846f75a87b5dfbea89797a5cd",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gb24f5ef015e8868d9192-support"
+          ]
+        },
+        "D042": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "V3",
+          "layout": "80%",
+          "layout_text": "80%",
+          "milliseconds": 984.48479,
+          "native": false,
+          "product": "V3 8K",
+          "source": "sha256:00ac7105055a752446484c3d61a810b680abea87c8a81e7a1aa165760c9b2252",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "ge2022a1283413752adb2-support",
+            "g9ce37a4e89992eeae02e-support"
+          ]
+        },
+        "D043": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "V1",
+          "layout": "75%",
+          "layout_text": "75% (82-key)",
+          "milliseconds": 2197.55392,
+          "native": false,
+          "product": "V1 Max",
+          "source": "sha256:0a283997bd9557b83112cd4961ef78b151c68e32165a9b6a5d8da249150dc18f",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g200e3ef36636723f5e92-support",
+            "ga72e86de69b9df089654-support"
+          ]
+        },
+        "D045": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "V2",
+          "layout": "65%",
+          "layout_text": "65% (68-key)",
+          "milliseconds": 5177.38475,
+          "native": false,
+          "product": "V2 Max",
+          "source": "sha256:e762378d58e388fb364c0a67a8ad9973a250aa9142363d1689f786503277b3c6",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gca57c357e65c9075121c-support",
+            "g8c653f696786d2b58863-support"
+          ]
+        },
+        "D046": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "V3",
+          "layout": "80%",
+          "layout_text": "TKL (87-key)",
+          "milliseconds": 421.02288,
+          "native": false,
+          "product": "V3 Max",
+          "source": "sha256:a39ff76b43c5a458ffeda50991de256e745caeaaa0d6ef9134dff4db9702d5aa",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D050": {
+          "admission": "pass",
+          "all_drawings": false,
+          "barriers": {
+            "different_sheet_stronger_match": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "V3",
+          "layout": "80%",
+          "layout_text": "TKL / 80%",
+          "milliseconds": 3101.72863,
+          "native": false,
+          "product": "V3",
+          "source": "sha256:b614b5a748a496a25f63c11af735fe534b5897bcafe5c7c8f7ca9068cbde3aa3",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g7b17279f1283b0cca1e2-support",
+            "gdba0fdec30ea560ed4f3-support",
+            "g4122ef389f5f8f7d8e7a-support",
+            "g2034f447513d47399c4f-support",
+            "gf3db3b59908dc59c6235-support"
+          ]
+        },
+        "D051": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "V3",
+          "layout": "80%",
+          "layout_text": "TKL / 80%",
+          "milliseconds": 234.76733,
+          "native": false,
+          "product": "V3 Ultra 8K",
+          "source": "sha256:336147592ed1bd35cb4395d31a91083093bd043976bb13e531f7a147d85b0c25",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        }
+      },
+      "stages": {
+        "compiled": {
+          "drawings": 22,
+          "products": 12
+        },
+        "geometry": {
+          "drawings": 25,
+          "products": 13
+        },
+        "input": {
+          "drawings": 28,
+          "products": 16
+        },
+        "reconciled": {
+          "drawings": 22,
+          "products": 12
+        },
+        "solved": {
+          "drawings": 22,
+          "products": 12
+        },
+        "verified": {
+          "drawings": 22,
+          "products": 12
+        }
+      },
+      "summary": {
+        "all_drawings": 10,
+        "eligible": 12,
+        "eligible_families": 9,
+        "families": 9,
+        "families_previously_seen": [
+          "Q3",
+          "V1"
+        ],
+        "first_families": 7,
+        "first_family_products": 8,
+        "first_model": 12,
+        "known_model_entries": 0,
+        "native": 2,
+        "prior_dxf": 0,
+        "products": 16,
+        "submitted_with_papers": 16
+      },
+      "timing": {
+        "acquisition": {
+          "raw": {
+            "count": 28,
+            "max_ms": 6076.324,
+            "median_ms": 404.885,
+            "p95_ms": 2690.441,
+            "sum_ms": 21412.803
+          },
+          "sheets": {
+            "count": 29,
+            "max_ms": 199.244,
+            "median_ms": 133.471,
+            "p95_ms": 194.209,
+            "sum_ms": 3933.77
+          }
+        },
+        "blocked": {
+          "count": 4,
+          "max_ms": 421.0229,
+          "median_ms": 352.919,
+          "p95_ms": 421.0229,
+          "sum_ms": 1361.6282
+        },
+        "cold": {
+          "count": 16,
+          "max_ms": 5177.3848,
+          "median_ms": 846.0871,
+          "p95_ms": 5177.3848,
+          "sum_ms": 23072.2327
+        },
+        "compile_including_harbor_ms": 23979.39946,
+        "eligible": {
+          "count": 12,
+          "max_ms": 5177.3848,
+          "median_ms": 1199.4896,
+          "p95_ms": 5177.3848,
+          "sum_ms": 21710.6044
+        },
+        "harbor_ms": 766.57113,
+        "manual_per_product": null,
+        "materialization_ms": 106.747,
+        "per_admitted_ms": 1998.2833
+      }
+    },
+    "first": {
+      "blocking_products": {
+        "different_sheet_stronger_match": 1,
+        "invalid_perforated_face": 3,
+        "no_certified_perforated_face": 10,
+        "no_design_freedom": 2,
+        "no_unambiguous_companion": 2,
+        "path_size": 1,
+        "too_many_views": 1,
+        "unsupported_entity_ACAD_PROXY_ENTITY": 1,
+        "unsupported_entity_HATCH": 1,
+        "unsupported_entity_SOLID": 1,
+        "zero_length_edge": 3
+      },
+      "instances": {
+        "all": 24288,
+        "center_additional": 4616,
+        "considered_forms": {
+          "exact": 11,
+          "feasibility": 11,
+          "rank": 11
+        },
+        "examples": 12,
+        "full_vertex_cases": 41728,
+        "max_residual_atto_n": 39080,
+        "nominal_additional": 5,
+        "uniform_expected_pass": 0.00642292490118577,
+        "valid": 156
+      },
+      "layouts": {
+        "100%": {
+          "eligible": 2,
+          "input": 3
+        },
+        "40%": {
+          "eligible": 0,
+          "input": 1
+        },
+        "60%": {
+          "eligible": 0,
+          "input": 3
+        },
+        "65%": {
+          "eligible": 1,
+          "input": 1
+        },
+        "70%": {
+          "eligible": 1,
+          "input": 1
+        },
+        "75%": {
+          "eligible": 1,
+          "input": 2
+        },
+        "80%": {
+          "eligible": 1,
+          "input": 1
+        },
+        "96%": {
+          "eligible": 3,
+          "input": 5
+        },
+        "alice": {
+          "eligible": 0,
+          "input": 8
+        },
+        "numpad": {
+          "eligible": 0,
+          "input": 2
+        },
+        "ortholinear": {
+          "eligible": 0,
+          "input": 1
+        },
+        "southpaw": {
+          "eligible": 0,
+          "input": 2
+        },
+        "unspecified": {
+          "eligible": 2,
+          "input": 5
+        }
+      },
+      "policy": {
+        "constant": {
+          "examples": 11,
+          "failed_checks": {
+            "reaction_capacity_n": 8,
+            "reaction_preload_n": 10
+          },
+          "mean_efficiency": 0.07727008877529068,
+          "optimal": 0,
+          "passed": 1,
+          "statuses": {
+            "fail": 10,
+            "pass": 1
+          }
+        },
+        "direct": {
+          "answers": 11,
+          "completion_tokens": 1875,
+          "examples": 11,
+          "failed_checks": {
+            "reaction_capacity_n": 10,
+            "reaction_preload_n": 10
+          },
+          "first_pass": 0,
+          "mean_efficiency": 0.0,
+          "optimal": 0,
+          "passed": 0,
+          "prompt_tokens": 52093,
+          "statuses": {
+            "fail": 11
+          },
+          "timing": {
+            "count": 11,
+            "max_ms": 2856.0,
+            "median_ms": 1089.0,
+            "p95_ms": 2856.0,
+            "sum_ms": 17729.0
+          },
+          "turns": {
+            "fail": 25,
+            "protocol": 8
+          }
+        },
+        "nominal": {
+          "examples": 11,
+          "failed_checks": {
+            "reaction_preload_n": 1
+          },
+          "mean_efficiency": 0.9090909090909091,
+          "optimal": 10,
+          "passed": 10,
+          "statuses": {
+            "fail": 1,
+            "pass": 10
+          }
+        },
+        "nop": {
+          "examples": 11,
+          "failed_checks": {},
+          "mean_efficiency": 0.0,
+          "optimal": 0,
+          "passed": 0,
+          "statuses": {
+            "indeterminate": 11
+          }
+        },
+        "oracle": {
+          "examples": 11,
+          "failed_checks": {},
+          "mean_efficiency": 1.0,
+          "optimal": 11,
+          "passed": 11,
+          "statuses": {
+            "pass": 11
+          }
+        },
+        "program": {
+          "answers": 8,
+          "completion_tokens": 27604,
+          "examples": 11,
+          "failed_checks": {
+            "reaction_capacity_n": 3,
+            "reaction_preload_n": 4
+          },
+          "first_pass": 1,
+          "mean_efficiency": 0.18181818181818182,
+          "optimal": 2,
+          "passed": 2,
+          "prompt_tokens": 46310,
+          "statuses": {
+            "fail": 6,
+            "indeterminate": 3,
+            "pass": 2
+          },
+          "timing": {
+            "count": 11,
+            "max_ms": 27732.0,
+            "median_ms": 8888.0,
+            "p95_ms": 27732.0,
+            "sum_ms": 124992.0
+          },
+          "turns": {
+            "fail": 8,
+            "pass": 2,
+            "protocol": 21
+          }
+        },
+        "widest": {
+          "examples": 11,
+          "failed_checks": {
+            "reaction_preload_n": 9
+          },
+          "mean_efficiency": 0.1648440866930226,
+          "optimal": 0,
+          "passed": 2,
+          "statuses": {
+            "fail": 9,
+            "pass": 2
+          }
+        }
+      },
+      "primary": {
+        "all": 22264,
+        "center_additional": 4238,
+        "considered_forms": {
+          "exact": 11,
+          "feasibility": 11,
+          "rank": 11
+        },
+        "examples": 11,
+        "full_vertex_cases": 37888,
+        "max_residual_atto_n": 39080,
+        "nominal_additional": 5,
+        "uniform_expected_pass": 0.006333093783686669,
+        "valid": 141
+      },
+      "scopes": {
+        "D002": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "J2",
+          "layout": "75%",
+          "layout_text": "75%",
+          "milliseconds": 454.31908,
+          "native": false,
+          "product": "J2 HE 8K",
+          "source": "sha256:14a7e7b86a2baff5658f5f0b0614b72b82d54b89a359ffa45deff3fa88b2b60d",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gcef47315bea735ed1c64-support"
+          ]
+        },
+        "D003": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "J7",
+          "layout": "unspecified",
+          "layout_text": null,
+          "milliseconds": 178.44879,
+          "native": false,
+          "product": "J7",
+          "source": "sha256:f8b3c1cc39d53c4ddf633a48ee723881d0ce48f5ec603690aadd9043db89d97e",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D004": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "K4",
+          "layout": "96%",
+          "layout_text": "96% (100-key)",
+          "milliseconds": 558.11625,
+          "native": false,
+          "product": "K4 HE",
+          "source": "sha256:0f0dc86d3da9aa37bf08c8e6a6d707df30db535bf5a160caf047471e898df711",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g81dc0c2d9a0b24439b8a-support"
+          ]
+        },
+        "D005": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "K8",
+          "layout": "80%",
+          "layout_text": "TKL / 80% (87-key)",
+          "milliseconds": 1252.75842,
+          "native": false,
+          "product": "K8 HE",
+          "source": "sha256:93577b7b9c71209a93c22bd8a1155024699f17fd91dada8d611ea33a7cf9fd55",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "geee895181831a4baab6b-support",
+            "g634d99ffddf506e78a07-support"
+          ]
+        },
+        "D006": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "K2",
+          "layout": "unspecified",
+          "layout_text": null,
+          "milliseconds": 583.57404,
+          "native": false,
+          "product": "K2 QMK",
+          "source": "sha256:412d680c164f1e2d72ca965e0fad80e2396e890cc976fb6bdfbb42db5fe91717",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g4e9eb186cc8c7d9b6e0b-support"
+          ]
+        },
+        "D009": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "zero_length_edge": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "P1",
+          "layout": "75%",
+          "layout_text": "75% (81-key)",
+          "milliseconds": 93.7015,
+          "native": false,
+          "product": "P1 HE",
+          "source": "sha256:9d227449f175b2ed318aeedc7fd3af6c2d97a2fae051d310740eb10e1c38d647",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D010": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "P6",
+          "layout": "100%",
+          "layout_text": "100% / full size",
+          "milliseconds": 733.03254,
+          "native": true,
+          "product": "P6-Ultra-8K",
+          "source": "sha256:9cc240564cc66e385fc839427443d32f7ed2ad4d0d2e61de424a7a97b9f557a3",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gbbfbc8ecbf3ba0b21587-support"
+          ]
+        },
+        "D011": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "Q0",
+          "layout": "numpad",
+          "layout_text": "Numpad",
+          "milliseconds": 96.25487,
+          "native": false,
+          "product": "Q0 HE",
+          "source": "sha256:828bef1c6e6840b8521bc7de3970651a9d47e125e9b5ded2807fc81c584b9f2c",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D013": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "Q0",
+          "layout": "numpad",
+          "layout_text": "Numpad",
+          "milliseconds": 126.16183,
+          "native": false,
+          "product": "Q0 Max",
+          "source": "sha256:010f1a436e5e7ef761cf5d3cbf30f1e30c5ed694d50eadc9947350a534b44075",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D015": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q12",
+          "layout": "southpaw",
+          "layout_text": "96% Southpaw",
+          "milliseconds": 304.69292,
+          "native": false,
+          "product": "Q12 Max",
+          "source": "sha256:3b51291a181cc30ae8e4e013fa4f0cd06d46cb19c8818b9a57c46574189daab6",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D016": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q14",
+          "layout": "alice",
+          "layout_text": "96% Alice Southpaw",
+          "milliseconds": 455.73758,
+          "native": false,
+          "product": "Q14 Max",
+          "source": "sha256:0e201dd71833ab988ba5bf815c883f2487f9645c0d3d1a65512e79f8c850799d",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D017": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "invalid_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q15",
+          "layout": "ortholinear",
+          "layout_text": "Ortholinear",
+          "milliseconds": 413.95804,
+          "native": false,
+          "product": "Q15 Max",
+          "source": "sha256:0bc9c97979d963c5f9071cfa941c71e91064f22d1cc91242120461df72dfbcd9",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D020": {
+          "admission": "pass",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q5",
+          "layout": "96%",
+          "layout_text": "96%",
+          "milliseconds": 1003.17675,
+          "native": false,
+          "product": "Q5 Max",
+          "source": "sha256:01c4253f6da43ccd1c13f8100be63e8b7fbc8088713e514accbd787e138be458",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g6a1e447892efe2615cb8-support"
+          ]
+        },
+        "D021": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "zero_length_edge": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q6",
+          "layout": "unspecified",
+          "layout_text": null,
+          "milliseconds": 628.48333,
+          "native": false,
+          "product": "Q6 Max",
+          "source": "sha256:4437fc4f28d767ed0b6bf47a38299ee3570c85792b953df14b67b181dcd2c8cb",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D022": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "invalid_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q8",
+          "layout": "alice",
+          "layout_text": "65% Alice",
+          "milliseconds": 333.48863,
+          "native": false,
+          "product": "Q8 Max",
+          "source": "sha256:6f30d07d9cd30536154559385ae6799e3f8c3cdf9328594a799a4847fde470d6",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D024": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q14",
+          "layout": "alice",
+          "layout_text": "Alice / 96% (97-key)",
+          "milliseconds": 786.40387,
+          "native": false,
+          "product": "Q14 Pro",
+          "source": "sha256:1e22c92db14812f6d4f34b2a2c594bfd27ef1fb38f6172eeba6d67946cee23ed",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D027": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "invalid_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q4",
+          "layout": "60%",
+          "layout_text": "60% (61-key)",
+          "milliseconds": 427.068,
+          "native": false,
+          "product": "Q4 Pro",
+          "source": "sha256:a57f528c755604c56a445d861545dc06e9a180bcc73e87a51f4bd85465ec26b0",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D028": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q5",
+          "layout": "96%",
+          "layout_text": "96% (97-key)",
+          "milliseconds": 1044.96212,
+          "native": false,
+          "product": "Q5 Pro",
+          "source": "sha256:02bec2669ff58e198f066fc50dd8ba920ca8041192a65f69932439825058df20",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g790167acf69db7894a68-support"
+          ]
+        },
+        "D029": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q6",
+          "layout": "100%",
+          "layout_text": "Full-size (108-key)",
+          "milliseconds": 765.55662,
+          "native": false,
+          "product": "Q6 Pro",
+          "source": "sha256:c50c2afe4ecbad294061e129d7a5f8e740f73673c63e69b4f7a0c13b357552ef",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g360357784568e20c76dd-support"
+          ]
+        },
+        "D030": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_design_freedom": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q8",
+          "layout": "alice",
+          "layout_text": "Alice (69-key)",
+          "milliseconds": 653.95754,
+          "native": false,
+          "product": "Q8 Pro",
+          "source": "sha256:292b44c823ed4a894fd0df96a9be7e3db85c67cc28970334e09ab43c3ecd0e6a",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled"
+          ],
+          "tasks": []
+        },
+        "D031": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "Q0",
+          "layout": "unspecified",
+          "layout_text": null,
+          "milliseconds": 352.33196,
+          "native": true,
+          "product": "Q0 Plus",
+          "source": "sha256:46936478f289a9f02ecc7533d791e1de8dbcb523aeabb62f3d5a9198fff4eae4",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gb82f519a53f306d3f368-support"
+          ]
+        },
+        "D032": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "unsupported_entity_ACAD_PROXY_ENTITY": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q10",
+          "layout": "alice",
+          "layout_text": "75% Alice",
+          "milliseconds": 362.43296,
+          "native": false,
+          "product": "Q10",
+          "source": "sha256:3274b51a42973ebca4816b86352cd25acdb665e64281e272f620d126dce75ee5",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D033": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_unambiguous_companion": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q12",
+          "layout": "southpaw",
+          "layout_text": "Southpaw 96%",
+          "milliseconds": 285.48042,
+          "native": false,
+          "product": "Q12",
+          "source": "sha256:e799ae68119e64d24cdef46356b7ca97ebf3eb3d49a2927ad1d8792e325163cb",
+          "stages": [
+            "input",
+            "geometry"
+          ],
+          "tasks": []
+        },
+        "D034": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_unambiguous_companion": 1,
+            "too_many_views": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q5",
+          "layout": "96%",
+          "layout_text": "96%",
+          "milliseconds": 1649.75321,
+          "native": false,
+          "product": "Q5",
+          "source": "sha256:773a9d79c5a78bb636e6d670e479cb364b1021afbdd4ce80579908ac99b539dd",
+          "stages": [
+            "input",
+            "geometry"
+          ],
+          "tasks": []
+        },
+        "D035": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "zero_length_edge": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q6",
+          "layout": "100%",
+          "layout_text": "Full-size",
+          "milliseconds": 607.76933,
+          "native": false,
+          "product": "Q6",
+          "source": "sha256:eab506779a734f5bc1c8fb19f269080f81bdcc4ae3f3d2f9d5455ab0f3b89d34",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D036": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "unsupported_entity_SOLID": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q60",
+          "layout": "60%",
+          "layout_text": "60%",
+          "milliseconds": 107.85221,
+          "native": false,
+          "product": "Q60",
+          "source": "sha256:abe226fd892afa976da70ae4174629a510082c789f9e1c5355fb081e5b164f67",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D037": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q65",
+          "layout": "65%",
+          "layout_text": "65%",
+          "milliseconds": 589.16267,
+          "native": false,
+          "product": "Q65",
+          "source": "sha256:93cb5659b246be6a5b31d930ef8962f15a868fc4c43681e9c8dc8f55eebd0321",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "g8379898b7911bb1628a1-support"
+          ]
+        },
+        "D038": {
+          "admission": "pass",
+          "all_drawings": true,
+          "barriers": {},
+          "earlier_family": true,
+          "earlier_model": true,
+          "family": "Q7",
+          "layout": "70%",
+          "layout_text": "70%",
+          "milliseconds": 985.90838,
+          "native": true,
+          "product": "Q7",
+          "source": "sha256:0c65d0ec352188ec40b5e5c298b12b28b64198392a66002e0d922ac4a57547c0",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "gdb3587ee710896fdea14-support"
+          ]
+        },
+        "D039": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q8",
+          "layout": "alice",
+          "layout_text": "Alice",
+          "milliseconds": 649.69392,
+          "native": false,
+          "product": "Q8",
+          "source": "sha256:c4374554f57cddada87a87eeddf1b262e0e26cd2a5baa7b1c1fd017d9f667623",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D040": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "path_size": 1
+          },
+          "earlier_family": true,
+          "earlier_model": true,
+          "family": "Q9",
+          "layout": "40%",
+          "layout_text": "40%",
+          "milliseconds": 136.43725,
+          "native": false,
+          "product": "Q9",
+          "source": "sha256:72d4017d35715c21be7ed8fb65d2752799a59f39bdd3b92482146f8f152ee36a",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D041": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "unsupported_entity_HATCH": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "Q11",
+          "layout": "unspecified",
+          "layout_text": null,
+          "milliseconds": 216.03746,
+          "native": false,
+          "product": "Q11 Ultra 8k",
+          "source": "sha256:56a9bc4179c5293b02dbc806dafddff726d0b7b5cc8d819c6bab739ab655a765",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D044": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 2
+          },
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "V10",
+          "layout": "alice",
+          "layout_text": "75% Alice (82-key)",
+          "milliseconds": 539.11825,
+          "native": false,
+          "product": "V10 Max",
+          "source": "sha256:d7e21aa1d503eaeb8ed74445c4b46c5db90c97efb833dd6fb867502efa343d16",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D047": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "different_sheet_stronger_match": 1,
+            "no_design_freedom": 1
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "V4",
+          "layout": "60%",
+          "layout_text": "60% (61-key)",
+          "milliseconds": 743.96975,
+          "native": false,
+          "product": "V4 Max",
+          "source": "sha256:2365034073d0a7c97b2fcbedf114bc2cf97006d89e2bf2b494492e37393821bd",
+          "stages": [
+            "input",
+            "geometry",
+            "reconciled",
+            "compiled"
+          ],
+          "tasks": []
+        },
+        "D048": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 2
+          },
+          "earlier_family": false,
+          "earlier_model": false,
+          "family": "V5",
+          "layout": "96%",
+          "layout_text": "96% (97-key)",
+          "milliseconds": 2056.92938,
+          "native": false,
+          "product": "V5 Max",
+          "source": "sha256:5d53bd632b30ab384802cacf9fa75412ed5489f6f887c632335ee256c286df56",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        },
+        "D049": {
+          "admission": "indeterminate",
+          "all_drawings": false,
+          "barriers": {
+            "no_certified_perforated_face": 2
+          },
+          "earlier_family": true,
+          "earlier_model": false,
+          "family": "V8",
+          "layout": "alice",
+          "layout_text": "Alice (69-key)",
+          "milliseconds": 619.474,
+          "native": false,
+          "product": "V8 Max",
+          "source": "sha256:06b534985ff1d1db76bb1a9087dbd4dfb87aa2305329665812c716af9a1d6f7a",
+          "stages": [
+            "input"
+          ],
+          "tasks": []
+        }
+      },
+      "stages": {
+        "compiled": {
+          "drawings": 14,
+          "products": 13
+        },
+        "geometry": {
+          "drawings": 17,
+          "products": 15
+        },
+        "input": {
+          "drawings": 42,
+          "products": 35
+        },
+        "reconciled": {
+          "drawings": 14,
+          "products": 13
+        },
+        "solved": {
+          "drawings": 12,
+          "products": 11
+        },
+        "verified": {
+          "drawings": 12,
+          "products": 11
+        }
+      },
+      "summary": {
+        "all_drawings": 10,
+        "eligible": 11,
+        "eligible_families": 10,
+        "families": 25,
+        "families_previously_seen": [
+          "Q0",
+          "Q7",
+          "Q9",
+          "V10",
+          "V8"
+        ],
+        "first_families": 8,
+        "first_family_products": 9,
+        "first_model": 10,
+        "known_model_entries": 2,
+        "native": 3,
+        "prior_dxf": 0,
+        "products": 35,
+        "submitted_with_papers": 34
+      },
+      "timing": {
+        "acquisition": {
+          "raw": {
+            "count": 42,
+            "max_ms": 3382.177,
+            "median_ms": 339.2505,
+            "p95_ms": 1482.691,
+            "sum_ms": 24709.093
+          },
+          "sheets": {
+            "count": 51,
+            "max_ms": 188.634,
+            "median_ms": 131.722,
+            "p95_ms": 184.123,
+            "sum_ms": 6697.735
+          }
+        },
+        "blocked": {
+          "count": 24,
+          "max_ms": 2056.9294,
+          "median_ms": 420.513,
+          "p95_ms": 1649.7532,
+          "sum_ms": 12473.305
+        },
+        "cold": {
+          "count": 35,
+          "max_ms": 2056.9294,
+          "median_ms": 558.1163,
+          "p95_ms": 1649.7532,
+          "sum_ms": 20796.2039
+        },
+        "compile_including_harbor_ms": 21541.75892,
+        "eligible": {
+          "count": 11,
+          "max_ms": 1252.7584,
+          "median_ms": 733.0325,
+          "p95_ms": 1252.7584,
+          "sum_ms": 8322.8988
+        },
+        "harbor_ms": 598.74738,
+        "manual_per_product": null,
+        "materialization_ms": 180.8005,
+        "per_admitted_ms": 1958.3417
+      }
+    }
+  },
+  "previous": [
+    "c2pro",
+    "q0",
+    "q3",
+    "q7",
+    "q9",
+    "v1",
+    "v10",
+    "v6",
+    "v8",
+    "x0"
+  ],
+  "program": "sha256:a3dec28eacf9eb0c2ca59a4dbd9d75690f7a0a9f00a32566656eea5cfffda367",
+  "review": "sha256:e6159289cac18dea52829e910ed2e511cdf99d572b305be10c6740901b3cdfcb"
+}

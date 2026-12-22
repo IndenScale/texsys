@@ -1,4 +1,4 @@
-import { t } from "../../../../../studio/i18n";
+import { t } from "./locale";
 import type { Simulation } from "./types";
 
 /** The first sampled violation, not an interpolated physical crossing time. */

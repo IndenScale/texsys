@@ -1,0 +1,1035 @@
+{
+  "engine": "sha256:6073688be1d9c04073176ef62940d761087f0da7350d784a30caacde7c25a2ff",
+  "format": "texsys.measurement.study/1",
+  "method": "sha256:b1bd4b5aa5a23e77fa0ba70a3aac16d62927ab7d886c34558c9f67023c965512",
+  "previous": "sha256:a54a2c5947626609e0c3a73f21c8902a996bc91a1a4991a5a4136db129df25df",
+  "raw_declarations": 308,
+  "registration": null,
+  "releases": {
+    "i51": {
+      "baseline": {
+        "admission": {
+          "indeterminate": 3
+        },
+        "classes": 0,
+        "contracts": 0,
+        "families": {},
+        "files": 27,
+        "groups": 3,
+        "observed": 2,
+        "representatives": 0,
+        "routed": 3,
+        "solved": 0,
+        "unreleased": {
+          "additional_unscoped_material": 3,
+          "no_multi_node_problem": 2,
+          "unknown_device_model": 1
+        },
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "cold_equal": true,
+      "content": "sha256:31d7901f46d239c0e4edbdb0d5b7fcea48949ddae48db39a6af6ba9b6318ace1",
+      "groups": {
+        "G0650811b4e26a2bb1f2413d3": {
+          "accepted_pairs": 6177,
+          "admission": "pass",
+          "certificate": "sha256:a57d290251301af2e757b416bc3ef7b1225d972ffae10cb7f0d20f4e8054e379",
+          "contract": "sha256:d8a04ded433a7bf572f40e60b54d32ab3740d341418f4615325c1da6b8ffac74",
+          "controls": 15,
+          "current": "pass",
+          "decoded_members": 5,
+          "energy_nj": 116680535514500000,
+          "examined": 5,
+          "extract_ms": 232.87492,
+          "form": "sha256:80db5ff0f4e2d4a96b9a974389c0741a34509750ee8e21ad12ad87de25ca0949",
+          "identity": {
+            "accelerator_model_name": "NVIDIA B200-SXM-180GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:0732cb75493faae7738e151ed00441cf7790fd5bd4438b80fa496b3a611d8e05",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8568Y+",
+            "identity": "sha256:b08e60b5a3ff0b8c27b16a95050943084c32013f9227d992985b755ebd33a63d",
+            "number_of_nodes": "1",
+            "producer": "lenovo",
+            "profile": "sha256:282052a421d020781c06a84196dd10d94252f8e1c9d056ed23f3718ef139aea2",
+            "system_name": "ThinkSystem SR680a V3 (8x B200-SXM-180GB, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 6,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 880,
+              "plan": [
+                8,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1267,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 1,
+            "single_false_positive": 0,
+            "single_optimum_lost": false,
+            "single_value": 880,
+            "value": 880
+          },
+          "observation": "sha256:e87e35530bc76294c857e2804a23e65984e8ea06b1ed805680fae998bc1d1a62",
+          "pairs": 16128,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 9396,
+          "ready": 5,
+          "reason": null,
+          "report": "sha256:95f4adaaa404e2df03a121cbe30c2db60ec7e055bb11519406df532643ea884b",
+          "representative": "d728a4524adf086550876-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 5,
+          "selected": [
+            "sha256:4f82841223020523477e64c08bddaab09a2095b6156b88bec159faf91023d054"
+          ],
+          "series": 4,
+          "source": "sha256:e4e7a6210d00452a3fb5465a190c0524f582facc4cfa51a8a6a9151e9055cb8c",
+          "stage": "verified",
+          "subject": "closed/Lenovo/SR680a_V3_B200SXMx8_TRT",
+          "subject_id": "D728A4524ADF086550876",
+          "task": "d728a4524adf086550876-power",
+          "timing": {
+            "audit_ms": 10.26362,
+            "compile_ms": 0.26621,
+            "observation_ms": 5.50087,
+            "solution_ms": 35.55092,
+            "total_ms": 51.59608
+          },
+          "trace_ids": [
+            "sha256:033f755abe3304820b3880eb81913c8fccade21c558de60ea8fecd1e947f5b9b",
+            "sha256:0a7bd175df1c65bfde04eb7a27de2c342b5683807c2ab350168641c391d9b8a4",
+            "sha256:4d38f2b7155d4e00441ca2f5d6cfc56c1304a957ee5469cf91243626f483968e",
+            "sha256:4f82841223020523477e64c08bddaab09a2095b6156b88bec159faf91023d054"
+          ],
+          "upward_nj": 0
+        },
+        "G21f0c43bc108365568d1cd2e": {
+          "accepted_pairs": 13107,
+          "admission": "pass",
+          "certificate": "sha256:bb7e799bca79e4106616f6244140c2948e00d43e84d62f4752be03f43a3a9d46",
+          "contract": "sha256:a63a5ff3854eb7202239d4866218589f86585b866dd1c500d597d60ca539fdcb",
+          "controls": 16,
+          "current": "pass",
+          "decoded_members": 7,
+          "energy_nj": 108977764745100000,
+          "examined": 7,
+          "extract_ms": 248.56688,
+          "form": "sha256:865b8465f8d7eb6797b7f98e2f7bb708d7f8e17c36659be3d3ae51fb8da7c045",
+          "identity": {
+            "accelerator_model_name": "NVIDIA B200-SXM-180GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:0732cb75493faae7738e151ed00441cf7790fd5bd4438b80fa496b3a611d8e05",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8568Y+",
+            "identity": "sha256:91e0d7e7551a448a17d4807948b89da872936c9b8de24c8ca03ce5bc16e9610e",
+            "number_of_nodes": "1",
+            "producer": "lenovo",
+            "profile": "sha256:f651e976f0b3663cac5fbde1798037d4ecd8748cd76d11e9ee3e4523e831d555",
+            "system_name": "ThinkSystem SR780a V3 (8x B200-SXM-180GB, TensorRT)",
+            "system_type": "datacenter"
+          },
+          "inputs": 8,
+          "issues": {},
+          "measurement": {
+            "cp_sat": {
+              "index": 804,
+              "plan": [
+                7,
+                1,
+                0,
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            },
+            "feasible": 1668,
+            "optimal": 1,
+            "plans": 4032,
+            "scenarios": 2,
+            "single_false_positive": 5,
+            "single_optimum_lost": true,
+            "single_value": 788,
+            "value": 804
+          },
+          "observation": "sha256:86eb0fed4fb868682a883f41af7baf0b0542f5cb7e320716b56cfb819758db17",
+          "pairs": 28224,
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "no_multi_node_problem"
+            ],
+            "observed": true,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 12506,
+          "ready": 7,
+          "reason": null,
+          "report": "sha256:3ca2e665d298c22163c82c7c1a5ee3dd3c23bd83d8adccf70271cd0215eae524",
+          "representative": "d15a0e92b1fcbf9c54b92-power",
+          "roles": [
+            "sut"
+          ],
+          "runs": 7,
+          "selected": [
+            "sha256:2c5a2efc8d8750189c6d61b7b8d63fb64662fe8d56dd9740ff11b8e331e9e89b",
+            "sha256:ee95266a6c4fa3fb4896ca4737b9a84a8065cbaa14c26f30c959218fd51eb54c"
+          ],
+          "series": 7,
+          "source": "sha256:38d3f2c6be47d6763c6c11dedd874cac0dd8046230701b78f2a3cb48278eb829",
+          "stage": "verified",
+          "subject": "closed/Lenovo/SR780a_V3_B200SXMx8_TRT",
+          "subject_id": "D15A0E92B1FCBF9C54B92",
+          "task": "d15a0e92b1fcbf9c54b92-power",
+          "timing": {
+            "audit_ms": 20.02225,
+            "compile_ms": 0.55642,
+            "observation_ms": 10.56062,
+            "solution_ms": 81.20042,
+            "total_ms": 112.35487
+          },
+          "trace_ids": [
+            "sha256:0d85ba14a73f051b5c49af1538fe82b8e120ba4f9fa02eea825e3715fabee34c",
+            "sha256:27329d6ec1daf7e7d812b2ff08dbeef6343081163b4149f4a87f385f32b2b29f",
+            "sha256:2c5a2efc8d8750189c6d61b7b8d63fb64662fe8d56dd9740ff11b8e331e9e89b",
+            "sha256:ee95266a6c4fa3fb4896ca4737b9a84a8065cbaa14c26f30c959218fd51eb54c",
+            "sha256:f0c8c16e3f351b5085eec33b43774c0930d336d8d564457c6a503adfb8faeaf1",
+            "sha256:f8936a6df908f4f45f409a9e132fe3c1290724784adb9d3c9e0ac9c80544a943",
+            "sha256:fbaa2cb368dfdb5105af29a5022ab94780d39696142a2cf36997db7142364b27"
+          ],
+          "upward_nj": 0
+        },
+        "G69c074cc41d0e37769128ffd": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 3,
+          "energy_nj": 49699502970000,
+          "examined": 12,
+          "extract_ms": 13.94479,
+          "identity": {
+            "accelerator_model_name": "N/A",
+            "accelerators_per_node": "0",
+            "composition": "sha256:f43c6dae533791acb39ff5d935463153035ea6239ecefb0f987c110ffdbc41cb",
+            "host_processor_model_name": "AMD Ryzen 5 5560U with Radeon Graphics",
+            "identity": "sha256:ab2646bcc511fdbf0925f798ac785554f39f6c60bf603fdbe713596148d29713",
+            "number_of_nodes": "1",
+            "producer": "gateoverflow",
+            "profile": "sha256:a378c73047b13dbcb2a4d50f3d3a261b02f6e4fa916bdb79df076a5c42848f81",
+            "system_name": "TRIGKEY Mini PC Ryzen 5 5560",
+            "system_type": "edge"
+          },
+          "inputs": 13,
+          "issues": {
+            "negative_Watts": 9
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "unknown_device_model"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 611,
+          "ready": 3,
+          "reason": "negative_Watts",
+          "report": "sha256:7225f1940c70a186b6e4c62204d77f8849f6be6e567b108e358aee659b2080fb",
+          "roles": [
+            "sut"
+          ],
+          "runs": 12,
+          "series": 1,
+          "source": "sha256:2ba53fe8ea63996acaf77ac3b6ce35d95b1cc795fc0c73a1376bc69583d83299",
+          "subject": "open/GATEOverflow/TRIGKEY_Mini_PC_Ryzen_5_5560-ctuning_cpp_tflite-cpu-tflite_vmaster-default_config",
+          "trace_ids": [
+            "sha256:728b762115db716a5e5eaf0f5f7b65de918381e4ddff78361c5e8ab7bfbffbcb"
+          ],
+          "upward_nj": 0
+        }
+      },
+      "materials": {
+        "bytes": 8912913,
+        "cost": "sha256:86d5ddcff3619415961c54d98a04b680d4bf2c77a7e4ebc8bb759ab70a5e2501",
+        "digest": "sha256:b8ac298b311fa6bc50ee2494327666b540f67be87be07beb04a1b6c32fdb2067",
+        "files": 27,
+        "profiles": 3,
+        "runs": 24,
+        "scopes": 3,
+        "split": "dev",
+        "systems": 125
+      },
+      "prior": {
+        "manifest": "sha256:b8ac298b311fa6bc50ee2494327666b540f67be87be07beb04a1b6c32fdb2067",
+        "receipt": "sha256:18799adc567280144ca65477d97091aef6635215a669dd106b63700055e71416",
+        "result": "sha256:5625e03deae53f20093f4f2fe65db7de3340bba5fbe459afdb30504647ab24cf",
+        "split": "dev"
+      },
+      "raw_report": "sha256:7863a454eee49c2b023a7d2a05a2bea21b09b614f74a7080c7d1c441d2237aee",
+      "seal": "sha256:c2f7a77833461c2eeda9ff17873a301f004cd08bdd254993fb4a87f3a6563c80",
+      "summary": {
+        "accepted_datacenter": 2,
+        "accepted_roles": {
+          "datacenter": 2
+        },
+        "additional": 2,
+        "admitted_compositions": 1,
+        "admitted_identities": 2,
+        "admitted_suppliers": 1,
+        "blockers": {
+          "negative_Watts": 1
+        },
+        "bundles": 2,
+        "compiled": 2,
+        "compositions": 2,
+        "datacenter": 2,
+        "decisions": {
+          "indeterminate": 1,
+          "pass": 2
+        },
+        "examined": 24,
+        "files": 27,
+        "groups": 3,
+        "identities": 3,
+        "observed": 2,
+        "pairs": 44352,
+        "peak_only_changes": 1,
+        "peak_only_excess": 5,
+        "prior": 0,
+        "profiles": 3,
+        "published": 2,
+        "ready": 15,
+        "recovered": 1,
+        "reuse": 2,
+        "runs": 24,
+        "samples": 21902,
+        "solved": 2,
+        "special_cases": 0,
+        "suppliers": 2,
+        "valid_duties": 12,
+        "verified": 2
+      },
+      "timing": {
+        "batch_ms": 280.23746,
+        "human_seconds": null,
+        "pack_ms": 96.49625,
+        "scan_ms": 4.53375,
+        "total_ms": 788.44279
+      }
+    },
+    "t40": {
+      "baseline": {
+        "admission": {
+          "indeterminate": 8
+        },
+        "classes": 0,
+        "contracts": 0,
+        "families": {},
+        "files": 3044,
+        "groups": 8,
+        "observed": 0,
+        "representatives": 0,
+        "routed": 8,
+        "solved": 0,
+        "unreleased": {
+          "additional_unscoped_material": 8,
+          "outside_availability": 8
+        },
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "cold_equal": true,
+      "content": "sha256:b91184b5e5b4a4eacfa168380143af07cd719f22ca53a021438ca254b979c884",
+      "groups": {
+        "G51a45a505f2f3db715799578": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 9,
+          "energy_nj": 94617452257000000,
+          "examined": 80,
+          "extract_ms": 81.37788,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:030cd9e4fb5d57b1ddefdab8e9ad0fe14b881f02d657d053d6dda823237124b5",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8462Y+",
+            "identity": "sha256:f48e2dfd987930730f3063c01eede38e2f141a3303f089695c99cbec88426928",
+            "number_of_nodes": "1",
+            "producer": "smc-dc-power",
+            "profile": "sha256:be1feb89bcab84decd0f88e5c4e5ec879b0e9feb79bc831e7b33c18328210917",
+            "system_name": "SMC-H100-DC-Power"
+          },
+          "inputs": 81,
+          "issues": {
+            "meter_nonincreasing_time": 1,
+            "reversed_extent": 70
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "outside_availability"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 7011,
+          "ready": 9,
+          "reason": "reversed_extent",
+          "report": "sha256:71d790a1dc67cbdaa6f2c0ce8beb90a56255119281189b286d173082a542f991",
+          "roles": [
+            "node"
+          ],
+          "runs": 80,
+          "series": 9,
+          "source": "sha256:f5110831827ed0fe5b26cbb29486bf185d4187fef81b8cb18bddf58196d2a53d",
+          "subject": "smc-dc-power/1xSMC-H100-SXM-80GB",
+          "trace_ids": [
+            "sha256:1e114baad4a3bd92f945a94fe81891a44c7febd701f56ddbb2c80f32086e37f6",
+            "sha256:1f189a527faf5d735deed63b4d040d230ece94e31ecd042a32d7bfc71302a128",
+            "sha256:46d659e84c22057db7925a79043076ad9bed33e560b120cb3c03c0342163bb9c",
+            "sha256:563f15a74c2ff7981fe499fdf12ed49efcf8e276f38c2198b749a5b6f85024c3",
+            "sha256:92577f3695a061c0af99d00bdd7f9a09f475c80561ec16a7c9454f377ca871ce",
+            "sha256:957a5d52cd9ce1ffb4a635d267f35fbbe456376efd2ebcf06a35b8a9fccb51dd",
+            "sha256:cb6638c62487d85cb396bc4d7e5941a74eb90ca4280e5c59316e0155e67e24da",
+            "sha256:df065c27913dd7c97026eab7ced1756015d1f98289fe64658d40b10797a19d3c",
+            "sha256:e20c97b6e5c45855b4516c19bca58aecf1776d3d924dd2bbcfc7090d36b1bd70"
+          ],
+          "upward_nj": 0
+        },
+        "Ga6f177185eba86a99682e922": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 9,
+          "energy_nj": 97066031999000000,
+          "examined": 80,
+          "extract_ms": 81.29721,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:030cd9e4fb5d57b1ddefdab8e9ad0fe14b881f02d657d053d6dda823237124b5",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8462Y+",
+            "identity": "sha256:282be2d7dc0259597af960ca5819692ec30def5ca16cbfbee70f939c98dd6eb6",
+            "number_of_nodes": "1",
+            "producer": "smc-ac-power",
+            "profile": "sha256:e18ef8019384d9a10be3e8fed89a0660160e413656677a06960856d42d6611fd",
+            "system_name": "SMC-H100-AC-Power"
+          },
+          "inputs": 81,
+          "issues": {
+            "meter_nonincreasing_time": 1,
+            "reversed_extent": 70
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "outside_availability"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 7011,
+          "ready": 9,
+          "reason": "reversed_extent",
+          "report": "sha256:09d4f1e0b2c314319856477c0acd5f55e63a7c2956aef9bd3e1c46c1ae91ce29",
+          "roles": [
+            "node"
+          ],
+          "runs": 80,
+          "series": 9,
+          "source": "sha256:a9fe34f7a03650dafe2e1c1ae0586e9c06bbb98f874aed055f8382f37a53ef9f",
+          "subject": "smc-ac-power/1xSMC-H100-SXM-80GB",
+          "trace_ids": [
+            "sha256:0d0e641549f21ffcdb19f6ed3da11f90492e500c6b5f14d583bf8506a91aed87",
+            "sha256:0d2abeecc8c4f6661f54f4718bfdbc7f69b526f556decf1756fb6a44756645c8",
+            "sha256:2964cc86e4b579e50b0f0e3ff7e41138a1008568b714aae720cd5f455c817abd",
+            "sha256:4ff3ee7d040160740110cca27c28b5e5ee40414a63724f23e75a7789c46706ff",
+            "sha256:62d0b5c2cc2c112c4d639a4e233369d132c9903b36196acc25d7cfa3ac82a3ac",
+            "sha256:8ac348d7a05e827a0f65d7aa5664032d6c2e51624c195b69e898b6aed2f2a90a",
+            "sha256:9ab678dfa6ffda69c7ac6e418065f82a03846cba65bade816cd474f5c72bee92",
+            "sha256:9f7bcadf748838ea285c00ba8123d31368b0adbcc067dc8eb45127093c22cff6",
+            "sha256:ff8279c7fdfb156d87ab73231512013e9b713ac4253beccd711d982aaab3f247"
+          ],
+          "upward_nj": 0
+        },
+        "Gcc3b651285ee85f1a4177b0c": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 40,
+          "extract_ms": 90.29612,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:296fb2249663a6635478324eff0e89b2aaa64753e34048b9318cecf48f053151",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8462Y+",
+            "identity": "sha256:282be2d7dc0259597af960ca5819692ec30def5ca16cbfbee70f939c98dd6eb6",
+            "number_of_nodes": "9",
+            "producer": "smc-ac-power",
+            "profile": "sha256:e14deb2c2ac98728bb16b340a6373582bbde3dbafff2db6c094fbbc94e6f0f39",
+            "system_name": "SMC-H100-AC-Power"
+          },
+          "inputs": 401,
+          "issues": {
+            "reversed_extent": 360
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "outside_availability"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "reversed_extent",
+          "report": "sha256:760aace1e1d71fcc56398613cc76d93b73aac995f1a418bc1049b1115fe2f532",
+          "roles": [
+            "node"
+          ],
+          "runs": 40,
+          "series": 0,
+          "source": "sha256:4d835cb4c65e0a1d915aa2656605407ac5d9544f97b1f251078886c68f70286b",
+          "subject": "smc-ac-power/9xSMC-H100-SXM-80GB",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Gd2861072091cec3763a61178": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 192,
+          "energy_nj": 4484644418712000000,
+          "examined": 13,
+          "extract_ms": 938.47521,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:801b7b5d6a5f35c2dfcb33b155a4e7ab56d9bbfcfe6898600a13ae90700edd98",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8462Y+",
+            "identity": "sha256:282be2d7dc0259597af960ca5819692ec30def5ca16cbfbee70f939c98dd6eb6",
+            "number_of_nodes": "64",
+            "producer": "smc-ac-power",
+            "profile": "sha256:53ebf98c80a26470c6992b437d1e0b562a1af2168f7e74d82c2380ece574ad57",
+            "system_name": "SMC-H100-AC-Power"
+          },
+          "inputs": 859,
+          "issues": {
+            "duplicate_primary_trace": 3,
+            "meter_count": 639,
+            "unmeasured_extremes": 1
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "outside_availability"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "meter_count",
+          "report": "sha256:a1db5880d01183057ed4ff9c8c17feb00f15ff888a112735f6ee90f1937550ed",
+          "roles": [
+            "node"
+          ],
+          "runs": 13,
+          "series": 0,
+          "source": "sha256:11a5616e2d545e2fa59b26351ca9281038971c3edd97f5b6fa3e2830979e993c",
+          "subject": "smc-ac-power/64xSMC-H100-SXM-80GB",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Ge90490c4a880605105bc9f17": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 40,
+          "extract_ms": 99.18063,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:296fb2249663a6635478324eff0e89b2aaa64753e34048b9318cecf48f053151",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8462Y+",
+            "identity": "sha256:f48e2dfd987930730f3063c01eede38e2f141a3303f089695c99cbec88426928",
+            "number_of_nodes": "9",
+            "producer": "smc-dc-power",
+            "profile": "sha256:4ed72e82d325d27b184a701f1cbee431fb490726939dea924bbd43740bef35d9",
+            "system_name": "SMC-H100-DC-Power"
+          },
+          "inputs": 401,
+          "issues": {
+            "reversed_extent": 360
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "outside_availability"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "reversed_extent",
+          "report": "sha256:f5be6f61278f510fcb7540499f87c7f90b71511499d7dc34e71bc47244effce9",
+          "roles": [
+            "node"
+          ],
+          "runs": 40,
+          "series": 0,
+          "source": "sha256:21fca4b7f73e3304ff57ebddab496c8bc60dd5aa47c26bab155a21c6b9a1ab26",
+          "subject": "smc-dc-power/9xSMC-H100-SXM-80GB",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Gecb064b7673714f39eed1582": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 66,
+          "energy_nj": 121611946596000000,
+          "examined": 20,
+          "extract_ms": 63.99613,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:0c9555008d8f18ff61354e8fe4304fc477ba99fe4f469eb6f1255b0e677eb8ac",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8462Y+",
+            "identity": "sha256:282be2d7dc0259597af960ca5819692ec30def5ca16cbfbee70f939c98dd6eb6",
+            "number_of_nodes": "8",
+            "producer": "smc-ac-power",
+            "profile": "sha256:e922e3b5e09a726594dc4ad1685e3632fa3ab1360ffb342b3682a89006fd514e",
+            "system_name": "SMC-H100-AC-Power"
+          },
+          "inputs": 181,
+          "issues": {
+            "duplicate_primary_trace": 10,
+            "meter_interval_gap": 10,
+            "meter_nonincreasing_time": 4,
+            "reversed_extent": 80
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "outside_availability"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "reversed_extent",
+          "report": "sha256:2bdcc5b95da58c7ed2d6b349791ad047cf2b7e798abbffa781a835796de3bbdf",
+          "roles": [
+            "node"
+          ],
+          "runs": 20,
+          "series": 0,
+          "source": "sha256:16857dbeffe43f8d9353e63c129809c4c44abf0a0b33273a10a1a728c00c991a",
+          "subject": "smc-ac-power/8xSMC-H100-SXM-80GB",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Gf156d21e07c6120d0a43ee2b": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 66,
+          "energy_nj": 119378525216000000,
+          "examined": 20,
+          "extract_ms": 69.578,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:0c9555008d8f18ff61354e8fe4304fc477ba99fe4f469eb6f1255b0e677eb8ac",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8462Y+",
+            "identity": "sha256:f48e2dfd987930730f3063c01eede38e2f141a3303f089695c99cbec88426928",
+            "number_of_nodes": "8",
+            "producer": "smc-dc-power",
+            "profile": "sha256:95cf29fd23855ebae01bbb1cdef79d478fd147ff1fd1c9f29ffc9a4c0c91dcd9",
+            "system_name": "SMC-H100-DC-Power"
+          },
+          "inputs": 181,
+          "issues": {
+            "duplicate_primary_trace": 10,
+            "meter_interval_gap": 10,
+            "meter_nonincreasing_time": 4,
+            "reversed_extent": 80
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "outside_availability"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "reversed_extent",
+          "report": "sha256:9167f1eae241d124d1916643d0feb913066afbdab968e3b8f877e2627e671b0f",
+          "roles": [
+            "node"
+          ],
+          "runs": 20,
+          "series": 0,
+          "source": "sha256:52dacdfb062d409c5a2324b27677a04f55dee033012f6dc45ec43bb29d567501",
+          "subject": "smc-dc-power/8xSMC-H100-SXM-80GB",
+          "trace_ids": [],
+          "upward_nj": 0
+        },
+        "Gfdb97577b001784ad8a69b74": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 192,
+          "energy_nj": 4414975054652000000,
+          "examined": 13,
+          "extract_ms": 922.05492,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:801b7b5d6a5f35c2dfcb33b155a4e7ab56d9bbfcfe6898600a13ae90700edd98",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8462Y+",
+            "identity": "sha256:f48e2dfd987930730f3063c01eede38e2f141a3303f089695c99cbec88426928",
+            "number_of_nodes": "64",
+            "producer": "smc-dc-power",
+            "profile": "sha256:06c98c361f11b2b62a5ae617ce6409ba512a0e4afcd8e7c706cbc67a6789eb44",
+            "system_name": "SMC-H100-DC-Power"
+          },
+          "inputs": 859,
+          "issues": {
+            "duplicate_primary_trace": 3,
+            "event_power": 4,
+            "meter_count": 633,
+            "unmeasured_extremes": 3
+          },
+          "prior": {
+            "admission": "indeterminate",
+            "issues": [
+              "additional_unscoped_material",
+              "outside_availability"
+            ],
+            "observed": false,
+            "solved": false,
+            "verified": false
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "meter_count",
+          "report": "sha256:ae63ab04040b7e292d7368a7c4a5ea069f7b0dab119c697c1abaebe5aa3cd819",
+          "roles": [
+            "node"
+          ],
+          "runs": 13,
+          "series": 0,
+          "source": "sha256:f94c1dd5b3cb10cf390f7a56e6da97ea00467b35ab6764c67123f6c17798fd9e",
+          "subject": "smc-dc-power/64xSMC-H100-SXM-80GB",
+          "trace_ids": [],
+          "upward_nj": 0
+        }
+      },
+      "materials": {
+        "bytes": 131295603,
+        "cost": "sha256:18536e5b13fefa6e1545732584486eb54a003a17b790f0de692b53d029647973",
+        "digest": "sha256:fab42662e3619c5aeca69d3ec56d67e962fcd184ad02930f124ee833384c8ee3",
+        "files": 3044,
+        "profiles": 8,
+        "runs": 306,
+        "scopes": 8,
+        "split": "dev",
+        "systems": 97
+      },
+      "prior": {
+        "manifest": "sha256:fab42662e3619c5aeca69d3ec56d67e962fcd184ad02930f124ee833384c8ee3",
+        "receipt": "sha256:b74d944c39343c3d0a4e9cb99d08e953e2da86fd04256e47060a7c42a0d7d8be",
+        "result": "sha256:3b4226028017a893c5c3fd6082f90c4bcbece4f8e14a46d02dd085735f63edc6",
+        "split": "dev"
+      },
+      "raw_report": "sha256:1d3bc781906400488654521871fb522c9db5b3daf603bda8b0602368564a5895",
+      "seal": "sha256:7d74e239bde56e35b58c378a51b8143bc74cbb0278035da160db4eab2709ea24",
+      "summary": {
+        "accepted_datacenter": 0,
+        "accepted_roles": {},
+        "additional": 0,
+        "admitted_compositions": 0,
+        "admitted_identities": 0,
+        "admitted_suppliers": 0,
+        "blockers": {
+          "meter_count": 2,
+          "reversed_extent": 6
+        },
+        "bundles": 0,
+        "compiled": 0,
+        "compositions": 4,
+        "datacenter": 0,
+        "decisions": {
+          "indeterminate": 8
+        },
+        "examined": 306,
+        "files": 3044,
+        "groups": 8,
+        "identities": 2,
+        "observed": 0,
+        "pairs": 0,
+        "peak_only_changes": 0,
+        "peak_only_excess": 0,
+        "prior": 0,
+        "profiles": 8,
+        "published": 0,
+        "ready": 18,
+        "recovered": 0,
+        "reuse": 0,
+        "runs": 306,
+        "samples": 0,
+        "solved": 0,
+        "special_cases": 0,
+        "suppliers": 2,
+        "valid_duties": 18,
+        "verified": 0
+      },
+      "timing": {
+        "batch_ms": null,
+        "human_seconds": null,
+        "pack_ms": null,
+        "scan_ms": 5.17996,
+        "total_ms": 2359.2235
+      }
+    },
+    "t41": {
+      "baseline": {
+        "admission": {
+          "pass": 1
+        },
+        "classes": 2,
+        "contracts": 2,
+        "families": {
+          "diagnose": 1,
+          "fabric": 1
+        },
+        "files": 91,
+        "groups": 1,
+        "observed": 1,
+        "representatives": 2,
+        "routed": 1,
+        "solved": 1,
+        "unreleased": {},
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "cold_equal": true,
+      "content": "sha256:bbee3cc76d642f0c949149c56fdcd38d48e514e6aa7dfdcffd285d650a965306",
+      "groups": {
+        "Ge93d278b3db34e007882a486": {
+          "admission": "indeterminate",
+          "current": "indeterminate",
+          "decoded_members": 0,
+          "energy_nj": 0,
+          "examined": 10,
+          "extract_ms": 101.65704,
+          "identity": {
+            "accelerator_model_name": "NVIDIA H100-SXM5-80GB",
+            "accelerators_per_node": "8",
+            "composition": "sha256:3d0b82851ac28177e65f9d9084a73c217ca504b80a4b6fa866df48998ae796bc",
+            "host_processor_model_name": "Intel(R) Xeon(R) Platinum 8480+",
+            "identity": "sha256:9ae02d44a4eee706ee3e9c41ad326755a2e647c5129db7944e015351eb13313c",
+            "number_of_nodes": "8",
+            "producer": "dell",
+            "profile": "sha256:ef3a18439fc9e503b526072d4fec0d26fa2a79fd6e7ef4853b70be0861921dab",
+            "system_name": "8xXE9680x8H100-SXM-80GB"
+          },
+          "inputs": 91,
+          "issues": {
+            "ambiguous_link": 10,
+            "meter_nonincreasing_time": 80
+          },
+          "prior": {
+            "admission": "pass",
+            "issues": [
+              "additional_unscoped_material"
+            ],
+            "observed": true,
+            "solved": true,
+            "verified": true
+          },
+          "product_release": false,
+          "readings": 0,
+          "ready": 0,
+          "reason": "meter_nonincreasing_time",
+          "report": "sha256:c5515b73a432eee60eb7e6398ce9025743db46ceff0892bf24aaf5dc73718ea0",
+          "roles": [
+            "node"
+          ],
+          "runs": 10,
+          "series": 0,
+          "source": "sha256:aaec7247071fba2557636f73d58b2237d241f1c89c2b15d29fb6d72b79d6169a",
+          "subject": "Dell/8xXE9680x8H100-SXM-80GB-POWER",
+          "trace_ids": [],
+          "upward_nj": 0
+        }
+      },
+      "materials": {
+        "bytes": 7098083,
+        "cost": "sha256:de9b9746b9ebc264ae47709748c8179f5ca9d49e5fe46d24d96272cfe1d95fc3",
+        "digest": "sha256:df3a359338fb8f8a1ff293bd7a3bea2d37504fb3bf633c31b492265eb7391bfd",
+        "files": 91,
+        "profiles": 1,
+        "runs": 10,
+        "scopes": 1,
+        "split": "dev",
+        "systems": 86
+      },
+      "prior": {
+        "manifest": "sha256:df3a359338fb8f8a1ff293bd7a3bea2d37504fb3bf633c31b492265eb7391bfd",
+        "receipt": "sha256:116bd935d52f4822bd4e4cb70cf2be14d6660ee0ed93e50d996127e7a1aec335",
+        "result": "sha256:43d30350445d5fd915125a4af8839ab4d4f99de056172e05c35396f1c1ee60ed",
+        "split": "dev"
+      },
+      "raw_report": "sha256:284cbe7d698db43fb0ef36028f02ed048795f5606bbd35a6f8543b9de94eafa9",
+      "seal": "sha256:6375705538c8cfc9b3377533a18eb09b898cadc0c7ebc53d9870279b6ff874bf",
+      "summary": {
+        "accepted_datacenter": 0,
+        "accepted_roles": {},
+        "additional": 0,
+        "admitted_compositions": 0,
+        "admitted_identities": 0,
+        "admitted_suppliers": 0,
+        "blockers": {
+          "meter_nonincreasing_time": 1
+        },
+        "bundles": 0,
+        "compiled": 0,
+        "compositions": 1,
+        "datacenter": 0,
+        "decisions": {
+          "indeterminate": 1
+        },
+        "examined": 10,
+        "files": 91,
+        "groups": 1,
+        "identities": 1,
+        "observed": 0,
+        "pairs": 0,
+        "peak_only_changes": 0,
+        "peak_only_excess": 0,
+        "prior": 1,
+        "profiles": 1,
+        "published": 0,
+        "ready": 0,
+        "recovered": 0,
+        "reuse": 0,
+        "runs": 10,
+        "samples": 0,
+        "solved": 0,
+        "special_cases": 0,
+        "suppliers": 1,
+        "valid_duties": 0,
+        "verified": 0
+      },
+      "timing": {
+        "batch_ms": null,
+        "human_seconds": null,
+        "pack_ms": null,
+        "scan_ms": 4.10817,
+        "total_ms": 110.28333
+      }
+    }
+  },
+  "sources": "sha256:4b109c6a9be34c86a52708181c39b2d4fbc2f1392f1f8cf3756645bc68dd6dbd",
+  "split": "dev",
+  "summary": {
+    "accepted_datacenter": 2,
+    "accepted_roles": {
+      "datacenter": 2
+    },
+    "additional": 2,
+    "admitted_compositions": 1,
+    "admitted_identities": 2,
+    "admitted_suppliers": 1,
+    "blockers": {
+      "meter_count": 2,
+      "meter_nonincreasing_time": 1,
+      "negative_Watts": 1,
+      "reversed_extent": 6
+    },
+    "bundles": 2,
+    "compiled": 2,
+    "compositions": 7,
+    "datacenter": 2,
+    "decisions": {
+      "indeterminate": 10,
+      "pass": 2
+    },
+    "examined": 340,
+    "files": 3162,
+    "groups": 12,
+    "identities": 6,
+    "observed": 2,
+    "pairs": 44352,
+    "peak_only_changes": 1,
+    "peak_only_excess": 5,
+    "prior": 1,
+    "profiles": 12,
+    "published": 2,
+    "ready": 33,
+    "recovered": 1,
+    "reuse": 2,
+    "runs": 340,
+    "samples": 21902,
+    "solved": 2,
+    "special_cases": 0,
+    "suppliers": 5,
+    "valid_duties": 30,
+    "verified": 2
+  }
+}

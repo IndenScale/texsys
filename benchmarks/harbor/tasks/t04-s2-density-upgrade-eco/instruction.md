@@ -11,3 +11,4 @@ An Engineering Change Order (ECO) upgraded the superpod racks in `/workspace/src
 
 - Preserve the upgraded ECO capacity: every rack must remain `>= 180 kW`, total rack IT power `>= 360 kW`, and electrical pod load `>= 3600 kW`.
 - Do **not** alter `obstacles`, `site_conditions.climate_profile`, `power_redundancy`, or `texsys.toml`/`texsys.lock`.
+- Retain the two 800 V DC buses and original source parameters. Serve all demand at `HVDC-POD1`, including the combined step of at least 350 kW. Each load and feeder must have a unique ID. Parallel resistive feeders between the two buses are allowed.

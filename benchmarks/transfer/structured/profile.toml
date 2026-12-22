@@ -1,0 +1,23 @@
+version = 1
+name = "mlcommons-training-system"
+observation_marker = ":::SYSJSON "
+max_bytes = 1048576
+scope = "Declared hardware endpoints of this submitted training configuration"
+available = ["Available cloud", "Available on-premise", "Available on-premises"]
+
+# Roles refer to fields of the system description. No model or value overrides.
+[fields]
+owner = "submitter"
+model = "system_name"
+availability = "status"
+units = "number_of_nodes"
+cpus = "host_processors_per_node"
+cpu_model = "host_processor_model_name"
+devices = "accelerators_per_node"
+device_model = "accelerator_model_name"
+network = "host_networking"
+topology = "host_networking_topology"
+
+[optional]
+total = ["number_of_accelerators", "total_accelerators", "accelerator_count_total", "aggregate_packages", "total_gpus"]
+mixtures = ["node_types", "accelerator_types", "partitions", "subsystems"]

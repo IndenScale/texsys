@@ -1,0 +1,20 @@
+schema_version = 1
+manifest_digest = "sha256:390cf471fcc47b37b91c4bef7e0cb1d42f2f53b35df8a234f9101f218f48cbf3"
+
+[[packages]]
+name = "spatial"
+version = "0.1.0"
+source = "path"
+path = "../../packages/spatial"
+digest = "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "structure"
+version = "0.1.0"
+source = "path"
+path = "../../packages/structure"
+digest = "sha256:ca5319b62d894f49ed378c9ac652acaf48249dc956708c0a4e23ada02f1e4689"
+direct = true
+dependencies = ["spatial"]

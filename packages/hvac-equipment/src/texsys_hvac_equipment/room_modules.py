@@ -39,7 +39,7 @@ class RoomModule:
     return node
 
 
-def read_room_modules(root: Path, source: Path, *, namespace: str = "") -> dict[str, RoomModule]:
+def read_room_modules(root: Path, source: Path, *, namespace: str = "", selected: set[str] | None = None) -> dict[str, RoomModule]:
   catalog = read_sdl_catalog(source, root)
   documents = catalog.documents
   diagnostics = list(catalog.diagnostics)
@@ -51,8 +51,12 @@ def read_room_modules(root: Path, source: Path, *, namespace: str = "") -> dict[
     messages = [f"{item.file}: {item.message}" for item in diagnostics]
     messages.extend(f"{path.relative_to(root)}: {message}" for path, message in errors.items())
     raise ValueError("\n".join(messages))
+  if selected is not None and (missing := selected - manifests.keys()):
+    raise ValueError(f"Missing installed room modules: {sorted(missing)}")
   modules = {}
   for entry, manifest in manifests.items():
+    if selected is not None and entry not in selected:
+      continue
     folder = (source / entry).parent
     assets = manifest["assets"]
     geometry_id, symbol_id, specification_id = (

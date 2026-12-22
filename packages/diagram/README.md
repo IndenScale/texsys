@@ -3,7 +3,7 @@
 本包统一承载三部分领域中立的二维投影底座能力：
 
 1. **通用系统图投影与完整性校验（`texsys_diagram`）**：提供专业无关的图元端口签名解析（`resolve_symbol`）、人工排版覆盖层合并（`apply_overlay`）、文档完整性检查（`check_document`）及 draw.io XML 导出（`render_drawio`）。
-2. **本地锁定 ELK 布局后端校验（`texsys_diagram.elk`）**：校验本地 `elkjs` 版本与 `backend-lock.json` 摘要，构建期间绝不联网下载。
+2. **本地锁定 ELK 布局后端校验（`texsys_diagram.elk`）**：仅从锁内源码所在工作区读取 `elkjs`，按 `backend-lock.json` 校验版本与内容摘要。构建时使用已验证的字节，不搜索当前目录、父级依赖或环境变量。
 3. **工程图页组件编译（`texsys_diagram.sheet` / 构建目标 `sheet:compose`）**：将已构建视图、图框设计组件和项目文字编译为独立毫米纸面 SVG 图页，适用于原理图、空间示意图和总说明草稿；不证明工程内容满足、施工深度、责任审核或签章效力。
 
 ## 图页组件与项目内容分开维护

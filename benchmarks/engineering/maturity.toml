@@ -1,0 +1,269 @@
+version = 1
+revision = "2026-12-19"
+axes = ["覆盖","深度","保真","效度","可靠","稳健","追溯","泛化","规模","交付"]
+dimensions = ["coverage","depth","fidelity","validity","reliability","robustness","traceability","generality","scalability","deliverability"]
+levels = ["缺判据","接口或启发式","简化模型与测试","适用范围内有独立校核","工业工具或工程实证对账","多项目实证与责任边界"]
+
+[[topics]]
+id = "FAC-01"
+domain = "aidc"
+subject = "场地、建筑、结构与布置"
+grade = 2
+scores = [2,2,2,2,2,3,3,2,2,2]
+covered = "机房、机柜包络与通道可校核，支座和局部荷载有专门算例。"
+gap = "现场地质、全楼受力、疏散与净高缺联合实测。"
+next = "对第二座有竣工图的机房盲查承载、净高、通道，按构件报漏检。"
+refs = ["tests/test_row_structural_balance.py","spec/engineering/12-row-supports.md"]
+
+[[topics]]
+id = "FAC-02"
+domain = "aidc"
+subject = "IT 设备、网络与互连"
+grade = 2
+scores = [2,3,1,3,3,2,3,3,2,2]
+covered = "18,575 组资料中 977 组可做双平面预留，涵盖接口模板、固定和拆分端口，按整组失效复算。"
+gap = "预留带宽缺光模块、共享机框失效、交换容量和实测业务流。模板不证明物理故障域。"
+next = "用封存的端口邻接表、光模块和故障流量矩阵核对断链后最小割与实测吞吐。"
+refs = ["benchmarks/transfer/evidence/transfer-6/index.json","src/texsys/environments/verify.py","benchmarks/transfer/fabrics/results.md","benchmarks/transfer/evidence/transfer-43/method.json"]
+
+[[topics]]
+id = "FAC-03"
+domain = "aidc"
+subject = "供配电、储能与保护"
+grade = 3
+scores = [2,3,3,3,3,3,3,2,2,2]
+covered = "平衡馈线 35 个工况与 pandapower 对账。另有双路负荷转供、泵供电联动和整柜退出后的峰值预留。"
+gap = "最深证据限平衡稳态馈线。上级短路、保护级差、电池老化与切换过渡尚未闭合。"
+next = "选择不同上级短路容量和真实脱扣曲线，封存保护动作记录后盲算首动设备和时间。"
+refs = ["benchmarks/engineering/evidence/checks-aidc.json","spec/engineering/14-facility-delivery.md","benchmarks/transfer/conditions/results.md","benchmarks/transfer/coupling/results.md"]
+
+[[topics]]
+id = "FAC-04"
+domain = "aidc"
+subject = "液冷、风冷、水力与排热"
+grade = 3
+scores = [2,3,3,3,3,3,3,2,2,2]
+covered = "16 个摩阻点和独立解对账。设备台数、备用、泵功率与供电分区可联合求解，保留分解方案失效反例。"
+gap = "精度限方程与数值误差。泵、CDU 曲线离散，混合与换热误差未由现场标定。"
+next = "留出两种 CDU 的流量、压差及回水温度同步测量，分正常和故障时段汇报残差。"
+refs = ["benchmarks/engineering/evidence/checks-aidc.json","tests/test_aidc_unit.py","benchmarks/transfer/edition/results.md","benchmarks/transfer/plant/results.md"]
+
+[[topics]]
+id = "FAC-05"
+domain = "aidc"
+subject = "管综、避让与寄生反注"
+grade = 2
+scores = [2,2,2,2,3,3,3,2,2,2]
+covered = "路由可提取长度、弯件和占用，关联载流损耗、水力计算及支吊点。"
+gap = "拥挤区阀组、保温层、柔性段、检修工具包络和安装误差覆盖有限。"
+next = "用不同管架排布的竣工点云对照管长和净距，扰动路径并核对受影响的压损和工程量。"
+refs = ["tests/test_row_geometry.py","spec/engineering/07-row-geometry.md"]
+
+[[topics]]
+id = "FAC-06"
+domain = "aidc"
+subject = "故障穿越、控制与联锁"
+grade = 3
+scores = [2,3,3,2,3,3,3,2,2,2]
+covered = "供电故障与供液暂态有事件时序，48 组热过程作数值校核。稳态泵供区另按独立最大流核对。"
+gap = "结论限给定状态机、负荷和延时。实际控制器饱和、传感器偏置、并发故障未标定。"
+next = "以设备在环记录重放掉电、阀门迟滞与复电，分别核对动作顺序、恢复时间和温升峰值。"
+refs = ["tests/test_aidc_transfer.py","benchmarks/engineering/evidence/checks-aidc.json","benchmarks/transfer/coupling/results.md"]
+
+[[topics]]
+id = "FAC-07"
+domain = "aidc"
+subject = "消防、给排水、接地与监控"
+grade = 2
+scores = [1,2,2,2,2,2,2,2,1,1]
+covered = "有气体灭火、分区、浪涌保护与接地网的边界试验，给排水独立建模。"
+gap = "消防水、漏液监测、接地连续性及断电联动尚缺统一的建筑级证据。"
+next = "固定跨专业对象标识，隐藏一次传感器或供电失效，逐点核现场联动记录和漏报。"
+refs = ["tests/test_fire_lightning_domain.py","tests/test_fire_compartment.py"]
+
+[[topics]]
+id = "FAC-08"
+domain = "aidc"
+subject = "运输、吊装、维护与更换"
+grade = 2
+scores = [1,2,1,2,2,2,2,2,1,1]
+covered = "设备包络、净空、拆装边界有静态筛查。"
+gap = "未证明从卸货口到位的连续可达路径。吊点、转弯半径、载荷和临时空间缺复核。"
+next = "将两种机柜的搬运工装及电梯净空放入实测路径，比较可达结论和首次碰撞点。"
+refs = ["spec/engineering/05-row-assembly.md","tests/test_row_geometry.py"]
+
+[[topics]]
+id = "FAC-09"
+domain = "aidc"
+subject = "施工顺序、分期与不停机改造"
+grade = 2
+scores = [2,2,1,2,2,2,2,2,2,2]
+covered = "可复查前置工序、共享班组、关键资源和工期变化。"
+gap = "作业票、临时供能、带载割接及退回条件缺多项目施工记录。"
+next = "给出真实割接窗口与临时电源状态，盲测每个中间态能否维持服务并允许回退。"
+refs = ["tests/test_aidc_delivery.py","spec/engineering/14-facility-delivery.md"]
+
+[[topics]]
+id = "FAC-10"
+domain = "aidc"
+subject = "投资、能水耗与可用性"
+grade = 2
+scores = [2,2,1,1,2,2,2,2,1,1]
+covered = "可读 EPW 并逐时测算能水耗与费用。公开年报可构造分温度余热利用题。"
+gap = "年度读数缺分时热源与用户重合、计量边界和实测机组效率。可靠性与资本预算资料仍缺。"
+next = "以独立年度电水表、分项账单和故障维修记录复算逐月偏差，单列天气与负荷差异。"
+refs = ["packages/datacenter/src/texsys_datacenter/valuation_aidc.py","tests/test_valuation_and_overlays.py","benchmarks/transfer/annual/results.md"]
+
+[[topics]]
+id = "FAC-11"
+domain = "aidc"
+subject = "供应商 PDK、能力边界与依据"
+grade = 2
+scores = [2,2,2,2,3,3,3,2,2,2]
+covered = "功率读取绑定文件、页码、角色和阶段，核对双解码与可见区域。新旧入口合计 24/150 个地址可出题。"
+gap = "留出仅 2/75 个地址有题。声明上限与项目实际可用量缺直接映射，兼容性、质保和适用规范需核定。"
+next = "由另一人对冻结厂商资料盲录型号、选件和工作曲线，测录入分歧与域外误放。"
+refs = ["tests/test_aidc_vendor_pdk.py","spec/engineering/16-density-unit.md","benchmarks/transfer/directory/results.md","benchmarks/transfer/conditions/results.md"]
+
+[[topics]]
+id = "FAC-12"
+domain = "aidc"
+subject = "交付变更与现场证据回填"
+grade = 2
+scores = [2,2,1,2,3,3,3,2,2,2]
+covered = "MDR 与图册可重建。六专业可按问题复用资料，1,000 次有效历史提交合并发行后复判一致。"
+gap = "竣工差异、采购替换、现场标记与实际调试复测尚未接通。"
+next = "在未见项目替换一台设备，按交付清册对账所有受影响图纸、清单和复测项。"
+refs = ["benchmarks/engineering/evidence/register-review.json","spec/engineering/11-field-evidence.md","benchmarks/transfer/targets/results.md","benchmarks/transfer/edition/results.md"]
+
+[[topics]]
+id = "KBD-01"
+domain = "keyboard"
+subject = "产品架构、布局与人体工学"
+grade = 2
+scores = [2,2,1,1,3,3,3,3,3,2]
+covered = "3,965 组固件输入中 2,976 组能派生声明工装任务，包含行列、直连、多布局与分体配置。"
+gap = "留出有题的 93 组均为行列接线。缺实物角度、旋转键、人机适配与长期舒适度。"
+next = "从未见配列双盲核对物理键中心与实际手指可达性，分别报告几何误差和用户反馈。"
+refs = ["benchmarks/transfer/evidence/measure-v5.json","benchmarks/transfer/firmware_audit.ts","benchmarks/transfer/dispatch/results.md"]
+
+[[topics]]
+id = "KBD-02"
+domain = "keyboard"
+subject = "键帽、轴体、定位板、PCB 与支撑"
+grade = 2
+scores = [2,2,2,2,3,3,3,2,1,2]
+covered = "开关端点、位置表与固件布局可分级配准。另有键帽、轴体、定位板、支撑及开口局部联查。"
+gap = "424 个厂商与名称中 14 个可做完整硬件配准任务。版本对应、卫星轴和紧固预紧力仍缺。"
+next = "以带长键和卫星轴的未见总成为目标，测孔位与板厚后做装配复核，逐处标注干涉。"
+refs = ["packages/keyboard/src/texsys_keyboard/review.py","tools/assessment_lab/kicad_review.py","benchmarks/transfer/registration/results.md"]
+
+[[topics]]
+id = "KBD-03"
+domain = "keyboard"
+subject = "装配、运动副与公差"
+grade = 2
+scores = [2,2,2,2,3,3,3,2,1,2]
+covered = "检查错位、最小开口、板厚与触底间隙。缺项、负余量和临界值可复核。"
+gap = "接触摩擦、翘曲、温湿漂移、柔性件变形与批次公差未标定。"
+next = "盲测不同批次的开口和导向间隙，记录装配成功、卡滞和触底差异。"
+refs = ["benchmarks/engineering/evidence/boundaries-r11.json","packages/keyboard/src/texsys_keyboard/review.py"]
+
+[[topics]]
+id = "KBD-04"
+domain = "keyboard"
+subject = "按压、回弹、偏心与晃动"
+grade = 2
+scores = [2,2,1,2,2,2,3,1,1,1]
+covered = "弹簧力程曲线、导向阻力和运动质量支持触发、复位和偏心扰动筛查。"
+gap = "参数取值及偏心摩擦模型缺实测力程、回差和按键寿命曲线。"
+next = "对三批轴体进行中心与四角按压和回弹测量，留出整批评估力程与时延误差。"
+refs = ["benchmarks/engineering/evidence/strike-check.json","tools/assessment_lab/impact_reference.py"]
+
+[[topics]]
+id = "KBD-05"
+domain = "keyboard"
+subject = "振动、声学与 NVH"
+grade = 2
+scores = [1,2,1,1,2,2,2,1,1,1]
+covered = "有板件响应、振动频谱和装配耦合灵敏度比较。"
+gap = "未校准辐射声压、听感与响度。加速度谱不能替代声学结论。"
+next = "标准敲击工况同步采集加速度和校准麦克风波形，独立比较频峰、衰减和声压。"
+refs = ["benchmarks/engineering/evidence/pcb-sensitivity.json","tools/assessment_lab/pcb_sensitivity.py"]
+
+[[topics]]
+id = "KBD-06"
+domain = "keyboard"
+subject = "材料、键帽质量与安装方式"
+grade = 2
+scores = [1,2,1,1,2,2,2,1,1,1]
+covered = "材料参数、键帽质量和板件连接方式可扰动，能追溯相对响应。"
+gap = "缺试样刚度、阻尼、垫片及装配边界的可识别性证据。"
+next = "固定轴体、力程和工装，只换材料与支撑方式，保留未知组合比较预测排序。"
+refs = ["benchmarks/engineering/evidence/strike-check.json","benchmarks/engineering/evidence/pcb-sensitivity.json"]
+
+[[topics]]
+id = "KBD-07"
+domain = "keyboard"
+subject = "电路、扫描、固件、功耗与无线"
+grade = 3
+scores = [2,3,3,3,3,3,3,3,3,2]
+covered = "理想导通回归覆盖 8,192 种接线。KiCad 原生投影与独立导出相互核对，固件位置关联和诊断分级签发。"
+gap = "强证据限理想开关与导通。固件编译、USB 时序、电池续航与无线链路尚未联验。"
+next = "在多种控制器上用同一激励回放，核对固件事件、实测延迟、电流与鬼键。"
+refs = ["benchmarks/engineering/evidence/checks-keyboard.json","benchmarks/transfer/evidence/native/controls.json","benchmarks/transfer/registration/results.md"]
+
+[[topics]]
+id = "KBD-08"
+domain = "keyboard"
+subject = "接口、拨片、收纳与可拆支撑"
+grade = 0
+scores = [0,0,0,0,0,0,0,0,0,0]
+covered = "现有清单对单项接口有描述，尚无端到端使用验收。"
+gap = "缺接头插拔包络、拨片手感、接收器收纳、防脱与支撑稳定性判据。"
+next = "取可拆支撑与接收器的实物尺寸、插拔力与操作录像，定义并盲测装配顺序及干涉。"
+refs = ["examples/keyboard-matrix/src/brief.json"]
+
+[[topics]]
+id = "KBD-09"
+domain = "keyboard"
+subject = "加工、表面处理、装配与检测"
+grade = 2
+scores = [2,2,1,2,3,3,3,2,2,2]
+covered = "KiCad 原生检查、制造文件回读和检测清单可复算。433 个板件任务沿用同一排料判据，已核对三视图间距。"
+gap = "几何裕量存在保守拒绝。没有验证工艺孔、板厂工艺窗口、注塑、冲压、表面处理或首件质量。"
+next = "给两家供应商同版工程包，对齐拒收原因、工艺修改和最终检验记录。"
+refs = ["tools/assessment_lab/kicad_review.py","benchmarks/transfer/evidence/native/controls.json","benchmarks/transfer/stock/results.md"]
+
+[[topics]]
+id = "KBD-10"
+domain = "keyboard"
+subject = "DFM、DFA、成本、维修与寿命"
+grade = 1
+scores = [1,1,1,1,2,2,2,1,1,1]
+covered = "可汇总元件数、条件件价并发现部分装配风险。"
+gap = "缺采购价格、工时、报废率、可拆卸次数和寿命分布，量产良率未知。"
+next = "以同一总成的试产 BOM、工单和失效件为依据，盲算返工、换件范围与总成本。"
+refs = ["packages/keyboard/src/texsys_keyboard/review.py","tests/test_assessment.py"]
+
+[[topics]]
+id = "KBD-11"
+domain = "keyboard"
+subject = "型号、配置与变型复用"
+grade = 2
+scores = [2,3,1,2,3,3,3,3,3,2]
+covered = "配置、厂商型号、内容与决策分别对账。自动分派增加 84 个有题配置和 75 个名称，留出增 2 个名称。"
+gap = "型号同名不保证同 PCB 版本。未建立全量可选配件及产品衍生配置的兼容性。"
+next = "留出整条产品系列重测，不按型号修规则。分别计入物料差异、任务增量和人工复核时间。"
+refs = ["benchmarks/transfer/evidence/measure-v5.json","benchmarks/transfer/evidence/transfer-6/index.json","benchmarks/transfer/dispatch/results.md"]
+
+[[topics]]
+id = "KBD-12"
+domain = "keyboard"
+subject = "测试可观测性与维修诊断"
+grade = 2
+scores = [2,3,1,2,3,3,3,3,3,2]
+covered = "按触点响应识别断路与互换，计入换挡。150 个漏检对照全拒，反向排程全部保留原最优值。"
+gap = "未观测的 MCU 引脚不能代填。探针噪声、间歇接触与多重故障没有校准。"
+next = "对另一批带测试点的板注入开路和组合故障，用真实报警序列估计漏诊及错诊。"
+refs = ["src/texsys/environments/diagnostics.py","benchmarks/transfer/evidence/transfer-5/quality.json","benchmarks/transfer/registration/results.md","benchmarks/transfer/partial_design/results.md"]

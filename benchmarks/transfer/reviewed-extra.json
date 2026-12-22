@@ -1,0 +1,377 @@
+{
+  "format": "texsys.transfer.reviewed/1",
+  "method": "仅在第四版冻结并执行后读取。机器辅助独立重算、原表核对和资料缺口归因，不交给编译器。B03 为抽查。",
+  "subjects": {
+    "B01": {
+      "level": "closed",
+      "position": "GPU node specifications",
+      "note": "节点数有脚注，132 加 20 按同一分区复算等于 152。每片超芯片的说明与每节点卡数置于同一字段。",
+      "family": "fabric",
+      "objects": [
+        [
+          152,
+          4
+        ]
+      ]
+    },
+    "B02": {
+      "level": "closed",
+      "position": "GPU Nodes > hardware",
+      "note": "六行硬件清单，单机卡数嵌在处理器单元格。只核对各行，不按特性标签重复累加。",
+      "family": "fabric",
+      "objects": [
+        [
+          14,
+          8
+        ],
+        [
+          20,
+          8
+        ],
+        [
+          100,
+          4
+        ],
+        [
+          60,
+          4
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          48,
+          4
+        ]
+      ]
+    },
+    "B03": {
+      "level": "closed",
+      "position": "GPU partition table",
+      "note": "按一行一个工作分区记录抽查的六行，不合并共享和独占队列。物理卡不能按切片计数。未穷举其他行。",
+      "family": "fabric",
+      "objects": [
+        [
+          35,
+          4
+        ],
+        [
+          14,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          24,
+          4
+        ],
+        [
+          8,
+          4
+        ]
+      ]
+    },
+    "B04": {
+      "level": "redirect",
+      "position": "Systems",
+      "note": "原快照仅为跳转页。",
+      "family": "fabric",
+      "objects": []
+    },
+    "B05": {
+      "level": "redirect",
+      "position": "Systems",
+      "note": "原快照仅为跳转页。",
+      "family": "fabric",
+      "objects": []
+    },
+    "B06": {
+      "level": "scope",
+      "position": "Compute Nodes",
+      "note": "说明 CPU 节点，缺少对应加速节点库存。",
+      "family": "fabric",
+      "objects": []
+    },
+    "B07": {
+      "level": "missing",
+      "position": "Using GPUs",
+      "note": "主要说明作业申请和设备枚举，缺少物理库存。",
+      "family": "fabric",
+      "objects": []
+    },
+    "B08": {
+      "level": "pair",
+      "position": "Accelerated compute nodes",
+      "note": "节点范围列与台数清单一致，八卡描述独立于清单，无另列 GPU 总数。",
+      "family": "fabric",
+      "objects": [
+        [
+          72,
+          8
+        ]
+      ]
+    },
+    "B09": {
+      "level": "pair",
+      "position": "GPU nodes",
+      "note": "处理器主机说明和 192 台加速节点在同一段。未见独立卡总数。",
+      "family": "fabric",
+      "objects": [
+        [
+          192,
+          4
+        ]
+      ]
+    },
+    "B10": {
+      "level": "closed",
+      "position": "GPU compute nodes + GPUs",
+      "note": "128 台 CPU 节点不参与求和，8 台各两卡共 16 张。上一代硬件不应混入。",
+      "family": "fabric",
+      "objects": [
+        [
+          8,
+          2
+        ]
+      ]
+    },
+    "B11": {
+      "level": "pair",
+      "position": "GPU servers",
+      "note": "主机名范围与逐台配置，未见独立总量。",
+      "family": "fabric",
+      "objects": [
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    "B12": {
+      "level": "scope",
+      "position": "SN40L Overview",
+      "note": "RDU 机架无法直接套入 GPU 封装计数。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C01": {
+      "level": "dynamic",
+      "position": "Default page",
+      "note": "只收到客户端页面外壳，须实查渲染结果。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C02": {
+      "level": "missing",
+      "position": "Berzelius",
+      "note": "扩建前后的 DGX 设备数与其他平台卡数不能拼接。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C03": {
+      "level": "missing",
+      "position": "Fairwater",
+      "note": "明确到整柜 NVLink 域，不含统一节点清单。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C04": {
+      "level": "scope",
+      "position": "Rainier",
+      "note": "Trainium2 芯片及单机数量在不同范围内。加速器类型与量级均须单独建模。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C05": {
+      "level": "planned",
+      "position": "Tokyo-1 first phase",
+      "note": "16 台各八张是首期计划，不能作为已装机总数。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C06": {
+      "level": "bounded",
+      "position": "AI Cloud",
+      "note": "GPU 为数量上限。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C07": {
+      "level": "missing",
+      "position": "LillyPod",
+      "note": "卡数可得，无成组节点清单。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C08": {
+      "level": "planned",
+      "position": "Foxconn AI Factory",
+      "note": "目标为 10,000 张，缺少分节点清单。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C09": {
+      "level": "missing",
+      "position": "Mercury",
+      "note": "报告的最新架构归属于 Arion，不可推回 Mercury。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C10": {
+      "level": "planned",
+      "position": "Vera Rubin deployment",
+      "note": "建设计划无可核对的节点集合。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C11": {
+      "level": "planned",
+      "position": "Stargate Norway",
+      "note": "建设目标无同域实装清单。",
+      "family": "fabric",
+      "objects": []
+    },
+    "C12": {
+      "level": "missing",
+      "position": "Abilene",
+      "note": "园区容量不能直接换算机柜数或节点数。",
+      "family": "fabric",
+      "objects": []
+    },
+    "H01": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "与 H03 热负荷问题相同。",
+      "family": "thermal",
+      "objects": [
+        [
+          2256,
+          72,
+          28
+        ]
+      ]
+    },
+    "H02": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "按总负荷与液冷和空气冷却比例分配。",
+      "family": "thermal",
+      "objects": [
+        [
+          2560,
+          78,
+          22
+        ]
+      ]
+    },
+    "H03": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "与 H01 热负荷问题相同。",
+      "family": "thermal",
+      "objects": [
+        [
+          2256,
+          72,
+          28
+        ]
+      ]
+    },
+    "H04": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "三个模块的合计设计负荷。",
+      "family": "thermal",
+      "objects": [
+        [
+          3384,
+          72,
+          28
+        ]
+      ]
+    },
+    "H05": {
+      "level": "conflict",
+      "position": "PDF 1",
+      "note": "汇总额定功率与 IT 负荷不同。",
+      "family": null,
+      "objects": []
+    },
+    "H06": {
+      "level": "unavailable",
+      "position": "HTTP 404",
+      "note": "两个发布链接均不可用。",
+      "family": null,
+      "objects": []
+    },
+    "H07": {
+      "level": "closed",
+      "position": "PDF 1",
+      "note": "四个模块的合计设计负荷。",
+      "family": "thermal",
+      "objects": [
+        [
+          4512,
+          72,
+          28
+        ]
+      ]
+    },
+    "H08": {
+      "level": "outside",
+      "position": "PDF 1",
+      "note": "原研究每组 32 个机位的单故障上限不足。",
+      "family": "thermal",
+      "objects": [
+        [
+          6912,
+          72,
+          28
+        ]
+      ]
+    },
+    "H09": {
+      "level": "scope",
+      "position": "PDF 4,6",
+      "note": "1,000 kW 单路径，液冷和空冷额定能力分别为 800 和 300 kW。不能当作相加等于 100% 的工作负荷。",
+      "family": null,
+      "objects": []
+    },
+    "H10": {
+      "level": "scope",
+      "position": "PDF 4",
+      "note": "有总容量与密度上限，缺少双路径固定逐柜技术表。",
+      "family": null,
+      "objects": []
+    },
+    "H11": {
+      "level": "unavailable",
+      "position": "HTTP 403",
+      "note": "发布站点拒绝获取。",
+      "family": null,
+      "objects": []
+    },
+    "H12": {
+      "level": "scope",
+      "position": "PDF 6,7",
+      "note": "通用配电资料，无唯一安装范围的名牌清单。",
+      "family": null,
+      "objects": []
+    }
+  }
+}

@@ -63,7 +63,10 @@ def format_chief_engineer_review_markdown(report: dict[str, Any]) -> str:
   unresolved = report.get("unresolved") or []
   waived = report.get("waived_violations") or []
   if not violations and not unresolved:
-    lines.append("全部已声明强条、形式检查、三维 BVH 碰撞与物理网络守恒门禁均 **PASS**。")
+    if verdict == "PASS" and report.get("hard_gate") is True and not waived:
+      lines.append("本次所选模式的已执行检查通过。适用范围和待补依据仍需独立复核。")
+    else:
+      lines.append("工程门禁未通过。须核对原始求解状态、证据完整性及豁免记录。")
   else:
     if violations:
       lines.extend(["| 规则编号 | 检查域 | 对象 | 违例说明 |", "| :--- | :--- | :--- | :--- |"])
@@ -116,7 +119,7 @@ def format_chief_engineer_review_markdown(report: dict[str, Any]) -> str:
 
   unsat = report.get("unsat_core") or {}
   if int(unsat.get("conflict_count", 0)) > 0:
-    lines.extend(["", "## 四、不可满足冲突核（UNSAT Core）", ""])
+    lines.extend(["", "## 四、当前设计的冲突与调整线索", ""])
     lines.append(f"- 冲突条目数：**{unsat['conflict_count']}**，耦合变量：`{', '.join(unsat.get('coupled_variables') or [])}`")
     for mh in unsat.get("minimal_relaxation_hints") or []:
       lines.append(f"  - {mh}")
@@ -168,30 +171,50 @@ def run_judge(
     weights_spec=weights,
   )
 
-  input_digests = _collect_project_input_digests(resolved_root, project.source, project.assets)
-  weather_digest = file_digest(weather_epw.expanduser().resolve()) if weather_epw else climate_profile
+  def snapshot():
+    inputs = _collect_project_input_digests(resolved_root, project.source, project.assets)
+    if pdk_overlay and pdk_overlay.resolve() != resolved_root / "pdk-overlays":
+      raise ProjectError("PDK overlays must be explicit project-local sources.")
+    overlay_root = resolved_root / "pdk-overlays"
+    if overlay_root.is_symlink():
+      raise ProjectError("Invalid linked project PDK directory.")
+    for path in sorted(overlay_root.rglob("*")):
+      if path.is_symlink() or not path.resolve().is_relative_to(resolved_root):
+        raise ProjectError("Invalid linked project PDK source.")
+      if path.is_file():
+        inputs[path.relative_to(resolved_root).as_posix()] = file_digest(path)
+    for key, path in (("weather", weather_epw), ("rules", rule_profile), ("cost", cost_quota),
+                      ("weights", weights if isinstance(weights, Path) else None)):
+      if path:
+        inputs["external:" + key] = file_digest(path.expanduser().resolve())
+    return inputs
+
+  input_digests = snapshot()
   cache_key = canonical_digest({
     "mode": mode,
     "inputs": input_digests,
+    "judge": file_digest(Path(__file__)),
+    "core": {name: file_digest(Path(__file__).with_name(name)) for name in (
+      "locked_assets.py", "dependencies.py", "pdk.py", "overlays.py", "package_runtime.py", "derivation.py", "formal.py",
+    )},
     "overlays": overlays.digest(),
-    "weather": weather_digest,
+    "climate_profile": climate_profile,
   }).split(":")[-1]
 
   cache_dir = resolved_root / project.build / "judge-cache"
   cache_file = cache_dir / f"{cache_key}.json"
+  # A project writer can recalculate a record's self-digest. Always re-evaluate the physical gate.
+  # Reuse an existing report artifact only after independent equality to the regenerated record.
+  if cache_dir.is_symlink() or not cache_dir.resolve().is_relative_to(resolved_root) or cache_file.is_symlink():
+    raise ProjectError("Judge cache must be a regular project-local artifact.")
+  cached = None
   if cache_file.is_file():
-    cached = json.loads(cache_file.read_text(encoding="utf-8"))
-    if "derived_bom" in cached:
-      cached["incremental_cache_hits"] = int(cached.get("incremental_cache_hits", 0)) + 1
-      if write_outputs:
-        report_json = resolved_root / project.build / "judge" / "judge-report.json"
-        review_md = resolved_root / project.build / "judge" / "chief-engineer-review.md"
-        write_json(report_json, cached)
-        review_md.parent.mkdir(parents=True, exist_ok=True)
-        review_md.write_text(format_chief_engineer_review_markdown(cached), encoding="utf-8")
-        cached["report_json_path"] = report_json.relative_to(resolved_root).as_posix()
-        cached["review_md_path"] = review_md.relative_to(resolved_root).as_posix()
-      return cached
+    try:
+      candidate = json.loads(cache_file.read_text(encoding="utf-8"))
+      if isinstance(candidate, dict) and candidate.pop("record_digest", None) == canonical_digest(candidate):
+        cached = candidate
+    except (OSError, ValueError):
+      pass
 
   # 1. Run formal SDL check if src/system.sdl.json exists
   formal_violations: list[dict[str, Any]] = []
@@ -247,6 +270,7 @@ def run_judge(
       verification["violations"] = all_v
       verification["unresolved"] = all_u
       verification["status"] = combine_statuses([
+        verification["status"],
         "fail" if all_v else "pass",
         "indeterminate" if all_u else "pass",
       ])
@@ -258,11 +282,19 @@ def run_judge(
         weather_epw=weather_epw,
         climate_profile=climate_profile,
       )
-    elif formal_violations or formal_unresolved:
+    else:
+      formal_unresolved.append({"reason": "MISSING-DESIGN-DOCUMENT", "target": project.source,
+                                "message": "No design document to evaluate."})
       verification["violations"] = formal_violations
       verification["unresolved"] = formal_unresolved
       verification["status"] = "fail" if formal_violations else "indeterminate"
 
+  if snapshot() != input_digests:
+    raise ProjectError("Judge inputs changed during verification or valuation.")
+  if verification["status"] == "pass" and valuation.get("hard_gate") is not True:
+    verification["status"] = "indeterminate"
+    verification["unresolved"].append({"reason": "valuation-basis-not-established", "target": "verification",
+                                       "message": "Valuation has no matching verified operating point."})
   verdict = verification["status"]
   hard_gate = verdict == "pass"
   report: dict[str, Any] = {
@@ -294,7 +326,12 @@ def run_judge(
     "incremental_cache_hits": 0,
   }
 
-  write_json(cache_file, report)
+  digest = canonical_digest(report)
+  if verdict != "error" and cached is not None and canonical_digest(cached) == digest:
+    report = cached
+    report["incremental_cache_hits"] = 1
+  elif verdict != "error":
+    write_json(cache_file, {**report, "record_digest": digest})
   if write_outputs:
     report_json = resolved_root / project.build / "judge" / "judge-report.json"
     review_md = resolved_root / project.build / "judge" / "chief-engineer-review.md"

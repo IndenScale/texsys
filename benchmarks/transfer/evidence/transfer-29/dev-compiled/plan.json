@@ -1,0 +1,1547 @@
+{
+  "closure": {
+    "code": "sha256:40c43e27d77b54323b6dd1dcae5cb3661c6e98d19498ee0f98f81d7b04060b14",
+    "cohort": "sha256:719a6db70b67af1792b23560c467459fc18478396632d45cfa1fc8046a5df61e",
+    "files": {
+      "CMakeLists.txt": "sha256:a86a01ca05e1d2a7fa265ee03d8016c8728587c556df149591edcf15897a7dc6",
+      "Containerfile": "sha256:7bc7518a1a0987d2054a73f8f1a3f683eaa6d0ea2b0c1a3581d376b183c3d5aa",
+      "addresses.c": "sha256:780d03be9a660c1ced3123f103a08affe3b98f56d7e9019760f013dc7c185cd7",
+      "debian.sha256": "sha256:4a9e021c13385780a7c0953a50327265a017c49f90fb6ccf4e059ba25a49a5f6",
+      "native_read.py": "sha256:fe550156b7703f7127e21ba31f394865a099b6d7cc3c07b6738110aaf44dd569",
+      "pyproject.toml": "sha256:e6df821076cb67e7040c434b65c7fe2c3cd734d081be859311eb271eba30fb3e",
+      "uv.lock": "sha256:525f87533cad0c43a722b58247f976965e8d6d306a23830c6f2147befddd43fa"
+    },
+    "framework": "10ba6d0cb38bc3d258775d27982f707599320085",
+    "machine": "2364c79b8639eeeb82e7ab84d38f63684e5accf88530723864523423e790b00b",
+    "original": {
+      "dev": "sha256:31b55c09e4eeac08bb0869e6e41d2972fb8c27c98453cb2ea120b2052f00698f",
+      "first": "sha256:017b8f30d4e2c3c7f3b6020620b1ad6f48309c45c24830d20a90862c1e0c8367",
+      "second": "sha256:11aad3a766fe7b0f5638bc6478a085c9e1c6363993768dc1873089331d4d6ece"
+    },
+    "source": "sha256:0d3173d3d5b7cb27f037b2ba4c03baf4c750f5522ceac5a720bf539ef9159491"
+  },
+  "format": "texsys.zephyr.build/1",
+  "groups": {
+    "Z0ca5a9e88eb72f447dc5": {
+      "app/boards/shields/qaz/qaz.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "qaz"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "qaz"
+          }
+        ]
+      }
+    },
+    "Z0eada9d3dcadbea9c096": {
+      "app/boards/shields/contra/contra.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "contra"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "contra"
+          }
+        ]
+      }
+    },
+    "Z188c03b4b0cfe269fe38": {
+      "app/boards/shields/bat43/bat43.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "bat43"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "bat43"
+          }
+        ]
+      }
+    },
+    "Z1afc1158a7cd6e02bdc0": {
+      "app/boards/shields/helix/helix.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "helix_left",
+          "helix_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "helix_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "helix_right"
+          }
+        ]
+      }
+    },
+    "Z1f18ecc9eb461918700d": {
+      "app/boards/shields/romac/romac.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "romac"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "romac"
+          }
+        ]
+      }
+    },
+    "Z200a39d594592f1ed634": {
+      "app/boards/shields/splitkb_aurora_lily58/splitkb_aurora_lily58.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "splitkb_aurora_lily58_left",
+          "splitkb_aurora_lily58_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_lily58_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_lily58_right"
+          }
+        ]
+      }
+    },
+    "Z25fcce829d17ce088ee4": {
+      "app/boards/shields/chalice/chalice.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "chalice"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "chalice"
+          }
+        ]
+      }
+    },
+    "Z2f7a7a7380d831691259": {
+      "app/boards/shields/jorne/jorne.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "jorne_left",
+          "jorne_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "jorne_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "jorne_right"
+          }
+        ]
+      }
+    },
+    "Z330759c3c5f63fe33943": {
+      "app/boards/shields/naked60/naked60.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "naked60"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "naked60"
+          }
+        ]
+      }
+    },
+    "Z361b0ae38498e858b325": {
+      "app/boards/shields/quefrency/quefrency.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "quefrency_left",
+          "quefrency_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "quefrency_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "quefrency_right"
+          }
+        ]
+      }
+    },
+    "Z3abf5713d3612dd83646": {
+      "app/boards/shields/zodiark/zodiark.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "zodiark_left",
+          "zodiark_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "zodiark_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "zodiark_right"
+          }
+        ]
+      }
+    },
+    "Z4ca090184b9f92e1e1f7": {
+      "app/boards/shields/clog/clog.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "clog_left",
+          "clog_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "clog_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "clog_right"
+          }
+        ]
+      }
+    },
+    "Z5221e082f55873244156": {
+      "app/boards/shields/crbn/crbn.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "crbn"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "crbn"
+          }
+        ]
+      }
+    },
+    "Z5ff8a94b88c7d10a785a": {
+      "app/boards/shields/leeloo_micro/leeloo_micro.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "leeloo_micro_left",
+          "leeloo_micro_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "leeloo_micro_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "leeloo_micro_right"
+          }
+        ]
+      }
+    },
+    "Z61af0699b87064d6541a": {
+      "app/boards/shields/pancake/pancake.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "pancake"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "pancake"
+          }
+        ]
+      }
+    },
+    "Z6382f1de54ab1ca69cc8": {
+      "app/boards/shields/boardsource3x4/boardsource3x4.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "boardsource3x4"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "boardsource3x4"
+          }
+        ]
+      }
+    },
+    "Z67aecc586cbc6d49e675": {
+      "app/boards/shields/tidbit/tidbit.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "tidbit"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "tidbit"
+          }
+        ]
+      }
+    },
+    "Z75022f52a40f7af9a5e6": {
+      "app/boards/shields/nibble/nibble.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "nibble"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "nibble"
+          }
+        ]
+      }
+    },
+    "Z757dc8bafd16864c7958": {
+      "app/boards/shields/elephant42/elephant42.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "elephant42_left",
+          "elephant42_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "elephant42_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "elephant42_right"
+          }
+        ]
+      }
+    },
+    "Z77dc5c88729017aa0b36": {
+      "app/boards/shields/a_dux/a_dux.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "a_dux_left",
+          "a_dux_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "a_dux_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "a_dux_right"
+          }
+        ]
+      }
+    },
+    "Z7c3f981d2b4bec88c934": {
+      "app/boards/shields/splitkb_aurora_helix/splitkb_aurora_helix.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "splitkb_aurora_helix_left",
+          "splitkb_aurora_helix_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_helix_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_helix_right"
+          }
+        ]
+      }
+    },
+    "Z81bcbf907a4882792c3f": {
+      "app/boards/shields/iris/iris.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "iris_left",
+          "iris_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "iris_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "iris_right"
+          }
+        ]
+      }
+    },
+    "Z8293b0d2b7ae6ce3a9a9": {
+      "app/boards/shields/waterfowl/waterfowl.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "waterfowl_left",
+          "waterfowl_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "waterfowl_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "waterfowl_right"
+          }
+        ]
+      }
+    },
+    "Z860a65bceafd5235e722": {
+      "app/boards/shields/corne/corne.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "corne_left",
+          "corne_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "corne_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "corne_right"
+          }
+        ]
+      }
+    },
+    "Z868a02fb8bfa7b939998": {
+      "app/boards/shields/romac_plus/romac_plus.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "romac_plus"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "romac_plus"
+          }
+        ]
+      }
+    },
+    "Z87791f5b9302d79a74b5": {
+      "app/boards/shields/splitkb_aurora_corne/splitkb_aurora_corne.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "splitkb_aurora_corne_left",
+          "splitkb_aurora_corne_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_corne_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_corne_right"
+          }
+        ]
+      }
+    },
+    "Z8fc0fe8f175c88b88caf": {
+      "app/boards/shields/splitkb_aurora_sweep/splitkb_aurora_sweep.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "splitkb_aurora_sweep_left",
+          "splitkb_aurora_sweep_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_sweep_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_sweep_right"
+          }
+        ]
+      }
+    },
+    "Z9dc9c2882db607ddc147": {
+      "app/boards/shields/osprette/osprette.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "osprette"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "osprette"
+          }
+        ]
+      }
+    },
+    "Z9f1d0901c760d6fbb370": {
+      "app/boards/shields/bfo9000/bfo9000.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "bfo9000_left",
+          "bfo9000_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "bfo9000_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "bfo9000_right"
+          }
+        ]
+      }
+    },
+    "Za3ded51796396f9214ad": {
+      "app/boards/shields/knob_goblin/knob_goblin.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "knob_goblin"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "knob_goblin"
+          }
+        ]
+      }
+    },
+    "Za7bdf31e92ea56b07b49": {
+      "app/boards/shields/reviung34/reviung34.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "reviung34"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "reviung34"
+          }
+        ]
+      }
+    },
+    "Zabd45a7d6a9628842d73": {
+      "app/boards/shields/boardsource5x12/boardsource5x12.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "boardsource5x12"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "boardsource5x12"
+          }
+        ]
+      }
+    },
+    "Zae79d8e34e3ef89abb10": {
+      "app/boards/shields/cradio/cradio.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "cradio_left",
+          "cradio_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "cradio_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "cradio_right"
+          }
+        ]
+      }
+    },
+    "Zaf1fa397af80e976ef81": {
+      "app/boards/shields/jian/jian.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "jian_left",
+          "jian_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "jian_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "jian_right"
+          }
+        ]
+      }
+    },
+    "Zbf2e13cf36ee59dfac22": {
+      "app/boards/shields/kyria/kyria.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "kyria_left",
+          "kyria_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "kyria_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "kyria_right"
+          }
+        ]
+      },
+      "app/boards/shields/kyria/kyria_rev2.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "kyria_rev2_left",
+          "kyria_rev2_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "kyria_rev2_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "kyria_rev2_right"
+          }
+        ]
+      },
+      "app/boards/shields/kyria/kyria_rev3.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "kyria_rev3_left",
+          "kyria_rev3_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "kyria_rev3_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "kyria_rev3_right"
+          }
+        ]
+      }
+    },
+    "Zc2037c5961fcfd61afd2": {
+      "app/boards/shields/redox/redox.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "redox_left",
+          "redox_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "redox_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "redox_right"
+          }
+        ]
+      }
+    },
+    "Zc2f3e6544b4a783d886b": {
+      "app/boards/shields/m60/m60.zmk.yml": {
+        "boards": [
+          "nrf52840_m2//zmk"
+        ],
+        "parts": [
+          "m60"
+        ],
+        "targets": [
+          {
+            "board": "nrf52840_m2//zmk",
+            "shield": "m60"
+          }
+        ]
+      }
+    },
+    "Zd34d9faf6d7677854e93": {
+      "app/boards/shields/hummingbird/hummingbird.zmk.yml": {
+        "boards": [
+          "xiao_ble//zmk",
+          "adafruit_qt_py_rp2040//zmk",
+          "seeeduino_xiao//zmk",
+          "xiao_rp2040//zmk"
+        ],
+        "parts": [
+          "hummingbird"
+        ],
+        "targets": [
+          {
+            "board": "xiao_ble//zmk",
+            "shield": "hummingbird"
+          }
+        ]
+      }
+    },
+    "Zd825f27583baf5129d47": {
+      "app/boards/shields/reviung41/reviung41.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "reviung41"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "reviung41"
+          }
+        ]
+      }
+    },
+    "Zda7c7f34b8a1df9ff534": {
+      "app/boards/shields/lotus58/lotus58.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "lotus58_left",
+          "lotus58_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "lotus58_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "lotus58_right"
+          }
+        ]
+      }
+    },
+    "Zdab7e90e2458af60a0a7": {
+      "app/boards/shields/lily58/lily58.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "lily58_left",
+          "lily58_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "lily58_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "lily58_right"
+          }
+        ]
+      }
+    },
+    "Zdb1b3527bfd549a787ff": {
+      "app/boards/shields/eternal_keypad/eternal_keypad.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "eternal_keypad"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "eternal_keypad"
+          }
+        ]
+      },
+      "app/boards/shields/eternal_keypad/eternal_keypad_lefty.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "eternal_keypad_lefty"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "eternal_keypad_lefty"
+          }
+        ]
+      }
+    },
+    "Zdd7a1b02525041b847f0": {
+      "app/boards/shields/eek/eek.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "eek"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "eek"
+          }
+        ]
+      }
+    },
+    "Zdf3668b140d04647a788": {
+      "app/boards/shields/snap/snap.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "snap_left",
+          "snap_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "snap_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "snap_right"
+          }
+        ]
+      }
+    },
+    "Ze9c4ae2b4dd578b9ad35": {
+      "app/boards/shields/jiran/jiran.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "jiran_left",
+          "jiran_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "jiran_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "jiran_right"
+          }
+        ]
+      }
+    },
+    "Zea6e5dee7c6b64b8918a": {
+      "app/boards/shields/zmk_uno/zmk_uno.zmk.yml": {
+        "boards": [
+          "nrf52840dk/nrf52840/zmk",
+          "nrf5340dk/nrf5340/cpuapp"
+        ],
+        "parts": [
+          "zmk_uno"
+        ],
+        "targets": [
+          {
+            "board": "nrf52840dk/nrf52840/zmk",
+            "shield": "zmk_uno"
+          }
+        ]
+      }
+    },
+    "Zef8d770681d73bc2e767": {
+      "app/boards/shields/microdox/microdox.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "microdox_left",
+          "microdox_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "microdox_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "microdox_right"
+          }
+        ]
+      },
+      "app/boards/shields/microdox/microdox_v2.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "microdox_v2_left",
+          "microdox_v2_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "microdox_v2_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "microdox_v2_right"
+          }
+        ]
+      }
+    },
+    "Zf404d5e3b7ebae2deed3": {
+      "app/boards/shields/ergodash/ergodash.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "ergodash_left",
+          "ergodash_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "ergodash_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "ergodash_right"
+          }
+        ]
+      }
+    },
+    "Zfcd9dcdc97e1ff703209": {
+      "app/boards/shields/splitkb_aurora_sofle/splitkb_aurora_sofle.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "splitkb_aurora_sofle_left",
+          "splitkb_aurora_sofle_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_sofle_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "splitkb_aurora_sofle_right"
+          }
+        ]
+      }
+    },
+    "Zfd52d5bdfefec97b55d9": {
+      "app/boards/shields/two_percent_milk/two_percent_milk.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "two_percent_milk"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "two_percent_milk"
+          }
+        ]
+      }
+    }
+  },
+  "phase": "dev"
+}

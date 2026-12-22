@@ -35,6 +35,10 @@ export default tseslint.config(
     },
   },
   {
+    files: ["packages/hvac/src/texsys_hvac/assets/worker.mjs"],
+    languageOptions: { globals: { Bun: "readonly" } },
+  },
+  {
     files: ["**/*.cjs"],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
