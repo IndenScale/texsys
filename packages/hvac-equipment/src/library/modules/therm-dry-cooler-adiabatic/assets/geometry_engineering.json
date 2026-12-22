@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [6.4, 2.3, 2.6],
+  "datum_ref": "DATUM-ROOF-STEEL-DUNNAGE",
+  "parts": [
+    {
+      "id": "V_Bank_Coil_And_EC_Fans",
+      "role": "heat-rejection",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [6.4, 2.3, 2.6],
+      "color": [0.58, 0.65, 0.72]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Epoxy-Fin-Corrosion-Coat",
+      "role": "corrosion-protection",
+      "thickness_mm": 0.03,
+      "material": "Hydrophilic-Epoxy",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "drycooler-dunnage-anchors",
+      "description": "Roof steel dunnage bolt hole pitch vs skid base",
+      "datum_ref": "DATUM-ROOF-STEEL-DUNNAGE",
+      "contributors": [
+        {
+          "name": "Roof-Beam-Pitch",
+          "nominal_mm": 5.0,
+          "plus_mm": 3.0,
+          "minus_mm": 3.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted dunnage clip plates",
+        "plus_mm": 12.0,
+        "minus_mm": 12.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 20.0
+    }
+  ]
+}

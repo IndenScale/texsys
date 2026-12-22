@@ -1,0 +1,561 @@
+{
+  "compiler": {
+    "checker": "sha256:11cc1f06349c9fec46bf38607f09300836c4c4c6e1ca13083ef8403cb43c6da4",
+    "files": {
+      "benchmarks/transfer/adjudicate.py": "sha256:d996d40b09a04a0d6d32a41282305460eec2570c6582fc87af4c74681ecb9127",
+      "benchmarks/transfer/harbor_pack.py": "sha256:dfdcdb56ba42bd495c726713a5c47ff5d3c642f6c20b84328744b8fd0aea007a",
+      "benchmarks/transfer/observations.py": "sha256:7250a3f52f3c377d9922dcc5f258fa87bcf21b758b0c72547c9ae3ab1cd1f527",
+      "benchmarks/transfer/quality.py": "sha256:6b9a9847e7899463d440d3b998a27ed69d7f8449e18cd4781515558d6009818f",
+      "tools/environment_factory/optimality/attainment.py": "sha256:f44c284656bfe1865d1bffb6fd9018bc5bd5ffd168b8f9a552a399ab52e1cc5f",
+      "tools/environment_factory/optimality/dual.py": "sha256:d3943bbae9f0d197dd1af5fda56c1f9821c818294eb6596ddb65e9333c5af163",
+      "tools/environment_factory/optimality/enrich.py": "sha256:eb7e0671dd4a339abce591c7ebd993fb49f45253f77329cf9cf971f4f0376e9f",
+      "tools/environment_factory/optimality/objective_cli.py": "sha256:c76aabd3092738bfa699d194b03da145095620887893d26ff45930b677a2b6cf",
+      "tools/environment_factory/optimality/overlay.py": "sha256:c5f1e4fb617b8a0176c472288e76f7174d1b8e4ac04beb836fe57a0e153b95f2"
+    },
+    "format": "texsys.optimality/1",
+    "source": "sha256:3e2b812b371c01bd019f01f6cbc2d6b662d5a21eafcca506ecbb827c7dedc507"
+  },
+  "counts": {
+    "already_optimal": 1972,
+    "certified": 2297,
+    "contracts": 2297,
+    "families": {
+      "diagnose": 879,
+      "fabric": 659,
+      "fixture": 725,
+      "thermal": 20,
+      "transfer": 14
+    },
+    "forms": 709,
+    "improved": 325,
+    "incomplete": 0,
+    "proven_families": {
+      "diagnose": 879,
+      "fabric": 659,
+      "fixture": 725,
+      "thermal": 20,
+      "transfer": 14
+    },
+    "proven_forms": 709,
+    "tighter_bound": 804,
+    "transformations": {
+      "bad_json": 2297,
+      "equivalent": 1672,
+      "false_witness": 2297,
+      "missing": 2297,
+      "optimal": 2297,
+      "original": 2297,
+      "self_report": 2297,
+      "wrong_type": 2297
+    },
+    "verdicts": {
+      "error": 2297,
+      "fail": 6891,
+      "indeterminate": 2297,
+      "pass": 6266
+    }
+  },
+  "format": "texsys.optimality.regression/1",
+  "index": "sha256:3e4b3ad33e85c1893ac86396bbd363f8e8fa05f24a11c389e81bd91253f4363b",
+  "method": "sha256:e96d1466d0542ccf76bf0805a97f3dd94d15c6e75932bcbe3071a47211a01259",
+  "missing": {},
+  "runs": {
+    "intake7/dev-03": {
+      "content": "sha256:fe3525039080b7fa0e83ba291ba2bebd730b9ff9280c23a8cc451ebb11d50cc7",
+      "excluded": {},
+      "path": "intake7-dev-03.json",
+      "receipt": "sha256:9ab5bd0419cc2cada188074d4326393a35495aea4e69acdb45c2feb15ab886e3",
+      "summary": {
+        "already_optimal": 44,
+        "certified": 46,
+        "contracts": 46,
+        "families": {
+          "diagnose": 2,
+          "fabric": 2,
+          "fixture": 42
+        },
+        "forms": 46,
+        "improved": 2,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 2,
+          "fabric": 2,
+          "fixture": 42
+        },
+        "proven_forms": 46,
+        "tighter_bound": 2,
+        "transformations": {
+          "bad_json": 46,
+          "equivalent": 44,
+          "false_witness": 46,
+          "missing": 46,
+          "optimal": 46,
+          "original": 46,
+          "self_report": 46,
+          "wrong_type": 46
+        },
+        "verdicts": {
+          "error": 46,
+          "fail": 138,
+          "indeterminate": 46,
+          "pass": 136
+        }
+      }
+    },
+    "intake7/frozen/declarations": {
+      "content": "sha256:2d92cae7b06dfb29f7b6179cffa78251f23e115e881340b9f5aa0435f4f3e09d",
+      "excluded": {},
+      "path": "intake7-frozen-declarations.json",
+      "receipt": "sha256:546254c23c175d9df9c28a7673d624b004b2a78767ae96e1b21e66c3d673f60d",
+      "summary": {
+        "already_optimal": 110,
+        "certified": 110,
+        "contracts": 110,
+        "families": {
+          "fixture": 110
+        },
+        "forms": 96,
+        "improved": 0,
+        "incomplete": 0,
+        "proven_families": {
+          "fixture": 110
+        },
+        "proven_forms": 96,
+        "tighter_bound": 0,
+        "transformations": {
+          "bad_json": 110,
+          "equivalent": 110,
+          "false_witness": 110,
+          "missing": 110,
+          "optimal": 110,
+          "original": 110,
+          "self_report": 110,
+          "wrong_type": 110
+        },
+        "verdicts": {
+          "error": 110,
+          "fail": 330,
+          "indeterminate": 110,
+          "pass": 330
+        }
+      }
+    },
+    "intake7/frozen/documents": {
+      "content": "sha256:325aef07784d5225dae0930e63434cd0b1d5ae55bbea6865497cd83f2cc81e87",
+      "excluded": {},
+      "path": "intake7-frozen-documents.json",
+      "receipt": "sha256:7facb8c6d6fc81535084fcb87abb5c44f029b23ee5da206ebf3feb01d2a35517",
+      "summary": {
+        "already_optimal": 58,
+        "certified": 94,
+        "contracts": 94,
+        "families": {
+          "diagnose": 42,
+          "fabric": 35,
+          "thermal": 10,
+          "transfer": 7
+        },
+        "forms": 69,
+        "improved": 36,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 42,
+          "fabric": 35,
+          "thermal": 10,
+          "transfer": 7
+        },
+        "proven_forms": 69,
+        "tighter_bound": 46,
+        "transformations": {
+          "bad_json": 94,
+          "equivalent": 58,
+          "false_witness": 94,
+          "missing": 94,
+          "optimal": 94,
+          "original": 94,
+          "self_report": 94,
+          "wrong_type": 94
+        },
+        "verdicts": {
+          "error": 94,
+          "fail": 282,
+          "indeterminate": 94,
+          "pass": 246
+        }
+      }
+    },
+    "intake7/frozen/native": {
+      "content": "sha256:79a8fbab79c1074a241fcefb64da372940058ffcdc5b013ecafe9366d790ed55",
+      "excluded": {},
+      "path": "intake7-frozen-native.json",
+      "receipt": "sha256:5950aa7efb8470b7d0ea67a5a536a4790838ac2ecafcbc06121cd581c4167a42",
+      "summary": {
+        "already_optimal": 2,
+        "certified": 2,
+        "contracts": 2,
+        "families": {
+          "fixture": 2
+        },
+        "forms": 2,
+        "improved": 0,
+        "incomplete": 0,
+        "proven_families": {
+          "fixture": 2
+        },
+        "proven_forms": 2,
+        "tighter_bound": 0,
+        "transformations": {
+          "bad_json": 2,
+          "equivalent": 2,
+          "false_witness": 2,
+          "missing": 2,
+          "optimal": 2,
+          "original": 2,
+          "self_report": 2,
+          "wrong_type": 2
+        },
+        "verdicts": {
+          "error": 2,
+          "fail": 6,
+          "indeterminate": 2,
+          "pass": 6
+        }
+      }
+    },
+    "intake7/frozen/paired": {
+      "content": "sha256:440e5dee5a19e8c290c2a8aa906bb05e265b5ecac127ae82c93963b155811b56",
+      "excluded": {},
+      "path": "intake7-frozen-paired.json",
+      "receipt": "sha256:6424ded6bec3af85d1f78f41c10ecc19e97c6f261e0e2e5cdc104e4df62b2dd2",
+      "summary": {
+        "already_optimal": 76,
+        "certified": 132,
+        "contracts": 132,
+        "families": {
+          "diagnose": 66,
+          "fabric": 66
+        },
+        "forms": 26,
+        "improved": 56,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 66,
+          "fabric": 66
+        },
+        "proven_forms": 26,
+        "tighter_bound": 66,
+        "transformations": {
+          "bad_json": 132,
+          "equivalent": 66,
+          "false_witness": 132,
+          "missing": 132,
+          "optimal": 132,
+          "original": 132,
+          "self_report": 132,
+          "wrong_type": 132
+        },
+        "verdicts": {
+          "error": 132,
+          "fail": 396,
+          "indeterminate": 132,
+          "pass": 330
+        }
+      }
+    },
+    "intake7/frozen/standalone": {
+      "content": "sha256:e34a29b1847eb73669a6b0abc13e276aed7c359090469f911cf345bfc1be6dbd",
+      "excluded": {},
+      "path": "intake7-frozen-standalone.json",
+      "receipt": "sha256:74be4b7e8cb2a1e94da08aa6035542643fa633f462f8064af4ee96789f4e7bdd",
+      "summary": {
+        "already_optimal": 244,
+        "certified": 434,
+        "contracts": 434,
+        "families": {
+          "diagnose": 217,
+          "fabric": 217
+        },
+        "forms": 46,
+        "improved": 190,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 217,
+          "fabric": 217
+        },
+        "proven_forms": 46,
+        "tighter_bound": 217,
+        "transformations": {
+          "bad_json": 434,
+          "equivalent": 234,
+          "false_witness": 434,
+          "missing": 434,
+          "optimal": 434,
+          "original": 434,
+          "self_report": 434,
+          "wrong_type": 434
+        },
+        "verdicts": {
+          "error": 434,
+          "fail": 1302,
+          "indeterminate": 434,
+          "pass": 1102
+        }
+      }
+    },
+    "intake7/trial-1": {
+      "content": "sha256:d3682a173205e346be95adeac62e5ba9627c773385f8cdf582dda0231662c3b4",
+      "excluded": {},
+      "path": "intake7-trial-1.json",
+      "receipt": "sha256:67341652256d5f8955ba2929dd2c67cbaf1ddb7ebb36d3c77be6628351a0415f",
+      "summary": {
+        "already_optimal": 184,
+        "certified": 193,
+        "contracts": 193,
+        "families": {
+          "diagnose": 10,
+          "fabric": 10,
+          "fixture": 173
+        },
+        "forms": 156,
+        "improved": 9,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 10,
+          "fabric": 10,
+          "fixture": 173
+        },
+        "proven_forms": 156,
+        "tighter_bound": 10,
+        "transformations": {
+          "bad_json": 193,
+          "equivalent": 183,
+          "false_witness": 193,
+          "missing": 193,
+          "optimal": 193,
+          "original": 193,
+          "self_report": 193,
+          "wrong_type": 193
+        },
+        "verdicts": {
+          "error": 193,
+          "fail": 579,
+          "indeterminate": 193,
+          "pass": 569
+        }
+      }
+    },
+    "packets2": {
+      "content": "sha256:49623ce7afd4755b296a55bd0dd557f2e5ae01f7382b1997ebe3bdfa87b01c2a",
+      "excluded": {},
+      "path": "packets2.json",
+      "receipt": "sha256:b9256817aaf0ba7ccb35dc313b5d9b8f7589e1a3523dbeab4851fd2e61c5faee",
+      "summary": {
+        "already_optimal": 1140,
+        "certified": 1140,
+        "contracts": 1140,
+        "families": {
+          "diagnose": 470,
+          "fabric": 255,
+          "fixture": 398,
+          "thermal": 10,
+          "transfer": 7
+        },
+        "forms": 561,
+        "improved": 0,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 470,
+          "fabric": 255,
+          "fixture": 398,
+          "thermal": 10,
+          "transfer": 7
+        },
+        "proven_forms": 561,
+        "tighter_bound": 389,
+        "transformations": {
+          "bad_json": 1140,
+          "equivalent": 903,
+          "false_witness": 1140,
+          "missing": 1140,
+          "optimal": 1140,
+          "original": 1140,
+          "self_report": 1140,
+          "wrong_type": 1140
+        },
+        "verdicts": {
+          "error": 1140,
+          "fail": 3420,
+          "indeterminate": 1140,
+          "pass": 3183
+        }
+      }
+    },
+    "physical8/dev-01": {
+      "content": "sha256:f45346b95f7ee81f21ca06153fbb5b660f08aa40d6420eb26cb8ce85d977dbca",
+      "excluded": {
+        "batch": 2
+      },
+      "path": "physical8-dev-01.json",
+      "receipt": "sha256:61cef3a3bb4bd984087aed3e021b4d0f63e69e354359fb1022c0ec2432296673",
+      "summary": {
+        "already_optimal": 18,
+        "certified": 26,
+        "contracts": 26,
+        "families": {
+          "diagnose": 13,
+          "fabric": 13
+        },
+        "forms": 12,
+        "improved": 8,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 13,
+          "fabric": 13
+        },
+        "proven_forms": 12,
+        "tighter_bound": 13,
+        "transformations": {
+          "bad_json": 26,
+          "equivalent": 13,
+          "false_witness": 26,
+          "missing": 26,
+          "optimal": 26,
+          "original": 26,
+          "self_report": 26,
+          "wrong_type": 26
+        },
+        "verdicts": {
+          "error": 26,
+          "fail": 78,
+          "indeterminate": 26,
+          "pass": 65
+        }
+      }
+    },
+    "physical8/first": {
+      "content": "sha256:ab1e686ac9af5c9f2214fd03493bd67da3c61865e195263945938516f8aeebfc",
+      "excluded": {},
+      "path": "physical8-first.json",
+      "receipt": "sha256:3e4b5bb05390088a21d115f148295dd9e6ec1a67879725a57ab9594529bbf28e",
+      "summary": {
+        "already_optimal": 39,
+        "certified": 47,
+        "contracts": 47,
+        "families": {
+          "diagnose": 23,
+          "fabric": 24
+        },
+        "forms": 27,
+        "improved": 8,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 23,
+          "fabric": 24
+        },
+        "proven_forms": 27,
+        "tighter_bound": 24,
+        "transformations": {
+          "bad_json": 47,
+          "equivalent": 23,
+          "false_witness": 47,
+          "missing": 47,
+          "optimal": 47,
+          "original": 47,
+          "self_report": 47,
+          "wrong_type": 47
+        },
+        "verdicts": {
+          "error": 47,
+          "fail": 141,
+          "indeterminate": 47,
+          "pass": 117
+        }
+      }
+    },
+    "physical8/named-dev": {
+      "content": "sha256:f66cd37dead8b91c5a5818fe33c90ff501eec774b800eeefcc20419dcdcdc87f",
+      "excluded": {
+        "batch": 2
+      },
+      "path": "physical8-named-dev.json",
+      "receipt": "sha256:ea5046a7fcff10b882c7faf14be26fe3a3ddcf1baab5b19ab66bfbb6ee38612e",
+      "summary": {
+        "already_optimal": 18,
+        "certified": 26,
+        "contracts": 26,
+        "families": {
+          "diagnose": 13,
+          "fabric": 13
+        },
+        "forms": 12,
+        "improved": 8,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 13,
+          "fabric": 13
+        },
+        "proven_forms": 12,
+        "tighter_bound": 13,
+        "transformations": {
+          "bad_json": 26,
+          "equivalent": 13,
+          "false_witness": 26,
+          "missing": 26,
+          "optimal": 26,
+          "original": 26,
+          "self_report": 26,
+          "wrong_type": 26
+        },
+        "verdicts": {
+          "error": 26,
+          "fail": 78,
+          "indeterminate": 26,
+          "pass": 65
+        }
+      }
+    },
+    "physical8/named-reserve": {
+      "content": "sha256:6a627ea0a6a52ac1e7a9b5d84bcbb37b9eaa958a59212e330f339ac7872f4058",
+      "excluded": {
+        "batch": 1
+      },
+      "path": "physical8-named-reserve.json",
+      "receipt": "sha256:ab94aaeba3d62354875c832ca6ee2ef82a11975643d635e156c93ca9289aa243",
+      "summary": {
+        "already_optimal": 39,
+        "certified": 47,
+        "contracts": 47,
+        "families": {
+          "diagnose": 23,
+          "fabric": 24
+        },
+        "forms": 27,
+        "improved": 8,
+        "incomplete": 0,
+        "proven_families": {
+          "diagnose": 23,
+          "fabric": 24
+        },
+        "proven_forms": 27,
+        "tighter_bound": 24,
+        "transformations": {
+          "bad_json": 47,
+          "equivalent": 23,
+          "false_witness": 47,
+          "missing": 47,
+          "optimal": 47,
+          "original": 47,
+          "self_report": 47,
+          "wrong_type": 47
+        },
+        "verdicts": {
+          "error": 47,
+          "fail": 141,
+          "indeterminate": 47,
+          "pass": 117
+        }
+      }
+    }
+  },
+  "unique": 2297
+}

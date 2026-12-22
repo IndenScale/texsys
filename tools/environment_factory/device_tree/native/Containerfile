@@ -1,0 +1,20 @@
+FROM docker.io/astral/uv@sha256:3c427f748c40dc9fc439a497f48dea59d2386cb02937e49f2399aaba1de8028a AS engine
+FROM docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+
+COPY --from=engine /uv /usr/local/bin/uv
+COPY --from=engine /uvx /usr/local/bin/uvx
+ENV LC_ALL=C.UTF-8 LANG=C.UTF-8 DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1
+WORKDIR /tools
+COPY debian.sha256 .
+COPY archives /archives
+RUN cd /archives && sha256sum --check /tools/debian.sha256 && test "$(ls *.deb | wc -l)" -eq "$(wc -l < /tools/debian.sha256)" && \
+    cd /tools && apt-get --no-install-recommends install -y /archives/*.deb && rm -rf /archives
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --no-install-project --no-dev --no-cache --default-index https://pypi.org/simple
+ENV UV_OFFLINE=1 UV_NO_CACHE=1 UV_PYTHON_DOWNLOADS=never UV_DEFAULT_INDEX=https://pypi.org/simple \
+    ZEPHYR_BASE=/zephyr ZEPHYR_TOOLCHAIN_VARIANT=host HOME=/tmp PATH=/tools/.venv/bin:$PATH
+COPY CMakeLists.txt /tools/
+COPY zephyr.tgz /tools/
+RUN echo "bd7c50cfd66da67a4f45c9df346ab61c614c31bd23a7076d086ab1bfdea6d99f  zephyr.tgz" | sha256sum --check - && mkdir /zephyr && \
+    tar -xf zephyr.tgz -C /zephyr --strip-components=1 && rm zephyr.tgz && \
+    uv run --locked --no-sync python -I -c 'import elftools, yaml, pykwalify, west' && dtc --version && cmake --version

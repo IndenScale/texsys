@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ElecMcbAirSwitch",
+  "components": {
+    "ElecMcbAirSwitch": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "line_in": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "load_out": {
+          "direction": "out",
+          "kind": "ac-power",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "IEC 60898-1 / IEC 60947-2 微型空气断路器脱扣与限流曲线参考规格",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 0.68,
+            "unit": "kg",
+            "state": "known",
+            "source": "IEC 60898-1 / IEC 60947-2 微型空气断路器脱扣与限流曲线参考规格"
+          }
+        }
+      }
+    }
+  }
+}

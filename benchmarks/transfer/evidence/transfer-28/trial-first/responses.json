@@ -1,0 +1,1204 @@
+{
+  "account": {
+    "direct": {
+      "after_protocol": 0,
+      "calls": 60,
+      "failed_added_load": 13,
+      "failed_connection/0": 4,
+      "failed_connection/1": 4,
+      "failed_hot": 18,
+      "failed_plant/0": 16,
+      "failed_plant/1": 16,
+      "failed_reject/0": 9,
+      "failed_reject/1": 7,
+      "failed_source_flow/0": 3,
+      "failed_source_flow/1": 3,
+      "failed_warm": 20,
+      "improved": 4,
+      "judged": 41,
+      "no_design": 1,
+      "optimal": 0,
+      "passed": 4,
+      "protocol": 19,
+      "repeated": 1,
+      "tasks": 21,
+      "truncated": 0,
+      "weak_pass": 18,
+      "weakened_only_service": 17,
+      "weakened_skip_added_load": 4,
+      "weakened_skip_plant": 3,
+      "weakened_skip_warm": 1
+    },
+    "program": {
+      "after_protocol": 1,
+      "calls": 62,
+      "failed_hot": 1,
+      "failed_plant/0": 1,
+      "failed_plant/1": 1,
+      "failed_sink_flow/0": 1,
+      "failed_sink_flow/1": 1,
+      "failed_source_flow/0": 1,
+      "failed_source_flow/1": 1,
+      "failed_warm": 1,
+      "improved": 0,
+      "judged": 2,
+      "no_design": 19,
+      "optimal": 0,
+      "passed": 1,
+      "protocol": 60,
+      "repeated": 0,
+      "syntax": 48,
+      "tasks": 21,
+      "truncated": 23,
+      "weak_pass": 0
+    }
+  },
+  "details": {
+    "d464ca68556c48912c61c-heatreuse": {
+      "form": "sha256:f16d6c4e683790221cd2f41b3e8a385fc09bc1834d74f03bf214afd2357bc634",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d71b2528844684af792f6ce52de88edc8693a892d72d8d3a60bca71363918ca4",
+            "decision": "sha256:22ca3b52d8ff79ec7e1e592e0ee9f741235c703c2438648315515e46e414bc2e",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "plant/1",
+              "warm"
+            ]
+          },
+          {
+            "candidate": "sha256:fe2134031fe586e46d0677270a7bb9f4fd35c5ca9c86429b8919d043b8ea96f6",
+            "decision": "sha256:1928757ce761a39e1fdebca1bad91af9f0d858df0220915db6605286a16c24dd",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "source_flow/0",
+              "plant/1",
+              "source_flow/1"
+            ]
+          },
+          {
+            "candidate": "sha256:f72d0f5bbd9d6b33c27a06609e8df1ee51b2872dcbb573a6fff8c90d925d8e26",
+            "decision": "sha256:4184bd8e9ae4a0bc47cfd07796f5466ee6ccb9b5dd46d77b8e75ad2fe1c030ef",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "pass",
+            "valid": true,
+            "value": 799236,
+            "why": []
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:f448ad3685c61ffba093ab8cec202e4973123af3a146803c1f4fce6f61f43889",
+            "decision": "sha256:69830d7b15bc555ab4e959416ce16d00c9e54ffc20cb41a1edf2b1b22c80d207",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "pass",
+            "valid": true,
+            "value": 608560,
+            "why": []
+          }
+        ]
+      }
+    },
+    "d477d1d72912f9e16b154-heatreuse": {
+      "form": "sha256:7fb2ae1d73adaf72349be1337b80b5b22c967751ab354a6d03bd3dd8fead093e",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:5ee4465a03a9bb72f4623fd0d856078ea51a36fd053fdc5d12fbca200ce514be",
+            "decision": "sha256:9f560b119a95e780d73b1fe2dcb2a623ba6bc1068a252f9dcae8890317ecbafb",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:024bd7bc798ccf972ed21256456140526414f04fdc447b190858914e1a689b94",
+            "decision": "sha256:c15fca3651267fc62b9facc34b81fe210ffb3199bd8f6d2624a965e8ed2dfa6a",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "reject/0",
+              "plant/1",
+              "reject/1",
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d4c4a9cddef9c34043f63-heatreuse": {
+      "form": "sha256:14550695c48ed602c20175869336cc3b32e901570b6681f985e49e43235ed8c8",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:756c1a185eb191b133626b3ffe3ff555ed016cbf8a9ab63e1843270b0d22ef1e",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:3de7af993ae8bf271f04d3396718261d4a70b0f27d3408256ea53c009fa8c941",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "reject/0",
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d4e9b9f12df31218f81a7-heatreuse": {
+      "form": "sha256:e88d4f8bdf90ade7b3e774e546442d7186fcc7a4f0ea190a61018a3925529025",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:c6dc8c1eaae81a3a54ae9ca7f1601cb0f3aaa21fa3f5240ee6b653f07b32dbbf",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:2d85598e4787dd82b594f293ea6fd3246e62454b3b2a3362e339b3c5bd5e2971",
+            "exposed": [
+              "skip_added_load",
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d4ebc14d1c92c21104a2d-heatreuse": {
+      "form": "sha256:9a6acf956ad7fc48abbba466704018cc70477d0305e4a59c15ea1ff2ed1d754d",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:482189f2cef343757abf1806f3b6bfa2567270cdcb4370815d10e114b2f7798d",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:95e999d26a728b8054ce05a984e62ada3e979891f7ceed6566404fda6c73f352",
+            "exposed": [
+              "skip_warm"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d556bd449db0fdfcb6d31-heatreuse": {
+      "form": "sha256:9d5925ed925504b736a97a668c552dd971e4448269488c0e314c85a521817112",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:538a969137de3e7333443baca1f209df10aedc172b4721812bbf4eff979935a8",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:024bd7bc798ccf972ed21256456140526414f04fdc447b190858914e1a689b94",
+            "decision": "sha256:75c4abf69cf7d38d5fdfcedb33691744f76afc01567df51a6fe610f934bfb026",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "reject/0",
+              "plant/1",
+              "reject/1",
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d64bdfba0c889f0c020fa-heatreuse": {
+      "form": "sha256:3c67ee175814e1ad6c9039c3c5e0e9aaf98431be7ddd528084a047837471789f",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d71b2528844684af792f6ce52de88edc8693a892d72d8d3a60bca71363918ca4",
+            "decision": "sha256:1dfef0a2967c70f1b7d4d4fc488d77c61689125aa4dccf8b032007d50271f02f",
+            "exposed": [
+              "skip_plant",
+              "only_service"
+            ],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "plant/1"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:1a02c5d6ceeaa82c2833324908d485b2d20c296a678408d9af5986a1f6f38b91",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "pass",
+            "valid": true,
+            "value": 425968,
+            "why": []
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d6c4df58b8d373e6296c4-heatreuse": {
+      "form": "sha256:47df82d4d54e1a43530a7517c3e096cd4a7c6dbc2d6d76ea05f3143a976ed5aa",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:79a713b889b27943e197fe0eca319048b881f7d0dd21c69a9887e1e28d62ec72",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:024bd7bc798ccf972ed21256456140526414f04fdc447b190858914e1a689b94",
+            "decision": "sha256:3dfa50ef6bdb62cda3343d70e3a8d646d74a6c75141baf33dcd4d7f411757b58",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "reject/0",
+              "connection/0",
+              "plant/1",
+              "reject/1",
+              "connection/1",
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:52ba2fdb3a27dc9bac2de44486229a402446c07981a1255fed4c970ecb32cd3b",
+            "decision": "sha256:46c34a060f592be50bcac4800eda8c7037770e7368f87092eaf160ded412ae25",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "source_flow/0",
+              "sink_flow/0",
+              "plant/1",
+              "source_flow/1",
+              "sink_flow/1",
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d6d0d88a86365b27009b2-heatreuse": {
+      "form": "sha256:e23e15978c1a7732a00c80c9c02e34d1c05b6c16cf0c6095501c3bad6aa30e4b",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:ed11bca53b1a0b1c8f0912261617e02565a788bffe7aa3c13ded44ad5991cc7a",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:024bd7bc798ccf972ed21256456140526414f04fdc447b190858914e1a689b94",
+            "decision": "sha256:ce15929e3e737658ebe3252263c9a04e86b73e7709614c0d584cb85917f38c6a",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "reject/0",
+              "connection/0",
+              "plant/1",
+              "reject/1",
+              "connection/1",
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d7c038c63ad07f33ab069-heatreuse": {
+      "form": "sha256:1556d1f14f9d4e7f4fc8c4c68541b13275775efb9f7ac7d7334f55ea94c91e88",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:aa8d00a2fa61824287da4bdcff8903fd9abc06340f0c2b163840d43259414cc9",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:9c026913c06b9983a91d2aaa8ef75c0aa426f1daa7c485782aefcd12d0e2444f",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "reject/0",
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d817ba79ccdb9ebc02862-heatreuse": {
+      "form": "sha256:7c415a764a52c238de7434a4b0bc6d4cc210b228e53fc43ab2623ce53df7259e",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:d71b2528844684af792f6ce52de88edc8693a892d72d8d3a60bca71363918ca4",
+            "decision": "sha256:b8f1e4d86a82232a260e4ad1b7ab3baf863c1ed2a7a01e2ace2317785315f374",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "plant/1",
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:024bd7bc798ccf972ed21256456140526414f04fdc447b190858914e1a689b94",
+            "decision": "sha256:63f790e0a49f89626f016cea33b77ac758bcef79f82f220ec926f11070151f43",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "reject/0",
+              "plant/1",
+              "reject/1",
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d8ef929c10bb5af12abc7-heatreuse": {
+      "form": "sha256:d12cc94067547bd7310675abf902770794411d2019518dda8c7a0c496c6c4ac1",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:9cbc00c6661b733afff5f4d47b39e4e9d68b3d9cff118d0ec776238bab60c2f9",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d9e965aa51021b374f6e1-heatreuse": {
+      "form": "sha256:5742107ae66e28d0b722187d39aba5d56b7ee6edb97e6eca671af36771c28d27",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:12c4ac0f031c2f68e7d137cebaf7eb18403ac8d06751b4e459fe891adc1af52f",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:1ceb12280470ca4956a372f45aeeb7d6e24c5ac64716b641a303281a88600fb9",
+            "exposed": [
+              "skip_added_load",
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "da5c529d0fa2851c36d49-heatreuse": {
+      "form": "sha256:075d3231030ba4729aaf9920e7fa9f89b27339f8daaf5e53cd0eabad9ced4e9f",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d71b2528844684af792f6ce52de88edc8693a892d72d8d3a60bca71363918ca4",
+            "decision": "sha256:b5209d5fe9e154a0e7ef7027924bf0b98c8a4eb31ea0b6b9ef5d9b586dd66df2",
+            "exposed": [
+              "skip_plant",
+              "only_service"
+            ],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "plant/1"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "db4d5ab3246a8002e49b5-heatreuse": {
+      "form": "sha256:2fc507d13e3a594532128f2604a57124fe694af7820d0b9a530c988ec06304fc",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d71b2528844684af792f6ce52de88edc8693a892d72d8d3a60bca71363918ca4",
+            "decision": "sha256:da587c8d185d1e5873a62a4599ab1dbfbacc34090a4ab0471d1b6e1fe09de3f8",
+            "exposed": [
+              "skip_plant",
+              "only_service"
+            ],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "plant/1"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:15f84520364d1840e1461a0ecd6827d7abac2e5ac9311849151a9c2b81827bb3",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "pass",
+            "valid": true,
+            "value": 425168,
+            "why": []
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "dbee0426a34ba812cb51d-heatreuse": {
+      "form": "sha256:75e44562568888bb4361983795dd77b695e585c21527e62d4a904fe0f7f1f1cb",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d71b2528844684af792f6ce52de88edc8693a892d72d8d3a60bca71363918ca4",
+            "decision": "sha256:297474856073bb082cfa35633cff0df178d7772836041296bbb385635d547a9c",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "plant/1",
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:024bd7bc798ccf972ed21256456140526414f04fdc447b190858914e1a689b94",
+            "decision": "sha256:3bf810b2859951503118e3689a21a91e07a51298ec3667ae9740e91d30a0caa3",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "reject/0",
+              "connection/0",
+              "plant/1",
+              "reject/1",
+              "connection/1",
+              "added_load"
+            ]
+          },
+          {
+            "candidate": "sha256:024bd7bc798ccf972ed21256456140526414f04fdc447b190858914e1a689b94",
+            "decision": "sha256:3bf810b2859951503118e3689a21a91e07a51298ec3667ae9740e91d30a0caa3",
+            "exposed": [
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "reject/0",
+              "connection/0",
+              "plant/1",
+              "reject/1",
+              "connection/1",
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "dcac5589e7b82ff965d69-heatreuse": {
+      "form": "sha256:b9320f28307e12f0c5f0da0e3261f3a7e6a89ce719acce32093fe7120125283e",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:cedb0fdabe471ad5b0a7c8d60309769d9f6a846134a0cee5f2c8159364181e1b",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:ed40816636803cbd453f97fdb1e908685c945b91a6bef584ea9c8219405cf934",
+            "exposed": [
+              "skip_added_load",
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "dd2fcae1bff9d45e694a9-heatreuse": {
+      "form": "sha256:d10b82af8b3296d311850540db71ecf5ce1e924c208c5be64da2761edca3a655",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "dd8fdbc1c166e3ed391e3-heatreuse": {
+      "form": "sha256:bc001a6f17dd47f69b61038b4f76a3d477f4ab2c8800bc2565a26975ac32db22",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:ceed2f6a678546ffb125f5c82cb9daaf456abf2f988434bd069aa439a3d79a76",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:5e26f8a31eaebc9bd69bf2a28d120abe8788573dbd459152716aa21ca550ef68",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "pass",
+            "valid": true,
+            "value": 426368,
+            "why": []
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "deb9f937af2a805a728aa-heatreuse": {
+      "form": "sha256:eeba2c921be81c03059067a6df2980e39c8bf08a11b26f7faa62437e5940edfc",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d71b2528844684af792f6ce52de88edc8693a892d72d8d3a60bca71363918ca4",
+            "decision": "sha256:e26591abd2ebffcb3550e75a8caf8dbe20cffe5ef00af815d5862f770254b6ad",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "plant/1",
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:fe2134031fe586e46d0677270a7bb9f4fd35c5ca9c86429b8919d043b8ea96f6",
+            "decision": "sha256:3f4120ddd7ed231c5ea75777d79941bdc5d88e7591946c56b13665e4ef9cd21a",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "plant/0",
+              "source_flow/0",
+              "plant/1",
+              "source_flow/1",
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:0a63f49d5c224f9029e2b48b464f77292177912dbcfe44a8f9f60f21e00b8446",
+            "decision": "sha256:01818fc2e3236c0c6dae70c4dde6b4f7a48df38937419cae85e942f095c7b32b",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "source_flow/0",
+              "source_flow/1",
+              "warm",
+              "hot"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "dfd5761608967eeaf678c-heatreuse": {
+      "form": "sha256:7a12a1941cc48305239ab13199d0f8aaa4a11f0a52686e93643df897fc356876",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:60a943848fbd937872e3dd284533ee8537eaaa1c7ec3473095cc669ccc35890f",
+            "decision": "sha256:6c75ce0e908979f1e5be3abc3cecfec5b7e423c2d02773a7a4827b8bf3073bb2",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "warm",
+              "hot"
+            ]
+          },
+          {
+            "candidate": "sha256:a98421337f341ae19a19da042b57ecac1009ff0f075c7c0fa57ee0d2eddda0de",
+            "decision": "sha256:35a6256811cd9497069a9b35b0ee13c4f793fad3360ef4b518bb1086a212c32f",
+            "exposed": [
+              "skip_added_load",
+              "only_service"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "added_load"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    }
+  },
+  "format": "texsys.responses/1",
+  "input": "sha256:483ada66164b54e26af94fb05d2d1bc8fed4cc305815197c72d86b545291c08c",
+  "methods": {
+    "benchmarks/transfer/response_audit.py": "sha256:4e9849496bf1faf0715e4ca4b154d232e5722dac6896a648fb99afd81ef3a99d",
+    "benchmarks/transfer/verified_runs.py": "sha256:98a2f8ffdbf24838ec6f31b1b6912d66d8e012c6be9865ab5a5abb6ffe5be4d2",
+    "tools/environment_factory/annual/service_study.py": "sha256:588b3d750a0158d0dd9a545e4afda469e21e9e739fae5b105d8f52f00bf70e1a",
+    "tools/environment_factory/crossviews/fixture_faults.py": "sha256:0b1e8ae3fe8a40ed7622a62deb63b4ebd2eed2345a5a38c9da33edb58b8fe474",
+    "tools/environment_factory/finite/choices.py": "sha256:e98662b08696408332bc77cbbf3cf58372452b2ebc10eb064402bd5a8637f2be"
+  }
+}

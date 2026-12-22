@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.12, 0.08, 2.2],
+  "datum_ref": "DATUM-RACK-REAR-PLANE",
+  "parts": [
+    {
+      "id": "Main_Enclosure_Body",
+      "role": "primary-enclosure",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.12, 0.08, 2.02],
+      "color": [0.22, 0.28, 0.36]
+    },
+    {
+      "id": "Termination_Chamber",
+      "role": "electrical-termination",
+      "shape": "box",
+      "origin_m": [0.0064, 0.0064, 2.02],
+      "size_m": [0.1072, 0.0672, 0.18],
+      "color": [0.76, 0.46, 0.16]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Silver-Plated-Contact-Surface",
+      "role": "plating",
+      "thickness_mm": 0.05,
+      "material": "Ag-Plate-Over-Cu",
+      "combustible_class": "A"
+    },
+    {
+      "name": "Insulated-Track-Guard",
+      "role": "finger-safe-cover",
+      "thickness_mm": 2.5,
+      "material": "UL94-V0-Polycarbonate",
+      "combustible_class": "V0"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "orv3-busbar-48v-hpr-terminal-fit",
+      "description": "Mounting datum + fabrication tolerance vs terminal slot compensation",
+      "datum_ref": "DATUM-RACK-REAR-PLANE",
+      "contributors": [
+        {
+          "name": "Enclosure-Fab",
+          "nominal_mm": 0.0,
+          "plus_mm": 1.5,
+          "minus_mm": 1.5,
+          "category": "fabrication"
+        },
+        {
+          "name": "Terminal-Alignment",
+          "nominal_mm": 4.0,
+          "plus_mm": 1.0,
+          "minus_mm": 1.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted mounting & braided copper flex",
+        "plus_mm": 4.0,
+        "minus_mm": 4.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 8.0
+    }
+  ]
+}

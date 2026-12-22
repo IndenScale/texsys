@@ -220,18 +220,26 @@ def _check_altitude_and_ashrae(
 
     shi = _number(st.get("shi"), f"{sid}.shi")
     rhi = _number(st.get("rhi"), f"{sid}.rhi")
-    max_shi_raw = _number(st.get("max_shi"), f"{sid}.max_shi")
-    max_shi = 0.2 if max_shi_raw is None else max_shi_raw
+    max_shi = _number(st.get("max_shi"), f"{sid}.max_shi")
     unc_raw = _number(st.get("inlet_uncertainty_c"), f"{sid}.inlet_uncertainty_c")
     inlet_unc_c = 0.0 if unc_raw is None else unc_raw
-    cfd_attached = bool(st.get("cfd_surface_field_attached", False))
-    if shi is not None and shi > max_shi + 1e-9:
+    if shi is None or max_shi is None:
+      _add_unresolved(unresolved, "missing-recirculation-basis", sid,
+                      f"{sid}: SHI and its limit are both required to assess rack air recirculation.",
+                      fields=[key for key in ("shi", "max_shi") if st.get(key) is None])
+    elif max_shi > 1:
+      _add_unresolved(unresolved, "invalid-shi-limit", sid, f"{sid}: max_shi must be a fraction in [0,1].")
+    elif shi > max_shi + 1e-9:
       _add_violation(violations, "TRC-RECIRC-ROM-001", sid, f"{sid}: rack SHI {shi:.3f} > limit {max_shi:.3f}.")
-    if inlet_c is not None and (inlet_c + plume_rise_c) <= eff_allow_max_exact and (inlet_c + plume_rise_c + inlet_unc_c) > eff_allow_max_exact:
-      if not cfd_attached:
+    # A flag or a solver name carries no field, convergence, or project binding.
+    if inlet_c is not None and cls_lim["allow_min_c"] <= inlet_c + plume_rise_c <= eff_allow_max_exact:
+      margin = min(eff_allow_max_exact - inlet_c - plume_rise_c, inlet_c + plume_rise_c - cls_lim["allow_min_c"])
+      if unc_raw is None:
+        _add_unresolved(unresolved, "missing-inlet-uncertainty", sid, f"{sid}: no inlet error band.")
+      elif margin <= inlet_unc_c:
         _add_unresolved(
           unresolved, "cfd-evidence-required-on-margin-boundary", sid,
-          f"{sid}: inlet margin straddles altitude-derated ceiling within uncertainty +/-{inlet_unc_c:.1f}C; attach CFD surface-field.",
+          f"{sid}: inlet error band +/-{inlet_unc_c:.1f}C touches a limit. Verify a project-bound CFD field.",
         )
 
     reports[sid] = {

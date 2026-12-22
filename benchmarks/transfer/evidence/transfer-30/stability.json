@@ -1,0 +1,1441 @@
+{
+  "correspondence": {
+    "stage/dev/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+      "added": 0,
+      "removed": 0,
+      "shared": 30
+    },
+    "stage/dev/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+      "added": 0,
+      "removed": 0,
+      "shared": 4
+    },
+    "stage/first/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+      "added": 0,
+      "removed": 0,
+      "shared": 7
+    },
+    "stage/first/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+      "added": 0,
+      "removed": 0,
+      "shared": 2
+    },
+    "stage/second/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+      "added": 3,
+      "removed": 0,
+      "shared": 4
+    },
+    "stage/second/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+      "added": 3,
+      "removed": 0,
+      "shared": 1
+    }
+  },
+  "fixed": {
+    "modes": {
+      "contract": {
+        "attestation": "sha256:81af9a1c1c6367e5386fcc295165b028ddb59c4142062a467e39a7ab3d25ece7",
+        "local": 1438,
+        "retained": 1438
+      },
+      "form": {
+        "attestation": "sha256:87840bec2fded89ebeee65f47a4851d90c5ec94408888e9ed4e2d6126fc1f412",
+        "local": 1355,
+        "retained": 1204
+      },
+      "visible": {
+        "attestation": "sha256:004133d45210b12466f58e5dabdd23617fde906fd0d523e6340c761db4a1c5b7",
+        "local": 1379,
+        "retained": 1249
+      }
+    },
+    "stage": {
+      "cable/dev/sha256:314ef78b12b912ef294b876e6ae842b6aa7a8547412cd9ac72ed8b11f22467c6": {
+        "contracts": 31,
+        "forms": 10,
+        "members": 31,
+        "new_forms": 10,
+        "new_views": 10,
+        "observations": 10,
+        "prior": {
+          "new_form": 31
+        }
+      },
+      "cable/first/sha256:314ef78b12b912ef294b876e6ae842b6aa7a8547412cd9ac72ed8b11f22467c6": {
+        "contracts": 1,
+        "forms": 1,
+        "members": 1,
+        "new_forms": 1,
+        "new_views": 1,
+        "observations": 1,
+        "prior": {
+          "new_form": 1
+        }
+      },
+      "heat/dev/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "contracts": 92,
+        "forms": 82,
+        "members": 92,
+        "new_forms": 82,
+        "new_views": 92,
+        "observations": 92,
+        "prior": {
+          "new_form": 92
+        }
+      },
+      "heat/first/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "contracts": 21,
+        "forms": 21,
+        "members": 21,
+        "new_forms": 18,
+        "new_views": 21,
+        "observations": 21,
+        "prior": {
+          "known_form": 3,
+          "new_form": 18
+        }
+      },
+      "heat/second/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "contracts": 37,
+        "forms": 37,
+        "members": 37,
+        "new_forms": 32,
+        "new_views": 37,
+        "observations": 37,
+        "prior": {
+          "known_form": 5,
+          "new_form": 32
+        }
+      },
+      "layouts/dev/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 898,
+        "forms": 765,
+        "members": 898,
+        "new_forms": 765,
+        "new_views": 770,
+        "observations": 770,
+        "prior": {
+          "new_form": 898
+        }
+      },
+      "layouts/first/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 58,
+        "forms": 56,
+        "members": 58,
+        "new_forms": 47,
+        "new_views": 47,
+        "observations": 56,
+        "prior": {
+          "identical": 10,
+          "new_form": 48
+        }
+      },
+      "layouts/second/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 50,
+        "forms": 47,
+        "members": 50,
+        "new_forms": 37,
+        "new_views": 37,
+        "observations": 47,
+        "prior": {
+          "identical": 11,
+          "new_form": 39
+        }
+      },
+      "power/archived/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "contracts": 28,
+        "forms": 26,
+        "members": 28,
+        "new_forms": 25,
+        "new_views": 28,
+        "observations": 28,
+        "prior": {
+          "known_form": 2,
+          "new_form": 26
+        }
+      },
+      "power/dev/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "contracts": 2,
+        "forms": 2,
+        "members": 2,
+        "new_forms": 2,
+        "new_views": 2,
+        "observations": 2,
+        "prior": {
+          "new_form": 2
+        }
+      },
+      "power/first/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "contracts": 84,
+        "forms": 78,
+        "members": 84,
+        "new_forms": 78,
+        "new_views": 80,
+        "observations": 80,
+        "prior": {
+          "new_form": 84
+        }
+      },
+      "power/second/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "contracts": 65,
+        "forms": 64,
+        "members": 65,
+        "new_forms": 60,
+        "new_views": 65,
+        "observations": 65,
+        "prior": {
+          "known_form": 4,
+          "new_form": 61
+        }
+      },
+      "repaired/dev/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "contracts": 45,
+        "forms": 30,
+        "members": 45,
+        "new_forms": 30,
+        "new_views": 37,
+        "observations": 37,
+        "prior": {
+          "new_form": 45
+        }
+      },
+      "repaired/dev/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 5,
+        "forms": 4,
+        "members": 5,
+        "new_forms": 2,
+        "new_views": 4,
+        "observations": 4,
+        "prior": {
+          "known_form": 3,
+          "new_form": 2
+        }
+      },
+      "repaired/first/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "contracts": 8,
+        "forms": 7,
+        "members": 8,
+        "new_forms": 4,
+        "new_views": 5,
+        "observations": 7,
+        "prior": {
+          "identical": 3,
+          "known_form": 1,
+          "new_form": 4
+        }
+      },
+      "repaired/first/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 2,
+        "forms": 2,
+        "members": 2,
+        "new_forms": 1,
+        "new_views": 2,
+        "observations": 2,
+        "prior": {
+          "known_form": 1,
+          "new_form": 1
+        }
+      },
+      "repaired/second/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "contracts": 7,
+        "forms": 7,
+        "members": 7,
+        "new_forms": 7,
+        "new_views": 7,
+        "observations": 7,
+        "prior": {
+          "new_form": 7
+        }
+      },
+      "repaired/second/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 4,
+        "forms": 4,
+        "members": 4,
+        "new_forms": 3,
+        "new_views": 4,
+        "observations": 4,
+        "prior": {
+          "known_form": 1,
+          "new_form": 3
+        }
+      }
+    },
+    "totals": {
+      "contracts": 1438,
+      "forms": 1204,
+      "members": 1438,
+      "observations": 1249
+    }
+  },
+  "format": "texsys.dispatch.coverage/1",
+  "initial": {
+    "modes": {
+      "contract": {
+        "attestation": "sha256:3b57b27fce1c0c718b914138e04d20e6401e2e9a330208561e5fccfc58afcd43",
+        "local": 1432,
+        "retained": 1432
+      },
+      "form": {
+        "attestation": "sha256:a36f504ad638f7fd6e53b23bbcdb82a514fa3428b265c0367075052d8fe6c798",
+        "local": 1349,
+        "retained": 1198
+      },
+      "visible": {
+        "attestation": "sha256:727772aff5daba3d1bd21b2fec195f83ed0f66a851bebb2cedaddbac936ddeb3",
+        "local": 1373,
+        "retained": 1243
+      }
+    },
+    "stage": {
+      "cable/dev/sha256:314ef78b12b912ef294b876e6ae842b6aa7a8547412cd9ac72ed8b11f22467c6": {
+        "contracts": 31,
+        "forms": 10,
+        "members": 31,
+        "new_forms": 10,
+        "new_views": 10,
+        "observations": 10,
+        "prior": {
+          "new_form": 31
+        }
+      },
+      "cable/first/sha256:314ef78b12b912ef294b876e6ae842b6aa7a8547412cd9ac72ed8b11f22467c6": {
+        "contracts": 1,
+        "forms": 1,
+        "members": 1,
+        "new_forms": 1,
+        "new_views": 1,
+        "observations": 1,
+        "prior": {
+          "new_form": 1
+        }
+      },
+      "heat/dev/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "contracts": 92,
+        "forms": 82,
+        "members": 92,
+        "new_forms": 82,
+        "new_views": 92,
+        "observations": 92,
+        "prior": {
+          "new_form": 92
+        }
+      },
+      "heat/first/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "contracts": 21,
+        "forms": 21,
+        "members": 21,
+        "new_forms": 18,
+        "new_views": 21,
+        "observations": 21,
+        "prior": {
+          "known_form": 3,
+          "new_form": 18
+        }
+      },
+      "heat/second/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "contracts": 37,
+        "forms": 37,
+        "members": 37,
+        "new_forms": 32,
+        "new_views": 37,
+        "observations": 37,
+        "prior": {
+          "known_form": 5,
+          "new_form": 32
+        }
+      },
+      "layouts/dev/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 898,
+        "forms": 765,
+        "members": 898,
+        "new_forms": 765,
+        "new_views": 770,
+        "observations": 770,
+        "prior": {
+          "new_form": 898
+        }
+      },
+      "layouts/first/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 58,
+        "forms": 56,
+        "members": 58,
+        "new_forms": 47,
+        "new_views": 47,
+        "observations": 56,
+        "prior": {
+          "identical": 10,
+          "new_form": 48
+        }
+      },
+      "layouts/second/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 50,
+        "forms": 47,
+        "members": 50,
+        "new_forms": 37,
+        "new_views": 37,
+        "observations": 47,
+        "prior": {
+          "identical": 11,
+          "new_form": 39
+        }
+      },
+      "native/dev/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "contracts": 45,
+        "forms": 30,
+        "members": 45,
+        "new_forms": 30,
+        "new_views": 37,
+        "observations": 37,
+        "prior": {
+          "new_form": 45
+        }
+      },
+      "native/dev/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 5,
+        "forms": 4,
+        "members": 5,
+        "new_forms": 2,
+        "new_views": 4,
+        "observations": 4,
+        "prior": {
+          "known_form": 3,
+          "new_form": 2
+        }
+      },
+      "native/first/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "contracts": 8,
+        "forms": 7,
+        "members": 8,
+        "new_forms": 4,
+        "new_views": 5,
+        "observations": 7,
+        "prior": {
+          "identical": 3,
+          "known_form": 1,
+          "new_form": 4
+        }
+      },
+      "native/first/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 2,
+        "forms": 2,
+        "members": 2,
+        "new_forms": 1,
+        "new_views": 2,
+        "observations": 2,
+        "prior": {
+          "known_form": 1,
+          "new_form": 1
+        }
+      },
+      "native/second/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "contracts": 4,
+        "forms": 4,
+        "members": 4,
+        "new_forms": 4,
+        "new_views": 4,
+        "observations": 4,
+        "prior": {
+          "new_form": 4
+        }
+      },
+      "native/second/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "contracts": 1,
+        "forms": 1,
+        "members": 1,
+        "new_forms": 0,
+        "new_views": 1,
+        "observations": 1,
+        "prior": {
+          "known_form": 1
+        }
+      },
+      "power/archived/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "contracts": 28,
+        "forms": 26,
+        "members": 28,
+        "new_forms": 25,
+        "new_views": 28,
+        "observations": 28,
+        "prior": {
+          "known_form": 2,
+          "new_form": 26
+        }
+      },
+      "power/dev/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "contracts": 2,
+        "forms": 2,
+        "members": 2,
+        "new_forms": 2,
+        "new_views": 2,
+        "observations": 2,
+        "prior": {
+          "new_form": 2
+        }
+      },
+      "power/first/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "contracts": 84,
+        "forms": 78,
+        "members": 84,
+        "new_forms": 78,
+        "new_views": 80,
+        "observations": 80,
+        "prior": {
+          "new_form": 84
+        }
+      },
+      "power/second/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "contracts": 65,
+        "forms": 64,
+        "members": 65,
+        "new_forms": 60,
+        "new_views": 65,
+        "observations": 65,
+        "prior": {
+          "known_form": 4,
+          "new_form": 61
+        }
+      }
+    },
+    "totals": {
+      "contracts": 1432,
+      "forms": 1198,
+      "members": 1432,
+      "observations": 1243
+    }
+  },
+  "policy": "sha256:60b48b4cff1571e0b736b4355a5c182a84b49d9c3259d6357427a62847741085",
+  "replay": {
+    "cable": {
+      "batch/cable/dev/cable": {
+        "changed": {},
+        "contracts": 31,
+        "exposed": 0,
+        "forms": 10,
+        "members": 31,
+        "new_swaps": 0,
+        "observations": 10,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/cable/first/cable": {
+        "changed": {},
+        "contracts": 1,
+        "exposed": 0,
+        "forms": 1,
+        "members": 1,
+        "new_swaps": 0,
+        "observations": 1,
+        "renames": 0,
+        "reverse": 0
+      },
+      "scope/sha256:314ef78b12b912ef294b876e6ae842b6aa7a8547412cd9ac72ed8b11f22467c6": {
+        "changed": {},
+        "contracts": 32,
+        "exposed": 0,
+        "forms": 11,
+        "members": 32,
+        "new_swaps": 0,
+        "observations": 11,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/dev/sha256:314ef78b12b912ef294b876e6ae842b6aa7a8547412cd9ac72ed8b11f22467c6": {
+        "changed": {},
+        "contracts": 31,
+        "exposed": 0,
+        "forms": 10,
+        "members": 31,
+        "new_swaps": 0,
+        "observations": 10,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/first/sha256:314ef78b12b912ef294b876e6ae842b6aa7a8547412cd9ac72ed8b11f22467c6": {
+        "changed": {},
+        "contracts": 1,
+        "exposed": 0,
+        "forms": 1,
+        "members": 1,
+        "new_swaps": 0,
+        "observations": 1,
+        "renames": 0,
+        "reverse": 0
+      }
+    },
+    "heat": {
+      "batch/heat/dev/heat": {
+        "changed": {
+          "sha256:53f79420d5961f7dc8fc2de67eb26dc6c5cee2dd9991cb9be2718c593ec5ec17": "heat/dev/heat/dd75f3fb42a0683f99b3b-heatreuse",
+          "sha256:f0bd75c171d645ad4384cb94fd83b19887742f8a9e8ea8bb9f801d84a75c4c92": "heat/dev/heat/d1e6dbb4ed39cfa72682b-heatreuse"
+        },
+        "contracts": 92,
+        "exposed": 9,
+        "forms": 82,
+        "members": 92,
+        "new_swaps": 0,
+        "observations": 92,
+        "renames": 141,
+        "reverse": 9
+      },
+      "batch/heat/first/heat": {
+        "changed": {},
+        "contracts": 21,
+        "exposed": 0,
+        "forms": 21,
+        "members": 21,
+        "new_swaps": 0,
+        "observations": 21,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/heat/second/heat": {
+        "changed": {},
+        "contracts": 37,
+        "exposed": 0,
+        "forms": 37,
+        "members": 37,
+        "new_swaps": 0,
+        "observations": 37,
+        "renames": 0,
+        "reverse": 0
+      },
+      "scope/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "changed": {
+          "sha256:02e45557dcaee972d567d66717315455fd09a49a2bf3409bcc27a3e45e37b2ef": "heat/second/heat/dfd5bd7302d8d2c48246c-heatreuse",
+          "sha256:0e9b95f944a2d12695deede682d3bcc3e962bda6f20e425d82bd7ecce8af4f8f": "heat/first/heat/d7c038c63ad07f33ab069-heatreuse",
+          "sha256:53f79420d5961f7dc8fc2de67eb26dc6c5cee2dd9991cb9be2718c593ec5ec17": "heat/dev/heat/dd75f3fb42a0683f99b3b-heatreuse",
+          "sha256:962c7ff8774e50bea041daa5260ee0ab6c8fd19b25d1c57bf83ee3ae4046e8d0": "heat/dev/heat/dd9d900418ebe6ddf6a71-heatreuse",
+          "sha256:f0bd75c171d645ad4384cb94fd83b19887742f8a9e8ea8bb9f801d84a75c4c92": "heat/dev/heat/d1e6dbb4ed39cfa72682b-heatreuse"
+        },
+        "contracts": 150,
+        "exposed": 15,
+        "forms": 132,
+        "members": 150,
+        "new_swaps": 0,
+        "observations": 150,
+        "renames": 250,
+        "reverse": 15
+      },
+      "stage/dev/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "changed": {
+          "sha256:53f79420d5961f7dc8fc2de67eb26dc6c5cee2dd9991cb9be2718c593ec5ec17": "heat/dev/heat/dd75f3fb42a0683f99b3b-heatreuse",
+          "sha256:f0bd75c171d645ad4384cb94fd83b19887742f8a9e8ea8bb9f801d84a75c4c92": "heat/dev/heat/d1e6dbb4ed39cfa72682b-heatreuse"
+        },
+        "contracts": 92,
+        "exposed": 9,
+        "forms": 82,
+        "members": 92,
+        "new_swaps": 0,
+        "observations": 92,
+        "renames": 141,
+        "reverse": 9
+      },
+      "stage/first/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "changed": {},
+        "contracts": 21,
+        "exposed": 0,
+        "forms": 21,
+        "members": 21,
+        "new_swaps": 0,
+        "observations": 21,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/second/sha256:3da38b8b2c5fb9edea70d5e25ac2f327855e3f609578fa3f4f7a420ccc6cd266": {
+        "changed": {},
+        "contracts": 37,
+        "exposed": 0,
+        "forms": 37,
+        "members": 37,
+        "new_swaps": 0,
+        "observations": 37,
+        "renames": 0,
+        "reverse": 0
+      }
+    },
+    "layouts": {
+      "batch/layouts/dev/dev-000": {
+        "changed": {},
+        "contracts": 62,
+        "exposed": 0,
+        "forms": 62,
+        "members": 62,
+        "new_swaps": 0,
+        "observations": 62,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-001": {
+        "changed": {
+          "sha256:5d11fb2cf57dcb71e14661374c511f911ba95433578345d8bec022c884a15182": "layouts/dev/dev-001/dce669a6e766ca16127ee-index"
+        },
+        "contracts": 71,
+        "exposed": 1,
+        "forms": 70,
+        "members": 71,
+        "new_swaps": 0,
+        "observations": 71,
+        "renames": 18,
+        "reverse": 1
+      },
+      "batch/layouts/dev/dev-002": {
+        "changed": {},
+        "contracts": 75,
+        "exposed": 1,
+        "forms": 71,
+        "members": 75,
+        "new_swaps": 0,
+        "observations": 73,
+        "renames": 19,
+        "reverse": 1
+      },
+      "batch/layouts/dev/dev-003": {
+        "changed": {},
+        "contracts": 63,
+        "exposed": 0,
+        "forms": 62,
+        "members": 63,
+        "new_swaps": 0,
+        "observations": 62,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-004": {
+        "changed": {},
+        "contracts": 63,
+        "exposed": 0,
+        "forms": 62,
+        "members": 63,
+        "new_swaps": 0,
+        "observations": 62,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-005": {
+        "changed": {},
+        "contracts": 63,
+        "exposed": 0,
+        "forms": 62,
+        "members": 63,
+        "new_swaps": 0,
+        "observations": 62,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-006": {
+        "changed": {},
+        "contracts": 63,
+        "exposed": 0,
+        "forms": 62,
+        "members": 63,
+        "new_swaps": 0,
+        "observations": 62,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-007": {
+        "changed": {},
+        "contracts": 68,
+        "exposed": 0,
+        "forms": 66,
+        "members": 68,
+        "new_swaps": 0,
+        "observations": 66,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-008": {
+        "changed": {},
+        "contracts": 63,
+        "exposed": 0,
+        "forms": 60,
+        "members": 63,
+        "new_swaps": 0,
+        "observations": 60,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-009": {
+        "changed": {},
+        "contracts": 61,
+        "exposed": 0,
+        "forms": 59,
+        "members": 61,
+        "new_swaps": 0,
+        "observations": 59,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-010": {
+        "changed": {},
+        "contracts": 66,
+        "exposed": 0,
+        "forms": 65,
+        "members": 66,
+        "new_swaps": 0,
+        "observations": 65,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-011": {
+        "changed": {},
+        "contracts": 64,
+        "exposed": 0,
+        "forms": 62,
+        "members": 64,
+        "new_swaps": 0,
+        "observations": 62,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-012": {
+        "changed": {},
+        "contracts": 64,
+        "exposed": 0,
+        "forms": 63,
+        "members": 64,
+        "new_swaps": 0,
+        "observations": 63,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/dev/dev-013": {
+        "changed": {},
+        "contracts": 52,
+        "exposed": 0,
+        "forms": 50,
+        "members": 52,
+        "new_swaps": 0,
+        "observations": 50,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/first/first-000": {
+        "changed": {},
+        "contracts": 57,
+        "exposed": 0,
+        "forms": 55,
+        "members": 57,
+        "new_swaps": 0,
+        "observations": 55,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/first/first-001": {
+        "changed": {},
+        "contracts": 1,
+        "exposed": 0,
+        "forms": 1,
+        "members": 1,
+        "new_swaps": 0,
+        "observations": 1,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/layouts/second/second-000": {
+        "changed": {},
+        "contracts": 50,
+        "exposed": 0,
+        "forms": 47,
+        "members": 50,
+        "new_swaps": 0,
+        "observations": 47,
+        "renames": 0,
+        "reverse": 0
+      },
+      "scope/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {
+          "sha256:21a5ac401a6510bb25a152a9b2a4de55b102698d11e6773019adb675d239303a": "layouts/dev/dev-007/d68ede7fd428c217a62c2-index",
+          "sha256:5d11fb2cf57dcb71e14661374c511f911ba95433578345d8bec022c884a15182": "layouts/dev/dev-002/d4184b94d58c4ada647f0-index",
+          "sha256:dc66e6d6734192de33a2015794331f5b4d55119cdd1c916cdb44d39e5967c9f7": "layouts/dev/dev-006/d95141c48df71dbc2b1c0-index"
+        },
+        "contracts": 1006,
+        "exposed": 4,
+        "forms": 849,
+        "members": 1006,
+        "new_swaps": 0,
+        "observations": 854,
+        "renames": 60,
+        "reverse": 4
+      },
+      "stage/dev/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {
+          "sha256:21a5ac401a6510bb25a152a9b2a4de55b102698d11e6773019adb675d239303a": "layouts/dev/dev-007/d68ede7fd428c217a62c2-index",
+          "sha256:5d11fb2cf57dcb71e14661374c511f911ba95433578345d8bec022c884a15182": "layouts/dev/dev-002/d4184b94d58c4ada647f0-index",
+          "sha256:dc66e6d6734192de33a2015794331f5b4d55119cdd1c916cdb44d39e5967c9f7": "layouts/dev/dev-006/d95141c48df71dbc2b1c0-index"
+        },
+        "contracts": 898,
+        "exposed": 4,
+        "forms": 765,
+        "members": 898,
+        "new_swaps": 0,
+        "observations": 770,
+        "renames": 60,
+        "reverse": 4
+      },
+      "stage/first/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 58,
+        "exposed": 0,
+        "forms": 56,
+        "members": 58,
+        "new_swaps": 0,
+        "observations": 56,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/second/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 50,
+        "exposed": 0,
+        "forms": 47,
+        "members": 50,
+        "new_swaps": 0,
+        "observations": 47,
+        "renames": 0,
+        "reverse": 0
+      }
+    },
+    "native": {
+      "batch/native/dev/fixture": {
+        "changed": {},
+        "contracts": 5,
+        "exposed": 0,
+        "forms": 4,
+        "members": 5,
+        "new_swaps": 0,
+        "observations": 4,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/native/dev/wiring": {
+        "changed": {
+          "sha256:a3ea18482c2d98a6140ae15b15310ac0ff4059271504a588f8d8ae671c956bce": "native/dev/wiring/d4027001f75844f2df809-multiscan",
+          "sha256:add5ea4052ab24d121374eb2971dd5dc68115d13ade155f5e4dff53d3fd83372": "native/dev/wiring/df30889417401fb768cfd-multiscan",
+          "sha256:dd275edca6fa461d126eb0bd52770b36bef231d5c9f66135bec086db7a3aff72": "native/dev/wiring/df2b6cee9b7dcba48b5ae-multiscan"
+        },
+        "contracts": 45,
+        "exposed": 7,
+        "forms": 30,
+        "members": 45,
+        "new_swaps": 0,
+        "observations": 37,
+        "renames": 107,
+        "reverse": 7
+      },
+      "batch/native/first/fixture": {
+        "changed": {},
+        "contracts": 2,
+        "exposed": 0,
+        "forms": 2,
+        "members": 2,
+        "new_swaps": 0,
+        "observations": 2,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/native/first/wiring": {
+        "changed": {},
+        "contracts": 8,
+        "exposed": 0,
+        "forms": 7,
+        "members": 8,
+        "new_swaps": 0,
+        "observations": 7,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/native/second/fixture": {
+        "changed": {},
+        "contracts": 1,
+        "exposed": 0,
+        "forms": 1,
+        "members": 1,
+        "new_swaps": 0,
+        "observations": 1,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/native/second/wiring": {
+        "changed": {},
+        "contracts": 4,
+        "exposed": 0,
+        "forms": 4,
+        "members": 4,
+        "new_swaps": 0,
+        "observations": 4,
+        "renames": 0,
+        "reverse": 0
+      },
+      "scope/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "changed": {
+          "sha256:a3ea18482c2d98a6140ae15b15310ac0ff4059271504a588f8d8ae671c956bce": "native/dev/wiring/d4027001f75844f2df809-multiscan",
+          "sha256:add5ea4052ab24d121374eb2971dd5dc68115d13ade155f5e4dff53d3fd83372": "native/dev/wiring/df30889417401fb768cfd-multiscan",
+          "sha256:dd275edca6fa461d126eb0bd52770b36bef231d5c9f66135bec086db7a3aff72": "native/dev/wiring/df2b6cee9b7dcba48b5ae-multiscan"
+        },
+        "contracts": 57,
+        "exposed": 8,
+        "forms": 38,
+        "members": 57,
+        "new_swaps": 0,
+        "observations": 46,
+        "renames": 122,
+        "reverse": 8
+      },
+      "scope/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 8,
+        "exposed": 0,
+        "forms": 7,
+        "members": 8,
+        "new_swaps": 0,
+        "observations": 7,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/dev/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "changed": {
+          "sha256:a3ea18482c2d98a6140ae15b15310ac0ff4059271504a588f8d8ae671c956bce": "native/dev/wiring/d4027001f75844f2df809-multiscan",
+          "sha256:add5ea4052ab24d121374eb2971dd5dc68115d13ade155f5e4dff53d3fd83372": "native/dev/wiring/df30889417401fb768cfd-multiscan",
+          "sha256:dd275edca6fa461d126eb0bd52770b36bef231d5c9f66135bec086db7a3aff72": "native/dev/wiring/df2b6cee9b7dcba48b5ae-multiscan"
+        },
+        "contracts": 45,
+        "exposed": 7,
+        "forms": 30,
+        "members": 45,
+        "new_swaps": 0,
+        "observations": 37,
+        "renames": 107,
+        "reverse": 7
+      },
+      "stage/dev/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 5,
+        "exposed": 0,
+        "forms": 4,
+        "members": 5,
+        "new_swaps": 0,
+        "observations": 4,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/first/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "changed": {},
+        "contracts": 8,
+        "exposed": 0,
+        "forms": 7,
+        "members": 8,
+        "new_swaps": 0,
+        "observations": 7,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/first/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 2,
+        "exposed": 0,
+        "forms": 2,
+        "members": 2,
+        "new_swaps": 0,
+        "observations": 2,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/second/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "changed": {},
+        "contracts": 4,
+        "exposed": 0,
+        "forms": 4,
+        "members": 4,
+        "new_swaps": 0,
+        "observations": 4,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/second/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 1,
+        "exposed": 0,
+        "forms": 1,
+        "members": 1,
+        "new_swaps": 0,
+        "observations": 1,
+        "renames": 0,
+        "reverse": 0
+      }
+    },
+    "power": {
+      "batch/power/archived/i10": {
+        "changed": {
+          "sha256:1b34122ccc807e873498f7d8d54ee846c45a86c352da9e27dadd2f8d551a8748": "power/archived/i10/db04294c58fdca8eb1baa-power",
+          "sha256:aafb3605f7184457624339d9bde2fb53dbcdc6e5bd6d55edd4091b28fd80d9c6": "power/archived/i10/dfb21efaaad69c02d53a1-power"
+        },
+        "contracts": 12,
+        "exposed": 2,
+        "forms": 10,
+        "members": 12,
+        "new_swaps": 0,
+        "observations": 12,
+        "renames": 34,
+        "reverse": 2
+      },
+      "batch/power/archived/i11": {
+        "changed": {},
+        "contracts": 16,
+        "exposed": 0,
+        "forms": 16,
+        "members": 16,
+        "new_swaps": 0,
+        "observations": 16,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/power/dev/i51": {
+        "changed": {},
+        "contracts": 2,
+        "exposed": 0,
+        "forms": 2,
+        "members": 2,
+        "new_swaps": 0,
+        "observations": 2,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/power/first/i30": {
+        "changed": {},
+        "contracts": 42,
+        "exposed": 0,
+        "forms": 40,
+        "members": 42,
+        "new_swaps": 0,
+        "observations": 40,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/power/first/i31": {
+        "changed": {
+          "sha256:eda4ab17f64c3f2cf5690c286e86372fd38df35f5aed667fcfe035ce9d09d366": "power/first/i31/d8d02cf057e3c6754a566-power"
+        },
+        "contracts": 37,
+        "exposed": 1,
+        "forms": 34,
+        "members": 37,
+        "new_swaps": 0,
+        "observations": 35,
+        "renames": 17,
+        "reverse": 1
+      },
+      "batch/power/first/i41": {
+        "changed": {},
+        "contracts": 3,
+        "exposed": 0,
+        "forms": 3,
+        "members": 3,
+        "new_swaps": 0,
+        "observations": 3,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/power/first/i50": {
+        "changed": {},
+        "contracts": 1,
+        "exposed": 0,
+        "forms": 1,
+        "members": 1,
+        "new_swaps": 0,
+        "observations": 1,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/power/first/t50": {
+        "changed": {},
+        "contracts": 1,
+        "exposed": 0,
+        "forms": 1,
+        "members": 1,
+        "new_swaps": 0,
+        "observations": 1,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/power/second/i20": {
+        "changed": {},
+        "contracts": 16,
+        "exposed": 0,
+        "forms": 16,
+        "members": 16,
+        "new_swaps": 0,
+        "observations": 16,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/power/second/i21": {
+        "changed": {},
+        "contracts": 32,
+        "exposed": 0,
+        "forms": 32,
+        "members": 32,
+        "new_swaps": 0,
+        "observations": 32,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/power/second/i40": {
+        "changed": {},
+        "contracts": 17,
+        "exposed": 1,
+        "forms": 16,
+        "members": 17,
+        "new_swaps": 0,
+        "observations": 17,
+        "renames": 16,
+        "reverse": 1
+      },
+      "scope/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "changed": {
+          "sha256:1b34122ccc807e873498f7d8d54ee846c45a86c352da9e27dadd2f8d551a8748": "power/archived/i10/db04294c58fdca8eb1baa-power",
+          "sha256:5bb6f030a969045d1c14d83ee02f63ffadcba118fa769ecba477b19fafc78226": "power/second/i21/db905c1ee5b92bf3e8860-power",
+          "sha256:eda4ab17f64c3f2cf5690c286e86372fd38df35f5aed667fcfe035ce9d09d366": "power/first/i31/d8d02cf057e3c6754a566-power"
+        },
+        "contracts": 179,
+        "exposed": 8,
+        "forms": 165,
+        "members": 179,
+        "new_swaps": 0,
+        "observations": 175,
+        "renames": 130,
+        "reverse": 8
+      },
+      "stage/archived/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "changed": {
+          "sha256:1b34122ccc807e873498f7d8d54ee846c45a86c352da9e27dadd2f8d551a8748": "power/archived/i10/db04294c58fdca8eb1baa-power",
+          "sha256:aafb3605f7184457624339d9bde2fb53dbcdc6e5bd6d55edd4091b28fd80d9c6": "power/archived/i10/dfb21efaaad69c02d53a1-power"
+        },
+        "contracts": 28,
+        "exposed": 2,
+        "forms": 26,
+        "members": 28,
+        "new_swaps": 0,
+        "observations": 28,
+        "renames": 34,
+        "reverse": 2
+      },
+      "stage/dev/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "changed": {},
+        "contracts": 2,
+        "exposed": 0,
+        "forms": 2,
+        "members": 2,
+        "new_swaps": 0,
+        "observations": 2,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/first/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "changed": {
+          "sha256:eda4ab17f64c3f2cf5690c286e86372fd38df35f5aed667fcfe035ce9d09d366": "power/first/i31/d8d02cf057e3c6754a566-power"
+        },
+        "contracts": 84,
+        "exposed": 1,
+        "forms": 78,
+        "members": 84,
+        "new_swaps": 0,
+        "observations": 80,
+        "renames": 23,
+        "reverse": 1
+      },
+      "stage/second/sha256:9b86557bad2613b46043ac0a878e6038765f2c2983307f9f16dd7c2bc32bc240": {
+        "changed": {},
+        "contracts": 65,
+        "exposed": 1,
+        "forms": 64,
+        "members": 65,
+        "new_swaps": 0,
+        "observations": 65,
+        "renames": 16,
+        "reverse": 1
+      }
+    },
+    "repaired": {
+      "batch/repaired/dev/fixture": {
+        "changed": {},
+        "contracts": 5,
+        "exposed": 0,
+        "forms": 4,
+        "members": 5,
+        "new_swaps": 0,
+        "observations": 4,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/repaired/dev/wiring": {
+        "changed": {
+          "sha256:3b515d72117bbdab8dacf9219127c35dd1c3aef72185069565b2992d1decfac8": "repaired/dev/wiring/de15f0f8a6f522b82e97f-multiscan",
+          "sha256:449864f89c5fc26c2ad744febf406eb4507d3f7c6ae686dd71edda996c510d4a": "repaired/dev/wiring/ddb6be5ad8275b9b02fba-multiscan",
+          "sha256:a3ea18482c2d98a6140ae15b15310ac0ff4059271504a588f8d8ae671c956bce": "repaired/dev/wiring/dca897228bdbe3d1e7b31-multiscan",
+          "sha256:add5ea4052ab24d121374eb2971dd5dc68115d13ade155f5e4dff53d3fd83372": "repaired/dev/wiring/d9aab86d162c887ebb37c-multiscan",
+          "sha256:dd275edca6fa461d126eb0bd52770b36bef231d5c9f66135bec086db7a3aff72": "repaired/dev/wiring/deafad22da572d74165fa-multiscan"
+        },
+        "contracts": 45,
+        "exposed": 7,
+        "forms": 30,
+        "members": 45,
+        "new_swaps": 0,
+        "observations": 37,
+        "renames": 109,
+        "reverse": 6
+      },
+      "batch/repaired/first/fixture": {
+        "changed": {},
+        "contracts": 2,
+        "exposed": 0,
+        "forms": 2,
+        "members": 2,
+        "new_swaps": 0,
+        "observations": 2,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/repaired/first/wiring": {
+        "changed": {},
+        "contracts": 8,
+        "exposed": 0,
+        "forms": 7,
+        "members": 8,
+        "new_swaps": 0,
+        "observations": 7,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/repaired/second/fixture": {
+        "changed": {},
+        "contracts": 4,
+        "exposed": 0,
+        "forms": 4,
+        "members": 4,
+        "new_swaps": 0,
+        "observations": 4,
+        "renames": 0,
+        "reverse": 0
+      },
+      "batch/repaired/second/wiring": {
+        "changed": {},
+        "contracts": 7,
+        "exposed": 0,
+        "forms": 7,
+        "members": 7,
+        "new_swaps": 0,
+        "observations": 7,
+        "renames": 0,
+        "reverse": 0
+      },
+      "scope/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "changed": {
+          "sha256:3b515d72117bbdab8dacf9219127c35dd1c3aef72185069565b2992d1decfac8": "repaired/dev/wiring/de15f0f8a6f522b82e97f-multiscan",
+          "sha256:449864f89c5fc26c2ad744febf406eb4507d3f7c6ae686dd71edda996c510d4a": "repaired/dev/wiring/ddb6be5ad8275b9b02fba-multiscan",
+          "sha256:941c74b43142d0b0575ca767e7a09fa4a15181a8c850aa41d38f5f373152c358": "repaired/first/wiring/df5e155d830c5ecff4506-multiscan",
+          "sha256:a3ea18482c2d98a6140ae15b15310ac0ff4059271504a588f8d8ae671c956bce": "repaired/dev/wiring/dca897228bdbe3d1e7b31-multiscan",
+          "sha256:add5ea4052ab24d121374eb2971dd5dc68115d13ade155f5e4dff53d3fd83372": "repaired/dev/wiring/d9aab86d162c887ebb37c-multiscan",
+          "sha256:dd275edca6fa461d126eb0bd52770b36bef231d5c9f66135bec086db7a3aff72": "repaired/dev/wiring/deafad22da572d74165fa-multiscan"
+        },
+        "contracts": 60,
+        "exposed": 8,
+        "forms": 41,
+        "members": 60,
+        "new_swaps": 0,
+        "observations": 49,
+        "renames": 116,
+        "reverse": 6
+      },
+      "scope/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 11,
+        "exposed": 0,
+        "forms": 10,
+        "members": 11,
+        "new_swaps": 0,
+        "observations": 10,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/dev/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "changed": {
+          "sha256:3b515d72117bbdab8dacf9219127c35dd1c3aef72185069565b2992d1decfac8": "repaired/dev/wiring/de15f0f8a6f522b82e97f-multiscan",
+          "sha256:449864f89c5fc26c2ad744febf406eb4507d3f7c6ae686dd71edda996c510d4a": "repaired/dev/wiring/ddb6be5ad8275b9b02fba-multiscan",
+          "sha256:a3ea18482c2d98a6140ae15b15310ac0ff4059271504a588f8d8ae671c956bce": "repaired/dev/wiring/dca897228bdbe3d1e7b31-multiscan",
+          "sha256:add5ea4052ab24d121374eb2971dd5dc68115d13ade155f5e4dff53d3fd83372": "repaired/dev/wiring/d9aab86d162c887ebb37c-multiscan",
+          "sha256:dd275edca6fa461d126eb0bd52770b36bef231d5c9f66135bec086db7a3aff72": "repaired/dev/wiring/deafad22da572d74165fa-multiscan"
+        },
+        "contracts": 45,
+        "exposed": 7,
+        "forms": 30,
+        "members": 45,
+        "new_swaps": 0,
+        "observations": 37,
+        "renames": 109,
+        "reverse": 6
+      },
+      "stage/dev/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 5,
+        "exposed": 0,
+        "forms": 4,
+        "members": 5,
+        "new_swaps": 0,
+        "observations": 4,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/first/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "changed": {},
+        "contracts": 8,
+        "exposed": 0,
+        "forms": 7,
+        "members": 8,
+        "new_swaps": 0,
+        "observations": 7,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/first/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 2,
+        "exposed": 0,
+        "forms": 2,
+        "members": 2,
+        "new_swaps": 0,
+        "observations": 2,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/second/sha256:3cd9707e87093ee260a41d29e3885e9339b90ddb5e342919c234d4b4cddd5b93": {
+        "changed": {},
+        "contracts": 7,
+        "exposed": 0,
+        "forms": 7,
+        "members": 7,
+        "new_swaps": 0,
+        "observations": 7,
+        "renames": 0,
+        "reverse": 0
+      },
+      "stage/second/sha256:3fc2c59ffd8d4c8e5292fe70532982d25945305459a9b3d30a442578ae38e399": {
+        "changed": {},
+        "contracts": 4,
+        "exposed": 0,
+        "forms": 4,
+        "members": 4,
+        "new_swaps": 0,
+        "observations": 4,
+        "renames": 0,
+        "reverse": 0
+      }
+    }
+  },
+  "tests": {
+    "changed_visible": 35,
+    "conflict": 1198,
+    "same_visible": 111,
+    "withdrawn": 1052
+  }
+}

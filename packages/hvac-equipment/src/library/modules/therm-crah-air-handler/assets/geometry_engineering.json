@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [2.8, 1.05, 2.35],
+  "datum_ref": "DATUM-CRAH-FLOOR-FRAME",
+  "parts": [
+    {
+      "id": "CRAH_Cabinet_And_Coil",
+      "role": "air-handler",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [2.8, 1.05, 2.35],
+      "color": [0.32, 0.56, 0.68]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Acoustic-Thermal-Liner",
+      "role": "insulation",
+      "thickness_mm": 25.0,
+      "material": "MineralWool-Foil",
+      "combustible_class": "A1"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "crah-floor-stand",
+      "description": "CRAH steel stand alignment with raised floor tile grid",
+      "datum_ref": "DATUM-CRAH-FLOOR-FRAME",
+      "contributors": [
+        {
+          "name": "Pedestal-Grid",
+          "nominal_mm": 4.0,
+          "plus_mm": 2.0,
+          "minus_mm": 2.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Adjustable floor stand feet",
+        "plus_mm": 8.0,
+        "minus_mm": 8.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 12.0
+    }
+  ]
+}

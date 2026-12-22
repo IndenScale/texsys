@@ -11,6 +11,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+S2 = ROOT / "examples/aidc-judge-benchmarks/s2-10mw-liquid-superpod"
 DOMAIN_RC_SRC = ROOT / "packages" / "domain-rc" / "src"
 
 from texsys.derivation import DerivationManifest, audit_self_reported_fields  # noqa: E402
@@ -52,10 +53,10 @@ def _load_s2_design() -> dict:
   return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _complete_strict_evidence(design: dict, monkeypatch) -> dict:
+def _complete_strict_evidence(design: dict, monkeypatch, request) -> dict:
   """Supply the locked/attested evidence absent from the historical benchmark."""
-  from texsys.evidence import canonical_digest, file_digest
-  from texsys.derivation import external_solver_value_digest
+  from texsys.evidence import canonical_digest
+  from solver_result_fixture import make_result_writer
   import texsys_domain_rc.derived_pipeline as pipeline
 
   properties = {
@@ -68,15 +69,7 @@ def _complete_strict_evidence(design: dict, monkeypatch) -> dict:
   design["electrical_network"]["branches"][0]["l_h"] = 1e-6
   digest = canonical_digest(design)
 
-  def attestation(field_path: str, value: float, unit: str) -> dict:
-    return {
-      "value": value, "value_digest": external_solver_value_digest(field_path, value, unit),
-      "producer": "openmodelica:transient", "source": "external/bus-impedance.json",
-      "source_path": "src/texsys/derivation.py", "source_digest": file_digest(ROOT / "src/texsys/derivation.py"),
-      "input_digest": digest,
-      "converged": True, "residual": 1e-9, "trust_level": "external-solver-attested",
-    }
-
+  writer = make_result_writer(request, S2)
   bundles = {}
   for bus in design["electrical_network"]["buses"]:
     bid = str(bus["id"])
@@ -85,14 +78,14 @@ def _complete_strict_evidence(design: dict, monkeypatch) -> dict:
       ("branch_inductance_h", 1e-6, "H"),
     ):
       path = f"pi_buses[{bid}].{field}"
-      bundles[path] = attestation(path, value, unit)
+      bundles[path] = writer(value, digest, field_path=path, unit=unit)
   return bundles
 
 
 def test_strict_derived_pipeline_rejects_unproven_historical_defaults():
   compile_and_verify_derived_design, _, _, _, _ = _domain_rc()
   design = _load_s2_design()
-  res = compile_and_verify_derived_design(design, base_dir=ROOT, strict_derived=True)
+  res = compile_and_verify_derived_design(design, base_dir=S2, strict_derived=True)
   assert res["status"] == "fail"
   assert any(item["reason"] == "MISSING-PDK-LOCKED-VALUE" for item in res["unresolved"])
   records = res["derivation_manifest"]["records"]
@@ -103,7 +96,7 @@ def test_strict_derived_pipeline_rejects_unproven_historical_defaults():
 def test_attack_1_tamper_trc_case_temp_or_local_fluid_rejected():
   compile_and_verify_derived_design, _, _, trc_thermal_envelope_study, _ = _domain_rc()
   design = _load_s2_design()
-  res = compile_and_verify_derived_design(design, base_dir=ROOT, strict_derived=True)
+  res = compile_and_verify_derived_design(design, base_dir=S2, strict_derived=True)
   manifest = res["derivation_manifest"]
 
   # Cheating agent alters local_fluid_temp_c downward in TRC payload while keeping real derivation manifest
@@ -114,7 +107,7 @@ def test_attack_1_tamper_trc_case_temp_or_local_fluid_rejected():
       "kind": "silicon",
       "metric_kind": "r_theta_jc",
       "heat_load_w": 1600.0,
-      "local_fluid_temp_c": 18.0,  # forged! derived truth is ~45.0 C
+      "local_fluid_temp_c": 18.0,  # forged without a resolved terminal flow
       "r_jc_k_w": 0.012,
       "r_tim_k_w": 0.005,
       "r_plate_k_w": 0.006,
@@ -132,7 +125,7 @@ def test_attack_1_tamper_trc_case_temp_or_local_fluid_rejected():
 def test_attack_2_forge_wetted_metals_rejected():
   compile_and_verify_derived_design, frc_liquid_cooling_study, _, _, _ = _domain_rc()
   design = _load_s2_design()
-  res = compile_and_verify_derived_design(design, base_dir=ROOT, strict_derived=True)
+  res = compile_and_verify_derived_design(design, base_dir=S2, strict_derived=True)
   manifest = res["derivation_manifest"]
 
   frc_payload = {
@@ -147,7 +140,7 @@ def test_attack_2_forge_wetted_metals_rejected():
       {
         "id": "TCS-LOOP-1",
         "fluid_kind": "pg25_water",
-        "wetted_metals": ["stainless_steel"],  # forged vs derived ["copper", "stainless_steel"]
+        "wetted_metals": ["stainless_steel"],  # forged without a locked material list
         "elastomers": ["epdm"],
         "ph": 8.8,
         "chloride_ppm": 4.0,
@@ -345,31 +338,41 @@ def test_attack_7_and_8_all_six_domains_reject_forged_or_unproven_fields():
   assert any(v["rule"] == "TRUST-SELF-REPORT-001" for v in saf_out["violations"])
 
 
-def test_moc_to_src_coupling_in_strict_derived_pipeline(monkeypatch):
+def test_moc_to_src_coupling_in_strict_derived_pipeline(monkeypatch, request):
   compile_and_verify_derived_design, _, _, _, _ = _domain_rc()
   design = _load_s2_design()
   design["moc_hotswap"] = {
     "concurrency": 1,
     "dripless_uqd": True,
     "tank_precharge_kpa": 185.0,
-    "header_dn_mm": 200,
+    "header_pipe_id": "HDR-N",
+    "private_mode": False,
+    "extract_valve_time_s": 0.22,
+    "insert_valve_time_s": 0.22,
+    "elbow_factor": 2**0.5,
     "support_dynamic_rating_kn": 25.0,
   }
-  evidence = _complete_strict_evidence(design, monkeypatch)
+  evidence = _complete_strict_evidence(design, monkeypatch, request)
   res_pass = compile_and_verify_derived_design(
-    design, base_dir=ROOT, strict_derived=True, external_solver_bundles=evidence,
+    design, base_dir=S2, strict_derived=True, external_solver_bundles=evidence,
   )
-  assert res_pass["status"] == "pass", res_pass["violations"]
-  assert "moc_hotswap" in res_pass["domain_results"]
+  # A reference tray may exercise the coupling, but cannot certify an uncalibrated project.
+  assert res_pass["status"] == "indeterminate" and not res_pass["violations"]
+  assert {u["reason"] for u in res_pass["unresolved"]} == {
+    "uncalibrated-project-hotswap", "missing-terminal-flow", "missing-pump-model", "missing-coolant-chemistry",
+    "missing-site-basis", "unqualified-coupler-mate", "missing-design-temperature-rise", "missing-frc-heat-export",
+  }
+  assert res_pass["domain_results"]["moc_hotswap"]["passed"] is True
+  assert res_pass["domain_results"]["src"]["status"] == "pass"
   assert "src" in res_pass["domain_results"]
   assert "water_hammer_events[TCS-HEADER-MOC-SURGE].moc_peak_surge_kpa" in res_pass["derivation_manifest"]["records"]
 
   # Undersized pipe support rating must fail SRC-FSI-HAMMER-001 driven by real 1D MOC surge
   weak = copy.deepcopy(design)
   weak["moc_hotswap"]["support_dynamic_rating_kn"] = 0.5
-  weak_evidence = _complete_strict_evidence(weak, monkeypatch)
+  weak_evidence = _complete_strict_evidence(weak, monkeypatch, request)
   res_fail = compile_and_verify_derived_design(
-    weak, base_dir=ROOT, strict_derived=True, external_solver_bundles=weak_evidence,
+    weak, base_dir=S2, strict_derived=True, external_solver_bundles=weak_evidence,
   )
   assert res_fail["status"] == "fail"
   assert any(v["rule"] == "SRC-FSI-HAMMER-001" for v in res_fail["violations"])

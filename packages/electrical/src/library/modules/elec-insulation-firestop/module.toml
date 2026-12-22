@@ -1,0 +1,78 @@
+schema_version = 1
+name = "电气绝缘隔板与穿墙防火封堵 (GPO-3 相间绝缘 + EI 3h 阻火模块)"
+version = "0.1.0"
+entry = "elec-insulation-firestop.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵"
+fidelity = "Engineering B-rep parts, insulation/protective layer thicknesses, and tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵"
+fidelity = "L0-L3 electrical/fire/containment simulation contract and ancillaries"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/elec-insulation-firestop_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/elec-insulation-firestop_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵"
+fidelity = "Electrical functional schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵"
+fidelity = "Calibrated electrical envelope, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵"
+fidelity = "Steady-state electrical behavioral contract"
+
+[port_bindings.wall_a]
+geometry = "/Module/Ports/wall_a"
+symbol = "port-wall_a"
+
+[port_bindings.wall_b]
+geometry = "/Module/Ports/wall_b"
+symbol = "port-wall_b"

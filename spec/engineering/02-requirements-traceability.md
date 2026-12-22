@@ -29,11 +29,11 @@
 - 裕量低于 `warn_margin_pct`（不等式约束）时标记 `budget_status = "warning"`，并投影为 Tier 3 诊断警告。
 - **豁免（Waiver）治理**：允许在需求中显式声明 `waiver`（必填 `id`、`reason`、`approved_by`，可选 `expires_at` 与项目内 `alternative_evidence`）。有效豁免仅将 `fail` / `indeterminate` 的有效状态映射为 `waived` 并永久保留 `raw_status`；过期或证据缺失的豁免立即失效并触发诊断错误，绝不掩盖失败。
 
-## 鲜度失效、产物与四态退出码
+## 鲜度失效、产物与退出码
 
 - 由于需求文件位于 `src/` 下，修改任何需求、预算阈值、豁免声明或模型源文件均会改变 `input_digest`。只读 `texsys requirements trace` 检测到构建、工程校核、PEX 或仿真证据已过期时，自动标记 `freshness = "stale"` 并降级为 `indeterminate`，杜绝旧结果背书新需求。
 - `texsys requirements verify` 按去重执行计划仅重跑缺失或过期的验证器，输出确定性追踪报告 `build/reports/requirements-trace.json` 与 `build/reports/requirements-trace.md`，并刷新 Tier 3 双锚定诊断（同步可供 SARIF 2.1.0、LSP 与 MCP 消费）。
-- 所有命令行入口严格遵守四态退出码：`0 = pass`、`1 = fail`（存在未豁免 `mandatory` 失败）、`2 = error`（输入/配置/执行错误）、`3 = indeterminate`（证据缺失、过期或无法判定）。
+- 所有命令行入口统一遵守退出码：`0 = pass`、`1 = fail`（存在未豁免 `mandatory` 失败）、`2 = error`（输入/配置/执行错误）、`3 = indeterminate`（证据缺失、过期或无法判定）。
 
 ## DevOps 与回归分层边界
 

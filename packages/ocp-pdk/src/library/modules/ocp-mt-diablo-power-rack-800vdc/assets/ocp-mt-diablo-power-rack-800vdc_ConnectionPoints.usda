@@ -1,0 +1,71 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:a894be43b1a1c39e0e90f50a9d30bc05a5d4b278d026828e02999b67945e8dba"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "dc_800v_out_a"
+        {
+            custom string aif:connectionType = "dc-800v-bipolar"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 1, 0)
+            custom string texsys:portName = "dc_800v_out_a"
+            double3 xformOp:translate = (0.25, 1.2, 2.1)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "dc_800v_out_b"
+        {
+            custom string aif:connectionType = "dc-800v-bipolar"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 1, 0)
+            custom string texsys:portName = "dc_800v_out_b"
+            double3 xformOp:translate = (0.55, 1.2, 2.1)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mgmt"
+        {
+            custom string aif:connectionType = "signal"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "inout"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "mgmt"
+            double3 xformOp:translate = (0.4, 0, 1.8)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mv_or_ac_in_a"
+        {
+            custom string aif:connectionType = "ac-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "mv_or_ac_in_a"
+            double3 xformOp:translate = (0.2, 0.6, 2.3)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "mv_or_ac_in_b"
+        {
+            custom string aif:connectionType = "ac-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "mv_or_ac_in_b"
+            double3 xformOp:translate = (0.6, 0.6, 2.3)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

@@ -1,0 +1,483 @@
+.a-pick,
+.a-pair,
+.a-score,
+.a-summary,
+.a-stepper,
+.a-settings {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.a-pick {
+  grid-template-columns: minmax(175px, 0.58fr) minmax(210px, 1.3fr) auto auto;
+  align-items: end;
+  padding: 16px var(--pad);
+  margin: 16px 0;
+}
+.a-pick label,
+.a-settings label {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 13px;
+  min-width: 0;
+}
+.a-pick input,
+.a-pick select,
+.a-settings select {
+  width: 100%;
+  height: 44px;
+  padding: 7px 10px;
+  border: 1px solid var(--dim);
+  background: var(--white);
+  font-size: 15px;
+  font-weight: 450;
+  color: var(--ink);
+  border-radius: 8px;
+  text-overflow: ellipsis;
+}
+.a-pick .buttons {
+  gap: 6px;
+}
+.a-pick .button,
+.a-content .button {
+  min-height: 44px;
+}
+.a-pair {
+  grid-template-columns: minmax(0, 1fr) clamp(310px, 28%, 380px);
+  align-items: start;
+  gap: 18px;
+}
+.a-inspect,
+.a-tests,
+.a-empty,
+.a-provenance {
+  padding: var(--pad);
+  min-width: 0;
+}
+.a-tests {
+  padding: 18px;
+}
+.a-context,
+.a-glance,
+.a-legend,
+.a-frame,
+.a-compare,
+.a-constraints > *,
+.a-now,
+.a-tests h3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.a-context,
+.a-legend,
+.a-scope,
+.a-caption,
+.a-details p,
+.a-glance span,
+.a-tests small {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 450;
+  line-height: 1.65;
+}
+.a-context {
+  color: var(--teal);
+  margin-bottom: 6px;
+  gap: 4px;
+}
+.a-context span + span {
+  font: 12px/1.5 var(--mono);
+  color: var(--muted);
+}
+.a-inspect h2 {
+  font-size: clamp(19px, 1.6vw, 23px);
+}
+.a-switch {
+  margin: 16px 0;
+}
+.a-switch .segments,
+.a-selector .segments {
+  max-width: 100%;
+}
+.a-switch .segments button {
+  font-size: 14px;
+  padding-inline: 11px;
+}
+.a-switch .segments button[aria-pressed="true"] {
+  background: var(--teal);
+  color: var(--white);
+}
+.a-selector {
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.a-selector .segments {
+  background: transparent;
+  gap: 6px;
+  padding: 0;
+}
+.a-selector .segments button {
+  border: 1px solid var(--rule);
+  font-size: 14px;
+}
+.a-selector .segments button[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: var(--pale);
+  box-shadow: none;
+}
+.a-frame {
+  justify-content: start;
+  cursor: pointer;
+  min-height: 44px;
+}
+.a-glance {
+  gap: 4px 12px;
+}
+.a-visual > .a-glance {
+  margin-block: 18px 10px;
+}
+.a-visual,
+.a-tests {
+  font-variant-numeric: tabular-nums;
+}
+.a-figure {
+  overflow: auto;
+  max-width: 100%;
+  border-radius: 8px;
+  background: var(--haze);
+  padding: 12px;
+  overscroll-behavior-inline: contain;
+  scrollbar-color: var(--dim) transparent;
+}
+.a-figure svg {
+  display: block;
+  height: auto;
+  width: 100%;
+  margin: auto;
+}
+.a-flow {
+  min-width: 578px;
+  max-width: 720px;
+}
+.a-panel {
+  max-height: 420px;
+}
+.a-keyplane {
+  max-height: 340px;
+}
+.a-key {
+  cursor: pointer;
+}
+.a-key:hover rect:first-of-type {
+  stroke-width: 2.5;
+  stroke: var(--focus);
+}
+.a-legend {
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 10px;
+}
+.a-legend i {
+  display: inline-block;
+  vertical-align: middle;
+  width: 16px;
+  height: 11px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+.a-fixed {
+  border: 2px solid var(--teal);
+  background: var(--pale);
+}
+.a-moved {
+  border: 2px dashed var(--blue);
+  background: var(--bluewash);
+}
+.a-focus {
+  border: 2px dashed var(--focus);
+}
+.a-now {
+  padding: 12px 15px;
+  border-radius: 8px;
+  background: var(--bluewash);
+  margin-top: 16px;
+  color: var(--blue);
+}
+.a-summary {
+  grid-template-columns: repeat(auto-fit, minmax(min(142px, 100%), 1fr));
+  gap: 14px 12px;
+  margin: 20px 0;
+}
+.a-summary dt,
+.a-provenance dt {
+  font-size: 13px;
+  color: var(--muted);
+}
+.a-summary dd,
+.a-provenance dd {
+  overflow-wrap: anywhere;
+  margin: 4px 0 0;
+}
+.a-summary dd {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.a-settings {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.a-stepper {
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.a-stepper input {
+  min-height: 40px;
+  width: 100%;
+  margin: 0;
+}
+.a-stepper .button {
+  padding-inline: 12px;
+}
+.a-stepper #a-play {
+  min-width: 76px;
+  background: var(--pale);
+  color: var(--teal);
+  border-color: var(--pale);
+}
+.a-good {
+  color: var(--teal) !important;
+}
+.a-fail {
+  color: var(--red) !important;
+}
+.a-assessment {
+  background: var(--pale);
+  padding: 16px;
+  border-radius: 10px;
+  color: var(--darkteal);
+}
+.a-assessment.is-failure {
+  background: var(--rose);
+  color: var(--red);
+}
+.a-assessment strong {
+  font-size: 17px;
+  color: inherit;
+}
+.a-assessment p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--ink);
+}
+.a-score {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  font-size: 13px;
+  margin-top: 10px;
+  color: var(--text);
+}
+.a-score b {
+  display: block;
+  font-size: 18px;
+  line-height: 1.45;
+  font-weight: 640;
+  color: var(--ink);
+}
+.a-tests h3 {
+  margin: 21px 2px 6px;
+  gap: 0 8px;
+}
+.a-tests small {
+  display: block;
+}
+.a-compare,
+.a-constraints > * {
+  width: 100%;
+  text-align: left;
+  padding: 10px 9px;
+  font-size: 14px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--rule);
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+.a-compare span + span,
+.a-constraints span + span {
+  text-align: right;
+  font-weight: 600;
+}
+.a-tests button:hover {
+  background: var(--haze);
+}
+.a-tests button[aria-pressed="true"] {
+  border-color: transparent;
+  border-radius: 6px;
+  background: var(--bluewash);
+  color: var(--blue);
+  font-weight: 600;
+}
+.a-provenance {
+  margin-top: 18px;
+  padding-block: 10px;
+}
+.a-provenance summary,
+.a-details summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 10px;
+  color: var(--teal);
+  font-weight: 560;
+}
+.a-provenance dl > div {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 10px 0;
+}
+.a-provenance dd {
+  font: 13px/1.65 var(--mono);
+  margin: 0;
+}
+.a-details {
+  border-top: 1px solid var(--rule);
+}
+.a-details caption {
+  text-align: left;
+  color: var(--muted);
+  padding-bottom: 6px;
+}
+.a-details table {
+  min-width: 500px;
+}
+.a-caption,
+.a-scope,
+.a-details p {
+  margin: 13px 0 0;
+}
+.a-empty .link {
+  min-height: 44px;
+  margin-inline: 6px;
+}
+@media (max-width: 1090px) {
+  .a-pick {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+  .a-pick .primary {
+    justify-self: end;
+  }
+  .a-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 960px) {
+  .a-pair {
+    grid-template-columns: 100%;
+  }
+  .a-tests {
+    padding: var(--pad);
+  }
+  .a-switch .segments button,
+  .a-selector .segments button,
+  .a-heading .segments button {
+    min-height: 44px;
+  }
+  .a-pick input,
+  .a-pick select,
+  .a-settings select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 650px) {
+  .a-heading .segments {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+  .a-pick {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 11px;
+  }
+  .a-pick .primary,
+  .a-pick .buttons .button {
+    justify-self: stretch;
+    flex: 1;
+  }
+  .a-switch .segments,
+  .a-selector .segments {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .a-switch .segments button,
+  .a-selector .segments button,
+  .a-heading .segments button {
+    padding: 5px 4px;
+    font-size: 14px;
+  }
+  .a-switch .segments button:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .a-stepper {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px 6px;
+  }
+  .a-stepper .button {
+    min-width: 0;
+    padding-inline: 4px;
+  }
+  .a-stepper input {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .a-figure {
+    padding: 6px;
+  }
+  .a-provenance dl > div {
+    grid-template-columns: 1fr;
+  }
+  .a-summary {
+    gap: 12px;
+  }
+  .a-glance {
+    gap: 3px 8px;
+  }
+  .a-context {
+    display: block;
+  }
+  .a-context span + span {
+    display: block;
+    margin-top: 4px;
+  }
+}
+@media (max-width: 365px) {
+  .a-settings {
+    grid-template-columns: 1fr;
+  }
+  .a-assessment {
+    padding: 10px;
+  }
+  .a-score b {
+    font-size: 16px;
+  }
+}
+.a-mini {
+  display: none;
+}
+@media (max-width: 960px) {
+  .a-mini {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+}

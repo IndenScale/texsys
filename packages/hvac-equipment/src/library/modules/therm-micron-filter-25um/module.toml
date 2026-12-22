@@ -1,0 +1,78 @@
+schema_version = 1
+name = "25um 不锈钢精密过滤器与压差发讯器 (TCS 二次侧)"
+version = "0.1.0"
+entry = "therm-micron-filter-25um.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范"
+fidelity = "Engineering B-rep parts, insulation/anti-condensation layers, and 1D tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范"
+fidelity = "L0-L3 CoolProp/pandapipes/NGSolve/OpenFOAM thermal-hydraulic simulation contract"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/therm-micron-filter-25um_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/therm-micron-filter-25um_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范"
+fidelity = "Thermal/hydraulic schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范"
+fidelity = "Calibrated envelope, wetted material, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "ASHRAE Liquid Cooling Guidelines 25-50um 微通道过滤保护规范"
+fidelity = "Steady-state thermal/hydraulic behavioral parameters"
+
+[port_bindings.fluid_in]
+geometry = "/Module/Ports/fluid_in"
+symbol = "port-fluid_in"
+
+[port_bindings.fluid_out]
+geometry = "/Module/Ports/fluid_out"
+symbol = "port-fluid_out"

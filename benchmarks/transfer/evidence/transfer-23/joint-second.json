@@ -1,0 +1,252 @@
+{
+  "cold": true,
+  "engine": "sha256:a662fbbcadf163e68020cf88f4710e937de4b1ab265813fd62e16f00b1880af0",
+  "format": "texsys.architecture.joint/2",
+  "groups": {
+    "A4017151bd4b824abaa2e": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 1,
+      "blocked": {},
+      "claims": {},
+      "evidence": "sha256:5db020714c03199b5bc82fba113c4e65d1941cea26fb62a9773c872a1c754c84",
+      "gained": [],
+      "lost": [],
+      "ms": 648.4015,
+      "prior": "indeterminate",
+      "reason": "no_supported_network_table",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 1
+    },
+    "A492b4a7f3fffd7fd8710": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {
+          "sha256:486e7bc773282470893bec7187c4fa0282bd212d40d16d76ed8e7d6cf96b597c/table/0": {
+            "origin": "table/0",
+            "reason": "unknown_column",
+            "shape": "sha256:8b3a816fac59d7c49a6e819f307dfd9d94f50c9aa6510984a14336be80dcd2f5"
+          },
+          "sha256:8f939acd8eb0d93bfab0527476ad36a88912b098b9427b943cfb0a546f6c6920/table/0": {
+            "origin": "table/0",
+            "reason": "unknown_column",
+            "shape": "sha256:e3f9a5e868515f1f5e517478bbb395af1f128679b87a9798484795b909ca470c"
+          }
+        },
+        "suspended": {}
+      },
+      "available": 12,
+      "blocked": {
+        "unbound_heading": 2,
+        "unknown_column": 2
+      },
+      "claims": {},
+      "evidence": "sha256:a1c3335e43a95c563cbe43f4188bffba80ef8bf491ac163a48479575e240f5bb",
+      "gained": [],
+      "lost": [],
+      "ms": 217.19317,
+      "prior": "indeterminate",
+      "reason": "unbound_heading",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 12
+    },
+    "A6155a0761e9705208e78": {
+      "arbitration": {
+        "decisions": [],
+        "inventories": {},
+        "schedules": {},
+        "suspended": {}
+      },
+      "available": 1,
+      "blocked": {},
+      "claims": {},
+      "evidence": "sha256:b76f407bb51761c5abb99454daa22b6846eaf57eb8100d0f3fe8403268095046",
+      "gained": [],
+      "lost": [],
+      "ms": 716.05308,
+      "prior": "indeterminate",
+      "reason": "no_supported_network_table",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 1
+    },
+    "A631da65859a4bbf72ab8": {
+      "arbitration": {
+        "decisions": [
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:6850cb06ef710d784cda2a34f9cb407f916e7079472da58e76efe4c17378c0a5/table/0",
+                0
+              ]
+            ],
+            "scale": [
+              1,
+              72
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:6850cb06ef710d784cda2a34f9cb407f916e7079472da58e76efe4c17378c0a5/table/0",
+                1
+              ]
+            ],
+            "scale": [
+              2,
+              144
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:6850cb06ef710d784cda2a34f9cb407f916e7079472da58e76efe4c17378c0a5/table/0",
+                2
+              ]
+            ],
+            "scale": [
+              4,
+              288
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          },
+          {
+            "reason": "missing_cross_reference",
+            "rows": [
+              [
+                "sha256:6850cb06ef710d784cda2a34f9cb407f916e7079472da58e76efe4c17378c0a5/table/0",
+                3
+              ]
+            ],
+            "scale": [
+              8,
+              576
+            ],
+            "sources": [],
+            "status": "indeterminate"
+          }
+        ],
+        "inventories": {
+          "sha256:b4b865060ead96a727afe20257d3ed2f83267169c724cfefe48c5108eb119766/table/0": {
+            "location": "table/0",
+            "reason": "unspecified_scale"
+          }
+        },
+        "schedules": {
+          "sha256:6850cb06ef710d784cda2a34f9cb407f916e7079472da58e76efe4c17378c0a5/table/0": {
+            "origin": "table/0",
+            "records": [
+              {
+                "ambiguous_leaf": 8,
+                "ambiguous_spine": 4,
+                "gpus": 576,
+                "leaf_spine": 576,
+                "node_leaf": 576,
+                "nodes": 72,
+                "units": 1
+              },
+              {
+                "ambiguous_leaf": 16,
+                "ambiguous_spine": 8,
+                "gpus": 1152,
+                "leaf_spine": 1152,
+                "node_leaf": 1152,
+                "nodes": 144,
+                "units": 2
+              },
+              {
+                "ambiguous_leaf": 32,
+                "ambiguous_spine": 18,
+                "gpus": 2304,
+                "leaf_spine": 2304,
+                "node_leaf": 2304,
+                "nodes": 288,
+                "units": 4
+              },
+              {
+                "ambiguous_leaf": 64,
+                "ambiguous_spine": 36,
+                "gpus": 4608,
+                "leaf_spine": 4608,
+                "node_leaf": 4608,
+                "nodes": 576,
+                "units": 8
+              }
+            ],
+            "rejected": {},
+            "shape": "sha256:15de08576f27cddf524bedb16f38c53fc624368fb9369b833dd3bc4b2b496847"
+          }
+        },
+        "suspended": {}
+      },
+      "available": 11,
+      "blocked": {
+        "missing_cross_reference": 4,
+        "unbound_heading": 1
+      },
+      "claims": {},
+      "evidence": "sha256:00eec8a16dd06d9ac6f5e2ced2dc6cb5d1cdf79fec3610e6680d0cf031e0369b",
+      "gained": [],
+      "lost": [],
+      "ms": 255.23983,
+      "prior": "indeterminate",
+      "reason": "unbound_heading",
+      "retained": 0,
+      "status": "indeterminate",
+      "wanted": 11
+    }
+  },
+  "human_seconds": null,
+  "ms": 1842.98658,
+  "original": "sha256:4f3a252c7af4d0c56bc4330859d7d52f038e3677b0de14fa93d94b6eefd15373",
+  "pack_ms": null,
+  "phase": "second",
+  "protocol": "sha256:0a4553692d6a2fd1536b34a828b4a7668805d91eeb6d98423cff7244cfa95530",
+  "receipt": "sha256:96379691afde1399ccb43d132ab949ee3244be01f5c68c87790c4a7a10a7c476",
+  "seal": "sha256:6d9d4da7b999e689534658a026e0ab09d0c582fbbc112f047065a238b02dd29f",
+  "summary": {
+    "available": 4,
+    "charts": {
+      "missing_cross_reference": 4,
+      "unbound_heading": 3,
+      "unknown_column": 2
+    },
+    "claims": 0,
+    "classes": 0,
+    "controls": 0,
+    "dedicated_admitted": 0,
+    "facts": 0,
+    "failures": {
+      "no_supported_network_table": 2,
+      "unbound_heading": 2
+    },
+    "files": 25,
+    "issued": 0,
+    "prior": 0,
+    "product_release": false,
+    "recalculation": {
+      "area_only": 0,
+      "mass_only": 0,
+      "nominal": 0,
+      "normal_only": 0
+    },
+    "registered": 4,
+    "reuse": 0,
+    "tasks": 0
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-dry-hung-aluminum-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [1.2, 0.18, 3.6]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "areal_mass_kg_m2": 32.5
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-dry-hung-aluminum-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [1.2, 0.18, 3.6]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-dry-hung-aluminum-l2-coupled-shell",
+      "assumptions": ["干挂角码长圆孔负责吸收土建与预埋偏差公差链"],
+      "validity_bounds": {
+        "envelope_m": [1.2, 0.18, 3.6]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-dry-hung-aluminum-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [1.2, 0.18, 3.6]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "AA3003-H24 + Q235B contact nonlinearity",
+        "mesh_size_mm": 20.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "L 型镀锌转接角码（三向长圆调节孔）",
+      "role": "adjust-cleat",
+      "material": "Q235B 热镀锌角钢",
+      "physical_params": {
+        "adjust_plus_minus_mm": 25.0,
+        "shear_capacity_kn": 18.0
+      }
+    },
+    {
+      "name": "80 mm A 级憎水岩棉 + 层间镀锌钢板防火封堵",
+      "role": "insulation-and-firestop",
+      "material": "岩棉 + 1.5 mm 镀锌钢板 + 防火密封胶",
+      "physical_params": {
+        "rockwool_mm": 80.0,
+        "firestop_ei_hours": 1.5
+      }
+    },
+    {
+      "name": "耐候硅酮接缝密封胶",
+      "role": "weather-sealant",
+      "material": "中性硅酮耐候胶",
+      "physical_params": {
+        "joint_mm": 12.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.5,
+    "combustible_class": "A",
+    "standard": "GB 50016 §6.7 幕墙层间防火封堵"
+  }
+}

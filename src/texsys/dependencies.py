@@ -224,12 +224,21 @@ def _read_package(spec: DependencySpec) -> tuple[str, dict[str, Any]]:
 
 
 def _lock_text(
-  specs: tuple[DependencySpec, ...], packages: tuple[LockedPackage, ...], root: Path
+  specs: tuple[DependencySpec, ...], packages: tuple[LockedPackage, ...], root: Path,
+  pdk_sources: dict[str, str] | None = None,
 ) -> str:
   lines = [
     f"schema_version = {LOCK_SCHEMA_VERSION if any(item.source == 'registry' for item in packages) else 1}",
     f'manifest_digest = "{_manifest_digest(specs, root)}"',
   ]
+  if pdk_sources is not None:
+    if not isinstance(pdk_sources, dict):
+      raise ProjectError("project.pdk_sources must map local PDK names to SHA-256 digests.")
+    lines.extend(["", "[pdk_sources]"])
+    for name, pin in sorted(pdk_sources.items()):
+      if not _NAME_PATTERN.fullmatch(name) or not isinstance(pin, str) or not re.fullmatch("sha256:[0-9a-f]{64}", pin):
+        raise ProjectError(f"Invalid local PDK pin: {name}")
+      lines.append(f'{json.dumps(name)} = "{pin}"')
   for package in packages:
     dependencies = ", ".join(json.dumps(name) for name in package.dependencies)
     lines.extend(
@@ -323,7 +332,7 @@ def resolve_dependencies(
     visit(spec, True)
 
   ordered = tuple(packages[name] for name in sorted(packages))
-  return LockResult(ordered, _lock_text(specs, ordered, root))
+  return LockResult(ordered, _lock_text(specs, ordered, root, data.get("project", {}).get("pdk_sources")))
 
 
 def _atomic_write(path: Path, content: str) -> None:
@@ -484,7 +493,7 @@ def _sync_project(root: Path) -> tuple[LockedPackage, ...]:
       )
 
   resolved = resolve_dependencies(root, pinned={item.name: item for item in packages})
-  if _lock_text(specs, packages, root) != resolved.text:
+  if (root / LOCK_NAME).read_text(encoding="utf-8") != resolved.text:
     raise ProjectError("Lock file does not match the complete dependency graph; run texsys lock.")
 
   build = root / project.build

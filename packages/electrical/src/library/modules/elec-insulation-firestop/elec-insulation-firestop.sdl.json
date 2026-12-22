@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ElecInsulationFirestop",
+  "components": {
+    "ElecInsulationFirestop": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "wall_a": {
+          "direction": "inout",
+          "kind": "structural",
+          "max_connections": 1
+        },
+        "wall_b": {
+          "direction": "inout",
+          "kind": "structural",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 14.2,
+            "unit": "kg",
+            "state": "known",
+            "source": "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵"
+          }
+        }
+      }
+    }
+  }
+}

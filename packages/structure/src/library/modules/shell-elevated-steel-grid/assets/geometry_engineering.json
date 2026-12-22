@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [2.4, 1.2, 0.8],
+  "datum_ref": "WATERPROOF-FINISHED-SURFACE",
+  "parts": [
+    {
+      "id": "PedestalLeg",
+      "role": "adjustable-pedestal",
+      "shape": "cylinder",
+      "base_center_m": [0.1, 0.1, 0.0],
+      "radius_m": 0.024,
+      "height_m": 0.74,
+      "axis": "Z",
+      "color": [0.58, 0.62, 0.66]
+    },
+    {
+      "id": "StringerFrame",
+      "role": "grid-beam",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.74],
+      "size_m": [2.4, 1.2, 0.06],
+      "color": [0.3, 0.4, 0.56]
+    }
+  ],
+  "layers": [
+    {
+      "name": "热镀锌钢架防腐层与防松螺母",
+      "role": "galvanized-finish",
+      "thickness_mm": 0.085,
+      "material": "HotDip-Galvanized",
+      "combustible_class": "A",
+      "density_kg_m3": 7140.0
+    }
+  ],
+  "tolerances": [
+    {
+      "name": "支腿丝杆标高调平行程",
+      "nominal_mm": 0.0,
+      "plus_mm": 30.0,
+      "minus_mm": 30.0,
+      "category": "compensation"
+    }
+  ]
+}

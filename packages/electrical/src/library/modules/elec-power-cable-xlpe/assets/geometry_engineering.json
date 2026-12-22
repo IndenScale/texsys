@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [1.0, 0.048, 0.048],
+  "datum_ref": "DATUM-CABLE-CENTERLINE",
+  "parts": [
+    {
+      "id": "Copper_Core_XLPE_Segment",
+      "role": "cable-core",
+      "shape": "cylinder",
+      "base_center_m": [0.0, 0.024, 0.024],
+      "radius_m": 0.024,
+      "height_m": 1.0,
+      "axis": "X",
+      "color": [0.16, 0.18, 0.22]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Mica-Fire-Tape-Wrap",
+      "role": "fire-barrier",
+      "thickness_mm": 0.6,
+      "material": "Synthetic-Mica-Tape",
+      "combustible_class": "A"
+    },
+    {
+      "name": "XLPE-90C-Insulation",
+      "role": "primary-insulation",
+      "thickness_mm": 1.8,
+      "material": "Crosslinked-PE",
+      "combustible_class": "B1"
+    },
+    {
+      "name": "LSZH-FlameRetardant-Sheath",
+      "role": "outer-jacket",
+      "thickness_mm": 2.4,
+      "material": "WDZA-Polyolefin",
+      "combustible_class": "B1"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "cable-lug-length-allowance",
+      "description": "Cut-length slack vs compression lug termination",
+      "datum_ref": "DATUM-CABLE-CENTERLINE",
+      "contributors": [
+        {
+          "name": "Pull-Routing-Slack",
+          "nominal_mm": 0.0,
+          "plus_mm": 15.0,
+          "minus_mm": 5.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Service loop bend slack",
+        "plus_mm": 30.0,
+        "minus_mm": 15.0
+      }
+    }
+  ]
+}

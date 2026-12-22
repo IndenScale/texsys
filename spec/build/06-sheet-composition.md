@@ -1,12 +1,12 @@
 # 图页组件、内容与编译组合
 
-> 状态：可执行子集。架构决策见 [ADR-0030](../../docs/adr/0030-independent-sheet-components-and-content.md) 与 [ADR-0033](../../docs/adr/0033-calibrated-sheet-views.md)。图页编排消费专业视图和项目文字。工程判断以相应专业证据及责任审查为准。
+> 状态：多专业成套图页已落地验证（参见 [datacenter-reference-design](../../examples/datacenter-reference-design/README.md) 的 109 张 A3 图页交付）。架构决策索引见 [核心 ADR 索引](../../docs/adr/README.md)。图页编排消费专业视图和项目文字。工程判断以相应专业证据及责任审查为准。
 
 ## 分别维护的源
 
 | 层次       | 内容                                               | 维护位置                                  |
 | ---------- | -------------------------------------------------- | ----------------------------------------- |
-| 设计组件   | 图框、标题栏、纸幅、线宽、文字样式、视图与文字区域 | `sheet` 包模板，或项目显式引用的模板 JSON |
+| 设计组件   | 图框、标题栏、纸幅、线宽、文字样式、视图与文字区域 | `diagram` 包内置 `sheet:*` 模板，或项目显式引用的模板 JSON |
 | 项目元数据 | 项目、图名、图号、修订、阶段与标题栏文字           | 项目 `assets/sheets/*.json`               |
 | 工程文字   | 总说明、适用条件、显式编号条款与页脚               | 项目 UTF-8 `.txt` 文件                    |
 | 图页装配   | 模板、元数据、文字与 SVG 视图的引用                | 项目 `*.sheet.json`                       |
@@ -16,11 +16,11 @@
 
 ## 构建入口
 
-项目显式依赖 `sheet` 能力包，并配置一个或多个命名目标：
+项目显式依赖 `diagram` 能力包（原 `sheet` 包已按 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md) 收敛入 `diagram`），并配置一个或多个命名目标：
 
 ```toml
 [dependencies]
-sheet = { path = "../../packages/sheet", version = "0.2.0" }
+diagram = { path = "../../packages/diagram", version = "0.2.0" }
 
 [build.targets.drawing-system]
 using = "sheet:compose"
@@ -100,7 +100,7 @@ uv run --locked texsys build -p examples/hvac-air-cooled-room --target drawing-r
 
 组件类型为 `frame`、`title-block`、`text` 或 `view`。图框通过 `line_width_mm` 设置线宽；标题栏通过 `cells` 设置单元格的相对 `box`、元数据 `field` 和文字 `label`；文字组件设置字高、行高与内边距；视图组件设置内边距。行高至少为字高的 1.15 倍，区域必须留有正的内容空间。内容和组件类型不匹配时失败。
 
-项目模板和组件路径统一相对于项目根目录，并位于声明的 source 或 assets 内，不相对于引用它的模板目录。第一版拒绝符号链接源和目录逃逸。包内模板实现及组件文件见 [sheet 能力包](../../packages/sheet/README.md)。
+项目模板和组件路径统一相对于项目根目录，并位于声明的 source 或 assets 内，不相对于引用它的模板目录。第一版拒绝符号链接源和目录逃逸。包内模板实现及组件文件见 [diagram 能力包](../../packages/diagram/README.md)。
 
 ## 标题栏元数据
 
@@ -162,6 +162,6 @@ uv run --locked texsys build -p examples/hvac-air-cooled-room --target drawing-r
 
 在 Studio 中编辑项目 JSON 和 `.txt` 源文件，通过现有终端或构建入口执行，再打开生成的 SVG。各图页是独立普通文件，使用共同的图纸缩放和平移能力，不新增专用图页管理界面。
 
-两个可重跑示例为 [冷站](../../examples/hvac-dynamic-station/README.md)和[风冷机房](../../examples/hvac-air-cooled-room/README.md)：前者提供原理图页与总说明页，后者使用同一图框和自己的项目文字。它们验证编译链及概念内容复用，不构成正式施工图交付。
+可重跑示例包括 [冷站](../../examples/hvac-dynamic-station/README.md)、[风冷机房](../../examples/hvac-air-cooled-room/README.md)与 [AIDC 参考设计](../../examples/datacenter-reference-design/README.md)：前两者验证原理图页、总说明页与概念内容复用；后者已贯通 109 张按比例原尺寸打印的 A3 分专业工程图页及 6 份原生可编辑 R2013 `.dxf` 交付（参见 [cad_delivery.py](../../packages/datacenter-reference/src/texsys_datacenter_reference/cad_delivery.py)），正式施工图报审与责任签核仍须真实场址、厂测资料及注册责任人审查。
 
 锁定字形和跨主机打印一致性、签章、自动分页、复杂表格或正式交付格式仍待实现。系统字体替换及内嵌旧视图中的文字需视觉复核。新增制图或交付能力应声明独立验证范围。

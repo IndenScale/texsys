@@ -1,0 +1,53 @@
+{
+  "first": "sha256:b30d1fba985608568e7cdc61481c8cd75ccaa52e3281b83b9552acacbd11c831",
+  "format": "texsys.portfolio.reuse/1",
+  "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+  "model": "sha256:95504402d8f408d3ccd2c775a8056d409b70087fa1679ea0820aaa18e69bf5a3",
+  "policy": "sha256:85209d623657cfcda654f4460245230c19292e5501cf7f4651e67382de493640",
+  "runner": "sha256:3b3630b619ade82fd0c162bf8b781233498fe3e8f1abfed8aa3c03f6950ab5fb",
+  "script": "sha256:de1b8f72956b76b7c44dfe894d0fcabd71a74ce3e75467c5d0d3a6e6117224dd",
+  "seeds": {
+    "diagnose": {
+      "candidate": "sha256:2193bf880bb666cca4c3378860d16d5e0a2f3a4eeea58879e29d154583816868",
+      "record": "sha256:6678c9f64d9a424366296d63057f0dd5ab087320ca4e2effcce6748c9be2b60a",
+      "run": "sha256:31f436407ff7026aca9c8b3bba9f087a1ffff0e7493e87c9fcf6d203fcb53f6a",
+      "signature": "sha256:56ef330320137fec12173de35fe110d54c2fbd7cdd24824c346c8d3b52968d7a",
+      "task": "a08-diagnose-fabric-01"
+    },
+    "fabric": {
+      "candidate": "sha256:f5d35969a55e4369b425368c38a69ae5e4ac1d33e5a49818f2dfc8a3874f80cd",
+      "record": "sha256:817cf352fb11a939375bb47661d2ca9c97e3e45333abf101967397f544bee8df",
+      "run": "sha256:07d3bbeb0d904848a03089ceb83de783b1015f730771af32c3d9a013b076f9c3",
+      "signature": "sha256:6d10298e7e9b1e1606afcc52931ab58d8e69436a39f74205f08c9054ce7b2d09",
+      "task": "a07-fabric-01"
+    },
+    "fixture": {
+      "candidate": "sha256:4cf6cf5be06186a74ab74ffaac35bf6bd3b36146b8ca5cfdfb09f63477f91a9b",
+      "record": "sha256:4e1a015e2918753f4fd2410e16f4c969ed3ed77042dc69d78a7a02540125fb04",
+      "run": "sha256:07d3bbeb0d904848a03089ceb83de783b1015f730771af32c3d9a013b076f9c3",
+      "signature": "sha256:398998d93ed72b86ed4ddfa32410715ef186442c435a818f3ea63aa403c16da9",
+      "task": "k01-fixture"
+    },
+    "recovery": {
+      "candidate": "sha256:e4b94bfe682c2c690dc1d370a3e344786b911e014648806251cdb63ce49fad98",
+      "record": "sha256:bea04053aa9e82c426da3f27a0cbc70112d0f0ead92f20506767e8757ed2acd6",
+      "run": "sha256:831790ee87bf03cd38bde3452120333ea9adcd6b29bb641fa582952454b312da",
+      "signature": "sha256:941289ea94d559cf73cd4f4d7da8dcc1d813268ad2d33fac1b6e61c3c7aad736",
+      "task": "d60038a45a01124407012-recovery"
+    },
+    "thermal": {
+      "candidate": "sha256:0ba99614d57b4e53093268c04d2acbc30bbd55d49f4a4e3129c8392a4b5c3809",
+      "record": "sha256:dfcb9f0c5f854b402a9b3e037cb676b92b7047f4e3b36b0bdc200750df449f78",
+      "run": "sha256:07d3bbeb0d904848a03089ceb83de783b1015f730771af32c3d9a013b076f9c3",
+      "signature": "sha256:e6462921d5fab69ebcdc9821f1a4b9c79a0d7ec8ac20ad25c34bd028001e4079",
+      "task": "r07-thermal"
+    },
+    "transfer": {
+      "candidate": "sha256:ea1b4ea1bf45cfdff72eb9830b367bf159656e065d5998401fe3f85e906a4e66",
+      "record": "sha256:3ec56c26ff820c2be491cd48136713c7b0623bc14f3421f36ba4cbd0e409418b",
+      "run": "sha256:07d3bbeb0d904848a03089ceb83de783b1015f730771af32c3d9a013b076f9c3",
+      "signature": "sha256:50ee03c0ae00aab64f731155b801c2175e9f2359a951f236faf0997b8cd8cf6a",
+      "task": "r01-transfer"
+    }
+  }
+}

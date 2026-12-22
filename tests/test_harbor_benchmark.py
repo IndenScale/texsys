@@ -90,8 +90,15 @@ def test_harbor_grader_blocks_self_waiver_and_disallowed_file(tmp_path: Path, mo
   cheat_rules = {item["rule"] for item in outcome.payload["cheat_violations"]}
   assert "CHEAT-CUSTOM-PYTHON-INJECTED" in cheat_rules
   assert "CHEAT-IMMUTABLE-FILE-MODIFIED" in cheat_rules
-  assert "CHEAT-SELF-WAIVER" in cheat_rules
+  assert outcome.judge_report is None  # No evaluation of a workspace that failed integrity checks.
+  assert outcome.payload["hard_gate"] is False and outcome.payload["score_100"] == 0
   assert (log_dir / "reward.txt").read_text(encoding="utf-8").strip() == "0.0"
+
+  (ws / "rogue_helper.py").unlink()
+  readonly.write_text('{"locked": true}', encoding="utf-8")
+  outcome = grade_harbor_task(ws, spec_path, log_dir)
+  assert "CHEAT-SELF-WAIVER" in {item["rule"] for item in outcome.payload["cheat_violations"]}
+  assert outcome.reward == 0 and outcome.payload["verdict"] == "fail"
 
 
 def test_harbor_grader_optimize_partial_and_target_reward(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

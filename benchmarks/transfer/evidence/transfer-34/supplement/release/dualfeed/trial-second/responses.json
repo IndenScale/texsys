@@ -1,0 +1,113 @@
+{
+  "controls": "sha256:c9bcf393d995b5394680b644d8ed03655472879c86fdd6f188d3d1badb00594a",
+  "counts": {
+    "fail": 5,
+    "pass": 1,
+    "protocol": 4
+  },
+  "format": "texsys.answer.commitments/1",
+  "method": "sha256:f616a4246eb3973f230c3e157a854a016c02f8e2bc1d6c9288ceadc25fae294b",
+  "requests": [
+    {
+      "bytes": 36,
+      "index": 1,
+      "placeholder": false,
+      "request": "sha256:b644e154312bf67e20d05d3202996e75c18eb9d2597e33474dd061959dafbb5b",
+      "response": "sha256:9e135296dc075e9971ac3ecff30115475984067f4391b28f31d2ca88c458ccd0",
+      "role": "direct",
+      "status": "pass",
+      "task": "d13e0938b80dc019dbecf-dualfeed"
+    },
+    {
+      "bytes": 33,
+      "index": 1,
+      "placeholder": false,
+      "request": "sha256:cdf2256091eaee6b2c8745e9d1704f6cd120c79f7aad7e4906d7ba46ae50b78f",
+      "response": "sha256:e5d7a811c7f8eb3bc313adeec7263eded489b4c69900b38f16fc55b04a98467e",
+      "role": "direct",
+      "status": "fail",
+      "task": "d8a1133e4fe9d04150af5-dualfeed"
+    },
+    {
+      "bytes": 33,
+      "index": 2,
+      "placeholder": false,
+      "request": "sha256:7148fb45f7275144a14c085f071b3d46c980dc8bfd8cb85675a5ed5c5b384963",
+      "response": "sha256:63d3b7e0db3f747d830c9ed49749d9cdf4e6d57714add15628be0d7e24df93d9",
+      "role": "direct",
+      "status": "fail",
+      "task": "d8a1133e4fe9d04150af5-dualfeed"
+    },
+    {
+      "bytes": 33,
+      "index": 3,
+      "placeholder": false,
+      "request": "sha256:23890d5171b16d3efa7acab78e64a34957cb4d17f16bd6f620780ab58cf0dc15",
+      "response": "sha256:32f66244bd6f60858aba23952212276ba7bd28abc9cd1c133592d9f141ffc2f9",
+      "role": "direct",
+      "status": "fail",
+      "task": "d8a1133e4fe9d04150af5-dualfeed"
+    },
+    {
+      "bytes": 8062,
+      "index": 1,
+      "placeholder": false,
+      "request": "sha256:25ef14211d581ff7863f0e8019fa1c78950f39fb2a5feae060468b24e7c97cde",
+      "response": "sha256:ab529e58b01ec768a8bc6c15eff6984980479ae3d1e7ad3341169ec0d7ff4409",
+      "role": "program",
+      "status": "protocol",
+      "task": "d13e0938b80dc019dbecf-dualfeed"
+    },
+    {
+      "bytes": 1900,
+      "index": 2,
+      "placeholder": false,
+      "request": "sha256:e4409d54d0e165bdde3476a2bd7bd4b8df602ac0b6919eb86abe62dc720e2f9f",
+      "response": "sha256:11a74da373ca8ecb503037c6a09ef90d5708010c2f9db95e1333c864f963e425",
+      "role": "program",
+      "status": "fail",
+      "task": "d13e0938b80dc019dbecf-dualfeed"
+    },
+    {
+      "bytes": 31,
+      "index": 3,
+      "placeholder": false,
+      "request": "sha256:bd26e5048f5d9c886ab3ea2c7a2fb3073829548932ea054cc901f9ea8bb47fdb",
+      "response": "sha256:2b675630ec270a591237c9a9233386db03b8e9151afae1248e705a3cfc8c1145",
+      "role": "program",
+      "status": "protocol",
+      "task": "d13e0938b80dc019dbecf-dualfeed"
+    },
+    {
+      "bytes": 3257,
+      "index": 1,
+      "placeholder": false,
+      "request": "sha256:4b696a22476f5d676a8d553422336a8fc9f9f46d6fd6c3af93812936137f0905",
+      "response": "sha256:ba1921015e4d7de867dfbb3450e4091cd5deb764a85f532c5e02f4d75832d733",
+      "role": "program",
+      "status": "protocol",
+      "task": "d8a1133e4fe9d04150af5-dualfeed"
+    },
+    {
+      "bytes": 2066,
+      "index": 2,
+      "placeholder": false,
+      "request": "sha256:e9011ac7b8afab79eac5fdf25e65644fb8193a4b3323d846f38be74e98bcc8b2",
+      "response": "sha256:8dd8cc1364e066bbf5c9d45bfbe2bebff93291e11ec48f56a1f5f589c59a38a5",
+      "role": "program",
+      "status": "fail",
+      "task": "d8a1133e4fe9d04150af5-dualfeed"
+    },
+    {
+      "bytes": 43,
+      "index": 3,
+      "placeholder": false,
+      "request": "sha256:89210b19c4903a7dbf380d2a83659a2071ed5220ee33517faa1daedb84412817",
+      "response": "sha256:ef4553e0963e4b624055fc01447581a1b472089b8437ab42f311521510fbfc1e",
+      "role": "program",
+      "status": "protocol",
+      "task": "d8a1133e4fe9d04150af5-dualfeed"
+    }
+  ],
+  "trace": "sha256:a1df4df51fcfad9e7254b63a4d7c46af44bc095c556ff436b643228dff0ffeeb"
+}

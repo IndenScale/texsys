@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.6, 0.24, 0.3],
+  "datum_ref": "DATUM-PENETRATION-SLEEVE",
+  "parts": [
+    {
+      "id": "Steel_Firestop_Frame",
+      "role": "frame",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.6, 0.24, 0.04],
+      "color": [0.35, 0.38, 0.42]
+    },
+    {
+      "id": "Intumescent_Seal_Core",
+      "role": "firestop-filler",
+      "shape": "box",
+      "origin_m": [0.02, 0.0, 0.04],
+      "size_m": [0.56, 0.24, 0.22],
+      "color": [0.8, 0.28, 0.18]
+    },
+    {
+      "id": "GPO3_Insulation_Baffle",
+      "role": "phase-insulator",
+      "shape": "box",
+      "origin_m": [0.02, 0.02, 0.26],
+      "size_m": [0.56, 0.2, 0.04],
+      "color": [0.85, 0.3, 0.25]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Intumescent-Graphite-Putty",
+      "role": "smoke-seal",
+      "thickness_mm": 25.0,
+      "material": "Intumescent-Elastomer",
+      "combustible_class": "A"
+    },
+    {
+      "name": "GPO3-SMC-Insulator",
+      "role": "dielectric-barrier",
+      "thickness_mm": 8.0,
+      "material": "GPO-3-UPGM203",
+      "combustible_class": "V0"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "firestop-cable-annulus",
+      "description": "Wall opening tolerance vs compressible EPDM/intumescent blocks",
+      "datum_ref": "DATUM-PENETRATION-SLEEVE",
+      "contributors": [
+        {
+          "name": "Masonry-Cutout",
+          "nominal_mm": 0.0,
+          "plus_mm": 6.0,
+          "minus_mm": 6.0,
+          "category": "civil"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Compressible intumescent wedges",
+        "plus_mm": 12.0,
+        "minus_mm": 12.0
+      }
+    }
+  ]
+}

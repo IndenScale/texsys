@@ -1,0 +1,245 @@
+{
+  "format": "texsys.original.replay/1",
+  "manifest": "sha256:2ce1c9fb63d74b6978a7d4f03c30bb18df6aa3933de112189277cac195b65d25",
+  "method": {
+    "answer_capture.py": "sha256:f616a4246eb3973f230c3e157a854a016c02f8e2bc1d6c9288ceadc25fae294b",
+    "paired_resource.py": "sha256:2dd9098b7b10d7bf22cc555b66ba7e1789165f1196f64403252bf1bb81f3fe6a",
+    "recover_original.py": "sha256:72f2fe5d71d51c49dbc99788027666694664c144a3c0aeddd1348174045cfc78",
+    "request_replay.py": "sha256:e3e4c1f07641b524d3122c0e89678d93a0de20b83b3a691a0767c9a0ce6b782d",
+    "terminal_design.py": "sha256:2ff651b0f0fc3ad71ee573979c15d7f4d829bf600145a43ccbc3491ee1010f2f"
+  },
+  "name": "central",
+  "phase": "second",
+  "protocol": "sha256:38805f7323fc48cb4bd7cda4b4bd8db1a02e907142eb93da67dc96759ddd5ccc",
+  "results": {
+    "direct": {
+      "d11888b2646b15d3ed2ca-coldreserve": {
+        "optimal": 0,
+        "original": "fail",
+        "recovered_any": false,
+        "recovered_best": false,
+        "recovered_first": false,
+        "turns": [
+          {
+            "index": 1,
+            "problem": null,
+            "request": "sha256:688f9c84171a9332b3566c7ee7590422b770a6bbde6eb1755a445aaefa5674e8",
+            "response": "sha256:d459e188901a005fffcdc276a06b180bde88f969af280ccdb58943c2f240df34",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:57d506c1e142aedcf5c3df339e62e7235137866077d677e7c41999bc9dac6206"
+            },
+            "shape": "structured",
+            "status": "fail"
+          },
+          {
+            "index": 2,
+            "problem": null,
+            "request": "sha256:18f6544071ce9da0d0520d75026080e92d1ea1a874a01520778aa07ba7870ebb",
+            "response": "sha256:d459e188901a005fffcdc276a06b180bde88f969af280ccdb58943c2f240df34",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:57d506c1e142aedcf5c3df339e62e7235137866077d677e7c41999bc9dac6206"
+            },
+            "shape": "structured",
+            "status": "fail"
+          },
+          {
+            "index": 3,
+            "problem": null,
+            "request": "sha256:5d4a8d4be52247e7d77b3a7e35af58eeef521cd439c731289859c6566a975458",
+            "response": "sha256:c507457cae1116762dbfe39bc06f2bad7d13ec6b9713b2f2ff1ca4c4acd514c2",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:48eec962fc52ecfbb01db5ff2ed67f3cc0c0323c0dbeeafe0c87a4d50d2338c6"
+            },
+            "shape": "structured",
+            "status": "fail"
+          }
+        ]
+      },
+      "ddf970762b2f8973cf89c-coldreserve": {
+        "optimal": 0,
+        "original": "fail",
+        "recovered_any": false,
+        "recovered_best": false,
+        "recovered_first": false,
+        "turns": [
+          {
+            "index": 1,
+            "problem": "terminal_plan",
+            "request": "sha256:3606f19fd03f0969a8e442d69db80fee440356aff07f618ed78480039a597a9e",
+            "response": "sha256:21cbaab9287a7f46273008298ed4e15acc003b57185fdd58e320512eb2fa2feb",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:efd7ffceef3a76d18a16815d634fc11e01f2bffe819aa1d1e16536e356657ee3"
+            },
+            "shape": "structured",
+            "status": "protocol"
+          },
+          {
+            "index": 2,
+            "problem": null,
+            "request": "sha256:5a0ae7f6f8897b2729bdd6100bf372aab0da5a5e6c90c8ec6d9947460e4dc555",
+            "response": "sha256:d459e188901a005fffcdc276a06b180bde88f969af280ccdb58943c2f240df34",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:efd7ffceef3a76d18a16815d634fc11e01f2bffe819aa1d1e16536e356657ee3"
+            },
+            "shape": "structured",
+            "status": "fail"
+          },
+          {
+            "index": 3,
+            "problem": null,
+            "request": "sha256:702b05225daa5619b1559108f333f395eeb1f65eb592b60db4b2c4865501410f",
+            "response": "sha256:adf6fe5db97eb966a99dd2a412ccf07bab30481cde8693a16dbcb91f689c43dd",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:98e5ab3acfa53778e5736aa8138932fc5120dcf5cf27d9f3604737b0d5b83cc6"
+            },
+            "shape": "structured",
+            "status": "fail"
+          }
+        ]
+      }
+    },
+    "program": {
+      "d11888b2646b15d3ed2ca-coldreserve": {
+        "optimal": 0,
+        "original": "fail",
+        "recovered_any": false,
+        "recovered_best": false,
+        "recovered_first": false,
+        "turns": [
+          {
+            "index": 1,
+            "problem": "syntax",
+            "request": "sha256:b87b17be483569a21311088ecc4c546211ab2e43068c82f5784bbc6701987890",
+            "response": "sha256:da3f3de9f87861eb06a03b5b4ed3af4a9b6829e7347db9c4de54950c98e73a6b",
+            "score": null,
+            "shape": "other",
+            "status": "protocol"
+          },
+          {
+            "index": 2,
+            "problem": "syntax",
+            "request": "sha256:f9042740c8399945cb751ace1d50fa096f454c86226b55692bba076d696ffbaf",
+            "response": "sha256:1acc42971734c53025e3cf57f0d724e380bdcabc8074c27a4fa77e6cf5581c05",
+            "score": null,
+            "shape": "function",
+            "status": "protocol"
+          },
+          {
+            "index": 3,
+            "problem": null,
+            "request": "sha256:d015d9da4650f3e396766d44afd26d4fa41efb14ecb5bfbb4099c9ebdd352b46",
+            "response": "sha256:a7b53635f6a45b6857db505edb3c705fd6956854e013519997df75beb80b1267",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:57d506c1e142aedcf5c3df339e62e7235137866077d677e7c41999bc9dac6206"
+            },
+            "shape": "fence",
+            "status": "fail"
+          }
+        ]
+      },
+      "ddf970762b2f8973cf89c-coldreserve": {
+        "optimal": 0,
+        "original": "fail",
+        "recovered_any": false,
+        "recovered_best": false,
+        "recovered_first": false,
+        "turns": [
+          {
+            "index": 1,
+            "problem": "syntax",
+            "request": "sha256:af1fa91aca0952b388aaf46ee6b5ca3c4caaade7c0288f7aa683a393203109da",
+            "response": "sha256:8698a561319ce829986d24c91271bd2f7c536f841b7e94d6cff97f5ae64a9a6b",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:677fb3a2ed82be47fa384bb9041464dc8b4bbe66e629a0da55a453cd78253b14"
+            },
+            "shape": "other",
+            "status": "protocol"
+          },
+          {
+            "index": 2,
+            "problem": null,
+            "request": "sha256:7b42114310d1eac2dcb0844f521a12d04745b5b913b69d82dacf01b79d7544dc",
+            "response": "sha256:0ad1b48afb3b2f9c22cfcd675a1b81fbd5e166f86af299b5a60b05d3b010c04a",
+            "score": {
+              "optimal": false,
+              "status": "fail",
+              "verdict": "sha256:f29dc17dc5ba5ddcabe0a46c5e8ed53d2cc031848a79c4b6611a9b9bc00ac9c8"
+            },
+            "shape": "fence",
+            "status": "fail"
+          },
+          {
+            "index": 3,
+            "problem": "other_interface",
+            "request": "sha256:e2e373b2b6537b0a707859e04b88b77151d3bdc008ef007edbf5fb44a7bbc5f0",
+            "response": "sha256:4fdd2fbb50538d845c010e54f6454490b5cc5e5e34caed0ddc7d4b256169b711",
+            "score": null,
+            "shape": "fence",
+            "status": "protocol"
+          }
+        ]
+      }
+    }
+  },
+  "review": "sha256:50968ef6fa28eb31ab525f83f71c70ff44abeb00815706616ecfde7cf44e4e32",
+  "summary": {
+    "direct": {
+      "any_explicit": 0,
+      "any_optimal": 0,
+      "attempts": {
+        "fail": 5,
+        "protocol": 1
+      },
+      "errors": {
+        "terminal_plan": 1
+      },
+      "explicit": {
+        "fail": 1,
+        "optimal": 0
+      },
+      "failed": 2,
+      "first_explicit": 0,
+      "optimal": 0,
+      "passed": 0,
+      "tasks": 2
+    },
+    "program": {
+      "any_explicit": 0,
+      "any_optimal": 0,
+      "attempts": {
+        "fail": 2,
+        "protocol": 4
+      },
+      "errors": {
+        "other_interface": 1,
+        "syntax": 3
+      },
+      "explicit": {
+        "fail": 1,
+        "optimal": 0
+      },
+      "failed": 2,
+      "first_explicit": 0,
+      "optimal": 0,
+      "passed": 0,
+      "tasks": 2
+    }
+  },
+  "version": "34x"
+}

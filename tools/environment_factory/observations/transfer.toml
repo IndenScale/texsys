@@ -1,0 +1,11 @@
+# 这些是统一的设计工况。原件的负荷声明和器件库的额定值另行绑定。
+pairs = ["AB","BC","CA"]
+portions = [12,10,8]
+lagging_pf_pct = 95
+[facility]
+maximum_per_zone = 48
+[equipment]
+maximum_per_zone = 12
+outlets = 8
+line_voltage = 230
+per_outlet_a = 10

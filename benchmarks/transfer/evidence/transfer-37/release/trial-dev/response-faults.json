@@ -1,0 +1,2358 @@
+{
+  "audit": "sha256:f6d9bb2a43e0009cbd94d240f29ceb17c3a37d6ebb786d439e6b93c9afda60a6",
+  "disagreements": [],
+  "examples": {
+    "no_change_cost": {
+      "design": {
+        "plan": [
+          12,
+          8,
+          8,
+          [
+            32,
+            33,
+            36,
+            35,
+            38,
+            39,
+            42,
+            41,
+            44,
+            45,
+            48,
+            47,
+            50,
+            51,
+            54,
+            53,
+            102,
+            103,
+            106,
+            105,
+            108,
+            109,
+            112,
+            111,
+            114,
+            115,
+            118,
+            117
+          ]
+        ]
+      },
+      "proof": {
+        "admitted": false,
+        "cost": 100,
+        "layouts": [
+          {
+            "changes": 27,
+            "faults": {
+              "collisions": 0,
+              "example": null,
+              "missed_opens": 0,
+              "opens": 87,
+              "transpositions": 3741
+            },
+            "identifiable": true,
+            "limit": 78,
+            "strokes": 73
+          }
+        ]
+      },
+      "rejection": "sha256:4d46848cd0981411c38f50582a4a5d2dfe64cde3595832609adcb15695d30750",
+      "task": "d02bf84ae027562ad00d3-registered"
+    },
+    "time_only": {
+      "design": {
+        "plan": [
+          12,
+          8,
+          8,
+          [
+            32,
+            36,
+            38,
+            42,
+            44,
+            48,
+            50,
+            54,
+            102,
+            106,
+            108,
+            112,
+            114,
+            118,
+            35,
+            39,
+            41,
+            45,
+            47,
+            51,
+            53,
+            103,
+            105,
+            109,
+            111,
+            115,
+            117
+          ]
+        ]
+      },
+      "proof": {
+        "admitted": false,
+        "cost": 74,
+        "layouts": [
+          {
+            "changes": 1,
+            "faults": {
+              "collisions": 1,
+              "example": [
+                16,
+                34
+              ],
+              "missed_opens": 0,
+              "opens": 87,
+              "transpositions": 3741
+            },
+            "identifiable": false,
+            "limit": 78,
+            "strokes": 73
+          }
+        ]
+      },
+      "rejection": "sha256:fe66e31350c3af3813ebb115a7d384f3632161712e3a1c71eb96c14832855d17",
+      "task": "d02bf84ae027562ad00d3-registered"
+    }
+  },
+  "format": "texsys.keyboard.replies/1",
+  "method": "sha256:f7a506e2f62f95042397cdfa19ec26679e0c003362548531300709ea605fea18",
+  "phase": "dev",
+  "records": {
+    "d02bf84ae027562ad00d3-registered": {
+      "actions": "sha256:da296262bc6a80e2aabc94461b765c5fc7b9f2be023f062915b19aff6d39b0b7",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "direct": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 28
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 3741
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 28
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 87,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "program": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "rigid": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 87,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 3741
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "d1c5a6b253d71aa2dadd1-registered": {
+      "actions": "sha256:410d316286d435be94cd7275341d0c7df83c9d146be0608723369e2ab458bba6",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "direct": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 1,
+          "optimal": 0,
+          "tested": 6
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 120
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 6
+        },
+        "oscillate": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "program": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 16,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 120
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "d1edc035ff4d15681b7c5-registered": {
+      "actions": "sha256:d19cfd1b94b4eb760e2a9d3bef675587a570b0a1ffbcc525f18bb15a94387aad",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "direct": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 5,
+          "optimal": 0,
+          "tested": 30
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 1225
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 30
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "d2c034fe465379bb65850-registered": {
+      "actions": "sha256:d1053d35471656bf25eba422ebc57dfda107176a510fb12c3315225ad9b178be",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "direct": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 26
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 1653
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 26
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 58,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "program": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "rigid": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 58,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1653
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "d2cef9b54b40c693f0ddf-registered": {
+      "actions": "sha256:f213939d0a0021a230591c716fe167058de54d21fe00db32802e788497ff147b",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 136
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 136
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 6
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 136
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 136
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 6
+        },
+        "oscillate": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 136
+        },
+        "program": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 136
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 136
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 136
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 17,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 136
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "d6869acc93b13a480b7b3-registered": {
+      "actions": "sha256:d8a5a2f6da719164e6bf7bae0055b453ec96eabf75e7434957b53eb1f20e6f8d",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "direct": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 7,
+          "optimal": 0,
+          "tested": 40
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 2278
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 40
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 68,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "program": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 68,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 2278
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "d7cf4b5b0c19e6f9a3570-registered": {
+      "actions": "sha256:34a9669629fdef4b1d701d05525c8b4c323137da2dfa32d3fa2f456dba5e3ea0",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "direct": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 18
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 1035
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 18
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "program": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "program_terminal": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 46,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1035
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": [
+          {
+            "grade": "sha256:965d32c9878ef320aa1254e1b55e840f55141abb468636cace791698bfd12296",
+            "response": "sha256:8d7b0af9deaec2345467f288b38fd9b895035d303cd213389bec0034855b77e6",
+            "status": "fail",
+            "turn": 3
+          }
+        ]
+      }
+    },
+    "d994cd3f5ca763ec9b16c-registered": {
+      "actions": "sha256:c04f4cd33b5454d612c2f610cae8a5a023c1cc4636e58f1df3082ec5fe38daf0",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 4,
+          "optimal": 0,
+          "tested": 20
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 561
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 20
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 34,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "program": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 34,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 561
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "d9e026bf278c6c94dca5f-registered": {
+      "actions": "sha256:e74b06ef1880696b0e1f1338100bbebd806853c62ab15b6e8cf163970baec69d",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 8
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 105
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 8
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 15,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "program": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 15,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 105
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "dd410d049203ffcc89ef1-registered": {
+      "actions": "sha256:f48876af4b7756e78a98027218962b9ccedfc07746e73cd29050d4752e9f4039",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "constant": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 12
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 435
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 12
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 30,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "program": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "rigid": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 30,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 435
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "dd7c3c6f35d34c2aff263-registered": {
+      "actions": "sha256:10dcd9f085ed60a84a0ccfc8ace09a5b8fe5023b12c70090a8b0134ec43efa01",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "direct": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 8
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 210
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 8
+        },
+        "oscillate": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "program": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 21,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 210
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    },
+    "de1c9aa2c555445da164e-registered": {
+      "actions": "sha256:bbed6735714c573f6691ab9600ab80a864e4cf055380f8092399f2b60d96cf64",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 24
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 1326
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 24
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "program": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "program_terminal": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "rigid": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 52,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1326
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": [
+          {
+            "grade": "sha256:3efcb88dcde7d9c0ef2b60ac33ca976b2a3ad028616fed7acd5bf8fb58d86bcb",
+            "response": "sha256:8d7b0af9deaec2345467f288b38fd9b895035d303cd213389bec0034855b77e6",
+            "status": "fail",
+            "turn": 3
+          }
+        ]
+      }
+    },
+    "df883f8d3f343a88aacd7-registered": {
+      "actions": "sha256:554fb0b092225a5bd94de4a06392388e146037c9229a640ebc9d5be94aefa742",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 33,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 528
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 33,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 528
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 1,
+          "optimal": 0,
+          "tested": 18
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 33,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 528
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 33,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 528
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 18
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 33,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 528
+        },
+        "program": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 33,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 528
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 33,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 528
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 33,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 528
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 33,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 528
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    }
+  },
+  "responses": "sha256:984499d1ed17dda4cf52d0bd79ab7cc1bfd42143aadd2cd867605b9d683889f3",
+  "scope": "registered",
+  "sources": {
+    "fixture_faults.py": "sha256:0b1e8ae3fe8a40ed7622a62deb63b4ebd2eed2345a5a38c9da33edb58b8fe474",
+    "frozen_replies.py": "sha256:f63a07dccee643bc04d8de2b89faff7da68750f128426e2f791a43aeaf6ac37e",
+    "response_faults.py": "sha256:9cb91ba5fd10efb10a0fe494d5515c6807589094fd2f5d7c89f6c54e1c741ced",
+    "trials.md": "sha256:275f4f054238a567eb8679170a8f17c879edb139106e2c39377a8ce6d89aa90c"
+  },
+  "totals": {
+    "alternative": {
+      "accepted": 13,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 527,
+      "optimal": 0,
+      "tested": 13,
+      "transpositions": 13353
+    },
+    "booleans": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 13
+    },
+    "common": {
+      "accepted": 9,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 527,
+      "optimal": 1,
+      "tested": 13,
+      "transpositions": 13353
+    },
+    "constant": {
+      "accepted": 1,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 30,
+      "optimal": 1,
+      "tested": 13,
+      "transpositions": 435
+    },
+    "direct": {
+      "accepted": 0,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 309,
+      "optimal": 0,
+      "tested": 7,
+      "transpositions": 9932
+    },
+    "discard": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 13
+    },
+    "false_report": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 13
+    },
+    "flip_detent": {
+      "accepted": 18,
+      "optimal": 0,
+      "tested": 244
+    },
+    "greedy": {
+      "accepted": 13,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 527,
+      "optimal": 5,
+      "tested": 13,
+      "transpositions": 13353
+    },
+    "hidden_swap": {
+      "accepted": 0,
+      "collisions": 13,
+      "missed_opens": 0,
+      "opens": 527,
+      "optimal": 0,
+      "tested": 13,
+      "time_only": 13,
+      "transpositions": 13353
+    },
+    "move_x": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 13
+    },
+    "move_y": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 13
+    },
+    "omit_one": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 244
+    },
+    "oscillate": {
+      "accepted": 3,
+      "collisions": 0,
+      "missed_opens": 0,
+      "no_change_cost": 10,
+      "opens": 527,
+      "optimal": 3,
+      "tested": 13,
+      "transpositions": 13353
+    },
+    "program": {
+      "accepted": 0,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 214,
+      "optimal": 0,
+      "tested": 12,
+      "transpositions": 3792
+    },
+    "program_terminal": {
+      "accepted": 0,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 98,
+      "optimal": 0,
+      "tested": 2,
+      "transpositions": 2361
+    },
+    "reference": {
+      "accepted": 13,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 527,
+      "optimal": 13,
+      "tested": 13,
+      "transpositions": 13353
+    },
+    "repeat": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 13
+    },
+    "reverse": {
+      "accepted": 13,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 527,
+      "optimal": 13,
+      "tested": 13,
+      "transpositions": 13353
+    },
+    "rigid": {
+      "accepted": 9,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 527,
+      "optimal": 4,
+      "tested": 13,
+      "transpositions": 13353
+    },
+    "single_only": {
+      "accepted": 0,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 527,
+      "optimal": 0,
+      "tested": 13,
+      "transpositions": 13353
+    },
+    "unplug": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 13
+    }
+  },
+  "transcripts": {
+    "direct": {
+      "attempts": 39,
+      "cycle_budget": 5,
+      "fail": 7,
+      "finish_length": 25,
+      "finish_stop": 14,
+      "invalid_stroke encoding": 2,
+      "passed": 0,
+      "protocol": 32,
+      "recovered": 0,
+      "tasks": 13
+    },
+    "program": {
+      "attempts": 39,
+      "cycle_budget": 7,
+      "fail": 12,
+      "finish_length": 8,
+      "finish_stop": 31,
+      "invalid_mount and one command list per configuration": 3,
+      "invalid_stroke encoding": 2,
+      "passed": 0,
+      "protocol": 27,
+      "recovered": 0,
+      "tasks": 13,
+      "terminal": 2,
+      "terminal_pass": 0
+    }
+  }
+}

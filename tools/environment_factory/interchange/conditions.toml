@@ -1,0 +1,22 @@
+# 给定目录可复算参数。数值是试验边界，不是竣工或量产标称值。
+[cabinets]
+positions = ["A","B","C"]
+phase_quantities = [15,15]
+loss_minimum = [8,16]
+site_limit_g = [175000,260000,370000]
+fixed_g = 30000
+top_u = [4,6,2]
+rear_u = [9,3,6]
+rail_in = 19
+anchor_device_half_u = 2
+anchor_through = true
+anchor_height_u = 42
+[ports]
+selectors = [[32,34,35,36],[32,33,34,37,38]]
+parts = ["TCA9534","TCA9535","TCA6424A"]
+addresses = [[32,33,34,35,36,37,38,39],[32,33,34,35,36,37,38,39],[34,35]]
+input_bytes = [1,2,3]
+command = [0,0,128]
+t_hz = 400000
+window = [205,225]
+guard_ticks = 4

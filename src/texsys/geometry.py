@@ -166,6 +166,25 @@ def validate_engineering_provenance(
   )
 
 
+def native_geometry_issue(item: dict[str, Any]) -> dict[str, str] | None:
+  """Native typed primitives carry dimensions. An explicit asset claim must agree."""
+  target = str(item.get("id") or "geometry_3d")
+  flags = [item[k] for k in ("engineering_valid", "engineeringValid", "texsys:engineeringValid") if k in item]
+  reps = [item[k] for k in ("representation", "texsys:representation") if k in item]
+  if REPRESENTATION_PROMO_MESH in reps or any(flag is False for flag in flags):
+    return {"status": "fail", "rule": BREP_ERR_PROVENANCE_MISMATCH, "domain": "TRUST", "target": target,
+            "reason": "visual-geometry-excluded",
+            "message": "promo_mesh or engineeringValid=false cannot supply engineering geometry."}
+  if any(rep != REPRESENTATION_ENGINEERING_BREP for rep in reps) or any(flag is not True for flag in flags):
+    return {"status": "indeterminate", "rule": BREP_ERR_PROVENANCE_MISMATCH, "domain": "TRUST", "target": target,
+            "reason": "missing-geometry-provenance", "message": f"{target}: unknown engineering representation."}
+  return None
+
+
+def native_geometry_issues(design: dict, sections=("placements", "obstacles", "pipe_segments_3d")) -> list[dict]:
+  return [issue for section in sections for item in design.get(section) or [] if (issue := native_geometry_issue(item))]
+
+
 def _sub3(a: tuple[float, float, float], b: tuple[float, float, float]) -> tuple[float, float, float]:
   return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
 

@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ElecBusbarLapJoint",
+  "components": {
+    "ElecBusbarLapJoint": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "joint_in": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "joint_out": {
+          "direction": "out",
+          "kind": "ac-power",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "IEC 61439-1 / DIN 43673 母排螺栓搭接与多片软铜带膨胀节参考规范",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 7.6,
+            "unit": "kg",
+            "state": "known",
+            "source": "IEC 61439-1 / DIN 43673 母排螺栓搭接与多片软铜带膨胀节参考规范"
+          }
+        }
+      }
+    }
+  }
+}

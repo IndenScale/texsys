@@ -1,0 +1,36 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
+    def Scope "InternalParts"
+    {
+        def Cube "Supply_Header_Tube"
+        {
+            color3f[] primvars:displayColor = [(0.15, 0.45, 0.85)]
+            double size = 1
+            custom string texsys:partRole = "supply-header"
+            double3 xformOp:scale = (0.09, 0.06, 1.95)
+            double3 xformOp:translate = (0.045, 0.03, 0.975)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Return_Header_Tube"
+        {
+            color3f[] primvars:displayColor = [(0.85, 0.24, 0.2)]
+            double size = 1
+            custom string texsys:partRole = "return-header"
+            double3 xformOp:scale = (0.09, 0.06, 1.95)
+            double3 xformOp:translate = (0.045, 0.11, 0.975)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

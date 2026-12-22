@@ -1,0 +1,920 @@
+{
+  "format": "texsys.redelivery.downstream/1",
+  "groups": {
+    "clearance-dev": {
+      "classes": 212,
+      "events": {
+        "sha256:00a98e04b5e6ee632b156cb0c290aad7e5c6a0cd2633c07adb82fc36e4c4c5d3": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:00a98e04b5e6ee632b156cb0c290aad7e5c6a0cd2633c07adb82fc36e4c4c5d3"
+          ],
+          "tasks": 1
+        },
+        "sha256:3d9e55137f7041dd2e076ff8eaa259518f0280858c58b573dac87a46789c30d1": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:3d9e55137f7041dd2e076ff8eaa259518f0280858c58b573dac87a46789c30d1"
+          ],
+          "tasks": 1
+        },
+        "sha256:50489fe9699da8944a1efc2bb039a628c8e1a8f5bd83d405e9ed7ab76cbd069d": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:50489fe9699da8944a1efc2bb039a628c8e1a8f5bd83d405e9ed7ab76cbd069d"
+          ],
+          "tasks": 1
+        },
+        "sha256:79b9faea4b9ca95208cbdeaf1789560563fdf42d2338b18a241968d03cd73895": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:79b9faea4b9ca95208cbdeaf1789560563fdf42d2338b18a241968d03cd73895"
+          ],
+          "tasks": 1
+        },
+        "sha256:d67a13845b4e20e4464fa66b1fbd81f75b3034dd8504750ec7d653ee4c875479": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:d67a13845b4e20e4464fa66b1fbd81f75b3034dd8504750ec7d653ee4c875479"
+          ],
+          "tasks": 1
+        },
+        "sha256:e5f5267364bd6e04b0fc4b9d4614ee2c9ad9a40750f001fd9cfcee2ddd7cbd25": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:e5f5267364bd6e04b0fc4b9d4614ee2c9ad9a40750f001fd9cfcee2ddd7cbd25"
+          ],
+          "tasks": 1
+        },
+        "sha256:fbe2fd740a41df7f292ebe8a554d3476dcec9540ca70f2de8aea4799852b6551": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:fbe2fd740a41df7f292ebe8a554d3476dcec9540ca70f2de8aea4799852b6551"
+          ],
+          "tasks": 1
+        }
+      },
+      "kind": "clearance",
+      "materials": 276,
+      "origins": 276,
+      "phase": "dev",
+      "release": "sha256:7e9cedb8fd1ebe9b7eb53d92a3e6432d94bdfa8f3182c831a4d87346816822f6",
+      "selection": {
+        "existing": [
+          "sha256:79b9faea4b9ca95208cbdeaf1789560563fdf42d2338b18a241968d03cd73895",
+          "sha256:e5f5267364bd6e04b0fc4b9d4614ee2c9ad9a40750f001fd9cfcee2ddd7cbd25"
+        ],
+        "largest": [
+          "sha256:00a98e04b5e6ee632b156cb0c290aad7e5c6a0cd2633c07adb82fc36e4c4c5d3"
+        ],
+        "new": [
+          "sha256:50489fe9699da8944a1efc2bb039a628c8e1a8f5bd83d405e9ed7ab76cbd069d",
+          "sha256:3d9e55137f7041dd2e076ff8eaa259518f0280858c58b573dac87a46789c30d1"
+        ],
+        "single": [
+          "sha256:fbe2fd740a41df7f292ebe8a554d3476dcec9540ca70f2de8aea4799852b6551",
+          "sha256:d67a13845b4e20e4464fa66b1fbd81f75b3034dd8504750ec7d653ee4c875479"
+        ]
+      },
+      "source": "sha256:cc5fe55ae1d5e534f6adae1bb6af6edc6007300d469d1f3ecf63d14ef0387359",
+      "tasks": 276,
+      "version": "sha256:b0f4fa74818c4df67d36b61cdf8de95bae72a3163937f52539001a5f63c63396"
+    },
+    "clearance-first": {
+      "classes": 84,
+      "events": {
+        "sha256:003db1eef77d1926e44a124d60aabd6fc4df0a5af1ab333b133873be9c9c9d56": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:003db1eef77d1926e44a124d60aabd6fc4df0a5af1ab333b133873be9c9c9d56"
+          ],
+          "tasks": 1
+        },
+        "sha256:1ad82d79a2f66bbd953a1bac66d791ec1cdf5f2dcf85a35553d2e5b486bde67c": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:1ad82d79a2f66bbd953a1bac66d791ec1cdf5f2dcf85a35553d2e5b486bde67c"
+          ],
+          "tasks": 1
+        },
+        "sha256:2de095f5656df057658ad911ddcfbe2a304259fb3bfdb74b1360f00b2b5b17c0": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:2de095f5656df057658ad911ddcfbe2a304259fb3bfdb74b1360f00b2b5b17c0"
+          ],
+          "tasks": 1
+        },
+        "sha256:4c1282b5e018894715b393d089069edbd98db41c2bf78ea4da5efe6462d50056": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:4c1282b5e018894715b393d089069edbd98db41c2bf78ea4da5efe6462d50056"
+          ],
+          "tasks": 1
+        },
+        "sha256:a2707de29dd6442a3e05a7ff101c0dde17e2511850c28ab0639cda8cb85d6710": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:a2707de29dd6442a3e05a7ff101c0dde17e2511850c28ab0639cda8cb85d6710"
+          ],
+          "tasks": 1
+        },
+        "sha256:afdf721e41da26ef1870a2e5fbe0b41a33d2f46dd3932f872fcff554a35b91dc": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:afdf721e41da26ef1870a2e5fbe0b41a33d2f46dd3932f872fcff554a35b91dc"
+          ],
+          "tasks": 1
+        },
+        "sha256:ea66b32faf635a83835b92e7f68ad84cfe6d25e72b930a8a172f7dc1f6c90eaf": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:ea66b32faf635a83835b92e7f68ad84cfe6d25e72b930a8a172f7dc1f6c90eaf"
+          ],
+          "tasks": 1
+        }
+      },
+      "kind": "clearance",
+      "materials": 142,
+      "origins": 142,
+      "phase": "first",
+      "release": "sha256:bdea851ccc8f16081217799b8424dbb8c9bf396ff6bebdd232d3de37852575bd",
+      "selection": {
+        "existing": [
+          "sha256:1ad82d79a2f66bbd953a1bac66d791ec1cdf5f2dcf85a35553d2e5b486bde67c",
+          "sha256:4c1282b5e018894715b393d089069edbd98db41c2bf78ea4da5efe6462d50056"
+        ],
+        "largest": [
+          "sha256:003db1eef77d1926e44a124d60aabd6fc4df0a5af1ab333b133873be9c9c9d56"
+        ],
+        "new": [
+          "sha256:afdf721e41da26ef1870a2e5fbe0b41a33d2f46dd3932f872fcff554a35b91dc",
+          "sha256:ea66b32faf635a83835b92e7f68ad84cfe6d25e72b930a8a172f7dc1f6c90eaf"
+        ],
+        "single": [
+          "sha256:a2707de29dd6442a3e05a7ff101c0dde17e2511850c28ab0639cda8cb85d6710",
+          "sha256:2de095f5656df057658ad911ddcfbe2a304259fb3bfdb74b1360f00b2b5b17c0"
+        ]
+      },
+      "source": "sha256:d0ed184f4b897eb4be28f1bc55211d945403499e5720b107a8c798c2ff0c6c63",
+      "tasks": 142,
+      "version": "sha256:9194a34818ecc033728b50ee60a7a9d9c98820628df33e64490221bc275cc232"
+    },
+    "clearance-second": {
+      "classes": 13,
+      "events": {
+        "sha256:091d90290699527d660fd080538d59f5f7a878fd1fd6d790e7cd0d186a7bf639": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:091d90290699527d660fd080538d59f5f7a878fd1fd6d790e7cd0d186a7bf639"
+          ],
+          "tasks": 1
+        },
+        "sha256:0ec7649e4495d03413fc19b6dbeca370389f732d3b56c9b057acc6f00324209c": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:0ec7649e4495d03413fc19b6dbeca370389f732d3b56c9b057acc6f00324209c"
+          ],
+          "tasks": 1
+        },
+        "sha256:19e99453b09fe14e146092e5b111971afaf6db5f8866561372df201535ff460d": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:19e99453b09fe14e146092e5b111971afaf6db5f8866561372df201535ff460d"
+          ],
+          "tasks": 1
+        },
+        "sha256:9046aebb9ad44e2c9816a75e3ed1461e433f6b86ecd4972759da9d2564f6a913": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:9046aebb9ad44e2c9816a75e3ed1461e433f6b86ecd4972759da9d2564f6a913"
+          ],
+          "tasks": 1
+        },
+        "sha256:ab10a2f14646d843874eff6250ab6fc6cab4ed03ed7afd53f60998adf37e0c7f": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:ab10a2f14646d843874eff6250ab6fc6cab4ed03ed7afd53f60998adf37e0c7f"
+          ],
+          "tasks": 1
+        }
+      },
+      "kind": "clearance",
+      "materials": 15,
+      "origins": 15,
+      "phase": "second",
+      "release": "sha256:fff46497e2a916905b97c80829c9f51af6284f7e37bb37e431b0e98c306f432a",
+      "selection": {
+        "existing": [
+          "sha256:ab10a2f14646d843874eff6250ab6fc6cab4ed03ed7afd53f60998adf37e0c7f",
+          "sha256:9046aebb9ad44e2c9816a75e3ed1461e433f6b86ecd4972759da9d2564f6a913"
+        ],
+        "largest": [
+          "sha256:091d90290699527d660fd080538d59f5f7a878fd1fd6d790e7cd0d186a7bf639"
+        ],
+        "new": [
+          "sha256:19e99453b09fe14e146092e5b111971afaf6db5f8866561372df201535ff460d",
+          "sha256:091d90290699527d660fd080538d59f5f7a878fd1fd6d790e7cd0d186a7bf639"
+        ],
+        "single": [
+          "sha256:0ec7649e4495d03413fc19b6dbeca370389f732d3b56c9b057acc6f00324209c",
+          "sha256:9046aebb9ad44e2c9816a75e3ed1461e433f6b86ecd4972759da9d2564f6a913"
+        ]
+      },
+      "source": "sha256:9f5945b0647f89e1d7e0fbfa4466bffbcb9bc6e257433cec3f7d3b95d2863228",
+      "tasks": 15,
+      "version": "sha256:f5d85acad59e78c74c0acbe5ac134aded4c503ceb6ce17f8ca2a37ca9a1dd925"
+    },
+    "declared-dev": {
+      "classes": 196,
+      "events": {
+        "sha256:18343bdc38e5f73f57c02d7a7ec3c0abc6d4dcbf93f04e989b96a94ba63ec312": {
+          "classes": 3,
+          "new": 3,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:0d798cdd94d0d931c0f0a81c9ee0353582c93d09bf39511cfcc988f0080ec2ed",
+            "sha256:1874cb329c56028ccea1b985823a5eae73791714f884f3890e4ddec67faf1387",
+            "sha256:d451a0ee6edb1298b0b64fcc616a279c6e381a1a407cc9ef0ef034d3171b4aa7"
+          ],
+          "tasks": 3
+        },
+        "sha256:362b32888e9e6770dd6df7b54350454c85e3d1d4a732bf05fdddd8ac0bea843b": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:d5e9f53546ce79b74b44c0e3a6344ff984f34e306133fd264340d2d6527c586a"
+          ],
+          "tasks": 1
+        },
+        "sha256:3aa175830bbdd04d4bc2793c759b6fcaa2817ce47d4d0619abe3786957c365e9": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:ced37e941533bf0650d9938ba3ef55538f5b6bf6a41841984bf63f89c5105886"
+          ],
+          "tasks": 1
+        },
+        "sha256:4400248305891e1e2d0950f1891768abec183d87fcbc59396e320714055c37a7": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:acb34527beb302c07c61af234f4dd798c5f83d67dbcee7ef758c294bbbacf6f9"
+          ],
+          "tasks": 1
+        },
+        "sha256:53c86870effd2ba275adf93bf7f0db6ae6523bdd4b8307c706233c6501f486bf": {
+          "classes": 2,
+          "new": 2,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:2d16dbba868313feb2999f7d0ba9d477cd47646f2128ed4dca5c0a5df8af912a",
+            "sha256:966847cd9dd019603387ce55ae220433a694b505b1c11073d31a2c203dd121b2"
+          ],
+          "tasks": 2
+        },
+        "sha256:5f3b72f6f0c886e399a9452d6aaff49ec0a2bc4a1fc4315c9fc7ead2b6201fc1": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:2a30d0a3e4cfa5841b45441107e3de4abda7db08fc1b6a3ea2298ab727f34daf"
+          ],
+          "tasks": 1
+        },
+        "sha256:9ee656810194ab8fac1bfafbfbf99b05f983b69d587b3a1808cb7eb570df2e4f": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:7c1fc5ebb7226c1820702da8565c81c9e127567f5e6ebb4275c95ec0a341bffa"
+          ],
+          "tasks": 0
+        },
+        "sha256:a65f849592a22a9410e20473b6cf24ad0c1c9b0793b1ef0d36367c5634b0306e": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:8dbb0210fe0caa8cd67921f39705e0d2cc645f2da5015abbfb71c6ac3774391c"
+          ],
+          "tasks": 0
+        },
+        "sha256:ca81a347f75c9a75728136dd716d658c4f5b862bca9c44e29d1a8e9db77747a3": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:f95c763d14a848e1771f7220a78de80064efd2607d38e9000bf085b040552d06"
+          ],
+          "tasks": 1
+        },
+        "sha256:ef578a69ea2a440919507aaa146fc96a3b3654c799eeca9e40fe1ced2226f3e0": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:b7aa53f1414aab605d11756cfc0a25400283714050f47599c54dbec8b57cb573"
+          ],
+          "tasks": 1
+        },
+        "sha256:f30eb3ba18739b02076f68d426c890c67e4118cf81f760fcc1867efe0f2133ca": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:5c9b45dd534e209569c1a1dac63f07764e27cf00d5c946610feb29c27e8ad37a",
+            "sha256:759b07ea25c65786ea88779cf1a4b1d9d11f588a670be6b0a3b50888533ca817",
+            "sha256:8e84831762949b2999c675102c4b18d0946f32b4b533e59c565353fc4235838d",
+            "sha256:8f19f6a010ce9ae82c4096f3f705c039f7847e1970d13af82bb8e95afd74c71b"
+          ],
+          "tasks": 4
+        }
+      },
+      "kind": "declared",
+      "materials": 295,
+      "origins": 274,
+      "phase": "dev",
+      "release": "sha256:28ae7e2679c33429cf7d6efb0056b815bd722826e44247e88f69dedf7d6b08dc",
+      "selection": {
+        "existing": [
+          "sha256:4400248305891e1e2d0950f1891768abec183d87fcbc59396e320714055c37a7",
+          "sha256:ca81a347f75c9a75728136dd716d658c4f5b862bca9c44e29d1a8e9db77747a3"
+        ],
+        "largest": [
+          "sha256:f30eb3ba18739b02076f68d426c890c67e4118cf81f760fcc1867efe0f2133ca"
+        ],
+        "multiple": [
+          "sha256:53c86870effd2ba275adf93bf7f0db6ae6523bdd4b8307c706233c6501f486bf",
+          "sha256:18343bdc38e5f73f57c02d7a7ec3c0abc6d4dcbf93f04e989b96a94ba63ec312"
+        ],
+        "new": [
+          "sha256:362b32888e9e6770dd6df7b54350454c85e3d1d4a732bf05fdddd8ac0bea843b",
+          "sha256:ef578a69ea2a440919507aaa146fc96a3b3654c799eeca9e40fe1ced2226f3e0"
+        ],
+        "single": [
+          "sha256:5f3b72f6f0c886e399a9452d6aaff49ec0a2bc4a1fc4315c9fc7ead2b6201fc1",
+          "sha256:3aa175830bbdd04d4bc2793c759b6fcaa2817ce47d4d0619abe3786957c365e9"
+        ],
+        "unsolved": [
+          "sha256:a65f849592a22a9410e20473b6cf24ad0c1c9b0793b1ef0d36367c5634b0306e",
+          "sha256:9ee656810194ab8fac1bfafbfbf99b05f983b69d587b3a1808cb7eb570df2e4f"
+        ]
+      },
+      "source": "sha256:58d1abca94b8413a6dcd68c63df029f9eaf69c7669aaea983c8045ec948a7f74",
+      "tasks": 220,
+      "version": "sha256:3f4669d692e435c588c5d2002b60b916a1754cad5ae93da0498ce7a9e2dea335"
+    },
+    "declared-first": {
+      "classes": 72,
+      "events": {
+        "sha256:4a56e53f3d5f1b7cf35822741dfe8246b5b03a015bdb4e69b0e0eb93ed0d596c": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:b5142ca4b194c40e4bf4a061ba9a2aded11ff361bf3fc8885871fc2313efa060"
+          ],
+          "tasks": 1
+        },
+        "sha256:596b5bb189bfcf1285444d00a06c02632441a2d0165b58ad0e1f292936bef325": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:0cd5cf14329d08fd0c3a8ed15c70fafce8da90fd014efa92ade855d6ec09749a",
+            "sha256:990706112ecd45a92b43549b3528a9121a33758c5e5af1fec6715a36ba6ffa6a"
+          ],
+          "tasks": 0
+        },
+        "sha256:5b93e293f7337cdcee4ff2ecebd5a19601251faf3bb5f16f1fa747ef8bbc5a37": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:3ecc67edae682a0fa3cade377e576e1a1b63ca88a4359f0f8be472f9deb29668"
+          ],
+          "tasks": 1
+        },
+        "sha256:669907b22d3799dd65757ab23f049799b88743550b2b323bc7768d8a425e7048": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:df476f3e323283b531a9f3e1a0dc292f643bf28e320c64192e640d4141d47c05"
+          ],
+          "tasks": 0
+        },
+        "sha256:6aef46d4f8a6b516b0958d325685345568b4f67487a43954aed3eefbd72aea2e": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:1512a77b4bc0935bd67fe827e85116f8ea8ea2471be7ae2e3cb765fdcb908d44"
+          ],
+          "tasks": 1
+        },
+        "sha256:768d9c51db6f663e979d6bddeca663c22df1177321f795ea0033133106f5e61d": {
+          "classes": 1,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:5fc237445c54d1b9130d2e107d65d8639348b46cf7dd96880fc8d744588d8f1b"
+          ],
+          "tasks": 1
+        },
+        "sha256:8e375a6bb053b425b6bca3cba06ba6f06765e4ea89077235c1b79336923ecbfd": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:3ec14f88067e11e6c77d64a26a82994d308062c5e5b75a29523d0d46fdfdf7c9",
+            "sha256:89f14baae9b30ccae9e6a327aa3842ba2937c47f8fafe6b1d2fa019a8f2a38c3",
+            "sha256:c07f67495bfd0b43c842731591ec2d440effa06cfb96bd9823bba9b926f7e76a"
+          ],
+          "tasks": 3
+        },
+        "sha256:c34e56d3fbba2208f7dad88ca227deb05804ee661a450366ea2d9a80d6bea26c": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:fd1d69ef039087a9443bcd3c4a27387801612e551d410cb5ea90f1fc0c3481d9"
+          ],
+          "tasks": 1
+        },
+        "sha256:f2bd8c4ccb68076b4d5b82ac88a36962767b0780579ceb9d1072f995b3380cb1": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:dd1a4bb4fe7774bcc043b5ec60b0291c7e65c7b361ed078ddd1ccccf4e6caaad"
+          ],
+          "tasks": 0
+        }
+      },
+      "kind": "declared",
+      "materials": 102,
+      "origins": 98,
+      "phase": "first",
+      "release": "sha256:6eebb91f54413f2243256f32d49779a8016c1b68cd0e465e0e6e7e4d9b72357e",
+      "selection": {
+        "existing": [
+          "sha256:768d9c51db6f663e979d6bddeca663c22df1177321f795ea0033133106f5e61d",
+          "sha256:6aef46d4f8a6b516b0958d325685345568b4f67487a43954aed3eefbd72aea2e"
+        ],
+        "largest": [
+          "sha256:8e375a6bb053b425b6bca3cba06ba6f06765e4ea89077235c1b79336923ecbfd"
+        ],
+        "multiple": [
+          "sha256:8e375a6bb053b425b6bca3cba06ba6f06765e4ea89077235c1b79336923ecbfd",
+          "sha256:596b5bb189bfcf1285444d00a06c02632441a2d0165b58ad0e1f292936bef325"
+        ],
+        "new": [
+          "sha256:5b93e293f7337cdcee4ff2ecebd5a19601251faf3bb5f16f1fa747ef8bbc5a37",
+          "sha256:c34e56d3fbba2208f7dad88ca227deb05804ee661a450366ea2d9a80d6bea26c"
+        ],
+        "single": [
+          "sha256:4a56e53f3d5f1b7cf35822741dfe8246b5b03a015bdb4e69b0e0eb93ed0d596c",
+          "sha256:6aef46d4f8a6b516b0958d325685345568b4f67487a43954aed3eefbd72aea2e"
+        ],
+        "unsolved": [
+          "sha256:669907b22d3799dd65757ab23f049799b88743550b2b323bc7768d8a425e7048",
+          "sha256:f2bd8c4ccb68076b4d5b82ac88a36962767b0780579ceb9d1072f995b3380cb1"
+        ]
+      },
+      "source": "sha256:17cd698386e70bb3bd9ccd45a98b477f833abac7b65e337c40fdd5f26dc8f762",
+      "tasks": 80,
+      "version": "sha256:3d7ad58022d5101ccad0612d62b5394a6fced98e9663875a76f948289b0e184f"
+    },
+    "declared-second": {
+      "classes": 16,
+      "events": {
+        "sha256:0dc355a5c90ae3f851d27013ba182676184e3e2f588df82d8d3c01e685477560": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:236bb747f7e81bf57357b26262c10ce2408be5843786ce326f085487737bd474"
+          ],
+          "tasks": 1
+        },
+        "sha256:2881d63a02ded7c2b0c2f4c9bf982df176631f7ce9e475efdc8e194d7bf71888": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:aa6c48c6c72f4484fff1e21df1ec32361a06fe8cc14f1311b1143b8c442d2e48"
+          ],
+          "tasks": 0
+        },
+        "sha256:2898ee14de686ce05be23c1d541f93606945c45957d1d0bb8317ca491ba55632": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:2bb96283cf3730ac3ff17a63f24a2dc0c580c42b00a27194b3a712e4cea0357f"
+          ],
+          "tasks": 1
+        },
+        "sha256:293cabcf7c1dbc94d098d4818ffdd737a68aa92de4858aaf0db4f6d971e60092": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:e68db6c6db04f99fad6e21b3f085bf814e6bb689311efcb4ceffaecdeddcc1db"
+          ],
+          "tasks": 0
+        },
+        "sha256:3f239de21d9c2d86ff7adcc9199296f0cb39032f957c96c4fcdd9a3e86ae02d2": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:6f270301fe492947abe2dc9ee2bcd038f0622326566b5cdfc8ba0bc4572ea781",
+            "sha256:91c20d6f89a9a01f77201be89317277f8a3985aea4b6198cf0d3d2d990148914"
+          ],
+          "tasks": 2
+        },
+        "sha256:abad0a785949a97dd81fe7b07cb2cc9027828902d908a0f5df564bdd5f6d607b": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:cc2626d2a122845c4a91bc6b74188a645ae26f4f00981a23bfd5fb0647108015"
+          ],
+          "tasks": 1
+        },
+        "sha256:ea75d65f91ee92cb38fa6184d8e458330d93631c0c092890ed297095dd44f055": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:131a2236e5b59e51519d2f1286b7438e3388e87daf1de5100f197f874fbc3ad6",
+            "sha256:49a4c98b3c63c80b75a09749eb4f04562d427bc88f2b574c1848cda51938a832",
+            "sha256:b39bcbe8b2b763c9a1d3c320010466c2131803066cc329545ab5727c1f1c8234"
+          ],
+          "tasks": 3
+        }
+      },
+      "kind": "declared",
+      "materials": 34,
+      "origins": 31,
+      "phase": "second",
+      "release": "sha256:c7f0bfd0c4e99e51c47ec65cf856cbbd3e2717cea8f59d5a439aefc5141c2119",
+      "selection": {
+        "largest": [
+          "sha256:ea75d65f91ee92cb38fa6184d8e458330d93631c0c092890ed297095dd44f055"
+        ],
+        "multiple": [
+          "sha256:3f239de21d9c2d86ff7adcc9199296f0cb39032f957c96c4fcdd9a3e86ae02d2",
+          "sha256:ea75d65f91ee92cb38fa6184d8e458330d93631c0c092890ed297095dd44f055"
+        ],
+        "new": [
+          "sha256:abad0a785949a97dd81fe7b07cb2cc9027828902d908a0f5df564bdd5f6d607b",
+          "sha256:2898ee14de686ce05be23c1d541f93606945c45957d1d0bb8317ca491ba55632"
+        ],
+        "single": [
+          "sha256:0dc355a5c90ae3f851d27013ba182676184e3e2f588df82d8d3c01e685477560",
+          "sha256:abad0a785949a97dd81fe7b07cb2cc9027828902d908a0f5df564bdd5f6d607b"
+        ],
+        "unsolved": [
+          "sha256:293cabcf7c1dbc94d098d4818ffdd737a68aa92de4858aaf0db4f6d971e60092",
+          "sha256:2881d63a02ded7c2b0c2f4c9bf982df176631f7ce9e475efdc8e194d7bf71888"
+        ]
+      },
+      "source": "sha256:fdd2a006d9fbeb997d61c81904a6cc5d8f31ad35f1d2354163ea8be73279b819",
+      "tasks": 19,
+      "version": "sha256:e6e655a192a36f9a9627970a7857450d87156fd2eb51ed7802abafe4d151934f"
+    },
+    "paired-dev": {
+      "classes": 15,
+      "events": {
+        "sha256:29a4366c30a74d94bcee2bd95403c92678e7ed7aecd5f5ce75a219a5930dfdd3": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:5a9eede8713b9b29a264bd046ba16ad8a80c23ad176795ef4f445670f9950654"
+          ],
+          "tasks": 1
+        },
+        "sha256:2b6cd218aa6958e4b307eebd00ea57df79b6e2b6ca411dfa6cfd3c12136fae09": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:f9154267de8a60f57f7cfb539949fdb7fc0a43f585aef3753d713705890445ff"
+          ],
+          "tasks": 1
+        },
+        "sha256:3aa175830bbdd04d4bc2793c759b6fcaa2817ce47d4d0619abe3786957c365e9": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:b7256d28fe7d7291c1d12352419630d8b27d4753a9988e7dff29f1f31aa97680"
+          ],
+          "tasks": 1
+        },
+        "sha256:47f1f09d85994d6e499dc1b793b39fbc7c20f461922ca013fd052a66533b20e9": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:8cd14e2996bf958517f4c90fb743c29aa9e815d607c15e7daf2f52ebccf18b4c"
+          ],
+          "tasks": 1
+        },
+        "sha256:8b493506e904007f206f7eefccdd0b89d04a5bc771a24f771e5db9041df7d7c2": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "selective",
+            "standard"
+          ],
+          "removed": [
+            "sha256:99d69cf945610c8e5a3c71514f3dfd6cd365c99f605e515ea1e662de9c1f51d7"
+          ],
+          "tasks": 0
+        },
+        "sha256:92d6bda653c399699d41a8a431a89925a9fe350ae7df4ee5eb0d805ff592bf3b": {
+          "classes": 0,
+          "new": 0,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:b0eb800ca45e81745c514d52a39f026d3270b718b7cec6caa87410c8d50eadaa"
+          ],
+          "tasks": 0
+        },
+        "sha256:935da4b53cd5ad165de2a6ff0a1cf49c0ba45172d395e2336aac5a03cf334e66": {
+          "classes": 1,
+          "new": 1,
+          "order": [
+            "standard",
+            "selective"
+          ],
+          "removed": [
+            "sha256:55bcbb8e0df11306e94f8f8853ed91b1740684102cd143b1724995115a55effe"
+          ],
+          "tasks": 1
+        }
+      },
+      "kind": "paired",
+      "materials": 18,
+      "origins": 18,
+      "phase": "dev",
+      "release": "sha256:5c7529138912a65c1eaa12b1414da2e1b9a4ff2b4e52c880564d62501defa4ed",
+      "selection": {
+        "largest": [
+          "sha256:29a4366c30a74d94bcee2bd95403c92678e7ed7aecd5f5ce75a219a5930dfdd3"
+        ],
+        "new": [
+          "sha256:2b6cd218aa6958e4b307eebd00ea57df79b6e2b6ca411dfa6cfd3c12136fae09",
+          "sha256:935da4b53cd5ad165de2a6ff0a1cf49c0ba45172d395e2336aac5a03cf334e66"
+        ],
+        "single": [
+          "sha256:47f1f09d85994d6e499dc1b793b39fbc7c20f461922ca013fd052a66533b20e9",
+          "sha256:3aa175830bbdd04d4bc2793c759b6fcaa2817ce47d4d0619abe3786957c365e9"
+        ],
+        "unsolved": [
+          "sha256:8b493506e904007f206f7eefccdd0b89d04a5bc771a24f771e5db9041df7d7c2",
+          "sha256:92d6bda653c399699d41a8a431a89925a9fe350ae7df4ee5eb0d805ff592bf3b"
+        ]
+      },
+      "source": "sha256:d1fcb348df418faea1b7bfd9dfb498577e82f8812daeaf57264742ca94b10d38",
+      "tasks": 15,
+      "version": "sha256:3f4669d692e435c588c5d2002b60b916a1754cad5ae93da0498ce7a9e2dea335"
+    },
+    "paired-first": {
+      "classes": 0,
+      "events": {},
+      "kind": "paired",
+      "materials": 1,
+      "origins": 1,
+      "phase": "first",
+      "release": "sha256:e4c82787346e4ddee1ffb35c38cfa99d328bb0a53132facaf8380e0e326d5f05",
+      "selection": {},
+      "source": "sha256:a4317481829450d3a1923ad92f6532360f3ea76ec216594e83504ab5f8c024c9",
+      "tasks": 0,
+      "version": "sha256:3d7ad58022d5101ccad0612d62b5394a6fced98e9663875a76f948289b0e184f"
+    },
+    "paired-second": {
+      "classes": 1,
+      "events": {},
+      "kind": "paired",
+      "materials": 2,
+      "origins": 1,
+      "phase": "second",
+      "release": "sha256:ac7058ba5c9e5390c5a4a20b0358c68c1f5090768787e5745119d814c81ff779",
+      "selection": {},
+      "source": "sha256:6fd2c9af277e313cded8cdcb8475c253c5b1019716d4ced96c78476d442bee33",
+      "tasks": 2,
+      "version": "sha256:e6e655a192a36f9a9627970a7857450d87156fd2eb51ed7802abafe4d151934f"
+    }
+  },
+  "method": {
+    "engine": "sha256:639d4a8d140d19512333e2ef5f45aac26b2aa215c99d3cb34f2a8c472dab91e3",
+    "protocol": "sha256:70891f77272fab4082e3f59a4774a0c8c15f1b64346fe9420f5f43ea97e30b00",
+    "scripts": {
+      "protocol.md": "sha256:e99abcbba68e1d2d3f77727005acf90c57579cc3ca899f7297ed8cbd3a8f1f73",
+      "register.py": "sha256:94f1bfa2da848a00bc80fa8d13a7ac7bd1a6b3fa0e65a879bb3e907ad1e64cd5",
+      "reintroduction.py": "sha256:5b5a3023f501d755f55222d47ca9ea6a9c22cd09593e9b7a23e8f525c8db1e36",
+      "standard.py": "sha256:9c8d50a4687ff7419064b95ed340a6ed36a6f3c362627ae45ba53f50fbc77e5d"
+    },
+    "tool": "sha256:7279ec6bc7cdf21c5c8862b155dcaa32d2234b33d3c3374034ed99079dc8eb6a"
+  }
+}

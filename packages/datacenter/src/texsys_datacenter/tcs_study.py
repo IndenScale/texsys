@@ -151,7 +151,8 @@ def _geometry_conflicts(model, zones, levels, height, fws, clearance):
 def _write_layout(root, source, model, levels, zones, equipment, output):
   catalog = read_sdl_catalog(source, root)
   package = catalog.packages["hvac-equipment"]
-  library = read_room_modules(package.root, package.root / inspect_project(package.root).source)
+  selected = {p["entry"].removeprefix("@hvac-equipment/") for p in model["rack_layout"].values()}
+  library = read_room_modules(package.root, package.root / inspect_project(package.root).source, selected=selected)
   stage = Usd.Stage.CreateInMemory()
   UsdGeom.SetStageMetersPerUnit(stage, 1)
   UsdGeom.SetStageUpAxis(stage, "Z")

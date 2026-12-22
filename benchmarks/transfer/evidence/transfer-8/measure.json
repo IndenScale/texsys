@@ -1,0 +1,1959 @@
+{
+  "format": "texsys.scope.transfer/1",
+  "freeze": "sha256:07dc3d8d08590aaa2cbee00d2d1a3ed983c1f42ec31ed3697e4c588a1e5c93c1",
+  "stages": {
+    "dev": {
+      "baseline": {
+        "prior_by_site": {
+          "S01": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 129
+            },
+            "records": 129,
+            "variants": 0
+          },
+          "S02": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 42
+            },
+            "records": 42,
+            "variants": 0
+          },
+          "S03": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 8
+            },
+            "records": 8,
+            "variants": 0
+          }
+        },
+        "receipt": "sha256:27fb3d542a9e060c8ba30f1c196c7fcab86f8ed4c8f5112fc36295bee331c361",
+        "summary": {
+          "admission": {
+            "indeterminate": 179
+          },
+          "classes": 0,
+          "documents": 179,
+          "eligible": 0,
+          "eligible_entries": 0,
+          "family_instances": {},
+          "files": 179,
+          "format": "texsys.environment.intake/1",
+          "harbor": true,
+          "materials": 179,
+          "observed": 0,
+          "product_releases": 0,
+          "recognized": 0,
+          "tracks": {},
+          "variants": 0
+        }
+      },
+      "content": "sha256:f45346b95f7ee81f21ca06153fbb5b660f08aa40d6420eb26cb8ce85d977dbca",
+      "crosscheck": "sha256:8e4b8ccdb82176326759c0354b1198fe214a33400640eebbc0540e7d2430a8d0",
+      "links": {
+        "g01af333230041e197c64-batch": {
+          "alias": "dev/g01af333230041e197c64-batch",
+          "contract": "sha256:cebd7cbfec80ed270375c608d1eb6a6b60ea1c0c5eb477b3dd171d8558a17dbc",
+          "kind": "batch",
+          "representative": "g01af333230041e197c64-batch",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c0dd25ad6-diagnose-fabric": {
+          "alias": "old/W030/diagnose-fixture",
+          "contract": "sha256:73567bbcb85808f0859fab9e1bbb490ec7553b4729ae3dd04c5478081473b264",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c0dd25ad6-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c0dd25ad6-fabric": {
+          "alias": "dev/g01af333230041e197c64c0dd25ad6-fabric",
+          "contract": "sha256:91517fa419b0a74139f3946d66b82f15982e709c7e34a06eaee473408bff4f6d",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c0dd25ad6-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c0e6252e9-diagnose-fabric": {
+          "alias": "dev/g01af333230041e197c64c0e6252e9-diagnose-fabric",
+          "contract": "sha256:3308487690439bb3afb6df54e0270bc80dc2587da622caa66a5d416c95d145a9",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c0e6252e9-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c0e6252e9-fabric": {
+          "alias": "dev/g01af333230041e197c64c0e6252e9-fabric",
+          "contract": "sha256:5fb5240c4f18885d41a690049b14781476007d3ec7c0ba8c496431857e556e54",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c0e6252e9-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c288fe59d-diagnose-fabric": {
+          "alias": "old/W053/diagnose-fixture",
+          "contract": "sha256:7d8d4c2f7c6cbe3d4a4ee27ea8163961e241d16d54f79621c6bcd54c452520e8",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c288fe59d-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c288fe59d-fabric": {
+          "alias": "dev/g01af333230041e197c64c288fe59d-fabric",
+          "contract": "sha256:a6f9b545a263230ddfcb31acb079f7f6b0058d76e0de843303a5ec448b691429",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c288fe59d-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c4239ecbd-diagnose-fabric": {
+          "alias": "old/W030/diagnose-fixture",
+          "contract": "sha256:ce2417e8509d4914e0712d5f1baaba7cc7de48b3628b093a1742be03175b5218",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c0dd25ad6-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c4239ecbd-fabric": {
+          "alias": "dev/g01af333230041e197c64c0dd25ad6-fabric",
+          "contract": "sha256:7102a7c8bf8436419a6c098e59be3c75041b192862a5c37c01a4e3e533735831",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c0dd25ad6-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c4e8d4ffb-diagnose-fabric": {
+          "alias": "old/W053/diagnose-fixture",
+          "contract": "sha256:3b5de60cd9994ab6a5106531b2fbf0cab5e40d5d9c6e9456ea83c09b2b94466a",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c288fe59d-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c4e8d4ffb-fabric": {
+          "alias": "dev/g01af333230041e197c64c288fe59d-fabric",
+          "contract": "sha256:926ae1177f39f2b3f9d6298d70054228ed1f03440ff9042d1beec27929fe9830",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c288fe59d-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c500b5560-diagnose-fabric": {
+          "alias": "old/W053/diagnose-fixture",
+          "contract": "sha256:e1d95894b6e13837fda27714b3d9ecea97bcde8f20e6db410e6537bc8aced493",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c288fe59d-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c500b5560-fabric": {
+          "alias": "dev/g01af333230041e197c64c288fe59d-fabric",
+          "contract": "sha256:87739ff1bab3eac87a3cec3976461207d8253cc1ab2588aac60e739271fe05be",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c288fe59d-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c5c206e95-diagnose-fabric": {
+          "alias": "old/W030/diagnose-fixture",
+          "contract": "sha256:91d7790b6068e76c7899b12a50add1970c4e9588da8360074018af1b86c055e6",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c0dd25ad6-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c5c206e95-fabric": {
+          "alias": "dev/g01af333230041e197c64c0dd25ad6-fabric",
+          "contract": "sha256:51eedb7c22f1090f17c56e22baeff11c5fea8992af738fdcafbb23c7272e9b2c",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c0dd25ad6-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c6746bb80-diagnose-fabric": {
+          "alias": "old/W018/diagnose-fixture",
+          "contract": "sha256:7f5b5f51376a4cb4d5a6b15985554ebe9b56ef0bd22da622b36e10d873a85534",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c6746bb80-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c6746bb80-fabric": {
+          "alias": "dev/g01af333230041e197c64c6746bb80-fabric",
+          "contract": "sha256:7db142be69cd494dee0339e4240aa90267e9847804e49f4835a6da234ebdf24e",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c6746bb80-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c9383bb40-diagnose-fabric": {
+          "alias": "old/W053/diagnose-fixture",
+          "contract": "sha256:27bec28779dbb91820480e802436979e17a57db7e29dd218bbf73789aa3537f2",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c288fe59d-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64c9383bb40-fabric": {
+          "alias": "dev/g01af333230041e197c64c288fe59d-fabric",
+          "contract": "sha256:ecadf97b4499580a37b8914eb8a13acecfdbda534e21a7868fc7668aab14be75",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c288fe59d-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64cac4775c6-diagnose-fabric": {
+          "alias": "old/Y008/diagnose-fixture",
+          "contract": "sha256:801cf02204169c9aefeefc3b5f056ad74d35d3e716124b89aa8a5d6bb5aa7442",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64cac4775c6-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64cac4775c6-fabric": {
+          "alias": "dev/g01af333230041e197c64cac4775c6-fabric",
+          "contract": "sha256:40f2930674db5ced099f5c8f41fc579223214b3b922f87520b4a1d1bef09c33e",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64cac4775c6-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64cc237c873-diagnose-fabric": {
+          "alias": "old/W030/diagnose-fixture",
+          "contract": "sha256:6b0c58ecf653be5abf8f4c22f567a5b8f140e31fb77baa859bca388f07899aa3",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64c0dd25ad6-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64cc237c873-fabric": {
+          "alias": "dev/g01af333230041e197c64c0dd25ad6-fabric",
+          "contract": "sha256:73d9461fedafaa00519ec09c65f6062dccb182c4d39b644322f65de7b747f046",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64c0dd25ad6-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64cdce0efc0-diagnose-fabric": {
+          "alias": "old/B02/diagnose-fabric-05",
+          "contract": "sha256:f5f9f6e615d79d50ce137179b0e2be844dd4735776fd5d8b7eca4f4adf7589bc",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64cdce0efc0-diagnose-fabric",
+          "site": "S01"
+        },
+        "g01af333230041e197c64cdce0efc0-fabric": {
+          "alias": "old/B02/fabric-05",
+          "contract": "sha256:d5a89167885f72c2b11084bf52d5826fb06640bcefa6f29b927f2a53c85a1c89",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64cdce0efc0-fabric",
+          "site": "S01"
+        },
+        "g2b9ea3e52ab679a78845-batch": {
+          "alias": "dev/g2b9ea3e52ab679a78845-batch",
+          "contract": "sha256:a6032ce9e45b3fe1d021c68c54c317c104e1de9edff52c9e7f189f72259988dc",
+          "kind": "batch",
+          "representative": "g2b9ea3e52ab679a78845-batch",
+          "site": "S02"
+        },
+        "g2b9ea3e52ab679a78845c7e5f6fec-diagnose-fabric": {
+          "alias": "old/B02/diagnose-fabric-05",
+          "contract": "sha256:3dd12de9ec6c6d6b485318f3088bc23c69df371bd7d62420fad754d88cb5bbb5",
+          "kind": "diagnose",
+          "representative": "g01af333230041e197c64cdce0efc0-diagnose-fabric",
+          "site": "S02"
+        },
+        "g2b9ea3e52ab679a78845c7e5f6fec-fabric": {
+          "alias": "old/B02/fabric-05",
+          "contract": "sha256:35880c9878c0b2b20f4685d480f93af7a311b6de0c4d2dce506dfd0ad9e28964",
+          "kind": "fabric",
+          "representative": "g01af333230041e197c64cdce0efc0-fabric",
+          "site": "S02"
+        }
+      },
+      "sites": {
+        "S01": {
+          "certificate": {
+            "statement": "sha256:cebd7cbfec80ed270375c608d1eb6a6b60ea1c0c5eb477b3dd171d8558a17dbc",
+            "status": {
+              "bound": 10,
+              "controls": 49,
+              "isolated": [
+                "isolate_aggregate_budget",
+                "isolate_resource_exclusive"
+              ],
+              "jobs": 35,
+              "lower": 10,
+              "quality": {
+                "attained": true,
+                "direction": "min",
+                "lower": 10,
+                "objective": "windows",
+                "value": 10
+              },
+              "solver_lower": 10,
+              "solver_optimal": true,
+              "status": "pass",
+              "study": {
+                "capacity": 3200000,
+                "unit": "mW",
+                "windows": 27
+              },
+              "total_mw": 20356000
+            },
+            "witness": 10
+          },
+          "confirmed": {
+            "claims": 130,
+            "confirmedGroups": 12,
+            "conflictEdges": 139,
+            "devices": 126,
+            "devicesInJoined": 80,
+            "excessGroups": 0,
+            "feeders": 18,
+            "gauges": 0,
+            "groups": 27,
+            "joined": 35,
+            "nodes": 111,
+            "outOfScope": 23,
+            "potential": 35,
+            "skippedGroups": 0,
+            "supply": 88,
+            "withDevices": 50
+          },
+          "controls": {
+            "error": 75,
+            "fail": 780,
+            "indeterminate": 75,
+            "pass": 439
+          },
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 111,
+          "executable": true,
+          "files": 129,
+          "ledger": "sha256:01af333230041e197c648f4d5a3fc3fe98b65c3d0688affc84ec344b4ffc64fb",
+          "net_new": {
+            "batch": 1,
+            "diagnose": 1,
+            "fabric": 5
+          },
+          "observations": {
+            "classified": 129,
+            "cohorts": {
+              "complete": 12,
+              "no_valid_modules": 10,
+              "single_member": 5
+            },
+            "connections": {
+              "instrument_claims": 0,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 23,
+              "reciprocal_instruments": 0,
+              "reciprocal_supply": 88,
+              "reverse_claims": 130,
+              "supply_claims": 88,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 42
+            },
+            "devices": 111,
+            "files": 129,
+            "groups": 27,
+            "issues": {
+              "no_input_schedule": 65,
+              "no_module_declaration": 61
+            },
+            "matched_with_ratings": 35,
+            "modules": 126,
+            "populations": 12,
+            "resources": 18,
+            "roles_rejected": {},
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 50,
+            "with_ratings": 50
+          },
+          "previous": {
+            "dev": 6,
+            "old": 12
+          },
+          "resources": 18,
+          "schedule": {
+            "bound": 10,
+            "controls": 49,
+            "isolated": [
+              "isolate_aggregate_budget",
+              "isolate_resource_exclusive"
+            ],
+            "jobs": 35,
+            "lower": 10,
+            "quality": {
+              "attained": true,
+              "direction": "min",
+              "lower": 10,
+              "objective": "windows",
+              "value": 10
+            },
+            "solver_lower": 10,
+            "solver_optimal": true,
+            "status": "pass",
+            "study": {
+              "capacity": 3200000,
+              "unit": "mW",
+              "windows": 27
+            },
+            "total_mw": 20356000
+          },
+          "scope": "G01AF333230041E197C64",
+          "timings": {
+            "extract_ms": 70.3703,
+            "populations_ms": 526.7068,
+            "reused": false,
+            "schedule_ms": 316.4164,
+            "wall_ms": 918.99662
+          },
+          "variants": {
+            "batch": 1,
+            "diagnose": 12,
+            "fabric": 12
+          }
+        },
+        "S02": {
+          "certificate": {
+            "statement": "sha256:a6032ce9e45b3fe1d021c68c54c317c104e1de9edff52c9e7f189f72259988dc",
+            "status": {
+              "bound": 8,
+              "controls": 49,
+              "isolated": [
+                "isolate_aggregate_budget",
+                "isolate_resource_exclusive"
+              ],
+              "jobs": 16,
+              "lower": 6,
+              "quality": {
+                "attained": true,
+                "direction": "min",
+                "lower": 8,
+                "objective": "windows",
+                "value": 8
+              },
+              "solver_lower": 8,
+              "solver_optimal": true,
+              "status": "pass",
+              "study": {
+                "capacity": 3200000,
+                "unit": "mW",
+                "windows": 12
+              },
+              "total_mw": 16800000
+            },
+            "witness": 8
+          },
+          "confirmed": {
+            "claims": 148,
+            "confirmedGroups": 1,
+            "conflictEdges": 36,
+            "devices": 48,
+            "devicesInJoined": 48,
+            "excessGroups": 0,
+            "feeders": 13,
+            "gauges": 58,
+            "groups": 4,
+            "joined": 16,
+            "nodes": 29,
+            "outOfScope": 0,
+            "potential": 16,
+            "skippedGroups": 0,
+            "supply": 90,
+            "withDevices": 16
+          },
+          "controls": {
+            "error": 9,
+            "fail": 93,
+            "indeterminate": 9,
+            "pass": 48
+          },
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 29,
+          "executable": true,
+          "files": 42,
+          "ledger": "sha256:2b9ea3e52ab679a78845eb152adb504f089decd5df1a8c1a67ebed8d130c6dac",
+          "net_new": {
+            "batch": 1
+          },
+          "observations": {
+            "classified": 42,
+            "cohorts": {
+              "complete": 1,
+              "mixed_population": 1,
+              "no_valid_modules": 2
+            },
+            "connections": {
+              "instrument_claims": 58,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 0,
+              "reciprocal_instruments": 58,
+              "reciprocal_supply": 90,
+              "reverse_claims": 148,
+              "supply_claims": 90,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 0
+            },
+            "devices": 29,
+            "files": 42,
+            "groups": 4,
+            "issues": {
+              "no_module_declaration": 13
+            },
+            "matched_with_ratings": 16,
+            "modules": 48,
+            "populations": 1,
+            "resources": 13,
+            "roles_rejected": {
+              "absent_output_schedule": 3
+            },
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 16,
+            "with_ratings": 16
+          },
+          "previous": {
+            "old": 2
+          },
+          "resources": 13,
+          "schedule": {
+            "bound": 8,
+            "controls": 49,
+            "isolated": [
+              "isolate_aggregate_budget",
+              "isolate_resource_exclusive"
+            ],
+            "jobs": 16,
+            "lower": 6,
+            "quality": {
+              "attained": true,
+              "direction": "min",
+              "lower": 8,
+              "objective": "windows",
+              "value": 8
+            },
+            "solver_lower": 8,
+            "solver_optimal": true,
+            "status": "pass",
+            "study": {
+              "capacity": 3200000,
+              "unit": "mW",
+              "windows": 12
+            },
+            "total_mw": 16800000
+          },
+          "scope": "G2B9EA3E52AB679A78845",
+          "timings": {
+            "extract_ms": 5.179,
+            "populations_ms": 48.4058,
+            "reused": false,
+            "schedule_ms": 35.6817,
+            "wall_ms": 90.066
+          },
+          "variants": {
+            "batch": 1,
+            "diagnose": 1,
+            "fabric": 1
+          }
+        },
+        "S03": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 0,
+            "confirmedGroups": 0,
+            "conflictEdges": 0,
+            "devices": 0,
+            "devicesInJoined": 0,
+            "excessGroups": 0,
+            "feeders": 0,
+            "gauges": 0,
+            "groups": 1,
+            "joined": 0,
+            "nodes": 8,
+            "outOfScope": 0,
+            "potential": 0,
+            "skippedGroups": 0,
+            "supply": 0,
+            "withDevices": 0
+          },
+          "controls": {},
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 8,
+          "executable": false,
+          "files": 8,
+          "ledger": "sha256:ba74b5e5d87e09e675dcc1f1c2de13a05334048cda6eb9453113955034d96165",
+          "net_new": {},
+          "observations": {
+            "classified": 8,
+            "cohorts": {
+              "no_valid_modules": 1
+            },
+            "connections": {
+              "instrument_claims": 0,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 0,
+              "reciprocal_instruments": 0,
+              "reciprocal_supply": 0,
+              "reverse_claims": 0,
+              "supply_claims": 0,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 0
+            },
+            "devices": 8,
+            "files": 8,
+            "groups": 1,
+            "issues": {
+              "no_input_schedule": 8,
+              "no_module_declaration": 8
+            },
+            "matched_with_ratings": 0,
+            "modules": 0,
+            "populations": 0,
+            "resources": 0,
+            "roles_rejected": {},
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 0,
+            "with_ratings": 0
+          },
+          "previous": {},
+          "resources": 0,
+          "schedule": {
+            "reason": "commissioning_population",
+            "status": "indeterminate"
+          },
+          "scope": "GBA74B5E5D87E09E675DC",
+          "timings": {
+            "extract_ms": 0.7736,
+            "populations_ms": 0.1786,
+            "reused": false,
+            "schedule_ms": 0.089,
+            "wall_ms": 1.15088
+          },
+          "variants": {}
+        }
+      },
+      "totals": {
+        "admitted": 2,
+        "before": 0,
+        "before_classes": 693,
+        "bespoke_for_admitted": 0,
+        "classes": 14,
+        "cumulative": 701,
+        "distinct_scopes": 3,
+        "eligible_compute": 2,
+        "equipment": 148,
+        "families": {
+          "batch": 2,
+          "diagnose": 13,
+          "fabric": 13
+        },
+        "files": 179,
+        "gpu_nodes": 66,
+        "group_sizes": {
+          "diagnostics": 6,
+          "primary": 8
+        },
+        "human_hours": null,
+        "matched": 2,
+        "new": {
+          "batch": 2,
+          "diagnose": 1,
+          "fabric": 5
+        },
+        "previous_verifier": 26,
+        "resources": 31,
+        "scheduled": 2,
+        "sites": 3,
+        "variants": 28,
+        "with_matches": 51,
+        "with_modules": 2
+      },
+      "totals_ms": 1648.25796
+    },
+    "reserve": {
+      "baseline": {
+        "prior_by_site": {
+          "S04": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 56
+            },
+            "records": 56,
+            "variants": 0
+          },
+          "S05": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 79
+            },
+            "records": 79,
+            "variants": 0
+          },
+          "S06": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 279
+            },
+            "records": 279,
+            "variants": 0
+          },
+          "S07": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 82
+            },
+            "records": 82,
+            "variants": 0
+          },
+          "S08": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 189
+            },
+            "records": 189,
+            "variants": 0
+          },
+          "S09": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 137
+            },
+            "records": 137,
+            "variants": 0
+          },
+          "S10": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 22
+            },
+            "records": 22,
+            "variants": 0
+          },
+          "S11": {
+            "classes": null,
+            "eligible": 0,
+            "issues": {
+              "format_unknown": 24
+            },
+            "records": 24,
+            "variants": 0
+          }
+        },
+        "receipt": "sha256:943d2f89825691667f2d6838cf7917a7312b62b9c7db4bab9c3216454f5be3d6",
+        "summary": {
+          "admission": {
+            "indeterminate": 868
+          },
+          "classes": 0,
+          "documents": 868,
+          "eligible": 0,
+          "eligible_entries": 0,
+          "family_instances": {},
+          "files": 868,
+          "format": "texsys.environment.intake/1",
+          "harbor": true,
+          "materials": 868,
+          "observed": 0,
+          "product_releases": 0,
+          "recognized": 0,
+          "tracks": {},
+          "variants": 0
+        }
+      },
+      "content": "sha256:ab1e686ac9af5c9f2214fd03493bd67da3c61865e195263945938516f8aeebfc",
+      "crosscheck": "sha256:48f1f96a83e5592c4e5e66e04abe0b07e2eac6c9e544e32e6557a8ce603d2ea7",
+      "links": {
+        "g25d58f7d479bce7b1c8dcb7d279c3-diagnose-fabric": {
+          "alias": "old/W018/diagnose-fixture",
+          "contract": "sha256:e570551491c5825c1e06d91136c0db6993884d7f127c557d35d41cb16743a726",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcb7d279c3-diagnose-fabric",
+          "site": "S08"
+        },
+        "g25d58f7d479bce7b1c8dcb7d279c3-fabric": {
+          "alias": "reserve/g25d58f7d479bce7b1c8dcb7d279c3-fabric",
+          "contract": "sha256:e615098feec3280c9056668577189b6b5452de528f0090b3228e987fae902a42",
+          "kind": "fabric",
+          "representative": "g25d58f7d479bce7b1c8dcb7d279c3-fabric",
+          "site": "S08"
+        },
+        "g25d58f7d479bce7b1c8dcd1537647-diagnose-fabric": {
+          "alias": "old/Y023/diagnose-fixture",
+          "contract": "sha256:9c8e6aa0feff5720a10915912f89c0331cfa27ec07fede9801337a7ffdba48dd",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-diagnose-fabric",
+          "site": "S08"
+        },
+        "g25d58f7d479bce7b1c8dcd1537647-fabric": {
+          "alias": "reserve/ga37ffc91b890232fc4c4cef0e8623-fabric",
+          "contract": "sha256:5870ae7ed588a4946cb070799f24e939f1adb3f4286318763c85b56db9b9b624",
+          "kind": "fabric",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-fabric",
+          "site": "S08"
+        },
+        "g3edecba6821842d3b94ec08b184eb-diagnose-fabric": {
+          "alias": "old/V51046/diagnose-fabric",
+          "contract": "sha256:8c90ea4bb486a947f71ee66dc0ee10e7ed0efa45684c71b92fddea6ed13f651b",
+          "kind": "diagnose",
+          "representative": "g3edecba6821842d3b94ec08b184eb-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec08b184eb-fabric": {
+          "alias": "old/V51046/fabric",
+          "contract": "sha256:d8fd82aaa3f011052c1a1acadfcbd6a1002ea4f99adec9095494581c00dd2baf",
+          "kind": "fabric",
+          "representative": "g3edecba6821842d3b94ec08b184eb-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec12ec2976-diagnose-fabric": {
+          "alias": "old/W018/diagnose-fixture",
+          "contract": "sha256:5a83bc329b06f77f7e997345c5ae0c543e305a3d32c6b24ed2da9e9eba9c7624",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcb7d279c3-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec12ec2976-fabric": {
+          "alias": "reserve/g25d58f7d479bce7b1c8dcb7d279c3-fabric",
+          "contract": "sha256:f89063e6b91d67c9604e725d808ae94f61a979bb59cdfb6479a50df41c95e4bb",
+          "kind": "fabric",
+          "representative": "g25d58f7d479bce7b1c8dcb7d279c3-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec4050f938-diagnose-fabric": {
+          "alias": "old/B03/diagnose-fabric-03",
+          "contract": "sha256:7288138a9bee928eaa474a0a4d8b13be1bf563350ba4d04fcc16ec43a2eccbdd",
+          "kind": "diagnose",
+          "representative": "g3edecba6821842d3b94ec4050f938-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec4050f938-fabric": {
+          "alias": "old/B03/fabric-03",
+          "contract": "sha256:dd60acd1b31f00d181d03eaadba43a72a1d438e3ff998acbe030ddc2b1307d93",
+          "kind": "fabric",
+          "representative": "g3edecba6821842d3b94ec4050f938-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec45cf4c09-diagnose-fabric": {
+          "alias": "old/W018/diagnose-fixture",
+          "contract": "sha256:46b8143a78f7ba55f03fddc1f0cbf6a3812955f64b48a08779292f01f7cee65e",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcb7d279c3-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec45cf4c09-fabric": {
+          "alias": "dev/g01af333230041e197c64c6746bb80-fabric",
+          "contract": "sha256:e06d80f5b068a4c952194223c6a41b23cfed477baf208b231280964fc00a6104",
+          "kind": "fabric",
+          "representative": "g3edecba6821842d3b94ec45cf4c09-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec80b38ccf-diagnose-fabric": {
+          "alias": "old/Y023/diagnose-fixture",
+          "contract": "sha256:96c1e23fa9193e70c59d932406dd22b0b7da198c1ce641d0071bda26080b66d3",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec80b38ccf-fabric": {
+          "alias": "reserve/ga37ffc91b890232fc4c4cef0e8623-fabric",
+          "contract": "sha256:2c7ad90a88923747f12937369ee566b533c03752ec051992dabf12473f115809",
+          "kind": "fabric",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec885c4a55-diagnose-fabric": {
+          "alias": "old/Y023/diagnose-fixture",
+          "contract": "sha256:dc273b580827e452b52f9770106029a0478f6574aac8ef869e78cc328f01daad",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ec885c4a55-fabric": {
+          "alias": "reserve/ga37ffc91b890232fc4c4cef0e8623-fabric",
+          "contract": "sha256:18223ee353a1384c62c853eb225c9b079ec0e67867b35c52cd1bad4483a79860",
+          "kind": "fabric",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ecb82e10b7-diagnose-fabric": {
+          "alias": "old/W030/diagnose-fixture",
+          "contract": "sha256:793544360181bcbaee86073083e71f98147636e18ae7e29607a48f3388852f71",
+          "kind": "diagnose",
+          "representative": "g3edecba6821842d3b94ecb82e10b7-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ecb82e10b7-fabric": {
+          "alias": "dev/g01af333230041e197c64c0dd25ad6-fabric",
+          "contract": "sha256:c9c967779affd27c52d849a04baa641e5049de47cb1459707b782a87619cc9c6",
+          "kind": "fabric",
+          "representative": "g3edecba6821842d3b94ecb82e10b7-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ecd2ead3c0-diagnose-fabric": {
+          "alias": "old/Y023/diagnose-fixture",
+          "contract": "sha256:9296e1b4e207d476ea451134c7683c7cc9f96edf7d699ea78723d14517771f4a",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ecd2ead3c0-fabric": {
+          "alias": "reserve/ga37ffc91b890232fc4c4cef0e8623-fabric",
+          "contract": "sha256:1a8c28d2f53836ff66f00794f7cb94e9d3f092734632f68b8b9fe8ad17a06649",
+          "kind": "fabric",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ecdd06c5c7-diagnose-fabric": {
+          "alias": "old/B03/diagnose-fabric-03",
+          "contract": "sha256:920ab7dbc8f19c6388b193ead9d1c024832d0bedfdad2770532f29fb9a739b84",
+          "kind": "diagnose",
+          "representative": "g3edecba6821842d3b94ec4050f938-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ecdd06c5c7-fabric": {
+          "alias": "old/B03/fabric-03",
+          "contract": "sha256:b0a927c793f1119dd429294fdc57c8ea01b80291bf2011448478c3a70972537a",
+          "kind": "fabric",
+          "representative": "g3edecba6821842d3b94ec4050f938-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ecf9a17140-diagnose-fabric": {
+          "alias": "old/B03/diagnose-fabric-03",
+          "contract": "sha256:59ce3982cfa13c428ffb29881b9c0d356d0c20e8d506810b19fbd1cba464f490",
+          "kind": "diagnose",
+          "representative": "g3edecba6821842d3b94ec4050f938-diagnose-fabric",
+          "site": "S09"
+        },
+        "g3edecba6821842d3b94ecf9a17140-fabric": {
+          "alias": "old/B03/fabric-03",
+          "contract": "sha256:c5dee88fc1517e03b2372787fc7e5fc0aa90f99405a660cbff32aed12db70ee4",
+          "kind": "fabric",
+          "representative": "g3edecba6821842d3b94ec4050f938-fabric",
+          "site": "S09"
+        },
+        "g46a00494b77287f5744cc81747a2c-diagnose-fabric": {
+          "alias": "old/W018/diagnose-fixture",
+          "contract": "sha256:82a0379f154e621c9a29d1530bb8930a64ff61274043c0057955d2c58910f4e5",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcb7d279c3-diagnose-fabric",
+          "site": "S11"
+        },
+        "g46a00494b77287f5744cc81747a2c-fabric": {
+          "alias": "reserve/g46a00494b77287f5744cc81747a2c-fabric",
+          "contract": "sha256:4ad90389d48a9d9bb6b6690bb3a9077688b916a1d2063bb6509c8b167d738269",
+          "kind": "fabric",
+          "representative": "g46a00494b77287f5744cc81747a2c-fabric",
+          "site": "S11"
+        },
+        "g4cc77daafa6bbd0ede7ec37db3d8a-diagnose-fabric": {
+          "alias": "reserve/g4cc77daafa6bbd0ede7ec37db3d8a-diagnose-fabric",
+          "contract": "sha256:a6fcbae0a8d9fd75f1bdfc0f53bef4b483cd5003d8f4a8f609f35f1bbdd6a49b",
+          "kind": "diagnose",
+          "representative": "g4cc77daafa6bbd0ede7ec37db3d8a-diagnose-fabric",
+          "site": "S04"
+        },
+        "g4cc77daafa6bbd0ede7ec37db3d8a-fabric": {
+          "alias": "reserve/g4cc77daafa6bbd0ede7ec37db3d8a-fabric",
+          "contract": "sha256:f787dc3b7a1b96b8ca4dfb3da9ff9d975277630af1fc7e00c6c34dae16e3a7e5",
+          "kind": "fabric",
+          "representative": "g4cc77daafa6bbd0ede7ec37db3d8a-fabric",
+          "site": "S04"
+        },
+        "g52e05e7d8dcc9754c440c31f99752-diagnose-fabric": {
+          "alias": "old/W030/diagnose-fixture",
+          "contract": "sha256:7ae03561f41c2ea19dbd46a9e0984263772f0081a250fad0606db1900f00e1d5",
+          "kind": "diagnose",
+          "representative": "g3edecba6821842d3b94ecb82e10b7-diagnose-fabric",
+          "site": "S05"
+        },
+        "g52e05e7d8dcc9754c440c31f99752-fabric": {
+          "alias": "reserve/g52e05e7d8dcc9754c440c31f99752-fabric",
+          "contract": "sha256:3343e1965b7bd684f2bd57a1c135e0b5aa19e185df3e869b5b288ea0bf94c2a6",
+          "kind": "fabric",
+          "representative": "g52e05e7d8dcc9754c440c31f99752-fabric",
+          "site": "S05"
+        },
+        "g52e05e7d8dcc9754c440c8174764c-diagnose-fabric": {
+          "alias": "old/B03/diagnose-fabric-11",
+          "contract": "sha256:281d40e41e99cd49662105d72e8df18143c8b921e197ca4ff8ffe55d7205f205",
+          "kind": "diagnose",
+          "representative": "g52e05e7d8dcc9754c440c8174764c-diagnose-fabric",
+          "site": "S05"
+        },
+        "g52e05e7d8dcc9754c440c8174764c-fabric": {
+          "alias": "old/B03/fabric-11",
+          "contract": "sha256:db9ac81c165cc14c5ee320be8c29c84d5087c8b5152bc0b893bd71c072dce13d",
+          "kind": "fabric",
+          "representative": "g52e05e7d8dcc9754c440c8174764c-fabric",
+          "site": "S05"
+        },
+        "g52e05e7d8dcc9754c440ca7e2d23b-diagnose-fabric": {
+          "alias": "reserve/g52e05e7d8dcc9754c440ca7e2d23b-diagnose-fabric",
+          "contract": "sha256:014aa762d9c50f6eb7a0d254190e16ac6cb957756f94f2567a0c8e3b10039027",
+          "kind": "diagnose",
+          "representative": "g52e05e7d8dcc9754c440ca7e2d23b-diagnose-fabric",
+          "site": "S05"
+        },
+        "g52e05e7d8dcc9754c440ca7e2d23b-fabric": {
+          "alias": "reserve/g52e05e7d8dcc9754c440ca7e2d23b-fabric",
+          "contract": "sha256:96f4dcb7f55dce0b7448972dea9ae99cb730dfd3512a1b976bf7572d0fde4251",
+          "kind": "fabric",
+          "representative": "g52e05e7d8dcc9754c440ca7e2d23b-fabric",
+          "site": "S05"
+        },
+        "g52e05e7d8dcc9754c440cab208b7d-fabric": {
+          "alias": "reserve/g52e05e7d8dcc9754c440cab208b7d-fabric",
+          "contract": "sha256:2659325f84d5658173ec016b187b12e9f4f2cf44e390f4612237704699e3f973",
+          "kind": "fabric",
+          "representative": "g52e05e7d8dcc9754c440cab208b7d-fabric",
+          "site": "S05"
+        },
+        "ga37ffc91b890232fc4c4cef0e8623-diagnose-fabric": {
+          "alias": "old/Y023/diagnose-fixture",
+          "contract": "sha256:936374560b1e1a6b8449d6984ba6ccb0adaa8f4c10f25d52161ba6343624adaf",
+          "kind": "diagnose",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-diagnose-fabric",
+          "site": "S07"
+        },
+        "ga37ffc91b890232fc4c4cef0e8623-fabric": {
+          "alias": "reserve/ga37ffc91b890232fc4c4cef0e8623-fabric",
+          "contract": "sha256:b926910ffdedaefe01ac8843cc190aeb0b3d6ffd79d6107eebcec90dba54a462",
+          "kind": "fabric",
+          "representative": "g25d58f7d479bce7b1c8dcd1537647-fabric",
+          "site": "S07"
+        },
+        "ga62b0b6906335a67f86fc4b46d69a-diagnose-fabric": {
+          "alias": "dev/g01af333230041e197c64c0e6252e9-diagnose-fabric",
+          "contract": "sha256:a979908778e8e1b46733f20f2829a5c1608341a7a46935f77bc49384f8b6ff08",
+          "kind": "diagnose",
+          "representative": "ga62b0b6906335a67f86fc4b46d69a-diagnose-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fc4b46d69a-fabric": {
+          "alias": "dev/g01af333230041e197c64c0e6252e9-fabric",
+          "contract": "sha256:5051d1d2d9645bb6169a9aaad4575cdbbf66adf9710d803bb3c103bd4584e0e9",
+          "kind": "fabric",
+          "representative": "ga62b0b6906335a67f86fc4b46d69a-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fc9419f4e7-diagnose-fabric": {
+          "alias": "old/B03/diagnose-fabric-04",
+          "contract": "sha256:da6cb9252c17addf918abfd4284b1092535273bc75ea6a810acf8ca9761452ee",
+          "kind": "diagnose",
+          "representative": "ga62b0b6906335a67f86fc9419f4e7-diagnose-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fc9419f4e7-fabric": {
+          "alias": "old/B03/fabric-04",
+          "contract": "sha256:96545a931455caea73387d846a00a951512bd73029a37f36edaffe2bc01c40ed",
+          "kind": "fabric",
+          "representative": "ga62b0b6906335a67f86fc9419f4e7-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fcaef7100f-diagnose-fabric": {
+          "alias": "old/W030/diagnose-fixture",
+          "contract": "sha256:038918362a42a2d5bb25acbcea52f56cbaf497f3cebf5ee321de06102e25c4a8",
+          "kind": "diagnose",
+          "representative": "g3edecba6821842d3b94ecb82e10b7-diagnose-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fcaef7100f-fabric": {
+          "alias": "dev/g01af333230041e197c64c0dd25ad6-fabric",
+          "contract": "sha256:f3e284d5261fcd8e1716e770b98312b7382abf14bf51b94daf0b3d9940b1fbe0",
+          "kind": "fabric",
+          "representative": "g3edecba6821842d3b94ecb82e10b7-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fcc376e1d0-diagnose-fabric": {
+          "alias": "old/Y008/diagnose-fixture",
+          "contract": "sha256:62512620bdd44457d113bce01c7679f8b6c44410dc5212288d7b0dd2b37aba49",
+          "kind": "diagnose",
+          "representative": "ga62b0b6906335a67f86fcc376e1d0-diagnose-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fcc376e1d0-fabric": {
+          "alias": "dev/g01af333230041e197c64cac4775c6-fabric",
+          "contract": "sha256:a5f2bedb400ec695c8a3535d71827ab0d26012a677dca19235651d1ff5f3fc24",
+          "kind": "fabric",
+          "representative": "ga62b0b6906335a67f86fcc376e1d0-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fcd715fa8f-diagnose-fabric": {
+          "alias": "reserve/g4cc77daafa6bbd0ede7ec37db3d8a-diagnose-fabric",
+          "contract": "sha256:5893bc57aab9a505471a88cb00d038b258c973572c7bc48e2e59fc806eae59e9",
+          "kind": "diagnose",
+          "representative": "g4cc77daafa6bbd0ede7ec37db3d8a-diagnose-fabric",
+          "site": "S06"
+        },
+        "ga62b0b6906335a67f86fcd715fa8f-fabric": {
+          "alias": "reserve/ga62b0b6906335a67f86fcd715fa8f-fabric",
+          "contract": "sha256:d565de281ac17e8c330603cde9019874c853874295327ebc8c1a78ab7917e09e",
+          "kind": "fabric",
+          "representative": "ga62b0b6906335a67f86fcd715fa8f-fabric",
+          "site": "S06"
+        }
+      },
+      "sites": {
+        "S04": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 0,
+            "confirmedGroups": 1,
+            "conflictEdges": 0,
+            "devices": 36,
+            "devicesInJoined": 0,
+            "excessGroups": 0,
+            "feeders": 0,
+            "gauges": 0,
+            "groups": 3,
+            "joined": 0,
+            "nodes": 56,
+            "outOfScope": 0,
+            "potential": 0,
+            "skippedGroups": 0,
+            "supply": 0,
+            "withDevices": 8
+          },
+          "controls": {
+            "error": 6,
+            "fail": 63,
+            "indeterminate": 6,
+            "pass": 35
+          },
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 56,
+          "executable": true,
+          "files": 56,
+          "ledger": "sha256:4cc77daafa6bbd0ede7e86d54e3820049b409ab3066fbe07ba16688c51a8d4eb",
+          "net_new": {
+            "diagnose": 1,
+            "fabric": 1
+          },
+          "observations": {
+            "classified": 56,
+            "cohorts": {
+              "complete": 1,
+              "no_valid_modules": 1,
+              "single_member": 1
+            },
+            "connections": {
+              "instrument_claims": 0,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 0,
+              "reciprocal_instruments": 0,
+              "reciprocal_supply": 0,
+              "reverse_claims": 0,
+              "supply_claims": 0,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 0
+            },
+            "devices": 56,
+            "files": 56,
+            "groups": 3,
+            "issues": {
+              "limit_untyped": 8,
+              "no_input_schedule": 56,
+              "no_module_declaration": 48
+            },
+            "matched_with_ratings": 0,
+            "modules": 36,
+            "populations": 1,
+            "resources": 0,
+            "roles_rejected": {},
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 8,
+            "with_ratings": 0
+          },
+          "previous": {},
+          "resources": 0,
+          "schedule": {
+            "reason": "commissioning_population",
+            "status": "indeterminate"
+          },
+          "scope": "G4CC77DAAFA6BBD0EDE7E",
+          "timings": {
+            "extract_ms": 4.6982,
+            "populations_ms": 50.5867,
+            "reused": false,
+            "schedule_ms": 0.2006,
+            "wall_ms": 56.16854
+          },
+          "variants": {
+            "diagnose": 1,
+            "fabric": 1
+          }
+        },
+        "S05": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 159,
+            "confirmedGroups": 4,
+            "conflictEdges": 0,
+            "devices": 111,
+            "devicesInJoined": 0,
+            "excessGroups": 0,
+            "feeders": 10,
+            "gauges": 55,
+            "groups": 10,
+            "joined": 0,
+            "nodes": 69,
+            "outOfScope": 12,
+            "potential": 6,
+            "skippedGroups": 0,
+            "supply": 90,
+            "withDevices": 20
+          },
+          "controls": {
+            "error": 21,
+            "fail": 224,
+            "indeterminate": 21,
+            "pass": 117
+          },
+          "deviations": {
+            "counts": [
+              [
+                90,
+                63
+              ],
+              [
+                55,
+                28
+              ],
+              [
+                159,
+                124
+              ],
+              [
+                12,
+                6
+              ]
+            ],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 6
+          },
+          "devices": 69,
+          "executable": true,
+          "files": 79,
+          "ledger": "sha256:52e05e7d8dcc9754c440bf09cafc31d2fca8022cda9be156d0e26ddd6a72b5e8",
+          "net_new": {
+            "diagnose": 1,
+            "fabric": 3
+          },
+          "observations": {
+            "classified": 79,
+            "cohorts": {
+              "complete": 4,
+              "no_valid_modules": 5,
+              "single_member": 1
+            },
+            "connections": {
+              "instrument_claims": 28,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 6,
+              "reciprocal_instruments": 28,
+              "reciprocal_supply": 63,
+              "reverse_claims": 124,
+              "supply_claims": 63,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 33
+            },
+            "devices": 69,
+            "files": 79,
+            "groups": 10,
+            "issues": {
+              "extra_inverse_claim": 16,
+              "invalid_outlet": 16,
+              "limit_untyped": 14,
+              "no_input_schedule": 4,
+              "no_module_declaration": 49
+            },
+            "matched_with_ratings": 3,
+            "modules": 111,
+            "populations": 4,
+            "resources": 10,
+            "roles_rejected": {
+              "invalid_outlet": 2
+            },
+            "tainted": false,
+            "unreadable_outlets": true,
+            "with_modules": 20,
+            "with_ratings": 6
+          },
+          "previous": {
+            "old": 3
+          },
+          "resources": 10,
+          "schedule": {
+            "reason": "incomplete_relationship_inventory",
+            "status": "indeterminate"
+          },
+          "scope": "G52E05E7D8DCC9754C440",
+          "timings": {
+            "extract_ms": 7.9881,
+            "populations_ms": 160.13,
+            "reused": false,
+            "schedule_ms": 0.0027,
+            "wall_ms": 169.99304
+          },
+          "variants": {
+            "diagnose": 3,
+            "fabric": 4
+          }
+        },
+        "S06": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 186,
+            "confirmedGroups": 5,
+            "conflictEdges": 78,
+            "devices": 129,
+            "devicesInJoined": 26,
+            "excessGroups": 0,
+            "feeders": 13,
+            "gauges": 36,
+            "groups": 14,
+            "joined": 13,
+            "nodes": 266,
+            "outOfScope": 0,
+            "potential": 13,
+            "skippedGroups": 0,
+            "supply": 150,
+            "withDevices": 45
+          },
+          "controls": {
+            "error": 30,
+            "fail": 315,
+            "indeterminate": 30,
+            "pass": 175
+          },
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 266,
+          "executable": true,
+          "files": 279,
+          "ledger": "sha256:a62b0b6906335a67f86fe7b08705d1a33cb75a177d240b27096e3810528d135d",
+          "net_new": {
+            "fabric": 1
+          },
+          "observations": {
+            "classified": 279,
+            "cohorts": {
+              "complete": 5,
+              "mixed_population": 1,
+              "no_valid_modules": 6,
+              "single_member": 2
+            },
+            "connections": {
+              "instrument_claims": 36,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 0,
+              "reciprocal_instruments": 36,
+              "reciprocal_supply": 150,
+              "reverse_claims": 186,
+              "supply_claims": 150,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 0
+            },
+            "devices": 266,
+            "files": 279,
+            "groups": 14,
+            "issues": {
+              "no_input_schedule": 129,
+              "no_module_declaration": 221
+            },
+            "matched_with_ratings": 13,
+            "modules": 129,
+            "populations": 5,
+            "resources": 13,
+            "roles_rejected": {
+              "absent_output_schedule": 3
+            },
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 45,
+            "with_ratings": 45
+          },
+          "previous": {
+            "dev": 4,
+            "old": 4,
+            "reserve": 1
+          },
+          "resources": 13,
+          "schedule": {
+            "bound": 13,
+            "jobs": 13,
+            "lower": 13,
+            "reason": "single_job_or_necessary_bound",
+            "status": "infeasible",
+            "study": {
+              "capacity": 3200000,
+              "unit": "mW",
+              "windows": 10
+            },
+            "total_mw": 6500000
+          },
+          "scope": "GA62B0B6906335A67F86F",
+          "timings": {
+            "extract_ms": 55.4115,
+            "populations_ms": 249.4069,
+            "reused": false,
+            "schedule_ms": 1.4572,
+            "wall_ms": 308.98479
+          },
+          "variants": {
+            "diagnose": 5,
+            "fabric": 5
+          }
+        },
+        "S07": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 104,
+            "confirmedGroups": 1,
+            "conflictEdges": 0,
+            "devices": 6,
+            "devicesInJoined": 6,
+            "excessGroups": 0,
+            "feeders": 8,
+            "gauges": 0,
+            "groups": 3,
+            "joined": 2,
+            "nodes": 74,
+            "outOfScope": 3,
+            "potential": 2,
+            "skippedGroups": 0,
+            "supply": 100,
+            "withDevices": 2
+          },
+          "controls": {
+            "error": 6,
+            "fail": 64,
+            "indeterminate": 6,
+            "pass": 34
+          },
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 74,
+          "executable": true,
+          "files": 82,
+          "ledger": "sha256:a37ffc91b890232fc4c4ba4668ad037e6311cd4b9a57a9b2ac6928e531051c83",
+          "net_new": {
+            "fabric": 1
+          },
+          "observations": {
+            "classified": 82,
+            "cohorts": {
+              "complete": 1,
+              "no_valid_modules": 2
+            },
+            "connections": {
+              "instrument_claims": 0,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 3,
+              "reciprocal_instruments": 0,
+              "reciprocal_supply": 100,
+              "reverse_claims": 104,
+              "supply_claims": 100,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 4
+            },
+            "devices": 74,
+            "files": 82,
+            "groups": 3,
+            "issues": {
+              "no_input_schedule": 24,
+              "no_module_declaration": 72
+            },
+            "matched_with_ratings": 2,
+            "modules": 6,
+            "populations": 1,
+            "resources": 8,
+            "roles_rejected": {},
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 2,
+            "with_ratings": 2
+          },
+          "previous": {
+            "old": 1
+          },
+          "resources": 8,
+          "schedule": {
+            "reason": "commissioning_population",
+            "status": "indeterminate"
+          },
+          "scope": "GA37FFC91B890232FC4C4",
+          "timings": {
+            "extract_ms": 8.0101,
+            "populations_ms": 48.3641,
+            "reused": false,
+            "schedule_ms": 0.2864,
+            "wall_ms": 57.42408
+          },
+          "variants": {
+            "diagnose": 1,
+            "fabric": 1
+          }
+        },
+        "S08": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 153,
+            "confirmedGroups": 2,
+            "conflictEdges": 0,
+            "devices": 80,
+            "devicesInJoined": 0,
+            "excessGroups": 0,
+            "feeders": 18,
+            "gauges": 64,
+            "groups": 41,
+            "joined": 0,
+            "nodes": 171,
+            "outOfScope": 0,
+            "potential": 0,
+            "skippedGroups": 0,
+            "supply": 89,
+            "withDevices": 28
+          },
+          "controls": {
+            "error": 12,
+            "fail": 126,
+            "indeterminate": 12,
+            "pass": 70
+          },
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 171,
+          "executable": true,
+          "files": 189,
+          "ledger": "sha256:25d58f7d479bce7b1c8dd23d31d8c8b2a89121b605bfff69084844f546703534",
+          "net_new": {
+            "fabric": 1
+          },
+          "observations": {
+            "classified": 189,
+            "cohorts": {
+              "complete": 2,
+              "no_valid_modules": 17,
+              "single_member": 22
+            },
+            "connections": {
+              "instrument_claims": 64,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 0,
+              "reciprocal_instruments": 64,
+              "reciprocal_supply": 89,
+              "reverse_claims": 153,
+              "supply_claims": 89,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 0
+            },
+            "devices": 171,
+            "files": 189,
+            "groups": 41,
+            "issues": {
+              "no_input_schedule": 82,
+              "no_module_declaration": 143
+            },
+            "matched_with_ratings": 0,
+            "modules": 80,
+            "populations": 2,
+            "resources": 18,
+            "roles_rejected": {},
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 28,
+            "with_ratings": 28
+          },
+          "previous": {
+            "old": 2,
+            "reserve": 1
+          },
+          "resources": 18,
+          "schedule": {
+            "reason": "commissioning_population",
+            "status": "indeterminate"
+          },
+          "scope": "G25D58F7D479BCE7B1C8D",
+          "timings": {
+            "extract_ms": 72.7062,
+            "populations_ms": 84.9392,
+            "reused": false,
+            "schedule_ms": 0.2956,
+            "wall_ms": 159.17287
+          },
+          "variants": {
+            "diagnose": 2,
+            "fabric": 2
+          }
+        },
+        "S09": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 0,
+            "confirmedGroups": 10,
+            "conflictEdges": 0,
+            "devices": 218,
+            "devicesInJoined": 0,
+            "excessGroups": 0,
+            "feeders": 23,
+            "gauges": 0,
+            "groups": 51,
+            "joined": 0,
+            "nodes": 114,
+            "outOfScope": 0,
+            "potential": 0,
+            "skippedGroups": 0,
+            "supply": 0,
+            "withDevices": 63
+          },
+          "controls": {
+            "error": 60,
+            "fail": 631,
+            "indeterminate": 60,
+            "pass": 349
+          },
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 114,
+          "executable": true,
+          "files": 137,
+          "ledger": "sha256:3edecba6821842d3b94e635c33bbb502eb9db5cc1d2fb108119b7618731f3446",
+          "net_new": {},
+          "observations": {
+            "classified": 137,
+            "cohorts": {
+              "complete": 10,
+              "mixed_population": 1,
+              "no_valid_modules": 8,
+              "single_member": 32
+            },
+            "connections": {
+              "instrument_claims": 0,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 0,
+              "reciprocal_instruments": 0,
+              "reciprocal_supply": 0,
+              "reverse_claims": 0,
+              "supply_claims": 0,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 0
+            },
+            "devices": 114,
+            "files": 137,
+            "groups": 51,
+            "issues": {
+              "no_input_schedule": 114,
+              "no_module_declaration": 51
+            },
+            "matched_with_ratings": 0,
+            "modules": 218,
+            "populations": 10,
+            "resources": 23,
+            "roles_rejected": {
+              "absent_output_schedule": 23
+            },
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 63,
+            "with_ratings": 63
+          },
+          "previous": {
+            "dev": 2,
+            "old": 14,
+            "reserve": 4
+          },
+          "resources": 23,
+          "schedule": {
+            "reason": "commissioning_population",
+            "status": "indeterminate"
+          },
+          "scope": "G3EDECBA6821842D3B94E",
+          "timings": {
+            "extract_ms": 12.7373,
+            "populations_ms": 459.5675,
+            "reused": false,
+            "schedule_ms": 0.249,
+            "wall_ms": 476.52171
+          },
+          "variants": {
+            "diagnose": 10,
+            "fabric": 10
+          }
+        },
+        "S10": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 28,
+            "confirmedGroups": 0,
+            "conflictEdges": 0,
+            "devices": 0,
+            "devicesInJoined": 0,
+            "excessGroups": 0,
+            "feeders": 3,
+            "gauges": 14,
+            "groups": 3,
+            "joined": 0,
+            "nodes": 19,
+            "outOfScope": 0,
+            "potential": 0,
+            "skippedGroups": 0,
+            "supply": 14,
+            "withDevices": 0
+          },
+          "controls": {},
+          "deviations": {
+            "counts": [],
+            "fields": 0,
+            "issues": [],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 19,
+          "executable": false,
+          "files": 22,
+          "ledger": "sha256:195b83b90276ecd0268d9bc99ded6fb38a29018d16f176e505fee2f033cf0cb0",
+          "net_new": {},
+          "observations": {
+            "classified": 22,
+            "cohorts": {
+              "no_valid_modules": 3
+            },
+            "connections": {
+              "instrument_claims": 14,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 0,
+              "reciprocal_instruments": 14,
+              "reciprocal_supply": 14,
+              "reverse_claims": 28,
+              "supply_claims": 14,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 0
+            },
+            "devices": 19,
+            "files": 22,
+            "groups": 3,
+            "issues": {
+              "no_input_schedule": 12,
+              "no_module_declaration": 19
+            },
+            "matched_with_ratings": 0,
+            "modules": 0,
+            "populations": 0,
+            "resources": 3,
+            "roles_rejected": {},
+            "tainted": false,
+            "unreadable_outlets": false,
+            "with_modules": 0,
+            "with_ratings": 0
+          },
+          "previous": {},
+          "resources": 3,
+          "schedule": {
+            "reason": "commissioning_population",
+            "status": "indeterminate"
+          },
+          "scope": "G195B83B90276ECD0268D",
+          "timings": {
+            "extract_ms": 2.1543,
+            "populations_ms": 0.3904,
+            "reused": false,
+            "schedule_ms": 0.1225,
+            "wall_ms": 2.85671
+          },
+          "variants": {}
+        },
+        "S11": {
+          "certificate": {},
+          "confirmed": {
+            "claims": 30,
+            "confirmedGroups": 1,
+            "conflictEdges": 0,
+            "devices": 12,
+            "devicesInJoined": 0,
+            "excessGroups": 0,
+            "feeders": 2,
+            "gauges": 0,
+            "groups": 2,
+            "joined": 0,
+            "nodes": 22,
+            "outOfScope": 6,
+            "potential": 0,
+            "skippedGroups": 0,
+            "supply": 44,
+            "withDevices": 12
+          },
+          "controls": {
+            "error": 6,
+            "fail": 62,
+            "indeterminate": 6,
+            "pass": 36
+          },
+          "deviations": {
+            "counts": [
+              [
+                44,
+                0
+              ],
+              [
+                30,
+                0
+              ],
+              [
+                6,
+                0
+              ]
+            ],
+            "fields": 0,
+            "issues": [
+              "unreadable_receipt"
+            ],
+            "missed_groups": 0,
+            "missed_jobs": 0
+          },
+          "devices": 22,
+          "executable": true,
+          "files": 24,
+          "ledger": "sha256:46a00494b77287f5744c272589838f566b2fa96eb50e0b1eb02dbf3d2bc2768b",
+          "net_new": {
+            "fabric": 1
+          },
+          "observations": {
+            "classified": 24,
+            "cohorts": {
+              "complete": 1,
+              "no_valid_modules": 1
+            },
+            "connections": {
+              "instrument_claims": 0,
+              "mixed_sources": 0,
+              "out_of_scope_loads": 0,
+              "reciprocal_instruments": 0,
+              "reciprocal_supply": 0,
+              "reverse_claims": 0,
+              "supply_claims": 0,
+              "unmatched_incoming": 0,
+              "unmatched_outgoing": 0
+            },
+            "devices": 22,
+            "files": 24,
+            "groups": 2,
+            "issues": {
+              "invalid_outlet": 22,
+              "limit_untyped": 12,
+              "no_module_declaration": 10
+            },
+            "matched_with_ratings": 0,
+            "modules": 12,
+            "populations": 1,
+            "resources": 2,
+            "roles_rejected": {
+              "invalid_outlet": 2
+            },
+            "tainted": false,
+            "unreadable_outlets": true,
+            "with_modules": 12,
+            "with_ratings": 0
+          },
+          "previous": {
+            "old": 1
+          },
+          "resources": 2,
+          "schedule": {
+            "reason": "incomplete_relationship_inventory",
+            "status": "indeterminate"
+          },
+          "scope": "G46A00494B77287F5744C",
+          "timings": {
+            "extract_ms": 2.528,
+            "populations_ms": 49.894,
+            "reused": false,
+            "schedule_ms": 0.0022,
+            "wall_ms": 53.09362
+          },
+          "variants": {
+            "diagnose": 1,
+            "fabric": 1
+          }
+        }
+      },
+      "totals": {
+        "admitted": 7,
+        "before": 0,
+        "before_classes": 701,
+        "bespoke_for_admitted": 0,
+        "classes": 27,
+        "cumulative": 711,
+        "distinct_scopes": 8,
+        "eligible_compute": 7,
+        "equipment": 791,
+        "families": {
+          "diagnose": 23,
+          "fabric": 24
+        },
+        "files": 868,
+        "gpu_nodes": 178,
+        "group_sizes": {
+          "diagnostics": 11,
+          "primary": 16
+        },
+        "human_hours": null,
+        "matched": 3,
+        "new": {
+          "diagnose": 2,
+          "fabric": 8
+        },
+        "previous_verifier": 47,
+        "resources": 77,
+        "scheduled": 0,
+        "sites": 8,
+        "variants": 47,
+        "with_matches": 18,
+        "with_modules": 7
+      },
+      "totals_ms": 2564.21263
+    }
+  }
+}

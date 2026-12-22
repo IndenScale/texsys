@@ -1,0 +1,1817 @@
+{
+  "counts": {
+    "partial": 6,
+    "unsupported": 1,
+    "verified": 33
+  },
+  "format": "texsys.transfer.audit/1",
+  "frozen": "sha256:09c348f789c4cb66ccaf281f7974b2c4cbd5c183cc4d4fa6b1952ac2ce543dc9",
+  "material_s": 5.297364,
+  "product_releases": 0,
+  "products": 33,
+  "python": "3.12.16",
+  "selected": "all",
+  "semantic_digest": "sha256:1e2f919017947cd3a8f92748dda4749e6d807575f87461a1cfdd72f7889fc0d7",
+  "subjects": {
+    "A01": {
+      "blockers": [],
+      "bytes": 89240,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "NERSC Perlmutter",
+      "qa": {
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 49368,
+            "metric": "cost_index",
+            "ratio": 0.04501488,
+            "value": 1096704
+          },
+          "alternative": {
+            "cables": 21504,
+            "cost_index": 1096704,
+            "min_spare_links": 0,
+            "nodes": 1792,
+            "switches": 10752
+          },
+          "bound": {
+            "lower_bound": 49368,
+            "metric": "cost_index",
+            "ratio": 0.97621166,
+            "value": 50571
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 14571,
+            "cost_index": 50571,
+            "min_spare_links": 0,
+            "nodes": 1792,
+            "switches": 360
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 12.6942,
+      "read_ms": 59.1289,
+      "solve_ms": 2.353,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:e00e4b81a4ccc3e56d6188dcf8a8a89788db794cb9f14a905caa03523bb5a300"
+      },
+      "wall_ms": 75.2234,
+      "warnings": []
+    },
+    "A02": {
+      "blockers": [],
+      "bytes": 68345,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "ALCF Aurora",
+      "qa": {
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 438145,
+            "metric": "cost_index",
+            "ratio": 0.05041694,
+            "value": 8690432
+          },
+          "alternative": {
+            "cables": 191232,
+            "cost_index": 8690432,
+            "min_spare_links": 0,
+            "nodes": 10624,
+            "switches": 84992
+          },
+          "bound": {
+            "lower_bound": 438145,
+            "metric": "cost_index",
+            "ratio": 0.99357114,
+            "value": 440980
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 129680,
+            "cost_index": 440980,
+            "min_spare_links": 0,
+            "nodes": 10624,
+            "switches": 3113
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 8.6592,
+      "read_ms": 19.9805,
+      "solve_ms": 1.5802,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:635a675478ddb0cfcaeaafa0c2a92424354142f5280b578d2911e38347f9864c"
+      },
+      "wall_ms": 31.274,
+      "warnings": []
+    },
+    "A03": {
+      "blockers": [],
+      "bytes": 1450209,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "OLCF Frontier",
+      "qa": {
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 270920,
+            "metric": "cost_index",
+            "ratio": 0.04491475,
+            "value": 6031872
+          },
+          "alternative": {
+            "cables": 118272,
+            "cost_index": 6031872,
+            "min_spare_links": 0,
+            "nodes": 9856,
+            "switches": 59136
+          },
+          "bound": {
+            "lower_bound": 270920,
+            "metric": "cost_index",
+            "ratio": 0.99849628,
+            "value": 271328
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 80128,
+            "cost_index": 271328,
+            "min_spare_links": 0,
+            "nodes": 9856,
+            "switches": 1912
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 9.7859,
+      "read_ms": 330.6707,
+      "solve_ms": 2.3354,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:095e11238bde88cfdb96245ba6bf61d2047e9c0d95e5e10e3baae8e1f200c47b"
+      },
+      "wall_ms": 343.8972,
+      "warnings": [
+        "logical_device_is_not_a_package"
+      ]
+    },
+    "A04": {
+      "blockers": [],
+      "bytes": 42095,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "AIST ABCI 3.0",
+      "qa": {
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 42154,
+            "metric": "cost_index",
+            "ratio": 0.05374153,
+            "value": 784384
+          },
+          "alternative": {
+            "cables": 18384,
+            "cost_index": 784384,
+            "min_spare_links": 0,
+            "nodes": 766,
+            "switches": 7660
+          },
+          "bound": {
+            "lower_bound": 42154,
+            "metric": "cost_index",
+            "ratio": 0.95676252,
+            "value": 44059
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 12459,
+            "cost_index": 44059,
+            "min_spare_links": 0,
+            "nodes": 766,
+            "switches": 316
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 8.2177,
+      "read_ms": 9.3934,
+      "solve_ms": 1.1429,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:d49c9fdd078e44757f09048d4e8a65f7cf5ad9c9a467af6cfd676b734f63b9d7"
+      },
+      "wall_ms": 19.65,
+      "warnings": []
+    },
+    "A05": {
+      "blockers": [],
+      "bytes": 108934,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "NVIDIA Eos",
+      "qa": {
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 31765,
+            "metric": "cost_index",
+            "ratio": 0.05385505,
+            "value": 589824
+          },
+          "alternative": {
+            "cables": 13824,
+            "cost_index": 589824,
+            "min_spare_links": 0,
+            "nodes": 576,
+            "switches": 5760
+          },
+          "bound": {
+            "lower_bound": 31765,
+            "metric": "cost_index",
+            "ratio": 0.94059992,
+            "value": 33771
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 9371,
+            "cost_index": 33771,
+            "min_spare_links": 0,
+            "nodes": 576,
+            "switches": 244
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 8.6948,
+      "read_ms": 4.5535,
+      "solve_ms": 1.1183,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fabric": "sha256:5faa77aa8e66990a6b09ce5bc47eb2fd8635214d3ebd82b22ae40a3f3a39f9f5"
+      },
+      "wall_ms": 15.2679,
+      "warnings": []
+    },
+    "A06": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 74257,
+      "capabilities": [],
+      "format": "html",
+      "label": "xAI Colossus",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 6.1418,
+      "solve_ms": 0.0,
+      "split": "dev",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 6.287,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "A07": {
+      "blockers": [],
+      "bytes": 62513,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "CINECA Leonardo",
+      "qa": {
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 94994,
+            "metric": "cost_index",
+            "ratio": 0.04491289,
+            "value": 2115072
+          },
+          "alternative": {
+            "cables": 41472,
+            "cost_index": 2115072,
+            "min_spare_links": 0,
+            "nodes": 3456,
+            "switches": 20736
+          },
+          "bound": {
+            "lower_bound": 94994,
+            "metric": "cost_index",
+            "ratio": 0.9989274,
+            "value": 95096
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 28096,
+            "cost_index": 95096,
+            "min_spare_links": 0,
+            "nodes": 3456,
+            "switches": 670
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 10.3099,
+      "read_ms": 12.6519,
+      "solve_ms": 2.4258,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fabric-01": "sha256:8e7cd9d42482a1771b6656f3cf218f29377414376a487ee10295c0011e0e0ffe"
+      },
+      "wall_ms": 26.3837,
+      "warnings": [
+        "independent_scopes_not_a_site_total"
+      ]
+    },
+    "A08": {
+      "blockers": [],
+      "bytes": 73927,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "format": "html",
+      "label": "Isambard-AI",
+      "qa": {
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 1242,
+            "metric": "cost_index",
+            "ratio": 0.04831933,
+            "value": 25704
+          },
+          "alternative": {
+            "cables": 504,
+            "cost_index": 25704,
+            "min_spare_links": 0,
+            "nodes": 42,
+            "switches": 252
+          },
+          "bound": {
+            "lower_bound": 1242,
+            "metric": "cost_index",
+            "ratio": 0.40748031,
+            "value": 3048
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 348,
+            "cost_index": 3048,
+            "min_spare_links": 0,
+            "nodes": 42,
+            "switches": 27
+          },
+          "samples": 53
+        },
+        "fabric-02": {
+          "alternate_bound": {
+            "lower_bound": 36431,
+            "metric": "cost_index",
+            "ratio": 0.0450968,
+            "value": 807840
+          },
+          "alternative": {
+            "cables": 15840,
+            "cost_index": 807840,
+            "min_spare_links": 0,
+            "nodes": 1320,
+            "switches": 7920
+          },
+          "bound": {
+            "lower_bound": 36431,
+            "metric": "cost_index",
+            "ratio": 0.97325817,
+            "value": 37432
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 10732,
+            "cost_index": 37432,
+            "min_spare_links": 0,
+            "nodes": 1320,
+            "switches": 267
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 18.4463,
+      "read_ms": 8.7692,
+      "solve_ms": 2.5939,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fabric-01": "sha256:7e0c1ac0786cb551e705df1a19e1ed107ff54fda44bfa99fac8ee1cf76f3765f",
+        "fabric-02": "sha256:7ef19b7430645a56024c88266a4b5e48c13d3f206af68ab610926f8804661e65"
+      },
+      "wall_ms": 31.4379,
+      "warnings": [
+        "independent_scopes_not_a_site_total"
+      ]
+    },
+    "A09": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 47639,
+      "capabilities": [],
+      "format": "html",
+      "label": "LLNL El Capitan",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 4.3263,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 4.4544,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "A10": {
+      "blockers": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 129515,
+      "capabilities": [],
+      "format": "html",
+      "label": "Meta Prometheus",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 11.4715,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 11.6437,
+      "warnings": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "K01": {
+      "blockers": [],
+      "bytes": 33773,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "OLKB Planck Rev 6",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "alternative": {
+            "contacts": 48,
+            "frames": 9
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 8
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 48,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 13.2662,
+      "read_ms": 117.4553,
+      "solve_ms": 0.6814,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:eb9466bb7008cd82b8e8593019b809b1a2cacfcee1b013ff8045409561f07a9d"
+      },
+      "wall_ms": 133.391,
+      "warnings": []
+    },
+    "K02": {
+      "blockers": [],
+      "bytes": 65949,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "ErgoDox EZ Base",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 14,
+            "metric": "frames",
+            "ratio": 0.93333333,
+            "value": 15
+          },
+          "alternative": {
+            "contacts": 76,
+            "frames": 15
+          },
+          "bound": {
+            "lower_bound": 14,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 14
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 76,
+            "frames": 14
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 18.1067,
+      "read_ms": 25.0956,
+      "solve_ms": 0.92,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:e71ce0221475951e66f17869468e50307f05150f548b59737510c51e836c2ccc"
+      },
+      "wall_ms": 46.5798,
+      "warnings": []
+    },
+    "K03": {
+      "blockers": [],
+      "bytes": 15547,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Adafruit MacroPad",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "frames",
+            "ratio": 0.83333333,
+            "value": 6
+          },
+          "alternative": {
+            "contacts": 13,
+            "frames": 6
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 13,
+            "frames": 5
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 6.8263,
+      "read_ms": 4.6362,
+      "solve_ms": 0.1685,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:211776b73185387148fd2ff30551176d9fa4e0ece0fa105a90d67f98c2175a7b"
+      },
+      "wall_ms": 12.7105,
+      "warnings": []
+    },
+    "K04": {
+      "blockers": [],
+      "bytes": 35187,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Keychron V10 ANSI",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 16,
+            "metric": "frames",
+            "ratio": 0.94117647,
+            "value": 17
+          },
+          "alternative": {
+            "contacts": 89,
+            "frames": 17
+          },
+          "bound": {
+            "lower_bound": 16,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 89,
+            "frames": 16
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 21.4431,
+      "read_ms": 13.5341,
+      "solve_ms": 1.2533,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:3b66bf68898faa1ad23c9fe670fc6bb5ddfdd630c327d84ffd7e17cce69449f4"
+      },
+      "wall_ms": 38.949,
+      "warnings": []
+    },
+    "K05": {
+      "blockers": [],
+      "bytes": 21915,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Corne Rev 1",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "alternative": {
+            "contacts": 42,
+            "frames": 9
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 8
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 42,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 12.8723,
+      "read_ms": 10.4083,
+      "solve_ms": 0.342,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:4172e783ca45ed923c151a2417058e188beabf4327181b2a5fd55e942fd2c20b"
+      },
+      "wall_ms": 25.4191,
+      "warnings": []
+    },
+    "K06": {
+      "blockers": [],
+      "bytes": 28709,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "GMMK Pro Rev 2 ISO",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 11,
+            "metric": "frames",
+            "ratio": 0.91666667,
+            "value": 12
+          },
+          "alternative": {
+            "contacts": 84,
+            "frames": 12
+          },
+          "bound": {
+            "lower_bound": 11,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 11
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 84,
+            "frames": 11
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 22.478,
+      "read_ms": 14.389,
+      "solve_ms": 0.6565,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:9f92baaf65d60caf3847b8cc114f165391e647277484d3f0b31415c79da75bd0"
+      },
+      "wall_ms": 40.2046,
+      "warnings": []
+    },
+    "K07": {
+      "blockers": [],
+      "bytes": 11572,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Kinesis Stapelberg",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 15,
+            "metric": "frames",
+            "ratio": 0.9375,
+            "value": 16
+          },
+          "alternative": {
+            "contacts": 86,
+            "frames": 16
+          },
+          "bound": {
+            "lower_bound": 15,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 86,
+            "frames": 15
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 20.8334,
+      "read_ms": 7.9229,
+      "solve_ms": 1.1308,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:d01479baeb4b9c6dacf18801d7167b85306518ae8835669b3d390b4f92633c89"
+      },
+      "wall_ms": 32.3928,
+      "warnings": []
+    },
+    "K08": {
+      "blockers": [],
+      "bytes": 28376,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Keebio Quefrency Rev 5",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 10,
+            "metric": "frames",
+            "ratio": 0.90909091,
+            "value": 11
+          },
+          "alternative": {
+            "contacts": 82,
+            "frames": 11
+          },
+          "bound": {
+            "lower_bound": 10,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 10
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 82,
+            "frames": 10
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 20.7676,
+      "read_ms": 24.3697,
+      "solve_ms": 0.5859,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:aa87921290350973b4bd4de17b757b16a0403933457de0d3c481bf88fa9ce002"
+      },
+      "wall_ms": 48.2136,
+      "warnings": []
+    },
+    "K09": {
+      "blockers": [],
+      "bytes": 3317,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "via",
+      "label": "IKKI68 Aurora",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 16,
+            "metric": "frames",
+            "ratio": 0.94117647,
+            "value": 17
+          },
+          "alternative": {
+            "contacts": 68,
+            "frames": 17
+          },
+          "bound": {
+            "lower_bound": 16,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 68,
+            "frames": 16
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 16.0037,
+      "read_ms": 0.2774,
+      "solve_ms": 1.1578,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:04bfa0c4a61f7d4005d96025fd286ece01d6c5423e52a39183403042dd218444"
+      },
+      "wall_ms": 19.4017,
+      "warnings": []
+    },
+    "K10": {
+      "blockers": [],
+      "bytes": 8560,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "via",
+      "label": "Satisfaction75 Rev 2",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 15,
+            "metric": "frames",
+            "ratio": 0.9375,
+            "value": 16
+          },
+          "alternative": {
+            "contacts": 81,
+            "frames": 16
+          },
+          "bound": {
+            "lower_bound": 15,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 81,
+            "frames": 15
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 18.9129,
+      "read_ms": 0.2317,
+      "solve_ms": 1.0103,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:896586950461d039ac7272f999259b4087e9460f3c501f56b40c1915b9948ad3"
+      },
+      "wall_ms": 22.3608,
+      "warnings": []
+    },
+    "K11": {
+      "blockers": [],
+      "bytes": 3784,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "zmk",
+      "label": "Lily58",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "frames",
+            "ratio": 0.92307692,
+            "value": 13
+          },
+          "alternative": {
+            "contacts": 58,
+            "frames": 13
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 12
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 58,
+            "frames": 12
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 14.5888,
+      "read_ms": 0.6534,
+      "solve_ms": 0.787,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:8928eafcd11dc8c68b39f43cf6b9fa2a41d05fc0d824b9961f9d398439b77637"
+      },
+      "wall_ms": 17.7656,
+      "warnings": []
+    },
+    "K12": {
+      "blockers": [],
+      "bytes": 1822,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "zmk",
+      "label": "Reviung41",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 7,
+            "metric": "frames",
+            "ratio": 0.875,
+            "value": 8
+          },
+          "alternative": {
+            "contacts": 41,
+            "frames": 8
+          },
+          "bound": {
+            "lower_bound": 7,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 7
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 41,
+            "frames": 7
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 11.8981,
+      "read_ms": 0.2042,
+      "solve_ms": 0.2645,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:b1b0604fc1af3dd384711898c335b35811793c8853f5ed1ea93bb9decb2225d9"
+      },
+      "wall_ms": 13.7793,
+      "warnings": []
+    },
+    "K13": {
+      "blockers": [],
+      "bytes": 8357,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Dactyl ManuForm 5×6",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "frames",
+            "ratio": 0.92307692,
+            "value": 13
+          },
+          "alternative": {
+            "contacts": 64,
+            "frames": 13
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 12
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 64,
+            "frames": 12
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 16.1268,
+      "read_ms": 5.4702,
+      "solve_ms": 0.6728,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:8ac24ac38203c031cc354e793df3fabaac7e0184ff76c00b1e2c909198ce3be7"
+      },
+      "wall_ms": 24.2763,
+      "warnings": []
+    },
+    "K14": {
+      "blockers": [],
+      "bytes": 29225,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Charybdis 3×5 Blackpill",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "alternative": {
+            "contacts": 35,
+            "frames": 9
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 8
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 35,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 10.9341,
+      "read_ms": 7.2581,
+      "solve_ms": 0.3067,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:62215ae6264b66db79e14cbfbf415070fe029c71e5f1f452ee42b7c2cfe7f7e8"
+      },
+      "wall_ms": 19.9931,
+      "warnings": []
+    },
+    "K15": {
+      "blockers": [],
+      "bytes": 19777,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "HHKB ANSI 32U4",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "alternative": {
+            "contacts": 60,
+            "frames": 9
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 8
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 60,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 15.8013,
+      "read_ms": 4.6898,
+      "solve_ms": 0.319,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:aef64007adb4d95eb6d95701d947f0938f10b10b4b1647cc96b89bd2fcfde744"
+      },
+      "wall_ms": 22.7762,
+      "warnings": []
+    },
+    "K16": {
+      "blockers": [],
+      "bytes": 37352,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "qmk",
+      "label": "Gboards Georgi",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "frames",
+            "ratio": 0.92307692,
+            "value": 13
+          },
+          "alternative": {
+            "contacts": 30,
+            "frames": 13
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 12
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 30,
+            "frames": 12
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 11.9123,
+      "read_ms": 3.641,
+      "solve_ms": 0.6416,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:a026c4c1b2dbf5bb6c55cf96774ed25a0fd8c58805acb94ef97a6f97aac65fc3"
+      },
+      "wall_ms": 17.9252,
+      "warnings": []
+    },
+    "K17": {
+      "blockers": [],
+      "bytes": 1346,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "via",
+      "label": "Viktus OSA V2 Topre Numpad",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "frames",
+            "ratio": 0.83333333,
+            "value": 6
+          },
+          "alternative": {
+            "contacts": 20,
+            "frames": 6
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 20,
+            "frames": 5
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 8.8336,
+      "read_ms": 0.2143,
+      "solve_ms": 0.1391,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:495fcbd3dd19f7b56e2aeacc3fc8803106002b586791bb294c355cf5b6fd871b"
+      },
+      "wall_ms": 10.3975,
+      "warnings": []
+    },
+    "K18": {
+      "blockers": [],
+      "bytes": 4127,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "via",
+      "label": "FancyAlice66",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 15,
+            "metric": "frames",
+            "ratio": 0.9375,
+            "value": 16
+          },
+          "alternative": {
+            "contacts": 66,
+            "frames": 16
+          },
+          "bound": {
+            "lower_bound": 15,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 66,
+            "frames": 15
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 16.5624,
+      "read_ms": 0.1889,
+      "solve_ms": 1.0872,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:2ca126f57582c2094bcdb8894413351260cd5b16712b8577e684fa16d74a8212"
+      },
+      "wall_ms": 20.4205,
+      "warnings": []
+    },
+    "K19": {
+      "blockers": [
+        "no trade-off between distinct test frames"
+      ],
+      "bytes": 2250,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "zmk",
+      "label": "Cradio",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.6467,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.9105,
+      "warnings": []
+    },
+    "K20": {
+      "blockers": [],
+      "bytes": 3628,
+      "capabilities": [
+        "matrix"
+      ],
+      "format": "zmk",
+      "label": "Tidbit",
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "frames",
+            "ratio": 0.83333333,
+            "value": 6
+          },
+          "alternative": {
+            "contacts": 19,
+            "frames": 6
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 19,
+            "frames": 5
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 9.5007,
+      "read_ms": 0.1989,
+      "solve_ms": 0.1585,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "fixture": "sha256:d888954f47e9b5aa1d440dd8269464e3c7c76fffd20ca46bf8d23004f1dd7d1c"
+      },
+      "wall_ms": 11.1624,
+      "warnings": []
+    },
+    "R01": {
+      "blockers": [],
+      "bytes": 1085128,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD89",
+      "qa": {
+        "transfer": {
+          "alternate_bound": {
+            "lower_bound": 1860,
+            "metric": "peak_kw",
+            "ratio": 0.93,
+            "value": 2000
+          },
+          "alternative": {
+            "headroom_kw": 0,
+            "peak_kw": 2000,
+            "states": 4
+          },
+          "bound": {
+            "lower_bound": 1860,
+            "metric": "peak_kw",
+            "ratio": 1.0,
+            "value": 1860
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "headroom_kw": 140,
+            "peak_kw": 1860,
+            "states": 4
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 9.6845,
+      "read_ms": 1236.6298,
+      "solve_ms": 7.5578,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "transfer": "sha256:5aa261625992a1cb640ba441c734de1fca9f82f400273b6f29f91dff0a2a3695"
+      },
+      "wall_ms": 1255.2934,
+      "warnings": [
+        "apparent_power_separate"
+      ]
+    },
+    "R02": {
+      "blockers": [],
+      "bytes": 1103269,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD109",
+      "qa": {
+        "transfer": {
+          "alternate_bound": {
+            "lower_bound": 2464,
+            "metric": "peak_kw",
+            "ratio": 0.84848485,
+            "value": 2904
+          },
+          "alternative": {
+            "headroom_kw": 96,
+            "peak_kw": 2904,
+            "states": 5
+          },
+          "bound": {
+            "lower_bound": 2464,
+            "metric": "peak_kw",
+            "ratio": 1.0,
+            "value": 2464
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "headroom_kw": 536,
+            "peak_kw": 2464,
+            "states": 5
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 12.8946,
+      "read_ms": 1734.2047,
+      "solve_ms": 8.3558,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "transfer": "sha256:47db406095623e39a0ec4e81edb5a7039fb5e79d8d263d88504ed721e871ba94"
+      },
+      "wall_ms": 1757.0054,
+      "warnings": []
+    },
+    "R03": {
+      "blockers": [],
+      "bytes": 1104100,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD111",
+      "qa": {
+        "transfer": {
+          "alternate_bound": {
+            "lower_bound": 2512,
+            "metric": "peak_kw",
+            "ratio": 0.83957219,
+            "value": 2992
+          },
+          "alternative": {
+            "headroom_kw": 8,
+            "peak_kw": 2992,
+            "states": 5
+          },
+          "bound": {
+            "lower_bound": 2512,
+            "metric": "peak_kw",
+            "ratio": 1.0,
+            "value": 2512
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "headroom_kw": 488,
+            "peak_kw": 2512,
+            "states": 5
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 12.5317,
+      "read_ms": 1737.7746,
+      "solve_ms": 5.4803,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "transfer": "sha256:5471b80c09f086c7e691dad9959f5d229f28bbd2dc67e7526a6a6b7c8d80c30e"
+      },
+      "wall_ms": 1757.3533,
+      "warnings": []
+    },
+    "R04": {
+      "blockers": [
+        "multiple_operating_states"
+      ],
+      "bytes": 2328514,
+      "capabilities": [],
+      "format": "pdf",
+      "label": "Schneider Electric RD115",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 1372.2809,
+      "solve_ms": 0.0,
+      "split": "dev",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 1372.624,
+      "warnings": [
+        "multiple_operating_states"
+      ]
+    },
+    "R05": {
+      "blockers": [],
+      "bytes": 1103608,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD108",
+      "qa": {
+        "transfer": {
+          "alternate_bound": {
+            "lower_bound": 2464,
+            "metric": "peak_kw",
+            "ratio": 0.84848485,
+            "value": 2904
+          },
+          "alternative": {
+            "headroom_kw": 96,
+            "peak_kw": 2904,
+            "states": 5
+          },
+          "bound": {
+            "lower_bound": 2464,
+            "metric": "peak_kw",
+            "ratio": 1.0,
+            "value": 2464
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "headroom_kw": 536,
+            "peak_kw": 2464,
+            "states": 5
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 12.7329,
+      "read_ms": 1806.1972,
+      "solve_ms": 8.2097,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "transfer": "sha256:b3b5b5fee3f0259ca8958cbff477c79b981df1846e4d81e2531608810b35b24c"
+      },
+      "wall_ms": 1828.7415,
+      "warnings": []
+    },
+    "R06": {
+      "blockers": [],
+      "bytes": 1984833,
+      "capabilities": [
+        "plant"
+      ],
+      "format": "pdf",
+      "label": "Schneider Electric RD120",
+      "qa": {
+        "transfer-01": {
+          "alternate_bound": {
+            "lower_bound": 3480,
+            "metric": "peak_kw",
+            "ratio": 0.92923899,
+            "value": 3745
+          },
+          "alternative": {
+            "headroom_kw": 5,
+            "peak_kw": 3745,
+            "states": 5
+          },
+          "bound": {
+            "lower_bound": 3480,
+            "metric": "peak_kw",
+            "ratio": 0.99913867,
+            "value": 3483
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "headroom_kw": 267,
+            "peak_kw": 3483,
+            "states": 5
+          },
+          "samples": 54
+        },
+        "transfer-02": {
+          "alternate_bound": {
+            "lower_bound": 2050,
+            "metric": "peak_kw",
+            "ratio": 0.82,
+            "value": 2500
+          },
+          "alternative": {
+            "headroom_kw": 0,
+            "peak_kw": 2500,
+            "states": 5
+          },
+          "bound": {
+            "lower_bound": 2050,
+            "metric": "peak_kw",
+            "ratio": 0.99951243,
+            "value": 2051
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "headroom_kw": 449,
+            "peak_kw": 2051,
+            "states": 5
+          },
+          "samples": 54
+        }
+      },
+      "qa_ms": 31.886,
+      "read_ms": 2813.5402,
+      "solve_ms": 113.6042,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "transfer-01": "sha256:3a737a143245c27d4075207e187d815e12e32ab8784416b0478fdb61ac2229f1",
+        "transfer-02": "sha256:d2ea36802d304b9d368bfea0b0d7fb37bdc1982b909778aa20b90ebed1c2d304"
+      },
+      "wall_ms": 2962.0875,
+      "warnings": [
+        "apparent_power_separate",
+        "independent_scopes_not_a_site_total"
+      ]
+    },
+    "R07": {
+      "blockers": [],
+      "bytes": 1155207,
+      "capabilities": [
+        "heat_split"
+      ],
+      "format": "pdf",
+      "label": "Vertiv 360AI RD017",
+      "qa": {
+        "thermal": {
+          "alternate_bound": {
+            "lower_bound": 60,
+            "metric": "cost_index",
+            "ratio": 0.72289157,
+            "value": 83
+          },
+          "alternative": {
+            "cost_index": 83,
+            "nameplate_kw": 555,
+            "water_flow_kg_s": 11.38755980861244
+          },
+          "bound": {
+            "lower_bound": 60,
+            "metric": "cost_index",
+            "ratio": 0.8,
+            "value": 75
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 75,
+            "nameplate_kw": 505,
+            "water_flow_kg_s": 11.38755980861244
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 5.6877,
+      "read_ms": 208.0763,
+      "solve_ms": 24.8611,
+      "split": "dev",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:eef898834378c069795fbc03caba775b11f0dbff5c17d112baa511bdb3f53461"
+      },
+      "wall_ms": 239.8226,
+      "warnings": [
+        "apparent_power_separate",
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    },
+    "R08": {
+      "blockers": [
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ],
+      "bytes": 551096,
+      "capabilities": [],
+      "format": "pdf",
+      "label": "Vertiv 360AI RD024",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 896.3945,
+      "solve_ms": 0.0,
+      "split": "dev",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 896.6207,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ]
+    },
+    "R09": {
+      "blockers": [
+        "apparent_power_separate",
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ],
+      "bytes": 992518,
+      "capabilities": [],
+      "format": "pdf",
+      "label": "Vertiv 360AI RD019",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 296.7042,
+      "solve_ms": 0.0,
+      "split": "reserve",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 296.9181,
+      "warnings": [
+        "apparent_power_separate",
+        "need_reconciled_rack_and_feed_schedule",
+        "rack_nameplate_sum_differs_from_it"
+      ]
+    },
+    "R10": {
+      "blockers": [],
+      "bytes": 244925,
+      "capabilities": [
+        "heat_split"
+      ],
+      "format": "pdf",
+      "label": "Vertiv 360AI RD028",
+      "qa": {
+        "thermal": {
+          "alternate_bound": {
+            "lower_bound": 695,
+            "metric": "cost_index",
+            "ratio": 0.93038822,
+            "value": 747
+          },
+          "alternative": {
+            "cost_index": 747,
+            "nameplate_kw": 5310,
+            "water_flow_kg_s": 186.3043062200957
+          },
+          "bound": {
+            "lower_bound": 695,
+            "metric": "cost_index",
+            "ratio": 0.94046008,
+            "value": 739
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cost_index": 739,
+            "nameplate_kw": 5260,
+            "water_flow_kg_s": 186.3043062200957
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 5.6402,
+      "read_ms": 295.364,
+      "solve_ms": 18.428,
+      "split": "reserve",
+      "stage": "verified",
+      "tasks": {
+        "thermal": "sha256:a9479bd561fa6543b9a6e332e3522bcb3764b2333ac82162ad0067b9f2a024c8"
+      },
+      "wall_ms": 320.4257,
+      "warnings": [
+        "need_reconciled_rack_and_feed_schedule"
+      ]
+    }
+  },
+  "tasks": 35,
+  "wall_s": 19.13315
+}

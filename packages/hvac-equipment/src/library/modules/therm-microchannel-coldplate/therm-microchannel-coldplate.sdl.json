@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ThermMicrochannelColdplate",
+  "components": {
+    "ThermMicrochannelColdplate": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "tcs_in": {
+          "direction": "in",
+          "kind": "liquid-coolant",
+          "max_connections": 1
+        },
+        "tcs_out": {
+          "direction": "out",
+          "kind": "liquid-coolant",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 1.15,
+            "unit": "kg",
+            "state": "known",
+            "source": "OCP Cold Plate Spec / ASHRAE TC 9.9 高密微通道冷板与相变 TIM 规格"
+          }
+        }
+      }
+    }
+  }
+}

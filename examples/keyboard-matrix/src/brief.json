@@ -1,0 +1,728 @@
+{
+  "format": "texsys.brief/1",
+  "id": "pad6-r1",
+  "domain": "keyboard",
+  "model": "matrix-fit/1.2",
+  "title": "六键编辑器 · 逐键装配与扫描",
+  "provenance": [
+    {
+      "id": "PAD",
+      "source": "IDBench keyboard-design/2.0 · examples/keyboard/pad/design.json",
+      "sha256": "1f2310dd9f594cab0491790c656c8f92d8d198497d3a5e4abed911c3c90ac9db",
+      "fields": "键中心、包络、弹簧采样、导向角刚度、材料、名义行列。设计数值来自研究输入。"
+    },
+    {
+      "id": "MATRIX",
+      "source": "https://docs.qmk.fm/how_a_matrix_works",
+      "fields": "有向通路与组合键误报原理"
+    },
+    {
+      "id": "DEBOUNCE",
+      "source": "https://docs.qmk.fm/feature_debounce_type",
+      "fields": "逐键延后消抖策略，时序参数取项目假设"
+    },
+    {
+      "id": "FIXTURE",
+      "source": "pad6-r1 工装与操作要求",
+      "fields": "开口、装配公差、微控板引脚、价格及偏心载荷为试验假设。"
+    },
+    {
+      "id": "DYNAMIC",
+      "source": "IDBench robust-press · strike · 48/96 kHz · seed 157627",
+      "fields": "按单键组合冻结 8 组扰动、2.5 N 中心和偏心三落点，每项保留最差触发见证。加深避空和减重为设计假设。"
+    },
+    {
+      "id": "SOCKET",
+      "source": "https://github.com/kiswitch/keyswitch-kicad-library/blob/9edbd5ea3f5f4e36cbdfaefdf3d8b5c28277a416/library/3dmodels/3d-library.3dshapes/SW_Hotswap_Kailh_MX.stp",
+      "sha256": "31dd9ab0a892e02f43c13f07c3d78f83dbe64390178e64b2f1f6df4849935e5b",
+      "fields": "KiSwitch 的 MX 热插拔座 STEP。Open CASCADE 读得相对 PCB 顶面下界 −3.600011422 mm，向外取整至 3.601 mm。"
+    },
+    {
+      "id": "KICAD",
+      "source": "https://docs.kicad.org/9.0/en/cli/cli.html",
+      "fields": "板外夹具接口，焊盘、二极管方向、板图 DRC 和原理图一致性另经 KiCad 校验。"
+    }
+  ],
+  "assumptions": [
+    "开口、键帽均为轴对齐矩形。键位中心相对工装基准允许的最大分量偏差计入中心加工公差。相邻包络另计晃动和尺寸公差。",
+    "偏心载荷取单自由度小角度近似，力程折线积分至触发点。",
+    "理想导通，未选输出高阻，逐键延后消抖，时延从最终稳定接触到 USB 轮询机会。",
+    "价格按项目假设以元计，板材按单片毛坯计价。",
+    "瞬态输入由同一开关、导向和键帽参数生成。冻结的刚性安装单键响应不含邻键、板弯曲和壳体耦合。",
+    "本次工装用四个 M2 孔贯穿定位板和 PCB。脚垫中心仅为孔位搜索起点。板件同基准对钻，登记允许的两板相对偏差，底壳按平底内表面筛查。"
+  ],
+  "obligations": [
+    "定位板实切通规与装配公差实测",
+    "成板布线、ERC、DRC、焊接与 ESD 核验",
+    "固件编译、台架组合键与端到端时延实测",
+    "偏心触底、回弹寿命、振动与声压校准",
+    "插座与元件焊后高度、开孔位置和螺钉通止检验，底壳内腔与连接器走线实配"
+  ],
+  "groups": {
+    "keys": [
+      "k0",
+      "k1",
+      "k2",
+      "k3",
+      "k4",
+      "k5"
+    ],
+    "controller": [
+      "MCU"
+    ],
+    "plate": [
+      "PLATE"
+    ],
+    "fixture": [
+      "fixture"
+    ],
+    "press": [
+      "press"
+    ],
+    "edge": [
+      "edge"
+    ],
+    "chord": [
+      "chord"
+    ],
+    "scan": [
+      "scan"
+    ],
+    "strike": [
+      "strike"
+    ],
+    "board": [
+      "PCB"
+    ],
+    "housing": [
+      "CASE"
+    ]
+  },
+  "criteria": {
+    "K-READ": {
+      "title": "按键与固件一致",
+      "objects": "keys",
+      "cases": "press",
+      "unit": "布尔",
+      "op": "==",
+      "basis": "MATRIX"
+    },
+    "K-GHOST": {
+      "title": "组合键误报",
+      "objects": "keys",
+      "cases": "chord",
+      "unit": "布尔",
+      "op": "==",
+      "basis": "MATRIX"
+    },
+    "K-SETTLE": {
+      "title": "选通建立时间",
+      "objects": "controller",
+      "cases": "scan",
+      "unit": "µs",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-BOUNCE": {
+      "title": "稳定消抖窗口",
+      "objects": "controller",
+      "cases": "scan",
+      "unit": "ms",
+      "op": ">=",
+      "basis": "DEBOUNCE"
+    },
+    "K-DELAY": {
+      "title": "稳定触点至 USB 轮询",
+      "objects": "controller",
+      "cases": "scan",
+      "unit": "ms",
+      "op": "<=",
+      "basis": "DEBOUNCE"
+    },
+    "K-DATUM": {
+      "title": "装配后键位中心最坏偏差",
+      "objects": "keys",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "FIXTURE"
+    },
+    "K-INSERT": {
+      "title": "开口最小宽度",
+      "objects": "keys",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-CLIP": {
+      "title": "开口最大宽度",
+      "objects": "keys",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "FIXTURE"
+    },
+    "K-WEB": {
+      "title": "开口至外缘或螺孔",
+      "objects": "keys",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-BRIDGE": {
+      "title": "相邻开口间净宽",
+      "objects": "keys",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-WALL": {
+      "title": "键帽至外壳边缘",
+      "objects": "keys",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-GAP": {
+      "title": "键帽间最小净距",
+      "objects": "keys",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-BOTTOM": {
+      "title": "偏压触底净距",
+      "objects": "keys",
+      "cases": "edge",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "PAD"
+    },
+    "K-RETURN": {
+      "title": "最小回弹余力",
+      "objects": "keys",
+      "cases": "edge",
+      "unit": "N",
+      "op": ">=",
+      "basis": "PAD"
+    },
+    "K-MAKE": {
+      "title": "触发后剩余行程",
+      "objects": "keys",
+      "cases": "press",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "PAD"
+    },
+    "K-WORK": {
+      "title": "按压至触发点做功",
+      "objects": "keys",
+      "cases": "press",
+      "unit": "mJ",
+      "op": "<=",
+      "basis": "PAD"
+    },
+    "K-SHEET": {
+      "title": "板厚最坏偏差",
+      "objects": "plate",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "FIXTURE"
+    },
+    "K-STRIKE": {
+      "title": "冲击角点净距",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "DYNAMIC"
+    },
+    "K-EVENT": {
+      "title": "触发与复位异常",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "次",
+      "op": "==",
+      "basis": "DYNAMIC"
+    },
+    "K-SETTLED": {
+      "title": "回稳耗时",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "ms",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-SKEW": {
+      "title": "按压两端高度差",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-TRIGGER": {
+      "title": "最长触发时间",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "ms",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-RELEASE": {
+      "title": "最长断开时间",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "ms",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-MAX": {
+      "title": "最大中心行程",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-MIN": {
+      "title": "最小中心行程",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "DYNAMIC"
+    },
+    "K-REST": {
+      "title": "终点残留位移",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-MESH": {
+      "title": "时间加密位移差",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-TIME": {
+      "title": "时间加密事件差",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "ms",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-ENERGY": {
+      "title": "外力输入净功第 95 百分位",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "mJ",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-MIRROR": {
+      "title": "镜像落点峰值差",
+      "objects": "keys",
+      "cases": "strike",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "DYNAMIC"
+    },
+    "K-PCB": {
+      "title": "固定孔至 PCB 最小净边",
+      "objects": "board",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-FIX": {
+      "title": "固定孔至板边净距",
+      "objects": "plate",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-ZONE": {
+      "title": "固定孔中心相对支撑范围偏移",
+      "objects": "plate",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "FIXTURE"
+    },
+    "K-PIN": {
+      "title": "贯穿螺钉可容许轴偏差",
+      "objects": "plate",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "FIXTURE"
+    },
+    "K-SEAT": {
+      "title": "插座和 PCB 至壳底最坏净距",
+      "objects": "housing",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": ">=",
+      "basis": "SOCKET"
+    },
+    "K-DEPTH": {
+      "title": "壳体内深上限",
+      "objects": "housing",
+      "cases": "fixture",
+      "unit": "mm",
+      "op": "<=",
+      "basis": "FIXTURE"
+    }
+  },
+  "requirements": {
+    "keys": {
+      "k0": {
+        "at_mm": [
+          17,
+          18
+        ],
+        "legend": "↺",
+        "code": "KC_UNDO",
+        "units": 1
+      },
+      "k1": {
+        "at_mm": [
+          36,
+          18
+        ],
+        "legend": "↑",
+        "code": "KC_UP",
+        "units": 1
+      },
+      "k2": {
+        "at_mm": [
+          55,
+          18
+        ],
+        "legend": "✓",
+        "code": "KC_ENTER",
+        "units": 1
+      },
+      "k3": {
+        "at_mm": [
+          17,
+          37
+        ],
+        "legend": "←",
+        "code": "KC_LEFT",
+        "units": 1
+      },
+      "k4": {
+        "at_mm": [
+          36,
+          37
+        ],
+        "legend": "↓",
+        "code": "KC_DOWN",
+        "units": 1
+      },
+      "k5": {
+        "at_mm": [
+          55,
+          37
+        ],
+        "legend": "→",
+        "code": "KC_RIGHT",
+        "units": 1
+      }
+    },
+    "available_pins": [
+      "GP2",
+      "GP3",
+      "GP4",
+      "GP5",
+      "GP6",
+      "GP7",
+      "GP8",
+      "GP9"
+    ],
+    "controller": "RP2040-CARRIER",
+    "rollover": 6,
+    "case_mm": [
+      72,
+      55
+    ],
+    "plate": {
+      "size_mm": [
+        68,
+        51
+      ],
+      "center_mm": [
+        36,
+        27.5
+      ],
+      "nominal_mm": 1.5,
+      "allowance_mm": 0.1
+    },
+    "pcb_mm": [
+      63,
+      45
+    ],
+    "timing": {
+      "min_settle_us": 20,
+      "bounce_ms": 5,
+      "read_us": 8,
+      "overhead_us": 40,
+      "usb_ms": 1,
+      "jitter_ms": 0.25,
+      "max_ms": 8
+    },
+    "materials": {
+      "PC": {
+        "density_kg_m3": 1200,
+        "young_GPa": 2.35,
+        "blank_cost": 11
+      },
+      "FR4": {
+        "density_kg_m3": 1850,
+        "young_GPa": 20,
+        "blank_cost": 16
+      },
+      "AL": {
+        "density_kg_m3": 2700,
+        "young_GPa": 69,
+        "blank_cost": 24
+      }
+    },
+    "price": {
+      "diode": 0.1,
+      "pcb": 9,
+      "controller": 19,
+      "base": 26,
+      "screw": 0.4,
+      "socket": 0.5
+    },
+    "caps": {
+      "standard": {
+        "stem": "cross",
+        "size_mm": [
+          17.6,
+          17.6,
+          8
+        ],
+        "mass_g": 1.45,
+        "travel_clearance_mm": 4.4,
+        "cost": 2,
+        "units": 1
+      },
+      "accent": {
+        "stem": "cross",
+        "size_mm": [
+          17.6,
+          17.6,
+          9
+        ],
+        "mass_g": 2.2,
+        "travel_clearance_mm": 4.25,
+        "cost": 3,
+        "units": 1
+      },
+      "deep": {
+        "stem": "cross",
+        "size_mm": [
+          17.6,
+          17.6,
+          8
+        ],
+        "mass_g": 1.45,
+        "travel_clearance_mm": 5.05,
+        "cost": 3.2,
+        "units": 1
+      },
+      "deepAccent": {
+        "stem": "cross",
+        "size_mm": [
+          17.6,
+          17.6,
+          9
+        ],
+        "mass_g": 2.2,
+        "travel_clearance_mm": 5.15,
+        "cost": 4.3,
+        "units": 1
+      },
+      "thin": {
+        "stem": "cross",
+        "size_mm": [
+          17.6,
+          17.6,
+          8
+        ],
+        "mass_g": 1.22,
+        "travel_clearance_mm": 5,
+        "cost": 4.6,
+        "units": 1
+      }
+    },
+    "switches": {
+      "linear": {
+        "stem": "cross",
+        "plate_interface": "clip",
+        "pcb_interface": "socket",
+        "make_mm": 1.9,
+        "reset_mm": 1.65,
+        "travel_mm": 3.8,
+        "spring": [
+          {
+            "z_mm": 0,
+            "down_N": 0.31,
+            "up_N": 0.24
+          },
+          {
+            "z_mm": 1.9,
+            "down_N": 0.46,
+            "up_N": 0.39
+          },
+          {
+            "z_mm": 3.8,
+            "down_N": 0.61,
+            "up_N": 0.54
+          }
+        ],
+        "fixed_mass_g": 1.62,
+        "moving_mass_g": 0.48,
+        "drag_Ns_m": 0.55,
+        "cost": 3,
+        "force_scale": 1,
+        "min_cut_mm": 13.9,
+        "max_cut_mm": 14.1
+      }
+    },
+    "guide": {
+      "interface": "clip",
+      "cutouts": [
+        {
+          "xy_mm": [
+            0,
+            0
+          ],
+          "size_mm": [
+            14,
+            14
+          ]
+        }
+      ],
+      "lands": [
+        {
+          "xy_mm": [
+            0,
+            7.9
+          ],
+          "size_mm": [
+            5,
+            1
+          ]
+        },
+        {
+          "xy_mm": [
+            0,
+            -7.9
+          ],
+          "size_mm": [
+            5,
+            1
+          ]
+        }
+      ],
+      "moving_mass_g": 0,
+      "return_drag_N": 0.018,
+      "arm_mm": [
+        5.4,
+        5.4
+      ],
+      "tilt_Nmm_rad": [
+        920,
+        1140
+      ],
+      "angular_damping_ratio": [
+        0.36,
+        0.35
+      ],
+      "stop_N_mm": 10.2,
+      "stop_Ns_m": 7.6,
+      "stop_bias": 0,
+      "cost": 0.35
+    },
+    "edge_force_n": 0.8,
+    "max_work_mj": 0.9,
+    "tolerance": {
+      "datum_mm": 0.25,
+      "center_mm": 0.1,
+      "cut_mm": 0.05,
+      "cap_mm": 0.12,
+      "play_mm": 0.25,
+      "height_mm": 0.12,
+      "travel_mm": 0.1,
+      "make_mm": 0.12,
+      "sheet_mm": 0.05,
+      "spring_n": 0.04,
+      "gap_mm": 0.35,
+      "web_mm": 1.5,
+      "bottom_mm": 0.12,
+      "wall_mm": 2,
+      "min_up_n": 0.1,
+      "overtravel_mm": 0.8
+    },
+    "angle_deg": 4,
+    "assembly": {
+      "anchor_xy_mm": [
+        [
+          6,
+          6
+        ],
+        [
+          66,
+          6
+        ],
+        [
+          66,
+          49
+        ],
+        [
+          6,
+          49
+        ]
+      ],
+      "zone_mm": 2.5,
+      "hole_radius_mm": 1.1,
+      "hole_tolerance_radius_mm": 0.04,
+      "shank_max_mm": 2,
+      "registration_mm": 0.1,
+      "edge_allowance_mm": 0.1,
+      "pcb_min_web_mm": 1.5,
+      "pcb_thickness_mm": 1.6,
+      "pcb_allowance_mm": 0.1,
+      "plate_gap_mm": 3.5,
+      "plate_gap_allowance_mm": 0.1,
+      "socket_depth_mm": 3.601,
+      "socket_allowance_mm": 0.1,
+      "inner_depth_limit_mm": 10.5,
+      "floor_tolerance_mm": 0.1,
+      "min_floor_clearance_mm": 0.4,
+      "base_thickness_mm": 3,
+      "depth_rate_per_mm": 0.4,
+      "datum_depth_mm": 7.5
+    },
+    "socket": "SW_Hotswap_Kailh_MX_1.00u",
+    "diode": "1N4148W"
+  }
+}

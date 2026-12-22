@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "model": "therm-closed-cooling-tower-l0-thermal-envelope",
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "assumptions": ["Steady-state rated thermal-hydraulic sizing envelope"],
+      "validity_bounds": {
+        "ambient_c_range": [-25.0, 50.0]
+      },
+      "metrics": {
+        "envelope_m": [4.2, 3.0, 3.8],
+        "mass_kg": 5400.0,
+        "rated_kw": 2800.0,
+        "wb_approach_k": 4.5,
+        "drift_loss_pct": 0.001,
+        "cycles_of_concentration": 4.5,
+        "pn_bar": 10.0
+      }
+    },
+    "L1_layout_code": {
+      "model": "therm-closed-cooling-tower-l1-pandapipes-hydraulic",
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "assumptions": ["CoolProp variable-property fluid & ASHRAE/OCP layout clearances"],
+      "validity_bounds": {
+        "pn_bar": 10.0
+      },
+      "metrics": {
+        "wetted_material": "SS304"
+      }
+    },
+    "L2_coupled_system": {
+      "model": "therm-closed-cooling-tower-l2-coolprop-moc-transient",
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "assumptions": ["1D pandapipes + MOC water-hammer + dewpoint psychrometrics"],
+      "validity_bounds": {
+        "pressure_rating_bar": 10.0
+      },
+      "metrics": {
+        "pressure_rating_bar": 10.0,
+        "tolerance_verified": true
+      }
+    },
+    "L3_continuum_fem": {
+      "model": "therm-closed-cooling-tower-l3-ngsolve-openfoam",
+      "status": "indeterminate",
+      "evidence_state": "calibrated-reference",
+      "assumptions": ["Project-level NGSolve coldplate FEM & OpenFOAM 3D CFD"],
+      "validity_bounds": {
+        "fem_solver": "NGSolve",
+        "cfd_solver": "OpenFOAM-v2606"
+      },
+      "constitutive": {
+        "fem_solver": "NGSolve",
+        "cfd_solver": "OpenFOAM-v2606"
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "Basin-Electric-AntiFreeze-Heater",
+      "role": "freeze-protection",
+      "material": "Incoloy-800",
+      "physical_params": {
+        "power_kw": 12.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.0,
+    "combustible_class": "A-SS304-FRP-FR",
+    "standard": "FM 4930 / CTI"
+  },
+  "thermal_params": {
+    "rated_kw": 2800.0,
+    "wb_approach_k": 4.5,
+    "drift_loss_pct": 0.001,
+    "cycles_of_concentration": 4.5,
+    "pn_bar": 10.0
+  }
+}

@@ -1,0 +1,29 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Power-Shelf"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "OCP"
+    custom string aif:core:modelNumber = "ORV3-POWER-SHELF-33KW"
+    custom float3 aif:core:overallGeometryDimensions = (538, 750, 88)
+    custom float aif:core:weight = 26.5
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:combustibleClass = "A-Chassis"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom string aif:spec:formFactor = "OCP ORv3 2OU / 21-inch"
+    custom string aif:spec:libertyModel = "ocp-orv3-power-shelf-33kw-efficiency"
+    custom float aif:spec:outputVoltageV = 50
+    custom int aif:spec:psuCount = 6
+    custom float aif:spec:psuRatedKw = 5.5
+    custom float aif:spec:ratedDcKw = 33
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:020e283ad21747ec8191974925c2e3bba2a926ea9d1d61546df90d4023731a0f"
+}
+

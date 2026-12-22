@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.8, 1.5, 2.3],
+  "datum_ref": "DATUM-MV-ROOM-CHANNEL",
+  "parts": [
+    {
+      "id": "Switchgear_Main_Cubicle",
+      "role": "iac-enclosure",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.8, 1.5, 2.05],
+      "color": [0.68, 0.71, 0.75]
+    },
+    {
+      "id": "Top_Arc_Vent_Plenum",
+      "role": "arc-relief",
+      "shape": "box",
+      "origin_m": [0.05, 0.15, 2.05],
+      "size_m": [0.7, 1.2, 0.25],
+      "color": [0.45, 0.48, 0.54]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Aluzinc-Sheet-IAC-Wall",
+      "role": "arc-containment",
+      "thickness_mm": 2.5,
+      "material": "AZ150-Steel",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "mv-lineup-channel-fit",
+      "description": "Adjacent cubicle lineup pitch vs base C-channel sill",
+      "datum_ref": "DATUM-MV-ROOM-CHANNEL",
+      "contributors": [
+        {
+          "name": "Panel-Width",
+          "nominal_mm": 0.0,
+          "plus_mm": 1.0,
+          "minus_mm": 1.0,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Shimmed M12 anchor slots",
+        "plus_mm": 3.0,
+        "minus_mm": 3.0
+      }
+    }
+  ]
+}

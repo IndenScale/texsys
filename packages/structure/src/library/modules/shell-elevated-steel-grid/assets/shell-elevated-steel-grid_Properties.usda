@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Shell-Structure"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Structure-PDK"
+    custom string aif:core:modelNumber = "shell-elevated-steel-grid"
+    custom float3 aif:core:overallGeometryDimensions = (2400, 1200, 800)
+    custom float aif:core:weight = 100
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:combustibleClass = "A"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom string aif:spec:ifcClass = "IfcMember"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:a4a8a89ac20762e8a936284f355b6e82f9d8f4a2f3174851072ccb7ca83f53a9"
+}
+

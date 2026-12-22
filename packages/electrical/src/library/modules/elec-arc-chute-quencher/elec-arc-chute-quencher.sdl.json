@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ElecArcChuteQuencher",
+  "components": {
+    "ElecArcChuteQuencher": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "bus_tap": {
+          "direction": "inout",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "arc_sensor": {
+          "direction": "in",
+          "kind": "signal",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "IEEE C37.20.7 / IEC 61641 开关柜主动光学灭弧与磁吹灭弧栅参考规范",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 19.5,
+            "unit": "kg",
+            "state": "known",
+            "source": "IEEE C37.20.7 / IEC 61641 开关柜主动光学灭弧与磁吹灭弧栅参考规范"
+          }
+        }
+      }
+    }
+  }
+}

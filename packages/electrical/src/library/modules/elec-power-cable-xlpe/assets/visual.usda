@@ -1,0 +1,124 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./elec-power-cable-xlpe_Properties.usda@,
+        @./elec-power-cable-xlpe_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:1e3da00f725e1f2505b73d2ddc0ec3d5de03a92afc3307ef975bfca60317174c"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "end_a"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.024, 0.024)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "end_b"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (1, 0.024, 0.024)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cylinder "Copper_Core_XLPE_Segment"
+                {
+                    uniform token axis = "X"
+                    double height = 1
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.024
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (0.5, 0.024, 0.024)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cylinder "Copper_Core_XLPE_Segment"
+                {
+                    uniform token axis = "X"
+                    double height = 1
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.024
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (0.5, 0.024, 0.024)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cylinder "Copper_Core_XLPE_Segment"
+                {
+                    uniform token axis = "X"
+                    double height = 1
+                    color3f[] primvars:displayColor = [(0.17279999, 0.19440001, 0.2376)]
+                    double radius = 0.024
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (0.5, 0.024, 0.024)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cylinder "Copper_Core_XLPE_Segment"
+                {
+                    uniform token axis = "X"
+                    double height = 1
+                    color3f[] primvars:displayColor = [(0.16, 0.18, 0.22)]
+                    double radius = 0.024
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (0.5, 0.024, 0.024)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+    }
+}
+

@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Power-BBU"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "OCP"
+    custom string aif:core:modelNumber = "ORV3-BBU-SHELF-15KW"
+    custom float3 aif:core:overallGeometryDimensions = (538, 750, 96)
+    custom float aif:core:weight = 48
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:combustibleClass = "B-UL9540A-CellIsolated"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom string aif:spec:formFactor = "OCP ORv3 2OU / 21-inch"
+    custom string aif:spec:libertyModel = "ocp-orv3-bbu-shelf-15kw-discharge"
+    custom float aif:spec:nominalAutonomyS = 240
+    custom float aif:spec:nominalEnergyKwh = 1.1
+    custom float aif:spec:ratedDischargeKw = 15
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:8b1ce9548a5dd5ebbfd6d279a2e79215c08194cd468873127602bfbe6ce9186f"
+}
+

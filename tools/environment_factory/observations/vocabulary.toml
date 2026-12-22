@@ -1,0 +1,12 @@
+# 只认封闭表头和量纲明确的单元格。数值作用范围来自同一页的位置。
+[facility]
+topics = ["datacenter", "datacentre", "facility", "site", "building", "critical", "overall", "total", "design", "available", "installed", "maximum", "max", "usable", "designed"]
+headings = ["itcapacity", "itload", "itpower", "itpowercapacity", "itloadcapacity", "itdesignload", "itpowerload", "itcriticalpower", "itcriticalload", "criticalitpower", "criticalitload", "criticalitcapacity"]
+qualifiers = ["greenfield", "retrofit", "brownfield", "current", "initial", "future", "ultimate", "fullybuilt", "atfullbuild", "atfullbuildout", "percluster", "perbuilding", "perhall", "permodule", "perfloor", "perpod"]
+limits = ["upto", "maximum", "max", "max."]
+units = { kw = 1000, mw = 1000000 }
+[device]
+models = ["model", "models", "switchmodel", "modelcomparison", "product", "partnumber", "productnumber", "productname", "modelnumber", "sku", "chassis", "device", "productid", "productsku"]
+typical_peak = ["typical/maxpowerdraw","typical/maxpower","typical/maxpowerconsumption","typical/maximumpowerdraw","typical/maximumpowerconsumption","typical/maxpowerusage","typ/maxpower","typical/maximum(w)"]
+peak = ["maxpowerdraw","maximumpowerdraw","maxpower","maximumpower","maximumpowerconsumption","maxpowerconsumption","powerconsumption(max)","powerconsumption(max.)","powerconsumption(maximum)","maximumpoweruse","powerconsumptionmaximum"]
+mass = ["weight", "systemweight", "unitweight", "chassisweight", "weight(typical)", "netweight"]

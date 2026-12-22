@@ -1,0 +1,176 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./elec-quick-connector-tap_Properties.usda@,
+        @./elec-quick-connector-tap_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:43853021ff97d08929e8b5945d124c0f08980d2ca05d9df34931c1213adf2953"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "bus_tap"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.14, 0.11, 0.18)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "whip_out"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (0.14, 0, 0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cube "Tap_Box_Chassis"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.28, 0.18, 0.18)
+                    double3 xformOp:translate = (0.14, 0.13, 0.09)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "Quick_Plug_Socket"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.04
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.04
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (0.14, 0.02, 0.09)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cube "Tap_Box_Chassis"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.28, 0.18, 0.18)
+                    double3 xformOp:translate = (0.14, 0.13, 0.09)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "Quick_Plug_Socket"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.04
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.04
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (0.14, 0.02, 0.09)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cube "Tap_Box_Chassis"
+                {
+                    color3f[] primvars:displayColor = [(0.2592, 0.38880002, 0.6048)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.28, 0.18, 0.18)
+                    double3 xformOp:translate = (0.14, 0.13, 0.09)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "Quick_Plug_Socket"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.04
+                    color3f[] primvars:displayColor = [(0.9504, 0.216, 0.216)]
+                    double radius = 0.04
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (0.14, 0.02, 0.09)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cube "Tap_Box_Chassis"
+                {
+                    color3f[] primvars:displayColor = [(0.24, 0.36, 0.56)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.28, 0.18, 0.18)
+                    double3 xformOp:translate = (0.14, 0.13, 0.09)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "Quick_Plug_Socket"
+                {
+                    uniform token axis = "Y"
+                    double height = 0.04
+                    color3f[] primvars:displayColor = [(0.88, 0.2, 0.2)]
+                    double radius = 0.04
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (0.14, 0.02, 0.09)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+    }
+}
+

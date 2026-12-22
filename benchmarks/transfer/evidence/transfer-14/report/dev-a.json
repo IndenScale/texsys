@@ -1,0 +1,2408 @@
+{
+  "admission": {
+    "indeterminate": 64,
+    "pass": 86
+  },
+  "blocked": {
+    "ambiguous_measurement": 3,
+    "cycle_length": 1,
+    "derived_workbook_out_of_scope": 56,
+    "incomplete_or_calculated_column": 1,
+    "load_support": 1,
+    "loaded_reversal": 1,
+    "open_cycle_load": 1
+  },
+  "classes": 82,
+  "decisions": {
+    "indeterminate": 64,
+    "pass": 86
+  },
+  "files": 150,
+  "format": "texsys.source.collection/1",
+  "projections": 86,
+  "sources": {
+    "C000667180d1e4172-a1b6eebd6e3357c5.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 405991,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:18111a1bf3376797c14a6e1879c4e769c19adbdf1453115a1f775eb7805f265b",
+      "status": "indeterminate"
+    },
+    "C000667180d1e4172-ac11a6f1ef391869.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 543326,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sae228ec1d48d26b4e368feaf",
+          "form": "sha256:59d75a43b3f5fa7a0fbde9d74e2b1c4ebbbd84133c8fbea968b4eed9e332dbdc",
+          "member": "sha256:e1c8f5fe4c06b8c3f2bb44c05d11f77deb4a7312e2603d2d53af5b2c58e562fa",
+          "seal": "sha256:36d8b975505e27b5236f3596176e3066447cf70047b63b0fcc56a3afe4a5686a",
+          "stage": "verified",
+          "subject": "DD6FD0748E747470440A9",
+          "task": "dd6fd0748e747470440a9-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:b5909a6d172deb2b3bc852a971a3d05701d6da0c97f77b2d51662d6b455fccea",
+      "status": "pass"
+    },
+    "C000667180d1e4172-ee0b90cb2a325f5e.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 95494,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S67b735a8cd2960276da6dd43",
+          "form": "sha256:be592b007d96d5b722ea19b74ab2e09da2b559e2741ff65bf24174965f055ea8",
+          "member": "sha256:b3b39c424ce055ded33f3719c74a8d61fc34b061f28f4f067370f38a5117b8b4",
+          "seal": "sha256:8e58decc2765050a8607f9e161069c2642dca8c0e6c72a182532959a99b966a8",
+          "stage": "verified",
+          "subject": "D5916115335FD7BC7E8F8",
+          "task": "d5916115335fd7bc7e8f8-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:48b30ce5d211ce63bc223aa6c0bf444652d71844f31893c912fe171ee480ba3e",
+      "status": "pass"
+    },
+    "C000667180d1e4172-ef9756a4b3cfb7f3.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 258002,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:477be42c60c415daefb9f93467476bf3bf1cb771d99372c49d6d9c4ff530a5b6",
+      "status": "indeterminate"
+    },
+    "C00102cd45666cbc8-23e76f90140f6316.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 434461,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:fc8144e6009b9b7633c9b80b592b9ab7c00739761cf5bfefec0a9f4ef065b17f",
+      "status": "indeterminate"
+    },
+    "C00102cd45666cbc8-a29db9d9c5cac277.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 915545,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sc48f020805bb679c08021806",
+          "form": "sha256:a0945d0840934cf68bbe4a730ad1e3a0fb296269172cc2c1aa233d9c9b27f29a",
+          "member": "sha256:17a094e95ad57eb5384633db291f25f2c72235643b182773a697a928ecd0d704",
+          "seal": "sha256:8ea300d5ce70773d142fcdd1f99ff10f33ca042b235b8042d1b16dd684b48b8e",
+          "stage": "verified",
+          "subject": "D6CB8C8B74102206F4282",
+          "task": "d6cb8c8b74102206f4282-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:67493bccca2db5e840bc5eb1ad4f1477e99d05cc2e29994dd62916a6d509e778",
+      "status": "pass"
+    },
+    "C00102cd45666cbc8-d661d5e1e3efba7a.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 107321,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sb0d7e24381ea9fdafde7a382",
+          "form": "sha256:5cfb643fbcad166fcb52b7b506aa3aa3ca5b3560c08782a036b580104423155c",
+          "member": "sha256:b278d81e24338bad81fbec1cffe19535f879925dde358c209427ddfe58fcd92d",
+          "seal": "sha256:9ef04b716e4358300481bf7fc468531a3cafcd9e2cb576bf584c4d80a2187303",
+          "stage": "verified",
+          "subject": "DE4BE58B0D925E4BB1418",
+          "task": "de4be58b0d925e4bb1418-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:462fe59df06f29838ff54c98c93d3b91ac1c362ba97c08680f1f19010e85b128",
+      "status": "pass"
+    },
+    "C00102cd45666cbc8-f33637d403754f66.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 277376,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:5fcdfa2b04b39613a41ff70a90fc13eed187db8fc9b87980cb124eb9a160d117",
+      "status": "indeterminate"
+    },
+    "C0025d99ee6f073a7-2ff2ccde243bc6b6.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 412570,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:6cce2a9f129b027fce38049b16d0beb30cc31df585530a0702a745549f8c4138",
+      "status": "indeterminate"
+    },
+    "C0025d99ee6f073a7-93d57ca73f1cae7f.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 250049,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:440acc5efeeaa3dbe60354dc4b5add5b8a271d57a8c7c25c7b1fd121ad359e73",
+      "status": "indeterminate"
+    },
+    "C0025d99ee6f073a7-b248bd920f587de6.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1498516,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S7847c03f7ac2f2837b0b2393",
+          "form": "sha256:26cdf5981d06e4a2beb55ed53c200b5dc20e6e6fd8494c38ad455505962a3ced",
+          "member": "sha256:1f4447b12668b32082947d2be1feaac9f6446c598d5c9c27e4f439d008f5a18b",
+          "seal": "sha256:ee49a7d73bc74c4795a73a16b6945ef6e43e84d1e3f6007238da101fa4497d16",
+          "stage": "verified",
+          "subject": "DCED6A30D7FA22AF8F5B5",
+          "task": "dced6a30d7fa22af8f5b5-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:28370718ac5239dce130f5f57ddb00aa20435b79618cdfc4e9e2739ed6ed6c76",
+      "status": "pass"
+    },
+    "C0025d99ee6f073a7-c0a886c9a58d9dd2.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 96154,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S1519594d2edca6074e160855",
+          "form": "sha256:ca7e578cc77b9ce6433665137808d87032b88f06a36f79c6eb8fe651dc41b6f9",
+          "member": "sha256:394c986ceb0355b548136bd9a58c66be5c78a0d14856ab5c1e51a3fa7440de19",
+          "seal": "sha256:8f91d7842ba71d496559cc26eb605cdf2db93486477fd89290e18a18e6191303",
+          "stage": "verified",
+          "subject": "DDD5F35EB4F242B266369",
+          "task": "ddd5f35eb4f242b266369-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:bc5ff9ba5f8904cc682496800718e5cb4c5b8a08ec10b4b5137cfbb8d55757c3",
+      "status": "pass"
+    },
+    "C0037f0b5f1f24592-0d2f8d621f7a2cd4.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1180857,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S82cb10aeda151ac2f449ec7f",
+          "form": "sha256:d35406bdaa5d9f97ab82916749a11eb3f99a101e125ec9fd6b4459833f897bd9",
+          "member": "sha256:287f6dd88ca393aae1850c5ebcbbeb3d314812517672c8ab6847c47df5d04557",
+          "seal": "sha256:b161dd9974442281172a6dc3fce55ecb9225d6146a812019b28e0ed978499619",
+          "stage": "verified",
+          "subject": "DDA9EDAD0C05728E35152",
+          "task": "dda9edad0c05728e35152-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:64e7d8a71939f6d3f8dbc08d1d6ddb35f0595b288c08d1043327a73aace006b1",
+      "status": "pass"
+    },
+    "C0037f0b5f1f24592-62e396e667128809.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 130073,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S1eaac6b378bac7b7021f36ba",
+          "form": "sha256:4def71140001544a0418f7a67e4fc8c3c3e7f6b3159357e7f3f79b7f1dd25228",
+          "member": "sha256:84285516a5a1f6ccc3c9c52d012e9ce013ac2ddcdb688b646821826a033ab67c",
+          "seal": "sha256:e4d71b1d1ddea0690524c549f4df0c60e05df5cab4f1a606cfb7481dc861e32f",
+          "stage": "verified",
+          "subject": "D31EF5BDF80167E9706CB",
+          "task": "d31ef5bdf80167e9706cb-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:7ff6bd4f9ce5398fa695a9e14744d60f936d02aa2f850139e273fd8e9068bf89",
+      "status": "pass"
+    },
+    "C0037f0b5f1f24592-93c87a94110be7aa.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 488677,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:8b0567d878aaa6c2607fc5dfaefdce7babef17b0425e102498eeb8e8379b936f",
+      "status": "indeterminate"
+    },
+    "C0037f0b5f1f24592-d0dd09fd18ec9435.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 299797,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:7c90d7ab23d2f618d32f85b52eb3e5980c395128fc23dcd3016def9d00961290",
+      "status": "indeterminate"
+    },
+    "C005c293c5a7d34ad-33583ca1022d4e1d.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 99191,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sfae1c83a8564a86a0ce948cc",
+          "form": "sha256:f51f4ad4ed6896b7a148ec9ac8d8948212a8396d547c6a3f20a3c9b4b692208c",
+          "member": "sha256:898f67fba216bc7e715871bc82238c74d3a1c4aa253d71d6c91088cbbbe12637",
+          "seal": "sha256:ba407b78504404864efce37012940c666c7c46bc7b7ee4e5b2fc976a39171c42",
+          "stage": "verified",
+          "subject": "D6CBC16D4D522C68E60CF",
+          "task": "d6cbc16d4d522c68e60cf-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:9cc10712a18eeb627c9df679eae36f32dfae2a41bcd23bac45a097e8c6276787",
+      "status": "pass"
+    },
+    "C005c293c5a7d34ad-829ce026103fbcfb.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 411903,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:918fce31ca0303e9ea1e6f59b40ba86596f142a9732d49799a503460b45563b4",
+      "status": "indeterminate"
+    },
+    "C005c293c5a7d34ad-f0d58503e56f49a5.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 759236,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sf7215932d1fa6eac4c417341",
+          "form": "sha256:9978910b22f327d9e4fd4cfc0bc39f0515587ee813c4e2c5b44fe1ac1d22865e",
+          "member": "sha256:e828fe75a308a73501e36579727f002fa4d4358b0279759e310a621546749064",
+          "seal": "sha256:bf2e17660692f54bf5e30f827f2a97dd1ce12246beaac56671dea77f39264fd9",
+          "stage": "verified",
+          "subject": "D8CEFB56A3E2263646DAE",
+          "task": "d8cefb56a3e2263646dae-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:60a9b9f3d8a7840365c66fb543b502105affb9bddf461ab5da24a9385f41970b",
+      "status": "pass"
+    },
+    "C007f68adc7b87317-29f21caad65d2ef5.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 118258,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sd2291938e9cda3b3cfd8ffcd",
+          "form": "sha256:61cf7117644a02dee345f41f09aa3d16b01de44a9583281665cfd5e4cdac37cf",
+          "member": "sha256:3f909e707f1fb900675fce53608286a3cf1e4e87fdc5254fd511b879188960e5",
+          "seal": "sha256:fae4e9e0fc797bca98b80ff4ac9bff1fd8babdad9911d52f7fffc671aad852bb",
+          "stage": "verified",
+          "subject": "D0FF3C24CD9BB15EEB678",
+          "task": "d0ff3c24cd9bb15eeb678-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:02d340e34c49d16278e29815592ade506133a82b2764935ef28154d485eb054a",
+      "status": "pass"
+    },
+    "C007f68adc7b87317-4322157b14f87ddf.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 312909,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:1dafb6e0473fdcee70faf04c3cacb58f0c870ac4253261b19682c996bc77d452",
+      "status": "indeterminate"
+    },
+    "C007f68adc7b87317-87a57b233728dcc7.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 489765,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:a3f10bd79efb949468d7a1c4d554eca046f1ddda7cf6104cf745b6fcf6e4634e",
+      "status": "indeterminate"
+    },
+    "C007f68adc7b87317-d35fe959f634c6d5.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1277203,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sf0b5d4ad137e19f4168a5900",
+          "form": "sha256:212706471ac59d5f5df10c95a00483f08dfe9658760e3f9baf00417cd0d39119",
+          "member": "sha256:03121cddbfe20e0a4e6e30c8a5117d1e81457ba9d1bfcd727ee4bff64d06b8b2",
+          "seal": "sha256:df9f65c69bc7b2703f648a80df94f71f27844486599f9069ae4c0c07ede83d1e",
+          "stage": "verified",
+          "subject": "D554917BD8D10A5E6E8A1",
+          "task": "d554917bd8d10a5e6e8a1-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:18faac63123dfd61801ea7a4bf82c430fc9b4547fa79c56bd9a8702ee4cda2ca",
+      "status": "pass"
+    },
+    "C00a5c2ddd67e3cfb-1703faad1e800710.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 299384,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:5d6bac41dca9039d282e95987a27739292280766114ae9511f371061d9fc4e3b",
+      "status": "indeterminate"
+    },
+    "C00a5c2ddd67e3cfb-8ecf1f1aad056895.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 470761,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:718d5f20273e5919661c9d834fd6d48ec31cd58ee4fa2da7fd6422a4dfbf0cd5",
+      "status": "indeterminate"
+    },
+    "C00a5c2ddd67e3cfb-9108ef8eee9e83cd.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 909922,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sa31f4c7b27df3dc7d13fa180",
+          "form": "sha256:f5e1ea98c16b069f1547dc1de9e26b0aa5dff58dcfb0844985bad9769118943a",
+          "member": "sha256:6c8e6ad31207bed6b2bdd233897ac1f9ded4a51a1fe15a5dcdf31cef1064e162",
+          "seal": "sha256:51c5d318c3dc4aab6e384f18c0922a6f95b9acf29e1c3f039a20880b98f82848",
+          "stage": "verified",
+          "subject": "DA142A3DD93AB86A909B5",
+          "task": "da142a3dd93ab86a909b5-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:49c62090b2312b5c34aec7a184c35a0e761c71bb4f6e3809597d7d4ac22b739e",
+      "status": "pass"
+    },
+    "C00a5c2ddd67e3cfb-d2afe8e0ed7e315d.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 125543,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sae5998482b54e939e0f62862",
+          "form": "sha256:d20ce2f6d52d55b723c6f20843d23c00d38234fd6f9f91ca28461b373c56f108",
+          "member": "sha256:fbbde89b953671c42ac3b988c6bb451c76dea50232e0ff447bd47bf03b76b861",
+          "seal": "sha256:b5db28d215eca2c10727ff1d27e6316ee69c808fa16a2f623eb0d2b68f9644fd",
+          "stage": "verified",
+          "subject": "DB5E50E3F35523F867B73",
+          "task": "db5e50e3f35523f867b73-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:adfe5dab84aa53159c9fe32789255a4338bad75c5e50700135883acd88d35ba6",
+      "status": "pass"
+    },
+    "C00dc2c21e26a60ee-630fa554b2258298.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 96172,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sff22e01f142bd728c5ba8dfe",
+          "form": "sha256:8e1b63e0de9694bf67b6b69d898853216a5089af68126125292797a028bc7b30",
+          "member": "sha256:83f2c98d3c506ce59691f4c851adab8a6f24b9e49b44280c2eabdd941acb3ab5",
+          "seal": "sha256:ed59c3fee449849c08188cdcc842d6ecd2b81b044047457311cff95124baca3f",
+          "stage": "verified",
+          "subject": "DC771CE5325FA3AEB8D91",
+          "task": "dc771ce5325fa3aeb8d91-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:2db2cd281bbdefea510a3c78a709b9574ff1a2dcd8d1b0969b12879c4056ef84",
+      "status": "pass"
+    },
+    "C00dc2c21e26a60ee-77141fefc648d59f.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 633130,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Se3cc596e620070fdc5f78e2b",
+          "form": "sha256:2d27ee72b80a9e9f93ae8e83a470db84b195da920d75bba5db42b32fae3a7129",
+          "member": "sha256:dce6dc04ad8a70f4ccc184c4244e072317885c819c2f0c3b9d94b7ca406b6924",
+          "seal": "sha256:7628352da3d19128368eb7d42c313fd982d4c85269b6696ce820d6bbfcc3630b",
+          "stage": "verified",
+          "subject": "DBD570CDC4E750AC558A1",
+          "task": "dbd570cdc4e750ac558a1-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:02de73599665e59fe8010bc2d5f2cf3c0ea802bb518bf7c1b3d809c2c81fd9fe",
+      "status": "pass"
+    },
+    "C00dc2c21e26a60ee-b19b06e1aadc2a21.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 258509,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:4050a2d14d7dfba27a9ba33480a618a4156837a03b07d453a94d407bb12324ce",
+      "status": "indeterminate"
+    },
+    "C00dc2c21e26a60ee-fae350c162e155ea.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 411018,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:bb607ad9a9723fb1694d4ea6578e09145adeb7baa481327d50befaebc0cd39a1",
+      "status": "indeterminate"
+    },
+    "C010e02626b3486da-5285a5adb5b40dc7.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 625510,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S8d9061a28825de7ec100b4d9",
+          "form": "sha256:bc2bf2c340ec70969f6f4bd91518e748776c85c773dd0c9fdd051c768eb5fa32",
+          "member": "sha256:797d1d6b87cdc69379743880fd9c6f3e67a3649008a633d738a6862384725769",
+          "seal": "sha256:dac7411f43c5d09e56298d577f758765451f551b85051bda0b2c1b7a99a14dfa",
+          "stage": "verified",
+          "subject": "D7C8A0D81ADB7CAF867D5",
+          "task": "d7c8a0d81adb7caf867d5-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:97bd9bdf3b26de5ed541229a7025d0882e174328b4cd365c4e2f8616381087f4",
+      "status": "pass"
+    },
+    "C010e02626b3486da-b5fcace35920898d.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 464089,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:204db7ca3a86022e75422c76865a11580419c55e2eac3a2c4b6e664cb6ac61b5",
+      "status": "indeterminate"
+    },
+    "C010e02626b3486da-ef1baa1e02217438.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 113794,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sd13204fa0b31de8dc754530f",
+          "form": "sha256:f239f8945cb1d4ef6d24e606e4089b831b09d5464ebebdac15bb6eaeb0078e13",
+          "member": "sha256:b751ee29031055437eef1088b8eb90ba44ae2d84a337bccf0c2bbaa040004862",
+          "seal": "sha256:0010168d912a29e70449ac2821c3026f7cbf2cea52772caf3817c2c74cc434a8",
+          "stage": "verified",
+          "subject": "DAD42DA37C756A5401BCD",
+          "task": "dad42da37c756a5401bcd-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:caa268ea3340c4f9470f33112dccd6db9b4390ef18bba8de6b65a54f9cd2e3e3",
+      "status": "pass"
+    },
+    "C01436212b92fa58c-245f590257d953ac.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 466360,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:6eeb5b3ea96331928fde7155f55340fc9c57ba5dfba82b6ccea6c30e5d0eaaca",
+      "status": "indeterminate"
+    },
+    "C01436212b92fa58c-9ad6d85bc59d9c5c.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 115782,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S0fe12ee8f693d1b969952d6a",
+          "form": "sha256:e94365f0b1c4c532aad0cff16e7bcd84af88f7a3695fbc0797268504a2b5a933",
+          "member": "sha256:8aec16d0d84561a709e4407cfcf8b05de6fd68e207aa0c155e8efb47db68c27b",
+          "seal": "sha256:58e81f362730981e521657f93e8839dca29d7cfd731eb8fb994016c91f041512",
+          "stage": "verified",
+          "subject": "D8A7CA74CCDD002833BB8",
+          "task": "d8a7ca74ccdd002833bb8-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:84b533db965c99c7b209146c8a7e8baa8aee31bdd72285c8b227100da1032a84",
+      "status": "pass"
+    },
+    "C01436212b92fa58c-df2a18f164d52fb6.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1311267,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S68977b86a6c7bfd087d45287",
+          "form": "sha256:26d651d23706846c9d69b623da5f607075574cf940f4d9ec4e15153471c9dba6",
+          "member": "sha256:63831a6249efd5e4830f9ffab180788780369c4fcbd998b3ae3df74a0c68ffd0",
+          "seal": "sha256:d66b99f7d6cf794a0c481c4dc792e1df79ba993938d1fdfbeaa9509a0bef4cce",
+          "stage": "verified",
+          "subject": "D52798AACE52419F5FEF7",
+          "task": "d52798aace52419f5fef7-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:4b65c2d41f18262e27b2b46bc27e4c9d1b886eea75f116da37ca78d9ba9f2d44",
+      "status": "pass"
+    },
+    "C014c053e2c892f86-26d8fbcb181560a2.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1508352,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S57f8b81e43d09117d990e763",
+          "form": "sha256:5a5df2ce4ca4d1b1dcf9b2aa2504a503813034f88f28ba5434bb6e5ae0f466b5",
+          "member": "sha256:35d9a9efda9d90ae7b9c6f2f4d32f0c9d0887550690717850bb663252e2eed8b",
+          "seal": "sha256:dc27cbce2f62e936832e2926232a5b57102e606b5502dfc88e14a22363af2cc7",
+          "stage": "verified",
+          "subject": "D3FA4A389AA802CC9926C",
+          "task": "d3fa4a389aa802cc9926c-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:47dbe99938e1df5923c5480c9ee857badf1ffdaa70a3cbfdb6454bfb7c4a7b5d",
+      "status": "pass"
+    },
+    "C014c053e2c892f86-43dec40aeeefaa6c.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 508209,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:c3422812a3a16ac56e83764d23506a1a23b3ebd7b41531b2d59294903965e294",
+      "status": "indeterminate"
+    },
+    "C014c053e2c892f86-984f31d588238b93.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 135238,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sfccb95a6e65a7c9b97483988",
+          "form": "sha256:15cace50d53c666e7e1aaa3e0d9137dc8554ad71dab74cdf9afb8b6eb1c638a8",
+          "member": "sha256:30fc22bf5df694168f139e59546b0e65bcfcaa575552a00272acec4be045fd08",
+          "seal": "sha256:23bcfb7e3f1846469373450acee3e43b4c8fb4b9664ee1986406f9a05130a7cd",
+          "stage": "verified",
+          "subject": "D5AD9136CE642DEAACAB7",
+          "task": "d5ad9136ce642deaacab7-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:c0a49dbb49e52539ab6407e24ebe3bed335b395af773e441769925d850d24aa1",
+      "status": "pass"
+    },
+    "C0156d6c36424ec48-279ad522f3c64bab.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 423386,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:5d5c81ca2ea64acfa9a7935617c79376ac84b59afca467bdcf17bdb6ec13fac7",
+      "status": "indeterminate"
+    },
+    "C0156d6c36424ec48-768604fc5959d3e6.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 266694,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:4affcd904429253045c107c74d86de586c9a8148d8ea2468781e17aa2c4d9966",
+      "status": "indeterminate"
+    },
+    "C0156d6c36424ec48-78b305035e2165b2.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 631137,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S09623bd2c8afdc7377a8fb2a",
+          "form": "sha256:dc5c73e16cf3c4d10420d75420f274ee8d985a3b3a9affacdc4bf1a369f681ec",
+          "member": "sha256:60f979159793c0d67cd0fb1c2b2b777607324d78c058a5bba1199c558288d03e",
+          "seal": "sha256:a1e5216e0fae0b42043ec997fe0d4f3bae52dca685fec92a5f1dfa7639002dd0",
+          "stage": "verified",
+          "subject": "D4F17B966209BEFC87A4B",
+          "task": "d4f17b966209befc87a4b-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a5d9ec876004854d47d76a93786134e506941d83d20f9ce5962e4297ea881623",
+      "status": "pass"
+    },
+    "C0156d6c36424ec48-bfef26cf875e45e7.csv": {
+      "admission": "indeterminate",
+      "blocker": "open_cycle_load",
+      "bytes": 100158,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:74d3fc298a545f97f4aa51a13edb453a59e40fb0330fb34b1c0d503f33adee0e",
+      "status": "indeterminate"
+    },
+    "C0159886bb3404542-1a1eb0d7f779ddf6.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 399905,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:0703dd3803409e18882fbe0a79649ff47849592facf15a2cd3129a5c04ef497d",
+      "status": "indeterminate"
+    },
+    "C0159886bb3404542-3a09463bbc45e347.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 516436,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:691846b5884d3ff186db073b79ed4b0ba961681ed16e9b5c6c2445ac6974fa31",
+      "status": "indeterminate"
+    },
+    "C0159886bb3404542-3e2fedeef30d0311.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 133763,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S606ef145ca2621dd2c996c7c",
+          "form": "sha256:5ac9e5d2438c8cbd8785b1a6f6db8c6f1b859669c2b2d4dc9d6cf59788fb1eae",
+          "member": "sha256:7bcc930a4c12edb7b8dadced84f2495c5bc1ca878769211328ac4e8f79d4ff16",
+          "seal": "sha256:4dccba4e46be2af41e22e57357f82b7a5ab7ab54713f4f05691b5de0585bf484",
+          "stage": "verified",
+          "subject": "DC7ECCD093F69FC05152D",
+          "task": "dc7eccd093f69fc05152d-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:f41b91bb24576fa7feafc6f32db52fedc796abc4cd22d0a94ece5e3f6bb75443",
+      "status": "pass"
+    },
+    "C0159886bb3404542-6657183ddd458784.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1236857,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S736b3a9a800cc3f38ee30ccb",
+          "form": "sha256:791d35e4726d097be19080d6f10036e53edf866fc29ca71fec3afe6eb5343869",
+          "member": "sha256:18b3a15881041f60d7dcd4bf412b84616d1fbf0fed545b6abb3652fcbd53cbd6",
+          "seal": "sha256:7ec5bd32b96ad59cb7f1ff6ee36ddae823ca8a5da8f39d4dd576ed0a9fbc1174",
+          "stage": "verified",
+          "subject": "D5C6D4DF7B7655825DF62",
+          "task": "d5c6d4df7b7655825df62-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:0ceb1a438990bf3f14ba12395e0155272efc38f59c4fe6b5dd5d406351c49036",
+      "status": "pass"
+    },
+    "C018e79a30af16b40-40ae0211c8b87951.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 110446,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S4987fa6231c80a410d5f1dce",
+          "form": "sha256:9330344563a5eaddb1b483b996864ee46b1f90fbdf55e5aadb943c247d66b276",
+          "member": "sha256:d368e3a1e89efc11816f9236a8c54cad5ac64e933a36a2e1c4430a341a6f7e2f",
+          "seal": "sha256:746bd61af0b09543f6fbbf564e224a863127c20d01380885a08710b86a2cb820",
+          "stage": "verified",
+          "subject": "D2A9B951A381702121F61",
+          "task": "d2a9b951a381702121f61-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:e79f263be5cb1d0e1a9afcf6e17127d56d5928c17a23de355bf3cf5d848a420f",
+      "status": "pass"
+    },
+    "C018e79a30af16b40-4dc233ba6e73be39.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 283321,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:f81e6ac2d2f3e3962c308c8b72cdceef1fe2d67a24a39c513288e527ce8af7cc",
+      "status": "indeterminate"
+    },
+    "C018e79a30af16b40-d2ece8a72cd9bb4e.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 442809,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:e1de36a0048b15dc6b9290b22a00ad2c3900d3055141692d081dcbe93e75b74e",
+      "status": "indeterminate"
+    },
+    "C01f26245a081dc69-594982a85524388c.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 107647,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Scfdb51d8461794404ba54816",
+          "form": "sha256:6db79e1c314873e4e6514a35046fbe06c0074a39e0332fdd2d2b332956fc8171",
+          "member": "sha256:e8cc9f053a4966eecff78b21c8ed58c9fc2e3d5e91caccb68b9ed57eb226f982",
+          "seal": "sha256:975543f6d7214f2302503b548fcf8667fd60bd947e04383a6478848739be4037",
+          "stage": "verified",
+          "subject": "D37FDA4B55DE220E0838F",
+          "task": "d37fda4b55de220e0838f-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:01f9c95e7c1a86fb6543d1699c0edb0edf666a1cfb286ca17d3ee108f0009ef2",
+      "status": "pass"
+    },
+    "C01f26245a081dc69-59ad03f93dd50fb9.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1018910,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sfc05c203ead2170b7fb6e936",
+          "form": "sha256:6db79e1c314873e4e6514a35046fbe06c0074a39e0332fdd2d2b332956fc8171",
+          "member": "sha256:2a66a1c369e54807790308df4de585320b81fb13b58710a51b13600a5ada5d93",
+          "seal": "sha256:a295b74dadae7d054213f80ff4ba6041972c1a9a4eb95a83cae70ceca0adb8b6",
+          "stage": "verified",
+          "subject": "D12F8CDA8882293A9ED00",
+          "task": "d12f8cda8882293a9ed00-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:5ab154c13d5b034a15b5223b399e2b48a6f1e00fd03ec1840faadf84f5852f2c",
+      "status": "pass"
+    },
+    "C01f26245a081dc69-8d399d839bb3dcb6.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 431531,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:623f682b1afeebaeb084f7e8a4f74e47c92c25c46489b7670b211d80a4000bc5",
+      "status": "indeterminate"
+    },
+    "C01f2bbb5c8acf04f-882eed4242ab7f7b.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 467701,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:97ce2af2dccbf93be33963496a62ebf32a731786bab88b3908fb3663e55f42e5",
+      "status": "indeterminate"
+    },
+    "C01f2bbb5c8acf04f-8b00119c80a13c48.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 114365,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sf11b5eea7a2c4974bbb990d0",
+          "form": "sha256:d862b5bab573121338df87e8cdc92048b428971995a81b21eba631544bc31b5c",
+          "member": "sha256:f8dd204f3c932f9398459f0ef636a8c9a2fff98d237668f159f029eedab25fff",
+          "seal": "sha256:cd8688ad98af809196224d08a923f9ceee1c13bebee416a2a7a36afcb78f6e14",
+          "stage": "verified",
+          "subject": "DB27DFE1FEFA58ECBFE23",
+          "task": "db27dfe1fefa58ecbfe23-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a45d81f0a1f43aeb86edc807e1bb47127a4da335fd2dba7b9f42c567b7d9f8f1",
+      "status": "pass"
+    },
+    "C01f2bbb5c8acf04f-b4479a30e9ef7a26.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 912932,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S26b23b87d28f13da4c9fcbec",
+          "form": "sha256:cb4879bc20437a6ec32a0061eeee772f58cdc0fcdf82a22dde212bec24679405",
+          "member": "sha256:754caaa5d29728907d6399c94e135b57dded82d4c343ac61b3b224754cb0a1f8",
+          "seal": "sha256:767569d87497a8ff159bb9fa837ca30f796a10b7ee6c8b9e46be0f78ddb75606",
+          "stage": "verified",
+          "subject": "DA77D1EBBD5EAF14A2FF0",
+          "task": "da77d1ebbd5eaf14a2ff0-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:f26d48b513ebc79b1604ce00f8149d30755de82c07b55a00c540c2af8606bbaa",
+      "status": "pass"
+    },
+    "C01f2bbb5c8acf04f-f8e7f51016f2a22f.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 296816,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:f17a37efbd390bc1efdb4df94faab1251f153acebe70d48a9bf946a28f179a39",
+      "status": "indeterminate"
+    },
+    "C02956da97107518f-58a7cc077a327a43.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 448374,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:e0b5d07a394d1fd26829ef90a1ed867f19060dfd22bf030e77430f6854cb4993",
+      "status": "indeterminate"
+    },
+    "C02956da97107518f-a1f4baf3a88f5db5.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 837169,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sd8a136ee3cd80b260abe171f",
+          "form": "sha256:c8f6337553c31cd533d1c3d4ba5933cbab48b39d9c4a2491bccd05dd9e011dac",
+          "member": "sha256:865b5423552ebb1dc04348b88b7d268598843bc0fb5414e2ace29b4e4d83176e",
+          "seal": "sha256:a9e5aa672f615021864188eeaf56fa5d1cbd46e27c12223d9e9c17c3c2d01d32",
+          "stage": "verified",
+          "subject": "DEEB3151D8F0D6DDC5FB0",
+          "task": "deeb3151d8f0d6ddc5fb0-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:7028246c66e383f5fc06453f7c9d8e6a29271eab4eb0d0d758672049d076dcba",
+      "status": "pass"
+    },
+    "C02956da97107518f-bc169db0c305f674.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 290069,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:5d93c56ec60ced981e86b362bd274a266f9a3596bf50be7981b9069e3d5b7e02",
+      "status": "indeterminate"
+    },
+    "C02956da97107518f-d332b202a9b5652d.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 108009,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S8e402e4e7d6dcdb521a3b3c0",
+          "form": "sha256:4f9770f5461d7734a7d0571a22f49a941b0e5b224461c699609fa49eeb3ad4e5",
+          "member": "sha256:e77834d9ea53aadd6e2ed2784171a65d905d6c1f153fb84a63169d0a76750246",
+          "seal": "sha256:024e12147784b01bfd7f3c927540c1151944166f3303a9697a3d0b24c0c49c7f",
+          "stage": "verified",
+          "subject": "D911D32C7536DC35688AC",
+          "task": "d911d32c7536dc35688ac-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:5e52fe54dc10c7259b113218bed36a1347613b7c7e69a34c256e5934bbc4e4ad",
+      "status": "pass"
+    },
+    "C029576d77fc7ee02-606ad51f9bc88753.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 118276,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sc1045a56baf27480d15f04c2",
+          "form": "sha256:43b7dea399272752490c1df9894f69de4a6c99f4e96d36e49bc72b0ce629e928",
+          "member": "sha256:7c3ce72ccabdd12bf0044c4dfe45f3446a491b43c882639fff02ac3a93005f8b",
+          "seal": "sha256:87ff36f1adf67ede3ae0012c62b0ac04800193d2ef82753e8ab22336f0306fce",
+          "stage": "verified",
+          "subject": "DCCE9C436F9FC1C88BFC9",
+          "task": "dcce9c436f9fc1c88bfc9-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:1509c4fbe9fe6c43d90da500788b08bedfea5e672e14afcb356b45d72225ce55",
+      "status": "pass"
+    },
+    "C029576d77fc7ee02-9b6dcd9cfe288745.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 747849,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S368eeeff51fcbfcd055d8ab7",
+          "form": "sha256:17ba12872ff875c3c2f69c8ebd9836aede89faa1a464cde058e7638a46d07da6",
+          "member": "sha256:f4eeb47b61d18d23412ef4810d4ed3d405a78d5803bb306d1b6bc7ad4a31e3d4",
+          "seal": "sha256:e8354eee4b679eb3c90098dce164dd4953a3fc8cb83cb3e7697e0e57b6dc1634",
+          "stage": "verified",
+          "subject": "D917D9618557C5833DD80",
+          "task": "d917d9618557c5833dd80-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:867ec29c9f15b4b3314613dd96ee2ce40704b1142f97f7578fe14d1b5e504a16",
+      "status": "pass"
+    },
+    "C029576d77fc7ee02-9ef4d4e24d1c7eba.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 284300,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:343b953e862ec96619b01f275e1be609c5d1f8ec2928a415095d342c6370f648",
+      "status": "indeterminate"
+    },
+    "C029576d77fc7ee02-ee9f7e60b1efc3c8.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 463282,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:32136ad71e90de11c4fbc5d6c183f291684bda8e7f228f8d7a8a58cde6d05499",
+      "status": "indeterminate"
+    },
+    "C02a22064aa5ed08b-2df9aaaec2f22260.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 449733,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:4bda05751d2f712a75cc3e5c00f55cb8ee7ab629e465782d62cb0be3d8aba9f5",
+      "status": "indeterminate"
+    },
+    "C02a22064aa5ed08b-8ff5c09fbae6ab31.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 285060,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:ffb623056cb5f84ff76ab1a596968d48df099545dc402d217afadd961dbe4253",
+      "status": "indeterminate"
+    },
+    "C02a22064aa5ed08b-a5482df7556088db.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 106658,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S3bfa29ef107351c67ab5e70c",
+          "form": "sha256:69b1ab77d8e8e2596d9fd0839e4297e29d2df5041eebd7138591b260f91abb12",
+          "member": "sha256:c681e5cddd523dedf8b2b67d11e362040e9139ff4ec3e557e758ad9601f2a83b",
+          "seal": "sha256:8e1fcb2636a6d12f7f5d8ea85a2c11e8260432669925f2f17d0e3429b90c3184",
+          "stage": "verified",
+          "subject": "D2103151EA11EE7A685DF",
+          "task": "d2103151ea11ee7a685df-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:651dfa069d8cab773b8db8aad4db0d492910e3faa17cbc92d82d6985ee0e24c8",
+      "status": "pass"
+    },
+    "C02a22064aa5ed08b-ecc9d05703520889.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 759122,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sed19db2997f454a87be076d7",
+          "form": "sha256:1fe67748d58c473877b678e2b793114a71c14b7a8faf0310be12ca518517e230",
+          "member": "sha256:698351b0be894f5a6ca072a9f798cad5c2ed043bc2cb612961ed49db0eefe30e",
+          "seal": "sha256:49283bed839cd7d0a1042d5c949dbe138799e4ad8800be7c615ef801978015c0",
+          "stage": "verified",
+          "subject": "D5F7C739F1C556A0E40CD",
+          "task": "d5f7c739f1c556a0e40cd-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:4485908c7ffb94de890f91043dae9542b20c06ea6810747d65321c185c5ea446",
+      "status": "pass"
+    },
+    "C02f382a608e86610-02f382a608e86610.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 180725,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S36bfb012eeb49cf2c9c0acfb",
+          "form": "sha256:333c4c7d8b60c35995174f3eac0938d300a30e76e919043d48c466d85567355a",
+          "member": "sha256:4c2b59682076ab27f3962bac03fa1e740a39d37235ea99ca519bce1aaa559b49",
+          "seal": "sha256:414777fa6338c64858548aaf72e131dfc87da068173f405fe003cf226e4e7d0b",
+          "stage": "verified",
+          "subject": "DBBF6BB6D570595A09A63",
+          "task": "dbbf6bb6d570595a09a63-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:3dd0465dda7159235bce7e8895c92abb80a00ffdd3f8079f5ec74bda5f3a5ca0",
+      "status": "pass"
+    },
+    "C02f9d83f353fdf54-1fe84f4a33041cd3.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 394269,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:881726f61638f9eba3fc64e4ec4e69b7983609e3f890a0418d4be7bfde685672",
+      "status": "indeterminate"
+    },
+    "C02f9d83f353fdf54-419631568c59f269.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 130273,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S4eef7025c14d79551859549d",
+          "form": "sha256:3bd52443313cd258684b2048a1656fdf20480894ba67ea082aa20311394195af",
+          "member": "sha256:0faf10ec85def30b03c6533a5fb9e058beb8a6bf05bee91ec950674de147129c",
+          "seal": "sha256:07498a111125ce65800745b4d67a37a15e29b175f792b1e3d3d8549538c2cad9",
+          "stage": "verified",
+          "subject": "D568E90C56EF588EE245E",
+          "task": "d568e90c56ef588ee245e-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:0fbf0075bdaf7d081f459467a6380d6685e3693bc328459a89807fde13b2e11a",
+      "status": "pass"
+    },
+    "C02f9d83f353fdf54-c514fe16ee55a10b.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 500633,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:14b45b1b3936a7f9d07873917fb7af555138d54868252fdf6a7bcd7bbadabccf",
+      "status": "indeterminate"
+    },
+    "C03741d21add13894-1f01782eb941ce37.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 475859,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:3af79202dd875ad6f4ed2d21ec50e08b26aab366c4531beb0a6e060abfbafba1",
+      "status": "indeterminate"
+    },
+    "C03741d21add13894-34ab586befe88f6d.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 761203,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S6b0bad7c37f13c2340cfed6f",
+          "form": "sha256:2f61537f258eeabf8a9c61c49d03c3146ca066a69ccaa191dafef7268e0b22a7",
+          "member": "sha256:3d8060f8ec0c61657ef68497c9bb414d3a82722e63f0f89cbfd0364760118bbe",
+          "seal": "sha256:6a9cf3898c6ef108299ec69620269abf2fccef56e7d25254650473ad10773fb2",
+          "stage": "verified",
+          "subject": "DC3126DFC78503F80B679",
+          "task": "dc3126dfc78503f80b679-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:4ea958673858894a3143aac71643bb03c18bd62fa96c75a01c3de0d54a1f05c5",
+      "status": "pass"
+    },
+    "C03741d21add13894-bdb3e03c7aaf0d27.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 298313,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:679dcf427072f64978ac0cf2026d48c3870f6947abb65fc077c25b2d7d7206a3",
+      "status": "indeterminate"
+    },
+    "C03741d21add13894-c45ea97403ba3ced.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 119876,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sa343a199fee193caa7ea54b4",
+          "form": "sha256:564c94f7e33a62e74f8dbc102e43b3a7c690c57665e317aa8e7b3f457692bb8c",
+          "member": "sha256:b41eef984f09bca8522e4bee866bececf418b314f5e9636956694160fa3e135f",
+          "seal": "sha256:e0a9e2429d50bc562e121578de0ab51ed1d4baa25ac0ab767f4dcbc54565dbf1",
+          "stage": "verified",
+          "subject": "DDDD6784807CD8E16FAAD",
+          "task": "dddd6784807cd8e16faad-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:6f5c01f5fbf4af03b652abcfbc7af907b50d37fdc7ad89021b3c41796372a61d",
+      "status": "pass"
+    },
+    "C037c0096902fdf7c-6247e71967989ec7.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 529152,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:e9135f70837ce2157c8a0a837c8beb51627bff57aca6cd17f0a8ec6aed3198b4",
+      "status": "indeterminate"
+    },
+    "C037c0096902fdf7c-8caffbd816e224a7.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 905174,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S73653d1e90813c2f85fbcecd",
+          "form": "sha256:08ec1f9dbbd986e3c7b9efdcdabb09dca79f3a8cf6e523b25f83b576f35051f2",
+          "member": "sha256:251632330a57d0f15af53d4e3c348ac7eb1a87f66888373c1fbc0756c7545205",
+          "seal": "sha256:83288f6931e2f830b51a98de008dd0f44b0355bd46819c8151fb40fd43aed3f4",
+          "stage": "verified",
+          "subject": "D7FA08F16EC35E485C0D3",
+          "task": "d7fa08f16ec35e485c0d3-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:9ecd495f8ff7522482e67f04cfd07c2ac28595ae076719ef57f7950d6595f959",
+      "status": "pass"
+    },
+    "C037c0096902fdf7c-e89100db1344ed16.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 137009,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sd4469af5b9ccda0e4ca3e8ab",
+          "form": "sha256:f98ced0cbdeaf0338805866bb578010800b2ffb37134e1b36a22410357f5967d",
+          "member": "sha256:6798db8cd465238fd69d84a44dda54395ad1ed019203152d1437eeec0d5cee2a",
+          "seal": "sha256:de70cf6eecf9baf75ccdba121777a677fbabc3959027a4d356b290e15b095430",
+          "stage": "verified",
+          "subject": "DAEEE45B67D45520B8B98",
+          "task": "daeee45b67d45520b8b98-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:511068010260daf3647fdbd61d4e67c08fa25a74c5f211eca7fd3434abc82580",
+      "status": "pass"
+    },
+    "C037cbbfabb38492e-037cbbfabb38492e.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 86878,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Se9712364ef6a82dc5c6e0376",
+          "form": "sha256:4db766e90a4fb4719dd9c1a10b433cae1789e9a7f1d81f2f4c7d312d19db7977",
+          "member": "sha256:a741780d0c33c9aa65c196d570fb6d4327b34475f527514721c4aeda075efe2e",
+          "seal": "sha256:5ed7d1ee932dd9096f301791d4c56df263c268b1c594714e5b6138c3f6e75415",
+          "stage": "verified",
+          "subject": "D1872F6D27366EBB12B1E",
+          "task": "d1872f6d27366ebb12b1e-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:700bc3afa3921bd8e74ff14ca375aa373904e8084e13ce83781a099757a95549",
+      "status": "pass"
+    },
+    "C0383760fe2d9c898-9412763b57d9e8d7.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 281797,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:95691b93c49a149d3c28294754434cd17c0c78734d3d6b0f89d1a30e67b83489",
+      "status": "indeterminate"
+    },
+    "C0383760fe2d9c898-bc08402b3a8f0f68.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 892257,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S4786dd854791246f9c224284",
+          "form": "sha256:6ece6457a389e01c1ca799644453f8d48fd4324c754d7ba164189b7b87fb919c",
+          "member": "sha256:e94df6f0ba116d2a11708081c0f33745a44bb8dda96e8a2907772e0dc7c5979d",
+          "seal": "sha256:30d456d2587378457cb14f169e7b34810a2ce0dbb278ca2758a77edc37cd51e0",
+          "stage": "verified",
+          "subject": "D14BFBDE5D8412F27BB16",
+          "task": "d14bfbde5d8412f27bb16-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:0d7fccb163675e459d5bedadf6524818725515ee380b53d9c58dd7f226f6f13f",
+      "status": "pass"
+    },
+    "C0383760fe2d9c898-c945ae14629e30ce.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 109348,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sb20986bda64b0baa15bc594d",
+          "form": "sha256:589362f002e9bc79bc59394d99fd807cbaaad3aea5cfe885924319834a986dfc",
+          "member": "sha256:bc3179949fd7273c881695fb12a1458c2b13960912a7eb66f3937669b608ede7",
+          "seal": "sha256:d50f31bb8cd23c524eda4109990a2e40aa95a2a29b880bbc3b82c0bc22e94808",
+          "stage": "verified",
+          "subject": "D610E8346C7E153D1F868",
+          "task": "d610e8346c7e153d1f868-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a7370bca64ab8046f7698561447898015ade81852a30d61ceda2785f82b3d748",
+      "status": "pass"
+    },
+    "C0383760fe2d9c898-f8d30342c846276c.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 431597,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:7a5d8d5bc7db6896b985fc4ad57e9fd59c6b515b610d59515c38a48702b96c9e",
+      "status": "indeterminate"
+    },
+    "C03c68caa1426720a-2d60c21378807282.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 402653,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:9e5fc4a2f8bab177b48827476b91e37dedad42671f68efd02d46df88efdc5f0c",
+      "status": "indeterminate"
+    },
+    "C03c68caa1426720a-886639dcb10175e0.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 95849,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S0ba563ce663c9effe7d842a8",
+          "form": "sha256:775efa3c8c2f78a60ecc1a382a221649f02c62f8c307273231caeece950cf955",
+          "member": "sha256:21e83a28f10a57753f61758be223a89e62b44859c32b146843d5ac948947ee2b",
+          "seal": "sha256:3e617ba658fcf79a2403e2e4c6735986b13a3d7f7ac470716151a8dc7b39abf6",
+          "stage": "verified",
+          "subject": "D493CA59F0113BA870A7C",
+          "task": "d493ca59f0113ba870a7c-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:61130dc3a6e48f4411485db546f25612df7f5f785ebb2da6fdc67b4e642ed79c",
+      "status": "pass"
+    },
+    "C03c68caa1426720a-e7541ad2a5b43d5c.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 791799,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S37aa2d6021536f45ade9c744",
+          "form": "sha256:f2da7bc2a560fdd480b326ee1f252da590c46d907c877ef9f05fc4e70d7f9794",
+          "member": "sha256:af2d7d2b6042ee9b8e13bf69a9a4ac8e4ec0f1a58447cde198c108dcee5da5a3",
+          "seal": "sha256:9f2b964c4c2365723310c53211ea1975667c9e50a85d378350629ef03988dc83",
+          "stage": "verified",
+          "subject": "DA7C5EDA8E55BAD28D59F",
+          "task": "da7c5eda8e55bad28d59f-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:4abe06a162271815d613de74e1fbad20cc8b675ed479bb778f9805efff08046b",
+      "status": "pass"
+    },
+    "C03c68caa1426720a-fe01e2e052d54b14.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 265274,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:f25b73e25ea6de00dd35977235d7a26b4fe755e0eeda85da9d0e2b1379c927ba",
+      "status": "indeterminate"
+    },
+    "C03ef09c7beb90796-925bfecab33dfb83.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 522296,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S9db2ce9ca738a953917d0da9",
+          "form": "sha256:187d1a6668438b4b64023526046d9768fc5f85435fa5d1048120db4ce156eb0d",
+          "member": "sha256:bcb609d2789c74642004e85dce9e3fbcf86059ad0e741def332fffdc8bf7f94d",
+          "seal": "sha256:8705e6a87153def452c78169640f035bd1a55084210c3c5c295755923aeeb18b",
+          "stage": "verified",
+          "subject": "DFB1D685A2D3DDAAD5ED3",
+          "task": "dfb1d685a2d3ddaad5ed3-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:4a14c115e1b48a30640d024f945d3bb7469bf176c71c5f5e3f0c797e92e1f768",
+      "status": "pass"
+    },
+    "C03ef09c7beb90796-b506738c89b32865.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 84971,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S07bab6f04b56bf3aa49e9216",
+          "form": "sha256:ae3db5eb7853bb00be7be45bcd8f690c6938160b55df192809bad7db27648336",
+          "member": "sha256:6dd5af2496ac10cec256e607011e9e69482513c255895545c36ab90fd6a3d868",
+          "seal": "sha256:7c0ee492ed7ed38f4010795236ce47ec15e2f3cb686da6aa0e9f1695f7f88f78",
+          "stage": "verified",
+          "subject": "D28FCE8811563D7B3CAE5",
+          "task": "d28fce8811563d7b3cae5-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a5e1f84af6073094e0ed4e612e6e21ad5e17c6985946fbea14f7b097ec8dc699",
+      "status": "pass"
+    },
+    "C03ef09c7beb90796-ef3b57e8ef7d680a.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 385499,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:cf406b2596ebcd4f755892fac8fd5e38987bfb0048c948e21bbb9ae93cebca03",
+      "status": "indeterminate"
+    },
+    "C03f90c97ecce648e-33ef1bd8e74ea2cb.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 298050,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:fa21c9a3dc385892d9348ff054d0ddcbbe9869bb2bee19fd42306a9df05ed344",
+      "status": "indeterminate"
+    },
+    "C03f90c97ecce648e-6ab4f5333a045a30.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 462966,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:c27a563c1b620350086d625eb8431623d09c5f8cb32a80183ed41a34429368c3",
+      "status": "indeterminate"
+    },
+    "C03f90c97ecce648e-909d7cc28ffcf6ea.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 991525,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S51034e7f7d90ce1ac5672df3",
+          "form": "sha256:d75e320c3731c545fec1d4b5e52ace6a2cf3b0a09cca5dd93d0f4c546de0cc5c",
+          "member": "sha256:dd37f9c2ade15c91c7a797523393c089329d8b7a4918927d6b60ec684098c08a",
+          "seal": "sha256:ba052a7d43c13eb7fc2d4009e3d6cb40a99c68f26302228dbc5d75e01f2efb45",
+          "stage": "verified",
+          "subject": "DE81ABF3766A9E8972BD7",
+          "task": "de81abf3766a9e8972bd7-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:ae41ae4b94011b32c01094a34c6e6747b743660672646446613fd1c133659cc0",
+      "status": "pass"
+    },
+    "C03f90c97ecce648e-f3f2d1d15d57a57b.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 114766,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sb7321645f0658af2e0bb9819",
+          "form": "sha256:7b297f079e61dd3af327ca925ab0d6339e92d12c27cb25c736f4201a89de4790",
+          "member": "sha256:f3b6c408b897bacc49af24145cef7cbe4604008f3106ac0b3d41562b62645e06",
+          "seal": "sha256:293241fb67d08958f9da73db1a08bcb565e065e386a81d6cc79a74d7cbe8623d",
+          "stage": "verified",
+          "subject": "DC3C862ABA5B523F8E329",
+          "task": "dc3c862aba5b523f8e329-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:63886694e2c3fb58a3fbc2121afe6cfdfbf8f37014b2de840e6315115bd544eb",
+      "status": "pass"
+    },
+    "C0405f28202696b7f-6a1b481050d43813.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 501500,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:f87318cd801fea230dee021656511188843052a17a2dddd86604a4d7dfb00877",
+      "status": "indeterminate"
+    },
+    "C0405f28202696b7f-91536b70a3faf3ad.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 318188,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:177cfba47439a556bf9c4a3f694e47b04843aea18d4a1c44f69d59a75109ae39",
+      "status": "indeterminate"
+    },
+    "C0405f28202696b7f-ae9712974ade9ba7.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 124397,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sc8953b32b1def8d0144df354",
+          "form": "sha256:65945be9c5309f5f481742fe27958f41b0cae875f656d4950954dc60dbcc2670",
+          "member": "sha256:02c036f4708d4488900bda6682212cd45c390d8de93476ee96839aabaf359db5",
+          "seal": "sha256:abb93465ec309f86a3b501c04aa9dc14b875504f790bcc221b894cdc92ea9fdc",
+          "stage": "verified",
+          "subject": "DFA8483546FF3D602E500",
+          "task": "dfa8483546ff3d602e500-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:9eaaa0e8126f18df3a39efae31c91f72e936cc453b01bf95d78b8537686ca960",
+      "status": "pass"
+    },
+    "C0405f28202696b7f-fc086b3af5433eb6.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1184872,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S80e2566cee6bf564a90a7bd9",
+          "form": "sha256:d9ae9e8210725079da3e863b2f0d37182c043a126b954a47f9421c9d655e4eb7",
+          "member": "sha256:18c20baf9deb14722459755478fc767bd02f9957ced0db91bb7b9da7709ef26c",
+          "seal": "sha256:eb794020af1019a4f0ff67c4a67ab4314750410ad3f6172d953963f6392ebe47",
+          "stage": "verified",
+          "subject": "DBD09583B4BB2E6C6591E",
+          "task": "dbd09583b4bb2e6c6591e-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:bf9c72bc82edca625c446ef0e44778fc4115aa206aa5374d7f5024ddf008571f",
+      "status": "pass"
+    },
+    "C040ad466dca6a7c7-22e64a3a4b590701.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 296343,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:e86c6b9bf70dab30245380544122059c517ed37a1466112b62596ad5cb388350",
+      "status": "indeterminate"
+    },
+    "C040ad466dca6a7c7-749299e219ecbe8d.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 913212,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sfcf6c2e574380ddb9467b377",
+          "form": "sha256:a51885b5f0939ad18bcbfdc4dab75de10fde62f57c927ef117d7ab0ba6951e39",
+          "member": "sha256:c4634c2e3d2a10454b0b150e51e65a1670b6739cb6e4b9a93867788e4c7a99ef",
+          "seal": "sha256:442e603e1b3e708f235972b46ef3539b82763c6177425f1e15dbdc15da2c5620",
+          "stage": "verified",
+          "subject": "D5F51D4088BA7DB1A2989",
+          "task": "d5f51d4088ba7db1a2989-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:11f9044746b7db0f9785f7b034f022b49d0a14c7bc346aa12f54d8ce4de2e9d0",
+      "status": "pass"
+    },
+    "C040ad466dca6a7c7-d786699067117dcf.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 114023,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sbc3537fe11b624fd9d4dc7fa",
+          "form": "sha256:708fcd320ceab5fa37163c96a43ca964168c959028ad19d9ec6953c2c6d99d48",
+          "member": "sha256:62d60a0e8b14ae35ef23575a8b754adda8e494e8f9bf64637f2f6f851dd8eb13",
+          "seal": "sha256:2a9a88c8970304fe8c1151d2f79fc0f5c4547a7d4b85e0d1217c660ed975c976",
+          "stage": "verified",
+          "subject": "DB703E4E2A030758243B1",
+          "task": "db703e4e2a030758243b1-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:c96913b0a22a335ac473f3501cb92c61aafcf6e8c23d4cb6b64362329a4ce66f",
+      "status": "pass"
+    },
+    "C040ad466dca6a7c7-f15a52e56d123344.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 449673,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:6882267172076cf427987a74fbad22eeed440cbcf5f488fc966356045ccdfb61",
+      "status": "indeterminate"
+    },
+    "C042cf2ac01e80826-1c15d0008c56be31.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 372823,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:47caa71d8ffa76e547dcb57b9aa5a0884729a69a0a51e56782ba6ef4fec65fd4",
+      "status": "indeterminate"
+    },
+    "C042cf2ac01e80826-603343eb4ce6bd6d.csv": {
+      "admission": "indeterminate",
+      "blocker": "loaded_reversal",
+      "bytes": 118863,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:c4e70f34bdbd3473d5dd1cfc78e1043b6c3b67c3d4b07c61a5ac1ca7f6771bb4",
+      "status": "indeterminate"
+    },
+    "C042cf2ac01e80826-bab6a008d134fbc1.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1382596,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S40cb5292576ef3bf5ad12bb8",
+          "form": "sha256:57fffcf8e9253b24b961323089fd40042b21605ab87564dfd4fb42db3e2b56f9",
+          "member": "sha256:e9d5ed060fbf01be7dbb5b56d19f1f46e1314db821c509b8a87c26d4f48be774",
+          "seal": "sha256:a5c36e54aed4e066f42a5eca1ed15afb230c24730772baedfba60096c4eb50c4",
+          "stage": "verified",
+          "subject": "DBFCAF6321AF64380948F",
+          "task": "dbfcaf6321af64380948f-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:d73751f93ce2aa782f7f28c320870f9405bc2ca7261a51976abfde3bd5f401c8",
+      "status": "pass"
+    },
+    "C042cf2ac01e80826-dbdb13da69bf5bde.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 473395,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:ead0310f52a9dd7d2a9fb6688b6afe61c5eafab35733c4f5aece501e4f106c8a",
+      "status": "indeterminate"
+    },
+    "C0446104d32231a3a-20cb43c61d5771de.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 108235,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S50d0074fc246e7dd3c2140de",
+          "form": "sha256:d75e320c3731c545fec1d4b5e52ace6a2cf3b0a09cca5dd93d0f4c546de0cc5c",
+          "member": "sha256:c951deb6a6b6d7b55ed801f1b054b97a70f77829d28f368acaa3e7661d75fcc6",
+          "seal": "sha256:6b50a72a64d668187e13c5bdd5eb52ca0ee9a9b3ce8d279142b83848b4b24a71",
+          "stage": "verified",
+          "subject": "DC93178467D21A13F48EC",
+          "task": "dc93178467d21a13f48ec-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:6453c05841db929eac94af13c03af67bd6057825dfae0c59645cd93f842471b8",
+      "status": "pass"
+    },
+    "C0446104d32231a3a-7ffd823baddb1852.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 531882,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sb9ded7225165892f3e2c1bba",
+          "form": "sha256:0b0a4169cb2156f5caecf6da66fb811430cd22e69d666b93f32b6399ca328989",
+          "member": "sha256:79a337e1c142ec7f6d54ee584a7c5b94f83e1be65b07c9a41524366a873d19ae",
+          "seal": "sha256:5b1f160e95491b87a1d966aec3c2fc1e70380e0a3bd57c265fe2f3b3ca7aab87",
+          "stage": "verified",
+          "subject": "D37B3442BD438CAEF5B8C",
+          "task": "d37b3442bd438caef5b8c-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:2349943325ac5dbaf517d61e87324bca22ca413c3ee38bffc8097a6737f71f6c",
+      "status": "pass"
+    },
+    "C0446104d32231a3a-fdd4dbd774511862.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 438463,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:e964d616aad076061814080d43ac83092c667f0df802b30f86ae84c9ca790bc1",
+      "status": "indeterminate"
+    },
+    "C04b4be11a0cdda0a-3534ebaeead0eea2.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 440652,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:a1e8eaeb64cd019fc68c063d32b4b676b4579fee309ff31bf7749b2efad0f062",
+      "status": "indeterminate"
+    },
+    "C04b4be11a0cdda0a-75c5f952ad47af09.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 888568,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sdae31f6770b46457467867c7",
+          "form": "sha256:6db79e1c314873e4e6514a35046fbe06c0074a39e0332fdd2d2b332956fc8171",
+          "member": "sha256:389b4026f97c53b02c5b181c28278d88c66cf9206564e1fd505e5736ed28ce72",
+          "seal": "sha256:3ebaa8c76b49ec3de8ed8abf3ccc6d946e7ccaf7a5d535d49fb83341f4f35f1f",
+          "stage": "verified",
+          "subject": "D5953D15AE5885861AB4F",
+          "task": "d5953d15ae5885861ab4f-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:2614f0bf74e24a0f6cb7d9ee84a835245a24b458a5fa1bdf03e8d9f16efbde74",
+      "status": "pass"
+    },
+    "C04b4be11a0cdda0a-93ee913051c89fd8.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 105362,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S401f66cf0efd3a515742015a",
+          "form": "sha256:4732a392127c235bf8f5ab4793e5db82f2b41fc9ceee98cd157f53a7f5d1eeb4",
+          "member": "sha256:45ab936441fcffb4c48c41490d23b88c1994c0606f31ec03939537cce47cfc5e",
+          "seal": "sha256:5a85c35d2b00384c7a53f80ba3ccba2b8a373fd3cb8f026bd7ba2d48c14a35fd",
+          "stage": "verified",
+          "subject": "DD091929E3BFF350595DB",
+          "task": "dd091929e3bff350595db-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:3a5575414dd4b57f9ac85638302da7179888284ef2467ce2ab22f103516375b4",
+      "status": "pass"
+    },
+    "C04b4be11a0cdda0a-c52447fedd74e109.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 277989,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:c26152be00044639aef448ca2e955a1f72c9e7741ca5f70db735782a0e949dbc",
+      "status": "indeterminate"
+    },
+    "C04f9381938e26d19-61970dac5cd8948c.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 435005,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:c8429414fc6b456cff4998ab83b448f60901f2214ebfc19818d678e24a2dcb5d",
+      "status": "indeterminate"
+    },
+    "C04f9381938e26d19-9acac277f5947c8a.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 104446,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sd440ea8f49e800899aad3218",
+          "form": "sha256:053b3454c3f63331a834b0be691577ef8b8681cea69ffcab9b4544c61c367eee",
+          "member": "sha256:d408a8e436ecc82a287536c27f0b27daeae02be0dacde0120f4a28d8fde8ed81",
+          "seal": "sha256:bed3e6d6839fbf40a10e1eb0a6fc56ee55cc94ac10412e4f0ba10a445135de1f",
+          "stage": "verified",
+          "subject": "DE1C240456BCDE23FAAB0",
+          "task": "de1c240456bcde23faab0-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:2525d3f35148d195a3f643dcf29e7fcbc2578695994fccee2e027f642ebef6fe",
+      "status": "pass"
+    },
+    "C04f9381938e26d19-b597e5baa9798fae.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "derived_workbook_out_of_scope",
+      "bytes": 278188,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:91b6933704cff9bc665105f7a632894594afb5949cfc6131dbb773b3eb78d457",
+      "status": "indeterminate"
+    },
+    "C04f9381938e26d19-e3a62d813136e189.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 536858,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S2960ec333795600c4434f139",
+          "form": "sha256:2fe4cdc79478346eb065624d9acce1e87b146b6c7bb76ccae32f221ab2b10e78",
+          "member": "sha256:0579c696bfc3f8ca082641ab295bb70ae67944650cd35339bcd153eb4a13446c",
+          "seal": "sha256:6564ad0540c5a78971142709b0ac65242a6bc42207df2b461dfd0bd9dd01b7d2",
+          "stage": "verified",
+          "subject": "D8ED5118FCAF539F93059",
+          "task": "d8ed5118fcaf539f93059-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:29668412932ca2bf44482004ca6e0a48c1253e8a58a752955eeefd91aac34f87",
+      "status": "pass"
+    },
+    "C055fc64d10debd4d-055fc64d10debd4d.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 176920,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sb93654f71ef220dffb60f0e3",
+          "form": "sha256:34c7dc741beb27fb2cc5f36aa967379f1f8e89d3466298965b94a0fd00b8c68f",
+          "member": "sha256:96a34a3c6c42182ed0b8c27a7de15c3b732c68d831401e91c53793ffa356e27b",
+          "seal": "sha256:a7c3fd066b5ce62070f528219451ef319df69fd6af6a499dd316bb2964e917f0",
+          "stage": "verified",
+          "subject": "DB3055971C7007CE53CD7",
+          "task": "db3055971c7007ce53cd7-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a120a4eda37397d73d7de48f7c58437d875edd3eab997c4967b3405015c79e33",
+      "status": "pass"
+    },
+    "C09c570f0245f17a2-09c570f0245f17a2.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 131660,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S6eaec6b0cc69d8db69876066",
+          "form": "sha256:4530920c397c4909515a320fe76bbba3ffa6acf9460e62a59fd3e02972e86767",
+          "member": "sha256:ed2b5251e98bd069f245f634a338ea644208990264947bb19368bf61a17ba1f9",
+          "seal": "sha256:85c35fcad12b95fbc3d4c3282ae309847aebc8a43830102ad2db75e997e40d7f",
+          "stage": "verified",
+          "subject": "DF747B015E91D7DEF9A4A",
+          "task": "df747b015e91d7def9a4a-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:8f0e6bfc688613815b50f07fb82ced80ee74c15c72f63bcbe99eba908ee75f47",
+      "status": "pass"
+    },
+    "C0d9078da38fe210b-0d9078da38fe210b.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 120102,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S978f6754c6f6136a0a17bf76",
+          "form": "sha256:aa8f900e19936bc543b2348eb6553d8f86ccdbdfecd6681efec9e7577ada62af",
+          "member": "sha256:cf7b46521782f4cd9dd15aa34df22c9e60720d5812cad7ab3eb26cc28e160c61",
+          "seal": "sha256:fa710a3c87ec75df76a7fea3dda3ae6401e7f3e588b2a1c17a058e03fe972367",
+          "stage": "verified",
+          "subject": "DC40130AE9C41361293B9",
+          "task": "dc40130ae9c41361293b9-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:8614fae572687ab877fcee995d033e5f1b4f5bd19334cf2d337f231cd45c9c3b",
+      "status": "pass"
+    },
+    "C0f7b98ef511fc60f-0f7b98ef511fc60f.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 127861,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Seb702299ed8117f2c322659c",
+          "form": "sha256:aaadd8d034d650a6ce7ad6a92a9f2e20dd1f02a70901a46721f3e10ae3e537b7",
+          "member": "sha256:425436a34cc4c7c0d9aa64870bb4c9e849ded23e71ba1ee6a6acab431f4d77da",
+          "seal": "sha256:4d2082dc29158f7ed4b79696278de3f2626649b7b64641e084f81420cdbd986d",
+          "stage": "verified",
+          "subject": "D88899C8FA2C7AAC670FE",
+          "task": "d88899c8fa2c7aac670fe-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a6301e450ccd634c4f003dc702091506a04cae789a38c98c3308bef0ce0fa269",
+      "status": "pass"
+    },
+    "C0f9b92cf814d566f-0f9b92cf814d566f.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 110567,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S7a63773b38f136f4f39f816a",
+          "form": "sha256:e24e1528513150dc84fa47a2b9c689de5985ee6726d8dbded40e4af7c1766977",
+          "member": "sha256:2db552cad33e7ec6c6790f24d1a0987b854c610e12a1d2a01fa7be11096b910b",
+          "seal": "sha256:e159660b0c4fabee52f96de64da85ad1f3d3efc36ee7b960185e9b56483433fe",
+          "stage": "verified",
+          "subject": "DE0C4FEEC912AC37C92DC",
+          "task": "de0c4feec912ac37c92dc-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:036cb2075187168b174636a3f9af43695e9b49616b41e97faeea69ce9589b58c",
+      "status": "pass"
+    },
+    "C1048888d688bd6e0-1048888d688bd6e0.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 118577,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sb2dec04fcd95a8bc1a0c0cd7",
+          "form": "sha256:21df61073e03467e98e7f2a9ad70f085708fb0cbf141c3a2de61ad19cdbd52f0",
+          "member": "sha256:48ef4e7bf1bd5865beeb523fba0dcaa7b7436b3a2a4fe714515553aa763187d0",
+          "seal": "sha256:04535a775dc799daee83a8577e9d7779179ecd66fe8358e55a23f616d21f6bf0",
+          "stage": "verified",
+          "subject": "DD20B7AC0CA819C88F0A9",
+          "task": "dd20b7ac0ca819c88f0a9-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:254db6bb4b35ab5037678eef861fcc072e10ec356400d82cfd449ad338aadcb8",
+      "status": "pass"
+    },
+    "C1468448f7cd8c061-1468448f7cd8c061.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 103743,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S34c021150a47233b3a1bff04",
+          "form": "sha256:3df1ad15382566dfbfe0d4755beaa9f11c6c6f4921953a95010e651c6d6531d8",
+          "member": "sha256:b4dbcb834169af1360b3bf0d23b612e96d8e39ab09b90a9a00f35dfa0ae760ed",
+          "seal": "sha256:23954e167673781d5c528fcdac65bfec4563089c7b441052305722e5dcbbee3d",
+          "stage": "verified",
+          "subject": "DA912E7B3CC96C03E56D1",
+          "task": "da912e7b3cc96c03e56d1-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:b3580e8d782f9104087fdba256b4135dacb5fd5c02c59f0bbc9ac5080cbd6cd6",
+      "status": "pass"
+    },
+    "C16e1a8b202326af3-16e1a8b202326af3.ods": {
+      "admission": "indeterminate",
+      "blocker": "incomplete_or_calculated_column",
+      "bytes": 122424,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:3465a52dd87c720ad46fc8f298678f0185331f9b2a1043b1373e66c7bbf254e8",
+      "status": "indeterminate"
+    },
+    "C195022264f3a910c-195022264f3a910c.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 154965,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sa00de08ab52628150ea4e574",
+          "form": "sha256:c769b1903648a253452d97487a7f9bcc9433e009270ad5b0fee245e8489eeb0b",
+          "member": "sha256:385fa25f9f484dd36bd10c8259a23b9bcdbdce7cc30aca46eb0de65b27d42253",
+          "seal": "sha256:75c3f35621f424919f105f8a1c32ae1ea16cdee945b1ad000b49ad48d65b66f0",
+          "stage": "verified",
+          "subject": "D0CB57CF07091E0A00ED8",
+          "task": "d0cb57cf07091e0a00ed8-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:acdcfa92ad010e08309adeb376e54ec766aa96c9faa8b841a4ca11259c3db59c",
+      "status": "pass"
+    },
+    "C1a6962cf0b9178ef-1a6962cf0b9178ef.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 103446,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S4ea018805343eb1980372c90",
+          "form": "sha256:6d6152ab6d1f10bfcb3b4bcbfe1dba07ac3e78683ae7d814cf510e947acd1a4b",
+          "member": "sha256:34e8f6c7c380c0c12b54e43a8f7890f72e5bd86db20ee17b5053768226361942",
+          "seal": "sha256:d5b5e37b31faf8f5d2f0180973acbc87f4f0247b216fced64caa9698526269dd",
+          "stage": "verified",
+          "subject": "D9EAE10783A1BA66367F8",
+          "task": "d9eae10783a1ba66367f8-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:8d32af4f6bf320bdfea41fa7bb5cb8b8b239ba2633a7201ad7f4d62bcd9ef1b0",
+      "status": "pass"
+    },
+    "C1c37a3879bc170b7-1c37a3879bc170b7.ods": {
+      "admission": "indeterminate",
+      "blocker": "cycle_length",
+      "bytes": 44389,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:9a50c5a0aa2cd092495c5cda575ade11ae04b6a9958ce42fc9dfb079d8f1475f",
+      "status": "indeterminate"
+    },
+    "C1f7d0adbde731491-1f7d0adbde731491.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 177633,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S9f568fef40d571873c4dd05a",
+          "form": "sha256:34c7dc741beb27fb2cc5f36aa967379f1f8e89d3466298965b94a0fd00b8c68f",
+          "member": "sha256:bc6e09abb58b36af2701923d2b92d057cf4c012958e9ae6b96264fdda3d8e4af",
+          "seal": "sha256:e915499a398a83b2c77bb88103d19b727069aedebc61578c0e01b69b6f04e2d3",
+          "stage": "verified",
+          "subject": "D134C3FAE6511261621BB",
+          "task": "d134c3fae6511261621bb-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:8f26aa5f6749d28eb2e308cff25ec43f016b2b7824e6f1cd711cef4844380520",
+      "status": "pass"
+    },
+    "C2035253986e647aa-2035253986e647aa.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 135033,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sb2893c1b36cd6ae4743b4b44",
+          "form": "sha256:749a720f8f01cd3743e9c888654ee2a9a52a47fe23cfaba296624979520d82ad",
+          "member": "sha256:4a78bdb08e650e339902f65444588126ae2481147d83e5de2daa72b4ec0097ee",
+          "seal": "sha256:3f3cbc5a8c14ad0568af5b60d9c5cada029fed42b3449720fa32d8dc61751a8a",
+          "stage": "verified",
+          "subject": "DA3229E6C9B571FC0B114",
+          "task": "da3229e6c9b571fc0b114-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:688c8dc8abde596b5ed64e858948456270217e941ec2f0640e61012f31a8dd70",
+      "status": "pass"
+    },
+    "C20928043b57ec19e-20928043b57ec19e.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 156571,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S2e65a891bf2514bdfbe9fc20",
+          "form": "sha256:f2837ee15598a59d725b15e88eb3335c5f58f2f8417fa8b959d9e750393ceeca",
+          "member": "sha256:39a0573cb8d688ff0c160810550be64d3ba82c6c972a2def1355b5fdd1886e66",
+          "seal": "sha256:cf89c0fd919833b917b8e2621295aed8c7faa03fe01fe280958805c95242b81d",
+          "stage": "verified",
+          "subject": "D6D9F89F2BC99E701C872",
+          "task": "d6d9f89f2bc99e701c872-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a0434b7f5c50a91884351f8cbaa05849c9081ce6e4bae54963b33fbda8d99234",
+      "status": "pass"
+    },
+    "C2730c91445fd8eef-2730c91445fd8eef.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 85932,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S481d27be928cd4575dbfb1f5",
+          "form": "sha256:0779883e77c7e2e3e9d6b9ef86af1b902860dbe79467356bee8a8ef8cbe9e890",
+          "member": "sha256:e076f106fa9aea88f618f6155949b9d818a92b43fa4d8888a16852f3326eecdf",
+          "seal": "sha256:69ac1b04155379b2e6635a632b93b9bb2319417270537c13448c556547c4086d",
+          "stage": "verified",
+          "subject": "D646CE6DD4BCEE13A55F3",
+          "task": "d646ce6dd4bcee13a55f3-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:744c3f4ab22f1dbdcd9889226118f52ba63288a64649cb10abccbe3c843bc6df",
+      "status": "pass"
+    },
+    "C32221282d6505b19-32221282d6505b19.ods": {
+      "admission": "indeterminate",
+      "blocker": "ambiguous_measurement",
+      "bytes": 123221,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:e7f3c695d4f7dc3a9135631eac62e950b49d9f9faff2f73720df48e339420c17",
+      "status": "indeterminate"
+    },
+    "C369393075a569608-369393075a569608.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 143063,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S1f613e50690998b3ae7b79c6",
+          "form": "sha256:7478391c366ac615853190572fef38d654d79425e7e5ad9e458824052db5dbe2",
+          "member": "sha256:0aa3923d095ad5a180bcfeb1af544176b82531590b985d33ad70b7debd85454a",
+          "seal": "sha256:40756f0c6e3ff8a82d1ad05563f2a3c3fc7af3c48b824ddfa7cec5152fbae156",
+          "stage": "verified",
+          "subject": "D47E1496FED63F3C0E8EA",
+          "task": "d47e1496fed63f3c0e8ea-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:42a08098165bba94c9aee925d0d8184e1f01b920e12f24fe744027ab03102d96",
+      "status": "pass"
+    },
+    "C36afeb8a209f8747-36afeb8a209f8747.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 106542,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S10d57453573d5b4e9feb77b1",
+          "form": "sha256:967e6f05e0808eaa2cfab92461383c0db8203676fb80910df1600185ea62ebab",
+          "member": "sha256:2bdde5f3bb70ff3a757e4a0c1b101b6fcbda1f418e9f8ed51675592636766051",
+          "seal": "sha256:3d89ee4f29f5afbe6acfe3f2d929a58a310eb489aea0fc40df7ae9be1d1d0c53",
+          "stage": "verified",
+          "subject": "D5663FAE90147AC563C20",
+          "task": "d5663fae90147ac563c20-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:b6bd3e895b189daebda7e538d8120bf261c32160ecaa2b8d047b6a08bd8ee6da",
+      "status": "pass"
+    },
+    "C49cade1e821e5cb0-49cade1e821e5cb0.ods": {
+      "admission": "indeterminate",
+      "blocker": "load_support",
+      "bytes": 153363,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:06f9f1a455751fea5f97885308820a4f1c488995f165fd7defc1a24ba1303d70",
+      "status": "indeterminate"
+    },
+    "C4fbab05bcc9134e2-4fbab05bcc9134e2.ods": {
+      "admission": "indeterminate",
+      "blocker": "ambiguous_measurement",
+      "bytes": 132084,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:1dc0c3472d6ccc11047dc238a8357cc9166c965720070c4af6f78c9e95223882",
+      "status": "indeterminate"
+    },
+    "C56c6b3f28b2442df-56c6b3f28b2442df.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 127783,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S6dea2b4659e02bd139c8af88",
+          "form": "sha256:ae86e3dfebc379ec14436b174ca518acbcaf602cb229d638a6a2eee1b83be1fc",
+          "member": "sha256:976c47ec8a00655b2fbecd13a045145b05f7e45b29b21beafd33909027ff00a6",
+          "seal": "sha256:8fec3539f07c00fb6825db467e5c45358551902b8c9ec0110b957a85ca7ec12f",
+          "stage": "verified",
+          "subject": "DF3FAC3CF9AA2423FEA6E",
+          "task": "df3fac3cf9aa2423fea6e-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:fd6802ab2b8d463e35cfad5f38ed9d55ebe3c057891d6abdb31c679dbaa64089",
+      "status": "pass"
+    },
+    "C5a2636f866702138-5a2636f866702138.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 109276,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sb2622d461b5ec21d17a56fc2",
+          "form": "sha256:88282a70e7cfa272f1ce11cc57b0ac2d2386bc14b31589a7f80d1884734df80a",
+          "member": "sha256:ab2512df2a5bf855f5e4db72455c57c240d409ab5d924f882761e91ff5efc1fb",
+          "seal": "sha256:798bac477c54a8d0fc8b731cbd1647ed99a86d4c9b784b170fd10ffbdd34a80d",
+          "stage": "verified",
+          "subject": "DDD9E85C801343BBCBB35",
+          "task": "ddd9e85c801343bbcbb35-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:418af6eb820e23ad9712250e8dfcd346e8ad1fcbbc6cec03ac2095602aab83ca",
+      "status": "pass"
+    },
+    "C6db9fc95504e8a34-6db9fc95504e8a34.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 140777,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S28b2c9019cbc4d7b719057dc",
+          "form": "sha256:6fc06e09d893cc583feaeebf7e3902dd25de20fd2afab5ce15c158a603397e08",
+          "member": "sha256:4535d505f3ace39526d91843cb5940541dc22ffc3c6361babdac4c9e68323344",
+          "seal": "sha256:d3137f56a4b187d3f33088fd6717297425ec63814a1f0897c44b83e01745886c",
+          "stage": "verified",
+          "subject": "D4445BEEE678A29441F53",
+          "task": "d4445beee678a29441f53-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:ad1a5641ecc0bd8a9b6214d2375aae1bb81334dcc8bec8751c6d9c39bd12837a",
+      "status": "pass"
+    },
+    "C72e4aa3ccfb01a22-72e4aa3ccfb01a22.ods": {
+      "admission": "indeterminate",
+      "blocker": "ambiguous_measurement",
+      "bytes": 265986,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:2c6f5c2d35171f1dcf53e4163375fcbf83d424d8e93c47a472b1ebeef71209fe",
+      "status": "indeterminate"
+    },
+    "C7906de53b2d84517-7906de53b2d84517.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 146540,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sc105efdf5dee02cba148ebb9",
+          "form": "sha256:d8d5785f3e658253347c73220b08f5fb5fb286892aac43b67a7a3b174dab3d28",
+          "member": "sha256:6bd5988d8cd966304dd4ddb3d590fa1ef64401576b0201ab659175d2969bd675",
+          "seal": "sha256:fe8203beaf7bfac2e0e8fc05d1859bd05319d60c5b801fae395cb731fdc2e791",
+          "stage": "verified",
+          "subject": "D0EC343D9CB36212FD98C",
+          "task": "d0ec343d9cb36212fd98c-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:dd1a7055d5d776fc5d4fd2dd9ad53d48abb3dc312193c9c16c598d504b9d8f48",
+      "status": "pass"
+    },
+    "C7dd198530bee9dad-7dd198530bee9dad.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 115529,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sdfcd362010e4bb6c8d95d80a",
+          "form": "sha256:869abddfb336e2756472d3fbf7a94af292d944af5385044b48929d748051cf89",
+          "member": "sha256:cd95a18483155a4e09029b5056a9dda4c7f3c4590c555a8fc0c7d21015688309",
+          "seal": "sha256:9aa3d2639b0edf9365159d632f6807f5b50986c0fea421fe3715ad037c2a45a8",
+          "stage": "verified",
+          "subject": "D9A8A0067D31B30E400FA",
+          "task": "d9a8a0067d31b30e400fa-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a3a401017a8871c64e66b1935563451e14284cb99443d4507e6fdac9634ad3b5",
+      "status": "pass"
+    },
+    "C9b08b6acc56fd0a5-9b08b6acc56fd0a5.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 94311,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S8f3fc7dce0efe13e32fb3861",
+          "form": "sha256:a19f7998e486216eba17a41174a4e2032983cf00daddbeb09959b366f8a6486a",
+          "member": "sha256:1aa13c602d72272923cf61ea0337c9a87e087d34773c8453f35c973daaa28c0f",
+          "seal": "sha256:acf12b8f2fc251894e0e6e3a64daa01de1e681bcbd9f577c42745e1ff1dd2a67",
+          "stage": "verified",
+          "subject": "D46D5C232D0549718068C",
+          "task": "d46d5c232d0549718068c-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:6ac0cd749810b891f89b57070a54b3f364d6b39223e06e1a108b642218952836",
+      "status": "pass"
+    },
+    "Cae6a6c639769974d-ae6a6c639769974d.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 119161,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S1f028e36a5b0cfec5ec6f822",
+          "form": "sha256:8e07f056030b5ae6407acf0a747f2bf005c3b1bb17254bc2d9c846b53fb52bb3",
+          "member": "sha256:a48d7e0ee1bfbd8c84279dc59d2dd91237b135cdcb68f0ccfe95eccc80121d73",
+          "seal": "sha256:444ac47be4fac3d20844a49d5ab53489f718c77cec418ed291e993c5ed87aa4d",
+          "stage": "verified",
+          "subject": "D3E8C2DF6E0F31F354CDE",
+          "task": "d3e8c2df6e0f31f354cde-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:9c41f59a38a1b3e8ff209a2f546a657ea4a61f5172c2736fd2a97e7bea85ce1e",
+      "status": "pass"
+    },
+    "Cd2b6a6e478227221-d2b6a6e478227221.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 134521,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S1701f12b2bf99799d42fd472",
+          "form": "sha256:a13f427a342b8c7be54ff13ba4f848def469be1aa71b2e4f792226d493bfcb21",
+          "member": "sha256:35c25b87ea3835f7f42ac28e3e4320cc29050de2b5408e5fc6a714f6fd9b2db7",
+          "seal": "sha256:01f77ea25cce124684fa329a58d482f5211e1fcc81986478710ba36d4e9bb717",
+          "stage": "verified",
+          "subject": "D9D88D486248B9D9C3BEF",
+          "task": "d9d88d486248b9d9c3bef-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:1f6dc2064963f51a8e5151a2d3575e6709bb2d094b7cdc220ff1d0c5243e724b",
+      "status": "pass"
+    },
+    "Cd2f07f96412ca28c-d2f07f96412ca28c.ods": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 144781,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S0a5b897a4188965ff92a3a0b",
+          "form": "sha256:647eee58f7bf3ef4ecb282c4bfa33b913ee560f4a406693adbbc054d35c3c91c",
+          "member": "sha256:70e8bb38c75302694c2c4093203aefeb8ac25055c50761b62e5c2cef787ee9cc",
+          "seal": "sha256:83a88416b7bd53b3b9d85b823ee8a9950dedc9882b43f4dc74040ebd078f8498",
+          "stage": "verified",
+          "subject": "DF570DA5F7A7463C0CB2D",
+          "task": "df570da5f7a7463c0cb2d-lever"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:4faecf9720b8cc9c8cf658479d3fdc9feb10556eef36ae86f43c7cd858163fb6",
+      "status": "pass"
+    }
+  },
+  "tasks": 86
+}

@@ -9,6 +9,8 @@ from pathlib import Path
 import random
 from typing import Any
 
+from .fault_matrix import run_fault_matrix, validate_outages
+
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
 
@@ -121,13 +123,15 @@ class TexSysGymEnv:
     always_run_slow_loop: bool = False,
     terminate_on_pass: bool = True,
     repo_root: Path | None = None,
+    fault_outages_s: Sequence[int] | None = None,
   ) -> None:
     if max_steps < 1:
       raise ValueError("max_steps must be >= 1.")
     self.max_steps = int(max_steps)
     self.always_run_slow_loop = bool(always_run_slow_loop)
     self.terminate_on_pass = bool(terminate_on_pass)
-    self.repo_root = (repo_root or REPO_ROOT).resolve()
+    self.fault_outages_s = None if fault_outages_s is None else validate_outages(fault_outages_s)
+    self.repo_root = (repo_root or REPO_ROOT / "examples/aidc-sysda-synthesis").resolve()
 
     synthesis, cosim, pnr, valuation_aidc = _ensure_datacenter_imports()
     self._synthesis = synthesis
@@ -178,6 +182,7 @@ class TexSysGymEnv:
     self._pnr_cache = {}
     self._step_idx = 0
     self._episode_done = False
+    self._episode_trace_steps = []
 
     obstacles = self._pnr.parse_obstacles(list(self._scenario.obstacles))
     self._intent = self._synthesis.AidcSynthesisIntent(
@@ -234,6 +239,10 @@ class TexSysGymEnv:
       "baseline_unsat_count": self._prev_unsat_count,
       "baseline_score_100": self._prev_score_100,
     }
+    if "fault_matrix" in base_eval:
+      info["baseline_fault_matrix"] = base_eval["fault_matrix"]
+    if "reason" in base_eval:
+      info["baseline_reason"] = base_eval["reason"]
     return obs, info
 
   def _build_observation(self) -> dict[str, Any]:
@@ -379,21 +388,40 @@ class TexSysGymEnv:
       liberties=self._liberties,
       pnr_cache=self._pnr_cache,
     )
+    # A Liberty lookup can be outside the table even for a valid Gym action.
+    # There is no plant to simulate or value in that case.
+    if cand["status"] in {"indeterminate", "error"}:
+      reason = cand.get("reason") or "fast-loop-unavailable"
+      return {
+        "status": cand["status"],
+        "reason": reason,
+        "hard_gate": False,
+        "hard_gate_pass_rate": 0.0,
+        "valuation_score_100": 0.0,
+        "diagnostic_score_100": 0.0,
+        "unsat_count": 0,
+        "fast_violations": [],
+        "slow_failures": [],
+        "params": dict(params),
+      }
     fast_violations = list(cand.get("drc_violations") or [])
     fast_passed = cand["status"] == "pass"
 
     slow_matrix: dict[str, Any] | None = None
     slow_failures: list[str] = []
-    if fast_passed or run_slow:
+    if fast_passed or run_slow or self.fault_outages_s is not None:
       plant = self._synthesis.candidate_to_plant_config(self._intent, cand, self._liberties)
-      slow_matrix = self._cosim.run_slow_loop_matrix(plant, scenarios=self._scenarios)
+      if self.fault_outages_s is None:
+        slow_matrix = self._cosim.run_slow_loop_matrix(plant, scenarios=self._scenarios)
+      else:
+        slow_matrix = run_fault_matrix(plant, self.fault_outages_s)
       slow_failures = [
         f"{sc['scenario']}: {'; '.join(sc.get('failures') or ([sc['reason']] if sc.get('reason') else [sc['status']]))}"
         for sc in slow_matrix["scenarios"]
         if sc["status"] != "pass"
       ]
 
-    total_slow = len(self._scenarios)
+    total_slow = slow_matrix["total_count"] if slow_matrix is not None else len(self._scenarios)
     slow_passed_cnt = int(slow_matrix["passed_count"]) if slow_matrix is not None else 0
     fast_pass_frac = max(0.0, (_FAST_LOOP_TOTAL_CHECKS - len(fast_violations)) / float(_FAST_LOOP_TOTAL_CHECKS))
     if slow_matrix is not None:
@@ -460,6 +488,7 @@ class TexSysGymEnv:
       "interconnect": ic,
       "pex": pex,
       "params": cand["params"],
+      **({"fault_matrix": slow_matrix} if self.fault_outages_s is not None else {}),
     }
 
   def step(
@@ -514,18 +543,73 @@ class TexSysGymEnv:
     self._prev_hard_gate_rate = float(res["hard_gate_pass_rate"])
     self._prev_status = status
 
+    if not hasattr(self, "_episode_trace_steps"):
+      self._episode_trace_steps: list[dict[str, Any]] = []
+    self._episode_trace_steps.append({
+      "step_idx": self._step_idx, "params": dict(parsed), "status": status,
+      "unsat_count": unsat_count,
+      "unsat_rules": [*res["fast_violations"], *res["slow_failures"]],
+      "reason": res.get("reason"),
+      "valuation_score_100": float(res["valuation_score_100"]),
+      "hard_gate_pass_rate": float(res["hard_gate_pass_rate"]),
+      "reward": reward,
+      **({"fault_matrix": {
+        key: res["fault_matrix"][key] for key in ("input_digest", "digest", "worst_margins")
+      }} if "fault_matrix" in res else {}),
+    })
+
     terminated = (status in {"error", "indeterminate"}) or (self.terminate_on_pass and status == "pass")
     truncated = (not terminated) and (self._step_idx >= self.max_steps)
     self._episode_done = terminated or truncated
 
     obs = self._build_observation()
-    info = {
-      **res,
-      "unsat_reduction": unsat_reduction,
-      "step_idx": self._step_idx,
-      "split": self._scenario.split,
-    }
+    info = {**res, "unsat_reduction": unsat_reduction, "step_idx": self._step_idx, "split": self._scenario.split}
     return obs, reward, terminated, truncated, info
+
+  def export_pyramid_trace(self) -> dict[str, Any]:
+    """PB-10: Export recorded RL rollout steps as a validated PyramidSpaceTrace v1 payload."""
+    from texsys.evidence import canonical_digest  # noqa: PLC0415
+
+    steps = list(getattr(self, "_episode_trace_steps", []))
+    proj = self._scenario.project_name if self._scenario else "rl-episode"
+    candidates, evaluations, prev_cid = [], {}, None
+    for st in steps:
+      cid = f"step_{st['step_idx']:02d}"
+      matrix = st.get("fault_matrix")
+      digest = canonical_digest({
+        "project": proj, "step": st["step_idx"], "params": st["params"],
+        **({"fault_input_digest": matrix["input_digest"]} if matrix else {}),
+      })
+      passed = st["status"] == "pass"
+      candidates.append({
+        "candidate_id": cid, "step_idx": st["step_idx"], "parent_candidate_id": prev_cid,
+        "input_digest": digest, "params": st["params"], "all_scenarios_pass": passed, "pareto_optimal": passed,
+        "edit_diff": {"summary": f"RL action step {st['step_idx']}"},
+      })
+      evaluations[cid] = {
+        "S0_rl_eval": {
+          "status": st["status"], "raw_tier_status": st["status"], "input_digest": digest,
+          "solver_evidence": {
+            "valuation_score_100": st["valuation_score_100"], "reward": st["reward"],
+            **({"fault_digest": matrix["digest"], "worst_margins": matrix["worst_margins"]} if matrix else {}),
+          },
+          "diagnostics": [
+            {"code": r, "severity": "error", "target": cid} for r in [*st["unsat_rules"], st["reason"]] if r
+          ],
+          "frames": [], "unsat_core": [{"rule": r} for r in st["unsat_rules"] if r], "sensitivity_hints": [],
+        }
+      }
+      prev_cid = cid
+    return {
+      "schema_version": 1, "kind": "texsys.pyramid_space_trace", "project_name": proj,
+      "source_digest": canonical_digest({
+        "project": proj, "steps": len(steps), "outages_s": self.fault_outages_s,
+        "input_digests": [c["input_digest"] for c in candidates],
+      }),
+      "scenarios": [{"scenario_id": "S0_rl_eval", "title": "TexSysGymEnv Dual-Loop Evaluation"}],
+      "candidates": candidates, "evaluations": evaluations,
+      "pareto_frontier": [c["candidate_id"] for c in candidates if c["pareto_optimal"]],
+    }
 
 
 

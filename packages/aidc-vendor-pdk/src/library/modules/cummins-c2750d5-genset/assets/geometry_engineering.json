@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [5.67, 2.305, 2.708],
+  "datum_ref": "DATUM-GENSET-SKID",
+  "parts": [
+    {
+      "id": "Main_Enclosure_Body",
+      "role": "primary-enclosure",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [5.67, 2.305, 2.528],
+      "color": [0.22, 0.28, 0.36]
+    },
+    {
+      "id": "Termination_Chamber",
+      "role": "electrical-termination",
+      "shape": "box",
+      "origin_m": [0.02, 0.02, 2.528],
+      "size_m": [5.63, 2.265, 0.18],
+      "color": [0.76, 0.46, 0.16]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Weatherproof-Acoustic-Canopy",
+      "role": "structural-shell",
+      "thickness_mm": 2.5,
+      "material": "PowderCoated-Steel",
+      "combustible_class": "A"
+    },
+    {
+      "name": "Glasswool-Sound-Absorber",
+      "role": "acoustic-liner",
+      "thickness_mm": 50.0,
+      "material": "A1-Glasswool",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "cummins-c2750d5-genset-terminal-fit",
+      "description": "Mounting datum + fabrication tolerance vs terminal slot compensation",
+      "datum_ref": "DATUM-GENSET-SKID",
+      "contributors": [
+        {
+          "name": "Enclosure-Fab",
+          "nominal_mm": 0.0,
+          "plus_mm": 1.5,
+          "minus_mm": 1.5,
+          "category": "fabrication"
+        },
+        {
+          "name": "Terminal-Alignment",
+          "nominal_mm": 4.0,
+          "plus_mm": 1.0,
+          "minus_mm": 1.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted mounting & braided copper flex",
+        "plus_mm": 4.0,
+        "minus_mm": 4.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 8.0
+    }
+  ]
+}

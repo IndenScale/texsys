@@ -1,0 +1,59 @@
+{
+  "admission": {
+    "indeterminate": 2,
+    "pass": 1
+  },
+  "blocked": {
+    "negative_Watts": 2
+  },
+  "classes": 1,
+  "decisions": {
+    "indeterminate": 2,
+    "pass": 1
+  },
+  "files": 3,
+  "format": "texsys.source.collection/1",
+  "projections": 1,
+  "sources": {
+    "P02c858813600997a0a52128b71384d89": {
+      "admission": "indeterminate",
+      "blocker": "negative_Watts",
+      "bytes": 37192,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:f6fb57489df1b5ea4c8a23a6728e844845d1c868044c2f541d9bd3cc5fd27b53",
+      "status": "indeterminate"
+    },
+    "P978995fc083c7a1d98730a6323f0753c": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 3291,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S94adf7bf08027d7aca93c0ad",
+          "form": "sha256:ba45e06b19059034c27eb930985c5a2365738e26f63de1ec6b46ece3a5ab3eeb",
+          "member": "sha256:ded6b0caa0a16a1e823bc85399b0e60fdd0ece724c01b690aee4a05b9a635036",
+          "seal": "sha256:d832728828b9a668ccf438a031b6b85785ec1846e35c11cfd12a5fbd5ee318a4",
+          "stage": "verified",
+          "subject": "DEEE2C908E231E6EE9644",
+          "task": "deee2c908e231e6ee9644-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:01e2328916589f7ce7b227691284f79c04f652ed20b0e9c0be2dacb5a78d88a7",
+      "status": "pass"
+    },
+    "Pc14f70a386f97e1f8dfc0f4c3b96192a": {
+      "admission": "indeterminate",
+      "blocker": "negative_Watts",
+      "bytes": 14152,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:025a164560223001a97465f49b9f3643774a5b19564826f0efa73d2439a3c3d1",
+      "status": "indeterminate"
+    }
+  },
+  "tasks": 1
+}

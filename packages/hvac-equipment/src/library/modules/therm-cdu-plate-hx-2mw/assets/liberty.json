@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "cdu-plate-hx-2mw",
+  "state": "calibrated-reference",
+  "source": "SS316L plate heat exchanger effectiveness vs load & flow ratio",
+  "uncertainty_pct": 2.5,
+  "operating_envelope": {
+    "rated_kw": 2000.0
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [0.25, 0.5, 0.75, 1.0]
+    },
+    {
+      "name": "flow_ratio",
+      "unit": "1",
+      "values": [0.6, 0.8, 1.0, 1.2]
+    }
+  ],
+  "outputs": {
+    "effectiveness": {
+      "unit": "1",
+      "min_bound": 0.65,
+      "max_bound": 0.92,
+      "values": [
+        [0.86, 0.88, 0.89, 0.9],
+        [0.82, 0.84, 0.86, 0.87],
+        [0.78, 0.81, 0.83, 0.85],
+        [0.75, 0.78, 0.81, 0.83]
+      ]
+    }
+  }
+}

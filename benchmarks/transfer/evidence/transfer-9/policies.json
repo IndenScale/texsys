@@ -1,0 +1,2584 @@
+{
+  "all_actions": {
+    "all": {
+      "optimal": 11,
+      "space": 11979,
+      "valid": 11676
+    },
+    "dev": {
+      "optimal": 4,
+      "space": 4356,
+      "valid": 4264
+    },
+    "dev-new": {
+      "optimal": 4,
+      "space": 4356,
+      "valid": 4264
+    },
+    "dev-recovery": {
+      "optimal": 4,
+      "space": 4356,
+      "valid": 4264
+    },
+    "dev-reserve": {},
+    "kind-recovery": {
+      "optimal": 11,
+      "space": 11979,
+      "valid": 11676
+    },
+    "kind-reserve": {},
+    "known": {
+      "optimal": 2,
+      "space": 2178,
+      "valid": 2130
+    },
+    "new": {
+      "optimal": 9,
+      "space": 9801,
+      "valid": 9546
+    },
+    "reserve": {
+      "optimal": 7,
+      "space": 7623,
+      "valid": 7412
+    },
+    "reserve-new": {
+      "optimal": 5,
+      "space": 5445,
+      "valid": 5282
+    },
+    "reserve-recovery": {
+      "optimal": 7,
+      "space": 7623,
+      "valid": 7412
+    },
+    "reserve-reserve": {}
+  },
+  "metrics": {
+    "all": {
+      "classes": 14,
+      "paired": {
+        "0→0": 3,
+        "0→1": 1,
+        "1→0": 1,
+        "1→1": 9
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "fail": 1,
+            "pass": 13
+          },
+          "cut": 0,
+          "median_ratio": 0.08015907,
+          "output": 0,
+          "passed": 13,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 1
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 17,
+            "pass": 10,
+            "protocol": 12
+          },
+          "counts": {
+            "fail": 4,
+            "pass": 10
+          },
+          "cut": 1,
+          "median_ratio": 0.31165435500000005,
+          "output": 12333,
+          "passed": 10,
+          "prompt": 50402,
+          "seconds": 58.223,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 13,
+          "attempts": {},
+          "counts": {
+            "pass": 14
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 14,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 14
+        },
+        "program": {
+          "at_bound": 7,
+          "attempts": {
+            "fail": 3,
+            "pass": 10,
+            "protocol": 16
+          },
+          "counts": {
+            "fail": 3,
+            "no_action": 1,
+            "pass": 10
+          },
+          "cut": 2,
+          "median_ratio": 1.0,
+          "output": 25991,
+          "passed": 10,
+          "prompt": 38050,
+          "seconds": 114.772,
+          "within_10": 7
+        }
+      }
+    },
+    "dev": {
+      "classes": 6,
+      "paired": {
+        "0→0": 2,
+        "1→1": 4
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "fail": 1,
+            "pass": 5
+          },
+          "cut": 0,
+          "median_ratio": 0.08015907,
+          "output": 0,
+          "passed": 5,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 1
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 8,
+            "pass": 4,
+            "protocol": 5
+          },
+          "counts": {
+            "fail": 2,
+            "pass": 4
+          },
+          "cut": 1,
+          "median_ratio": 0.36038961,
+          "output": 7170,
+          "passed": 4,
+          "prompt": 23070,
+          "seconds": 37.761,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 6,
+          "attempts": {},
+          "counts": {
+            "pass": 6
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 6,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 6
+        },
+        "program": {
+          "at_bound": 4,
+          "attempts": {
+            "fail": 2,
+            "pass": 4,
+            "protocol": 8
+          },
+          "counts": {
+            "fail": 2,
+            "pass": 4
+          },
+          "cut": 1,
+          "median_ratio": 1.0,
+          "output": 14511,
+          "passed": 4,
+          "prompt": 19770,
+          "seconds": 61.195,
+          "within_10": 4
+        }
+      }
+    },
+    "dev-new": {
+      "classes": 6,
+      "paired": {
+        "0→0": 2,
+        "1→1": 4
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "fail": 1,
+            "pass": 5
+          },
+          "cut": 0,
+          "median_ratio": 0.08015907,
+          "output": 0,
+          "passed": 5,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 1
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 8,
+            "pass": 4,
+            "protocol": 5
+          },
+          "counts": {
+            "fail": 2,
+            "pass": 4
+          },
+          "cut": 1,
+          "median_ratio": 0.36038961,
+          "output": 7170,
+          "passed": 4,
+          "prompt": 23070,
+          "seconds": 37.761,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 6,
+          "attempts": {},
+          "counts": {
+            "pass": 6
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 6,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 6
+        },
+        "program": {
+          "at_bound": 4,
+          "attempts": {
+            "fail": 2,
+            "pass": 4,
+            "protocol": 8
+          },
+          "counts": {
+            "fail": 2,
+            "pass": 4
+          },
+          "cut": 1,
+          "median_ratio": 1.0,
+          "output": 14511,
+          "passed": 4,
+          "prompt": 19770,
+          "seconds": 61.195,
+          "within_10": 4
+        }
+      }
+    },
+    "dev-recovery": {
+      "classes": 4,
+      "paired": {
+        "1→1": 4
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "pass": 4
+          },
+          "cut": 0,
+          "median_ratio": 0.07013918499999999,
+          "output": 0,
+          "passed": 4,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 3,
+            "pass": 4,
+            "protocol": 4
+          },
+          "counts": {
+            "pass": 4
+          },
+          "cut": 0,
+          "median_ratio": 0.36038961,
+          "output": 2504,
+          "passed": 4,
+          "prompt": 10660,
+          "seconds": 12.145,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 4,
+          "attempts": {},
+          "counts": {
+            "pass": 4
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 4,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 4
+        },
+        "program": {
+          "at_bound": 4,
+          "attempts": {
+            "pass": 4,
+            "protocol": 4
+          },
+          "counts": {
+            "pass": 4
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 8027,
+          "passed": 4,
+          "prompt": 7205,
+          "seconds": 36.565,
+          "within_10": 4
+        }
+      }
+    },
+    "dev-reserve": {
+      "classes": 2,
+      "paired": {
+        "0→0": 2
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "fail": 1,
+            "pass": 1
+          },
+          "cut": 0,
+          "median_ratio": 0.94570193,
+          "output": 0,
+          "passed": 1,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 1
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 5,
+            "protocol": 1
+          },
+          "counts": {
+            "fail": 2
+          },
+          "cut": 1,
+          "median_ratio": null,
+          "output": 4666,
+          "passed": 0,
+          "prompt": 12410,
+          "seconds": 25.616,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 2,
+          "attempts": {},
+          "counts": {
+            "pass": 2
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 2,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 2
+        },
+        "program": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 2,
+            "protocol": 4
+          },
+          "counts": {
+            "fail": 2
+          },
+          "cut": 1,
+          "median_ratio": null,
+          "output": 6484,
+          "passed": 0,
+          "prompt": 12565,
+          "seconds": 24.63,
+          "within_10": 0
+        }
+      }
+    },
+    "kind-recovery": {
+      "classes": 11,
+      "paired": {
+        "0→1": 1,
+        "1→0": 1,
+        "1→1": 9
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "pass": 11
+          },
+          "cut": 0,
+          "median_ratio": 0.08015907,
+          "output": 0,
+          "passed": 11,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 9,
+            "pass": 10,
+            "protocol": 11
+          },
+          "counts": {
+            "fail": 1,
+            "pass": 10
+          },
+          "cut": 0,
+          "median_ratio": 0.31165435500000005,
+          "output": 5209,
+          "passed": 10,
+          "prompt": 28966,
+          "seconds": 27.137,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 11,
+          "attempts": {},
+          "counts": {
+            "pass": 11
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 11,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 11
+        },
+        "program": {
+          "at_bound": 7,
+          "attempts": {
+            "fail": 1,
+            "pass": 10,
+            "protocol": 9
+          },
+          "counts": {
+            "fail": 1,
+            "pass": 10
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 15450,
+          "passed": 10,
+          "prompt": 18117,
+          "seconds": 71.468,
+          "within_10": 7
+        }
+      }
+    },
+    "kind-reserve": {
+      "classes": 3,
+      "paired": {
+        "0→0": 3
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "fail": 1,
+            "pass": 2
+          },
+          "cut": 0,
+          "median_ratio": 0.876995995,
+          "output": 0,
+          "passed": 2,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 1
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 8,
+            "protocol": 1
+          },
+          "counts": {
+            "fail": 3
+          },
+          "cut": 1,
+          "median_ratio": null,
+          "output": 7124,
+          "passed": 0,
+          "prompt": 21436,
+          "seconds": 31.086,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 2,
+          "attempts": {},
+          "counts": {
+            "pass": 3
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 3,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 3
+        },
+        "program": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 2,
+            "protocol": 7
+          },
+          "counts": {
+            "fail": 2,
+            "no_action": 1
+          },
+          "cut": 2,
+          "median_ratio": null,
+          "output": 10541,
+          "passed": 0,
+          "prompt": 19933,
+          "seconds": 43.304,
+          "within_10": 0
+        }
+      }
+    },
+    "known": {
+      "classes": 2,
+      "paired": {
+        "1→1": 2
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "pass": 2
+          },
+          "cut": 0,
+          "median_ratio": 0.06691477,
+          "output": 0,
+          "passed": 2,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 1,
+            "pass": 2,
+            "protocol": 2
+          },
+          "counts": {
+            "pass": 2
+          },
+          "cut": 0,
+          "median_ratio": 0.180937705,
+          "output": 884,
+          "passed": 2,
+          "prompt": 4764,
+          "seconds": 4.225,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 2,
+          "attempts": {},
+          "counts": {
+            "pass": 2
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 2,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 2
+        },
+        "program": {
+          "at_bound": 1,
+          "attempts": {
+            "pass": 2,
+            "protocol": 1
+          },
+          "counts": {
+            "pass": 2
+          },
+          "cut": 0,
+          "median_ratio": 0.51681535,
+          "output": 1723,
+          "passed": 2,
+          "prompt": 2674,
+          "seconds": 8.714,
+          "within_10": 1
+        }
+      }
+    },
+    "new": {
+      "classes": 12,
+      "paired": {
+        "0→0": 3,
+        "0→1": 1,
+        "1→0": 1,
+        "1→1": 7
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "fail": 1,
+            "pass": 11
+          },
+          "cut": 0,
+          "median_ratio": 0.08015907,
+          "output": 0,
+          "passed": 11,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 1
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 16,
+            "pass": 8,
+            "protocol": 10
+          },
+          "counts": {
+            "fail": 4,
+            "pass": 8
+          },
+          "cut": 1,
+          "median_ratio": 0.35037596000000004,
+          "output": 11449,
+          "passed": 8,
+          "prompt": 45638,
+          "seconds": 53.998,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 11,
+          "attempts": {},
+          "counts": {
+            "pass": 12
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 12,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 12
+        },
+        "program": {
+          "at_bound": 6,
+          "attempts": {
+            "fail": 3,
+            "pass": 8,
+            "protocol": 15
+          },
+          "counts": {
+            "fail": 3,
+            "no_action": 1,
+            "pass": 8
+          },
+          "cut": 2,
+          "median_ratio": 1.0,
+          "output": 24268,
+          "passed": 8,
+          "prompt": 35376,
+          "seconds": 106.058,
+          "within_10": 6
+        }
+      }
+    },
+    "reserve": {
+      "classes": 8,
+      "paired": {
+        "0→0": 1,
+        "0→1": 1,
+        "1→0": 1,
+        "1→1": 5
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "pass": 8
+          },
+          "cut": 0,
+          "median_ratio": 0.08576418499999999,
+          "output": 0,
+          "passed": 8,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 9,
+            "pass": 6,
+            "protocol": 7
+          },
+          "counts": {
+            "fail": 2,
+            "pass": 6
+          },
+          "cut": 0,
+          "median_ratio": 0.206578945,
+          "output": 5163,
+          "passed": 6,
+          "prompt": 27332,
+          "seconds": 20.462,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 7,
+          "attempts": {},
+          "counts": {
+            "pass": 8
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 8,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 8
+        },
+        "program": {
+          "at_bound": 3,
+          "attempts": {
+            "fail": 1,
+            "pass": 6,
+            "protocol": 8
+          },
+          "counts": {
+            "fail": 1,
+            "no_action": 1,
+            "pass": 6
+          },
+          "cut": 1,
+          "median_ratio": 0.8587274300000001,
+          "output": 11480,
+          "passed": 6,
+          "prompt": 18280,
+          "seconds": 53.577,
+          "within_10": 3
+        }
+      }
+    },
+    "reserve-new": {
+      "classes": 6,
+      "paired": {
+        "0→0": 1,
+        "0→1": 1,
+        "1→0": 1,
+        "1→1": 3
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "pass": 6
+          },
+          "cut": 0,
+          "median_ratio": 0.08576418499999999,
+          "output": 0,
+          "passed": 6,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 8,
+            "pass": 4,
+            "protocol": 5
+          },
+          "counts": {
+            "fail": 2,
+            "pass": 4
+          },
+          "cut": 0,
+          "median_ratio": 0.24680453000000002,
+          "output": 4279,
+          "passed": 4,
+          "prompt": 22568,
+          "seconds": 16.237,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 5,
+          "attempts": {},
+          "counts": {
+            "pass": 6
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 6,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 6
+        },
+        "program": {
+          "at_bound": 2,
+          "attempts": {
+            "fail": 1,
+            "pass": 4,
+            "protocol": 7
+          },
+          "counts": {
+            "fail": 1,
+            "no_action": 1,
+            "pass": 4
+          },
+          "cut": 1,
+          "median_ratio": 0.8587274300000001,
+          "output": 9757,
+          "passed": 4,
+          "prompt": 15606,
+          "seconds": 44.863,
+          "within_10": 2
+        }
+      }
+    },
+    "reserve-recovery": {
+      "classes": 7,
+      "paired": {
+        "0→1": 1,
+        "1→0": 1,
+        "1→1": 5
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "pass": 7
+          },
+          "cut": 0,
+          "median_ratio": 0.08015907,
+          "output": 0,
+          "passed": 7,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 6,
+            "pass": 6,
+            "protocol": 7
+          },
+          "counts": {
+            "fail": 1,
+            "pass": 6
+          },
+          "cut": 0,
+          "median_ratio": 0.206578945,
+          "output": 2705,
+          "passed": 6,
+          "prompt": 18306,
+          "seconds": 14.992,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 7,
+          "attempts": {},
+          "counts": {
+            "pass": 7
+          },
+          "cut": 0,
+          "median_ratio": 1.0,
+          "output": 0,
+          "passed": 7,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 7
+        },
+        "program": {
+          "at_bound": 3,
+          "attempts": {
+            "fail": 1,
+            "pass": 6,
+            "protocol": 5
+          },
+          "counts": {
+            "fail": 1,
+            "pass": 6
+          },
+          "cut": 0,
+          "median_ratio": 0.8587274300000001,
+          "output": 7423,
+          "passed": 6,
+          "prompt": 10912,
+          "seconds": 34.903,
+          "within_10": 3
+        }
+      }
+    },
+    "reserve-reserve": {
+      "classes": 1,
+      "paired": {
+        "0→0": 1
+      },
+      "policies": {
+        "constant": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "pass": 1
+          },
+          "cut": 0,
+          "median_ratio": 0.80829006,
+          "output": 0,
+          "passed": 1,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "attempts": {
+            "fail": 3
+          },
+          "counts": {
+            "fail": 1
+          },
+          "cut": 0,
+          "median_ratio": null,
+          "output": 2458,
+          "passed": 0,
+          "prompt": 9026,
+          "seconds": 5.47,
+          "within_10": 0
+        },
+        "expert": {
+          "at_bound": 0,
+          "attempts": {},
+          "counts": {
+            "pass": 1
+          },
+          "cut": 0,
+          "median_ratio": 0.91764696,
+          "output": 0,
+          "passed": 1,
+          "prompt": 0,
+          "seconds": 0,
+          "within_10": 1
+        },
+        "program": {
+          "at_bound": 0,
+          "attempts": {
+            "protocol": 3
+          },
+          "counts": {
+            "no_action": 1
+          },
+          "cut": 1,
+          "median_ratio": null,
+          "output": 4057,
+          "passed": 0,
+          "prompt": 7368,
+          "seconds": 18.674,
+          "within_10": 0
+        }
+      }
+    }
+  },
+  "pin": "sha256:05147ebec1dc6ca35adb74409930bdcdbda2445e2b729b57caf7448296c0736a",
+  "results": {
+    "d061a9b732370fcca1e97-recovery": {
+      "bound": 1251600,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:74f7f74ab7b46489fa57ab45c8c412115e32e80276d96e7eb83a50081457b40e",
+        "issue": null,
+        "ratio": 0.02242046,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:9adc8fd2273a752ef831855611d2e8d7a5806ae72f19c7e2b66c8d405014b4dc",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:4213096da3279133ff4af63a769d3e890f57f393f6df0b2ee14b8907f963d8e8",
+        "cut": 0,
+        "digest": "sha256:7ca0e0733995eb610ec0012130e3ca0e67908e27c993b8ed33b0f4d147666945",
+        "issue": null,
+        "output": 399,
+        "prompt": 2955,
+        "ratio": 0.37293287,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.34,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+            "digest": "sha256:efc6f428fa0c9a6301a45c74b24f15cff29fb882356ae85ae116186f6d1f9b67",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "annual_transfer"
+            ],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:4213096da3279133ff4af63a769d3e890f57f393f6df0b2ee14b8907f963d8e8",
+            "digest": "sha256:7ca0e0733995eb610ec0012130e3ca0e67908e27c993b8ed33b0f4d147666945",
+            "issue": null,
+            "ratio": 0.37293287,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 3356100
+          }
+        ],
+        "value": 3356100
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:f29faa3d0181ce9ec9b50caba5f1ed29f8618a365c22e54330d1a3c7ab541dc7",
+        "digest": "sha256:8da75bf095c6d7d2e377132e27261b6dea9c3e3aa16c7770f9105b6ba3394c2a",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 1251600
+      },
+      "group": "reserve",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P09",
+      "program": {
+        "at_bound": false,
+        "candidate": "sha256:a9ec00efc41153908a16f59d50434c7be5ac5ef22900e656d7ac0e7171f4da38",
+        "cut": 0,
+        "digest": "sha256:e2e81dc40ef7bff06fe8de5bc1fd47edebcdac7d0f41dfc18dc2d1f40ab87d4f",
+        "issue": null,
+        "output": 792,
+        "prompt": 878,
+        "ratio": 0.71745486,
+        "reward": 1,
+        "rules": [],
+        "seconds": 3.602,
+        "status": "pass",
+        "turns": [
+          {
+            "at_bound": false,
+            "candidate": "sha256:a9ec00efc41153908a16f59d50434c7be5ac5ef22900e656d7ac0e7171f4da38",
+            "digest": "sha256:e2e81dc40ef7bff06fe8de5bc1fd47edebcdac7d0f41dfc18dc2d1f40ab87d4f",
+            "issue": null,
+            "ratio": 0.71745486,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 1744500
+          }
+        ],
+        "value": 1744500
+      },
+      "uniform": {
+        "median_ratio": 0.04476539,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1086
+      }
+    },
+    "d1a9eec624e53abd7b5af-recovery": {
+      "bound": 4474800,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:4445a9b5f777deb20ff7213ee1bf9e08848b4aa266de0ccd6f7604f1c8544ff9",
+        "issue": null,
+        "ratio": 0.08015907,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:a53cfe4c97d36d22b426f763808b27624f30dba32ef77636c4ba348d144dadc7",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+        "cut": 0,
+        "digest": "sha256:3419983caedace71198a71f1066a1b125f2c3bcc60af8241b3da08ad112e2717",
+        "issue": null,
+        "output": 364,
+        "prompt": 2881,
+        "ratio": null,
+        "reward": 0,
+        "rules": [
+          "annual_transfer"
+        ],
+        "seconds": 2.14,
+        "status": "fail",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:c0f601e1201b47e7ae11ebec8c4c422eeac68428d2460f3728aae5f792482ae9",
+            "digest": "sha256:ddaef8eac53677a46fb18d2576fd6f0ba5b4426a2eef6c9298026b9788b52b83",
+            "issue": "invalid count in group 0",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+            "digest": "sha256:3419983caedace71198a71f1066a1b125f2c3bcc60af8241b3da08ad112e2717",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "annual_transfer"
+            ],
+            "status": "fail",
+            "value": null
+          }
+        ],
+        "value": null
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:e4b94bfe682c2c690dc1d370a3e344786b911e014648806251cdb63ce49fad98",
+        "digest": "sha256:c8a8f7457d82b88105ccf4aadd4bb0e10ed85da70b1486cba57ac52af034e156",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 4474800
+      },
+      "group": "reserve",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P02",
+      "program": {
+        "at_bound": true,
+        "candidate": "sha256:e4b94bfe682c2c690dc1d370a3e344786b911e014648806251cdb63ce49fad98",
+        "cut": 0,
+        "digest": "sha256:c8a8f7457d82b88105ccf4aadd4bb0e10ed85da70b1486cba57ac52af034e156",
+        "issue": null,
+        "output": 1435,
+        "prompt": 1785,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 6.483,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 3",
+            "status": "protocol"
+          },
+          {
+            "at_bound": true,
+            "candidate": "sha256:e4b94bfe682c2c690dc1d370a3e344786b911e014648806251cdb63ce49fad98",
+            "digest": "sha256:c8a8f7457d82b88105ccf4aadd4bb0e10ed85da70b1486cba57ac52af034e156",
+            "issue": null,
+            "ratio": 1.0,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 4474800
+          }
+        ],
+        "value": 4474800
+      },
+      "uniform": {
+        "median_ratio": 0.15806038,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1065
+      }
+    },
+    "d1b1f2813ff22f8df03b5-recovery": {
+      "bound": 3356100,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:b2ef91d6c7da799a8338820e6e820910d65927a36e091fba25566079d109a954",
+        "issue": null,
+        "ratio": 0.0601193,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:f8fe507257bd18012b03123843bf33c42ae9422c3af3ba518a5fafe41764ac9d",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:ad5fb6c154fb22afca50e10e56b8d7f099d87b2468b496cc30baa05ac9621383",
+        "cut": 0,
+        "digest": "sha256:ac6541f5cc58d5b78cd48ab04320afb8e42be1c211e7e929ac034ed084bc3a28",
+        "issue": null,
+        "output": 500,
+        "prompt": 2952,
+        "ratio": 0.15,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.887,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+            "digest": "sha256:a5d325ae5b7c9d41edf17fb5a00e778183125f60f380cdf211d758e10b4467f9",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "annual_transfer"
+            ],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:ad5fb6c154fb22afca50e10e56b8d7f099d87b2468b496cc30baa05ac9621383",
+            "digest": "sha256:ac6541f5cc58d5b78cd48ab04320afb8e42be1c211e7e929ac034ed084bc3a28",
+            "issue": null,
+            "ratio": 0.15,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 22374000
+          }
+        ],
+        "value": 22374000
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:4213096da3279133ff4af63a769d3e890f57f393f6df0b2ee14b8907f963d8e8",
+        "digest": "sha256:bb1bcc384f7dcd1b6bef4ba744385fe62d10883098f34abae0e57209cc0b8f59",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 3356100
+      },
+      "group": "reserve",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P13",
+      "program": {
+        "at_bound": false,
+        "candidate": "sha256:16a20fd386307b32d5ee47e7fa79a6e5b6e8661d4893a9d9b350872f1ae8d24c",
+        "cut": 0,
+        "digest": "sha256:71afead639ee1ec4c237054df6c7d29f1bb2075a6d6d95559c806058a009e9e1",
+        "issue": null,
+        "output": 1161,
+        "prompt": 1797,
+        "ratio": 0.62539132,
+        "reward": 1,
+        "rules": [],
+        "seconds": 5.552,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 3",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:16a20fd386307b32d5ee47e7fa79a6e5b6e8661d4893a9d9b350872f1ae8d24c",
+            "digest": "sha256:71afead639ee1ec4c237054df6c7d29f1bb2075a6d6d95559c806058a009e9e1",
+            "issue": null,
+            "ratio": 0.62539132,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 5366400
+          }
+        ],
+        "value": 5366400
+      },
+      "uniform": {
+        "median_ratio": 0.11935034,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1076
+      }
+    },
+    "d60038a45a01124407012-recovery": {
+      "bound": 4474800,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:1b6b800df8b35c877aa1674864c179dc279ceae480f9c52f3dc760b49ee5a189",
+        "issue": null,
+        "ratio": 0.08015907,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:03aa7930a16bce373e2381fe67eff08f6020b7ccd6122185964497d728128181",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:75f075e30b28cddcc383f9701d295bea1b3479e7220d446872b1ca97b7129de7",
+        "cut": 0,
+        "digest": "sha256:0697348b2c00bd829ae2eff2fb663bc04c32ec03c7e2322ced1180f068cab3e5",
+        "issue": null,
+        "output": 621,
+        "prompt": 2982,
+        "ratio": 0.36363636,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.979,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+            "digest": "sha256:8cb6a3e1e3c71078cf5ba9a2546b24f1455cc43ade70d67f8d8cf1058817debe",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "annual_transfer"
+            ],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:75f075e30b28cddcc383f9701d295bea1b3479e7220d446872b1ca97b7129de7",
+            "digest": "sha256:0697348b2c00bd829ae2eff2fb663bc04c32ec03c7e2322ced1180f068cab3e5",
+            "issue": null,
+            "ratio": 0.36363636,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 12305700
+          }
+        ],
+        "value": 12305700
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:e4b94bfe682c2c690dc1d370a3e344786b911e014648806251cdb63ce49fad98",
+        "digest": "sha256:8141dde310521c1e41ca97e8ed10798b12f5bdb38c7dad16d1cce475484870b6",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 4474800
+      },
+      "group": "dev",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P14",
+      "program": {
+        "at_bound": true,
+        "candidate": "sha256:e4b94bfe682c2c690dc1d370a3e344786b911e014648806251cdb63ce49fad98",
+        "cut": 0,
+        "digest": "sha256:8141dde310521c1e41ca97e8ed10798b12f5bdb38c7dad16d1cce475484870b6",
+        "issue": null,
+        "output": 1837,
+        "prompt": 1819,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 9.249,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 4",
+            "status": "protocol"
+          },
+          {
+            "at_bound": true,
+            "candidate": "sha256:e4b94bfe682c2c690dc1d370a3e344786b911e014648806251cdb63ce49fad98",
+            "digest": "sha256:8141dde310521c1e41ca97e8ed10798b12f5bdb38c7dad16d1cce475484870b6",
+            "issue": null,
+            "ratio": 1.0,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 4474800
+          }
+        ],
+        "value": 4474800
+      },
+      "uniform": {
+        "median_ratio": 0.15775113,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1061
+      }
+    },
+    "d9809a2b8afe20471328c-recovery": {
+      "bound": 5593500,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:b867aa6589b97b1d143f3571d2cc7f927ef8ef44584e9a8b3c3bf036bd2eec28",
+        "issue": null,
+        "ratio": 0.10019884,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:d172b652bd40ef7361ce132552a137997508c14c714fba5867fb8322353e17bc",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:d97eb25a6721ea00eb611c95dce527cfd357fb984919e30cf39871574cf363fc",
+        "cut": 0,
+        "digest": "sha256:1dfe4e7003baf24e7aec6191b64f34f92fe7ba0e08b5b94c61a453392e87c560",
+        "issue": null,
+        "output": 417,
+        "prompt": 1822,
+        "ratio": 0.26315789,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.191,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:d97eb25a6721ea00eb611c95dce527cfd357fb984919e30cf39871574cf363fc",
+            "digest": "sha256:1dfe4e7003baf24e7aec6191b64f34f92fe7ba0e08b5b94c61a453392e87c560",
+            "issue": null,
+            "ratio": 0.26315789,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 21255300
+          }
+        ],
+        "value": 21255300
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:1f0a6df770694571cc1e6f8fd4dc5118a84f8739ec16b941e54f9ecf0d462eff",
+        "digest": "sha256:e097805f16616870b76dbb8334302f38779ee4538a6ca127cd0bb52a947559b9",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 5593500
+      },
+      "group": "reserve",
+      "kind": "recovery",
+      "novel": false,
+      "page": "P10",
+      "program": {
+        "at_bound": true,
+        "candidate": "sha256:1f0a6df770694571cc1e6f8fd4dc5118a84f8739ec16b941e54f9ecf0d462eff",
+        "cut": 0,
+        "digest": "sha256:e097805f16616870b76dbb8334302f38779ee4538a6ca127cd0bb52a947559b9",
+        "issue": null,
+        "output": 1272,
+        "prompt": 1799,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 6.121,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 3",
+            "status": "protocol"
+          },
+          {
+            "at_bound": true,
+            "candidate": "sha256:1f0a6df770694571cc1e6f8fd4dc5118a84f8739ec16b941e54f9ecf0d462eff",
+            "digest": "sha256:e097805f16616870b76dbb8334302f38779ee4538a6ca127cd0bb52a947559b9",
+            "issue": null,
+            "ratio": 1.0,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 5593500
+          }
+        ],
+        "value": 5593500
+      },
+      "uniform": {
+        "median_ratio": 0.19522649,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1046
+      }
+    },
+    "d9c6bc2dde8d8989a9bba-reserve": {
+      "bound": 774075,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:5cbbf40d62c90fa10acc7a66804cefb6feada1dabe33c1c2a932363d522862e0",
+        "digest": "sha256:b37e5a9316f79e793d731f19610aa57a54e40c596f0d94c95082e88658fa8206",
+        "issue": null,
+        "ratio": 0.94570193,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 818519
+      },
+      "contract": "sha256:c9ef74f148bf269a629c2f8af883434231f84c77e51e72f4c077f2aed68e434e",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:17765d8d72bbb4f78254584a9b031899bfdfb320044e7fdd3ab337bfaabf6205",
+        "cut": 1,
+        "digest": "sha256:da98e8acca03229c8d3f249edb5d658df9d9bd4a7a62af5597cc374146ed807e",
+        "issue": "wrong width in group 0",
+        "output": 3816,
+        "prompt": 6017,
+        "ratio": null,
+        "reward": 0,
+        "rules": [],
+        "seconds": 22.486,
+        "status": "fail",
+        "turns": [
+          {
+            "at_bound": false,
+            "candidate": "sha256:f1334d916e186bb075116e2e2f898e9ee9b06bae9c33b91fc16c691be9783c49",
+            "digest": "sha256:739223a8e12bd7baf21c05475b439db10f0cca213ecb9b8fb1dfec20fb136f39",
+            "issue": "wrong width in group 0",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:17765d8d72bbb4f78254584a9b031899bfdfb320044e7fdd3ab337bfaabf6205",
+            "digest": "sha256:da98e8acca03229c8d3f249edb5d658df9d9bd4a7a62af5597cc374146ed807e",
+            "issue": "wrong width in group 0",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "issue": "Expecting value: line 1 column 3174 (char 3173)",
+            "status": "protocol"
+          }
+        ],
+        "value": null
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:5c459a767ab0b30c4b42b990896cdcc728f359966ce8d3201e9414f1f6a490d4",
+        "digest": "sha256:68d15314960dec8705307cbe8d3c1fc206ac7dcee052ba9bdef4b66b51f76a98",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 774075
+      },
+      "group": "dev",
+      "kind": "reserve",
+      "novel": true,
+      "page": "P20",
+      "program": {
+        "at_bound": false,
+        "candidate": "sha256:20d23100697f315a6d4ee193ec91d01d450e857c3c4c543e9d91935dfabf2408",
+        "cut": 1,
+        "digest": "sha256:4c913377f6b116d666458a50d936dda465081cde6acf406aaa7b9f1f3a40c4cb",
+        "issue": null,
+        "output": 4268,
+        "prompt": 4404,
+        "ratio": null,
+        "reward": 0,
+        "rules": [
+          "rack_balance"
+        ],
+        "seconds": 17.985,
+        "status": "fail",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 1",
+            "status": "protocol"
+          },
+          {
+            "issue": "SyntaxError at line 2",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:20d23100697f315a6d4ee193ec91d01d450e857c3c4c543e9d91935dfabf2408",
+            "digest": "sha256:4c913377f6b116d666458a50d936dda465081cde6acf406aaa7b9f1f3a40c4cb",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "rack_balance"
+            ],
+            "status": "fail",
+            "value": null
+          }
+        ],
+        "value": null
+      }
+    },
+    "daa161aa7546d8c06f8a4-reserve": {
+      "bound": 433334,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:b1dab79fdf630c3e1c9251b6f5b9e4f962a49493b82a3773e9d43e91f1e2c09a",
+        "digest": "sha256:a312c1c8a56241f17ede4e4f31257cd4cc748e0f1d69a46602564455ce67f48d",
+        "issue": null,
+        "ratio": 0.80829006,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 536112
+      },
+      "contract": "sha256:7596ed8a95fc8e08dc74bb41e522bae995cffccbaf6e913cc7b8d105691d2cc5",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:9885cfe117cc53a5ce47377565c4c467817053746deaec1c78fa4640fc95f451",
+        "cut": 0,
+        "digest": "sha256:2008f52b72f78153ca8aa383820e9e161ba3ef99e78c738e10614a8f2e2623e8",
+        "issue": "one list per decision group",
+        "output": 2458,
+        "prompt": 9026,
+        "ratio": null,
+        "reward": 0,
+        "rules": [],
+        "seconds": 5.47,
+        "status": "fail",
+        "turns": [
+          {
+            "at_bound": false,
+            "candidate": "sha256:a5f4a9d9397e347ba9cb32357853ac42e5feadc223a8e7e6174bc1c1ffc578e8",
+            "digest": "sha256:b13ed4f7034ff8729ea68785dd43bce76e1c01b5a7e2b99466a3564dcb11db36",
+            "issue": "wrong width in group 0",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:02bd9f5731e96ea775d648f6e8db740e1910c01d35353ba9879b587f1c650882",
+            "digest": "sha256:41bb8ab7f18ceb05033e99095fb3c5fa382a4ff023ee191403e79b2fffad9539",
+            "issue": "one list per decision group",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:9885cfe117cc53a5ce47377565c4c467817053746deaec1c78fa4640fc95f451",
+            "digest": "sha256:2008f52b72f78153ca8aa383820e9e161ba3ef99e78c738e10614a8f2e2623e8",
+            "issue": "one list per decision group",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          }
+        ],
+        "value": null
+      },
+      "expert": {
+        "at_bound": false,
+        "candidate": "sha256:46f304364620d2998adf880067c30db7025567d6be7836742c9e41252828a9a1",
+        "digest": "sha256:08809138156e082e3af7ffc840e81b8a9f06614da4eb5cecba2e37a1db1f91e6",
+        "issue": null,
+        "ratio": 0.91764696,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 472223
+      },
+      "group": "reserve",
+      "kind": "reserve",
+      "novel": true,
+      "page": "P21",
+      "program": {
+        "at_bound": false,
+        "cut": 1,
+        "output": 4057,
+        "prompt": 7368,
+        "ratio": null,
+        "reward": 0,
+        "seconds": 18.674,
+        "status": "no_action",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 2",
+            "status": "protocol"
+          },
+          {
+            "issue": "SyntaxError at line 8",
+            "status": "protocol"
+          },
+          {
+            "issue": "SyntaxError at line 1",
+            "status": "protocol"
+          }
+        ],
+        "value": null
+      }
+    },
+    "dac831db2ff5618ee1a08-recovery": {
+      "bound": 5593500,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:eaee5e7997c7070ecf16890f727f91e8bfdde8a2db3751eaacad9a71e27ad4cd",
+        "issue": null,
+        "ratio": 0.10019884,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:ef1fc32f61fd67db4829c78ec96248d1bf7a8ae29b9ef4bc2ff24a78d7e4072b",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:d8e4b51e03be89eac7c4f57bd767f59fb30263f4f79ba750dc31575f2357ce93",
+        "cut": 0,
+        "digest": "sha256:dae9d52c8a6339bf324cc5921cd2ef3017ee51655239b17886bd5983f5eb5c5a",
+        "issue": null,
+        "output": 864,
+        "prompt": 2906,
+        "ratio": 0.35714286,
+        "reward": 1,
+        "rules": [],
+        "seconds": 3.679,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+            "digest": "sha256:1dc5fed0a9c3a11f7c4526f2be6d4bffe6d25f35a3b87612690269de8f29f374",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "annual_transfer"
+            ],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:d8e4b51e03be89eac7c4f57bd767f59fb30263f4f79ba750dc31575f2357ce93",
+            "digest": "sha256:dae9d52c8a6339bf324cc5921cd2ef3017ee51655239b17886bd5983f5eb5c5a",
+            "issue": null,
+            "ratio": 0.35714286,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 15661800
+          }
+        ],
+        "value": 15661800
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:1f0a6df770694571cc1e6f8fd4dc5118a84f8739ec16b941e54f9ecf0d462eff",
+        "digest": "sha256:519e3a33214eb5f8340af651acefa2b48c33d7abb008b71dc00ec84050f7c071",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 5593500
+      },
+      "group": "dev",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P04",
+      "program": {
+        "at_bound": true,
+        "candidate": "sha256:1f0a6df770694571cc1e6f8fd4dc5118a84f8739ec16b941e54f9ecf0d462eff",
+        "cut": 0,
+        "digest": "sha256:519e3a33214eb5f8340af651acefa2b48c33d7abb008b71dc00ec84050f7c071",
+        "issue": null,
+        "output": 2669,
+        "prompt": 2722,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 11.21,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 135",
+            "status": "protocol"
+          },
+          {
+            "issue": "SyntaxError at line 1",
+            "status": "protocol"
+          },
+          {
+            "at_bound": true,
+            "candidate": "sha256:1f0a6df770694571cc1e6f8fd4dc5118a84f8739ec16b941e54f9ecf0d462eff",
+            "digest": "sha256:519e3a33214eb5f8340af651acefa2b48c33d7abb008b71dc00ec84050f7c071",
+            "issue": null,
+            "ratio": 1.0,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 5593500
+          }
+        ],
+        "value": 5593500
+      },
+      "uniform": {
+        "median_ratio": 0.19522649,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1046
+      }
+    },
+    "db3d33cb51c5df604f777-recovery": {
+      "bound": 3356100,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:c299e7f5d96741c595cf380f8dcd57b987b4ca0e1ef66e420413c39fc360cb79",
+        "issue": null,
+        "ratio": 0.0601193,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:3a97d5f7de9d392f1b63c546d1e468196b57603c52c00469fb63387d6ae3a4f2",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:1df91ca8ed763b1e0f970bdfb4d796db433f75e5b9e67d9397a21d4b47e2452c",
+        "cut": 0,
+        "digest": "sha256:822c75e54c14443acc335f79433ef936414bdaed5ae365a4acf7a3b0617a5897",
+        "issue": null,
+        "output": 417,
+        "prompt": 2966,
+        "ratio": 0.42857143,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.538,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+            "digest": "sha256:d464dace498c34daa3ccd7d4b08d751273106b7542c792a7e3463440efb2547c",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "annual_transfer"
+            ],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:1df91ca8ed763b1e0f970bdfb4d796db433f75e5b9e67d9397a21d4b47e2452c",
+            "digest": "sha256:822c75e54c14443acc335f79433ef936414bdaed5ae365a4acf7a3b0617a5897",
+            "issue": null,
+            "ratio": 0.42857143,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 7830900
+          }
+        ],
+        "value": 7830900
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:4213096da3279133ff4af63a769d3e890f57f393f6df0b2ee14b8907f963d8e8",
+        "digest": "sha256:339ce3fea638b43a28e078d412c63bcad81533b12f95f23aa4d3dcbd388ad0b0",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 3356100
+      },
+      "group": "dev",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P08",
+      "program": {
+        "at_bound": true,
+        "candidate": "sha256:4213096da3279133ff4af63a769d3e890f57f393f6df0b2ee14b8907f963d8e8",
+        "cut": 0,
+        "digest": "sha256:339ce3fea638b43a28e078d412c63bcad81533b12f95f23aa4d3dcbd388ad0b0",
+        "issue": null,
+        "output": 1033,
+        "prompt": 881,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 4.464,
+        "status": "pass",
+        "turns": [
+          {
+            "at_bound": true,
+            "candidate": "sha256:4213096da3279133ff4af63a769d3e890f57f393f6df0b2ee14b8907f963d8e8",
+            "digest": "sha256:339ce3fea638b43a28e078d412c63bcad81533b12f95f23aa4d3dcbd388ad0b0",
+            "issue": null,
+            "ratio": 1.0,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 3356100
+          }
+        ],
+        "value": 3356100
+      },
+      "uniform": {
+        "median_ratio": 0.1191044,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1073
+      }
+    },
+    "db9163bed29d19d3a71f5-recovery": {
+      "bound": 8456700,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:51bcc0220159a8bbb0b081034fa90fc6631d61b9482a82beddd23f5de7b6f73c",
+        "issue": null,
+        "ratio": 0.15148861,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:57343b6d069620f4080b759e624b891bb045a89d0691a63b696c19935177cc5b",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:2e49d5a66b3e05f725df81f3fbfa8aa25211203e4595e6f1ec7bea8478687af4",
+        "cut": 0,
+        "digest": "sha256:c6d42f843916bea27bccb81c16d5f8bddc64b33eaa33eb84d2ce807e8a35007e",
+        "issue": null,
+        "output": 520,
+        "prompt": 1828,
+        "ratio": 0.34360906,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.572,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:2e49d5a66b3e05f725df81f3fbfa8aa25211203e4595e6f1ec7bea8478687af4",
+            "digest": "sha256:c6d42f843916bea27bccb81c16d5f8bddc64b33eaa33eb84d2ce807e8a35007e",
+            "issue": null,
+            "ratio": 0.34360906,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 24611400
+          }
+        ],
+        "value": 24611400
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:78ab7d7beaebb17566a33461296bb94d6fac1d55de38a32680b336a012f77049",
+        "digest": "sha256:810da8df7d90e61879621d02fd75a0df7d48609d00bfade8497ad080c5bd1a97",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 8456700
+      },
+      "group": "reserve",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P06",
+      "program": {
+        "at_bound": true,
+        "candidate": "sha256:78ab7d7beaebb17566a33461296bb94d6fac1d55de38a32680b336a012f77049",
+        "cut": 0,
+        "digest": "sha256:810da8df7d90e61879621d02fd75a0df7d48609d00bfade8497ad080c5bd1a97",
+        "issue": null,
+        "output": 844,
+        "prompt": 880,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 3.869,
+        "status": "pass",
+        "turns": [
+          {
+            "at_bound": true,
+            "candidate": "sha256:78ab7d7beaebb17566a33461296bb94d6fac1d55de38a32680b336a012f77049",
+            "digest": "sha256:810da8df7d90e61879621d02fd75a0df7d48609d00bfade8497ad080c5bd1a97",
+            "issue": null,
+            "ratio": 1.0,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 8456700
+          }
+        ],
+        "value": 8456700
+      },
+      "uniform": {
+        "median_ratio": 0.2873555,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 999
+      }
+    },
+    "dc09fa83debb548356f9a-recovery": {
+      "bound": 5100600,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:b6258dbb86fa40b677feabeaaef4a61dc648f5d57031d56720eb809ee1ac15d2",
+        "issue": null,
+        "ratio": 0.0913693,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:754150c522c1fb150dee1d503c5000e723c2236ad9df9ab9e624ea608ded1ac6",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:9db4c93862db40e5c37f91387a18460a327637a7024d0d6d85a9f48c6f449aa5",
+        "cut": 0,
+        "digest": "sha256:973150d71dae8e679e697c08f2e25363254a80c74da50338fef1fc4b55f460e4",
+        "issue": null,
+        "output": 38,
+        "prompt": 2926,
+        "ratio": 0.14248123,
+        "reward": 1,
+        "rules": [],
+        "seconds": 0.828,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+            "digest": "sha256:2191af684d4038882cb9f042f6732731c59b1a09202929b21459c78c8320f394",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "annual_transfer"
+            ],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:9db4c93862db40e5c37f91387a18460a327637a7024d0d6d85a9f48c6f449aa5",
+            "digest": "sha256:973150d71dae8e679e697c08f2e25363254a80c74da50338fef1fc4b55f460e4",
+            "issue": null,
+            "ratio": 0.14248123,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 35798400
+          }
+        ],
+        "value": 35798400
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:3a2c7121c04ed68190ac4e8af337571814d6ef4f5d4b42f597d149a3e86b7bfe",
+        "digest": "sha256:5046fa92faa22b9cc70e0b1d7f08de6705f499c37781b07f200ded8444727d4a",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 5100600
+      },
+      "group": "reserve",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P05",
+      "program": {
+        "at_bound": false,
+        "candidate": "sha256:12337a422e401aa04e3d2e11db0e58d510e49916004b637af39a1b9e547aff61",
+        "cut": 0,
+        "digest": "sha256:b49d947917f590129747f5937393de96ad0126a75d0206fcc518407b195d4f21",
+        "issue": null,
+        "output": 1468,
+        "prompt": 2898,
+        "ratio": null,
+        "reward": 0,
+        "rules": [
+          "single_module_loss"
+        ],
+        "seconds": 6.683,
+        "status": "fail",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 3",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:12337a422e401aa04e3d2e11db0e58d510e49916004b637af39a1b9e547aff61",
+            "digest": "sha256:b49d947917f590129747f5937393de96ad0126a75d0206fcc518407b195d4f21",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "single_module_loss"
+            ],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "issue": "Expected function design(record)",
+            "status": "protocol"
+          }
+        ],
+        "value": null
+      },
+      "uniform": {
+        "median_ratio": 0.17914868,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1056
+      }
+    },
+    "dcb80d37a2bbe8c21ff0e-recovery": {
+      "bound": 1877400,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:4e1f15d9248ab428c63230d888d0feb2cf606acf9031cb7a20a581ddccc99f92",
+        "issue": null,
+        "ratio": 0.0336307,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:3a6e7fe3dd7510d6255269d14a9f332cf41a987021b957a3fd6d722f98b3e713",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:79feb41586770d77c1ef3f43aa7e1b272493d4e4af22719a187c0b0c802d53b2",
+        "cut": 0,
+        "digest": "sha256:717705322b7bcc06b4eaac86911633489ab241731ea9404c374adb57bb1f50ef",
+        "issue": null,
+        "output": 602,
+        "prompt": 1806,
+        "ratio": 0.27969965,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.949,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:79feb41586770d77c1ef3f43aa7e1b272493d4e4af22719a187c0b0c802d53b2",
+            "digest": "sha256:717705322b7bcc06b4eaac86911633489ab241731ea9404c374adb57bb1f50ef",
+            "issue": null,
+            "ratio": 0.27969965,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 6712200
+          }
+        ],
+        "value": 6712200
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+        "digest": "sha256:bcfdc3adc2dcc36f00c1f95fd610bc1539afb51c7b7f1484aa803583f71e00b7",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 1877400
+      },
+      "group": "dev",
+      "kind": "recovery",
+      "novel": true,
+      "page": "P03",
+      "program": {
+        "at_bound": true,
+        "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+        "cut": 0,
+        "digest": "sha256:bcfdc3adc2dcc36f00c1f95fd610bc1539afb51c7b7f1484aa803583f71e00b7",
+        "issue": null,
+        "output": 2488,
+        "prompt": 1783,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "seconds": 11.642,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "SyntaxError at line 3",
+            "status": "protocol"
+          },
+          {
+            "at_bound": true,
+            "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+            "digest": "sha256:bcfdc3adc2dcc36f00c1f95fd610bc1539afb51c7b7f1484aa803583f71e00b7",
+            "issue": null,
+            "ratio": 1.0,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 1877400
+          }
+        ],
+        "value": 1877400
+      },
+      "uniform": {
+        "median_ratio": 0.06708154,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1084
+      }
+    },
+    "dddf52780ee93fff7344d-reserve": {
+      "bound": 933334,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:5e94d3230afeca928a8adca2e69547216e505dc42ea1e41cc8832c1a2cbbd5d8",
+        "digest": "sha256:16f43ee929bbc7b0caaae95fc98b6d660c73c0699a7fd914559f232177975461",
+        "issue": null,
+        "ratio": null,
+        "reward": 0,
+        "rules": [
+          "active_capacity",
+          "apparent_capacity"
+        ],
+        "status": "fail",
+        "value": null
+      },
+      "contract": "sha256:cfa53e397cd87b0abcb1786998036155210eb3fae15c401a7646665830a871a5",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:db1be9e2f403e20da643945f434321fedad6c2c35c2e3bd39f637afa73a72e9b",
+        "cut": 0,
+        "digest": "sha256:70c3a98c9e21fe659df48fce31ccccb0e479ecea83a837cf800fc36d5ed9a827",
+        "issue": "wrong width in group 0",
+        "output": 850,
+        "prompt": 6393,
+        "ratio": null,
+        "reward": 0,
+        "rules": [],
+        "seconds": 3.13,
+        "status": "fail",
+        "turns": [
+          {
+            "at_bound": false,
+            "candidate": "sha256:db1be9e2f403e20da643945f434321fedad6c2c35c2e3bd39f637afa73a72e9b",
+            "digest": "sha256:70c3a98c9e21fe659df48fce31ccccb0e479ecea83a837cf800fc36d5ed9a827",
+            "issue": "wrong width in group 0",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:f95d0d58501ea6b18a863dffcefb03121b37f757f61f7017ee4bb5e5d71aa985",
+            "digest": "sha256:80f085c71e356d38f995dd8cf1360d5d3adbb74ee69b2cc07322bc013918ab13",
+            "issue": "wrong width in group 0",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:db1be9e2f403e20da643945f434321fedad6c2c35c2e3bd39f637afa73a72e9b",
+            "digest": "sha256:70c3a98c9e21fe659df48fce31ccccb0e479ecea83a837cf800fc36d5ed9a827",
+            "issue": "wrong width in group 0",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          }
+        ],
+        "value": null
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:966dd90b2a571d204b4ffa381683f9c2bf07e27f513682451b177d1efec6844d",
+        "digest": "sha256:298f42add92f76eb946ddc9396c0450bf3ec845b6c9972775d5ddd68a56e7539",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 933334
+      },
+      "group": "dev",
+      "kind": "reserve",
+      "novel": true,
+      "page": "P17",
+      "program": {
+        "at_bound": false,
+        "candidate": "sha256:27f1979e9fa48cfd024901374057abe3e65d888e1bc6443a0698f15eccebcef9",
+        "cut": 0,
+        "digest": "sha256:3814107e5ed26968930a312778c278a1a75ac2d330d72ee43235b83936d646bc",
+        "issue": "invalid count in group 0",
+        "output": 2216,
+        "prompt": 8161,
+        "ratio": null,
+        "reward": 0,
+        "rules": [],
+        "seconds": 6.645,
+        "status": "fail",
+        "turns": [
+          {
+            "at_bound": false,
+            "candidate": "sha256:27f1979e9fa48cfd024901374057abe3e65d888e1bc6443a0698f15eccebcef9",
+            "digest": "sha256:3814107e5ed26968930a312778c278a1a75ac2d330d72ee43235b83936d646bc",
+            "issue": "invalid count in group 0",
+            "ratio": null,
+            "reward": 0,
+            "rules": [],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "issue": "Expected function design(record)",
+            "status": "protocol"
+          },
+          {
+            "issue": "Expected function design(record)",
+            "status": "protocol"
+          }
+        ],
+        "value": null
+      }
+    },
+    "df48e8e3e31e5be4879ec-recovery": {
+      "bound": 1877400,
+      "constant": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "digest": "sha256:f4cfebc54386960743de35ac032181f0542db8e112f65878a07841640c7da6d1",
+        "issue": null,
+        "ratio": 0.0336307,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 55824000
+      },
+      "contract": "sha256:989d794892941baad76b35585390585f086a18a63b55ac183a22f5031e172868",
+      "direct": {
+        "at_bound": false,
+        "candidate": "sha256:45dea16022bf7286e6ceedb8864aa546272cc7bbca7634aea1a61ff5617bb9f8",
+        "cut": 0,
+        "digest": "sha256:f3f5b84753a53a2beb62db8b8c7c1bed396f944d2c65d5d8f1010b896eb1ba0a",
+        "issue": null,
+        "output": 467,
+        "prompt": 2942,
+        "ratio": 0.09871752,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.034,
+        "status": "pass",
+        "turns": [
+          {
+            "issue": "Expecting value: line 1 column 1 (char 0)",
+            "status": "protocol"
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:14f3ea29de9f07519e0e83e051bec207fe98284f865a388e9494cad23ccba892",
+            "digest": "sha256:b6604aea92199e8b64ffbdd4b06d4fb0e1547a2db6da12a6dba33c73783909f3",
+            "issue": null,
+            "ratio": null,
+            "reward": 0,
+            "rules": [
+              "annual_transfer"
+            ],
+            "status": "fail",
+            "value": null
+          },
+          {
+            "at_bound": false,
+            "candidate": "sha256:45dea16022bf7286e6ceedb8864aa546272cc7bbca7634aea1a61ff5617bb9f8",
+            "digest": "sha256:f3f5b84753a53a2beb62db8b8c7c1bed396f944d2c65d5d8f1010b896eb1ba0a",
+            "issue": null,
+            "ratio": 0.09871752,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 19017900
+          }
+        ],
+        "value": 19017900
+      },
+      "expert": {
+        "at_bound": true,
+        "candidate": "sha256:9a67498609c9492cce4f792de889b5c915ad06b30312f348a6ddcc4129e29edc",
+        "digest": "sha256:3a5e4531452e8496dce5b37750b24a670597fe0e1c6f1ec33e34c998845dbf73",
+        "issue": null,
+        "ratio": 1.0,
+        "reward": 1,
+        "rules": [],
+        "status": "pass",
+        "value": 1877400
+      },
+      "group": "reserve",
+      "kind": "recovery",
+      "novel": false,
+      "page": "P01",
+      "program": {
+        "at_bound": false,
+        "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+        "cut": 0,
+        "digest": "sha256:f4cfebc54386960743de35ac032181f0542db8e112f65878a07841640c7da6d1",
+        "issue": null,
+        "output": 451,
+        "prompt": 875,
+        "ratio": 0.0336307,
+        "reward": 1,
+        "rules": [],
+        "seconds": 2.593,
+        "status": "pass",
+        "turns": [
+          {
+            "at_bound": false,
+            "candidate": "sha256:0fa7079e0373088a993cdb32525365b3cb465eb144dc492049d38335b7e7c3c1",
+            "digest": "sha256:f4cfebc54386960743de35ac032181f0542db8e112f65878a07841640c7da6d1",
+            "issue": null,
+            "ratio": 0.0336307,
+            "reward": 1,
+            "rules": [],
+            "status": "pass",
+            "value": 55824000
+          }
+        ],
+        "value": 55824000
+      },
+      "uniform": {
+        "median_ratio": 0.06708154,
+        "optimal": 1,
+        "space": 1089,
+        "valid": 1084
+      }
+    }
+  },
+  "runs": {
+    "dev": {
+      "direct": "sha256:533b25e897d86caeb48c5d2b47d613fc0c79229acb6312fb9e9df51610661e79",
+      "program": "sha256:831790ee87bf03cd38bde3452120333ea9adcd6b29bb641fa582952454b312da"
+    },
+    "reserve": {
+      "direct": "sha256:df80cdaf6ee403cf36cc1b3843408fde4994354744efa5f84757f0a4aa564dcb",
+      "program": "sha256:2e644a71c14cf627ec6a58cfa48fd350c3f5c21f033814bbc82bd3f0090ddd74"
+    }
+  },
+  "tool": "sha256:972da74114e62a4bda7c88617c5d0753a5aac232b58e70b9db3645cdac9d04a4",
+  "version": "texsys.declarations.policies/1"
+}

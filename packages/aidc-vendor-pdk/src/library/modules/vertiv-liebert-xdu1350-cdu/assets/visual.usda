@@ -1,0 +1,252 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./vertiv-liebert-xdu1350-cdu_Properties.usda@,
+        @./vertiv-liebert-xdu1350-cdu_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:7a4520b1867b1aadaadf9e3a480268e9b7fdb126c46c2f1fde78b9329f6f8916"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "fws_return"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.38, 0.96, 2.069)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fws_supply"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.2, 0.96, 2.069)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_a"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.24, 0.3, 2.069)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_b"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.66, 0.3, 2.069)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "tcs_return"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.74, 0.96, 2.069)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "tcs_supply"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.56, 0.96, 2.069)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cube "Enclosure"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.9, 1.213, 1.929)
+                    double3 xformOp:translate = (0.45, 0.6365000000000001, 0.9645)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "FrontDisplayPanel"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.76, 0.03, 0.24)
+                    double3 xformOp:translate = (0.45, 0.015, 1.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "TopPipingPlenum"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.78, 0.44, 0.14)
+                    double3 xformOp:translate = (0.45, 0.88, 1.999)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cube "Enclosure"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.9, 1.213, 1.929)
+                    double3 xformOp:translate = (0.45, 0.6365000000000001, 0.9645)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "FrontDisplayPanel"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.76, 0.03, 0.24)
+                    double3 xformOp:translate = (0.45, 0.015, 1.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "TopPipingPlenum"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.78, 0.44, 0.14)
+                    double3 xformOp:translate = (0.45, 0.88, 1.999)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cube "Enclosure"
+                {
+                    color3f[] primvars:displayColor = [(0.17279999, 0.2376, 0.3132)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.9, 1.213, 1.929)
+                    double3 xformOp:translate = (0.45, 0.6365000000000001, 0.9645)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "FrontDisplayPanel"
+                {
+                    color3f[] primvars:displayColor = [(0.9936, 0.4752, 0.1512)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.76, 0.03, 0.24)
+                    double3 xformOp:translate = (0.45, 0.015, 1.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "TopPipingPlenum"
+                {
+                    color3f[] primvars:displayColor = [(0.19440001, 0.6696, 0.91800004)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.78, 0.44, 0.14)
+                    double3 xformOp:translate = (0.45, 0.88, 1.999)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cube "Enclosure"
+                {
+                    color3f[] primvars:displayColor = [(0.16, 0.22, 0.29)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.9, 1.213, 1.929)
+                    double3 xformOp:translate = (0.45, 0.6365000000000001, 0.9645)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "FrontDisplayPanel"
+                {
+                    color3f[] primvars:displayColor = [(0.92, 0.44, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.76, 0.03, 0.24)
+                    double3 xformOp:translate = (0.45, 0.015, 1.72)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "TopPipingPlenum"
+                {
+                    color3f[] primvars:displayColor = [(0.18, 0.62, 0.85)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.78, 0.44, 0.14)
+                    double3 xformOp:translate = (0.45, 0.88, 1.999)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+    }
+}
+

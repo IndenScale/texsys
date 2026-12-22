@@ -1,0 +1,93 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:1d78da62ad8747ef4b3267c4ccefaa377596010235a8e1d9633369daf8fe7e35"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "air_in"
+        {
+            custom string aif:connectionType = "room-air"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (1, 0, 0)
+            custom string texsys:portName = "air_in"
+            double3 xformOp:translate = (5.67, 1.1525, 1.4)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom string aif:connectionType = "room-air"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (-1, 0, 0)
+            custom string texsys:portName = "air_out"
+            double3 xformOp:translate = (0, 1.1525, 1.56)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "exhaust_out"
+        {
+            custom string aif:connectionType = "flue-gas"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "exhaust_out"
+            double3 xformOp:translate = (2.55, 1.1525, 2.708)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fuel_return"
+        {
+            custom string aif:connectionType = "diesel-fuel"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "fuel_return"
+            double3 xformOp:translate = (2.75, 0, 0.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fuel_supply"
+        {
+            custom string aif:connectionType = "diesel-fuel"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, -1, 0)
+            custom string texsys:portName = "fuel_supply"
+            double3 xformOp:translate = (2.4, 0, 0.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_out"
+        {
+            custom string aif:connectionType = "mv-power"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "power_out"
+            double3 xformOp:translate = (4.85, 1.1525, 1.97)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "start_cmd"
+        {
+            custom string aif:connectionType = "control-signal"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 1, 0)
+            custom string texsys:portName = "start_cmd"
+            double3 xformOp:translate = (4.45, 2.305, 1.35)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

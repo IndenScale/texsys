@@ -18,7 +18,8 @@ def evaluate_cooling_equipment(root, source, unit, floor, building, branches, ou
   if catalog.diagnostics:
     raise ValueError("Cooling equipment requires a valid locked SDL catalog.")
   package = catalog.packages["hvac-equipment"]
-  library = read_room_modules(package.root, package.root / inspect_project(package.root).source)
+  selected = {p["entry"].removeprefix("@hvac-equipment/") for p in unit["equipment_layout"].values()}
+  library = read_room_modules(package.root, package.root / inspect_project(package.root).source, selected=selected)
   equipment = unit["equipment_layout"]
   if equipment.keys() != (unit["cdus"].keys() | set(unit["air_units"])):
     raise ValueError("Every room CDU and precision air unit needs a module placement.")

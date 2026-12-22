@@ -1,0 +1,37 @@
+{
+  "dependencies": {
+    "methods": {
+      "tools/environment_factory/annual/annual_rows.py": "sha256:e5b01c7cf6f65198b6ee69a24d2a1a1a3e8d949a7307a110957915e2679d670f",
+      "tools/environment_factory/annual/service_study.py": "sha256:588b3d750a0158d0dd9a545e4afda469e21e9e739fae5b105d8f52f00bf70e1a",
+      "tools/environment_factory/annual/thermal_record.py": "sha256:0efedaad163e1662bc5e9608009a4a874204bcaf168799602e4f985366356c46",
+      "tools/environment_factory/finite/choices.py": "sha256:999bc75b467c724b15909eaa5f1d837cd4e7a440877dde9853804f10475d2635",
+      "tools/environment_factory/finite/contract_cases.py": "sha256:053e01fcbb096dcdcbbe8db990a8442cdf3e9f7381abef32c1c1aa73f6956a3e",
+      "tools/environment_factory/time_series/pyproject.toml": "sha256:5ecc07fb6e69a16b8bcb9f05d427ee6dd4ecf51f0db205a558f5fa84c4317fb9",
+      "tools/environment_factory/time_series/series_paths.py": "sha256:4181cf132e2c165b92f38780995c35240dd77a5da18afc114a751a4be246528f",
+      "tools/environment_factory/time_series/tabular.py": "sha256:4d1d4d7e3bb2fa587cd2b63241b0a2b320201c1dc7c6b207107bcb611586d87d",
+      "tools/environment_factory/time_series/uv.lock": "sha256:03b3aaa1c4cb1c506dfb9a81cec79a36ab9890fa1f6766703aaf8f61fedebab4"
+    },
+    "phase": "dev",
+    "pins": {
+      "device": "sha256:c84880074878f7b93f8389e792abc0f16acf5e8bbc84b2c649c40ae6480be7b9",
+      "enrollment": "sha256:927a341c369d42cb519eed084b7ce8dbebab16e92d4d589c78721162a163e7cf",
+      "properties": "sha256:fc4b08cd5d1c689e68248743d009b423d3ac65594eb318f3d2f9059a01820b23",
+      "source": "sha256:a619ac9e74944dff6249c1a3398f2f6382fae093c001914f777cd8a257948042"
+    }
+  },
+  "modules": {
+    "tools/environment_factory/annual/annual_heat.py": "sha256:ac031eec404bb159856e2efdd85599494b9f122743680a3754978de1a6c0ce38",
+    "tools/environment_factory/annual/heat_bound.py": "sha256:7107b4c916cea9f6f6d615c46f33188127f6b5547d1814ab30c7d9813d3d0a55",
+    "tools/environment_factory/annual/heat_limit.py": "sha256:7ef1de35d0eb649e73276021afd7b62e45cc186db295cb711bb1c726603bc17f",
+    "tools/environment_factory/delivery/batches.py": "sha256:e2a03048df1c2cf22f66c85df08aaac7750bad14a53d0ee2cf0920928489c1d8",
+    "tools/environment_factory/delivery/delivery.py": "sha256:a3d91dd9ba41b095ed20e1a9cb3266af37febc5cd9400015bf157cf578de9fad",
+    "tools/environment_factory/delivery/qualified.py": "sha256:8e2ead8d593c51d97d5b063fa6970097f91a6d7ea111020406ce64677a867a06"
+  },
+  "scope": {
+    "family": "heat_service",
+    "project": "heatreuse",
+    "title": "Two-temperature heat recovery from annual operating records",
+    "version": "28.0.0"
+  },
+  "version": "texsys.design.batch/1"
+}

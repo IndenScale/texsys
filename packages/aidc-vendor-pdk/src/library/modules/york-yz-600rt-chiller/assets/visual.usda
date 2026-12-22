@@ -1,0 +1,245 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./york-yz-600rt-chiller_Properties.usda@,
+        @./york-yz-600rt-chiller_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:8e627123dd686b4091fbe0c693b815e250e363bcce00d4104f90ac69865c9951"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "chw_in"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.52, 0.45)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "chw_out"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.52, 0.92)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "cw_in"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 1.54, 0.45)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "cw_out"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 1.54, 0.92)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_in"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (2.6, 1.025, 2.55)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cube "EvaporatorShell"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (3.9, 0.92, 1.05)
+                    double3 xformOp:translate = (1.95, 0.52, 0.62)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserShell"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (3.9, 0.92, 1.05)
+                    double3 xformOp:translate = (1.95, 1.54, 0.62)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "MagLevCompressorAndVsd"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (2.1, 1.65, 1.35)
+                    double3 xformOp:translate = (1.95, 1.025, 1.875)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cube "EvaporatorShell"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (3.9, 0.92, 1.05)
+                    double3 xformOp:translate = (1.95, 0.52, 0.62)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserShell"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (3.9, 0.92, 1.05)
+                    double3 xformOp:translate = (1.95, 1.54, 0.62)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "MagLevCompressorAndVsd"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (2.1, 1.65, 1.35)
+                    double3 xformOp:translate = (1.95, 1.025, 1.875)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cube "EvaporatorShell"
+                {
+                    color3f[] primvars:displayColor = [(0.1512, 0.38880002, 0.6264)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (3.9, 0.92, 1.05)
+                    double3 xformOp:translate = (1.95, 0.52, 0.62)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserShell"
+                {
+                    color3f[] primvars:displayColor = [(0.2052, 0.486, 0.7128)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (3.9, 0.92, 1.05)
+                    double3 xformOp:translate = (1.95, 1.54, 0.62)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "MagLevCompressorAndVsd"
+                {
+                    color3f[] primvars:displayColor = [(0.1296, 0.216, 0.324)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (2.1, 1.65, 1.35)
+                    double3 xformOp:translate = (1.95, 1.025, 1.875)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cube "EvaporatorShell"
+                {
+                    color3f[] primvars:displayColor = [(0.14, 0.36, 0.58)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (3.9, 0.92, 1.05)
+                    double3 xformOp:translate = (1.95, 0.52, 0.62)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "CondenserShell"
+                {
+                    color3f[] primvars:displayColor = [(0.19, 0.45, 0.66)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (3.9, 0.92, 1.05)
+                    double3 xformOp:translate = (1.95, 1.54, 0.62)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "MagLevCompressorAndVsd"
+                {
+                    color3f[] primvars:displayColor = [(0.12, 0.2, 0.3)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (2.1, 1.65, 1.35)
+                    double3 xformOp:translate = (1.95, 1.025, 1.875)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+    }
+}
+

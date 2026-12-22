@@ -32,6 +32,7 @@ from .cosim import (
   WATER_RHO_KG_M3,
   default_slow_loop_scenarios,
   load_official_pdk_liberties,
+  pump_basis_issue,
   run_slow_loop_matrix,
 )
 from .pnr import (
@@ -232,6 +233,67 @@ def _is_finite_number(val: Any) -> bool:
   return not isinstance(val, bool) and isinstance(val, (int, float)) and math.isfinite(float(val))
 
 
+def evaluate_floor_patch(data: dict[str, Any]) -> dict[str, Any]:
+  """Uniform floor loading under one specified load-spreading assumption. No wheel or punching check."""
+  rule = "DRC-FLOOR-LOAD"
+  target = data.get("id") or "floor"
+  report = {"status": "indeterminate", "violations": [], "unresolved": [], "target": target}
+  for field in ("mass_kg", "area_m2", "background_kpa", "limit_kpa"):
+    x = data.get(field)
+    if not _is_finite_number(x) or (x < 0 if field == "background_kpa" else x <= 0):
+      report["unresolved"].append({"rule": rule, "target": target, "reason": "missing-or-invalid-floor-basis",
+                                   "message": f"{target}: missing or invalid {field}."})
+  if report["unresolved"]:
+    return report
+  weight = data["mass_kg"] * 9.80665 / 1000
+  pressure = weight / data["area_m2"] + data["background_kpa"]
+  margin = data["limit_kpa"] - pressure
+  available = data["limit_kpa"] - data["background_kpa"]
+  report.update(status="pass" if margin >= 0 else "fail", weight_kn=weight, pressure_kpa=pressure,
+                margin_kpa=margin, required_area_m2=weight / available if available > 0 else None,
+                input_digest=canonical_digest(data))
+  if margin < 0:
+    report["violations"].append({"rule": rule, "domain": "structural", "target": target,
+                                 "message": f"{target}: distributed pressure {pressure:.9g} kPa exceeds {data['limit_kpa']} kPa."})
+  return report
+
+
+def row_floor_trial(design, assembly, roots):
+  """Screen a full-envelope, no-background trial. The actual slab and load path remain unresolved."""
+  from texsys.geometry import native_geometry_issues
+  from texsys.locked_assets import locked_module
+  from texsys.pdk import load_pdk_module
+  from texsys.status import combine_statuses
+
+  report = {"status": "indeterminate", "patches": {}, "missing_evidence": [
+    "slab-load-combination-and-capacity", "operating-rack-mass-and-centre-of-gravity",
+    "bearing-areas-and-load-spread", "wheel-loads-and-punching-resistance",
+  ]}
+  if issues := native_geometry_issues(design, ("placements",)):
+    return {**report, "status": combine_statuses(i["status"] for i in issues), "issues": issues,
+            "design_digest": canonical_digest(design), "reason": "untrusted-floor-geometry"}
+  places = {p["id"]: p for p in design["placements"]}
+  inventory = [("rack", r.get("placement_id")) for r in design["racks"]] + [("cdu", assembly["cdu_placement_id"])]
+  if (len(places) != len(design["placements"]) or len({p for _, p in inventory}) != len(inventory)
+      or any(places.get(p, {}).get("category") != role for role, p in inventory)):
+    return {**report, "reason": "unbound-floor-load"}
+  for role, pid in inventory:
+    ref = design["pdk_refs"][role]
+    module = load_pdk_module(locked_module(roots, ref))
+    spec = module.specification
+    field = "operating_mass_kg" if role == "cdu" else "mass_kg"
+    box = spec.get("envelope_m")
+    area = (box[0] * box[1] if isinstance(box, list) and len(box) == 3
+            and all(_is_finite_number(x) and x > 0 for x in box) else None)
+    data = {"id": pid, "area_m2": area, "mass_kg": spec.get(field), "background_kpa": 0.,
+            "limit_kpa": design["site_conditions"].get("floor_load_kpa"), "mass_field": field,
+            "family": ref, "digests": module.digests, "origin_m": places[pid]["origin_m"]}
+    report["patches"][pid] = {"input": data, "result": evaluate_floor_patch(data)}
+  report["scope"] = "uniform envelope footprint only, site figure used for comparison, background omitted"
+  report["design_digest"] = canonical_digest(design)
+  return report
+
+
 def _parse_int_field(val: Any, name: str, *, minimum: int = 1) -> int:
   if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)):
     raise ValueError(f"{name} must be a finite integer, got {val!r}.")
@@ -288,11 +350,9 @@ def _resolve_liberties(
       return None, f"missing-pdk-liberty:{','.join(missing)}", "indeterminate"
     return liberties, None, "pass"
 
+  from texsys.project import ProjectError
+
   candidate_root = repo_root
-  if candidate_root is None:
-    guessed = Path(__file__).resolve().parents[4]
-    if (guessed / "packages" / "hvac-equipment").is_dir():
-      candidate_root = guessed
   if candidate_root is None:
     return None, "missing-pdk-liberty:repo_root_unavailable", "indeterminate"
 
@@ -301,7 +361,7 @@ def _resolve_liberties(
       candidate_root,
       overrides=dict(intent.pdk_overrides) if intent.pdk_overrides else None,
     )
-  except (FileNotFoundError, OSError, ValueError) as exc:
+  except (ProjectError, OSError, ValueError) as exc:
     return None, f"missing-pdk-liberty:{exc}", "indeterminate"
 
   missing = [
@@ -578,7 +638,11 @@ def _evaluate_fast_loop_core(
   # Distributed floor load
   total_mass_kg = total_rack_mass_kg + cdu_total * 950.0
   bay_area_m2 = max(1.0, row_len_m * (row_count * row_pitch_m))
-  floor_load_kpa = round((total_mass_kg * 9.80665 / 1000.0) / bay_area_m2 + 1.8, 3)
+  floor = evaluate_floor_patch({"id": "rack-bay", "area_m2": bay_area_m2, "mass_kg": total_mass_kg,
+                                "background_kpa": 1.8, "limit_kpa": intent.max_floor_load_kpa})
+  if floor["unresolved"]:
+    raise ValueError(floor["unresolved"][0]["message"])
+  floor_load_kpa = floor["pressure_kpa"]
 
   # 2. High-Speed Interconnect Timing & Copper->Optical Cliff
   copper_links = 0
@@ -660,20 +724,20 @@ def _evaluate_fast_loop_core(
     total_tcs_flow_kg_s = 0.0
     rack_coldplate_dp_kpa = 0.0
   elif "rack" in liberties:
-    rack_ev = liberties["rack"].evaluate({
-      "load_fraction": 1.0,
-      "tcs_supply_c": intent.tcs_supply_setpoint_c,
-    })
-    if rack_ev.status == "indeterminate":
-      return {
-        "candidate_id": candidate_id,
-        "status": "indeterminate",
-        "reason": f"rack-liberty:{rack_ev.reason}",
-      }
-    total_tcs_flow_kg_s = (
-      rack_ev.value("required_flow_lpm") * eff_liquid_racks / 60.0
-    ) * (WATER_RHO_KG_M3 / 1000.0)
-    rack_coldplate_dp_kpa = rack_ev.value("rack_dp_kpa")
+    groups = rack_groups or [{"rack_count": eff_liquid_racks, "rack_power_kw": intent.rack_power_kw,
+                              "liquid_cooling_fraction": eff_liq_frac}]
+    total_tcs_flow_kg_s = rack_coldplate_dp_kpa = 0.0
+    for group in groups:
+      if group["liquid_cooling_fraction"] <= 0:
+        continue
+      point = liberties["rack"].invert_increasing_output(
+        "load_fraction", "total_power_kw", group["rack_power_kw"], {"tcs_supply_c": intent.tcs_supply_setpoint_c},
+      )
+      if point["status"] == "indeterminate":
+        return {"candidate_id": candidate_id, "status": "indeterminate", "reason": f"rack-liberty:{point['reason']}"}
+      flow = point["outputs"]["required_flow_lpm"]["value"]
+      total_tcs_flow_kg_s += flow * group["rack_count"] / 60.0 * (WATER_RHO_KG_M3 / 1000.0)
+      rack_coldplate_dp_kpa = max(rack_coldplate_dp_kpa, point["outputs"]["rack_dp_kpa"]["value"])
   else:
     total_tcs_flow_kg_s = total_liquid_kw / (PG25_CP_KJ_KG_K * 10.0)
     rack_coldplate_dp_kpa = 68.0
@@ -685,7 +749,7 @@ def _evaluate_fast_loop_core(
   _, full_tcs_holdup_m3 = _darcy_pressure_drop_kpa(per_branch_flow_kg_s, tcs_header_len_m, tcs_header_dn_mm, 0)
 
   if cdu_running > 0:
-    cdu_load_frac = min(1.0, max(0.2, total_liquid_kw / (cdu_running * intent.cdu_rated_kw)))
+    cdu_load_frac = total_liquid_kw / (cdu_running * intent.cdu_rated_kw)
   else:
     cdu_load_frac = 0.2
   cdu_ev = liberties["cdu"].evaluate({"load_fraction": cdu_load_frac, "fws_supply_c": fws_supply_c})
@@ -695,6 +759,8 @@ def _evaluate_fast_loop_core(
       "status": "indeterminate",
       "reason": f"cdu-liberty:{cdu_ev.reason}",
     }
+  if cdu_running > 0 and (issue := pump_basis_issue(liberties["cdu"], cdu_ev)):
+    return {"candidate_id": candidate_id, "status": "indeterminate", "reason": issue, "point": cdu_ev.as_dict()}
   cdu_internal_dp_kpa = cdu_ev.value("internal_dp_kpa") if cdu_running > 0 else 0.0
   cdu_base_pump_kw = (cdu_ev.value("pump_power_kw") * cdu_running) if cdu_running > 0 else 0.0
   cdu_approach_k = cdu_ev.value("approach_k")
@@ -789,7 +855,7 @@ def _evaluate_fast_loop_core(
     drc_violations.append(f"hall-length:{hall_length_m}m>{intent.max_length_m}m")
   if hall_width_m > intent.max_width_m + 1e-6:
     drc_violations.append(f"hall-width:{hall_width_m}m>{intent.max_width_m}m")
-  if floor_load_kpa > intent.max_floor_load_kpa + 1e-6:
+  if floor["violations"]:
     drc_violations.append(f"floor-load:{floor_load_kpa}kPa>{intent.max_floor_load_kpa}kPa")
   if tcs_total_dp_kpa > intent.max_tcs_dp_kpa + 1e-6:
     drc_violations.append(f"tcs-dp:{tcs_total_dp_kpa}kPa>{intent.max_tcs_dp_kpa}kPa")
@@ -892,7 +958,8 @@ def _evaluate_fast_loop_core(
     "geometry": {
       "hall_length_m": hall_length_m,
       "hall_width_m": hall_width_m,
-      "floor_load_kpa": floor_load_kpa,
+      "floor_load_kpa": round(floor_load_kpa, 3),
+      "floor_screen": floor,
       "rack_count_placed": len(rack_coords),
       "obstacle_count": len(intent.obstacles),
       "obstacle_collisions": pnr_sol.obstacle_collision_count if pnr_sol is not None else 0,
@@ -1172,7 +1239,7 @@ def _relaxation_hint_for_margin(
     )
   if cid == "DRC-FLOOR-LOAD":
     return (
-      f"Floor load {obs} {unit} > {lim} {unit}: increase aisle_width_m or reduce cdu_redundancy overhead."
+      f"Floor load {obs} {unit} > {lim} {unit}: verify the tributary area, support reactions and slab rating."
     )
   if cid == "DRC-TCS-DP":
     return (
@@ -2222,10 +2289,32 @@ def write_dual_loop_deliverables(
 
 def get_synthesis_provider() -> Any:
   from texsys.providers import make_provider_namespace
+  from texsys_datacenter.cosim import (
+    AidcPlantConfig,
+    CduGreyBoxSpec,
+    DynamicScenario,
+    run_aidc_cosim_scenario,
+  )
+  from texsys_datacenter.pex import run_full_loop_pex
+  from texsys_datacenter.pnr import (
+    BeamAwareRouteRequest,
+    FirePartitionWall,
+    StructuralBeam,
+    route_beam_aware_3d,
+  )
 
   return make_provider_namespace(
     parse_synthesis_intent=parse_synthesis_intent,
     run_dual_loop_synthesis=run_dual_loop_synthesis,
     write_dual_loop_deliverables=write_dual_loop_deliverables,
     evaluate_candidate=evaluate_candidate,
+    run_full_loop_pex=run_full_loop_pex,
+    route_beam_aware_3d=route_beam_aware_3d,
+    BeamAwareRouteRequest=BeamAwareRouteRequest,
+    FirePartitionWall=FirePartitionWall,
+    StructuralBeam=StructuralBeam,
+    AidcPlantConfig=AidcPlantConfig,
+    CduGreyBoxSpec=CduGreyBoxSpec,
+    DynamicScenario=DynamicScenario,
+    run_aidc_cosim_scenario=run_aidc_cosim_scenario,
   )

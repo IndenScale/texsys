@@ -1,0 +1,47 @@
+{
+  "classes": {},
+  "format": "texsys.coldreserve.calibration/1",
+  "joins": {},
+  "phase": "second",
+  "pressure_pa": 300000,
+  "release": "sha256:eb4d179563666f77953d76e47702864d1d4c202becd5e5016b65396a0e6ebf5d",
+  "software": {
+    "dispatch_reference.py": "sha256:0735e3372a256dd5c0133de6505148dedff175626c8e6c976beaae37ef3a4793",
+    "plant_bound.py": "sha256:0902df20f14f6dc37cc5c89eaded0e408ad83fa9b3a0b9e0616a16dd10c09bc4",
+    "plant_limit.py": "sha256:e868cbfa4d7690725d73de5ec5ff79101fedd21e3eba460284603bbd037a3938",
+    "rated_slots.py": "sha256:b0cc1415ec94383f40b1d0417a11d34289a8265424bcee56eed1a18d136c2a3c",
+    "uv.lock": "sha256:d19c16cd21aad74c080bb0aa979fea673cb3eca97aefcc0c0c75b18bf55f2559"
+  },
+  "source": "sha256:6e34b67e97cbe95c554a81588368e77e87bb64aa8cbb1424b944b0d56f072f61",
+  "version": "8.1.0",
+  "water": {
+    "HEOS::Water": {
+      "23.89": [
+        997.4163573755603,
+        54792.68961551564
+      ],
+      "29.44": [
+        995.9058813095539,
+        31592.629359808154
+      ],
+      "6.67": [
+        1000.0153393798744,
+        46109.26892185111
+      ]
+    },
+    "IF97::Water": {
+      "23.89": [
+        997.4161877851265,
+        54794.32529726635
+      ],
+      "29.44": [
+        995.9079975595658,
+        31591.676281545486
+      ],
+      "6.67": [
+        1000.0151844104703,
+        46113.99150071679
+      ]
+    }
+  }
+}

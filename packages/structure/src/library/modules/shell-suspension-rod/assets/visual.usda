@@ -1,0 +1,178 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./shell-suspension-rod_Properties.usda@,
+        @./shell-suspension-rod_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom token texsys:representation = "promo_mesh"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "top_anchor"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.018, 0.018, 1.5)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "bottom_clevis"
+        {
+            custom double3 texsys:normal = (0, 0, -1)
+            double3 xformOp:translate = (0.018, 0.018, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cylinder "ThreadedRod"
+                {
+                    uniform token axis = "Z"
+                    double height = 1.5
+                    color3f[] primvars:displayColor = [(0.9, 0.62, 0.14)]
+                    double radius = 0.008
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (0.018, 0.018, 0.75)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "StiffeningSleeve"
+                {
+                    uniform token axis = "Z"
+                    double height = 1.3
+                    color3f[] primvars:displayColor = [(0.9, 0.62, 0.14)]
+                    double radius = 0.018
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (0.018, 0.018, 0.75)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cylinder "ThreadedRod"
+                {
+                    uniform token axis = "Z"
+                    double height = 1.5
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.008
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (0.018, 0.018, 0.75)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "StiffeningSleeve"
+                {
+                    uniform token axis = "Z"
+                    double height = 1.3
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.018
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (0.018, 0.018, 0.75)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cylinder "ThreadedRod"
+                {
+                    uniform token axis = "Z"
+                    double height = 1.5
+                    color3f[] primvars:displayColor = [(0.6912, 0.7236, 0.756)]
+                    double radius = 0.008
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (0.018, 0.018, 0.75)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "StiffeningSleeve"
+                {
+                    uniform token axis = "Z"
+                    double height = 1.3
+                    color3f[] primvars:displayColor = [(0.5184, 0.5616, 0.6048)]
+                    double radius = 0.018
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (0.018, 0.018, 0.75)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cylinder "ThreadedRod"
+                {
+                    uniform token axis = "Z"
+                    double height = 1.5
+                    color3f[] primvars:displayColor = [(0.64, 0.67, 0.7)]
+                    double radius = 0.008
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (0.018, 0.018, 0.75)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "StiffeningSleeve"
+                {
+                    uniform token axis = "Z"
+                    double height = 1.3
+                    color3f[] primvars:displayColor = [(0.48, 0.52, 0.56)]
+                    double radius = 0.018
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (0.018, 0.018, 0.75)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+            }
+
+        }
+    }
+}
+

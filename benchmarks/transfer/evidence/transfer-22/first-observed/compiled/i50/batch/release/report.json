@@ -1,0 +1,52 @@
+{
+  "engine": "sha256:61d4104ed35a9933141dd85727d4790deabf73c4ce4ae52d9e2a9f2e4b24ab7d",
+  "format": "texsys.design.batch/1",
+  "subjects": {
+    "DEEE2C908E231E6EE9644": {
+      "admission": "pass",
+      "contract": "sha256:1435be6b88e4ffc152c03a330f3e54a5aef4963092cafac4f8c798c5ea4218c5",
+      "controls": 15,
+      "digest": "sha256:a57497be0688b392f4de565c795f0d68299a76f17ac0f2e76ccf004b84ee76b5",
+      "form": "sha256:ba45e06b19059034c27eb930985c5a2365738e26f63de1ec6b46ece3a5ab3eeb",
+      "metrics": {
+        "cp_sat": {
+          "index": 848,
+          "plan": [
+            7,
+            2,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "feasible": 1501,
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 1,
+        "single_false_positive": 0,
+        "single_optimum_lost": false,
+        "single_value": 848,
+        "value": 848
+      },
+      "observation": "sha256:d08a3e8654bbfaa5425e6beea97b62fc7fab6d8a061fbce269cc7cf09e8b0ae4",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:d832728828b9a668ccf438a031b6b85785ec1846e35c11cfd12a5fbd5ee318a4"
+      },
+      "stage": "verified",
+      "task": "deee2c908e231e6ee9644-power"
+    }
+  },
+  "tasks": {
+    "deee2c908e231e6ee9644-power": {
+      "contract": "sha256:1435be6b88e4ffc152c03a330f3e54a5aef4963092cafac4f8c798c5ea4218c5",
+      "form": "sha256:ba45e06b19059034c27eb930985c5a2365738e26f63de1ec6b46ece3a5ab3eeb",
+      "representative": "deee2c908e231e6ee9644-power",
+      "source": "DEEE2C908E231E6EE9644"
+    }
+  }
+}

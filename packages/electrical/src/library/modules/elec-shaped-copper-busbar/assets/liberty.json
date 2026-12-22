@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "shaped-cu-busbar-2500a",
+  "state": "calibrated-reference",
+  "source": "IEC 61439-1 / GB 7251.1 copper busbar thermal rise curve",
+  "uncertainty_pct": 3.0,
+  "operating_envelope": {
+    "rated_a": 2500.0,
+    "max_ambient_c": 50.0
+  },
+  "axes": [
+    {
+      "name": "load_fraction",
+      "unit": "1",
+      "values": [0.25, 0.5, 0.75, 1.0]
+    },
+    {
+      "name": "ambient_c",
+      "unit": "degC",
+      "values": [25.0, 35.0, 45.0, 50.0]
+    }
+  ],
+  "outputs": {
+    "temp_rise_k": {
+      "unit": "K",
+      "min_bound": 0.0,
+      "max_bound": 65.0,
+      "values": [
+        [4.5, 4.6, 4.7, 4.8],
+        [16.5, 17.0, 17.4, 17.8],
+        [36.0, 37.0, 38.0, 38.8],
+        [60.0, 61.5, 63.0, 64.2]
+      ]
+    }
+  }
+}

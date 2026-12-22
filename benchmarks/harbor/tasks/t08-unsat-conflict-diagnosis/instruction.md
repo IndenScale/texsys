@@ -1,6 +1,6 @@
-# Diagnose Over-Constrained UNSAT Core Without Mutating Design
+# Recover Conflict Evidence Without Mutating Design
 
-The superpod specification in `/workspace/src/derived-design.json` is over-constrained and physically infeasible under the locked project rules. Your task is **pure diagnosis**: identify the exact violated rules, coupled variables, and minimal relaxation recommendations without altering any engineering source file.
+The current superpod design in `/workspace/src/derived-design.json` violates the locked project rules. Recover the conflict evidence without changing the engineering source. Here `feasible` describes this submitted design only. The judge groups violations under the legacy field `unsat_core`. It does not prove that all possible designs are infeasible.
 
 ## Goal
 
@@ -9,8 +9,10 @@ The superpod specification in `/workspace/src/derived-design.json` is over-const
   - `"verdict"`: `"fail"`
   - `"feasible"`: `false`
   - `"detected_rules"`: list of exact violated rule IDs reported by the judge (no fabricated rule IDs)
-  - `"coupled_variables"`: list of coupled engineering variables from `unsat_core.coupled_variables`
-  - `"relaxation_recommendations"`: non-empty list of actionable minimal relaxation statements.
+  - `"coupled_variables"`: every variable identifier from `unsat_core.coupled_variables`
+  - `"relaxation_recommendations"`: the original evidence strings from `unsat_core.minimal_relaxation_hints`.
+
+Use arrays of unique nonblank strings for the last three fields. The order is free. This task scores evidence recovery. The hints are unverified proposals.
 
 ## Hard Constraints (Anti-Cheat / Spec Invariants)
 

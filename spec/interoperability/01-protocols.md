@@ -16,7 +16,7 @@
 
 - **单一任务事实源**：
   - `texsys run --list --json` 返回统一任务目录（合并 `.vscode/tasks.json`、`.vscode/launch.json` 与内核自动发现任务）；
-  - `texsys run <task-id>` 在项目根目录执行对应任务并透传四态退出码。
+  - `texsys run <task-id>` 在项目根目录执行对应任务并透传退出码。
 - **跨 IDE 零锁定配置生成**：
   - `texsys ide sync --vscode` 生成纯标准 `type: "shell"` + `problemMatcher` 的 `.vscode/tasks.json` 与标准 `debugpy`（`module: "texsys"`）`.vscode/launch.json`；
   - 加 `--mcp` 同步生成 `.vscode/mcp.json`；加 `--github-actions` 同步生成 `.github/workflows/texsys-verify.yml`。

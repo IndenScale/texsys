@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "basis": "GB 50981 / CJ/T 476 公开工程参数参考",
+  "envelope_m": [2.4, 0.12, 0.18],
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "left_rod": {
+      "position_m": [0.1, 0.06, 0.18],
+      "normal": [0, 0, 1]
+    },
+    "right_rod": {
+      "position_m": [2.3, 0.06, 0.18],
+      "normal": [0, 0, 1]
+    },
+    "service_seat": {
+      "position_m": [1.2, 0.06, 0.1],
+      "normal": [0, 0, 1]
+    }
+  },
+  "properties": {
+    "channel_profile": "41x41x2.5",
+    "span_m": 2.4,
+    "seismic_brace_deg": 45.0
+  },
+  "limitations": "供方案、碰撞、公差链与分层仿真使用；正式施工图与第三方检测报告以项目签核为准。"
+}

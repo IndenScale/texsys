@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-FLEXIBLE-HOSE"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Thermal-PDK"
+    custom string aif:core:modelNumber = "HOSE-DN25-EPDM-BRAID"
+    custom float3 aif:core:overallGeometryDimensions = (1800, 40, 40)
+    custom float aif:core:weight = 1.6
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "flexible-hose"
+    custom string aif:spec:combustibleClass = "V0-EPDM-Jacket"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 0.5
+    custom float aif:spec:minBendRadiusMm = 180
+    custom string aif:spec:wettedMaterial = "Peroxide-EPDM"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:18f0e492118ed07fa4a632b7e21446ed7ce90426896c2474646e477627d8abb6"
+}
+

@@ -451,11 +451,17 @@ def test_project(path: Path) -> ExecutionResult:
   project = _project(root)
   results: list[TestResult] = []
   try:
+    inputs = input_records(root, project.source, project.assets)
     for package in project_packages(root):
       for result in package.test(root):
         if not isinstance(result, TestResult):
           raise TypeError(f"Package {package.name} returned an invalid test result.")
         results.append(result)
+    if input_records(root, project.source, project.assets) != inputs:
+      raise ProjectError("Project inputs changed during tests. Retry with a stable input revision.")
+    # Path dependencies can change without changing the consumer's lock file.
+    if _manifest(root).get("dependencies") or (root / LOCK_NAME).exists():
+      lock_project(root, check=True)
   except (OSError, TypeError, ValueError) as error:
     raise ProjectError(f"Test execution failed: {error}") from error
   status = combine_statuses({item.status for item in results})
@@ -465,6 +471,8 @@ def test_project(path: Path) -> ExecutionResult:
     {
       "schema_version": 1,
       "command": "test",
+      "input_digest": canonical_digest(inputs),
+      "inputs": inputs,
       "status": status,
       "results": [item.as_dict() for item in results],
     },

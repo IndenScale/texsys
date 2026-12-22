@@ -1,0 +1,357 @@
+{
+  "circuits": {
+    "U2D11753F64758DAD791C": {
+      "air": {
+        "absent": [],
+        "blocked": {},
+        "nominal_load_w": 6870000.0,
+        "relative_backend_gap": 9.99932e-05,
+        "status": "fail",
+        "views": {
+          "HEOS::Water": {
+            "difference_w": 66838.92782,
+            "flow_lpm": [
+              9977.7776508564,
+              9978.1561920348
+            ],
+            "nominal_w": 6936838.92782,
+            "overlaps": false,
+            "predicted_w": [
+              6898100.17933,
+              6975533.63716
+            ],
+            "published_w": [
+              6866655.174135,
+              6870172.026977
+            ],
+            "relative_difference": 0.009729102,
+            "separation_w": 27928.15235,
+            "temperature_c": [
+              [
+                21.97222222222222,
+                22.02777777777778
+              ],
+              [
+                31.97222222222222,
+                32.02777777777778
+              ]
+            ]
+          },
+          "IF97::Water": {
+            "difference_w": 67532.63416,
+            "flow_lpm": [
+              9977.7776508564,
+              9978.1561920348
+            ],
+            "nominal_w": 6937532.63416,
+            "overlaps": false,
+            "predicted_w": [
+              6898790.62835,
+              6976230.58658
+            ],
+            "published_w": [
+              6866655.174135,
+              6870172.026977
+            ],
+            "relative_difference": 0.009830078,
+            "separation_w": 28618.60137,
+            "temperature_c": [
+              [
+                21.97222222222222,
+                22.02777777777778
+              ],
+              [
+                31.97222222222222,
+                32.02777777777778
+              ]
+            ]
+          }
+        }
+      },
+      "liquid": {
+        "absent": [],
+        "blocked": {},
+        "nominal_load_w": 10240000.0,
+        "relative_backend_gap": 2.16243e-05,
+        "status": "fail",
+        "views": {
+          "HEOS::Water": {
+            "difference_w": 90776.84884,
+            "flow_lpm": [
+              14877.9932052444,
+              14878.3717464228
+            ],
+            "nominal_w": 10330776.84884,
+            "overlaps": false,
+            "predicted_w": [
+              10273298.72269,
+              10388510.69161
+            ],
+            "published_w": [
+              10239317.049677,
+              10242833.902519
+            ],
+            "relative_difference": 0.008864927,
+            "separation_w": 30464.82017,
+            "temperature_c": [
+              [
+                25.97222222222222,
+                26.02777777777778
+              ],
+              [
+                35.97222222222222,
+                36.02777777777778
+              ]
+            ]
+          },
+          "IF97::Water": {
+            "difference_w": 91000.24989,
+            "flow_lpm": [
+              14877.9932052444,
+              14878.3717464228
+            ],
+            "nominal_w": 10331000.24989,
+            "overlaps": false,
+            "predicted_w": [
+              10273521.50425,
+              10388734.70801
+            ],
+            "published_w": [
+              10239317.049677,
+              10242833.902519
+            ],
+            "relative_difference": 0.008886743,
+            "separation_w": 30687.60173,
+            "temperature_c": [
+              [
+                25.97222222222222,
+                26.02777777777778
+              ],
+              [
+                35.97222222222222,
+                36.02777777777778
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "U38837B1A35323391D4DF": {
+      "air": {
+        "absent": [],
+        "blocked": {
+          "evaporator/air": "paired_units_do_not_overlap"
+        },
+        "reason": "unresolved_units",
+        "status": "indeterminate"
+      },
+      "liquid": {
+        "absent": [],
+        "blocked": {
+          "evaporator/liquid": "paired_units_do_not_overlap"
+        },
+        "reason": "unresolved_units",
+        "status": "indeterminate"
+      }
+    },
+    "U7487B8E61C6A37D49943": {
+      "air": {
+        "absent": [
+          "fluid/label",
+          "fluid/air",
+          "unit/label",
+          "unit/air"
+        ],
+        "blocked": {},
+        "reason": "scope_or_fluid",
+        "status": "indeterminate"
+      },
+      "liquid": {
+        "absent": [
+          "fluid/label",
+          "fluid/liquid",
+          "unit/label",
+          "unit/liquid"
+        ],
+        "blocked": {
+          "supply/liquid": "qualified_or_missing_unit"
+        },
+        "reason": "scope_or_fluid",
+        "status": "indeterminate"
+      }
+    },
+    "UD805599F841E037B380B": {
+      "air": {
+        "absent": [
+          "fluid/label",
+          "fluid/air"
+        ],
+        "blocked": {},
+        "reason": "scope_or_fluid",
+        "status": "indeterminate"
+      },
+      "liquid": {
+        "absent": [
+          "fluid/label",
+          "fluid/liquid"
+        ],
+        "blocked": {
+          "supply/liquid": "qualified_or_missing_unit"
+        },
+        "reason": "scope_or_fluid",
+        "status": "indeterminate"
+      }
+    },
+    "UE132C3026636E91F3A89": {
+      "air": {
+        "absent": [],
+        "blocked": {},
+        "nominal_load_w": 2750000.0,
+        "relative_backend_gap": 9.99932e-05,
+        "status": "pass",
+        "views": {
+          "HEOS::Water": {
+            "difference_w": -10164.13965,
+            "flow_lpm": [
+              3940.5,
+              3941.5
+            ],
+            "nominal_w": 2739835.86035,
+            "overlaps": true,
+            "predicted_w": [
+              2724250.29979,
+              2755425.48159
+            ],
+            "published_w": [
+              2745000.0,
+              2748420.496075
+            ],
+            "relative_difference": -0.003696051,
+            "separation_w": 0,
+            "temperature_c": [
+              [
+                21.97222222222222,
+                22.02777777777778
+              ],
+              [
+                31.97222222222222,
+                32.02777777777778
+              ]
+            ]
+          },
+          "IF97::Water": {
+            "difference_w": -9890.1472,
+            "flow_lpm": [
+              3940.5,
+              3941.5
+            ],
+            "nominal_w": 2740109.8528,
+            "overlaps": true,
+            "predicted_w": [
+              2724522.97718,
+              2755700.78558
+            ],
+            "published_w": [
+              2745000.0,
+              2748420.496075
+            ],
+            "relative_difference": -0.003596417,
+            "separation_w": 0,
+            "temperature_c": [
+              [
+                21.97222222222222,
+                22.02777777777778
+              ],
+              [
+                31.97222222222222,
+                32.02777777777778
+              ]
+            ]
+          }
+        }
+      },
+      "liquid": {
+        "absent": [],
+        "blocked": {},
+        "nominal_load_w": 2930000.0,
+        "relative_backend_gap": 2.16243e-05,
+        "status": "pass",
+        "views": {
+          "HEOS::Water": {
+            "difference_w": -13662.94091,
+            "flow_lpm": [
+              4199.5,
+              4199.914374348
+            ],
+            "nominal_w": 2916337.05909,
+            "overlaps": true,
+            "predicted_w": [
+              2899767.28654,
+              2932502.03217
+            ],
+            "published_w": [
+              2925000.0,
+              2927779.991021
+            ],
+            "relative_difference": -0.00466312,
+            "separation_w": 0,
+            "temperature_c": [
+              [
+                25.97222222222222,
+                26.02777777777778
+              ],
+              [
+                35.97222222222222,
+                36.02777777777778
+              ]
+            ]
+          },
+          "IF97::Water": {
+            "difference_w": -13599.87569,
+            "flow_lpm": [
+              4199.5,
+              4199.914374348
+            ],
+            "nominal_w": 2916400.12431,
+            "overlaps": true,
+            "predicted_w": [
+              2899830.16943,
+              2932565.26824
+            ],
+            "published_w": [
+              2925000.0,
+              2927779.991021
+            ],
+            "relative_difference": -0.004641596,
+            "separation_w": 0,
+            "temperature_c": [
+              [
+                25.97222222222222,
+                26.02777777777778
+              ],
+              [
+                35.97222222222222,
+                36.02777777777778
+              ]
+            ]
+          }
+        }
+      }
+    }
+  },
+  "counts": {
+    "fail": 2,
+    "indeterminate": 6,
+    "pass": 2
+  },
+  "format": "texsys.plant.energy_overlap/1",
+  "location": "supply",
+  "phase": "dev",
+  "pressure_pa": 300000,
+  "source": "sha256:761dee7a7c084d6934adf2fd4c9b9ba11d7933ede62b23a873e3dda93b9b88f8",
+  "tools": {
+    "cooling_balance.py": "sha256:06cd9d78ad12d1221bc1c5c4fbae88a646431b1b8497b6b833a30ed7d7f2883e",
+    "uv.lock": "sha256:d19c16cd21aad74c080bb0aa979fea673cb3eca97aefcc0c0c75b18bf55f2559"
+  },
+  "version": "8.1.0"
+}

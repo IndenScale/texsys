@@ -1,0 +1,1274 @@
+{
+  "campaign": "sha256:37743643ecc0ecc4a2558159200a4a22ce1f1d91484252984b02d35d0c772b64",
+  "catalog_repositories": 1,
+  "format": "texsys.imaging.account/1",
+  "groups": {
+    "dev": {
+      "denominator": 12,
+      "earlier": 0,
+      "modes": {
+        "center": {
+          "at_bound": 6,
+          "mean_efficiency": 0.375,
+          "outcomes": {
+            "fail": 10,
+            "pass": 6
+          },
+          "passed": 6,
+          "total": 16,
+          "within_5s": 6,
+          "within_90pct": 6
+        },
+        "constant": {
+          "at_bound": 0,
+          "mean_efficiency": 0.6348779655231268,
+          "outcomes": {
+            "pass": 16
+          },
+          "passed": 16,
+          "total": 16,
+          "within_5s": 0,
+          "within_90pct": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "completion_tokens": 4436,
+          "mean_efficiency": 0.040129310344827585,
+          "outcomes": {
+            "fail": 14,
+            "indeterminate": 1,
+            "pass": 1
+          },
+          "passed": 1,
+          "prompt_tokens": 89895,
+          "seconds": 32.538,
+          "submitted": 15,
+          "total": 16,
+          "turns": {
+            "fail": 28,
+            "pass": 1,
+            "protocol": 19
+          },
+          "within_5s": 0,
+          "within_90pct": 0
+        },
+        "efficiency_100": {
+          "at_bound": 3,
+          "mean_efficiency": 0.7687470684803002,
+          "outcomes": {
+            "fail": 2,
+            "pass": 14
+          },
+          "passed": 14,
+          "total": 16,
+          "within_5s": 14,
+          "within_90pct": 6
+        },
+        "efficiency_90": {
+          "at_bound": 3,
+          "mean_efficiency": 0.7687470684803002,
+          "outcomes": {
+            "fail": 2,
+            "pass": 14
+          },
+          "passed": 14,
+          "total": 16,
+          "within_5s": 14,
+          "within_90pct": 6
+        },
+        "efficiency_95": {
+          "at_bound": 3,
+          "mean_efficiency": 0.7687470684803002,
+          "outcomes": {
+            "fail": 2,
+            "pass": 14
+          },
+          "passed": 14,
+          "total": 16,
+          "within_5s": 14,
+          "within_90pct": 6
+        },
+        "greedy": {
+          "at_bound": 0,
+          "mean_efficiency": 0.8146194062843464,
+          "outcomes": {
+            "fail": 1,
+            "pass": 15
+          },
+          "passed": 15,
+          "total": 16,
+          "within_5s": 11,
+          "within_90pct": 5
+        },
+        "nominal": {
+          "at_bound": 15,
+          "mean_efficiency": 0.9375,
+          "outcomes": {
+            "fail": 1,
+            "pass": 15
+          },
+          "passed": 15,
+          "total": 16,
+          "within_5s": 15,
+          "within_90pct": 15
+        },
+        "nop": {
+          "at_bound": 0,
+          "mean_efficiency": 0.0,
+          "outcomes": {
+            "indeterminate": 16
+          },
+          "passed": 0,
+          "total": 16,
+          "within_5s": 0,
+          "within_90pct": 0
+        },
+        "oracle": {
+          "at_bound": 16,
+          "mean_efficiency": 1.0,
+          "outcomes": {
+            "pass": 16
+          },
+          "passed": 16,
+          "total": 16,
+          "within_5s": 16,
+          "within_90pct": 16
+        },
+        "production": {
+          "at_bound": 0,
+          "mean_efficiency": 0.7466812960554833,
+          "outcomes": {
+            "fail": 1,
+            "pass": 15
+          },
+          "passed": 15,
+          "total": 16,
+          "within_5s": 15,
+          "within_90pct": 5
+        },
+        "program": {
+          "at_bound": 2,
+          "completion_tokens": 37129,
+          "mean_efficiency": 0.7433723978285732,
+          "outcomes": {
+            "fail": 2,
+            "indeterminate": 1,
+            "pass": 13
+          },
+          "passed": 13,
+          "prompt_tokens": 56677,
+          "seconds": 177.917,
+          "submitted": 15,
+          "total": 16,
+          "turns": {
+            "fail": 6,
+            "pass": 13,
+            "protocol": 13
+          },
+          "within_5s": 11,
+          "within_90pct": 9
+        },
+        "sorted_greedy": {
+          "at_bound": 1,
+          "mean_efficiency": 0.8493396674168773,
+          "outcomes": {
+            "fail": 1,
+            "pass": 15
+          },
+          "passed": 15,
+          "total": 16,
+          "within_5s": 15,
+          "within_90pct": 7
+        },
+        "unbounded": {
+          "at_bound": 0,
+          "mean_efficiency": 0.7266555967962492,
+          "outcomes": {
+            "pass": 16
+          },
+          "passed": 16,
+          "total": 16,
+          "within_5s": 0,
+          "within_90pct": 0
+        }
+      },
+      "primary": 16,
+      "revised_contract": {
+        "fails": 2,
+        "no_initial_plan": 7,
+        "still_covers": 19
+      },
+      "series": 7,
+      "sources": {
+        "R002": {
+          "advertised": 7,
+          "blockers": {
+            "no_nontrivial_exercise": 4,
+            "outside_flat_stock_size": 2
+          },
+          "eligible": false,
+          "extensions": {
+            "": 1,
+            ".ai": 1,
+            ".dxf": 7,
+            ".md": 1,
+            ".step": 1,
+            ".stl": 4
+          },
+          "family": "bdn9",
+          "inputs": {
+            "R002-001/bdn9-bottom.dxf": "D83FFA2EF4E46ABE4130E",
+            "R002-001/bdn9-top.dxf": "D3FBFBF6CBF3106A0CCB3",
+            "R002-002/bdn9-rev2-bottom.dxf": "D0165CFB6F111D75A4923",
+            "R002-002/bdn9-rev2-mid-enlarged.dxf": "DA0F606B7888DDDAE6DCD",
+            "R002-002/bdn9-rev2-switch-plate-1.5mm.dxf": "D3FBFBF6CBF3106A0CCB3",
+            "R002-002/bdn9-rev2-switch-plate-5mm.dxf": "DF71598F63113C31CECCB",
+            "R002-002/bdn9-rev2-top.dxf": "D31E63A4D34D065961B14"
+          },
+          "processing_ms": 211.0438,
+          "product": "keebio/BDN9-case",
+          "revision": "6d0f5b31ff9e04200a5562ef37e2ee0891a52e36",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved"
+          ],
+          "tasks": [],
+          "unavailable": null
+        },
+        "R008": {
+          "advertised": 4,
+          "blockers": {
+            "degenerate_or_self_crossing_trace": 1,
+            "nested_or_multiple_stock": 1
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 4,
+            ".jpeg": 1,
+            ".jpg": 1,
+            ".md": 1,
+            ".stl": 6
+          },
+          "family": "foldkb",
+          "inputs": {
+            "R008-001/mid-acrylic.dxf": "DC2CAD3A5B01A531B013B",
+            "R008-002/foldkb-bottom-plate.dxf": "DF819103B25793EC8A800",
+            "R008-002/foldkb-switch-plate-left.dxf": "DAC84114C0895F5288843",
+            "R008-002/foldkb-switch-plate-right.dxf": "D78BCF56A3B611F2C6CF5"
+          },
+          "processing_ms": 536.4249,
+          "product": "keebio/foldkb-case",
+          "revision": "fbd0501b2093943d1efcce4b388cd12ec5ace647",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "dac84114c0895f5288843-survey",
+            "df819103b25793ec8a800-survey"
+          ],
+          "unavailable": null
+        },
+        "R010": {
+          "advertised": 1,
+          "blockers": {},
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 1,
+            ".jpg": 1,
+            ".md": 1,
+            ".pdf": 2,
+            ".png": 1,
+            ".step": 6
+          },
+          "family": "iris",
+          "inputs": {
+            "R010-001/iris-ae-switch-plate.dxf": "D80F1ED5DE3BCEEE957F7"
+          },
+          "processing_ms": 103.5648,
+          "product": "keebio/iris-ae-case",
+          "revision": "5d2b1ac08c5a4a263709f7c1ac38f409bd75a0d7",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d80f1ed5de3bceee957f7-survey"
+          ],
+          "unavailable": null
+        },
+        "R011": {
+          "advertised": 15,
+          "blockers": {
+            "degenerate_or_self_crossing_trace": 1,
+            "nested_or_multiple_stock": 2,
+            "no_explicit_unit": 3,
+            "outside_flat_stock_size": 3,
+            "unclosed_or_unused_edge": 1,
+            "zero_length_edge": 1
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".ai": 12,
+            ".dxf": 15,
+            ".eps": 2,
+            ".f3d": 1,
+            ".f3z": 2,
+            ".jpg": 2,
+            ".md": 5,
+            ".pdf": 1,
+            ".png": 4,
+            ".scad": 1,
+            ".step": 4,
+            ".stl": 37,
+            ".svg": 3,
+            ".yml": 1
+          },
+          "family": "iris",
+          "inputs": {
+            "R011-001/iris-rev3-bottom-plate.dxf": "DB4449CBA6227B19930B6",
+            "R011-001/iris-switch-plate-3mm-thick.dxf": "D8FC634EA67C4780C7767",
+            "R011-001/iris-switch-plate_left.dxf": "D88EC306E33A7C4DA2DE7",
+            "R011-001/iris-switch-plate_right.dxf": "D04D96110BADEF0A62EE3",
+            "R011-002/iris-rev2-bottom_left.dxf": "DC87B2B6526E54681DB8C",
+            "R011-002/iris-rev2-bottom_right.dxf": "D43617FA83EF0B030A050",
+            "R011-003/iris-PE-bottom-plate.dxf": "D8752D6AAC738D5906E4B",
+            "R011-003/iris-PE-mid-layer-acrylic.dxf": "D2C467A2FBB629D826460",
+            "R011-003/iris-PE-mid-normal.dxf": "D2CFD8CB50E2757D6671B",
+            "R011-003/iris-PE-mid-tented.dxf": "D903BD7794C0F404B4981",
+            "R011-003/iris-PE-switch-plate-choc.dxf": "D1C03600AF8CB7B62AA68",
+            "R011-003/iris-PE-switch-plate-mx-1u-only.dxf": "DF07FD3435CD9CE792818",
+            "R011-003/iris-PE-switch-plate-mx-3mm.dxf": "DC2BC543D121A8F285B5B",
+            "R011-003/iris-PE-switch-plate-mx-alps-3mm.dxf": "D2D9B91A4B86BFF12C77A",
+            "R011-003/iris-PE-switch-plate-mx-alps.dxf": "DB62AEB5F2C2E1E54C01C"
+          },
+          "processing_ms": 1107.1493,
+          "product": "keebio/iris-case",
+          "revision": "bc6efd51c8a0d76d114c5f0736851e7e1d831fc3",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d1c03600af8cb7b62aa68-survey",
+            "d43617fa83ef0b030a050-survey",
+            "d8752d6aac738d5906e4b-survey",
+            "df07fd3435cd9ce792818-survey"
+          ],
+          "unavailable": null
+        },
+        "R012": {
+          "advertised": 2,
+          "blockers": {},
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 2,
+            ".md": 1,
+            ".stl": 5,
+            ".zip": 2
+          },
+          "family": "iris",
+          "inputs": {
+            "R012-001/Iris CE Plate Support.dxf": "D346A83E8C96DF7D87515",
+            "R012-001/Iris CE Switch Plate.dxf": "DBA26FEF9800786E0A61E"
+          },
+          "processing_ms": 214.8589,
+          "product": "keebio/iris-ce-case",
+          "revision": "26940c6b0779d0a2a000d1bffb75d468eeeac34a",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d346a83e8c96df7d87515-survey",
+            "dba26fef9800786e0a61e-survey"
+          ],
+          "unavailable": null
+        },
+        "R013": {
+          "advertised": 3,
+          "blockers": {},
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 3,
+            ".jpg": 2,
+            ".md": 1,
+            ".step": 1,
+            ".stl": 4
+          },
+          "family": "iris",
+          "inputs": {
+            "R013-001/Iris LM Foam Tray Liner.dxf": "D4BD6501953345F0DC014",
+            "R013-001/Iris LM Plate Support - 1mm.dxf": "DBA3A081903FE94687E7A",
+            "R013-001/Iris LM Switch Plate - 1.2mm.dxf": "DD9347800D07F79778501"
+          },
+          "processing_ms": 279.2067,
+          "product": "keebio/iris-lm-case",
+          "revision": "c7169008ea52bf9fe3c689e2ae17c62fbcf1519c",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d4bd6501953345f0dc014-survey",
+            "dba3a081903fe94687e7a-survey",
+            "dd9347800d07f79778501-survey"
+          ],
+          "unavailable": null
+        },
+        "R014": {
+          "advertised": 2,
+          "blockers": {
+            "unsupported_entity_HATCH": 1
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 2,
+            ".jpeg": 1,
+            ".md": 1,
+            ".stl": 6
+          },
+          "family": "iris",
+          "inputs": {
+            "R014-001/Iris SE Switch Plate ESD - 1.6mm.dxf": "D71F76556A8C0D498331B",
+            "R014-001/Iris SE Switch Plate.dxf": "D5117FC1ABAB1A9CB704D"
+          },
+          "processing_ms": 96.1913,
+          "product": "keebio/iris-se-case",
+          "revision": "692a5ac7e8e15953dfb2df192f1c0d61c5edd24f",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d5117fc1abab1a9cb704d-survey"
+          ],
+          "unavailable": null
+        },
+        "R015": {
+          "advertised": 4,
+          "blockers": {
+            "no_complete_acquisition": 2
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 4,
+            ".md": 1,
+            ".stl": 16,
+            ".zip": 1
+          },
+          "family": "kbo-5000",
+          "inputs": {
+            "R015-001/bottom-plate-left.dxf": "D77200E4704EE0E03397A",
+            "R015-001/bottom-plate-right.dxf": "D8AEAABE02FD355352F29",
+            "R015-001/switch-plate-left.dxf": "D8C6B693630267DF81AD8",
+            "R015-001/switch-plate-right.dxf": "D10394A42FD2413DD4950"
+          },
+          "processing_ms": 323.2334,
+          "product": "keebio/kbo-5000-case",
+          "revision": "2995ffce25b946933dda647ffc757caecc9faf5d",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d77200e4704ee0e03397a-survey",
+            "d8aeaabe02fd355352f29-survey"
+          ],
+          "unavailable": null
+        },
+        "R018": {
+          "advertised": 0,
+          "blockers": {
+            "absent_dxf": 1
+          },
+          "eligible": false,
+          "extensions": {
+            ".ai": 7,
+            ".eps": 1,
+            ".md": 1,
+            ".png": 1,
+            ".stl": 4,
+            ".svg": 7,
+            ".txt": 1
+          },
+          "family": "lets-split-levinson",
+          "inputs": {},
+          "processing_ms": null,
+          "product": "keebio/lets-split-levinson-case",
+          "revision": "e76fccac8d259de70456aa885871d4f2c2043cff",
+          "stages": [],
+          "tasks": [],
+          "unavailable": null
+        },
+        "R019": {
+          "advertised": 3,
+          "blockers": {},
+          "eligible": true,
+          "extensions": {
+            ".ai": 1,
+            ".dxf": 3,
+            ".eps": 2,
+            ".jpg": 4,
+            ".md": 2,
+            ".png": 2,
+            ".stl": 13,
+            ".svg": 13,
+            ".txt": 1,
+            ".zip": 2
+          },
+          "family": "nyquist",
+          "inputs": {
+            "R019-001/Nyquist Bottom Plate.dxf": "D77CAD6C66A65ADBC4B16",
+            "R019-001/Nyquist Switch Plate 1u-only.dxf": "DBBD3B01EB3DCA50DA0F9",
+            "R019-001/Nyquist Switch Plate.dxf": "DE33B6699EE44EC26E4D3"
+          },
+          "processing_ms": 978.4056,
+          "product": "keebio/nyquist-case",
+          "revision": "c0f2d919f55e21b71fb57ae814940dae72bb4d2d",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d77cad6c66a65adbc4b16-survey",
+            "dbbd3b01eb3dca50da0f9-survey",
+            "de33b6699ee44ec26e4d3-survey"
+          ],
+          "unavailable": null
+        },
+        "R020": {
+          "advertised": 4,
+          "blockers": {
+            "no_nontrivial_exercise": 1,
+            "unsupported_entity_HATCH": 2
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 4,
+            ".md": 1,
+            ".step": 2,
+            ".stl": 6
+          },
+          "family": "nyquist",
+          "inputs": {
+            "R020-001/Nyquist LM 4-Row Switch Plate - 1.2mm.dxf": "DDAFD4E16A6CDAE4DB6C0",
+            "R020-001/Nyquist LM 4-Row Switch Support - 1.0mm.dxf": "D2B78064A3E4B31C4FC1B",
+            "R020-001/Nyquist LM 5-Row Switch Plate - 1.2mm.dxf": "DD1A734CBCAFFA3B80D81",
+            "R020-001/Nyquist LM 5-Row Switch Support - 1.0mm.dxf": "D10AC95910E5E128BBDB6"
+          },
+          "processing_ms": 117.9925,
+          "product": "keebio/nyquist-lm-case",
+          "revision": "bc0cd27fa1cf5df80018f7069a8d33ff5e5245a0",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d10ac95910e5e128bbdb6-survey"
+          ],
+          "unavailable": null
+        },
+        "R021": {
+          "advertised": 26,
+          "blockers": {
+            "outside_flat_stock_size": 19,
+            "unsupported_entity_HATCH": 4,
+            "zero_length_edge": 1
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".ai": 4,
+            ".dxf": 26,
+            ".f3d": 2,
+            ".jpeg": 1,
+            ".md": 3,
+            ".stl": 52,
+            ".yml": 1,
+            ".zip": 2
+          },
+          "family": "quefrency",
+          "inputs": {
+            "R021-001/bottom-plate-left-macro.dxf": "D9AD3C5C33488A0D03A3E",
+            "R021-001/bottom-plate-left.dxf": "D2DCC4B933A5C817A482B",
+            "R021-001/bottom-plate-right-65.dxf": "DC055F2915807318B1B95",
+            "R021-001/bottom-plate-right.dxf": "D5A05D248F2F06E233DAA",
+            "R021-001/mid-layer-left-macro.dxf": "D0197906DE7B70E3F01E0",
+            "R021-001/mid-layer-left.dxf": "DFE1D28945BBE4C081A57",
+            "R021-001/mid-layer-right-65.dxf": "DD14406225123EDB70068",
+            "R021-001/mid-layer-right.dxf": "DAA9D15B69D249B2D1E78",
+            "R021-001/top-shell-left-macro.dxf": "D49643B47BA0FEB2368BC",
+            "R021-001/top-shell-left.dxf": "D816A727F5FC08BE0C48B",
+            "R021-001/top-shell-right-65.dxf": "D1014AA66B2205CEDB094",
+            "R021-001/top-shell-right.dxf": "D876B5D95C235EE72ED7C",
+            "R021-002/switch-plate-3mm-left-macro.dxf": "D9D1410D11FE27165C4B7",
+            "R021-002/switch-plate-3mm-left.dxf": "D2AB457955EEC6E52EF4C",
+            "R021-002/switch-plate-3mm-right-65.dxf": "D14BEFF6DF20BBA3CE214",
+            "R021-002/switch-plate-3mm-right.dxf": "D8EE26D93893B772965EA",
+            "R021-003/switch-plate-5mm-left-macro.dxf": "DDAF33E67C70E34BA732F",
+            "R021-003/switch-plate-5mm-left.dxf": "DA52C538439FBE0CA7E27",
+            "R021-003/switch-plate-5mm-right-65.dxf": "D590FABE7FEF97E87BE8B",
+            "R021-003/switch-plate-5mm-right.dxf": "D6572DA11CE6DD433AB29",
+            "R021-004/switch-plate-blockered-right-60.dxf": "DF844996A00228EB48A4A",
+            "R021-004/switch-plate-blockered-right-65.dxf": "DA1E5B932651D7332D84F",
+            "R021-004/switch-plate-left-macro.dxf": "DC10250F670EEDAF61FFB",
+            "R021-004/switch-plate-left.dxf": "D2B0EB7EACCFA85DB3C94",
+            "R021-004/switch-plate-right-65.dxf": "D010CFABB707FE1357B21",
+            "R021-004/switch-plate-right.dxf": "D65F8FE718E0E057E291B"
+          },
+          "processing_ms": 1170.3372,
+          "product": "keebio/quefrency-case",
+          "revision": "83783501d2c75c18d459b1bfa697465c8fb4b076",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "da1e5b932651d7332d84f-survey",
+            "df844996a00228eb48a4a-survey"
+          ],
+          "unavailable": null
+        }
+      },
+      "stages": {
+        "compiled": {
+          "bundles": 11,
+          "distinct": 28,
+          "drawings": 29,
+          "families": 6
+        },
+        "input": {
+          "bundles": 11,
+          "distinct": 70,
+          "drawings": 71,
+          "families": 6
+        },
+        "observed": {
+          "bundles": 11,
+          "distinct": 28,
+          "drawings": 29,
+          "families": 6
+        },
+        "solved": {
+          "bundles": 11,
+          "distinct": 26,
+          "drawings": 27,
+          "families": 6
+        },
+        "verified": {
+          "bundles": 10,
+          "distinct": 21,
+          "drawings": 21,
+          "families": 5
+        }
+      },
+      "timing": {
+        "harbor_ms": 638.21558,
+        "manual_minutes": null,
+        "materialization_ms": 1026.15,
+        "median_source_ms": 279.2067,
+        "total_ms": 5856.68142,
+        "with_source": 11
+      },
+      "volume": {
+        "center_additional": 37660,
+        "nominal_additional": 5220,
+        "subsets": 365088,
+        "valid": 37171
+      }
+    },
+    "first": {
+      "denominator": 10,
+      "earlier": 0,
+      "modes": {
+        "center": {
+          "at_bound": 3,
+          "mean_efficiency": 0.42857142857142855,
+          "outcomes": {
+            "fail": 4,
+            "pass": 3
+          },
+          "passed": 3,
+          "total": 7,
+          "within_5s": 3,
+          "within_90pct": 3
+        },
+        "constant": {
+          "at_bound": 0,
+          "mean_efficiency": 0.4400555921293248,
+          "outcomes": {
+            "fail": 2,
+            "pass": 5
+          },
+          "passed": 5,
+          "total": 7,
+          "within_5s": 0,
+          "within_90pct": 0
+        },
+        "direct": {
+          "at_bound": 0,
+          "completion_tokens": 988,
+          "mean_efficiency": 0.10517044608743116,
+          "outcomes": {
+            "fail": 6,
+            "pass": 1
+          },
+          "passed": 1,
+          "prompt_tokens": 38411,
+          "seconds": 9.985,
+          "submitted": 7,
+          "total": 7,
+          "turns": {
+            "fail": 14,
+            "pass": 1,
+            "protocol": 5
+          },
+          "within_5s": 0,
+          "within_90pct": 0
+        },
+        "efficiency_100": {
+          "at_bound": 0,
+          "mean_efficiency": 0.6046636290538729,
+          "outcomes": {
+            "fail": 2,
+            "pass": 5
+          },
+          "passed": 5,
+          "total": 7,
+          "within_5s": 5,
+          "within_90pct": 3
+        },
+        "efficiency_90": {
+          "at_bound": 0,
+          "mean_efficiency": 0.6046636290538729,
+          "outcomes": {
+            "fail": 2,
+            "pass": 5
+          },
+          "passed": 5,
+          "total": 7,
+          "within_5s": 5,
+          "within_90pct": 3
+        },
+        "efficiency_95": {
+          "at_bound": 0,
+          "mean_efficiency": 0.6046636290538729,
+          "outcomes": {
+            "fail": 2,
+            "pass": 5
+          },
+          "passed": 5,
+          "total": 7,
+          "within_5s": 5,
+          "within_90pct": 3
+        },
+        "greedy": {
+          "at_bound": 1,
+          "mean_efficiency": 0.879778020024848,
+          "outcomes": {
+            "pass": 7
+          },
+          "passed": 7,
+          "total": 7,
+          "within_5s": 6,
+          "within_90pct": 3
+        },
+        "nominal": {
+          "at_bound": 4,
+          "mean_efficiency": 0.5714285714285714,
+          "outcomes": {
+            "fail": 3,
+            "pass": 4
+          },
+          "passed": 4,
+          "total": 7,
+          "within_5s": 4,
+          "within_90pct": 4
+        },
+        "nop": {
+          "at_bound": 0,
+          "mean_efficiency": 0.0,
+          "outcomes": {
+            "indeterminate": 7
+          },
+          "passed": 0,
+          "total": 7,
+          "within_5s": 0,
+          "within_90pct": 0
+        },
+        "oracle": {
+          "at_bound": 7,
+          "mean_efficiency": 1.0,
+          "outcomes": {
+            "pass": 7
+          },
+          "passed": 7,
+          "total": 7,
+          "within_5s": 6,
+          "within_90pct": 7
+        },
+        "production": {
+          "at_bound": 0,
+          "mean_efficiency": 0.5587962102916589,
+          "outcomes": {
+            "fail": 2,
+            "pass": 5
+          },
+          "passed": 5,
+          "total": 7,
+          "within_5s": 5,
+          "within_90pct": 2
+        },
+        "program": {
+          "at_bound": 2,
+          "completion_tokens": 15376,
+          "mean_efficiency": 0.6381693710690913,
+          "outcomes": {
+            "fail": 2,
+            "pass": 5
+          },
+          "passed": 5,
+          "prompt_tokens": 23874,
+          "seconds": 66.45100000000001,
+          "submitted": 7,
+          "total": 7,
+          "turns": {
+            "fail": 3,
+            "pass": 5,
+            "protocol": 6
+          },
+          "within_5s": 2,
+          "within_90pct": 2
+        },
+        "sorted_greedy": {
+          "at_bound": 2,
+          "mean_efficiency": 0.95421077821654,
+          "outcomes": {
+            "pass": 7
+          },
+          "passed": 7,
+          "total": 7,
+          "within_5s": 6,
+          "within_90pct": 6
+        },
+        "unbounded": {
+          "at_bound": 0,
+          "mean_efficiency": 0.5036698015795495,
+          "outcomes": {
+            "fail": 2,
+            "pass": 5
+          },
+          "passed": 5,
+          "total": 7,
+          "within_5s": 0,
+          "within_90pct": 0
+        }
+      },
+      "primary": 7,
+      "revised_contract": {
+        "fails": 2,
+        "no_initial_plan": 2,
+        "still_covers": 7
+      },
+      "series": 10,
+      "sources": {
+        "R001": {
+          "advertised": 0,
+          "blockers": {
+            "absent_dxf": 1
+          },
+          "eligible": false,
+          "extensions": {
+            "": 1,
+            ".jpg": 1,
+            ".md": 1,
+            ".png": 1,
+            ".stl": 4
+          },
+          "family": "bamfk-1",
+          "inputs": {},
+          "processing_ms": null,
+          "product": "keebio/bamfk-1-case",
+          "revision": "5af51c982befdba15623437c4b8f871ecc4a3afc",
+          "stages": [],
+          "tasks": [],
+          "unavailable": null
+        },
+        "R003": {
+          "advertised": 1,
+          "blockers": {
+            "hidden_or_missing_layer": 1
+          },
+          "eligible": false,
+          "extensions": {
+            ".dxf": 1,
+            ".kicad_pcb": 2,
+            ".kicad_prl": 2,
+            ".kicad_pro": 2,
+            ".kicad_sch": 1,
+            ".md": 1,
+            ".svg": 1,
+            ".txt": 1,
+            ".zip": 2
+          },
+          "family": "bfo-9000",
+          "inputs": {
+            "R003-001/bfo-6x9.dxf": "DBE6F2F2067D9B88A5631"
+          },
+          "processing_ms": 9.3953,
+          "product": "keebio/bfo-9000-case",
+          "revision": "4a28bfaa35e9d9f33aa1ae1a80c5233731cb3a42",
+          "stages": [
+            "input"
+          ],
+          "tasks": [],
+          "unavailable": null
+        },
+        "R004": {
+          "advertised": 6,
+          "blockers": {
+            "no_explicit_unit": 1
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 6,
+            ".md": 1,
+            ".png": 2,
+            ".stl": 10,
+            ".zip": 2
+          },
+          "family": "cepstrum",
+          "inputs": {
+            "R004-001/Cepstrum Left Bottom Plate No Macro.dxf": "D3B093AF74572C0E689D6",
+            "R004-001/Cepstrum Left Bottom Plate.dxf": "D6DC0A1BBF90C05D2B335",
+            "R004-001/Cepstrum Left Switch Plate No Macro.dxf": "D1D93C0995323734C6C76",
+            "R004-001/Cepstrum Left Switch Plate.dxf": "DFB7620EAADAA4982B57F",
+            "R004-001/Cepstrum Right Bottom Plate.dxf": "D251B09C26C536A1D0CC9",
+            "R004-001/Cepstrum Right Switch Plate.dxf": "D5160F5ABF15BBADB9871"
+          },
+          "processing_ms": 1085.8296,
+          "product": "keebio/cepstrum-case",
+          "revision": "cda6cb2f461799549484790000f2561f840bdd29",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d1d93c0995323734c6c76-survey",
+            "d251b09c26c536a1d0cc9-survey",
+            "d5160f5abf15bbadb9871-survey",
+            "d6dc0a1bbf90c05d2b335-survey",
+            "dfb7620eaadaa4982b57f-survey"
+          ],
+          "unavailable": null
+        },
+        "R005": {
+          "advertised": 4,
+          "blockers": {
+            "no_nontrivial_exercise": 2
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 4,
+            ".md": 1,
+            ".stl": 12
+          },
+          "family": "chiri",
+          "inputs": {
+            "R005-001/Chiri 3x5 Plate Support.dxf": "D4A9EA78FF4DAEE97C282",
+            "R005-001/Chiri 3x5 Switch Plate.dxf": "DA79BC009F4AAC3C3D3D4",
+            "R005-001/Chiri 3x6 Plate Support.dxf": "DCD63355829155C4049C7",
+            "R005-001/Chiri 3x6 Switch Plate.dxf": "DBCF2D6FDC6480BC0B5C5"
+          },
+          "processing_ms": 212.8544,
+          "product": "keebio/chiri-ce-case",
+          "revision": "6bceaebe2674b0ab088bd8678419c5aa5d963cec",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "dbcf2d6fdc6480bc0b5c5-survey",
+            "dcd63355829155c4049c7-survey"
+          ],
+          "unavailable": null
+        },
+        "R006": {
+          "advertised": 0,
+          "blockers": {
+            "absent_dxf": 1
+          },
+          "eligible": false,
+          "extensions": {
+            "": 1,
+            ".md": 1,
+            ".png": 1,
+            ".stl": 4
+          },
+          "family": "chocopad",
+          "inputs": {},
+          "processing_ms": null,
+          "product": "keebio/chocopad-case",
+          "revision": "7cc8afc695443acf0d16c43ad1dd7b01a855a706",
+          "stages": [],
+          "tasks": [],
+          "unavailable": null
+        },
+        "R007": {
+          "advertised": 3,
+          "blockers": {
+            "degenerate_or_self_crossing_trace": 1
+          },
+          "eligible": true,
+          "extensions": {
+            "": 1,
+            ".dxf": 3,
+            ".md": 1,
+            ".stl": 3
+          },
+          "family": "dsp40",
+          "inputs": {
+            "R007-001/dsp40-bottom.dxf": "D36146FA55A78263CAB6D",
+            "R007-001/dsp40-ortho.dxf": "DC11A851BF9BBE0681D28",
+            "R007-001/dsp40-staggered.dxf": "D2E20C0AFEE3C4CD50F16"
+          },
+          "processing_ms": 161.6636,
+          "product": "keebio/dsp40-case",
+          "revision": "e91d14632d7096d746efe5c5bb632d05db18c08e",
+          "stages": [
+            "input",
+            "observed",
+            "compiled",
+            "solved",
+            "verified"
+          ],
+          "tasks": [
+            "d2e20c0afee3c4cd50f16-survey",
+            "d36146fa55a78263cab6d-survey"
+          ],
+          "unavailable": null
+        },
+        "R009": {
+          "advertised": 0,
+          "blockers": {
+            "absent_dxf": 1
+          },
+          "eligible": false,
+          "extensions": {
+            "": 1,
+            ".ai": 1,
+            ".stl": 8
+          },
+          "family": "fourier",
+          "inputs": {},
+          "processing_ms": null,
+          "product": "keebio/fourier-case",
+          "revision": "20684f7780e24051532d9bda6fa974063338e771",
+          "stages": [],
+          "tasks": [],
+          "unavailable": null
+        },
+        "R017": {
+          "advertised": 0,
+          "blockers": {
+            "absent_dxf": 1
+          },
+          "eligible": false,
+          "extensions": {
+            "": 1,
+            ".stl": 3
+          },
+          "family": "laplace",
+          "inputs": {},
+          "processing_ms": null,
+          "product": "keebio/laplace-case",
+          "revision": "9dc168d57d7fb9130066bafd43106dccdffad7ad",
+          "stages": [],
+          "tasks": [],
+          "unavailable": null
+        },
+        "R022": {
+          "advertised": 20,
+          "blockers": {
+            "outside_flat_stock_size": 16,
+            "unsupported_entity_HATCH": 4
+          },
+          "eligible": false,
+          "extensions": {
+            ".ai": 1,
+            ".dxf": 20,
+            ".f3d": 1,
+            ".f3z": 8,
+            ".jpg": 2,
+            ".md": 2,
+            ".step": 4,
+            ".stl": 25,
+            ".yml": 1,
+            ".zip": 2
+          },
+          "family": "sinc",
+          "inputs": {
+            "R022-001/sinc-mid-layer-left-full.dxf": "D4FC6103D7D4EB224A33A",
+            "R022-001/sinc-mid-layer-left.dxf": "D039A61BE9E4A8E91F26C",
+            "R022-001/sinc-mid-layer-right-full.dxf": "D16FAB5D7648E1400DBDA",
+            "R022-001/sinc-mid-layer-right.dxf": "D1DD352D3E268957AA86C",
+            "R022-001/sinc-top-shell-left-full.dxf": "D65E40A864C9595B9F1D2",
+            "R022-001/sinc-top-shell-left.dxf": "D96175EBC81AE0346501E",
+            "R022-001/sinc-top-shell-right-full.dxf": "D46E5849491408A731EC3",
+            "R022-001/sinc-top-shell-right.dxf": "DB7B2E371B6970CBD3C39",
+            "R022-002/sinc-bottom-plate-left-full.dxf": "DDE4B492312B6EB9A18F1",
+            "R022-002/sinc-bottom-plate-left.dxf": "D7E31BBDF355FD3589144",
+            "R022-002/sinc-bottom-plate-right-full.dxf": "DC6F476C8A3D74457B7F4",
+            "R022-002/sinc-bottom-plate-right.dxf": "DDEC8F53B66E1CD7D8AC4",
+            "R022-002/sinc-switch-plate-left-full.dxf": "D53B460256B9858B4C703",
+            "R022-002/sinc-switch-plate-left.dxf": "DAD038AFAEE5679555515",
+            "R022-002/sinc-switch-plate-right-full.dxf": "D300F95F82778A8778851",
+            "R022-002/sinc-switch-plate-right.dxf": "D451CF158AE2160BD463F",
+            "R022-003/sinc-switch-plate-5mm-left-full.dxf": "D6B1CBD545356576DDE8C",
+            "R022-003/sinc-switch-plate-5mm-left.dxf": "DE76A7B4D26F28D032852",
+            "R022-003/sinc-switch-plate-5mm-right-full.dxf": "DAD72694CCB2C74E5342B",
+            "R022-003/sinc-switch-plate-5mm-right.dxf": "D46AB30A6E5EE4F0E1E48"
+          },
+          "processing_ms": 384.6974,
+          "product": "keebio/sinc-case",
+          "revision": "64e8e218c30dc7da148478f828704832e4c422c7",
+          "stages": [
+            "input"
+          ],
+          "tasks": [],
+          "unavailable": null
+        },
+        "R023": {
+          "advertised": 3,
+          "blockers": {
+            "no_explicit_unit": 1,
+            "unsupported_entity_HATCH": 1,
+            "zero_length_edge": 1
+          },
+          "eligible": false,
+          "extensions": {
+            "": 1,
+            ".ai": 3,
+            ".dxf": 3,
+            ".md": 1,
+            ".png": 2,
+            ".sldprt": 1,
+            ".stl": 3,
+            ".svg": 3
+          },
+          "family": "viterbi",
+          "inputs": {
+            "R023-001/viterbi-middle.dxf": "DFE69EA02F0FC551AE9B4",
+            "R023-002/Viterbi Bottom Plate.dxf": "DB930AB6A413B20BCAEC5",
+            "R023-002/Viterbi Switch Plate.dxf": "D2648777325EFFAEECC97"
+          },
+          "processing_ms": 158.6125,
+          "product": "keebio/viterbi-case",
+          "revision": "6331fa8e01507485d6a8a109e821aae8baf16f96",
+          "stages": [
+            "input"
+          ],
+          "tasks": [],
+          "unavailable": null
+        }
+      },
+      "stages": {
+        "compiled": {
+          "bundles": 3,
+          "distinct": 11,
+          "drawings": 11,
+          "families": 3
+        },
+        "input": {
+          "bundles": 6,
+          "distinct": 37,
+          "drawings": 37,
+          "families": 6
+        },
+        "observed": {
+          "bundles": 3,
+          "distinct": 11,
+          "drawings": 11,
+          "families": 3
+        },
+        "solved": {
+          "bundles": 3,
+          "distinct": 11,
+          "drawings": 11,
+          "families": 3
+        },
+        "verified": {
+          "bundles": 3,
+          "distinct": 9,
+          "drawings": 9,
+          "families": 3
+        }
+      },
+      "timing": {
+        "harbor_ms": 303.52404,
+        "manual_minutes": null,
+        "materialization_ms": 500.6028,
+        "median_source_ms": 187.25900000000001,
+        "total_ms": 2359.83987,
+        "with_source": 6
+      },
+      "volume": {
+        "center_additional": 16092,
+        "nominal_additional": 3693,
+        "subsets": 159726,
+        "valid": 15062
+      }
+    }
+  },
+  "program": "sha256:ed1097c8114cc2f040ae96ad9c59256b0489ab2a523ec95e0817e75fbd144846",
+  "protocol": "sha256:14b11af091bf2cc7f88dec0efdcd65bc051b6c4aebb5c499bb11d85a47f4599a"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [4.6, 1.85, 2.35],
+  "datum_ref": "DATUM-CHILLER-PAD",
+  "parts": [
+    {
+      "id": "Chiller_Shell_And_MagBearing",
+      "role": "chiller-body",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [4.6, 1.85, 2.35],
+      "color": [0.16, 0.36, 0.58]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Evaporator-Armaflex-25mm",
+      "role": "anti-condensation",
+      "thickness_mm": 25.0,
+      "material": "ClosedCell-Elastomer",
+      "combustible_class": "B1"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "chiller-inertia-pad",
+      "description": "Concrete inertia pad spring isolator deflection tolerance",
+      "datum_ref": "DATUM-CHILLER-PAD",
+      "contributors": [
+        {
+          "name": "Spring-Tolerance",
+          "nominal_mm": 6.0,
+          "plus_mm": 3.0,
+          "minus_mm": 3.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Threaded spring leveling bolts",
+        "plus_mm": 12.0,
+        "minus_mm": 12.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 20.0
+    }
+  ]
+}

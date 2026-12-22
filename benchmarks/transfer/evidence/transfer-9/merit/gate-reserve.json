@@ -1,0 +1,678 @@
+{
+  "allow": [
+    "d061a9b732370fcca1e97-recovery",
+    "d1a9eec624e53abd7b5af-recovery",
+    "d1b1f2813ff22f8df03b5-recovery",
+    "d26c49219dd4f562e2551-reserve",
+    "d5564b35951fb42031dcb-recovery",
+    "d94f341639b9111bba4de-reserve",
+    "d9809a2b8afe20471328c-recovery",
+    "daa161aa7546d8c06f8a4-reserve",
+    "db9163bed29d19d3a71f5-recovery",
+    "dbcf37a50334e17910a4b-procure",
+    "dc09fa83debb548356f9a-recovery",
+    "df48e8e3e31e5be4879ec-recovery"
+  ],
+  "blocked": [],
+  "digest": "sha256:58d5001abbdf7266010b1bc27643c94f135c73a01ab0c32253799c55b3b1f3a5",
+  "format": "texsys.notice.release/1",
+  "policy": "sha256:cd30638ebd32b30eb217ca507f1712085d031a9be0d3e40050799876b79d45a9",
+  "previous": "sha256:2c5289c5348079e9eb18e2d78b3feefaa6df8035fdfefc11fe7f3a3247b1acc4",
+  "product_release": false,
+  "release": "sha256:2c5289c5348079e9eb18e2d78b3feefaa6df8035fdfefc11fe7f3a3247b1acc4",
+  "review": {
+    "D061A9B732370FCCA1E97": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:7fe5514b03dedf10167e7229a3bf80eecc806a0cd78c4307c73a69429373e09c",
+        "review": {
+          "recovery": {
+            "binding": "sha256:4120135de0daae404454214df402df18ab550be177e919e6680e8715fb3d7d3b",
+            "roles": {
+              "heat_duty": 1,
+              "other": 172
+            },
+            "segments": 173
+          }
+        },
+        "source": "sha256:ca52719c1991b0a0223cc27da1a26fae176e35997af877c256bcb78315a90654"
+      },
+      "previous": "pass",
+      "tasks": {
+        "d061a9b732370fcca1e97-recovery": {
+          "contract": "sha256:9adc8fd2273a752ef831855611d2e8d7a5806ae72f19c7e2b66c8d405014b4dc",
+          "rechecked": {
+            "absent": "sha256:b139cac5c4fb7251db9e49294b5eb89e8b29d9c8c3346feefbf7825199fba552",
+            "alternative": "sha256:a5119d5ef04c63c32dd1bb021375e2d6c07d71d4e226a46ebb882947530c0ec6",
+            "boolean": "sha256:125f5f6717862771591c56f7601679e937b0f83496638757b6167be20e422518",
+            "compound": "sha256:ca7127d781626ea2e1f585b070a147ea1b127c57d70f5c787d5ddf9ac8a7f4b2",
+            "forged": "sha256:1125480333bed5677cb8d3a5a762a5b67c4657452612f1ed6cce0ed58d8a269b",
+            "forged_objective": "sha256:e5788e55002494275be6f53fd64909fe186cadc3d42dc48f82ba94cc1bae1204",
+            "initial": "sha256:893fb8a6973b93220ba819c502519e861f70f020646dbae320a503b7bf76e870",
+            "invalid": "sha256:a68e42b25c4b1b8ed99a9cd28711d66a4f068719cfa63953be0bb377ddcd8c06",
+            "missing": "sha256:dea372f7bded16fdad18880b3077d5907a725a08197a2db94583f87e42dc9033",
+            "negative": "sha256:14b5f38b5bef40a82ef6731f04d4604ca81638dcaa3777e9a399ed89214d60bd",
+            "previous": "sha256:460a7cf9ebb24b8d62fcc329d010a2fc691f9416cab2ed5a235e70db3149d7b4",
+            "reference": "sha256:460a7cf9ebb24b8d62fcc329d010a2fc691f9416cab2ed5a235e70db3149d7b4"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "D1A9EEC624E53ABD7B5AF": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:458555dcabef4508fd4756d3f33855907d444b7c3d5fce439eb60efd700d2d9a",
+        "review": {
+          "recovery": {
+            "binding": "sha256:6fc7c3237f1af60f52665147767ae0b0a3e16fa2694809feaef97e61ddd375e9",
+            "roles": {
+              "heat_duty": 1,
+              "other": 171
+            },
+            "segments": 172
+          }
+        },
+        "source": "sha256:dbdfe1f8bc4b3196cbcb5d33be35614b7807c499f6f0d35fa5435567a1ca441b"
+      },
+      "previous": "pass",
+      "tasks": {
+        "d1a9eec624e53abd7b5af-recovery": {
+          "contract": "sha256:a53cfe4c97d36d22b426f763808b27624f30dba32ef77636c4ba348d144dadc7",
+          "rechecked": {
+            "absent": "sha256:9de263f63cdc695adc0a18ed4b4d79cf9c806b06023a9c197659e6680064c570",
+            "alternative": "sha256:c54eae7703c0e1c7da81f7cc5ee74468c27947de6520edf4e5988baebbf30404",
+            "boolean": "sha256:31b75109686c9b0fc7219b82166dcb6836be5545914a6ba2bff0641287cf010b",
+            "compound": "sha256:44ac9cd8cffe33737797c1a039829e6ab819907e39078620705b61d854788c27",
+            "forged": "sha256:4a0a1d825fefa008fd3655870e235d09d49f6ea24bacdb40042a3270919782a1",
+            "forged_objective": "sha256:cc795017f0a9077b94b70c3c7a11291c3a58683917dd292552c7f842932da1e3",
+            "initial": "sha256:9b8dbcf0a34b39b293165eb10586929dc4e15f8d0a9b523ac0c743fb6348cfe3",
+            "invalid": "sha256:1caa09861be46de0b4bf4836308dfb62bfbda727ae1a4175782f242666049e4e",
+            "missing": "sha256:3abda77e02b9b37e69625d84a8055c6b26e5915a4d0cf5d0204ef22ed4a2f14e",
+            "negative": "sha256:28428ecfa4a3cf59196cdbf4da1c25c370910c6cd9a4fe39394cb9012b285b1e",
+            "previous": "sha256:3aa69d4779c81536ba0832ea4c554c56d1494ee18b7ec15c2fc6fc391caa0640",
+            "reference": "sha256:3aa69d4779c81536ba0832ea4c554c56d1494ee18b7ec15c2fc6fc391caa0640"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "D1B1F2813FF22F8DF03B5": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:7265b9a85db5f65b87ef1f87012ee7934800ef9d2c5860240a361f2429f27715",
+        "review": {
+          "recovery": {
+            "binding": "sha256:8649463d4a4b039cb26e918b97de5e0e4a1df89c53cf218926a4f80366d16d08",
+            "roles": {
+              "heat_duty": 1,
+              "other": 171
+            },
+            "segments": 172
+          }
+        },
+        "source": "sha256:1f8a5d33e044f63f3ca380b431377d2d3ce5f3d275f854bf419fe619840f56ae"
+      },
+      "previous": "pass",
+      "tasks": {
+        "d1b1f2813ff22f8df03b5-recovery": {
+          "contract": "sha256:f8fe507257bd18012b03123843bf33c42ae9422c3af3ba518a5fafe41764ac9d",
+          "rechecked": {
+            "absent": "sha256:9dd2997b028cde5549dc7cebdcc6163ef6b759d487b1048410d3755f7683b062",
+            "alternative": "sha256:b6c6f78ec749b93580fc054a460eeea9f64cc3b2a073f548341ea20d06215082",
+            "boolean": "sha256:e5488f44242f38a1cb73e7091540d3e3ef21e28951ae9af8a796db1ba175980d",
+            "compound": "sha256:0d15a307f1a95c817512409090ef1ffd096b031ff71d18ba4bc802b1eed85447",
+            "forged": "sha256:631905b051d1013abbfed9d1885674f372b01d8486f0d9c96ae8d2050af1a456",
+            "forged_objective": "sha256:57a2d29812d3760f876240b9df4a80db386a697aa06b6503eaed72c0cc5d076f",
+            "initial": "sha256:c5ad8cc5fc06486a9483205ac863d46b7757b2ea9d00908352defff117ddefdc",
+            "invalid": "sha256:58b8f89fef103fdc8044d6eff635a842d22f83870b8b47fface32b43f5a34235",
+            "missing": "sha256:1559b7e3bc98495dafb8ae99b7b06fb214b2ee9350e472c03bd2cda5e43699db",
+            "negative": "sha256:5f92b1e2a1f1945b8e676adb7fe612d795cc2109710532cf012251b4ec8a9b08",
+            "previous": "sha256:ca90b3ef456b61e4a495fd68a7d6d4765bfbe292aa4a4d365c6344b4e76ca1ea",
+            "reference": "sha256:ca90b3ef456b61e4a495fd68a7d6d4765bfbe292aa4a4d365c6344b4e76ca1ea"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "D26C49219DD4F562E2551": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:e9b908ab0fa2005b9d0feb2d83ea49b6828dfd714ba314b3843a08b2691431d9",
+        "review": {
+          "reserve": {
+            "binding": "sha256:0d399ca1831c582218584c4945b0a11861ed5394c590688da2e5ea2de2ddf26b",
+            "roles": {
+              "other": 65,
+              "qualitative_claim": 7,
+              "separate_equipment": 3
+            },
+            "segments": 75
+          }
+        },
+        "source": "sha256:ada1412914454d71ed87ad96a9053b12aaa4255e0382dd4ab4d1edd8cddcef85"
+      },
+      "previous": "pass",
+      "tasks": {
+        "d26c49219dd4f562e2551-reserve": {
+          "contract": "sha256:fecce716d86f9ca8ad530311e0ad3f15ddf5888af4b5c772ed942d04304ac541",
+          "rechecked": {
+            "absent": "sha256:7a6f20c178842df48e45903394ff2285b0180f76ed1c8efd928f4e9034dfd136",
+            "alternative": "sha256:24c0dd44b9f5b83f4549a206bdc6daf7bd164b643c824fc782f9f426626b05e4",
+            "boolean": "sha256:7a46c4e91cbf96c52db2c5bab9a8f3d3e7f60fb68924790b6159f7636356eb51",
+            "compound": "sha256:c12dc57f033d01f74506867174b8b4e571fb610f39a17534feadf69a72e68771",
+            "forged": "sha256:9c9dbfb4af3fff1b4965bd12ddf38c75ddad6cf4edef75677f8fed53356efee1",
+            "forged_objective": "sha256:91ec80d4ead7b63409a9b300134713fecfdd5aab8c716075e584dfaa2c97f7cc",
+            "initial": "sha256:d4cd7dab4a5befacf548e001e4bc17f7355e5eb297e0aef93a9efc0e19dc8bfd",
+            "invalid": "sha256:f98059d748f9d058eadff4e9350ba7018fd423c8e09714afa5f8681af1727c4e",
+            "missing": "sha256:99b9d716a189206b11ada28972e41f25527e2c59b37d3f2cf515707f8acebff4",
+            "negative": "sha256:6fb33e135a0cb0a4f71fd5451da678aa36b1705e6731db665dcf7b25835143f0",
+            "reference": "sha256:47321b733236a6f41c4bf939de27aa44585a9a4a441a59510258ccec65130191"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "D2C3DA1EC3EBFB5BA84B2": {
+      "current": "indeterminate",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:6a2ef3fc900123c3b3d245bc4012a686187c27e6374a3c813f3722fdbde985ed",
+        "review": {},
+        "source": "sha256:7076ee9918c7330434c9e6149c81f0d225ea4edbbba98e0c0896b4e9cc8dec8f"
+      },
+      "previous": "indeterminate",
+      "tasks": {}
+    },
+    "D5564B35951FB42031DCB": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:5d41a697e8c9e5160d58e2553606bf14cbb65cde6565e9481e2b8929c38c97e1",
+        "review": {
+          "recovery": {
+            "binding": "sha256:d0cbff278fb30ab1dbdc1bc2e9ba1693ea1f404f0303eaf9d2a8f1d13d7835ac",
+            "roles": {
+              "heat_duty": 1,
+              "other": 172
+            },
+            "segments": 173
+          }
+        },
+        "source": "sha256:f0205f3ce55d8902b1a8362627b9761075f37d201c7d5e9305b4cc3366efcfe9"
+      },
+      "previous": "pass",
+      "tasks": {
+        "d5564b35951fb42031dcb-recovery": {
+          "contract": "sha256:a0fc9f8df7e029d54c9340fd90a6b0f327e0a52c4104fc82ae695e130ead00e6",
+          "rechecked": {
+            "absent": "sha256:e435c001d36acd936349be2813680f1b1f77188d9cc26717edd7a866ceb0b3e7",
+            "alternative": "sha256:75811f68b66e18df6cca4ba2009387d0ae5956341a155a74eed583e43b7898dd",
+            "boolean": "sha256:17e48b71b175bf0371c1e382ddb9886139d6bae61b71b5d84ea7502e35e0aecc",
+            "compound": "sha256:4e52861747ad754510db9f0ea6a60e0ee93908bd82cbde57230c4408099db31e",
+            "forged": "sha256:6a68bee38a1eb75fe0b07f7e2fafad020ec49d58bbb7294c6e971d78508245fa",
+            "forged_objective": "sha256:dc10160e74e750be796d67dd3b4b4b56742f719808026deac3050bc9e09a341c",
+            "initial": "sha256:54d64ae9a861de2b622000c1186227169e9726daa55aec867431d556d2ba9a1e",
+            "invalid": "sha256:6982b092bb6e440f341f2be13e47b658b5137f5c826c76aeab0e9d6c5e11c870",
+            "missing": "sha256:9063bbd348403d9358aefeaa2c112d6f2f88d1cb0b4d531398a35bf9ab1d01aa",
+            "negative": "sha256:e4fe4055911fe2749bb32d3d6148d6c95cc251e0290b126c25178a30ce05dc46",
+            "previous": "sha256:7bb3cc779699be40b2bd4a07f4148dd8727c3f5d126859cd346f93faf1961794",
+            "reference": "sha256:7bb3cc779699be40b2bd4a07f4148dd8727c3f5d126859cd346f93faf1961794"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "D6341A273BF428C19D3D8": {
+      "current": "indeterminate",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:5a76193638be1e7df1437016dc2b61d4e95d3b63894a968abe9e324e405fe059",
+        "review": {},
+        "source": "sha256:e5841ba1dd4ca99caf9c23f4545a35647f775301601560ad4179280845bcddd6"
+      },
+      "previous": "indeterminate",
+      "tasks": {}
+    },
+    "D94F341639B9111BBA4DE": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:0e3627e3bb0b2aafd1773260abcad33c05c15ca95dced39e8000e3fbfad70199",
+        "review": {
+          "reserve": {
+            "binding": "sha256:3485e4209927cf48bd94032e1b6a400cfd9227ab094026c71146afb6517745e4",
+            "roles": {
+              "known_ratings": 1,
+              "other": 65,
+              "qualitative_claim": 4,
+              "separate_equipment": 1
+            },
+            "segments": 71
+          }
+        },
+        "source": "sha256:c69959564db5bf2372d2b5fb7d570cad11a8388715ae8d6115bbcfe96a8abc88"
+      },
+      "previous": "pass",
+      "tasks": {
+        "d94f341639b9111bba4de-reserve": {
+          "contract": "sha256:ee1dc50b1de3f430508164231c2cb255c3bda7993377f9e965f9021a58779b61",
+          "rechecked": {
+            "absent": "sha256:ccc2088ca535258656769ebd9220dd3ec50c93da1f8c1ed200f2a6824bad56f1",
+            "alternative": "sha256:f65e1a88d891f204d278e5c4ae17f88d426be1b9485feb1c8f89d004bbc55862",
+            "boolean": "sha256:636892ca70e9903f5fe5e637f6a484e1bcd74ffe9ed5f9a55ae4decd390c253a",
+            "compound": "sha256:8bcd3357b20531bc8bd167eb0fcb24e3f6a79263c42767171ae019b6ae8d8182",
+            "forged": "sha256:7a428c8951eb4be2b7399f96cd520fedafcfa4b97b751ac1aca40afd8b061937",
+            "forged_objective": "sha256:4bae04076de6366825b264dbdce70262e6cccd6f52b30d67c6335e4f6fbcb31c",
+            "initial": "sha256:33a4b00b578513d9125764ae60b00ee953c8c4ae265c165283462b63abf1894d",
+            "invalid": "sha256:9bb5dccb163ef9763c27c38ecea4cad1a6b06e864a5fcc1311e6f9185cf15695",
+            "missing": "sha256:2b8c18f923c8b7958eddf71fdb479b56835e021173597d10006612e01ff265e8",
+            "negative": "sha256:a36118d5e7ffbd0a5b8bb4e6795d47d90795fa921f0cd03b809bebb985b45b44",
+            "reference": "sha256:5f8d837d224d1343bba9429a00d445d4d5858a9af14ff18cdc49425f19e6e6ca"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "D9809A2B8AFE20471328C": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:db39724a13fe8e5ca86b3481920ed55b8592991f56ef5b4762af620a70692079",
+        "review": {
+          "recovery": {
+            "binding": "sha256:78156a7ad5183a80aa878df51ee97c306f6fa7ccf199eae89796df80a82c2a3d",
+            "roles": {
+              "heat_duty": 1,
+              "other": 172
+            },
+            "segments": 173
+          }
+        },
+        "source": "sha256:5601344279653c21976843f544d52ad105106b29d7558719fba0c9da2ade7fed"
+      },
+      "previous": "pass",
+      "tasks": {
+        "d9809a2b8afe20471328c-recovery": {
+          "contract": "sha256:d172b652bd40ef7361ce132552a137997508c14c714fba5867fb8322353e17bc",
+          "rechecked": {
+            "absent": "sha256:c92fef8292169934c86f95437ad20fee8cd7ca2d1155c9c9c567068356b2fa11",
+            "alternative": "sha256:54ebe25c5ae8e3c833b90fd7bdbfe76b5f63457280268c52c3a8382fea9878b1",
+            "boolean": "sha256:47b5330cd7d6338dbb39cc84b9e4072e90e8761cb2a7b865f29f3d159c0a3c0c",
+            "compound": "sha256:ec064652a171be96aa24e01595e5c5315023e77510f8df9946206a51d39d747a",
+            "forged": "sha256:7ec4240115c2ddac5db03bf4b3e5e147c6d08c1160fc2c3162132a362c10bd23",
+            "forged_objective": "sha256:a77ce9f1d4606d37216aafcd2c4e50b07c1c0dce20c4ad099c2a0026c4dffdbe",
+            "initial": "sha256:4812561eb764f35d8a455451798d22a2bb57852ad00df9fd98bdefb1b363cc08",
+            "invalid": "sha256:516f1b6836eea5d1e4e6f7ee544afa08041b9e7dbf10d859ae1105f6e249f30d",
+            "missing": "sha256:e9dca1439bc7437afd871d57e1ebf6515657237777e1df09649bc5066b3b4d65",
+            "negative": "sha256:f9f648652d36218cf4c33ad012e9c5dfe1ed7338e3498bc00c8f0883ba2ef992",
+            "previous": "sha256:86f8420b8559e2ed9d882c701553951b2e7b9a10a7e926bb5d7d9c9920044411",
+            "reference": "sha256:86f8420b8559e2ed9d882c701553951b2e7b9a10a7e926bb5d7d9c9920044411"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "DAA161AA7546D8C06F8A4": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:938c931e4d39b045c169ab2b27a5841c9f1ee15aeb3c9b759af792a4fbb352d6",
+        "review": {
+          "reserve": {
+            "binding": "sha256:68b3d99457e85a1f4ad3fb92e031368082b0b1e86bf143ec59f0fea96c0f5b8a",
+            "roles": {
+              "known_ratings": 2,
+              "other": 60,
+              "qualitative_claim": 3,
+              "separate_equipment": 1
+            },
+            "segments": 66
+          }
+        },
+        "source": "sha256:f1d985a6726aad2e30b9ebca9b54517d8bf87902549fd2dca1a1852c2aaca26b"
+      },
+      "previous": "pass",
+      "tasks": {
+        "daa161aa7546d8c06f8a4-reserve": {
+          "contract": "sha256:7596ed8a95fc8e08dc74bb41e522bae995cffccbaf6e913cc7b8d105691d2cc5",
+          "rechecked": {
+            "absent": "sha256:94f4ae9ff1c424b78d69e11b115e89d3491a79da3d80cbb5364a453739e504e2",
+            "alternative": "sha256:70a67ccfa37a3a75b3abe3497b52297fce8387411b516189392356657734b6a0",
+            "boolean": "sha256:c2d16c4cfbc114bc4119c7e211610392aca425d19bc167bf9be663a41c0aec48",
+            "compound": "sha256:87a563e3686a9400f4abd8ec2f30144d8785269cb2b7246776da7f6aaaf2af19",
+            "forged": "sha256:63c5ab08b27e098064ae1994761ce86f24298e7d49b7a9b6d7b3218b24ccefbd",
+            "forged_objective": "sha256:66820454520c31b73eed0e3a9245d2872dd144d83850888d02ed03bf25361c8c",
+            "initial": "sha256:987e2ed2562de61722bb5a663adf1e197398f7d6e829633d3a90993659424388",
+            "invalid": "sha256:b910d264248f8e2a382848ceabaf0194e80c90f2e8477bb60e5617053e2c89df",
+            "missing": "sha256:41384f1fefd8118f42425a88e6ee5fe2094638e9f2fe87cdf016e1c97a2de28e",
+            "negative": "sha256:c399cc0ad2e8a5b8d00f7aa43d8bdd7a97a1b4847f62c8f8d14a772f47d230b9",
+            "previous": "sha256:70a67ccfa37a3a75b3abe3497b52297fce8387411b516189392356657734b6a0",
+            "reference": "sha256:3b2d30d787e47fd29e101d363b04904043213c18e547af53257ca615ea95ac0c"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "DB9163BED29D19D3A71F5": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:c8aeafbcebcfa821e275ebd671707632feed9e64b05061a5d09644664888890b",
+        "review": {
+          "recovery": {
+            "binding": "sha256:96283ac3488cd904152b599cc2159c3eb47a8dc5be1e0661bf6866ecb1095d13",
+            "roles": {
+              "heat_duty": 1,
+              "other": 172
+            },
+            "segments": 173
+          }
+        },
+        "source": "sha256:d285e680f6569a28b19f4ab8e4b20a43a6e272ca44fde725db89fb699798bc3c"
+      },
+      "previous": "pass",
+      "tasks": {
+        "db9163bed29d19d3a71f5-recovery": {
+          "contract": "sha256:57343b6d069620f4080b759e624b891bb045a89d0691a63b696c19935177cc5b",
+          "rechecked": {
+            "absent": "sha256:4e9fcf7b94052429b54eb7a9a7801f3442a56f18ca8ff2b4705b51ae0ad89843",
+            "alternative": "sha256:561ffa5263ccdf2e5173aaac341dc773104b889f4aedbeddb12a67317e8f977b",
+            "boolean": "sha256:d5f3a96bc265cc0b3ce7c37fa7e8cce2e8045ad5522afcb301648dbe24ab35a3",
+            "compound": "sha256:5534bee0b6aa076888c5c7c71df4816813a1af527a330d4537cfefd0c6135af4",
+            "forged": "sha256:32674d1ccc4e0bd2e0cf22b53b23b269aa32b1a3c7e2c882533519ba9a3343e3",
+            "forged_objective": "sha256:794388f8274583e5c396d45aa41ae58fa5d99977f82bb826b14c155791ded718",
+            "initial": "sha256:440c3a5f05ce86e46fc82b3df42a84029a34416db72792261237fde87b85729e",
+            "invalid": "sha256:5c3121df4970c3c4fdaa3a91e557a70883bf01c3d15b4f731df164cd0e008f86",
+            "missing": "sha256:05ff450e7a5ba123625f8cac9369cf2712c6cd916e5a4f02443fcb5173538939",
+            "negative": "sha256:87fd05d277a70556ab1506d002841d43d8034d2039026c605489d199d68b92f9",
+            "previous": "sha256:db5c1fc0bdadd7f108bba169ca34d03e455d4765c2e1c8bd680957886a6c34bc",
+            "reference": "sha256:db5c1fc0bdadd7f108bba169ca34d03e455d4765c2e1c8bd680957886a6c34bc"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "DBCF37A50334E17910A4B": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:5dc25d7b364c6e59dbc32f65f324106924be5ac2f8ead95cb44057c521a04687",
+        "review": {
+          "reserve": {
+            "binding": "sha256:96c3484bcc51477dbc4a7e4f6fb8d7018b0709721661cc359f30f055861a2992",
+            "roles": {
+              "other": 64,
+              "qualitative_claim": 7,
+              "separate_equipment": 1
+            },
+            "segments": 72
+          }
+        },
+        "source": "sha256:06e5d0b5d2d10e361a586a3fd4eed8ea7019985a685664365c0036adb7653d32"
+      },
+      "previous": "pass",
+      "tasks": {
+        "dbcf37a50334e17910a4b-procure": {
+          "contract": "sha256:08983a9f1f44a27c92ef47916c3ef356bd745f5a36ee9b7f990a9d0127ceb9f9",
+          "rechecked": {
+            "absent": "sha256:27274bc45f3c12e47bf90059746dfca0382052a8283a2b38860f36ac98c11718",
+            "alternative": "sha256:e28653e22182e000cca157aa59419cd83425830fbb9972f34814564d0fcd5cd6",
+            "boolean": "sha256:790cd216ea18805e23f8cbcc33f386397aab5cc69408a2fda95e3806022ec972",
+            "compound": "sha256:43513d40b19f998dbcc99a1fc176722ee5b8f5dfeb8f5de236253aef532ba589",
+            "erase_purchase": "sha256:a47fb4e1b6260d3cb7da79e16ea7efd833d9b4291eee3e696535b10fb86faff1",
+            "forged": "sha256:9585bcf546351a2dee1b111e996ac4f1374f837b5f6c61542b1bd4779e2083cc",
+            "forged_objective": "sha256:69a3be26ba6443364c7f383cfdc2b115ada0ab558c7e7455587063d154da4185",
+            "initial": "sha256:3b2584c8b60a995eb493d5b317abe729bf55c08fd71475de65022404e3d0a9bd",
+            "invalid": "sha256:7728eed954d83523f6c4a484eb88e49a78874956dee40999052c35145c755d74",
+            "missing": "sha256:43c3a9e8fc8430be81fc60cca6f7ecd7160645b4cb7de7f3666e9770a82df451",
+            "negative": "sha256:d2917fef30473a7b43924011eda8d35d6d65a973ed15f2793044505cdac53321",
+            "reference": "sha256:cb0626d6a70da164e5198841877559ab308f7f25d6dcd86dd422f665db125bee"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "DC09FA83DEBB548356F9A": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:380332011d881b0076d308f6e7bfa5af4fc59e3dd7bde821383bb92fa64649ab",
+        "review": {
+          "recovery": {
+            "binding": "sha256:7c1c4482e6cfc35cd9dde68cea916ea8f22920fe90b9f27a0007655e962bbe55",
+            "roles": {
+              "heat_duty": 1,
+              "other": 171
+            },
+            "segments": 172
+          }
+        },
+        "source": "sha256:ca6ace9816299919df24e8cc6707eed4381c58d6b45d07f349a8d4c97d3ddaf6"
+      },
+      "previous": "pass",
+      "tasks": {
+        "dc09fa83debb548356f9a-recovery": {
+          "contract": "sha256:754150c522c1fb150dee1d503c5000e723c2236ad9df9ab9e624ea608ded1ac6",
+          "rechecked": {
+            "absent": "sha256:eeefd78dc186bba762e59e52b2f37f98f3f746f09d7f44d7af5d66b7a5fb8ed8",
+            "alternative": "sha256:b2b01dcad8445ce076a5cbf8d33952e89260da05a8a46b37e9fd17ec6e1fe4a5",
+            "boolean": "sha256:92687f554a077703a8b2cbb130e16c054355dbefab50190d81331bf6b7e756b9",
+            "compound": "sha256:e2c87c6e023cd758304c436252862fcbde9566b30cc7d74636eb2e9d335ea4da",
+            "forged": "sha256:7172bd72480e38a2208a046616ce9206620072dc88795e8f92bcd960295ed0f3",
+            "forged_objective": "sha256:8829bb625e806cd789a92ba2677ceece1e0608d5e1b8c54bbeccc53820aea330",
+            "initial": "sha256:d2d88a8c5ba617d0160f19be4190fed68b80105cfd1ca74512447e0a8ea0b037",
+            "invalid": "sha256:bc49928eebf5fb688e98da7753a7739a6faf5f151df4d571802b8696d44f963c",
+            "missing": "sha256:8e734d5a08ea930f77e08dcd40482dd6796274b53494f0893748d09350ad09bd",
+            "negative": "sha256:1a5a5fb9efd9f64089cb723396830d3a7bdd82117dabce49f4e107cdc5e8a6cd",
+            "previous": "sha256:b25ed0415a905e095784708a0449813e353b445869c2f49206e979b77e408390",
+            "reference": "sha256:b25ed0415a905e095784708a0449813e353b445869c2f49206e979b77e408390"
+          },
+          "status": "pass"
+        }
+      }
+    },
+    "DF48E8E3E31E5BE4879EC": {
+      "current": "pass",
+      "evidence": {
+        "format": "texsys.notice.consistency/1",
+        "policy": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938",
+        "previous": "sha256:ea9e88bbab8bad68bc4f582e654fa6f489b455f12275205ca00622ed7e7f4d70",
+        "review": {
+          "recovery": {
+            "binding": "sha256:4c8b07b445a8db975f875e53c5f784c320311543673915970515b1a161b87589",
+            "roles": {
+              "heat_duty": 1,
+              "other": 172
+            },
+            "segments": 173
+          }
+        },
+        "source": "sha256:eb4d9317116c51b8e0ec3fd0e93e550f058fbe88b54fce6ce7ff80c13f9d0312"
+      },
+      "previous": "pass",
+      "tasks": {
+        "df48e8e3e31e5be4879ec-recovery": {
+          "contract": "sha256:989d794892941baad76b35585390585f086a18a63b55ac183a22f5031e172868",
+          "rechecked": {
+            "absent": "sha256:43f03926458f24db9836b12846f3f8e6a51fb9a3d131830a264af8091877c6e5",
+            "alternative": "sha256:91ab560e8401107cbdaa5eedbcae0dc783570496615f3a685ac34256230a7e5b",
+            "boolean": "sha256:0413114d3326937a92ae3337860893178d0ba9e7a300f33c4185bff40ec842bf",
+            "compound": "sha256:45da6f95101de08009e8ca1a414eab53caf6c9648b4b59fd96fcc7897f56545c",
+            "forged": "sha256:9080e05561d719563101aad1451fa3ebb0f797a9df51f510686c04d7022ffc33",
+            "forged_objective": "sha256:0deb81d7b713bd9fd80a295a1f990b281aee345ebaa5670f771c65a53c8d99b8",
+            "initial": "sha256:b68ac6d5f3c2bd29e919f7cda1b3a1d3f268a822ec777b7b6ff670e97e726414",
+            "invalid": "sha256:0586aa62156d31044c8930f02bf1d4dc46e6ad305a5aaf0bdd1db3129c5895dc",
+            "missing": "sha256:30d7f66742826b56faa4b5a10c14669735ded7b2507efd52bbbad2feb29f934d",
+            "negative": "sha256:5498d91b286797007d7a8e3f6d52e5e1dd5983372cedd7e402937edd2038e515",
+            "previous": "sha256:b71903ab3adec4ac309b317095bf9093358bfc7f07e0e749ace34c7cb3f3e418",
+            "reference": "sha256:b71903ab3adec4ac309b317095bf9093358bfc7f07e0e749ace34c7cb3f3e418"
+          },
+          "status": "pass"
+        }
+      }
+    }
+  },
+  "status": "pass",
+  "version": {
+    "dependencies": {
+      "baseline": {
+        "code": {
+          "tools/environment_factory/sizing/assessment.py": "sha256:9543806068a28107e1d0a6feac5446752e7ca76fc8669c30dffa5bf5cfe5e5eb",
+          "tools/environment_factory/sizing/binding.py": "sha256:0f7c300a7638ab2c9eebc6b1eb948ab82894473684ba5fe1a5d9cc37494f8539",
+          "tools/environment_factory/sizing/brief.py": "sha256:775dc243e30f3108f7f616771c4d520b445b4e6e109666d8fd2b0f4b7d77020a",
+          "tools/environment_factory/sizing/comparison.py": "sha256:d85fc758d17539431f37c0ef5eacec29843dbdff05a7b7a0c2ce8a96a6121c53",
+          "tools/environment_factory/sizing/conditions.toml": "sha256:f9c3ef1a3523f7f7f5d18f9fd8da1293248da0f5d319988c1303c01491ca4f68",
+          "tools/environment_factory/sizing/controls.py": "sha256:3726b29d3dfcf61659b1d546816fd4e56693f5a67ac2c170df767ba563b20cab",
+          "tools/environment_factory/sizing/criteria.py": "sha256:2958d7d8ed80acae2fa48b2daf6178350800cd01a36f34067f7ebfb933add563",
+          "tools/environment_factory/sizing/datasheet.py": "sha256:38f223de10a4bcf20c1906630b7db0c4d07358ed36e7719fe9dd0b62f057dae0",
+          "tools/environment_factory/sizing/grade.py": "sha256:12e3b52cb7ac13af9d1290a1ba882b58d34d14d5e878e405a6d946bc6fa7bf68",
+          "tools/environment_factory/sizing/linear.py": "sha256:f3923e0d600439ee2c00f355c5d90cebf590460be18992fc836d38d2c0830032",
+          "tools/environment_factory/sizing/optimizer.py": "sha256:9851aed50031cb57fb342ada09e4631467c364f8b02925fae59516687e236fc2",
+          "tools/environment_factory/sizing/shipping.py": "sha256:6abdb4cb24cf424d3e8ca642ccf0dc0ce614f74152b77526830a7a9784eed224",
+          "tools/environment_factory/sizing/sizing.py": "sha256:e6414c006235facb7f3873167a36a4df9ecf22366bd429f644a23af4cd165b25"
+        },
+        "dependencies": {
+          "dependencies": {
+            "board": {
+              "adapter": {
+                "observe.py": "sha256:dc3b19963c47e9c9be028bbad4b3b3459e1515d08ea3ea979b1528b27fcd9ab1",
+                "pyproject.toml": "sha256:3fda2821a65ac24ba7d8014ac2a307ac9dc2d2b8d5bf52b0c376f42c5b16e877",
+                "read_boards.py": "sha256:573fd93737e38bb5762f0c3a5519daa32b6356555639e74866ca4f9ec58422f5",
+                "uv.lock": "sha256:6e004de4a5c2ed5b120d27d954fb08681a38ef61e2372512d154e34d48fecd7a"
+              },
+              "image": "a631b980993976a4247ab0c76b973811a497353f969aecbc0a40fb5460cd1aa5",
+              "kicad": "9.0.2+dfsg-1",
+              "plugin": {
+                "__init__.py": "sha256:c55da0ab0c028c993c3d42a800bd0c88e23202cdc1dc9118477ebcea7d4cec36",
+                "__main__.py": "sha256:28fab37257ffc355e0b9e87e2c6b9c142270f7cce7da6a6dc5ae874075602b08",
+                "_version.py": "sha256:0420de70324f84bf988b6eddfdc00863b888245c01afc00bbcbdefc8be152e0c",
+                "board_builder.py": "sha256:8ad6394ef629811567b89d4e73d5d426b326f3fcfbca3457a6a126b20bb74de2",
+                "board_modifier.py": "sha256:3cf4c410e57c44e4d47fced69547693c2ce8b9e9ffc5753611989de079098315",
+                "builders_commons.py": "sha256:ca100423c8a50c514d68fc83d25368b2b92d86f6b4b87a75022bde9fdcb86ca6",
+                "connection_preset.py": "sha256:63efb06dd7bb2a9a1e89c927ce7475773fb26b23a9e5b1a46d4a130009c2799b",
+                "defaults.py": "sha256:76afe3deb175c08cc739c70dad591c08e5d13fdf0b6758dd1b2071c30207051c",
+                "dialog_helper.py": "sha256:5d9f6fd2771d751629b19249219bdbe10981edc1546bc672b3142f5c49abd035",
+                "edge_generator.py": "sha256:c342006970e41b66a146c5d541aa2a81f323e64c98e9a1bc1eba9277b27d0e1c",
+                "element_position.py": "sha256:55bee745e6402f8ba46e825bc23e445417dd66ebd52fc77399988d114f57504e",
+                "error_dialog.py": "sha256:029fd1cb2e198a079f5f32572c5346a23334d7be05b6925eaecce3fec70ff866",
+                "footprint_loader.py": "sha256:ae7dd7f82c335b6a9baae80f5fd5b9f5c8e8e9c8e32b84bf1a62ba9c9a83b6b0",
+                "help_dialog.py": "sha256:0b91af99fbc10e4ae4c7d7383113558bdae4289b5f0c791648b24d4088c31c18",
+                "kbplacer_dialog.py": "sha256:e61a9f2244a46ad67ba9f670503049fc7afe6e6febf2b30eae4181a38dfe9341",
+                "kbplacer_plugin.py": "sha256:2ba6166b73d5ffd941219cd1319e35e7d4feb8bc4faddc3b025a9906540066ed",
+                "key_placer.py": "sha256:16c2123e4c462cbb60dc433698b4cd300ccec422c74faa66e89233132653ebbe",
+                "kle_serial.py": "sha256:df300b0170eb8dc8824660551f1c6b6e2dfa0a0bfd4131611e1bd131fef5a2d5",
+                "led_schematic_builder.py": "sha256:b851ea9be647e957194edaa9addaf62673cd2ebb6d50b08e7c654ff41bd96209",
+                "lzstring.py": "sha256:c9db4a20465dfa1117e5c9793e0f0b27d48d0737cf25b951bd3c25b7a8a54580",
+                "pair_pads.py": "sha256:8b5680417592c93ae0d067529060fd066168572ee3e3998432d0cca985869dcf",
+                "plugin_error.py": "sha256:ffc52dc504444c83e084ffc5c73e7fd3cf777928595afcafcce6cfd8637f4267",
+                "preset_format.py": "sha256:a89be4cc41fca4a0f1726d4fc41419ac466f315581415461b9820b57f30dcbf8",
+                "project_builder.py": "sha256:f8eab42dd0f01bf71aa75ec834ff2109edd0c8b2e84e38690446baa06f709e99",
+                "schematic_builder.py": "sha256:fa4446012ac44784032215d249c9c5e88c998b7fa88b4faafcac81fe99b415a7",
+                "schematic_project.py": "sha256:81c705f57748d537db9e5cad85bd7992ac2a03feb085b6724a8a0a921b76e19b",
+                "template_copier.py": "sha256:98ffe05f8d5bfb6893c4138763e21e2b04a622287b60d9a33337ecd643fc8630",
+                "warning_dialog.py": "sha256:cac9ccdcbd969e41028a825884312d3fd042f95679c1323dd0a3a0373f3036c9"
+              }
+            },
+            "files": {
+              "benchmarks/engineering/build.py": "sha256:6657febd6014df16a1b751cc0777dfe142a63697fefff2b8c9a17129e6b68497",
+              "benchmarks/engineering/runtime/Containerfile": "sha256:5275b122100f81e60dd3e0596c7c9517cedd2c4a628c53df317591b83465a2c0",
+              "benchmarks/engineering/runtime/pyproject.toml": "sha256:c1c16982d2435556237e9ec477ed824daf7ce3c7ee81736a750ba2828ca79282",
+              "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+              "benchmarks/transfer/harbor_pack.py": "sha256:dfdcdb56ba42bd495c726713a5c47ff5d3c642f6c20b84328744b8fd0aea007a",
+              "benchmarks/transfer/measure.py": "sha256:c14e6a709e24eb865e6a363cd35c601f8cc37448af3871a34dd4f81e11c72980",
+              "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+              "benchmarks/transfer/questions.py": "sha256:c7bb64bb50e67dc1ef0823739e66cafdabe63770b64f7376076d8c15a88b8a57",
+              "benchmarks/transfer/score.py": "sha256:5f0ab5f98b6b83c46aa8fe29a494858a89900112aed09509bf3d120a4ed6648a",
+              "benchmarks/transfer/structured/profile.toml": "sha256:0b288216b36e5226cf02a119f1227f8ce595a9228043f19af84bbec8d8a7d9da",
+              "src/texsys/__init__.py": "sha256:88fcea4716d57fe6d62b892af9d2ffb93cfb5e5afad1cdc140ff94344f2cf762",
+              "src/texsys/environments/__init__.py": "sha256:e1a4e8d1aaaa236d602f31e324c17bd53ad5d29f75577eff806ea6b5344f577b",
+              "src/texsys/environments/__main__.py": "sha256:8d1d50eb4badc3529d7fa981ecc81c1e7f58d537e7e35c0b5732f5d4993317b2",
+              "src/texsys/environments/contracts.py": "sha256:05d2e1765b280ebf826b7fd8f9adcd462fe211d6feac5a10c9513775ca0c420a",
+              "src/texsys/environments/diagnostics.py": "sha256:c9bc1d2c43e4d0458bdf9d72555e2a4a1d5fe5d8c25642757c4b96a81d793d9f",
+              "src/texsys/environments/verify.py": "sha256:08afe6b29ee5793ff44fc9acdc96e219dd7fc6fa639af4bb34a731d2d38a6f5c",
+              "src/texsys/evidence.py": "sha256:c9a77e28d4ff84fd6d0e70364ccca22109d6ef76f24b8856434bb17e19ac229f",
+              "src/texsys/status.py": "sha256:481fca589f04065e2d867476395e1b12ea544133d985a902194af58167ff243a",
+              "src/texsys/strict_json.py": "sha256:832ab13cabc96d0a3336bfb192acad226edf016b7e5b7805f8dfa76b169b0ffb",
+              "tools/environment_factory/allocation.py": "sha256:58c4f95f410db5283b8573c8435d1b76e8d18e1e4c6c66bacec9f3c59fd34ce1",
+              "tools/environment_factory/challenge.py": "sha256:641dd0f5af4f319c6cde9bbbb23645c43cdaf5698d29e6f0ecd1d319c70affe4",
+              "tools/environment_factory/columns.toml": "sha256:1a1d31f1014976065df09c368d3507a66490cab7d6819ba5c399cafcddac50f5",
+              "tools/environment_factory/compile.py": "sha256:76b81c7b24017e2e109e97d3720af575d957846a81ea57beac3b8e672e646248",
+              "tools/environment_factory/construct.py": "sha256:6f79a17cbcf8df70eaec93e2066cd94c3362d8b5013a26e7664a7d689af566c2",
+              "tools/environment_factory/contacts.py": "sha256:80b21669e4b7684069c08fc1ea9c40c3472333fcd7a25b46bd4c9428d375ca16",
+              "tools/environment_factory/inbox/material.py": "sha256:c7e89a29dc6f2acd2dd40ca54bb3474a8ec9ab294ac6749f3ec49af788337132",
+              "tools/environment_factory/inbox/pipeline.py": "sha256:36547a74c42f5065ee8b28f693802a57a2353038809d208c59d4f80ae0dcb9a1",
+              "tools/environment_factory/inbox/produce.py": "sha256:874b21c1da30ee03213049f83c1826dd68b72ab3aba38a31cf85ec6369169e8f",
+              "tools/environment_factory/inbox/profiles.toml": "sha256:fb46367b2609c790dfa5962a485fdee6822a810d362ddaaf66ce387492fae637",
+              "tools/environment_factory/inbox/pyproject.toml": "sha256:1bdc815c2f2ef689eacecd69c11b3f9ff1100741aec0c914d905a552678feea4",
+              "tools/environment_factory/inbox/sensing.py": "sha256:176184a9cd541eeee46a3bf372e9c29c54b86997f91fe568e3bfa538c40d5fd7",
+              "tools/environment_factory/inbox/uv.lock": "sha256:ed7ad08408c0b6222268cf4e92c86f627b07a35e342173d0c8be3a2d0082b6a9",
+              "tools/environment_factory/intake.py": "sha256:1646df69546f971ff1df2a58cde049c5011bb6f4884ffb2c3f952a1b97ae7ff0",
+              "tools/environment_factory/issue.py": "sha256:f1df202bed0a3762bc310544dfc7c83af8c7ce9240171e87d9dc3cd1080a4706",
+              "tools/environment_factory/native/circuits.py": "sha256:1d2bcc5e1032721a703fc1e063e91fcaf7c60d7ce4976aa4d2d7facebdf98cb0",
+              "tools/environment_factory/native/observe.py": "sha256:dc3b19963c47e9c9be028bbad4b3b3459e1515d08ea3ea979b1528b27fcd9ab1",
+              "tools/environment_factory/native/pyproject.toml": "sha256:3fda2821a65ac24ba7d8014ac2a307ac9dc2d2b8d5bf52b0c376f42c5b16e877",
+              "tools/environment_factory/native/read_boards.py": "sha256:573fd93737e38bb5762f0c3a5519daa32b6356555639e74866ca4f9ec58422f5",
+              "tools/environment_factory/native/uv.lock": "sha256:6e004de4a5c2ed5b120d27d954fb08681a38ef61e2372512d154e34d48fecd7a",
+              "tools/environment_factory/resources.py": "sha256:2531a4bd429870e7fe5a502d8ec04c5dc632ed4ed004a1f8e7afa80544607395",
+              "tools/environment_factory/scope.py": "sha256:75ea7e91e1c2879d42163ef49c2d821ddbc02373fa1f1403c37501b432d323fc",
+              "tools/environment_factory/system_records.py": "sha256:e45c2cb97f70833f221f5b63e11ac4f629e5d2ceb63eeeae8edc4f469742a25b",
+              "tools/environment_factory/table_reader.py": "sha256:025bb90a455ec292ffc12a4a4a11fa00d66c32dcfaf0f7450026ca07361723ca"
+            },
+            "format": "texsys.environment.intake/1"
+          },
+          "files": {
+            "tools/environment_factory/assemblies/association.py": "sha256:b0603246c58c5e1d4bdcc2a9cb1da502c9dc600fc2353e201eb84a4473c6bc55",
+            "tools/environment_factory/assemblies/batch_score.py": "sha256:eedf65e00d3efd9fe82a60a30b44c2763001239a7e92e34d7fd8417c80ac7d29",
+            "tools/environment_factory/assemblies/bootstrap.py": "sha256:32b472160f628c15580e542189efa7af14ab1444e19be7bbbdbd99db93987ac4",
+            "tools/environment_factory/assemblies/compose.py": "sha256:80a70e2d6208725d18af9090f8f2446c63cc6c9e5aa85590b751b196a8763d1b",
+            "tools/environment_factory/assemblies/controls_window.py": "sha256:01522e577e1033b0b599c0c176a197a14b82b16eaa636ed4a16ea417c511c947",
+            "tools/environment_factory/assemblies/dossier.py": "sha256:737a98be2e1cf775723488fd0164961567d6f81e4564e4e6870b6f4eebda3f2b",
+            "tools/environment_factory/assemblies/harbor_output.py": "sha256:bb66f1dd741fea59fa444c4c3fe83cab00346994a0b1343ab0dee02c2d235ca8",
+            "tools/environment_factory/assemblies/optimize.py": "sha256:cbcde0c42de7fd206892db53de76f2636dacc222b36d5abff1141a6c2d813331",
+            "tools/environment_factory/assemblies/pyproject.toml": "sha256:93281f7d28db80c69ac373e4ff6d739396ce1bd9a330ed5fe5532a21aca410c9",
+            "tools/environment_factory/assemblies/roles.toml": "sha256:543573a373320d72e855402f8620ffbce3ea6c976804bede60f403e9d0893396",
+            "tools/environment_factory/assemblies/uv.lock": "sha256:b8c8645b6bcbea70a59906246e6eb4f975f7c3a9c840299231e6f94d08c1607f",
+            "tools/environment_factory/assemblies/window.py": "sha256:ac779898ea5c0508d8b977a8544071c4325d2265e8ae2b42e42dca51d5a05dc7"
+          },
+          "format": "texsys.dossier/1"
+        },
+        "format": "texsys.capacity.generator/1"
+      },
+      "components": {
+        "tools/environment_factory/merit/capacity_proof.py": "sha256:575cd8d0b1a319a176d176bb486285c24296510ff85cf518b079197835957263",
+        "tools/environment_factory/merit/declarations.py": "sha256:b9d1e1b5d7e9bd3fa19713f9a6f8224822f2ed59cc1bc2bae30b66842946b36e",
+        "tools/environment_factory/merit/edition.py": "sha256:f83b344d3562e27b29274503956e69c2d133ec94cdecc87f62587f8d469b01be",
+        "tools/environment_factory/merit/graded_cli.py": "sha256:802444f5afb34604ac67991362d4c1e2645d0cc42d7ccca95fec3701ac1a0647",
+        "tools/environment_factory/merit/patterns.py": "sha256:aa94cce78378f1f9f3def7dec25907582091058fcf79dd8fc6327c9081bd9e6b",
+        "tools/environment_factory/merit/procurement.py": "sha256:eddbedc6c31877ad3d19f48cfc1f194d41fe4890d0e8fad872e17f6664cd9fb5",
+        "tools/environment_factory/merit/quality_grade.py": "sha256:ab720cbeecd1915735cb6e1079e49f1b67a9c376e906ed2ff518ba2c0043a6af",
+        "tools/environment_factory/merit/regrade.py": "sha256:095d7ced477d03df35fd8656ca7fd4c9adab54bb354360f18c420e5970421f36",
+        "tools/environment_factory/merit/restock.py": "sha256:39afb62f121319924cf6bc4b4d55327fb2f67c83d4d6f621854e0c551e8fe00c"
+      },
+      "format": "texsys.capacity.review/1"
+    },
+    "format": "texsys.notice.recheck/1",
+    "gate": {
+      "admit.py": "sha256:4601f0fef66c909a365bea496465b1b4d2f02169f256568b55433d3c56e79858",
+      "consistency.py": "sha256:193de71e7db5db186a20c4675f81c97ef1d88ea1268b007ed9880c8f06151938"
+    }
+  }
+}

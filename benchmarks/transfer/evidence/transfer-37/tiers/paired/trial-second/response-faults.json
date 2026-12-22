@@ -1,0 +1,441 @@
+{
+  "audit": "sha256:178b57d64893435bd5577fd3ca609d36ee9fcf984808d4542faa967509f81c64",
+  "disagreements": [],
+  "examples": {
+    "no_change_cost": {
+      "design": {
+        "plan": [
+          -16,
+          8,
+          8,
+          [
+            16,
+            15,
+            18,
+            21,
+            20,
+            23,
+            34,
+            29,
+            56,
+            31,
+            58,
+            33,
+            64,
+            39,
+            68,
+            45,
+            82,
+            47,
+            51,
+            53,
+            59,
+            65,
+            77,
+            83
+          ]
+        ]
+      },
+      "proof": {
+        "admitted": false,
+        "cost": 55,
+        "layouts": [
+          {
+            "changes": 17,
+            "faults": {
+              "collisions": 0,
+              "example": null,
+              "missed_opens": 0,
+              "opens": 50,
+              "transpositions": 1225
+            },
+            "identifiable": true,
+            "limit": 45,
+            "strokes": 38
+          }
+        ]
+      },
+      "rejection": "sha256:ae6bd37da5b43bc33303152334773e164bd4083cfb065cc6d130254abef6b6c0",
+      "task": "d4c841c4d374d8b4ad1c3-registered"
+    },
+    "time_only": {
+      "design": {
+        "plan": [
+          -16,
+          8,
+          8,
+          [
+            16,
+            18,
+            20,
+            34,
+            56,
+            58,
+            64,
+            68,
+            82,
+            15,
+            23,
+            29,
+            31,
+            33,
+            39,
+            45,
+            47,
+            51,
+            53,
+            59,
+            65,
+            77,
+            83
+          ]
+        ]
+      },
+      "proof": {
+        "admitted": false,
+        "cost": 39,
+        "layouts": [
+          {
+            "changes": 1,
+            "faults": {
+              "collisions": 1,
+              "example": [
+                10,
+                20
+              ],
+              "missed_opens": 0,
+              "opens": 50,
+              "transpositions": 1225
+            },
+            "identifiable": false,
+            "limit": 45,
+            "strokes": 38
+          }
+        ]
+      },
+      "rejection": "sha256:1d618a4cb1830cb63e70b958e956836e8811c47c72e6cc66e9ff0bf8c503bb27",
+      "task": "d4c841c4d374d8b4ad1c3-registered"
+    }
+  },
+  "format": "texsys.keyboard.replies/1",
+  "method": "sha256:0ce6031946cbe21e06a8d55df1495dcb9cdcd1ed16adaa20967e0530f4f261b8",
+  "phase": "second",
+  "records": {
+    "d4c841c4d374d8b4ad1c3-registered": {
+      "actions": "sha256:2d4a06f8f5546adb795cb5f3fdcccff8268d91672f8c23dc51a4582910a83cbc",
+      "counts": {
+        "alternative": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "booleans": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "common": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "constant": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "discard": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "false_report": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "flip_detent": {
+          "accepted": 2,
+          "optimal": 0,
+          "tested": 24
+        },
+        "greedy": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "hidden_swap": {
+          "accepted": 0,
+          "collisions": 1,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "time_only": 1,
+          "transpositions": 1225
+        },
+        "move_x": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "move_y": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "omit_one": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 24
+        },
+        "oscillate": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "no_change_cost": 1,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "program": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reference": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "repeat": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        },
+        "reverse": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 1,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "rigid": {
+          "accepted": 1,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "single_only": {
+          "accepted": 0,
+          "collisions": 0,
+          "missed_opens": 0,
+          "opens": 50,
+          "optimal": 0,
+          "tested": 1,
+          "transpositions": 1225
+        },
+        "unplug": {
+          "accepted": 0,
+          "optimal": 0,
+          "tested": 1
+        }
+      },
+      "recovered": {
+        "direct": [],
+        "program": []
+      }
+    }
+  },
+  "responses": "sha256:ddac8c0f2b5577741783f443bba619fe63c6dcabd3b4fe5470f7fa42d4677259",
+  "scope": "paired",
+  "sources": {
+    "fixture_faults.py": "sha256:0b1e8ae3fe8a40ed7622a62deb63b4ebd2eed2345a5a38c9da33edb58b8fe474",
+    "frozen_replies.py": "sha256:f63a07dccee643bc04d8de2b89faff7da68750f128426e2f791a43aeaf6ac37e",
+    "response_faults.py": "sha256:9cb91ba5fd10efb10a0fe494d5515c6807589094fd2f5d7c89f6c54e1c741ced",
+    "trials.md": "sha256:275f4f054238a567eb8679170a8f17c879edb139106e2c39377a8ce6d89aa90c"
+  },
+  "totals": {
+    "alternative": {
+      "accepted": 1,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 50,
+      "optimal": 0,
+      "tested": 1,
+      "transpositions": 1225
+    },
+    "booleans": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    },
+    "common": {
+      "accepted": 1,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 50,
+      "optimal": 0,
+      "tested": 1,
+      "transpositions": 1225
+    },
+    "constant": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    },
+    "discard": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    },
+    "false_report": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    },
+    "flip_detent": {
+      "accepted": 2,
+      "optimal": 0,
+      "tested": 24
+    },
+    "greedy": {
+      "accepted": 1,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 50,
+      "optimal": 0,
+      "tested": 1,
+      "transpositions": 1225
+    },
+    "hidden_swap": {
+      "accepted": 0,
+      "collisions": 1,
+      "missed_opens": 0,
+      "opens": 50,
+      "optimal": 0,
+      "tested": 1,
+      "time_only": 1,
+      "transpositions": 1225
+    },
+    "move_x": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    },
+    "move_y": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    },
+    "omit_one": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 24
+    },
+    "oscillate": {
+      "accepted": 0,
+      "collisions": 0,
+      "missed_opens": 0,
+      "no_change_cost": 1,
+      "opens": 50,
+      "optimal": 0,
+      "tested": 1,
+      "transpositions": 1225
+    },
+    "program": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    },
+    "reference": {
+      "accepted": 1,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 50,
+      "optimal": 1,
+      "tested": 1,
+      "transpositions": 1225
+    },
+    "repeat": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    },
+    "reverse": {
+      "accepted": 1,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 50,
+      "optimal": 1,
+      "tested": 1,
+      "transpositions": 1225
+    },
+    "rigid": {
+      "accepted": 1,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 50,
+      "optimal": 0,
+      "tested": 1,
+      "transpositions": 1225
+    },
+    "single_only": {
+      "accepted": 0,
+      "collisions": 0,
+      "missed_opens": 0,
+      "opens": 50,
+      "optimal": 0,
+      "tested": 1,
+      "transpositions": 1225
+    },
+    "unplug": {
+      "accepted": 0,
+      "optimal": 0,
+      "tested": 1
+    }
+  },
+  "transcripts": {
+    "direct": {
+      "attempts": 3,
+      "finish_length": 2,
+      "finish_stop": 1,
+      "passed": 0,
+      "protocol": 3,
+      "recovered": 0,
+      "tasks": 1
+    },
+    "program": {
+      "attempts": 3,
+      "fail": 1,
+      "finish_stop": 3,
+      "invalid_stroke encoding": 1,
+      "passed": 0,
+      "protocol": 2,
+      "recovered": 0,
+      "tasks": 1
+    }
+  }
+}

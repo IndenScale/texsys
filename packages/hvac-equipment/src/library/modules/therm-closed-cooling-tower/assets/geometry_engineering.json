@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [4.2, 3.0, 3.8],
+  "datum_ref": "DATUM-TOWER-BASIN",
+  "parts": [
+    {
+      "id": "Closed_Coil_Tower_Casing",
+      "role": "evaporative-rejection",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [4.2, 3.0, 3.8],
+      "color": [0.5, 0.62, 0.7]
+    }
+  ],
+  "layers": [
+    {
+      "name": "PVC-Drift-Eliminator",
+      "role": "drift-control",
+      "thickness_mm": 120.0,
+      "material": "FR-PVC",
+      "combustible_class": "V0"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "tower-steel-support",
+      "description": "Basin beam elevation tolerance",
+      "datum_ref": "DATUM-TOWER-BASIN",
+      "contributors": [
+        {
+          "name": "Beam-Camber",
+          "nominal_mm": 5.0,
+          "plus_mm": 3.0,
+          "minus_mm": 3.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Machined steel shim pack",
+        "plus_mm": 10.0,
+        "minus_mm": 10.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 16.0
+    }
+  ]
+}

@@ -1,0 +1,441 @@
+{
+  "additions": [
+    "G063c6538b54cd21230bb",
+    "G5eeaa60570d9eb3534e2",
+    "G3e5a4702cc4eb2f4e149",
+    "G53fcca7402bb7e79fbd3",
+    "G6c4a50e51d2f1289fcb7",
+    "G1e5e0ff45b26fb6eade2",
+    "Gcaabe9cb5c47d340022a",
+    "Gac48dc54d1cc3e7a731c",
+    "Geb1e6a0b4b3f1c5189cb",
+    "Ga22f32213c5078c609f2",
+    "Gc362471bbae8f4bf2d52",
+    "Gad3bcaaf492f25c93258"
+  ],
+  "authority": {
+    "selected.json": "sha256:4180b9d03df1ee0cd5e4a935df51376ddf32c743377d1e2c235b541c05051764",
+    "snapshot-00.json": "sha256:30e870fbf288cf9055995d9153f7ef620625b571085f49f60698c6df93cd140e",
+    "snapshot-01.json": "sha256:85fce511659990f04d671cf9cd0961c8b130310c481a4656e94fbb37f47257d5",
+    "snapshot-02.json": "sha256:bc83da641724c153b66c91f1bd44392807495df8113154f82bb6c731c44ed982",
+    "snapshot-03.json": "sha256:951b1bcdd474fd025b6de83a573a1029f84009d1ff34f8c0575d281b876255be",
+    "snapshot-04.json": "sha256:91781616cbe0de54d2d3700716102a80505dda065d049808dcd3659755fb0801",
+    "snapshot-05.json": "sha256:cea080fc6156945c4c892a58135a34f8f6fe95e55b8170f19a1aac355af083d4",
+    "snapshot-06.json": "sha256:09530f98afb09564c25598abc2bdb4a9044f9944afa99b718264d20e3021fc91",
+    "snapshot-07.json": "sha256:3ddf622941301be3a26ca18757f93516a009da565fc218712495b6f171960d14",
+    "snapshot-08.json": "sha256:29cd40876cc94f0ae033c4edeb4c1885d389ed93e3efc6270128e3a596d50236",
+    "snapshot-09.json": "sha256:7d534db5ea7cb83d9f7ac3ce5d5127d05c4df941d93f8ce125cc7af7e63221cd",
+    "snapshot-10.json": "sha256:bfa0cc0e40240e6fb023bc620718af33c7c8f177bcf3067b7c50cb47ebc3395a",
+    "snapshot-11.json": "sha256:c399c2e049a79e980a52d0463d884a5ce5a3c0355ab4b85b013053d315f611a4",
+    "snapshot-12.json": "sha256:0282e65d42e4f95080f5b536bc513a1fd3bc4e7cc940a07fbd558abbb23708e4"
+  },
+  "by_kind": {
+    "declaration": {
+      "high_ms": 5914.4587,
+      "low_ms": 5161.2987,
+      "median_ms": 5537.8787,
+      "n": 2
+    },
+    "qmk": {
+      "high_ms": 10867.8352,
+      "low_ms": 10275.4231,
+      "median_ms": 10571.62915,
+      "n": 2
+    },
+    "reference": {
+      "high_ms": 12258.8087,
+      "low_ms": 11894.2523,
+      "median_ms": 12076.5305,
+      "n": 2
+    },
+    "training": {
+      "high_ms": 11993.7026,
+      "low_ms": 11046.9671,
+      "median_ms": 11520.33485,
+      "n": 2
+    },
+    "via": {
+      "high_ms": 10449.6548,
+      "low_ms": 10150.9899,
+      "median_ms": 10300.32235,
+      "n": 2
+    },
+    "zmk": {
+      "high_ms": 10738.4877,
+      "low_ms": 4062.496,
+      "median_ms": 7400.49185,
+      "n": 2
+    }
+  },
+  "final": "sha256:0e4216b9d51ac659fd401481b55ab7dad6ff76e8a87f849bed129177cf2b4c11",
+  "format": "texsys.portfolio.insertion/1",
+  "human_seconds": null,
+  "max_ms": 12258.8087,
+  "median_ms": 10594.0713,
+  "method": "sha256:06b58ab795e7facee214eac1709c6729a9f8c9dcafb32a835cc3f96e25caabb3",
+  "min_ms": 4062.496,
+  "reference": "sha256:c214ba87d10d216a059fac83370cbb7d8c0675de7e1db4d5f1e436d43bf68142",
+  "salt": "texsys/portfolio/v18/insert-cost-1/",
+  "sequence": [
+    {
+      "affected": [],
+      "content": "sha256:1de1b0a54e1ee4525bfc90f0172dbb8887f57c03ba039d54837cf7eade5cf472",
+      "copy_ms": 0.0018,
+      "delta": {},
+      "elapsed_ms": 15197.363,
+      "group": null,
+      "issues": [],
+      "key": null,
+      "modes": {
+        "declaration": "incremental",
+        "notice": "cold",
+        "recording": "incremental"
+      },
+      "receipt": "sha256:fa382a2e5c78e91544afc4cbf68ceac55c2d76d1e428966fb268a84ebd201811",
+      "status": null,
+      "wall_ms": 15220.8312
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:f6a78648925454143b3e719482ad36d960b151d77bc2af2ec640c5a84e36e043",
+      "copy_ms": 0.9733,
+      "delta": {
+        "classes": 0,
+        "contracts": 0,
+        "groups": 1,
+        "observed": 1,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "elapsed_ms": 10710.1188,
+      "group": "zmk",
+      "issues": [
+        "additional_unscoped_material",
+        "no trade-off between distinct test frames"
+      ],
+      "key": "G063c6538b54cd21230bb",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:f19f4cf566182dda02efc5e82ad69491124a1ad48e306489635abbcb3b531c5e",
+      "status": "indeterminate",
+      "wall_ms": 10738.4877
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:be4e90045cfdc3ae380c7b6843a138c1f16e8ae8547610a6422bb1641f42d43f",
+      "copy_ms": 0.3889,
+      "delta": {
+        "classes": 1,
+        "contracts": 1,
+        "groups": 1,
+        "observed": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "elapsed_ms": 10841.4065,
+      "group": "qmk",
+      "issues": [],
+      "key": "G5eeaa60570d9eb3534e2",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:c906403b79ae52771723c827b7dad60d870d146c41d29ad8183a5184848ac2f7",
+      "status": "pass",
+      "wall_ms": 10867.8352
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:15e0f89b6bc35d355d0c1e0df6c5f565882bf8b9fea95c3ae18ffc482b828b78",
+      "copy_ms": 0.3695,
+      "delta": {
+        "classes": 1,
+        "contracts": 1,
+        "groups": 1,
+        "observed": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "elapsed_ms": 10129.041,
+      "group": "via",
+      "issues": [],
+      "key": "G3e5a4702cc4eb2f4e149",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:9d9c643a19e663ff98c4989312f63c16f6059aa6f6947c2dad79bafd79c14dd9",
+      "status": "pass",
+      "wall_ms": 10150.9899
+    },
+    {
+      "affected": [
+        "recording"
+      ],
+      "content": "sha256:14794ae2de9c2e8b6f7e8a45622975d6f308f72be66e44a9b9054e441b38ef9b",
+      "copy_ms": 0.4652,
+      "delta": {
+        "classes": 0,
+        "contracts": 0,
+        "groups": 1,
+        "observed": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "elapsed_ms": 4036.3155,
+      "group": "zmk",
+      "issues": [
+        "unhandled_medium"
+      ],
+      "key": "G53fcca7402bb7e79fbd3",
+      "modes": {
+        "declaration": "unchanged",
+        "notice": "unchanged",
+        "recording": "incremental"
+      },
+      "receipt": "sha256:fc6ac43e18fb24b3c26da320db470b84ba840b13ee4e81f21f1b5f80fbdbc15e",
+      "status": "indeterminate",
+      "wall_ms": 4062.496
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:a97c6c96cd66198ecebf7dab7a7c4e43588dcae74fbeb03a6978d4a31bc931f3",
+      "copy_ms": 0.3742,
+      "delta": {
+        "classes": 1,
+        "contracts": 1,
+        "groups": 1,
+        "observed": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "elapsed_ms": 10427.4351,
+      "group": "via",
+      "issues": [],
+      "key": "G6c4a50e51d2f1289fcb7",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:ddca87ed1eeaae476dc317bdf7f80d384facb446a0bc8db9c59da989ee349c26",
+      "status": "pass",
+      "wall_ms": 10449.6548
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:d06c472366a2bd78283273f7252816dd030c1a2197fabd856c6051616c04bb0c",
+      "copy_ms": 2.2178,
+      "delta": {
+        "classes": 0,
+        "contracts": 2,
+        "groups": 1,
+        "observed": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "elapsed_ms": 11021.9166,
+      "group": "training",
+      "issues": [],
+      "key": "G1e5e0ff45b26fb6eade2",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:91e40a42b7192b5626619b939b7d7379e1ad74c1fbf0462d62ebc0b5b08b0207",
+      "status": "pass",
+      "wall_ms": 11046.9671
+    },
+    {
+      "affected": [
+        "notice"
+      ],
+      "content": "sha256:1649fc5b42597f20af423a2bd665f98f21cb3e8070b84e57c511731749cf0043",
+      "copy_ms": 0.3518,
+      "delta": {
+        "classes": 1,
+        "contracts": 1,
+        "groups": 1,
+        "observed": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "elapsed_ms": 5139.2597,
+      "group": "declaration",
+      "issues": [
+        "two_exact_itemizations_required"
+      ],
+      "key": "Gcaabe9cb5c47d340022a",
+      "modes": {
+        "declaration": "unchanged",
+        "notice": "cold",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:58d5a99478fe1dfdce9780a514fe6cc7c7a3b24308a21a5b5e3f6811d559a890",
+      "status": "pass",
+      "wall_ms": 5161.2987
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:99c9988cf5cf6b610355dd9357c7361ad2c5abdb6a4f5d86c7316bf432048ca7",
+      "copy_ms": 0.3579,
+      "delta": {
+        "classes": 1,
+        "contracts": 1,
+        "groups": 1,
+        "observed": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "elapsed_ms": 10249.5244,
+      "group": "qmk",
+      "issues": [],
+      "key": "Gac48dc54d1cc3e7a731c",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:a64bd11d461fd1e9dd9e44c6f293df6aa0efe583fabad18bf961f9b6239e7429",
+      "status": "pass",
+      "wall_ms": 10275.4231
+    },
+    {
+      "affected": [
+        "notice"
+      ],
+      "content": "sha256:0cfce29721ab9fd0d8f20205dcbe1a55ec1fbe47e4ee779e3328a4e9663604b8",
+      "copy_ms": 0.294,
+      "delta": {
+        "classes": 0,
+        "contracts": 0,
+        "groups": 1,
+        "observed": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "elapsed_ms": 5891.5558,
+      "group": "declaration",
+      "issues": [
+        "no_annual_recovery_value",
+        "two_exact_itemizations_required"
+      ],
+      "key": "Geb1e6a0b4b3f1c5189cb",
+      "modes": {
+        "declaration": "unchanged",
+        "notice": "cold",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:8576fecf03a67f7455612fbc9bc78df79feb46bed39a8d0cf78bf0df895bfa4d",
+      "status": "indeterminate",
+      "wall_ms": 5914.4587
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:aef456014e243b1ff858c09a0774e5585d0eaad07d3bcfb376c633d72559825b",
+      "copy_ms": 0.9493,
+      "delta": {
+        "classes": 2,
+        "contracts": 2,
+        "groups": 1,
+        "observed": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "elapsed_ms": 11870.6697,
+      "group": "reference",
+      "issues": [],
+      "key": "Ga22f32213c5078c609f2",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:bf763ed8ef625053e0159b817d7b91aad29b7a760f023ff338044ea35787d1c4",
+      "status": "pass",
+      "wall_ms": 11894.2523
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:8dbf2c5a98c3535a15eda6d195a41e1a6c551139c3f946a7359bb91eab8230d8",
+      "copy_ms": 1.1022,
+      "delta": {
+        "classes": 0,
+        "contracts": 0,
+        "groups": 1,
+        "observed": 0,
+        "verified": 0,
+        "with_tasks": 0
+      },
+      "elapsed_ms": 12228.8501,
+      "group": "reference",
+      "issues": [
+        "conflict_it",
+        "need_single_it_load"
+      ],
+      "key": "Gc362471bbae8f4bf2d52",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:1f39b0a63e7c75ae98d4f3b4c3ca42bb63adc972a19dfd10d10c1c5510ccca51",
+      "status": "indeterminate",
+      "wall_ms": 12258.8087
+    },
+    {
+      "affected": [
+        "declaration"
+      ],
+      "content": "sha256:0e4216b9d51ac659fd401481b55ab7dad6ff76e8a87f849bed129177cf2b4c11",
+      "copy_ms": 0.3869,
+      "delta": {
+        "classes": 0,
+        "contracts": 2,
+        "groups": 1,
+        "observed": 1,
+        "verified": 1,
+        "with_tasks": 1
+      },
+      "elapsed_ms": 11965.0812,
+      "group": "training",
+      "issues": [],
+      "key": "Gad3bcaaf492f25c93258",
+      "modes": {
+        "declaration": "incremental",
+        "notice": "unchanged",
+        "recording": "unchanged"
+      },
+      "receipt": "sha256:b685d8568dc63f2479a9b18dd4b39df1ae25a1a5a140c97c9c7279c01e34040f",
+      "status": "pass",
+      "wall_ms": 11993.7026
+    }
+  ],
+  "split": "reserve",
+  "status": {
+    "indeterminate": 4,
+    "pass": 8
+  }
+}

@@ -1,7 +1,7 @@
 """Screen hall lateral actions through roof collectors, rods and independent pads."""
 
 from itertools import product
-from math import hypot, isclose
+from math import hypot, isclose, isfinite
 
 from texsys.evidence import file_digest
 from texsys.targets import TargetResult
@@ -151,6 +151,43 @@ def _contact(pad, size, normal, moments):
   return contact, resisted
 
 
+def evaluate_pad_actions(data):
+  """Re-solve both load bounds on a compression-only bed. Forces are kN, first moments kN m."""
+  pad = data.get("pad") or "foundation"
+  report = {"status": "indeterminate", "violations": [], "unresolved": []}
+  try:
+    size, shear, moments = (data[name] for name in ("size_m", "shear_kn", "first_moments_kn_m"))
+    low, high = data["normal_low_kn"], data["normal_high_kn"]
+    friction, capacity = data["soil_friction_coefficient"], data["bearing_limit_kpa"]
+    if (any(len(v) != 2 for v in (size, shear, moments))
+        or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not isfinite(x)
+               for x in (*size, *shear, *moments, low, high, friction, capacity))
+        or high < low or min(*size, capacity, friction) <= 0 or friction > 1):
+      raise ValueError
+  except (TypeError, ValueError, KeyError):
+    report["unresolved"].append({"reason": "missing-or-invalid-pad-basis", "target": pad,
+                                 "message": "Require two normal bounds, two signed first moments and shear components, "
+                                            "footing dimensions, friction and bearing limit."})
+    return report
+  bounds = {}
+  for key, force in (("low", low), ("high", high)):
+    contact, soil = _contact(pad, size, force, moments)
+    bounds[key] = {"state": contact.state, "area_m2": contact.area_m2, "peak_kpa": contact.peak_kpa,
+                   "normal_kn": force, "resultants": soil}
+  peak = max(bounds, key=lambda k: bounds[k]["peak_kpa"])
+  sliding = hypot(*shear) / (friction * low) if low > 0 else None
+  bearing = bounds[peak]["peak_kpa"] / capacity
+  issues = report["violations"]
+  if bounds["low"]["state"] in {"detached", "overturned"}:
+    issues.append({"rule": "AIDC_LATERAL_CONTACT", "target": pad,
+                   "message": f"{pad} loses contact equilibrium ({bounds['low']['state']})."})
+  for rule, name, ratio in (("AIDC_LATERAL_BEARING", "bearing", bearing), ("AIDC_LATERAL_SLIDING", "sliding", sliding)):
+    if ratio is not None and ratio > 1:
+      issues.append({"rule": rule, "target": pad, "message": f"{pad} {name} demand/capacity = {ratio:.6g}."})
+  report.update(status="fail" if issues else "pass", bounds=bounds, governing=peak, bearing=bearing, sliding=sliding)
+  return report
+
+
 def _foundations(frame, gravity, model, config, limits, vertical, actions, wind_service):
   members = frame["members"]
   dead, live = vertical
@@ -177,11 +214,15 @@ def _foundations(frame, gravity, model, config, limits, vertical, actions, wind_
     mx, my = action["chord_first_moment_kn_m"]
     first_moments = [h[0]*height_to_soil+mx, h[1]*height_to_soil+my]
     dimensions = footing["parts"][0]["size"][:2]
-    low_contact, low_soil = _contact(pad, dimensions, normal_low, first_moments)
-    high_contact, high_soil = _contact(pad, dimensions, normal_high, first_moments)
-    peak, resisted, normal, n_column = max(((low_contact, low_soil, normal_low, n_low),
-                                            (high_contact, high_soil, normal_high, n_high)),
-                                           key=lambda row: row[0].peak_kpa)
+    pad_input = {"pad": pad, "size_m": dimensions, "normal_low_kn": normal_low, "normal_high_kn": normal_high,
+                 "first_moments_kn_m": first_moments, "shear_kn": h,
+                 "soil_friction_coefficient": config["soil_friction_coefficient"], "bearing_limit_kpa": allowable_soil}
+    check = evaluate_pad_actions(pad_input)
+    if check["unresolved"]:
+      raise ValueError(f"{pad}: {check['unresolved'][0]['message']}")
+    low_contact = check["bounds"]["low"]
+    peak = check["bounds"][check["governing"]]
+    n_column = n_low if check["governing"] == "low" else n_high
     base_moments = [h[0]*height_to_base+mx, h[1]*height_to_base+my]
     stress = (max(abs(n_low), abs(n_high))/section.area_m2 + abs(base_moments[0])*section.width/(2*weak)
               + abs(base_moments[1])*section.depth/(2*strong))/1000
@@ -192,19 +233,19 @@ def _foundations(frame, gravity, model, config, limits, vertical, actions, wind_
     couple = height_to_base**2/2 + height_to_base*above
     movement = hypot((abs(h[0])*flex+abs(mx)*couple)/(elasticity*weak),
                      (abs(h[1])*flex+abs(my)*couple)/(elasticity*strong))
-    friction = config["soil_friction_coefficient"]*normal_low
     area = dimensions[0]*dimensions[1]
     results[pad] = {
-      "column": column, "column_normal_kn": n_column, "pad_normal_kn": normal, "shear_kn": h,
+      "contact_basis": pad_input, "contact_violations": check["violations"],
+      "column": column, "column_normal_kn": n_column, "pad_normal_kn": peak["normal_kn"], "shear_kn": h,
       "first_moments_kn_m": first_moments, "base_moments_kn_m": base_moments,
-      "base_torsion_kn_m": action["torsion_kn_m"], "peak_soil_kpa": peak.peak_kpa,
-      "contact_state": peak.state, "contact_fraction": peak.area_m2/area,
-      "stability_normal_kn": normal_low, "stability_contact_state": low_contact.state,
-      "stability_contact_fraction": low_contact.area_m2/area, "stability_soil_resultants": low_soil,
-      "soil_resultants": resisted, "column_stress_mpa": stress, "stub_movement_m": movement,
+      "base_torsion_kn_m": action["torsion_kn_m"], "peak_soil_kpa": peak["peak_kpa"],
+      "contact_state": peak["state"], "contact_fraction": peak["area_m2"]/area,
+      "stability_normal_kn": normal_low, "stability_contact_state": low_contact["state"],
+      "stability_contact_fraction": low_contact["area_m2"]/area, "stability_soil_resultants": low_contact["resultants"],
+      "soil_resultants": peak["resultants"], "column_stress_mpa": stress, "stub_movement_m": movement,
       "utilization": {
-        "bearing": peak.peak_kpa/allowable_soil,
-        "sliding": hypot(*h)/friction if friction > 0 else None,
+        "bearing": check["bearing"],
+        "sliding": check["sliding"],
         "column_stress": stress/limits["column_stress_mpa"],
         "base_shear": hypot(*h)/limits["base_shear_kn"],
         "base_torsion": abs(action["torsion_kn_m"])/limits["base_torsion_kn_m"],
@@ -258,10 +299,11 @@ def _evaluate(frame, model, transfer, gravity, config, limits, cases, vertical, 
         if ratio > 1:
           issues.append(_issue(key, criterion, [row["active_rod"]], f"{name} {criterion} demand/capacity = {ratio:.3f}."))
     for pad, row in pads.items():
-      if row["stability_contact_state"] in {"detached", "overturned"}:
-        issues.append(_issue(key, "contact", [pad], f"{pad} loses contact equilibrium."))
+      for problem in row["contact_violations"]:
+        objects = [pad] if problem["rule"] == "AIDC_LATERAL_CONTACT" else [row["column"], pad]
+        issues.append({**problem, "objects": [key, *objects], "status": "fail", "message": f"{key}: {problem['message']}"})
       for criterion, ratio in row["utilization"].items():
-        if ratio is not None and ratio > 1:
+        if criterion not in {"bearing", "sliding"} and ratio is not None and ratio > 1:
           issues.append(_issue(key, criterion, [row["column"], pad], f"{pad} {criterion} demand/capacity = {ratio:.3f}."))
     roof_members, roof_joints, roof_issues = assess_roof_members(transfer, model, gravity, solved, key)
     issues.extend(roof_issues)

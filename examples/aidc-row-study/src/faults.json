@@ -1,0 +1,66 @@
+{
+  "schema_version": 2,
+  "kind": "row-fault-experiment",
+  "evidence": {
+    "id": "synthetic-row-v2",
+    "state": "assumed",
+    "source": "人为设定的可证伪回归激励，仅用于恒定供液边界下的单排合成故障试验",
+    "locator": "src/faults.json#/parameters",
+    "applies_to": "T04 单馈线、两条末端支路、一台 CDU，理想切换，辅助设备接在馈线上游",
+    "uncertainty": null,
+    "manufacturing_tolerance": null
+  },
+  "connections": {
+    "cdu": "XDU-01",
+    "supply": "CDU-OUT",
+    "return": "CDU-IN",
+    "source": "SST-1",
+    "feeder": "DC-BUS-1",
+    "load": "POD1-DC"
+  },
+  "test_equipment": {
+    "utility": "TEST-GRID",
+    "ups": "TEST-UPS",
+    "standby": "TEST-STANDBY",
+    "controller": "TEST-CONTROL",
+    "pump": "TEST-PUMP"
+  },
+  "controller": {
+    "model": "sampled-integral-linear-valve-v1",
+    "evidence": "synthetic-row-v2",
+    "basis": "合成流量反馈试验，按标称工况计算流量设定点。增益、开度和采样周期均为试验激励，无现场阀特性或调试记录。",
+    "period": { "value": 2, "unit": "s" },
+    "gain": { "value": 0.8, "unit": "1" },
+    "fault_gain": { "value": 4.6, "unit": "1" },
+    "opening_min": { "value": 0.08, "unit": "1" },
+    "opening_nominal": { "value": 0.8, "unit": "1" },
+    "pulse": { "value": 0.08, "unit": "1" },
+    "recovery_band": { "value": 0.001, "unit": "1" },
+    "hunting_cycles": { "value": 3, "unit": "cycle" },
+    "hunting_span": { "value": 0.2, "unit": "1" }
+  },
+  "parameters": {
+    "trigger": { "value": 8, "unit": "s" },
+    "clear": { "value": 40, "unit": "s" },
+    "horizon": { "value": 120, "unit": "s" },
+    "sample": { "value": 1, "unit": "s" },
+    "standby_delay": { "value": 12, "unit": "s" },
+    "restart_delay": { "value": 4, "unit": "s" },
+    "second_trip_delay": { "value": 6, "unit": "s" },
+    "oscillation_half_period": { "value": 4, "unit": "s" },
+    "ups_rated": { "value": 4000, "unit": "kW" },
+    "standby_rated": { "value": 4000, "unit": "kW" },
+    "ups_usable": { "value": 18, "unit": "kWh" },
+    "low_soc": { "value": 0.2, "unit": "1" },
+    "discharge_efficiency": { "value": 0.95, "unit": "1" },
+    "pump_draw": { "value": 5, "unit": "kW" },
+    "control_draw": { "value": 0.5, "unit": "kW" },
+    "rack_heat_capacity": { "value": 240, "unit": "kJ/K" },
+    "return_limit": { "value": 50, "unit": "degC" },
+    "specific_heat": { "value": 3.92, "unit": "kJ/(kg K)" },
+    "degraded_flow": { "value": 0.32, "unit": "1" },
+    "filter_resistance_ratio": { "value": 25, "unit": "1" },
+    "meter_bias": { "value": 0.8, "unit": "1" },
+    "stuck_opening": { "value": 0.1, "unit": "1" }
+  }
+}

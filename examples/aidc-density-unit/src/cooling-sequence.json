@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "kind": "fsm",
+  "model": "S2-cooling-transfer",
+  "state": "assumed",
+  "source": "研究用，初始已在单列、单台 CDU 供冷。备用启动和泵、阀实际动作由物理侧返回。",
+  "safety_critical": true,
+  "initial_state": "RUN",
+  "fail_safe_state": "BLOCK",
+  "inputs": [
+    {
+      "name": "run",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "power",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "source",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "flow",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "ready",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "stable",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "reset",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "pump",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "cool",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "store",
+      "unit": "1",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "states": {
+    "RUN": {
+      "index": 0,
+      "outputs": {
+        "pump": true,
+        "cool": true,
+        "store": false
+      }
+    },
+    "BRIDGE": {
+      "index": 1,
+      "outputs": {
+        "pump": true,
+        "cool": false,
+        "store": true
+      }
+    },
+    "WAIT": {
+      "index": 2,
+      "outputs": {
+        "pump": true,
+        "cool": false,
+        "store": true
+      }
+    },
+    "RAMP": {
+      "index": 3,
+      "outputs": {
+        "pump": true,
+        "cool": true,
+        "store": true
+      }
+    },
+    "OFF": {
+      "index": 4,
+      "outputs": {
+        "pump": false,
+        "cool": false,
+        "store": false
+      }
+    },
+    "PRIME": {
+      "index": 5,
+      "outputs": {
+        "pump": true,
+        "cool": false,
+        "store": false
+      }
+    },
+    "BLOCK": {
+      "index": 6,
+      "outputs": {
+        "pump": true,
+        "cool": false,
+        "store": false
+      },
+      "is_fail_safe": true
+    }
+  },
+  "transitions": [
+    {
+      "id": "control-lost",
+      "from": ["RUN", "BRIDGE", "WAIT", "RAMP", "PRIME", "OFF"],
+      "to": "BLOCK",
+      "priority": 100,
+      "preemptive": true,
+      "guard": {
+        "any": [
+          {
+            "var": "power",
+            "op": "==",
+            "value": false
+          },
+          {
+            "quality": "power",
+            "op": "!=",
+            "value": "good"
+          },
+          {
+            "quality": "run",
+            "op": "!=",
+            "value": "good"
+          }
+        ]
+      },
+      "reason": "关键电源或运行许可失去有效反馈，外部联锁闭锁冷源和放冷。"
+    },
+    {
+      "id": "stop",
+      "from": ["RUN", "BRIDGE", "WAIT", "RAMP", "PRIME"],
+      "to": "OFF",
+      "priority": 99,
+      "preemptive": true,
+      "guard": {
+        "var": "run",
+        "op": "==",
+        "value": false
+      },
+      "reason": "撤销运行请求，停止本次试验的供液与放冷。"
+    },
+    {
+      "id": "flow-lost",
+      "from": ["RUN", "BRIDGE", "WAIT", "RAMP"],
+      "to": "BLOCK",
+      "priority": 98,
+      "preemptive": true,
+      "guard": {
+        "any": [
+          {
+            "var": "flow",
+            "op": "==",
+            "value": false
+          },
+          {
+            "quality": "flow",
+            "op": "!=",
+            "value": "good"
+          }
+        ]
+      },
+      "reason": "活动 CDU 循环未证实，保留泵请求并闭锁冷源。"
+    },
+    {
+      "id": "invalid-proof",
+      "from": ["RUN", "BRIDGE", "WAIT", "RAMP", "PRIME"],
+      "to": "BLOCK",
+      "priority": 95,
+      "preemptive": true,
+      "guard": {
+        "any": [
+          {
+            "quality": "source",
+            "op": "!=",
+            "value": "good"
+          },
+          {
+            "quality": "ready",
+            "op": "!=",
+            "value": "good"
+          },
+          {
+            "quality": "stable",
+            "op": "!=",
+            "value": "good"
+          }
+        ]
+      },
+      "reason": "关键反馈失效，闭锁并等待复位。"
+    },
+    {
+      "id": "loss",
+      "from": ["RUN", "RAMP", "WAIT"],
+      "to": "BRIDGE",
+      "priority": 90,
+      "preemptive": true,
+      "guard": {
+        "var": "source",
+        "op": "==",
+        "value": false
+      },
+      "reason": "外部供电中断，保留循环，请求一次侧蓄冷。"
+    },
+    {
+      "id": "retrip",
+      "from": ["RAMP", "RUN"],
+      "to": "WAIT",
+      "priority": 85,
+      "preemptive": true,
+      "guard": {
+        "var": "ready",
+        "op": "==",
+        "value": false
+      },
+      "reason": "冷源就绪撤销，切回放冷并等待。"
+    },
+    {
+      "id": "sag",
+      "from": ["RUN"],
+      "to": "RAMP",
+      "priority": 80,
+      "preemptive": true,
+      "guard": {
+        "var": "stable",
+        "op": "==",
+        "value": false
+      },
+      "reason": "冷源出力不足，保留放冷请求。"
+    },
+    {
+      "id": "grid",
+      "from": ["BRIDGE"],
+      "to": "WAIT",
+      "priority": 70,
+      "preemptive": false,
+      "guard": {
+        "var": "source",
+        "op": "==",
+        "value": true
+      },
+      "reason": "外部合格电源恢复，等待冷源重启。"
+    },
+    {
+      "id": "reload",
+      "from": ["WAIT"],
+      "to": "RAMP",
+      "priority": 60,
+      "preemptive": false,
+      "guard": {
+        "all": [
+          {
+            "var": "source",
+            "op": "==",
+            "value": true
+          },
+          {
+            "var": "ready",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "reason": "收到冷源就绪，分段升载，继续维持放冷。"
+    },
+    {
+      "id": "full",
+      "from": ["RAMP"],
+      "to": "RUN",
+      "priority": 50,
+      "preemptive": false,
+      "guard": {
+        "all": [
+          {
+            "var": "source",
+            "op": "==",
+            "value": true
+          },
+          {
+            "var": "stable",
+            "op": "==",
+            "value": true
+          },
+          {
+            "var": "ready",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "reason": "已确认冷源满出力，撤销放冷请求。",
+      "debounce_s": 2
+    },
+    {
+      "id": "enable",
+      "from": ["OFF"],
+      "to": "PRIME",
+      "priority": 40,
+      "preemptive": false,
+      "guard": {
+        "all": [
+          {
+            "var": "run",
+            "op": "==",
+            "value": true
+          },
+          {
+            "var": "power",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "reason": "使能循环，等候流量反馈。"
+    },
+    {
+      "id": "proved",
+      "from": ["PRIME"],
+      "to": "RAMP",
+      "priority": 35,
+      "preemptive": false,
+      "guard": {
+        "all": [
+          {
+            "var": "flow",
+            "op": "==",
+            "value": true
+          },
+          {
+            "quality": "flow",
+            "op": "==",
+            "value": "good"
+          },
+          {
+            "var": "source",
+            "op": "==",
+            "value": true
+          },
+          {
+            "var": "ready",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "reason": "供电、循环及就绪均有效，允许恢复供冷。"
+    },
+    {
+      "id": "prime-timeout",
+      "from": ["PRIME"],
+      "to": "BLOCK",
+      "priority": 30,
+      "preemptive": false,
+      "guard": {
+        "var": "run",
+        "op": "==",
+        "value": true
+      },
+      "reason": "再启动超时，闭锁。",
+      "after_s": 10
+    },
+    {
+      "id": "reset",
+      "from": ["BLOCK"],
+      "to": "PRIME",
+      "priority": 25,
+      "preemptive": false,
+      "guard": {
+        "all": [
+          {
+            "var": "reset",
+            "op": "==",
+            "value": true
+          },
+          {
+            "var": "power",
+            "op": "==",
+            "value": true
+          },
+          {
+            "var": "run",
+            "op": "==",
+            "value": true
+          },
+          {
+            "quality": "reset",
+            "op": "==",
+            "value": "good"
+          },
+          {
+            "quality": "power",
+            "op": "==",
+            "value": "good"
+          },
+          {
+            "quality": "run",
+            "op": "==",
+            "value": "good"
+          }
+        ]
+      },
+      "reason": "复位请求有效，重新验证循环及供冷条件。"
+    }
+  ],
+  "safety_invariants": [
+    {
+      "id": "only-proved",
+      "description": "投入冷源需有循环、外部电源、控制电源与就绪反馈。",
+      "condition": {
+        "any": [
+          {
+            "var": "cool",
+            "op": "==",
+            "value": false
+          },
+          {
+            "all": [
+              {
+                "var": "flow",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "power",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "source",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "ready",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "pump",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "store-needs-power",
+      "description": "放冷请求需要控制电源和循环确认。",
+      "condition": {
+        "any": [
+          {
+            "var": "store",
+            "op": "==",
+            "value": false
+          },
+          {
+            "all": [
+              {
+                "var": "power",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "flow",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

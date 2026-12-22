@@ -154,6 +154,11 @@ def test_mcp_pdk_catalog_scaffold_inspect_and_spec_write_loop(tmp_path: Path) ->
   assert not read_dd["isError"]
   dd_doc = read_dd["data"]["content"]
   dd_doc["pdk_refs"]["cdu"] = scaf["data"]["relative_dir"]
+  from texsys.locked_assets import project_module_digest
+  ref = dd_doc["pdk_refs"]["cdu"]
+  with (proj / "texsys.toml").open("a") as manifest:
+    manifest.write(f'\n[project.pdk_sources]\n"{Path(ref).name}" = "{project_module_digest(proj, ref)}"\n')
+  lock_project(proj)
   write_dd = _call_tool(
     server,
     "texsys_spec_write",

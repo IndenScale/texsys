@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-PEBBLE-BED"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Electrical-PDK"
+    custom string aif:core:modelNumber = "TX-PEBBLE-BED-50-80MM"
+    custom float3 aif:core:overallGeometryDimensions = (3600, 2800, 300)
+    custom float aif:core:weight = 4450
+    custom int aif:spec:ancillaryCount = 1
+    custom float aif:spec:bedThicknessMm = 260
+    custom string aif:spec:category = "pebble-bed"
+    custom string aif:spec:combustibleClass = "A-Inorganic-Quench"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 3
+    custom float aif:spec:pebbleDiameterMaxMm = 80
+    custom float aif:spec:pebbleDiameterMinMm = 50
+    custom float aif:spec:voidPorosity = 0.42
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:7feca22d19265318b35a3d72f0e5b0997f1dec8da1160659f00afbc815cf13bd"
+}
+

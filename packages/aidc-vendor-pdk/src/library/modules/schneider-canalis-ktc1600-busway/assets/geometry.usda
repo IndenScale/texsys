@@ -7,6 +7,9 @@
 
 def Xform "Module"
 {
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
     def Scope "Geometry"
     {
         def Cube "BuswayTrunk3m"

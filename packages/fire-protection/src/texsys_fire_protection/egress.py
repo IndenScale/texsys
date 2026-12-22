@@ -47,12 +47,26 @@ def _paths(graph, start):
 def evaluate_egress(links, occupants, exits, minimum_width, people_per_m, *, closed_links, closed_exits,
                     width_overrides, max_access_m, min_exits, max_common_access_m):
   """Assign integer occupants to the shortest available qualified path per exit."""
+  def missing(target):
+    return {"status": "indeterminate", "checks": {}, "origins": {}, "violations": [],
+            "unresolved": [{"reason": "missing-egress-basis", "target": target,
+                            "message": f"No valid egress basis for {target}."}]}
+
+  for title, values in (("minimum_width", minimum_width), ("people_per_m", people_per_m)):
+    for kind in sorted({edge.kind for edge in links.values()}):
+      val = values.get(kind) if isinstance(values, dict) else None
+      if type(val) not in (float, int) or not math.isfinite(val) or val <= 0:
+        return missing(f"{title}.{kind}")
+  for key, val in (("max_access_m", max_access_m), ("max_common_access_m", max_common_access_m)):
+    if type(val) not in (float, int) or not math.isfinite(val) or val < 0 or (key == "max_access_m" and val == 0):
+      return missing(key)
+  if type(min_exits) is not int or min_exits < 1:
+    return missing("min_exits")
   if (closed_links | width_overrides.keys()) - links.keys() or closed_exits - exits.keys():
     raise ValueError("Egress scenario names an unknown link or exit.")
   if not occupants or any(type(count) is not int or count <= 0 for count in occupants.values()):
     raise ValueError("Occupants must be positive integers at declared origins.")
-  if type(min_exits) is not int or min_exits < 1:
-    raise ValueError("Required exit count must be a positive integer.")
+
   terminals = [point for record in exits.values() for point in (*record["entries"], record["outdoor"])]
   nodes = {point for edge in links.values() for point in (edge.start, edge.end)}
   if (not exits or len(set(terminals)) != len(terminals) or set(terminals) - nodes or occupants.keys() - nodes
@@ -131,8 +145,25 @@ def evaluate_egress(links, occupants, exits, minimum_width, people_per_m, *, clo
   checks = {"exit-count-and-distance": all(item["exit_count_pass"] for item in origin_report.values()),
             "common-access-distance": all(item["common_access_pass"] for item in origin_report.values()),
             "clear-width": not undersized, "shared-capacity": unassigned == 0}
+  violations = []
+  for origin, row in origin_report.items():
+    if not row["exit_count_pass"]:
+      violations.append({"rule": "EGR-EXIT-ACCESS-001", "target": origin,
+                         "message": f"{origin}: {len(row['eligible_exits'])} eligible exits within {max_access_m} m, require {min_exits}."})
+    if not row["common_access_pass"]:
+      violations.append({"rule": "EGR-COMMON-ACCESS-001", "target": origin,
+                         "message": f"{origin}: common approach {row['common_access_m']:.6g} m exceeds {max_common_access_m} m."})
+  for link in undersized:
+    edge = links[link]
+    violations.append({"rule": "EGR-CLEAR-WIDTH-001", "target": link,
+                       "message": f"{link}: clear width {width_overrides.get(link, edge.width_m)} m below {minimum_width[edge.kind]} m."})
+  if unassigned:
+    violations.append({"rule": "EGR-SHARED-CAPACITY-001", "target": "egress-network",
+                       "message": f"{unassigned} occupants unassigned on qualified shortest paths.",
+                       "origins": [name for name, row in origin_report.items() if row["unassigned"]]})
   return {
     "status": "pass" if all(checks.values()) else "fail", "checks": checks, "origins": origin_report,
+    "violations": violations, "unresolved": [],
     "unassigned": unassigned, "undersized_links": undersized,
     "assigned_by_exit": {group: sum(item["assigned"].get(group, 0) for item in origin_report.values()) for group in exits},
     "link_capacity": capacity, "link_assigned": flow,

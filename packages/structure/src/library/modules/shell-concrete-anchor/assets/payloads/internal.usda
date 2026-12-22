@@ -1,0 +1,45 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    def Scope "Geometry"
+    {
+        def Cube "BaseWasherPlate"
+        {
+            color3f[] primvars:displayColor = [(0.48, 0.52, 0.56)]
+            double size = 1
+            custom string texsys:layerRole = "steel-washer"
+            double3 xformOp:scale = (0.1, 0.1, 0.012)
+            double3 xformOp:translate = (0.05, 0.05, 0.156)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "EpoxyAdhesiveAnnulus"
+        {
+            uniform token axis = "Z"
+            double height = 0.15
+            color3f[] primvars:displayColor = [(0.72, 0.32, 0.28)]
+            double radius = 0.012
+            custom string texsys:layerRole = "adhesive-filler"
+            double3 xformOp:translate = (0.05, 0.05, 0.075)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "AnchorStud"
+        {
+            uniform token axis = "Z"
+            double height = 0.18
+            color3f[] primvars:displayColor = [(0.68, 0.72, 0.76)]
+            double radius = 0.008
+            custom string texsys:layerRole = "anchor-bolt"
+            double3 xformOp:translate = (0.05, 0.05, 0.09)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

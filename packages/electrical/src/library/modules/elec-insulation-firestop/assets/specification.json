@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "INSUL-GPO3-FIRESTOP-EI3",
+  "basis": "UL 94 V-0 GPO-3 相间绝缘板与 GB 23864 / EN 1366-3 电气穿墙防火封堵",
+  "envelope_m": [0.6, 0.24, 0.3],
+  "mass_kg": 14.2,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "wall_a": {
+      "position_m": [0.3, 0.0, 0.15],
+      "normal": [0, -1, 0],
+      "spec": "Wall sleeve front face"
+    },
+    "wall_b": {
+      "position_m": [0.3, 0.24, 0.15],
+      "normal": [0, 1, 0],
+      "spec": "Wall sleeve rear face"
+    }
+  },
+  "properties": {
+    "category": "insulation-firestop",
+    "cti_v": 600.0,
+    "creepage_mm": 220.0,
+    "fire_rating_hours": 3.0
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

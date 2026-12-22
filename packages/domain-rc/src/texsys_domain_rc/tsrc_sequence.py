@@ -444,16 +444,53 @@ def _evaluate_operations(
   violations: list[dict[str, Any]],
   unresolved: list[dict[str, Any]],
 ) -> dict[str, Any]:
-  forbidden = system.get("forbidden_states") or []
   seq_reports: dict[str, dict[str, Any]] = {}
+  sequences = procedures.get("op_sequences") or []
+  predicates = system.get("forbidden_states")
+  if not sequences and predicates:
+    _add_unresolved(unresolved, "missing-operation-sequences", "op_sequences",
+                    "Forbidden states were supplied without a procedure to evaluate.")
+  if sequences and (not isinstance(predicates, list) or not predicates):
+    _add_unresolved(unresolved, "missing-forbidden-states", "forbidden_states",
+                    "Operations require explicit forbidden-state predicates.")
+  forbidden = {}
+  for i, rule in enumerate(predicates if isinstance(predicates, list) else []):
+    key = rule.get("id") if isinstance(rule, dict) else None
+    match = rule.get("match") if isinstance(rule, dict) else None
+    if (not isinstance(key, str) or not key.strip() or key in forbidden
+        or not isinstance(match, dict) or not match
+        or any(not field.strip() or value is None for field, value in match.items())):
+      _add_unresolved(unresolved, "invalid-forbidden-state", f"forbidden_states[{i}]",
+                      "Forbidden states require a unique ID and a nonempty, defined match.")
+      continue
+    forbidden[key] = rule
 
-  for seq in procedures.get("op_sequences") or []:
+  def check_state(sid, step_id, state):
+    for key, rule in forbidden.items():
+      match = rule["match"]
+      unknown = sorted(field for field, value in match.items()
+                       if state.get(field) is None or type(state[field]) is not type(value))
+      if unknown:
+        _add_unresolved(unresolved, "missing-operation-state", f"{sid}:{step_id}",
+                        f"Cannot evaluate {key!r} without typed state for {unknown}.",
+                        forbidden_id=key, fields=unknown)
+      elif all(state[field] == value for field, value in match.items()):
+        _add_violation(
+          violations, "TSRC-OPS-UNSAFE-STATE", f"{sid}:{step_id}",
+          f"Operation {sid!r} step {step_id!r} entered forbidden state {key!r}: {rule.get('message', '')}.",
+          sequence_id=sid, step_id=step_id, forbidden_id=key, state=dict(state),
+        )
+
+  for seq in sequences:
     sid = _text(seq.get("id"))
     state = dict(seq.get("initial_state") or {})
     max_conc = seq.get("max_concurrency")
     seq_zero_req = bool(seq.get("require_zero_energy_check", False))
     step_indices: dict[str, int] = {}
     steps = seq.get("steps") or []
+    if not steps:
+      _add_unresolved(unresolved, "missing-operation-steps", sid, f"Operation {sid!r} contains no steps.")
+    check_state(sid, "initial_state", state)
 
     for idx, step in enumerate(steps):
       step_id = _text(step.get("id"))
@@ -505,14 +542,7 @@ def _evaluate_operations(
       for k, v in (step.get("set_state") or {}).items():
         state[k] = v
 
-      for forb in forbidden:
-        match = forb.get("match") or {}
-        if match and all(state.get(mk) == mv for mk, mv in match.items()):
-          _add_violation(
-            violations, "TSRC-OPS-UNSAFE-STATE", f"{sid}:{step_id}",
-            f"Operation {sid!r} step {step_id!r} entered forbidden state {forb.get('id')!r}: {forb.get('message', '')}.",
-            sequence_id=sid, step_id=step_id, forbidden_id=forb.get("id"), state=dict(state),
-          )
+      check_state(sid, step_id, state)
 
     for pair in seq.get("required_step_order") or []:
       if len(pair) != 2:

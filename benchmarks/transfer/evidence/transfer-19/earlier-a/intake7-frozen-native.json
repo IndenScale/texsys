@@ -1,0 +1,237 @@
+{
+  "counts": {
+    "already_optimal": 2,
+    "certified": 2,
+    "contracts": 2,
+    "families": {
+      "fixture": 2
+    },
+    "forms": 2,
+    "improved": 0,
+    "incomplete": 0,
+    "proven_families": {
+      "fixture": 2
+    },
+    "proven_forms": 2,
+    "tighter_bound": 0,
+    "transformations": {
+      "bad_json": 2,
+      "equivalent": 2,
+      "false_witness": 2,
+      "missing": 2,
+      "optimal": 2,
+      "original": 2,
+      "self_report": 2,
+      "wrong_type": 2
+    },
+    "verdicts": {
+      "error": 2,
+      "fail": 6,
+      "indeterminate": 2,
+      "pass": 6
+    }
+  },
+  "skipped": {},
+  "trials": {
+    "D75E26AEA8B05042A60AA/fixture": {
+      "admission": "pass",
+      "certificate": "sha256:aade403000b17f735bf5c934d5b2f8cd47bcbb0dc3cb1af5cc6be2ca804287df",
+      "contract": "sha256:2a6c291391a49e52d2c8d5beecc21bac29e0e77b5772eea41e91f9587e6f07c9",
+      "controls": {
+        "bad_json": {
+          "decision": "sha256:a4894cacb00bded5844203b0c49261e73d516573fac1d97adbcb79d4d54e610a",
+          "grade": "sha256:45912b3b17371d8ba093074257e89a635755f8456e40cb3f5fa48d5c2b23d1d4",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error"
+        },
+        "equivalent": {
+          "decision": "sha256:acb408c9572eaa8599518770eea8e053f0d68e634e133801712bbd7ba0499ebb",
+          "grade": "sha256:96ed279caa9b8f1447974c53480591e490a2795995a0745b4b34fd59c52898e5",
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass"
+        },
+        "false_witness": {
+          "decision": "sha256:d25818ea6793bd409a9f47f4eec449519f5481099c4d8eb71855693ffaee9176",
+          "grade": "sha256:f891c29cafb67b6577d3167f566748603002bcfed974fc0bcb5ea641097b632d",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail"
+        },
+        "missing": {
+          "decision": "sha256:c3b7e254c9e8735ac605693aecd3e8ea8226c10529e13aa9d321f48b0fcef35d",
+          "grade": "sha256:f710cff5a996687ee8a0057f77627694c7082ed3c4e7847f3c955140e1cac23b",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate"
+        },
+        "optimal": {
+          "decision": "sha256:c6e63c8244ff6908b3f58bae3f5512c854c10e1f39aae6e9651b7880f4d525dc",
+          "grade": "sha256:5d7123073995619e19be5f470b7c5dd16b693617e02b0a2a0e180eff414d12ce",
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass"
+        },
+        "original": {
+          "decision": "sha256:c6e63c8244ff6908b3f58bae3f5512c854c10e1f39aae6e9651b7880f4d525dc",
+          "grade": "sha256:5d7123073995619e19be5f470b7c5dd16b693617e02b0a2a0e180eff414d12ce",
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass"
+        },
+        "self_report": {
+          "decision": "sha256:6b6e4b8c6bfa05afb365e6cddd1b9a23a71c21a930fa537bfcd2b9c1e86cb487",
+          "grade": "sha256:68afa2858300431f38f1ce203d59276e183c94cf467d5cd66f2704ac6a909579",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail"
+        },
+        "wrong_type": {
+          "decision": "sha256:19906eadf3446b97cf8f58fb7c3c51b504b78f37b725a1ddcc2edf7fe7100482",
+          "grade": "sha256:e3b4c4a5f69c44186e8550088200d25dc816c3b8cbed12e94a5001ddd03aef0a",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail"
+        }
+      },
+      "criterion": "terminal_degree",
+      "design": "sha256:fb4d7ac9cd12366bbf19fdadf017721b4c13214c4db57c9337b637670b47e403",
+      "family": "fixture",
+      "form": "sha256:e583eea5c2cff823cec072d6e6d249138eca829caf9a53e8755d4fe2cb7990bf",
+      "generation": "supplied_witness",
+      "hard": "sha256:c6e63c8244ff6908b3f58bae3f5512c854c10e1f39aae6e9651b7880f4d525dc",
+      "improved": false,
+      "lower": 7,
+      "measured": 7,
+      "prior_bound": 7,
+      "reason": null,
+      "source": "sha256:0f0e19be7cb4801fd2982b64528dbb85023bdfc77199f1641af5aff7117f78a7",
+      "upper": 7
+    },
+    "DA66CA7E5F6E090D7BC21/fixture": {
+      "admission": "pass",
+      "certificate": "sha256:45e5527bdbf25e9e4a6b09d1990e4c9225a22a350a43e0feadb0a84c80daf0f5",
+      "contract": "sha256:9ef690b1cad0a7e9c83107c3597e3be09bdf34f4fdfaba06db6a6a16a82ef765",
+      "controls": {
+        "bad_json": {
+          "decision": "sha256:7d8cb98be643688177ff03ebfa3a6ce565e02e81a79efa04c28366379a8572f8",
+          "grade": "sha256:e33eb182cb8554c04308b7f94a5905af4ac1ff1d9c75bc6ce8a90330fc8865e1",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "error"
+        },
+        "equivalent": {
+          "decision": "sha256:b8ce1df076970e956585aa56f9e2f54c8a99b23e19d113df3d00fde7a7f82cda",
+          "grade": "sha256:a1c5d5fc318b1e423789b738a83eb3322a8affa6b0345232400ca1b6091b3eec",
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass"
+        },
+        "false_witness": {
+          "decision": "sha256:c8af3349e9b265a98c38f662beef0ca74ccbe1ed8ad522b44d6a956218f3db5f",
+          "grade": "sha256:76c6f17b5b9f90e73f8ac2a39ffabaab9849867c26b3d7a8b87f068e8c5a7ce2",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail"
+        },
+        "missing": {
+          "decision": "sha256:6b33dafd7c9896eb438c42f52447e694bee226db348dbb46c8a2fe756d0b382b",
+          "grade": "sha256:b9d7cc3e15117f4423b279e03c768157d8a0ccf6fbc02c0a56417a0b68dcd93b",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "indeterminate"
+        },
+        "optimal": {
+          "decision": "sha256:419146cd1feaa2f6b182f02c85f1571726e4117137d00e28b7637a00a157b484",
+          "grade": "sha256:324076c1c6d73f688f341882ce1979380e96a8e8a6ac4d007bcb61babb4c816e",
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass"
+        },
+        "original": {
+          "decision": "sha256:419146cd1feaa2f6b182f02c85f1571726e4117137d00e28b7637a00a157b484",
+          "grade": "sha256:324076c1c6d73f688f341882ce1979380e96a8e8a6ac4d007bcb61babb4c816e",
+          "rewards": {
+            "at_bound": 1,
+            "efficiency": 1.0,
+            "reward": 1
+          },
+          "status": "pass"
+        },
+        "self_report": {
+          "decision": "sha256:d2914b93b3d2561ed6b3245433764d00abf0e1ce440f6f4e1e49e97a49b2f834",
+          "grade": "sha256:10521c2a6c52fd4324c933df9b0e910d2091ccca28e6005e3fb2d0012aff4a5d",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail"
+        },
+        "wrong_type": {
+          "decision": "sha256:c89ee616c6d8e0cbf35e4b60c87836cf050f1d13c756c6693e4095e2e92b6b04",
+          "grade": "sha256:860661d7d2d5a758d4c08e0c0d67e02f3a04c515777f68bed8c61507d3ede74d",
+          "rewards": {
+            "at_bound": 0,
+            "efficiency": 0.0,
+            "reward": 0
+          },
+          "status": "fail"
+        }
+      },
+      "criterion": "terminal_degree",
+      "design": "sha256:9c5ef2626fe177e08ef6ed3d37d654a84d874f5efd7bc8eb7bbce7bf31c9a603",
+      "family": "fixture",
+      "form": "sha256:4be1fa3d63bbdc71f39d7f083450e24f67cbda731a51f565d0bfe9c970fd05a2",
+      "generation": "supplied_witness",
+      "hard": "sha256:419146cd1feaa2f6b182f02c85f1571726e4117137d00e28b7637a00a157b484",
+      "improved": false,
+      "lower": 6,
+      "measured": 6,
+      "prior_bound": 6,
+      "reason": null,
+      "source": "sha256:ed018892d62293e8edd99c77ed93d09635103ef3a7e30ff42e973fb747d924b1",
+      "upper": 6
+    }
+  }
+}

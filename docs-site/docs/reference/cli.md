@@ -7,7 +7,7 @@ description: 由 texsys.cli 内核自动导出的完整命令行参考（v0.1.1�
 
 > 本文档由 `docs-site/scripts/generate_references.py` 从 `src/texsys/cli.py`（当前包版本 `texsys 0.1.1`）自动提取生成，确保命令树、选项与默认值与可执行内核严格一致。
 
-在仓库源码环境中统一通过 `uv run --locked texsys <子命令>` 调用；配置好全局路径后可直接运行 `texsys <子命令>`。所有无界面校验、构建与综合命令均遵守[四态退出码](/docs/reference/exit-codes)（`0=pass`、`1=fail`、`2=error`、`3=indeterminate`）。
+在仓库源码环境中统一通过 `uv run --locked texsys <子命令>` 调用；配置好全局路径后可直接运行 `texsys <子命令>`。所有无界面校验、构建与综合命令均遵守[统一退出码](/docs/reference/exit-codes)（`0=pass`、`1=fail`、`2=error`、`3=indeterminate`）。
 
 ## 命令速览总表
 
@@ -19,7 +19,7 @@ description: 由 texsys.cli 内核自动导出的完整命令行参考（v0.1.1�
 | `texsys remove`       | 顶层命令 | 移除指定的直接依赖项，重新锁定并同步依赖目录。                                                                 |
 | `texsys lock`         | 顶层命令 | 解析声明的设计依赖并写入或核验 `texsys.lock`（加 `--check` 时只检不写）。                                      |
 | `texsys sync`         | 顶层命令 | 严格按照 `texsys.lock` 将工程能力包内容还原至构建依赖目录，不修改锁文件。                                      |
-| `texsys check`        | 顶层命令 | 校验项目布局、解析并执行 SDL 形式检查及所声明的领域静态规则，返回规范四态退出码。                              |
+| `texsys check`        | 顶层命令 | 校验项目布局、解析并执行 SDL 形式检查及所声明的领域静态规则，返回规范退出码。                                  |
 | `texsys lint`         | 顶层命令 | 报告 SDL 源文件的风格与静态规则问题，不修改源文件内容。                                                        |
 | `texsys format`       | 顶层命令 | 规范化格式化 SDL JSON 交换文件，不改变语义取值（别名 `texsys fmt`）。                                          |
 | `texsys build`        | 顶层命令 | 校验锁定输入与依赖，按拓扑顺序确定性构建选定的工程目标与交付物，支持监听模式。                                 |
@@ -31,7 +31,7 @@ description: 由 texsys.cli 内核自动导出的完整命令行参考（v0.1.1�
 | `texsys run`          | 顶层命令 | 发现并无界面执行项目验证、构建、PEX、SysDA 与工作区 `.vscode/tasks.json` 任务。                                |
 | `texsys mcp`          | 顶层命令 | 通过标准 stdio 启动 Model Context Protocol（MCP）服务端，为外部智能体提供确定性工程工具与只读资源。            |
 | `texsys lsp`          | 顶层命令 | 通过标准 stdio 启动 Texsys Language Server（LSP 3.17），提供三级双锚定诊断、Hover、补全与 InlayHint。          |
-| `texsys judge`        | 顶层命令 | 执行约束落地验证、防自报审计与五维工程估值（默认 `strict-derived` 模式）。                                     |
+| `texsys judge`        | 顶层命令 | 执行约束落地验证与五维工程估值。                                                                               |
 | `texsys design`       | 子命令组 | 检查、预览并应用经过版本校验的 SDL 设计编辑或布局生成结果。                                                    |
 | `texsys engineering`  | 子命令组 | 检查工程适配器输入并在独立工作进程中执行可复现的工程判据评价。                                                 |
 | `texsys package`      | 子命令组 | 打包、发布、浏览并管理带版本与适用范围声明的工程能力包。                                                       |
@@ -124,7 +124,7 @@ uv run --locked texsys sync [选项]
 
 ### `texsys check`
 
-校验项目布局、解析并执行 SDL 形式检查及所声明的领域静态规则，返回规范四态退出码。
+校验项目布局、解析并执行 SDL 形式检查及所声明的领域静态规则，返回规范退出码。
 
 ```bash
 uv run --locked texsys check [选项]
@@ -293,7 +293,7 @@ uv run --locked texsys lsp [选项]
 
 ### `texsys judge`
 
-执行约束落地验证、防自报审计与五维工程估值（默认 `strict-derived` 模式）。
+执行约束落地验证与五维工程估值。
 
 ```bash
 uv run --locked texsys judge [project] [选项]

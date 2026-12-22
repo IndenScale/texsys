@@ -1,0 +1,20 @@
+version = 1
+revision = 5
+requires-python = "==3.13.*"
+
+[[package]]
+name = "kbplacer"
+version = "0.21"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c2/f7/71b1fe6a782d87b3ae4212bb462d1298d58a43dfbca6a0a10eebc9c86137/kbplacer-0.21.tar.gz", hash = "sha256:b4ea365a8298402d788a28f417c33b8b3395c3eee6c66f6e673305add85b6309", size = 112029, upload-time = "2026-11-14T17:56:52.333Z" }
+
+[[package]]
+name = "texsys-layout-exchange"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "kbplacer" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "kbplacer", specifier = "==0.21" }]

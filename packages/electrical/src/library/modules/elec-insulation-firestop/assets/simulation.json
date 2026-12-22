@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "elec-insulation-firestop-l0-capacity-loss",
+      "assumptions": [
+        "Rated electrical capacity, loss curve & heat-rejection split at ambient reference.",
+        "Mass and footprint conservation bound to specification.json envelope."
+      ],
+      "validity_bounds": {
+        "thermal_derating": true,
+        "loss_coupling": true
+      },
+      "error_bound_pct": 5.0,
+      "metrics": {
+        "envelope_m": [0.6, 0.24, 0.3],
+        "mass_kg": 14.2,
+        "voltage_kv": 12.0,
+        "cti_v": 600.0,
+        "creepage_mm": 220.0,
+        "dielectric_kv_mm": 16.0
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "elec-insulation-firestop-l1-pandapower-sc-ampacity",
+      "assumptions": [
+        "Balanced AC/DC load flow, IEC 60909 short-circuit duty & IEC 60364/GB 50217 derating.",
+        "Enforces minimum electrical clearances, IP enclosure & cable bend radius."
+      ],
+      "validity_bounds": {
+        "short_circuit_and_ampacity": true,
+        "envelope_m": [0.6, 0.24, 0.3]
+      },
+      "error_bound_pct": 2.5
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "elec-insulation-firestop-l2-tcc-arc-pulse",
+      "assumptions": [
+        "Time-current selective coordination, IEEE 1584 / DC arc incident energy & GPU step pulse droop.",
+        "Electro-thermal loss rejection feeds HVAC cooling budget."
+      ],
+      "validity_bounds": {
+        "tcc_and_arc_flash": true,
+        "tolerance_verified": true
+      },
+      "error_bound_pct": 3.5
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "elec-insulation-firestop-l3-em-thermal-fem-handoff",
+      "assumptions": [
+        "Requires external 3D EM-thermal-structural FEM (eddy/skin current, arc plasma & Lorentz force).",
+        "Unexecuted external solver strictly reports status='indeterminate'."
+      ],
+      "validity_bounds": {
+        "solver_executed": false,
+        "handoff_ready": true
+      },
+      "error_bound_pct": null,
+      "reason": "external-em-fem-solver-not-executed",
+      "constitutive_params": {
+        "solver": "external-em-thermal-fem",
+        "skin_effect": true
+      }
+    }
+  },
+  "electrical": {
+    "voltage_kv": 12.0,
+    "cti_v": 600.0,
+    "creepage_mm": 220.0,
+    "dielectric_kv_mm": 16.0
+  },
+  "ancillaries": [
+    {
+      "name": "Ceramic-Fiber-Backing-Blanket",
+      "role": "thermal-dam",
+      "material": "Alumina-Silicate",
+      "physical_params": {
+        "density_kg_m3": 128.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 3.0,
+    "combustible_class": "A-Intumescent-EI180",
+    "standard": "GB 23864 / EN 1366-3"
+  }
+}

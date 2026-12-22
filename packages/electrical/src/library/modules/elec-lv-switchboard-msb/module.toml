@@ -1,0 +1,78 @@
+schema_version = 1
+name = "0.4kV 低压主配电柜 (MNS 4000A 主进线 + 馈线)"
+version = "0.1.0"
+entry = "elec-lv-switchboard-msb.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范"
+fidelity = "Engineering B-rep parts, insulation/protective layer thicknesses, and tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范"
+fidelity = "L0-L3 electrical/fire/containment simulation contract and ancillaries"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/elec-lv-switchboard-msb_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/elec-lv-switchboard-msb_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范"
+fidelity = "Electrical functional schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范"
+fidelity = "Calibrated electrical envelope, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范"
+fidelity = "Steady-state electrical behavioral contract"
+
+[port_bindings.feeder_out]
+geometry = "/Module/Ports/feeder_out"
+symbol = "port-feeder_out"
+
+[port_bindings.lv_in]
+geometry = "/Module/Ports/lv_in"
+symbol = "port-lv_in"

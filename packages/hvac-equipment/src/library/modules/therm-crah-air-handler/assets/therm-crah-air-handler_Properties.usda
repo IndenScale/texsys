@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-CRAH"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Thermal-PDK"
+    custom string aif:core:modelNumber = "CRAH-350KW-EC-DOWNFLOW"
+    custom float3 aif:core:overallGeometryDimensions = (2800, 1050, 2350)
+    custom float aif:core:weight = 1320
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "crah"
+    custom string aif:spec:combustibleClass = "A-GalvSteel"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom float aif:spec:ratedSensibleKw = 350
+    custom string aif:spec:wettedMaterial = "C12200-Copper"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:d491a0fcb933adba9e2fae78c720504c0770eea760a89a4336aa64e125e15456"
+}
+

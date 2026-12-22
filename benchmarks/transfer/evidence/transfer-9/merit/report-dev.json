@@ -1,0 +1,305 @@
+{
+  "engine": "sha256:4691ad548090c516bc4f63754aea6e7b03be19c5171882d927c78b925448aaef",
+  "format": "texsys.capacity.review/1",
+  "prior": "sha256:247b7300cc5e1f622491ba08e59a70b7e4776c1fccff9e1a0087eaed88606ecc",
+  "subjects": {
+    "D60038A45A01124407012": {
+      "decisions": {
+        "recovery": {
+          "alternative": 5593500,
+          "attained": true,
+          "checks": {
+            "error": 1,
+            "fail": 6,
+            "indeterminate": 2,
+            "pass": 3
+          },
+          "choices": 1061,
+          "cohort": "retained",
+          "contract": "sha256:03aa7930a16bce373e2381fe67eff08f6020b7ccd6122185964497d728128181",
+          "definition": "declared",
+          "family": "recovery",
+          "identity": "sha256:efadb22c73f112fc2cc3af3c8c44c0e83990444160d81c5dc9394022e2ad8fd4",
+          "lower": 4474800,
+          "primary": "pass",
+          "prior": 4474800,
+          "tag": "d60038a45a01124407012-recovery",
+          "value": 4474800
+        }
+      },
+      "errors": {
+        "reserve": "two_exact_itemizations_required"
+      },
+      "old": "pass",
+      "read": "pass",
+      "source": {
+        "observation": null,
+        "primary": "sha256:301e49590d5765773e8e7d517e87cb6bcf10f13c296044899618937efb42577c"
+      },
+      "status": "pass"
+    },
+    "D9C6BC2DDE8D8989A9BBA": {
+      "decisions": {
+        "reserve": {
+          "alternative": 844445,
+          "attained": true,
+          "checks": {
+            "error": 1,
+            "fail": 6,
+            "indeterminate": 2,
+            "pass": 3
+          },
+          "cohort": "retained",
+          "contract": "sha256:c9ef74f148bf269a629c2f8af883434231f84c77e51e72f4c077f2aed68e434e",
+          "definition": "declared",
+          "family": "reserve",
+          "identity": "sha256:cb9f1e42bd2465c491479b69e733eda0a5c327719cd52561a35cb656b8af4778",
+          "lower": 774075,
+          "method": "configuration search",
+          "primary": "pass",
+          "prior": 774075,
+          "tag": "d9c6bc2dde8d8989a9bba-reserve",
+          "trace": [],
+          "value": 774075
+        }
+      },
+      "errors": {
+        "recovery": "no_annual_recovery_value"
+      },
+      "old": "pass",
+      "read": "pass",
+      "source": {
+        "observation": null,
+        "primary": "sha256:bb0ab751004b0e7b9ea7cb829f8dd9c7d29d0f7b7646cafc76e42ef5e3491a2f"
+      },
+      "status": "pass"
+    },
+    "DAC831DB2FF5618EE1A08": {
+      "decisions": {
+        "recovery": {
+          "alternative": 6712200,
+          "attained": true,
+          "checks": {
+            "error": 1,
+            "fail": 6,
+            "indeterminate": 2,
+            "pass": 3
+          },
+          "choices": 1046,
+          "cohort": "retained",
+          "contract": "sha256:ef1fc32f61fd67db4829c78ec96248d1bf7a8ae29b9ef4bc2ff24a78d7e4072b",
+          "definition": "declared",
+          "family": "recovery",
+          "identity": "sha256:ae89a6741ca15a784d04cae920cad2c98f2fece731580b82fae66d8e6e5f11d0",
+          "lower": 5593500,
+          "primary": "pass",
+          "prior": 5593500,
+          "tag": "dac831db2ff5618ee1a08-recovery",
+          "value": 5593500
+        }
+      },
+      "errors": {
+        "reserve": "two_exact_itemizations_required"
+      },
+      "old": "pass",
+      "read": "pass",
+      "source": {
+        "observation": null,
+        "primary": "sha256:2fd64fe3efd664cb7362c42b729d29366fd13b7cffdca3a17e5300f5f78dfcfd"
+      },
+      "status": "pass"
+    },
+    "DB3D33CB51C5DF604F777": {
+      "decisions": {
+        "recovery": {
+          "alternative": 4474800,
+          "attained": true,
+          "checks": {
+            "error": 1,
+            "fail": 6,
+            "indeterminate": 2,
+            "pass": 3
+          },
+          "choices": 1073,
+          "cohort": "retained",
+          "contract": "sha256:3a97d5f7de9d392f1b63c546d1e468196b57603c52c00469fb63387d6ae3a4f2",
+          "definition": "declared",
+          "family": "recovery",
+          "identity": "sha256:49fa90ca3c671e92bb81a092b506b3d9c6195cece0636e83f2bd1b4a14c9c0a9",
+          "lower": 3356100,
+          "primary": "pass",
+          "prior": 3356100,
+          "tag": "db3d33cb51c5df604f777-recovery",
+          "value": 3356100
+        }
+      },
+      "errors": {
+        "reserve": "two_exact_itemizations_required"
+      },
+      "old": "pass",
+      "read": "pass",
+      "source": {
+        "observation": null,
+        "primary": "sha256:15e9f0c752a77700a60a86dd455138d9db77b93532f3b8a417fa0d59b3fc327b"
+      },
+      "status": "pass"
+    },
+    "DCB80D37A2BBE8C21FF0E": {
+      "decisions": {
+        "recovery": {
+          "alternative": 2237400,
+          "attained": true,
+          "checks": {
+            "error": 1,
+            "fail": 6,
+            "indeterminate": 2,
+            "pass": 3
+          },
+          "choices": 1084,
+          "cohort": "retained",
+          "contract": "sha256:3a6e7fe3dd7510d6255269d14a9f332cf41a987021b957a3fd6d722f98b3e713",
+          "definition": "declared",
+          "family": "recovery",
+          "identity": "sha256:a1ec6b2a67aa0336797e56cff5a3aea2893b41b863e430cd3f42490eaa6060f5",
+          "lower": 1877400,
+          "primary": "pass",
+          "prior": 1877400,
+          "tag": "dcb80d37a2bbe8c21ff0e-recovery",
+          "value": 1877400
+        }
+      },
+      "errors": {
+        "reserve": "two_exact_itemizations_required"
+      },
+      "old": "pass",
+      "read": "pass",
+      "source": {
+        "observation": null,
+        "primary": "sha256:c25fe755de9cdc9cf2bd303f0b82f6bd7cc2cc251810e8f1303ba08b3fe4c2fa"
+      },
+      "status": "pass"
+    },
+    "DD071759C2B9C229F9F46": {
+      "decisions": {
+        "recovery": {
+          "alternative": 4474800,
+          "attained": true,
+          "checks": {
+            "error": 1,
+            "fail": 6,
+            "indeterminate": 2,
+            "pass": 3
+          },
+          "choices": 1073,
+          "cohort": "retained",
+          "contract": "sha256:050dcc71c63255ff05f20dff50eae59a89f8839fcca7331a313a11dc7f0f86cd",
+          "definition": "declared",
+          "family": "recovery",
+          "identity": "sha256:49fa90ca3c671e92bb81a092b506b3d9c6195cece0636e83f2bd1b4a14c9c0a9",
+          "lower": 3356100,
+          "primary": "pass",
+          "prior": 3356100,
+          "tag": "dd071759c2b9c229f9f46-recovery",
+          "value": 3356100
+        }
+      },
+      "errors": {
+        "reserve": "two_exact_itemizations_required"
+      },
+      "old": "pass",
+      "read": "pass",
+      "source": {
+        "observation": null,
+        "primary": "sha256:3e6f2b2d24d505652a0bc93930b429db98321db63f6a274f1c7708fc15071cb7"
+      },
+      "status": "pass"
+    },
+    "DDDF52780EE93FFF7344D": {
+      "decisions": {
+        "reserve": {
+          "alternative": 1000000,
+          "attained": true,
+          "checks": {
+            "error": 1,
+            "fail": 6,
+            "indeterminate": 2,
+            "pass": 3
+          },
+          "cohort": "retained",
+          "contract": "sha256:cfa53e397cd87b0abcb1786998036155210eb3fae15c401a7646665830a871a5",
+          "definition": "declared",
+          "family": "reserve",
+          "identity": "sha256:3a42fe144140ec8e941c49e1651f9aefc9296e23466b955db74aceb1b04427a2",
+          "lower": 933334,
+          "method": "configuration search",
+          "primary": "pass",
+          "prior": 933334,
+          "tag": "dddf52780ee93fff7344d-reserve",
+          "trace": [],
+          "value": 933334
+        }
+      },
+      "errors": {
+        "recovery": "no_annual_recovery_value"
+      },
+      "old": "pass",
+      "read": "pass",
+      "source": {
+        "observation": null,
+        "primary": "sha256:3366242bcb4100e48c8c28d40a3bca656543c8334d9157ba8a757489b751a6ba"
+      },
+      "status": "pass"
+    }
+  },
+  "tasks": {
+    "d60038a45a01124407012-recovery": {
+      "contract": "sha256:03aa7930a16bce373e2381fe67eff08f6020b7ccd6122185964497d728128181",
+      "entry": "D60038A45A01124407012",
+      "group": "retained",
+      "identity": "sha256:efadb22c73f112fc2cc3af3c8c44c0e83990444160d81c5dc9394022e2ad8fd4",
+      "representative": "d60038a45a01124407012-recovery"
+    },
+    "d9c6bc2dde8d8989a9bba-reserve": {
+      "contract": "sha256:c9ef74f148bf269a629c2f8af883434231f84c77e51e72f4c077f2aed68e434e",
+      "entry": "D9C6BC2DDE8D8989A9BBA",
+      "group": "retained",
+      "identity": "sha256:cb9f1e42bd2465c491479b69e733eda0a5c327719cd52561a35cb656b8af4778",
+      "representative": "d9c6bc2dde8d8989a9bba-reserve"
+    },
+    "dac831db2ff5618ee1a08-recovery": {
+      "contract": "sha256:ef1fc32f61fd67db4829c78ec96248d1bf7a8ae29b9ef4bc2ff24a78d7e4072b",
+      "entry": "DAC831DB2FF5618EE1A08",
+      "group": "retained",
+      "identity": "sha256:ae89a6741ca15a784d04cae920cad2c98f2fece731580b82fae66d8e6e5f11d0",
+      "representative": "dac831db2ff5618ee1a08-recovery"
+    },
+    "db3d33cb51c5df604f777-recovery": {
+      "contract": "sha256:3a97d5f7de9d392f1b63c546d1e468196b57603c52c00469fb63387d6ae3a4f2",
+      "entry": "DB3D33CB51C5DF604F777",
+      "group": "retained",
+      "identity": "sha256:49fa90ca3c671e92bb81a092b506b3d9c6195cece0636e83f2bd1b4a14c9c0a9",
+      "representative": "db3d33cb51c5df604f777-recovery"
+    },
+    "dcb80d37a2bbe8c21ff0e-recovery": {
+      "contract": "sha256:3a6e7fe3dd7510d6255269d14a9f332cf41a987021b957a3fd6d722f98b3e713",
+      "entry": "DCB80D37A2BBE8C21FF0E",
+      "group": "retained",
+      "identity": "sha256:a1ec6b2a67aa0336797e56cff5a3aea2893b41b863e430cd3f42490eaa6060f5",
+      "representative": "dcb80d37a2bbe8c21ff0e-recovery"
+    },
+    "dd071759c2b9c229f9f46-recovery": {
+      "contract": "sha256:050dcc71c63255ff05f20dff50eae59a89f8839fcca7331a313a11dc7f0f86cd",
+      "entry": "DD071759C2B9C229F9F46",
+      "group": "retained",
+      "identity": "sha256:49fa90ca3c671e92bb81a092b506b3d9c6195cece0636e83f2bd1b4a14c9c0a9",
+      "representative": "db3d33cb51c5df604f777-recovery"
+    },
+    "dddf52780ee93fff7344d-reserve": {
+      "contract": "sha256:cfa53e397cd87b0abcb1786998036155210eb3fae15c401a7646665830a871a5",
+      "entry": "DDDF52780EE93FFF7344D",
+      "group": "retained",
+      "identity": "sha256:3a42fe144140ec8e941c49e1651f9aefc9296e23466b955db74aceb1b04427a2",
+      "representative": "dddf52780ee93fff7344d-reserve"
+    }
+  }
+}

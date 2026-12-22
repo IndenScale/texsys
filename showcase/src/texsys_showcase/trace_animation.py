@@ -217,7 +217,7 @@ def _evaluate_parcel_candidate(
 
 def _run_real_parcel_slow_loop(buffer_tank_m3: float, repo_root: Path) -> dict[str, Any]:
   """Execute authentic ODE outage ride-through simulation via texsys_datacenter.cosim."""
-  liberties = load_official_pdk_liberties(repo_root)
+  liberties = load_official_pdk_liberties(repo_root / "examples/aidc-sysda-synthesis")
   cdu_cap = 1368.0
   cdu_flow = cdu_cap / (PG25_CP_KJ_KG_K * 10.0)
   cdus = tuple(CduGreyBoxSpec(f"CDU-{i + 1}", rated_kw=cdu_cap, rated_flow_kg_s=cdu_flow) for i in range(4))

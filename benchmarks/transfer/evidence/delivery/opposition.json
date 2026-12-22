@@ -1,0 +1,130 @@
+{
+  "code": "sha256:e2430b30dbb19aa3a4e0e8afac96320315ba171d2e383147bbbc23c9395dc8fe",
+  "counts": {
+    "adversarial": 85,
+    "false_admissions": 0,
+    "formula": 7,
+    "links": 137589,
+    "natural": 1140
+  },
+  "erroneous_admissions": {
+    "diagnose": {
+      "borrowed/calculation.md": false,
+      "borrowed/contract.json": false,
+      "borrowed/design.json": false,
+      "borrowed/record.json": false,
+      "borrowed/sheet.svg": false,
+      "lost_row/checks.csv": false,
+      "lost_row/schedule.csv": false,
+      "lost_row/violations.csv": false,
+      "margin": false,
+      "missing_asset": false,
+      "missing_receipt": false,
+      "scope_escalation": false,
+      "stale_design": false,
+      "swapped_object": false,
+      "unknown_file": false,
+      "unreadable": false,
+      "unrelated_target": false
+    },
+    "fabric": {
+      "borrowed/calculation.md": false,
+      "borrowed/contract.json": false,
+      "borrowed/design.json": false,
+      "borrowed/record.json": false,
+      "borrowed/sheet.svg": false,
+      "lost_row/checks.csv": false,
+      "lost_row/schedule.csv": false,
+      "lost_row/violations.csv": false,
+      "margin": false,
+      "missing_asset": false,
+      "missing_receipt": false,
+      "scope_escalation": false,
+      "stale_design": false,
+      "swapped_object": false,
+      "unknown_file": false,
+      "unreadable": false,
+      "unrelated_target": false
+    },
+    "fixture": {
+      "borrowed/calculation.md": false,
+      "borrowed/contract.json": false,
+      "borrowed/design.json": false,
+      "borrowed/record.json": false,
+      "borrowed/sheet.svg": false,
+      "lost_row/checks.csv": false,
+      "lost_row/schedule.csv": false,
+      "lost_row/violations.csv": false,
+      "margin": false,
+      "missing_asset": false,
+      "missing_receipt": false,
+      "scope_escalation": false,
+      "stale_design": false,
+      "swapped_object": false,
+      "unknown_file": false,
+      "unreadable": false,
+      "unrelated_target": false
+    },
+    "thermal": {
+      "borrowed/calculation.md": false,
+      "borrowed/contract.json": false,
+      "borrowed/design.json": false,
+      "borrowed/record.json": false,
+      "borrowed/sheet.svg": false,
+      "lost_row/checks.csv": false,
+      "lost_row/schedule.csv": false,
+      "lost_row/violations.csv": false,
+      "margin": false,
+      "missing_asset": false,
+      "missing_receipt": false,
+      "scope_escalation": false,
+      "stale_design": false,
+      "swapped_object": false,
+      "unknown_file": false,
+      "unreadable": false,
+      "unrelated_target": false
+    },
+    "transfer": {
+      "borrowed/calculation.md": false,
+      "borrowed/contract.json": false,
+      "borrowed/design.json": false,
+      "borrowed/record.json": false,
+      "borrowed/sheet.svg": false,
+      "lost_row/checks.csv": false,
+      "lost_row/schedule.csv": false,
+      "lost_row/violations.csv": false,
+      "margin": false,
+      "missing_asset": false,
+      "missing_receipt": false,
+      "scope_escalation": false,
+      "stale_design": false,
+      "swapped_object": false,
+      "unknown_file": false,
+      "unreadable": false,
+      "unrelated_target": false
+    }
+  },
+  "generator": "sha256:8dab22cbc14b4b8e4301a1b300cf6e4444c0724f7029c1c77ee2eaff7d661f78",
+  "samples": {
+    "diagnose": {
+      "correct": "A01/diagnose-fabric",
+      "other": "A01/fabric"
+    },
+    "fabric": {
+      "correct": "A01/fabric",
+      "other": "A01/diagnose-fabric"
+    },
+    "fixture": {
+      "correct": "K01/fixture",
+      "other": "K01/diagnose-fixture"
+    },
+    "thermal": {
+      "correct": "H01/thermal",
+      "other": "B03/fabric-13"
+    },
+    "transfer": {
+      "correct": "P01/transfer",
+      "other": "P01/diagnose-transfer"
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-rc-structure-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [2.0, 2.0, 0.25]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "concrete_m3_per_m2": 0.22,
+        "rebar_kg_per_m2": 28.0
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-rc-structure-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [2.0, 2.0, 0.25]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-rc-structure-l2-coupled-shell",
+      "assumptions": ["灌浆层承担钢柱底板调平公差补偿与局部承压传递"],
+      "validity_bounds": {
+        "envelope_m": [2.0, 2.0, 0.25]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-rc-structure-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [2.0, 2.0, 0.25]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "Concrete Damaged Plasticity (C40)",
+        "mesh_size_mm": 40.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "无收缩高强二次灌浆填料",
+      "role": "grout-filler",
+      "material": "CGM-1 高强无收缩水泥基灌浆料",
+      "physical_params": {
+        "compressive_mpa": 60.0,
+        "thickness_range_mm": [20.0, 60.0],
+        "expansion_pct": 0.03
+      }
+    },
+    {
+      "name": "HRB400 双层双向钢筋网",
+      "role": "reinforcement",
+      "material": "HRB400 带肋钢筋",
+      "physical_params": {
+        "diameter_mm": 12.0,
+        "spacing_mm": 150.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 2.0,
+    "combustible_class": "A",
+    "standard": "GB 50016 表 5.1.2"
+  }
+}

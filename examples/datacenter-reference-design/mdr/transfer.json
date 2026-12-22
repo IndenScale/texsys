@@ -1,0 +1,211 @@
+{
+  "schema": "texsys-mdr/1",
+  "scope": "datacenter-reference-design",
+  "revision": "transfer-r1",
+  "purpose": "失去市电后受保障机柜的在用 CDU 二次侧供液温度复核",
+  "milestones": ["方案复核", "现场联调", "竣工移交"],
+  "milestone": "方案复核",
+  "phase": "参考工程一期",
+  "state": "as-designed",
+  "contract": "参考工程·供电与供液",
+  "authority": "研究样本，未取得项目授权",
+  "criteria": {
+    "id": "E10",
+    "source": "独立研究假设，仅检验时窗、测点与判定行为，待业主确认",
+    "quantity": "tcs_supply_c",
+    "unit": "degC",
+    "maximum": 32,
+    "start_s": 0,
+    "end_s": 5400,
+    "step_s": 2,
+    "scenario": "transfer",
+    "blackout_s": 45,
+    "plant_out": "CoolContainer3",
+    "active_side": "A",
+    "pods": [
+      "IT01",
+      "IT02",
+      "IT03",
+      "IT04",
+      "IT05",
+      "IT06",
+      "IT07",
+      "IT08",
+      "IT09",
+      "IT10",
+      "IT11",
+      "IT12",
+      "IT13",
+      "IT14",
+      "IT15",
+      "IT16"
+    ],
+    "racks": ["Rack01", "Rack02", "Rack03", "Rack04", "Rack05", "Rack06", "Rack07", "Rack08"],
+    "rack_kw": 15
+  },
+  "external": {
+    "owner": { "provider": "业主", "path": "opr/transfer.pdf", "sha256": null },
+    "curve": { "provider": "设备供应方", "path": "vendor/cdu-curve.json", "sha256": null },
+    "witness": { "provider": "现场调试与见证方", "path": "commissioning/ist.pdf", "sha256": null }
+  },
+  "items": [
+    {
+      "id": "OPR",
+      "volume": 1,
+      "title": "业主确认的切换条件",
+      "owner": "业主",
+      "recipient": "总体",
+      "sources": ["external:owner"]
+    },
+    {
+      "id": "CAP",
+      "volume": 2,
+      "title": "单列承担全场的负荷归集",
+      "owner": "总体",
+      "recipient": "电气与暖通",
+      "sources": ["balance"]
+    },
+    {
+      "id": "M018",
+      "volume": 3,
+      "title": "IT01 二次侧供液系统图",
+      "owner": "暖通",
+      "recipient": "施工",
+      "sources": ["diagram"],
+      "depends": ["CDU"]
+    },
+    {
+      "id": "CDU",
+      "volume": 4,
+      "title": "设备型号与工况依据",
+      "owner": "采购与设备供应方",
+      "recipient": "暖通",
+      "sources": ["equipment", "external:curve"]
+    },
+    {
+      "id": "HEAT",
+      "volume": 5,
+      "title": "单列功率与热平衡",
+      "owner": "电气与暖通",
+      "recipient": "总体",
+      "sources": ["book"],
+      "depends": ["CAP", "CDU"]
+    },
+    {
+      "id": "MIX",
+      "volume": 6,
+      "title": "设施水等效混合温度",
+      "owner": "仿真",
+      "recipient": "暖通",
+      "sources": ["mixed"],
+      "depends": ["CAP"]
+    },
+    {
+      "id": "D16",
+      "volume": 6,
+      "title": "断电切换二次侧温度",
+      "owner": "仿真",
+      "recipient": "调试",
+      "sources": ["secondary"],
+      "depends": ["MIX", "HEAT", "C31", "C32", "E10"]
+    },
+    {
+      "id": "C31",
+      "volume": 7,
+      "title": "供电和冷却运行顺序",
+      "owner": "控制",
+      "recipient": "仿真",
+      "sources": ["sequence"],
+      "depends": ["controls"]
+    },
+    {
+      "id": "C32",
+      "volume": 7,
+      "title": "联锁矩阵",
+      "owner": "控制",
+      "recipient": "调试",
+      "sources": ["interlocks"],
+      "depends": ["controls"]
+    },
+    {
+      "id": "controls",
+      "volume": 7,
+      "title": "控制电源与执行器接线依据",
+      "owner": "电气与控制",
+      "recipient": "仿真",
+      "sources": ["wiring"]
+    },
+    {
+      "id": "BIM",
+      "volume": 8,
+      "title": "机柜与设备身份映射",
+      "owner": "协调",
+      "recipient": "各专业",
+      "sources": ["geometry"]
+    },
+    {
+      "id": "DRC",
+      "volume": 9,
+      "title": "条文适用性与现场反例处置",
+      "owner": "独立校审",
+      "recipient": "项目总工",
+      "sources": ["rules"]
+    },
+    {
+      "id": "MTO",
+      "volume": 10,
+      "title": "设备材料清册",
+      "owner": "采购",
+      "recipient": "造价",
+      "sources": ["materials"],
+      "depends": ["CDU"]
+    },
+    {
+      "id": "COST",
+      "volume": 10,
+      "title": "设备及施工概算",
+      "owner": "造价",
+      "recipient": "业主",
+      "sources": ["price"],
+      "depends": ["MTO"]
+    },
+    {
+      "id": "E10",
+      "volume": 11,
+      "title": "性能验收条件",
+      "owner": "业主与调试",
+      "recipient": "独立校审",
+      "sources": ["criteria"],
+      "depends": ["OPR"]
+    },
+    {
+      "id": "F06",
+      "volume": 11,
+      "title": "联动测试脚本",
+      "owner": "调试",
+      "recipient": "见证方",
+      "sources": ["script"],
+      "depends": ["D16", "E10"]
+    },
+    {
+      "id": "F08",
+      "volume": 11,
+      "title": "现场实测与见证",
+      "owner": "见证方",
+      "recipient": "业主",
+      "sources": ["external:witness"],
+      "depends": ["F06"],
+      "due": "现场联调"
+    },
+    {
+      "id": "ASSET",
+      "volume": 12,
+      "title": "竣工资产与实测容量",
+      "owner": "移交",
+      "recipient": "运营",
+      "sources": ["as_built"],
+      "depends": ["F08"],
+      "due": "竣工移交"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "state": "assumed",
+  "scope": "S2-Hall 双柜，设计态假设。沿用 DC05 的冷量、电功和 PG25 参数。一次侧热容、蓄冷、阀门、备用和故障注入均无供货保证。",
+  "primary": {
+    "asset": "FWS-LOOP-R",
+    "mixed_water_kg": 1000,
+    "source": "一次水等效混合质量待测，未计相变与环境散热。",
+    "recovery_time_s": 10
+  },
+  "store": {
+    "asset": "FWS-TES-R",
+    "valve": "FWS-TES-R/MV",
+    "kw": 455,
+    "useful_kwh": 25,
+    "stroke_s": 8,
+    "assumption": "一次侧按可用热量等效。行程与可用功率线性相关，需现场取证。无 IFC 实物，未计新增压降和辅助耗电。"
+  },
+  "backup": {
+    "asset": "GEN-R",
+    "rated_kw": 460,
+    "usable_ups_kwh": 3,
+    "qualify_s": 15,
+    "restart_s": 180,
+    "ramp_s": 30,
+    "scope": "以稳态 UPS 输入端等效可用电量估算。无转换损失随负荷变化的实测。冷源重启从备用合格后计时。"
+  },
+  "secondary": {
+    "rack_l_per_lane": 16,
+    "source": "单支路机内等效液容假设。保留同一柜各半热量及局部储热，未求芯片结温。"
+  },
+  "control": {
+    "alarm_c": 37.5,
+    "clear_c": 36,
+    "flow_proof_lpm": 100,
+    "sensor": "按在用 CDU 和各柜供液口扫描。独立审查物理轨迹和带质量码读数。"
+  }
+}

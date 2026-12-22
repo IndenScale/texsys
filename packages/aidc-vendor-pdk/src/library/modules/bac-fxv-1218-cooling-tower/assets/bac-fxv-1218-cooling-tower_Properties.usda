@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Cooling-Tower"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Baltimore Aircoil Company (BAC)"
+    custom string aif:core:modelNumber = "FXV-1218"
+    custom float3 aif:core:overallGeometryDimensions = (5490, 3660, 3850)
+    custom float aif:core:weight = 6100
+    custom string aif:spec:certStandard = "CTI STD-201"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:fans = "3x axial fans driven by 2x VFD fan motors (30 HP / 22.4 kW class)"
+    custom string aif:spec:flowType = "Combined crossflow closed-circuit induced draft"
+    custom string aif:spec:libertyModel = "bac-fxv-1218-1400kw-wet"
+    custom float aif:spec:operatingMassKg = 10800
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:04fb804aaabeb399f87ac0fde108ca938bca8b892b123c476154d8acff398cef"
+}
+

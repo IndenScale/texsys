@@ -1,0 +1,24 @@
+version = "38.0.0"
+# 只按内容角色和伴随关系安排读取。不按名称、制造商或试验分组分派。
+[read]
+pdf = ["schedule"]
+qmk = ["keyboard"]
+json = ["keyboard"]
+board = ["outline"]
+[pair]
+primary = "board"
+companion = ["qmk", "json"]
+reader = "terminals"
+[dispatch]
+schedule = ["dualfeed", "central"]
+keyboard = ["declared"]
+outline = ["clearance"]
+terminals = ["paired"]
+[requires]
+joint = ["dualfeed", "central"]
+[limits]
+workers = 6
+boards_per_keyboard = 256
+configurations = 128
+layouts = 32
+switches = 4096

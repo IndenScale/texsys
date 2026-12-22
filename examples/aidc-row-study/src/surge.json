@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "model": "lossless-row-moc-v1",
+  "evidence_class": "synthetic",
+  "basis": "合成敏感性试验。各管共用 500 m/s 的试验波速。0.02 和 0.22 s 取锁内 moc_hotswap.py 的快关和缓关试验时间尺度，作用到整个支阀的流量斜坡。阀假设置于管末端，快接仅作工作压力比较。无项目标定。",
+  "wave_speed_m_s": 500,
+  "fast_s": 0.02,
+  "slow_s": 0.22,
+  "duration_s": 0.5,
+  "uncertainty": null,
+  "manufacturing_tolerance": null
+}

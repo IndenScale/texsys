@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-antistatic-floor-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [0.6, 0.6, 0.04]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "panel_mass_kg_per_m2": 72.0
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-antistatic-floor-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [0.6, 0.6, 0.04]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-antistatic-floor-l2-coupled-shell",
+      "assumptions": ["向架空钢架精确传递自重与设备集中/均布荷载并满足静电泄放电阻窗"],
+      "validity_bounds": {
+        "envelope_m": [0.6, 0.6, 0.04]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-antistatic-floor-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [0.6, 0.6, 0.04]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "Steel shell + calcium sulfate composite plate",
+        "mesh_size_mm": 10.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "导电边条与接地铜带辅材",
+      "role": "conductive-gasket",
+      "material": "导电 EPDM 边条 + 紫铜接地网格",
+      "physical_params": {
+        "resistance_min_ohm": 1000000.0,
+        "resistance_max_ohm": 1000000000.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 0.5,
+    "combustible_class": "A",
+    "standard": "SJ/T 10796 / GB 8624 A 级"
+  }
+}

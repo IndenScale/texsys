@@ -1,0 +1,705 @@
+{
+  "conditional_tasks": 0,
+  "counts": {
+    "partial": 9,
+    "unavailable": 3
+  },
+  "format": "texsys.transfer.audit/1",
+  "frozen": "sha256:123719cd24ee974f93f4df40483bb5174f865a227263e3249ec5b7a2e6060789",
+  "material_s": 0.001693,
+  "product_releases": 0,
+  "products": 0,
+  "proposals": "sha256:642b31db46c09e6ba398715814b7588abfb235656739ea401d50e9ea6c0fc4bd",
+  "python": "3.12.16",
+  "selected": "external",
+  "semantic_digest": "sha256:1e3fa0f63bb290c3aa76039b409fc2835da6d0210b1f6bae6f3b967834d3d54f",
+  "subjects": {
+    "J01": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 19845,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "NVIDIA DGX H100 SuperPOD",
+      "locate_ms": 828.5,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 58.8908,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 59.1554,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "J02": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 36555,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "NVIDIA DGX B200 SuperPOD",
+      "locate_ms": 829.6,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                8,
+                32
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": null
+            },
+            "result": "unproved_partition_join"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 16.9485,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 17.223,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "J03": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 20896,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "NVIDIA DGX B300 AC SuperPOD",
+      "locate_ms": 847.1,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                9,
+                576
+              ],
+              "per": null,
+              "total": null
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 8.894,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 9.1445,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "J04": {
+      "blockers": [
+        "retrieval_failed: 200 text/html; charset=utf-8"
+      ],
+      "format": "pdf",
+      "label": "NVIDIA GB300 NVL72 dual plane",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.0,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "unavailable",
+      "tasks": {},
+      "wall_ms": 0.0,
+      "warnings": []
+    },
+    "J05": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 439576,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Dell AI Factory Spectrum-X",
+      "locate_ms": 885.2,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 35.9535,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 36.1781,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "J06": {
+      "blockers": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 344242,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Lenovo Hybrid AI 289",
+      "locate_ms": 2882.2,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                6,
+                4
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                6,
+                32
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                7,
+                8
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                7,
+                64
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                8,
+                12
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                8,
+                96
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                9,
+                16
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                9,
+                128
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                10,
+                24
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                10,
+                192
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                11,
+                32
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                11,
+                256
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                12,
+                48
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                12,
+                384
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                13,
+                64
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                13,
+                512
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                14,
+                96
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                14,
+                768
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                15,
+                128
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                15,
+                1024
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                16,
+                4
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                16,
+                32
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                17,
+                8
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                17,
+                64
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                18,
+                12
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                18,
+                96
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                19,
+                16
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                19,
+                128
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                20,
+                24
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                20,
+                192
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                21,
+                32
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                21,
+                256
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                22,
+                48
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                22,
+                384
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                23,
+                64
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                23,
+                512
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                24,
+                96
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                24,
+                768
+              ]
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                25,
+                128
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                25,
+                1024
+              ]
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 152.2103,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 152.6219,
+      "warnings": [
+        "conflict_site_accelerators",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "J07": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 188851,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Cisco AI POD UCS C885A",
+      "locate_ms": 1366.5,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                4,
+                4
+              ],
+              "per": [
+                8,
+                8
+              ],
+              "total": null
+            },
+            "result": "no_per_node_context"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 48.5298,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 48.7657,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "J08": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 51774,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "NetApp AIPod NVA-1173",
+      "locate_ms": 885.1,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 7.6901,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 7.8516,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "J09": {
+      "blockers": [
+        "retrieval_failed: 000 "
+      ],
+      "format": "pdf",
+      "label": "AMD Instinct MI300 reference",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.0,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "unavailable",
+      "tasks": {},
+      "wall_ms": 0.0,
+      "warnings": []
+    },
+    "J10": {
+      "blockers": [
+        "need_single_it_load"
+      ],
+      "bytes": 1846484,
+      "capabilities": [],
+      "extensions": {},
+      "format": "pdf",
+      "label": "Supermicro 8U SuperCluster",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 101.1336,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 101.452,
+      "warnings": [
+        "need_single_it_load"
+      ]
+    },
+    "J11": {
+      "blockers": [
+        "retrieval_failed: 000 "
+      ],
+      "format": "pdf",
+      "label": "HPE Private Cloud AI",
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 0.0,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "unavailable",
+      "tasks": {},
+      "wall_ms": 0.0,
+      "warnings": []
+    },
+    "J12": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 375759,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Lenovo Vera Rubin NVL72",
+      "locate_ms": 1328.5,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                19,
+                18
+              ],
+              "per": [
+                19,
+                4
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 120.6587,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 120.9406,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    }
+  },
+  "tasks": 0,
+  "wall_s": 0.55841
+}

@@ -1,0 +1,10 @@
+FROM docker.io/astral/uv@sha256:3c427f748c40dc9fc439a497f48dea59d2386cb02937e49f2399aaba1de8028a AS uvbin
+FROM docker.io/library/python@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+COPY --from=uvbin /uv /usr/local/bin/uv
+ENV UV_PYTHON_DOWNLOADS=never UV_NO_PROGRESS=1 UV_LINK_MODE=copy PYTHONDONTWRITEBYTECODE=1
+WORKDIR /opt/runtime
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project && uv cache clean
+ENV UV_OFFLINE=1 UV_CACHE_DIR=/tmp/cache HOME=/tmp
+USER 65534:65534
+ENTRYPOINT ["/usr/local/bin/uv","run","--locked","--no-sync","--offline","--project","/opt/runtime","python","-I","-B","-"]

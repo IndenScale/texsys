@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-BUSBAR-JOINT"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Electrical-PDK"
+    custom string aif:core:modelNumber = "CU-LAP-4XM12-FLEX"
+    custom float3 aif:core:overallGeometryDimensions = (360, 160, 120)
+    custom float aif:core:weight = 7.6
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:boltGrade = "10.9S"
+    custom string aif:spec:category = "busbar-joint"
+    custom string aif:spec:combustibleClass = "A-Metallic-Joint"
+    custom float aif:spec:contactUohm = 4.2
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2
+    custom float aif:spec:ratedA = 3200
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:defe13e3fd853fec010f6feeab0533df5ad6f8840edcc09ef79294e16e1d811e"
+}
+

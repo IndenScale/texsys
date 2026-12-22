@@ -3,10 +3,29 @@
 from functools import lru_cache
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import tempfile
 from typing import Any
+
+
+def finite_scalar(value: Any) -> bool:
+  """Numerical gates never accept implicit booleans, strings, NaN or infinity."""
+  return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def invalid_mesh_field(record: dict, *, residuals: tuple[str, ...], quantities: tuple[str, ...]) -> str | None:
+  """Check completeness first. A max over the remaining entries cannot detect an omitted equation."""
+  if type(record.get("mesh_elements")) is not int or record["mesh_elements"] <= 0:
+    return "mesh_elements"
+  data = record.get("relative_residuals")
+  if not isinstance(data, dict):
+    return "relative_residuals"
+  for name in dict.fromkeys((*residuals, *data)):
+    if not finite_scalar(data.get(name)) or data[name] < 0:
+      return f"relative_residuals.{name}"
+  return next((name for name in quantities if not finite_scalar(record.get(name))), None)
 
 
 def _json_digest(value: Any, *, compact: bool, allow_nan: bool) -> str:

@@ -1,0 +1,238 @@
+{
+  "identity": "sha256:e6da503dfd8a760089adf41b916603fd60b01c00be9b5a1ce2f1c4d82cac296f",
+  "group": {
+    "files": [
+      {
+        "name": "https://www.cologix.com/wp-content/uploads/2018/12/Toronto-Data-Center-TOR-1.pdf",
+        "stamp": "sha256:9f9a8bb1107dd67219514308117488f0a5bb74a2798830787c5c0d86ca5ae25a"
+      }
+    ],
+    "kind": "publication",
+    "label": "cologix.com / Toronto-Data-Center-TOR-1.pdf",
+    "links": [
+      {
+        "contract": "sha256:c1022f52256a1f632c575abf2ec9c9da3af89c9dc7b24ac8933864f6fb54a7d6",
+        "form": "sha256:717c9777f7ea8bfb558b762d2abb0e921f1ec887b395947d2bf094371f705877",
+        "id": "cabinet/sha256:c1022f52256a1f632c575abf2ec9c9da3af89c9dc7b24ac8933864f6fb54a7d6",
+        "scope": "cabinet",
+        "task": "d9eb187f3bfd6ee2cb13d-cabinetduty"
+      }
+    ],
+    "metadata": {
+      "domain": "cologix.com",
+      "evidence": [
+        "rack_unbounded"
+      ],
+      "facts": [
+        {
+          "half_step_w": [
+            500,
+            1
+          ],
+          "pages": [
+            1
+          ],
+          "phase": "unspecified",
+          "relation": "ceiling",
+          "role": "rack",
+          "subject": "cabinet",
+          "trace": "sha256:e5a1ec6287c58187e1304d9f012bacf2c998a713fbb35b144974d13a36ef334a",
+          "unit": "kw",
+          "watts": 15000
+        }
+      ],
+      "previous_tasks": [],
+      "source": "sha256:9f9a8bb1107dd67219514308117488f0a5bb74a2798830787c5c0d86ca5ae25a",
+      "status": "acquired",
+      "url": "https://www.cologix.com/wp-content/uploads/2018/12/Toronto-Data-Center-TOR-1.pdf"
+    },
+    "observed": true,
+    "phase": "second",
+    "prior": false,
+    "reason": null,
+    "receipt": "transfer-45/second.json",
+    "uid": "L7f683fb310135ea66d56ece7",
+    "version": 45
+  },
+  "receipt": "sha256:4e098ec235831a41260061a4044748a3d28229f6275aa40457fdcc41c35f0248",
+  "format": "texsys.lineage.submission/1",
+  "item": {
+    "certificate": {
+      "contract": "sha256:c1022f52256a1f632c575abf2ec9c9da3af89c9dc7b24ac8933864f6fb54a7d6",
+      "digest": "sha256:e477734202ebe3686e8de65da3876f6de53c937a1f6aec5a7067b87dfdc9ca92",
+      "format": "texsys.attained/1",
+      "method": "sha256:1562ff959cf1362a46b98359af54a0590c2d6b62d42236ae5408b3a993e76913",
+      "proof": {
+        "rule": "sha256:cf20ab1a47339a16ac9cd8f7e9fb0435b9c45ea2a289491ac8191d5297e0cc58",
+        "start": 13,
+        "trials": 5,
+        "value": 13,
+        "witness": "sha256:df712ead410d1068f4c52d67dc941af93d6fa14dc7ee7e9e86015a9473747269"
+      }
+    },
+    "contract": "sha256:c1022f52256a1f632c575abf2ec9c9da3af89c9dc7b24ac8933864f6fb54a7d6",
+    "profile": {
+      "budget": {
+        "bytes": 262144,
+        "cpu": 2,
+        "memory_mb": 1024,
+        "wall_s": 600
+      },
+      "digest": "sha256:c1022f52256a1f632c575abf2ec9c9da3af89c9dc7b24ac8933864f6fb54a7d6",
+      "format": "texsys.qualified/1",
+      "recipe": {
+        "family": "cabinetduty",
+        "field": "aidc",
+        "observed": {
+          "budget_w": 14500,
+          "ceiling_w": 15000,
+          "draw_w": [
+            1804,
+            852
+          ],
+          "half_step_w": [
+            500,
+            1
+          ]
+        },
+        "study": {
+          "after_loss": [
+            48,
+            96
+          ],
+          "demand": "simultaneous_peak",
+          "lost": "one_whole_cabinet",
+          "max_copies": 128,
+          "outlets": 48
+        }
+      },
+      "runtime": "sha256:fdb0a501c57b7d136f7531cd6b736c769f8526e2f6309f3dc4f87d5161bb2ce6",
+      "source": {
+        "evidence": "sha256:aa818b4f67d6ac35b7642342eefcf51c2190e949c591df4f3b9138fef4641df3",
+        "extractor": "sha256:8ce5bf25238dca1506a693265f2b7780bb10106a7004c79755456c2a989db4bb",
+        "facts": "sha256:01b32f730e411455b530b188c893a68acab106411eb8e506d14018910a86395f",
+        "origin": "urn:sha256:ab4d4f8b970465bcf11ba13568080caeec7cc5d2de418ca9bc955d052bfed72a",
+        "seal": "sha256:ab4d4f8b970465bcf11ba13568080caeec7cc5d2de418ca9bc955d052bfed72a"
+      },
+      "variant": "cabinetduty"
+    },
+    "scope": "cabinet",
+    "task": "d9eb187f3bfd6ee2cb13d-cabinetduty"
+  },
+  "role": "nominal",
+  "result": {
+    "decision": {
+      "candidate": "sha256:2b12b89313212964da714b576f80008fe3f1ca9a1d58b326346490f2b5f166bf",
+      "checks": [
+        {
+          "maximum": 128,
+          "minimum": 1,
+          "rule": "copies_1",
+          "status": "pass",
+          "unit": "cabinets",
+          "value": 1
+        },
+        {
+          "maximum": 48,
+          "minimum": 1,
+          "rule": "outlets_1",
+          "status": "pass",
+          "unit": "devices",
+          "value": 12
+        },
+        {
+          "maximum": 14500,
+          "minimum": null,
+          "rule": "peak_1",
+          "status": "pass",
+          "unit": "W",
+          "value": 14032
+        },
+        {
+          "maximum": 128,
+          "minimum": 1,
+          "rule": "copies_2",
+          "status": "pass",
+          "unit": "cabinets",
+          "value": 11
+        },
+        {
+          "maximum": 48,
+          "minimum": 1,
+          "rule": "outlets_2",
+          "status": "pass",
+          "unit": "devices",
+          "value": 12
+        },
+        {
+          "maximum": 14500,
+          "minimum": null,
+          "rule": "peak_2",
+          "status": "pass",
+          "unit": "W",
+          "value": 14032
+        },
+        {
+          "maximum": null,
+          "minimum": 48,
+          "rule": "A/after_loss_1",
+          "status": "fail",
+          "unit": "devices",
+          "value": 44
+        },
+        {
+          "maximum": null,
+          "minimum": 48,
+          "rule": "A/after_loss_2",
+          "status": "fail",
+          "unit": "devices",
+          "value": 44
+        },
+        {
+          "maximum": null,
+          "minimum": 96,
+          "rule": "B/after_loss_1",
+          "status": "fail",
+          "unit": "devices",
+          "value": 88
+        },
+        {
+          "maximum": null,
+          "minimum": 96,
+          "rule": "B/after_loss_2",
+          "status": "fail",
+          "unit": "devices",
+          "value": 88
+        }
+      ],
+      "contract": "sha256:c1022f52256a1f632c575abf2ec9c9da3af89c9dc7b24ac8933864f6fb54a7d6",
+      "digest": "sha256:80ef91955c2adca95f6747b71d6fc8301f3185787a764935e8fbf2e655dd7f1d",
+      "format": "texsys.environment.score/1",
+      "issue": null,
+      "metrics": {},
+      "product_release": false,
+      "quality": null,
+      "reward": 0,
+      "status": "fail"
+    },
+    "design": {
+      "plan": [
+        1,
+        4,
+        8,
+        11,
+        4,
+        8
+      ]
+    },
+    "merit": {
+      "bound": 13,
+      "contract": "sha256:c1022f52256a1f632c575abf2ec9c9da3af89c9dc7b24ac8933864f6fb54a7d6",
+      "decision": "sha256:80ef91955c2adca95f6747b71d6fc8301f3185787a764935e8fbf2e655dd7f1d",
+      "digest": "sha256:0d462cd0fe85c0e2cccfd47ccc791511d6fc5feb45fe9f4d92ff033bf5d581e1",
+      "exact_ratio": null,
+      "gap": null,
+      "quality_available": false
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "KYN28-12-1250-31.5KA",
+  "basis": "GB/T 3906 / IEC 62271-200 KYN28A-12 10kV 中置式开关柜与真空断路器参考规范",
+  "envelope_m": [0.8, 1.5, 2.3],
+  "mass_kg": 860.0,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "mv_in": {
+      "position_m": [0.4, 0.75, 2.3],
+      "normal": [0, 0, 1],
+      "spec": "10kV overhead main busbar chamber"
+    },
+    "mv_out": {
+      "position_m": [0.4, 1.25, 0.0],
+      "normal": [0, 0, -1],
+      "spec": "Bottom 10kV XLPE feeder termination"
+    }
+  },
+  "properties": {
+    "category": "mv-switchgear",
+    "voltage_kv": 10.0,
+    "rated_a": 1250.0,
+    "icu_ka": 31.5,
+    "iac_class": "AFLR-31.5kA-1s"
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

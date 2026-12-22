@@ -1,0 +1,369 @@
+{
+  "format": "texsys.production.paired/1",
+  "human_s": null,
+  "probes": {
+    "cycle-dev": {
+      "audit": {
+        "blocked_objects": 0,
+        "historic_nonempty_additions": 58,
+        "reconciled": {},
+        "verified_nonempty_additions": 58
+      },
+      "classes_digest": {
+        "classes": 82,
+        "content": "sha256:d9d3a1343325563c511107e7fb8a9c9ee0b925c67d99997db6b97db1a43fbb12"
+      },
+      "counts": {
+        "classes": 82,
+        "decisions": {
+          "indeterminate": 64,
+          "pass": 86
+        },
+        "documents": 150,
+        "effective": 58,
+        "lots": 64,
+        "tasks": 86
+      },
+      "measurement": "sha256:53d11a751cf06e3741c652108c19ebd9817a3a8e5b930ade5b86152a25942abd",
+      "observations": 86,
+      "one_cold_build_ms": 9560.19725,
+      "previous": "sha256:7a996bcbc9ee531e5116b380af252302a0e028be7baa52752be33e32ea1009d5",
+      "segmented": {
+        "addition_ms": {
+          "last": 299.2698,
+          "maximum": 501.3434,
+          "median": 302.1662,
+          "p90": 412.0893,
+          "total": 19036.4198
+        },
+        "additions_with_new_tasks": 58,
+        "adds_with_new_task_ms": {
+          "last": 299.2698,
+          "maximum": 501.3434,
+          "median": 314.8777,
+          "p90": 420.6233,
+          "total": 18339.2957
+        },
+        "last_publication_ms": 9323.7398,
+        "longer_than_prior_build": 1,
+        "prepare_and_finish_ms": 0.6756,
+        "start_ms": 5.2358,
+        "sum_ms": 28365.3954
+      },
+      "stepwise_full": {
+        "build_ms": {
+          "last": 6328.59483,
+          "maximum": 7960.7655,
+          "median": 3297.3837,
+          "p90": 5682.47842,
+          "total": 222512.5805
+        },
+        "stage_ms": 43.693,
+        "sum_ms": 222556.2735
+      }
+    },
+    "cycle-reserve": {
+      "audit": {
+        "blocked_objects": 7,
+        "historic_nonempty_additions": 105,
+        "reconciled": {
+          "C071a4a0217aa4c6f": {
+            "source_stage": {
+              "classes": 1,
+              "tasks": 1
+            },
+            "verified": {
+              "classes": 0,
+              "tasks": 0
+            }
+          }
+        },
+        "verified_nonempty_additions": 104
+      },
+      "classes_digest": {
+        "classes": 142,
+        "content": "sha256:c44080a86989f93708e26f00f1df0064777f71e17fbfbca83985f1be2d798958"
+      },
+      "counts": {
+        "classes": 142,
+        "decisions": {
+          "indeterminate": 156,
+          "pass": 153
+        },
+        "documents": 309,
+        "effective": 104,
+        "lots": 128,
+        "tasks": 153
+      },
+      "measurement": "sha256:16b2e404905a6dafb3275e88ca8f3305608d0c53fa647e32e7808276198a6c55",
+      "observations": 160,
+      "one_cold_build_ms": 18498.31471,
+      "previous": "sha256:83f8736dedbcd18b1ab18af1320403214e89125416319ccc1f805da6785ba053",
+      "segmented": {
+        "addition_ms": {
+          "last": 107.028,
+          "maximum": 789.5456,
+          "median": 231.2095,
+          "p90": 363.0041,
+          "total": 31350.9467
+        },
+        "additions_with_new_tasks": 104,
+        "adds_with_new_task_ms": {
+          "last": 183.2082,
+          "maximum": 789.5456,
+          "median": 258.4874,
+          "p90": 383.07,
+          "total": 28777.6436
+        },
+        "last_publication_ms": 14736.6029,
+        "longer_than_prior_build": 1,
+        "prepare_and_finish_ms": 1.3493,
+        "start_ms": 5.7782,
+        "sum_ms": 46093.3278
+      },
+      "stepwise_full": {
+        "build_ms": {
+          "last": 9221.20167,
+          "maximum": 16609.84096,
+          "median": 6540.0392,
+          "p90": 9221.20167,
+          "total": 746024.6774
+        },
+        "stage_ms": 252.323,
+        "sum_ms": 746277.0004
+      }
+    },
+    "duty-dev": {
+      "audit": {
+        "blocked_objects": 0,
+        "historic_nonempty_additions": 28,
+        "reconciled": {},
+        "verified_nonempty_additions": 28
+      },
+      "classes_digest": {
+        "classes": 28,
+        "content": "sha256:5c6ecead446415ecaffbc06bc6c0ec09b4400501d24bf3d7899c3ae96d6107ce"
+      },
+      "counts": {
+        "classes": 28,
+        "decisions": {
+          "indeterminate": 36,
+          "pass": 28
+        },
+        "documents": 64,
+        "effective": 28,
+        "lots": 64,
+        "tasks": 28
+      },
+      "measurement": "sha256:db9eb9a40bf049c14dfb1d93a24b3294d666bfc1bef42cc64e556454b3595e6e",
+      "observations": 28,
+      "one_cold_build_ms": 13622.94958,
+      "previous": "sha256:7a996bcbc9ee531e5116b380af252302a0e028be7baa52752be33e32ea1009d5",
+      "segmented": {
+        "addition_ms": {
+          "last": 155.7094,
+          "maximum": 621.4225,
+          "median": 228.8037,
+          "p90": 560.7345,
+          "total": 20072.0585
+        },
+        "additions_with_new_tasks": 28,
+        "adds_with_new_task_ms": {
+          "last": 551.859,
+          "maximum": 621.4225,
+          "median": 520.9038,
+          "p90": 585.7666,
+          "total": 14295.0685
+        },
+        "last_publication_ms": 4282.5248,
+        "longer_than_prior_build": 1,
+        "prepare_and_finish_ms": 1137.6735,
+        "start_ms": 6.0775,
+        "sum_ms": 24360.6608
+      },
+      "stepwise_full": {
+        "build_ms": {
+          "last": 1958.18442,
+          "maximum": 2638.43321,
+          "median": 1805.0319,
+          "p90": 2118.65325,
+          "total": 109017.7594
+        },
+        "stage_ms": 35.249,
+        "sum_ms": 109053.0084
+      }
+    },
+    "duty-reserve": {
+      "audit": {
+        "blocked_objects": 0,
+        "historic_nonempty_additions": 46,
+        "reconciled": {},
+        "verified_nonempty_additions": 46
+      },
+      "classes_digest": {
+        "classes": 45,
+        "content": "sha256:674a63b595257555480f0b24bd1349d05cd4bfb43531dd87072f0f288fc4130f"
+      },
+      "counts": {
+        "classes": 45,
+        "decisions": {
+          "indeterminate": 82,
+          "pass": 46
+        },
+        "documents": 128,
+        "effective": 46,
+        "lots": 128,
+        "tasks": 46
+      },
+      "measurement": "sha256:4a1bda29ef6702cf55c1d19df60f893213aabe9e71facb514e6634826add22c3",
+      "observations": 46,
+      "one_cold_build_ms": 24881.47146,
+      "previous": "sha256:83f8736dedbcd18b1ab18af1320403214e89125416319ccc1f805da6785ba053",
+      "segmented": {
+        "addition_ms": {
+          "last": 126.874,
+          "maximum": 1246.9193,
+          "median": 188.3678,
+          "p90": 523.1732,
+          "total": 36615.1578
+        },
+        "additions_with_new_tasks": 46,
+        "adds_with_new_task_ms": {
+          "last": 489.4765,
+          "maximum": 626.738,
+          "median": 490.5893,
+          "p90": 555.0313,
+          "total": 22123.1984
+        },
+        "last_publication_ms": 6161.3962,
+        "longer_than_prior_build": 1,
+        "prepare_and_finish_ms": 1839.6834,
+        "start_ms": 6.9148,
+        "sum_ms": 42783.4688
+      },
+      "stepwise_full": {
+        "build_ms": {
+          "last": 2607.74833,
+          "maximum": 3248.24379,
+          "median": 2214.1878,
+          "p90": 2781.13871,
+          "total": 256407.0309
+        },
+        "stage_ms": 100.986,
+        "sum_ms": 256508.0169
+      }
+    },
+    "meter-dev": {
+      "audit": {
+        "blocked_objects": 0,
+        "historic_nonempty_additions": 5,
+        "reconciled": {},
+        "verified_nonempty_additions": 5
+      },
+      "classes_digest": {
+        "classes": 21,
+        "content": "sha256:c5066b3e021400252606269fab6b49a186a68cb0ea28a4b24e019d7602cb69eb"
+      },
+      "counts": {
+        "classes": 21,
+        "decisions": {
+          "indeterminate": 22,
+          "pass": 16
+        },
+        "documents": 38,
+        "effective": 5,
+        "lots": 8,
+        "tasks": 28
+      },
+      "measurement": "sha256:463d9f537c5af27f53904ae6ee50795f5db32ae6d92b564d1d45d88d5906da10",
+      "observations": 28,
+      "one_cold_build_ms": 43076.13225,
+      "previous": "sha256:61307159830a3b0f232ff4501dc5d2b9699a766aa3b3e6baea7d3be7e9d7ac70",
+      "segmented": {
+        "addition_ms": {
+          "last": 107.4399,
+          "maximum": 17038.8405,
+          "median": 2500.5973,
+          "p90": 17038.8405,
+          "total": 46909.2228
+        },
+        "additions_with_new_tasks": 5,
+        "adds_with_new_task_ms": {
+          "last": 392.8282,
+          "maximum": 17038.8405,
+          "median": 9522.7266,
+          "p90": 17038.8405,
+          "total": 45923.5124
+        },
+        "last_publication_ms": 2180.3396,
+        "longer_than_prior_build": 2,
+        "prepare_and_finish_ms": 614.3826,
+        "start_ms": 7.9746,
+        "sum_ms": 49097.537
+      },
+      "stepwise_full": {
+        "build_ms": {
+          "last": 2081.98137,
+          "maximum": 17382.41817,
+          "median": 3419.8278,
+          "p90": 17382.41817,
+          "total": 54222.698
+        },
+        "stage_ms": 190.66,
+        "sum_ms": 54413.358
+      }
+    },
+    "meter-reserve": {
+      "audit": {
+        "blocked_objects": 0,
+        "historic_nonempty_additions": 0,
+        "reconciled": {},
+        "verified_nonempty_additions": 0
+      },
+      "classes_digest": null,
+      "counts": {
+        "classes": 0,
+        "decisions": {
+          "indeterminate": 17
+        },
+        "documents": 17,
+        "effective": 0,
+        "lots": 6,
+        "tasks": 0
+      },
+      "measurement": "sha256:7b7aaa1a46b1ec5a0b5cc8eb497002066c5eefa469bcf914235e6999c20dd9e1",
+      "observations": 0,
+      "one_cold_build_ms": 25631.15283,
+      "previous": "sha256:24808dec1aed79d5b2fc6a86a98859eb05c31e24f7d84c32ddcc302f59b91f36",
+      "segmented": {
+        "addition_ms": {
+          "last": 11383.6127,
+          "maximum": 11383.6127,
+          "median": 5044.6687,
+          "p90": 11383.6127,
+          "total": 30349.044
+        },
+        "additions_with_new_tasks": 0,
+        "adds_with_new_task_ms": null,
+        "last_publication_ms": 1698.6343,
+        "longer_than_prior_build": 3,
+        "prepare_and_finish_ms": 1008.293,
+        "start_ms": 7.187,
+        "sum_ms": 32054.8653
+      },
+      "stepwise_full": {
+        "build_ms": {
+          "last": 12301.06229,
+          "maximum": 12301.06229,
+          "median": 4164.9263,
+          "p90": 12301.06229,
+          "total": 31454.6552
+        },
+        "stage_ms": 215.286,
+        "sum_ms": 31669.9412
+      }
+    }
+  },
+  "product_gain": 0,
+  "tool": "sha256:88532f250e34ce640f0abb60c4c22e084f0bd6848ecc538a84dd7a91299f12c8"
+}

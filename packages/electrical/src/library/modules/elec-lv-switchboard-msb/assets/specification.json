@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Electrical-PDK",
+  "model_number": "MNS-400V-4000A-85KA",
+  "basis": "IEC 61439-2 / GB 7251.1 低压抽出式主配电柜 Form 4b 参考规范",
+  "envelope_m": [1.0, 1.2, 2.2],
+  "mass_kg": 720.0,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "lv_in": {
+      "position_m": [0.5, 0.6, 2.2],
+      "normal": [0, 0, 1],
+      "spec": "4000A top busduct throat"
+    },
+    "feeder_out": {
+      "position_m": [0.5, 1.2, 2.0],
+      "normal": [0, 1, 0],
+      "spec": "Rear cable/busway feeder exits"
+    }
+  },
+  "properties": {
+    "category": "lv-switchboard",
+    "voltage_kv": 0.4,
+    "rated_a": 4000.0,
+    "icw_1s_ka": 85.0
+  },
+  "limitations": "经电气主接线/标准曲线核定（calibrated-reference）；施工图阶段须复核现场短路容量与敷设边界。"
+}

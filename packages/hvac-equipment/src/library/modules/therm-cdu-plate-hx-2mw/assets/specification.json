@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Thermal-PDK",
+  "model_number": "CDU-2000KW-L2L-N1",
+  "basis": "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格",
+  "envelope_m": [1.2, 1.2, 2.2],
+  "mass_kg": 1150.0,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "fws_in": {
+      "position_m": [0.3, 1.2, 1.9],
+      "normal": [0, 1, 0],
+      "spec": "DN125 FWS supply"
+    },
+    "fws_out": {
+      "position_m": [0.9, 1.2, 1.9],
+      "normal": [0, 1, 0],
+      "spec": "DN125 FWS return"
+    },
+    "tcs_supply": {
+      "position_m": [0.3, 0.0, 0.25],
+      "normal": [0, -1, 0],
+      "spec": "DN125 TCS supply"
+    },
+    "tcs_return": {
+      "position_m": [0.9, 0.0, 0.25],
+      "normal": [0, -1, 0],
+      "spec": "DN125 TCS return"
+    }
+  },
+  "properties": {
+    "category": "cdu",
+    "wetted_material": "SS316L",
+    "rated_kw": 2000.0
+  },
+  "limitations": "经热工/水力标准曲线核定（calibrated-reference）；施工图阶段须复核现场气候与介质边界。"
+}

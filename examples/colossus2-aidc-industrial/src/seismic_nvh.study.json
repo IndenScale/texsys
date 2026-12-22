@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "project_name": "colossus2-aidc-industrial",
+  "transport_shock_3g": {
+    "gross_mass_kg": 24000.0,
+    "cg_height_m": 1.45,
+    "length_m": 12.192,
+    "width_m": 2.438,
+    "ax_g": 2.0,
+    "ay_g": 1.0,
+    "az_g": 3.0,
+    "bolt_count": 8,
+    "bolt_stress_area_mm2": 561.0,
+    "bolt_yield_mpa": 900.0,
+    "friction_coeff": 0.25,
+    "racking_capacity_kn": 150.0
+  },
+  "seismic_spectrum": {
+    "fortification_intensity": 8,
+    "design_level": "frequent",
+    "tg_s": 0.40,
+    "damping_ratio": 0.04,
+    "period_t1_s": 0.28,
+    "seismic_weight_kn": 280.0,
+    "frame_height_m": 3.4,
+    "lateral_stiffness_kn_m": 22000.0,
+    "drift_limit_ratio": 0.004,
+    "base_shear_capacity_kn": 160.0,
+    "anchor_capacity_kn": 140.0,
+    "anchor_span_m": 2.438
+  },
+  "vibration_acoustic_nvh": {
+    "operating_rpm": 1480.0,
+    "static_deflection_mm": 25.0,
+    "damping_ratio": 0.05,
+    "min_isolation_efficiency": 0.85,
+    "sound_power_levels_dba": [84.0, 84.0, 84.0, 84.0],
+    "insertion_loss_db": 20.0,
+    "boundary_distance_m": 45.0,
+    "gb12348_class": 2,
+    "period": "night"
+  },
+  "corner_casting_l3_fem": {
+    "lifting_load_kn": 150.0,
+    "lateral_load_kn": 15.0,
+    "youngs_modulus_gpa": 205.0,
+    "poissons_ratio": 0.29,
+    "yield_strength_mpa": 275.0,
+    "min_safety_factor": 1.0,
+    "maxh_m": 0.035
+  }
+}

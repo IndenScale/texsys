@@ -1,0 +1,386 @@
+{
+  "format": "texsys.registry.sample/1",
+  "indexes": {
+    "listing.html": {
+      "sha": "sha256:ae8c7c811f575c40b7d577f0a1b69d2aeae07c9001864df3d99d72a7db5af2c1",
+      "url": "https://www.energy.ca.gov/proceedings/power-plant-listing?field_project_status_value=All&field_project_type_value=SPPE&field_technology_value=Backup+Generating+System"
+    },
+    "repro-0.json": {
+      "sha": "sha256:0da114d01776e989e15c325b7a67e42add13d15ac4b0adc6c2883a48f086779d",
+      "url": "https://www.gov.uk/api/search.json?filter_organisations=environment-agency&count=1000&fields=title,link&q=%22environmental%20permit%20issued%22&order=-public_timestamp&start=0"
+    },
+    "repro-1.json": {
+      "sha": "sha256:14fc7fa288e1dbfe8295df9def12b269dee98aade88fc53bd8fd0348becf0400",
+      "url": "https://www.gov.uk/api/search.json?filter_organisations=environment-agency&count=1000&fields=title,link&q=%22environmental%20permit%20issued%22&order=-public_timestamp&start=1000"
+    },
+    "repro-2.json": {
+      "sha": "sha256:f79182efe66a214486373a0b79ff50d1a9f3c0f17c432039ece4bf4cef37c989",
+      "url": "https://www.gov.uk/api/search.json?filter_organisations=environment-agency&count=1000&fields=title,link&q=%22environmental%20permit%20issued%22&order=-public_timestamp&start=2000"
+    },
+    "repro-3.json": {
+      "sha": "sha256:cd3ebfa5d8db8fdf19e18610eba487bc18cfaa5c2a8d079924351741af4d4fcd",
+      "url": "https://www.gov.uk/api/search.json?filter_organisations=environment-agency&count=1000&fields=title,link&q=%22environmental%20permit%20issued%22&order=-public_timestamp&start=3000"
+    }
+  },
+  "rows": [
+    {
+      "group": "San Jose Data Center",
+      "id": "E01d000e8e1b2bb02",
+      "partition": "reserve",
+      "registry": "CEC",
+      "title": "San José Data Center 04",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/san-jose-data-center-04"
+    },
+    {
+      "group": "STACK SVY03A Data Center Campus",
+      "id": "E0385b37b7fa19ad2",
+      "partition": "reserve",
+      "registry": "CEC",
+      "title": "STACK SVY03A Data Center Campus",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/stack-svy03a-data-center-campus"
+    },
+    {
+      "docket": "DP3442QV",
+      "group": "amazon",
+      "id": "E1be0e0c22be67c03",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "UB3 4DG, Amazon Data Services UK Limited: environmental permit issued - EPR/DP3442QV/A001",
+      "url": "https://www.gov.uk/government/publications/ub3-4dg-amazon-data-services-uk-limited-environmental-permit-issued-eprdp3442qva001"
+    },
+    {
+      "docket": "FP3000LY",
+      "group": "amazon",
+      "id": "E2ca96003a01b63a6",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SN4 0QD, Amazon Data Services UK Limited: environmental permit issued - EPR/FP3000LY/A001",
+      "url": "https://www.gov.uk/government/publications/sn4-0qd-amazon-data-services-uk-limited-environmental-permit-issued-eprfp3000lya001"
+    },
+    {
+      "group": "Charcot Avenue Backup Generating Facility",
+      "id": "E30afa3d4c1e7259c",
+      "partition": "reserve",
+      "registry": "CEC",
+      "title": "Charcot Avenue Backup Generating Facility",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/charcot-avenue-backup-generating-facility"
+    },
+    {
+      "group": "Bowers Backup Generating Facility",
+      "id": "E3a330843cca095c0",
+      "partition": "reserve",
+      "registry": "CEC",
+      "title": "Bowers Backup Generating Facility",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/bowers-backup-generating-facility"
+    },
+    {
+      "docket": "VP3235DJ",
+      "group": "ark",
+      "id": "E59e69912a94a197b",
+      "partition": "dev",
+      "registry": "EA",
+      "title": "GU14 0LH, Ark Data Centres Limited: environmental permit issued - EPR/VP3235DJ/A001",
+      "url": "https://www.gov.uk/government/publications/gu14-0lh-ark-data-centres-limited-environmental-permit-issued-eprvp3235dja001"
+    },
+    {
+      "docket": "CP3042QG",
+      "group": "gtr",
+      "id": "E6180b547b8ec6c9d",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL1 4BG, GTR Management Services Limited: environmental permit issued - EPR/CP3042QG/A001",
+      "url": "https://www.gov.uk/government/publications/sl1-4bg-gtr-management-services-limited-environmental-permit-issued-eprcp3042qga001"
+    },
+    {
+      "docket": "TP3120LE",
+      "group": "iron",
+      "id": "E74fb3a3e83dc83df",
+      "partition": "dev",
+      "registry": "EA",
+      "title": "SL1 4PF, Iron Mountain (UK) Data Centre Limited: environmental permit issued – EPR/TP3120LE/A001",
+      "url": "https://www.gov.uk/government/publications/sl1-4pf-iron-mountain-uk-data-centre-limited-environmental-permit-issued-eprtp3120lea001"
+    },
+    {
+      "docket": "DP3906BE",
+      "group": "equinix",
+      "id": "E7a08ea12a422438a",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "E14 9GE, Equinix (UK) Limited: environmental permit issued – EPR/DP3906BE/A001",
+      "url": "https://www.gov.uk/government/publications/e14-9ge-equinix-uk-limited-environmental-permit-issued-eprdp3906bea001"
+    },
+    {
+      "docket": "LP3005BL",
+      "group": "amazon",
+      "id": "E7b2ca93cd505932b",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "OX11 7TT, Amazon Data Services UK Limited: environmental permit issued - EPR/LP3005BL/A001",
+      "url": "https://www.gov.uk/government/publications/ox11-7tt-amazon-data-services-uk-limited-environmental-permit-issued-eprlp3005bla001"
+    },
+    {
+      "group": "San Jose Data Center",
+      "id": "E7e2ccf5f093a4ed8",
+      "partition": "reserve",
+      "registry": "CEC",
+      "title": "San Jose Data Center",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/san-jose-data-center"
+    },
+    {
+      "docket": "BP3530YR",
+      "group": "global",
+      "id": "E85490eea1776f4fc",
+      "partition": "dev",
+      "registry": "EA",
+      "title": "E14 9YY, Global Switch Limited: environmental permit issued - EPR/BP3530YR/A001",
+      "url": "https://www.gov.uk/government/publications/e14-9yy-global-switch-limited-environmental-permit-issued-eprbp3530yra001"
+    },
+    {
+      "group": "RB Inyokern Data Center",
+      "id": "E85a63799e382e7fb",
+      "partition": "reserve",
+      "registry": "CEC",
+      "title": "RB Inyokern Data Center",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/rb-inyokern-data-center"
+    },
+    {
+      "group": "NorthTown Backup Generating Facility",
+      "id": "E87d4707c513a6dbf",
+      "partition": "dev",
+      "registry": "CEC",
+      "title": "NorthTown Backup Generating Facility",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/northtown-backup-generating-facility"
+    },
+    {
+      "docket": "LP3303PR",
+      "group": "equinix",
+      "id": "E890418ab4bc66a11",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL1 4AX, Equinix (UK) Limited: environmental permit issued - EPR/LP3303PR/A001",
+      "url": "https://www.gov.uk/government/publications/sl1-4ax-equinix-uk-limited-environmental-permit-issued-eprlp3303pra001"
+    },
+    {
+      "docket": "AP3427SQ",
+      "group": "amazon",
+      "id": "E8e7c2b9e7d3afc9b",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "EC2A 2FA, Amazon Data Services UK Limited: environmental permit issued – EPR/AP3427SQ/A001",
+      "url": "https://www.gov.uk/government/publications/ec2a-2fa-amazon-data-services-uk-limited-environmental-permit-issued-eprap3427sqa001"
+    },
+    {
+      "group": "Silver Creek Backup Generating Facility (SCBGF)",
+      "id": "E98703b2f1a288a55",
+      "partition": "reserve",
+      "registry": "CEC",
+      "title": "Silver Creek Backup Generating Facility (SCBGF)",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/silver-creek-backup-generating-facility-scbgf"
+    },
+    {
+      "docket": "GP3721SQ",
+      "group": "colt",
+      "id": "E9ab938ef56d8071b",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "UB4 0SL, Colt Data Centre Services UK Limited: environmental permit issued - EPR/GP3721SQ/A001",
+      "url": "https://www.gov.uk/government/publications/ub4-0sl-colt-data-centre-services-uk-limited-environmental-permit-issued-eprgp3721sqa001"
+    },
+    {
+      "group": "AVAIO Pittsburg Backup Generating Facility (PBGF)",
+      "id": "E9fc1238463f8583b",
+      "partition": "dev",
+      "registry": "CEC",
+      "title": "AVAIO Pittsburg Backup Generating Facility (PBGF)",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/avaio-pittsburg-backup-generating-facility-pbgf"
+    },
+    {
+      "docket": "EP3508PS",
+      "group": "cyrusone",
+      "id": "Eade2e8ce88d75483",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL1 4AA, CyrusOne UK4 Limited: environmental permit issued - EPR/EP3508PS/A001",
+      "url": "https://www.gov.uk/government/publications/sl1-4aa-cyrusone-uk4-limited-environmental-permit-issued-eprep3508psa001"
+    },
+    {
+      "docket": "CP3409BH",
+      "group": "equinix",
+      "id": "Eaf754444229aeb13",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL1 4JW, Equinix (UK) Limited: environmental permit issued - EPR/CP3409BH/A001",
+      "url": "https://www.gov.uk/government/publications/sl1-4jw-equinix-uk-limited-environmental-permit-issued-eprcp3409bha001"
+    },
+    {
+      "docket": "DP3107LF",
+      "group": "colt",
+      "id": "Eaff7cd08088d9d09",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "NW10 6PW, Colt Data Centre Services UK Limited: environmental permit issued – EPR/DP3107LF/A001",
+      "url": "https://www.gov.uk/government/publications/nw10-6pw-colt-data-centre-services-uk-limited-environmental-permit-issued-eprdp3107lfa001"
+    },
+    {
+      "docket": "JP3929SJ",
+      "group": "digital",
+      "id": "Eb2fc1eb49c74fe6a",
+      "partition": "dev",
+      "registry": "EA",
+      "title": "RH1 1AX, Digital Realty (UK) Limited: environmental permit issued - EPR/JP3929SJ/A001",
+      "url": "https://www.gov.uk/government/publications/rh1-1ax-digital-realty-uk-limited-environmental-permit-issued-eprjp3929sja001"
+    },
+    {
+      "docket": "BP3546QP",
+      "group": "amazon",
+      "id": "Eb5d3e13033795f5a",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "HP2 4ZB, Amazon Data Services UK Limited: environmental permit issued - EPR/BP3546QP/A001",
+      "url": "https://www.gov.uk/government/publications/hp2-4zb-amazon-data-services-uk-limited-environmental-permit-issued-eprbp3546qpa001"
+    },
+    {
+      "docket": "UP3624SW",
+      "group": "virtus",
+      "id": "Eba52b8348faf565b",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "UB3 1QF, Virtus Holdco Limited: environmental permit issued - EPR/UP3624SW/A001",
+      "url": "https://www.gov.uk/government/publications/ub3-1qf-virtus-holdco-limited-environmental-permit-issued-eprup3624swa001"
+    },
+    {
+      "docket": "ZP3527SS",
+      "group": "ark",
+      "id": "Ec225f684cc55d046",
+      "partition": "dev",
+      "registry": "EA",
+      "title": "UB3 4QQ, Ark Data Centres Limited: environmental permit issued - EPR/ZP3527SS/A001",
+      "url": "https://www.gov.uk/government/publications/ub3-4qq-ark-data-centres-limited-environmental-permit-issued-eprzp3527ssa001"
+    },
+    {
+      "group": "Vernon Backup Generating Facility (VBGF)",
+      "id": "Ec2d074680c5fa182",
+      "partition": "reserve",
+      "registry": "CEC",
+      "title": "Vernon Backup Generating Facility (VBGF)",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/vernon-backup-generating-facility-vbgf"
+    },
+    {
+      "docket": "GP3127LV",
+      "group": "amazon",
+      "id": "Ec7e76bdd46d6d9d3",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "OX11 7BF, Amazon Data Services UK Limited: environmental permit issued - EPR/GP3127LV/A001",
+      "url": "https://www.gov.uk/government/publications/ox11-7bf-amazon-data-services-uk-limited-environmental-permit-issued-eprgp3127lva001"
+    },
+    {
+      "docket": "PP3309MK",
+      "group": "amazon",
+      "id": "Ecb943bf60127cf61",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL1 4PF, Amazon Data Services UK Limited: environmental permit issued - EPR/PP3309MK/A001",
+      "url": "https://www.gov.uk/government/publications/sl1-4pf-amazon-data-services-uk-limited-environmental-permit-issued-eprpp3309mka001"
+    },
+    {
+      "group": "Lafayette Backup Generating Facility",
+      "id": "Ecebe220a3322ce2b",
+      "partition": "dev",
+      "registry": "CEC",
+      "title": "Lafayette Backup Generating Facility",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/lafayette-backup-generating-facility"
+    },
+    {
+      "docket": "AP3903PD",
+      "group": "virtus",
+      "id": "Ecff90733304d752f",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "UB11 1HB, Virtus HoldCo Limited: environmental permit issued - EPR/AP3903PD/A001",
+      "url": "https://www.gov.uk/government/publications/ub11-1hb-virtus-holdco-limited-environmental-permit-issued-eprap3903pda001"
+    },
+    {
+      "docket": "BP3800PZ",
+      "group": "ntt",
+      "id": "Ed1555ff2bcf64eac",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "HP2 7UP, HP2 7SU, HP2 7DF, HP2 7EQ, NTT Global Data Centers EMEA UK Limited: environmental permit issued - EPR/BP3800PZ/A001",
+      "url": "https://www.gov.uk/government/publications/hp2-7up-hp2-7su-hp2-7df-hp2-7eq-ntt-global-data-centers-emea-uk-limited-environmental-permit-issued-eprbp3800pza001"
+    },
+    {
+      "docket": "MP3824MG",
+      "group": "amazon",
+      "id": "Ed42c9b2f7fcaeb87",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL0 9EE, Amazon Data Services UK Limited: environmental permit issued - EPR/MP3824MG/A001",
+      "url": "https://www.gov.uk/government/publications/sl0-9ee-amazon-data-services-uk-limited-environmental-permit-issued-eprmp3824mga001"
+    },
+    {
+      "docket": "DP3348QS",
+      "group": "virtus",
+      "id": "Ed5b0dce3c85c0b58",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL1 4HA, Virtus London 11 Limited: environmental permit issued – EPR/DP3348QS/A001",
+      "url": "https://www.gov.uk/government/publications/sl1-4ha-virtus-london-11-limited-environmental-permit-issued-eprdp3348qsa001"
+    },
+    {
+      "docket": "NP3829SP",
+      "group": "yondr",
+      "id": "Edad16fa80d304fcf",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL2 5DS, Yondr Group Limited: environmental permit issued - EPR/NP3829SP/A001",
+      "url": "https://www.gov.uk/government/publications/sl2-5ds-yondr-group-limited-environmental-permit-issued-eprnp3829spa001"
+    },
+    {
+      "docket": "CP3902LV",
+      "group": "ntt",
+      "id": "Edd9f88bab7abcb52",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "RM10 7FZ, NTT Global Data Centers UK EMEA Limited: environmental permit issued - EPR/CP3902LV/A001",
+      "url": "https://www.gov.uk/government/publications/rm10-7fz-ntt-global-data-centers-uk-emea-limited-environmental-permit-issued-eprcp3902lva001"
+    },
+    {
+      "docket": "PP3003PW",
+      "group": "ark",
+      "id": "Ef18fc513a88c6df9",
+      "partition": "dev",
+      "registry": "EA",
+      "title": "SN13 9GB, Ark Data Centres Limited: environmental permit issued - EPR/PP3003PW/A001",
+      "url": "https://www.gov.uk/government/publications/sn13-9gb-ark-data-centres-limited-environmental-permit-issued-eprpp3003pwa001"
+    },
+    {
+      "group": "Martin Backup Generating Facility (MBGF)",
+      "id": "Ef3c3173c37355581",
+      "partition": "dev",
+      "registry": "CEC",
+      "title": "Martin Backup Generating Facility (MBGF)",
+      "url": "https://www.energy.ca.gov/powerplant/backup-generating-system/martin-backup-generating-facility-mbgf"
+    },
+    {
+      "docket": "BP3945QX",
+      "group": "virtus",
+      "id": "Ef438369a1f585d69",
+      "partition": "reserve",
+      "registry": "EA",
+      "title": "SL1 4QZ, Virtus Holdco Limited: environmental permit issued - EPR/BP3945QX/A001",
+      "url": "https://www.gov.uk/government/publications/sl1-4qz-virtus-holdco-limited-environmental-permit-issued-eprbp3945qxa001"
+    },
+    {
+      "docket": "EP3022ST",
+      "group": "digital",
+      "id": "Ef694177e35a23839",
+      "partition": "dev",
+      "registry": "EA",
+      "title": "RH10 9BD, Digital Realty (UK) Limited: environmental permit issued – EPR/EP3022ST/A001",
+      "url": "https://www.gov.uk/government/publications/rh10-9bd-digital-realty-uk-limited-environmental-permit-issued-eprep3022sta001"
+    }
+  ],
+  "scanned_uk": 3135,
+  "script": "sha256:a9a7e6a4299931dcd148e94fd25c6121a04f8ae6945eb180cb6a600d9ad38f5f"
+}

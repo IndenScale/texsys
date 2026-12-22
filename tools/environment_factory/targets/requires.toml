@@ -1,0 +1,9 @@
+# 额外的伴随证据。其余依赖使用 collection/paths.toml。
+version = "40.0.0"
+
+[companions]
+paired = ["keyboard"]
+
+[diagnostics]
+declared = ["declared", "layout"]
+paired = ["paired", "layout"]

@@ -1,0 +1,372 @@
+{
+  "assembly": [
+    "sha256:9b1f0a8ca8e4b4e0e5eaf73d9e054ad2698e09b72d29a534d55323b7018c6cef",
+    "sha256:8ab946c888a649fe92e59681971e7e4d3fda3a142dc9e1d91278be34ffe45265"
+  ],
+  "children": {
+    "cached": [],
+    "harbor_ms": 356.64654,
+    "measurements": {
+      "D267EB2C4546A535F0502": {
+        "audit_ms": 5.86633,
+        "compile_ms": 0.07733,
+        "observation_ms": 1.74746,
+        "solution_ms": 0.8675,
+        "total_ms": 8.56838
+      },
+      "D2820D12869DBEED3F6E0": {
+        "audit_ms": 7.17621,
+        "compile_ms": 0.08221,
+        "observation_ms": 2.56412,
+        "solution_ms": 0.42754,
+        "total_ms": 10.26613
+      },
+      "D2CC5DF15FF4529A54AB3": {
+        "audit_ms": 7.52838,
+        "compile_ms": 0.09192,
+        "observation_ms": 2.49033,
+        "solution_ms": 0.78008,
+        "total_ms": 10.90467
+      },
+      "D571558C83F5A18E03BC5": {
+        "audit_ms": 6.57692,
+        "compile_ms": 0.06971,
+        "observation_ms": 1.71025,
+        "solution_ms": 0.64754,
+        "total_ms": 9.01104
+      },
+      "D8B112FBCC8AD92D0B8DA": {
+        "observation_ms": 1.70742,
+        "total_ms": 1.73417
+      },
+      "DB5D690333EB45EA25D49": {
+        "audit_ms": 5.64033,
+        "compile_ms": 0.06404,
+        "observation_ms": 2.31254,
+        "solution_ms": 0.35246,
+        "total_ms": 8.37787
+      },
+      "DC0E7E8C8A43A84650FC9": {
+        "audit_ms": 6.97458,
+        "compile_ms": 0.07508,
+        "observation_ms": 2.35754,
+        "solution_ms": 0.41279,
+        "total_ms": 9.83079
+      },
+      "DE2FB3DA26CC147E04D4C": {
+        "audit_ms": 6.23837,
+        "compile_ms": 0.06463,
+        "observation_ms": 1.67758,
+        "solution_ms": 0.32967,
+        "total_ms": 8.31888
+      },
+      "DEC3C6E3D78039C575BB8": {
+        "audit_ms": 7.94813,
+        "compile_ms": 0.09329,
+        "observation_ms": 2.28792,
+        "solution_ms": 0.60454,
+        "total_ms": 10.94704
+      }
+    },
+    "scan_ms": 1.7175,
+    "total_ms": 461.91125
+  },
+  "content": "sha256:6b4e5c50296b54bf165ebe3164feda379931d69eacf2bc4d9b427300b390e045",
+  "format": "texsys.device.study/1",
+  "outputs": "sha256:4c482798cf163ead5d399b137e4224fc4ee91663228774aeacd5df3595a3515e",
+  "part": "first",
+  "plan": "sha256:fa9c31e2e6965b8e28fd75f9c647be8e72901026990d5b49569da9ca2f431b91",
+  "policy": "sha256:c2a0dd419c4cf19685258f7a83f6704dda1ef47deed71d8a7125a57b5dba4c2f",
+  "projections": {
+    "admission": {
+      "indeterminate": 2,
+      "pass": 8
+    },
+    "blocked": {
+      "keymap_span": 1,
+      "zephyr_build": 1
+    },
+    "classes": 7,
+    "decisions": {
+      "indeterminate": 3,
+      "pass": 7
+    },
+    "files": 10,
+    "format": "texsys.source.collection/1",
+    "projections": 9,
+    "sources": {
+      "P056db01e8c26b7a3f29bc4aad04456d8": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 2268,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "Se5db60ffe6a80b91bbb24bbb",
+            "form": "sha256:3241ecb09a18c168ffe1bfcd2572a38c9a23b9ff4792f1fe0dbca20eba842509",
+            "member": "app/boards/lowprokb/corneish_zen/corneish_zen.zmk.yml",
+            "seal": "sha256:fb3e04e1d367e2c05ddde15c7a987017b5407cced3f35bc96318303e35675bea",
+            "stage": "verified",
+            "subject": "DB5D690333EB45EA25D49",
+            "task": "db5d690333eb45ea25d49-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:dc9abd05ec2f2d188431fdd19c6fa980676654a4338247053dc0f8d3736aaa81",
+        "status": "pass"
+      },
+      "P1636f956b5c8f2a6dc774fa12cf2b040": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 823,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S7072d01bb2ced680dae56887",
+            "form": "sha256:229133be4e1a8c67904e0a403a953a99b3ed292f0ecfaf11e8d43fea63a5355a",
+            "member": "app/boards/shields/murphpad/murphpad.zmk.yml",
+            "seal": "sha256:298632c9dc08c84d718531b975a5dc1aaad56e49adf9c862bb92d0cb55ba4838",
+            "stage": "verified",
+            "subject": "D267EB2C4546A535F0502",
+            "task": "d267eb2c4546a535f0502-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:add73faa2b35c819f20464110312daa67e9804fe1b4edada858a25127eee2303",
+        "status": "pass"
+      },
+      "P7329e493dc4cf7e0bfabbc30b46095d9": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 515,
+        "objects": [
+          {
+            "admission": "indeterminate",
+            "blocker": "no trade-off between distinct test frames",
+            "file": "Sae9aef689ef0c1ae968965b3",
+            "form": null,
+            "member": "app/boards/shields/reviung5/reviung5.zmk.yml",
+            "seal": "sha256:d5df08319750d0423476eabcc768cc57a2a44786a986ca4d94740a611bfc926b",
+            "stage": "observed",
+            "subject": "D8B112FBCC8AD92D0B8DA",
+            "task": null
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:271f562f95fffe3b1841a51b19c5bfaca53cb07528505aa6627ae548d9f1c27b",
+        "status": "indeterminate"
+      },
+      "P7cf865e132f07e9b9e4a46cbdb2f5947": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 1666,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "Sd9a42e32a60d5cdcb417540e",
+            "form": "sha256:197b73b63d78f0b154f2f7bbefaa30db82d1640654d8c3b7ad1afe0d4c885b11",
+            "member": "app/boards/shields/leeloo/leeloo.zmk.yml",
+            "seal": "sha256:b75b62ea1e9ed4c4df56ed8c3a67f0e17d1acba9af7e20818112865f5ad50826",
+            "stage": "verified",
+            "subject": "D2820D12869DBEED3F6E0",
+            "task": "d2820d12869dbeed3f6e0-multiscan"
+          },
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S7d865311e5e5704aaaa55e99",
+            "form": "sha256:197b73b63d78f0b154f2f7bbefaa30db82d1640654d8c3b7ad1afe0d4c885b11",
+            "member": "app/boards/shields/leeloo/leeloo_rev2.zmk.yml",
+            "seal": "sha256:8182b4f6b73f9e88b8c35eee3bc3e496490e74487c3fc8c52b06d18705466ae5",
+            "stage": "verified",
+            "subject": "DC0E7E8C8A43A84650FC9",
+            "task": "dc0e7e8c8a43a84650fc9-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:ec4bdc751554f59eed347ea41cd159bf26183e71922871048e5f0fa34e5e6786",
+        "status": "pass"
+      },
+      "P7d495548da53309b244d8d3b60c1a67c": {
+        "admission": "indeterminate",
+        "blocker": "keymap_span",
+        "bytes": 665,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:846ed91ad63959052854e55ba1253515451c77160f208d2ed59da4d1a613c903",
+        "status": "indeterminate"
+      },
+      "P9a2c1e8a2d9d3f0b95f50394880d8856": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 662,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S0a62243f858637a577ee79a7",
+            "form": "sha256:9c10a6b09070d8bf742349f2bc8c80e53c6ec2484d4d273ccc7a5a6afea8f8a9",
+            "member": "app/boards/nicekeyboards/nice60/nice60.zmk.yml",
+            "seal": "sha256:e08865ad77183b588d49f5cceedd829563c5ff29f5696ca73f91a369fc48153c",
+            "stage": "verified",
+            "subject": "D571558C83F5A18E03BC5",
+            "task": "d571558c83f5a18e03bc5-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:df02be56ca92a6da68ffae1e8fd3126658da6075aacca46bb42cc090c8b88d05",
+        "status": "pass"
+      },
+      "Pacc7f117cf969ef6b4926b8827f1c89d": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 1517,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "Se48a56dcaddf475002472303",
+            "form": "sha256:3e4fd9b1ce53af76329103f15c0c644a3165badf9b9ce2e34a66c92045cbb8d1",
+            "member": "app/boards/moergo/glove80/glove80.zmk.yml",
+            "seal": "sha256:9b40929858fb2860184bdc2b7363310bcd5718bc48392dffea2fc991309445a2",
+            "stage": "verified",
+            "subject": "DEC3C6E3D78039C575BB8",
+            "task": "dec3c6e3d78039c575bb8-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:933fcb3a95b5b73006759a5ee4e7dc3853cca0cbfcc6d087878a354f64fa1471",
+        "status": "pass"
+      },
+      "Pb7a7ae949bfd1fe44dc81f8911f3b954": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 1125,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S6d1b01f3d53772ff8e10ef08",
+            "form": "sha256:1c44e4c83cab0aa75a8898362a3c2eaacaf5370847a3cd7554d61d5c7d851e1a",
+            "member": "app/boards/kinesis/adv360pro/adv360pro.zmk.yml",
+            "seal": "sha256:adc8e42a35b7c55f1080c8215e7255808d75b583a2532b643452b75bf18659ed",
+            "stage": "verified",
+            "subject": "D2CC5DF15FF4529A54AB3",
+            "task": "d2cc5df15ff4529a54ab3-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:cae2f6708f9aabd90321abe74bd871d0f1ba08974128483ded1a204151db0e03",
+        "status": "pass"
+      },
+      "Peb0f27144d98c102cf1bbdbc31e26c37": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 680,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S0eb2d248d77587fe37a5e5d1",
+            "form": "sha256:ab8136c80f03e21f7cade6ade516cc49bc2f8aebd5d217699805bbd98faa9d5f",
+            "member": "app/boards/shields/reviung53/reviung53.zmk.yml",
+            "seal": "sha256:2d0c794ffaafac8a465c2706867ea199a5c86f6f7f930f454835bffeea0e7a5a",
+            "stage": "verified",
+            "subject": "DE2FB3DA26CC147E04D4C",
+            "task": "de2fb3da26cc147e04d4c-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:c26f9e5f079585a30774d43ee08f0a3d722f67aaa34e56b81144166035604f3c",
+        "status": "pass"
+      },
+      "Pf5bae2aa2b9956a8b0ab5a24c8059dd5": {
+        "admission": "indeterminate",
+        "blocker": "zephyr_build",
+        "bytes": 656,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:8de5cf643f44824db8e7c00c0d7657a719db23485e2480b545cafd0456a16fde",
+        "status": "indeterminate"
+      }
+    },
+    "tasks": 8
+  },
+  "source": "sha256:4b02f2ab0ad053548eb284133307276d85b75f952eaacf36f7abe732295e199d",
+  "summary": {
+    "admission": {
+      "indeterminate": 1,
+      "pass": 8
+    },
+    "blockers": {
+      "no trade-off between distinct test frames": 1
+    },
+    "classes": 7,
+    "delivery": {
+      "classes": 7,
+      "content": "sha256:b8dd07e4731795e30b28e1bcad87a0e9e57fdf873d678226dc13cc2ae620711a"
+    },
+    "documents": 9,
+    "engine": "sha256:63482662c50b1b42c26bc1857fccddc98dbd85966ed15d7d72ee13561417297e",
+    "files": 9,
+    "format": "texsys.design.batch/1",
+    "materials": 9,
+    "product_releases": 0,
+    "records": 8,
+    "stages": {
+      "observed": 1,
+      "verified": 8
+    }
+  },
+  "timing": {
+    "reused": 0,
+    "scan_ms": 1.47037,
+    "sources": {
+      "P056db01e8c26b7a3f29bc4aad04456d8": {
+        "cached": false,
+        "ms": 2.66292
+      },
+      "P1636f956b5c8f2a6dc774fa12cf2b040": {
+        "cached": false,
+        "ms": 1.30708
+      },
+      "P7329e493dc4cf7e0bfabbc30b46095d9": {
+        "cached": false,
+        "ms": 0.72046
+      },
+      "P7cf865e132f07e9b9e4a46cbdb2f5947": {
+        "cached": false,
+        "ms": 2.71692
+      },
+      "P7d495548da53309b244d8d3b60c1a67c": {
+        "cached": false,
+        "ms": 0.55742
+      },
+      "P9a2c1e8a2d9d3f0b95f50394880d8856": {
+        "cached": false,
+        "ms": 1.34483
+      },
+      "Pacc7f117cf969ef6b4926b8827f1c89d": {
+        "cached": false,
+        "ms": 2.186
+      },
+      "Pb7a7ae949bfd1fe44dc81f8911f3b954": {
+        "cached": false,
+        "ms": 2.65158
+      },
+      "Peb0f27144d98c102cf1bbdbc31e26c37": {
+        "cached": false,
+        "ms": 1.35813
+      },
+      "Pf5bae2aa2b9956a8b0ab5a24c8059dd5": {
+        "cached": false,
+        "ms": 0.37892
+      }
+    },
+    "total_ms": 484.82192
+  },
+  "track": "wiring"
+}

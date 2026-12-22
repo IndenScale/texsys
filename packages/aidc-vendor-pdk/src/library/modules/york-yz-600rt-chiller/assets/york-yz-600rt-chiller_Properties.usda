@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Cooling-Chiller"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Johnson Controls (YORK)"
+    custom string aif:core:modelNumber = "YORK-YZ-600RT"
+    custom float3 aif:core:overallGeometryDimensions = (3900, 2050, 2550)
+    custom float aif:core:weight = 6300
+    custom string aif:spec:compressor = "Oil-free active magnetic bearing single-stage centrifugal with VSD"
+    custom string aif:spec:evaporator = "Patented falling-film shell-and-tube"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:libertyModel = "york-yz-600rt-r1233zd-maglev"
+    custom float aif:spec:operatingMassKg = 7100
+    custom string aif:spec:refrigerant = "R-1233zd(E) (GWP ~1, ASHRAE A1)"
+    custom float aif:spec:soundPressureDbaAt1m = 74
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:8e627123dd686b4091fbe0c693b815e250e363bcce00d4104f90ac69865c9951"
+}
+

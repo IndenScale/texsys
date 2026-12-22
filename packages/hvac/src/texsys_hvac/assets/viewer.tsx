@@ -1,4 +1,4 @@
-import { t, useLocale } from "../../../../../studio/i18n";
+import { t } from "./locale";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { DiagramSvg, EngineeringSymbol, parameterTitles } from "./graphics";
@@ -20,7 +20,6 @@ const names: Record<string, string> = {
 };
 
 function App() {
-  useLocale();
   const [selected, setSelected] = useState<string | undefined>(payload.document.nodes[0]?.id);
   const [tab, setTab] = useState("diagram");
   const [debug, setDebug] = useState(false);

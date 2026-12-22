@@ -1,0 +1,276 @@
+{
+  "closure": {
+    "code": "sha256:40c43e27d77b54323b6dd1dcae5cb3661c6e98d19498ee0f98f81d7b04060b14",
+    "cohort": "sha256:719a6db70b67af1792b23560c467459fc18478396632d45cfa1fc8046a5df61e",
+    "files": {
+      "CMakeLists.txt": "sha256:a86a01ca05e1d2a7fa265ee03d8016c8728587c556df149591edcf15897a7dc6",
+      "Containerfile": "sha256:7bc7518a1a0987d2054a73f8f1a3f683eaa6d0ea2b0c1a3581d376b183c3d5aa",
+      "addresses.c": "sha256:780d03be9a660c1ced3123f103a08affe3b98f56d7e9019760f013dc7c185cd7",
+      "debian.sha256": "sha256:4a9e021c13385780a7c0953a50327265a017c49f90fb6ccf4e059ba25a49a5f6",
+      "native_read.py": "sha256:fe550156b7703f7127e21ba31f394865a099b6d7cc3c07b6738110aaf44dd569",
+      "pyproject.toml": "sha256:e6df821076cb67e7040c434b65c7fe2c3cd734d081be859311eb271eba30fb3e",
+      "uv.lock": "sha256:525f87533cad0c43a722b58247f976965e8d6d306a23830c6f2147befddd43fa"
+    },
+    "framework": "10ba6d0cb38bc3d258775d27982f707599320085",
+    "machine": "2364c79b8639eeeb82e7ab84d38f63684e5accf88530723864523423e790b00b",
+    "original": {
+      "dev": "sha256:31b55c09e4eeac08bb0869e6e41d2972fb8c27c98453cb2ea120b2052f00698f",
+      "first": "sha256:017b8f30d4e2c3c7f3b6020620b1ad6f48309c45c24830d20a90862c1e0c8367",
+      "second": "sha256:11aad3a766fe7b0f5638bc6478a085c9e1c6363993768dc1873089331d4d6ece"
+    },
+    "source": "sha256:0d3173d3d5b7cb27f037b2ba4c03baf4c750f5522ceac5a720bf539ef9159491"
+  },
+  "format": "texsys.zephyr.build/1",
+  "groups": {
+    "Z1c7b853297e1239de0cf": {
+      "app/boards/kinesis/adv360pro/adv360pro.zmk.yml": {
+        "boards": [],
+        "parts": [
+          "adv360pro_left//zmk",
+          "adv360pro_right//zmk"
+        ],
+        "targets": [
+          {
+            "board": "adv360pro_left//zmk",
+            "shield": ""
+          },
+          {
+            "board": "adv360pro_right//zmk",
+            "shield": ""
+          }
+        ]
+      }
+    },
+    "Z1e0a9785c9653e1c37e9": {
+      "app/boards/moergo/glove80/glove80.zmk.yml": {
+        "boards": [],
+        "parts": [
+          "glove80_lh",
+          "glove80_rh"
+        ],
+        "targets": [
+          {
+            "board": "glove80_lh",
+            "shield": ""
+          },
+          {
+            "board": "glove80_rh",
+            "shield": ""
+          }
+        ]
+      }
+    },
+    "Z2d7a3ba3c97836e993f7": {
+      "app/boards/shields/leeloo/leeloo.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "leeloo_left",
+          "leeloo_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "leeloo_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "leeloo_right"
+          }
+        ]
+      },
+      "app/boards/shields/leeloo/leeloo_rev2.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "leeloo_rev2_left",
+          "leeloo_rev2_right"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "leeloo_rev2_left"
+          },
+          {
+            "board": "nice_nano//zmk",
+            "shield": "leeloo_rev2_right"
+          }
+        ]
+      }
+    },
+    "Z3246fbd52988750d07b1": {
+      "app/boards/shields/reviung5/reviung5.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "reviung5"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "reviung5"
+          }
+        ]
+      }
+    },
+    "Z330d73d964f95263c07d": {
+      "app/boards/shields/reviung53/reviung53.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "reviung53"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "reviung53"
+          }
+        ]
+      }
+    },
+    "Z46b1f9e46b4edfa2d236": {
+      "app/boards/shields/murphpad/murphpad.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "murphpad"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "murphpad"
+          }
+        ]
+      }
+    },
+    "Z4b80e840947c48a1a47d": {
+      "app/boards/shields/tg4x/tg4x.zmk.yml": {
+        "boards": [
+          "nice_nano//zmk",
+          "bluemicro840//zmk",
+          "mikoto//zmk",
+          "nrfmicro/nrf52833/zmk",
+          "nrfmicro/nrf52840/flipped_zmk",
+          "nrfmicro/nrf52840/zmk",
+          "puchi_ble//zmk",
+          "adafruit_kb2040//zmk",
+          "boardsource_blok//zmk",
+          "proton_c//zmk",
+          "sparkfun_pro_micro_rp2040//zmk"
+        ],
+        "parts": [
+          "tg4x"
+        ],
+        "targets": [
+          {
+            "board": "nice_nano//zmk",
+            "shield": "tg4x"
+          }
+        ]
+      }
+    },
+    "Z54376bf92ec863e3aa60": {
+      "app/boards/keebio/bdn9/bdn9.zmk.yml": {
+        "boards": [],
+        "parts": [
+          "bdn9//zmk"
+        ],
+        "targets": [
+          {
+            "board": "bdn9//zmk",
+            "shield": ""
+          }
+        ]
+      }
+    },
+    "Z71a4e0ff0bb99faa2fc8": {
+      "app/boards/lowprokb/corneish_zen/corneish_zen.zmk.yml": {
+        "boards": [],
+        "parts": [
+          "corneish_zen_left//zmk",
+          "corneish_zen_right//zmk"
+        ],
+        "targets": [
+          {
+            "board": "corneish_zen_left//zmk",
+            "shield": ""
+          },
+          {
+            "board": "corneish_zen_right//zmk",
+            "shield": ""
+          }
+        ]
+      }
+    },
+    "Z9fabb7384c02a9543b03": {
+      "app/boards/nicekeyboards/nice60/nice60.zmk.yml": {
+        "boards": [],
+        "parts": [
+          "nice60//zmk"
+        ],
+        "targets": [
+          {
+            "board": "nice60//zmk",
+            "shield": ""
+          }
+        ]
+      }
+    }
+  },
+  "phase": "first"
+}

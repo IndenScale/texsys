@@ -1,0 +1,1260 @@
+{
+  "conditional_tasks": 10,
+  "counts": {
+    "conditional": 2,
+    "partial": 7,
+    "verified": 3
+  },
+  "format": "texsys.transfer.audit/1",
+  "frozen": "sha256:edc91d3b62af3c0a5133234fb7b248a1ca6bd8c0423c1c1d087e57a717b641a3",
+  "material_s": 0.001846,
+  "product_releases": 0,
+  "products": 3,
+  "proposals": "sha256:c245368ae88f1e3275c6a1dd5dd402ad54fe62f891330398a98d6bf39d915d00",
+  "python": "3.12.16",
+  "selected": "external",
+  "semantic_digest": "sha256:4a31925a81db1ed4cdfb710f5160282a8287ef6cb4dd1835303da20b684db869",
+  "subjects": {
+    "U01": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 593301,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "OLCF Summit",
+      "locate_ms": 1723.4,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                4600
+              ],
+              "per": [
+                1,
+                6
+              ],
+              "total": null
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 322.4344,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 322.7487,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U02": {
+      "blockers": [],
+      "bytes": 566269,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "extension_ms": 85.2308,
+      "extensions": {
+        "fabric-01": "diagnose",
+        "fabric-02": "diagnose",
+        "fabric-03": "diagnose",
+        "fabric-04": "diagnose"
+      },
+      "format": "html",
+      "label": "PSC Bridges-2",
+      "locate_ms": 2393.1,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                28,
+                10
+              ],
+              "per": [
+                28,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                29,
+                3
+              ],
+              "per": [
+                29,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                30,
+                24
+              ],
+              "per": [
+                30,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                31,
+                1
+              ],
+              "per": [
+                31,
+                16
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          },
+          {
+            "input": {
+              "nodes": [
+                32,
+                9
+              ],
+              "per": [
+                32,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          }
+        ],
+        "grade": "conditional",
+        "status": "ok"
+      },
+      "qa": {
+        "diagnose-fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 13,
+            "metric": "probes",
+            "ratio": 0.14772727,
+            "value": 88
+          },
+          "alternative": {
+            "available": 88,
+            "probes": 88,
+            "states": 20
+          },
+          "bound": {
+            "lower_bound": 13,
+            "metric": "probes",
+            "ratio": 0.76470588,
+            "value": 17
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 88,
+            "probes": 17,
+            "states": 20
+          },
+          "samples": 57
+        },
+        "diagnose-fabric-02": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.25,
+            "value": 32
+          },
+          "alternative": {
+            "available": 32,
+            "probes": 32,
+            "states": 13
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 10
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 32,
+            "probes": 10,
+            "states": 13
+          },
+          "samples": 57
+        },
+        "diagnose-fabric-03": {
+          "alternate_bound": {
+            "lower_bound": 20,
+            "metric": "probes",
+            "ratio": 0.09803922,
+            "value": 204
+          },
+          "alternative": {
+            "available": 204,
+            "probes": 204,
+            "states": 30
+          },
+          "bound": {
+            "lower_bound": 20,
+            "metric": "probes",
+            "ratio": 0.74074074,
+            "value": 27
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 204,
+            "probes": 27,
+            "states": 30
+          },
+          "samples": 57
+        },
+        "diagnose-fabric-04": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.15,
+            "value": 80
+          },
+          "alternative": {
+            "available": 80,
+            "probes": 80,
+            "states": 19
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.75,
+            "value": 16
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 80,
+            "probes": 16,
+            "states": 19
+          },
+          "samples": 57
+        },
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 663,
+            "metric": "cost_index",
+            "ratio": 0.06474609,
+            "value": 10240
+          },
+          "alternative": {
+            "cables": 240,
+            "cost_index": 10240,
+            "min_spare_links": 0,
+            "nodes": 10,
+            "switches": 100
+          },
+          "bound": {
+            "lower_bound": 663,
+            "metric": "cost_index",
+            "ratio": 0.32059961,
+            "value": 2068
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 168,
+            "cost_index": 2068,
+            "min_spare_links": 0,
+            "nodes": 10,
+            "switches": 19
+          },
+          "samples": 53
+        },
+        "fabric-02": {
+          "alternate_bound": {
+            "lower_bound": 249,
+            "metric": "cost_index",
+            "ratio": 0.08105469,
+            "value": 3072
+          },
+          "alternative": {
+            "cables": 72,
+            "cost_index": 3072,
+            "min_spare_links": 0,
+            "nodes": 3,
+            "switches": 30
+          },
+          "bound": {
+            "lower_bound": 249,
+            "metric": "cost_index",
+            "ratio": 0.19824841,
+            "value": 1256
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 56,
+            "cost_index": 1256,
+            "min_spare_links": 0,
+            "nodes": 3,
+            "switches": 12
+          },
+          "samples": 53
+        },
+        "fabric-03": {
+          "alternate_bound": {
+            "lower_bound": 1491,
+            "metric": "cost_index",
+            "ratio": 0.06066895,
+            "value": 24576
+          },
+          "alternative": {
+            "cables": 576,
+            "cost_index": 24576,
+            "min_spare_links": 0,
+            "nodes": 24,
+            "switches": 240
+          },
+          "bound": {
+            "lower_bound": 1491,
+            "metric": "cost_index",
+            "ratio": 0.4523665,
+            "value": 3296
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 396,
+            "cost_index": 3296,
+            "min_spare_links": 0,
+            "nodes": 24,
+            "switches": 29
+          },
+          "samples": 53
+        },
+        "fabric-04": {
+          "alternate_bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.07020399,
+            "value": 9216
+          },
+          "alternative": {
+            "cables": 216,
+            "cost_index": 9216,
+            "min_spare_links": 0,
+            "nodes": 9,
+            "switches": 90
+          },
+          "bound": {
+            "lower_bound": 647,
+            "metric": "cost_index",
+            "ratio": 0.33145492,
+            "value": 1952
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 152,
+            "cost_index": 1952,
+            "min_spare_links": 0,
+            "nodes": 9,
+            "switches": 18
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 103.0395,
+      "read_ms": 192.6803,
+      "solve_ms": 1.2862,
+      "split": "external",
+      "stage": "conditional",
+      "tasks": {
+        "diagnose-fabric-01": "sha256:368655e5197a8d02d51a0067326375f5fe4117ed52ddb8cb19ba0e4aec990f5e",
+        "diagnose-fabric-02": "sha256:42014c285c88762c048b2d04fe7ca4a5a123113cc574dcaa6a11bee0ff51fea7",
+        "diagnose-fabric-03": "sha256:342451b7c807d35c13387b3fddb744ab95b516c85373e272d938a457a777f050",
+        "diagnose-fabric-04": "sha256:95d0dd2bd5b6e8537e4aac8a94defa9936ae548ed593c6c8ad6c5208f2ad1110",
+        "fabric-01": "sha256:28f79be291a388f283232676697f15b36e3acffc12252e084595641c95c6f31f",
+        "fabric-02": "sha256:43cf17cc31f546292a053114f53db9a38d125188836479611a3b733b991c8e93",
+        "fabric-03": "sha256:af1f9a6030d9ca75d8a9ca1fdabf8eb1b6a435e4d716e3070c440c87fef23b6c",
+        "fabric-04": "sha256:3385bfc42c78fae5bb5c1a7dd7a6f3754942f429eff5434be251a471ccb29903"
+      },
+      "wall_ms": 308.5452,
+      "warnings": [
+        "conditional_inventory_only",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U03": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 134581,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "CSCS Daint",
+      "locate_ms": 607.5,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 38.9505,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 39.2343,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U04": {
+      "blockers": [],
+      "bytes": 50142,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "extension_ms": 105.8708,
+      "extensions": {
+        "fabric-01": "diagnose",
+        "fabric-02": "diagnose",
+        "fabric-03": "diagnose",
+        "fabric-04": "diagnose"
+      },
+      "format": "html",
+      "label": "NCSA Delta",
+      "locate_ms": 2264.5,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                16,
+                100
+              ],
+              "per": [
+                18,
+                4
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                28,
+                100
+              ],
+              "per": [
+                30,
+                4
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                39,
+                6
+              ],
+              "per": [
+                41,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                52,
+                8
+              ],
+              "per": [
+                54,
+                8
+              ],
+              "total": null
+            },
+            "result": "direct_pair"
+          },
+          {
+            "input": {
+              "nodes": [
+                57,
+                1
+              ],
+              "per": [
+                59,
+                9
+              ],
+              "total": null
+            },
+            "result": "unsupported_node_claim"
+          }
+        ],
+        "grade": "base",
+        "status": "ok"
+      },
+      "qa": {
+        "diagnose-fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 28,
+            "metric": "probes",
+            "ratio": 0.06666667,
+            "value": 420
+          },
+          "alternative": {
+            "available": 420,
+            "probes": 420,
+            "states": 42
+          },
+          "bound": {
+            "lower_bound": 28,
+            "metric": "probes",
+            "ratio": 0.71794872,
+            "value": 39
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 420,
+            "probes": 39,
+            "states": 42
+          },
+          "samples": 57
+        },
+        "diagnose-fabric-02": {
+          "alternate_bound": {
+            "lower_bound": 28,
+            "metric": "probes",
+            "ratio": 0.06666667,
+            "value": 420
+          },
+          "alternative": {
+            "available": 420,
+            "probes": 420,
+            "states": 42
+          },
+          "bound": {
+            "lower_bound": 28,
+            "metric": "probes",
+            "ratio": 0.71794872,
+            "value": 39
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 420,
+            "probes": 39,
+            "states": 42
+          },
+          "samples": 57
+        },
+        "diagnose-fabric-03": {
+          "alternate_bound": {
+            "lower_bound": 10,
+            "metric": "probes",
+            "ratio": 0.17857143,
+            "value": 56
+          },
+          "alternative": {
+            "available": 56,
+            "probes": 56,
+            "states": 16
+          },
+          "bound": {
+            "lower_bound": 10,
+            "metric": "probes",
+            "ratio": 0.76923077,
+            "value": 13
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 56,
+            "probes": 13,
+            "states": 16
+          },
+          "samples": 57
+        },
+        "diagnose-fabric-04": {
+          "alternate_bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.16666667,
+            "value": 72
+          },
+          "alternative": {
+            "available": 72,
+            "probes": 72,
+            "states": 18
+          },
+          "bound": {
+            "lower_bound": 12,
+            "metric": "probes",
+            "ratio": 0.8,
+            "value": 15
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 72,
+            "probes": 15,
+            "states": 18
+          },
+          "samples": 57
+        },
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 2813,
+            "metric": "cost_index",
+            "ratio": 0.04596405,
+            "value": 61200
+          },
+          "alternative": {
+            "cables": 1200,
+            "cost_index": 61200,
+            "min_spare_links": 0,
+            "nodes": 100,
+            "switches": 600
+          },
+          "bound": {
+            "lower_bound": 2813,
+            "metric": "cost_index",
+            "ratio": 0.57174797,
+            "value": 4920
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 820,
+            "cost_index": 4920,
+            "min_spare_links": 0,
+            "nodes": 100,
+            "switches": 41
+          },
+          "samples": 53
+        },
+        "fabric-02": {
+          "alternate_bound": {
+            "lower_bound": 2813,
+            "metric": "cost_index",
+            "ratio": 0.04596405,
+            "value": 61200
+          },
+          "alternative": {
+            "cables": 1200,
+            "cost_index": 61200,
+            "min_spare_links": 0,
+            "nodes": 100,
+            "switches": 600
+          },
+          "bound": {
+            "lower_bound": 2813,
+            "metric": "cost_index",
+            "ratio": 0.57174797,
+            "value": 4920
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 820,
+            "cost_index": 4920,
+            "min_spare_links": 0,
+            "nodes": 100,
+            "switches": 41
+          },
+          "samples": 53
+        },
+        "fabric-03": {
+          "alternate_bound": {
+            "lower_bound": 398,
+            "metric": "cost_index",
+            "ratio": 0.06477865,
+            "value": 6144
+          },
+          "alternative": {
+            "cables": 144,
+            "cost_index": 6144,
+            "min_spare_links": 0,
+            "nodes": 6,
+            "switches": 60
+          },
+          "bound": {
+            "lower_bound": 398,
+            "metric": "cost_index",
+            "ratio": 0.24812968,
+            "value": 1604
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 104,
+            "cost_index": 1604,
+            "min_spare_links": 0,
+            "nodes": 6,
+            "switches": 15
+          },
+          "samples": 53
+        },
+        "fabric-04": {
+          "alternate_bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.07702637,
+            "value": 8192
+          },
+          "alternative": {
+            "cables": 192,
+            "cost_index": 8192,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 80
+          },
+          "bound": {
+            "lower_bound": 631,
+            "metric": "cost_index",
+            "ratio": 0.34368192,
+            "value": 1836
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 136,
+            "cost_index": 1836,
+            "min_spare_links": 0,
+            "nodes": 8,
+            "switches": 17
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 123.8026,
+      "read_ms": 69.1735,
+      "solve_ms": 3.1105,
+      "split": "external",
+      "stage": "verified",
+      "tasks": {
+        "diagnose-fabric-01": "sha256:2c850ec86b40f6a5b1fccbd72236522d8a35bf0af59be1f4a9f30f4b39b89800",
+        "diagnose-fabric-02": "sha256:9369a1114ac86ef8438fe2a7ab6c40ee0367624d2311c10be080542feb494a9d",
+        "diagnose-fabric-03": "sha256:060bcfac4907ed7ca0590674511684a9b2ed90b7ae1478e8f10826576eb776dc",
+        "diagnose-fabric-04": "sha256:24507a1307aba532f48844921c4cd7a0a2a1e7c7709596076183c84137239b52",
+        "fabric-01": "sha256:ff3561a0ed635445e154a68318e5a25e02816902e356591d0a6b687f9cdf62e9",
+        "fabric-02": "sha256:ed3a88b370376945448ef0c63407022bae3c38fd77b8ff227af3df8de88f73d4",
+        "fabric-03": "sha256:7f7c87921ac32c051ecb88df4d5fd7e0c1d192d77f4035d54f26db57bd3137a6",
+        "fabric-04": "sha256:085b03992954341356779400fff7cd73c59af4f7de1016608b7096800e0c8e49"
+      },
+      "wall_ms": 207.667,
+      "warnings": [
+        "independent_scopes_not_a_site_total",
+        "unresolved_table_partition"
+      ]
+    },
+    "U05": {
+      "blockers": [],
+      "bytes": 735222,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "extension_ms": 127.2846,
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "format": "html",
+      "label": "OLCF Lux",
+      "locate_ms": 1417.9,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                504
+              ],
+              "per": [
+                2,
+                8
+              ],
+              "total": [
+                1,
+                4032
+              ]
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "base",
+        "status": "ok"
+      },
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 64,
+            "metric": "probes",
+            "ratio": 0.03125,
+            "value": 2048
+          },
+          "alternative": {
+            "available": 2048,
+            "probes": 2048,
+            "states": 97
+          },
+          "bound": {
+            "lower_bound": 64,
+            "metric": "probes",
+            "ratio": 0.68085106,
+            "value": 94
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 2048,
+            "probes": 94,
+            "states": 97
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 27895,
+            "metric": "cost_index",
+            "ratio": 0.05405002,
+            "value": 516096
+          },
+          "alternative": {
+            "cables": 12096,
+            "cost_index": 516096,
+            "min_spare_links": 0,
+            "nodes": 504,
+            "switches": 5040
+          },
+          "bound": {
+            "lower_bound": 27895,
+            "metric": "cost_index",
+            "ratio": 0.95859107,
+            "value": 29100
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 8200,
+            "cost_index": 29100,
+            "min_spare_links": 0,
+            "nodes": 504,
+            "switches": 209
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 107.8125,
+      "read_ms": 402.2169,
+      "solve_ms": 23.5231,
+      "split": "external",
+      "stage": "verified",
+      "tasks": {
+        "diagnose-fabric": "sha256:48e111d6c29cef1c2be8a725869c1e6cd0aa9c30a2de6afe5aa95747c7e062a4",
+        "fabric": "sha256:4c8144180ee85c8f134d4cdc9d43c6227b2136c1fb1a30f15d6665e73f370669"
+      },
+      "wall_ms": 542.4944,
+      "warnings": []
+    },
+    "U06": {
+      "blockers": [],
+      "bytes": 20985,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "extension_ms": 28.3849,
+      "extensions": {
+        "fabric-01": "diagnose"
+      },
+      "format": "html",
+      "label": "Cambridge Wilkes3",
+      "locate_ms": 680.1,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                3,
+                90
+              ],
+              "per": [
+                4,
+                4
+              ],
+              "total": null
+            },
+            "result": "section_pair"
+          }
+        ],
+        "grade": "conditional",
+        "status": "ok"
+      },
+      "qa": {
+        "diagnose-fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 26,
+            "metric": "probes",
+            "ratio": 0.06878307,
+            "value": 378
+          },
+          "alternative": {
+            "available": 378,
+            "probes": 378,
+            "states": 40
+          },
+          "bound": {
+            "lower_bound": 26,
+            "metric": "probes",
+            "ratio": 0.7027027,
+            "value": 37
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 378,
+            "probes": 37,
+            "states": 40
+          },
+          "samples": 57
+        },
+        "fabric-01": {
+          "alternate_bound": {
+            "lower_bound": 2532,
+            "metric": "cost_index",
+            "ratio": 0.0459695,
+            "value": 55080
+          },
+          "alternative": {
+            "cables": 1080,
+            "cost_index": 55080,
+            "min_spare_links": 0,
+            "nodes": 90,
+            "switches": 540
+          },
+          "bound": {
+            "lower_bound": 2532,
+            "metric": "cost_index",
+            "ratio": 0.54592497,
+            "value": 4638
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 738,
+            "cost_index": 4638,
+            "min_spare_links": 0,
+            "nodes": 90,
+            "switches": 39
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 31.6401,
+      "read_ms": 8.6878,
+      "solve_ms": 1.2302,
+      "split": "external",
+      "stage": "conditional",
+      "tasks": {
+        "diagnose-fabric-01": "sha256:fc2a09e9069a7f14c0ca3263aa55da6a4440767a7756fc9f26d75aeb83501cd6",
+        "fabric-01": "sha256:274fbcf6273e57335aac600d16fb776c07b9c085749917cc1df61aa76f2d5208"
+      },
+      "wall_ms": 44.4948,
+      "warnings": [
+        "conditional_inventory_only",
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U07": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 79709,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "NVIDIA Cambridge-1",
+      "locate_ms": 864.7,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "invalid"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 16.5177,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 16.7145,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U08": {
+      "blockers": [],
+      "bytes": 62819,
+      "capabilities": [
+        "compute_pool"
+      ],
+      "extension_ms": 22.3874,
+      "extensions": {
+        "fabric": "diagnose"
+      },
+      "format": "html",
+      "label": "ALCF Sophia",
+      "locate_ms": 804.3,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                24
+              ],
+              "per": [
+                5,
+                8
+              ],
+              "total": [
+                5,
+                192
+              ]
+            },
+            "result": "invalid_count_scope"
+          }
+        ],
+        "grade": "base",
+        "status": "ok"
+      },
+      "qa": {
+        "diagnose-fabric": {
+          "alternate_bound": {
+            "lower_bound": 20,
+            "metric": "probes",
+            "ratio": 0.09803922,
+            "value": 204
+          },
+          "alternative": {
+            "available": 204,
+            "probes": 204,
+            "states": 30
+          },
+          "bound": {
+            "lower_bound": 20,
+            "metric": "probes",
+            "ratio": 0.74074074,
+            "value": 27
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "available": 204,
+            "probes": 27,
+            "states": 30
+          },
+          "samples": 57
+        },
+        "fabric": {
+          "alternate_bound": {
+            "lower_bound": 1491,
+            "metric": "cost_index",
+            "ratio": 0.06066895,
+            "value": 24576
+          },
+          "alternative": {
+            "cables": 576,
+            "cost_index": 24576,
+            "min_spare_links": 0,
+            "nodes": 24,
+            "switches": 240
+          },
+          "bound": {
+            "lower_bound": 1491,
+            "metric": "cost_index",
+            "ratio": 0.4523665,
+            "value": 3296
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "cables": 396,
+            "cost_index": 3296,
+            "min_spare_links": 0,
+            "nodes": 24,
+            "switches": 29
+          },
+          "samples": 53
+        }
+      },
+      "qa_ms": 25.5888,
+      "read_ms": 15.881,
+      "solve_ms": 0.5551,
+      "split": "external",
+      "stage": "verified",
+      "tasks": {
+        "diagnose-fabric": "sha256:858bd53646fc3b566d8344ba7dbc8f08ddd805e083da34dee4079fd98236983e",
+        "fabric": "sha256:adb67526240f35e93adc4d5bc6150c6e0f7259380581a857b0b48907c9452d49"
+      },
+      "wall_ms": 44.7441,
+      "warnings": []
+    },
+    "U09": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 102837,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "Meta GenAI",
+      "locate_ms": 437.0,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 19.7387,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 19.9575,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U10": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ],
+      "bytes": 42967,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "CINECA Galileo100",
+      "locate_ms": 307.8,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 25.2124,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 25.4643,
+      "warnings": [
+        "need_physical_node_and_package_cardinality",
+        "unresolved_table_partition"
+      ]
+    },
+    "U11": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 126503,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "JSC JUWELS Booster",
+      "locate_ms": 259.1,
+      "proposal": {
+        "attempts": [
+          {
+            "input": {
+              "nodes": [
+                1,
+                936
+              ],
+              "per": [
+                1,
+                4
+              ],
+              "total": null
+            },
+            "result": "no_per_node_context"
+          }
+        ],
+        "grade": "unresolved",
+        "status": "ok"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 59.4558,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 59.6592,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    },
+    "U12": {
+      "blockers": [
+        "need_physical_node_and_package_cardinality"
+      ],
+      "bytes": 363821,
+      "capabilities": [],
+      "extensions": {},
+      "format": "html",
+      "label": "AWS Ceiba",
+      "locate_ms": 743.0,
+      "proposal": {
+        "attempts": [],
+        "grade": "unresolved",
+        "status": "invalid"
+      },
+      "qa": {},
+      "qa_ms": 0.0,
+      "read_ms": 36.7935,
+      "solve_ms": 0.0,
+      "split": "external",
+      "stage": "partial",
+      "tasks": {},
+      "wall_ms": 37.0584,
+      "warnings": [
+        "need_physical_node_and_package_cardinality"
+      ]
+    }
+  },
+  "tasks": 12,
+  "wall_s": 1.67539
+}

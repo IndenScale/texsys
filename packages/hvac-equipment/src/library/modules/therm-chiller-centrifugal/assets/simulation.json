@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "model": "therm-chiller-centrifugal-l0-thermal-envelope",
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "assumptions": ["Steady-state rated thermal-hydraulic sizing envelope"],
+      "validity_bounds": {
+        "ambient_c_range": [-25.0, 50.0]
+      },
+      "metrics": {
+        "envelope_m": [4.6, 1.85, 2.35],
+        "mass_kg": 7200.0,
+        "rated_kw": 2200.0,
+        "nominal_cop": 6.4,
+        "iplv_cop": 9.8,
+        "free_cooling_switch_c": 14.0,
+        "pn_bar": 16.0
+      }
+    },
+    "L1_layout_code": {
+      "model": "therm-chiller-centrifugal-l1-pandapipes-hydraulic",
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "assumptions": ["CoolProp variable-property fluid & ASHRAE/OCP layout clearances"],
+      "validity_bounds": {
+        "pn_bar": 16.0
+      },
+      "metrics": {
+        "wetted_material": "C12200-Copper"
+      }
+    },
+    "L2_coupled_system": {
+      "model": "therm-chiller-centrifugal-l2-coolprop-moc-transient",
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "assumptions": ["1D pandapipes + MOC water-hammer + dewpoint psychrometrics"],
+      "validity_bounds": {
+        "pressure_rating_bar": 16.0
+      },
+      "metrics": {
+        "pressure_rating_bar": 16.0,
+        "tolerance_verified": true
+      }
+    },
+    "L3_continuum_fem": {
+      "model": "therm-chiller-centrifugal-l3-ngsolve-openfoam",
+      "status": "indeterminate",
+      "evidence_state": "calibrated-reference",
+      "assumptions": ["Project-level NGSolve coldplate FEM & OpenFOAM 3D CFD"],
+      "validity_bounds": {
+        "fem_solver": "NGSolve",
+        "cfd_solver": "OpenFOAM-v2606"
+      },
+      "constitutive": {
+        "fem_solver": "NGSolve",
+        "cfd_solver": "OpenFOAM-v2606"
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "R1234ze-LowGWP-Charge",
+      "role": "refrigerant",
+      "material": "HFO-R1234ze",
+      "physical_params": {
+        "gwp": 7.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.5,
+    "combustible_class": "A-Steel-Vessel",
+    "standard": "ASHRAE 15 / ASME"
+  },
+  "thermal_params": {
+    "rated_kw": 2200.0,
+    "nominal_cop": 6.4,
+    "iplv_cop": 9.8,
+    "free_cooling_switch_c": 14.0,
+    "pn_bar": 16.0
+  }
+}

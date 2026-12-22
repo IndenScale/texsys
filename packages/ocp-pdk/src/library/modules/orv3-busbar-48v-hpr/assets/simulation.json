@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "orv3-busbar-48v-hpr-l0-capacity-loss",
+      "assumptions": [
+        "Rated electrical capacity, loss curve & heat-rejection split at ambient reference.",
+        "Mass and footprint conservation bound to specification.json envelope."
+      ],
+      "validity_bounds": {
+        "thermal_derating": true,
+        "loss_coupling": true
+      },
+      "error_bound_pct": 5.0,
+      "metrics": {
+        "envelope_m": [0.12, 0.08, 2.2],
+        "mass_kg": 42.0,
+        "voltage_dc_v": 50.5,
+        "rated_a": 1400.0,
+        "drop_v_max": 0.45,
+        "short_circuit_ka": 35.0
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "orv3-busbar-48v-hpr-l1-pandapower-sc-ampacity",
+      "assumptions": [
+        "Balanced AC/DC load flow, IEC 60909 short-circuit duty & IEC 60364/GB 50217 derating.",
+        "Enforces minimum electrical clearances, IP enclosure & cable bend radius."
+      ],
+      "validity_bounds": {
+        "short_circuit_checked": true,
+        "derating_checked": true,
+        "envelope_m": [0.12, 0.08, 2.2]
+      },
+      "error_bound_pct": 2.5
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "orv3-busbar-48v-hpr-l2-tcc-arc-pulse",
+      "assumptions": [
+        "Time-current selective coordination, IEEE 1584 / DC arc incident energy & GPU step pulse droop.",
+        "Electro-thermal loss rejection feeds HVAC cooling budget."
+      ],
+      "validity_bounds": {
+        "tcc_graded": true,
+        "arc_flash_modeled": true,
+        "pulse_droop_modeled": true
+      },
+      "error_bound_pct": 3.5
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "orv3-busbar-48v-hpr-l3-em-thermal-fem-handoff",
+      "assumptions": [
+        "Requires external 3D EM-thermal-structural FEM (eddy/skin current, arc plasma & Lorentz force).",
+        "Unexecuted external solver strictly reports status='indeterminate'."
+      ],
+      "validity_bounds": {
+        "solver_executed": false,
+        "handoff_ready": true
+      },
+      "error_bound_pct": null,
+      "reason": "external-em-fem-solver-not-executed",
+      "constitutive_params": {
+        "solver": "external-em-thermal-fem",
+        "skin_effect_mode": "3d-eddy"
+      }
+    }
+  },
+  "electrical": {
+    "voltage_dc_v": 50.5,
+    "rated_a": 1400.0,
+    "drop_v_max": 0.45,
+    "short_circuit_ka": 35.0
+  },
+  "ancillaries": [
+    {
+      "name": "Standoff-Insulator-Blocks",
+      "role": "insulation-support",
+      "material": "UL94-V0-PA66",
+      "physical_params": {
+        "spacing_m": 0.35
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.5,
+    "combustible_class": "A-Bare-Covered",
+    "standard": "UL 891 / OCP-ORv3-HPR"
+  }
+}

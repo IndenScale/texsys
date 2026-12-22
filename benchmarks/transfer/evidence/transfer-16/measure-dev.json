@@ -1,0 +1,489 @@
+{
+  "acquisition": {
+    "attempt_ms": 33813.967,
+    "bytes": 6593813,
+    "files": 25
+  },
+  "backup_power_inferred": false,
+  "blockers": {
+    "active_or_locked_document": 2,
+    "aggregate_disagrees": 1,
+    "contradictory_registration": 1,
+    "no_unambiguous_electrical_tier": 2
+  },
+  "boundaries": {
+    "electrical_output": 2,
+    "thermal_input": 3
+  },
+  "classes": [
+    "sha256:2ae5be5e17609ac7826080b3e4b2eee9e3159b3d56af58594fd5fe73a0ce4e4f",
+    "sha256:75bd7d93fcc01980d9a10609c45132f2611f390330d095c2bf9ffb47c644aace",
+    "sha256:7f7cd096bb90187e222fd330a8bb5dc553bc1f7a109a1145864672f95b672c1d",
+    "sha256:a936a4696497424ff020922e5749bf2a3024fd5a7c19b3b0ed9bae2fa071c322",
+    "sha256:bb22077c987ebe4ff24092ddbc3b22dc884c1a8b6f4e1fef141920a830fbbbf0"
+  ],
+  "cohort": "dev",
+  "cold_ms": 849.67812,
+  "counts": {
+    "baseline": 0,
+    "executable": 5,
+    "projected": 5,
+    "received": 11,
+    "registrations": 11,
+    "tasks": 5,
+    "with_new_form": 5
+  },
+  "fleet_types": {
+    "1": 2,
+    "2": 1,
+    "4": 1,
+    "5": 1
+  },
+  "freeze": "sha256:cbd14c4d40611e92a74e3fac41b25d99309a32f84de0cca259aeb9395354b729",
+  "groups": {
+    "CEC": {
+      "baseline": 0,
+      "executable": 2,
+      "projected": 2,
+      "received": 4,
+      "registrations": 4,
+      "tasks": 2,
+      "with_new_form": 2
+    },
+    "EA": {
+      "baseline": 0,
+      "executable": 3,
+      "projected": 3,
+      "received": 7,
+      "registrations": 7,
+      "tasks": 3,
+      "with_new_form": 3
+    }
+  },
+  "growth": {
+    "content": {
+      "classes": 5,
+      "content": "sha256:85b8bea90c32af12c2b5a1ce9c57ebd289bea5e71db62a21db304e803a70e415"
+    },
+    "initialize_ms": 4.8857,
+    "insertion_ms": 1503.0058,
+    "median_ms": 126.561,
+    "order": [
+      "E59e69912a94a197b",
+      "E74fb3a3e83dc83df",
+      "E85490eea1776f4fc",
+      "E87d4707c513a6dbf",
+      "E9fc1238463f8583b",
+      "Eb2fc1eb49c74fe6a",
+      "Ec225f684cc55d046",
+      "Ecebe220a3322ce2b",
+      "Ef18fc513a88c6df9",
+      "Ef3c3173c37355581",
+      "Ef694177e35a23839"
+    ],
+    "publish_ms": 452.3293,
+    "steps": {
+      "E59e69912a94a197b": {
+        "add_ms": 76.7138,
+        "compile_ms": 54.61133,
+        "delta": {
+          "classes": 0,
+          "documents": 1,
+          "effective": 0,
+          "tasks": 0
+        },
+        "unit": "sha256:27431e3796ab87d90dbed7ee8d011e0e50c2c178a7571840d3509f6c47954c40",
+        "wall_ms": 86.947
+      },
+      "E74fb3a3e83dc83df": {
+        "add_ms": 199.2935,
+        "compile_ms": 158.88633,
+        "delta": {
+          "classes": 1,
+          "documents": 1,
+          "effective": 1,
+          "tasks": 1
+        },
+        "unit": "sha256:8b95716196793afb1d2c588b8180eab9e113bce2cf2cf63dd577e66ca001df9e",
+        "wall_ms": 209.5424
+      },
+      "E85490eea1776f4fc": {
+        "add_ms": 64.1245,
+        "compile_ms": 40.214,
+        "delta": {
+          "classes": 0,
+          "documents": 1,
+          "effective": 0,
+          "tasks": 0
+        },
+        "unit": "sha256:869c1f154b3227c4708175ec3ed6541a4dda57c1d401c8d8fc06fee95cb39c79",
+        "wall_ms": 77.5788
+      },
+      "E87d4707c513a6dbf": {
+        "add_ms": 87.9874,
+        "compile_ms": 63.43054,
+        "delta": {
+          "classes": 0,
+          "documents": 1,
+          "effective": 0,
+          "tasks": 0
+        },
+        "unit": "sha256:213728050e270f2df92672f7c47bb6fb0e913a06a25e66c680dea54d86c3143d",
+        "wall_ms": 97.3035
+      },
+      "E9fc1238463f8583b": {
+        "add_ms": 135.2602,
+        "compile_ms": 92.83167,
+        "delta": {
+          "classes": 1,
+          "documents": 1,
+          "effective": 1,
+          "tasks": 1
+        },
+        "unit": "sha256:2b9d2d4ad031071e283afb315d258953dd96c40cfd44b99a3cf589ef5e075885",
+        "wall_ms": 145.2115
+      },
+      "Eb2fc1eb49c74fe6a": {
+        "add_ms": 253.4305,
+        "compile_ms": 212.71946,
+        "delta": {
+          "classes": 1,
+          "documents": 1,
+          "effective": 1,
+          "tasks": 1
+        },
+        "unit": "sha256:5c85485a03db2d2f935254a1137a995d857f70971a0037b5c3e8c8de95ee259f",
+        "wall_ms": 265.1195
+      },
+      "Ec225f684cc55d046": {
+        "add_ms": 85.2017,
+        "compile_ms": 62.42862,
+        "delta": {
+          "classes": 0,
+          "documents": 1,
+          "effective": 0,
+          "tasks": 0
+        },
+        "unit": "sha256:5b43434f5c3acc721e69a925ead13ad85822c2f335ba09d529f4415b3d05839f",
+        "wall_ms": 96.3177
+      },
+      "Ecebe220a3322ce2b": {
+        "add_ms": 41.3378,
+        "compile_ms": 18.36963,
+        "delta": {
+          "classes": 0,
+          "documents": 1,
+          "effective": 0,
+          "tasks": 0
+        },
+        "unit": "sha256:de2a29fc549be539b1e0830bafdf3b99af29d6771ada8f9fae2fbeef34a8ab39",
+        "wall_ms": 50.4134
+      },
+      "Ef18fc513a88c6df9": {
+        "add_ms": 196.3181,
+        "compile_ms": 153.28537,
+        "delta": {
+          "classes": 1,
+          "documents": 1,
+          "effective": 1,
+          "tasks": 1
+        },
+        "unit": "sha256:1f6e6405f63d3c7bb0eec9b691708399d09f539db247dc7564c5f9b5381fa544",
+        "wall_ms": 207.1301
+      },
+      "Ef3c3173c37355581": {
+        "add_ms": 131.407,
+        "compile_ms": 87.88692,
+        "delta": {
+          "classes": 1,
+          "documents": 1,
+          "effective": 1,
+          "tasks": 1
+        },
+        "unit": "sha256:fc5a5774681ad651e6b0fcfcd6185045f0b14ce29748ef8e42fecdbe31652eb5",
+        "wall_ms": 140.8809
+      },
+      "Ef694177e35a23839": {
+        "add_ms": 114.576,
+        "compile_ms": 90.59263,
+        "delta": {
+          "classes": 0,
+          "documents": 1,
+          "effective": 0,
+          "tasks": 0
+        },
+        "unit": "sha256:09ada0b4b9620c61501059d9f630ca86522cb3daf73548b7c140e9cdad45c1c6",
+        "wall_ms": 126.561
+      }
+    },
+    "with_new_tasks_median_ms": 207.1301
+  },
+  "human_s": null,
+  "individual_implementations": 0,
+  "novel": [
+    "sha256:2ae5be5e17609ac7826080b3e4b2eee9e3159b3d56af58594fd5fe73a0ce4e4f",
+    "sha256:75bd7d93fcc01980d9a10609c45132f2611f390330d095c2bf9ffb47c644aace",
+    "sha256:7f7cd096bb90187e222fd330a8bb5dc553bc1f7a109a1145864672f95b672c1d",
+    "sha256:a936a4696497424ff020922e5749bf2a3024fd5a7c19b3b0ed9bae2fa071c322",
+    "sha256:bb22077c987ebe4ff24092ddbc3b22dc884c1a8b6f4e1fef141920a830fbbbf0"
+  ],
+  "origin": "sha256:fb6b2ea9a8a47e6ad31a86412ab1c681b04334adeda4c6cb63c23112c0604be2",
+  "records": {
+    "E59e69912a94a197b": {
+      "files": 3,
+      "group": "EA",
+      "reasons": [
+        "active_or_locked_document"
+      ],
+      "status": "indeterminate",
+      "work": {}
+    },
+    "E74fb3a3e83dc83df": {
+      "files": 3,
+      "group": "EA",
+      "reasons": [],
+      "status": "pass",
+      "work": {
+        "de642b7744265de5faba9-transfer": {
+          "contract": "sha256:dcec17d449ab83b95a238b5aef2b7a476547e4d74fd25f5b988d8859d541093f",
+          "form": "sha256:bb22077c987ebe4ff24092ddbc3b22dc884c1a8b6f4e1fef141920a830fbbbf0",
+          "inputs": {
+            "boundary": "thermal_input",
+            "tiers": [
+              [
+                1,
+                1150
+              ],
+              [
+                16,
+                7010
+              ]
+            ]
+          },
+          "metrics": {
+            "alternative": "pass",
+            "attained": true,
+            "contrast": 63090,
+            "lower": 57230,
+            "program": "sha256:27caddaa8df06b17f6ebcd73b2d1fe4f03d1248a8a5b0ca3b9180fe0f1bb6b9c",
+            "proof": null,
+            "search": "pass",
+            "solver_bound": 57230,
+            "value": 57230
+          }
+        }
+      }
+    },
+    "E85490eea1776f4fc": {
+      "files": 3,
+      "group": "EA",
+      "reasons": [
+        "active_or_locked_document"
+      ],
+      "status": "indeterminate",
+      "work": {}
+    },
+    "E87d4707c513a6dbf": {
+      "files": 1,
+      "group": "CEC",
+      "reasons": [
+        "no_unambiguous_electrical_tier"
+      ],
+      "status": "indeterminate",
+      "work": {}
+    },
+    "E9fc1238463f8583b": {
+      "files": 1,
+      "group": "CEC",
+      "reasons": [],
+      "status": "pass",
+      "work": {
+        "d8602fae66c53cc352eb1-transfer": {
+          "contract": "sha256:252fe8367490fe97beab0edd751aa74795e6b7a32f05f9e0c54a6272e219f29c",
+          "form": "sha256:7f7cd096bb90187e222fd330a8bb5dc553bc1f7a109a1145864672f95b672c1d",
+          "inputs": {
+            "boundary": "electrical_output",
+            "tiers": [
+              [
+                37,
+                3000
+              ]
+            ]
+          },
+          "metrics": {
+            "alternative": "pass",
+            "attained": true,
+            "contrast": 60000,
+            "lower": 57000,
+            "program": "sha256:a076482b8ee8a20aacb6dc016de837807ce877117f599dde5177c6858728da50",
+            "proof": null,
+            "search": "pass",
+            "solver_bound": 57000,
+            "value": 57000
+          }
+        }
+      }
+    },
+    "Eb2fc1eb49c74fe6a": {
+      "files": 3,
+      "group": "EA",
+      "reasons": [],
+      "status": "pass",
+      "work": {
+        "d05af6e893051a7e845b7-transfer": {
+          "contract": "sha256:e917e896bdefeb64a5f64c900bfef80f277e6683c96142821d590804bda7ae35",
+          "form": "sha256:a936a4696497424ff020922e5749bf2a3024fd5a7c19b3b0ed9bae2fa071c322",
+          "inputs": {
+            "boundary": "thermal_input",
+            "tiers": [
+              [
+                1,
+                510
+              ],
+              [
+                1,
+                590
+              ],
+              [
+                6,
+                3340
+              ],
+              [
+                9,
+                3740
+              ],
+              [
+                4,
+                4400
+              ]
+            ]
+          },
+          "metrics": {
+            "alternative": "pass",
+            "attained": true,
+            "contrast": 41520,
+            "lower": 36200,
+            "program": "sha256:b2fdb601c1a39556244e21637fbf43f61dd57fc6722875910ff9b45ff41c1f01",
+            "proof": {
+              "coupled_options": 252,
+              "lower": 36340,
+              "survivor_options": 12,
+              "transitions": 420
+            },
+            "search": "pass",
+            "solver_bound": 36340,
+            "value": 36340
+          }
+        }
+      }
+    },
+    "Ec225f684cc55d046": {
+      "files": 3,
+      "group": "EA",
+      "reasons": [
+        "contradictory_registration"
+      ],
+      "status": "indeterminate",
+      "work": {}
+    },
+    "Ecebe220a3322ce2b": {
+      "files": 1,
+      "group": "CEC",
+      "reasons": [
+        "no_unambiguous_electrical_tier"
+      ],
+      "status": "indeterminate",
+      "work": {}
+    },
+    "Ef18fc513a88c6df9": {
+      "files": 3,
+      "group": "EA",
+      "reasons": [],
+      "status": "pass",
+      "work": {
+        "d95545b9ac90cdc745585-transfer": {
+          "contract": "sha256:e545d52a8085c67903618e21b20b8d1457614f3555739ac01fa4fec544e24f19",
+          "form": "sha256:2ae5be5e17609ac7826080b3e4b2eee9e3159b3d56af58594fd5fe73a0ce4e4f",
+          "inputs": {
+            "boundary": "thermal_input",
+            "tiers": [
+              [
+                10,
+                2700
+              ],
+              [
+                12,
+                3600
+              ],
+              [
+                5,
+                3900
+              ],
+              [
+                6,
+                5100
+              ]
+            ]
+          },
+          "metrics": {
+            "alternative": "pass",
+            "attained": true,
+            "contrast": 71400,
+            "lower": 60300,
+            "program": "sha256:c475dde70562f7a2d6fa19e8620c3349594e0a6290bb951c298b963b63af1a2b",
+            "proof": null,
+            "search": "pass",
+            "solver_bound": 60300,
+            "value": 60300
+          }
+        }
+      }
+    },
+    "Ef3c3173c37355581": {
+      "files": 1,
+      "group": "CEC",
+      "reasons": [],
+      "status": "pass",
+      "work": {
+        "d78d545980ac5c8d30506-transfer": {
+          "contract": "sha256:b405119c58292c59f1f12e8bb58692054ba6ccefa9b36fa1a5d5567ce60c3f0a",
+          "form": "sha256:75bd7d93fcc01980d9a10609c45132f2611f390330d095c2bf9ffb47c644aace",
+          "inputs": {
+            "boundary": "electrical_output",
+            "tiers": [
+              [
+                44,
+                2750
+              ]
+            ]
+          },
+          "metrics": {
+            "alternative": "pass",
+            "attained": true,
+            "contrast": 66000,
+            "lower": 60500,
+            "program": "sha256:86a14cda267e41a76816c691a3559d3ec654475e087efaf5271950c1fb1cab72",
+            "proof": null,
+            "search": "pass",
+            "solver_bound": 60500,
+            "value": 60500
+          }
+        }
+      }
+    },
+    "Ef694177e35a23839": {
+      "files": 3,
+      "group": "EA",
+      "reasons": [
+        "aggregate_disagrees"
+      ],
+      "status": "indeterminate",
+      "work": {}
+    }
+  },
+  "runtime": [
+    "sha256:1b6eaa7021f1411afefddb540855aa829c9bc058d011838234ed5ed7a6d1a29c"
+  ],
+  "template_reuse": 5,
+  "trial": "sha256:333560f0a3ed4be6da03097917cf9365bf1b0e1d9c9d37caa8043d3e34dd8ae3"
+}

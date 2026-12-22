@@ -1,0 +1,3397 @@
+{
+  "breakdown": {
+    "declaration": {
+      "blocked": {
+        "format_unknown": 14
+      },
+      "classes": 0,
+      "decisions": {
+        "indeterminate": 14
+      },
+      "files": 14,
+      "groups": 14,
+      "identities": 14,
+      "instances": 0,
+      "median_read_and_qa_ms": 0.2268,
+      "observed": 0,
+      "received": 14,
+      "recognized": 0,
+      "released": 0,
+      "representative_groups": 0,
+      "verified": 0
+    },
+    "qmk": {
+      "blocked": {
+        "format_unknown": 1,
+        "matrix cardinality": 1,
+        "no trade-off between distinct test frames": 1
+      },
+      "classes": 17,
+      "decisions": {
+        "indeterminate": 3,
+        "pass": 17
+      },
+      "files": 20,
+      "groups": 20,
+      "identities": 20,
+      "instances": 17,
+      "median_read_and_qa_ms": 21.2621,
+      "observed": 19,
+      "received": 20,
+      "recognized": 19,
+      "released": 17,
+      "representative_groups": 17,
+      "verified": 17
+    },
+    "reference": {
+      "blocked": {
+        "conflict_it": 2,
+        "multiple_operating_states": 2,
+        "need_single_it_load": 4,
+        "unresolved_rack_limit": 1
+      },
+      "classes": 5,
+      "decisions": {
+        "indeterminate": 7,
+        "pass": 5
+      },
+      "files": 12,
+      "groups": 12,
+      "identities": 12,
+      "instances": 10,
+      "median_read_and_qa_ms": 630.8406,
+      "observed": 5,
+      "received": 12,
+      "recognized": 12,
+      "released": 5,
+      "representative_groups": 3,
+      "verified": 5
+    },
+    "training": {
+      "blocked": {
+        "ambiguous_cpu_model": 1,
+        "duplicate_field": 1,
+        "generic_device_model": 1,
+        "no_multi_node_problem": 42
+      },
+      "classes": 37,
+      "decisions": {
+        "indeterminate": 45,
+        "pass": 49
+      },
+      "files": 94,
+      "groups": 94,
+      "identities": 94,
+      "instances": 98,
+      "median_read_and_qa_ms": 21.135,
+      "observed": 91,
+      "received": 94,
+      "recognized": 93,
+      "released": 49,
+      "representative_groups": 22,
+      "verified": 49
+    },
+    "via": {
+      "blocked": {},
+      "classes": 20,
+      "decisions": {
+        "pass": 20
+      },
+      "files": 20,
+      "groups": 20,
+      "identities": 20,
+      "instances": 20,
+      "median_read_and_qa_ms": 24.8834,
+      "observed": 20,
+      "received": 20,
+      "recognized": 20,
+      "released": 20,
+      "representative_groups": 20,
+      "verified": 20
+    },
+    "zmk": {
+      "blocked": {
+        "contact_outside_matrix": 2,
+        "format_unknown": 7,
+        "no trade-off between distinct test frames": 2,
+        "zmk_multiple_transforms": 1
+      },
+      "classes": 3,
+      "decisions": {
+        "indeterminate": 7,
+        "pass": 3
+      },
+      "files": 27,
+      "groups": 10,
+      "identities": 10,
+      "instances": 3,
+      "median_read_and_qa_ms": 1.4596,
+      "observed": 5,
+      "received": 10,
+      "recognized": 8,
+      "released": 3,
+      "representative_groups": 3,
+      "verified": 3
+    }
+  },
+  "engine": "sha256:ddebd960b0b6919ee2966d36d75a2497299bf0ebd2a4017f3a87648bc035ecc2",
+  "format": "texsys.portfolio.legacy/1",
+  "measure": "sha256:01560cae4fc675000f7ab20df866f23415274e602a35483eebb4736dc44456f1",
+  "panel": "sha256:6067d941ccd5b16cfcd935818dae75779636840dc95f8d294f71ae6f01a61afb",
+  "raw": "sha256:e6a1236b7a02f6f7f6a8d4ae8532b625c2e691da6d4f4ef431458c09942408b8",
+  "receipt": {
+    "check_s": 19.5018,
+    "exit": 0,
+    "format": "texsys.portfolio.before/1",
+    "held": {},
+    "inventory": "sha256:9ac192767cfb355ddd73b02e5c3064802ca32b9c8a0f6c96207fb0f89610b7cf",
+    "panel": "sha256:6067d941ccd5b16cfcd935818dae75779636840dc95f8d294f71ae6f01a61afb",
+    "repeat": {
+      "admission": {
+        "indeterminate": 93,
+        "pass": 94
+      },
+      "cached": 0,
+      "classes": 82,
+      "content": "sha256:f2d0608ad5beb0079a433b1a9c2d2852a34841e4e4a58332cc00e424da3a2178",
+      "documents": 187,
+      "elapsed_ms": 17082.52492,
+      "eligible": 94,
+      "eligible_entries": 94,
+      "engine": "sha256:ddebd960b0b6919ee2966d36d75a2497299bf0ebd2a4017f3a87648bc035ecc2",
+      "family_instances": {
+        "diagnose": 54,
+        "fabric": 49,
+        "fixture": 40,
+        "transfer": 5
+      },
+      "files": 187,
+      "format": "texsys.environment.intake/1",
+      "harbor": true,
+      "materials": 187,
+      "observed": 140,
+      "product_releases": 0,
+      "recognized": 152,
+      "tracks": {
+        "diagnostics": 17,
+        "primary": 65
+      },
+      "variants": 148
+    },
+    "run_s": 17.8973,
+    "split": "reserve",
+    "stage_s": 0.1074,
+    "summary": {
+      "admission": {
+        "indeterminate": 93,
+        "pass": 94
+      },
+      "cached": 0,
+      "classes": 82,
+      "content": "sha256:f2d0608ad5beb0079a433b1a9c2d2852a34841e4e4a58332cc00e424da3a2178",
+      "documents": 187,
+      "elapsed_ms": 16912.09354,
+      "eligible": 94,
+      "eligible_entries": 94,
+      "engine": "sha256:ddebd960b0b6919ee2966d36d75a2497299bf0ebd2a4017f3a87648bc035ecc2",
+      "family_instances": {
+        "diagnose": 54,
+        "fabric": 49,
+        "fixture": 40,
+        "transfer": 5
+      },
+      "files": 187,
+      "format": "texsys.environment.intake/1",
+      "harbor": true,
+      "materials": 187,
+      "observed": 140,
+      "product_releases": 0,
+      "recognized": 152,
+      "tracks": {
+        "diagnostics": 17,
+        "primary": 65
+      },
+      "variants": 148
+    },
+    "worker": "sha256:502d20f62c3ec1a936d69dc131f5d989b69071b689eb957ef227e56436929e4e"
+  },
+  "records": {
+    "G0044a3d3d24180eb8b92": {
+      "files": 1,
+      "identity": "training/T062",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D81D91F99DDC5FD492243/diagnose-fabric": "D5659826EED2AEF7707FF/diagnose-fabric",
+        "D81D91F99DDC5FD492243/fabric": "D5659826EED2AEF7707FF/fabric"
+      },
+      "units": [
+        "D81D91F99DDC5FD492243"
+      ],
+      "verified": 1,
+      "wall_ms": 24.68604
+    },
+    "G00f47f46a5713377184e": {
+      "files": 1,
+      "identity": "training/T083",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D7EBDDD07A3F484A315B9"
+      ],
+      "verified": 0,
+      "wall_ms": 0.77458
+    },
+    "G01f7857193d01cb2be86": {
+      "files": 1,
+      "identity": "declaration/N02",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D0AACF234C607A2BFC115"
+      ],
+      "verified": 0,
+      "wall_ms": 0.21187
+    },
+    "G02b8676c5956af8cb08e": {
+      "files": 1,
+      "identity": "declaration/N03",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DD65CA663592FB7F95C07"
+      ],
+      "verified": 0,
+      "wall_ms": 0.22529
+    },
+    "G0524f1f207523de38173": {
+      "files": 1,
+      "identity": "training/T070",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D7D45E548A7433C3AB650"
+      ],
+      "verified": 0,
+      "wall_ms": 0.80496
+    },
+    "G058946b17a9f145e6408": {
+      "files": 1,
+      "identity": "training/T017",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D37CEFF6B3381E060C5D6/diagnose-fabric": "D37CEFF6B3381E060C5D6/diagnose-fabric",
+        "D37CEFF6B3381E060C5D6/fabric": "D37CEFF6B3381E060C5D6/fabric"
+      },
+      "units": [
+        "D37CEFF6B3381E060C5D6"
+      ],
+      "verified": 1,
+      "wall_ms": 21.58058
+    },
+    "G063735554f1d0540ca91": {
+      "files": 1,
+      "identity": "training/T002",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D30E873C2E5AAFB9CF341"
+      ],
+      "verified": 0,
+      "wall_ms": 0.48429
+    },
+    "G063c6538b54cd21230bb": {
+      "files": 2,
+      "identity": "zmk/Z002",
+      "issues": [
+        "format_unknown",
+        "no trade-off between distinct test frames"
+      ],
+      "kind": "zmk",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D000B8BFB836F039FC7DB",
+        "DBCABC3512250E3B7A2CE"
+      ],
+      "verified": 0,
+      "wall_ms": 1.44325
+    },
+    "G074d1f56fa47d8546f08": {
+      "files": 1,
+      "identity": "declaration/N06",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D4799EAB8CE8AFE905B4E"
+      ],
+      "verified": 0,
+      "wall_ms": 0.22825
+    },
+    "G078d88809e7dae6e76d6": {
+      "files": 1,
+      "identity": "training/T010",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D1D5317F1B69DEE64962A"
+      ],
+      "verified": 0,
+      "wall_ms": 0.51879
+    },
+    "G08dfb74bd41d2a10fdb3": {
+      "files": 1,
+      "identity": "training/T050",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D2EC15A31FB1FE553D623"
+      ],
+      "verified": 0,
+      "wall_ms": 0.49108
+    },
+    "G0b09c930b946abf07e3a": {
+      "files": 1,
+      "identity": "training/T028",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D5CA38EDCE1F528FBDF4F"
+      ],
+      "verified": 0,
+      "wall_ms": 0.75196
+    },
+    "G10b6207f31bb4c275cb3": {
+      "files": 1,
+      "identity": "via/V011",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DCE9E322F27BBE13FD591/fixture": "DCE9E322F27BBE13FD591/fixture"
+      },
+      "units": [
+        "DCE9E322F27BBE13FD591"
+      ],
+      "verified": 1,
+      "wall_ms": 29.17729
+    },
+    "G11fdb7382efdc1c743d2": {
+      "files": 1,
+      "identity": "training/T013",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DCF1198FAF90C2E22D698/diagnose-fabric": "D2621791AB423D9CAE550/diagnose-fabric",
+        "DCF1198FAF90C2E22D698/fabric": "D2621791AB423D9CAE550/fabric"
+      },
+      "units": [
+        "DCF1198FAF90C2E22D698"
+      ],
+      "verified": 1,
+      "wall_ms": 23.41842
+    },
+    "G12def434632e92629bc6": {
+      "files": 1,
+      "identity": "training/T093",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D4167FF66B9E010CA2999"
+      ],
+      "verified": 0,
+      "wall_ms": 0.40167
+    },
+    "G144768d408b3db3dba74": {
+      "files": 1,
+      "identity": "training/T058",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DA512B539BB47A9A56A38/diagnose-fabric": "D1893C5F01B7D1792F001/diagnose-fabric",
+        "DA512B539BB47A9A56A38/fabric": "D1893C5F01B7D1792F001/fabric"
+      },
+      "units": [
+        "DA512B539BB47A9A56A38"
+      ],
+      "verified": 1,
+      "wall_ms": 27.14192
+    },
+    "G146bb542991fdf180e9a": {
+      "files": 1,
+      "identity": "training/T031",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D84A8150047E3160549D7/diagnose-fabric": "D31E3268EA69D18AA5218/diagnose-fabric",
+        "D84A8150047E3160549D7/fabric": "D84A8150047E3160549D7/fabric"
+      },
+      "units": [
+        "D84A8150047E3160549D7"
+      ],
+      "verified": 1,
+      "wall_ms": 67.97221
+    },
+    "G165a19949cab69109115": {
+      "files": 1,
+      "identity": "training/T015",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DAF9E4BB661482A6236E7/diagnose-fabric": "DAF9E4BB661482A6236E7/diagnose-fabric",
+        "DAF9E4BB661482A6236E7/fabric": "DAF9E4BB661482A6236E7/fabric"
+      },
+      "units": [
+        "DAF9E4BB661482A6236E7"
+      ],
+      "verified": 1,
+      "wall_ms": 21.81196
+    },
+    "G17fbbd24653dd054acb5": {
+      "files": 1,
+      "identity": "training/T048",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D0EF2B890B9EA00A9F770"
+      ],
+      "verified": 0,
+      "wall_ms": 0.62479
+    },
+    "G1a32f61e90f867b42fcf": {
+      "files": 1,
+      "identity": "training/T085",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D3B0E240C55E403A90596"
+      ],
+      "verified": 0,
+      "wall_ms": 0.46537
+    },
+    "G1e077c7c561bdcd546d3": {
+      "files": 1,
+      "identity": "training/T091",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D624280510F293647E904"
+      ],
+      "verified": 0,
+      "wall_ms": 0.52483
+    },
+    "G1e44695968d77f99e782": {
+      "files": 1,
+      "identity": "declaration/N10",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D73BA8367A6AD6F751C2F"
+      ],
+      "verified": 0,
+      "wall_ms": 0.18179
+    },
+    "G1e5e0ff45b26fb6eade2": {
+      "files": 1,
+      "identity": "training/T072",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DCDCCA7A36ECE1E583DC8/diagnose-fabric": "D5659826EED2AEF7707FF/diagnose-fabric",
+        "DCDCCA7A36ECE1E583DC8/fabric": "D5659826EED2AEF7707FF/fabric"
+      },
+      "units": [
+        "DCDCCA7A36ECE1E583DC8"
+      ],
+      "verified": 1,
+      "wall_ms": 20.70333
+    },
+    "G1ec88025545914d4ceae": {
+      "files": 1,
+      "identity": "training/T038",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D7226B214E4AA0B655DE0"
+      ],
+      "verified": 0,
+      "wall_ms": 0.83162
+    },
+    "G205cf6658c7e221172cc": {
+      "files": 1,
+      "identity": "declaration/N07",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DEEFD3EDA64C0826C2726"
+      ],
+      "verified": 0,
+      "wall_ms": 0.20004
+    },
+    "G223dde52de6b55eff6bc": {
+      "files": 3,
+      "identity": "zmk/Z005",
+      "issues": [
+        "contact_outside_matrix",
+        "format_unknown"
+      ],
+      "kind": "zmk",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D2F60EFAF014A2B78DFDD",
+        "D44E3B5D9576685EBD927",
+        "DA5250AA46E6B8D49AB2D"
+      ],
+      "verified": 0,
+      "wall_ms": 1.12296
+    },
+    "G22ae768abb78c4805511": {
+      "files": 1,
+      "identity": "training/T068",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DCE8F797FC2B2272D7F04"
+      ],
+      "verified": 0,
+      "wall_ms": 0.537
+    },
+    "G25b1808aa0fc0fab7faf": {
+      "files": 1,
+      "identity": "qmk/Q020",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D8F8079290E7F303356D7/fixture": "D8F8079290E7F303356D7/fixture"
+      },
+      "units": [
+        "D8F8079290E7F303356D7"
+      ],
+      "verified": 1,
+      "wall_ms": 17.37675
+    },
+    "G2b9f8749abe9425a10db": {
+      "files": 1,
+      "identity": "training/T088",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DBED517FD24487F307034"
+      ],
+      "verified": 0,
+      "wall_ms": 0.56367
+    },
+    "G2c9de157e3a3939818d9": {
+      "files": 1,
+      "identity": "via/V012",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DBE04B7DE7D34F75AD2E8/fixture": "DBE04B7DE7D34F75AD2E8/fixture"
+      },
+      "units": [
+        "DBE04B7DE7D34F75AD2E8"
+      ],
+      "verified": 1,
+      "wall_ms": 28.16013
+    },
+    "G2f23bb029ce03140af93": {
+      "files": 1,
+      "identity": "training/T026",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DC8BADEA74089BC98C6E7/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "DC8BADEA74089BC98C6E7/fabric": "D03D97AD92629840323C8/fabric"
+      },
+      "units": [
+        "DC8BADEA74089BC98C6E7"
+      ],
+      "verified": 1,
+      "wall_ms": 24.66625
+    },
+    "G3059248961917953408b": {
+      "files": 1,
+      "identity": "training/T014",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DA0EC7D632674CF0DB761/diagnose-fabric": "D5659826EED2AEF7707FF/diagnose-fabric",
+        "DA0EC7D632674CF0DB761/fabric": "D5659826EED2AEF7707FF/fabric"
+      },
+      "units": [
+        "DA0EC7D632674CF0DB761"
+      ],
+      "verified": 1,
+      "wall_ms": 21.00829
+    },
+    "G30e8a401af1a909f4f8d": {
+      "files": 1,
+      "identity": "training/T040",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D9686A26215302FE09994/diagnose-fabric": "D2621791AB423D9CAE550/diagnose-fabric",
+        "D9686A26215302FE09994/fabric": "D2621791AB423D9CAE550/fabric"
+      },
+      "units": [
+        "D9686A26215302FE09994"
+      ],
+      "verified": 1,
+      "wall_ms": 25.66375
+    },
+    "G31b279ca2f253633b8f9": {
+      "files": 1,
+      "identity": "training/T004",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DDA1046C1D4314BDCCC9E/diagnose-fabric": "D2621791AB423D9CAE550/diagnose-fabric",
+        "DDA1046C1D4314BDCCC9E/fabric": "D2621791AB423D9CAE550/fabric"
+      },
+      "units": [
+        "DDA1046C1D4314BDCCC9E"
+      ],
+      "verified": 1,
+      "wall_ms": 25.08933
+    },
+    "G3281e85925a173f9db53": {
+      "files": 1,
+      "identity": "declaration/N04",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DE6C365B84E3197798D0C"
+      ],
+      "verified": 0,
+      "wall_ms": 0.29533
+    },
+    "G3549680c763f4799de37": {
+      "files": 1,
+      "identity": "training/T023",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DF3DD8C7B2563CBC3DD59"
+      ],
+      "verified": 0,
+      "wall_ms": 0.78196
+    },
+    "G3675fd084b6da698f0a9": {
+      "files": 1,
+      "identity": "via/V006",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DF9B38512FC563CF89521/fixture": "DF9B38512FC563CF89521/fixture"
+      },
+      "units": [
+        "DF9B38512FC563CF89521"
+      ],
+      "verified": 1,
+      "wall_ms": 29.82362
+    },
+    "G38d5325c16bec90d5de7": {
+      "files": 1,
+      "identity": "training/T029",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D2621791AB423D9CAE550/diagnose-fabric": "D2621791AB423D9CAE550/diagnose-fabric",
+        "D2621791AB423D9CAE550/fabric": "D2621791AB423D9CAE550/fabric"
+      },
+      "units": [
+        "D2621791AB423D9CAE550"
+      ],
+      "verified": 1,
+      "wall_ms": 22.10638
+    },
+    "G3a2f31b7dabe5643412c": {
+      "files": 1,
+      "identity": "zmk/Z010",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "zmk",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D2B949499C99F99C32307"
+      ],
+      "verified": 0,
+      "wall_ms": 0.22133
+    },
+    "G3d533735c442da94ed3c": {
+      "files": 1,
+      "identity": "qmk/Q003",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D10428E7BBB4E45CC0DBB/fixture": "D10428E7BBB4E45CC0DBB/fixture"
+      },
+      "units": [
+        "D10428E7BBB4E45CC0DBB"
+      ],
+      "verified": 1,
+      "wall_ms": 22.75867
+    },
+    "G3e5a4702cc4eb2f4e149": {
+      "files": 1,
+      "identity": "via/V020",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DF534480911B553B91141/fixture": "DF534480911B553B91141/fixture"
+      },
+      "units": [
+        "DF534480911B553B91141"
+      ],
+      "verified": 1,
+      "wall_ms": 25.99571
+    },
+    "G4075d448636ff6e18bd5": {
+      "files": 1,
+      "identity": "training/T052",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D19256A9E1C1AFAF046E7/diagnose-fabric": "D19256A9E1C1AFAF046E7/diagnose-fabric",
+        "D19256A9E1C1AFAF046E7/fabric": "D19256A9E1C1AFAF046E7/fabric"
+      },
+      "units": [
+        "D19256A9E1C1AFAF046E7"
+      ],
+      "verified": 1,
+      "wall_ms": 35.23138
+    },
+    "G40bd6faca9e423d00a4a": {
+      "files": 1,
+      "identity": "training/T075",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D7D301CBF238383E59087/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "D7D301CBF238383E59087/fabric": "D03D97AD92629840323C8/fabric"
+      },
+      "units": [
+        "D7D301CBF238383E59087"
+      ],
+      "verified": 1,
+      "wall_ms": 26.69163
+    },
+    "G4701e118df5a373170de": {
+      "files": 1,
+      "identity": "training/T035",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D0039CE14BFC7E53DF529/diagnose-fabric": "D0039CE14BFC7E53DF529/diagnose-fabric",
+        "D0039CE14BFC7E53DF529/fabric": "D0039CE14BFC7E53DF529/fabric"
+      },
+      "units": [
+        "D0039CE14BFC7E53DF529"
+      ],
+      "verified": 1,
+      "wall_ms": 52.19258
+    },
+    "G4748d0d4a182c037bcba": {
+      "files": 1,
+      "identity": "qmk/Q017",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DA5C2C5AF957C4D416322/fixture": "DA5C2C5AF957C4D416322/fixture"
+      },
+      "units": [
+        "DA5C2C5AF957C4D416322"
+      ],
+      "verified": 1,
+      "wall_ms": 20.51375
+    },
+    "G474e213f5076d40893e9": {
+      "files": 1,
+      "identity": "training/T061",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D9655EBE23AFAD1F00EB1/diagnose-fabric": "D5659826EED2AEF7707FF/diagnose-fabric",
+        "D9655EBE23AFAD1F00EB1/fabric": "D5659826EED2AEF7707FF/fabric"
+      },
+      "units": [
+        "D9655EBE23AFAD1F00EB1"
+      ],
+      "verified": 1,
+      "wall_ms": 23.5215
+    },
+    "G47939cb2e1fed4a81c87": {
+      "files": 1,
+      "identity": "via/V016",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D8FB820698777C16ADFF6/fixture": "D8FB820698777C16ADFF6/fixture"
+      },
+      "units": [
+        "D8FB820698777C16ADFF6"
+      ],
+      "verified": 1,
+      "wall_ms": 28.97121
+    },
+    "G4ba5a5dec3a99eea21a6": {
+      "files": 1,
+      "identity": "training/T092",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DEDD43BBAA09CE0F347A8"
+      ],
+      "verified": 0,
+      "wall_ms": 0.59371
+    },
+    "G4c1ff2b011295fd1176e": {
+      "files": 1,
+      "identity": "training/T080",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D2B572E3623E8D3B6BD83/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "D2B572E3623E8D3B6BD83/fabric": "D2B572E3623E8D3B6BD83/fabric"
+      },
+      "units": [
+        "D2B572E3623E8D3B6BD83"
+      ],
+      "verified": 1,
+      "wall_ms": 25.00604
+    },
+    "G4e945142164cbf3e7131": {
+      "files": 1,
+      "identity": "training/T039",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D78E8C6BE105340714BD3"
+      ],
+      "verified": 0,
+      "wall_ms": 0.63208
+    },
+    "G4f4076fba351f6a7e832": {
+      "files": 1,
+      "identity": "training/T003",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DE83C5F9E19D2F78AF498"
+      ],
+      "verified": 0,
+      "wall_ms": 0.77008
+    },
+    "G511a84a47a6b597ed157": {
+      "files": 1,
+      "identity": "training/T063",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D69000CDB6BBA03873DA9/diagnose-fabric": "D5659826EED2AEF7707FF/diagnose-fabric",
+        "D69000CDB6BBA03873DA9/fabric": "D5659826EED2AEF7707FF/fabric"
+      },
+      "units": [
+        "D69000CDB6BBA03873DA9"
+      ],
+      "verified": 1,
+      "wall_ms": 21.34917
+    },
+    "G52a2353261504b135f1b": {
+      "files": 1,
+      "identity": "training/T036",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D3FF5D275C4AF6AE5E37B"
+      ],
+      "verified": 0,
+      "wall_ms": 0.44992
+    },
+    "G53fcca7402bb7e79fbd3": {
+      "files": 1,
+      "identity": "zmk/Z006",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "zmk",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DF4AFE352F1E5ABF38192"
+      ],
+      "verified": 0,
+      "wall_ms": 0.26429
+    },
+    "G54946d06e5959e283b17": {
+      "files": 1,
+      "identity": "training/T027",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D6962658E398AC552C0CD"
+      ],
+      "verified": 0,
+      "wall_ms": 0.77571
+    },
+    "G57dd050e02d7b6b4a08b": {
+      "files": 1,
+      "identity": "declaration/N13",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D9F83632B582512D20168"
+      ],
+      "verified": 0,
+      "wall_ms": 0.265
+    },
+    "G588ce483009212279846": {
+      "files": 3,
+      "identity": "zmk/Z009",
+      "issues": [
+        "contact_outside_matrix",
+        "format_unknown"
+      ],
+      "kind": "zmk",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D0E4634801492DD2BF537",
+        "D6E0D118A62693D392191",
+        "D8A8C514AC1B1D7C45BF7"
+      ],
+      "verified": 0,
+      "wall_ms": 1.17009
+    },
+    "G5af7a3a2ce85897046c1": {
+      "files": 1,
+      "identity": "training/T071",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DF4A10C9196306C5897A8"
+      ],
+      "verified": 0,
+      "wall_ms": 0.72862
+    },
+    "G5b532593c58372cb4cbf": {
+      "files": 1,
+      "identity": "training/T053",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D9308375F466080EC2E1B/diagnose-fabric": "D19256A9E1C1AFAF046E7/diagnose-fabric",
+        "D9308375F466080EC2E1B/fabric": "D19256A9E1C1AFAF046E7/fabric"
+      },
+      "units": [
+        "D9308375F466080EC2E1B"
+      ],
+      "verified": 1,
+      "wall_ms": 38.44296
+    },
+    "G5eeaa60570d9eb3534e2": {
+      "files": 1,
+      "identity": "qmk/Q013",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D0DD13817E64352F34CC4/fixture": "D0DD13817E64352F34CC4/fixture"
+      },
+      "units": [
+        "D0DD13817E64352F34CC4"
+      ],
+      "verified": 1,
+      "wall_ms": 12.1275
+    },
+    "G60423598696b20901d25": {
+      "files": 1,
+      "identity": "qmk/Q015",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DCD05E00F248CD2CEF884/fixture": "DCD05E00F248CD2CEF884/fixture"
+      },
+      "units": [
+        "DCD05E00F248CD2CEF884"
+      ],
+      "verified": 1,
+      "wall_ms": 24.35746
+    },
+    "G62298bd133678c234cd2": {
+      "files": 1,
+      "identity": "via/V009",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D4FD245A6F7097A0D14B2/fixture": "D4FD245A6F7097A0D14B2/fixture"
+      },
+      "units": [
+        "D4FD245A6F7097A0D14B2"
+      ],
+      "verified": 1,
+      "wall_ms": 22.52104
+    },
+    "G62834003715b2e36ccc9": {
+      "files": 1,
+      "identity": "training/T009",
+      "issues": [
+        "duplicate_field"
+      ],
+      "kind": "training",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DB132169789528EFC2A4D"
+      ],
+      "verified": 0,
+      "wall_ms": 0.2555
+    },
+    "G628d66fc5c4a6757a5a9": {
+      "files": 1,
+      "identity": "reference/V09",
+      "issues": [
+        "unresolved_rack_limit"
+      ],
+      "kind": "reference",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DA2B7C6C2A30F4364D4B8"
+      ],
+      "verified": 0,
+      "wall_ms": 801.64133
+    },
+    "G6394b16a3ac84d1b7f84": {
+      "files": 1,
+      "identity": "declaration/N14",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D92E1E04826017724CC90"
+      ],
+      "verified": 0,
+      "wall_ms": 0.23858
+    },
+    "G646afc0753737db3f299": {
+      "files": 1,
+      "identity": "training/T018",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D737D8DD37F6CBA874023"
+      ],
+      "verified": 0,
+      "wall_ms": 0.47625
+    },
+    "G65c3a7e3e4fd73f38f6c": {
+      "files": 1,
+      "identity": "training/T011",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DD59C19D0B94CCB715EA0"
+      ],
+      "verified": 0,
+      "wall_ms": 0.60171
+    },
+    "G66a1ec6e29fee3d9613a": {
+      "files": 1,
+      "identity": "via/V014",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D294FF3919A34DA65A615/fixture": "D294FF3919A34DA65A615/fixture"
+      },
+      "units": [
+        "D294FF3919A34DA65A615"
+      ],
+      "verified": 1,
+      "wall_ms": 26.23629
+    },
+    "G6b92d4d49b87954c8248": {
+      "files": 1,
+      "identity": "qmk/Q016",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D18E7F140D0D298D8D859/fixture": "D18E7F140D0D298D8D859/fixture"
+      },
+      "units": [
+        "D18E7F140D0D298D8D859"
+      ],
+      "verified": 1,
+      "wall_ms": 13.25387
+    },
+    "G6c4a50e51d2f1289fcb7": {
+      "files": 1,
+      "identity": "via/V010",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D29C450B9E7548541A8FF/fixture": "D29C450B9E7548541A8FF/fixture"
+      },
+      "units": [
+        "D29C450B9E7548541A8FF"
+      ],
+      "verified": 1,
+      "wall_ms": 28.58683
+    },
+    "G6f8fe869cb4c78410bd6": {
+      "files": 1,
+      "identity": "training/T005",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D03D97AD92629840323C8/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "D03D97AD92629840323C8/fabric": "D03D97AD92629840323C8/fabric"
+      },
+      "units": [
+        "D03D97AD92629840323C8"
+      ],
+      "verified": 1,
+      "wall_ms": 24.92121
+    },
+    "G6faca4312d187a424b7f": {
+      "files": 1,
+      "identity": "training/T019",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D50C28240B5B3F342F7BF"
+      ],
+      "verified": 0,
+      "wall_ms": 0.60279
+    },
+    "G7141ad46c06aa370c024": {
+      "files": 1,
+      "identity": "training/T037",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DE80228D7AA9C492B1303/diagnose-fabric": "D905EC2F91368E391A362/diagnose-fabric",
+        "DE80228D7AA9C492B1303/fabric": "D905EC2F91368E391A362/fabric"
+      },
+      "units": [
+        "DE80228D7AA9C492B1303"
+      ],
+      "verified": 1,
+      "wall_ms": 24.45654
+    },
+    "G74801c2fdd70c1e8eaaa": {
+      "files": 1,
+      "identity": "reference/V10",
+      "issues": [
+        "need_single_it_load"
+      ],
+      "kind": "reference",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D919252BEC504F2F9C994"
+      ],
+      "verified": 0,
+      "wall_ms": 335.92013
+    },
+    "G7629c06ed712500fbb6f": {
+      "files": 1,
+      "identity": "declaration/N09",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D00B1AC420E6D68DAF148"
+      ],
+      "verified": 0,
+      "wall_ms": 0.21425
+    },
+    "G7782ab5b86993e21e124": {
+      "files": 1,
+      "identity": "training/T008",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D27352ED6F2F458874CD0"
+      ],
+      "verified": 0,
+      "wall_ms": 0.54838
+    },
+    "G77d93880eca72d017ca0": {
+      "files": 1,
+      "identity": "training/T086",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D9F3F51D40CE71066AA54"
+      ],
+      "verified": 0,
+      "wall_ms": 0.61354
+    },
+    "G78a3912bf9ef0f3128a2": {
+      "files": 1,
+      "identity": "via/V003",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D0E96F8D118C63B523C09/fixture": "D0E96F8D118C63B523C09/fixture"
+      },
+      "units": [
+        "D0E96F8D118C63B523C09"
+      ],
+      "verified": 1,
+      "wall_ms": 26.79908
+    },
+    "G795aa01fbe35e347f540": {
+      "files": 1,
+      "identity": "training/T054",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DB942515D40DECE392874/diagnose-fabric": "D0039CE14BFC7E53DF529/diagnose-fabric",
+        "DB942515D40DECE392874/fabric": "D0039CE14BFC7E53DF529/fabric"
+      },
+      "units": [
+        "DB942515D40DECE392874"
+      ],
+      "verified": 1,
+      "wall_ms": 46.51779
+    },
+    "G79ac3a74feb16fa91319": {
+      "files": 1,
+      "identity": "training/T078",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D65EE06587109080DC716/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "D65EE06587109080DC716/fabric": "D03D97AD92629840323C8/fabric"
+      },
+      "units": [
+        "D65EE06587109080DC716"
+      ],
+      "verified": 1,
+      "wall_ms": 24.85554
+    },
+    "G79f326759052eac78eac": {
+      "files": 1,
+      "identity": "qmk/Q005",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DCD7D31682109CC1F524C/fixture": "DCD7D31682109CC1F524C/fixture"
+      },
+      "units": [
+        "DCD7D31682109CC1F524C"
+      ],
+      "verified": 1,
+      "wall_ms": 23.73442
+    },
+    "G7ae414f272c40ac52ca8": {
+      "files": 1,
+      "identity": "training/T079",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D28EECABF6FDC7EABB398"
+      ],
+      "verified": 0,
+      "wall_ms": 0.49729
+    },
+    "G7d1e13ac3c3a0916d8c8": {
+      "files": 1,
+      "identity": "training/T056",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DB65A59FD091D275B7CE5/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "DB65A59FD091D275B7CE5/fabric": "D2B572E3623E8D3B6BD83/fabric"
+      },
+      "units": [
+        "DB65A59FD091D275B7CE5"
+      ],
+      "verified": 1,
+      "wall_ms": 24.69042
+    },
+    "G7d7e9080a8ad82a17893": {
+      "files": 1,
+      "identity": "training/T074",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D5E3FF1E89A3A89092C00/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "D5E3FF1E89A3A89092C00/fabric": "D03D97AD92629840323C8/fabric"
+      },
+      "units": [
+        "D5E3FF1E89A3A89092C00"
+      ],
+      "verified": 1,
+      "wall_ms": 24.10562
+    },
+    "G801d4376f11a50969f52": {
+      "files": 1,
+      "identity": "training/T090",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D2A6FD82840D8993F0E46"
+      ],
+      "verified": 0,
+      "wall_ms": 0.49192
+    },
+    "G81b0848fe892cd5ccd1f": {
+      "files": 1,
+      "identity": "qmk/Q002",
+      "issues": [
+        "no trade-off between distinct test frames"
+      ],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D7AD33B90203EF792E4CD"
+      ],
+      "verified": 0,
+      "wall_ms": 0.36754
+    },
+    "G83e7e69652d042e63eda": {
+      "files": 1,
+      "identity": "qmk/Q001",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DBF1D2325C856C5899275/fixture": "DBF1D2325C856C5899275/fixture"
+      },
+      "units": [
+        "DBF1D2325C856C5899275"
+      ],
+      "verified": 1,
+      "wall_ms": 23.99979
+    },
+    "G84e64acf5011ada1f4f4": {
+      "files": 1,
+      "identity": "via/V017",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DFFB89F0FBC4F49D5615A/fixture": "DFFB89F0FBC4F49D5615A/fixture"
+      },
+      "units": [
+        "DFFB89F0FBC4F49D5615A"
+      ],
+      "verified": 1,
+      "wall_ms": 28.47888
+    },
+    "G8943ed6ca571dfc89960": {
+      "files": 1,
+      "identity": "qmk/Q007",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DBC8A8637E76A3EE8142F/fixture": "DBC8A8637E76A3EE8142F/fixture"
+      },
+      "units": [
+        "DBC8A8637E76A3EE8142F"
+      ],
+      "verified": 1,
+      "wall_ms": 21.96154
+    },
+    "G8955745f2869508b886b": {
+      "files": 1,
+      "identity": "via/V005",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DF71AE95C937B22E47A24/fixture": "DF71AE95C937B22E47A24/fixture"
+      },
+      "units": [
+        "DF71AE95C937B22E47A24"
+      ],
+      "verified": 1,
+      "wall_ms": 31.20413
+    },
+    "G8bcb2f7f3db0e570f825": {
+      "files": 1,
+      "identity": "via/V015",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DFB5BF48020270A2C1EF4/fixture": "DFB5BF48020270A2C1EF4/fixture"
+      },
+      "units": [
+        "DFB5BF48020270A2C1EF4"
+      ],
+      "verified": 1,
+      "wall_ms": 23.77108
+    },
+    "G8dce177e8b4fd8cd0dc5": {
+      "files": 1,
+      "identity": "qmk/Q014",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D59A0F0C9F0C9AA9B68AC/fixture": "D59A0F0C9F0C9AA9B68AC/fixture"
+      },
+      "units": [
+        "D59A0F0C9F0C9AA9B68AC"
+      ],
+      "verified": 1,
+      "wall_ms": 21.445
+    },
+    "G8ddbf62e3c90917a67b0": {
+      "files": 3,
+      "identity": "zmk/Z003",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "zmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D73155716E7AC36B87EC6/fixture": "D73155716E7AC36B87EC6/fixture"
+      },
+      "units": [
+        "D73155716E7AC36B87EC6",
+        "DDA182E994D313417012A",
+        "DF5D367EBBBFA66572A6A"
+      ],
+      "verified": 1,
+      "wall_ms": 22.21867
+    },
+    "G8ea7e19d06cc5dcb4fb3": {
+      "files": 1,
+      "identity": "training/T007",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D9446D9DF43BCDDF97473"
+      ],
+      "verified": 0,
+      "wall_ms": 0.66133
+    },
+    "G927ed75cd3a016696d05": {
+      "files": 1,
+      "identity": "training/T064",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D5659826EED2AEF7707FF/diagnose-fabric": "D5659826EED2AEF7707FF/diagnose-fabric",
+        "D5659826EED2AEF7707FF/fabric": "D5659826EED2AEF7707FF/fabric"
+      },
+      "units": [
+        "D5659826EED2AEF7707FF"
+      ],
+      "verified": 1,
+      "wall_ms": 21.26171
+    },
+    "G942cfe3b6e1dfac7555f": {
+      "files": 1,
+      "identity": "training/T089",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D702ADC15DE5F277A314F"
+      ],
+      "verified": 0,
+      "wall_ms": 0.59238
+    },
+    "G95db85c05fa6beab9990": {
+      "files": 1,
+      "identity": "via/V001",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DF1228033372F915399C3/fixture": "DF1228033372F915399C3/fixture"
+      },
+      "units": [
+        "DF1228033372F915399C3"
+      ],
+      "verified": 1,
+      "wall_ms": 17.46446
+    },
+    "G96df8b4ad245fa119b9a": {
+      "files": 1,
+      "identity": "training/T065",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D31E3268EA69D18AA5218/diagnose-fabric": "D31E3268EA69D18AA5218/diagnose-fabric",
+        "D31E3268EA69D18AA5218/fabric": "D31E3268EA69D18AA5218/fabric"
+      },
+      "units": [
+        "D31E3268EA69D18AA5218"
+      ],
+      "verified": 1,
+      "wall_ms": 65.15446
+    },
+    "G9974474d872351c91abd": {
+      "files": 1,
+      "identity": "declaration/N11",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D9BBF439294470E9A7A98"
+      ],
+      "verified": 0,
+      "wall_ms": 0.31979
+    },
+    "G9cfcd71e9d74ef164b69": {
+      "files": 1,
+      "identity": "qmk/Q009",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DA04D18DC06A5CF80EABD/fixture": "DA04D18DC06A5CF80EABD/fixture"
+      },
+      "units": [
+        "DA04D18DC06A5CF80EABD"
+      ],
+      "verified": 1,
+      "wall_ms": 17.59746
+    },
+    "G9d14f747d35749dd6d8e": {
+      "files": 1,
+      "identity": "training/T055",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D28E690F713CE7D2960C7/diagnose-fabric": "D0039CE14BFC7E53DF529/diagnose-fabric",
+        "D28E690F713CE7D2960C7/fabric": "D0039CE14BFC7E53DF529/fabric"
+      },
+      "units": [
+        "D28E690F713CE7D2960C7"
+      ],
+      "verified": 1,
+      "wall_ms": 42.59033
+    },
+    "G9d214eb81977ea81706a": {
+      "files": 1,
+      "identity": "reference/V04",
+      "issues": [],
+      "kind": "reference",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D4E22478C341A3CC63700/diagnose-transfer": "D01ECC1BF2404F4E9E5E4/diagnose-transfer",
+        "D4E22478C341A3CC63700/transfer": "D4E22478C341A3CC63700/transfer"
+      },
+      "units": [
+        "D4E22478C341A3CC63700"
+      ],
+      "verified": 1,
+      "wall_ms": 659.10292
+    },
+    "G9e3b4e27358fefe448b4": {
+      "files": 1,
+      "identity": "reference/V05",
+      "issues": [],
+      "kind": "reference",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DD7471C886D58E591674F/diagnose-transfer": "D01ECC1BF2404F4E9E5E4/diagnose-transfer",
+        "DD7471C886D58E591674F/transfer": "D4E22478C341A3CC63700/transfer"
+      },
+      "units": [
+        "DD7471C886D58E591674F"
+      ],
+      "verified": 1,
+      "wall_ms": 668.42767
+    },
+    "Ga0f06f193342f67fddd1": {
+      "files": 1,
+      "identity": "training/T016",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D6E32F81DE235871E8BB3/diagnose-fabric": "D6E32F81DE235871E8BB3/diagnose-fabric",
+        "D6E32F81DE235871E8BB3/fabric": "D6E32F81DE235871E8BB3/fabric"
+      },
+      "units": [
+        "D6E32F81DE235871E8BB3"
+      ],
+      "verified": 1,
+      "wall_ms": 24.34946
+    },
+    "Ga1072c68d552a486f43e": {
+      "files": 1,
+      "identity": "training/T045",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DB322457037E3441CDB81/diagnose-fabric": "D3090DEAAAF56CD3AC2ED/diagnose-fabric",
+        "DB322457037E3441CDB81/fabric": "DB322457037E3441CDB81/fabric"
+      },
+      "units": [
+        "DB322457037E3441CDB81"
+      ],
+      "verified": 1,
+      "wall_ms": 105.57988
+    },
+    "Ga1c285bcd028f4181169": {
+      "files": 1,
+      "identity": "training/T047",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D6DAACCC6980EC7AD14E7"
+      ],
+      "verified": 0,
+      "wall_ms": 0.51383
+    },
+    "Ga2292192cf51557751bf": {
+      "files": 1,
+      "identity": "reference/V08",
+      "issues": [
+        "multiple_operating_states"
+      ],
+      "kind": "reference",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D6E7524E7380622BF9C84"
+      ],
+      "verified": 0,
+      "wall_ms": 710.44725
+    },
+    "Ga22f32213c5078c609f2": {
+      "files": 1,
+      "identity": "reference/V12",
+      "issues": [],
+      "kind": "reference",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D745D3012FA5EEC5902D8/diagnose-transfer": "D745D3012FA5EEC5902D8/diagnose-transfer",
+        "D745D3012FA5EEC5902D8/transfer": "D745D3012FA5EEC5902D8/transfer"
+      },
+      "units": [
+        "D745D3012FA5EEC5902D8"
+      ],
+      "verified": 1,
+      "wall_ms": 527.06779
+    },
+    "Ga281b9e9baa5d6b0f706": {
+      "files": 1,
+      "identity": "training/T041",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D905EC2F91368E391A362/diagnose-fabric": "D905EC2F91368E391A362/diagnose-fabric",
+        "D905EC2F91368E391A362/fabric": "D905EC2F91368E391A362/fabric"
+      },
+      "units": [
+        "D905EC2F91368E391A362"
+      ],
+      "verified": 1,
+      "wall_ms": 23.98479
+    },
+    "Ga5e2f8ddf1ce961a2899": {
+      "files": 1,
+      "identity": "training/T034",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DC38864731D8550DF701B/diagnose-fabric": "D3090DEAAAF56CD3AC2ED/diagnose-fabric",
+        "DC38864731D8550DF701B/fabric": "DC38864731D8550DF701B/fabric"
+      },
+      "units": [
+        "DC38864731D8550DF701B"
+      ],
+      "verified": 1,
+      "wall_ms": 151.25142
+    },
+    "Ga6b12e584a49fecc61bd": {
+      "files": 3,
+      "identity": "zmk/Z008",
+      "issues": [
+        "format_unknown",
+        "no trade-off between distinct test frames"
+      ],
+      "kind": "zmk",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D0D0B6DC7E3D96F58AB81",
+        "D218DCA8B9C789D5D375A",
+        "DBE03F001B9F72498AAF6"
+      ],
+      "verified": 0,
+      "wall_ms": 1.82037
+    },
+    "Ga8138382cc4496e5364f": {
+      "files": 1,
+      "identity": "qmk/Q004",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D097F358FB9FC391569F4/fixture": "D097F358FB9FC391569F4/fixture"
+      },
+      "units": [
+        "D097F358FB9FC391569F4"
+      ],
+      "verified": 1,
+      "wall_ms": 8.95387
+    },
+    "Ga84474bb233760ddb133": {
+      "files": 1,
+      "identity": "training/T032",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D9D5C815F4C052B72EC40/diagnose-fabric": "D9D5C815F4C052B72EC40/diagnose-fabric",
+        "D9D5C815F4C052B72EC40/fabric": "D9D5C815F4C052B72EC40/fabric"
+      },
+      "units": [
+        "D9D5C815F4C052B72EC40"
+      ],
+      "verified": 1,
+      "wall_ms": 112.81425
+    },
+    "Gaaf207e2250c458c0d71": {
+      "files": 1,
+      "identity": "reference/V06",
+      "issues": [],
+      "kind": "reference",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D3A28C5B0781A74AAD84A/diagnose-transfer": "D01ECC1BF2404F4E9E5E4/diagnose-transfer",
+        "D3A28C5B0781A74AAD84A/transfer": "D01ECC1BF2404F4E9E5E4/transfer"
+      },
+      "units": [
+        "D3A28C5B0781A74AAD84A"
+      ],
+      "verified": 1,
+      "wall_ms": 624.22046
+    },
+    "Gabbc3076e12e7f3a9873": {
+      "files": 1,
+      "identity": "qmk/Q012",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D0D8044CD40C623C8FC45/fixture": "D0D8044CD40C623C8FC45/fixture"
+      },
+      "units": [
+        "D0D8044CD40C623C8FC45"
+      ],
+      "verified": 1,
+      "wall_ms": 21.07925
+    },
+    "Gac48dc54d1cc3e7a731c": {
+      "files": 1,
+      "identity": "qmk/Q008",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D0FEDDA8DA683A41B27F1/fixture": "D0FEDDA8DA683A41B27F1/fixture"
+      },
+      "units": [
+        "D0FEDDA8DA683A41B27F1"
+      ],
+      "verified": 1,
+      "wall_ms": 21.67692
+    },
+    "Gad3bcaaf492f25c93258": {
+      "files": 1,
+      "identity": "training/T060",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D1893C5F01B7D1792F001/diagnose-fabric": "D1893C5F01B7D1792F001/diagnose-fabric",
+        "D1893C5F01B7D1792F001/fabric": "D1893C5F01B7D1792F001/fabric"
+      },
+      "units": [
+        "D1893C5F01B7D1792F001"
+      ],
+      "verified": 1,
+      "wall_ms": 26.28962
+    },
+    "Gae30251d121897a56ac2": {
+      "files": 1,
+      "identity": "via/V018",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DB993A329B4D74C3A1E76/fixture": "DB993A329B4D74C3A1E76/fixture"
+      },
+      "units": [
+        "DB993A329B4D74C3A1E76"
+      ],
+      "verified": 1,
+      "wall_ms": 16.86329
+    },
+    "Gb000b1aea2a9d28a93ad": {
+      "files": 1,
+      "identity": "qmk/Q019",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DAD4F07F02DBDBF194F73/fixture": "DAD4F07F02DBDBF194F73/fixture"
+      },
+      "units": [
+        "DAD4F07F02DBDBF194F73"
+      ],
+      "verified": 1,
+      "wall_ms": 21.5805
+    },
+    "Gb0c078028b4294ca4c58": {
+      "files": 1,
+      "identity": "training/T081",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D7BAC15684A5CB1C77807/diagnose-fabric": "D1893C5F01B7D1792F001/diagnose-fabric",
+        "D7BAC15684A5CB1C77807/fabric": "D1893C5F01B7D1792F001/fabric"
+      },
+      "units": [
+        "D7BAC15684A5CB1C77807"
+      ],
+      "verified": 1,
+      "wall_ms": 26.11733
+    },
+    "Gb2284ae5002f05c6f046": {
+      "files": 1,
+      "identity": "training/T022",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D1EED3179CFBF515448C8"
+      ],
+      "verified": 0,
+      "wall_ms": 0.44533
+    },
+    "Gb4b6ebf49d03335ab96e": {
+      "files": 1,
+      "identity": "training/T073",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DDF6E7BAFF395872197C3/diagnose-fabric": "D0039CE14BFC7E53DF529/diagnose-fabric",
+        "DDF6E7BAFF395872197C3/fabric": "D5CC295DC64B477B26A25/fabric"
+      },
+      "units": [
+        "DDF6E7BAFF395872197C3"
+      ],
+      "verified": 1,
+      "wall_ms": 45.89854
+    },
+    "Gb53846a1a9d4cec5d0df": {
+      "files": 1,
+      "identity": "via/V013",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DB51FA431BB4754E0AE78/fixture": "DB51FA431BB4754E0AE78/fixture"
+      },
+      "units": [
+        "DB51FA431BB4754E0AE78"
+      ],
+      "verified": 1,
+      "wall_ms": 22.90038
+    },
+    "Gb5b60eb117279d9c2e1f": {
+      "files": 1,
+      "identity": "training/T057",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D4E7B43A9385D9E568535/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "D4E7B43A9385D9E568535/fabric": "D2B572E3623E8D3B6BD83/fabric"
+      },
+      "units": [
+        "D4E7B43A9385D9E568535"
+      ],
+      "verified": 1,
+      "wall_ms": 25.24588
+    },
+    "Gba1607b18932fb1d2636": {
+      "files": 1,
+      "identity": "training/T043",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D82864750E71CFD0FAA62/diagnose-fabric": "D3090DEAAAF56CD3AC2ED/diagnose-fabric",
+        "D82864750E71CFD0FAA62/fabric": "D82864750E71CFD0FAA62/fabric"
+      },
+      "units": [
+        "D82864750E71CFD0FAA62"
+      ],
+      "verified": 1,
+      "wall_ms": 155.52283
+    },
+    "Gba17586ba8580317897b": {
+      "files": 1,
+      "identity": "training/T042",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D3090DEAAAF56CD3AC2ED/diagnose-fabric": "D3090DEAAAF56CD3AC2ED/diagnose-fabric",
+        "D3090DEAAAF56CD3AC2ED/fabric": "D3090DEAAAF56CD3AC2ED/fabric"
+      },
+      "units": [
+        "D3090DEAAAF56CD3AC2ED"
+      ],
+      "verified": 1,
+      "wall_ms": 130.85913
+    },
+    "Gba590e85395a1a869498": {
+      "files": 1,
+      "identity": "training/T094",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D3883B33B063C94466169"
+      ],
+      "verified": 0,
+      "wall_ms": 0.4665
+    },
+    "Gbc1f73d25d9668c63228": {
+      "files": 1,
+      "identity": "training/T044",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DE11D8FE21EB832B13411/diagnose-fabric": "DE11D8FE21EB832B13411/diagnose-fabric",
+        "DE11D8FE21EB832B13411/fabric": "DE11D8FE21EB832B13411/fabric"
+      },
+      "units": [
+        "DE11D8FE21EB832B13411"
+      ],
+      "verified": 1,
+      "wall_ms": 111.64117
+    },
+    "Gbcda9b37687964243f4b": {
+      "files": 1,
+      "identity": "training/T006",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D4FFF1EA10562B895AE67/diagnose-fabric": "D03D97AD92629840323C8/diagnose-fabric",
+        "D4FFF1EA10562B895AE67/fabric": "D2B572E3623E8D3B6BD83/fabric"
+      },
+      "units": [
+        "D4FFF1EA10562B895AE67"
+      ],
+      "verified": 1,
+      "wall_ms": 23.98704
+    },
+    "Gbdc43c4ce9964b7d8ee1": {
+      "files": 1,
+      "identity": "via/V007",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D95EFF6A3F40390DF233E/fixture": "D95EFF6A3F40390DF233E/fixture"
+      },
+      "units": [
+        "D95EFF6A3F40390DF233E"
+      ],
+      "verified": 1,
+      "wall_ms": 23.43633
+    },
+    "Gc2977f9c209f0439bbfb": {
+      "files": 1,
+      "identity": "training/T066",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D5CC295DC64B477B26A25/diagnose-fabric": "D0039CE14BFC7E53DF529/diagnose-fabric",
+        "D5CC295DC64B477B26A25/fabric": "D5CC295DC64B477B26A25/fabric"
+      },
+      "units": [
+        "D5CC295DC64B477B26A25"
+      ],
+      "verified": 1,
+      "wall_ms": 43.317
+    },
+    "Gc362471bbae8f4bf2d52": {
+      "files": 1,
+      "identity": "reference/V11",
+      "issues": [
+        "conflict_it",
+        "need_single_it_load"
+      ],
+      "kind": "reference",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D570C06F37AF2AD25A6EE"
+      ],
+      "verified": 0,
+      "wall_ms": 424.32992
+    },
+    "Gc6baac6122a95b15cbfd": {
+      "files": 1,
+      "identity": "training/T024",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D944BC15E7C0BB45367C4"
+      ],
+      "verified": 0,
+      "wall_ms": 0.50396
+    },
+    "Gcaabe9cb5c47d340022a": {
+      "files": 1,
+      "identity": "declaration/N08",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D92051592783E11B8A14E"
+      ],
+      "verified": 0,
+      "wall_ms": 0.29183
+    },
+    "Gcb6d31aab2126ad9041b": {
+      "files": 1,
+      "identity": "via/V002",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D54050DD6D45A3A1BB728/fixture": "D54050DD6D45A3A1BB728/fixture"
+      },
+      "units": [
+        "D54050DD6D45A3A1BB728"
+      ],
+      "verified": 1,
+      "wall_ms": 8.228
+    },
+    "Gcbba9e1c2367a992aef8": {
+      "files": 1,
+      "identity": "via/V004",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DBE171D9CDC58ED5B5ACC/fixture": "DBE171D9CDC58ED5B5ACC/fixture"
+      },
+      "units": [
+        "DBE171D9CDC58ED5B5ACC"
+      ],
+      "verified": 1,
+      "wall_ms": 21.52396
+    },
+    "Gcbddf746015900a07eaa": {
+      "files": 1,
+      "identity": "training/T025",
+      "issues": [
+        "generic_device_model"
+      ],
+      "kind": "training",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DB266A64266B43F651457"
+      ],
+      "verified": 0,
+      "wall_ms": 0.51192
+    },
+    "Gcd0bdec4880412b53c50": {
+      "files": 1,
+      "identity": "training/T059",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D4B42E8A46A2484A55AAE/diagnose-fabric": "D1893C5F01B7D1792F001/diagnose-fabric",
+        "D4B42E8A46A2484A55AAE/fabric": "D1893C5F01B7D1792F001/fabric"
+      },
+      "units": [
+        "D4B42E8A46A2484A55AAE"
+      ],
+      "verified": 1,
+      "wall_ms": 25.40367
+    },
+    "Gcd24c353c221b80a47aa": {
+      "files": 1,
+      "identity": "training/T033",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D4331F433ADF641C6973E/diagnose-fabric": "D3090DEAAAF56CD3AC2ED/diagnose-fabric",
+        "D4331F433ADF641C6973E/fabric": "D4331F433ADF641C6973E/fabric"
+      },
+      "units": [
+        "D4331F433ADF641C6973E"
+      ],
+      "verified": 1,
+      "wall_ms": 101.08117
+    },
+    "Gcd768e93aba1f6571d27": {
+      "files": 1,
+      "identity": "training/T021",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D34CE67DC02369ED86428"
+      ],
+      "verified": 0,
+      "wall_ms": 0.56375
+    },
+    "Gd0befe71e9435e63c4f9": {
+      "files": 4,
+      "identity": "zmk/Z007",
+      "issues": [
+        "format_unknown",
+        "zmk_multiple_transforms"
+      ],
+      "kind": "zmk",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D05BAF92C63358BDFB335",
+        "D197E112AA5400D859103",
+        "D49A55D47D61B85F8AA0F",
+        "D64597BC4042C5E7D1C53"
+      ],
+      "verified": 0,
+      "wall_ms": 1.47592
+    },
+    "Gd0dff5bf10a223099362": {
+      "files": 1,
+      "identity": "training/T082",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D893FA88DA981FC3B0036"
+      ],
+      "verified": 0,
+      "wall_ms": 0.557
+    },
+    "Gd1d7c71c370e30400edb": {
+      "files": 1,
+      "identity": "declaration/N05",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DAF26C67263A2A8C276A1"
+      ],
+      "verified": 0,
+      "wall_ms": 0.32113
+    },
+    "Gd22297eb2d9900ee902b": {
+      "files": 1,
+      "identity": "training/T049",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D0F97EF26F00F5B695051"
+      ],
+      "verified": 0,
+      "wall_ms": 0.45663
+    },
+    "Gd346327e30d4c6f5c4f5": {
+      "files": 4,
+      "identity": "zmk/Z004",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "zmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DE057D1050807132E9CEA/fixture": "DE057D1050807132E9CEA/fixture"
+      },
+      "units": [
+        "D1EF4E73691609E059EC4",
+        "D53DE800B45A7B6268976",
+        "DDEE39A816D3DD61D4DCA",
+        "DE057D1050807132E9CEA"
+      ],
+      "verified": 1,
+      "wall_ms": 25.76525
+    },
+    "Gdb356e77f819eed2670c": {
+      "files": 1,
+      "identity": "via/V008",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DF10BBB1FCCB34D6EEEF1/fixture": "DF10BBB1FCCB34D6EEEF1/fixture"
+      },
+      "units": [
+        "DF10BBB1FCCB34D6EEEF1"
+      ],
+      "verified": 1,
+      "wall_ms": 22.19563
+    },
+    "Gdd0335d27ef4a1827928": {
+      "files": 3,
+      "identity": "zmk/Z001",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "zmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D3ABE154CCD46198321B0/fixture": "D3ABE154CCD46198321B0/fixture"
+      },
+      "units": [
+        "D3ABE154CCD46198321B0",
+        "D448AB6B51014F14E6D6A",
+        "DFCA8121735E314FFDC29"
+      ],
+      "verified": 1,
+      "wall_ms": 20.831
+    },
+    "Gdf70f2a0d2c07a5354a1": {
+      "files": 1,
+      "identity": "via/V019",
+      "issues": [],
+      "kind": "via",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D57691A615DAAFA1CD71B/fixture": "D57691A615DAAFA1CD71B/fixture"
+      },
+      "units": [
+        "D57691A615DAAFA1CD71B"
+      ],
+      "verified": 1,
+      "wall_ms": 22.49533
+    },
+    "Gdf9657a25bb603864dde": {
+      "files": 1,
+      "identity": "training/T046",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DCECEC308AC03369A6E30/diagnose-fabric": "D0039CE14BFC7E53DF529/diagnose-fabric",
+        "DCECEC308AC03369A6E30/fabric": "D5CC295DC64B477B26A25/fabric"
+      },
+      "units": [
+        "DCECEC308AC03369A6E30"
+      ],
+      "verified": 1,
+      "wall_ms": 44.83062
+    },
+    "Ge0089b060b723216e8a1": {
+      "files": 1,
+      "identity": "training/T020",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DD6F1496B9B2C75505B09"
+      ],
+      "verified": 0,
+      "wall_ms": 0.76088
+    },
+    "Ge008d34ae404f6d8f828": {
+      "files": 1,
+      "identity": "qmk/Q018",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D2ABAFF118F3B480B5910/fixture": "D2ABAFF118F3B480B5910/fixture"
+      },
+      "units": [
+        "D2ABAFF118F3B480B5910"
+      ],
+      "verified": 1,
+      "wall_ms": 21.70879
+    },
+    "Ge36433167c5251075a1d": {
+      "files": 1,
+      "identity": "qmk/Q011",
+      "issues": [
+        "matrix cardinality"
+      ],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DD6DA8A0DB7887A8563A4"
+      ],
+      "verified": 0,
+      "wall_ms": 0.28854
+    },
+    "Ge47ab1c18beaaa733b24": {
+      "files": 1,
+      "identity": "training/T067",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D37970E3C10B9DC2687E1/diagnose-fabric": "D1893C5F01B7D1792F001/diagnose-fabric",
+        "D37970E3C10B9DC2687E1/fabric": "D1893C5F01B7D1792F001/fabric"
+      },
+      "units": [
+        "D37970E3C10B9DC2687E1"
+      ],
+      "verified": 1,
+      "wall_ms": 23.52221
+    },
+    "Ge4d48adcf5c3e76a977d": {
+      "files": 1,
+      "identity": "training/T077",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D15921969E680A1D3BD6E"
+      ],
+      "verified": 0,
+      "wall_ms": 0.67163
+    },
+    "Ge4d8164b04d8d7e4627d": {
+      "files": 1,
+      "identity": "reference/V03",
+      "issues": [
+        "conflict_it",
+        "multiple_operating_states"
+      ],
+      "kind": "reference",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D80EF33F86B9AD13B016B"
+      ],
+      "verified": 0,
+      "wall_ms": 760.80179
+    },
+    "Ge7283b935424af9dd6e1": {
+      "files": 1,
+      "identity": "reference/V02",
+      "issues": [
+        "need_single_it_load"
+      ],
+      "kind": "reference",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D243A238CD7F13F7916F8"
+      ],
+      "verified": 0,
+      "wall_ms": 366.726
+    },
+    "Ge73329803599f16de3b0": {
+      "files": 1,
+      "identity": "training/T012",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DAF7CDF57B396A899EEE8/diagnose-fabric": "D2621791AB423D9CAE550/diagnose-fabric",
+        "DAF7CDF57B396A899EEE8/fabric": "D2621791AB423D9CAE550/fabric"
+      },
+      "units": [
+        "DAF7CDF57B396A899EEE8"
+      ],
+      "verified": 1,
+      "wall_ms": 22.26646
+    },
+    "Ge97454ce6f331ac58fa1": {
+      "files": 1,
+      "identity": "training/T001",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D5736169A7AA1F432437A"
+      ],
+      "verified": 0,
+      "wall_ms": 0.56358
+    },
+    "Gea7dcdf8153ed06f80c2": {
+      "files": 1,
+      "identity": "reference/V01",
+      "issues": [
+        "need_single_it_load"
+      ],
+      "kind": "reference",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D0E36AC4E1DBDA7090E11"
+      ],
+      "verified": 0,
+      "wall_ms": 381.51537
+    },
+    "Gead1af628d3c51fea245": {
+      "files": 1,
+      "identity": "training/T084",
+      "issues": [
+        "ambiguous_cpu_model"
+      ],
+      "kind": "training",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D737A2B96F5C07AC1D464"
+      ],
+      "verified": 0,
+      "wall_ms": 0.67313
+    },
+    "Geb1e6a0b4b3f1c5189cb": {
+      "files": 1,
+      "identity": "declaration/N12",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D3B319C44B02C2C160CA9"
+      ],
+      "verified": 0,
+      "wall_ms": 0.20921
+    },
+    "Gedac6a2813ea8e566cad": {
+      "files": 1,
+      "identity": "training/T069",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DCE887781305EE8F7827A"
+      ],
+      "verified": 0,
+      "wall_ms": 0.743
+    },
+    "Gf153e827761bb6eefe3a": {
+      "files": 1,
+      "identity": "qmk/Q010",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "qmk",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D30C18B0A1AD6A3E11B19"
+      ],
+      "verified": 0,
+      "wall_ms": 0.22017
+    },
+    "Gf24d7e332450626022ba": {
+      "files": 1,
+      "identity": "qmk/Q006",
+      "issues": [],
+      "kind": "qmk",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D952ABF21950DFED1D3AB/fixture": "D952ABF21950DFED1D3AB/fixture"
+      },
+      "units": [
+        "D952ABF21950DFED1D3AB"
+      ],
+      "verified": 1,
+      "wall_ms": 22.80729
+    },
+    "Gf842e9256d1968e52fed": {
+      "files": 1,
+      "identity": "declaration/N01",
+      "issues": [
+        "format_unknown"
+      ],
+      "kind": "declaration",
+      "observed": 0,
+      "primary_copy": false,
+      "recognized": 0,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "D08A754639D41CCA3759C"
+      ],
+      "verified": 0,
+      "wall_ms": 0.21671
+    },
+    "Gf95284655154bc9ae907": {
+      "files": 1,
+      "identity": "reference/V07",
+      "issues": [],
+      "kind": "reference",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "D01ECC1BF2404F4E9E5E4/diagnose-transfer": "D01ECC1BF2404F4E9E5E4/diagnose-transfer",
+        "D01ECC1BF2404F4E9E5E4/transfer": "D01ECC1BF2404F4E9E5E4/transfer"
+      },
+      "units": [
+        "D01ECC1BF2404F4E9E5E4"
+      ],
+      "verified": 1,
+      "wall_ms": 637.46071
+    },
+    "Gf9b4d46179d687e925a0": {
+      "files": 1,
+      "identity": "training/T030",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DF57543AD28DC1F746AED/diagnose-fabric": "D905EC2F91368E391A362/diagnose-fabric",
+        "DF57543AD28DC1F746AED/fabric": "D905EC2F91368E391A362/fabric"
+      },
+      "units": [
+        "DF57543AD28DC1F746AED"
+      ],
+      "verified": 1,
+      "wall_ms": 24.73046
+    },
+    "Gfba453cee69f6f1ac27f": {
+      "files": 1,
+      "identity": "training/T087",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DC65636C44C28CF859CD1"
+      ],
+      "verified": 0,
+      "wall_ms": 0.73846
+    },
+    "Gfc3a6f2b2c9559af61e6": {
+      "files": 1,
+      "identity": "training/T051",
+      "issues": [],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": true,
+      "recognized": 1,
+      "state": "pass",
+      "tasks": {
+        "DB66D37BBA4C3282D4033/diagnose-fabric": "DB66D37BBA4C3282D4033/diagnose-fabric",
+        "DB66D37BBA4C3282D4033/fabric": "DB66D37BBA4C3282D4033/fabric"
+      },
+      "units": [
+        "DB66D37BBA4C3282D4033"
+      ],
+      "verified": 1,
+      "wall_ms": 29.43304
+    },
+    "Gff6c45bf39054c82a981": {
+      "files": 1,
+      "identity": "training/T076",
+      "issues": [
+        "no_multi_node_problem"
+      ],
+      "kind": "training",
+      "observed": 1,
+      "primary_copy": false,
+      "recognized": 1,
+      "state": "indeterminate",
+      "tasks": {},
+      "units": [
+        "DCBC4F23DC7C51404432B"
+      ],
+      "verified": 0,
+      "wall_ms": 0.56571
+    }
+  },
+  "summary": {
+    "blocked": {
+      "ambiguous_cpu_model": 1,
+      "conflict_it": 2,
+      "contact_outside_matrix": 2,
+      "duplicate_field": 1,
+      "format_unknown": 22,
+      "generic_device_model": 1,
+      "matrix cardinality": 1,
+      "multiple_operating_states": 2,
+      "need_single_it_load": 4,
+      "no trade-off between distinct test frames": 3,
+      "no_multi_node_problem": 42,
+      "unresolved_rack_limit": 1,
+      "zmk_multiple_transforms": 1
+    },
+    "classes": 82,
+    "decisions": {
+      "indeterminate": 76,
+      "pass": 94
+    },
+    "files": 187,
+    "groups": 170,
+    "identities": 170,
+    "instances": 148,
+    "median_read_and_qa_ms": 21.4845,
+    "observed": 140,
+    "received": 170,
+    "recognized": 152,
+    "released": 94,
+    "representative_groups": 65,
+    "verified": 94
+  }
+}

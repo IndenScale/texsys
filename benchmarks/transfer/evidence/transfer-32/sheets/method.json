@@ -1,0 +1,68 @@
+{
+  "baseline": {
+    "distinct": 293,
+    "plan": {
+      "plan": [
+        2,
+        0,
+        15,
+        172,
+        187
+      ]
+    },
+    "records": 555,
+    "support": 26
+  },
+  "engine": "sha256:3885d0f83ebd2ea8a218066273d3ea9010120ba203cfbdf9c2f635f5f7bcd99d",
+  "first": "sha256:d93ea6813155799db0fb48fad7a59fbbe12509906bcb963de067c4760386be32",
+  "format": "texsys.layout.policy/1",
+  "geometry": "sha256:8b7795824a1983ba930bf6835cb7531d51caac7a7effda38e0fe7603ec501d4f",
+  "model": {
+    "engine": {
+      "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+      "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+      "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+      "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+      "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+      "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+    },
+    "format": "texsys.quality.paired/1",
+    "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+    "max_tokens": 3072,
+    "max_turns": 3,
+    "methods": {
+      "enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "review_metrics.py": "sha256:ee2316a4f13b4827c3dd34f4094d56a2801439ed1283c42825032c42588dcd07",
+      "scored_runs.py": "sha256:9c64afe500708739bd32f8a0d2a639c1dbca067b278e7c95670be9f13079b322"
+    },
+    "model": "Qwen4-35B-A3B-oQ8e",
+    "sampler": "sha256:41dee59077b81014b2205461cd75931783fa64874150e5cb58d536d75d3ae599",
+    "scripts": {
+      "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+      "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+      "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+      "panel_bound.py": "sha256:bf076c75bd1b8b486ae6c69ddaea9572693b26e60e2083c234e732a0c49e177e",
+      "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+      "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+    },
+    "temperature": 0
+  },
+  "previous": "sha256:186c8cd6fdeb6ea500d1696e4de754d7efa8f14757cc7f06bb63a9615de8a585",
+  "programs": {
+    "benchmarks/transfer/intake/shipment.py": "sha256:95f86e5479138ee4c801484c65f839b2e3edf1163e8bde6b587f36c8b2d5409a",
+    "benchmarks/transfer/paired_quality.py": "sha256:41dee59077b81014b2205461cd75931783fa64874150e5cb58d536d75d3ae599",
+    "benchmarks/transfer/provenance/layout.md": "sha256:0f4e16e700a48302bfd67c68b41699205245fb87855127ae1a118145845ef0a0",
+    "benchmarks/transfer/provenance/native_profiles.py": "sha256:28feb343cccebec649bba40f4343f97755b45bb77ee5a25bb6eb955677db0dfe",
+    "benchmarks/transfer/provenance/panel_inputs.py": "sha256:c3b3421ab9b881c32d2fe28ab0b3bcbe096ecf6029e7b35637a37af2a099af15",
+    "benchmarks/transfer/provenance/panel_trials.py": "sha256:afe1f9cfec0301757631f859c2ca620f444b288d4fcb58524c5b5a96c34566a8",
+    "benchmarks/transfer/provenance/profile_traces.py": "sha256:b0f82da57324a3ac9039b332a5c5359cb0a38f7f495991cc1f55f4fe50154d2f",
+    "benchmarks/transfer/verified_runs.py": "sha256:98a2f8ffdbf24838ec6f31b1b6912d66d8e012c6be9865ab5a5abb6ffe5be4d2",
+    "tools/environment_factory/linkage/test_panel_study.py": "sha256:0db9113e6eb55bf9c061378824b3dc4874f4e93c6bdadeb0a4942ffcbdd17bf9",
+    "tools/environment_factory/linkage/test_verified_profile.py": "sha256:5944446c1e9ddc66aee2b6f82c5c58622a00286c2cb7fc84f38c6bba45283da7",
+    "tools/environment_factory/scoped/cluster.py": "sha256:a17c00143bc4a1c88a3be005af54b7de9e8f905958802627258a4fab39314673",
+    "tools/environment_factory/scoped/traced.py": "sha256:26e2e808b2403c302a19f8737200eac713dc6c2ff5e03d77599a05c440c81f63",
+    "tools/environment_factory/scoped/trial_set.py": "sha256:300a655fad8893e482904b541270e9ea530511dd70455aecf5f22ca27bbbd86c"
+  },
+  "sample": 32
+}

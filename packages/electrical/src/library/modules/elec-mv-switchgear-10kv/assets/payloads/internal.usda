@@ -1,0 +1,36 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
+    def Scope "Geometry"
+    {
+        def Cube "Switchgear_Main_Cubicle"
+        {
+            color3f[] primvars:displayColor = [(0.68, 0.71, 0.75)]
+            double size = 1
+            custom string texsys:layerRole = "iac-enclosure"
+            double3 xformOp:scale = (0.8, 1.5, 2.05)
+            double3 xformOp:translate = (0.4, 0.75, 1.025)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Top_Arc_Vent_Plenum"
+        {
+            color3f[] primvars:displayColor = [(0.45, 0.48, 0.54)]
+            double size = 1
+            custom string texsys:layerRole = "arc-relief"
+            double3 xformOp:scale = (0.7, 1.2, 0.25)
+            double3 xformOp:translate = (0.39999999999999997, 0.75, 2.175)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

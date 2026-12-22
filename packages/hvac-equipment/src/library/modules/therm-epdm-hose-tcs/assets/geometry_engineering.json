@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [1.8, 0.04, 0.04],
+  "datum_ref": "DATUM-HOSE-FITTING",
+  "parts": [
+    {
+      "id": "EPDM_Braided_Hose",
+      "role": "flexible-conduit",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [1.8, 0.04, 0.04],
+      "color": [0.16, 0.18, 0.22]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Aramid-Reinforcement-Braid",
+      "role": "pressure-retention",
+      "thickness_mm": 1.5,
+      "material": "Aramid-Fiber",
+      "combustible_class": "V0"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "hose-slack-routing",
+      "description": "Hose cut length tolerance vs rack pull-out slack",
+      "datum_ref": "DATUM-HOSE-FITTING",
+      "contributors": [
+        {
+          "name": "Hose-Cut-Length",
+          "nominal_mm": 15.0,
+          "plus_mm": 5.0,
+          "minus_mm": 5.0,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Flexible U-loop service bend",
+        "plus_mm": 25.0,
+        "minus_mm": 25.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 45.0
+    }
+  ]
+}

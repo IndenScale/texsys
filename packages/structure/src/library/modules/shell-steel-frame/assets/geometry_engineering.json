@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [6.0, 0.4, 4.5],
+  "datum_ref": "GRID-AXIS-AND-FFL-DATUM",
+  "parts": [
+    {
+      "id": "ColumnBasePlate",
+      "role": "steel-base-plate",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.4, 0.4, 0.024],
+      "color": [0.46, 0.5, 0.54]
+    },
+    {
+      "id": "SteelColumn",
+      "role": "primary-steel",
+      "shape": "box",
+      "origin_m": [0.025, 0.025, 0.024],
+      "size_m": [0.35, 0.35, 3.976],
+      "color": [0.28, 0.38, 0.48]
+    },
+    {
+      "id": "MainBeam",
+      "role": "primary-steel",
+      "shape": "box",
+      "origin_m": [0.025, 0.1, 4.0],
+      "size_m": [5.95, 0.2, 0.5],
+      "color": [0.3, 0.42, 0.52]
+    },
+    {
+      "id": "EndPlateCleat",
+      "role": "steel-connector",
+      "shape": "box",
+      "origin_m": [0.375, 0.09, 4.02],
+      "size_m": [0.024, 0.22, 0.43],
+      "color": [0.55, 0.58, 0.62]
+    },
+    {
+      "id": "IntumescentFireproofCoat",
+      "role": "fireproof-coating",
+      "shape": "box",
+      "origin_m": [0.0, 0.075, 3.975],
+      "size_m": [6.0, 0.25, 0.025],
+      "color": [0.85, 0.84, 0.8]
+    }
+  ],
+  "layers": [
+    {
+      "name": "环氧富锌底漆+聚氨酯面漆",
+      "role": "anticorrosion-coating",
+      "thickness_mm": 0.24,
+      "material": "Epoxy-PU",
+      "combustible_class": "B1",
+      "density_kg_m3": 1450.0
+    },
+    {
+      "name": "厚涂型钢结构防火涂料",
+      "role": "fireproof-coating",
+      "thickness_mm": 25.0,
+      "material": "Cementitious-Fireproofing",
+      "combustible_class": "A",
+      "density_kg_m3": 480.0
+    }
+  ],
+  "tolerances": [
+    {
+      "name": "柱垂直度与标高偏差",
+      "nominal_mm": 0.0,
+      "plus_mm": 5.0,
+      "minus_mm": 5.0,
+      "category": "erection"
+    },
+    {
+      "name": "构件加工长度公差",
+      "nominal_mm": 0.0,
+      "plus_mm": 3.0,
+      "minus_mm": 3.0,
+      "category": "fabrication"
+    }
+  ]
+}

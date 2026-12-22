@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.6, 0.6, 0.04],
+  "datum_ref": "ELEVATED-GRID-TOP",
+  "parts": [
+    {
+      "id": "CalciumSulfateCorePanel",
+      "role": "floor-panel-core",
+      "shape": "box",
+      "origin_m": [0.002, 0.002, 0.0],
+      "size_m": [0.596, 0.596, 0.038],
+      "color": [0.64, 0.66, 0.68]
+    },
+    {
+      "id": "AntistaticHplTopping",
+      "role": "antistatic-topping",
+      "shape": "box",
+      "origin_m": [0.002, 0.002, 0.038],
+      "size_m": [0.596, 0.596, 0.002],
+      "color": [0.78, 0.82, 0.84]
+    },
+    {
+      "id": "ConductiveEdgeGasketSouth",
+      "role": "conductive-gasket",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.6, 0.002, 0.04],
+      "color": [0.18, 0.2, 0.22]
+    },
+    {
+      "id": "ConductiveEdgeGasketNorth",
+      "role": "conductive-gasket",
+      "shape": "box",
+      "origin_m": [0.0, 0.598, 0.0],
+      "size_m": [0.6, 0.002, 0.04],
+      "color": [0.18, 0.2, 0.22]
+    },
+    {
+      "id": "ConductiveEdgeGasketWest",
+      "role": "conductive-gasket",
+      "shape": "box",
+      "origin_m": [0.0, 0.002, 0.0],
+      "size_m": [0.002, 0.596, 0.04],
+      "color": [0.18, 0.2, 0.22]
+    },
+    {
+      "id": "ConductiveEdgeGasketEast",
+      "role": "conductive-gasket",
+      "shape": "box",
+      "origin_m": [0.598, 0.002, 0.0],
+      "size_m": [0.002, 0.596, 0.04],
+      "color": [0.18, 0.2, 0.22]
+    }
+  ],
+  "layers": [
+    {
+      "name": "防静电 HPL/陶瓷贴面层",
+      "role": "antistatic-topping",
+      "thickness_mm": 2.0,
+      "material": "Antistatic-HPL",
+      "combustible_class": "A",
+      "density_kg_m3": 1400.0
+    },
+    {
+      "name": "四周导电嵌缝密封胶条",
+      "role": "conductive-gasket",
+      "thickness_mm": 2.0,
+      "material": "Conductive-EPDM",
+      "combustible_class": "B1",
+      "density_kg_m3": 1250.0
+    }
+  ],
+  "tolerances": [
+    {
+      "name": "面板模数与板厚加工公差",
+      "nominal_mm": 0.0,
+      "plus_mm": 0.5,
+      "minus_mm": 0.5,
+      "category": "fabrication"
+    }
+  ]
+}

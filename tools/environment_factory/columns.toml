@@ -1,0 +1,22 @@
+# 全匹配归一化后的字段名。数量与单台配置必须分别落到同一对象。
+[columns]
+count = [
+  '(?:(?:no\.?|num(?:ber)?|total(?: number)?|#|count)(?: of)? )?(?:(?:compute|gpu|accelerated|worker) )?(?:nodes?|servers?)(?: count)?',
+  '(?:nodes?|servers?) \((?:count|#|total)\)',
+]
+quantity = ['count', 'number', 'quantity', 'qty\.?']
+object = ['(?:(?:compute|gpu) )?(?:node|server|hardware) (?:type|model|family|configuration)', 'type of (?:node|server)']
+group = ['(?:partition|pool|group|island|system|cluster)(?: name)?', 'model', 'hardware', 'type']
+device = ['(?:(?:number of|#) )?(?:gpu|accelerator|apu)s?(?: (?:type|model|hardware|configuration|card|specifications?|\+ slices))?', '(?:gpu|accelerator)s? \((?:pcie|model|type)\)']
+per = ['(?:(?:number of|#|num) )?(?:gpu|accelerator|apu)s?\s*(?:/|per)\s*(?:(?:compute|gpu) )?(?:node|server)s?(?: \(.*\))?']
+total = ['(?:(?:system )?total|aggregate)(?: number of)? (?:gpu|apu|accelerator)s?', '(?:gpu|apu|accelerator)s? (?:aggregate|total)']
+detail = ['(?:processor|cpu)s?(?: cores)?(?: per node)?', '(?:ram|memory|vram)(?: each| per node| \(gib\)| \(gb\))?', 'cores(?: per node)?', 'server specifications', 'node description']
+field = ['attribute', 'parameter', 'specification', 'property', 'field']
+value = ['value', 'configuration', 'details?']
+
+[policy]
+max_tables = 128
+max_rows = 1024
+max_cells = 48
+max_projects = 48
+max_scope_chars = 145

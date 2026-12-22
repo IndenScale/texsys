@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "texsys-aidc-service"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["texsys"]
+
+[project.entry-points."texsys.assessment"]
+aidc = "texsys_aidc_service:provider"
+
+[project.entry-points."texsys.assessment.projection"]
+aidc = "texsys_aidc_service.drawings:provider"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["texsys_aidc_service*"]
+
+[tool.uv.sources]
+texsys = { workspace = true }

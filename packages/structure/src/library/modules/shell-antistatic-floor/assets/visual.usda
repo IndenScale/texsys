@@ -1,0 +1,378 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./shell-antistatic-floor_Properties.usda@,
+        @./shell-antistatic-floor_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom token texsys:representation = "promo_mesh"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "grid_bearing"
+        {
+            custom double3 texsys:normal = (0, 0, -1)
+            double3 xformOp:translate = (0.3, 0.3, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "equipment_floor"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (0.3, 0.3, 0.04)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cube "CalciumSulfateCorePanel"
+                {
+                    color3f[] primvars:displayColor = [(0.28, 0.68, 0.34)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.596, 0.596, 0.038)
+                    double3 xformOp:translate = (0.3, 0.3, 0.019)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "AntistaticHplTopping"
+                {
+                    color3f[] primvars:displayColor = [(0.28, 0.68, 0.34)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.596, 0.596, 0.002)
+                    double3 xformOp:translate = (0.3, 0.3, 0.039)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketSouth"
+                {
+                    color3f[] primvars:displayColor = [(0.28, 0.68, 0.34)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.6, 0.002, 0.04)
+                    double3 xformOp:translate = (0.3, 0.001, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketNorth"
+                {
+                    color3f[] primvars:displayColor = [(0.28, 0.68, 0.34)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.6, 0.002, 0.04)
+                    double3 xformOp:translate = (0.3, 0.599, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketWest"
+                {
+                    color3f[] primvars:displayColor = [(0.28, 0.68, 0.34)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.002, 0.596, 0.04)
+                    double3 xformOp:translate = (0.001, 0.3, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketEast"
+                {
+                    color3f[] primvars:displayColor = [(0.28, 0.68, 0.34)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.002, 0.596, 0.04)
+                    double3 xformOp:translate = (0.599, 0.3, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cube "CalciumSulfateCorePanel"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.596, 0.596, 0.038)
+                    double3 xformOp:translate = (0.3, 0.3, 0.019)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "AntistaticHplTopping"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.596, 0.596, 0.002)
+                    double3 xformOp:translate = (0.3, 0.3, 0.039)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketSouth"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.6, 0.002, 0.04)
+                    double3 xformOp:translate = (0.3, 0.001, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketNorth"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.6, 0.002, 0.04)
+                    double3 xformOp:translate = (0.3, 0.599, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketWest"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.002, 0.596, 0.04)
+                    double3 xformOp:translate = (0.001, 0.3, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketEast"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.002, 0.596, 0.04)
+                    double3 xformOp:translate = (0.599, 0.3, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cube "CalciumSulfateCorePanel"
+                {
+                    color3f[] primvars:displayColor = [(0.6912, 0.7128, 0.7344)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.596, 0.596, 0.038)
+                    double3 xformOp:translate = (0.3, 0.3, 0.019)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "AntistaticHplTopping"
+                {
+                    color3f[] primvars:displayColor = [(0.8424, 0.8856, 0.9072)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.596, 0.596, 0.002)
+                    double3 xformOp:translate = (0.3, 0.3, 0.039)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketSouth"
+                {
+                    color3f[] primvars:displayColor = [(0.1944, 0.216, 0.2376)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.6, 0.002, 0.04)
+                    double3 xformOp:translate = (0.3, 0.001, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketNorth"
+                {
+                    color3f[] primvars:displayColor = [(0.1944, 0.216, 0.2376)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.6, 0.002, 0.04)
+                    double3 xformOp:translate = (0.3, 0.599, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketWest"
+                {
+                    color3f[] primvars:displayColor = [(0.1944, 0.216, 0.2376)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.002, 0.596, 0.04)
+                    double3 xformOp:translate = (0.001, 0.3, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketEast"
+                {
+                    color3f[] primvars:displayColor = [(0.1944, 0.216, 0.2376)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.002, 0.596, 0.04)
+                    double3 xformOp:translate = (0.599, 0.3, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cube "CalciumSulfateCorePanel"
+                {
+                    color3f[] primvars:displayColor = [(0.64, 0.66, 0.68)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.596, 0.596, 0.038)
+                    double3 xformOp:translate = (0.3, 0.3, 0.019)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "AntistaticHplTopping"
+                {
+                    color3f[] primvars:displayColor = [(0.78, 0.82, 0.84)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.596, 0.596, 0.002)
+                    double3 xformOp:translate = (0.3, 0.3, 0.039)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketSouth"
+                {
+                    color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.6, 0.002, 0.04)
+                    double3 xformOp:translate = (0.3, 0.001, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketNorth"
+                {
+                    color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.6, 0.002, 0.04)
+                    double3 xformOp:translate = (0.3, 0.599, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketWest"
+                {
+                    color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.002, 0.596, 0.04)
+                    double3 xformOp:translate = (0.001, 0.3, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ConductiveEdgeGasketEast"
+                {
+                    color3f[] primvars:displayColor = [(0.18, 0.2, 0.22)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.002, 0.596, 0.04)
+                    double3 xformOp:translate = (0.599, 0.3, 0.02)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+    }
+}
+

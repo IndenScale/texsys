@@ -1,0 +1,24 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Network-Switch"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "NVIDIA"
+    custom string aif:core:modelNumber = "SN2201"
+    custom float3 aif:core:overallGeometryDimensions = (428, 432, 43.9)
+    custom float aif:core:weight = 7.41
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:libertyModel = "nvidia-sn2201-48x1g-4x100g"
+    custom string aif:spec:ports = "48x 1G Base-T RJ45 + 4x 100GbE QSFP28"
+    custom int aif:spec:rackUnits = 1
+    custom string aif:spec:redundancy = "1+1 hot-swap PSU"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:f841c7b37acc594763da1b0a68a2fdde479838870aa3a2aa7357290001eedf3f"
+}
+

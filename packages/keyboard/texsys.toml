@@ -1,0 +1,21 @@
+schema_version = 1
+
+[project]
+name = "keyboard"
+version = "0.1.0"
+
+[layout]
+source = "src"
+assets = "assets"
+build = "build"
+
+[package]
+kind = "capability"
+description = "键盘装配尺寸、按压裕量与扫描矩阵"
+capabilities = ["rules", "solver"]
+include = []
+
+[package.runtime]
+api_version = 1
+modules = ["texsys_keyboard"]
+requires = []

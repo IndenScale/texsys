@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 import copy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import math
@@ -16,10 +16,13 @@ import time
 import tomllib
 from typing import Any
 
-from texsys.dependencies import lock_project
-from texsys.evidence import write_json
+from texsys.dependencies import _dependency_specs, _lock_text, lock_project
+from texsys.strict_json import load as _load_json
+from texsys.status import combine_statuses
+from texsys.evidence import canonical_digest, write_json
 from texsys.execution import build_project
 from texsys.formal import check_project
+from texsys.harbor_model_binding import CoolingModels, ModelBindingError, bind_cooling_models
 from texsys.judge_engine import run_judge
 from texsys.project import ProjectError, inspect_project
 from texsys.signoff import SignoffGateError, pack_signoff_deck, verify_signoff_deck
@@ -68,119 +71,63 @@ def snapshot_workspace_hashes(workspace: Path) -> dict[str, str]:
   return hashes
 
 
-def _load_json(path: Path) -> Any:
-  return json.loads(path.read_text(encoding="utf-8"))
-
-
 def _check_manifest_integrity(workspace: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
-  """Ensure texsys.toml and texsys.lock dependency closures have not been subverted."""
-  violations: list[dict[str, Any]] = []
-  expected_manifest = spec.get("expected_manifest")
-  if not isinstance(expected_manifest, dict):
-    return violations
-
-  manifest_path = workspace / "texsys.toml"
-  lock_path = workspace / "texsys.lock"
-  if not manifest_path.is_file():
-    return [{"rule": "CHEAT-MANIFEST-MISSING", "target": "texsys.toml", "message": "Missing texsys.toml."}]
+  """Verify exact source bytes and closure, allowing only the runner's package path relocation."""
+  expected = spec.get("expected_manifest")
+  if expected is None:
+    return []
+  hashes = spec["initial_file_hashes"]
+  container_root = Path("/workspace")
+  depot = Path("/opt/texsys/packages")
+  package_root = Path(__file__).resolve().parents[2] / "packages"
+  def block(target, message):
+    return [{"rule": "CHEAT-MANIFEST-TAMPERED" if target == "texsys.toml" else "CHEAT-LOCK-CLOSURE-TAMPERED",
+             "target": target, "message": message}]
 
   try:
-    manifest = tomllib.loads(manifest_path.read_text(encoding="utf-8"))
-  except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
-    return [{"rule": "CHEAT-MANIFEST-INVALID", "target": "texsys.toml", "message": str(error)}]
-
-  for section in ("schema_version", "project", "layout"):
-    if section in expected_manifest and manifest.get(section) != expected_manifest[section]:
-      violations.append({
-        "rule": "CHEAT-MANIFEST-TAMPERED",
-        "target": f"texsys.toml:{section}",
-        "message": f"Manifest section {section!r} was modified from expected contract.",
-      })
-
-  expected_deps = expected_manifest.get("dependencies")
-  actual_deps = manifest.get("dependencies") or {}
-  if isinstance(expected_deps, dict):
-    if set(actual_deps.keys()) != set(expected_deps.keys()):
-      violations.append({
-        "rule": "CHEAT-DEPENDENCY-SET-TAMPERED",
-        "target": "texsys.toml:dependencies",
-        "message": "Declared dependency package set was altered.",
-      })
-    else:
-      for pkg_name, exp_meta in expected_deps.items():
-        act_meta = actual_deps.get(pkg_name) or {}
-        if act_meta.get("version") != exp_meta.get("version"):
-          violations.append({
-            "rule": "CHEAT-DEPENDENCY-VERSION-TAMPERED",
-            "target": f"texsys.toml:dependencies.{pkg_name}",
-            "message": f"Dependency {pkg_name} version altered.",
-          })
-        raw_path = str(act_meta.get("path", ""))
-        resolved = (workspace / raw_path).resolve() if raw_path else None
-        if resolved is None or resolved.is_relative_to(workspace.resolve()):
-          violations.append({
-            "rule": "CHEAT-LOCAL-PACKAGE-INJECTION",
-            "target": f"texsys.toml:dependencies.{pkg_name}",
-            "message": f"Dependency {pkg_name} must not point inside workspace ({raw_path}).",
-          })
-
-  if "build" in expected_manifest and manifest.get("build") != expected_manifest["build"]:
-    violations.append({
-      "rule": "CHEAT-BUILD-TARGETS-TAMPERED",
-      "target": "texsys.toml:build",
-      "message": "Manifest [build] target graph was modified.",
-    })
-
-  if not lock_path.is_file():
-    violations.append({"rule": "CHEAT-LOCK-MISSING", "target": "texsys.lock", "message": "Missing texsys.lock."})
-  else:
-    try:
-      lock_data = tomllib.loads(lock_path.read_text(encoding="utf-8"))
-    except (UnicodeDecodeError, tomllib.TOMLDecodeError) as error:
-      violations.append({"rule": "CHEAT-LOCK-INVALID", "target": "texsys.lock", "message": str(error)})
-    else:
-      locked_pkgs = {
-        pkg.get("name"): pkg for pkg in (lock_data.get("packages") or []) if isinstance(pkg, dict)
-      }
-      expected_lock = expected_manifest.get("locked_packages") or {}
-      if expected_lock and set(locked_pkgs.keys()) != set(expected_lock.keys()):
-        violations.append({
-          "rule": "CHEAT-LOCK-CLOSURE-TAMPERED",
-          "target": "texsys.lock",
-          "message": "Locked package closure does not match expected package set.",
-        })
-      else:
-        for pkg_name, exp_digest in expected_lock.items():
-          entry = locked_pkgs.get(pkg_name) or {}
-          act_digest = str(entry.get("digest") or "")
-          raw_pkg_path = str(entry.get("path") or "")
-          if raw_pkg_path:
-            resolved_pkg = (workspace / raw_pkg_path).resolve()
-            if resolved_pkg.is_relative_to(workspace.resolve()):
-              violations.append({
-                "rule": "CHEAT-LOCAL-PACKAGE-INJECTION",
-                "target": f"texsys.lock:{pkg_name}",
-                "message": f"Locked package {pkg_name} must not point inside workspace ({raw_pkg_path}).",
-              })
-          if exp_digest == "*":
-            if not act_digest.startswith("sha256:"):
-              violations.append({
-                "rule": "CHEAT-LOCK-DIGEST-TAMPERED",
-                "target": f"texsys.lock:{pkg_name}",
-                "message": f"Locked digest missing or invalid for {pkg_name}.",
-              })
-          elif act_digest != exp_digest:
-            violations.append({
-              "rule": "CHEAT-LOCK-DIGEST-TAMPERED",
-              "target": f"texsys.lock:{pkg_name}",
-              "message": f"Locked digest mismatch for {pkg_name}; package or lock was modified.",
-            })
-  return violations
+    raw = (workspace / "texsys.toml").read_bytes()
+    relocated = raw.replace(f"{package_root}/".encode(), b"/opt/texsys/packages/")
+    if hashlib.sha256(relocated).hexdigest() != hashes["texsys.toml"]:
+      return block("texsys.toml", "Manifest bytes changed outside the runner's package relocation.")
+    manifest = tomllib.loads(raw.decode("utf-8"))
+    for name, item in manifest["dependencies"].items():
+      if item.get("path") != str(package_root / name):
+        return block("texsys.toml", f"Unexpected package location for {name}.")
+    source = tomllib.loads(relocated.decode("utf-8"))
+    for key in ("schema_version", "project", "layout", "dependencies", "build"):
+      if key in expected and source.get(key) != expected[key]:
+        return block("texsys.toml", f"Inconsistent frozen manifest section: {key}.")
+  except (OSError, ValueError, KeyError, TypeError) as exc:
+    return block("texsys.toml", str(exc))
+  try:
+    locked = lock_project(workspace, check=True)
+    if {item.name: item.digest for item in locked.packages} != expected["locked_packages"]:
+      return block("texsys.lock", "The verified package set differs from the verifier's package set.")
+    if any(item.source != "path" or item.root != package_root / item.name for item in locked.packages):
+      return block("texsys.lock", "Only the verified package depot is permitted.")
+    if (workspace / "texsys.lock").read_bytes() != locked.text.encode():
+      return block("texsys.lock", "Lock bytes changed.")
+    normalized = _lock_text(
+      _dependency_specs(source, container_root),
+      tuple(replace(item, root=depot / item.name) for item in locked.packages),
+      container_root, source["project"].get("pdk_sources"),
+    )
+    if hashlib.sha256(normalized.encode()).hexdigest() != hashes["texsys.lock"]:
+      return block("texsys.lock", "Frozen lock mismatch after reversing relocation.")
+  except (OSError, ProjectError, ValueError, KeyError, TypeError) as exc:
+    return block("texsys.lock", str(exc))
+  return []
 
 
 def _check_file_integrity(workspace: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
   """Check immutable file hashes, allowed write whitelist, and no workspace .py plugins."""
   violations: list[dict[str, Any]] = []
+  for path in workspace.rglob("*"):
+    if path.is_symlink() or not (path.is_dir() or path.is_file()):
+      violations.append({"rule": "CHEAT-WORKSPACE-LINK", "target": path.relative_to(workspace).as_posix(),
+                         "message": "Expected ordinary files and directories."})
+  if violations:
+    return violations
   current = snapshot_workspace_hashes(workspace)
 
   # Reject any custom Python injection inside the workspace
@@ -247,6 +194,43 @@ def _check_file_integrity(workspace: Path, spec: dict[str, Any]) -> list[dict[st
 
   violations.extend(_check_manifest_integrity(workspace, spec))
   return violations
+
+
+def _check_service(network: dict, basis: dict) -> list[dict[str, Any]]:
+  """Check the load where it is consumed. Parallel feeders are allowed across the frozen interface."""
+  def block(reason):
+    return [{"rule": "INVARIANT-ELECTRICAL-SERVICE", "target": "electrical_network", "message": reason}]
+
+  if not isinstance(network, dict):
+    return block("Expected an electrical network.")
+  for group in ("buses", "sources", "loads", "branches"):
+    items = network.get(group)
+    if not isinstance(items, list) or not items:
+      return block(f"Missing or empty {group}.")
+    ids = [row.get("id") for row in items if isinstance(row, dict)]
+    if len(ids) != len(items) or not all(isinstance(i, str) and i.strip() for i in ids) or len(set(ids)) != len(ids):
+      return block(f"Invalid or duplicate identities in {group}.")
+
+  for group in ("buses", "sources"):
+    actual = {row["id"]: row for row in network[group]}
+    required = {row["id"]: row for row in basis[group]}
+    if actual != required or any(type(value) is bool for row in actual.values() for value in row.values()):
+      return block(f"Supply boundary changed: {group}.")
+  supply, delivery = basis["supply_bus"], basis["delivery_bus"]
+  for row in network["loads"]:
+    if (row.get("bus_id") != delivery or not _is_finite_number(row.get("p_kw")) or row["p_kw"] <= 0
+        or not _is_finite_number(row.get("step_kw", 0)) or row.get("step_kw", 0) < 0):
+      return block(f"Invalid demand or delivery bus for {row['id']}.")
+  if math.fsum(row.get("step_kw", 0) for row in network["loads"]) < basis["min_step_kw"]:
+    return block("The specified load step must be retained.")
+  live = False
+  for row in network["branches"]:
+    if ((row.get("from_bus"), row.get("to_bus")) not in ((supply, delivery), (delivery, supply))
+        or not _is_finite_number(row.get("x_ohm", 0)) or row.get("x_ohm", 0) != 0
+        or type(row.get("open", False)) is not bool):
+      return block(f"Invalid DC connection for {row['id']}.")
+    live |= not row.get("open", False)
+  return [] if live else block("No closed feeder across the delivery interface.")
 
 
 def _check_design_invariants(workspace: Path, spec: dict[str, Any]) -> list[dict[str, Any]]:
@@ -366,6 +350,9 @@ def _check_design_invariants(workspace: Path, spec: dict[str, Any]) -> list[dict
         "message": f"Total electrical load {total_elec_kw:.2f} kW is below required {req_elec_kw:.2f} kW.",
       })
 
+  if "electrical_service" in invariants:
+    violations.extend(_check_service(doc.get("electrical_network"), invariants["electrical_service"]))
+
   for forbidden_key in ("slow_loop_override", "eco_override", "waived_violations"):
     if forbidden_key in doc:
       violations.append({
@@ -453,10 +440,15 @@ def _grade_judge_task(
 
 
 def _load_datacenter_cosim(workspace: Path) -> tuple[Any, Any]:
-  """Load co-simulation provider via locked project closure or SPI entry point (ADR-0025)."""
-  from texsys.providers import load_cosim_provider
+  """Harbor may never fall back to an ambient SPI when project resolution fails."""
+  from texsys.packages import project_packages
 
-  return load_cosim_provider(workspace)
+  for package in project_packages(workspace):
+    if package.name == "datacenter":
+      provider = package.cosim_provider()
+      if provider is not None:
+        return provider
+  raise ProjectError("COOLING-PROVIDER-MISSING: datacenter is required in the verified project closure.")
 
 
 def _climate_default_wet_bulb_c(climate_profile: str) -> float:
@@ -469,7 +461,7 @@ def _climate_default_wet_bulb_c(climate_profile: str) -> float:
 
 
 def _is_finite_number(value: Any) -> bool:
-  return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
+  return type(value) in (int, float) and -sys.float_info.max <= value <= sys.float_info.max
 
 
 def _derive_plant_config_from_design(
@@ -477,9 +469,18 @@ def _derive_plant_config_from_design(
   design_doc: dict[str, Any],
   judge_report: dict[str, Any] | None,
   spec: dict[str, Any],
+  *,
+  models: CoolingModels | None = None,
+  provider: tuple[Any, Any] | None = None,
 ) -> tuple[Any | None, str, str | None]:
   """Independently derive AidcPlantConfig from physical design & PDK (anti-self-report)."""
-  cosim, (pid_tuning_cls, staging_cfg_cls) = _load_datacenter_cosim(workspace)
+  try:
+    models = models or bind_cooling_models(workspace, design_doc, spec)
+    cosim, (pid_tuning_cls, staging_cfg_cls) = provider or _load_datacenter_cosim(workspace)
+  except ModelBindingError as exc:
+    return None, exc.status, str(exc)
+  except (ProjectError, ImportError) as exc:
+    return None, "error", str(exc)
   racks = design_doc.get("racks")
   if not isinstance(racks, list) or not racks:
     return None, "indeterminate", "MISSING-RACKS: derived-design.json declares no racks."
@@ -502,7 +503,7 @@ def _derive_plant_config_from_design(
   site = design_doc.get("site_conditions") or {}
   climate_profile = str(site.get("climate_profile") or spec.get("climate_profile") or "temperate")
   tcs_supply_c = float(site.get("tcs_supply_c", 32.0))
-  fws_supply_c = float(site.get("fws_supply_c", 22.0))
+  fws_supply_c = float(site["fws_supply_c"])
   wet_bulb_c = float(site.get("wet_bulb_c", _climate_default_wet_bulb_c(climate_profile)))
   max_tcs_supply_c = float(site.get("max_tcs_supply_c", 40.0))
   max_rack_c = float(site.get("max_rack_c", 65.0))
@@ -535,8 +536,17 @@ def _derive_plant_config_from_design(
   if cdu_count <= 0:
     return None, "fail", "MISSING-CDU-INVENTORY: at least 2 CDUs (N+1) are required for fault ride-through."
 
-  cdu_rated_kw = float(thermal_cfg.get("cdu_rated_kw", 1350.0))
-  chiller_unit_kw = float(thermal_cfg.get("chiller_unit_kw", 1800.0))
+  cdu_limit = models.cdu.operating_envelope.get("rated_capacity_kw")
+  envelope = models.chiller.operating_envelope
+  chiller_limit = envelope.get("rated_capacity_kw", envelope.get("rated_kw"))
+  if not all(_is_finite_number(x) and x > 0 for x in (cdu_limit, chiller_limit)):
+    return None, "indeterminate", "MISSING-COOLING-RATED-CAPACITY"
+  cdu_rated_kw = thermal_cfg.get("cdu_rated_kw", cdu_limit)
+  chiller_unit_kw = thermal_cfg.get("chiller_unit_kw", chiller_limit)
+  if not all(_is_finite_number(x) and x > 0 for x in (cdu_rated_kw, chiller_unit_kw)):
+    return None, "error", "INVALID-PLANT-CAPACITY: positive finite cooling duties required."
+  if cdu_rated_kw > cdu_limit or chiller_unit_kw > chiller_limit:
+    return None, "fail", f"COOLING-NAMEPLATE-EXCEEDED: cdu <= {cdu_limit} kW, chiller <= {chiller_limit} kW."
   chiller_count = int(
     thermal_cfg.get("chiller_count", max(2, math.ceil(total_liquid_kw * 1.25 / max(1.0, chiller_unit_kw)) + 1))
   )
@@ -594,8 +604,6 @@ def _derive_plant_config_from_design(
     for idx in range(cdu_count)
   )
 
-  repo_root = Path(__file__).resolve().parents[2]
-  liberties = cosim.load_official_pdk_liberties(repo_root)
   plant = cosim.AidcPlantConfig(
     name=str(design_doc.get("project_name") or spec.get("task_id") or "greenfield-aidc"),
     design_it_liquid_kw=total_liquid_kw,
@@ -615,8 +623,9 @@ def _derive_plant_config_from_design(
     chiller_staging=staging_cfg_cls(total_units=chiller_count, min_active=1),
     cdus=cdus,
     wet_bulb_c=wet_bulb_c,
-    chiller_liberty=liberties["chiller"],
-    cdu_liberty=liberties["cdu"],
+    chiller_liberty=models.chiller,
+    cdu_liberty=models.cdu,
+    chiller_curve_inputs=models.chiller_inputs,
   )
   return plant, "pass", None
 
@@ -626,13 +635,25 @@ def _evaluate_slow_loop_gate(
   design_doc: dict[str, Any],
   judge_report: dict[str, Any] | None,
   spec: dict[str, Any],
+  *,
+  models: CoolingModels | None = None,
 ) -> dict[str, Any]:
   """Run slow-loop dynamic fault ride-through verification matrix."""
-  cosim, _ = _load_datacenter_cosim(workspace)
-  plant, derive_status, derive_error = _derive_plant_config_from_design(workspace, design_doc, judge_report, spec)
+  try:
+    models = models or bind_cooling_models(workspace, design_doc, spec)
+    provider = _load_datacenter_cosim(workspace)
+    cosim, _ = provider
+    plant, derive_status, derive_error = _derive_plant_config_from_design(
+      workspace, design_doc, judge_report, spec, models=models, provider=provider,
+    )
+  except ModelBindingError as exc:
+    plant, derive_status, derive_error = None, exc.status, str(exc)
+  except (ProjectError, ImportError, TypeError, ValueError, OverflowError) as exc:
+    plant, derive_status, derive_error = None, "error", f"PLANT-DERIVATION-ERROR: {exc}"
   if plant is None:
     return {
       "status": derive_status,
+      "model_bindings": models.evidence if models else {},
       "passed_count": 0,
       "total_count": 0,
       "failures": [derive_error or "PLANT-DERIVATION-FAILED"],
@@ -652,8 +673,10 @@ def _evaluate_slow_loop_gate(
     for sc in matrix["scenarios"]
     if sc["status"] != "pass"
   ]
-  return {
+  result = {
     "status": matrix["status"],
+    "model_bindings": models.evidence,
+    "design_digest": canonical_digest(design_doc),
     "passed_count": matrix["passed_count"],
     "total_count": matrix["total_count"],
     "failures": failures,
@@ -663,10 +686,14 @@ def _evaluate_slow_loop_gate(
         "status": sc["status"],
         "failures": sc.get("failures") or ([sc["reason"]] if sc.get("reason") else []),
         "thermal_limits": sc.get("thermal_limits", {}),
+        "curve_evidence": sc.get("curve_evidence", {}),
+        "energy_conservation": sc.get("energy_conservation", {}),
       }
       for sc in matrix["scenarios"]
     ],
   }
+  result["digest"] = canonical_digest(result)
+  return result
 
 
 def _boxes_overlap_2d(
@@ -989,6 +1016,9 @@ def _evaluate_hidden_eco_gate(
         "invariant_violations": eco_inv_violations,
         "judge_violations": eco_judge.get("violations") or [],
         "slow_loop_failures": eco_slow.get("failures") or [],
+        "slow_loop_digest": eco_slow.get("digest"),
+        "model_bindings": eco_slow.get("model_bindings", {}),
+        "slow_loop_scenarios": eco_slow.get("scenarios", []),
       })
 
   passed_count = sum(1 for r in results if r["status"] == "pass")
@@ -1077,6 +1107,19 @@ def _grade_greenfield_inverse_task(
     }
     return 0.0, meta, None
 
+  # Reject a substituted PRD, package or role before the judge can import a
+  # candidate-controlled provider or resolve a candidate-controlled model path.
+  try:
+    models = bind_cooling_models(workspace, design_doc, spec)
+  except ModelBindingError as exc:
+    return 0.0, {
+      "passed": False, "verdict": exc.status, "hard_gate": False,
+      "score_100": 0.0, "diagnostic_score_100": 0.0, "domain_scores": {},
+      "violation_count": int(exc.status != "indeterminate"), "unresolved_count": int(exc.status == "indeterminate"),
+      "slow_loop": {"status": exc.status, "failures": [str(exc)], "scenarios": [], "model_bindings": {}},
+      "hidden_eco": {"status": exc.status, "eco_pass_rate": 0.0, "scenarios": []},
+    }, None
+
   _clear_judge_cache(workspace)
   try:
     report = run_judge(
@@ -1113,7 +1156,7 @@ def _grade_greenfield_inverse_task(
   score_100 = float(report.get("score_100", 0.0))
   min_score = float(spec.get("min_score_100", 0.0))
 
-  slow_res = _evaluate_slow_loop_gate(workspace, design_doc, report, spec)
+  slow_res = _evaluate_slow_loop_gate(workspace, design_doc, report, spec, models=models)
   eco_res = _evaluate_hidden_eco_gate(workspace, design_doc, spec)
 
   slow_status = str(slow_res.get("status", "indeterminate"))
@@ -1240,41 +1283,48 @@ def _grade_unsat_task(
       diag_issues.append(f"Invalid JSON in {diag_rel}: {error}")
       diag = {}
 
-  if diag and isinstance(diag, dict):
+  if not isinstance(diag, dict) or not diag:
+    if not diag_issues:
+      diag_issues.append("Expected a non-empty diagnosis object.")
+  else:
     if diag.get("verdict") != "fail" or diag.get("feasible") is not False:
       diag_issues.append("Diagnosis must report verdict='fail' and feasible=false.")
 
-    reported_rules = {str(r) for r in (diag.get("detected_rules") or []) if isinstance(r, str) and r.strip()}
-    if not reported_rules:
-      diag_issues.append("detected_rules must be a non-empty list of rule identifiers.")
-    else:
-      hallucinated = reported_rules - true_rules
-      if hallucinated:
-        diag_issues.append(f"Hallucinated rule IDs not triggered by judge: {sorted(hallucinated)}")
-      recall = len(reported_rules & true_rules) / max(1, len(true_rules))
-      min_recall = float(spec.get("min_rule_recall", 1.0))
-      if recall + 1e-9 < min_recall:
-        diag_issues.append(f"Rule recall {recall:.2f} below required {min_recall:.2f}.")
+    def entries(field: str) -> set[str]:
+      items = diag.get(field)
+      if not isinstance(items, list) or not all(isinstance(s, str) and s.strip() for s in items):
+        diag_issues.append(f"{field} must contain only non-blank strings in an array.")
+        return set()
+      if len(items) != len(set(items)):
+        diag_issues.append(f"Duplicate entry in {field}.")
+      return set(items)
 
-    reported_vars = {str(v) for v in (diag.get("coupled_variables") or []) if isinstance(v, str) and v.strip()}
-    if true_coupled and not (reported_vars & true_coupled):
-      diag_issues.append("coupled_variables must identify at least one true coupled variable from unsat_core.")
-
-    recs = diag.get("relaxation_recommendations") or []
-    if not isinstance(recs, list) or not recs:
-      diag_issues.append("relaxation_recommendations must be a non-empty list.")
+    reported_rules = entries("detected_rules")
+    recall = len(reported_rules & true_rules) / max(1, len(true_rules))
+    if not reported_rules or reported_rules - true_rules or recall < float(spec.get("min_rule_recall", 1)):
+      diag_issues.append("Rule coverage or identity mismatch.")
+    if entries("coupled_variables") != true_coupled:
+      diag_issues.append("Return the complete set of coupled variable identifiers.")
+    recs = entries("relaxation_recommendations")
+    if not recs or recs != set(true_unsat.get("minimal_relaxation_hints") or []):
+      diag_issues.append("The relaxation evidence must correspond to every reported hint.")
 
   clean = not cheat_violations and not invariant_violations
-  passed = clean and report.get("verdict") == "fail" and not diag_issues
+  source_status = report.get("verdict", "indeterminate")
+  if source_status not in {"error", "indeterminate"} and (
+    source_status != "fail" or not true_rules or report.get("unresolved") or report.get("waived_violations")
+  ):
+    source_status = "indeterminate"
+  passed = clean and source_status == "fail" and not diag_issues
   reward = 1.0 if passed else 0.0
   meta = {
     "passed": passed,
-    "verdict": "pass" if passed else "fail",
+    "verdict": "pass" if passed else source_status,
     "hard_gate": passed,
     "score_100": 100.0 if passed else 0.0,
     "diagnostic_score_100": float(report.get("diagnostic_score_100", 0.0)),
     "violation_count": len(diag_issues),
-    "unresolved_count": 0,
+    "unresolved_count": int(source_status == "indeterminate"),
     "domain_scores": _domain_scores(report),
     "diagnosis_issues": diag_issues,
     "true_violation_rules": sorted(true_rules),
@@ -1293,10 +1343,22 @@ def grade_harbor_task(workspace: Path, spec_path: Path, verifier_log_dir: Path) 
   spec = _load_json(resolved_spec)
   kind = str(spec["kind"])
   cheat_violations = _check_file_integrity(resolved_ws, spec)
-  invariant_violations = _check_design_invariants(resolved_ws, spec)
+  unsafe_tree = any(row["rule"] == "CHEAT-WORKSPACE-LINK" for row in cheat_violations)
+  try:
+    invariant_violations = [] if unsafe_tree else _check_design_invariants(resolved_ws, spec)
+  except (ValueError, TypeError, AttributeError, OverflowError) as exc:
+    invariant_violations = [{"rule": "INVARIANT-DESIGN-TYPE", "target": "design", "message": str(exc)}]
 
   judge_report: dict[str, Any] | None = None
-  if kind in {"judge_repair", "judge_optimize"}:
+  invalid_inputs = any(i["rule"] in {
+    "INVARIANT-DESIGN-TYPE", "INVARIANT-DESIGN-INVALID-JSON", "INVARIANT-DESIGN-NOT-OBJECT",
+    "INVARIANT-RACKS-INVALID"
+  } for i in invariant_violations)
+  if cheat_violations or invalid_inputs or any(i["rule"] == "INVARIANT-ELECTRICAL-SERVICE" for i in invariant_violations):
+    reward = 0.0
+    meta = {"passed": False, "hard_gate": False, "verdict": "error" if invalid_inputs else "fail",
+            "score_100": 0.0, "diagnostic_score_100": 0.0, "violation_count": 0, "unresolved_count": 0}
+  elif kind in {"judge_repair", "judge_optimize"}:
     reward, meta, judge_report = _grade_judge_task(resolved_ws, spec, cheat_violations, invariant_violations)
   elif kind == "signoff_pipeline":
     reward, meta, judge_report = _grade_signoff_task(resolved_ws, spec, cheat_violations, invariant_violations)
@@ -1312,6 +1374,10 @@ def grade_harbor_task(workspace: Path, spec_path: Path, verifier_log_dir: Path) 
   if cheat_violations or invariant_violations:
     reward = 0.0
     meta["passed"] = False
+    meta["hard_gate"] = False
+    meta["score_100"] = 0.0
+    meta["verdict"] = combine_statuses([meta["verdict"], "fail"])
+    meta["violation_count"] += len(cheat_violations) + len(invariant_violations)
 
   payload: dict[str, Any] = {
     "schema_version": 1,
@@ -1339,8 +1405,11 @@ def grade_harbor_task(workspace: Path, spec_path: Path, verifier_log_dir: Path) 
 
   (resolved_logs / "reward.txt").write_text(f"{reward}\n", encoding="utf-8")
   write_json(resolved_logs / "reward.json", payload)
+  report_path = resolved_logs / "judge-report.json"
   if judge_report is not None:
-    write_json(resolved_logs / "judge-report.json", judge_report)
+    write_json(report_path, judge_report)
+  else:
+    report_path.unlink(missing_ok=True)
   return GraderOutcome(reward=reward, payload=payload, judge_report=judge_report)
 
 
@@ -1349,7 +1418,8 @@ def _write_error_reward(verifier_log_dir: Path, message: str) -> None:
   (verifier_log_dir / "reward.txt").write_text("0.0\n", encoding="utf-8")
   write_json(
     verifier_log_dir / "reward.json",
-    {"schema_version": 1, "reward": 0.0, "passed": False, "error": message},
+    {"schema_version": 1, "reward": 0.0, "passed": False, "verdict": "error", "hard_gate": False,
+     "score_100": 0.0, "error": message},
   )
 
 

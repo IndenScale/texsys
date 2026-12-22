@@ -1,0 +1,42 @@
+{
+  "controls": {
+    "dev": {
+      "capture": "sha256:81e1589c61b3613af8ff36bc47393c48f06013dda1be59a0d7dd9d7f4149a9be",
+      "controls": {
+        "after": {
+          "control": "sha256:1a99d5f763fb56bd393c9491822ea87a692499c2305238b4ad7e0160d3ad2ace",
+          "publication": "sha256:0e511a9001ae1c59e6315f62de6b246c2adf44939ea2c616ba883db51c86ee02"
+        },
+        "before": {
+          "control": "sha256:876c824ee842f000b8f5d6023d8ea0a211160c05fa7e29bbc1814ec6fc359ebc",
+          "publication": "sha256:181c1fa9580fbb5068ed51d75f653a1ee5aa063613cd71b3fe6e234e631c9e32"
+        }
+      }
+    },
+    "first": {
+      "capture": "sha256:3eadc538c9285615cd11f28a1f034ade76e144b153a30865018e978d497fed84",
+      "controls": {
+        "after": {
+          "control": "sha256:cceb56b2090fc46322800adc782605cfea54c77e7690e74c414960b46433ebae",
+          "publication": "sha256:2c7a83797dbf55fa75a77287e2bd011831b5ba509a977422aa135d1522842938"
+        },
+        "before": {
+          "control": "sha256:c26bc90a950493a72daa48905c02d81d77e2b1c7d5577307be20cba2fa1a9ab2",
+          "publication": "sha256:8f0d4729c0f443db08f7b458676bc788bae3f458635b9b617a166a31d189807a"
+        }
+      }
+    }
+  },
+  "engine": "sha256:fdebc3feefee632d70ea048d6fb3ba5d19a1026d46fc0e70e0e8d429da6deb6a",
+  "first": "sha256:5ff1b7c4fd2f834619290b499d72ab23bf0e23ed43dad0d73b5c2b0b016a8963",
+  "format": "texsys.acquisition.study/1",
+  "method": {
+    "benchmarks/transfer/power_runs/companions.py": "sha256:7d50027283f9aadd4525eac6cf97b1d93064a9a61aaf9ce444f6e4c46ea56a12",
+    "benchmarks/transfer/power_runs/phase_boundary.py": "sha256:3c6d3a882902779d8260e05f24cf12791dd8c34cd2fb87ba970f1d05ca4a5dbd",
+    "benchmarks/transfer/power_runs/renewal.py": "sha256:84dd72ea35be492aa7a9104c5182b6e46e1cea9aa0ace2838a05e9cec7654f90",
+    "benchmarks/transfer/power_runs/replication.md": "sha256:6b8ac2bf1487981b3380c72b9d407516b9489b2f185c34df36e607d97a0e7128",
+    "benchmarks/transfer/power_runs/supplement.py": "sha256:af890f0dafd42a7d84b3253dfacbd358ecf8ade55a5125facb5a91162f3ba804",
+    "tools/environment_factory/power_runs/acquisition.py": "sha256:f34b08f127962e5178e37b512e9d2f26062da7fe727e316a033d3f634cdbf984",
+    "tools/environment_factory/power_runs/test_acquisition.py": "sha256:1d1027abec532c46695bc467c515dd169f900c657b2f269aa6658f262e797bbe"
+  }
+}

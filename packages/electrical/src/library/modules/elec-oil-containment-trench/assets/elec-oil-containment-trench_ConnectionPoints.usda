@@ -1,0 +1,38 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:6d2564ada3e74ea0d849ea5a570051f05ec834cdf6257a2c2286f3f155494dc6"
+
+    def Scope "ConnectionPoints"
+    {
+        def Xform "oil_drain"
+        {
+            custom string aif:connectionType = "fws"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "out"
+            custom double3 texsys:normal = (1, 0, 0)
+            custom string texsys:portName = "oil_drain"
+            double3 xformOp:translate = (3.6, 1.4, 0.15)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "pebble_seat"
+        {
+            custom string aif:connectionType = "structural"
+            uniform token purpose = "guide"
+            custom string texsys:direction = "in"
+            custom double3 texsys:normal = (0, 0, 1)
+            custom string texsys:portName = "pebble_seat"
+            double3 xformOp:translate = (1.8, 1.4, 0.55)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

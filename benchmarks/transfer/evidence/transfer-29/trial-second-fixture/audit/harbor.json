@@ -1,0 +1,139 @@
+{
+  "format": "texsys.evaluation.multichannel/1",
+  "groups": {
+    "second": {
+      "constant": {
+        "at_bound": 0,
+        "count": 1,
+        "end": "2026-12-19T09:46:20.386405",
+        "passed": 0,
+        "results": {
+          "d5af0ae1a0f90b229b75d-index": {
+            "candidate": "sha256:f4bb52955ee0da068c82e26bdd931f56acb95354e74e7849a22ce496169a33cc",
+            "decision": "sha256:fec006979bc4ce11d1ae9b3dd9c4b6310ad11a7025d7fef0116dccf124b5f825",
+            "merit": "sha256:d863cc279b87236c99d52ff80edb379fb41d17a2bf5d53c9676056819d6715d6",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "b393d9bb-8f14-4366-8d6b-47d0008f1bb6"
+          }
+        },
+        "start": "2026-12-19T09:45:34.397489",
+        "statuses": {
+          "fail": 1
+        }
+      },
+      "direct": {
+        "at_bound": 0,
+        "count": 1,
+        "end": "2026-12-19T09:46:08.372647",
+        "passed": 0,
+        "results": {
+          "d5af0ae1a0f90b229b75d-index": {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:113ea2588d6057ce88ffcd8c6a21d77896f942f92d7c3ffa9203773887c2dc92",
+            "merit": "sha256:b241ed1ee37f7c082074ba3c972f682d274589f18005d1aff20483ebc85e4b6c",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "6e5fbf6a-9c44-43f7-9f92-2eba1acb1354"
+          }
+        },
+        "start": "2026-12-19T09:45:22.867786",
+        "statuses": {
+          "fail": 1
+        }
+      },
+      "nop": {
+        "at_bound": 0,
+        "count": 1,
+        "end": "2026-12-19T09:45:22.167236",
+        "passed": 0,
+        "results": {
+          "d5af0ae1a0f90b229b75d-index": {
+            "candidate": null,
+            "decision": "sha256:5377c1ac31a9fb85a56710dae70fa3b8a65f2d04f0e1f820add86f2cd06acbca",
+            "merit": "sha256:85254b3b747422f9a622f333f292134be8a50cb0528fdc6be46c3a8ff8e7aecd",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "714c40f6-7d6a-4905-99eb-0e996a26ec6b"
+          }
+        },
+        "start": "2026-12-19T09:44:38.290542",
+        "statuses": {
+          "indeterminate": 1
+        }
+      },
+      "oracle": {
+        "at_bound": 1,
+        "count": 1,
+        "end": "2026-12-19T09:46:47.491026",
+        "passed": 1,
+        "results": {
+          "d5af0ae1a0f90b229b75d-index": {
+            "candidate": "sha256:db30e936ffac2c9bd384ba98b4f69dce50c69ac150b7f5dd595ad4569ed8a3a8",
+            "decision": "sha256:ba58ddee5707bcfbd2146909b8bcd67bf6ac36ba19e824d2799bca0f2e63fe86",
+            "merit": "sha256:63a5c9dfa979b9dc2a5c8be7a63758ee4852d87534fe721bd4e92ad2873c7a39",
+            "quality": {
+              "direction": "min",
+              "metric": "cycles",
+              "unit": "cycle",
+              "value": 55
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "962df96e-480a-4a52-846b-5eb5d161b4e4"
+          }
+        },
+        "start": "2026-12-19T09:46:03.156529",
+        "statuses": {
+          "pass": 1
+        }
+      },
+      "program": {
+        "at_bound": 0,
+        "count": 1,
+        "end": "2026-12-19T09:45:40.309788",
+        "passed": 0,
+        "results": {
+          "d5af0ae1a0f90b229b75d-index": {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:113ea2588d6057ce88ffcd8c6a21d77896f942f92d7c3ffa9203773887c2dc92",
+            "merit": "sha256:b241ed1ee37f7c082074ba3c972f682d274589f18005d1aff20483ebc85e4b6c",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "b79f5b99-0760-4c11-93ea-fc1734726cc7"
+          }
+        },
+        "start": "2026-12-19T09:44:54.947565",
+        "statuses": {
+          "fail": 1
+        }
+      }
+    }
+  },
+  "pin": "sha256:9fb20787bd0c7a153843aaffa887d47df5002172e1ea8337302ff7c437536d62",
+  "trials": 5
+}

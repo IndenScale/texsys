@@ -1,0 +1,6121 @@
+{
+  "counts": {
+    "feasible": 17893,
+    "only_carriage": 9779,
+    "only_cycle_loss": 807,
+    "only_energy_reservoir": 1198,
+    "only_force_accuracy": 12752,
+    "only_gauge_range": 16930,
+    "only_position_accuracy": 9918,
+    "only_span": 8407,
+    "only_station_order": 117,
+    "only_swing": 2202,
+    "only_thrust": 4329,
+    "points": 316050,
+    "range_only_false_pass": 19434,
+    "range_only_feasible": 37327,
+    "range_only_invalid_winner": 86,
+    "rigid_false_pass": 2518,
+    "rigid_feasible": 20411,
+    "rigid_invalid_winner": 29,
+    "samples": 2411840,
+    "without_recovery_false_pass": 874,
+    "without_recovery_feasible": 18767,
+    "without_recovery_invalid_winner": 12
+  },
+  "format": "texsys.force.verification/1",
+  "program": "sha256:a3841f8d042de64bb531a7b48725e7cf6483730289b57845a43803c0ad63ffbf",
+  "series": {
+    "C000667180d1e4172-ac11a6f1ef391869.csv": {
+      "best": [
+        307,
+        [
+          14,
+          20,
+          3,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 5500,
+      "contract": "sha256:f7800b9a1aeebf7b665046f12dbb71d5f0b721817f8cffaf2cf680da088cf6ac",
+      "counterfactual": {
+        "range_only": [
+          281,
+          [
+            26,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          307,
+          [
+            14,
+            20,
+            3,
+            0,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          307,
+          [
+            14,
+            20,
+            3,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 122,
+      "loss_2": 43105500,
+      "points": 3675,
+      "price_ties": 2,
+      "risks": {
+        "only_carriage": 138,
+        "only_force_accuracy": 128,
+        "only_gauge_range": 216,
+        "only_position_accuracy": 63,
+        "only_span": 60,
+        "only_swing": 19,
+        "only_thrust": 80,
+        "range_only_false_pass": 138,
+        "range_only_feasible": 260,
+        "rigid_false_pass": 12,
+        "rigid_feasible": 134,
+        "without_recovery_feasible": 122
+      },
+      "samples": 46161,
+      "series": "sha256:e1c8f5fe4c06b8c3f2bb44c05d11f77deb4a7312e2603d2d53af5b2c58e562fa",
+      "turn_2": 294856000
+    },
+    "C000667180d1e4172-ee0b90cb2a325f5e.csv": {
+      "best": [
+        301,
+        [
+          14,
+          17,
+          3,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": -2500,
+      "contract": "sha256:1c395323d057db6d9dad7afc7221c5a94c399121e9a1bb23dc3f3add3e24816e",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 155,
+      "loss_2": 37280500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 126,
+        "only_force_accuracy": 172,
+        "only_gauge_range": 258,
+        "only_position_accuracy": 78,
+        "only_span": 80,
+        "only_swing": 27,
+        "only_thrust": 84,
+        "range_only_false_pass": 126,
+        "range_only_feasible": 281,
+        "rigid_false_pass": 20,
+        "rigid_feasible": 175,
+        "without_recovery_feasible": 155
+      },
+      "samples": 1888,
+      "series": "sha256:b3b39c424ce055ded33f3719c74a8d61fc34b061f28f4f067370f38a5117b8b4",
+      "turn_2": 291382500
+    },
+    "C00102cd45666cbc8-a29db9d9c5cac277.csv": {
+      "best": [
+        301,
+        [
+          14,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:424638a23f578e648a775b89b0f2845cea01bf0c1a95c9ab0606ed9883b3006c",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 231,
+      "loss_2": 53685000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 109,
+        "only_force_accuracy": 172,
+        "only_gauge_range": 243,
+        "only_position_accuracy": 116,
+        "only_span": 106,
+        "only_swing": 27,
+        "only_thrust": 68,
+        "range_only_false_pass": 209,
+        "range_only_feasible": 440,
+        "rigid_false_pass": 14,
+        "rigid_feasible": 245,
+        "without_recovery_feasible": 231
+      },
+      "samples": 76751,
+      "series": "sha256:17a094e95ad57eb5384633db291f25f2c72235643b182773a697a928ecd0d704",
+      "turn_2": 361607000
+    },
+    "C00102cd45666cbc8-d661d5e1e3efba7a.csv": {
+      "best": [
+        307,
+        [
+          17,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:de90cad7a6e28fdfc8de4e00ea3c5663e88edbd1d4246fc599fd5cbbe476e84c",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 169,
+      "loss_2": 57288500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 97,
+        "only_force_accuracy": 155,
+        "only_gauge_range": 217,
+        "only_position_accuracy": 85,
+        "only_span": 82,
+        "only_swing": 19,
+        "only_thrust": 81,
+        "range_only_false_pass": 180,
+        "range_only_feasible": 349,
+        "rigid_false_pass": 19,
+        "rigid_feasible": 188,
+        "without_recovery_feasible": 169
+      },
+      "samples": 2080,
+      "series": "sha256:b278d81e24338bad81fbec1cffe19535f879925dde358c209427ddfe58fcd92d",
+      "turn_2": 368686500
+    },
+    "C0025d99ee6f073a7-b248bd920f587de6.csv": {
+      "best": [
+        294,
+        [
+          20,
+          14,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:b5aa9ae03148d6389d31078f0e8216ae46ab9051fb3956cb2002432c1a913a03",
+      "counterfactual": {
+        "range_only": [
+          263,
+          [
+            20,
+            14,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          281,
+          [
+            17,
+            14,
+            2,
+            1,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          294,
+          [
+            20,
+            14,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 213,
+      "loss_2": 29149000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 150,
+        "only_force_accuracy": 297,
+        "only_gauge_range": 319,
+        "only_position_accuracy": 87,
+        "only_span": 80,
+        "only_thrust": 84,
+        "range_only_false_pass": 150,
+        "range_only_feasible": 363,
+        "rigid_false_pass": 17,
+        "rigid_feasible": 230,
+        "without_recovery_feasible": 213
+      },
+      "samples": 124302,
+      "series": "sha256:1f4447b12668b32082947d2be1feaac9f6446c598d5c9c27e4f439d008f5a18b",
+      "turn_2": 310691000
+    },
+    "C0025d99ee6f073a7-c0a886c9a58d9dd2.csv": {
+      "best": [
+        294,
+        [
+          20,
+          14,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:9f981e32e4f3e51213dd3037813d56a11cf6444edce69e772ab9fb66f6341707",
+      "counterfactual": {
+        "range_only": [
+          263,
+          [
+            20,
+            14,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          281,
+          [
+            17,
+            14,
+            2,
+            1,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          294,
+          [
+            20,
+            14,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 254,
+      "loss_2": 30207000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 175,
+        "only_force_accuracy": 305,
+        "only_gauge_range": 342,
+        "only_position_accuracy": 116,
+        "only_span": 104,
+        "only_thrust": 86,
+        "range_only_false_pass": 175,
+        "range_only_feasible": 429,
+        "rigid_false_pass": 31,
+        "rigid_feasible": 285,
+        "without_recovery_feasible": 254
+      },
+      "samples": 1899,
+      "series": "sha256:394c986ceb0355b548136bd9a58c66be5c78a0d14856ab5c1e51a3fa7440de19",
+      "turn_2": 304990500
+    },
+    "C0037f0b5f1f24592-0d2f8d621f7a2cd4.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 5000,
+      "contract": "sha256:0a2bb9e59ffe4ac2158178ed70ddb049622f84884bc982dc5b2658f9887c88a0",
+      "counterfactual": {
+        "range_only": [
+          274,
+          [
+            29,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 216,
+      "loss_2": 75388500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 57,
+        "only_cycle_loss": 68,
+        "only_force_accuracy": 175,
+        "only_gauge_range": 211,
+        "only_position_accuracy": 109,
+        "only_span": 108,
+        "only_swing": 33,
+        "only_thrust": 51,
+        "range_only_false_pass": 257,
+        "range_only_feasible": 473,
+        "rigid_false_pass": 22,
+        "rigid_feasible": 238,
+        "without_recovery_false_pass": 68,
+        "without_recovery_feasible": 284
+      },
+      "samples": 98049,
+      "series": "sha256:287f6dd88ca393aae1850c5ebcbbeb3d314812517672c8ab6847c47df5d04557",
+      "turn_2": 330479000
+    },
+    "C0037f0b5f1f24592-62e396e667128809.csv": {
+      "best": [
+        301,
+        [
+          14,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 3500,
+      "contract": "sha256:5f80748e8ca895d71be549cf8b1813c149e998e544c6310cce5f0da875c545a2",
+      "counterfactual": {
+        "range_only": [
+          274,
+          [
+            29,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          288,
+          [
+            14,
+            17,
+            2,
+            0,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 279,
+      "loss_2": 65029000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 98,
+        "only_cycle_loss": 37,
+        "only_force_accuracy": 211,
+        "only_gauge_range": 270,
+        "only_position_accuracy": 142,
+        "only_span": 138,
+        "only_swing": 37,
+        "only_thrust": 63,
+        "range_only_false_pass": 206,
+        "range_only_feasible": 485,
+        "rigid_false_pass": 27,
+        "rigid_feasible": 306,
+        "without_recovery_false_pass": 37,
+        "without_recovery_feasible": 316
+      },
+      "samples": 2469,
+      "series": "sha256:84285516a5a1f6ccc3c9c52d012e9ce013ac2ddcdb688b646821826a033ab67c",
+      "turn_2": 323372500
+    },
+    "C005c293c5a7d34ad-33583ca1022d4e1d.csv": {
+      "best": [
+        331,
+        [
+          20,
+          17,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 1500,
+      "contract": "sha256:abd12700f26d11a54afc218df0919867c0f7ec327959e08b9aa4f5029a985c1a",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          329,
+          [
+            26,
+            20,
+            2,
+            2,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          331,
+          [
+            20,
+            17,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 94,
+      "loss_2": 59475000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 65,
+        "only_energy_reservoir": 22,
+        "only_force_accuracy": 103,
+        "only_gauge_range": 164,
+        "only_position_accuracy": 49,
+        "only_span": 52,
+        "only_swing": 15,
+        "only_thrust": 45,
+        "range_only_false_pass": 186,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 12,
+        "rigid_feasible": 106,
+        "without_recovery_feasible": 94
+      },
+      "samples": 1923,
+      "series": "sha256:898f67fba216bc7e715871bc82238c74d3a1c4aa253d71d6c91088cbbbe12637",
+      "turn_2": 456250000
+    },
+    "C005c293c5a7d34ad-f0d58503e56f49a5.csv": {
+      "best": [
+        329,
+        [
+          26,
+          20,
+          2,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 1000,
+      "contract": "sha256:b3a556b7665b259f3ae8fbb827514def3ffb4198567e6133cc9e56a86a92caf4",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          329,
+          [
+            26,
+            20,
+            2,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          329,
+          [
+            26,
+            20,
+            2,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 98,
+      "loss_2": 49658500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 60,
+        "only_energy_reservoir": 22,
+        "only_force_accuracy": 110,
+        "only_gauge_range": 172,
+        "only_position_accuracy": 49,
+        "only_span": 50,
+        "only_swing": 15,
+        "only_thrust": 54,
+        "range_only_false_pass": 181,
+        "range_only_feasible": 279,
+        "rigid_false_pass": 9,
+        "rigid_feasible": 107,
+        "without_recovery_feasible": 98
+      },
+      "samples": 62754,
+      "series": "sha256:e828fe75a308a73501e36579727f002fa4d4358b0279759e310a621546749064",
+      "turn_2": 449127000
+    },
+    "C007f68adc7b87317-29f21caad65d2ef5.csv": {
+      "best": [
+        337,
+        [
+          20,
+          20,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 1000,
+      "contract": "sha256:d2e5e2392510373e3c929c7dde2289ed61dbdf8dc663be39b43f5b91f350c144",
+      "counterfactual": {
+        "range_only": [
+          287,
+          [
+            26,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          337,
+          [
+            20,
+            20,
+            2,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          313,
+          [
+            17,
+            20,
+            2,
+            1,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 104,
+      "loss_2": 78659500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 42,
+        "only_cycle_loss": 16,
+        "only_force_accuracy": 69,
+        "only_gauge_range": 152,
+        "only_position_accuracy": 64,
+        "only_span": 66,
+        "only_swing": 46,
+        "only_thrust": 49,
+        "range_only_false_pass": 151,
+        "range_only_feasible": 255,
+        "rigid_false_pass": 9,
+        "rigid_feasible": 113,
+        "without_recovery_false_pass": 16,
+        "without_recovery_feasible": 120
+      },
+      "samples": 2382,
+      "series": "sha256:3f909e707f1fb900675fce53608286a3cf1e4e87fdc5254fd511b879188960e5",
+      "turn_2": 380155000
+    },
+    "C007f68adc7b87317-d35fe959f634c6d5.csv": {
+      "best": [
+        332,
+        [
+          23,
+          20,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 2500,
+      "contract": "sha256:e4c84faea8735ca0582c432851d0c6ff54714232ab6ecceb23bb0034fe00b1c8",
+      "counterfactual": {
+        "range_only": [
+          287,
+          [
+            26,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          332,
+          [
+            23,
+            20,
+            1,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          313,
+          [
+            17,
+            20,
+            2,
+            1,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 128,
+      "loss_2": 67996500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 46,
+        "only_cycle_loss": 25,
+        "only_force_accuracy": 71,
+        "only_gauge_range": 138,
+        "only_position_accuracy": 82,
+        "only_span": 80,
+        "only_swing": 46,
+        "only_thrust": 51,
+        "range_only_false_pass": 180,
+        "range_only_feasible": 308,
+        "rigid_false_pass": 12,
+        "rigid_feasible": 140,
+        "without_recovery_false_pass": 25,
+        "without_recovery_feasible": 153
+      },
+      "samples": 107040,
+      "series": "sha256:03121cddbfe20e0a4e6e30c8a5117d1e81457ba9d1bfcd727ee4bff64d06b8b2",
+      "turn_2": 369298500
+    },
+    "C00a5c2ddd67e3cfb-9108ef8eee9e83cd.csv": {
+      "best": [
+        307,
+        [
+          14,
+          20,
+          3,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 2000,
+      "contract": "sha256:a76a252c77d2d408a40c00bdf18904b343ec668ab54a5652539a5731678a2982",
+      "counterfactual": {
+        "range_only": [
+          281,
+          [
+            26,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          307,
+          [
+            14,
+            20,
+            3,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 93,
+      "loss_2": 28092500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 118,
+        "only_force_accuracy": 133,
+        "only_gauge_range": 213,
+        "only_position_accuracy": 42,
+        "only_span": 43,
+        "only_swing": 10,
+        "only_thrust": 82,
+        "range_only_false_pass": 118,
+        "range_only_feasible": 211,
+        "rigid_false_pass": 7,
+        "rigid_feasible": 100,
+        "without_recovery_feasible": 93
+      },
+      "samples": 76128,
+      "series": "sha256:6c8e6ad31207bed6b2bdd233897ac1f9ded4a51a1fe15a5dcdf31cef1064e162",
+      "turn_2": 308310500
+    },
+    "C00a5c2ddd67e3cfb-d2afe8e0ed7e315d.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 1000,
+      "contract": "sha256:998fd2a85b305940d8fbb581875cecd2bf75b33d6eb808af23e003e4278b0d3c",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 145,
+      "loss_2": 26533500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 135,
+        "only_force_accuracy": 155,
+        "only_gauge_range": 236,
+        "only_position_accuracy": 74,
+        "only_span": 68,
+        "only_swing": 19,
+        "only_thrust": 84,
+        "range_only_false_pass": 135,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 12,
+        "rigid_feasible": 157,
+        "without_recovery_feasible": 145
+      },
+      "samples": 2429,
+      "series": "sha256:fbbde89b953671c42ac3b988c6bb451c76dea50232e0ff447bd47bf03b76b861",
+      "turn_2": 301796500
+    },
+    "C00dc2c21e26a60ee-630fa554b2258298.csv": {
+      "best": [
+        307,
+        [
+          17,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 500,
+      "contract": "sha256:e6b6dd84d3d211e5203ffa36616694c6b5525f60fe6cfaac524e746095c00e9f",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 120,
+      "loss_2": 20363500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 92,
+        "only_energy_reservoir": 9,
+        "only_force_accuracy": 126,
+        "only_gauge_range": 183,
+        "only_position_accuracy": 60,
+        "only_span": 62,
+        "only_swing": 19,
+        "only_thrust": 68,
+        "range_only_false_pass": 159,
+        "range_only_feasible": 279,
+        "rigid_false_pass": 9,
+        "rigid_feasible": 129,
+        "without_recovery_feasible": 120
+      },
+      "samples": 1900,
+      "series": "sha256:83f2c98d3c506ce59691f4c851adab8a6f24b9e49b44280c2eabdd941acb3ab5",
+      "turn_2": 380483000
+    },
+    "C00dc2c21e26a60ee-77141fefc648d59f.csv": {
+      "best": [
+        307,
+        [
+          17,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 1000,
+      "contract": "sha256:b3ff529777d8eff50ad3d29e34426a53f561afafad93abb1394e8541c0871226",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 123,
+      "loss_2": 22402000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 90,
+        "only_energy_reservoir": 11,
+        "only_force_accuracy": 137,
+        "only_gauge_range": 189,
+        "only_position_accuracy": 63,
+        "only_span": 64,
+        "only_swing": 19,
+        "only_thrust": 67,
+        "range_only_false_pass": 157,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 18,
+        "rigid_feasible": 141,
+        "without_recovery_feasible": 123
+      },
+      "samples": 52995,
+      "series": "sha256:dce6dc04ad8a70f4ccc184c4244e072317885c819c2f0c3b9d94b7ca406b6924",
+      "turn_2": 381365000
+    },
+    "C010e02626b3486da-5285a5adb5b40dc7.csv": {
+      "best": [
+        295,
+        [
+          14,
+          14,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:6798f78b2bc582736b55022413a373cedb529cc513bac52db9735ea78d24787b",
+      "counterfactual": {
+        "range_only": [
+          269,
+          [
+            23,
+            14,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          295,
+          [
+            14,
+            14,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          295,
+          [
+            14,
+            14,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 144,
+      "loss_2": 62375500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 82,
+        "only_force_accuracy": 209,
+        "only_gauge_range": 228,
+        "only_position_accuracy": 63,
+        "only_span": 62,
+        "only_thrust": 82,
+        "range_only_false_pass": 155,
+        "range_only_feasible": 299,
+        "rigid_false_pass": 12,
+        "rigid_feasible": 156,
+        "without_recovery_feasible": 144
+      },
+      "samples": 53046,
+      "series": "sha256:797d1d6b87cdc69379743880fd9c6f3e67a3649008a633d738a6862384725769",
+      "turn_2": 375248500
+    },
+    "C010e02626b3486da-ef1baa1e02217438.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:772760c0f028a0231c72450ab7f38ba6842077afb74ba9179b55e6f887837c4f",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 119,
+      "loss_2": 69142000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 39,
+        "only_cycle_loss": 26,
+        "only_force_accuracy": 155,
+        "only_gauge_range": 203,
+        "only_position_accuracy": 52,
+        "only_span": 58,
+        "only_swing": 23,
+        "only_thrust": 61,
+        "range_only_false_pass": 160,
+        "range_only_feasible": 279,
+        "rigid_false_pass": 11,
+        "rigid_feasible": 130,
+        "without_recovery_false_pass": 26,
+        "without_recovery_feasible": 145
+      },
+      "samples": 2292,
+      "series": "sha256:b751ee29031055437eef1088b8eb90ba44ae2d84a337bccf0c2bbaa040004862",
+      "turn_2": 372445000
+    },
+    "C01436212b92fa58c-9ad6d85bc59d9c5c.csv": {
+      "best": [
+        332,
+        [
+          23,
+          20,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 1000,
+      "contract": "sha256:7269053029f86f7c41cf821adc7104142eb3ce83f4b89193523a2d0f95fe3440",
+      "counterfactual": {
+        "range_only": [
+          287,
+          [
+            26,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          313,
+          [
+            17,
+            20,
+            2,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          332,
+          [
+            23,
+            20,
+            1,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 140,
+      "loss_2": 57714000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 46,
+        "only_energy_reservoir": 27,
+        "only_force_accuracy": 84,
+        "only_gauge_range": 156,
+        "only_position_accuracy": 88,
+        "only_span": 86,
+        "only_swing": 55,
+        "only_thrust": 45,
+        "range_only_false_pass": 184,
+        "range_only_feasible": 324,
+        "rigid_false_pass": 43,
+        "rigid_feasible": 183,
+        "without_recovery_feasible": 140
+      },
+      "samples": 2242,
+      "series": "sha256:8aec16d0d84561a709e4407cfcf8b05de6fd68e207aa0c155e8efb47db68c27b",
+      "turn_2": 401487000
+    },
+    "C01436212b92fa58c-df2a18f164d52fb6.csv": {
+      "best": [
+        320,
+        [
+          20,
+          17,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 500,
+      "contract": "sha256:60cfcc42bf29658230aa9f4a8422bb3618f559aa3de179f51d30177766fe54d3",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          320,
+          [
+            20,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 162,
+      "loss_2": 60859000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 95,
+        "only_energy_reservoir": 29,
+        "only_force_accuracy": 104,
+        "only_gauge_range": 175,
+        "only_position_accuracy": 91,
+        "only_span": 84,
+        "only_swing": 23,
+        "only_thrust": 58,
+        "range_only_false_pass": 289,
+        "range_only_feasible": 451,
+        "rigid_false_pass": 40,
+        "rigid_feasible": 202,
+        "without_recovery_feasible": 162
+      },
+      "samples": 109205,
+      "series": "sha256:63831a6249efd5e4830f9ffab180788780369c4fcbd998b3ae3df74a0c68ffd0",
+      "turn_2": 402978000
+    },
+    "C014c053e2c892f86-26d8fbcb181560a2.csv": {
+      "best": [
+        320,
+        [
+          20,
+          17,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:ea654b20830b69db75e2a298fd4683b94466629b088b94f1f3319acf7bd081b9",
+      "counterfactual": {
+        "range_only": [
+          274,
+          [
+            29,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          318,
+          [
+            26,
+            20,
+            1,
+            2,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          320,
+          [
+            20,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 179,
+      "loss_2": 79567500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 94,
+        "only_force_accuracy": 126,
+        "only_gauge_range": 191,
+        "only_position_accuracy": 100,
+        "only_span": 98,
+        "only_swing": 23,
+        "only_thrust": 51,
+        "range_only_false_pass": 294,
+        "range_only_feasible": 473,
+        "rigid_false_pass": 21,
+        "rigid_feasible": 200,
+        "without_recovery_feasible": 179
+      },
+      "samples": 125508,
+      "series": "sha256:35d9a9efda9d90ae7b9c6f2f4d32f0c9d0887550690717850bb663252e2eed8b",
+      "turn_2": 402814500
+    },
+    "C014c053e2c892f86-984f31d588238b93.csv": {
+      "best": [
+        349,
+        [
+          23,
+          17,
+          1,
+          3,
+          0
+        ]
+      ],
+      "clipped_change_2": 11500,
+      "contract": "sha256:6bbd8511c5244d43ae4b4b68eb8e6ef72f5f754b2a64316e4dfd20ab6f74a568",
+      "counterfactual": {
+        "range_only": [
+          274,
+          [
+            29,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          349,
+          [
+            23,
+            17,
+            1,
+            3,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          320,
+          [
+            20,
+            17,
+            1,
+            2,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 146,
+      "loss_2": 90739000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 64,
+        "only_cycle_loss": 47,
+        "only_force_accuracy": 95,
+        "only_gauge_range": 162,
+        "only_position_accuracy": 88,
+        "only_span": 74,
+        "only_swing": 15,
+        "only_thrust": 10,
+        "range_only_false_pass": 347,
+        "range_only_feasible": 493,
+        "rigid_false_pass": 18,
+        "rigid_feasible": 164,
+        "without_recovery_false_pass": 47,
+        "without_recovery_feasible": 193
+      },
+      "samples": 2568,
+      "series": "sha256:30fc22bf5df694168f139e59546b0e65bcfcaa575552a00272acec4be045fd08",
+      "turn_2": 399323500
+    },
+    "C0156d6c36424ec48-78b305035e2165b2.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 4500,
+      "contract": "sha256:22580a1169c373defe7711ed0acb6bd456d114fc8ab63e0e84b6641e64dfe1d2",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 146,
+      "loss_2": 29652500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 135,
+        "only_force_accuracy": 157,
+        "only_gauge_range": 245,
+        "only_position_accuracy": 75,
+        "only_span": 68,
+        "only_swing": 22,
+        "only_thrust": 83,
+        "range_only_false_pass": 135,
+        "range_only_feasible": 281,
+        "rigid_false_pass": 12,
+        "rigid_feasible": 158,
+        "without_recovery_feasible": 146
+      },
+      "samples": 52227,
+      "series": "sha256:60f979159793c0d67cd0fb1c2b2b777607324d78c058a5bba1199c558288d03e",
+      "turn_2": 302347500
+    },
+    "C0159886bb3404542-3e2fedeef30d0311.csv": {
+      "best": [
+        314,
+        [
+          17,
+          17,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 8000,
+      "contract": "sha256:270d82c90a430d92304de1da53b0d2d1fd6dd81102a730036483b27fa01bbeb0",
+      "counterfactual": {
+        "range_only": [
+          274,
+          [
+            29,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          314,
+          [
+            17,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          314,
+          [
+            17,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 232,
+      "loss_2": 63075000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 103,
+        "only_energy_reservoir": 63,
+        "only_force_accuracy": 132,
+        "only_gauge_range": 172,
+        "only_position_accuracy": 133,
+        "only_span": 118,
+        "only_swing": 29,
+        "only_thrust": 43,
+        "range_only_false_pass": 343,
+        "range_only_feasible": 575,
+        "rigid_false_pass": 25,
+        "rigid_feasible": 257,
+        "without_recovery_feasible": 232
+      },
+      "samples": 2693,
+      "series": "sha256:7bcc930a4c12edb7b8dadced84f2495c5bc1ca878769211328ac4e8f79d4ff16",
+      "turn_2": 427763000
+    },
+    "C0159886bb3404542-6657183ddd458784.csv": {
+      "best": [
+        314,
+        [
+          17,
+          17,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 5500,
+      "contract": "sha256:c709672d7f61fc069cd096a7fc242dea98a8203eacffbc3801edc5b076a1d010",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          314,
+          [
+            17,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          314,
+          [
+            17,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 232,
+      "loss_2": 60300500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 118,
+        "only_energy_reservoir": 65,
+        "only_force_accuracy": 124,
+        "only_gauge_range": 176,
+        "only_position_accuracy": 139,
+        "only_span": 112,
+        "only_swing": 29,
+        "only_thrust": 37,
+        "range_only_false_pass": 366,
+        "range_only_feasible": 598,
+        "rigid_false_pass": 24,
+        "rigid_feasible": 256,
+        "without_recovery_feasible": 232
+      },
+      "samples": 103536,
+      "series": "sha256:18b3a15881041f60d7dcd4bf412b84616d1fbf0fed545b6abb3652fcbd53cbd6",
+      "turn_2": 425030000
+    },
+    "C018e79a30af16b40-40ae0211c8b87951.csv": {
+      "best": [
+        293,
+        [
+          23,
+          17,
+          0,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 1000,
+      "contract": "sha256:2831124c86c62e4d815ab0b51bd70e9a6783063db25581d5d6847b2d24d8ffb6",
+      "counterfactual": {
+        "range_only": [
+          262,
+          [
+            23,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          293,
+          [
+            23,
+            17,
+            0,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          288,
+          [
+            14,
+            17,
+            2,
+            0,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 404,
+      "loss_2": 62044500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 152,
+        "only_cycle_loss": 42,
+        "only_force_accuracy": 189,
+        "only_gauge_range": 224,
+        "only_position_accuracy": 246,
+        "only_span": 182,
+        "only_swing": 48,
+        "only_thrust": 28,
+        "range_only_false_pass": 298,
+        "range_only_feasible": 702,
+        "rigid_false_pass": 39,
+        "rigid_feasible": 443,
+        "without_recovery_false_pass": 42,
+        "without_recovery_feasible": 446
+      },
+      "samples": 2182,
+      "series": "sha256:d368e3a1e89efc11816f9236a8c54cad5ac64e933a36a2e1c4430a341a6f7e2f",
+      "turn_2": 317322000
+    },
+    "C01f26245a081dc69-594982a85524388c.csv": {
+      "best": [
+        326,
+        [
+          17,
+          20,
+          3,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:93b70e0b5d72359f9bcb34445ec036b43993bbf6425a59a49f7e671ec61dc3fd",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 95,
+      "loss_2": 58430500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 118,
+        "only_force_accuracy": 94,
+        "only_gauge_range": 186,
+        "only_position_accuracy": 51,
+        "only_span": 52,
+        "only_swing": 15,
+        "only_thrust": 79,
+        "range_only_false_pass": 185,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 6,
+        "rigid_feasible": 101,
+        "without_recovery_feasible": 95
+      },
+      "samples": 2085,
+      "series": "sha256:e8cc9f053a4966eecff78b21c8ed58c9fc2e3d5e91caccb68b9ed57eb226f982",
+      "turn_2": 326508000
+    },
+    "C01f26245a081dc69-59ad03f93dd50fb9.csv": {
+      "best": [
+        326,
+        [
+          17,
+          20,
+          3,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:f641ec09c6b17fae081ceb03864925a161f19494874a49c0e028725465e7b1bf",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 95,
+      "loss_2": 61542500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 118,
+        "only_force_accuracy": 94,
+        "only_gauge_range": 186,
+        "only_position_accuracy": 50,
+        "only_span": 52,
+        "only_swing": 15,
+        "only_thrust": 79,
+        "range_only_false_pass": 185,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 6,
+        "rigid_feasible": 101,
+        "without_recovery_feasible": 95
+      },
+      "samples": 84987,
+      "series": "sha256:2a66a1c369e54807790308df4de585320b81fb13b58710a51b13600a5ada5d93",
+      "turn_2": 328355500
+    },
+    "C01f2bbb5c8acf04f-8b00119c80a13c48.csv": {
+      "best": [
+        349,
+        [
+          23,
+          17,
+          1,
+          3,
+          0
+        ]
+      ],
+      "clipped_change_2": -500,
+      "contract": "sha256:56f6cdb834412ba52960b490e06f3cd82fd4a65ebaedea4bbe5b4c6d3130c598",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          349,
+          [
+            23,
+            17,
+            1,
+            3,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          349,
+          [
+            23,
+            17,
+            1,
+            3,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 105,
+      "loss_2": 47217500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 49,
+        "only_energy_reservoir": 32,
+        "only_force_accuracy": 82,
+        "only_gauge_range": 163,
+        "only_position_accuracy": 58,
+        "only_span": 52,
+        "only_swing": 13,
+        "only_thrust": 16,
+        "range_only_false_pass": 236,
+        "range_only_feasible": 341,
+        "rigid_false_pass": 9,
+        "rigid_feasible": 114,
+        "without_recovery_feasible": 105
+      },
+      "samples": 2261,
+      "series": "sha256:f8dd204f3c932f9398459f0ef636a8c9a2fff98d237668f159f029eedab25fff",
+      "turn_2": 504487500
+    },
+    "C01f2bbb5c8acf04f-b4479a30e9ef7a26.csv": {
+      "best": [
+        349,
+        [
+          23,
+          17,
+          1,
+          3,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:8ef2de25497f7d5f35bb084bcbc5d74c98b79a8f021524c368fb6858299e1d3c",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          349,
+          [
+            23,
+            17,
+            1,
+            3,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          349,
+          [
+            23,
+            17,
+            1,
+            3,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 119,
+      "loss_2": 41779500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 57,
+        "only_energy_reservoir": 59,
+        "only_force_accuracy": 83,
+        "only_gauge_range": 161,
+        "only_position_accuracy": 68,
+        "only_span": 58,
+        "only_swing": 15,
+        "only_thrust": 14,
+        "range_only_false_pass": 286,
+        "range_only_feasible": 405,
+        "rigid_false_pass": 9,
+        "rigid_feasible": 128,
+        "without_recovery_feasible": 119
+      },
+      "samples": 76698,
+      "series": "sha256:754caaa5d29728907d6399c94e135b57dded82d4c343ac61b3b224754cb0a1f8",
+      "turn_2": 502332000
+    },
+    "C02956da97107518f-a1f4baf3a88f5db5.csv": {
+      "best": [
+        331,
+        [
+          20,
+          17,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:9f3ce5831def15b2c4498db7f67374c3dea4c9fd7eff9a5a46479a511ca81c09",
+      "counterfactual": {
+        "range_only": [
+          281,
+          [
+            26,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          331,
+          [
+            20,
+            17,
+            2,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          331,
+          [
+            20,
+            17,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 80,
+      "loss_2": 67032500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 64,
+        "only_force_accuracy": 82,
+        "only_gauge_range": 144,
+        "only_position_accuracy": 36,
+        "only_span": 42,
+        "only_swing": 15,
+        "only_thrust": 60,
+        "range_only_false_pass": 176,
+        "range_only_feasible": 256,
+        "rigid_false_pass": 8,
+        "rigid_feasible": 88,
+        "without_recovery_feasible": 80
+      },
+      "samples": 69948,
+      "series": "sha256:865b5423552ebb1dc04348b88b7d268598843bc0fb5414e2ace29b4e4d83176e",
+      "turn_2": 434533000
+    },
+    "C02956da97107518f-d332b202a9b5652d.csv": {
+      "best": [
+        343,
+        [
+          23,
+          20,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": -6000,
+      "contract": "sha256:f1e1eb6f6ffc22d10d9b4e4211a519370855d71f8a70860487b6206e0f6a475d",
+      "counterfactual": {
+        "range_only": [
+          293,
+          [
+            29,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          343,
+          [
+            23,
+            20,
+            2,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          343,
+          [
+            23,
+            20,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 62,
+      "loss_2": 66031500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 32,
+        "only_energy_reservoir": 6,
+        "only_force_accuracy": 57,
+        "only_gauge_range": 131,
+        "only_position_accuracy": 37,
+        "only_span": 42,
+        "only_swing": 32,
+        "only_thrust": 53,
+        "range_only_false_pass": 108,
+        "range_only_feasible": 170,
+        "rigid_false_pass": 5,
+        "rigid_feasible": 67,
+        "without_recovery_feasible": 62
+      },
+      "samples": 2178,
+      "series": "sha256:e77834d9ea53aadd6e2ed2784171a65d905d6c1f153fb84a63169d0a76750246",
+      "turn_2": 433034500
+    },
+    "C029576d77fc7ee02-606ad51f9bc88753.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 8000,
+      "contract": "sha256:5deec1d95ecd703d5db213fe73d37a928fc3ca492507d1dd088d8a575207c02a",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 124,
+      "loss_2": 67565000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 47,
+        "only_cycle_loss": 38,
+        "only_force_accuracy": 147,
+        "only_gauge_range": 203,
+        "only_position_accuracy": 54,
+        "only_span": 64,
+        "only_swing": 23,
+        "only_thrust": 57,
+        "range_only_false_pass": 177,
+        "range_only_feasible": 301,
+        "rigid_false_pass": 13,
+        "rigid_feasible": 137,
+        "without_recovery_false_pass": 38,
+        "without_recovery_feasible": 162
+      },
+      "samples": 2287,
+      "series": "sha256:7c3ce72ccabdd12bf0044c4dfe45f3446a491b43c882639fff02ac3a93005f8b",
+      "turn_2": 319564000
+    },
+    "C029576d77fc7ee02-9b6dcd9cfe288745.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": -500,
+      "contract": "sha256:9320111301e1b84858c16d4223a6278f73ed55b672008be9c60fbd4ca46da378",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 137,
+      "loss_2": 50405000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 74,
+        "only_cycle_loss": 11,
+        "only_force_accuracy": 173,
+        "only_gauge_range": 233,
+        "only_position_accuracy": 61,
+        "only_span": 70,
+        "only_swing": 27,
+        "only_thrust": 77,
+        "range_only_false_pass": 140,
+        "range_only_feasible": 277,
+        "rigid_false_pass": 14,
+        "rigid_feasible": 151,
+        "without_recovery_false_pass": 11,
+        "without_recovery_feasible": 148
+      },
+      "samples": 62499,
+      "series": "sha256:f4eeb47b61d18d23412ef4810d4ed3d405a78d5803bb306d1b6bc7ad4a31e3d4",
+      "turn_2": 313977000
+    },
+    "C02a22064aa5ed08b-a5482df7556088db.csv": {
+      "best": [
+        301,
+        [
+          14,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 1500,
+      "contract": "sha256:b553210043741e158d7027e5c1f3f639ee3eb285387ad93ceeafd785aad2f9c1",
+      "counterfactual": {
+        "range_only": [
+          274,
+          [
+            29,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 260,
+      "loss_2": 63018000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 119,
+        "only_cycle_loss": 10,
+        "only_force_accuracy": 177,
+        "only_gauge_range": 264,
+        "only_position_accuracy": 139,
+        "only_span": 132,
+        "only_swing": 34,
+        "only_thrust": 61,
+        "range_only_false_pass": 227,
+        "range_only_feasible": 487,
+        "rigid_false_pass": 21,
+        "rigid_feasible": 281,
+        "without_recovery_false_pass": 10,
+        "without_recovery_feasible": 270
+      },
+      "samples": 2150,
+      "series": "sha256:c681e5cddd523dedf8b2b67d11e362040e9139ff4ec3e557e758ad9601f2a83b",
+      "turn_2": 329240000
+    },
+    "C02a22064aa5ed08b-ecc9d05703520889.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 1000,
+      "contract": "sha256:59dd8e6e4b30da64715a698c628c933c78b21c89d001dc6bf70a3bea27cebaa2",
+      "counterfactual": {
+        "range_only": [
+          274,
+          [
+            29,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 220,
+      "loss_2": 74875000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 67,
+        "only_cycle_loss": 58,
+        "only_force_accuracy": 164,
+        "only_gauge_range": 213,
+        "only_position_accuracy": 115,
+        "only_span": 112,
+        "only_swing": 36,
+        "only_thrust": 43,
+        "range_only_false_pass": 273,
+        "range_only_feasible": 493,
+        "rigid_false_pass": 22,
+        "rigid_feasible": 242,
+        "without_recovery_false_pass": 58,
+        "without_recovery_feasible": 278
+      },
+      "samples": 63533,
+      "series": "sha256:698351b0be894f5a6ca072a9f798cad5c2ed043bc2cb612961ed49db0eefe30e",
+      "turn_2": 331572000
+    },
+    "C02f382a608e86610-02f382a608e86610.ods": {
+      "best": [
+        294,
+        [
+          14,
+          20,
+          2,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 10850,
+      "contract": "sha256:cc1d55659edbe1f1b0a9b10a7d57821ac78cd273bf30f838abf1afe97948534d",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          294,
+          [
+            14,
+            20,
+            2,
+            0,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          294,
+          [
+            14,
+            20,
+            2,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 335,
+      "loss_2": 31723100,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 320,
+        "only_energy_reservoir": 7,
+        "only_force_accuracy": 138,
+        "only_gauge_range": 205,
+        "only_position_accuracy": 217,
+        "only_span": 153,
+        "only_swing": 32,
+        "only_thrust": 38,
+        "range_only_false_pass": 327,
+        "range_only_feasible": 662,
+        "rigid_false_pass": 79,
+        "rigid_feasible": 414,
+        "without_recovery_feasible": 335
+      },
+      "samples": 1676,
+      "series": "sha256:4c2b59682076ab27f3962bac03fa1e740a39d37235ea99ca519bce1aaa559b49",
+      "turn_2": 327970050
+    },
+    "C02f9d83f353fdf54-419631568c59f269.csv": {
+      "best": [
+        337,
+        [
+          20,
+          20,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": -9500,
+      "contract": "sha256:adeb6e9a693f3cbd30e3eb8451ab78f2a1c2b3999ffce3264a708e9adbd44323",
+      "counterfactual": {
+        "range_only": [
+          286,
+          [
+            32,
+            20,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          326,
+          [
+            20,
+            20,
+            1,
+            2,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          337,
+          [
+            20,
+            20,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 139,
+      "loss_2": 66729000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 79,
+        "only_energy_reservoir": 12,
+        "only_force_accuracy": 67,
+        "only_gauge_range": 114,
+        "only_position_accuracy": 97,
+        "only_span": 72,
+        "only_swing": 36,
+        "only_thrust": 7,
+        "range_only_false_pass": 265,
+        "range_only_feasible": 404,
+        "rigid_false_pass": 32,
+        "rigid_feasible": 171,
+        "without_recovery_feasible": 139
+      },
+      "samples": 2521,
+      "series": "sha256:0faf10ec85def30b03c6533a5fb9e058beb8a6bf05bee91ec950674de147129c",
+      "turn_2": 469778500
+    },
+    "C03741d21add13894-34ab586befe88f6d.csv": {
+      "best": [
+        307,
+        [
+          17,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:1c18b92952f03f4692f7c59f34597579ee6c0d603399ce3c4cf79cd60bf3f161",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 122,
+      "loss_2": 53436000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 92,
+        "only_energy_reservoir": 2,
+        "only_force_accuracy": 128,
+        "only_gauge_range": 188,
+        "only_position_accuracy": 63,
+        "only_span": 64,
+        "only_swing": 19,
+        "only_thrust": 57,
+        "range_only_false_pass": 162,
+        "range_only_feasible": 284,
+        "rigid_false_pass": 11,
+        "rigid_feasible": 133,
+        "without_recovery_feasible": 122
+      },
+      "samples": 63039,
+      "series": "sha256:3d8060f8ec0c61657ef68497c9bb414d3a82722e63f0f89cbfd0364760118bbe",
+      "turn_2": 387227000
+    },
+    "C03741d21add13894-c45ea97403ba3ced.csv": {
+      "best": [
+        307,
+        [
+          17,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 2500,
+      "contract": "sha256:7a042e8c0928fe581f6ea5f61f568c21a41e77155a26e2a53a07bdc68a50d3da",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 113,
+      "loss_2": 53983000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 94,
+        "only_energy_reservoir": 6,
+        "only_force_accuracy": 124,
+        "only_gauge_range": 175,
+        "only_position_accuracy": 58,
+        "only_span": 64,
+        "only_swing": 19,
+        "only_thrust": 60,
+        "range_only_false_pass": 167,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 17,
+        "rigid_feasible": 130,
+        "without_recovery_feasible": 113
+      },
+      "samples": 2413,
+      "series": "sha256:b41eef984f09bca8522e4bee866bececf418b314f5e9636956694160fa3e135f",
+      "turn_2": 388198000
+    },
+    "C037c0096902fdf7c-8caffbd816e224a7.csv": {
+      "best": [
+        361,
+        [
+          26,
+          20,
+          1,
+          3,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:17baf4f2f840561a746b738020b3746e373ca4ebf36908ea5031301d438b9e78",
+      "counterfactual": {
+        "range_only": [
+          287,
+          [
+            26,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          361,
+          [
+            26,
+            20,
+            1,
+            3,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          361,
+          [
+            26,
+            20,
+            1,
+            3,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 62,
+      "loss_2": 97369500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 24,
+        "only_force_accuracy": 51,
+        "only_gauge_range": 41,
+        "only_position_accuracy": 16,
+        "only_span": 42,
+        "only_station_order": 4,
+        "only_swing": 30,
+        "only_thrust": 10,
+        "range_only_false_pass": 130,
+        "range_only_feasible": 192,
+        "rigid_false_pass": 10,
+        "rigid_feasible": 72,
+        "without_recovery_feasible": 62
+      },
+      "samples": 75177,
+      "series": "sha256:251632330a57d0f15af53d4e3c348ac7eb1a87f66888373c1fbc0756c7545205",
+      "turn_2": 482465500
+    },
+    "C037c0096902fdf7c-e89100db1344ed16.csv": {
+      "best": [
+        361,
+        [
+          26,
+          20,
+          1,
+          3,
+          0
+        ]
+      ],
+      "clipped_change_2": 2000,
+      "contract": "sha256:5621d66c5c5aa3a55b5cf41d60e636203123899ffbd9d73c0fbfa9e98832e11f",
+      "counterfactual": {
+        "range_only": [
+          287,
+          [
+            26,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          361,
+          [
+            26,
+            20,
+            1,
+            3,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          361,
+          [
+            26,
+            20,
+            1,
+            3,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 68,
+      "loss_2": 96433000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 38,
+        "only_force_accuracy": 53,
+        "only_gauge_range": 69,
+        "only_position_accuracy": 26,
+        "only_span": 36,
+        "only_swing": 22,
+        "only_thrust": 16,
+        "range_only_false_pass": 159,
+        "range_only_feasible": 227,
+        "rigid_false_pass": 21,
+        "rigid_feasible": 89,
+        "without_recovery_feasible": 68
+      },
+      "samples": 2702,
+      "series": "sha256:6798db8cd465238fd69d84a44dda54395ad1ed019203152d1437eeec0d5cee2a",
+      "turn_2": 482005000
+    },
+    "C037cbbfabb38492e-037cbbfabb38492e.ods": {
+      "best": [
+        290,
+        [
+          14,
+          17,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 85450,
+      "contract": "sha256:0851d74a92ba2eef4c1210e9e9d79c4ea32a0b33cd4ab064ad66d9e876c9e0e8",
+      "counterfactual": {
+        "range_only": [
+          262,
+          [
+            23,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          290,
+          [
+            14,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          290,
+          [
+            14,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 458,
+      "loss_2": 35117900,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 152,
+        "only_energy_reservoir": 56,
+        "only_force_accuracy": 205,
+        "only_gauge_range": 194,
+        "only_position_accuracy": 266,
+        "only_span": 204,
+        "only_swing": 54,
+        "only_thrust": 22,
+        "range_only_false_pass": 310,
+        "range_only_feasible": 768,
+        "rigid_false_pass": 59,
+        "rigid_feasible": 517,
+        "without_recovery_feasible": 458
+      },
+      "samples": 1456,
+      "series": "sha256:a741780d0c33c9aa65c196d570fb6d4327b34475f527514721c4aeda075efe2e",
+      "turn_2": 350951850
+    },
+    "C0383760fe2d9c898-bc08402b3a8f0f68.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:2851b6e0b704b7ca70cd084262fa0bc268789cbbbf6522ef30c6a654f69b7d69",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 134,
+      "loss_2": 32255500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 133,
+        "only_energy_reservoir": 11,
+        "only_force_accuracy": 154,
+        "only_gauge_range": 226,
+        "only_position_accuracy": 62,
+        "only_span": 64,
+        "only_swing": 19,
+        "only_thrust": 79,
+        "range_only_false_pass": 146,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 23,
+        "rigid_feasible": 157,
+        "without_recovery_feasible": 134
+      },
+      "samples": 74133,
+      "series": "sha256:e94df6f0ba116d2a11708081c0f33745a44bb8dda96e8a2907772e0dc7c5979d",
+      "turn_2": 324699000
+    },
+    "C0383760fe2d9c898-c945ae14629e30ce.csv": {
+      "best": [
+        307,
+        [
+          17,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:d69e9f8d455b4865d3b739edcdf66230a011b4b14966429ead2051f7f46fca85",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          301,
+          [
+            14,
+            17,
+            3,
+            0,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 131,
+      "loss_2": 34179000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 143,
+        "only_energy_reservoir": 12,
+        "only_force_accuracy": 152,
+        "only_gauge_range": 237,
+        "only_position_accuracy": 65,
+        "only_span": 64,
+        "only_swing": 19,
+        "only_thrust": 74,
+        "range_only_false_pass": 155,
+        "range_only_feasible": 286,
+        "rigid_false_pass": 33,
+        "rigid_feasible": 164,
+        "without_recovery_feasible": 131
+      },
+      "samples": 2079,
+      "series": "sha256:bc3179949fd7273c881695fb12a1458c2b13960912a7eb66f3937669b608ede7",
+      "turn_2": 323471500
+    },
+    "C03c68caa1426720a-886639dcb10175e0.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:5c284b94c29b39de6410f6511a75f920606d5598e91c7a35dc7b8cad24d1b7ed",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 131,
+      "loss_2": 75474500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 47,
+        "only_cycle_loss": 28,
+        "only_force_accuracy": 157,
+        "only_gauge_range": 207,
+        "only_position_accuracy": 60,
+        "only_span": 68,
+        "only_swing": 23,
+        "only_thrust": 59,
+        "range_only_false_pass": 183,
+        "range_only_feasible": 314,
+        "rigid_false_pass": 14,
+        "rigid_feasible": 145,
+        "without_recovery_false_pass": 28,
+        "without_recovery_feasible": 159
+      },
+      "samples": 1896,
+      "series": "sha256:21e83a28f10a57753f61758be223a89e62b44859c32b146843d5ac948947ee2b",
+      "turn_2": 369570000
+    },
+    "C03c68caa1426720a-e7541ad2a5b43d5c.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:3f15521591fd78574e5d0a23de66b3602c94bb654919146560f89545beeddb55",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 147,
+      "loss_2": 68470000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 44,
+        "only_cycle_loss": 36,
+        "only_force_accuracy": 161,
+        "only_gauge_range": 204,
+        "only_position_accuracy": 67,
+        "only_span": 74,
+        "only_swing": 23,
+        "only_thrust": 64,
+        "range_only_false_pass": 194,
+        "range_only_feasible": 341,
+        "rigid_false_pass": 15,
+        "rigid_feasible": 162,
+        "without_recovery_false_pass": 36,
+        "without_recovery_feasible": 183
+      },
+      "samples": 66315,
+      "series": "sha256:af2d7d2b6042ee9b8e13bf69a9a4ac8e4ec0f1a58447cde198c108dcee5da5a3",
+      "turn_2": 365245000
+    },
+    "C03ef09c7beb90796-925bfecab33dfb83.csv": {
+      "best": [
+        294,
+        [
+          20,
+          14,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 5000,
+      "contract": "sha256:ec7abb38810f1818a5f076fc0ca3c0f0d85d6a6729abee0cd3fb9b83b04a7d51",
+      "counterfactual": {
+        "range_only": [
+          263,
+          [
+            20,
+            14,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          281,
+          [
+            17,
+            14,
+            2,
+            1,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          294,
+          [
+            20,
+            14,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 167,
+      "loss_2": 61505500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 92,
+        "only_cycle_loss": 4,
+        "only_force_accuracy": 249,
+        "only_gauge_range": 280,
+        "only_position_accuracy": 70,
+        "only_span": 64,
+        "only_thrust": 85,
+        "range_only_false_pass": 172,
+        "range_only_feasible": 339,
+        "rigid_false_pass": 17,
+        "rigid_feasible": 184,
+        "without_recovery_false_pass": 4,
+        "without_recovery_feasible": 171
+      },
+      "samples": 43419,
+      "series": "sha256:bcb609d2789c74642004e85dce9e3fbcf86059ad0e741def332fffdc8bf7f94d",
+      "turn_2": 323578500
+    },
+    "C03ef09c7beb90796-b506738c89b32865.csv": {
+      "best": [
+        294,
+        [
+          20,
+          14,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 3000,
+      "contract": "sha256:70718f6cc865cd6a64a7fa645e838d61a2a81055532e1e06474ba7c32d79e4c5",
+      "counterfactual": {
+        "range_only": [
+          263,
+          [
+            20,
+            14,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          281,
+          [
+            17,
+            14,
+            2,
+            1,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          294,
+          [
+            20,
+            14,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 195,
+      "loss_2": 57854000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 86,
+        "only_cycle_loss": 13,
+        "only_force_accuracy": 278,
+        "only_gauge_range": 310,
+        "only_position_accuracy": 78,
+        "only_span": 76,
+        "only_thrust": 83,
+        "range_only_false_pass": 171,
+        "range_only_feasible": 366,
+        "rigid_false_pass": 18,
+        "rigid_feasible": 213,
+        "without_recovery_false_pass": 13,
+        "without_recovery_feasible": 208
+      },
+      "samples": 1715,
+      "series": "sha256:6dd5af2496ac10cec256e607011e9e69482513c255895545c36ab90fd6a3d868",
+      "turn_2": 318365500
+    },
+    "C03f90c97ecce648e-909d7cc28ffcf6ea.csv": {
+      "best": [
+        343,
+        [
+          23,
+          20,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 2000,
+      "contract": "sha256:6defc2755ac6bad783b31b216f8c052e937a6c083f4609e5c23b3fb05f169061",
+      "counterfactual": {
+        "range_only": [
+          293,
+          [
+            29,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          343,
+          [
+            23,
+            20,
+            2,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          343,
+          [
+            23,
+            20,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 65,
+      "loss_2": 31177000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 32,
+        "only_energy_reservoir": 9,
+        "only_force_accuracy": 57,
+        "only_gauge_range": 132,
+        "only_position_accuracy": 43,
+        "only_span": 46,
+        "only_swing": 30,
+        "only_thrust": 53,
+        "range_only_false_pass": 109,
+        "range_only_feasible": 174,
+        "rigid_false_pass": 6,
+        "rigid_feasible": 71,
+        "without_recovery_feasible": 65
+      },
+      "samples": 83100,
+      "series": "sha256:dd37f9c2ade15c91c7a797523393c089329d8b7a4918927d6b60ec684098c08a",
+      "turn_2": 425606000
+    },
+    "C03f90c97ecce648e-f3f2d1d15d57a57b.csv": {
+      "best": [
+        331,
+        [
+          20,
+          17,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 500,
+      "contract": "sha256:238a85f4170ef05a490532d89b7a109f2d0fe7aa81a1b61a583292d8847b4349",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          331,
+          [
+            20,
+            17,
+            2,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          331,
+          [
+            20,
+            17,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 88,
+      "loss_2": 30528500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 70,
+        "only_energy_reservoir": 13,
+        "only_force_accuracy": 88,
+        "only_gauge_range": 164,
+        "only_position_accuracy": 47,
+        "only_span": 46,
+        "only_swing": 15,
+        "only_thrust": 61,
+        "range_only_false_pass": 191,
+        "range_only_feasible": 279,
+        "rigid_false_pass": 9,
+        "rigid_feasible": 97,
+        "without_recovery_feasible": 88
+      },
+      "samples": 2311,
+      "series": "sha256:f3b6c408b897bacc49af24145cef7cbe4604008f3106ac0b3d41562b62645e06",
+      "turn_2": 427494500
+    },
+    "C0405f28202696b7f-ae9712974ade9ba7.csv": {
+      "best": [
+        331,
+        [
+          20,
+          17,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:6d4ec101c33b1b8d1e2f3545f3a3316b5c83d948d2d4e60fa1fb85b41bd08130",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          331,
+          [
+            20,
+            17,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 119,
+      "loss_2": 53592000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 76,
+        "only_energy_reservoir": 26,
+        "only_force_accuracy": 98,
+        "only_gauge_range": 171,
+        "only_position_accuracy": 66,
+        "only_span": 60,
+        "only_swing": 15,
+        "only_thrust": 66,
+        "range_only_false_pass": 230,
+        "range_only_feasible": 349,
+        "rigid_false_pass": 48,
+        "rigid_feasible": 167,
+        "without_recovery_feasible": 119
+      },
+      "samples": 2504,
+      "series": "sha256:02c036f4708d4488900bda6682212cd45c390d8de93476ee96839aabaf359db5",
+      "turn_2": 402674500
+    },
+    "C0405f28202696b7f-fc086b3af5433eb6.csv": {
+      "best": [
+        325,
+        [
+          17,
+          17,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:47c920282ae3e5b1e937bb29943d5201fc40bbdaa69c5e70e20f98571d17a478",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          325,
+          [
+            17,
+            17,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 136,
+      "loss_2": 57846000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 79,
+        "only_energy_reservoir": 34,
+        "only_force_accuracy": 109,
+        "only_gauge_range": 186,
+        "only_position_accuracy": 75,
+        "only_span": 70,
+        "only_swing": 23,
+        "only_thrust": 52,
+        "range_only_false_pass": 231,
+        "range_only_feasible": 367,
+        "rigid_false_pass": 48,
+        "rigid_feasible": 184,
+        "without_recovery_feasible": 136
+      },
+      "samples": 98888,
+      "series": "sha256:18c20baf9deb14722459755478fc767bd02f9957ced0db91bb7b9da7709ef26c",
+      "turn_2": 401181500
+    },
+    "C040ad466dca6a7c7-749299e219ecbe8d.csv": {
+      "best": [
+        307,
+        [
+          17,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:c70ae61bc5c4a76224982d32c563c0dcf308191fe1e29fe9bd7a91bbe6aad2a8",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 121,
+      "loss_2": 36832500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 97,
+        "only_energy_reservoir": 8,
+        "only_force_accuracy": 121,
+        "only_gauge_range": 202,
+        "only_position_accuracy": 63,
+        "only_span": 70,
+        "only_swing": 19,
+        "only_thrust": 73,
+        "range_only_false_pass": 165,
+        "range_only_feasible": 286,
+        "rigid_false_pass": 12,
+        "rigid_feasible": 133,
+        "without_recovery_feasible": 121
+      },
+      "samples": 76221,
+      "series": "sha256:c4634c2e3d2a10454b0b150e51e65a1670b6739cb6e4b9a93867788e4c7a99ef",
+      "turn_2": 370726000
+    },
+    "C040ad466dca6a7c7-d786699067117dcf.csv": {
+      "best": [
+        307,
+        [
+          17,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:6204a5962fbcf494a46ae821e32a96726455752cb7be70bd84f1b6d718aa76c5",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          307,
+          [
+            17,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 117,
+      "loss_2": 48445500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 97,
+        "only_energy_reservoir": 7,
+        "only_force_accuracy": 115,
+        "only_gauge_range": 190,
+        "only_position_accuracy": 62,
+        "only_span": 62,
+        "only_swing": 19,
+        "only_thrust": 71,
+        "range_only_false_pass": 164,
+        "range_only_feasible": 281,
+        "rigid_false_pass": 12,
+        "rigid_feasible": 129,
+        "without_recovery_feasible": 117
+      },
+      "samples": 2209,
+      "series": "sha256:62d60a0e8b14ae35ef23575a8b754adda8e494e8f9bf64637f2f6f851dd8eb13",
+      "turn_2": 377156500
+    },
+    "C042cf2ac01e80826-bab6a008d134fbc1.csv": {
+      "best": [
+        360,
+        [
+          23,
+          17,
+          2,
+          3,
+          0
+        ]
+      ],
+      "clipped_change_2": 2000,
+      "contract": "sha256:3215d61b714ca57d4941dcfef2bdcc08febca051a0e4a3a77f5684384d63a28f",
+      "counterfactual": {
+        "range_only": [
+          286,
+          [
+            23,
+            17,
+            2,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          360,
+          [
+            23,
+            17,
+            2,
+            3,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          360,
+          [
+            23,
+            17,
+            2,
+            3,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 38,
+      "loss_2": 39407000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 33,
+        "only_force_accuracy": 68,
+        "only_gauge_range": 144,
+        "only_position_accuracy": 16,
+        "only_span": 19,
+        "only_swing": 6,
+        "only_thrust": 46,
+        "range_only_false_pass": 87,
+        "range_only_feasible": 125,
+        "rigid_false_pass": 1,
+        "rigid_feasible": 39,
+        "without_recovery_feasible": 38
+      },
+      "samples": 115560,
+      "series": "sha256:e9d5ed060fbf01be7dbb5b56d19f1f46e1314db821c509b8a87c26d4f48be774",
+      "turn_2": 429956000
+    },
+    "C0446104d32231a3a-20cb43c61d5771de.csv": {
+      "best": [
+        343,
+        [
+          23,
+          20,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 2500,
+      "contract": "sha256:8ed21e6b089d86d2c44700e1af1307df5748426a9b1c06ee7ece4dcfe622ede7",
+      "counterfactual": {
+        "range_only": [
+          293,
+          [
+            29,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          343,
+          [
+            23,
+            20,
+            2,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          343,
+          [
+            23,
+            20,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 65,
+      "loss_2": 71951500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 32,
+        "only_force_accuracy": 57,
+        "only_gauge_range": 124,
+        "only_position_accuracy": 41,
+        "only_span": 40,
+        "only_swing": 30,
+        "only_thrust": 53,
+        "range_only_false_pass": 109,
+        "range_only_feasible": 174,
+        "rigid_false_pass": 6,
+        "rigid_feasible": 71,
+        "without_recovery_feasible": 65
+      },
+      "samples": 2137,
+      "series": "sha256:c951deb6a6b6d7b55ed801f1b054b97a70f77829d28f368acaa3e7661d75fcc6",
+      "turn_2": 406522000
+    },
+    "C0446104d32231a3a-7ffd823baddb1852.csv": {
+      "best": [
+        355,
+        [
+          26,
+          23,
+          2,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 2000,
+      "contract": "sha256:9ed907aaef140bb555e0a58e0923cb5972c3166f502b2a901e34d7c723c45bc2",
+      "counterfactual": {
+        "range_only": [
+          293,
+          [
+            29,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          355,
+          [
+            26,
+            23,
+            2,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 50,
+      "loss_2": 64313000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 46,
+        "only_energy_reservoir": 6,
+        "only_force_accuracy": 47,
+        "only_gauge_range": 116,
+        "only_position_accuracy": 33,
+        "only_span": 32,
+        "only_swing": 22,
+        "only_thrust": 54,
+        "range_only_false_pass": 123,
+        "range_only_feasible": 173,
+        "rigid_false_pass": 26,
+        "rigid_feasible": 76,
+        "without_recovery_feasible": 50
+      },
+      "samples": 44181,
+      "series": "sha256:79a337e1c142ec7f6d54ee584a7c5b94f83e1be65b07c9a41524366a873d19ae",
+      "turn_2": 403054500
+    },
+    "C04b4be11a0cdda0a-75c5f952ad47af09.csv": {
+      "best": [
+        326,
+        [
+          17,
+          20,
+          3,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 2500,
+      "contract": "sha256:4a473d2d74c69bda42c002a550994c30906e054272173ee325413bd4557d4421",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 95,
+      "loss_2": 38965500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 118,
+        "only_energy_reservoir": 5,
+        "only_force_accuracy": 94,
+        "only_gauge_range": 173,
+        "only_position_accuracy": 48,
+        "only_span": 52,
+        "only_swing": 15,
+        "only_thrust": 75,
+        "range_only_false_pass": 185,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 6,
+        "rigid_feasible": 101,
+        "without_recovery_feasible": 95
+      },
+      "samples": 74877,
+      "series": "sha256:389b4026f97c53b02c5b181c28278d88c66cf9206564e1fd505e5736ed28ce72",
+      "turn_2": 372367000
+    },
+    "C04b4be11a0cdda0a-93ee913051c89fd8.csv": {
+      "best": [
+        326,
+        [
+          17,
+          20,
+          3,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": -2000,
+      "contract": "sha256:50c9b2f0582d63bfa05cb6a486ca43997a44c5e5d328350ed2f5b40ced6ae9c4",
+      "counterfactual": {
+        "range_only": [
+          293,
+          [
+            29,
+            20,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          326,
+          [
+            17,
+            20,
+            3,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 69,
+      "loss_2": 32133500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 59,
+        "only_energy_reservoir": 5,
+        "only_force_accuracy": 69,
+        "only_gauge_range": 136,
+        "only_position_accuracy": 42,
+        "only_span": 48,
+        "only_swing": 35,
+        "only_thrust": 68,
+        "range_only_false_pass": 103,
+        "range_only_feasible": 172,
+        "rigid_false_pass": 9,
+        "rigid_feasible": 78,
+        "without_recovery_feasible": 69
+      },
+      "samples": 2081,
+      "series": "sha256:45ab936441fcffb4c48c41490d23b88c1994c0606f31ec03939537cce47cfc5e",
+      "turn_2": 370997000
+    },
+    "C04f9381938e26d19-9acac277f5947c8a.csv": {
+      "best": [
+        329,
+        [
+          26,
+          20,
+          2,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 1000,
+      "contract": "sha256:44d4e58da8d1987e703f1796b2ce19716ac67bbda980e32d72c298e6622d8ba0",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          329,
+          [
+            26,
+            20,
+            2,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 101,
+      "loss_2": 72505500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 58,
+        "only_force_accuracy": 120,
+        "only_gauge_range": 185,
+        "only_position_accuracy": 51,
+        "only_span": 52,
+        "only_swing": 15,
+        "only_thrust": 60,
+        "range_only_false_pass": 179,
+        "range_only_feasible": 280,
+        "rigid_false_pass": 18,
+        "rigid_feasible": 119,
+        "without_recovery_feasible": 101
+      },
+      "samples": 2105,
+      "series": "sha256:d408a8e436ecc82a287536c27f0b27daeae02be0dacde0120f4a28d8fde8ed81",
+      "turn_2": 394552500
+    },
+    "C04f9381938e26d19-e3a62d813136e189.csv": {
+      "best": [
+        306,
+        [
+          23,
+          17,
+          1,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:95c95168b5519c419b3095ceb2af54eb0ede2033755dd6255fd0826956fdf775",
+      "counterfactual": {
+        "range_only": [
+          275,
+          [
+            23,
+            17,
+            1,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          306,
+          [
+            23,
+            17,
+            1,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 110,
+      "loss_2": 74334500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 47,
+        "only_force_accuracy": 133,
+        "only_gauge_range": 194,
+        "only_position_accuracy": 49,
+        "only_span": 46,
+        "only_swing": 18,
+        "only_thrust": 59,
+        "range_only_false_pass": 167,
+        "range_only_feasible": 277,
+        "rigid_false_pass": 6,
+        "rigid_feasible": 116,
+        "without_recovery_feasible": 110
+      },
+      "samples": 44914,
+      "series": "sha256:0579c696bfc3f8ca082641ab295bb70ae67944650cd35339bcd153eb4a13446c",
+      "turn_2": 396954000
+    },
+    "C055fc64d10debd4d-055fc64d10debd4d.ods": {
+      "best": [
+        296,
+        [
+          17,
+          17,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": -9050,
+      "contract": "sha256:e39aefae3ab734861fa5b8a1da953072ea7778d3582f73e856c03ee6aff6ccb5",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 333,
+      "loss_2": 23361000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 168,
+        "only_energy_reservoir": 33,
+        "only_force_accuracy": 164,
+        "only_gauge_range": 229,
+        "only_position_accuracy": 208,
+        "only_span": 162,
+        "only_swing": 38,
+        "only_thrust": 39,
+        "range_only_false_pass": 303,
+        "range_only_feasible": 636,
+        "rigid_false_pass": 33,
+        "rigid_feasible": 366,
+        "without_recovery_feasible": 333
+      },
+      "samples": 1606,
+      "series": "sha256:96a34a3c6c42182ed0b8c27a7de15c3b732c68d831401e91c53793ffa356e27b",
+      "turn_2": 362242050
+    },
+    "C09c570f0245f17a2-09c570f0245f17a2.ods": {
+      "best": [
+        314,
+        [
+          17,
+          17,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 11950,
+      "contract": "sha256:19f6ec42551939746ced8638dcefd8b43799fd184d8fe475ca7753db6ba3b153",
+      "counterfactual": {
+        "range_only": [
+          262,
+          [
+            23,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          308,
+          [
+            14,
+            17,
+            1,
+            2,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          314,
+          [
+            17,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 300,
+      "loss_2": 19994550,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 116,
+        "only_energy_reservoir": 122,
+        "only_force_accuracy": 142,
+        "only_gauge_range": 123,
+        "only_position_accuracy": 180,
+        "only_span": 137,
+        "only_swing": 32,
+        "only_thrust": 12,
+        "range_only_false_pass": 412,
+        "range_only_feasible": 712,
+        "rigid_false_pass": 31,
+        "rigid_feasible": 331,
+        "without_recovery_feasible": 300
+      },
+      "samples": 1604,
+      "series": "sha256:ed2b5251e98bd069f245f634a338ea644208990264947bb19368bf61a17ba1f9",
+      "turn_2": 467153000
+    },
+    "C0d9078da38fe210b-0d9078da38fe210b.ods": {
+      "best": [
+        288,
+        [
+          14,
+          17,
+          2,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 6650,
+      "contract": "sha256:edfe33246334b8bc4a1bc18034cdbf76edc8886121f413851317d5fe90edd38a",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          288,
+          [
+            14,
+            17,
+            2,
+            0,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          288,
+          [
+            14,
+            17,
+            2,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 418,
+      "loss_2": 21574050,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 206,
+        "only_energy_reservoir": 10,
+        "only_force_accuracy": 233,
+        "only_gauge_range": 251,
+        "only_position_accuracy": 247,
+        "only_span": 188,
+        "only_swing": 54,
+        "only_thrust": 41,
+        "range_only_false_pass": 216,
+        "range_only_feasible": 634,
+        "rigid_false_pass": 58,
+        "rigid_feasible": 476,
+        "without_recovery_feasible": 418
+      },
+      "samples": 1420,
+      "series": "sha256:cf7b46521782f4cd9dd15aa34df22c9e60720d5812cad7ab3eb26cc28e160c61",
+      "turn_2": 329010450
+    },
+    "C0f7b98ef511fc60f-0f7b98ef511fc60f.ods": {
+      "best": [
+        294,
+        [
+          14,
+          20,
+          2,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 6400,
+      "contract": "sha256:9f93a5d8b1ce9e4dc33c715406811637c5c6ca0266fb21fa303382adc8ee2260",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          294,
+          [
+            14,
+            20,
+            2,
+            0,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          294,
+          [
+            14,
+            20,
+            2,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 396,
+      "loss_2": 20289700,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 266,
+        "only_force_accuracy": 176,
+        "only_gauge_range": 250,
+        "only_position_accuracy": 265,
+        "only_span": 173,
+        "only_swing": 38,
+        "only_thrust": 38,
+        "range_only_false_pass": 266,
+        "range_only_feasible": 662,
+        "rigid_false_pass": 46,
+        "rigid_feasible": 442,
+        "without_recovery_feasible": 396
+      },
+      "samples": 1578,
+      "series": "sha256:425436a34cc4c7c0d9aa64870bb4c9e849ded23e71ba1ee6a6acab431f4d77da",
+      "turn_2": 295219850
+    },
+    "C0f9b92cf814d566f-0f9b92cf814d566f.ods": {
+      "best": [
+        314,
+        [
+          17,
+          17,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:1758e92febf0fa54b181a8487facfe41de39cf279c1301f0fed8a61c2085906a",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          314,
+          [
+            17,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          294,
+          [
+            14,
+            20,
+            2,
+            0,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 250,
+      "loss_2": 80527300,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 124,
+        "only_cycle_loss": 89,
+        "only_force_accuracy": 122,
+        "only_gauge_range": 177,
+        "only_position_accuracy": 154,
+        "only_span": 122,
+        "only_swing": 32,
+        "only_thrust": 31,
+        "range_only_false_pass": 386,
+        "range_only_feasible": 636,
+        "rigid_false_pass": 22,
+        "rigid_feasible": 272,
+        "without_recovery_false_pass": 89,
+        "without_recovery_feasible": 339
+      },
+      "samples": 1652,
+      "series": "sha256:2db552cad33e7ec6c6790f24d1a0987b854c610e12a1d2a01fa7be11096b910b",
+      "turn_2": 317464050
+    },
+    "C1048888d688bd6e0-1048888d688bd6e0.ods": {
+      "best": [
+        288,
+        [
+          14,
+          17,
+          2,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 25900,
+      "contract": "sha256:64691b5e9b3964909bb1b93b0ce3d7293f08b31dd331f2421d872f8acb893dc9",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          288,
+          [
+            14,
+            17,
+            2,
+            0,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          288,
+          [
+            14,
+            17,
+            2,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 450,
+      "loss_2": 44129900,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 212,
+        "only_force_accuracy": 231,
+        "only_gauge_range": 257,
+        "only_position_accuracy": 280,
+        "only_span": 198,
+        "only_swing": 54,
+        "only_thrust": 38,
+        "range_only_false_pass": 212,
+        "range_only_feasible": 662,
+        "rigid_false_pass": 54,
+        "rigid_feasible": 504,
+        "without_recovery_feasible": 450
+      },
+      "samples": 1434,
+      "series": "sha256:48ef4e7bf1bd5865beeb523fba0dcaa7b7436b3a2a4fe714515553aa763187d0",
+      "turn_2": 313099950
+    },
+    "C1468448f7cd8c061-1468448f7cd8c061.ods": {
+      "best": [
+        271,
+        [
+          14,
+          14,
+          1,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": -8250,
+      "contract": "sha256:5259bbb08facaca31d1d16a3a562127adfc02e0a86ba0d2e954c3ece89922e55",
+      "counterfactual": {
+        "range_only": [
+          250,
+          [
+            20,
+            14,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          263,
+          [
+            20,
+            14,
+            0,
+            1,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          271,
+          [
+            14,
+            14,
+            1,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 619,
+      "loss_2": 42355850,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 197,
+        "only_force_accuracy": 426,
+        "only_gauge_range": 339,
+        "only_position_accuracy": 304,
+        "only_span": 228,
+        "only_thrust": 39,
+        "range_only_false_pass": 197,
+        "range_only_feasible": 816,
+        "rigid_false_pass": 64,
+        "rigid_feasible": 683,
+        "without_recovery_feasible": 619
+      },
+      "samples": 1160,
+      "series": "sha256:b4dbcb834169af1360b3bf0d23b612e96d8e39ab09b90a9a00f35dfa0ae760ed",
+      "turn_2": 227818600
+    },
+    "C195022264f3a910c-195022264f3a910c.ods": {
+      "best": [
+        314,
+        [
+          17,
+          17,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": 7000,
+      "contract": "sha256:0a5c4bc8dab99f7047aca862d279d542f0a3ea0650010f03344286b18871166e",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          314,
+          [
+            17,
+            17,
+            1,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 264,
+      "loss_2": 228600,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 167,
+        "only_energy_reservoir": 92,
+        "only_force_accuracy": 153,
+        "only_gauge_range": 179,
+        "only_position_accuracy": 164,
+        "only_span": 132,
+        "only_swing": 34,
+        "only_thrust": 31,
+        "range_only_false_pass": 372,
+        "range_only_feasible": 636,
+        "rigid_false_pass": 102,
+        "rigid_feasible": 366,
+        "without_recovery_feasible": 264
+      },
+      "samples": 1622,
+      "series": "sha256:385fa25f9f484dd36bd10c8259a23b9bcdbdce7cc30aca46eb0de65b27d42253",
+      "turn_2": 400445050
+    },
+    "C1a6962cf0b9178ef-1a6962cf0b9178ef.ods": {
+      "best": [
+        284,
+        [
+          14,
+          14,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:efe77950019b64474a7c252b0d37fd0dda3d982e06d999abb36e1ece91bfa242",
+      "counterfactual": {
+        "range_only": [
+          256,
+          [
+            23,
+            14,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          270,
+          [
+            17,
+            14,
+            1,
+            1,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          284,
+          [
+            14,
+            14,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 417,
+      "loss_2": 40454450,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 177,
+        "only_energy_reservoir": 49,
+        "only_force_accuracy": 282,
+        "only_gauge_range": 274,
+        "only_position_accuracy": 215,
+        "only_span": 164,
+        "only_thrust": 46,
+        "range_only_false_pass": 336,
+        "range_only_feasible": 753,
+        "rigid_false_pass": 40,
+        "rigid_feasible": 457,
+        "without_recovery_feasible": 417
+      },
+      "samples": 1366,
+      "series": "sha256:34e8f6c7c380c0c12b54e43a8f7890f72e5bd86db20ee17b5053768226361942",
+      "turn_2": 351309850
+    },
+    "C1f7d0adbde731491-1f7d0adbde731491.ods": {
+      "best": [
+        296,
+        [
+          17,
+          17,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 7200,
+      "contract": "sha256:ab60bef0e0bf39f2bb4fdf271886d4edff21c02650b0f8cbc5c0d8cf063d12a0",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 333,
+      "loss_2": 6584250,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 168,
+        "only_energy_reservoir": 33,
+        "only_force_accuracy": 164,
+        "only_gauge_range": 231,
+        "only_position_accuracy": 206,
+        "only_span": 162,
+        "only_swing": 38,
+        "only_thrust": 39,
+        "range_only_false_pass": 303,
+        "range_only_feasible": 636,
+        "rigid_false_pass": 37,
+        "rigid_feasible": 370,
+        "without_recovery_feasible": 333
+      },
+      "samples": 1602,
+      "series": "sha256:bc6e09abb58b36af2701923d2b92d057cf4c012958e9ae6b96264fdda3d8e4af",
+      "turn_2": 356093850
+    },
+    "C2035253986e647aa-2035253986e647aa.ods": {
+      "best": [
+        293,
+        [
+          23,
+          17,
+          0,
+          2,
+          0
+        ]
+      ],
+      "clipped_change_2": 7800,
+      "contract": "sha256:6a6eb1df2566cb2b8a4fc108984d93c73162142b0b4e7372de48688592161fba",
+      "counterfactual": {
+        "range_only": [
+          262,
+          [
+            23,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          288,
+          [
+            14,
+            17,
+            2,
+            0,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          293,
+          [
+            23,
+            17,
+            0,
+            2,
+            0
+          ],
+          true
+        ]
+      },
+      "feasible": 428,
+      "loss_2": 47910300,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 128,
+        "only_energy_reservoir": 59,
+        "only_force_accuracy": 223,
+        "only_gauge_range": 230,
+        "only_position_accuracy": 252,
+        "only_span": 190,
+        "only_swing": 54,
+        "only_thrust": 28,
+        "range_only_false_pass": 274,
+        "range_only_feasible": 702,
+        "rigid_false_pass": 118,
+        "rigid_feasible": 546,
+        "without_recovery_feasible": 428
+      },
+      "samples": 1416,
+      "series": "sha256:4a78bdb08e650e339902f65444588126ae2481147d83e5de2daa72b4ec0097ee",
+      "turn_2": 344479500
+    },
+    "C20928043b57ec19e-20928043b57ec19e.ods": {
+      "best": [
+        296,
+        [
+          17,
+          17,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 10200,
+      "contract": "sha256:9fc1e1c8840e7b01bab12cae8209153963ee23ec1361bbb56554c4078c23e1da",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 345,
+      "loss_2": 777800,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 176,
+        "only_energy_reservoir": 35,
+        "only_force_accuracy": 157,
+        "only_gauge_range": 184,
+        "only_position_accuracy": 227,
+        "only_span": 167,
+        "only_swing": 38,
+        "only_thrust": 32,
+        "range_only_false_pass": 319,
+        "range_only_feasible": 664,
+        "rigid_false_pass": 47,
+        "rigid_feasible": 392,
+        "without_recovery_feasible": 345
+      },
+      "samples": 1624,
+      "series": "sha256:39a0573cb8d688ff0c160810550be64d3ba82c6c972a2def1355b5fdd1886e66",
+      "turn_2": 388248450
+    },
+    "C2730c91445fd8eef-2730c91445fd8eef.ods": {
+      "best": [
+        277,
+        [
+          14,
+          17,
+          1,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 115950,
+      "contract": "sha256:aebc67fcdaf78562f1d307f9bb0ec08c6142bce6a4906b8b7c097fdc03804703",
+      "counterfactual": {
+        "range_only": [
+          250,
+          [
+            20,
+            14,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          277,
+          [
+            14,
+            17,
+            1,
+            0,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          277,
+          [
+            14,
+            17,
+            1,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 585,
+      "loss_2": 37665350,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 332,
+        "only_energy_reservoir": 9,
+        "only_force_accuracy": 291,
+        "only_gauge_range": 220,
+        "only_position_accuracy": 336,
+        "only_span": 212,
+        "only_thrust": 24,
+        "range_only_false_pass": 341,
+        "range_only_feasible": 926,
+        "rigid_false_pass": 71,
+        "rigid_feasible": 656,
+        "without_recovery_feasible": 585
+      },
+      "samples": 1394,
+      "series": "sha256:e076f106fa9aea88f618f6155949b9d818a92b43fa4d8888a16852f3326eecdf",
+      "turn_2": 331287250
+    },
+    "C369393075a569608-369393075a569608.ods": {
+      "best": [
+        296,
+        [
+          17,
+          17,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": -28500,
+      "contract": "sha256:e112026d7310394a8afecb02942247e5b49d42fb8a21f1a42a023b871eef406f",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 353,
+      "loss_2": 31745200,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 146,
+        "only_energy_reservoir": 41,
+        "only_force_accuracy": 187,
+        "only_gauge_range": 241,
+        "only_position_accuracy": 209,
+        "only_span": 170,
+        "only_swing": 43,
+        "only_thrust": 41,
+        "range_only_false_pass": 281,
+        "range_only_feasible": 634,
+        "rigid_false_pass": 31,
+        "rigid_feasible": 384,
+        "without_recovery_feasible": 353
+      },
+      "samples": 1498,
+      "series": "sha256:0aa3923d095ad5a180bcfeb1af544176b82531590b985d33ad70b7debd85454a",
+      "turn_2": 347774750
+    },
+    "C36afeb8a209f8747-36afeb8a209f8747.ods": {
+      "best": [
+        271,
+        [
+          14,
+          14,
+          1,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 1600,
+      "contract": "sha256:fb2503e7ce66eb681f33bb4ed3dbbb52c4905cc4b6ae3c41723321e7ffc9f59f",
+      "counterfactual": {
+        "range_only": [
+          256,
+          [
+            23,
+            14,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          270,
+          [
+            17,
+            14,
+            1,
+            1,
+            0
+          ],
+          false
+        ],
+        "without_recovery": [
+          271,
+          [
+            14,
+            14,
+            1,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 569,
+      "loss_2": 41487300,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 194,
+        "only_force_accuracy": 403,
+        "only_gauge_range": 362,
+        "only_position_accuracy": 290,
+        "only_span": 202,
+        "only_thrust": 42,
+        "range_only_false_pass": 194,
+        "range_only_feasible": 763,
+        "rigid_false_pass": 51,
+        "rigid_feasible": 620,
+        "without_recovery_feasible": 569
+      },
+      "samples": 1212,
+      "series": "sha256:2bdde5f3bb70ff3a757e4a0c1b101b6fcbda1f418e9f8ed51675592636766051",
+      "turn_2": 228306650
+    },
+    "C56c6b3f28b2442df-56c6b3f28b2442df.ods": {
+      "best": [
+        294,
+        [
+          14,
+          20,
+          2,
+          0,
+          1
+        ]
+      ],
+      "clipped_change_2": 16650,
+      "contract": "sha256:5917705f3dd29e32d37ce71fcf9e584653a8ae2b9e3dbb8ce2de20faa90b29bc",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          294,
+          [
+            14,
+            20,
+            2,
+            0,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          294,
+          [
+            14,
+            20,
+            2,
+            0,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 368,
+      "loss_2": 18651500,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 268,
+        "only_force_accuracy": 172,
+        "only_gauge_range": 257,
+        "only_position_accuracy": 240,
+        "only_span": 166,
+        "only_swing": 38,
+        "only_thrust": 39,
+        "range_only_false_pass": 268,
+        "range_only_feasible": 636,
+        "rigid_false_pass": 48,
+        "rigid_feasible": 416,
+        "without_recovery_feasible": 368
+      },
+      "samples": 1592,
+      "series": "sha256:976c47ec8a00655b2fbecd13a045145b05f7e45b29b21beafd33909027ff00a6",
+      "turn_2": 305910200
+    },
+    "C5a2636f866702138-5a2636f866702138.ods": {
+      "best": [
+        290,
+        [
+          14,
+          17,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:4054cc60c561f2539365ad76961d06331eea51ca39026c21641d77c418573065",
+      "counterfactual": {
+        "range_only": [
+          262,
+          [
+            23,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          290,
+          [
+            14,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          290,
+          [
+            14,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 379,
+      "loss_2": 14784300,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 234,
+        "only_energy_reservoir": 31,
+        "only_force_accuracy": 136,
+        "only_gauge_range": 178,
+        "only_position_accuracy": 252,
+        "only_span": 159,
+        "only_swing": 32,
+        "only_thrust": 23,
+        "range_only_false_pass": 393,
+        "range_only_feasible": 772,
+        "rigid_false_pass": 80,
+        "rigid_feasible": 459,
+        "without_recovery_feasible": 379
+      },
+      "samples": 1700,
+      "series": "sha256:ab2512df2a5bf855f5e4db72455c57c240d409ab5d924f882761e91ff5efc1fb",
+      "turn_2": 344243550
+    },
+    "C6db9fc95504e8a34-6db9fc95504e8a34.ods": {
+      "best": [
+        320,
+        [
+          17,
+          20,
+          1,
+          2,
+          1
+        ]
+      ],
+      "clipped_change_2": -800,
+      "contract": "sha256:631cec43a094b999845754d4d31d7a8d4492883041796ecff592b399d3d43a6f",
+      "counterfactual": {
+        "range_only": [
+          280,
+          [
+            29,
+            20,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          320,
+          [
+            17,
+            20,
+            1,
+            2,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          320,
+          [
+            17,
+            20,
+            1,
+            2,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 226,
+      "loss_2": 55335350,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 64,
+        "only_energy_reservoir": 53,
+        "only_force_accuracy": 85,
+        "only_gauge_range": 90,
+        "only_position_accuracy": 97,
+        "only_span": 125,
+        "only_station_order": 1,
+        "only_swing": 69,
+        "only_thrust": 22,
+        "range_only_false_pass": 271,
+        "range_only_feasible": 497,
+        "rigid_false_pass": 24,
+        "rigid_feasible": 250,
+        "without_recovery_feasible": 226
+      },
+      "samples": 1776,
+      "series": "sha256:4535d505f3ace39526d91843cb5940541dc22ffc3c6361babdac4c9e68323344",
+      "turn_2": 409319700
+    },
+    "C7906de53b2d84517-7906de53b2d84517.ods": {
+      "best": [
+        301,
+        [
+          14,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 9950,
+      "contract": "sha256:497f4fc9134a146907cee45635e7d3f8de001d99e41b2697ba29d6ebc50a92d3",
+      "counterfactual": {
+        "range_only": [
+          262,
+          [
+            23,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 334,
+      "loss_2": 59018150,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 219,
+        "only_force_accuracy": 147,
+        "only_gauge_range": 199,
+        "only_position_accuracy": 229,
+        "only_span": 149,
+        "only_swing": 32,
+        "only_thrust": 31,
+        "range_only_false_pass": 365,
+        "range_only_feasible": 699,
+        "rigid_false_pass": 62,
+        "rigid_feasible": 396,
+        "without_recovery_feasible": 334
+      },
+      "samples": 1668,
+      "series": "sha256:6bd5988d8cd966304dd4ddb3d590fa1ef64401576b0201ab659175d2969bd675",
+      "turn_2": 361690600
+    },
+    "C7dd198530bee9dad-7dd198530bee9dad.ods": {
+      "best": [
+        324,
+        [
+          20,
+          14,
+          0,
+          3,
+          0
+        ]
+      ],
+      "clipped_change_2": 12400,
+      "contract": "sha256:338c80546597f61491d95f5249078dc6101d532fd8338bb497f3c9c195c4239c",
+      "counterfactual": {
+        "range_only": [
+          250,
+          [
+            20,
+            14,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          324,
+          [
+            20,
+            14,
+            0,
+            3,
+            0
+          ],
+          true
+        ],
+        "without_recovery": [
+          281,
+          [
+            20,
+            14,
+            0,
+            2,
+            0
+          ],
+          false
+        ]
+      },
+      "feasible": 280,
+      "loss_2": 98214750,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 60,
+        "only_cycle_loss": 259,
+        "only_force_accuracy": 186,
+        "only_gauge_range": 154,
+        "only_position_accuracy": 146,
+        "only_span": 94,
+        "only_thrust": 4,
+        "range_only_false_pass": 542,
+        "range_only_feasible": 822,
+        "rigid_false_pass": 28,
+        "rigid_feasible": 308,
+        "without_recovery_false_pass": 259,
+        "without_recovery_feasible": 539
+      },
+      "samples": 1324,
+      "series": "sha256:cd95a18483155a4e09029b5056a9dda4c7f3c4590c555a8fc0c7d21015688309",
+      "turn_2": 314270850
+    },
+    "C9b08b6acc56fd0a5-9b08b6acc56fd0a5.ods": {
+      "best": [
+        301,
+        [
+          14,
+          17,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 122800,
+      "contract": "sha256:70b764cd7edb1c34567dff7d11c602ae02c4a6a478bdf52c715b750a94bc5f83",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 278,
+      "loss_2": 28075200,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 201,
+        "only_energy_reservoir": 26,
+        "only_force_accuracy": 132,
+        "only_gauge_range": 194,
+        "only_position_accuracy": 168,
+        "only_span": 126,
+        "only_swing": 29,
+        "only_thrust": 39,
+        "range_only_false_pass": 330,
+        "range_only_feasible": 608,
+        "rigid_false_pass": 56,
+        "rigid_feasible": 334,
+        "without_recovery_feasible": 278
+      },
+      "samples": 1680,
+      "series": "sha256:1aa13c602d72272923cf61ea0337c9a87e087d34773c8453f35c973daaa28c0f",
+      "turn_2": 383487150
+    },
+    "Cae6a6c639769974d-ae6a6c639769974d.ods": {
+      "best": [
+        302,
+        [
+          17,
+          20,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 21450,
+      "contract": "sha256:bc66b5bf8ebcfb55eef90a7b9ca3026ce2cb9201439c12e91255ebee32726e11",
+      "counterfactual": {
+        "range_only": [
+          280,
+          [
+            29,
+            20,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          302,
+          [
+            17,
+            20,
+            1,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          302,
+          [
+            17,
+            20,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 274,
+      "loss_2": 52834050,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 112,
+        "only_force_accuracy": 98,
+        "only_gauge_range": 165,
+        "only_position_accuracy": 190,
+        "only_span": 145,
+        "only_swing": 76,
+        "only_thrust": 29,
+        "range_only_false_pass": 216,
+        "range_only_feasible": 490,
+        "rigid_false_pass": 38,
+        "rigid_feasible": 312,
+        "without_recovery_feasible": 274
+      },
+      "samples": 1736,
+      "series": "sha256:a48d7e0ee1bfbd8c84279dc59d2dd91237b135cdcb68f0ccfe95eccc80121d73",
+      "turn_2": 377908300
+    },
+    "Cd2b6a6e478227221-d2b6a6e478227221.ods": {
+      "best": [
+        313,
+        [
+          17,
+          20,
+          2,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 13800,
+      "contract": "sha256:ba2f63058a5d002eb4a0ee51a8a2bfb94b4c96ba167d09dcfb54225a87db1ad3",
+      "counterfactual": {
+        "range_only": [
+          262,
+          [
+            23,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          false
+        ],
+        "without_recovery": [
+          301,
+          [
+            14,
+            17,
+            2,
+            1,
+            1
+          ],
+          false
+        ]
+      },
+      "feasible": 225,
+      "loss_2": 35607850,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 219,
+        "only_energy_reservoir": 7,
+        "only_force_accuracy": 138,
+        "only_gauge_range": 13,
+        "only_position_accuracy": 36,
+        "only_span": 121,
+        "only_station_order": 112,
+        "only_swing": 32,
+        "only_thrust": 4,
+        "range_only_false_pass": 477,
+        "range_only_feasible": 702,
+        "rigid_false_pass": 175,
+        "rigid_feasible": 400,
+        "without_recovery_false_pass": 67,
+        "without_recovery_feasible": 292
+      },
+      "samples": 1672,
+      "series": "sha256:35c25b87ea3835f7f42ac28e3e4320cc29050de2b5408e5fc6a714f6fd9b2db7",
+      "turn_2": 360424850
+    },
+    "Cd2f07f96412ca28c-d2f07f96412ca28c.ods": {
+      "best": [
+        296,
+        [
+          17,
+          17,
+          1,
+          1,
+          1
+        ]
+      ],
+      "clipped_change_2": 0,
+      "contract": "sha256:a1946d5e53d1a5d26b7366f259e83741d066dacb5fc629b13e528fb56bb0095b",
+      "counterfactual": {
+        "range_only": [
+          268,
+          [
+            26,
+            17,
+            0,
+            0,
+            0
+          ],
+          false
+        ],
+        "rigid": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ],
+        "without_recovery": [
+          296,
+          [
+            17,
+            17,
+            1,
+            1,
+            1
+          ],
+          true
+        ]
+      },
+      "feasible": 348,
+      "loss_2": 32197000,
+      "points": 3675,
+      "price_ties": 1,
+      "risks": {
+        "only_carriage": 166,
+        "only_energy_reservoir": 34,
+        "only_force_accuracy": 164,
+        "only_gauge_range": 227,
+        "only_position_accuracy": 219,
+        "only_span": 166,
+        "only_swing": 38,
+        "only_thrust": 38,
+        "range_only_false_pass": 304,
+        "range_only_feasible": 652,
+        "rigid_false_pass": 38,
+        "rigid_feasible": 386,
+        "without_recovery_feasible": 348
+      },
+      "samples": 1600,
+      "series": "sha256:70e8bb38c75302694c2c4093203aefeb8ac25055c50761b62e5c2cef787ee9cc",
+      "turn_2": 348853650
+    }
+  },
+  "source": "sha256:18f41f27f9ce76baf96a030201502a62cece16bf063a93b1f8aa233a459c7cb6"
+}

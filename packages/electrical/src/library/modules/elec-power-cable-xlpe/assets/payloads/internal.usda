@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
+    def Scope "Geometry"
+    {
+        def Cylinder "Copper_Core_XLPE_Segment"
+        {
+            uniform token axis = "X"
+            double height = 1
+            color3f[] primvars:displayColor = [(0.16, 0.18, 0.22)]
+            double radius = 0.024
+            custom string texsys:layerRole = "cable-core"
+            double3 xformOp:translate = (0.5, 0.024, 0.024)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

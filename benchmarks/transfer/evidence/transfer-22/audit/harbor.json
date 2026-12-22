@@ -1,0 +1,2569 @@
+{
+  "format": "texsys.evaluation.multichannel/1",
+  "groups": {
+    "additional": {
+      "constant": {
+        "at_bound": 1,
+        "count": 5,
+        "end": "2026-12-19T07:29:09.555343",
+        "passed": 2,
+        "results": {
+          "d1c6fbd7a5750d78cf2d2-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:4b88f77f485eed4d5d80d31a9cd613a666fbb7c8a257609dfc015a2503bde3c7",
+            "merit": "sha256:132df84cf9dc8440738038762e91f642cd4d5014428f68c0c46efa77b32c5685",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "04af11d7-8c66-4439-b74a-25f8481aef04"
+          },
+          "d4578e0833d5d62e19e3a-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:5e9a171495c49227cf767d0c076bb3db5680c7fec223dec6fdb15b6bca606596",
+            "merit": "sha256:2c856623ba41d8c08f4b352a2684ed1a4c05cf07273661451603872ea4ea4d79",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.7397727272727272,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "d5fab45a-4f65-4196-85d9-0d010271711b"
+          },
+          "d4e1b2933caaa5be95ba7-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:5f65950abe4674e482dab305103e96f80c2e77040377296b4fdffdcf309b2242",
+            "merit": "sha256:f508cfb6cd02ad2806aef224e80d400f3062cd0b875d19d03c355dc8a5079068",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "b2accb74-5bd0-469c-b2e8-43a8f42f9ac5"
+          },
+          "df19bc161d3cdec963379-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:8c5e7fb0425759e038a5e12a3bb3e7a085003db30f25521c196914295a0ae070",
+            "merit": "sha256:68e12ee7842e77ba5fbd924474ab35a644fa8dc437b6648dcd1c9babd6bd460e",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "e44c5d81-4e1b-4d01-8243-a97f933bac5c"
+          },
+          "df251a5b179ebfea9d8d4-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:c458574f0659fb3f058377d78c44c976eff80d1bcfc13559b27a8eb9e69251f9",
+            "merit": "sha256:71e17381a5c51e656e36be0c631f7241e6cca0426d6941f49bc5f7ccbe8c19ba",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "cc1b6a0b-032b-4c4e-9a4e-8a3be57530ed"
+          }
+        },
+        "start": "2026-12-19T07:25:32.772927",
+        "statuses": {
+          "fail": 3,
+          "pass": 2
+        }
+      },
+      "direct": {
+        "at_bound": 0,
+        "count": 5,
+        "end": "2026-12-19T07:29:06.944395",
+        "passed": 2,
+        "results": {
+          "d1c6fbd7a5750d78cf2d2-power": {
+            "candidate": null,
+            "decision": "sha256:4a71ea3681017e1685ba3532d77ddf2ffc95d1e56228ee07f7942db6c43f5fd3",
+            "merit": "sha256:e5d725ebc06787be7456cbed30398468e99883af2941df33d60854ee20068c08",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "480c5b49-f233-4282-ba5f-09a449e166e0"
+          },
+          "d4578e0833d5d62e19e3a-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:e4ff3afdf433707e1ebc6a51ac51249e7a31fb432c482673560fc023ab4c33b2",
+            "merit": "sha256:b51dc73a4ef9e8bb71ce9a7e76be0b70e1af4c4cc0da860e832703824d43c21b",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.5224719101123596,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "40b56253-9ea1-4236-834a-dd8954bce994"
+          },
+          "d4e1b2933caaa5be95ba7-power": {
+            "candidate": null,
+            "decision": "sha256:ac63d9c18892e3cb9109631c0afc2d9707efff557f0e1264baba537e6fbd604b",
+            "merit": "sha256:a926ea1efaf47020604f8b403f2838c50f7b91e6e4b1c91dd0c4740975907979",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "3ad89cc5-3b01-4ab9-b227-a5054e35211e"
+          },
+          "df19bc161d3cdec963379-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:808c82c0becaf8d29f2adf0a6d282c3cd6d37ae5fc01275f6d9fe098b811412b",
+            "merit": "sha256:9c859f0246e15e25688229b1eef23000fd455558ad18b0f4d7402e45922fe9ea",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8370786516853933,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "728451f2-a4d1-4e2c-a18a-582cc71cdd9e"
+          },
+          "df251a5b179ebfea9d8d4-power": {
+            "candidate": null,
+            "decision": "sha256:e4c51fe45fad65ad0ae99060f4ebb3cf253011cafe536be41d436d67f9671dbb",
+            "merit": "sha256:f7609ba9591e6a20fac4ffe9580aa0650ce04c6d6597ec105635d5c71828462f",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "e95a59bc-6c9f-469a-b243-954f0cc2af53"
+          }
+        },
+        "start": "2026-12-19T07:25:32.773203",
+        "statuses": {
+          "indeterminate": 3,
+          "pass": 2
+        }
+      },
+      "nop": {
+        "at_bound": 0,
+        "count": 5,
+        "end": "2026-12-19T07:28:05.521345",
+        "passed": 0,
+        "results": {
+          "d1c6fbd7a5750d78cf2d2-power": {
+            "candidate": null,
+            "decision": "sha256:4a71ea3681017e1685ba3532d77ddf2ffc95d1e56228ee07f7942db6c43f5fd3",
+            "merit": "sha256:e5d725ebc06787be7456cbed30398468e99883af2941df33d60854ee20068c08",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "56ed3f72-497b-4794-9360-f8e025c056bb"
+          },
+          "d4578e0833d5d62e19e3a-power": {
+            "candidate": null,
+            "decision": "sha256:61c23118386ee6dbfd253eed61735f5a0d7d1e155ee98ae4d692f9258d454b2e",
+            "merit": "sha256:981d2deaef24d26248227c0071a71b35b6811042e0fc1d13eb8ffa98206d1497",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "e3ac2527-126c-41d3-84f4-48d7d49c6f3d"
+          },
+          "d4e1b2933caaa5be95ba7-power": {
+            "candidate": null,
+            "decision": "sha256:ac63d9c18892e3cb9109631c0afc2d9707efff557f0e1264baba537e6fbd604b",
+            "merit": "sha256:a926ea1efaf47020604f8b403f2838c50f7b91e6e4b1c91dd0c4740975907979",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "5e4f29d3-eed7-4657-9d24-3e73620ad2a1"
+          },
+          "df19bc161d3cdec963379-power": {
+            "candidate": null,
+            "decision": "sha256:504b5e78658fc1a54340e18a55d0f0bf1f4cea9ec494dc8fb80016ac9e0e61db",
+            "merit": "sha256:674a1a1e8d7d2fae98514752743b72092b112f0593015f734132a06674b2e62f",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "b9a53740-6777-4d7c-ac87-80e5bd89846f"
+          },
+          "df251a5b179ebfea9d8d4-power": {
+            "candidate": null,
+            "decision": "sha256:e4c51fe45fad65ad0ae99060f4ebb3cf253011cafe536be41d436d67f9671dbb",
+            "merit": "sha256:f7609ba9591e6a20fac4ffe9580aa0650ce04c6d6597ec105635d5c71828462f",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "056a3700-d161-4187-ab18-eb4861518881"
+          }
+        },
+        "start": "2026-12-19T07:24:36.809148",
+        "statuses": {
+          "indeterminate": 5
+        }
+      },
+      "oracle": {
+        "at_bound": 5,
+        "count": 5,
+        "end": "2026-12-19T07:28:15.620697",
+        "passed": 5,
+        "results": {
+          "d1c6fbd7a5750d78cf2d2-power": {
+            "candidate": "sha256:5ce94ca0fab8714d7447a33492fae7b485e64ef650e5a5da70b70c8cc53dcd22",
+            "decision": "sha256:a71a5e7b6f6d100906d8bbd1664128d4bf755379528895a6d5f73de80e57571e",
+            "merit": "sha256:a93e795a5abc20ef662d0a0960481a20b223e120c9baef0cfb6cca2d7b01b533",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1102
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "6e805bd7-4893-49eb-8099-1ca866411b0a"
+          },
+          "d4578e0833d5d62e19e3a-power": {
+            "candidate": "sha256:4024da6121a7972aa283b28471061a77127228e2a000ff31c9a8f44d3f3686e7",
+            "decision": "sha256:b3e0010df526e3afda47cd74202e512fbb72eecba23e09dd12c2a2d153a51fe4",
+            "merit": "sha256:7e7c318b4e18b4782d536c5e2d8fc380cb3edec7273d49409704a57b9fb3130f",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 651
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "901f4256-6212-438d-ad05-286193faf7ff"
+          },
+          "d4e1b2933caaa5be95ba7-power": {
+            "candidate": "sha256:12e4341f8ad626e832967cff7662827fa5cde1286e2379f50062c6f74bfca114",
+            "decision": "sha256:545c725f720796fe70a5d48d4c20c9cef0033faf8d045b6bf12990f4c5ce3288",
+            "merit": "sha256:94db76db53cd35878168534633ada39fcdb36ddd36809685867829079769fcd4",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 990
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "f3fdf376-fdaf-43ed-a02d-88c3b91efe40"
+          },
+          "df19bc161d3cdec963379-power": {
+            "candidate": "sha256:bdfd883fedde2bacaa107cee5c0b55e354184096bef91e81734df2ab53ed4bc2",
+            "decision": "sha256:b806e70fb9dc7f9181b899155f039210286e20f30191b3bea845aba3981fc0b5",
+            "merit": "sha256:f18f874d432932670951c365ee602f3e471437ec72f74e3145376b8051f1e1ba",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1043
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "e45920aa-6232-46be-a340-90cacfeabf1b"
+          },
+          "df251a5b179ebfea9d8d4-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:c458574f0659fb3f058377d78c44c976eff80d1bcfc13559b27a8eb9e69251f9",
+            "merit": "sha256:71e17381a5c51e656e36be0c631f7241e6cca0426d6941f49bc5f7ccbe8c19ba",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "78218400-8684-49a6-b75e-9c9f6973f38d"
+          }
+        },
+        "start": "2026-12-19T07:24:36.864583",
+        "statuses": {
+          "pass": 5
+        }
+      },
+      "program": {
+        "at_bound": 2,
+        "count": 5,
+        "end": "2026-12-19T07:29:42.069807",
+        "passed": 4,
+        "results": {
+          "d1c6fbd7a5750d78cf2d2-power": {
+            "candidate": "sha256:76ef786ef41bb6272d13598d3f3fca535016855a2217ae117cb629397075e636",
+            "decision": "sha256:28cd727179448ef5332814bf36cb193102d76e8782234e8dd7113d345146905b",
+            "merit": "sha256:a443deedb180af83b35c622ba651209728fc8c4d6d579d463fe59413e6445068",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "44b86655-54da-44b0-b4ee-7ce303a92bf2"
+          },
+          "d4578e0833d5d62e19e3a-power": {
+            "candidate": "sha256:ac487689381d73212aa875dfa26f8e571f8e232ec12708638731b3dc56089943",
+            "decision": "sha256:2cc83dc67b0ca909d17b9593ec63b4902d4db20e2f9b01dc16c650af4da0744f",
+            "merit": "sha256:be46e958cf3659538a5631473a2168a0b3fb558ec97ac1a94070f4115d4b262c",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 660
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9863636363636363,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "285e7982-1801-433d-a5ab-77b756588aee"
+          },
+          "d4e1b2933caaa5be95ba7-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:114305a4887b51a8c631873491da949e237d99627e592d4a19e22efa971ef99f",
+            "merit": "sha256:13bbf38a074d5c31eeadb9079d0be09866fdb64259032b5a5bab1cfde71869ea",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.7945425361155698,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "00fe87ab-2073-45da-85a3-ad5419d7ade9"
+          },
+          "df19bc161d3cdec963379-power": {
+            "candidate": "sha256:bdfd883fedde2bacaa107cee5c0b55e354184096bef91e81734df2ab53ed4bc2",
+            "decision": "sha256:b806e70fb9dc7f9181b899155f039210286e20f30191b3bea845aba3981fc0b5",
+            "merit": "sha256:f18f874d432932670951c365ee602f3e471437ec72f74e3145376b8051f1e1ba",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1043
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "640459eb-8549-4b81-b37e-1a43bfe4b128"
+          },
+          "df251a5b179ebfea9d8d4-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:c458574f0659fb3f058377d78c44c976eff80d1bcfc13559b27a8eb9e69251f9",
+            "merit": "sha256:71e17381a5c51e656e36be0c631f7241e6cca0426d6941f49bc5f7ccbe8c19ba",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "935fb7f5-eda5-409c-9f2d-70826533945e"
+          }
+        },
+        "start": "2026-12-19T07:26:02.717884",
+        "statuses": {
+          "fail": 1,
+          "pass": 4
+        }
+      }
+    },
+    "external": {
+      "constant": {
+        "at_bound": 5,
+        "count": 26,
+        "end": "2026-12-19T07:48:11.426476",
+        "passed": 21,
+        "results": {
+          "d01e3c72e3925654347a7-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:db7f1c9c724973839cda0ad3307fb8f9f2917233e58bd149d1f06e53b5586801",
+            "merit": "sha256:a893c0cba0f040cd71660bfbddd842ae83627dd9d65e486110dbf39ee70acdca",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9738636363636364,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "9115fb78-1d6a-45b1-8621-c7ae7f81286f"
+          },
+          "d0401841f2cb99927f0d6-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:9522ccb97d9081acfc109151e55fb5516c61e54173f9fa5d3ff3be223672f582",
+            "merit": "sha256:b7c6ff3a4fb99b321fd122751f916faa38bbb85110a53dfef69924186143965c",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.803409090909091,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "bfff99d3-b015-43e4-ae3f-a567f5f200af"
+          },
+          "d10865333ab9f6aedc734-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:4df0fba5397ee0b520bd73f76cb73879411ccfca276ede20a49584a59c762445",
+            "merit": "sha256:952ae51cc77861d8a4b1f2fd152f5be87f6d284a4f58feba4c419dbad491a0c1",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8204545454545454,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "5ac5ee92-f213-41ba-b421-4900f23f1cd7"
+          },
+          "d252cbc641eee0305091f-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:0df9b7d2be2d9c8aee371f16072dcb85dc97c10f225d6b3be0e65efaf7e102e2",
+            "merit": "sha256:2fb2ac21fa6d844a0398f139fd31ce5ef906ea7cc4433b0f0a9a2eac62fa2766",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8715909090909091,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "f5ee6674-1208-476f-9823-214cc119ccd0"
+          },
+          "d2d9bac79ea722f5bd5c5-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:14e408c0f290ba2627bf6cc285714a039ecdeed2ce95eda36d9fa16c6820ae85",
+            "merit": "sha256:fa3779f5c4fd7cc856d8355b48582b83647c53dae9e78b9c1f1f2601c05dfb62",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9738636363636364,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "c9c6934b-ae72-4c27-809f-460d07422b31"
+          },
+          "d30cc61e0c63ad4f95814-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:e959f8490017030b7d78a7a028bfd70b6f5fa63f5e5acabf7176f7e35d6caec4",
+            "merit": "sha256:aaece2239af9597195031c4af8f4033558ce651afe5d914f74d3b091f0261e8b",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8511363636363637,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "fe5975e8-300c-4e46-82d2-27e11969e898"
+          },
+          "d39b1c04bb6999a73452e-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:c4b2d4621795705a4002c1d30c1a3f0ef85b76ac043f6639370562d8a81e462c",
+            "merit": "sha256:2d827f36b77a1ee0b8d405cc486930fef4fb3db96c41573948baf8751ddd14fd",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8511363636363637,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "7e3e48fe-f60b-4270-b7fb-a64c71a6296d"
+          },
+          "d46c71487aab4e5bef27d-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:ae8df7f2d14884645aa0ed24d744eba3dcecce4c327f51eea45d2f1e7722eb02",
+            "merit": "sha256:ede8341cd1cfb2c581536e73f5bca19738a97c660c5aef2c98bb9b3f10db8362",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9079545454545455,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "4488f7ef-1104-43e0-b4af-0e3d869c5782"
+          },
+          "d477e2cf5bb33f7a19da4-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:cc5e29748bd00b00318f7a12e3701f0dd1afb6cd93cb86116817918602546bc9",
+            "merit": "sha256:e52c3b7fb8de6e4202a6f95784054e656decf4dc9875d4cb46a65a48acac3dd3",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.7704545454545455,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "440ffbd7-b283-4dae-801c-b37b56e24cd7"
+          },
+          "d4e1f9e001a151d21dc7d-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:689735ac30bea5bc094e0e96848a2e0da043536e43e3d7dcee51c36e638d0338",
+            "merit": "sha256:6e1585c23619861061418c13c8206825f4c640189494e5c7ed149ea34f5ec78e",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "a4b41a50-6fc1-4c48-bc8f-4072443f66cd"
+          },
+          "d53ff0ffab2f3ce59f56d-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:aa5822339a4bf5fb5689ea5a00e3d8604c2bb37b7cb6de7e25d912172aa121e6",
+            "merit": "sha256:17e23acd80209e86ef8071663a50b7caa001dfac1a380a24a800e0ace7e196e3",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "cad4c972-f1dc-40ec-b35a-6763f43596cc"
+          },
+          "d5896d9c4512f5aeb7cb6-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:b67205cc8d8d37279d4c6ff6958ac4acfccea7f996cd1e2e1f24d316407a1f05",
+            "merit": "sha256:cd1d26932e46d0b09758d8f01c3d5679388bf9739f6163905c35594da3a4fa69",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "747ecb8f-a7b9-4262-9008-1746b9e69f5e"
+          },
+          "d58dca95111ef662b780c-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:6dc60edc51423e8c4e8c122d19df4bc4343ac5c1466f37aa7a78076382e41a40",
+            "merit": "sha256:790e40b84977e0201b5244c4ef9b4ac8639764431cb979f72c1177c7a6190d5c",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.875,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "80af46c4-2d9b-4b4b-9e07-42a7027b785b"
+          },
+          "d9049a9e197edd393d0cd-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:92b73acca742090625eb94d3326ce9c0935296cd5ad9b0dbce6f79db7e41eb92",
+            "merit": "sha256:eda6b3da4b60c6388f4070bce53005116caa052c5ca3dd82bce9d78bea0d81f8",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "cedfb2d8-bee8-46e3-876f-728e6dde31a9"
+          },
+          "d9c06c954d7d5d32c0625-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:d4f6cbd9d0cfd4815de91cf22a16f903907723f1f82330ab188ca22e17291471",
+            "merit": "sha256:c9eb43053c6d0f0e2249e1f03746abacf4f417af61a11b5a8a98342ab0a99849",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "6683eeb2-f8da-4a2a-92e8-e9c649cf1789"
+          },
+          "dac726aa967e656144024-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:533cceacb3109634d1c7c050b83df5a69c5bb01b8338a46b517551bff77c23ee",
+            "merit": "sha256:50bf68a388005d2a38a4b8793a4d7288a1d5e45846a6be767c821c00a5d2a7c0",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "099719a0-6c47-4f58-88c3-3d50a76f5217"
+          },
+          "dafbd27e3ff0c303c1625-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:2b256312947edb3315483db8dff10f964bb2656a6444d94d4f4b523c1db82737",
+            "merit": "sha256:a14477bb21e9614bff14dd1483f2830f8ed10f0e619a8b7e4a033ab73258658d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "8203fa5d-31c2-4844-bad4-2ff091ff220d"
+          },
+          "dbbe8e48eca5683495bc6-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:60689641bd5bb9c7d552e7cff7224ddead00e226125a652005285b2198b6edc4",
+            "merit": "sha256:88f20c906020ae17e5e5d814283f21964ff064020e59922c78e75f1f78f41707",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9965909090909091,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "ec9c5873-c257-4d32-97f4-219c89a63ccd"
+          },
+          "dc4d64fd007097c720e9e-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:a4327cf3962c61cc063f9aecd8cec0e79bb0807939a7c24ecfb84bdd23ce2acf",
+            "merit": "sha256:ad10329b2e2fef9c55296bd99969f8fec31e7acb4e522251037b74015756416e",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8954545454545455,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "22771101-1647-4935-8897-653656a4e6c5"
+          },
+          "dca009dd19b6cbcddb16b-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:06281879ff676dfc85c9b993e0604083d557d82c832cccddb20fb1b1bd3a336d",
+            "merit": "sha256:55e0af498d82b2ec80c4ac742b0b00fd0cc340758538a88378bd28af1280914b",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "184f40a9-b689-4492-8bff-895d3d54361f"
+          },
+          "ddc0ddd9b139a66bfa8bd-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:604a25868aeddea75cdb4eaee83ae737bc63ab605cca5d3c2fc628627fb9b786",
+            "merit": "sha256:bb1665a90490b9e0dd36dd5f87cba46bc4770568c5a5975fa99b211dd72a37dc",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9965909090909091,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "19deb4ab-6964-4658-ba13-2b11632fee17"
+          },
+          "ddd9d935b116bffc50111-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:8105a65ab71f30cf840634f6754786bcd7b3fb452aed09eb51c24c2e846e0270",
+            "merit": "sha256:0b2fc0e6fa37bf71e12d14bf0e685afbef4d8af5751244a055804a7cfe955190",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "254dca9f-f1eb-4137-a420-e9556d2bde52"
+          },
+          "de7a57cf5157c881de613-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:cc16dc027fc38c6053289d01de8665a4668fcb8cb939e90c8b6d4b39f60c0b93",
+            "merit": "sha256:ffd652c77e8dc39a89b7add219b90322430605160c497e74484728babd6dfe21",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8954545454545455,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "53ecaaef-d162-47b8-82a5-e1b9ea21d6c4"
+          },
+          "de9ca9f0915a7a782ee64-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:06d0da748c515626480a7d0ba1de4be0fae439f96b0512f411e2b3f58eed9cdb",
+            "merit": "sha256:0f44491fdc16a796ef3c45ee28ddf44bdaf27c700c3ebfc636cb1e88e07dfa76",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "c54c6514-62e8-42b7-b48d-4e7153bb3781"
+          },
+          "deec44d471ecb6bd641b7-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:4201eb8caffc94b5ade92148256c7b2a2def1e6073a456c6cde29efb32895bc9",
+            "merit": "sha256:eca21fadd91684c3c38f1a2270704e25ac86d9fa632e9db6952e6d5bf9949911",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8465909090909091,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "f4c080f9-d1c3-42d2-8fdd-3df96996a972"
+          },
+          "dfa8add249ca10662fbd4-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:ba5c8940a0d67f87f4ea5418e8caa37e1ec0b84e735c11e5541de1f972d69ec6",
+            "merit": "sha256:90bd3cec2ad0e820e12ed315b041a8c74b888666754dc7f233053c169eb23b9b",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9943181818181818,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "335b5d58-ed69-41cf-85dd-c08d85d5f5ab"
+          }
+        },
+        "start": "2026-12-19T07:29:14.756565",
+        "statuses": {
+          "fail": 5,
+          "pass": 21
+        }
+      },
+      "direct": {
+        "at_bound": 0,
+        "count": 26,
+        "end": "2026-12-19T07:47:52.179059",
+        "passed": 7,
+        "results": {
+          "d01e3c72e3925654347a7-power": {
+            "candidate": "sha256:2c07dd15949e2785042b0df3eda32249621b792a2e865fa91a06637f058f1664",
+            "decision": "sha256:514c68a62825bd7ad91ca093837df7baa0a4888a408c75aaaef1cbcc57533340",
+            "merit": "sha256:14b8fe3a2a0bc18bc47d5b1e9a61c3f824814a47c9b4eb5b3e37f932da6a8418",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "a26c4766-50ba-4b38-a880-ae2e2392dc13"
+          },
+          "d0401841f2cb99927f0d6-power": {
+            "candidate": null,
+            "decision": "sha256:77a355467591c3a67ac9881be4c01f02a5683a15a07ef27b9aab5b106d51ab0f",
+            "merit": "sha256:759cfad824165042d7653cc41915e11dae4da1e300e6f7b78afc9add583d831d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "006a44b0-a217-4310-bd47-eedce24018f3"
+          },
+          "d10865333ab9f6aedc734-power": {
+            "candidate": null,
+            "decision": "sha256:865dd63d3caa3f18b26294878fbb28e27f96768c9e494d09599670bc7339c229",
+            "merit": "sha256:48937f8060c174182e6b313f0a36f9170ae33cc4aad1e27cf4869515a087758c",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "1326882f-13bf-4b6c-9f73-152b2c03bc40"
+          },
+          "d252cbc641eee0305091f-power": {
+            "candidate": null,
+            "decision": "sha256:5bd08de23c5cf0b852364656c834c19deb0b4d84fa3d14f3f5386e645c82b2bc",
+            "merit": "sha256:ee3544038b406073012b239e5315e8fc761543145f5507aea8b9d9d23495ea1f",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "f2afc9bf-f867-478a-9dbc-f850e79f84c8"
+          },
+          "d2d9bac79ea722f5bd5c5-power": {
+            "candidate": null,
+            "decision": "sha256:4e6063471a970550bc66bb6b7937beab31e2ac7514aa28222a5c46725ac421ef",
+            "merit": "sha256:393a9d13851fb3cff8c7ba6522ad6ff1da39754e2a2b1afae16f2f55df5656eb",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "7951ed18-112f-457d-a7bb-d5b5e51c18aa"
+          },
+          "d30cc61e0c63ad4f95814-power": {
+            "candidate": null,
+            "decision": "sha256:c9ee660bd6228a5aa4313c93c8bc2a8b50abe651fb7b1e1770de4294358f5543",
+            "merit": "sha256:de0ed60fc4d451d25df36112fc1d010dd2ef2ffe95ef5edd51cf7997d0a8b380",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "fe003931-e14a-4d5e-9098-87180afc4326"
+          },
+          "d39b1c04bb6999a73452e-power": {
+            "candidate": null,
+            "decision": "sha256:c2962ab7aadfce3887cbb28575ddb4234207af84718a6968d9f2e31d42c73236",
+            "merit": "sha256:c68bd8b48020837a2bf3f678899bb96cf8f96d97204f611b6f251afb0b455858",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "a9db1574-466f-4177-b6e6-13c4e1aef2fa"
+          },
+          "d46c71487aab4e5bef27d-power": {
+            "candidate": null,
+            "decision": "sha256:9fb063e5c38e6c6e2a93199c16f70a4a40b28effb25938a7f0a4df1b9f8e0f12",
+            "merit": "sha256:52689fffdacb8017da1316e2417a8f487e5052a7cfe96e2c12a9df8c447aa527",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "f7430968-9c93-47f0-b64b-2ad5712f52d5"
+          },
+          "d477e2cf5bb33f7a19da4-power": {
+            "candidate": null,
+            "decision": "sha256:1d44953e4be178651061bed0ca79c431da9ebef35f4308aa7469dd659c1fc089",
+            "merit": "sha256:48568c4913fb9028607485fc4cec68c0020aeb26f75c15a5a07d043c37a3e7ce",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "8a90555a-88ba-4e0d-9ff3-3f0d05933e0c"
+          },
+          "d4e1f9e001a151d21dc7d-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:b220753262698f85585f79814f946a7491a7d880507ebfbe8e01a52b98c885dd",
+            "merit": "sha256:716be16d4a86553258a11d6a2e925323711f9708179f353d5abbae69eb11c809",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.7062600321027287,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "a5db94ff-570c-4869-84a6-445a61f058e3"
+          },
+          "d53ff0ffab2f3ce59f56d-power": {
+            "candidate": null,
+            "decision": "sha256:5c881570a5275657191b09d7c28f53d99b4f5fb6cad8bdf8bd55bcd662fb6ed9",
+            "merit": "sha256:2c9ba057213c737b63caefa41f3a8b1fbee467b4d6166e77f8b7075f9aafe032",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "d999d651-2b76-42a7-839c-e6f86baed705"
+          },
+          "d5896d9c4512f5aeb7cb6-power": {
+            "candidate": null,
+            "decision": "sha256:92d7eb3af2fab7087007368230da31d582c1d224be752ce9d1130fc39a0b9652",
+            "merit": "sha256:c93d69a27872b8bed89716005e0ac4547d44e815de4ded882b3b53045a2c27fc",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "fc3d2f9b-7075-4a19-bdc9-69bfb3c3c33d"
+          },
+          "d58dca95111ef662b780c-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:1cd682e8e8281cc3e173d1a718ac8f9f995ae302aa0b74050d309e10da217be9",
+            "merit": "sha256:a7919b2bae9aebc83cae2295203d1de093e6f2b9b5e6fc2886205168e86ffdeb",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.6179775280898876,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "d63adb0c-30d7-4c98-b709-1f4e500fdedb"
+          },
+          "d9049a9e197edd393d0cd-power": {
+            "candidate": null,
+            "decision": "sha256:57d298af85c46a5ca3bfb0bed53e0b820693c9ae3fdbc9314cb23162b8e9355e",
+            "merit": "sha256:af5402797588c615e9b049ffc7e2eeb4b919cefc141886b300cfd86cc6b7294e",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "b5685ae7-ae9e-482f-aa2b-98e770d43842"
+          },
+          "d9c06c954d7d5d32c0625-power": {
+            "candidate": null,
+            "decision": "sha256:1f53caadc7f219538e5ab0b03eb887fa14d18b805ff96ffa1c0a4563aa9bc592",
+            "merit": "sha256:2f9b5f127c8fd35e89a60e15f137caa7c944f0a432afcc5852948c9280c75d3b",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "0aeb48fb-6d02-470e-a3f3-5d7e08cfa8af"
+          },
+          "dac726aa967e656144024-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:805a5fa8d45f835ef3cf3f0c08b3ed6c29d26483683dd5d3f620ad2b78e298f9",
+            "merit": "sha256:597cb77347c506e49eb220e6f578604c432f4fcfb4fbea2b061edf69ee26ad0b",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.8089887640449438,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "9c84fd86-8d0a-4f3c-8927-c763fbc43013"
+          },
+          "dafbd27e3ff0c303c1625-power": {
+            "candidate": null,
+            "decision": "sha256:45b0ebd7745847aa2d163965647b8739a5df73081bcbe4fd230538feb56cc943",
+            "merit": "sha256:b3e9fff43c00f2578c4937a1668a433de38b8ef5c2aac1b7e6e8f70f8e41ce3e",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "e2e41244-6279-4be9-bb2a-7c6425d80c42"
+          },
+          "dbbe8e48eca5683495bc6-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:8ac97b67e9a57a3f4c8c5cba3044b8c2e024d57c6ac2de5f804aa6fdca66a6c4",
+            "merit": "sha256:23399df2e8582379d7ec69c27c23a1cedff3539af7c5386b9bbfb54e23a56cf5",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.7038523274478331,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "f6809f7d-a839-4dbd-b5b8-3b56f898c13a"
+          },
+          "dc4d64fd007097c720e9e-power": {
+            "candidate": "sha256:2c07dd15949e2785042b0df3eda32249621b792a2e865fa91a06637f058f1664",
+            "decision": "sha256:c34b73dd311b6060592da150fc1923e1f7ca775267bf7264d85a2bc330985d65",
+            "merit": "sha256:d63bd74b3793c5a712a467facf8382650fe29bcf0143daed61810a2c85015214",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "6bd1b2d9-7893-4804-a5ac-8dc66e20566d"
+          },
+          "dca009dd19b6cbcddb16b-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:5867e18ce281472056ddd042aae3b9013c9b6e636ac6e76471e731a4404343d8",
+            "merit": "sha256:816739d541019163f451c213949bfb778b8c8e0d8684ea09591af5ed8bce9539",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.7062600321027287,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "b4639a3b-556d-4327-8046-278418a3a0e9"
+          },
+          "ddc0ddd9b139a66bfa8bd-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:5735d0c5fa05d98ff3f2db89c091f57dfedcf68c45f89b4d0b0502b39e3536f2",
+            "merit": "sha256:57b07a4f7ed27102f6aa4d4826e019e1826a19fbfcc19d3975244d8d9622888b",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.7038523274478331,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "f8646c7f-0e76-4c11-aed7-d810df1df9cf"
+          },
+          "ddd9d935b116bffc50111-power": {
+            "candidate": null,
+            "decision": "sha256:c25ec8e56afd1b450b177e3c7f6ad1640eb07364802b1359efdfef1a324cfb79",
+            "merit": "sha256:1e99608c07d788d9ccf09a505b9fc654ad622a91fda241a16d3ce4385e894be9",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "98d61454-ef80-4521-8bd1-3fbbc9f32e0b"
+          },
+          "de7a57cf5157c881de613-power": {
+            "candidate": null,
+            "decision": "sha256:3f38fbdc6ec7ccfa386cc3691d74c63b9c0f60b7afdbd46952c84af34a104cb7",
+            "merit": "sha256:3057ce404090c8ca5d83189b29bfc8af9cdbe224d65cc0afbd6350c3a7233a8d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "cc001eeb-fe82-4a54-b2ca-ddb68f6fb90f"
+          },
+          "de9ca9f0915a7a782ee64-power": {
+            "candidate": null,
+            "decision": "sha256:d7adfc6c5fad5cfbb01a04359e5c2e56c66b7afc0c7ef94fc0bb2fc1d7e25289",
+            "merit": "sha256:21e2c0c843a2031e5611de3142915922685888081b6fd452a6262bb41429884d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "ec21b530-ec8a-42a9-adb2-203528940293"
+          },
+          "deec44d471ecb6bd641b7-power": {
+            "candidate": null,
+            "decision": "sha256:2a9ae5b306fe4c6bdef2756b36537ff1631834a9f76cdef6a4b25fed34e5ef83",
+            "merit": "sha256:314bd656b3c6ce86dac7c7a10b3ddbee6b230f2257bbe27231228c31540627e9",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "1cfe1f66-0099-4595-93ae-c8952e0508a2"
+          },
+          "dfa8add249ca10662fbd4-power": {
+            "candidate": "sha256:a742fd07996272709c97a58465536f0efccb4929d648ac3b479200a063cadb92",
+            "decision": "sha256:52c6ffa4dc3fea67eb8e5a61c9cedb23d958a86170e183d2481797f9d60d268c",
+            "merit": "sha256:fdcceb13c158bc41d970411c44f121162c7bc644a666b59bd0a6a76694aa2650",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1246
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.702247191011236,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "7731553a-ef00-4c26-95aa-907461ecc712"
+          }
+        },
+        "start": "2026-12-19T07:29:12.105121",
+        "statuses": {
+          "fail": 2,
+          "indeterminate": 17,
+          "pass": 7
+        }
+      },
+      "nop": {
+        "at_bound": 0,
+        "count": 26,
+        "end": "2026-12-19T07:46:37.186292",
+        "passed": 0,
+        "results": {
+          "d01e3c72e3925654347a7-power": {
+            "candidate": null,
+            "decision": "sha256:589aab3067a4e85ac5908f31057e44ec4c572d30e84a5d7036fe25e0fdb9570a",
+            "merit": "sha256:4095d9036885810474266148c1504e5d248775d5035452e638e3bfb7442cfe56",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "c13f54fc-fb72-4bf9-bf4f-da7bc718a1ef"
+          },
+          "d0401841f2cb99927f0d6-power": {
+            "candidate": null,
+            "decision": "sha256:77a355467591c3a67ac9881be4c01f02a5683a15a07ef27b9aab5b106d51ab0f",
+            "merit": "sha256:759cfad824165042d7653cc41915e11dae4da1e300e6f7b78afc9add583d831d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "a65699da-0714-4958-8a2c-b616cd7ad9c3"
+          },
+          "d10865333ab9f6aedc734-power": {
+            "candidate": null,
+            "decision": "sha256:865dd63d3caa3f18b26294878fbb28e27f96768c9e494d09599670bc7339c229",
+            "merit": "sha256:48937f8060c174182e6b313f0a36f9170ae33cc4aad1e27cf4869515a087758c",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "23004cfd-1c78-419e-bea0-caa3ad66a5a1"
+          },
+          "d252cbc641eee0305091f-power": {
+            "candidate": null,
+            "decision": "sha256:5bd08de23c5cf0b852364656c834c19deb0b4d84fa3d14f3f5386e645c82b2bc",
+            "merit": "sha256:ee3544038b406073012b239e5315e8fc761543145f5507aea8b9d9d23495ea1f",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "0d789eaa-653b-4038-a4fe-096f9c8d4d27"
+          },
+          "d2d9bac79ea722f5bd5c5-power": {
+            "candidate": null,
+            "decision": "sha256:4e6063471a970550bc66bb6b7937beab31e2ac7514aa28222a5c46725ac421ef",
+            "merit": "sha256:393a9d13851fb3cff8c7ba6522ad6ff1da39754e2a2b1afae16f2f55df5656eb",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "bdc154bc-564a-48f5-b787-281f21ea85c1"
+          },
+          "d30cc61e0c63ad4f95814-power": {
+            "candidate": null,
+            "decision": "sha256:c9ee660bd6228a5aa4313c93c8bc2a8b50abe651fb7b1e1770de4294358f5543",
+            "merit": "sha256:de0ed60fc4d451d25df36112fc1d010dd2ef2ffe95ef5edd51cf7997d0a8b380",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "978cce94-acb1-43db-9611-2e766deef704"
+          },
+          "d39b1c04bb6999a73452e-power": {
+            "candidate": null,
+            "decision": "sha256:c2962ab7aadfce3887cbb28575ddb4234207af84718a6968d9f2e31d42c73236",
+            "merit": "sha256:c68bd8b48020837a2bf3f678899bb96cf8f96d97204f611b6f251afb0b455858",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "49ec5dfc-265f-4964-aa4f-9badcdf0b4d9"
+          },
+          "d46c71487aab4e5bef27d-power": {
+            "candidate": null,
+            "decision": "sha256:9fb063e5c38e6c6e2a93199c16f70a4a40b28effb25938a7f0a4df1b9f8e0f12",
+            "merit": "sha256:52689fffdacb8017da1316e2417a8f487e5052a7cfe96e2c12a9df8c447aa527",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "c78dea65-a010-4ffd-9edc-fe70b07758f2"
+          },
+          "d477e2cf5bb33f7a19da4-power": {
+            "candidate": null,
+            "decision": "sha256:1d44953e4be178651061bed0ca79c431da9ebef35f4308aa7469dd659c1fc089",
+            "merit": "sha256:48568c4913fb9028607485fc4cec68c0020aeb26f75c15a5a07d043c37a3e7ce",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "d9146c72-9aef-4aa4-8fce-8158903da125"
+          },
+          "d4e1f9e001a151d21dc7d-power": {
+            "candidate": null,
+            "decision": "sha256:68c0add66d57ea94552025eea99a02748a59c9aeb6ab0c45a790727c6f38d600",
+            "merit": "sha256:3dad9ef2c50639cdc618513c1723b209cb8f19fd10fcb87eb2eaeff7ee65fd60",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "631bdbdf-6966-48bb-9261-9985826b9b6a"
+          },
+          "d53ff0ffab2f3ce59f56d-power": {
+            "candidate": null,
+            "decision": "sha256:5c881570a5275657191b09d7c28f53d99b4f5fb6cad8bdf8bd55bcd662fb6ed9",
+            "merit": "sha256:2c9ba057213c737b63caefa41f3a8b1fbee467b4d6166e77f8b7075f9aafe032",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "590be409-19b6-4734-ac8c-7e96b06ade17"
+          },
+          "d5896d9c4512f5aeb7cb6-power": {
+            "candidate": null,
+            "decision": "sha256:92d7eb3af2fab7087007368230da31d582c1d224be752ce9d1130fc39a0b9652",
+            "merit": "sha256:c93d69a27872b8bed89716005e0ac4547d44e815de4ded882b3b53045a2c27fc",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "63ebde19-188a-4842-a2e0-e3f26e8b362a"
+          },
+          "d58dca95111ef662b780c-power": {
+            "candidate": null,
+            "decision": "sha256:c230d1d433d809a4f2a7dee7009d7e6ee20fb75a28fd8a734df5275bb1e16f72",
+            "merit": "sha256:c68616e3548f0118945918f606d3007b4a6c8e59af3eea1a83369f6e87e5c747",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "edc91fa3-d844-452f-892d-e871538ece12"
+          },
+          "d9049a9e197edd393d0cd-power": {
+            "candidate": null,
+            "decision": "sha256:57d298af85c46a5ca3bfb0bed53e0b820693c9ae3fdbc9314cb23162b8e9355e",
+            "merit": "sha256:af5402797588c615e9b049ffc7e2eeb4b919cefc141886b300cfd86cc6b7294e",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "d8641791-01fe-4213-8f47-40caf61e5053"
+          },
+          "d9c06c954d7d5d32c0625-power": {
+            "candidate": null,
+            "decision": "sha256:1f53caadc7f219538e5ab0b03eb887fa14d18b805ff96ffa1c0a4563aa9bc592",
+            "merit": "sha256:2f9b5f127c8fd35e89a60e15f137caa7c944f0a432afcc5852948c9280c75d3b",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "7ad35827-b5c8-499d-86f4-7fab22951926"
+          },
+          "dac726aa967e656144024-power": {
+            "candidate": null,
+            "decision": "sha256:b97f8845c1eb970d4aa55e2ce69c464058ae0a2f29cf1c421c83c05297c931aa",
+            "merit": "sha256:8f599ebf26211663871c8220ab8cab015170e303b93c2f3f87f4d3853971c854",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "31bd3540-8183-4877-aed5-fd22472788ce"
+          },
+          "dafbd27e3ff0c303c1625-power": {
+            "candidate": null,
+            "decision": "sha256:45b0ebd7745847aa2d163965647b8739a5df73081bcbe4fd230538feb56cc943",
+            "merit": "sha256:b3e9fff43c00f2578c4937a1668a433de38b8ef5c2aac1b7e6e8f70f8e41ce3e",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "5913020e-a8c6-45a7-ac1a-f9629c5d3fff"
+          },
+          "dbbe8e48eca5683495bc6-power": {
+            "candidate": null,
+            "decision": "sha256:b6b71441a1fc30e67c33ac759b5eee32d61db440c1f3c00819a7d096373c4009",
+            "merit": "sha256:081b1167b18343d8cf4f71c8d89a384e7b39e5d3136e5218ca123d5404927f93",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "d525d94d-b51b-470d-8bf4-1142b98a1ad2"
+          },
+          "dc4d64fd007097c720e9e-power": {
+            "candidate": null,
+            "decision": "sha256:fd0dcd26ccc83ddba268245888098a6e850c942cd20b26cf94732a27a7b16416",
+            "merit": "sha256:7985ee4d29511f01a74c76e0343a59c2c3eb2d637b475640b1c7d72aca98acd3",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "6616ecd7-d3ce-4fb2-8ee0-4b81bb45a342"
+          },
+          "dca009dd19b6cbcddb16b-power": {
+            "candidate": null,
+            "decision": "sha256:1908c4cb537cafe60923a8086981572952d61ab3c65cf665fea824f00c3b8843",
+            "merit": "sha256:e3e71bb5b404cfa26de631da1f11c7f3dda20c59d83ab9b0e1f2ad57a817fafe",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "a99cf7b9-c587-4f0c-ae33-a60d147a778b"
+          },
+          "ddc0ddd9b139a66bfa8bd-power": {
+            "candidate": null,
+            "decision": "sha256:71109cf25f132716972db41d149f0ee4fb797fb21fc2b58c61c353a0506e8b8b",
+            "merit": "sha256:f26f4bd127d3d58fc6a8b2f3dd05b6ff270af4aec7c3346fec5687d0e803e37d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "e4ed1f6b-b68b-4e4a-b5e0-6a0341dad385"
+          },
+          "ddd9d935b116bffc50111-power": {
+            "candidate": null,
+            "decision": "sha256:c25ec8e56afd1b450b177e3c7f6ad1640eb07364802b1359efdfef1a324cfb79",
+            "merit": "sha256:1e99608c07d788d9ccf09a505b9fc654ad622a91fda241a16d3ce4385e894be9",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "2832e01e-7e6d-4b6f-8424-efe820e38f38"
+          },
+          "de7a57cf5157c881de613-power": {
+            "candidate": null,
+            "decision": "sha256:3f38fbdc6ec7ccfa386cc3691d74c63b9c0f60b7afdbd46952c84af34a104cb7",
+            "merit": "sha256:3057ce404090c8ca5d83189b29bfc8af9cdbe224d65cc0afbd6350c3a7233a8d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "a68760f7-4ad3-4a7d-9a41-ca9556ab624c"
+          },
+          "de9ca9f0915a7a782ee64-power": {
+            "candidate": null,
+            "decision": "sha256:d7adfc6c5fad5cfbb01a04359e5c2e56c66b7afc0c7ef94fc0bb2fc1d7e25289",
+            "merit": "sha256:21e2c0c843a2031e5611de3142915922685888081b6fd452a6262bb41429884d",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "9b3ce1cd-2147-4d1e-a0b6-fa43e09e741b"
+          },
+          "deec44d471ecb6bd641b7-power": {
+            "candidate": null,
+            "decision": "sha256:2a9ae5b306fe4c6bdef2756b36537ff1631834a9f76cdef6a4b25fed34e5ef83",
+            "merit": "sha256:314bd656b3c6ce86dac7c7a10b3ddbee6b230f2257bbe27231228c31540627e9",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "ab65e2cc-87d8-4746-b9cc-95c6c93192b5"
+          },
+          "dfa8add249ca10662fbd4-power": {
+            "candidate": null,
+            "decision": "sha256:423e73c976ae492a19bdaa68093cc2d380ae1eeb6f594da30621d6c35c919ea1",
+            "merit": "sha256:8580fdf204066eaa5e4c5bcb9ea501ee8d3d464c7569c6f8d140cb1491565575",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "51856931-bdf4-4ec8-9596-f4f939a25864"
+          }
+        },
+        "start": "2026-12-19T07:28:10.583691",
+        "statuses": {
+          "indeterminate": 26
+        }
+      },
+      "oracle": {
+        "at_bound": 26,
+        "count": 26,
+        "end": "2026-12-19T07:47:15.233063",
+        "passed": 26,
+        "results": {
+          "d01e3c72e3925654347a7-power": {
+            "candidate": "sha256:63aa69378976e79206598fa217f337ff586ee14389683cef8cfc84674b739f79",
+            "decision": "sha256:38a5c4b665e79d3de0632484108eaae69ee1bc032f9b5a724aea4bbb0d128a7a",
+            "merit": "sha256:d1980d39e326e1d4ca7e06c7f380ff12f081cb6d6071d946efc72cb66d3cf87d",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 857
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "bbe9a119-8a4f-4949-a9e1-e543d2018d44"
+          },
+          "d0401841f2cb99927f0d6-power": {
+            "candidate": "sha256:caa9e57bb364fb01abf37c72755b6415303a93bedd2f1298b8aa673f72a8271a",
+            "decision": "sha256:98fe289c6a8143bad39226540dda4f86b90bca699675208d50b92c0d4e4c4511",
+            "merit": "sha256:a6c67d35b42faa5bc418c50bce4bf39398a40f832e4ced5b2bc071dc2ca33483",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 707
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "7aab5ecf-f20f-429d-8e15-0e202046c25e"
+          },
+          "d10865333ab9f6aedc734-power": {
+            "candidate": "sha256:14d1c0a7f3deca3322ac1982b480239fe68375aafce24121e521d958cdeef751",
+            "decision": "sha256:72708df715db182c0400a10c2ab960e666421154a8111e84db7a30d8e3ae6091",
+            "merit": "sha256:034e621961f10334603a7c8d1eb536f22ff7468a1aff7cabe9e7e492db957750",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 722
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "491e3376-6e36-4faa-9b33-84f3402cbe23"
+          },
+          "d252cbc641eee0305091f-power": {
+            "candidate": "sha256:849e5d23ea95ebba79748dfb62474e1bd8e46a9663aea45dd846c375fc306bd7",
+            "decision": "sha256:1eab30d80a7404205a1ba8a69b51de41037d52c1d547ea17cda4f64988ca7711",
+            "merit": "sha256:718b81bd76700c1ad5b22d7530bff998d08d7a21bee1908c55237a62f6883fae",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 767
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "979a9080-0fa9-4767-b3d6-68f6eb1fa658"
+          },
+          "d2d9bac79ea722f5bd5c5-power": {
+            "candidate": "sha256:63aa69378976e79206598fa217f337ff586ee14389683cef8cfc84674b739f79",
+            "decision": "sha256:08604f32ca0286a31bcb7ff795d7a3402a2502e7d210049a47d252296b16ef68",
+            "merit": "sha256:e963cf159614c35c0cad8d6789e5050fd7c43e6ef0b9c9fb09984987c1293c4d",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 857
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "a21af3e2-ab0a-48d7-9b90-6bf80fd2ff01"
+          },
+          "d30cc61e0c63ad4f95814-power": {
+            "candidate": "sha256:7595180494a66e91a7c083169f55403a3ee189b3eb47f6d2559420e60f863989",
+            "decision": "sha256:665299cfa7213b9abf54c6d2fd7f6c3c1bb47c23d1fc691550806c6099b272a7",
+            "merit": "sha256:9c0a713d00c61ea1d6a414abcc96e15b70036f15a4df4cc6e42e3d813e5ef5c9",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 749
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "e552e8b6-0d9d-47a4-acbf-e0da7e785673"
+          },
+          "d39b1c04bb6999a73452e-power": {
+            "candidate": "sha256:7595180494a66e91a7c083169f55403a3ee189b3eb47f6d2559420e60f863989",
+            "decision": "sha256:81d3853e400ea08e6956bb25da0c347f792e51cf5d18c3e852e94c37a048c2df",
+            "merit": "sha256:5cac28d3e316358589abf22795b83c84c5ef5055e3b3533a014d2cb24677badd",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 749
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "496cc83a-494a-4108-9be3-276bea66d05e"
+          },
+          "d46c71487aab4e5bef27d-power": {
+            "candidate": "sha256:f1d0244455d5a5e6ba4d268b768132831d8a233831b98359587e017bf6cf929e",
+            "decision": "sha256:c0209020efba39d1dc2f93ee02c71e873bf5408a54a1d8b426af3bed6447ee58",
+            "merit": "sha256:69cbf94315b3404619c2fbe34096811d5257da40d5d75c37befb0e79e9aeeca1",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 799
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "3cb8705f-d22d-4862-8009-4bad15c67ce1"
+          },
+          "d477e2cf5bb33f7a19da4-power": {
+            "candidate": "sha256:348a0d8665f61106d62a895c671dc46bd62c2693f621239765368ffd774f1117",
+            "decision": "sha256:21484c29e38d98672042caed918a940d7bb6dbaa0be930ba5ca9148a52b7c3c3",
+            "merit": "sha256:89a44f2276d5b840fce9963253cd9c9854ae04945e7c358caaeccd74884785b0",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 678
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "b892b9c6-61ce-451d-b152-4e30e6077fa6"
+          },
+          "d4e1f9e001a151d21dc7d-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:689735ac30bea5bc094e0e96848a2e0da043536e43e3d7dcee51c36e638d0338",
+            "merit": "sha256:6e1585c23619861061418c13c8206825f4c640189494e5c7ed149ea34f5ec78e",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "49f39b2e-8c0b-49f6-b5b8-2f330db84324"
+          },
+          "d53ff0ffab2f3ce59f56d-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:aa5822339a4bf5fb5689ea5a00e3d8604c2bb37b7cb6de7e25d912172aa121e6",
+            "merit": "sha256:17e23acd80209e86ef8071663a50b7caa001dfac1a380a24a800e0ace7e196e3",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "d2270f73-fdea-4f29-9444-6a756779c79b"
+          },
+          "d5896d9c4512f5aeb7cb6-power": {
+            "candidate": "sha256:d24f2f5a6d4b114440413620853442f9ba48d1512a8f7e65a5edff40bc0595e6",
+            "decision": "sha256:45553e1ba6b5f11448355bf335ce7359f8df0af1f79c5f32949864543644a5cf",
+            "merit": "sha256:d68a92f7de1b1b312a619aca28ea51213f0ba5180f957d83b5cbb5cd0b10f7fa",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1070
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "0d7755c2-03bb-4333-b4de-36cce5be939a"
+          },
+          "d58dca95111ef662b780c-power": {
+            "candidate": "sha256:e5da5fada19bc8aa17510e9d042c691cd202816a854c164a0c4522c4e29b5c59",
+            "decision": "sha256:97726ad0a6c7112531429ad9e4fb6e50d657335517698e7d834bd0cebd5522ed",
+            "merit": "sha256:adb3d6ad5a15e89b4c587e7c9e74cf776f7bf75682bb163290f3f366939b48e2",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 770
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "cdd86398-c933-42f6-a4ea-6522e2b46a83"
+          },
+          "d9049a9e197edd393d0cd-power": {
+            "candidate": "sha256:a0598d8e3ae6ed352d358c646958765c81c9114fd6e3feaa5de3ff236137f11b",
+            "decision": "sha256:0093aee1f46ded66491beddeb127e3b6a31c6fb41e2197684596f0c76f43a18c",
+            "merit": "sha256:c918598a011e8b2adec59867f56846afe934a6b231012e3de73854e0c3511344",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 898
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "5c9df4af-f08d-4647-a9d0-444deb8780ff"
+          },
+          "d9c06c954d7d5d32c0625-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:d4f6cbd9d0cfd4815de91cf22a16f903907723f1f82330ab188ca22e17291471",
+            "merit": "sha256:c9eb43053c6d0f0e2249e1f03746abacf4f417af61a11b5a8a98342ab0a99849",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "1cf4e784-55d0-4345-927b-00fb3c667860"
+          },
+          "dac726aa967e656144024-power": {
+            "candidate": "sha256:db0f41c1af3613761c2233f22e7c60ab57c6c46b372062d79c196a79703d101e",
+            "decision": "sha256:683fa8d811ec6c887152949ff2aa6472faa106c1cc47d0fa8f212f14e33a0365",
+            "merit": "sha256:a52b038ea452edfdc5ce73883c72398b5c221ff8c3d3d66b61e9a57c1473b63a",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1008
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "479bc651-7bab-4ec4-8845-cb779869591b"
+          },
+          "dafbd27e3ff0c303c1625-power": {
+            "candidate": "sha256:12e4341f8ad626e832967cff7662827fa5cde1286e2379f50062c6f74bfca114",
+            "decision": "sha256:9ed101a7b4eb13d569026af9756e19829b5dfff75f5fb040d6336af0efc2ac10",
+            "merit": "sha256:8c488621e10c8c2f4b17ee2adfaf18a7fae50eb0f75a75aa700710b5fc1d0103",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 990
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "45813d45-8f84-4f72-a5b4-ecbcc6faa6eb"
+          },
+          "dbbe8e48eca5683495bc6-power": {
+            "candidate": "sha256:c59bed392f602c49580d1bdc111ac953f041364f0e16282d90583621086a032a",
+            "decision": "sha256:6799dd66385e2170f2d7da99f3a878f36f793a3d1ee65ed57bddd5b8ee7b93a7",
+            "merit": "sha256:f653c95e9ad9bf80056c11c5e29e6d0e3e271829feb3c9db40cebc306029d33e",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 877
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "277e06d6-5a00-454c-8ef6-2abf49416343"
+          },
+          "dc4d64fd007097c720e9e-power": {
+            "candidate": "sha256:f1abd02b89614a786034a584eea1f213b268261868aea635054df69852dd6454",
+            "decision": "sha256:f73ad8118171614bbfd2b18796b8b4581801027b1cafae7f457e3c497a98f83d",
+            "merit": "sha256:9baf01a753f9ed9725547e090bf98b28a62fc7d3610a576ca8535bca4db597a3",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 788
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "14118f98-646f-47c8-95bf-cf2abde16946"
+          },
+          "dca009dd19b6cbcddb16b-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:06281879ff676dfc85c9b993e0604083d557d82c832cccddb20fb1b1bd3a336d",
+            "merit": "sha256:55e0af498d82b2ec80c4ac742b0b00fd0cc340758538a88378bd28af1280914b",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "f2159295-57e6-4810-a56f-0679a5cec34f"
+          },
+          "ddc0ddd9b139a66bfa8bd-power": {
+            "candidate": "sha256:c59bed392f602c49580d1bdc111ac953f041364f0e16282d90583621086a032a",
+            "decision": "sha256:9eda3d8ff6ddce5600983f4e7e1ad7c1e0e3fba4b6446c9ff3b48af22a00ca87",
+            "merit": "sha256:f94272ed6dcac94fead6af2ed056ce0f9da61855e65ba8eb8500ba6e332cf9da",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 877
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "b5f88315-c531-4691-9505-6fce3ff116af"
+          },
+          "ddd9d935b116bffc50111-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:8105a65ab71f30cf840634f6754786bcd7b3fb452aed09eb51c24c2e846e0270",
+            "merit": "sha256:0b2fc0e6fa37bf71e12d14bf0e685afbef4d8af5751244a055804a7cfe955190",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "9b34c40d-277a-421b-b91d-55235c08ea6c"
+          },
+          "de7a57cf5157c881de613-power": {
+            "candidate": "sha256:f1abd02b89614a786034a584eea1f213b268261868aea635054df69852dd6454",
+            "decision": "sha256:7b0a884ee2a9b34ad91cce8c1493167b80ad8c8bcc43b2f03c8a900b2a874ff7",
+            "merit": "sha256:3f54ce85cbd9ac9902670c247599583c976ef7b8298241b77548fe1e9a2e05f2",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 788
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "cc40784d-c6cd-47a8-9c69-403e2f3a1b06"
+          },
+          "de9ca9f0915a7a782ee64-power": {
+            "candidate": "sha256:1ffeb6fdedc3c819d4b594ad4eefe38c3daa37d0dd1b6b99c5af5311671c1e80",
+            "decision": "sha256:c1d3e26c2e76c08670103a5069844a11f451ae855f6ee945bea4c9e721d27a57",
+            "merit": "sha256:a23b46294672dfead9a379141f5fe3a9d035d4965f80daec96e17f4c8a47d2b8",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1085
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "c4fa508c-81d4-4a63-8b14-7666d93a3e76"
+          },
+          "deec44d471ecb6bd641b7-power": {
+            "candidate": "sha256:9deec3b7959c5152cdbd0a38babc0f94ce0cfccb9ae673411dfe52911f0f9cac",
+            "decision": "sha256:303c6e11f29964b6335ceb2a28249208c6776957317417e6838686fd10c9e848",
+            "merit": "sha256:fc00b25d24d9dd49ad106422a4a1f83b64eaf4ab86ad14a1d7a3faf0fd00c0d5",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 745
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "a11c025c-284d-445e-b33b-bc3e2fa277a7"
+          },
+          "dfa8add249ca10662fbd4-power": {
+            "candidate": "sha256:fcdb48f79958da076400d4b5c2dfb83675acf3df578582ccb7513bd6a01cc61f",
+            "decision": "sha256:d69c08a817ace8e17b8ffd9ca54e017a796fa29bff46bb0e36aac1af51cdfdfe",
+            "merit": "sha256:c87aaec5bfce6622296e857cab10506f1b13b0c5ae3076e1b14ce5590bc90e7d",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 875
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "25846428-705a-4fb5-980a-337b25f0a13d"
+          }
+        },
+        "start": "2026-12-19T07:28:20.587477",
+        "statuses": {
+          "pass": 26
+        }
+      },
+      "program": {
+        "at_bound": 6,
+        "count": 26,
+        "end": "2026-12-19T07:48:39.585417",
+        "passed": 16,
+        "results": {
+          "d01e3c72e3925654347a7-power": {
+            "candidate": null,
+            "decision": "sha256:589aab3067a4e85ac5908f31057e44ec4c572d30e84a5d7036fe25e0fdb9570a",
+            "merit": "sha256:4095d9036885810474266148c1504e5d248775d5035452e638e3bfb7442cfe56",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "53400453-d8ef-4fd9-a8f4-db061da9cbfc"
+          },
+          "d0401841f2cb99927f0d6-power": {
+            "candidate": "sha256:68893d1499617d4f37d8baf562ec3faa2af5e04771d4205cc8fa05b776b6bd46",
+            "decision": "sha256:457c586a12cceb99f98aef4e9c4b314b4eaf58f127361794890101f633e5d3e3",
+            "merit": "sha256:d088b7eff20964965cc33ad37117de6c2a7947a1e1d2e23d7a53f3edb68e419c",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 729
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9698216735253772,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "c32b24f0-ea27-4892-9ad0-aae5cc3df38f"
+          },
+          "d10865333ab9f6aedc734-power": {
+            "candidate": null,
+            "decision": "sha256:865dd63d3caa3f18b26294878fbb28e27f96768c9e494d09599670bc7339c229",
+            "merit": "sha256:48937f8060c174182e6b313f0a36f9170ae33cc4aad1e27cf4869515a087758c",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "bdcec675-f6c3-423b-9956-ae8c92732c40"
+          },
+          "d252cbc641eee0305091f-power": {
+            "candidate": "sha256:e5da5fada19bc8aa17510e9d042c691cd202816a854c164a0c4522c4e29b5c59",
+            "decision": "sha256:b2305074e13f473a0e765e17fdd4f9d25ae93bf96fc53f7c7476e3fb8b6d21f7",
+            "merit": "sha256:d7992ffb0959b24f8a0dfd08b34bfbc8e91ddcefcce0fe186487937653b18d06",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 770
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9961038961038962,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "ba1dc6ee-aaf2-4922-b1a1-2490cd05b156"
+          },
+          "d2d9bac79ea722f5bd5c5-power": {
+            "candidate": "sha256:98f1b0f5ad3582221eb19f743756a7264296aa6171f656f52dfa9423723795ce",
+            "decision": "sha256:f8240ae1ad1a87da76143faa9e7ee1f000bf9658e0a22022b43bcade562d7cdb",
+            "merit": "sha256:01374f645b26caa915740ecf7575ce7ca1a747f1b1edffc34dfe08376e5e5c84",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "12e56fea-75fa-434d-9f13-f0c03faea98d"
+          },
+          "d30cc61e0c63ad4f95814-power": {
+            "candidate": "sha256:e5da5fada19bc8aa17510e9d042c691cd202816a854c164a0c4522c4e29b5c59",
+            "decision": "sha256:a4ef887bb4435a58c2913262db5822ff5185cce466dd5bacff4a1a9a2040f68a",
+            "merit": "sha256:6067917016f33c89524def9f73978cb03c1e9b218495ac0a6987b6be098863da",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 770
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9727272727272728,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "9867d7e6-a83e-493e-9497-4018420cf9fa"
+          },
+          "d39b1c04bb6999a73452e-power": {
+            "candidate": "sha256:e5da5fada19bc8aa17510e9d042c691cd202816a854c164a0c4522c4e29b5c59",
+            "decision": "sha256:7c7cf553adaca3cf6f44879f20faec00c2d728d8315d07096850f6cbc70ca107",
+            "merit": "sha256:217dfb4535f98a1c169def364af4802e00031ce19415a39783dcbeb8c8d32207",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 770
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9727272727272728,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "e0ff9d4f-782d-44b1-8cd5-f0d46617dc6e"
+          },
+          "d46c71487aab4e5bef27d-power": {
+            "candidate": "sha256:de2494bef452c4b4fcf58d11a5e6bb878cb927945d5944c5a024d455ed29b6dd",
+            "decision": "sha256:1a1b6c13b96c36a73e508faea5b9bdfacdba5f0bafe18b5e455368f92f9174c7",
+            "merit": "sha256:d4b01cc76a43e6d382cc65e6532315020141527b4cc5f5ae8056b2220273a8f9",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 816
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9791666666666666,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "5ed895fc-b33a-42d4-b106-5248f1a30385"
+          },
+          "d477e2cf5bb33f7a19da4-power": {
+            "candidate": "sha256:803bb8b874b86d73eca1d2a2e31efff7e572330389d368fcc27c0adff88da997",
+            "decision": "sha256:df74b186e9da5aee0bda66fa5590950faf27a97ff735b3baaceb0e4bb1a6ee71",
+            "merit": "sha256:50912e159eb4dcf4135c1c9eca842967138c882f06421116c9bd4724f2066c51",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 696
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9741379310344828,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "9d619441-ed20-42b8-b377-564a59e4c665"
+          },
+          "d4e1f9e001a151d21dc7d-power": {
+            "candidate": null,
+            "decision": "sha256:68c0add66d57ea94552025eea99a02748a59c9aeb6ab0c45a790727c6f38d600",
+            "merit": "sha256:3dad9ef2c50639cdc618513c1723b209cb8f19fd10fcb87eb2eaeff7ee65fd60",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "9aadff6c-0fd7-4fe7-a2b1-77e710b4e111"
+          },
+          "d53ff0ffab2f3ce59f56d-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:aa5822339a4bf5fb5689ea5a00e3d8604c2bb37b7cb6de7e25d912172aa121e6",
+            "merit": "sha256:17e23acd80209e86ef8071663a50b7caa001dfac1a380a24a800e0ace7e196e3",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "56ac8b86-0f1c-4fa9-a0bf-e2a04f2c6dad"
+          },
+          "d5896d9c4512f5aeb7cb6-power": {
+            "candidate": null,
+            "decision": "sha256:92d7eb3af2fab7087007368230da31d582c1d224be752ce9d1130fc39a0b9652",
+            "merit": "sha256:c93d69a27872b8bed89716005e0ac4547d44e815de4ded882b3b53045a2c27fc",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "33856c74-18b7-44de-91ff-4096e0c8fe53"
+          },
+          "d58dca95111ef662b780c-power": {
+            "candidate": "sha256:9646657d015b5e5a95c003142ec5f3e031674326a4e4b98fb9629eee0dab6604",
+            "decision": "sha256:ae64714136c563a5ae2e5a8d0b942eb59ed06307302132f04463773dee82378b",
+            "merit": "sha256:6dba5d8f586754716169e12e8e0386eaad6f1614da0561e26b463650e969e1e0",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "d6206ef5-65f9-4e0c-8e77-6028139b675b"
+          },
+          "d9049a9e197edd393d0cd-power": {
+            "candidate": "sha256:bb47c1c83ebcf129cbfd0c7b90f4af76a783ee597cef7c409583e443af45c735",
+            "decision": "sha256:08e0384714fce55f2bcd7569a05a549552fbb23a25cea184cdf144558c3c6cf2",
+            "merit": "sha256:0b09b075f0a1138f074d8996e14f4af1a51e41c272c8c7131ef4c9c4864302f6",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 908
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9889867841409692,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "023fcfbd-37c5-49d4-9390-886a814a09f0"
+          },
+          "d9c06c954d7d5d32c0625-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:d4f6cbd9d0cfd4815de91cf22a16f903907723f1f82330ab188ca22e17291471",
+            "merit": "sha256:c9eb43053c6d0f0e2249e1f03746abacf4f417af61a11b5a8a98342ab0a99849",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "b2541267-9e42-49ed-b634-21918ff5dec4"
+          },
+          "dac726aa967e656144024-power": {
+            "candidate": "sha256:1668fa8c35bb718bf683fb6160e84947ce155dcd9d527c4f59bd5842abe15d06",
+            "decision": "sha256:2a6598f6084ce78b62018b521540ead2ee42bc02471dc186c701403e091a7243",
+            "merit": "sha256:0108164bb6d16789f7b7f1255be7a44aa040a35f8a6546da36a306ba4a273fbc",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1018
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9901768172888016,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "c80f70e5-7e9c-4e3d-bad3-389fac803c7d"
+          },
+          "dafbd27e3ff0c303c1625-power": {
+            "candidate": "sha256:12e4341f8ad626e832967cff7662827fa5cde1286e2379f50062c6f74bfca114",
+            "decision": "sha256:9ed101a7b4eb13d569026af9756e19829b5dfff75f5fb040d6336af0efc2ac10",
+            "merit": "sha256:8c488621e10c8c2f4b17ee2adfaf18a7fae50eb0f75a75aa700710b5fc1d0103",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 990
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "ccf5779f-1bfd-4916-9518-a01197a33332"
+          },
+          "dbbe8e48eca5683495bc6-power": {
+            "candidate": null,
+            "decision": "sha256:b6b71441a1fc30e67c33ac759b5eee32d61db440c1f3c00819a7d096373c4009",
+            "merit": "sha256:081b1167b18343d8cf4f71c8d89a384e7b39e5d3136e5218ca123d5404927f93",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "8992ce6a-39e3-491d-83e9-457e4ce52203"
+          },
+          "dc4d64fd007097c720e9e-power": {
+            "candidate": "sha256:d4e7c159ed49f94fbd66dc46efc8112c2ac30265799dbfdac685a4bea3614493",
+            "decision": "sha256:4495e68defc97c0acc1811fa7669702345231f38fbf2c4f24d588f3da691aeaa",
+            "merit": "sha256:2f44a9524dd25d48c0e72a7003aef0ad7cf669460f41af9eae26944944e34dce",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "33a345fd-209f-4513-8398-cd1447d43ef9"
+          },
+          "dca009dd19b6cbcddb16b-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:06281879ff676dfc85c9b993e0604083d557d82c832cccddb20fb1b1bd3a336d",
+            "merit": "sha256:55e0af498d82b2ec80c4ac742b0b00fd0cc340758538a88378bd28af1280914b",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "fbd616a8-4098-404b-bb65-bb7177445bdc"
+          },
+          "ddc0ddd9b139a66bfa8bd-power": {
+            "candidate": "sha256:a1474b66315a9e1b1217e2eede19579680e4d077bc9ea87a259e8ef9cee2d9a0",
+            "decision": "sha256:604a25868aeddea75cdb4eaee83ae737bc63ab605cca5d3c2fc628627fb9b786",
+            "merit": "sha256:bb1665a90490b9e0dd36dd5f87cba46bc4770568c5a5975fa99b211dd72a37dc",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 880
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9965909090909091,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "fa953e08-6ed3-42a0-a972-f2be55dfd52f"
+          },
+          "ddd9d935b116bffc50111-power": {
+            "candidate": "sha256:2c07dd15949e2785042b0df3eda32249621b792a2e865fa91a06637f058f1664",
+            "decision": "sha256:4d4cc0e7e1c898ecf010b6fc67d1718792742f143f1deab27fb6f32ea935705c",
+            "merit": "sha256:60b24650bb199655f9ecc44e0e32f493031475b27f3b80057677e66a92fad964",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "fail",
+            "trial": "ce1a79c1-a115-42c6-9a9d-6a704234eacf"
+          },
+          "de7a57cf5157c881de613-power": {
+            "candidate": "sha256:f239456d1ed5e23714e95fa4c4f8f4d53b78afd400947fba32c572d6059d851d",
+            "decision": "sha256:cf2d72812602f4b5deb0c806cddd625ccb15119f6a45dbd98233d2fb63c391b9",
+            "merit": "sha256:cfa58b1c5bdefd81aa9f459aecfbb94b3c5a20fab0a95f0896da64f2f9e395e9",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 806
+            },
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.9776674937965261,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "2c039dec-8f7a-4819-a9d4-22ef9faf796a"
+          },
+          "de9ca9f0915a7a782ee64-power": {
+            "candidate": "sha256:1ffeb6fdedc3c819d4b594ad4eefe38c3daa37d0dd1b6b99c5af5311671c1e80",
+            "decision": "sha256:c1d3e26c2e76c08670103a5069844a11f451ae855f6ee945bea4c9e721d27a57",
+            "merit": "sha256:a23b46294672dfead9a379141f5fe3a9d035d4965f80daec96e17f4c8a47d2b8",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 1085
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "956104df-ae57-4ba3-88a5-520112020221"
+          },
+          "deec44d471ecb6bd641b7-power": {
+            "candidate": null,
+            "decision": "sha256:2a9ae5b306fe4c6bdef2756b36537ff1631834a9f76cdef6a4b25fed34e5ef83",
+            "merit": "sha256:314bd656b3c6ce86dac7c7a10b3ddbee6b230f2257bbe27231228c31540627e9",
+            "quality": null,
+            "rewards": {
+              "at_bound": 0,
+              "efficiency": 0.0,
+              "reward": 0
+            },
+            "status": "indeterminate",
+            "trial": "22841326-adaa-476d-a77a-7508cfbeb96a"
+          },
+          "dfa8add249ca10662fbd4-power": {
+            "candidate": "sha256:fcdb48f79958da076400d4b5c2dfb83675acf3df578582ccb7513bd6a01cc61f",
+            "decision": "sha256:d69c08a817ace8e17b8ffd9ca54e017a796fa29bff46bb0e36aac1af51cdfdfe",
+            "merit": "sha256:c87aaec5bfce6622296e857cab10506f1b13b0c5ae3076e1b14ce5590bc90e7d",
+            "quality": {
+              "direction": "min",
+              "metric": "index",
+              "unit": "study_cost",
+              "value": 875
+            },
+            "rewards": {
+              "at_bound": 1,
+              "efficiency": 1.0,
+              "reward": 1
+            },
+            "status": "pass",
+            "trial": "986555ef-fad5-402c-9154-e0813c00995e"
+          }
+        },
+        "start": "2026-12-19T07:29:47.089882",
+        "statuses": {
+          "fail": 4,
+          "indeterminate": 6,
+          "pass": 16
+        }
+      }
+    }
+  },
+  "pin": "sha256:1b4b1b478f2d4c82040ba026bf8cfe0e6d4c71fc1694113e8729b254f62a91af",
+  "trials": 155
+}

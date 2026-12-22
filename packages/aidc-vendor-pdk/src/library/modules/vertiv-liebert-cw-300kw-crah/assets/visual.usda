@@ -1,0 +1,676 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    subLayers = [
+        @./vertiv-liebert-cw-300kw-crah_Properties.usda@,
+        @./vertiv-liebert-cw-300kw-crah_ConnectionPoints.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "Module" (
+    add payload = @./payloads/external.usda@</Module>
+    variants = {
+        string visualPurpose = "walkthrough"
+    }
+    prepend variantSets = "visualPurpose"
+)
+{
+    custom bool texsys:engineeringValid = 0
+    custom string texsys:projectionSource = "ssot-derived"
+    custom token texsys:representation = "promo_mesh"
+    custom string texsys:sourceDigest = "sha256:c10b7c2fe2ace71883ce1ddbc68201be61f5b0ee04659db485cb9f188a33659a"
+
+    def Scope "Geometry"
+    {
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "air_in"
+        {
+            custom double3 texsys:normal = (0, 0, 1)
+            double3 xformOp:translate = (1.48, 0.56, 2.54)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "air_out"
+        {
+            custom double3 texsys:normal = (0, 0, -1)
+            double3 xformOp:translate = (1.48, 0.56, 0)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "bms_ctrl"
+        {
+            custom double3 texsys:normal = (0, -1, 0)
+            double3 xformOp:translate = (1.48, 0, 1.48)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "chw_return"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (2.96, 0.74, 0.55)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "chw_supply"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (2.96, 0.38, 0.55)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "power_in"
+        {
+            custom double3 texsys:normal = (0, 1, 0)
+            double3 xformOp:translate = (0.3, 1.12, 1.9)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+    variantSet "visualPurpose" = {
+        "callout" {
+            over "Geometry"
+            {
+                def Cube "MainCabinet"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (2.88, 1.084, 1.85)
+                    double3 xformOp:translate = (1.48, 0.578, 1.295)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "TopReturnPlenum"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (2.96, 1.12, 0.315)
+                    double3 xformOp:translate = (1.48, 0.56, 2.3825)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "IcomTouchscreen"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.38, 0.008, 0.3)
+                    double3 xformOp:translate = (1.47, 0.004, 1.47)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "ChwSupplyStub"
+                {
+                    uniform token axis = "X"
+                    double height = 0.18
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.065
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (2.94, 0.38, 0.65)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "ChwReturnStub"
+                {
+                    uniform token axis = "X"
+                    double height = 0.18
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double radius = 0.065
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:translate = (2.94, 0.74, 0.65)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "ServiceDoor_0"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (0.53, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_0"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (0.53, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ServiceDoor_1"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (1.48, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_1"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (1.48, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ServiceDoor_2"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (2.43, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_2"
+                {
+                    color3f[] primvars:displayColor = [(0.94, 0.48, 0.14)]
+                    double size = 1
+                    custom double texsys:metallic = 0.1
+                    custom double texsys:opacity = 0.95
+                    custom double texsys:roughness = 0.4
+                    custom string texsys:visualPurpose = "callout"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (2.43, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "context" {
+            over "Geometry"
+            {
+                def Cube "MainCabinet"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (2.88, 1.084, 1.85)
+                    double3 xformOp:translate = (1.48, 0.578, 1.295)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "TopReturnPlenum"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (2.96, 1.12, 0.315)
+                    double3 xformOp:translate = (1.48, 0.56, 2.3825)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "IcomTouchscreen"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.38, 0.008, 0.3)
+                    double3 xformOp:translate = (1.47, 0.004, 1.47)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "ChwSupplyStub"
+                {
+                    uniform token axis = "X"
+                    double height = 0.18
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.065
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (2.94, 0.38, 0.65)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "ChwReturnStub"
+                {
+                    uniform token axis = "X"
+                    double height = 0.18
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double radius = 0.065
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:translate = (2.94, 0.74, 0.65)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "ServiceDoor_0"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (0.53, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_0"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (0.53, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ServiceDoor_1"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (1.48, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_1"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (1.48, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ServiceDoor_2"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (2.43, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_2"
+                {
+                    color3f[] primvars:displayColor = [(0.76, 0.78, 0.8)]
+                    double size = 1
+                    custom double texsys:metallic = 0
+                    custom double texsys:opacity = 0.45
+                    custom double texsys:roughness = 0.9
+                    custom string texsys:visualPurpose = "context"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (2.43, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "hero_render" {
+            over "Geometry"
+            {
+                def Cube "MainCabinet"
+                {
+                    color3f[] primvars:displayColor = [(0.17279999, 0.2052, 0.2592)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (2.88, 1.084, 1.85)
+                    double3 xformOp:translate = (1.48, 0.578, 1.295)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "TopReturnPlenum"
+                {
+                    color3f[] primvars:displayColor = [(0.6264, 0.6696, 0.73440003)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (2.96, 1.12, 0.315)
+                    double3 xformOp:translate = (1.48, 0.56, 2.3825)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "IcomTouchscreen"
+                {
+                    color3f[] primvars:displayColor = [(0.0648, 0.486, 0.77760005)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.38, 0.008, 0.3)
+                    double3 xformOp:translate = (1.47, 0.004, 1.47)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "ChwSupplyStub"
+                {
+                    uniform token axis = "X"
+                    double height = 0.18
+                    color3f[] primvars:displayColor = [(0.021599999, 0.56159997, 0.8856)]
+                    double radius = 0.065
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (2.94, 0.38, 0.65)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "ChwReturnStub"
+                {
+                    uniform token axis = "X"
+                    double height = 0.18
+                    color3f[] primvars:displayColor = [(0.9288, 0.17279999, 0.19440001)]
+                    double radius = 0.065
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:translate = (2.94, 0.74, 0.65)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "ServiceDoor_0"
+                {
+                    color3f[] primvars:displayColor = [(0.36720002, 0.42119998, 0.4968)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (0.53, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_0"
+                {
+                    color3f[] primvars:displayColor = [(0.108, 0.14039999, 0.18360001)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (0.53, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ServiceDoor_1"
+                {
+                    color3f[] primvars:displayColor = [(0.36720002, 0.42119998, 0.4968)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (1.48, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_1"
+                {
+                    color3f[] primvars:displayColor = [(0.108, 0.14039999, 0.18360001)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (1.48, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ServiceDoor_2"
+                {
+                    color3f[] primvars:displayColor = [(0.36720002, 0.42119998, 0.4968)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (2.43, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_2"
+                {
+                    color3f[] primvars:displayColor = [(0.108, 0.14039999, 0.18360001)]
+                    double size = 1
+                    custom double texsys:metallic = 0.72
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.28
+                    custom string texsys:visualPurpose = "hero_render"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (2.43, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+        "walkthrough" {
+            over "Geometry"
+            {
+                def Cube "MainCabinet"
+                {
+                    color3f[] primvars:displayColor = [(0.16, 0.19, 0.24)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (2.88, 1.084, 1.85)
+                    double3 xformOp:translate = (1.48, 0.578, 1.295)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "TopReturnPlenum"
+                {
+                    color3f[] primvars:displayColor = [(0.58, 0.62, 0.68)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (2.96, 1.12, 0.315)
+                    double3 xformOp:translate = (1.48, 0.56, 2.3825)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "IcomTouchscreen"
+                {
+                    color3f[] primvars:displayColor = [(0.06, 0.45, 0.72)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.38, 0.008, 0.3)
+                    double3 xformOp:translate = (1.47, 0.004, 1.47)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cylinder "ChwSupplyStub"
+                {
+                    uniform token axis = "X"
+                    double height = 0.18
+                    color3f[] primvars:displayColor = [(0.02, 0.52, 0.82)]
+                    double radius = 0.065
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (2.94, 0.38, 0.65)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cylinder "ChwReturnStub"
+                {
+                    uniform token axis = "X"
+                    double height = 0.18
+                    color3f[] primvars:displayColor = [(0.86, 0.16, 0.18)]
+                    double radius = 0.065
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:translate = (2.94, 0.74, 0.65)
+                    uniform token[] xformOpOrder = ["xformOp:translate"]
+                }
+
+                def Cube "ServiceDoor_0"
+                {
+                    color3f[] primvars:displayColor = [(0.34, 0.39, 0.46)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (0.53, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_0"
+                {
+                    color3f[] primvars:displayColor = [(0.1, 0.13, 0.17)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (0.53, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ServiceDoor_1"
+                {
+                    color3f[] primvars:displayColor = [(0.34, 0.39, 0.46)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (1.48, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_1"
+                {
+                    color3f[] primvars:displayColor = [(0.1, 0.13, 0.17)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (1.48, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "ServiceDoor_2"
+                {
+                    color3f[] primvars:displayColor = [(0.34, 0.39, 0.46)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.9, 0.022, 1.74)
+                    double3 xformOp:translate = (2.43, 0.021, 1.27)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+
+                def Cube "EcFanDischargeBay_2"
+                {
+                    color3f[] primvars:displayColor = [(0.1, 0.13, 0.17)]
+                    double size = 1
+                    custom double texsys:metallic = 0.35
+                    custom double texsys:opacity = 1
+                    custom double texsys:roughness = 0.55
+                    custom string texsys:visualPurpose = "walkthrough"
+                    double3 xformOp:scale = (0.86, 1, 0.36)
+                    double3 xformOp:translate = (2.43, 0.56, 0.18)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+                }
+            }
+
+        }
+    }
+}
+

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "threaded-rod-high-temp-retention",
+  "state": "calibrated-reference",
+  "source": "EN 1993-1-2 碳钢高温屈服折减参考曲线",
+  "uncertainty_pct": 5.0,
+  "operating_envelope": {
+    "diameter_mm_range": [10.0, 20.0],
+    "temp_c_range": [20.0, 600.0]
+  },
+  "axes": [
+    {
+      "name": "rod_diameter_mm",
+      "unit": "mm",
+      "values": [10.0, 12.0, 16.0, 20.0]
+    },
+    {
+      "name": "rod_temp_c",
+      "unit": "degC",
+      "values": [20.0, 300.0, 450.0, 600.0]
+    }
+  ],
+  "outputs": {
+    "tensile_capacity_kn": {
+      "unit": "kN",
+      "min_bound": 2.0,
+      "values": [
+        [20.8, 20.8, 17.4, 9.7],
+        [30.3, 30.3, 25.4, 14.2],
+        [56.5, 56.5, 47.4, 26.5],
+        [88.2, 88.2, 74.0, 41.4]
+      ]
+    }
+  },
+  "limitations": "高温下无独立防火包覆的裸吊杆随温度上升按钢材折减系数退化。"
+}

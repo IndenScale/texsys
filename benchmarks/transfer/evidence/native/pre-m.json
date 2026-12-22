@@ -1,0 +1,1067 @@
+{
+  "counts": {
+    "error": 3,
+    "unsupported": 13,
+    "verified": 8
+  },
+  "format": "texsys.native.transfer/1",
+  "frozen": "sha256:ebef6a3d204b113ee7efad2dc14cdadac87f997d1be7d854f808202b3925649e",
+  "group": "M",
+  "logical": 8,
+  "native_clean": 0,
+  "native_wall_s": 470.8325,
+  "observations": "sha256:17601498da8afe4406761d0819e24e53421b2d1ecdb1d9682e6e3d4eab9ad50e",
+  "products": 24,
+  "products_released": 0,
+  "selected": "all",
+  "semantic_digest": "sha256:4b434f91ac5617831503aaa71b66637f2fe8b3e0224f124c60aca457128a3a06",
+  "subjects": {
+    "M01": {
+      "blockers": [],
+      "capabilities": [
+        "matrix"
+      ],
+      "classified": 35,
+      "contacts": 35,
+      "drc": {
+        "categories": {
+          "lib_footprint_issues": 86,
+          "padstack": 140,
+          "silk_edge_clearance": 7,
+          "silk_over_copper": 199,
+          "silk_overlap": 97,
+          "starved_thermal": 1
+        },
+        "severity": {
+          "error": 1,
+          "warning": 529
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {
+        "fixture": "need_single_controller_pin_matrix"
+      },
+      "label": "Redox rev1",
+      "native": "fail",
+      "native_s": 4.675,
+      "origin": "https://raw.githubusercontent.com/mattdibi/redox-keyboard/55979e1f78d61375171b2c716a6c1ceb64a486ea/redox/pcb/rev1.0/kicad_files/redox_rev1.kicad_pcb",
+      "placed": 86,
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 7,
+            "metric": "frames",
+            "ratio": 0.875,
+            "value": 8
+          },
+          "alternative": {
+            "contacts": 35,
+            "frames": 8
+          },
+          "bound": {
+            "lower_bound": 7,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 7
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 35,
+            "frames": 7
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 12.6665000570938,
+      "shape": [
+        7,
+        5
+      ],
+      "solve_ms": 0.8172920206561685,
+      "stage": "verified",
+      "task_ms": 15.83088,
+      "tasks": {
+        "fixture": "sha256:e894151f8d0d6b7a7b4b31acc385c5daeab57bc54a3b09523ebe6e082790850c"
+      },
+      "wall_ms": 20.2384
+    },
+    "M02": {
+      "blockers": [
+        "native_load"
+      ],
+      "exit": 1,
+      "extensions": {},
+      "label": "Djinn",
+      "native_s": 171.8407,
+      "origin": "https://raw.githubusercontent.com/tzarc/keyboards/21dd586153f70b0247c3c38f8a8070891e49041d/Djinn/Rev2a/Djinn.kicad_pcb",
+      "qa": {},
+      "stage": "error",
+      "tasks": {}
+    },
+    "M03": {
+      "blockers": [],
+      "capabilities": [
+        "matrix"
+      ],
+      "classified": 16,
+      "contacts": 16,
+      "drc": {
+        "categories": {
+          "invalid_outline": 1,
+          "lib_footprint_issues": 48,
+          "silk_overlap": 22,
+          "unconnected_items": 40
+        },
+        "severity": {
+          "error": 41,
+          "warning": 70
+        },
+        "unconnected": 40
+      },
+      "exports": 0,
+      "extensions": {
+        "fixture": "need_single_controller_pin_matrix"
+      },
+      "label": "Demo",
+      "native": "fail",
+      "native_s": 0.9832,
+      "origin": "https://raw.githubusercontent.com/adamws/kicad-kbplacer/64b985b4781bd6435dcd5f5da94f4c527d4768a1/demo/demo.kicad_pcb",
+      "placed": 48,
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 4,
+            "metric": "frames",
+            "ratio": 0.8,
+            "value": 5
+          },
+          "alternative": {
+            "contacts": 16,
+            "frames": 5
+          },
+          "bound": {
+            "lower_bound": 4,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 4
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 16,
+            "frames": 4
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 7.689459016546607,
+      "shape": [
+        4,
+        4
+      ],
+      "solve_ms": 0.12945802882313728,
+      "stage": "verified",
+      "task_ms": 9.25058,
+      "tasks": {
+        "fixture": "sha256:ae40e4738170cec5a4082ed6a72ae5457986463fe04330d5322da1baaa736839"
+      },
+      "wall_ms": 10.1966
+    },
+    "M04": {
+      "blockers": [
+        "no_supported_switch_block"
+      ],
+      "classified": 0,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 28,
+          "hole_to_hole": 20,
+          "lib_footprint_issues": 90,
+          "silk_edge_clearance": 2,
+          "silk_over_copper": 2,
+          "starved_thermal": 4
+        },
+        "severity": {
+          "error": 32,
+          "warning": 114
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Forager pcb",
+      "native": "fail",
+      "native_s": 4.3164,
+      "origin": "https://raw.githubusercontent.com/carrefinho/forager/a6e6b5b4e09cf1c4d99fe2387fd1cc714d6ae394/forager-pcb/forager-pcb.kicad_pcb",
+      "placed": 90,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 2.4599
+    },
+    "M05": {
+      "blockers": [
+        "native_load"
+      ],
+      "exit": 1,
+      "extensions": {},
+      "label": "Poly kb molecule 16x5",
+      "native_s": 173.2941,
+      "origin": "https://raw.githubusercontent.com/thpoll83/PolyKybd/e1ba6b33b86e84f50e8fc258430a20220708494a/poly_kybd/backup/poly_kb_molecule_16x5.kicad_pcb",
+      "qa": {},
+      "stage": "error",
+      "tasks": {}
+    },
+    "M06": {
+      "blockers": [
+        "series_device_required"
+      ],
+      "classified": 29,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 199,
+          "courtyards_overlap": 60,
+          "hole_clearance": 6,
+          "hole_to_hole": 64,
+          "holes_co_located": 60,
+          "lib_footprint_issues": 153,
+          "silk_over_copper": 6,
+          "silk_overlap": 199,
+          "solder_mask_bridge": 8,
+          "starved_thermal": 1,
+          "track_dangling": 1,
+          "unconnected_items": 3,
+          "via_dangling": 58
+        },
+        "severity": {
+          "error": 277,
+          "warning": 541
+        },
+        "unconnected": 3
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Lotus58 Glow 151",
+      "native": "fail",
+      "native_s": 3.939,
+      "origin": "https://raw.githubusercontent.com/TweetyDaBird/Lotus-58-Classic/4bccf7cfc53df4062a4a85b6a4380de483f01072/Lotus%2058%20USB-C/v1.51/Lotus58_Glow_151.kicad_pcb",
+      "placed": 153,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 3.4837
+    },
+    "M07": {
+      "blockers": [
+        "shared_series_device"
+      ],
+      "classified": 51,
+      "drc": {
+        "categories": {
+          "hole_clearance": 6,
+          "hole_to_hole": 6,
+          "lib_footprint_issues": 124,
+          "silk_over_copper": 20,
+          "solder_mask_bridge": 6,
+          "text_height": 1,
+          "text_thickness": 1
+        },
+        "severity": {
+          "error": 12,
+          "warning": 152
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Mongus48",
+      "native": "fail",
+      "native_s": 80.1443,
+      "origin": "https://raw.githubusercontent.com/ChrisChrisLoLo/beyblock20/35ec340c98c467d73c1c24d0e067f0043cbcc20d/pcb/mongus48/mongus48.kicad_pcb",
+      "placed": 124,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 3.1575
+    },
+    "M08": {
+      "blockers": [],
+      "capabilities": [
+        "matrix"
+      ],
+      "classified": 35,
+      "contacts": 35,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 6,
+          "lib_footprint_issues": 104,
+          "silk_edge_clearance": 5
+        },
+        "severity": {
+          "error": 6,
+          "warning": 109
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {
+        "fixture": "need_single_controller_pin_matrix"
+      },
+      "label": "Chrumm",
+      "native": "fail",
+      "native_s": 3.0784,
+      "origin": "https://raw.githubusercontent.com/sevmeyer/chrumm-keyboard/0677d499e7c4dadd9a2d08126818694470a20291/pcb/chrumm/chrumm.kicad_pcb",
+      "placed": 104,
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 7,
+            "metric": "frames",
+            "ratio": 0.875,
+            "value": 8
+          },
+          "alternative": {
+            "contacts": 35,
+            "frames": 8
+          },
+          "bound": {
+            "lower_bound": 7,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 7
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 35,
+            "frames": 7
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 10.972667019814253,
+      "shape": [
+        7,
+        5
+      ],
+      "solve_ms": 0.2762500662356615,
+      "stage": "verified",
+      "task_ms": 13.1365,
+      "tasks": {
+        "fixture": "sha256:a2b9d5aba8fb851bfaed6aa4ebcb95c35a582fa7aa6939e619cfead71c4b8667"
+      },
+      "wall_ms": 15.4474
+    },
+    "M09": {
+      "blockers": [
+        "unresolved_key_endpoints"
+      ],
+      "classified": 20,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 50,
+          "drill_out_of_range": 41,
+          "hole_clearance": 199,
+          "hole_to_hole": 146,
+          "holes_co_located": 18,
+          "invalid_outline": 1,
+          "lib_footprint_issues": 83,
+          "silk_edge_clearance": 4,
+          "silk_over_copper": 199,
+          "silk_overlap": 105,
+          "text_height": 36,
+          "text_thickness": 2
+        },
+        "severity": {
+          "error": 291,
+          "warning": 593
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Klein",
+      "native": "fail",
+      "native_s": 1.8816,
+      "origin": "https://raw.githubusercontent.com/snsten/Klein/4caaa8cbf05d28c989beb217e564f0de96ad0fb5/PCB/klein.kicad_pcb",
+      "placed": 83,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 1.141
+    },
+    "M10": {
+      "blockers": [],
+      "capabilities": [
+        "matrix"
+      ],
+      "classified": 29,
+      "contacts": 29,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 6,
+          "lib_footprint_issues": 71,
+          "silk_edge_clearance": 4,
+          "silk_over_copper": 181,
+          "silk_overlap": 3,
+          "solder_mask_bridge": 6,
+          "starved_thermal": 2,
+          "text_height": 26,
+          "track_dangling": 3
+        },
+        "severity": {
+          "error": 14,
+          "warning": 288
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {
+        "fixture": "need_single_controller_pin_matrix"
+      },
+      "label": "Allium58",
+      "native": "fail",
+      "native_s": 1.6799,
+      "origin": "https://raw.githubusercontent.com/beekeeb/Allium58/39e712fea537665412a8444895c264fd35a7e013/glp/left/allium58.kicad_pcb",
+      "placed": 71,
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 6,
+            "metric": "frames",
+            "ratio": 0.85714286,
+            "value": 7
+          },
+          "alternative": {
+            "contacts": 29,
+            "frames": 7
+          },
+          "bound": {
+            "lower_bound": 6,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 6
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 29,
+            "frames": 6
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 10.788624989800155,
+      "shape": [
+        6,
+        5
+      ],
+      "solve_ms": 0.20341703202575445,
+      "stage": "verified",
+      "task_ms": 12.64658,
+      "tasks": {
+        "fixture": "sha256:357278447d8fce9f00dce6c880f9feb7bdae40d6690af81695642670d507c012"
+      },
+      "wall_ms": 14.2945
+    },
+    "M11": {
+      "blockers": [
+        "series_device_required"
+      ],
+      "classified": 41,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 16,
+          "lib_footprint_issues": 93,
+          "silk_edge_clearance": 5,
+          "silk_over_copper": 23,
+          "silk_overlap": 199,
+          "unconnected_items": 2
+        },
+        "severity": {
+          "error": 18,
+          "warning": 320
+        },
+        "unconnected": 2
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Keezyboost40",
+      "native": "fail",
+      "native_s": 1.8267,
+      "origin": "https://raw.githubusercontent.com/ChrisChrisLoLo/keezyboost40/b49c7f98142f642783c6d620a3df6eaf625107f3/pcb/keezyboost40/keezyboost40.kicad_pcb",
+      "placed": 93,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 1.0088
+    },
+    "M12": {
+      "blockers": [
+        "shared_series_device"
+      ],
+      "classified": 34,
+      "drc": {
+        "categories": {
+          "clearance": 2,
+          "copper_edge_clearance": 9,
+          "hole_clearance": 93,
+          "hole_to_hole": 2,
+          "lib_footprint_issues": 79,
+          "silk_over_copper": 199,
+          "silk_overlap": 26,
+          "starved_thermal": 2,
+          "text_height": 48,
+          "track_dangling": 1
+        },
+        "severity": {
+          "error": 106,
+          "warning": 355
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Tairakb",
+      "native": "fail",
+      "native_s": 1.7825,
+      "origin": "https://raw.githubusercontent.com/strayer/taira-keyboard/3ed4d2978658386cf189df129f36f1a53dfa545d/pcb/tairakb.kicad_pcb",
+      "placed": 79,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.9261
+    },
+    "M13": {
+      "blockers": [
+        "shared_series_device"
+      ],
+      "classified": 71,
+      "drc": {
+        "categories": {
+          "hole_clearance": 3,
+          "hole_to_hole": 14,
+          "lib_footprint_issues": 177,
+          "silk_edge_clearance": 2,
+          "silk_over_copper": 1,
+          "solder_mask_bridge": 41,
+          "starved_thermal": 1,
+          "track_dangling": 5
+        },
+        "severity": {
+          "error": 45,
+          "warning": 199
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Basketweave",
+      "native": "fail",
+      "native_s": 3.4003,
+      "origin": "https://raw.githubusercontent.com/null-ll/basketweave/f4630f36ab7235c60fbded41264ef9e2099ca90c/basketweave/basketweave.kicad_pcb",
+      "placed": 177,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 1.7574
+    },
+    "M14": {
+      "blockers": [
+        "series_device_required"
+      ],
+      "classified": 57,
+      "drc": {
+        "categories": {
+          "lib_footprint_issues": 114,
+          "silk_edge_clearance": 2,
+          "silk_over_copper": 199,
+          "silk_overlap": 47,
+          "text_height": 8,
+          "unconnected_items": 2
+        },
+        "severity": {
+          "error": 2,
+          "warning": 370
+        },
+        "unconnected": 2
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Atreis",
+      "native": "fail",
+      "native_s": 1.8394,
+      "origin": "https://raw.githubusercontent.com/dekonnection/atreis/634da3c4050c344405c1f42c1ee029295890555f/pcb/atreis.kicad_pcb",
+      "placed": 114,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 1.0947
+    },
+    "M15": {
+      "blockers": [],
+      "capabilities": [
+        "matrix"
+      ],
+      "classified": 44,
+      "contacts": 44,
+      "drc": {
+        "categories": {
+          "annular_width": 104,
+          "clearance": 7,
+          "hole_clearance": 8,
+          "isolated_copper": 199,
+          "lib_footprint_issues": 106,
+          "silk_edge_clearance": 8,
+          "silk_over_copper": 199,
+          "silk_overlap": 18,
+          "solder_mask_bridge": 1,
+          "text_height": 2
+        },
+        "severity": {
+          "error": 120,
+          "warning": 532
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {
+        "fixture": "need_single_controller_pin_matrix"
+      },
+      "label": "ErgoMaxReversible",
+      "native": "fail",
+      "native_s": 88.178,
+      "origin": "https://raw.githubusercontent.com/LouWii/ErgoMax/12d49773565a32fd779c875f787c25554ac3b1ee/ErgoMaxReversible/ErgoMaxReversible.kicad_pcb",
+      "placed": 106,
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 0.88888889,
+            "value": 9
+          },
+          "alternative": {
+            "contacts": 44,
+            "frames": 9
+          },
+          "bound": {
+            "lower_bound": 8,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 8
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 44,
+            "frames": 8
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 12.645000009797513,
+      "shape": [
+        6,
+        8
+      ],
+      "solve_ms": 0.3497920697554946,
+      "stage": "verified",
+      "task_ms": 14.78967,
+      "tasks": {
+        "fixture": "sha256:a7664f8d17cc5748c103e35741900f322eb7d0333138f331be213a7a1a436d44"
+      },
+      "wall_ms": 18.577
+    },
+    "M16": {
+      "blockers": [],
+      "capabilities": [
+        "matrix"
+      ],
+      "classified": 42,
+      "contacts": 42,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 6,
+          "lib_footprint_issues": 162,
+          "silk_over_copper": 44,
+          "text_thickness": 3
+        },
+        "severity": {
+          "error": 6,
+          "warning": 209
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {
+        "fixture": "need_single_controller_pin_matrix"
+      },
+      "label": "Mriya pcb-1.1.3",
+      "native": "fail",
+      "native_s": 2.4534,
+      "origin": "https://raw.githubusercontent.com/themaxbang/MRIYA/fb5dfa7a9343bdb2b1d0a9f101047b47beb0ef57/pcb/mriya-pcb/mriya-pcb-1.1.3.kicad_pcb",
+      "placed": 162,
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 6,
+            "metric": "frames",
+            "ratio": 0.85714286,
+            "value": 7
+          },
+          "alternative": {
+            "contacts": 42,
+            "frames": 7
+          },
+          "bound": {
+            "lower_bound": 6,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 6
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 42,
+            "frames": 6
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 13.66491592489183,
+      "shape": [
+        12,
+        8
+      ],
+      "solve_ms": 0.3923329059034586,
+      "stage": "verified",
+      "task_ms": 16.17858,
+      "tasks": {
+        "fixture": "sha256:0d91851b1a025d23918e07929ee7b8e2a97f5ccb185f9a0127ffa000175bfd86"
+      },
+      "wall_ms": 18.5956
+    },
+    "M17": {
+      "blockers": [
+        "no_supported_switch_block"
+      ],
+      "classified": 0,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 6,
+          "lib_footprint_issues": 3
+        },
+        "severity": {
+          "error": 6,
+          "warning": 3
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Cherry MX Breakout Board (Kailh Socket)",
+      "native": "fail",
+      "native_s": 1.0322,
+      "origin": "https://raw.githubusercontent.com/sszczep/Cherry-MX-Breakout-Board/3a203af15e45b09b21ce512d06c5d0275e049c50/Cherry%20MX%20Breakout%20Board/Cherry%20MX%20Breakout%20Board%20%28Kailh%20Socket%29.kicad_pcb",
+      "placed": 3,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.3174
+    },
+    "M18": {
+      "blockers": [
+        "no_supported_switch_block"
+      ],
+      "classified": 0,
+      "drc": {
+        "categories": {
+          "clearance": 285,
+          "copper_edge_clearance": 19,
+          "courtyards_overlap": 4,
+          "hole_clearance": 4,
+          "hole_to_hole": 8,
+          "lib_footprint_issues": 81,
+          "nonmirrored_text_on_back_layer": 1,
+          "silk_edge_clearance": 7,
+          "silk_over_copper": 17,
+          "silk_overlap": 7,
+          "solder_mask_bridge": 4
+        },
+        "severity": {
+          "error": 316,
+          "warning": 121
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Visorbearer pcb",
+      "native": "fail",
+      "native_s": 3.4641,
+      "origin": "https://raw.githubusercontent.com/carrefinho/visorbearer/49ba5d2656a70d26a7ed170e7e8140f0047925ad/visorbearer-pcb/visorbearer-pcb.kicad_pcb",
+      "placed": 83,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 2.3749
+    },
+    "M19": {
+      "blockers": [],
+      "capabilities": [
+        "matrix"
+      ],
+      "classified": 42,
+      "contacts": 42,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 198,
+          "lib_footprint_issues": 164,
+          "silk_edge_clearance": 3,
+          "silk_over_copper": 199,
+          "silk_overlap": 64,
+          "solder_mask_bridge": 13,
+          "starved_thermal": 15,
+          "text_height": 52,
+          "track_dangling": 1
+        },
+        "severity": {
+          "error": 226,
+          "warning": 483
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {
+        "fixture": "need_single_controller_pin_matrix"
+      },
+      "label": "Corne glp",
+      "native": "fail",
+      "native_s": 3.0984,
+      "origin": "https://raw.githubusercontent.com/beekeeb/crkbd-glp/a36d9c18cf5b7e01e1b992123132bb7fcc055f85/pcb/corne-glp.kicad_pcb",
+      "placed": 164,
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 6,
+            "metric": "frames",
+            "ratio": 0.85714286,
+            "value": 7
+          },
+          "alternative": {
+            "contacts": 42,
+            "frames": 7
+          },
+          "bound": {
+            "lower_bound": 6,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 6
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 42,
+            "frames": 6
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 12.979040970094502,
+      "shape": [
+        12,
+        8
+      ],
+      "solve_ms": 0.3850000211969018,
+      "stage": "verified",
+      "task_ms": 15.35921,
+      "tasks": {
+        "fixture": "sha256:f22c32159ad5cdad79550266258689f31c606e7453fc1ef559b95d4b07f7ea5b"
+      },
+      "wall_ms": 18.6488
+    },
+    "M20": {
+      "blockers": [],
+      "capabilities": [
+        "matrix"
+      ],
+      "classified": 36,
+      "contacts": 36,
+      "drc": {
+        "categories": {
+          "clearance": 5,
+          "lib_footprint_issues": 92
+        },
+        "severity": {
+          "error": 5,
+          "warning": 92
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {
+        "fixture": "need_single_controller_pin_matrix"
+      },
+      "label": "Daedalus",
+      "native": "fail",
+      "native_s": 2.9679,
+      "origin": "https://raw.githubusercontent.com/Perseus333/daedalus-keyboard/107cf455e9965eb7ed03e330f65c512d5118c9c3/hardware/daedalus.kicad_pcb",
+      "placed": 92,
+      "qa": {
+        "fixture": {
+          "alternate_bound": {
+            "lower_bound": 5,
+            "metric": "frames",
+            "ratio": 0.83333333,
+            "value": 6
+          },
+          "alternative": {
+            "contacts": 36,
+            "frames": 6
+          },
+          "bound": {
+            "lower_bound": 5,
+            "metric": "frames",
+            "ratio": 1.0,
+            "value": 5
+          },
+          "conflicts": [],
+          "different_quality": true,
+          "primary": {
+            "contacts": 36,
+            "frames": 5
+          },
+          "samples": 55
+        }
+      },
+      "qa_ms": 11.502791079692543,
+      "shape": [
+        10,
+        8
+      ],
+      "solve_ms": 0.2500830451026559,
+      "stage": "verified",
+      "task_ms": 13.38121,
+      "tasks": {
+        "fixture": "sha256:1f0ab4b6352a83c6ef6563d5a2899d45da19abcb702cc58ea74bfe3d8b076667"
+      },
+      "wall_ms": 15.4431
+    },
+    "M21": {
+      "blockers": [
+        "unresolved_key_endpoints"
+      ],
+      "classified": 67,
+      "drc": {
+        "categories": {
+          "clearance": 4,
+          "hole_clearance": 4,
+          "lib_footprint_issues": 151,
+          "solder_mask_bridge": 4,
+          "starved_thermal": 9
+        },
+        "severity": {
+          "error": 21,
+          "warning": 151
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "Pico keyboard v1",
+      "native": "fail",
+      "native_s": 123.5742,
+      "origin": "https://raw.githubusercontent.com/zli117/Pico-Keyboard/66d9c1d73f4d51ef8788af3914dd74fe5595f95e/PCB/pico_keyboard_v1.kicad_pcb",
+      "placed": 160,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 3.226
+    },
+    "M22": {
+      "blockers": [
+        "ambiguous_placement"
+      ],
+      "classified": 23,
+      "drc": {
+        "categories": {
+          "clearance": 200,
+          "copper_edge_clearance": 2,
+          "hole_clearance": 14,
+          "lib_footprint_issues": 57,
+          "padstack": 46,
+          "silk_edge_clearance": 4,
+          "silk_over_copper": 200,
+          "silk_overlap": 57
+        },
+        "severity": {
+          "error": 216,
+          "warning": 364
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "For science",
+      "native": "fail",
+      "native_s": 7.8632,
+      "origin": "https://raw.githubusercontent.com/peej/for-science-keyboard/f30ab1072f86780eb4f4e537e78107cea54455a7/for-science.kicad_pcb",
+      "placed": 57,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 0.6082
+    },
+    "M23": {
+      "blockers": [
+        "unresolved_key_endpoints"
+      ],
+      "classified": 69,
+      "drc": {
+        "categories": {
+          "copper_edge_clearance": 22,
+          "courtyards_overlap": 2,
+          "lib_footprint_issues": 177,
+          "silk_edge_clearance": 63,
+          "silk_over_copper": 1,
+          "silk_overlap": 3,
+          "starved_thermal": 21,
+          "track_dangling": 2
+        },
+        "severity": {
+          "error": 45,
+          "warning": 246
+        },
+        "unconnected": 0
+      },
+      "exports": 0,
+      "extensions": {},
+      "label": "CyberKeeb2040",
+      "native": "fail",
+      "native_s": 4.9735,
+      "origin": "https://raw.githubusercontent.com/zli117/CyberKeeb2040/519856dd8bc7d6d5aef5e1f756823d69aac54325/PCB/MainBoard/MainBoard.kicad_pcb",
+      "placed": 182,
+      "qa": {},
+      "stage": "unsupported",
+      "tasks": {},
+      "wall_ms": 3.411
+    },
+    "M24": {
+      "blockers": [
+        "native_load"
+      ],
+      "exit": 1,
+      "extensions": {},
+      "label": "Nyan keys v09b",
+      "native_s": 170.828,
+      "origin": "https://raw.githubusercontent.com/portlandhodl/nyan-keys-hardware/5a2db5bb63597fcd9e9882b24104364cc11321c0/board_files/nyan_keys_v09b/project.kicad_pcb",
+      "qa": {},
+      "stage": "error",
+      "tasks": {}
+    }
+  },
+  "wall_s": 0.30218
+}

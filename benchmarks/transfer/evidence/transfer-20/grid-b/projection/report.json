@@ -1,0 +1,691 @@
+{
+  "admission": {
+    "indeterminate": 22,
+    "pass": 16
+  },
+  "blocked": {
+    "explicit_calendar_column": 4,
+    "no_eligible_channel": 5,
+    "no_explicit_parquet_units": 1,
+    "unhandled_medium": 4,
+    "unitful_power_column": 7,
+    "unsupported_workbook_object": 1
+  },
+  "classes": 21,
+  "decisions": {
+    "indeterminate": 22,
+    "pass": 16
+  },
+  "files": 38,
+  "format": "texsys.source.collection/1",
+  "projections": 28,
+  "sources": {
+    "dev/esif/HPCDC_Air_Monthly_Mean.csv": {
+      "admission": "indeterminate",
+      "blocker": "explicit_calendar_column",
+      "bytes": 342,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:634aceabde3f337457f80a121ceb22807a4130b082e97d1e83e0ec1cee18a57c",
+      "status": "indeterminate"
+    },
+    "dev/esif/HPCDC_Air_Monthly_STDEV.csv": {
+      "admission": "indeterminate",
+      "blocker": "explicit_calendar_column",
+      "bytes": 338,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:8655697964fbe75df117eb84d4740e1534d72b4150d45e20a740b4cd619cd584",
+      "status": "indeterminate"
+    },
+    "dev/esif/HPCDC_Liquid_Monthly_Mean.csv": {
+      "admission": "indeterminate",
+      "blocker": "explicit_calendar_column",
+      "bytes": 343,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:c934843eb07d2e204c01421d2c9031394d2d5402eb8795483c95ddeb320f0f49",
+      "status": "indeterminate"
+    },
+    "dev/esif/HPCDC_Liquid_Monthly_STDEV.csv": {
+      "admission": "indeterminate",
+      "blocker": "explicit_calendar_column",
+      "bytes": 348,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:a589e6ce4793e7e8a3a12f4ff4246187341684967a0049da7ecb4c08139f1f8a",
+      "status": "indeterminate"
+    },
+    "dev/esif/NREL_HPCDC_201609.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2239462,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sf84d8cf3853ad506aba0921c",
+          "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+          "member": "sha256:34dafce4c1ded4f8b58bc2969eb8fc470e1fbb51513c7ddc2f4728c1762ce429",
+          "seal": "sha256:b03b72c3a48c0ff6e7f504b8070a45e8c5395567e724c9490f67879305a13db0",
+          "stage": "verified",
+          "subject": "D2A346C0221EBCCB58155",
+          "task": "d2a346c0221ebccb58155-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:1500fa86a4889565cb2d66a18a0bca326d37882da18539badcc73d32518cd0bf",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201610.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2375276,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S3efb72e31bc83467e301dd92",
+          "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+          "member": "sha256:22a1d36b68bf0634f710496ea9058109fc18ad5be421c3c024c868c53d3a1844",
+          "seal": "sha256:8614951efa0f69796b77966d3584f46b5f945e0a9f5e06dd1823ff17a8bf1a4f",
+          "stage": "verified",
+          "subject": "DC9DD6F2129C5D5C0680F",
+          "task": "dc9dd6f2129c5d5c0680f-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:d297ff78fbfc8608e573c6775eeacef897d2ab2a80cf69fab494ab05072f8314",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201611.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2251783,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Se691935d9717abbde7a55076",
+          "form": "sha256:3dc7e54451d8502bb00c0e86a920cce1acbf8d04aac61c4f9b51122592c49d8d",
+          "member": "sha256:3aa380c335bad491aa073a8a589a4be1300a9082369a50e17569d0258e7b5b6f",
+          "seal": "sha256:7ea3278a2730898e079716a82d8d9f73cada32f2c4d9d4e0f28f299a16e54e72",
+          "stage": "verified",
+          "subject": "D37FB7F1682F859208E78",
+          "task": "d37fb7f1682f859208e78-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:605dceffb389e36d88ba11840dbd19c37cb1ebe12bb50f3a044c254b3c4b0981",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201612.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2376313,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sa95a398215c84445369e5a5b",
+          "form": "sha256:fb59015d3a959f3d72dcf662346f3fbecc3960233ac02581d910b7d11338caab",
+          "member": "sha256:9b1b8ec7e689fa03699c4d63e4893549ac6a68ffeb2e47761b2a19b979eee1f7",
+          "seal": "sha256:3da924cdf48c180d94396c43f8ec5da692cc35d925d1ec9c65f156808d3344d9",
+          "stage": "verified",
+          "subject": "D3DF05BBAEDC979D925C9",
+          "task": "d3df05bbaedc979d925c9-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:59c848d6a242ab6fe5c3cc6955428ccd8f7566c895587c4b0878d1f1471ad798",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201701.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2017527,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S834ee505213924c7c9ca3bec",
+          "form": "sha256:707c7d7c6b96f82b7bac6bd036fa72a13c47d51812180558996a5e6c0d024b83",
+          "member": "sha256:ef4db526353342c6bac4a4cb09b04847c8bf6b8a77f6b8b650379155d3aaa18a",
+          "seal": "sha256:95af4743ea18faed79d3ba7c20e109b8aa305ef5b49cf005b4a610c77963a781",
+          "stage": "verified",
+          "subject": "DFEEA03F41A260A353303",
+          "task": "dfeea03f41a260a353303-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:ac6c6091fb78049672b46f081949bef12a27ad07256987b7f7424e81a2940e73",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201702.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1541474,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sc18da8581f5b264b5f6e1e98",
+          "form": "sha256:7bf8942ab52450d21da8dcc8fe1f40c679f20ab51ee33150e17e540903c70be4",
+          "member": "sha256:c36e4ba2d66bccae0cb91255f3b5c58a6c268cb4e3845a7dcb69edb38ee640ab",
+          "seal": "sha256:1d9f388abbb70781b708b75b65f86aef4908e1f91b363eeebc708d486c5ee908",
+          "stage": "verified",
+          "subject": "D09FD468476F0AD6A0D50",
+          "task": "d09fd468476f0ad6a0d50-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:de9448847022679a9bf476f9ef405701ecd2743ba1af6c9db339597472370fd5",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201703.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 661754,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S098fbb8d88d6035caae7015b",
+          "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+          "member": "sha256:bfbb24c44d4dc3d2fa8c917399d1e56c29ccf392b4541bf01de7add0345cf336",
+          "seal": "sha256:ae6e13f6273b9ec16a45a606988290bec61c414880018dee3d7816575342ca28",
+          "stage": "verified",
+          "subject": "D78A73980011A210E4F4C",
+          "task": "d78a73980011a210e4f4c-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a63d99575d177eccc5f1270d5fe9adaa212ba585bf78947296a0d9341a153bb4",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201704.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1690955,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S153db8cd6a9609e73ec1984c",
+          "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+          "member": "sha256:6eec09e655cb1ac9598931ea4561f83995463cb75beec7fa0649ac590472c00a",
+          "seal": "sha256:bb84a99ac038dc561679361ec680359809ef2d2680a04e6b0685e79671a5e526",
+          "stage": "verified",
+          "subject": "D1D27561BF63FC961E637",
+          "task": "d1d27561bf63fc961e637-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a962005bd20dc80a8dc5cb4e0fec4c0bb959543f8f5c77afe9d1ecc9ba1608a9",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201705.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2315107,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S6b5a56fcda989c81f50545ce",
+          "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+          "member": "sha256:db717a1b6623ab30c5fabc93837d51456cdbb9332016caddbeeebceb9abf47c4",
+          "seal": "sha256:ed6e3f256cf75b900d1be80bfff32085c25d834e78172f442d5d8c7aeba4baa2",
+          "stage": "verified",
+          "subject": "D7E52AFE7C607AA2905DD",
+          "task": "d7e52afe7c607aa2905dd-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:25921e7588a1e1b3187f4723b57f46d216119a01c0449e182afb78932cfe70d8",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201706.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2139207,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S73f20f5cba315b3e5c6da225",
+          "form": "sha256:ca67b84b9223b47780cbab7cec7e2a3353f579a0da23728f0450c99fce01d0a6",
+          "member": "sha256:d12fc66af5223b7e2d6e1445d5594b092c8886fae65d40e994fcfdfd9c7e3ef1",
+          "seal": "sha256:bcaaaac126b3fc4fc8b36f1d32d45e96d8364bd18a84232b578fca5e3d3fd0c9",
+          "stage": "verified",
+          "subject": "DAF367076FDF0F5595F47",
+          "task": "daf367076fdf0f5595f47-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:132fcd247a5d3521ba124c2b9495ee576cf59e633cae0b915b4d141e31d86d1f",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201707.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2258057,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sdeb319dc2222d5d84b5dbacc",
+          "form": "sha256:fb52814240b17e2b2860baa374853f89e24dfd5cbc7ef8c7452a41f6623dc741",
+          "member": "sha256:7be33a6e2c05deff4b4ccf94291062b50e527e4beaf2126c7d0882e611701bd4",
+          "seal": "sha256:2305d7f8ec000fe4f0ab90a35983b7f79ba2a821d12ee16055467ba22e311f63",
+          "stage": "verified",
+          "subject": "DF99491AB3E8ACE3439FA",
+          "task": "df99491ab3e8ace3439fa-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:9dc1a4a411f88b06dab3672118f4307b70bfc626696f81db749b3fb7c052f9e4",
+      "status": "pass"
+    },
+    "dev/esif/NREL_HPCDC_201708.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 2265168,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Se3e52a227a396fe51ab15128",
+          "form": "sha256:9f145d635928bfde8f94689470f0a7f84b9e4e0dedc09bb53b05998d5b10cd2d",
+          "member": "sha256:915762d0b5b07c27e677993990fafae1bf9b7a6f3a08cae30e3cc9d2f8d21b18",
+          "seal": "sha256:f64f8dac170cdc54715833167ade280b30e21556b39c4a277dfae18c46ed2cd7",
+          "stage": "verified",
+          "subject": "D172E94A1AB7F84A163F1",
+          "task": "d172e94a1ab7f84a163f1-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:637ef7cbddc5925d373793b34ff9f5b5dd99016786dbef7104142b6e6ec5bc7b",
+      "status": "pass"
+    },
+    "dev/frontier/Frontier HPC & Facility Data.xlsx": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 20164974,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S8110ade522fc4659e29f7644",
+          "form": "sha256:b899658747abf4a79582faf66ea87a394b1cbd3e03b69893f2723dddcc5a76be",
+          "member": "sha256:3f03f31a0a9ad2ff8ad2a0cb87f9a400b177f0f529c7d0d82534b3300995158a",
+          "seal": "sha256:7473ae8442c3d964cb132b0584ae297befabdaa21b67e4e9d4d7b85374f9d0a8",
+          "stage": "verified",
+          "subject": "DB5231A7EA3EA082BAFFD",
+          "task": "db5231a7ea3ea082baffd-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:56a48dd66382896890dfc2e4940ec90f894bb85795ee8e85ea2708dda05796bf",
+      "status": "pass"
+    },
+    "reserve/z14163174/DhSubstation_v2.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "no_eligible_channel",
+      "bytes": 9341756,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:9a8e39f0cc0b4e3116fac53b829f2bee2fa1b54d9571da546c7cf5a0048da703",
+      "status": "indeterminate"
+    },
+    "reserve/z14163174/FCData_v2.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "no_eligible_channel",
+      "bytes": 2862185,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:e7d430db98196428e06864c8c3b35eb8a46d081b381d59415bcb87e17217bcc4",
+      "status": "indeterminate"
+    },
+    "reserve/z14163174/MeterData_v2.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "no_eligible_channel",
+      "bytes": 1469441,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:38e54d310458efe87b0ab81d2dca42a7a5715ba6c8b71dfb252f4ef5f021848b",
+      "status": "indeterminate"
+    },
+    "reserve/z14163174/ServerData_v2.xlsx": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 4020310,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S6b903608803e077807d5d21d",
+          "form": "sha256:cf4b5a63e615933f5d0450209ca41601f2ad8234d8d2eca89868ef03b66da26b",
+          "member": "sha256:d4191f0249d78d0caf1606b0f1a37762b5fe0a463bbdd012e49d413b41939e4c",
+          "seal": "sha256:a6f1d837af8c296e606313ee895d04b966209018a65d622558a3645ccd8fe4a4",
+          "stage": "verified",
+          "subject": "DF3311E756E0A43842FD0",
+          "task": "df3311e756e0a43842fd0-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S8999a454aff55580e55ebd34",
+          "form": "sha256:b5f1828a031c52596ee53ef8aea7fe86701f20cdf2f69ac0b33b6919d44c6fc5",
+          "member": "sha256:856dc8e2ace1092c8a888e7ca2ae7a5c7ed8a0f848a346db663600ff65380ef6",
+          "seal": "sha256:57a6d439788f1421d20c29180052b21580ae72cacfd17bc6351699750ceebae6",
+          "stage": "verified",
+          "subject": "DAC709B830AC5B6178077",
+          "task": "dac709b830ac5b6178077-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S470218227fa2d59781abab71",
+          "form": "sha256:b170f109ec211bd5310defb86668c5883e556ad5aad74e390ffb9b54566027ae",
+          "member": "sha256:7ec9cbd895394d761057252d3b8088a4c0486326c617210d13245e24e59d4d7f",
+          "seal": "sha256:70863e4ac3b92d516b27914ce8ff86d2fd9367a9ef82b9e62fb42a17f43181a6",
+          "stage": "verified",
+          "subject": "DD6484DE1FC81EDE55B49",
+          "task": "dd6484de1fc81ede55b49-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S3749b33fcd37af556ed2aece",
+          "form": "sha256:361402b972e3ce63f69f93b18d0db38dd61cb8ec17830d123edd1e31a4c2bf29",
+          "member": "sha256:bbe9874c6f8dbee269158c6140c9de728fdefb1ce6f62575f5cd5bd39c706db5",
+          "seal": "sha256:a40f63e6a70d35dc004bffdadeed2cfe64a76eb1c185aef2b8919acd5859ed66",
+          "stage": "verified",
+          "subject": "D6E993D0732BB2F7BFC9A",
+          "task": "d6e993d0732bb2f7bfc9a-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sf4b0de2867e35504178fa171",
+          "form": "sha256:59d9c83fcb5ed9a72b91f7209da832583fab6da18dea90cb51dbd32fed3c2bcd",
+          "member": "sha256:ed11781091ebb807ae0e0e3ba5e637c26c31e26624e22e56f2ea2ca315696cd2",
+          "seal": "sha256:8d2cf35b84c61ef96ca65ad0c40edd9a9cc2cef49e20f542b0b8744fe96c262a",
+          "stage": "verified",
+          "subject": "D7F598447E593CC9B7FB2",
+          "task": "d7f598447e593cc9b7fb2-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S6deccf66cd0ea6393fa61b41",
+          "form": "sha256:b170f109ec211bd5310defb86668c5883e556ad5aad74e390ffb9b54566027ae",
+          "member": "sha256:619964c884b42c79eb68fdcacc6223d85634f97cd1687cf51b84cbbf00ba711e",
+          "seal": "sha256:8d253ae801685239e36b8605260eedca59b930fb69bcc74d1dd10be2dab502c6",
+          "stage": "verified",
+          "subject": "D443C64772F401405E395",
+          "task": "d443c64772f401405e395-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Se456222b3ff23e95e4b56de8",
+          "form": "sha256:f5ee6843b77e46b021afa14511e9c0b7c97abca061be09abe7e848f30a408f54",
+          "member": "sha256:f1cdf1fc9e1ffc2a03b0a3b9d1442aaad64ef7f8a4ec04e37a5f41ec5a521054",
+          "seal": "sha256:875aec1dc85512fb587c6145d68a3f61959f6e344257b40854ece219299aa744",
+          "stage": "verified",
+          "subject": "D6D881DC4B80324578CFA",
+          "task": "d6d881dc4b80324578cfa-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S8649f39f8ee6f5d22535a12a",
+          "form": "sha256:41562bb5ca9b9023314998be870c89b7c9ce98e89fa054701d25e05682b60192",
+          "member": "sha256:ffd0106e3ea216ff8d8ca0fe35cfedd248dcbe5e88e15584f5471e91862257f7",
+          "seal": "sha256:c1e7406eeac3109c87b8755bd4eb1b1251c11c0d54fa86395c1b115e94510399",
+          "stage": "verified",
+          "subject": "D8A9F9138FA5E3931A2EB",
+          "task": "d8a9f9138fa5e3931a2eb-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S879928d57c8b17e4f50df50d",
+          "form": "sha256:b5f1828a031c52596ee53ef8aea7fe86701f20cdf2f69ac0b33b6919d44c6fc5",
+          "member": "sha256:7691d6084e68e0317185d22fd19a193ecb0778a76c9049321aa90bb2e1d9a928",
+          "seal": "sha256:564d835198cfd3bb5e2da47b031ed8cea245c25ddadc1739aec5d2f6712e1d0f",
+          "stage": "verified",
+          "subject": "D14A239979DBD2F8383C6",
+          "task": "d14a239979dbd2f8383c6-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sa52e744be2ef55d2b98030d4",
+          "form": "sha256:f9feca072452166ad688d2ffbadf1e8b8b038e294486d82c7c72ba3d1d7c31ad",
+          "member": "sha256:64c9543aa2f5f8d8617e31d45916cf5d7127b6658aef03f9f2803d9e24676d96",
+          "seal": "sha256:d18301fce61c9643f6d2dfd173fd6203adfc3e8e7dd9ca5263deee23d1df53c1",
+          "stage": "verified",
+          "subject": "D96F62C1FD66552C29768",
+          "task": "d96f62c1fd66552c29768-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:dd16bd599a795a9e1001fa82a4e077221334ba4d18413c294eed160669bacb09",
+      "status": "pass"
+    },
+    "reserve/z14163174/ThermalData_v2.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "no_eligible_channel",
+      "bytes": 1749672,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:373cac127043a9c1f10103358b2af48e99715ca4b0ac114fd8a893bafab0ce80",
+      "status": "indeterminate"
+    },
+    "reserve/z14163174/WeatherData_v2.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "no_eligible_channel",
+      "bytes": 999628,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:4b94b528c4ed6a784f83d9ef6ca2577fb34dacfcb06e82a24308c7d855fadc9c",
+      "status": "indeterminate"
+    },
+    "reserve/z19398358/3D_model_files.zip": {
+      "admission": "indeterminate",
+      "blocker": "unhandled_medium",
+      "bytes": 6484,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:438f762983215d2b38dff6aa7b24e10754cc4ef6430030aa60c22136fec98204",
+      "status": "indeterminate"
+    },
+    "reserve/z19398358/AAU-layout-file.xlsx": {
+      "admission": "indeterminate",
+      "blocker": "unsupported_workbook_object",
+      "bytes": 24525,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:8aa350e4c31917f7d995a64d9ee61bdb80f1fb27bc69c49952cc126fe1608160",
+      "status": "indeterminate"
+    },
+    "reserve/z19398358/AAU_DC_geometry_with_measurement_points.dwg": {
+      "admission": "indeterminate",
+      "blocker": "unhandled_medium",
+      "bytes": 186698,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:7ee557a0e4c61e6ff8fdfe6d4659d7382222e7bac88b04a83251bfae640020dc",
+      "status": "indeterminate"
+    },
+    "reserve/z19398358/AAU_DC_geometry_with_measurement_points.log": {
+      "admission": "indeterminate",
+      "blocker": "unhandled_medium",
+      "bytes": 24305,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:44a9409c38b7af9c46084f64990d8ebc317a9ff37fdc5022f11b72b851b4767c",
+      "status": "indeterminate"
+    },
+    "reserve/z19398358/AAU_air_speed.csv": {
+      "admission": "indeterminate",
+      "blocker": "unitful_power_column",
+      "bytes": 44118473,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:e305b2b491e9b3d39aafcb8dff7c05c0b4e8849d6661bd00bd6d88d118b2c116",
+      "status": "indeterminate"
+    },
+    "reserve/z19398358/AAU_supplementary_surrounding_temperatures.csv": {
+      "admission": "indeterminate",
+      "blocker": "unitful_power_column",
+      "bytes": 156859,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:a8010675dce89f2dba11615caf76b8a24648a52ac38f7226a461d4c59348f26e",
+      "status": "indeterminate"
+    },
+    "reserve/z19398358/AAU_supplementary_ventilation.csv": {
+      "admission": "indeterminate",
+      "blocker": "unitful_power_column",
+      "bytes": 225183,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:72de6d7ca9d0530030cf42b775bbe812a9ed8e57b0e2eee2dff0f1f7a8869c54",
+      "status": "indeterminate"
+    },
+    "reserve/z19398358/AAU_temperature_and_power_use.csv": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 706160545,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Se267565982a975967998b89a",
+          "form": "sha256:62e763e4deaceca1c5fd49fe2e32d9c95a94454af79a863987918241c53afcdd",
+          "member": "sha256:9ffaa2b4c682bb60cc680d405cb6da8ec75dee902bf5fca878c3fd833cd43d16",
+          "seal": "sha256:a8286b68bddc4fb18038f2e2c956d9e620e5ddc8bfb249c5f1584528df513685",
+          "stage": "verified",
+          "subject": "D7D6EF45B47AC59908560",
+          "task": "d7d6ef45b47ac59908560-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S10298002497c9f75e52129ef",
+          "form": "sha256:96d85c946cdd4aee33021faf13212ffb69bb8fef22483c986c0c89d52009f941",
+          "member": "sha256:f52e250e36e1c92357393cf3f61b39a631ea3cfcdbe1cccde2084216613b2646",
+          "seal": "sha256:34190bea32b1e5ba04a1cbbec894db83553f9e5801788ee87e8c96397821285d",
+          "stage": "verified",
+          "subject": "D72E5800F926319D6F3D5",
+          "task": "d72e5800f926319d6f3d5-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S17733a35372bda50a2719a67",
+          "form": "sha256:6dfabba748cc3f1f02d51de387b41c739ed673e608436747e3a1b39886432b97",
+          "member": "sha256:67ba691e46da263a1f305df8d41cb855818249b6f19d8cfcd87d03906c83b52d",
+          "seal": "sha256:ffbdde138276071207694ea0c8ee8cc65a4800f90f9836a5967504c830d4527e",
+          "stage": "verified",
+          "subject": "D1BFA351DC25CD441AC05",
+          "task": "d1bfa351dc25cd441ac05-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:a90319b9864b69104b993e93cb70f2326cb0d7b1e70f6fc0deb9aef64dd265fe",
+      "status": "pass"
+    },
+    "reserve/z19398358/Measurement_visualization.zip": {
+      "admission": "indeterminate",
+      "blocker": "unhandled_medium",
+      "bytes": 6411933,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:dc6e87c5dfe773881219fb1f1445343f38a1a262a58c74e482f25cc0c17d325b",
+      "status": "indeterminate"
+    },
+    "reserve/z23237930/HEATWISE_OCP_zenodo_package.zip": {
+      "admission": "pass",
+      "blocker": null,
+      "bytes": 1392579,
+      "objects": [
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "S0e2fb404d1170606c429448b",
+          "form": "sha256:387bcb4b5d4f940d940eeeaf52e87b93857db694326fce1ce8cb53f783b1997b",
+          "member": "sha256:83eaaf919097a26675b48ae9274c996ae92dd4cc6543d2c1a5fb584785d884bc",
+          "seal": "sha256:730c66424c2923a707886bfe1b43fca122e526dcac977734a0ca42d8fbdf0f98",
+          "stage": "verified",
+          "subject": "DE5B4CB964E72F020FFE4",
+          "task": "de5b4cb964e72f020ffe4-power"
+        },
+        {
+          "admission": "pass",
+          "blocker": null,
+          "file": "Sdd6cb8697b8fef82a001a6fa",
+          "form": "sha256:0294177789922114dda801fe62b16fe1656df58c236e448e1a2f55b08b191a39",
+          "member": "sha256:604b26cdbc177269fb3e83c54234753076c1d46fe5d89ae858da721a47e46e75",
+          "seal": "sha256:b8ef921125b7a620bc94ed03d090161892c9469f4e35049a8dabb924366870e1",
+          "stage": "verified",
+          "subject": "D91DB670B7C1747A610D5",
+          "task": "d91db670b7c1747a610d5-power"
+        }
+      ],
+      "product_release": false,
+      "raw": "sha256:ceaaadc266a2fa71657fe0c134e87ead8e82143421ddf0c01b6377ebf301eb03",
+      "status": "pass"
+    },
+    "reserve/z24831920/AAU.tar.xz": {
+      "admission": "indeterminate",
+      "blocker": "unitful_power_column",
+      "bytes": 103540,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:237f7bcaac24023a0517bd0b93537406c7f7aad80751b94a073bc1e16c3a4cb5",
+      "status": "indeterminate"
+    },
+    "reserve/z24831920/PSNC.tar.xz": {
+      "admission": "indeterminate",
+      "blocker": "unitful_power_column",
+      "bytes": 2048,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:89effcc1ac01cae19e92f18bdc8d3a7e672851440b11ae6dc7875476e1f97cdf",
+      "status": "indeterminate"
+    },
+    "reserve/z7588815/20-04.tar": {
+      "admission": "indeterminate",
+      "blocker": "no_explicit_parquet_units",
+      "bytes": 210769920,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:55efcfc1091aff7881be6ed2258cbd970d5d4eede819d7c2cac0a8b02309a733",
+      "status": "indeterminate"
+    },
+    "superseded/z22797095/AAU.tar.xz": {
+      "admission": "indeterminate",
+      "blocker": "unitful_power_column",
+      "bytes": 497812,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:4d1b502bbbc8e0e9e9636cf18c48650691c5c8c9c1e86346d21ae0b0140b8af4",
+      "status": "indeterminate"
+    },
+    "superseded/z22797095/PSNC.tar.xz": {
+      "admission": "indeterminate",
+      "blocker": "unitful_power_column",
+      "bytes": 17664,
+      "objects": [],
+      "product_release": false,
+      "raw": "sha256:b5312e943b56cb5e03de3f7bcab7911307524c8049a87a844e6bff14ccd3ad3e",
+      "status": "indeterminate"
+    }
+  },
+  "tasks": 28
+}

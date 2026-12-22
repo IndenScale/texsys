@@ -1,0 +1,22 @@
+Plan two successive equipment installations in three racks A, B and C. Return
+plan in study.form.labels order as six integers, each 0 through 15. The first
+three quantities are the devices installed in each rack in the first stage.
+The last three are the additions to those same racks. Existing devices stay
+in place. Install exactly 15 devices per stage. After losing any single rack,
+at least 8 units must remain after the first stage and 16 after the second.
+
+Each rack is a copy of observed.rack. Each device is a copy of observed.device.
+The bottom of each rack provides a single contiguous mounting range in half-U
+units. Reserve study.terms.top_u at the top. Directly below it, rear equipment
+uses study.terms.rear_u. A through chassis occupies both faces. Only through
+chassis must avoid that second range. A front chassis uses only the front face.
+Stack from the bottom in half-U steps. Use the given integer mass in grams.
+Every rack always carries its tare plus 30000 g of fixed equipment. The total
+including installed devices must respect both limit_g and the position's
+site_limit_g. Assume compatible rail width, mounting depth and adapter geometry.
+No network, structural anchoring or thermal rating is implied.
+
+Minimize the dot product of plan with study.form.tariff. The condition table
+has rows [id, unit, coefficients, fixed terms, minimum, maximum]. Look up named
+numbers in study.parameters. Add the fixed terms to the dot product for that
+row. Bounds are inclusive and "*" leaves that side open.

@@ -15,7 +15,7 @@ build = "build"
 kind = "capability"
 description = "专业无关的系统图投影契约、ELK 布局后端校验与工程图页编译"
 capabilities = ["projection"]
-scope = "将专业拓扑投影、ELK 布局结果与独立维护的图框／标题栏／说明文字组合为自包含 SVG 或 draw.io 草稿；Node.js/Bun 及 React/ELK/esbuild 运行依赖仍需独立安装，排版检查通过不证明工程内容正确、比例尺签章效力或施工交付深度。"
+scope = "将专业拓扑投影、ELK 布局结果与独立维护的图框／标题栏／说明文字组合为自包含 SVG 或 draw.io 草稿；本机需安装 Bun 和项目所锁定的 React、Scheduler 与 ELK，排版检查通过不证明工程内容正确、比例尺签章效力或施工交付深度。"
 include = ["README.md"]
 
 [package.runtime]

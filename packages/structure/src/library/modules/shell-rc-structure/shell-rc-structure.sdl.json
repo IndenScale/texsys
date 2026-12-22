@@ -1,0 +1,20 @@
+{
+  "components": {
+    "ShellRcStructure": {
+      "ports": {
+        "anchor_host": {
+          "direction": "inout",
+          "kind": "concrete-anchor-host",
+          "max_connections": 8
+        },
+        "top_bearing": {
+          "direction": "inout",
+          "kind": "structural-bearing",
+          "max_connections": 4
+        }
+      }
+    }
+  },
+  "root": "ShellRcStructure",
+  "schema_version": 1
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "basis": "GB 50010 / GB 50016 公开工程参数参考",
+  "envelope_m": [2.0, 2.0, 0.25],
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "top_bearing": {
+      "position_m": [1.0, 1.0, 0.25],
+      "normal": [0, 0, 1]
+    },
+    "anchor_host": {
+      "position_m": [1.0, 1.0, 0.215],
+      "normal": [0, 0, 1]
+    }
+  },
+  "properties": {
+    "concrete_grade": "C40",
+    "rebar_grade": "HRB400",
+    "cover_mm": 30.0,
+    "grout_strength_mpa": 60.0
+  },
+  "limitations": "供方案、碰撞、公差链与分层仿真使用；正式施工图与第三方检测报告以项目签核为准。"
+}

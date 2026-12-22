@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ElecPowerCableXlpe",
+  "components": {
+    "ElecPowerCableXlpe": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "end_a": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "end_b": {
+          "direction": "out",
+          "kind": "ac-power",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "GB/T 12706 / IEC 60502 / GB 50217 交联聚乙烯耐火电缆载流量、阻抗与最小弯曲半径",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 8.4,
+            "unit": "kg",
+            "state": "known",
+            "source": "GB/T 12706 / IEC 60502 / GB 50217 交联聚乙烯耐火电缆载流量、阻抗与最小弯曲半径"
+          }
+        }
+      }
+    }
+  }
+}

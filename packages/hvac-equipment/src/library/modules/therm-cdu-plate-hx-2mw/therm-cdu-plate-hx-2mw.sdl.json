@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "root": "ThermCduPlateHx2mw",
+  "components": {
+    "ThermCduPlateHx2mw": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "fws_in": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "fws_out": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "tcs_supply": {
+          "direction": "out",
+          "kind": "liquid-coolant",
+          "max_connections": 1
+        },
+        "tcs_return": {
+          "direction": "in",
+          "kind": "liquid-coolant",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 1150.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "OCP Liquid Cooling CDU 2MW 级板换与双泵冗余参考规格"
+          }
+        }
+      }
+    }
+  }
+}

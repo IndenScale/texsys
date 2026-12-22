@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.036, 0.036, 1.5],
+  "datum_ref": "UPPER-SLAB-SOFFIT",
+  "parts": [
+    {
+      "id": "ThreadedRod",
+      "role": "suspension-rod",
+      "shape": "cylinder",
+      "base_center_m": [0.018, 0.018, 0.0],
+      "radius_m": 0.008,
+      "height_m": 1.5,
+      "axis": "Z",
+      "color": [0.64, 0.67, 0.7]
+    },
+    {
+      "id": "StiffeningSleeve",
+      "role": "buckling-sleeve",
+      "shape": "cylinder",
+      "base_center_m": [0.018, 0.018, 0.1],
+      "radius_m": 0.018,
+      "height_m": 1.3,
+      "axis": "Z",
+      "color": [0.48, 0.52, 0.56]
+    }
+  ],
+  "layers": [
+    {
+      "name": "热镀锌/防屈曲套管包覆",
+      "role": "stiffener-sleeve",
+      "thickness_mm": 10.0,
+      "material": "Galv-Tube-40x2.5",
+      "combustible_class": "A",
+      "density_kg_m3": 7850.0
+    }
+  ],
+  "tolerances": [
+    {
+      "name": "吊杆下料与丝扣调节余量",
+      "nominal_mm": 0.0,
+      "plus_mm": 15.0,
+      "minus_mm": 15.0,
+      "category": "compensation"
+    }
+  ]
+}

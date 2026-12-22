@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.28, 0.22, 0.18],
+  "datum_ref": "DATUM-TAP-RAIL-SLOT",
+  "parts": [
+    {
+      "id": "Tap_Box_Chassis",
+      "role": "enclosure",
+      "shape": "box",
+      "origin_m": [0.0, 0.04, 0.0],
+      "size_m": [0.28, 0.18, 0.18],
+      "color": [0.24, 0.36, 0.56]
+    },
+    {
+      "id": "Quick_Plug_Socket",
+      "role": "quick-coupler",
+      "shape": "cylinder",
+      "base_center_m": [0.14, 0.0, 0.09],
+      "radius_m": 0.04,
+      "height_m": 0.04,
+      "axis": "Y",
+      "color": [0.88, 0.2, 0.2]
+    }
+  ],
+  "layers": [
+    {
+      "name": "EPDM-DustWater-Gasket",
+      "role": "ip54-seal",
+      "thickness_mm": 3.0,
+      "material": "EPDM-Peroxide",
+      "combustible_class": "B1"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "quick-connector-keying-float",
+      "description": "Busway window cutout vs blind-mate pin radial float",
+      "datum_ref": "DATUM-TAP-RAIL-SLOT",
+      "contributors": [
+        {
+          "name": "Cutout-Position",
+          "nominal_mm": 0.0,
+          "plus_mm": 1.0,
+          "minus_mm": 1.0,
+          "category": "fabrication"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Spring-loaded BeCu guide pin",
+        "plus_mm": 2.5,
+        "minus_mm": 2.5
+      }
+    }
+  ]
+}

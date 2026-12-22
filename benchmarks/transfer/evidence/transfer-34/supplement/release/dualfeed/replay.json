@@ -1,0 +1,248 @@
+{
+  "domain": "dualfeed",
+  "format": "texsys.supplement.blind.transfer/1",
+  "plans": "sha256:c9e695ac26993d52cde600303d8c83aefe5bb0237c7ce449bde45679243dd58f",
+  "policy": "sha256:38805f7323fc48cb4bd7cda4b4bd8db1a02e907142eb93da67dc96759ddd5ccc",
+  "stages": {
+    "dev": {
+      "model": "sha256:10267819e6e4e2ca9b6445c10b16bbce62d5950963cc37719cdaaabed30cbda7",
+      "novel_forms": 19,
+      "prior_forms": 12,
+      "release": "sha256:56bbf56de010e8bce932ddbed7be8c92d8b707e64f2c8a773352e5220efe7548",
+      "results": {
+        "optimal": [
+          {
+            "all_classes": {
+              "optimal": 2,
+              "passed": 12,
+              "total": 31
+            },
+            "attempts": 1,
+            "novel": {
+              "optimal": 2,
+              "passed": 12,
+              "total": 31
+            },
+            "records": {
+              "optimal": 4,
+              "passed": 57,
+              "total": 123
+            }
+          },
+          {
+            "all_classes": {
+              "optimal": 4,
+              "passed": 12,
+              "total": 31
+            },
+            "attempts": 2,
+            "novel": {
+              "optimal": 4,
+              "passed": 12,
+              "total": 31
+            },
+            "records": {
+              "optimal": 6,
+              "passed": 57,
+              "total": 123
+            }
+          },
+          {
+            "all_classes": {
+              "optimal": 6,
+              "passed": 12,
+              "total": 31
+            },
+            "attempts": 3,
+            "novel": {
+              "optimal": 6,
+              "passed": 12,
+              "total": 31
+            },
+            "records": {
+              "optimal": 8,
+              "passed": 57,
+              "total": 123
+            }
+          }
+        ],
+        "pass": [
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 28,
+              "total": 31
+            },
+            "attempts": 1,
+            "novel": {
+              "optimal": 0,
+              "passed": 28,
+              "total": 31
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 116,
+              "total": 123
+            }
+          },
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 31,
+              "total": 31
+            },
+            "attempts": 2,
+            "novel": {
+              "optimal": 0,
+              "passed": 31,
+              "total": 31
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 123,
+              "total": 123
+            }
+          },
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 31,
+              "total": 31
+            },
+            "attempts": 3,
+            "novel": {
+              "optimal": 0,
+              "passed": 31,
+              "total": 31
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 123,
+              "total": 123
+            }
+          }
+        ]
+      }
+    },
+    "second": {
+      "model": "sha256:4b9ffee99993d9963061439bc0a20855bae13cc164790c12845f05b57021983a",
+      "novel_forms": 1,
+      "prior_forms": 0,
+      "release": "sha256:229e65919568b3396e3d187ab61af2320cbd1cb807c2c600df248f9d661f7347",
+      "results": {
+        "optimal": [
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 2
+            },
+            "attempts": 1,
+            "novel": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 1
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 2
+            }
+          },
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 2
+            },
+            "attempts": 2,
+            "novel": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 1
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 2
+            }
+          },
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 2
+            },
+            "attempts": 3,
+            "novel": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 1
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 2
+            }
+          }
+        ],
+        "pass": [
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 1,
+              "total": 2
+            },
+            "attempts": 1,
+            "novel": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 1
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 1,
+              "total": 2
+            }
+          },
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 1,
+              "total": 2
+            },
+            "attempts": 2,
+            "novel": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 1
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 1,
+              "total": 2
+            }
+          },
+          {
+            "all_classes": {
+              "optimal": 0,
+              "passed": 1,
+              "total": 2
+            },
+            "attempts": 3,
+            "novel": {
+              "optimal": 0,
+              "passed": 0,
+              "total": 1
+            },
+            "records": {
+              "optimal": 0,
+              "passed": 1,
+              "total": 2
+            }
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "batches": {
+    "declaration-release-harbor-diagnostics": {
+      "certified": false,
+      "dataset": "sha256:d5c4fa885ecbe7523d8b65427399a54108fd7fb6aa1888ea899cffebba2af84b",
+      "images": "sha256:82858ff999ce784de40bad6d2c115b0b3c34ad8eeaa8c1b9b264ce784be041ed",
+      "instances": 17,
+      "root": "declaration/release/harbor/diagnostics"
+    },
+    "declaration-release-harbor-primary": {
+      "certified": false,
+      "dataset": "sha256:027d4f75840a95fb2555d9121036a7de272956a34b9e0832d4ec27fd7d1a578b",
+      "images": "sha256:d62a656a029799075ac7b6619a50936a2fda26f6be6456da342cfcd60f3fae26",
+      "instances": 65,
+      "root": "declaration/release/harbor/primary"
+    },
+    "notice-review-release-retained-primary": {
+      "certified": true,
+      "dataset": "sha256:cfbab5e4727daa46d5b1ef24259667e6cb3b0539f157169ffdad1e048fc4c60d",
+      "images": "sha256:3cea5a5f1f0260e6a54f769f45958c92cc95cd6d6101b0b8482e816552523c1e",
+      "instances": 4,
+      "root": "notice/review/release/retained/primary"
+    }
+  },
+  "engine": {
+    "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+    "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+    "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+    "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+    "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+    "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+    "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+  },
+  "format": "texsys.portfolio.jobs/1",
+  "runner": "sha256:9bfbe59ce8d8ca8d2fe804ea47f6ba9b0cc0408906302e137479008889ddec7d",
+  "selection": "sha256:95504402d8f408d3ccd2c775a8056d409b70087fa1679ea0820aaa18e69bf5a3"
+}

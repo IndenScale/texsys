@@ -1,0 +1,21 @@
+--- sonic_tables.py
++++ sonic_tables.py
+@@ -287,15 +287,14 @@
+   chosen = []
+   for name, p in ports.items():
+     need(p.rate is not None or p.role != "Ext", "missing_rate")
+-    if p.role != "Ext":
+-      continue
+     key = "index/" + str(p.index)
+     find(key)
+-    if bank:
++    if bank and (p.role == "Ext" or any(x in parent for x in p.lanes)):
+       need(all(x in parent for x in p.lanes) and len({parent[x] for x in p.lanes}) == 1, "unknown_parent_lanes")
+       left, right = sorted([find(key), find("parent/" + parent[p.lanes[0]])])
+       components[right] = left
+-    if p.rate < 10000:
++    # An ineligible row may still bridge a panel index to a lane parent.
++    if p.role != "Ext" or p.rate < 10000:
+       continue
+     need(p.rate % 1000 == 0 and p.rate // 1000 in RATES, "speed_domain")
+     chosen.append((name, key, p.rate // 1000))

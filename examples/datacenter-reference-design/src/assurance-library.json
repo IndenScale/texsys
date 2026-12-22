@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "reviewed": "2026-12-14",
+  "jurisdiction": "中国大陆参考场景，建设地未定。逐项核对适用范围、现行版本、地方要求及通用规范优先关系。目录登记不构成条文实现。",
+  "standards_fields": ["number", "name", "discipline", "review_subject", "url"],
+  "standards": [
+    [
+      "GB 50174-2017",
+      "数据中心设计规范",
+      "it",
+      "按设计依据逐项关联条号、假设和计算结果，等级及共用建筑条件待确认",
+      "https://www.yuxi.gov.cn/yxszfxxgk/tzggzjj/20180213/789090.html"
+    ],
+    [
+      "GB 50462-2024",
+      "数据中心基础设施施工及验收标准",
+      "it",
+      "核对施工批次、试验与见证文件，自 2024-09-01 替代 2015 版",
+      "https://www.gsjn.gov.cn/zfxxgk/xzxxgk/jhx/fdzdgknr/zfbz/art/2024/art_16f8579683a645309fc3a918778e4e6a.html"
+    ],
+    [
+      "GB 40879-2021",
+      "数据中心能效限定值及能效等级",
+      "mechanical",
+      "确认适用系统与统计周期，设计点功率比不得用于年度能效定级",
+      "https://std.samr.gov.cn/gb/search/gbDetailed?id=CE1E6A1DD42158F6E05397BE0A0A68DF"
+    ],
+    [
+      "GB 55001-2021",
+      "工程结构通用规范",
+      "structure",
+      "设计工作年限、作用组合、可靠度",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2021/art_17339_761192.html"
+    ],
+    [
+      "GB 55002-2021",
+      "建筑与市政工程抗震通用规范",
+      "structure",
+      "场地地震参数、机电锚固及构造",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2021/art_17339_761174.html"
+    ],
+    [
+      "GB 55006-2021",
+      "钢结构通用规范",
+      "structure",
+      "构件稳定、节点及施工阶段",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2021/art_17339_761191.html"
+    ],
+    [
+      "GB 55008-2021",
+      "混凝土结构通用规范",
+      "structure",
+      "基础配筋、耐久与锚固",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2021/art_17339_762454.html"
+    ],
+    [
+      "GB 55015-2021",
+      "建筑节能与可再生能源利用通用规范",
+      "architecture",
+      "围护热工与建筑能耗边界",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_762460.html"
+    ],
+    [
+      "GB 55020-2021",
+      "建筑给水排水与节水通用规范",
+      "plumbing",
+      "补水防回流、排污、雨水与节水要求",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2021/art_17339_762458.html"
+    ],
+    [
+      "GB 55024-2022",
+      "建筑电气与智能化通用规范",
+      "electrical",
+      "配电保护、接地防雷、智能化系统",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_765632.html"
+    ],
+    [
+      "GB 55032-2022",
+      "建筑与市政工程施工质量控制通用规范",
+      "site",
+      "材料进场、隐蔽工程与检验批",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_767714.html"
+    ],
+    [
+      "GB 55034-2022",
+      "建筑与市政施工现场安全卫生与职业健康通用规范",
+      "site",
+      "起重作业及现场条件",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_768953.html"
+    ],
+    [
+      "GB 55036-2022",
+      "消防设施通用规范",
+      "fire",
+      "灭火设施、报警联动与实测记录",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_767704.html"
+    ],
+    [
+      "GB 55037-2022",
+      "建筑防火通用规范",
+      "fire",
+      "使用性质、耐火防火分隔、贯穿与人员疏散",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2024/art_17339_770016.html"
+    ]
+  ],
+  "watch": [
+    [
+      "数据中心设计标准征求意见稿",
+      "仅跟踪版本，禁止直接用作判据",
+      "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2026/art_b12f3aafa9684705b849d2d1048b8c7e.html"
+    ]
+  ],
+  "events": {
+    "PAR-2023": [
+      "Google Cloud · 巴黎机房冷却水泄漏事件",
+      "https://status.cloud.google.com/incidents/dS9ps52MUnxQfyDGPfkY"
+    ],
+    "LON-2022": [
+      "Google Cloud · 伦敦机房冷却故障",
+      "https://status.cloud.google.com/incidents/XVq5om2XEDSqLtJZUvcH"
+    ],
+    "PDX-2023": [
+      "Cloudflare · 波特兰供电中断复盘",
+      "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/"
+    ]
+  },
+  "practice_fields": ["id", "invariant", "origin", "hazard", "review_action"],
+  "practice": [
+    [
+      "WET-POWER",
+      "INV-SPA-001",
+      "PAR-2023",
+      "水路与配电设备在竖向投影重叠",
+      "核对泄漏路径、排水、围挡、落水范围及相邻电源列。仅做正交投影初筛。"
+    ],
+    [
+      "FWS-HOT",
+      "INV-THM-005",
+      "LON-2022",
+      "切换或冷源恢复过慢使水温越界",
+      "复核有效水量、切换实测及最不利末端温度。"
+    ],
+    [
+      "NO-RECOVERY",
+      "INV-CTL-001",
+      "LON-2022",
+      "冷量恢复后无法消除积热",
+      "验证最不利气象和备用电源下的剩余排热能力。"
+    ],
+    [
+      "UPS-END",
+      "INV-CTL-001",
+      "PDX-2023",
+      "切换超过电池可用时间",
+      "读取实际负载、放电曲线、寿命与独立动力保障时间。"
+    ],
+    [
+      "CCF-START",
+      "INV-CTL-003",
+      "PDX-2023",
+      "两路机组共用启动指令可能引入共因",
+      "逐路隔离启动控制，提供独立黑启动试验记录。"
+    ],
+    [
+      "GEN-NET",
+      "INV-CTL-001",
+      "project",
+      "现场降额和散热器耗功侵蚀备电余量",
+      "复核厂商现场曲线、功率因数与阶跃带载。"
+    ],
+    [
+      "GEN-DUTY",
+      "INV-CTL-001",
+      "project",
+      "按峰值替换机组会忽略负荷类型、平均负载率或年度运行时限",
+      "按对应电压与定额核对负荷谱、带载时长和额定条件，向厂家确认现场曲线。"
+    ],
+    [
+      "GEN-SPILL",
+      "INV-CTL-003",
+      "project",
+      "为提高单列续航而增储，叠加降雨后共用事故池容量不足",
+      "重做围堰与密闭池联合容量校核，补录新增管线、不可抽油量和日用箱，复核隔离与降雨情景。"
+    ],
+    [
+      "LIFT",
+      "INV-STR-001",
+      "project",
+      "索具及运输附加质量使吊重超限",
+      "核定工作半径、支腿、地基、风速、试吊及批次记录。"
+    ],
+    [
+      "OPTICS",
+      "INV-CTL-003",
+      "project",
+      "同速率光模块更换后预算不足",
+      "复查单通道光功率、端接损耗和预留。"
+    ],
+    [
+      "ENVELOPE",
+      "INV-SPA-003",
+      "project",
+      "按额定冷量换型后原设备位容纳不下",
+      "取对应机型安装图与检修包络再复核。"
+    ],
+    [
+      "PDK-FIT",
+      "INV-SPA-003",
+      "project",
+      "项目外形和引用基准族尺寸不符，照搬子件可能越界",
+      "逐轴核对项目族和引用件。确认引用属于性能参考还是实际配置，取得总装图再做净距及端口复算。"
+    ],
+    [
+      "UPRIGHT",
+      "INV-SPA-003",
+      "project",
+      "整体安装后才发现设备无法直立通过任一登记舱门",
+      "复查可拆装边界、厂家允许姿态、运载小车及全程扫掠体。门洞余量为负仅排除整机直立通行，设备更换方案仍待核。"
+    ],
+    [
+      "QD-FLOW",
+      "INV-THM-002",
+      "project",
+      "歧管支路未全部启用或快接缩径，实际压损高于等效值",
+      "查清每柜实际供回接头、并联数、流量偏差、介质和连接标准。按最不利支路与实测曲线重算泵扬程。"
+    ],
+    [
+      "VALVE",
+      "INV-THM-002",
+      "project",
+      "等公称口径替换后局部压损取值偏低",
+      "比较固定流量下阀门 Kvs 与原局阻模型，须重新平衡整网。"
+    ],
+    [
+      "SEQUENCE",
+      "INV-CTL-005",
+      "project",
+      "跳过停检或关键工序超过计划工期",
+      "核对前置关系、调平关键路径和责任人记录。"
+    ]
+  ]
+}

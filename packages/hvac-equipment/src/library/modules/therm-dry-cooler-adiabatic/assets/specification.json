@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "vendor": "TexSys-Thermal-PDK",
+  "model_number": "DC-ADB-2500KW-PG25",
+  "basis": "Eurovent / ASHRAE 绝热干冷器干/湿模式排热与节水曲线规格",
+  "envelope_m": [6.4, 2.3, 2.6],
+  "mass_kg": 4200.0,
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "fws_in": {
+      "position_m": [0.0, 0.6, 0.8],
+      "normal": [-1, 0, 0],
+      "spec": "DN150 Flange"
+    },
+    "fws_out": {
+      "position_m": [0.0, 1.7, 0.8],
+      "normal": [-1, 0, 0],
+      "spec": "DN150 Flange"
+    },
+    "makeup_water": {
+      "position_m": [0.0, 1.15, 0.4],
+      "normal": [-1, 0, 0],
+      "spec": "DN25 Adiabatic spray"
+    }
+  },
+  "properties": {
+    "category": "dry-cooler",
+    "wetted_material": "C12200-Copper",
+    "rated_kw": 2500.0
+  },
+  "limitations": "经热工/水力标准曲线核定（calibrated-reference）；施工图阶段须复核现场气候与介质边界。"
+}

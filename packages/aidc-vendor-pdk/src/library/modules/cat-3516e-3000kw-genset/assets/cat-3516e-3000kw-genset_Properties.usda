@@ -1,0 +1,27 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Power-Generator"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Caterpillar"
+    custom string aif:core:modelNumber = "3516E-3000KW"
+    custom float3 aif:core:overallGeometryDimensions = (12192, 2438, 3950)
+    custom float aif:core:weight = 36800
+    custom int aif:spec:ancillaryCount = 3
+    custom string aif:spec:combustibleClass = "A-Enclosure"
+    custom string aif:spec:engine = "3516E V16"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2
+    custom float aif:spec:frequencyHz = 60
+    custom string aif:spec:libertyModel = "cat-3516e-3000kw-60hz"
+    custom float aif:spec:voltageKv = 13.8
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:1da0749324492343fc8c6795e616122a1abb88b2e0b5035cbdb886980ecf7db2"
+}
+

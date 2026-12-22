@@ -1,0 +1,270 @@
+{
+  "account": {
+    "direct": {
+      "after_protocol": 0,
+      "calls": 12,
+      "failed_cycles": 2,
+      "failed_encoding": 4,
+      "improved": 0,
+      "judged": 6,
+      "no_design": 0,
+      "optimal": 0,
+      "passed": 0,
+      "protocol": 6,
+      "repeated": 2,
+      "tasks": 4,
+      "truncated": 2,
+      "weak_pass": 0
+    },
+    "program": {
+      "after_protocol": 0,
+      "calls": 12,
+      "failed_cycles": 3,
+      "failed_encoding": 1,
+      "failed_scope": 2,
+      "improved": 0,
+      "judged": 6,
+      "no_design": 0,
+      "optimal": 0,
+      "passed": 0,
+      "protocol": 6,
+      "repeated": 0,
+      "syntax": 6,
+      "tasks": 4,
+      "truncated": 2,
+      "weak_pass": 0
+    }
+  },
+  "details": {
+    "d2c8b394ba60db8c86e11-index": {
+      "form": "sha256:4b751a3b3c2939da434e746e2db0929aa928e9bb531ffc8857f7f124b4f03fc8",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:1b2e9e264c22b02281efd2ab89bec8c70772483d34bd906bc19c0c2dd37245cb",
+            "decision": "sha256:b3a66629489169029054f6cd92dcf370492facbf0b89d68e6875ba3d7ad5b05f",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "encoding"
+            ]
+          },
+          {
+            "candidate": "sha256:1b2e9e264c22b02281efd2ab89bec8c70772483d34bd906bc19c0c2dd37245cb",
+            "decision": "sha256:b3a66629489169029054f6cd92dcf370492facbf0b89d68e6875ba3d7ad5b05f",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "encoding"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:f5c0aaeef74a9af0f443e16ee1ae75f45237aa6910b8bad4adc873ab172fd5eb",
+            "decision": "sha256:f2ecef2acdda24074b7a005961095de90525e4e2027f1157e158685cfce04b55",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "scope"
+            ]
+          }
+        ]
+      }
+    },
+    "d4441021d149e33f06770-index": {
+      "form": "sha256:5dbefaeea02997305bf58a04d0118879d92229ff71c1f8326e70686b544eaf29",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:0883cca3463ae77d213d4f09a27b6c3a534d3f4aaeb0b679ba8d12bf03a24127",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "cycles"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:0883cca3463ae77d213d4f09a27b6c3a534d3f4aaeb0b679ba8d12bf03a24127",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "cycles"
+            ]
+          },
+          {
+            "candidate": "sha256:7afdc10927ba4e93949d603f9af3f5be233c2f2c3351f43d9140e224a91d0df6",
+            "decision": "sha256:ee3872029e34d5a797de3d244632bc5209603fc338d1348c02dbc0a056fe7e3c",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "encoding"
+            ]
+          }
+        ]
+      }
+    },
+    "d57b7309a14e4979c7f8d-index": {
+      "form": "sha256:c2851e021f92b8ab779c0a334bac99c02e76368ee4c63bfeacc2294f205096ef",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:2e317566d9f0079a9e379a8c6904b51f75c222017160d5b05fb83892f78cf917",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "cycles"
+            ]
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:2e317566d9f0079a9e379a8c6904b51f75c222017160d5b05fb83892f78cf917",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "cycles"
+            ]
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d60b34840161007bf7dbf-index": {
+      "form": "sha256:af415226420dbe33b6bd6cbdeb324702659c14baf611a7060809160ae2dae4df",
+      "roles": {
+        "direct": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:fcb4f7afa09c2786e7dcff50966e368f8e67876d5487832362a6e434556a10d4",
+            "decision": "sha256:3da912f44665ea23bfe2c774735a3e4441c6f3b27bcb80062e8bd7ee94718649",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "encoding"
+            ]
+          },
+          {
+            "candidate": "sha256:fcb4f7afa09c2786e7dcff50966e368f8e67876d5487832362a6e434556a10d4",
+            "decision": "sha256:3da912f44665ea23bfe2c774735a3e4441c6f3b27bcb80062e8bd7ee94718649",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "encoding"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:d2d1f4fb3fa1fad9dd4c89a50143233963db61e01b0c5fb04b7835a08660b93e",
+            "decision": "sha256:070957db7e100efd465df0e4a2877cb8d773d4c858c8add9d25caea7a4d77968",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "cycles"
+            ]
+          },
+          {
+            "candidate": "sha256:3cde158c7f58af1db07b21581d8d3380b236cb08dc26f2cc0b7b5c45fe3dcd80",
+            "decision": "sha256:b582606c764038c02153d36976b84fabcaba4d4fead77b4a544e58eac3cd580c",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "scope"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "format": "texsys.responses/1",
+  "input": "sha256:47b5b6128056954c07a7e123390dda466f593b699df6f6b12137550f0f2910ff",
+  "methods": {
+    "benchmarks/transfer/response_audit.py": "sha256:4e9849496bf1faf0715e4ca4b154d232e5722dac6896a648fb99afd81ef3a99d",
+    "benchmarks/transfer/verified_runs.py": "sha256:98a2f8ffdbf24838ec6f31b1b6912d66d8e012c6be9865ab5a5abb6ffe5be4d2",
+    "tools/environment_factory/annual/service_study.py": "sha256:588b3d750a0158d0dd9a545e4afda469e21e9e739fae5b105d8f52f00bf70e1a",
+    "tools/environment_factory/crossviews/fixture_faults.py": "sha256:0b1e8ae3fe8a40ed7622a62deb63b4ebd2eed2345a5a38c9da33edb58b8fe474",
+    "tools/environment_factory/finite/choices.py": "sha256:e98662b08696408332bc77cbbf3cf58372452b2ebc10eb064402bd5a8637f2be"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema": "texsys-mdr/1",
+  "scope": "aidc-density-unit / S2-Hall",
+  "revision": "dc05-r1",
+  "purpose": "180 kW 双柜在指定稳态及隔离挑战中的供电与供液复核",
+  "milestones": ["方案复核", "采购", "现场联调", "移交"],
+  "milestone": "方案复核",
+  "phase": "单元研究",
+  "state": "as-designed",
+  "contract": "DC05 双柜替代研究",
+  "authority": "研究假设，未获项目授权。挑战反例须交责任人判定是否属于保障事件。",
+  "items": [
+    {
+      "id": "OPR",
+      "volume": 1,
+      "title": "供电边界、柜负荷及保障事件签认",
+      "owner": "业主",
+      "recipient": "设计总工",
+      "sources": ["external:UTILITY", "external:OPR"]
+    },
+    {
+      "id": "SOURCE",
+      "volume": 4,
+      "title": "厂家版本与字段定位核对",
+      "owner": "设备",
+      "recipient": "各专业",
+      "sources": ["catalog", "pdf"]
+    },
+    {
+      "id": "LOADS",
+      "volume": 2,
+      "title": "两柜需求与分热账",
+      "owner": "规划",
+      "recipient": "电气及暖通",
+      "sources": ["loads", "parent"]
+    },
+    {
+      "id": "LAYOUT",
+      "volume": 3,
+      "title": "机位、管线和移出路径试配",
+      "owner": "综合设计",
+      "recipient": "安装",
+      "sources": ["plan", "positions"]
+    },
+    {
+      "id": "MTO",
+      "volume": 4,
+      "title": "净管、设备和附件试配量",
+      "owner": "设备",
+      "recipient": "采购",
+      "sources": ["materials", "dimensions"],
+      "depends": ["LAYOUT"]
+    },
+    {
+      "id": "POWER",
+      "volume": 5,
+      "title": "单列供电负荷试算",
+      "owner": "电气",
+      "recipient": "设计总工",
+      "sources": ["power", "feeds"],
+      "depends": ["LOADS", "SOURCE"]
+    },
+    {
+      "id": "HEAD",
+      "volume": 5,
+      "title": "双泵压差与末端配流试算",
+      "owner": "暖通",
+      "recipient": "设计总工",
+      "sources": ["hydraulic", "diameter"],
+      "depends": ["LOADS", "SOURCE"]
+    },
+    {
+      "id": "HEAT",
+      "volume": 5,
+      "title": "定负荷下的排热需求",
+      "owner": "暖通",
+      "recipient": "选型",
+      "sources": ["heat"],
+      "depends": ["POWER"]
+    },
+    {
+      "id": "WEIGHT",
+      "volume": 5,
+      "title": "底面均布与主管支点试算",
+      "owner": "结构",
+      "recipient": "综合设计",
+      "sources": ["floor", "hangers"],
+      "depends": ["SOURCE"]
+    },
+    {
+      "id": "IFC",
+      "volume": 8,
+      "title": "设备与二次侧连接回读",
+      "owner": "综合设计",
+      "recipient": "校审",
+      "sources": ["bim", "exchange"],
+      "depends": ["LAYOUT", "MTO"]
+    },
+    {
+      "id": "IO",
+      "volume": 7,
+      "title": "监测点需求",
+      "owner": "自控",
+      "recipient": "调试",
+      "sources": ["points"],
+      "depends": ["IFC"]
+    },
+    {
+      "id": "SPLIT",
+      "volume": 9,
+      "title": "偏流与回路隔离时的持续满载挑战",
+      "owner": "可靠性",
+      "recipient": "设计总工",
+      "sources": ["stress"],
+      "depends": ["HEAD"]
+    },
+    {
+      "id": "REPORT",
+      "volume": 5,
+      "title": "条件计算书及试算限制",
+      "owner": "设计总工",
+      "recipient": "校审",
+      "sources": ["book"],
+      "depends": ["HEAD", "HEAT", "WEIGHT", "IFC"]
+    },
+    {
+      "id": "VIRTUAL",
+      "volume": 6,
+      "title": "失电、备用及控制联算",
+      "owner": "自控及仿真",
+      "recipient": "调试",
+      "sources": ["external:CONTROL", "external:CDU", "external:CHIP"],
+      "depends": ["REPORT", "IO"]
+    },
+    {
+      "id": "CAPACITY",
+      "volume": 2,
+      "title": "认可高密度双柜可交付容量",
+      "owner": "设计总工",
+      "recipient": "业主",
+      "sources": [
+        "external:SUPPLY",
+        "external:PAIR",
+        "external:SITE",
+        "external:LOAD",
+        "external:SITE-SIGN"
+      ],
+      "depends": ["OPR", "REPORT", "SPLIT", "VIRTUAL"]
+    },
+    {
+      "id": "COST",
+      "volume": 10,
+      "title": "工程量计价及施工计划",
+      "owner": "造价及施工",
+      "recipient": "业主",
+      "sources": ["external:COST"],
+      "depends": ["MTO", "CAPACITY"],
+      "due": "采购"
+    },
+    {
+      "id": "IST",
+      "volume": 11,
+      "title": "现场联动实测与见证",
+      "owner": "调试",
+      "recipient": "业主",
+      "sources": ["external:IST"],
+      "depends": ["CAPACITY", "IO"],
+      "due": "现场联调"
+    },
+    {
+      "id": "HANDOVER",
+      "volume": 12,
+      "title": "实装资产与剩余容量",
+      "owner": "运营",
+      "recipient": "业主",
+      "sources": ["external:OBS"],
+      "depends": ["IST"],
+      "due": "移交"
+    }
+  ]
+}

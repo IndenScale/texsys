@@ -1,0 +1,25 @@
+{
+  "components": {
+    "ShellSteelFrame": {
+      "ports": {
+        "base_bearing": {
+          "direction": "inout",
+          "kind": "structural-bearing",
+          "max_connections": 4
+        },
+        "hanger_anchor": {
+          "direction": "inout",
+          "kind": "hanger-anchor",
+          "max_connections": 8
+        },
+        "top_bearing": {
+          "direction": "inout",
+          "kind": "structural-bearing",
+          "max_connections": 4
+        }
+      }
+    }
+  },
+  "root": "ShellSteelFrame",
+  "schema_version": 1
+}

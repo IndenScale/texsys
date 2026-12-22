@@ -280,6 +280,7 @@ def _check_branch_couplers(
     fam = str(mf.get("coupler_family", "")).lower()
     if fam not in COUPLER_LIMITS:
       _add_unresolved(unresolved, "unknown-coupler-family", mid, f"{mid}: unknown coupler_family {fam!r}.")
+      unresolved[-1]["rule"] = "FRC-COUPLER-BRANCH-001"
       continue
     if mf.get("mate_qualified") is not True:
       _add_unresolved(unresolved, "unqualified-coupler-mate", mid, f"{mid}: coupler mating pair not qualified (mate_qualified != true).")
@@ -351,11 +352,17 @@ def _check_branch_couplers(
         cap_enforced=cap_to_limit,
       )
 
+    if "available_lpm" in mf:
+      available_kw = mf["available_lpm"] * rho_kg_l * cp_kj * dt_k / 60
+      capped_kw = round(min(capped_kw, available_kw), 4)
+      deficit_kw = round(q_liq_kw - capped_kw, 4)
     rep = {
       "coupler_family": fam,
       "active_branches": n_active,
       "total_branches": n_total,
       "required_total_flow_lpm": round(total_flow_lpm_exact, 4),
+      "branch_flow_basis": "required-at-design-delta-t",
+      "required_branch_flow_lpm": branch_flow_lpm,
       "branch_flow_lpm": branch_flow_lpm,
       "rated_flow_lpm": rated_flow,
       "max_branch_flow_lpm": max_flow,

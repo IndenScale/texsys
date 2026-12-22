@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "elec-busbar-lap-joint-l0-capacity-loss",
+      "assumptions": [
+        "Rated electrical capacity, loss curve & heat-rejection split at ambient reference.",
+        "Mass and footprint conservation bound to specification.json envelope."
+      ],
+      "validity_bounds": {
+        "thermal_derating": true,
+        "loss_coupling": true
+      },
+      "error_bound_pct": 5.0,
+      "metrics": {
+        "envelope_m": [0.36, 0.16, 0.12],
+        "mass_kg": 7.6,
+        "voltage_kv": 0.4,
+        "rated_a": 3200.0,
+        "contact_resistance_uohm": 4.2,
+        "bolt_torque_nm": 85.0
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "elec-busbar-lap-joint-l1-pandapower-sc-ampacity",
+      "assumptions": [
+        "Balanced AC/DC load flow, IEC 60909 short-circuit duty & IEC 60364/GB 50217 derating.",
+        "Enforces minimum electrical clearances, IP enclosure & cable bend radius."
+      ],
+      "validity_bounds": {
+        "short_circuit_and_ampacity": true,
+        "envelope_m": [0.36, 0.16, 0.12]
+      },
+      "error_bound_pct": 2.5
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "elec-busbar-lap-joint-l2-tcc-arc-pulse",
+      "assumptions": [
+        "Time-current selective coordination, IEEE 1584 / DC arc incident energy & GPU step pulse droop.",
+        "Electro-thermal loss rejection feeds HVAC cooling budget."
+      ],
+      "validity_bounds": {
+        "tcc_and_arc_flash": true,
+        "tolerance_verified": true
+      },
+      "error_bound_pct": 3.5
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "elec-busbar-lap-joint-l3-em-thermal-fem-handoff",
+      "assumptions": [
+        "Requires external 3D EM-thermal-structural FEM (eddy/skin current, arc plasma & Lorentz force).",
+        "Unexecuted external solver strictly reports status='indeterminate'."
+      ],
+      "validity_bounds": {
+        "solver_executed": false,
+        "handoff_ready": true
+      },
+      "error_bound_pct": null,
+      "reason": "external-em-fem-solver-not-executed",
+      "constitutive_params": {
+        "solver": "external-em-thermal-fem",
+        "skin_effect": true
+      }
+    }
+  },
+  "electrical": {
+    "voltage_kv": 0.4,
+    "rated_a": 3200.0,
+    "contact_resistance_uohm": 4.2,
+    "bolt_torque_nm": 85.0
+  },
+  "ancillaries": [
+    {
+      "name": "M12-10.9S-Belleville-Set",
+      "role": "fastener",
+      "material": "Alloy-Steel-ZnNi",
+      "physical_params": {
+        "torque_nm": 85.0,
+        "count": 4
+      }
+    },
+    {
+      "name": "Contact-Joint-Compound",
+      "role": "filler-paste",
+      "material": "Zn-Ag-Grease",
+      "physical_params": {
+        "contact_uohm": 4.2
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 2.0,
+    "combustible_class": "A-Metallic-Joint",
+    "standard": "IEC 61439-1"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "root": "ThermCrahAirHandler",
+  "components": {
+    "ThermCrahAirHandler": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "chw_in": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "chw_out": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "air_supply": {
+          "direction": "out",
+          "kind": "air",
+          "max_connections": 1
+        },
+        "air_return": {
+          "direction": "in",
+          "kind": "air",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 1320.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格"
+          }
+        }
+      }
+    }
+  }
+}

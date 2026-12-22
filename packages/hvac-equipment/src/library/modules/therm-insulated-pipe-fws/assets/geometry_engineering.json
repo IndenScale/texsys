@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [6.0, 0.24, 0.24],
+  "datum_ref": "DATUM-PIPE-CENTERLINE",
+  "parts": [
+    {
+      "id": "Insulated_SS304_Pipe_Segment",
+      "role": "piping",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [6.0, 0.24, 0.24],
+      "color": [0.78, 0.8, 0.84]
+    }
+  ],
+  "layers": [
+    {
+      "name": "ClosedCell-NBR-VaporBarrier",
+      "role": "anti-condensation",
+      "thickness_mm": 32.0,
+      "material": "Armaflex-NBR",
+      "combustible_class": "B1"
+    },
+    {
+      "name": "Aluminum-Jacketing",
+      "role": "mechanical-shield",
+      "thickness_mm": 0.5,
+      "material": "Al-3003",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "pipe-hanger-thermal-expansion",
+      "description": "Pipe thermal contraction vs sliding saddle travel",
+      "datum_ref": "DATUM-PIPE-CENTERLINE",
+      "contributors": [
+        {
+          "name": "Thermal-DeltaL",
+          "nominal_mm": 5.0,
+          "plus_mm": 2.5,
+          "minus_mm": 2.5,
+          "category": "thermal"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Grooved flexible coupling + PTFE slide",
+        "plus_mm": 8.0,
+        "minus_mm": 8.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 14.0
+    }
+  ]
+}

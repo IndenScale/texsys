@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.095, 0.032, 0.032],
+  "datum_ref": "DATUM-UQD-MATING-FACE",
+  "parts": [
+    {
+      "id": "SS316L_Valve_Body",
+      "role": "valve-coupler",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.095, 0.032, 0.032],
+      "color": [0.76, 0.78, 0.82]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Peroxide-Cured-EPDM-ORing",
+      "role": "elastomer-seal",
+      "thickness_mm": 2.62,
+      "material": "EPDM-70ShoreA",
+      "combustible_class": "V0"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "uqd-blindmate-radial-float",
+      "description": "Blind-mate rack rail misalignment vs BMQC radial float",
+      "datum_ref": "DATUM-UQD-MATING-FACE",
+      "contributors": [
+        {
+          "name": "Slide-Rail-Play",
+          "nominal_mm": 1.5,
+          "plus_mm": 0.8,
+          "minus_mm": 0.8,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "BMQC floating mount (+/-2.0mm)",
+        "plus_mm": 2.0,
+        "minus_mm": 2.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 4.0
+    }
+  ]
+}

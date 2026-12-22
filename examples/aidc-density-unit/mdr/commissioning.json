@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "authority": "独立冻结的研究假设，非 OPR 或厂家限值。禁止转换成现场作业指令或实测记录。",
+  "id": "S2-E10-R2",
+  "state": "as-designed",
+  "start_s": -5,
+  "end_s": 480,
+  "scan_s": 1,
+  "racks": ["SU1-RK01", "SU1-RK02"],
+  "lanes": ["L1", "L2"],
+  "cdus": ["XDU-01", "XDU-02"],
+  "rack_kw": 180,
+  "phase": "双柜单元",
+  "maximum_supply_c": 38,
+  "recovered_supply_c": 34,
+  "recovered_hold_s": 30,
+  "sensor_error_k": 0.15,
+  "flow_fraction_min": 0.9,
+  "stroke_limit_s": 8,
+  "backup_limit_s": 15,
+  "minimum_restart_s": 180,
+  "primary_thermal_limit_c": 50,
+  "method": "按 1 秒通信网格审查供液、流量、电源连续性、响应和恢复。温度复算差为离散误差指示。超出温度模型适用域立即停止热积分。 480 秒之后仅延长观测至第 1500 秒，保留原窗口判定。",
+  "scenarios": [
+    {
+      "id": "transfer",
+      "title": "单列 A 与 1 号 CDU 失电恢复",
+      "type": "transfer"
+    },
+    {
+      "id": "maintenance",
+      "title": "A 列及 1 号 CDU 隔离，B 列独立承担",
+      "type": "transfer",
+      "rail": "B",
+      "active": "XDU-02"
+    },
+    {
+      "id": "cross-a",
+      "title": "A 列配 2 号 CDU",
+      "type": "transfer",
+      "active": "XDU-02"
+    },
+    {
+      "id": "cross-b",
+      "title": "B 列配 1 号 CDU",
+      "type": "transfer",
+      "rail": "B"
+    },
+    {
+      "id": "warm-start",
+      "title": "停机后带温重启",
+      "type": "cycle",
+      "request_s": 10,
+      "load_s": 15
+    },
+    {
+      "id": "depleted",
+      "title": "可用蓄冷量不足",
+      "type": "transfer",
+      "store_kwh": 16
+    },
+    {
+      "id": "delayed",
+      "title": "外部电源准时，冷源重启延迟",
+      "type": "transfer",
+      "restart_s": 255
+    },
+    {
+      "id": "bias",
+      "title": "冷源延迟且在用 CDU 供液测温负漂移",
+      "type": "transfer",
+      "restart_s": 255,
+      "bias_k": -12,
+      "drift_start_s": 100,
+      "drift_duration_s": 60
+    },
+    {
+      "id": "stale",
+      "title": "机柜温度测点失联",
+      "type": "transfer",
+      "stale_tt": "supply/SU1-RK01/L1/drop/TT",
+      "window_s": [50, 85]
+    },
+    {
+      "id": "valve",
+      "title": "放冷阀指令有效，开度受阻",
+      "type": "transfer",
+      "max_open": 0.55
+    },
+    {
+      "id": "proof",
+      "title": "循环证明丢失后复位",
+      "type": "transfer",
+      "stale_ft": true,
+      "window_s": [36, 41],
+      "reset_s": 207
+    },
+    {
+      "id": "common",
+      "title": "共用控制电源中断使两台二次泵同时不可用",
+      "type": "transfer",
+      "common": true,
+      "window_s": [0, 6],
+      "reset_s": 8
+    },
+    {
+      "id": "ups",
+      "title": "短时供电储量不足",
+      "type": "transfer",
+      "ups_kwh": 0.9,
+      "reset_s": 16
+    },
+    {
+      "id": "lane",
+      "title": "单柜一组供回被隔离",
+      "type": "steady",
+      "closed_lane": "SU1-RK02/L1",
+      "window_s": [25, 30]
+    },
+    {
+      "id": "locked",
+      "title": "阀位反馈到位，蓄冷回路无实际流量",
+      "type": "transfer",
+      "no_discharge": true
+    },
+    {
+      "id": "late",
+      "title": "备用合格后 305 秒才具备冷源启动条件",
+      "type": "transfer",
+      "restart_s": 305
+    },
+    {
+      "id": "hidden",
+      "title": "同一长延迟叠加在用 CDU 供液测温负漂移",
+      "type": "transfer",
+      "restart_s": 305,
+      "bias_k": -4,
+      "drift_start_s": 100,
+      "drift_duration_s": 60
+    },
+    {
+      "id": "near",
+      "title": "延迟 285 秒，温度接近误差带",
+      "type": "transfer",
+      "restart_s": 285
+    },
+    {
+      "id": "stale-ready",
+      "title": "恢复后冷源就绪反馈失去质量码",
+      "type": "transfer",
+      "stale_ready": true,
+      "window_s": [240, 245],
+      "reset_s": 245
+    },
+    {
+      "id": "retrip",
+      "title": "恢复后冷源再次跳停",
+      "type": "transfer",
+      "retrip": true,
+      "window_s": [240, 420]
+    },
+    {
+      "id": "sag",
+      "title": "恢复后冷源短时降至六成出力",
+      "type": "transfer",
+      "capacity_factor": 0.6,
+      "window_s": [240, 255]
+    }
+  ],
+  "extension_end_s": 1500
+}

@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Shell-Structure"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Structure-PDK"
+    custom string aif:core:modelNumber = "shell-steel-frame"
+    custom float3 aif:core:overallGeometryDimensions = (6000, 400, 4500)
+    custom float aif:core:weight = 1420
+    custom int aif:spec:ancillaryCount = 3
+    custom string aif:spec:combustibleClass = "A"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2.5
+    custom string aif:spec:ifcClass = "IfcBeam"
+    custom string aif:spec:libertyModel = "q355b-iso834-fire-protection"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:c9377accd3196ff90e72bc5818958cc35c3fc296e9168f5c4ee5861f8e5de543"
+}
+

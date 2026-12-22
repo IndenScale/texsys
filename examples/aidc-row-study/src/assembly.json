@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "scope": "T04 参考选型试配。除原设计中的机柜、CDU、管段及电网外，其余为候选，未确认为现场安装设备。",
+  "cdu_placement_id": "XDU-01",
+  "ac_trial": {
+    "series_busbar_modules": 2,
+    "basis": "单列 AC 备选试配。用族表额定电压及功率因数 1 核算两柜与 CDU 双泵上限功率，电阻用每节进出口直线距离给出下界。一次泵、控制、风机、接触损耗与 DC 至 AC 转换未获确认，不能用于馈线或冗余接受。"
+  },
+  "families": {
+    "alternative": "@aidc-vendor-pdk/nvidia-vera-rubin-nvl72-rack",
+    "transformer": "@aidc-vendor-pdk/schneider-trihal-2500kva-transformer",
+    "breaker": "@electrical/elec-breaker-acb-mccb",
+    "ups": "@aidc-vendor-pdk/schneider-galaxy-vl-500kw-ups",
+    "ac_busbar": "@electrical/elec-shaped-copper-busbar",
+    "shelf": "@ocp-pdk/orv3-power-shelf-33kw",
+    "coupler": "@ocp-pdk/orv3-bmqc-blind-mate-coupler",
+    "manifold": "@ocp-pdk/orv3-rack-manifold-bmqc",
+    "coldplate": "@hvac-equipment/therm-microchannel-coldplate",
+    "hose": "@hvac-equipment/therm-epdm-hose-tcs",
+    "filter": "@hvac-equipment/therm-micron-filter-25um",
+    "primary": "@hvac-equipment/therm-insulated-pipe-fws",
+    "pump": "@aidc-vendor-pdk/grundfos-nk150-250-pump",
+    "rejector": "@hvac-equipment/therm-dry-cooler-adiabatic",
+    "hanger": "@structure/shell-mep-hanger",
+    "rod": "@structure/shell-suspension-rod",
+    "anchor": "@structure/shell-concrete-anchor",
+    "host": "@structure/shell-rc-structure"
+  },
+  "trial_connections": {
+    "ac": [
+      ["transformer.lv_out", "breaker.line_in"],
+      ["breaker.load_out", "ups.ac_main_in"],
+      ["ups.ac_critical_out", "ac_busbar.line_in"],
+      ["ac_busbar.line_out", "rack.power_a"]
+    ],
+    "pump_control": [
+      ["ac_busbar.line_out", "cdu.power_a"],
+      ["ac_busbar.line_out", "pump.power_in"]
+    ],
+    "secondary": [
+      ["cdu.tcs_supply", "filter.fluid_in"],
+      ["filter.fluid_out", "valve.fluid_in"],
+      ["valve.fluid_out", "manifold.supply_in"],
+      ["manifold.branch_supply", "coupler.inlet"],
+      ["coupler.outlet", "hose.hose_in"],
+      ["hose.hose_out", "coldplate.tcs_in"],
+      ["coldplate.tcs_out", "manifold.branch_return"],
+      ["manifold.return_out", "cdu.tcs_return"]
+    ],
+    "primary": [
+      ["cdu.fws_return", "primary.pipe_in"],
+      ["primary.pipe_out", "rejector.fws_in"],
+      ["rejector.fws_out", "pump.water_in"],
+      ["pump.water_out", "cdu.fws_supply"]
+    ],
+    "support": [
+      ["hanger.left_rod", "rod.bottom_clevis"],
+      ["hanger.right_rod", "rod.bottom_clevis"],
+      ["rod.top_anchor", "anchor.bracket_load"],
+      ["anchor.concrete_embed", "host.anchor_host"]
+    ]
+  },
+  "support_trial": {
+    "segment_id": "TCS-RING-N",
+    "network_pipe_id": "HDR-N",
+    "support_fractions": [0, 0.25, 0.5, 0.75, 1],
+    "continuity_test": {
+      "model": "constant-EI-free-ends-unilateral",
+      "action": "one-seat-unavailable",
+      "placement": "centred-upright-transverse",
+      "evidence_class": "synthetic",
+      "basis": "另试等截面连续直管，水平等高支点只受压，直段两端弯矩、外剪力为零。只计满液和锁内悬挂组件自重。逐站撤去管托的承托作用，保留组件自重。主管外包底母线对准管托，吊杆竖直、主体正置。无接头转动刚度、安装偏心或真实上层板标高。"
+    },
+    "basis": "候选支点由线路起点至终点按长度比例设置。独立简支跨，管内满液，每个横担居中受荷，双杆均分，仅计算已知重力项。"
+  },
+  "historical_tim_comparison": {
+    "source": "docs/aidc-model-readiness.md 所述工作树的冷板复核，详见 output/aidc-readiness-20261213/REVIEW.md 的 TIM 冲突记录",
+    "thickness_mm": 0.1,
+    "k_w_mk": 12.0,
+    "state": "historical-comparison-only"
+  }
+}

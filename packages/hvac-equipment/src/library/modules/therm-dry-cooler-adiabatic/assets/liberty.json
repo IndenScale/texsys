@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "liberty-table",
+  "model": "adiabatic-dry-cooler-2500kw",
+  "state": "calibrated-reference",
+  "source": "Adiabatic dry cooler rejection capacity vs ambient dry-bulb and fan speed",
+  "uncertainty_pct": 4.0,
+  "operating_envelope": {
+    "rated_kw": 2500.0
+  },
+  "axes": [
+    {
+      "name": "ambient_db_c",
+      "unit": "degC",
+      "values": [15.0, 25.0, 35.0, 42.0]
+    },
+    {
+      "name": "fan_fraction",
+      "unit": "1",
+      "values": [0.4, 0.6, 0.8, 1.0]
+    }
+  ],
+  "outputs": {
+    "capacity_factor": {
+      "unit": "1",
+      "min_bound": 0.3,
+      "max_bound": 1.35,
+      "values": [
+        [0.72, 0.94, 1.15, 1.3],
+        [0.62, 0.82, 1.02, 1.18],
+        [0.5, 0.7, 0.88, 1.02],
+        [0.4, 0.58, 0.76, 0.92]
+      ]
+    }
+  }
+}

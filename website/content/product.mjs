@@ -8,23 +8,25 @@ export const productPages = [
       "TexSys 是当前检验 Movement 方法的实践工具链：用共享模型连接工作区、命令行与领域能力。",
     body: `<h2 id="relationship">从 Movement 到 TexSys</h2>
 <p>Movement 提供关于复杂系统开发的方法、术语与公开讨论。TexSys 是当前用来检验这些想法的一套工具链，首先从数据中心与暖通案例开始。方法的价值仍需由实践检验，其他工具和团队也可以据此探索自己的实现。</p>
-<p>你可以先阅读<a href="/ideas/feedback/">实现信息如何更新设计模型</a>，再查看<a href="/lab/pipe-change/">管路变更实验</a>，最后通过<a href="/docs/quick-start/">快速开始</a>在本地重跑同一类操作。</p>
+<p>当前主线案例为 <strong>AIDC 单柜 135 kW → 180 kW 原生扩容实验</strong>：五份原生设计由同一锁定裁判复算，依次展示基线通过、扩容后五项硬门禁违规（并另列独立载流量超限观察）、仅增加支路仍剩母线压降超限、联合修复通过，以及删除接头型号后返回 <code>indeterminate</code>（无法判定）。</p>
+<p><a class="button" href="/experiments/native-eco/">查看 AIDC 135→180 kW 实算回放与影片</a> <a href="/experiments/native-eco/cases.json">下载实算 JSON</a></p>
+<p>历史设施水基线（<a href="/lab/pipe-change/">管路变更实验</a>）仍保留为回归对照：从普通源文件编辑和 Git diff 开始，提取几何信息并运行供冷检查。当前全部案例均带明确适用边界，不替代现场实测或正式工程签核。</p>
 <h2 id="tools">三个入口，共享工程对象与操作</h2>
 <table><thead><tr><th>组成</th><th>用于什么</th></tr></thead><tbody>
-<tr><td>Tex Studio</td><td>Electron 桌面工作区。查看和编辑项目，运行专业操作，理解诊断与证据。</td></tr>
-<tr><td><code>texsys</code> CLI</td><td>可脚本化工具链。检查项目、管理依赖，执行构建、工程检查与重跑。</td></tr>
-<tr><td>领域包</td><td>提供专业对象、接口、模型、规则和工具适配；共享核心组织修订、执行与证据。</td></tr>
+<tr><td><code>texsys</code> CLI 与原生脚本</td><td>可脚本化工具链。检查项目、管理依赖、运行 T04 原生扩容实验与程序化故障矩阵。</td></tr>
+<tr><td>领域包与 PDK</td><td>提供设备型号曲线、接口、规则与六域约束；共享核心组织修订、执行与证据。</td></tr>
+<tr><td>Tex Studio（已冻结）</td><td>既有 Electron 本地工作区已冻结；近期研发集中在无界面内核、原生案例与评测证据。</td></tr>
 </tbody></table>
 <h2 id="try">现在可以尝试什么</h2>
-<p>设施水案例从普通源文件编辑和 Git diff 开始，提取几何信息，运行水力与供冷检查，再比较结果。重跑脚本在独立项目副本中保留基线、失败和修复后的运行。</p>
-<p>这条路径让一次变更可以被定位、解释和复算。输入仍包含概念假设，判定范围限于案例声明的工况与检查；真实设备资料、完整跨专业依赖、工程语义合并和第二项目独立复用仍需进一步验证。</p>
+<p>可以直接打开 <a href="/experiments/native-eco/">AIDC 原生扩容交互回放与 25 秒演示影片</a>，也可以按<a href="/docs/quick-start/">快速开始</a>在锁定环境下本地重跑 <code>tools/run_native_eco.py</code> 与 <code>tools/run_fault_matrix.py</code>，或对照阅读<a href="/ideas/feedback/">实现信息如何更新设计模型</a>。</p>
 <h2 id="start">从源码预览开始</h2>
-<p>当前文档面向已经取得源代码副本的使用者。先完成一次 CLI 概念实验，再按需要进入 Tex Studio。使用过程中保留输入、运行记录和失败信息，便于判断工具行为以及模型的适用范围。</p>
-<p><a class="button" href="/docs/quick-start/">重跑第一个实验</a> <a href="/docs/">浏览 TexSys 文档</a></p>`,
+<p>当前文档面向已取得源代码副本的使用者。无需导入或迁移旧图纸，直接从原生工程源开始运行、检出反例并核对证据摘要与适用边界。</p>
+<p><a class="button" href="/docs/quick-start/">重跑原生与概念实验</a> <a href="/docs/">浏览 TexSys 文档</a></p>`,
     related: [
-      { href: "/docs/quick-start/", label: "开始：运行概念实验" },
+      { href: "/experiments/native-eco/", label: "回放：AIDC 135→180 kW 原生扩容" },
+      { href: "/docs/quick-start/", label: "开始：本地重跑实验" },
       { href: "/system/compiler/", label: "方法：工程编译器" },
-      { href: "/lab/pipe-change/", label: "证据：管路变更实验" },
+      { href: "/lab/pipe-change/", label: "基线：历史管路变更实验" },
     ],
   },
   {
@@ -62,7 +64,12 @@ export const productPages = [
 <pre><code class="language-bash">uv sync --locked
 uv run --locked texsys --version</code></pre>
 <p>如果同步或版本命令报错，先处理输出中指出的环境问题。首次同步可能需要下载依赖；当前文档使用仓库内的参考实现。</p>
-<h2 id="run">运行完整概念实验</h2>
+<h2 id="run-native">运行 AIDC 原生扩容与故障矩阵实验</h2>
+<p>在已同步锁定依赖的仓库根目录，可直接重跑 T04 五状态原生扩容对比与 Gym 故障矩阵，并将结果与 <a href="/experiments/native-eco/">公开回放页</a>逐项核对：</p>
+<pre><code class="language-bash">uv run --locked tools/run_native_eco.py --output build/native-eco/cases.json
+uv run --locked tools/run_fault_matrix.py --output build/native-eco/faults.json</code></pre>
+<p><code>run_native_eco.py</code> 依次验证 135 kW 基线、180 kW 扩容、仅增支路、联合修复和缺接头型号 <code>indeterminate</code> 五份状态，并输出独立直流/热平衡解析校核（含未计入 T04 <code>full</code> 硬门禁的馈线载流量对比）。</p>
+<h2 id="run">运行完整概念实验（设施水基线）</h2>
 <pre><code class="language-bash">uv run --locked tools/verify_engineering_poc.py</code></pre>
 <p>脚本在 <code>build/engineering-poc/</code> 下自动创建新的独立目录和项目副本，依次运行基线、记录管路修改的 Git 差异、检查旧证据失效和缺冷反例，再恢复输入并重算。它保留标准示例的源输入。每次执行都会生成新目录，可用于比较不同版本的行为。</p>
 <p>脚本执行成功时打印 <code>status: pass</code>、本次 <code>output</code> 目录和 <code>summary</code> 文件路径。这表示预期的闭环行为得到检查，其中包括有意产生的工程失败；它不表示中间每个设计都满足要求。</p>

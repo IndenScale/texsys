@@ -17,6 +17,16 @@ ROOT = Path(__file__).resolve().parents[1]
 runner = CliRunner()
 
 
+def _locked_intent(tmp_path: Path, name: str) -> Path:
+  from texsys.dependencies import lock_project
+  src = tmp_path / "src"
+  src.mkdir()
+  manifest = (ROOT / "examples/aidc-sysda-synthesis/texsys.toml").read_text()
+  (tmp_path / "texsys.toml").write_text(manifest.replace("../../packages/", f"{ROOT}/packages/"))
+  lock_project(tmp_path)
+  return src / name
+
+
 @pytest.fixture(scope="module", autouse=True)
 def _isolate_ambient_domain_modules():
   before = set(sys.modules)
@@ -71,11 +81,11 @@ def test_copper_timing_wall_perturbation_changes_optical_penalty_capex_and_diges
     "fws_supply_temps_c": [22.0],
     "pid_profiles": ["balanced"],
   }
-  base_report = synth.run_dual_loop_synthesis(synth.parse_synthesis_intent(raw), repo_root=ROOT, top_k=4)
+  base_report = synth.run_dual_loop_synthesis(synth.parse_synthesis_intent(raw), repo_root=intent_path.parent.parent, top_k=4)
 
   tight = json.loads(json.dumps(raw))
   tight["interconnect"]["copper_max_reach_m"] = 2.4  # Much tighter copper Timing wall -> forces optical!
-  tight_report = synth.run_dual_loop_synthesis(synth.parse_synthesis_intent(tight), repo_root=ROOT, top_k=4)
+  tight_report = synth.run_dual_loop_synthesis(synth.parse_synthesis_intent(tight), repo_root=intent_path.parent.parent, top_k=4)
 
   assert base_report["status"] == "pass" and tight_report["status"] == "pass"
   assert tight_report["digest"] != base_report["digest"]
@@ -89,7 +99,7 @@ def test_infeasible_intent_returns_nonzero_exit_code(tmp_path: Path):
   raw["limits"]["max_pue"] = 1.01  # Physically impossible PUE target
   raw["design_space"]["row_counts"] = [2]
   raw["design_space"]["aisle_widths_m"] = [1.4]
-  bad_file = tmp_path / "impossible.intent.json"
+  bad_file = _locked_intent(tmp_path, "impossible.intent.json")
   bad_file.write_text(json.dumps(raw), encoding="utf-8")
 
   res = runner.invoke(app, ["sysda", "synthesize", str(bad_file), "--output", str(tmp_path / "out")])
@@ -122,7 +132,7 @@ def test_cli_pdk_inspect_fmu_inspect_and_native_fmu_dual_loop(tmp_path: Path):
     "fws_supply_temps_c": [22.0],
     "pid_profiles": ["balanced"],
   }
-  mini_file = tmp_path / "mini.intent.json"
+  mini_file = _locked_intent(tmp_path, "mini.intent.json")
   mini_file.write_text(json.dumps(raw), encoding="utf-8")
   syn_res = runner.invoke(
     app,

@@ -1,0 +1,14 @@
+# 分组结构。固定合格的词序组合和语句作用范围，不允许从开放段落截取任意数字。
+[noun]
+qualify = ["full","total","available","critical","maximum","max","installed","design","designed","usable","client","reserved","dedicated","combined","overall","datacenter","datacentre","initial","future","planned","campus","building","facility"]
+load = ["itload","itpower","itcapacity","itpowercapacity","itloadcapacity","itcriticalpower","itcriticalload","itcriticalcapacity","powercapacityforitequipment","powerforitequipment","criticalpowerforit","powerforit"]
+join = ["of","is","at","upto","ofupto","isratedat","istotaling","totalling","totaling"]
+scope = ["perdatacenter","perdatacentre","perhall","perdatahall","perbuilding","permodule","perfloor","perpod","perroom","oncefullydeveloped","atfullbuildout","atfullbuild-out","atfullbuild","oncefullybuiltout","oncebuiltout","uponcompletion","current","future","ultimate","fullybuilt","total"]
+location = ["datahall","hall","datacenter","datacentre","room","building","phase","pod","floor","block","module","vault","suite","wing"]
+
+[power_pairs]
+topic = ["powerconsumption","powerdraw","inputpower","powerusage","systempower","power"]
+low = ["average","avg","avg.","normal","typ","typ.","typical"]
+high = ["max","max.","maximum","peak"]
+order = ["/","–",","]
+section = ["dimensionsandpower","specifications","electricalcharacteristics","technicalspecifications","poweranddimensions","electricalspecifications","powerrequirements","powerandcooling","powerrequired","acpowersupply","inputvoltage","acinput","electrical","environmentandpower","physicalandelectrical","powerandthermal","powerrating"]

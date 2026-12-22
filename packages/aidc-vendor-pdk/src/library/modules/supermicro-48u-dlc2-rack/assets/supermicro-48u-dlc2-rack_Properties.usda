@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-IT-Rack"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Supermicro"
+    custom string aif:core:modelNumber = "SRS-48U-DLC2-8N"
+    custom float3 aif:core:overallGeometryDimensions = (800, 1470, 2260)
+    custom float aif:core:weight = 1480
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom int aif:spec:gpusPerRack = 64
+    custom float aif:spec:inRackCduKw = 250
+    custom string aif:spec:libertyModel = "supermicro-48u-dlc2-125kw-rack"
+    custom int aif:spec:nodes4u = 8
+    custom int aif:spec:rackUnits = 48
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:de35f0097a44b731bc05c856062fa4f6608790c3922863c6fc6cb07d583b1807"
+}
+

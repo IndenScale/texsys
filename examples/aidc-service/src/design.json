@@ -1,0 +1,36 @@
+{
+  "racks": {
+    "SU1-RK01": {
+      "feeds": {
+        "UPS-A": {
+          "section": "C50",
+          "parallel": 4
+        },
+        "UPS-B": {
+          "section": "C50",
+          "parallel": 4
+        }
+      },
+      "pairs": 2,
+      "pipe": "P42"
+    },
+    "SU1-RK02": {
+      "feeds": {
+        "UPS-A": {
+          "section": "C50",
+          "parallel": 4
+        },
+        "UPS-B": {
+          "section": "C50",
+          "parallel": 4
+        }
+      },
+      "pairs": 2,
+      "pipe": "P42"
+    }
+  },
+  "header": "P89",
+  "tank": "T6",
+  "sink": "S750",
+  "battery": "B3"
+}

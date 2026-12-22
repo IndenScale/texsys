@@ -1,0 +1,29 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Power-Busbar"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "OCP"
+    custom string aif:core:modelNumber = "ORV3-BUSBAR-48V-HPR"
+    custom float3 aif:core:overallGeometryDimensions = (120, 80, 2200)
+    custom float aif:core:weight = 42
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:combustibleClass = "A-Bare-Covered"
+    custom string aif:spec:conductor = "Silver-plated copper"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1.5
+    custom string aif:spec:libertyModel = "ocp-orv3-busbar-48v-hpr-3000a"
+    custom float aif:spec:nominalVoltageV = 50
+    custom float aif:spec:ratedCurrentA = 3000
+    custom float aif:spec:ratedPowerKw = 144
+    custom string aif:spec:voltageWindowV = "[48.0, 51.0]"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:ab38b7d1cfd68e78c778cfc8489e4bfda046d42fa9dec2f4dc61a9dea05ff65a"
+}
+

@@ -25,7 +25,7 @@ include = []
 [package.runtime]
 api_version = 1
 modules = ["texsys_structure"]
-requires = ["numpy>=1.26,<3", "texsys>=0.1,<0.2"]
+requires = ["PyniteFEA>=1.0,<4", "ifcopenshell==0.8.4.post1", "numpy>=1.26,<3", "texsys>=0.1,<0.2"]
 
 [package.exports]
 components = ["src/library"]

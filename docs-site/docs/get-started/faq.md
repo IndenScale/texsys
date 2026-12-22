@@ -1,6 +1,6 @@
 ---
 title: 常见问题解答（FAQ）
-description: 用最直白的语言回答关于 TexSys 适用边界、纯文本存图、自带 Python 环境、3D 只读原则、四态语义与离线部署的常见疑问。
+description: 用最直白的语言回答关于 TexSys 适用边界、纯文本存图、自带 Python 环境、3D 只读原则与离线部署的常见疑问。
 related:
   - title: 核心概念与术语速译
     desc: 了解 SSOT、SDL、PEX、PDK 与三条工程底线原则。

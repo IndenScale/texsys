@@ -1,0 +1,33 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    def Scope "Geometry"
+    {
+        def Cube "ConcreteSlabBody"
+        {
+            color3f[] primvars:displayColor = [(0.62, 0.64, 0.66)]
+            double size = 1
+            custom string texsys:layerRole = "concrete-core"
+            double3 xformOp:scale = (2, 2, 0.215)
+            double3 xformOp:translate = (1, 1, 0.1075)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "NonShrinkGroutPad"
+        {
+            color3f[] primvars:displayColor = [(0.5, 0.54, 0.56)]
+            double size = 1
+            custom string texsys:layerRole = "grout-filler"
+            double3 xformOp:scale = (0.6, 0.6, 0.035)
+            double3 xformOp:translate = (1, 1, 0.23249999999999998)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

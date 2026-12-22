@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.538, 0.78, 0.048],
+  "datum_ref": "DATUM-ORV3-HPR-SHELF",
+  "parts": [
+    {
+      "id": "Main_Enclosure_Body",
+      "role": "primary-enclosure",
+      "shape": "box",
+      "origin_m": [0.0, 0.0, 0.0],
+      "size_m": [0.538, 0.78, 0.04128],
+      "color": [0.22, 0.28, 0.36]
+    },
+    {
+      "id": "Termination_Chamber",
+      "role": "electrical-termination",
+      "shape": "box",
+      "origin_m": [0.00384, 0.00384, 0.04128],
+      "size_m": [0.53032, 0.77232, 0.00672],
+      "color": [0.76, 0.46, 0.16]
+    }
+  ],
+  "layers": [
+    {
+      "name": "SheetMetal-EMI-Enclosure",
+      "role": "chassis",
+      "thickness_mm": 1.5,
+      "material": "Galvanized-Steel",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "orv3-hpr-v2-power-shelf-72kw-terminal-fit",
+      "description": "Mounting datum + fabrication tolerance vs terminal slot compensation",
+      "datum_ref": "DATUM-ORV3-HPR-SHELF",
+      "contributors": [
+        {
+          "name": "Enclosure-Fab",
+          "nominal_mm": 0.0,
+          "plus_mm": 1.5,
+          "minus_mm": 1.5,
+          "category": "fabrication"
+        },
+        {
+          "name": "Terminal-Alignment",
+          "nominal_mm": 4.0,
+          "plus_mm": 1.0,
+          "minus_mm": 1.0,
+          "category": "erection"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Slotted mounting & braided copper flex",
+        "plus_mm": 4.0,
+        "minus_mm": 4.0
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 8.0
+    }
+  ]
+}

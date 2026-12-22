@@ -1,0 +1,355 @@
+{
+  "coverage": {
+    "boards": 1,
+    "checks": {
+      "accepted": 6,
+      "alias_collisions": 2,
+      "alias_missed_opens": 0,
+      "alias_opens": 100,
+      "alias_transpositions": 2450,
+      "alternative_collisions": 0,
+      "alternative_missed_opens": 0,
+      "alternative_opens": 100,
+      "alternative_transpositions": 2450,
+      "conservation_collisions": 0,
+      "conservation_missed_opens": 0,
+      "conservation_opens": 100,
+      "conservation_transpositions": 2450,
+      "reference_collisions": 0,
+      "reference_missed_opens": 0,
+      "reference_opens": 100,
+      "reference_transpositions": 2450,
+      "refused": 26
+    },
+    "declared": {
+      "diode": {
+        "COL2ROW": 2
+      },
+      "pins": {
+        "cols+rows": 2
+      },
+      "split": {
+        "unknown": 2
+      }
+    },
+    "earlier_configurations": 2,
+    "earlier_products": 2,
+    "eligible": 2,
+    "incremental_configurations": 2,
+    "matched_products": 1,
+    "new_products": 1,
+    "products": 32,
+    "projects": 1,
+    "reasons": {
+      "different_key_count": 10,
+      "different_positions": 1,
+      "issued": 2,
+      "missing_hardware": 16,
+      "no_declared_positions": 5,
+      "unsupported_layout": 1
+    },
+    "rotations": {
+      "1": 2
+    },
+    "total": 35,
+    "union_products": 3,
+    "verified": 2
+  },
+  "format": "texsys.registered.release/1",
+  "group": {
+    "engine": "sha256:fba14ed260581e9a3c7d53c0f8911c9c1eb6d360f34545a60cefbff9a34ae068",
+    "entries": {
+      "sha256:2ed81fb268c6eed60d3f9df2445a623336a60d1a227be2bc107f79e231c1115e": {
+        "admission": "pass",
+        "contract": "sha256:7663a3ef97e21c258075bd5d0f1f5a37e9c5677a19fc419c883b9a60878c5fd3",
+        "controls": 16,
+        "form": "sha256:cb8452c1afaee2f353344b70f4ea0365a0a5e60a448d8863e8d55ace73d8deef",
+        "metrics": {
+          "candidates": 38,
+          "grid": 515,
+          "indexed_variants": 1,
+          "paired": 24,
+          "single": 50,
+          "tests": {
+            "accepted": 3,
+            "alias_collisions": 1,
+            "alias_missed_opens": 0,
+            "alias_opens": 50,
+            "alias_transpositions": 1225,
+            "alternative_collisions": 0,
+            "alternative_missed_opens": 0,
+            "alternative_opens": 50,
+            "alternative_transpositions": 1225,
+            "conservation_collisions": 0,
+            "conservation_missed_opens": 0,
+            "conservation_opens": 50,
+            "conservation_transpositions": 1225,
+            "reference_collisions": 0,
+            "reference_missed_opens": 0,
+            "reference_opens": 50,
+            "reference_transpositions": 1225,
+            "refused": 13
+          },
+          "value": 39,
+          "variants": 1,
+          "worst": 45
+        },
+        "observation": "sha256:8c2bf706a283d8466dc1b0543fce0486249b2c49ee11a286bdf34d8fd063275d",
+        "stage": "verified",
+        "subject": "D9810E2329415FEF12D00",
+        "task": "d9810e2329415fef12d00-registered"
+      },
+      "sha256:f8dbe69fd7c35cd7a8c99a221b32da078168c54c45018fc5dbe08202ed1a223d": {
+        "admission": "pass",
+        "contract": "sha256:8241c3e83eccea207bc26c82b6eef026d790c36377b54375bba2487fb8024f2a",
+        "controls": 16,
+        "form": "sha256:cb8452c1afaee2f353344b70f4ea0365a0a5e60a448d8863e8d55ace73d8deef",
+        "metrics": {
+          "candidates": 38,
+          "grid": 515,
+          "indexed_variants": 1,
+          "paired": 24,
+          "single": 50,
+          "tests": {
+            "accepted": 3,
+            "alias_collisions": 1,
+            "alias_missed_opens": 0,
+            "alias_opens": 50,
+            "alias_transpositions": 1225,
+            "alternative_collisions": 0,
+            "alternative_missed_opens": 0,
+            "alternative_opens": 50,
+            "alternative_transpositions": 1225,
+            "conservation_collisions": 0,
+            "conservation_missed_opens": 0,
+            "conservation_opens": 50,
+            "conservation_transpositions": 1225,
+            "reference_collisions": 0,
+            "reference_missed_opens": 0,
+            "reference_opens": 50,
+            "reference_transpositions": 1225,
+            "refused": 13
+          },
+          "value": 39,
+          "variants": 1,
+          "worst": 45
+        },
+        "observation": "sha256:8c2bf706a283d8466dc1b0543fce0486249b2c49ee11a286bdf34d8fd063275d",
+        "stage": "verified",
+        "subject": "D045E6D0685382900DF63",
+        "task": "d045e6d0685382900df63-registered"
+      }
+    },
+    "release": "sha256:f40e766996325a80194af47f2b03dc8e4f37dd6ac88eca13a31a33f258f1e24f",
+    "selection": "sha256:cd2da4bd971f33d3c8a8aae8b585657348008e8df92061b03cb2e4b5252341bf",
+    "summary": {
+      "admission": {
+        "pass": 2
+      },
+      "blockers": {},
+      "classes": 1,
+      "delivery": {
+        "classes": 1,
+        "content": "sha256:722ed5290432b6f820cc2f927cd87fc6c98daf21d281c13c742d021069983864"
+      },
+      "documents": 2,
+      "engine": "sha256:fba14ed260581e9a3c7d53c0f8911c9c1eb6d360f34545a60cefbff9a34ae068",
+      "files": 2,
+      "format": "texsys.design.batch/1",
+      "materials": 2,
+      "product_releases": 0,
+      "records": 2,
+      "stages": {
+        "verified": 2
+      }
+    }
+  },
+  "inputs": "sha256:405761959f0800fd0b1083aafa4d132eefc2976245babc6263bda8e8bc0370cd",
+  "joins": {
+    "keyboards/4by3/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/adkb96/rev1/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/arabica37/rev1/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/bemeier/bmek/rev1/keyboard.json": {
+      "errors": [],
+      "reason": "no_declared_positions",
+      "status": "indeterminate"
+    },
+    "keyboards/bemeier/bmek/rev2/keyboard.json": {
+      "errors": [],
+      "reason": "no_declared_positions",
+      "status": "indeterminate"
+    },
+    "keyboards/bemeier/bmek/rev3/keyboard.json": {
+      "errors": [],
+      "reason": "no_declared_positions",
+      "status": "indeterminate"
+    },
+    "keyboards/biacco42/ergo42/rev1/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/biacco42/meishi/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/biacco42/meishi2/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/blu/vimclutch/keyboard.json": {
+      "errors": [],
+      "reason": "no_declared_positions",
+      "status": "indeterminate"
+    },
+    "keyboards/buzzard/rev1/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/cornifi/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/eyeohdesigns/theboulevard/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/gorthage_truck/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/ingrained/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/jubakuba/aftermarket_keycult_tkl/keyboard.json": {
+      "errors": [],
+      "reason": "no_declared_positions",
+      "status": "indeterminate"
+    },
+    "keyboards/jukaie/jk01/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/leafcutterlabs/bigknob/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/longnald/corin/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/maxr1998/phoebe/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/maxr1998/pulse4k/keyboard.json": {
+      "errors": [],
+      "reason": "different_positions",
+      "status": "indeterminate"
+    },
+    "keyboards/mechlovin/th1800/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/millipad/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/minimacro5/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/numatreus/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/percent_studio_aftermarket/keyboard.json": {
+      "errors": [],
+      "reason": "unsupported_layout",
+      "status": "indeterminate"
+    },
+    "keyboards/rmi_kb/herringbone/pro/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/rmi_kb/herringbone/v1/keyboard.json": {
+      "errors": [],
+      "reason": "different_key_count",
+      "status": "indeterminate"
+    },
+    "keyboards/rpiguy9907/southpaw66/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/soup10/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/trojan_pinata/model_b/rev0/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/v4n4g0rth0n/v1/keyboard.json": {
+      "choice": "sha256:8a26c603e2a0b71bf5555b3e2b832c648c6f974c7fcc79621b9bf27117848d8b",
+      "key": "sha256:f8dbe69fd7c35cd7a8c99a221b32da078168c54c45018fc5dbe08202ed1a223d",
+      "projects": [
+        "U68E59185B99534D9ADA853B7"
+      ],
+      "status": "pass",
+      "transforms": 1
+    },
+    "keyboards/v4n4g0rth0n/v2/keyboard.json": {
+      "choice": "sha256:8a26c603e2a0b71bf5555b3e2b832c648c6f974c7fcc79621b9bf27117848d8b",
+      "key": "sha256:2ed81fb268c6eed60d3f9df2445a623336a60d1a227be2bc107f79e231c1115e",
+      "projects": [
+        "U68E59185B99534D9ADA853B7"
+      ],
+      "status": "pass",
+      "transforms": 1
+    },
+    "keyboards/vt40/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    },
+    "keyboards/yynmt/acperience12/rev1/keyboard.json": {
+      "errors": [],
+      "reason": "missing_hardware",
+      "status": "indeterminate"
+    }
+  },
+  "phase": "second",
+  "policy": "sha256:2a58d5f06432d8090ca45405e5263be9e7200ba7f61788442985893fc465e7dc"
+}

@@ -1,0 +1,134 @@
+{
+  "anchors": "sha256:1371ec6e3428574eedf95f5206e28b079bed175a8342b11b44aeb1471be38dc5",
+  "batches": {
+    "directbanks": {
+      "admission": {
+        "pass": 29
+      },
+      "blockers": {},
+      "classes": 11,
+      "content": "sha256:8359acadb4e4962a12b42a189dc923557f7b6f8b77b22c8dcd5eec55e53c67b6",
+      "delivery": {
+        "classes": 11,
+        "content": "sha256:ecf23b39e86c1c46c12c60c0eae662e129598488b5b17e2ac9a388537dc4c9c9"
+      },
+      "documents": 29,
+      "engine": "sha256:dd166b06bb17cf968d327564ab2c7964530b79622e4e1f2a1ba7db8a7cc7ae96",
+      "files": 29,
+      "format": "texsys.design.batch/1",
+      "materials": 29,
+      "product_releases": 0,
+      "records": 29,
+      "stages": {
+        "verified": 29
+      }
+    },
+    "racksteps": {
+      "admission": {
+        "indeterminate": 112,
+        "pass": 542
+      },
+      "blockers": {
+        "no_feasible_plan": 112
+      },
+      "classes": 14,
+      "content": "sha256:08322ace8891d4b2c82f86d475fb0b7f2a019bfeec86a02f1ad513e2317c6f6a",
+      "delivery": {
+        "classes": 14,
+        "content": "sha256:1b62931353aa505bd4728251b35e68f72899053ac74f1b8c08bb1336e58168be"
+      },
+      "documents": 654,
+      "engine": "sha256:1be5d111940322ee3af23c37aeb09e0f12252ba75d2f74dde4e926263ff7528e",
+      "files": 654,
+      "format": "texsys.design.batch/1",
+      "materials": 654,
+      "product_releases": 0,
+      "records": 542,
+      "stages": {
+        "compiled": 112,
+        "verified": 542
+      }
+    }
+  },
+  "engine": "sha256:b20af85405984d596a288cd7a9bd308c99018f29ec22695b88007a9ad2d1b039",
+  "pin": "sha256:d0a00f07f1f2c13a47522e12dea7699e67692366c157abca4bbe8b73f274c990",
+  "records": 5231,
+  "seconds": 11.23068591603078,
+  "semantic": "sha256:e02169d5e8d4aaed11bae7a756822b3ae0fdda7e46adcd5dd7bcd86b4b19cd6b",
+  "source_count": 5271,
+  "stages": {
+    "device": {
+      "admission": {
+        "indeterminate": 4629,
+        "pass": 541
+      },
+      "entities": 540,
+      "entries": 5170,
+      "forms": 13,
+      "issues": {
+        "conflicting_declarations": 2,
+        "missing_weight": 362,
+        "no_feasible_plan": 107,
+        "nonpositive_u_height": 4158
+      },
+      "linked": 648,
+      "projected": 648,
+      "read": 5170,
+      "tasks": 541
+    },
+    "keyboard": {
+      "admission": {
+        "indeterminate": 11,
+        "pass": 29
+      },
+      "entities": 23,
+      "entries": 40,
+      "forms": 11,
+      "issues": {
+        "alternative_or_missing_Features": 6,
+        "conflicting_declarations": 4,
+        "incomplete_or_ambiguous_peer": 1
+      },
+      "linked": 29,
+      "projected": 29,
+      "read": 40,
+      "tasks": 29
+    },
+    "rack": {
+      "admission": {
+        "indeterminate": 6,
+        "pass": 1
+      },
+      "entities": 1,
+      "entries": 7,
+      "forms": 1,
+      "issues": {
+        "no_feasible_plan": 5,
+        "no_positive_payload": 1
+      },
+      "linked": 6,
+      "projected": 7,
+      "read": 7,
+      "tasks": 1
+    },
+    "unknown": {
+      "admission": {
+        "indeterminate": 14
+      },
+      "entities": 0,
+      "entries": 14,
+      "forms": 0,
+      "issues": {
+        "ancillary_xml": 8,
+        "noncanonical_number": 1,
+        "object_expected": 4,
+        "yaml_divergence": 1
+      },
+      "linked": 0,
+      "projected": 0,
+      "read": 0,
+      "tasks": 0
+    }
+  },
+  "unhandled": 40
+}

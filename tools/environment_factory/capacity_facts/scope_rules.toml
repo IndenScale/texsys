@@ -1,0 +1,18 @@
+# 仅完整语句的词项。跨域语义和电气用途由源角色决定。
+[quantity]
+per_rack_max_kw = 200
+it_upper_kw = 500000
+decimals = 3
+[identity]
+time = ["initial","current","installed","planned","future","ultimate","available","existing","proposed","uponcompletion","atfullbuildout","oncefullybuiltout","oncefullydeveloped"]
+local = ["block","building","room","floor","hall","datahall","pod","wing","suite","module"]
+basis = ["perhall","perdatahall","perfloor","perbuilding","perroom","perpod","permodule"]
+[it]
+terms = ["it","itload","itpower","itcapacity","itloadcapacity","itpowercapacity","itcriticalpower","itcriticalload","itcriticalcapacity","criticalitload","criticalitpower","criticalitcapacity"]
+qualities = ["client","total","design","dedicated","combined","overall","usable"]
+max = ["upto","max","maximum"]
+[rack]
+subjects = ["rack","cabinet"]
+verbs = ["supporting","supportinghighdensities","supports","capableof","delivering","providing"]
+topic = ["highrackdensity","rackdensity","cabinetdensity","powerdensity","highdensity","designpowerdensity"]
+constraints = ["forhigh-densitydeployments","forhighdensitydeployments","forhighperformancecomputing","forhigh-performancecomputing"]

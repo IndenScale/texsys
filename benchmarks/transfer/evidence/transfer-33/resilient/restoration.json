@@ -1,0 +1,1341 @@
+{
+  "clocks": {
+    "dev": [
+      "sha256:167608a1aa414f5415e591b7955ccd7453707a87b39a88df43d619ed94ee3637",
+      "sha256:c7533f28ae8fdbc868692b3760e1ba8ec91b2397418185428d60dfd4b0cf8e44"
+    ],
+    "first": [
+      "sha256:1326bfae0a991b5977f47d87aedc7f618b8d2d90fe1e89255ff649d5df603fec",
+      "sha256:3915ae5f6a5e42c675bbe1618f5062a92705f7a578fce43005570731bef591ce"
+    ],
+    "second": [
+      "sha256:6428db5642c4740e1ab2818584fff9ed6cd9cf851958d764b978b39f06fa034b",
+      "sha256:86f46fd2220304aede1942dbe1962e3f7aebac7b40c3047a5caead244c1b1553"
+    ]
+  },
+  "controls": {
+    "dev": "sha256:9a97fee7e6a50470d7b8dfc24cbe1478cb688b2cdeca44ade9f4701466489a90",
+    "first": "sha256:06ed5f2e92b7293946f7d5d37a32bcf84d0465f02e92abb3f783e0c6770556d8",
+    "second": "sha256:eb4d179563666f77953d76e47702864d1d4c202becd5e5016b65396a0e6ebf5d"
+  },
+  "documents": {
+    "U022BA278A0B387162924": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 995.08283,
+          "export_ms": 737.95004,
+          "reuse": 0,
+          "seconds": 1.062758
+        },
+        "initial": "sha256:5a45091eea365caedfb84081abbdc4631e238339743b42d9646e203caa9f9920",
+        "new_classes": 0,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "U022BA278A0B387162924-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 928.63479,
+          "export_ms": 764.03329,
+          "reuse": 24,
+          "seconds": 1.044848
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        532.389,
+        511.128
+      ],
+      "scopes": 1,
+      "series": "vertiv-019",
+      "source": "sha256:7f7c4753fb4570bd34380ba8dff2edfee0d2a6ef35eef60ac0022e3b5dc257dd"
+    },
+    "U0CA95BA1EB31C06E490B": {
+      "phase": "first",
+      "prior": false,
+      "read_ms": [
+        463.337,
+        316.257
+      ],
+      "scopes": 0,
+      "series": "schneider-rd84",
+      "source": "sha256:b6ae68e96e250fc72f4ef57f9a90755b7c2c7a7bf53a824319ebc7f0d8d3b40a"
+    },
+    "U0FBEB57BFB02C9DD03C3": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 902.76496,
+          "export_ms": 689.52712,
+          "reuse": 0,
+          "seconds": 0.964331
+        },
+        "initial": "sha256:cb9b532c0b574f99076e55ee41269d02f4647fd032c61aaf3ed05a07c4d5c1bd",
+        "new_classes": 0,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U0FBEB57BFB02C9DD03C3-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 851.88829,
+          "export_ms": 694.38483,
+          "reuse": 24,
+          "seconds": 0.95949
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        543.671,
+        512.605
+      ],
+      "scopes": 1,
+      "series": "vertiv-18l1200f",
+      "source": "sha256:c4902aa099b63d62692c847c9d4cc3597d9d8e1d6d31abf3fc245ad60edbb416"
+    },
+    "U1444962FF685397F3A1E": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        709.737,
+        680.338
+      ],
+      "scopes": 0,
+      "series": "schneider-rd108",
+      "source": "sha256:83cba735db390a8831f4b9ec8cb896d246650106e3b574660b8d12084bc13b15"
+    },
+    "U1462ACFD3F7301C9B686": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 898.06008,
+          "export_ms": 691.59704,
+          "reuse": 0,
+          "seconds": 0.959594
+        },
+        "initial": "sha256:4093242b958f8b44393dd3e1aad7091ee6e20be4127af64bd7a67e58509a0ab1",
+        "new_classes": 0,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "U1462ACFD3F7301C9B686-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 766.79721,
+          "export_ms": 630.8585,
+          "reuse": 24,
+          "seconds": 0.863024
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        511.861,
+        521.692
+      ],
+      "scopes": 1,
+      "series": "vertiv-025",
+      "source": "sha256:4ff9e5a798b92225dd93cf17f852382036c617f8dc14013d7afb8a1cce5860cc"
+    },
+    "U14BE013E815B69D5BFF8": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        430.291,
+        409.404
+      ],
+      "scopes": 0,
+      "series": "schneider-crd2",
+      "source": "sha256:710b39f5d1b2753067d0e128259ab5dc7a03786cb66ab53625a84a48f78405bb"
+    },
+    "U16ACF74D124A9B4D85EB": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        1082.013,
+        1020.881
+      ],
+      "scopes": 0,
+      "series": "schneider-rd112",
+      "source": "sha256:6c3e97e79748ca62984959d550c8b502efc58bd78ed2f9bd8da654242df0e2ff"
+    },
+    "U1ADCB0BFA968F27C72EB": {
+      "phase": "first",
+      "prior": false,
+      "read_ms": [
+        41.239,
+        35.21
+      ],
+      "scopes": 0,
+      "series": "vertiv-018",
+      "source": "sha256:85636dd46da03fcde72b9690f7680510fca157c489eef2734d6af4f0f11a0f2a"
+    },
+    "U22B3D4EABF4300C22E0F": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 971.59242,
+          "export_ms": 737.49904,
+          "reuse": 0,
+          "seconds": 1.03816
+        },
+        "initial": "sha256:bb6483b0ed066a9e9f3efd2ac4420fb9a751844ada9486d5fe085a4907da0dd1",
+        "new_classes": 1,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U22B3D4EABF4300C22E0F-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1007.68746,
+          "export_ms": 829.68254,
+          "reuse": 24,
+          "seconds": 1.116993
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        749.936,
+        699.426
+      ],
+      "scopes": 1,
+      "series": "vertiv-016",
+      "source": "sha256:708bfbf7201e92e1f4f8de5749e2e4bd4fd3c074ed0604cae2c525ba0683f213"
+    },
+    "U2758A1C329D45C03FCE2": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        724.901,
+        682.354
+      ],
+      "scopes": 0,
+      "series": "schneider-rd110",
+      "source": "sha256:f1f6ecf8da39a77e4d8710c955fad5da58dc4f4859e844e1598c639637bfabb0"
+    },
+    "U297C138806BDB5DD3772": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        514.811,
+        490.886
+      ],
+      "scopes": 0,
+      "series": "schneider-rd48",
+      "source": "sha256:5655dd4b524419f938b950f4267c2d8d6aafe77f09cc97b60318a4ee86062c9e"
+    },
+    "U2A4A183C93AEE4912982": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        0.001,
+        0.001
+      ],
+      "scopes": 0,
+      "series": "eaton 800 vdc",
+      "source": null
+    },
+    "U2CCFE8CB51D30B8A3641": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        540.106,
+        516.927
+      ],
+      "scopes": 0,
+      "series": "trane-Trane-ReferenceDesign-1GW-Duplex",
+      "source": "sha256:c42196d5901590be6afb6404555dc5ca6d0faacf2530b401e3dc34721844dc09"
+    },
+    "U2D11753F64758DAD791C": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1097.34654,
+          "export_ms": 831.46742,
+          "reuse": 0,
+          "seconds": 1.178688
+        },
+        "initial": "sha256:916815218049a26a0fb484d56d90b3ecd69ac4c6b11dd468a092b25442129b60",
+        "new_classes": 0,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U2D11753F64758DAD791C-block_total"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 871.87163,
+          "export_ms": 717.371,
+          "reuse": 24,
+          "seconds": 0.977222
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        2515.847,
+        2346.06
+      ],
+      "scopes": 1,
+      "series": "trane-Trane-ReferenceDesign-1GW",
+      "source": "sha256:10a91e4a7a7de9e9d82dd9fb195274a359d7d022e4742f71a016852cda59286e"
+    },
+    "U2D3020D38E69EC7E5173": {
+      "phase": "first",
+      "prior": false,
+      "read_ms": [
+        815.199,
+        792.948
+      ],
+      "scopes": 0,
+      "series": "schneider-rd99",
+      "source": "sha256:4957ecf1a8702d6b9492fd4f7554ceae7403323946f9a08d09b8083aa7a95fa2"
+    },
+    "U3004D54BB4BF5A5F4361": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        0.0,
+        0.001
+      ],
+      "scopes": 0,
+      "series": "vertiv-300",
+      "source": null
+    },
+    "U303DB44B0F1A79BA30A2": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        505.192,
+        490.912
+      ],
+      "scopes": 0,
+      "series": "schneider-rd48",
+      "source": "sha256:5655dd4b524419f938b950f4267c2d8d6aafe77f09cc97b60318a4ee86062c9e"
+    },
+    "U33B1C1E2DC1FF0BC08AE": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1125.93283,
+          "export_ms": 860.94721,
+          "reuse": 0,
+          "seconds": 1.197759
+        },
+        "initial": "sha256:fa902d167f15401eac24761fbaadc42361a718f404d02d3d07a2dabf7e088498",
+        "new_classes": 0,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U33B1C1E2DC1FF0BC08AE-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 977.46296,
+          "export_ms": 811.09775,
+          "reuse": 24,
+          "seconds": 1.099799
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        615.952,
+        583.866
+      ],
+      "scopes": 1,
+      "series": "vertiv-022",
+      "source": "sha256:6994f3e131434da9043ab97680a8fb495ba5362f2de96de0feecd79d2063cb40"
+    },
+    "U38837B1A35323391D4DF": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 893.51792,
+          "export_ms": 679.94767,
+          "reuse": 0,
+          "seconds": 0.954039
+        },
+        "initial": "sha256:a114f2697f741a9aac54944422e3baa45999f190fea924ae3cb447672470bcd0",
+        "new_classes": 0,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U38837B1A35323391D4DF-block_total"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 841.10567,
+          "export_ms": 690.54387,
+          "reuse": 24,
+          "seconds": 0.940092
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        2617.481,
+        2429.226
+      ],
+      "scopes": 1,
+      "series": "trane-Trane-ReferenceDesign-1GW-SimplexHighCondAdiabatic",
+      "source": "sha256:2c08a8e04feaaf9c1624870943c1bccd84025991b1fd9e1566459b8d4e74c7c1"
+    },
+    "U38FEA159D1D76D6FFBFF": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 897.39629,
+          "export_ms": 687.72013,
+          "reuse": 0,
+          "seconds": 0.95749
+        },
+        "initial": "sha256:00ad9108f9cc48fae11cb224da2fa5fd137362e4c75960b00715dec14291bc2a",
+        "new_classes": 1,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "U38FEA159D1D76D6FFBFF-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 793.58362,
+          "export_ms": 656.86179,
+          "reuse": 24,
+          "seconds": 0.891059
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        545.519,
+        518.584
+      ],
+      "scopes": 1,
+      "series": "vertiv-028",
+      "source": "sha256:d3ea59a0f37a71ec627df8a6248d1ece8204181f88abc601ad2ca50279dafb1e"
+    },
+    "U39FC4D6CAF6794EAD0B7": {
+      "phase": "second",
+      "prior": false,
+      "read_ms": [
+        9.659,
+        9.538
+      ],
+      "scopes": 0,
+      "series": "claros",
+      "source": "sha256:9208d7c8761e5e40ed338d616175e31ed37da010cbb171c65a48d7b7cf8caa22"
+    },
+    "U3CE42ADD5CE7A87015A7": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1121.34338,
+          "export_ms": 847.49458,
+          "reuse": 0,
+          "seconds": 1.20635
+        },
+        "initial": "sha256:68457e769005645cd651e49c1949722b1e94b97afb8b99dd13270c4f235765a7",
+        "new_classes": 1,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "U3CE42ADD5CE7A87015A7-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1010.94071,
+          "export_ms": 813.89754,
+          "reuse": 24,
+          "seconds": 1.14849
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        459.416,
+        434.366
+      ],
+      "scopes": 1,
+      "series": "vertiv-017",
+      "source": "sha256:8de518988a7fbb05e047d4ea627a82f13842f1f6a633352e53516d9aeb00f10c"
+    },
+    "U48852A98AAF0CFDD1830": {
+      "phase": "first",
+      "prior": false,
+      "read_ms": [
+        0.001,
+        0.0
+      ],
+      "scopes": 0,
+      "series": "vertiv-007",
+      "source": null
+    },
+    "U4B172E80E17A5FA73238": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        1264.017,
+        1192.06
+      ],
+      "scopes": 0,
+      "series": "abb tier iv",
+      "source": "sha256:3abe2d5c018566a5f6734397c9045683d52c4662b4ba62810869e5db7bfd9f17"
+    },
+    "U529F9D5E5ED6A6CA4F7F": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        955.795,
+        928.746
+      ],
+      "scopes": 0,
+      "series": "schneider-rd121",
+      "source": "sha256:fa2ed37f408e3654ffba5c1d035072c398abe09062e73f3e1a1018eadab5ac2d"
+    },
+    "U570D18A23470CCA7B181": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 955.21692,
+          "export_ms": 728.03275,
+          "reuse": 0,
+          "seconds": 1.016688
+        },
+        "initial": "sha256:59dfbefb2c67bcdf243316d2d57547544b733507240233f30d1ef879a4155e83",
+        "new_classes": 0,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U570D18A23470CCA7B181-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 873.80308,
+          "export_ms": 721.36513,
+          "reuse": 24,
+          "seconds": 0.981159
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        374.461,
+        351.178
+      ],
+      "scopes": 1,
+      "series": "vertiv-002",
+      "source": "sha256:0cdd9a95186a20130b06eca67f3153f9e5899219819fb7abfd24409bf621017b"
+    },
+    "U58522B7CBE1D49F6262A": {
+      "phase": "first",
+      "prior": false,
+      "read_ms": [
+        0.001,
+        0.0
+      ],
+      "scopes": 0,
+      "series": "vertiv-018",
+      "source": null
+    },
+    "U5C13DC65B52D224B474C": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1029.57812,
+          "export_ms": 781.54063,
+          "reuse": 0,
+          "seconds": 1.113392
+        },
+        "initial": "sha256:698820d45f4d5c2acac226916a3617501c523535995af2f72b3d8d15b4032e8b",
+        "new_classes": 1,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U5C13DC65B52D224B474C-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 860.11717,
+          "export_ms": 695.52629,
+          "reuse": 24,
+          "seconds": 0.973805
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        578.102,
+        543.005
+      ],
+      "scopes": 1,
+      "series": "vertiv-029",
+      "source": "sha256:b4418f312e8bedb202e7d0f453982c19deb2dc76ca416bd6e93168dd279a386a"
+    },
+    "U5CBACC55763F0949A5FB": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        732.583,
+        686.806
+      ],
+      "scopes": 0,
+      "series": "schneider-rd110",
+      "source": "sha256:f1f6ecf8da39a77e4d8710c955fad5da58dc4f4859e844e1598c639637bfabb0"
+    },
+    "U60F19CD67252161DE4FA": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        384.287,
+        367.562
+      ],
+      "scopes": 0,
+      "series": "schneider-rd47",
+      "source": "sha256:5aaa0037315de9891147f3c86053e2329a9a60b62f5b5053916abdba03967c10"
+    },
+    "U628C84DD3A66A65C5506": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 915.67579,
+          "export_ms": 689.33096,
+          "reuse": 0,
+          "seconds": 0.979193
+        },
+        "initial": "sha256:a788e828ce7b65f351da545db9e13d44c2b057b7f980599fbaff5a64001e42b1",
+        "new_classes": 1,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "U628C84DD3A66A65C5506-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 827.05521,
+          "export_ms": 681.70112,
+          "reuse": 24,
+          "seconds": 0.92253
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        615.903,
+        553.782
+      ],
+      "scopes": 1,
+      "series": "vertiv-030",
+      "source": "sha256:f10036d3d3e3b08d71001bde5c4a7194c94ede9908826c7ea79f5cc708135a02"
+    },
+    "U64A2BFAABAFB956DA52D": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        469.187,
+        429.986
+      ],
+      "scopes": 0,
+      "series": "schneider-crd1",
+      "source": "sha256:daa7ea1c130cf32d6a1b80c4899fe9037ecbb1ea557094cd7f603df23522c869"
+    },
+    "U6781B441C78D26435AA8": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        593.852,
+        541.676
+      ],
+      "scopes": 0,
+      "series": "schneider-rd89",
+      "source": "sha256:3330ddd8e303388816e3ca8ed114b76a9c82e923c5b7c318b00ed1322de3c77f"
+    },
+    "U6D972CDE2AB759EE66E9": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        3.472,
+        3.418
+      ],
+      "scopes": 0,
+      "series": "vertiv-014",
+      "source": "sha256:22986245c7abd576dd802d2d6c93f3f8d5ff2d77f6246f83c5b6286b1707a09c"
+    },
+    "U6F2ED41A02423EBDF26A": {
+      "phase": "second",
+      "prior": false,
+      "read_ms": [
+        26.8,
+        27.091
+      ],
+      "scopes": 0,
+      "series": "huawei",
+      "source": "sha256:c53dd042fb46cbf476203458de76b9765cfa83f8a35cb497f2ce5ffcbd8fa330"
+    },
+    "U721BA03D5FE40EC7F722": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        709.589,
+        664.176
+      ],
+      "scopes": 0,
+      "series": "schneider-rd111",
+      "source": "sha256:7925fbb44f19493174441476d218a82bc9a50029ebeab05584324fb99d7ac7c0"
+    },
+    "U7487B8E61C6A37D49943": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 959.41508,
+          "export_ms": 721.59858,
+          "reuse": 0,
+          "seconds": 1.025631
+        },
+        "initial": "sha256:918eb97956968fca1e6c899b96befd3d4911b21bef6fdad1f1c1180aee31279a",
+        "new_classes": 0,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "U7487B8E61C6A37D49943-block_1",
+          "U7487B8E61C6A37D49943-block_2"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 915.38696,
+          "export_ms": 753.53233,
+          "reuse": 23,
+          "seconds": 1.017288
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        2694.691,
+        2493.57
+      ],
+      "scopes": 2,
+      "series": "trane-trane-reference-design-dsxv2_507",
+      "source": "sha256:2d5453547357a39b0fc5a9551b575f8590d0436710ffcee9a9e4f7855ff069be"
+    },
+    "U7A16E8CDBD5C7098ED34": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 904.91175,
+          "export_ms": 688.36975,
+          "reuse": 0,
+          "seconds": 0.978929
+        },
+        "initial": "sha256:899c4bee842cc8a6f0d060fcdb0549d1450dad20b0b286a93ad5179dd9ec2a95",
+        "new_classes": 1,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "U7A16E8CDBD5C7098ED34-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 879.82617,
+          "export_ms": 718.67246,
+          "reuse": 24,
+          "seconds": 0.998147
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        528.509,
+        479.206
+      ],
+      "scopes": 1,
+      "series": "vertiv-006",
+      "source": "sha256:6fb9d6fe808c77bdcf76a139cd716944eee75e4daf0913c00f3e321eb9d29087"
+    },
+    "U82A8BF21AB8D7DB0A5FC": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        989.809,
+        910.876
+      ],
+      "scopes": 0,
+      "series": "schneider-rd121",
+      "source": "sha256:fa2ed37f408e3654ffba5c1d035072c398abe09062e73f3e1a1018eadab5ac2d"
+    },
+    "U834D42451CF57548BEAE": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 897.87763,
+          "export_ms": 682.48238,
+          "reuse": 0,
+          "seconds": 0.958344
+        },
+        "initial": "sha256:e132b80c67be50141431b41cb8bba795f15ce94daf1f81c159d0b757f7494c8b",
+        "new_classes": 1,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "U834D42451CF57548BEAE-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 802.07921,
+          "export_ms": 660.04912,
+          "reuse": 24,
+          "seconds": 0.899443
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        614.433,
+        556.794
+      ],
+      "scopes": 1,
+      "series": "vertiv-020",
+      "source": "sha256:db586f75cf89e0c2cf42d7f735a8d538624c1894a8838522ff5026125497337d"
+    },
+    "U85B31A0B06A808BFF410": {
+      "phase": "first",
+      "prior": true,
+      "read_ms": [
+        3.156,
+        3.239
+      ],
+      "scopes": 0,
+      "series": "vertiv-007",
+      "source": "sha256:85034c1a6e67e10372187e54fbee750b6f4c14a299ebcec32a68e3612bf5eddf"
+    },
+    "U89CA50FBFA692688A371": {
+      "phase": "first",
+      "prior": false,
+      "read_ms": [
+        0.001,
+        0.001
+      ],
+      "scopes": 0,
+      "series": "vertiv-007",
+      "source": null
+    },
+    "U91F5DFE0C350154C2284": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 890.01833,
+          "export_ms": 671.19071,
+          "reuse": 0,
+          "seconds": 0.947756
+        },
+        "initial": "sha256:4910e15db1278678e3ca88327909a3c9b5bc82a13ed3a6c168b11a4f13bd3e95",
+        "new_classes": 0,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U91F5DFE0C350154C2284-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 807.35071,
+          "export_ms": 654.00242,
+          "reuse": 24,
+          "seconds": 0.905963
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        445.759,
+        409.318
+      ],
+      "scopes": 1,
+      "series": "vertiv-004",
+      "source": "sha256:137951e99935cf5ba17d60da1709dca5cf603021e8bfee30d1f169324909a950"
+    },
+    "U97CECD61DE506B491A16": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1073.57,
+          "export_ms": 807.82079,
+          "reuse": 0,
+          "seconds": 1.15822
+        },
+        "initial": "sha256:0f74775aef51ad31203cb259a6725d5a64de17c678f1d82a3c91f69f3303def7",
+        "new_classes": 1,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U97CECD61DE506B491A16-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 986.59088,
+          "export_ms": 790.87821,
+          "reuse": 24,
+          "seconds": 1.120606
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        628.949,
+        559.428
+      ],
+      "scopes": 1,
+      "series": "vertiv-015",
+      "source": "sha256:ae69ded1cf1d27a70350a321b83c40cced3850fbf799014efaf83d5b61d87701"
+    },
+    "U9926B4B686FCBB900821": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1078.32846,
+          "export_ms": 820.71204,
+          "reuse": 0,
+          "seconds": 1.144904
+        },
+        "initial": "sha256:bf5cdf9ddb729d0677b13765213ae04de3ae1beaa9ccff2a946bc9b54188f8c0",
+        "new_classes": 0,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "U9926B4B686FCBB900821-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 995.35825,
+          "export_ms": 817.90517,
+          "reuse": 24,
+          "seconds": 1.110991
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        530.07,
+        485.37
+      ],
+      "scopes": 1,
+      "series": "vertiv-026",
+      "source": "sha256:05b647dc113a8486e2da2c23b8e3d7fd28fb5cfa4832807b165ef167fb47c3f3"
+    },
+    "U9AB4B3B17D7EBFE6DE22": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        732.081,
+        677.931
+      ],
+      "scopes": 0,
+      "series": "schneider-rd109",
+      "source": "sha256:5253c862393f455d15e8d8e0e52fee1b3c8f2ea1c2410726a38f17a7edd9907c"
+    },
+    "U9BE45F614DEA74EF4BE4": {
+      "phase": "second",
+      "prior": false,
+      "read_ms": [
+        201.817,
+        203.089
+      ],
+      "scopes": 0,
+      "series": "chilldyne",
+      "source": "sha256:f950cd4c0610bef78f84827ae8935b8168e3cb11795865bcfca03a78741c2728"
+    },
+    "U9D1987F13D2F450DB0C3": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        728.207,
+        675.154
+      ],
+      "scopes": 0,
+      "series": "schneider-rd115",
+      "source": "sha256:41fd879bc4f17e5868395e9201ead9cd692e862421a05ab36210c147d5ade9d0"
+    },
+    "U9F3D5B3C93CB603E2200": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        687.829,
+        628.57
+      ],
+      "scopes": 0,
+      "series": "trane-trane-referencedesign-eaton",
+      "source": "sha256:5ab774e1bd167b2b9de24ec966dfbcb9d22b5c1b4a4b36d69d628daaf466eae5"
+    },
+    "UA34F819E4F4A9180601A": {
+      "phase": "second",
+      "prior": false,
+      "read_ms": [
+        26.561,
+        27.065
+      ],
+      "scopes": 0,
+      "series": "huawei",
+      "source": "sha256:c53dd042fb46cbf476203458de76b9765cfa83f8a35cb497f2ce5ffcbd8fa330"
+    },
+    "UA5AEF2D860ABC25472DF": {
+      "phase": "first",
+      "prior": false,
+      "read_ms": [
+        809.066,
+        790.47
+      ],
+      "scopes": 0,
+      "series": "schneider-rd99",
+      "source": "sha256:4957ecf1a8702d6b9492fd4f7554ceae7403323946f9a08d09b8083aa7a95fa2"
+    },
+    "UBDA7EC4BBAC58DC5709D": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 927.70596,
+          "export_ms": 691.98458,
+          "reuse": 0,
+          "seconds": 0.990947
+        },
+        "initial": "sha256:39b8f8c7916d00edf29defd34b030a03969451c3004daf2a6276ca4457909473",
+        "new_classes": 0,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "UBDA7EC4BBAC58DC5709D-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 923.77142,
+          "export_ms": 752.47383,
+          "reuse": 24,
+          "seconds": 1.048551
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        631.126,
+        574.491
+      ],
+      "scopes": 1,
+      "series": "vertiv-024",
+      "source": "sha256:5d55d136481887737ca0a24d7f8dd669ff78f8d5f62f0733ddababb924cc3435"
+    },
+    "UC0017DDF1805D53E90D4": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        709.782,
+        666.761
+      ],
+      "scopes": 0,
+      "series": "schneider-rd111",
+      "source": "sha256:7925fbb44f19493174441476d218a82bc9a50029ebeab05584324fb99d7ac7c0"
+    },
+    "UC18D19D9D33CC24E9D45": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        710.88,
+        683.891
+      ],
+      "scopes": 0,
+      "series": "schneider-rd108",
+      "source": "sha256:83cba735db390a8831f4b9ec8cb896d246650106e3b574660b8d12084bc13b15"
+    },
+    "UC46A4C452FA1097A0D0D": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        836.523,
+        797.744
+      ],
+      "scopes": 0,
+      "series": "schneider-rd113",
+      "source": "sha256:5d1bac02edc86f7841577bece0f6879f1c7b2a03be4b1497255e8e85241ae9f4"
+    },
+    "UC719DF3D28484A1A8CAE": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        715.804,
+        673.637
+      ],
+      "scopes": 0,
+      "series": "schneider-rd109",
+      "source": "sha256:5253c862393f455d15e8d8e0e52fee1b3c8f2ea1c2410726a38f17a7edd9907c"
+    },
+    "UC994ECEF8F751A780B28": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        849.218,
+        798.429
+      ],
+      "scopes": 0,
+      "series": "schneider-rd113",
+      "source": "sha256:5d1bac02edc86f7841577bece0f6879f1c7b2a03be4b1497255e8e85241ae9f4"
+    },
+    "UD805599F841E037B380B": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 972.51317,
+          "export_ms": 734.68908,
+          "reuse": 0,
+          "seconds": 1.031252
+        },
+        "initial": "sha256:ce8a4b0e8b173e238416bbbc281a294636f30213d6d59116b38aef4c2348b7ae",
+        "new_classes": 0,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "UD805599F841E037B380B-block_1",
+          "UD805599F841E037B380B-block_2"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 869.46967,
+          "export_ms": 703.24608,
+          "reuse": 23,
+          "seconds": 0.978245
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        2377.003,
+        2298.435
+      ],
+      "scopes": 2,
+      "series": "trane-trane-referencedesign-acr_506",
+      "source": "sha256:54f193988e033f6de8ebdbeadb96989058d12ed93de4bd5b474f8a7674acbecb"
+    },
+    "UDC5C2523DF8E2E36E3AF": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 902.0535,
+          "export_ms": 682.47025,
+          "reuse": 0,
+          "seconds": 0.964963
+        },
+        "initial": "sha256:f0d6e042d0eab8c7d00f19ee54ad8f844acae1971db0b4ef7539bd0c65691526",
+        "new_classes": 1,
+        "order": [
+          "reused",
+          "fresh"
+        ],
+        "removed": [
+          "UDC5C2523DF8E2E36E3AF-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 791.25117,
+          "export_ms": 652.28308,
+          "reuse": 24,
+          "seconds": 0.886483
+        }
+      },
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        515.08,
+        472.045
+      ],
+      "scopes": 1,
+      "series": "vertiv-027",
+      "source": "sha256:c49ff6a32fced1c9b68005cb587f754a685b7d923511591c7323c0164b1a0bf2"
+    },
+    "UDFB5779224D1E389516C": {
+      "phase": "first",
+      "prior": false,
+      "read_ms": [
+        0.001,
+        0.001
+      ],
+      "scopes": 0,
+      "series": "vertiv-021",
+      "source": null
+    },
+    "UE0A64B0B6D837FA4EDC3": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        546.023,
+        535.53
+      ],
+      "scopes": 0,
+      "series": "schneider-rd89",
+      "source": "sha256:3330ddd8e303388816e3ca8ed114b76a9c82e923c5b7c318b00ed1322de3c77f"
+    },
+    "UE132C3026636E91F3A89": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 1031.91108,
+          "export_ms": 792.379,
+          "reuse": 0,
+          "seconds": 1.095548
+        },
+        "initial": "sha256:65bf4ec0478c0e9c0c4aae5d79627e613c1ab049f8d9fae5fb2ba0f14b7fbd48",
+        "new_classes": 0,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "UE132C3026636E91F3A89-block_total"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 857.59146,
+          "export_ms": 699.10354,
+          "reuse": 24,
+          "seconds": 0.962944
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        2084.817,
+        2080.891
+      ],
+      "scopes": 1,
+      "series": "trane-Trane-ReferenceDesign-TCA",
+      "source": "sha256:a397705511e6066ef5e459219f6b2346124f96cc2973bb8fa0faed099b9592b6"
+    },
+    "UE7A271EE676B03037228": {
+      "phase": "dev",
+      "prior": true,
+      "read_ms": [
+        1191.361,
+        1163.945
+      ],
+      "scopes": 0,
+      "series": "schneider-rd120",
+      "source": "sha256:8dfd1823a0faa989034549600357319d0e959d67d858975c8c55496d6b867802"
+    },
+    "UE84CAE8D69ACB787391B": {
+      "phase": "second",
+      "prior": false,
+      "read_ms": [
+        222.976,
+        222.957
+      ],
+      "scopes": 0,
+      "series": "chilldyne",
+      "source": "sha256:618e6335d44af1f064ec9eb05d19cbb91d6d4209a768380ac625c79eabb0fee4"
+    },
+    "UF4E6989385FF992729D5": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        886.997,
+        874.496
+      ],
+      "scopes": 0,
+      "series": "schneider-rd100",
+      "source": "sha256:9079b399290e82a9fb72a4d5dd76292831f37a2608a27c6efd0cdc1304c63a58"
+    },
+    "UF5D98B10BD2D59D9753D": {
+      "experiment": {
+        "fresh": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 819.454,
+          "export_ms": 621.87746,
+          "reuse": 0,
+          "seconds": 0.874496
+        },
+        "initial": "sha256:6a2f68286a64e1a2dc60d77cbdcc30a127214673d2872978d850195a9f1de7ff",
+        "new_classes": 0,
+        "order": [
+          "fresh",
+          "reused"
+        ],
+        "removed": [
+          "UF5D98B10BD2D59D9753D-it"
+        ],
+        "reused": {
+          "content": "sha256:d68e60ae626cfdc583cfef2d443c9c864050af152bd59ce87c6a80f1a4b920f9",
+          "core_ms": 786.35587,
+          "export_ms": 645.33883,
+          "reuse": 24,
+          "seconds": 0.879904
+        }
+      },
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        414.562,
+        437.206
+      ],
+      "scopes": 1,
+      "series": "vertiv-003",
+      "source": "sha256:432dde025af0db15989e0bf5fc02cf754bdd875b167caa02260a85c102862c55"
+    },
+    "UFCFEE9DBAEA55D7BD146": {
+      "phase": "dev",
+      "prior": false,
+      "read_ms": [
+        395.037,
+        389.61
+      ],
+      "scopes": 0,
+      "series": "schneider-rd47",
+      "source": "sha256:5aaa0037315de9891147f3c86053e2329a9a60b62f5b5053916abdba03967c10"
+    }
+  },
+  "format": "texsys.plant.restoration/1",
+  "helper": "sha256:5b5a3023f501d755f55222d47ca9ea6a9c22cd09593e9b7a23e8f525c8db1e36",
+  "method": "sha256:6dac19e77995df92de789b18f4d30fb306906658dea620088e89fbba665e1741",
+  "program": "sha256:3205db0cdd3a1035d657e69a9c469e098ac9b46c2132c8f14f1f20e044c4a292"
+}

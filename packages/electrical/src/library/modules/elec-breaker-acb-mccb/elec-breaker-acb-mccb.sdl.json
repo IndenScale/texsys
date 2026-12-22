@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "root": "ElecBreakerAcbMccb",
+  "components": {
+    "ElecBreakerAcbMccb": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "line_in": {
+          "direction": "in",
+          "kind": "ac-power",
+          "max_connections": 1
+        },
+        "load_out": {
+          "direction": "out",
+          "kind": "ac-power",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 74.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "IEC 60947-2 抽屉式万能断路器与电子脱扣器 L-S-I-G 配合特性参考规格"
+          }
+        }
+      }
+    }
+  }
+}

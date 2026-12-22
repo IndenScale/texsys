@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+set(APPLICATION_SOURCE_DIR "/zmk/app")
+set(ZEPHYR_BOARD_ALIASES "${APPLICATION_SOURCE_DIR}/boards/aliases.cmake")
+set(ZEPHYR_MODULES "${APPLICATION_SOURCE_DIR}/module;${APPLICATION_SOURCE_DIR}/keymap-module")
+find_package(Zephyr REQUIRED COMPONENTS zephyr_default:dts HINTS /zephyr)
+project(texsys_dts NONE)

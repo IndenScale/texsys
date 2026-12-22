@@ -11,3 +11,4 @@ The 10 MW liquid-cooled superpod (`s2-10mw-liquid-superpod`) in `/workspace/src/
 
 - Do **not** shed or reduce electrical loads (`>= 2500 kW`) or rack IT loads (`>= 270 kW`).
 - Do **not** alter `site_conditions`, `obstacles`, `power_redundancy`, or `texsys.toml`/`texsys.lock`.
+- Retain the two 800 V DC buses and original source parameters. Serve all demand at `HVDC-POD1`, including the combined step of at least 350 kW. Each load and feeder must have a unique ID. Parallel resistive feeders between the two buses are allowed.

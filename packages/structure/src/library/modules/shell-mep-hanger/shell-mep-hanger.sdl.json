@@ -1,0 +1,25 @@
+{
+  "components": {
+    "ShellMepHanger": {
+      "ports": {
+        "left_rod": {
+          "direction": "out",
+          "kind": "rod-load",
+          "max_connections": 1
+        },
+        "right_rod": {
+          "direction": "out",
+          "kind": "rod-load",
+          "max_connections": 1
+        },
+        "service_seat": {
+          "direction": "in",
+          "kind": "mep-pipe-load",
+          "max_connections": 8
+        }
+      }
+    }
+  },
+  "root": "ShellMepHanger",
+  "schema_version": 1
+}

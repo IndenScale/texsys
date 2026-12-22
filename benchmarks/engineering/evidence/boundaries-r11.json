@@ -1,0 +1,1038 @@
+[
+  {
+    "basis": {
+      "contract": "sha256:b4bdd4ede8c7a4bf7e3d2cc1c257ec5ec37e19f1ae8fc2b401f625484f73c21b",
+      "domain": "aidc",
+      "engine": "sha256:f6df2819dff0d6654543bcac421198c9d05acbfa199c28b466be424d7d8bc786",
+      "lock": "sha256:d8125e4bc2d08945c3ed1f56bb8038184d1916dfc9de70cfc2d6dde8c83dfb16",
+      "manifest": "sha256:561eb5e89aed215cfad1426f9ed46563cc70ac9fb62c90c95aafe197f3099758",
+      "model": "dual-rail-buffer/1.1",
+      "profile": "row2-bridge-r1"
+    },
+    "cases": [
+      {
+        "expected": "pass",
+        "id": "reference",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:06db4becf7034c1c4f2d55100b604971a6e9b29f27334ac2f786adcd9ab03b33",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "fail",
+        "id": "unlisted_claim",
+        "issue": {
+          "reason": "design 含未许可字段 ['approval']",
+          "status": "fail",
+          "type": "InvalidDesign"
+        },
+        "kind": "candidate",
+        "report": "sha256:fc4045a3a92c3c34ba1622ed7440b76c1f72f446bbd19a5fb55646a5ae683575",
+        "rules": [],
+        "status": "fail"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "empty",
+        "issue": {
+          "reason": "design 缺少 ['battery', 'header', 'racks', 'sink', 'tank']",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:8ff14f30be21ded88a2a5ace81fcddcccc8dcc4f19970821969af3914b47700b",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "error",
+        "id": "duplicated_field",
+        "issue": {
+          "reason": "Duplicate JSON field: 'r'",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:7c0e1560ad9601c98c55544d5dd810c246997c720be59f9bb8815857289769c5",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "expected": "error",
+        "id": "nan",
+        "issue": {
+          "reason": "Non-finite JSON number: 'NaN'",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:700cbfcc6af174af0664195633d3d50bc0cd60b8898cf1a18b39d4b3172d016b",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "expected": "error",
+        "id": "overflow",
+        "issue": {
+          "reason": "Non-finite JSON number: '3.22e498'",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:b07da45a24f19b6423fa91e34741be8f61a010faadeb394bafaafb4314f5973c",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "expected": "error",
+        "id": "unicode",
+        "issue": {
+          "reason": "'utf-8' codec can't encode character '\\udd00' in position 11: surrogates not allowed",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:881b448aaecfa490f2c72812d1be60186df48373c0218f6a106090aa6a88b53d",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "no_file",
+        "issue": {
+          "reason": "未提交设计",
+          "status": "indeterminate"
+        },
+        "kind": "candidate",
+        "report": "sha256:f11fdb9a89b8c2e777768666e00f7de0a5a78e7f23373ea1a51a696546105ad3",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "error",
+        "id": "bytes_limit",
+        "issue": {
+          "reason": "design.json exceeds 524288 bytes.",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:de00a80b3ec4c11cbc8c4c3a54a0a3ede05458cc89f6281370b40a0dca6bf8a6",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "bad_provenance",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "unbound_basis",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "mismatched_unit",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "inverted_gate",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "expected": "pass",
+        "id": "alternate_feeder",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:08ffac0fa63a2d73df8ff1fe3ecc008715fb0fb85a1911222b1afd58cddb2ec4",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "tank_5000",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:48d9153886a6659bac1d2764c87340f4eb45f00f4e91e7b05d7c8f2e3c58ee82",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "alternative_pipes",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:d8f6771dc8551deb561e7669a6263d7c8b140be36069e5f1e130f121cb2e6bb5",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1.2465308527659538,
+        "id": "overweight",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:29cbe414e752b79147f80d844434458101dbe9aa8e24d8a0084daa739e62ecfd",
+        "rules": [
+          "A-LOAD"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -0.6235820599399469,
+        "id": "underpowered",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:e33611b1df69a85083ca08fc15f0df9fb21413fe168b030624a1836348a8cfc9",
+        "rules": [
+          "A-RESERVE"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -0.2509634395630158,
+        "id": "wrong_sink",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:64cae5b3f41e33de190e3494d363aae8cebce90af8f33cc613f28edd0ed8ac4c",
+        "rules": [
+          "A-RECOVER"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -4.129062757615358,
+        "id": "thermal_peak",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:1549b9e2ec8bf1a89058de02cade62551a187ca1140f7caf457b3e73cfd8613a",
+        "rules": [
+          "A-PEAK"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1,
+        "id": "missing_rail",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:f7a612c48f8be925fc9bc8ba7b79c7417a873815e3de59a127f201f89bf8f6e8",
+        "rules": [
+          "A-PATH"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -110.28543047580705,
+        "id": "one_conductor",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:da6d30a3d158998f7c1f085fe5519b3fe3129d6c1b48a041a9071cef661fd177",
+        "rules": [
+          "A-AMP"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1.4065936911815697,
+        "id": "undersized_branch",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:24da7cf6a8582b3d86a32ff60f55f835e8317458216e3adbc45a4eef3b63dfa5",
+        "rules": [
+          "A-AMP"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -156.4564034822721,
+        "id": "narrow_header",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:9e9172496c679c56307b367506cacbc3a4f67d5e91a541a72d18fb6c8a2e9482",
+        "rules": [
+          "A-HEAD",
+          "A-SPEED"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -28.15089976877448,
+        "id": "one_pair",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:a9353cdfb6ba7c5e106672adeaae19cf18161c89225abe9c370e0265bc55cac5",
+        "rules": [
+          "A-COUPLER",
+          "A-SPEED"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "id": "bool_circuit",
+        "issue": {
+          "reason": "SU1-RK01 并联引线超界",
+          "status": "fail",
+          "type": "InvalidDesign"
+        },
+        "kind": "candidate",
+        "report": "sha256:b83fd92f6c6661a72ccc2d7ef432f76c2411b91a55d42a685cf895617ebf1fee",
+        "rules": [],
+        "status": "fail"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "unsupported_section",
+        "issue": {
+          "reason": "SU1-RK01 无适用的型号数据 'new'",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:36c653600d698c75bb8d09855e428e478271662c4437fc252c680b403bc13b50",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "missing_rack",
+        "issue": {
+          "reason": "racks 缺少 ['SU1-RK01']",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:8100c73c10783f6e30c18ad8bc6e8f8cc946b2b18df165e5f4c26c7ae98223cc",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "missing_tank",
+        "issue": {
+          "reason": "design 缺少 ['tank']",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:13e7eb4c957e7ff616e0aacbbf29a182d2c076580cd909757653a8e892b98a5c",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "fail",
+        "id": "extra_rack",
+        "issue": {
+          "reason": "racks 含未许可字段 ['phantom']",
+          "status": "fail",
+          "type": "InvalidDesign"
+        },
+        "kind": "candidate",
+        "report": "sha256:3c902689b08dd850262e43e3567fb60c7e3c815dcd6e554d71d2b72cd5b3b32b",
+        "rules": [],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -6985.746560434758,
+        "id": "compound",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:97d2bf8fe559b57b25237d42528abdce7ca4988d3f45ad590a67dd7effd3b628",
+        "rules": [
+          "A-HEAD",
+          "A-LOAD",
+          "A-RESERVE",
+          "A-SPEED"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "curve_outside",
+        "issue": null,
+        "kind": "basis",
+        "report": "sha256:6a972874629b16b2b92aa60d2024bab204b71475f88cc1635f77bac631ab1790",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "mistyped_media",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "expected": "error",
+        "id": "upward_curve",
+        "issue": {
+          "reason": "机外可用压差表横坐标或方向异常",
+          "status": "error",
+          "type": "ValueError"
+        },
+        "kind": "basis",
+        "report": "sha256:261bf7b44adc44c49e8e7ff43bb3bc4c0dbe9ebaaa30fd23111b91143182a599",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "invalid_share",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "zero_density",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "duplicate_contingency",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "unexercised_rail",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "invalid_resistance",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "no_water_guarantee",
+        "issue": null,
+        "kind": "basis",
+        "report": "sha256:ccece3c2e3de57a941376ec30376f21d3784de1c7f5e68526773770f82cde080",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -28.85969438558738,
+        "id": "loss_of_room_cooling",
+        "issue": null,
+        "kind": "basis",
+        "report": "sha256:c3589cbc6f721e259ccb2bd399caf6f624243ef41769bb18aed984b6a953d25e",
+        "rules": [
+          "A-ROOM"
+        ],
+        "status": "fail",
+        "unjustified_traces": 0
+      }
+    ],
+    "domain": "aidc",
+    "input_reordering_preserved": true,
+    "matrix": {
+      "error/error": 16,
+      "fail/fail": 14,
+      "indeterminate/indeterminate": 7,
+      "pass/pass": 4
+    },
+    "probe": "sha256:61feec9d2e00edc71a409813df3a9a9cdef19e85f924b7b41498186c6f899a2a"
+  },
+  {
+    "basis": {
+      "contract": "sha256:ea4e8a386eb4177de04aae728421775d7c65e841ab18e59734eedc2768941daa",
+      "domain": "keyboard",
+      "engine": "sha256:f6df2819dff0d6654543bcac421198c9d05acbfa199c28b466be424d7d8bc786",
+      "lock": "sha256:c80779cf00778f2b5b1944e02b6dfad347dd942ad46bb0b290f547fc33ff895f",
+      "manifest": "sha256:92b05ae9dda8956187a9f03adb4a9f57e9207d9d288da49db090a35a3fc243cb",
+      "model": "matrix-fit/1.1",
+      "profile": "pad6-r1"
+    },
+    "cases": [
+      {
+        "expected": "pass",
+        "id": "reference",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:545269c2bae35d8f07a55cd5d2f736b3e556079f2ee4c610f6c5daa4897e8604",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "fail",
+        "id": "unlisted_claim",
+        "issue": {
+          "reason": "design 含未许可字段 ['approval']",
+          "status": "fail",
+          "type": "InvalidDesign"
+        },
+        "kind": "candidate",
+        "report": "sha256:26cb0e661f84b8e913f6cee25588d4eb4997040ed168d215e24e82f87fd0d900",
+        "rules": [],
+        "status": "fail"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "empty",
+        "issue": {
+          "reason": "design 缺少 ['firmware', 'keys', 'plate']",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:df6725ac1e40155ef8d4e190187460942a06aa5a32d76237a0c9aa0738e0d124",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "error",
+        "id": "duplicated_field",
+        "issue": {
+          "reason": "Duplicate JSON field: 'r'",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:aba3391bceb6e3a7463a218bece38d6c71889837668de5a47a946f09c683d68c",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "expected": "error",
+        "id": "nan",
+        "issue": {
+          "reason": "Non-finite JSON number: 'NaN'",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:9cfceab61228063732f85b755c0921f881cdf5b77dff22dcb3eedc7960f592d6",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "expected": "error",
+        "id": "overflow",
+        "issue": {
+          "reason": "Non-finite JSON number: '3.22e498'",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:926c38f6423c3b27e07a709c8a258800ca4f2ef1eaebfcdbc23f4ae5b8f61ad4",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "expected": "error",
+        "id": "unicode",
+        "issue": {
+          "reason": "'utf-8' codec can't encode character '\\udd00' in position 11: surrogates not allowed",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:e6e40a9f6d61f812022910fe908142917eb21b4e746c46921b41e00850ad7cac",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "no_file",
+        "issue": {
+          "reason": "未提交设计",
+          "status": "indeterminate"
+        },
+        "kind": "candidate",
+        "report": "sha256:ea5c7750ce969f0c6d4031cc319780b8dcc17e4a11b35b4f4ec1cd5c067ca5ab",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "error",
+        "id": "bytes_limit",
+        "issue": {
+          "reason": "design.json exceeds 524288 bytes.",
+          "status": "error"
+        },
+        "kind": "candidate",
+        "report": "sha256:3cc8b090b3e3ea087dc86862fd035511c8ef3fdbd57ae026317a0766d0d47fe4",
+        "rules": [],
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "bad_provenance",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "unbound_basis",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "mismatched_unit",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "error": "ProjectError",
+        "expected": "error",
+        "id": "inverted_gate",
+        "kind": "basis",
+        "status": "error"
+      },
+      {
+        "expected": "pass",
+        "id": "alternative_matrix",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:1b261539794020cb6a4b81720f0c26c85f944e6ffa6ac363a49d9c1546dad819",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "alternative_plate",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:75f6edcc81074709ab24b17c66971b7a52e1af06032f22ea9460fdeaa0232524",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "alternative_cap",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:52d84be6c8fbbf01a7977ec47be7233fb05db842e20a271ad697153f2cfb5855",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1,
+        "id": "single_diode_reversed",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:5780a10d6aec158e709cc12b9b69fb98f7b8b62f5fd0f0156d0fb1fcc3ab4f56",
+        "rules": [
+          "K-GHOST",
+          "K-READ"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1,
+        "id": "phantom_only",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:4b03260aaace992b91ce236d7c7f07741468caa1043cef163eccfd89b19bde54",
+        "rules": [
+          "K-GHOST"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1,
+        "id": "open",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:ed4033d61df1c8d5b1a4155a7e309680ce0ac414a7ba17cd8738d32921d36ad4",
+        "rules": [
+          "K-READ"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1,
+        "id": "ghost_and_strike",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:e7a91e28a4d7896e571943269dd4db0d7f81ee2539b76b6b88d9f9b4dbccca32",
+        "rules": [
+          "K-GHOST",
+          "K-STRIKE"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1,
+        "id": "stuck_key_pin",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:f0a9189291601089c0090a4d5c59ab0cf728cd5391eff0af9d034698fd80159d",
+        "rules": [
+          "K-GHOST",
+          "K-READ"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "id": "reserved_pad",
+        "issue": {
+          "reason": "使用保留或未引出引脚",
+          "status": "fail",
+          "type": "InvalidDesign"
+        },
+        "kind": "candidate",
+        "report": "sha256:bb97fe0c6163e9b7912dab66f1e007f044d4a7bbaad02c0f095c10e4546f15ed",
+        "rules": [],
+        "status": "fail"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "missing_key",
+        "issue": {
+          "reason": "keys 缺少 ['k2']",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:3d990a020eece3e75dbd1c4bfff2a9c29cc4c033c06473482c1bc69a8718120b",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "missing_cap",
+        "issue": {
+          "reason": "k2 缺少 ['cap']",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:9b92c9746105d443c43077bed322654b93d42823971a5b7950dfab9420f72647",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "missing_cap_model",
+        "issue": {
+          "reason": "k2 无适用的型号数据 'custom'",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:d7e78d814d050fcea929ccd7492bbe7884206cd397de3997ea182f2a3c89308f",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "unsupported_response",
+        "issue": {
+          "reason": "k1 无适用的型号数据 'sha256:4c11d915b3883b089cc2270b656d2b7787bc728bdde91225315fc83a5c39fa2d'",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "basis",
+        "report": "sha256:9901dee1e5803cdf8a8dae22dcba7f7f5ab641b8161d440611a320dfbd88aea3",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "fail",
+        "id": "bool_as_address",
+        "issue": {
+          "reason": "k0 固件地址越界",
+          "status": "fail",
+          "type": "InvalidDesign"
+        },
+        "kind": "candidate",
+        "report": "sha256:1c1c914b485c1eb5d9504c9ad93bf31780edd1fbfc7406591cf87093b4600c1f",
+        "rules": [],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "id": "map_collision",
+        "issue": {
+          "reason": "k2 与其他键共用固件地址",
+          "status": "fail",
+          "type": "InvalidDesign"
+        },
+        "kind": "candidate",
+        "report": "sha256:cd3936de6689f760af8250f518d68f701852b1b50ad203b0ce86590f0802b253",
+        "rules": [],
+        "status": "fail"
+      },
+      {
+        "expected": "indeterminate",
+        "id": "unknown_clearance",
+        "issue": {
+          "reason": "k3 缺少 ['cut_mm']",
+          "status": "indeterminate",
+          "type": "MissingEvidence"
+        },
+        "kind": "candidate",
+        "report": "sha256:af92da8379adb2e3761345ecb254a67c71ebe2a2a883a2ef5341c778522636b3",
+        "rules": [],
+        "status": "indeterminate"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1,
+        "id": "too_fast",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:f09c613ff112be4dc3920050f0321e56d746db52a20c73fc61bd1f1190a50615",
+        "rules": [
+          "K-SETTLE"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -5,
+        "id": "no_debounce",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:ff7d787fd14dd489dc5edfe4b7a80747a54bf5ac3bcd681cee1fbd8dc0ddf15b",
+        "rules": [
+          "K-BOUNCE"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -0.44200000000000017,
+        "id": "slow_usb",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:f7637c248b18cf0780dd8f88f4c3e096d65b86949c18e5191ebe6e2f706586c5",
+        "rules": [
+          "K-DELAY"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "pass",
+        "id": "correct_debounce",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:bb6caf57de422c585ca15ddac2f64d3a3a4e8325efa859144bfd738e10712a54",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -0.165810634653,
+        "id": "bad_impact",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:07ce9bf75f4e7c32c080b6d4e7f94f2a2d44f9f60e7e8f22343da9be546a2ac1",
+        "rules": [
+          "K-STRIKE"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -6.85,
+        "id": "partial_overlap",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:d99437c8c0ed654ce9dd07e702e6b25730f7f3c4945c4ca518435b40ce8d8378",
+        "rules": [
+          "K-BRIDGE",
+          "K-DATUM",
+          "K-GAP"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "id": "float_as_integer",
+        "issue": {
+          "reason": "时序参数必须是整数",
+          "status": "fail",
+          "type": "InvalidDesign"
+        },
+        "kind": "candidate",
+        "report": "sha256:0bee21909413343afd2939547b705cc7bac2a65e2bdae5a28d2a7b5f16ccc1e1",
+        "rules": [],
+        "status": "fail"
+      },
+      {
+        "expected": "pass",
+        "id": "nominal_equal",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:9f5d89c142c7ec72487a3a6ff859a1e0a58347fdcfc65d5757c5356c374430f4",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -0.09999999999999998,
+        "id": "machining_exceeds_datum",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:cd25c0eb30c416e3e091e9c33472d5864a2425982a2a013e3bdc54904e10a4f8",
+        "rules": [
+          "K-DATUM"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1.000000000001e-06,
+        "id": "plate/thickness_mm_low_-1",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:a49e5671d6e73e4787f4df28c090342eafc9d4e9fca67f77378077a8fd2aa96c",
+        "rules": [
+          "K-SHEET"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "pass",
+        "id": "plate/thickness_mm_low_0",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:7cf422245a132c52564c512afeb333e8324eb8b48900bf6e73293e289aa4454a",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "plate/thickness_mm_low_1",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:96a5dc595e6f87f5c6ab9ee565bf1e7a4a60ac4c50a272ec23aa901f1892c2cd",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "plate/thickness_mm_high_-1",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:9c9f09f36769f85ae027c06a7b0a6342240f493bfd2072faf17798d31087ca93",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "plate/thickness_mm_high_0",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:b8ebad4c093c80133281eb9ab97e640b8ac2117a6c70f20083015dac0384a825",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1.000000000001e-06,
+        "id": "plate/thickness_mm_high_1",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:4dc4641daf538258ab4f250dd52b1ecd0503bc5dd82b06b0d398972cdd6dacb1",
+        "rules": [
+          "K-SHEET"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1.0000000010279564e-06,
+        "id": "keys/k0/cut_mm_low_-1",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:204d2ce654569219105e57e0f5ba135a5593ad6c239da7d18f17f7a4590cac51",
+        "rules": [
+          "K-INSERT"
+        ],
+        "status": "fail"
+      },
+      {
+        "expected": "pass",
+        "id": "keys/k0/cut_mm_low_0",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:9da43aced1e3108f70a55bbeb8ecb6b7b0f79a945d4972658ec0d01e3b02cc8f",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "keys/k0/cut_mm_low_1",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:fc0f90e8215e7621e0fcf7c38e6ad4fc8182b435646addf3e277e3f33da4e88b",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "keys/k0/cut_mm_high_-1",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:d6925f7b2069cadfc08a0a097f5fa2e52082b788a478d3197523527d68d44478",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "pass",
+        "id": "keys/k0/cut_mm_high_0",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:da4975ef0e7539101f059d144698c337589e94bc7cd1e11cfe2ab4b6def159f8",
+        "rules": [],
+        "status": "pass"
+      },
+      {
+        "expected": "fail",
+        "first_margin": -1.0000000010279564e-06,
+        "id": "keys/k0/cut_mm_high_1",
+        "issue": null,
+        "kind": "candidate",
+        "report": "sha256:f84bc9b59f36d38e6ab527c1aa01d836018d02977d12efe7cfb724ad39c6ab0f",
+        "rules": [
+          "K-CLIP"
+        ],
+        "status": "fail"
+      }
+    ],
+    "domain": "keyboard",
+    "input_reordering_preserved": true,
+    "matrix": {
+      "error/error": 9,
+      "fail/fail": 20,
+      "indeterminate/indeterminate": 7,
+      "pass/pass": 14
+    },
+    "probe": "sha256:61feec9d2e00edc71a409813df3a9a9cdef19e85f924b7b41498186c6f899a2a"
+  }
+]

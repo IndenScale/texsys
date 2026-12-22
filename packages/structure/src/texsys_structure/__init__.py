@@ -106,3 +106,16 @@ def grid_frame(
     owner = f"BEAM-{x_axis}-{first}-{last}"
     for part in beam_section.beam(start, stop, grid.x[x_axis], top, along_x=False):
       yield owner, part
+
+
+from texsys_structure.shell import build_shell_project, evaluate_shell_project  # noqa: E402
+from texsys_structure.steel_hall_simready import build_steel_hall_simready, evaluate_steel_hall  # noqa: E402
+
+__all__ = [
+  "ISection",
+  "build_shell_project",
+  "build_steel_hall_simready",
+  "evaluate_shell_project",
+  "evaluate_steel_hall",
+  "grid_frame",
+]

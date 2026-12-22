@@ -7,6 +7,9 @@
 
 def Xform "Module"
 {
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
     def Scope "Geometry"
     {
         def Cube "TrailerDeckFront"
@@ -75,9 +78,9 @@ def Xform "Module"
         def Cylinder "TurbineExhaustStack"
         {
             uniform token axis = "Z"
+            double height = 1.54
             color3f[] primvars:displayColor = [(0.36, 0.4, 0.45)]
-            double height = 1.5400
-            double radius = 0.7800
+            double radius = 0.78
             double3 xformOp:translate = (11.6, 1.525, 4.96)
             uniform token[] xformOpOrder = ["xformOp:translate"]
         }
@@ -148,3 +151,4 @@ def Xform "Module"
         }
     }
 }
+

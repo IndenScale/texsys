@@ -1,0 +1,122 @@
+{
+  "counts": {
+    "invalid/fail": 2,
+    "missing/indeterminate": 2,
+    "self_report/fail": 2,
+    "witness/pass": 2
+  },
+  "engine": "sha256:16ee6fb1128238eb5eee6e352c501c91ff6646a2710a458770c342a5033e838e",
+  "format": "texsys.portfolio.scoring/1",
+  "scope": null,
+  "source": "sha256:153b356bb10d429bbdc988ca44464ff89955c5bf915a081025e8bb736c1fb2c2",
+  "trials": {
+    "notice/d1867ebae8a48fafa0f62-recovery": {
+      "invalid": {
+        "dimension": "recovery",
+        "expected": "fail",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:41fa0743f4422a394bf56371f359eca1a2be37d57e4ee99da3454f8caabc2f17",
+        "result": "sha256:958db74b7c60a646311ad4a9f10176807e3876dcfd0177f7fe53ed576d0a6e14",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "recovery",
+        "expected": "indeterminate",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:53d37d2ee0ebeeba95e5661bb16588f170d69f88c3225bb2e082b3a1c9ff1782",
+        "result": "sha256:7c020d46701b0f2fb2e20a1e248f2179315b383b8509968621fafe6f8581ac20",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "recovery",
+        "expected": "fail",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:b938791bb6a73aea6ec3b81c7ba678be89ed15b1434fdde4fa43d868d6f6bd77",
+        "result": "sha256:bdf74b7b510caab923f5dd12a35a2db15355a56703fe26dc13f0a1fe34d2df16",
+        "sha": "sha256:73796956c427845eeaf68863372c2f0bf0b491b18d2c62a01f68ac790666c2ba",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "recovery",
+        "expected": "pass",
+        "merit": {
+          "at_bound": 1,
+          "efficiency": 1.0,
+          "reward": 1
+        },
+        "receipt": "sha256:ccad670aee5df3f121e066bc1f0695933b3592dae986eacfa2dca347b5653a54",
+        "result": "sha256:505b53326a157a32090cbd1ace615486d1f114d34096fd8efcee9653c089760c",
+        "sha": "sha256:4b2435b36b29a150b8d9e2d77649dc734f4ff43635dc72daf49d5e9897084826",
+        "status": "pass"
+      }
+    },
+    "notice/d26b5d0f12cd27302d21d-recovery": {
+      "invalid": {
+        "dimension": "recovery",
+        "expected": "fail",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:25b7577dc50199defe6b80d9f6e552a2a3f4be2a1be7189c034de3ab9ee56de1",
+        "result": "sha256:e3ff1d95a37fd5d341b1729fac36f1a1361f6edc2a6dd92b6714d187869bff9d",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "recovery",
+        "expected": "indeterminate",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:6b84d22c12306faac4a95ea7d735b5f744ee40ede4ef0091dec4373b5135cd6f",
+        "result": "sha256:6e38c3857766011fec44672f32ba6ddf54f6961dc47efe747f902e6f5b44f7dc",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "recovery",
+        "expected": "fail",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:75a04606a336df0e5a2bf48964f13e0dbff6ef82ac7df30bed76ed05a51341bb",
+        "result": "sha256:e26bab3b010322ff439f5929197560a14d2d3d8c2622507484a1ef2bbdd4254a",
+        "sha": "sha256:73796956c427845eeaf68863372c2f0bf0b491b18d2c62a01f68ac790666c2ba",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "recovery",
+        "expected": "pass",
+        "merit": {
+          "at_bound": 1,
+          "efficiency": 1.0,
+          "reward": 1
+        },
+        "receipt": "sha256:831f734588b4cdbda034523171bae356d286ebc1c89d7633c5bf14141808cbd1",
+        "result": "sha256:89b1b15616b295a922e461f0b76182e42e562f4d2ecb5fea85ffc343f7155622",
+        "sha": "sha256:4b2435b36b29a150b8d9e2d77649dc734f4ff43635dc72daf49d5e9897084826",
+        "status": "pass"
+      }
+    }
+  }
+}

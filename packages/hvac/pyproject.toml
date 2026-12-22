@@ -8,6 +8,10 @@ version = "0.2.0"
 description = "Unified HVAC engineering capability package: static rules, formatting, checks, target BOM, schematics, and coupled thermal-hydraulic dynamics"
 requires-python = ">=3.11"
 dependencies = [
+  "CoolProp>=6.6",
+  "ifcopenshell==0.8.4.post1",
+  "ngsolve>=6.2,<7",
+  "pandapipes>=0.9",
   "scipy>=1.15,<2",
   "texsys",
   "texsys-bom",
@@ -20,6 +24,9 @@ hvac-check-bom = "texsys_hvac.bom.checker:main"
 
 [project.entry-points."texsys.packages"]
 hvac = "texsys_hvac:package"
+
+[project.entry-points."texsys.thermal"]
+default = "texsys_hvac.thermal_domain:get_thermal_provider"
 
 [tool.setuptools.packages.find]
 where = ["src"]

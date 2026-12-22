@@ -1,0 +1,554 @@
+{
+  "counts": {
+    "aperture": {
+      "updated": 11
+    },
+    "invisible": {
+      "ok": 11
+    },
+    "move": {
+      "same": 11
+    },
+    "multiple": {
+      "ok": 11
+    },
+    "open": {
+      "ok": 11
+    },
+    "reencode": {
+      "same": 11
+    },
+    "unit": {
+      "ok": 11
+    }
+  },
+  "format": "texsys.imaging.changes/1",
+  "measurements": {
+    "D1D93C0995323734C6C76": {
+      "aperture": {
+        "before": 40,
+        "count": 41,
+        "observation": "sha256:80b94ced5a6ee10edf867cdb135a5f8f25092692b14d75644c7869f644e5d605",
+        "original_candidate": "still_covers",
+        "recomputed": "sha256:2201e0274c452d29d878b52145240edc98ad3d86a1b579d8e6be5131cac8187d",
+        "retained": 40,
+        "source": "sha256:ef574e9eb013133c8d8ee8ea7a3f9f60bb45456b480a5ebcc065e8e3d4fa5858",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:a5afbd892ec52de401cdd06a56741b387466e0a2122aa51f3c811b088334792a",
+        "status": "ok"
+      },
+      "move": {
+        "before": 40,
+        "count": 40,
+        "observation": "sha256:fc83fc2472683f4746608b734ddc1fb075d0d8ff86750df4a88090139f8efe23",
+        "retained": 40,
+        "source": "sha256:7ca24091a1b6a8ccda6e70f37ad681d96255abb5b2415461b4f91bc86579a5e8",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:86beb8b1ea090585906696315ceb006d015a03f69d7ed18337a4f77ab49e67a6",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:58f7aaad9a23ba7fdef3d80ba0c95f375571e9e85402710068c35f870e80659f",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 40,
+        "count": 40,
+        "observation": "sha256:fc83fc2472683f4746608b734ddc1fb075d0d8ff86750df4a88090139f8efe23",
+        "retained": 40,
+        "source": "sha256:3f6dd1ad090fdbfb0d4d65e112cbf3a5ddad68d5c3f1ec958a195a77fad66494",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:eb8bc78e75b0dc60bb5d7ab2a7a5992ba9975f67255e21e675724f817b34d7ab",
+        "status": "ok"
+      }
+    },
+    "D251B09C26C536A1D0CC9": {
+      "aperture": {
+        "before": 7,
+        "count": 8,
+        "observation": "sha256:2a3e862277c3bcef2ae7ddedccbc8c87730fcaa11593d174341abf76983e0aeb",
+        "original_candidate": "fails",
+        "recomputed": "sha256:ac8ea3108e5d86e502d22da0491c6c3466d3e56c467c871c8cfdb96f41fbe09d",
+        "retained": 7,
+        "source": "sha256:926ffbda3e256da9607922981114192e10da40e980008bd67409a2e42ccb58a5",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:9c07a1ca7c21633c72185cb178d821d9ac0dad67b432688c4f4fe6f3e33f0929",
+        "status": "ok"
+      },
+      "move": {
+        "before": 7,
+        "count": 7,
+        "observation": "sha256:0545db5a179a94214f241690728ae02151b9e55ce5509eaf85a1f374c71cb9df",
+        "retained": 7,
+        "source": "sha256:9c6ffa61dc4b774aa9e18532409684b3c758c3d2035e1ca98be29554601937f1",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:53ba114e77b28b0b50f8a541071564b19716775d6066179b7338dc203e91ddee",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:00f955b2833f42cb2f9b56dfa0b893e20314b5533bd85bb9b761f1b7eefe4213",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 7,
+        "count": 7,
+        "observation": "sha256:0545db5a179a94214f241690728ae02151b9e55ce5509eaf85a1f374c71cb9df",
+        "retained": 7,
+        "source": "sha256:e59ec7039a1094bf55430c658073c56b2146b87870421dcd7049f3b3807514e1",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:e706b1394dc414a273f0c834b4634a4c6057c67a3c4a01cd11d1cc7fef97ec58",
+        "status": "ok"
+      }
+    },
+    "D2E20C0AFEE3C4CD50F16": {
+      "aperture": {
+        "before": 53,
+        "count": 54,
+        "observation": "sha256:cc9f7dfcea8fd84033602de1d6f71a318efb8d2369b88c89f5febe2b79f9545e",
+        "original_candidate": "still_covers",
+        "recomputed": "sha256:5cfec357cc5888234ecd9591e0050601737c3a5ddd670cc01a809816ee68b92c",
+        "retained": 53,
+        "source": "sha256:9aaff46f280e742fb04df83d981bc1b750d6fda918b0c405916be6400501af29",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:e4a490bf3bdbb356ef1ca5d23d3ca22552c96896cf77c827a30c97a82de16832",
+        "status": "ok"
+      },
+      "move": {
+        "before": 53,
+        "count": 53,
+        "observation": "sha256:76ff7b44039a5b7a68aeea573b6c037f879b5e3ff4279b013a46475ecde443fa",
+        "retained": 53,
+        "source": "sha256:0159d64acff0004518246519e348d01f1902aeac70aa068a1543687c748d4ef1",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:3abd9500dbea602f228716082c5226fa6dd0b98c15d932d0402f85d6ae87330c",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:827c9a46762986e91c192b3f50ef21fc2bf0a4a6ff2365bbcd058dbbac93fe08",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 53,
+        "count": 53,
+        "observation": "sha256:76ff7b44039a5b7a68aeea573b6c037f879b5e3ff4279b013a46475ecde443fa",
+        "retained": 53,
+        "source": "sha256:6bee861fbe121926307e849236ed243375edddbb07c9254551d27c33e4b96fd5",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:d5e728c793e8f2812501191dc953e56a5adac86ded4bac237ff21a3c97e43a76",
+        "status": "ok"
+      }
+    },
+    "D36146FA55A78263CAB6D": {
+      "aperture": {
+        "before": 9,
+        "count": 10,
+        "observation": "sha256:2e8a4c0dae17c9eb4eb70fee74022822d1bb0b968714b1aa3d1f95442b1cfbf2",
+        "original_candidate": "fails",
+        "recomputed": "sha256:9c7e8263adc005e21272dea7de138d3d1b9c0afd6502730359ce9d02769b0916",
+        "retained": 9,
+        "source": "sha256:5709c467076dc057a40cf62e0112dc5390a6d493469df3b298e4afb661ba2f33",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:82c22672114efb298a98f5a5310653070705d47fada71f01b60eac442291a561",
+        "status": "ok"
+      },
+      "move": {
+        "before": 9,
+        "count": 9,
+        "observation": "sha256:9d31f8e3eeef47b6426aa855ae223dfce4401d73e9ea86395b6d813469f3d2b6",
+        "retained": 9,
+        "source": "sha256:04ba6d6bd2198e35f6fe0497c19c61b0e4856968c6716a1f8032a543866b66c2",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:b77450e6835e1061170e737c5691d281d42ea00ef1b7129c2da4a3b0b9249ea8",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:ed825533b83e34454bde3389b7fc7131eb3bd5c71c381d9def9462af5268c3a6",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 9,
+        "count": 9,
+        "observation": "sha256:9d31f8e3eeef47b6426aa855ae223dfce4401d73e9ea86395b6d813469f3d2b6",
+        "retained": 9,
+        "source": "sha256:fc4610633d8a7be592a2f3bf2bb4944b90f40f24ac2616d89834549ba76b13de",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:425c4e365ae1b5808d7e039a2bd5b35cedbc002fb8b8961d62571460db031f18",
+        "status": "ok"
+      }
+    },
+    "D4A9EA78FF4DAEE97C282": {
+      "aperture": {
+        "before": 21,
+        "count": 22,
+        "observation": "sha256:3a53c77b063cf3f5e3e0443cf128d321c47716a9fafeb093f4d5c4618c411cfe",
+        "retained": 21,
+        "source": "sha256:1a640b389e1ce1b5fd42d60f042e0cafcc172be1ab78ada94fa283b69ccc3bc1",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:0cf9d3e262b5db7af53c5ec7237f7affec1c154ff9e600a565c1272feb9f5117",
+        "status": "ok"
+      },
+      "move": {
+        "before": 21,
+        "count": 21,
+        "observation": "sha256:91b8c71d9a2d3deec845d0e4a7b546cac5f346ff81f5502ee93d2f81c7309d9d",
+        "retained": 21,
+        "source": "sha256:31f07f09110b234fbdb8b8993b2c13d327665df5b514aedcaf60e2898066e445",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:04ec95da3245b3944cc2de9a566f054d8be45098b9d5803db460b085053941be",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:ba6c630b37765a1ca3e45bc21366bd04106cf33bd7bab236a4a8a3b50fdd24b4",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 21,
+        "count": 21,
+        "observation": "sha256:91b8c71d9a2d3deec845d0e4a7b546cac5f346ff81f5502ee93d2f81c7309d9d",
+        "retained": 21,
+        "source": "sha256:ef7c36ad235b465eafd37ed6eadd5b682daa7677d7eafb75dce90377ffd175b5",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:96a1db215c68e3a869114b09a23192526f4735b7514873d51e35e3e82cc1d121",
+        "status": "ok"
+      }
+    },
+    "D5160F5ABF15BBADB9871": {
+      "aperture": {
+        "before": 52,
+        "count": 53,
+        "observation": "sha256:184309196202f21f6c40d3d871a62c254b1e741b62e37193172692d912616615",
+        "original_candidate": "still_covers",
+        "recomputed": "sha256:1a952ffe8eac96639965d7fe8097f612dcb0d018c55b5c1ebb9eb764bcbd3dd3",
+        "retained": 52,
+        "source": "sha256:ce6d5e195ca23fe5d06e698067bd83a856ce70e6436f70e8cc67dba42c5f6efe",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:4ad11913de20e77eadecb5a97e144edfed987ba843482ee26299b0e69dffbe3f",
+        "status": "ok"
+      },
+      "move": {
+        "before": 52,
+        "count": 52,
+        "observation": "sha256:14111974ff14af8ed1cb549e18e8ca4559f48c0717c186bf72d308e2ef8196fa",
+        "retained": 52,
+        "source": "sha256:1e7d73948da7262ab1a4a0c12c5334c58fa1d6b4ebdeeb7dc761276bf0df6dc3",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:fa64072d578bfcf6c9217904edef6946b5bca1313bb4431d50f80237ecec0492",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:0b6ff59c6d8e4b00caa5b0f8d14b4575ae48e2c59cbd6463937938c1b88b24a8",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 52,
+        "count": 52,
+        "observation": "sha256:14111974ff14af8ed1cb549e18e8ca4559f48c0717c186bf72d308e2ef8196fa",
+        "retained": 52,
+        "source": "sha256:3441584d8bfa0f437693bda7467af9d0301b0d900fca633fd6dc29af9f0d88ee",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:49833b3e86cf1d820ca3c1ff6284adb400066f16273763406bd5c707854d839b",
+        "status": "ok"
+      }
+    },
+    "D6DC0A1BBF90C05D2B335": {
+      "aperture": {
+        "before": 7,
+        "count": 8,
+        "observation": "sha256:0f34143bd438abf7858ac62fe9f75088c7d7eae2e46267d41322a7f86dff2ca0",
+        "original_candidate": "still_covers",
+        "recomputed": "sha256:80d0106b3460f8a18653f205832ac9ff19560730932ab4a824b8102b0be0e0cb",
+        "retained": 7,
+        "source": "sha256:a7e7252185d8bc1053e7c4277ee90bd5bc0c50658da4178590f6c1a42567bc3f",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:dab2a1279cb88a4d58121759bdcbc2aa5a95de69b573fa215a70b8d1ab5c360b",
+        "status": "ok"
+      },
+      "move": {
+        "before": 7,
+        "count": 7,
+        "observation": "sha256:8382878cd96cf7cfb081599c85d4c4ce7170451ed1fc8f5e86e8c963532eda68",
+        "retained": 7,
+        "source": "sha256:7ffd8693fc02683760515fa4c71f3ca2c8be57d81d8f0ee584f7f81ffda80fc2",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:29283629c575757582d9f8d757e994a0fd3c7194f96a6a7e906090b42fa1fc05",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:5d8ee963afe75c084d0af330d7a4148b1b6109bd462167c8c43f6740eb8f8768",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 7,
+        "count": 7,
+        "observation": "sha256:8382878cd96cf7cfb081599c85d4c4ce7170451ed1fc8f5e86e8c963532eda68",
+        "retained": 7,
+        "source": "sha256:79a4a52753ae7e21abeb050574702c599161132c759b2be0f5611a1b62f809e5",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:37d55472c5637cc9b1f1b1bee1b18392a050ab512ee4df4bffbd16a9a1c58e82",
+        "status": "ok"
+      }
+    },
+    "DA79BC009F4AAC3C3D3D4": {
+      "aperture": {
+        "before": 24,
+        "count": 25,
+        "observation": "sha256:d5bd54ddc42aec299aba5058581d92154e401217a94439bd66f6ba24d4568742",
+        "retained": 24,
+        "source": "sha256:0acee29485b6b5d8e596c733430fce94ede75d7356abe97d456f592af7207a36",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:f5735579cef3cfa5e1e54c68898b1d08559b15cd3223b0c519c53d026c1f6788",
+        "status": "ok"
+      },
+      "move": {
+        "before": 24,
+        "count": 24,
+        "observation": "sha256:bea0c18a90e6ffc084daddd515f68b717aa46d95326aaf850333fe59a0d0d34f",
+        "retained": 24,
+        "source": "sha256:674f74411d1fac034c25729e9757f6dfc0ed847ee36840b71aae0bcdd3b0c017",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:3a929c2f197b0050823be00535bab36b93f39bec71559432bc9da1c31eb7b182",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:1a030a8f17acffbb98df6ac038ee206c0ee5a548e28d8ccbe0b6c780f71ca857",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 24,
+        "count": 24,
+        "observation": "sha256:bea0c18a90e6ffc084daddd515f68b717aa46d95326aaf850333fe59a0d0d34f",
+        "retained": 24,
+        "source": "sha256:1eb4902567ef6e0ff3646e7d2e090ce78858c6493c9ea08ac903d0dcc6abaebf",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:adf775b65a64013587adaa6ee5b9bce1690511a4d138dfd70c4668d66c10ea30",
+        "status": "ok"
+      }
+    },
+    "DBCF2D6FDC6480BC0B5C5": {
+      "aperture": {
+        "before": 28,
+        "count": 29,
+        "observation": "sha256:5a74b0e263d53aa5dd1536463da3a367c135501bca9797684b88b0dce8617add",
+        "original_candidate": "still_covers",
+        "recomputed": "sha256:1885de1f7cdd670878792042cd58d1ca770d9dad7f8d15c8490a2ea3d1115da3",
+        "retained": 28,
+        "source": "sha256:dd03a3b542a3dd3b4a0db81ace4607c0ca66cddad3f00a1ae89eed7a019c706d",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:64886ec341c1492085b374786f1066907e02b8830ef418eee148c759c0ab3efd",
+        "status": "ok"
+      },
+      "move": {
+        "before": 28,
+        "count": 28,
+        "observation": "sha256:30579059600694855b9e456a5c3459b136a3e79f80be54ccef2da318a11c4693",
+        "retained": 28,
+        "source": "sha256:f0b2bc33fbcf1ffb975e52f64099708ebf8620a37176b90989db0ed63f2232e9",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:1406e748a4f2ecb7e2b4e9a6681b7535ca13fc81c2a72db05e859564390dd807",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:f89e653f190da2b3e0fe33de312441e3d75410fbb5f7e3178648d7c478171e98",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 28,
+        "count": 28,
+        "observation": "sha256:30579059600694855b9e456a5c3459b136a3e79f80be54ccef2da318a11c4693",
+        "retained": 28,
+        "source": "sha256:51fcf54640efd5f24d6e5793f9a1f56c3d1fd2d6f1279de665b76b11b2feeba1",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:88021d896606613a7a35abda3690cb98d500c46d4b91dc1bb64dfaca6f61c0f2",
+        "status": "ok"
+      }
+    },
+    "DCD63355829155C4049C7": {
+      "aperture": {
+        "before": 25,
+        "count": 26,
+        "observation": "sha256:34f8e7b2f555e9e764d05299e15680865ce40edb3ec8bcab8a5bcf11492ce0b8",
+        "original_candidate": "still_covers",
+        "recomputed": "sha256:b8e89d3a615e2973dfdd6fddc9dae4d3b7264f08f86f63cd50d7a7423d4b92d2",
+        "retained": 25,
+        "source": "sha256:616b34a653403c253500ad87d71eb86436daef2b7ff093cbe37be90d1cca080d",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:40d6983c2d483555ff393402d65000c457f8554292da0c810c7259a58e74f368",
+        "status": "ok"
+      },
+      "move": {
+        "before": 25,
+        "count": 25,
+        "observation": "sha256:bc47a6549419250276feeeb630c5470ee99b6469250ab1027c51f2868bc136cf",
+        "retained": 25,
+        "source": "sha256:b56d3b237fa87e913e0d1f60b8eee772b7fe6e396edcea8d2374381ed1837010",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:62b853dc7240f17e12e29db399ad830ea6e08f54fbc9a41f5f65f4911585184c",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:14498b625048760e3c408dc25aa0a40340ca5b1bfb60492740cf10a03451961b",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 25,
+        "count": 25,
+        "observation": "sha256:bc47a6549419250276feeeb630c5470ee99b6469250ab1027c51f2868bc136cf",
+        "retained": 25,
+        "source": "sha256:de7811cdcc14ce069ad21eda30d95504c33d6073a645b28f4a1091611e980cfc",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:a854b437de7e083a2d0f09eaf0edc37d3d6fce895b7003ba5f0f0d5f43bc7087",
+        "status": "ok"
+      }
+    },
+    "DFB7620EAADAA4982B57F": {
+      "aperture": {
+        "before": 50,
+        "count": 51,
+        "observation": "sha256:d1ef94caa2c1438762acc45725dab541a600fbcede64d437598de3a80b3a040a",
+        "original_candidate": "still_covers",
+        "recomputed": "sha256:b52640140d58f9853f761d63a6df5f53d0a14cd1734a3945a888f9db2803482e",
+        "retained": 50,
+        "source": "sha256:771e82d5a3cdba35ac7bfcad85ef07570336d68a21b120b35af79648af219e43",
+        "status": "updated"
+      },
+      "invisible": {
+        "reason": "hidden_edge",
+        "source": "sha256:1e961f1e399ba9ce01c9166e306fe1f4b0be0442e8b703e035eac2f076b6df23",
+        "status": "ok"
+      },
+      "move": {
+        "before": 50,
+        "count": 50,
+        "observation": "sha256:4e7cc2ce32d88d196a2ee12dd3732e8df37f2ce691854e23dbed99e05c5f7745",
+        "retained": 50,
+        "source": "sha256:2c485b6bc0428548952f6248118f7e40f42866fc0e0157b499e51968468264e9",
+        "status": "same"
+      },
+      "multiple": {
+        "reason": "nested_or_multiple_stock",
+        "source": "sha256:ff692fd86fc39954399b6aa6fe6f9a6ee619b71476a21074dd64e75224bba6c6",
+        "status": "ok"
+      },
+      "open": {
+        "reason": "unclosed_or_unused_edge",
+        "source": "sha256:28161bc8f25620505c77a2d7f61ea396ec716d643880ba85f263d440ad98a480",
+        "status": "ok"
+      },
+      "reencode": {
+        "before": 50,
+        "count": 50,
+        "observation": "sha256:4e7cc2ce32d88d196a2ee12dd3732e8df37f2ce691854e23dbed99e05c5f7745",
+        "retained": 50,
+        "source": "sha256:312769b8ebe7949539fbfbaf5e0272085f9bc681b26b65b86a4ac7350dff6ce3",
+        "status": "same"
+      },
+      "unit": {
+        "reason": "no_explicit_unit",
+        "source": "sha256:97b2d978c2ac2a7c67be3d658ab58a6fb9c1df16e0f58638996b446ecc75b554",
+        "status": "ok"
+      }
+    }
+  },
+  "snapshot": "sha256:241b1f12121356f90463906e2f173e98849d8640112fc4ec1fb750171090ba99",
+  "version": "sha256:48e5480b5bceebd0ade20d1a79ede859007a75e4e57b42b0ef5aa9329a4b4934"
+}

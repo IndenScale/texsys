@@ -37,7 +37,7 @@ Tex Studio 作为面向复杂物理系统工程师的一体化桌面工作台，
 
 ### 4. CI / DevOps 互操作协议（GitHub Actions、SARIF 2.1.0 与 JUnit）
 
-- **冻结四态退出码**：所有无界面校验与执行命令统一遵守 `0=pass`、`1=fail`（工程不满足）、`2=error`（工具/配置/执行错误）、`3=indeterminate`（输入缺失或无法判定）。
+- **统一退出码**：所有无界面校验与执行命令统一遵守 `0=pass`、`1=fail`（工程不满足）、`2=error`（工具/配置/执行错误）、`3=indeterminate`（输入缺失或无法判定）。
 - **标准诊断与测试交换格式**：
   - `texsys diagnostics --format sarif -o <path>` 导出标准 **SARIF 2.1.0**，将 `SourceSpan` 映射为 `physicalLocation`、`EntityAnchor` 映射为 `logicalLocations`，原生兼容 GitHub Code Scanning、GitLab 与 VS Code SARIF Viewer。
   - `texsys test --junit <path>` 导出标准 **JUnit XML**，供各类 CI 平台直接汇总用例与断言结果。
@@ -56,7 +56,7 @@ Tex Studio 作为面向复杂物理系统工程师的一体化桌面工作台，
 
 ## 验收标准
 
-1. **无界面闭环**：在无 Electron / GUI 环境下，可通过 `texsys run --list --json` 发现任务，通过 `texsys run <id>` 执行并返回规范四态退出码。
+1. **无界面闭环**：在无 Electron / GUI 环境下，可通过 `texsys run --list --json` 发现任务，通过 `texsys run <id>` 执行并返回规范退出码。
 2. **标准 CI 格式**：`texsys diagnostics --format sarif` 产出符合 SARIF 2.1.0 结构的诊断文件（含物理位置与逻辑实体锚点）；`texsys test --junit` 产出标准 JUnit XML；`.github/actions/texsys-verify/action.yml` 定义完整可执行步骤。
 3. **VS Code / Antigravity 零扩展可用**：`texsys ide sync --vscode` 生成的 `.vscode/tasks.json` 与 `.vscode/launch.json` 仅使用标准 `shell` 与 `debugpy` 类型，并能被 Tex Studio「运行与验证」同等识别与执行。
 4. **LSP 与 MCP 互操作**：`texsys lsp` 支持标准 `textDocument/codeLens` 与 `texsys.listTasks`；`texsys mcp` 通过标准 stdio 握手并可调用核心工程工具与只读资源。

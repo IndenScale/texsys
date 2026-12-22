@@ -1,0 +1,292 @@
+{
+  "assembly": [
+    "sha256:2707fd3debb44e636affe8653f1d5f5b52916a24c4bc2133da28eb7c95ba82df",
+    "sha256:822ec3a1db8d248e91e580bdd0f1993ca8c97e613b5bcf18e2b6f1f412208c3a"
+  ],
+  "children": {
+    "cached": [],
+    "harbor_ms": 178.22004,
+    "measurements": {
+      "D39556A5C4DEB006971F0": {
+        "audit_ms": 7.19217,
+        "compile_ms": 0.09308,
+        "observation_ms": 2.03287,
+        "solution_ms": 1.00342,
+        "total_ms": 10.33442
+      },
+      "D69464E1340924DD58E9D": {
+        "audit_ms": 5.43287,
+        "compile_ms": 0.07575,
+        "observation_ms": 2.24846,
+        "solution_ms": 0.53346,
+        "total_ms": 8.30263
+      },
+      "D78B6B050FCF17089734B": {
+        "audit_ms": 7.11783,
+        "compile_ms": 0.07821,
+        "observation_ms": 1.79325,
+        "solution_ms": 0.74708,
+        "total_ms": 9.74496
+      },
+      "D86BEC6F2EF5D434D4EA0": {
+        "audit_ms": 6.61088,
+        "compile_ms": 0.0865,
+        "observation_ms": 2.03508,
+        "solution_ms": 0.44463,
+        "total_ms": 9.18675
+      }
+    },
+    "scan_ms": 1.56517,
+    "total_ms": 230.98558
+  },
+  "content": "sha256:215c282ce4c520a8f7a2d228e5459eb14cb650d21c7b93e19a2b802be378ac08",
+  "format": "texsys.device.study/1",
+  "outputs": "sha256:84b427a9ff3b2787e314235e38efb5eb109996463c1179dd70d648b7ddcf7ff9",
+  "part": "second",
+  "plan": "sha256:1a5fb15af12d6a4425a38d09f9ba6b26b67eea05b6b07ea12274c5d86aa17e22",
+  "policy": "sha256:c2a0dd419c4cf19685258f7a83f6704dda1ef47deed71d8a7125a57b5dba4c2f",
+  "projections": {
+    "admission": {
+      "indeterminate": 7,
+      "pass": 4
+    },
+    "blocked": {
+      "keymap_span": 1,
+      "outside_declared_grid": 2,
+      "unbound_local_include": 1,
+      "zephyr_build": 3
+    },
+    "classes": 4,
+    "decisions": {
+      "indeterminate": 7,
+      "pass": 4
+    },
+    "files": 11,
+    "format": "texsys.source.collection/1",
+    "projections": 4,
+    "sources": {
+      "P2a01785ac9d228f41a8182c65619f181": {
+        "admission": "indeterminate",
+        "blocker": "zephyr_build",
+        "bytes": 524,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:ee1a12b0a7321a9fd981da42e78f4f9ca979df0e8a9fbea037d0f652991b4eb2",
+        "status": "indeterminate"
+      },
+      "P66b0565fb602a8abf63d35b43a1b96d7": {
+        "admission": "indeterminate",
+        "blocker": "unbound_local_include",
+        "bytes": 513,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:a9e2e7fc97f537d005c79fb63b4b6cd9fb9523cdb626177eb8eb36401417c380",
+        "status": "indeterminate"
+      },
+      "P780c463cfae3aa573f6d75b514107a23": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 820,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S820b3961a3fec51ca30b5b86",
+            "form": "sha256:9493db67ab404b52568a723116914aa5b41e002a249db08568f7515debf14ece",
+            "member": "app/boards/shields/splitreus62/splitreus62.zmk.yml",
+            "seal": "sha256:e17078f9b5a0eb1c055e4e0f41584affa130c679384f6e7904980a7b8f631cac",
+            "stage": "verified",
+            "subject": "D86BEC6F2EF5D434D4EA0",
+            "task": "d86bec6f2ef5d434d4ea0-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:a40f4c0b1987b2466a1bd43a8fc743b98462831ff6f147cf14fd057c3644aee9",
+        "status": "pass"
+      },
+      "P8fb918c20ef24dd61f5b5d504e67d6d6": {
+        "admission": "indeterminate",
+        "blocker": "zephyr_build",
+        "bytes": 521,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:dc2056ea25a8c092786c285022cfa682fa494ddd1ed5c1451a7afa266575c615",
+        "status": "indeterminate"
+      },
+      "P922c8822ae7c0f48c1a9aded189b9437": {
+        "admission": "indeterminate",
+        "blocker": "outside_declared_grid",
+        "bytes": 513,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:8a979f3dac75caa22e7aeab1667c4f38bca13c820e186401daf86c73643befdc",
+        "status": "indeterminate"
+      },
+      "Pc3e54256a43df443ea870d2caba2d4f4": {
+        "admission": "indeterminate",
+        "blocker": "zephyr_build",
+        "bytes": 521,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:3f2261e215ea05b114ca7f44f069ca880289fb2c7d60e7e1b041063aa84310e3",
+        "status": "indeterminate"
+      },
+      "Pca6f88284fc155fd64e5f79fceda8fb8": {
+        "admission": "indeterminate",
+        "blocker": "keymap_span",
+        "bytes": 1547,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:015328f753f8ca4ea40246356386d5bdcda241817672f46ed2cd4984536e8608",
+        "status": "indeterminate"
+      },
+      "Pd39e9c13a539175c4a27731c3f17d0e3": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 800,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S3fcd5ae2ce7c39f329563a1f",
+            "form": "sha256:80a2b5bf55b03e8d319bbf8d9038e857aed2a4977644ef50c6d7699452de2792",
+            "member": "app/boards/shields/fourier/fourier.zmk.yml",
+            "seal": "sha256:a3be55e7f3d0795412f5fef2fcd73e2f7921dbccfc29a3868dd1ab24eb9d027e",
+            "stage": "verified",
+            "subject": "D39556A5C4DEB006971F0",
+            "task": "d39556a5c4deb006971f0-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:86d58b791a9e766aba75659d896aff4637e9eb89910a04161a2f8f791bd85125",
+        "status": "pass"
+      },
+      "Pdab5026b6e85081a6bf11001399bfc23": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 515,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "Sde9f9fa77d31a8d8ef76fcbf",
+            "form": "sha256:77130839fe3d74ecb0ace6a27f59989a9eb5bad9779e5d96cdafbb2002eda024",
+            "member": "app/boards/mechwild/s40nc/s40nc.zmk.yml",
+            "seal": "sha256:6df415a2a39375232837cd146d526e8cc7c0821bf9ef0d2ffc389e6cc3ab8798",
+            "stage": "verified",
+            "subject": "D69464E1340924DD58E9D",
+            "task": "d69464e1340924dd58e9d-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:d32b6531f1b2e5b499a871c82508caebbd5e197e8cc22b0d0e527b97fa7326de",
+        "status": "pass"
+      },
+      "Pea294fe8cc4a6338d3095a5f12f7fc7f": {
+        "admission": "indeterminate",
+        "blocker": "outside_declared_grid",
+        "bytes": 1289,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:e09b796e25b2b088408f78f5400b62b6136d312c63ceeb8e99926d9c6772fe3d",
+        "status": "indeterminate"
+      },
+      "Ped8e61d068f6bfe6db331e33cd0fcd5d": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 516,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S3605f976a7097b36334165e1",
+            "form": "sha256:6619b910db0cf992e6d6d8a362949a37af523732eb223a905229d78417ca9e18",
+            "member": "app/boards/kbdfans/tofu65/tofu65.zmk.yml",
+            "seal": "sha256:5a2dd74e6a38c6b99bbf92d261b92dd6c9057467018447c515aca887c52a7a3f",
+            "stage": "verified",
+            "subject": "D78B6B050FCF17089734B",
+            "task": "d78b6b050fcf17089734b-multiscan"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:283921465b7450be9e5e6e1f6d047d1e4537c81d1e0f566919f328220676f190",
+        "status": "pass"
+      }
+    },
+    "tasks": 4
+  },
+  "source": "sha256:5cd64dc1ddc0d0d2867b568fa906904edbe5bd821f4f500f7133fa0d858ba632",
+  "summary": {
+    "admission": {
+      "pass": 4
+    },
+    "blockers": {},
+    "classes": 4,
+    "delivery": {
+      "classes": 4,
+      "content": "sha256:0895e3bedafb87d16126f0a8177b62192f0c7d1576dda6e2b37c98077c60c4ef"
+    },
+    "documents": 4,
+    "engine": "sha256:63482662c50b1b42c26bc1857fccddc98dbd85966ed15d7d72ee13561417297e",
+    "files": 4,
+    "format": "texsys.design.batch/1",
+    "materials": 4,
+    "product_releases": 0,
+    "records": 4,
+    "stages": {
+      "verified": 4
+    }
+  },
+  "timing": {
+    "reused": 0,
+    "scan_ms": 2.20225,
+    "sources": {
+      "P2a01785ac9d228f41a8182c65619f181": {
+        "cached": false,
+        "ms": 0.53779
+      },
+      "P66b0565fb602a8abf63d35b43a1b96d7": {
+        "cached": false,
+        "ms": 0.65417
+      },
+      "P780c463cfae3aa573f6d75b514107a23": {
+        "cached": false,
+        "ms": 2.15575
+      },
+      "P8fb918c20ef24dd61f5b5d504e67d6d6": {
+        "cached": false,
+        "ms": 0.28429
+      },
+      "P922c8822ae7c0f48c1a9aded189b9437": {
+        "cached": false,
+        "ms": 0.48283
+      },
+      "Pc3e54256a43df443ea870d2caba2d4f4": {
+        "cached": false,
+        "ms": 0.26413
+      },
+      "Pca6f88284fc155fd64e5f79fceda8fb8": {
+        "cached": false,
+        "ms": 0.83887
+      },
+      "Pd39e9c13a539175c4a27731c3f17d0e3": {
+        "cached": false,
+        "ms": 1.29254
+      },
+      "Pdab5026b6e85081a6bf11001399bfc23": {
+        "cached": false,
+        "ms": 0.93404
+      },
+      "Pea294fe8cc4a6338d3095a5f12f7fc7f": {
+        "cached": false,
+        "ms": 0.63442
+      },
+      "Ped8e61d068f6bfe6db331e33cd0fcd5d": {
+        "cached": false,
+        "ms": 1.27183
+      }
+    },
+    "total_ms": 247.28917
+  },
+  "track": "wiring"
+}

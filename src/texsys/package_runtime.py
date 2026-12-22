@@ -167,6 +167,8 @@ class _LockedFinder:
   def find_spec(fullname, path=None, target=None):
     owner = _OWNERS.get(fullname.split(".")[0])
     if owner is None:
+      if _OWNERS and fullname.startswith("texsys_"):
+        raise ImportError(f"Module {fullname} has no owner in the active project lock.")
       return None
     declaration = owner
     spec = PathFinder.find_spec(fullname, [str(declaration.source)] if path is None else path)
@@ -267,3 +269,29 @@ def load_project_packages(root, installed=None, *, locked_only=True):
                                               "dependencies": environment}
     result.append(_LOADED[identity])
   return tuple(sorted(result, key=lambda item: item.name))
+
+
+def load_project_provider(root: Path, group: str, name: str):
+  """Resolve a named SPI only from pyproject files covered by this project's lock."""
+  root = root.expanduser().resolve()
+  _, declarations, status, _ = _inspect(root)
+  if status["errors"]:
+    raise ProjectError("Package runtime unavailable: " + "; ".join(status["errors"]))
+  entries = []
+  for declaration in declarations:
+    path = declaration.locked.root / "pyproject.toml"
+    if not path.is_file():
+      continue
+    with path.open("rb") as stream:
+      entry = tomllib.load(stream).get("project", {}).get("entry-points", {}).get(group, {}).get(name)
+    if entry is not None:
+      match = _ENTRY.fullmatch(entry)
+      if not match or match[1].split(".")[0] not in declaration.modules:
+        raise ProjectError(f"Invalid or unowned project provider: {group}/{name}.")
+      entries.append(match.groups())
+  if len(entries) != 1:
+    raise ProjectError(f"Expected exactly one locked provider for {group}/{name}, found {len(entries)}.")
+  _activate(declarations)
+  module, attribute = entries[0]
+  factory = getattr(importlib.import_module(module), attribute)
+  return factory() if callable(factory) else factory

@@ -12,8 +12,9 @@
     "README.md": "09d8992991f5dc47f8f568dc90563395af8c6e9ed903598732d8967ba95e3443",
     "assets/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/derived-design.json": "03c5efe214199fd1079356ab949107acbc35d535d60ee06ea752ab48c95a943f",
-    "texsys.lock": "400cf1f4c4869b49716172ca8773a12bcf8984fe9b6f614ae298e55f4959184f",
-    "texsys.toml": "08ac9c37c21374827531ae4b74c4201b45844c0667b0f5944095139986751bff"
+    "texsys.lock": "b730b3a9487dc6c5c55fed24226cdb908f9446b6e3e79b4c3eaf861dd0acbab5",
+    "texsys.toml": "08ac9c37c21374827531ae4b74c4201b45844c0667b0f5944095139986751bff",
+    "assets/rack-placements.json": "76228d34a9dfc8a70a6d16efb67a8b25414bc27c58c8884b4d4e0c12f21953db"
   },
   "expected_manifest": {
     "schema_version": 1,
@@ -40,32 +41,32 @@
       "architecture": "sha256:1e3366c533e422c521bf8418bbfe0e72277498055716ad0ef15e490f97bef9af",
       "bom": "sha256:228ea296e39fe9c7c6e6bd4c3d8913deed23b4cec1cddf0c39e3d0f84f40fb57",
       "controls": "sha256:3f7370887db99265dbac9a3b5b710d52436c5b95583ec15eafa2420bd524c9d1",
-      "datacenter": "sha256:6990d46996ed187c0b93401521f221abcb0bbcc1d5c0302ecd17ba2601c60338",
-      "diagram": "sha256:bf7cfc6d09748ee79dcec33327e61a37fdf2c349d63fbebe3a4ef8d603604e3c",
-      "domain-rc": "sha256:aa44ed3388aa79e16c9419934040f5f1dcfdfb96ed369a141e7f7438b5d959cc",
-      "electrical": "sha256:4dc2f9584c35dcaa2dbde5e507e1da7256f1f1ee06f1d85e239665c07e461f5a",
-      "fire-protection": "sha256:1c9007dd7c1dfb140b5204064a3469eda7448c5b8befbcf87541321c061bf3c2",
-      "hvac": "sha256:a4c4e48779b8908c7c57a76e49415de2108d12cddee991a028ce826b4286eeef",
-      "hvac-equipment": "sha256:e25cb81b536488447e4f18d9305393aa431f12da72b0c070bff5f71b0ad1829d",
-      "ocp-pdk": "sha256:d0959730d6f1a3439a537095daf4709ea599bb7563c64edf10bc90b12fa0b9ab",
+      "datacenter": "sha256:eaa999dc4c112f58673ef5b1369a831c8f2cd5d22cc5cc440933a50eb3ea34a6",
+      "diagram": "sha256:a3d7983d73a9dd6fbcd64411e3cbd4cfb775fdf6dbfd52c8fee4dee58ce9695a",
+      "domain-rc": "sha256:eede1904a812465cdcd413b99c6efa136c441d11b7dff116b86f75754bc46a4c",
+      "electrical": "sha256:02b7d70ecc54471fa52f42087bf1c531a90417369d39abf0824de5c3489e6081",
+      "fire-protection": "sha256:79d6ed5e3844f6b57b9b2eb0e06291c9385a4140bb6ec1e4aae2d4a34c0e3fb7",
+      "hvac": "sha256:a6bfad08db6109c9dee4538c24a058d75a3c15a4b0411c965cfce7e91c2d7853",
+      "hvac-equipment": "sha256:fa0853ce91a2e8e5757deaa75738626a5e4abcea81a637644f7d7ee59238289a",
+      "ocp-pdk": "sha256:9ee56053468aa65fa309c0f4fb36610ba79421c6f5ce6d05bfa02bac41c9568b",
       "plumbing": "sha256:aee57efac6116d522a01490375b87d4a17cea2945f63477d8f2f2014beef768f",
       "spatial": "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f",
-      "structure": "sha256:369b63956ff45c7671c8a5c02bcf277fb26ce8619b0b6148a727f836df52e5f0"
+      "structure": "sha256:ca5319b62d894f49ed378c9ac652acaf48249dc956708c0a4e23ada02f1e4689"
     }
   },
   "invariants": {
     "design_file": "src/derived-design.json",
     "min_rack_count": 2,
-    "min_total_it_kw": 192.0,
+    "min_total_it_kw": 192,
     "min_placement_rack_count": 2,
     "expected_obstacles": [
       {
         "id": "COL-A1",
         "kind": "column",
         "origin_m": [
-          6.0,
-          4.0,
-          0.0
+          6,
+          4,
+          0
         ],
         "size_m": [
           0.6,
@@ -77,9 +78,9 @@
         "id": "COL-A2",
         "kind": "column",
         "origin_m": [
-          14.0,
-          4.0,
-          0.0
+          14,
+          4,
+          0
         ],
         "size_m": [
           0.6,

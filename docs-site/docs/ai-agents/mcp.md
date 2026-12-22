@@ -101,7 +101,7 @@ uv run --locked texsys ide sync --vscode --mcp -p <项目目录>
 | `texsys_requirements_verify`    | 追踪或验证需求与预算    | 按 fast／pr／nightly 或自定义 profile 追踪，可执行缺失或过期验证器                                         |
 | `texsys_signoff_pack`           | 执行签核门禁并封存卷宗  | 按 `.deck.json` 执行验证，生成不可变 `.txdeck`，可选归档和失败诊断草稿                                     |
 | `texsys_signoff_verify`         | 离线验证签核卷宗        | 校验 `.txdeck` 目录或归档的摘要、文件、密码学签名和交付物来源                                              |
-| `texsys_judge`                  | 运行约束落地验证与估值  | 执行增量验证、防自报审计、5D 估值和诊断梯度报告，默认 `strict-derived` 模式                                |
+| `texsys_judge`                  | 运行约束落地验证与估值  | 执行增量验证、5D 估值和诊断梯度报告                                                                        |
 | `texsys_pdk_catalog`            | 检索多视图 PDK 设备族   | 搜索内置包源、已锁定依赖与项目 `pdk-overlays` 中的多视图标准单元目录                                       |
 | `texsys_pdk_scaffold`           | 脚手架生成多视图 PDK    | 按结构化规格校验并生成完整五视图 PDK 模块（`module.toml`、SDL、Liberty `.lib`、行为、几何与符号）          |
 | `texsys_pdk_inspect`            | 检视并插值评估 PDK 单元 | 按目录路径或 `@package/slug` 读取 PDK 契约，可选传入工况角点计算 `.lib` 查表插值                           |

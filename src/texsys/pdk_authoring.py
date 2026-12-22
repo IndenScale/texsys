@@ -67,16 +67,6 @@ def _pascal_case(slug: str) -> str:
   return "".join(part.capitalize() for part in slug.split("-") if part)
 
 
-def _texsys_builtin_packages_root() -> Path | None:
-  """Locate sibling packages/ directory when running from a TexSys checkout."""
-  here = Path(__file__).resolve()
-  for parent in here.parents:
-    cand = parent / "packages"
-    if cand.is_dir() and (cand / "aidc-vendor-pdk").is_dir():
-      return cand
-  return None
-
-
 def _safe_relative_path(root: Path, raw_path: str, label: str = "path") -> Path:
   if not isinstance(raw_path, str) or not raw_path.strip() or "\\" in raw_path or "\0" in raw_path:
     raise ProjectError(f"{label} must be a non-empty relative POSIX path.")
@@ -169,27 +159,12 @@ def discover_pdk_catalog(
     extra_path = extra.expanduser().resolve()
     entries.extend(_scan_pdk_dir(extra_path, package_name=extra_path.name, origin="explicit-overlay", seen=seen))
 
-  # 3. Project locked dependencies (.texsys/packages + texsys.lock path packages)
-  installed_pkgs = resolved_root / ".texsys" / "packages"
-  if installed_pkgs.is_dir():
-    for pkg_dir in sorted(installed_pkgs.iterdir()):
-      if pkg_dir.is_dir():
-        entries.extend(
-          _scan_pdk_dir(pkg_dir / "src" / "library" / "modules", package_name=pkg_dir.name, origin="locked-dependency", seen=seen)
-        )
-
-  # 4. Built-in TexSys registry packages (aidc-vendor-pdk, ocp-pdk, etc.)
-  if include_builtin_registry:
-    builtin_root = _texsys_builtin_packages_root()
-    if builtin_root is not None:
-      for pkg_dir in sorted(builtin_root.iterdir()):
-        if not pkg_dir.is_dir():
-          continue
-        mod_root = pkg_dir / "src" / "library" / "modules"
-        if mod_root.is_dir():
-          entries.extend(
-            _scan_pdk_dir(mod_root, package_name=pkg_dir.name, origin="builtin-registry", seen=seen)
-          )
+  # Discovery may list authoring inputs, never promote ambient packages to locked dependencies.
+  if (resolved_root / "texsys.toml").is_file():
+    from texsys.locked_assets import locked_package_roots
+    for name, package in locked_package_roots(resolved_root).items():
+      entries.extend(_scan_pdk_dir(package / "src/library/modules", package_name=name,
+                                   origin="locked-dependency", seen=seen))
 
   if query and query.strip():
     needle = query.strip().lower()
@@ -570,13 +545,8 @@ def inspect_pdk_module(
   module_dir: Path | None = None
 
   if raw.startswith("@"):
-    catalog = discover_pdk_catalog(resolved_root)
-    for item in catalog["modules"]:
-      if item.get("portable_ref") == raw or item.get("slug") == raw.split("/", 1)[-1]:
-        module_dir = Path(item["module_dir"])
-        break
-    if module_dir is None:
-      raise ProjectError(f"PDK module not found in catalog: {raw}")
+    from texsys.locked_assets import locked_module, locked_package_roots
+    module_dir = locked_module(locked_package_roots(resolved_root), raw)
   else:
     cand = Path(raw).expanduser()
     module_dir = cand.resolve() if cand.is_absolute() else (resolved_root / cand).resolve()

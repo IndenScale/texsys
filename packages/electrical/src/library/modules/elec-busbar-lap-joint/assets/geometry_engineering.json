@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "representation": "engineering_brep",
+  "envelope_m": [0.36, 0.16, 0.12],
+  "datum_ref": "DATUM-LAP-INTERFACE",
+  "parts": [
+    {
+      "id": "Lap_Clamping_Plate_Top",
+      "role": "clamping",
+      "shape": "box",
+      "origin_m": [0.04, 0.0, 0.08],
+      "size_m": [0.16, 0.16, 0.04],
+      "color": [0.4, 0.44, 0.48]
+    },
+    {
+      "id": "Flexible_Copper_Laminates",
+      "role": "flex-shunt",
+      "shape": "box",
+      "origin_m": [0.0, 0.02, 0.02],
+      "size_m": [0.36, 0.12, 0.06],
+      "color": [0.88, 0.52, 0.22]
+    },
+    {
+      "id": "Lap_Clamping_Plate_Bot",
+      "role": "clamping",
+      "shape": "box",
+      "origin_m": [0.04, 0.0, 0.0],
+      "size_m": [0.16, 0.16, 0.02],
+      "color": [0.4, 0.44, 0.48]
+    }
+  ],
+  "layers": [
+    {
+      "name": "Silver-Copper-Contact-Grease",
+      "role": "anti-oxidation",
+      "thickness_mm": 0.2,
+      "material": "Silver-Silicone-Paste",
+      "combustible_class": "A"
+    }
+  ],
+  "tolerances": [
+    {
+      "chain_id": "lap-joint-clamp-flatness",
+      "description": "Bolt stack flatness vs Belleville spring washer compression",
+      "datum_ref": "DATUM-LAP-INTERFACE",
+      "contributors": [
+        {
+          "name": "Busbar-Flatness",
+          "nominal_mm": 1.5,
+          "plus_mm": 0.4,
+          "minus_mm": 0.4,
+          "category": "fabrication"
+        },
+        {
+          "name": "Thermal-Creep",
+          "nominal_mm": 0.0,
+          "plus_mm": 0.3,
+          "minus_mm": 0.3,
+          "category": "thermal"
+        }
+      ],
+      "compensation": {
+        "mechanism": "Belleville disc spring stack",
+        "plus_mm": 1.8,
+        "minus_mm": 1.8
+      },
+      "allowable_gap_min_mm": 0.0,
+      "allowable_gap_max_mm": 3.0
+    }
+  ]
+}

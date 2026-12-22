@@ -1,0 +1,52 @@
+{
+  "components": {
+    "ShellBuilding": {
+      "instances": {
+        "AntistaticFloor": {
+          "component": "ShellAntistaticFloor"
+        },
+        "ConcreteAnchor": {
+          "component": "ShellConcreteAnchor"
+        },
+        "DryHungAluminum": {
+          "component": "ShellDryHungAluminum"
+        },
+        "ElevatedSteelGrid": {
+          "component": "ShellElevatedSteelGrid"
+        },
+        "MasonryWall": {
+          "component": "ShellMasonryWall"
+        },
+        "MepHanger": {
+          "component": "ShellMepHanger"
+        },
+        "RcStructure": {
+          "component": "ShellRcStructure"
+        },
+        "SteelFrame": {
+          "component": "ShellSteelFrame"
+        },
+        "SuspensionRod": {
+          "component": "ShellSuspensionRod"
+        },
+        "WaterproofingCoating": {
+          "component": "ShellWaterproofingCoating"
+        }
+      }
+    }
+  },
+  "imports": {
+    "ShellAntistaticFloor": "@structure/library/modules/shell-antistatic-floor/shell-antistatic-floor.sdl.json",
+    "ShellConcreteAnchor": "@structure/library/modules/shell-concrete-anchor/shell-concrete-anchor.sdl.json",
+    "ShellDryHungAluminum": "@structure/library/modules/shell-dry-hung-aluminum/shell-dry-hung-aluminum.sdl.json",
+    "ShellElevatedSteelGrid": "@structure/library/modules/shell-elevated-steel-grid/shell-elevated-steel-grid.sdl.json",
+    "ShellMasonryWall": "@structure/library/modules/shell-masonry-wall/shell-masonry-wall.sdl.json",
+    "ShellMepHanger": "@structure/library/modules/shell-mep-hanger/shell-mep-hanger.sdl.json",
+    "ShellRcStructure": "@structure/library/modules/shell-rc-structure/shell-rc-structure.sdl.json",
+    "ShellSteelFrame": "@structure/library/modules/shell-steel-frame/shell-steel-frame.sdl.json",
+    "ShellSuspensionRod": "@structure/library/modules/shell-suspension-rod/shell-suspension-rod.sdl.json",
+    "ShellWaterproofingCoating": "@structure/library/modules/shell-waterproofing-coating/shell-waterproofing-coating.sdl.json"
+  },
+  "root": "ShellBuilding",
+  "schema_version": 2
+}

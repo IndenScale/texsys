@@ -1,0 +1,15 @@
+[project]
+name = "texsys-corpus-publishing"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "harbor==0.28.0",
+  "igraph==1.0.0",
+  "networkx==3.7",
+  "numpy==2.5.5",
+  "scipy==1.18.1",
+  "tomlkit>=0.13,<1",
+]
+
+[tool.uv]
+package = false

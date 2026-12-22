@@ -1,0 +1,14 @@
+schema_version = 1
+
+[project]
+name = "aidc-shell-core"
+version = "0.1.0"
+
+[layout]
+source = "src"
+assets = "assets"
+build = "build"
+
+[dependencies]
+spatial = { path = "../../packages/spatial", version = "0.1.0" }
+structure = { path = "../../packages/structure", version = "0.1.0" }

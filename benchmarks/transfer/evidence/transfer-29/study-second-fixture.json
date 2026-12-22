@@ -1,0 +1,236 @@
+{
+  "assembly": [
+    "sha256:2707fd3debb44e636affe8653f1d5f5b52916a24c4bc2133da28eb7c95ba82df",
+    "sha256:822ec3a1db8d248e91e580bdd0f1993ca8c97e613b5bcf18e2b6f1f412208c3a"
+  ],
+  "children": {
+    "cached": [],
+    "harbor_ms": 48.10829,
+    "measurements": {
+      "D5AF0AE1A0F90B229B75D": {
+        "audit_ms": 7.53413,
+        "compile_ms": 0.17471,
+        "observation_ms": 13.19088,
+        "solution_ms": 5.55337,
+        "total_ms": 26.46958
+      }
+    },
+    "scan_ms": 13.05187,
+    "total_ms": 104.20087
+  },
+  "content": "sha256:a621ff840bb57b33347300f9a25bb595ac1ad2de301f93d351e3fb14b32d17b1",
+  "format": "texsys.device.study/1",
+  "outputs": "sha256:84b427a9ff3b2787e314235e38efb5eb109996463c1179dd70d648b7ddcf7ff9",
+  "part": "second",
+  "plan": "sha256:1a5fb15af12d6a4425a38d09f9ba6b26b67eea05b6b07ea12274c5d86aa17e22",
+  "policy": "sha256:c2a0dd419c4cf19685258f7a83f6704dda1ef47deed71d8a7125a57b5dba4c2f",
+  "projections": {
+    "admission": {
+      "indeterminate": 10,
+      "pass": 1
+    },
+    "blocked": {
+      "keymap_span": 1,
+      "missing_physical_keys": 3,
+      "outside_declared_grid": 2,
+      "unbound_local_include": 1,
+      "zephyr_build": 3
+    },
+    "classes": 1,
+    "decisions": {
+      "indeterminate": 10,
+      "pass": 1
+    },
+    "files": 11,
+    "format": "texsys.source.collection/1",
+    "projections": 1,
+    "sources": {
+      "P2a01785ac9d228f41a8182c65619f181": {
+        "admission": "indeterminate",
+        "blocker": "zephyr_build",
+        "bytes": 524,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:ee1a12b0a7321a9fd981da42e78f4f9ca979df0e8a9fbea037d0f652991b4eb2",
+        "status": "indeterminate"
+      },
+      "P66b0565fb602a8abf63d35b43a1b96d7": {
+        "admission": "indeterminate",
+        "blocker": "unbound_local_include",
+        "bytes": 513,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:a9e2e7fc97f537d005c79fb63b4b6cd9fb9523cdb626177eb8eb36401417c380",
+        "status": "indeterminate"
+      },
+      "P780c463cfae3aa573f6d75b514107a23": {
+        "admission": "indeterminate",
+        "blocker": "missing_physical_keys",
+        "bytes": 820,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:a40f4c0b1987b2466a1bd43a8fc743b98462831ff6f147cf14fd057c3644aee9",
+        "status": "indeterminate"
+      },
+      "P8fb918c20ef24dd61f5b5d504e67d6d6": {
+        "admission": "indeterminate",
+        "blocker": "zephyr_build",
+        "bytes": 521,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:dc2056ea25a8c092786c285022cfa682fa494ddd1ed5c1451a7afa266575c615",
+        "status": "indeterminate"
+      },
+      "P922c8822ae7c0f48c1a9aded189b9437": {
+        "admission": "indeterminate",
+        "blocker": "outside_declared_grid",
+        "bytes": 513,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:8a979f3dac75caa22e7aeab1667c4f38bca13c820e186401daf86c73643befdc",
+        "status": "indeterminate"
+      },
+      "Pc3e54256a43df443ea870d2caba2d4f4": {
+        "admission": "indeterminate",
+        "blocker": "zephyr_build",
+        "bytes": 521,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:3f2261e215ea05b114ca7f44f069ca880289fb2c7d60e7e1b041063aa84310e3",
+        "status": "indeterminate"
+      },
+      "Pca6f88284fc155fd64e5f79fceda8fb8": {
+        "admission": "indeterminate",
+        "blocker": "keymap_span",
+        "bytes": 1547,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:015328f753f8ca4ea40246356386d5bdcda241817672f46ed2cd4984536e8608",
+        "status": "indeterminate"
+      },
+      "Pd39e9c13a539175c4a27731c3f17d0e3": {
+        "admission": "indeterminate",
+        "blocker": "missing_physical_keys",
+        "bytes": 800,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:86d58b791a9e766aba75659d896aff4637e9eb89910a04161a2f8f791bd85125",
+        "status": "indeterminate"
+      },
+      "Pdab5026b6e85081a6bf11001399bfc23": {
+        "admission": "indeterminate",
+        "blocker": "missing_physical_keys",
+        "bytes": 515,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:d32b6531f1b2e5b499a871c82508caebbd5e197e8cc22b0d0e527b97fa7326de",
+        "status": "indeterminate"
+      },
+      "Pea294fe8cc4a6338d3095a5f12f7fc7f": {
+        "admission": "indeterminate",
+        "blocker": "outside_declared_grid",
+        "bytes": 1289,
+        "objects": [],
+        "product_release": false,
+        "raw": "sha256:e09b796e25b2b088408f78f5400b62b6136d312c63ceeb8e99926d9c6772fe3d",
+        "status": "indeterminate"
+      },
+      "Ped8e61d068f6bfe6db331e33cd0fcd5d": {
+        "admission": "pass",
+        "blocker": null,
+        "bytes": 516,
+        "objects": [
+          {
+            "admission": "pass",
+            "blocker": null,
+            "file": "S3605f976a7097b36334165e1",
+            "form": "sha256:a70bfc658409b1bb5f796bc595c076c1305ff2a5162e6436a52b7ee18d1e0154",
+            "member": "app/boards/kbdfans/tofu65/tofu65.zmk.yml",
+            "seal": "sha256:38ffdd1d39b62b8fbaf5a07f3a5e9f88bd33e5e231823dab796024e2195278b8",
+            "stage": "verified",
+            "subject": "D5AF0AE1A0F90B229B75D",
+            "task": "d5af0ae1a0f90b229b75d-index"
+          }
+        ],
+        "product_release": false,
+        "raw": "sha256:283921465b7450be9e5e6e1f6d047d1e4537c81d1e0f566919f328220676f190",
+        "status": "pass"
+      }
+    },
+    "tasks": 1
+  },
+  "source": "sha256:00016681c6d2a921483f60dd459a33ac9c03e9fd1f54ac409212c6e6d5edb9d4",
+  "summary": {
+    "admission": {
+      "pass": 1
+    },
+    "blockers": {},
+    "classes": 1,
+    "delivery": {
+      "classes": 1,
+      "content": "sha256:06a4ad5a243a8e99d710694fb4376139fbe82971887597e139fba70d147d926a"
+    },
+    "documents": 1,
+    "engine": "sha256:97bc1adc1bcac6f2a42532c3d145bd8e68f1b27959e77b55674ca04f8333805d",
+    "files": 1,
+    "format": "texsys.design.batch/1",
+    "materials": 1,
+    "product_releases": 0,
+    "records": 1,
+    "stages": {
+      "verified": 1
+    }
+  },
+  "timing": {
+    "reused": 0,
+    "scan_ms": 12.50692,
+    "sources": {
+      "P2a01785ac9d228f41a8182c65619f181": {
+        "cached": false,
+        "ms": 0.572
+      },
+      "P66b0565fb602a8abf63d35b43a1b96d7": {
+        "cached": false,
+        "ms": 0.73925
+      },
+      "P780c463cfae3aa573f6d75b514107a23": {
+        "cached": false,
+        "ms": 2.65171
+      },
+      "P8fb918c20ef24dd61f5b5d504e67d6d6": {
+        "cached": false,
+        "ms": 0.44325
+      },
+      "P922c8822ae7c0f48c1a9aded189b9437": {
+        "cached": false,
+        "ms": 0.49342
+      },
+      "Pc3e54256a43df443ea870d2caba2d4f4": {
+        "cached": false,
+        "ms": 0.28417
+      },
+      "Pca6f88284fc155fd64e5f79fceda8fb8": {
+        "cached": false,
+        "ms": 0.77217
+      },
+      "Pd39e9c13a539175c4a27731c3f17d0e3": {
+        "cached": false,
+        "ms": 0.99375
+      },
+      "Pdab5026b6e85081a6bf11001399bfc23": {
+        "cached": false,
+        "ms": 0.98612
+      },
+      "Pea294fe8cc4a6338d3095a5f12f7fc7f": {
+        "cached": false,
+        "ms": 0.72812
+      },
+      "Ped8e61d068f6bfe6db331e33cd0fcd5d": {
+        "cached": false,
+        "ms": 1.77796
+      }
+    },
+    "total_ms": 142.16521
+  },
+  "track": "fixture"
+}

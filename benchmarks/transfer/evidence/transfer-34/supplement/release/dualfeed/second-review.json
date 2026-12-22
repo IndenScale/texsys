@@ -1,0 +1,35 @@
+{
+  "controls": {
+    "dualfeed_bound.py": "sha256:da73fa1e76fc50da2ccca07346419543884bc9d92a61228377d8abb3b75f3d44",
+    "dualfeed_limit.py": "sha256:9c12e92f2b4b3da8b18cb8c11fb4aaa77458661262bbcb4f46ee7290556800e2",
+    "nameplate.toml": "sha256:cbb35f5bbeaa16810fdaf652c1d5489ef2948d0dfb27b7fe0042b7d9aa8cb854",
+    "network_check.py": "sha256:db659e1cda8d1d835f8ef02a4c2e007eb3e9f33a3a21005763b44cdb5b33ab6a",
+    "recheck_transfer.py": "sha256:1defa57f150ba2c221e104b6ca2dca5d962eef0ef2048de506b1d24c1807320d",
+    "uv.lock": "sha256:03b3aaa1c4cb1c506dfb9a81cec79a36ab9890fa1f6766703aaf8f61fedebab4"
+  },
+  "counts": {
+    "accepted": 43,
+    "only_after_loss": 44,
+    "refused": 60
+  },
+  "engine": "9.15.6755",
+  "format": "texsys.supplement.maxflow/1",
+  "inputs": {
+    "U1575BB1B28F03C56DB54-5e3cc39307973feaf0fa35cb": "sha256:cd55ee6aeb2992b444abf9d44044bb0d4dfc150e15e49d45b57de0ec741dfe61",
+    "UF1B2A7D87460DAF90DF4-4e4dd13a4516702b6ad72c94": "sha256:a61ec87ec36cc77e7ae2e31dda9b3cc72a87d68e02bb277933f9ca8a18bce288"
+  },
+  "phase": "second",
+  "release": "sha256:229e65919568b3396e3d187ab61af2320cbd1cb807c2c600df248f9d661f7347",
+  "rules": {
+    "sha256:a61ec87ec36cc77e7ae2e31dda9b3cc72a87d68e02bb277933f9ca8a18bce288": {
+      "blocked": 43,
+      "samples": 52,
+      "witness": "sha256:1aff565815119084e8ef4ff3376a1f8715e6e1d8de9df591cc0d41edb500e36e"
+    },
+    "sha256:cd55ee6aeb2992b444abf9d44044bb0d4dfc150e15e49d45b57de0ec741dfe61": {
+      "blocked": 17,
+      "samples": 51,
+      "witness": "sha256:351362334fd3bf0d4d627f93e9f5eb784fe83e992edcad79d03f5b0dd7924c86"
+    }
+  }
+}

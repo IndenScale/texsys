@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-OIL-CONTAINMENT"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Electrical-PDK"
+    custom string aif:core:modelNumber = "TX-OIL-PIT-TRENCH-2M3"
+    custom float3 aif:core:overallGeometryDimensions = (3600, 2800, 550)
+    custom float aif:core:weight = 4200
+    custom int aif:spec:ancillaryCount = 1
+    custom string aif:spec:category = "oil-containment"
+    custom string aif:spec:combustibleClass = "A-C40-Impermeable"
+    custom float aif:spec:effectiveVolumeM3 = 2.1
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 3
+    custom string aif:spec:impermeability = "P8-EpoxyLined"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:6d2564ada3e74ea0d849ea5a570051f05ec834cdf6257a2c2286f3f155494dc6"
+}
+

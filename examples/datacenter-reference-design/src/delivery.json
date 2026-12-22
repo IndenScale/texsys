@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "state": "assumed",
+  "basis": "单列供电承担全场，所有机柜保持设计负荷。以市电失去到冷源恢复的热量缺口复核失效边界。施工班组、工期、场地与转序时点均为演示假设。",
+  "transient": {
+    "effective_water_fraction": 0.8,
+    "ride_through_fraction": 0.9,
+    "base_blackout_s": 45,
+    "stress_blackout_s": 240,
+    "recovery_delay_s": 12,
+    "ramp_s": 40,
+    "duration_s": 5400,
+    "sample_s": 2,
+    "time_step_s": 0.5,
+    "max_refinement_k": 0.03,
+    "assumed_flow_basis": "假定独立循环保障，按在线冷源对应的混合水量储热。失电期间二次侧、风冷与循环连续。集总水温仅校核液侧，独立循环电源、风侧排热持续性与局部热峰尚待核实。"
+  },
+  "resilience": {
+    "substitute": "MTU 20V4000 DS4000 3D",
+    "buffer": "Reflex 7788900",
+    "extra_buffers": 3,
+    "extra_usable_fuel_l_per_train": 8000,
+    "extra_containment_m3": 2,
+    "annual_runtime_h": 100,
+    "scope": "每列分别承担全场，按单机退出、其余机组等分功率、每台运行机组独立带散热器计算。增罐按全场在线台数，增油按单列净可用量。持续满设计负荷与年运行时长均为试算。设备布置、油路与围护、并机、冷源水力、场地修正和市电可靠性待核。所有变更均未落图。"
+  },
+  "construction": {
+    "start": "2027-03-01",
+    "target_days": 100,
+    "rigging_kg": 1800,
+    "assumed_lift_limit_kg": 45000,
+    "crews": {
+      "civil": "土建",
+      "steel": "钢构",
+      "fitout": "围护",
+      "lift": "吊装",
+      "pipe": "管道",
+      "power": "配电",
+      "controls": "联调",
+      "qa": "试验",
+      "network": "通信"
+    },
+    "activities": [
+      ["survey", "测量放线与地下接口", "civil", 4, []],
+      ["footing", "基础与设备基座", "civil", 12, ["survey"]],
+      ["cure", "养护及强度复核停检", "qa", 14, ["footing"]],
+      ["frame", "钢框架与支撑", "steel", 7, ["cure"]],
+      ["plant", "冷源、水泵及冷却塔吊装", "lift", 5, ["cure"]],
+      ["standby", "备用电源方舱吊装", "lift", 4, ["cure"]],
+      ["supply", "变配电及转换设备就位", "lift", 4, ["cure"]],
+      ["floor", "楼面及活动地板定位", "fitout", 3, ["frame"]],
+      ["pods", "机房方舱分批就位", "lift", 8, ["floor"]],
+      ["shell", "墙体封闭与屋面收口", "fitout", 6, ["pods"]],
+      ["water", "设施水干支管与缓冲罐", "pipe", 9, ["plant", "shell"]],
+      ["distribution", "两路母线与下引", "power", 7, ["supply", "shell", "standby"]],
+      ["fiber", "双平面光缆端接", "network", 6, ["shell"]],
+      ["hydro", "试压、冲洗与检漏停检", "qa", 3, ["water"]],
+      ["energize", "绝缘、保护及送电许可停检", "qa", 3, ["distribution", "hydro"]],
+      ["integrate", "冷源轮换、断路与恢复演练", "controls", 5, ["energize", "fiber"]],
+      ["witness", "综合联动与见证记录", "qa", 3, ["integrate"]]
+    ],
+    "install_by_system": {
+      "Site": "footing",
+      "Storm": "footing",
+      "StructureBracing": "frame",
+      "RoofTransfer": "frame",
+      "EquipmentFoundations": "footing",
+      "ExitAccess": "shell",
+      "Roof": "shell",
+      "FWSIsolation": "water",
+      "CoolingWater": "water",
+      "WetUtilities": "water",
+      "TCS": "water",
+      "FireSystems": "distribution",
+      "Fuel": "standby",
+      "PowerRoutes": "distribution",
+      "FacilityPower": "distribution",
+      "ProtectiveEarthing": "distribution",
+      "Lightning": "distribution",
+      "EmergencyLighting": "distribution",
+      "LightingDistribution": "distribution",
+      "Telecom": "fiber"
+    },
+    "install_by_module": {
+      "steel-frame-bay": "frame",
+      "fire-partition-wall": "shell",
+      "raised-access-floor": "floor",
+      "busway": "distribution",
+      "generator-container": "standby",
+      "power-container": "supply",
+      "facility-aux-transfer": "supply",
+      "generator-command-panel": "supply",
+      "condenser-water-pump": "plant",
+      "cooling-container": "plant",
+      "cooling-tower": "plant",
+      "it-container": "pods"
+    }
+  },
+  "candidate_studies": {
+    "parallel_branches": [1, 12, 23, 24],
+    "coupling_basis": "参考水、等流分配、每支路供回各一套已对接快接。支路数为假设。实际介质、压温范围、配合公差、盲插与手插兼容性及启用回路数量均未确认。系数超出标定区时只作敏感性分析。",
+    "pipe_material": "316L-4404",
+    "valves_by_type": {
+      "header": "065B7445",
+      "spine": "065B7445",
+      "plant": "065B7444",
+      "row": "065B7442",
+      "terminal": "065B7440"
+    },
+    "assumption": "按管型指定对夹阀候选，固定原流量做单阀替换敏感性。法兰系列、阀板扫掠、直管段及安装空间另核。管材假定等径等厚替换，按中心线统计，未扣配件。"
+  }
+}

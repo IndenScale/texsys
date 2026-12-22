@@ -60,3 +60,45 @@ symbol = "port-air_out"
 [port_bindings.start_cmd]
 geometry = "/Module/Ports/start_cmd"
 symbol = "port-start_cmd"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/cummins-c2750d5-genset_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/cummins-c2750d5-genset_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "Upgraded three-tier engineering B-rep and layers for cummins-c2750d5-genset"
+fidelity = "Solids, insulation/coating layer thickness, and terminal fit tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "L0-L3 electrical/thermal/fire simulation contract for cummins-c2750d5-genset"
+fidelity = "L0 capacity/loss, L1 SC/ampacity, L2 TCC/arc/pulse, honest L3 EM-FEM handoff"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "Derived engineering B-rep internal payload"
+fidelity = "Watertight engineering_brep parts & termination chambers"

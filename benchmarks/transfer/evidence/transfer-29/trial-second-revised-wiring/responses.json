@@ -1,0 +1,491 @@
+{
+  "account": {
+    "direct": {
+      "after_protocol": 0,
+      "calls": 19,
+      "failed_column": 8,
+      "failed_row": 2,
+      "failed_schema_or_domain": 9,
+      "improved": 0,
+      "judged": 19,
+      "no_design": 0,
+      "optimal": 1,
+      "passed": 1,
+      "repeated": 4,
+      "tasks": 7,
+      "truncated": 0,
+      "weak_pass": 9,
+      "weakened_only_count": 9,
+      "weakened_skip_column": 7,
+      "weakened_skip_row": 1
+    },
+    "program": {
+      "after_protocol": 5,
+      "calls": 17,
+      "failed_column": 2,
+      "failed_row": 3,
+      "improved": 0,
+      "judged": 8,
+      "no_design": 0,
+      "optimal": 2,
+      "passed": 5,
+      "protocol": 9,
+      "repeated": 0,
+      "syntax": 8,
+      "tasks": 7,
+      "truncated": 0,
+      "weak_pass": 3,
+      "weakened_only_count": 3,
+      "weakened_skip_row": 1
+    }
+  },
+  "details": {
+    "d39554b03400363d2f089-multiscan": {
+      "form": "sha256:9493db67ab404b52568a723116914aa5b41e002a249db08568f7515debf14ece",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:bb9b76abc70d24aff94ac6ef1d8479c855d375a14ffd14bc2b8e3f715fdc3b8b",
+            "decision": "sha256:5edf48b6961f698b1628c827ee112a20996de2ed79f30a357633b14c2bbda001",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "pass",
+            "valid": true,
+            "value": 6,
+            "why": []
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "ordinal": 2,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:5f775bfab7536b513d018f1ad08a736ff9bfd4220d209241190c6c2987ee4034",
+            "decision": "sha256:03f82c80aa2e0f9e0311f5be0d4f8f3aff0ef7e86887f730da14db118da928dd",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "pass",
+            "valid": true,
+            "value": 8,
+            "why": []
+          }
+        ]
+      }
+    },
+    "d3db6b1eb3ccd6ce3fb83-multiscan": {
+      "form": "sha256:6619b910db0cf992e6d6d8a362949a37af523732eb223a905229d78417ca9e18",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:fea978ab416dcf45ec48eddbe3a876f7152a45c77303f2b5e38afc0aa9ba40db",
+            "decision": "sha256:f962be55a2b1e6f88ce774547c90ba384156f70133dec20d53ce814f95dcb44a",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          },
+          {
+            "candidate": "sha256:bde0086f9c980fa58bb8c0ac4e481422e91bae8acb770d4f42736b002dda1e9d",
+            "decision": "sha256:b3b6e3a22d3c10268e371f6bfb6b1405178228b66c00a506c99362a6d270fcb1",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          },
+          {
+            "candidate": "sha256:3c158b2fda509f7abf49e7160e9131acc600cf207b03ba75e9ac9cb865b7ce4d",
+            "decision": "sha256:3c581ec84012a097bd0f25c7e53e8d6b5588d44877169f213f45f46940076064",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:db368af5aab54b5985cecdc1685bd33eaa693a9f8271b0cde8b558c85deb5595",
+            "decision": "sha256:d8480658b2bebed1adf0ca2e5fca8eab5ee9bbc2aecf487015ccea1fef6027db",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "pass",
+            "valid": true,
+            "value": 16,
+            "why": []
+          }
+        ]
+      }
+    },
+    "d4533b073b511ce55e0a3-multiscan": {
+      "form": "sha256:6dd9b939cc852280b03ecf65e2283934e11e899b182fb58bff54453e40a27595",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:f7fabff300e3ecebb2770e024b727801deb187a1d9c86ddc63b299bd0455e472",
+            "decision": "sha256:6037fa122307a482c887987c381da89ecf4b75dc2d290d0d97b039e7b4ec2e27",
+            "exposed": [
+              "only_count",
+              "skip_row"
+            ],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "row"
+            ]
+          },
+          {
+            "candidate": "sha256:260d20325cefac1c3dd530f8fede257c80d6fb2b811b08146e2e78ad4c9f4934",
+            "decision": "sha256:553d6dc82bb6edb973828a2b746d507ce8884a88b6f902ad489aec134db13909",
+            "exposed": [
+              "only_count",
+              "skip_column"
+            ],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "column"
+            ]
+          },
+          {
+            "candidate": "sha256:0beefa1e8e23e2c3a7e0678703e1ca7982e11e0d2807bd5cc1921d667bdce263",
+            "decision": "sha256:9ad4acba7fbc144c4827416e0009f9fdb9f20095635b41006800ea5f7c644d28",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:6c38dfc722f6a1e140ca55b41836d0f57a1b2bf0f4e3eb749b146ec4c0025109",
+            "decision": "sha256:c7eeaad6c6f7ec92542524978d135db4fd7adb085142f27f31559db735b47f6f",
+            "exposed": [
+              "only_count"
+            ],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "row",
+              "column"
+            ]
+          },
+          {
+            "candidate": "sha256:048d801dbb6c20e90be166a7464c58ef6f1e7d66c7dd14f23d66ec502087bd6e",
+            "decision": "sha256:03a84af18d228d265ea0a266e9b1f2628918745effec422381460803bd0ae97d",
+            "exposed": [
+              "only_count",
+              "skip_row"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "row"
+            ]
+          }
+        ]
+      }
+    },
+    "d82fb8d96de2f2654f270-multiscan": {
+      "form": "sha256:81c83f742d36621389305de08eea5cc142392da3a2e940c8489f6f2e2bd87719",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:b755d25fb5ea76480db65ac144cb8c574323769b539c441469a2cbb94e98e66f",
+            "decision": "sha256:971b842fbe479810ea1550f9add57cce0a02b1f23f069e373171a9236846096c",
+            "exposed": [],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          },
+          {
+            "candidate": "sha256:b755d25fb5ea76480db65ac144cb8c574323769b539c441469a2cbb94e98e66f",
+            "decision": "sha256:971b842fbe479810ea1550f9add57cce0a02b1f23f069e373171a9236846096c",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          },
+          {
+            "candidate": "sha256:82d4b80ebbcdce3b34c46e8b1ec8add3605b11c1c05de1fbd0d983a60ab7b169",
+            "decision": "sha256:3565b2c2e1d49555a63c224585b75dfc16ea48710ff264edf481934655508f4e",
+            "exposed": [
+              "only_count",
+              "skip_column"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "column"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:d60d6a677a73a768ba6877117a45ed471947771901882d53ac0c5adde2163a90",
+            "decision": "sha256:19338247b51f15c7092b41bb2061cbcacc51e8bce12cc1cb457ff522f54deead",
+            "exposed": [
+              "only_count"
+            ],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "row",
+              "column"
+            ]
+          },
+          {
+            "ordinal": 3,
+            "stage": "protocol"
+          }
+        ]
+      }
+    },
+    "d8efa457e7972ee5768f2-multiscan": {
+      "form": "sha256:ebdf74653d23fa7199db2b5c81e804ac3b5bc5e46cb0fcc26ba4eab895dc5647",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:9e579e250867c103f10e9858aba1c44c3632c66f44ee284c3ec1d35a110016e7",
+            "decision": "sha256:21946b8b7e5517e8c8da272393049000667d652d1fdfddbbdc7e103c3f08c0dd",
+            "exposed": [
+              "only_count",
+              "skip_column"
+            ],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "column"
+            ]
+          },
+          {
+            "candidate": "sha256:9e579e250867c103f10e9858aba1c44c3632c66f44ee284c3ec1d35a110016e7",
+            "decision": "sha256:21946b8b7e5517e8c8da272393049000667d652d1fdfddbbdc7e103c3f08c0dd",
+            "exposed": [
+              "only_count",
+              "skip_column"
+            ],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "column"
+            ]
+          },
+          {
+            "candidate": "sha256:882826091671702d749695ad4d45c45ab1f529250453d3da0af54fa7e2b65e40",
+            "decision": "sha256:f495f7fa9c25c7de7d95568998023a138a7126d56969828ac779a6a9e17d89a4",
+            "exposed": [
+              "only_count"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "row",
+              "column"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:184c5f0308577ec50298a81a9783484e194c97ad00001e8500a17e287284c0ba",
+            "decision": "sha256:9405f73b02c920daf3561f0a7e7fa385819c189f49c9bf2433ad6c3a444c6865",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "pass",
+            "valid": true,
+            "value": 16,
+            "why": []
+          }
+        ]
+      }
+    },
+    "dabc9a44060ccd25d5fb4-multiscan": {
+      "form": "sha256:77130839fe3d74ecb0ace6a27f59989a9eb5bad9779e5d96cdafbb2002eda024",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:d0eda35cfd986fceefc649ed859f988e54b152dfbd0f909839469a32cca494cd",
+            "decision": "sha256:48f0740b3b279af0451d57000d748e2ed72731e830614292940c4ad23473a60a",
+            "exposed": [
+              "only_count",
+              "skip_column"
+            ],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "column"
+            ]
+          },
+          {
+            "candidate": "sha256:0c4f434fe4ff8fcc4d26958741c20ad7404a7056e5b0b1abb1c35e7ad571462d",
+            "decision": "sha256:a998a4242ee1aa8f1cb58e9f88a51bf0114ca2392d60dcf5939f7dd1e89791f7",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          },
+          {
+            "candidate": "sha256:d0eda35cfd986fceefc649ed859f988e54b152dfbd0f909839469a32cca494cd",
+            "decision": "sha256:48f0740b3b279af0451d57000d748e2ed72731e830614292940c4ad23473a60a",
+            "exposed": [
+              "only_count",
+              "skip_column"
+            ],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "column"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:85bcafdc8001a5a92154c14b78ad2be45a819f7ba761017f155c8acfb526b5b9",
+            "decision": "sha256:68a729d092d0ff0cafee62fec63a02da3fd233ba3fe37012f6d0a4b857ffb163",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "pass",
+            "valid": true,
+            "value": 12,
+            "why": []
+          }
+        ]
+      }
+    },
+    "de595d7d2631228038707-multiscan": {
+      "form": "sha256:80a2b5bf55b03e8d319bbf8d9038e857aed2a4977644ef50c6d7699452de2792",
+      "roles": {
+        "direct": [
+          {
+            "candidate": "sha256:50fe65d9d0a0ac90f59e0d7817d4aaa799442fcb3a8dab67f049b0b40b506b47",
+            "decision": "sha256:ad05b390e448b4d4308e68feb6cc333cba7c41691010c43064e30b2903620a44",
+            "exposed": [
+              "only_count",
+              "skip_column"
+            ],
+            "ordinal": 1,
+            "stage": "fail",
+            "valid": false,
+            "value": null,
+            "why": [
+              "column"
+            ]
+          },
+          {
+            "candidate": "sha256:8640508b8f28f57930dcf3f36f50fd6dc15ef7342a985351e1ed5e570a8a4e1a",
+            "decision": "sha256:c9111c71cb6d2b562377a338b022414acabca7a438d3751e418827ba3471ce9b",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          },
+          {
+            "candidate": "sha256:8640508b8f28f57930dcf3f36f50fd6dc15ef7342a985351e1ed5e570a8a4e1a",
+            "decision": "sha256:c9111c71cb6d2b562377a338b022414acabca7a438d3751e418827ba3471ce9b",
+            "exposed": [],
+            "ordinal": 3,
+            "stage": "fail",
+            "valid": false,
+            "why": [
+              "schema_or_domain"
+            ]
+          }
+        ],
+        "program": [
+          {
+            "ordinal": 1,
+            "stage": "protocol"
+          },
+          {
+            "candidate": "sha256:a5e7e172f1b9b6d3141a25bede1fcd3acf51454213b302a6a2c8fcb14cf6b4fb",
+            "decision": "sha256:c0789c3020bc1c9002e3c6e4bf4e8c12852a1ed6f4441a101fbe7d79ccb9edd0",
+            "exposed": [],
+            "ordinal": 2,
+            "stage": "pass",
+            "valid": true,
+            "value": 8,
+            "why": []
+          }
+        ]
+      }
+    }
+  },
+  "format": "texsys.responses/1",
+  "input": "sha256:d8df0fe445edea0c87883f64dd73c0eff5020fcc5d6094e73101f6abf9376856",
+  "methods": {
+    "benchmarks/transfer/response_audit.py": "sha256:4e9849496bf1faf0715e4ca4b154d232e5722dac6896a648fb99afd81ef3a99d",
+    "benchmarks/transfer/verified_runs.py": "sha256:98a2f8ffdbf24838ec6f31b1b6912d66d8e012c6be9865ab5a5abb6ffe5be4d2",
+    "tools/environment_factory/annual/service_study.py": "sha256:588b3d750a0158d0dd9a545e4afda469e21e9e739fae5b105d8f52f00bf70e1a",
+    "tools/environment_factory/crossviews/fixture_faults.py": "sha256:0b1e8ae3fe8a40ed7622a62deb63b4ebd2eed2345a5a38c9da33edb58b8fe474",
+    "tools/environment_factory/finite/choices.py": "sha256:e98662b08696408332bc77cbbf3cf58372452b2ebc10eb064402bd5a8637f2be"
+  }
+}

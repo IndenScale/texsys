@@ -1,0 +1,101 @@
+--- a/tools/environment_factory/plant/plant_limit.py
++++ b/tools/environment_factory/plant/plant_limit.py
+@@ -16,7 +16,6 @@
+   tower_centi_c=3700,
+   cold_rise_centi_k=1100,
+   density_kg_m3=980,
+-  density_max_kg_m3=1001,
+   heat_j_kg_k=4160,
+   pump_dp_pa=[160000, 120000],
+   pump_efficiency_pct=70,
+@@ -154,12 +153,9 @@
+         ep = pump(evap, t["pump_dp_pa"][0], t) * count
+         cp = pump(cond, t["pump_dp_pa"][1], t) * count
+         load = q + ep
+-        # Lower pump input can drop the machine below the minimum for steady operation.
+-        cold_min = evap * t["pump_dp_pa"][0] // (10 * t["density_max_kg_m3"] * t["pump_efficiency_pct"])
+-        stable = add(prefix + "unloading", "W", q + cold_min * count, lo=lower * count)
+-        thermal = add(prefix + "steady", "W", load, hi=upper * count)
++        thermal = add(prefix + "steady", "W", load, lower * count, upper * count)
+         add(prefix + "return", "W", load, hi=evap * count * t["cold_rise_centi_k"] * t["heat_j_kg_k"] // 100000)
+-        if not thermal or not stable:
++        if not thermal:
+           known = False
+           continue
+         plr = F(load, count * upper)
+--- a/tools/environment_factory/plant/plant_bound.py
++++ b/tools/environment_factory/plant/plant_bound.py
+@@ -22,7 +22,7 @@
+   draws = []
+   for headroom, (lo, hi, p) in zip((1311, 756), (points[:3], points[3:]), strict=True):
+     d = n * hi
+-    if q > d or n * (lo - (water * 1600) // 7007) > load:
++    if not lo * n <= q <= d:
+       return None
+     numerator = n * p * ((q * c + d * b) * q + a * d * d)
+     drive = -(-numerator // ((10000 * d) ** 2))
+--- a/tools/environment_factory/plant/plant_study.py
++++ b/tools/environment_factory/plant/plant_study.py
+@@ -4,7 +4,7 @@
+ 
+ from functools import lru_cache
+ from fractions import Fraction as F
+-from math import ceil, floor
++from math import ceil
+ import json
+ from pathlib import Path
+ import sys
+@@ -19,7 +19,7 @@
+ import plant_bound as proof  # noqa:E402
+ import rated_slots  # noqa:E402
+ 
+-SCOPE = dict(project="coldreserve", family="coldreserve", title="Peak cooling reserve", version="33.1.0")
++SCOPE = dict(project="coldreserve", family="coldreserve", title="Peak cooling reserve", version="33.0.0")
+ INDEX = HERE.parents[2] / "benchmarks/transfer/evidence/transfer-33/catalogue.json"
+ CATALOGUE = "sha256:6e34b67e97cbe95c554a81588368e77e87bb64aa8cbb1424b944b0d56f072f61"
+ 
+@@ -52,13 +52,12 @@
+ 
+   ep, cp = pumps(x, 160), pumps(y, 120)
+   target = F(q * 1000, n) + ep
+-  light_load = F(q * 1000, n) + floor(x * 160000 * 10 / (1001 * 7))
+   if target / (4160 * x) > 11:
+     return None
+   out = []
+   for env, t in enumerate((F(2389, 100), F(2944, 100))):
+     lo, hi, p = curves[3 * env : 3 * env + 3]
+-    if light_load < lo or target > hi:
++    if not lo <= target <= hi:
+       return None
+     r = target / hi
+     motor = ceil(F(n * p, 10**8) * (a + r * (b + c * r)))
+--- a/tools/environment_factory/plant/coldreserve.txt
++++ b/tools/environment_factory/plant/coldreserve.txt
+@@ -2,6 +2,6 @@
+ 
+ Mode 0 has no standby, 1 air only, 2 liquid only, 3 one dedicated spare each, 4 one common spare. Only mode 4 requires both sides active with identical model numbers. Check normal service and the loss of any ONE running train. A connected standby immediately replaces a lost train of the same type, otherwise the affected count drops by one. Every required load stays fully served, no cycling. Idle standby draws zero.
+ 
+-Each model row gives [rated W, cold g/s, condenser g/s, a, b, c, lo0, hi0, base0, lo1, hi1, base1]. Evaluate both entering condenser temperatures of 23.89 and 29.44 C (points 0 and 1). For each active bank, n is its remaining online count. Protect the whole density interval 980 to 1001 kg/m3. Budget the upper pump W as E=n*ceil(cold*160/686) and C=n*ceil(condenser*120/686). Branch demand D is kW times 1000. The lightest evaporator load D+n*floor(cold*1600/7007) must be at least n*lo. The heaviest Q=D+E must be at most both n*hi and n*cold*4160*11/1000. For r=Q/(n*hi), compressor W is M=ceil(n*base*(a+b*r+c*r*r)/100000000). Bank input P=M+E+C. Require M positive and D+P <= n*condenser*4160*(37-entering C)/1000. The simultaneous input (sum P) may not exceed 27% of total demand W at any point, including outages.
++Each model row gives [rated W, cold g/s, condenser g/s, a, b, c, lo0, hi0, base0, lo1, hi1, base1]. Evaluate both entering condenser temperatures of 23.89 and 29.44 C (points 0 and 1). For each active bank, n is its remaining online count. Compute total pump W as E=n*ceil(cold*160/686) and C=n*ceil(condenser*120/686). Branch demand D is kW times 1000. Evaporator load Q=D+E must be in [n*lo, n*hi] and at most n*cold*4160*11/1000. For r=Q/(n*hi), compressor W is M=ceil(n*base*(a+b*r+c*r*r)/100000000). Bank input P=M+E+C. Require M positive and D+P <= n*condenser*4160*(37-entering C)/1000. The simultaneous input (sum P) may not exceed 27% of total demand W at any point, including outages.
+ 
+ Minimize the index sum over installed trains of (50000+floor(rated W/5)) plus three times the peak simultaneous input in W. Count spares once each. This study evaluates two discrete steady operating points at peak duty. Part-year energy, secondary circuits, switching transients, and facility certification are outside scope.
+--- a/benchmarks/transfer/plant/dispatch_reference.py
++++ b/benchmarks/transfer/plant/dispatch_reference.py
+@@ -38,7 +38,7 @@
+ 
+   rho = prop("Dmass", t)
+   dh = prop("Hmass", limit) - prop("Hmass", t)
+-  check(980 < rho < 1001 and dh > 4160 * (limit - t), "Conservative water assumption violated")
++  check(980 < rho < 1010 and dh > 4160 * (limit - t), "Conservative water assumption violated")
+   return rho, dh
+ 
+ 
+@@ -143,7 +143,7 @@
+ 
+ 
+ def review(w, phase, pin):
+-  file = w / "resilient" / (phase + ".json")
++  file = w / "reserve" / (phase + ".json")
+   check(file_digest(file) == pin and file_digest(w / "catalogue.json") == CATALOGUE, "Replaced executable set")
+   record = load(file)
+   data = w / "duties" / (phase + ".json")

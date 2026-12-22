@@ -1,0 +1,30 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-OIL-TRANSFORMER"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Electrical-PDK"
+    custom string aif:core:modelNumber = "S13-M-2500KVA-10-0.4"
+    custom float3 aif:core:overallGeometryDimensions = (2400, 1650, 2250)
+    custom float aif:core:weight = 5850
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:category = "oil-transformer"
+    custom string aif:spec:combustibleClass = "Mineral-Oil-Requires-Pit"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 3
+    custom string aif:spec:libertyModel = "oil-tx-2500kva-s13"
+    custom float aif:spec:oilVolumeM3 = 1.45
+    custom float aif:spec:p0Kw = 2.4
+    custom float aif:spec:pkKw = 22
+    custom float aif:spec:snKva = 2500
+    custom float aif:spec:ukPct = 6
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:7056fb09e61992d4d65c4b1b51d69f225b203eee16d37f1b6363aa60e7722ace"
+}
+

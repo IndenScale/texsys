@@ -1,0 +1,46 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+
+    def Scope "Geometry"
+    {
+        def Cube "Lap_Clamping_Plate_Top"
+        {
+            color3f[] primvars:displayColor = [(0.4, 0.44, 0.48)]
+            double size = 1
+            custom string texsys:layerRole = "clamping"
+            double3 xformOp:scale = (0.16, 0.16, 0.04)
+            double3 xformOp:translate = (0.12, 0.08, 0.1)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Flexible_Copper_Laminates"
+        {
+            color3f[] primvars:displayColor = [(0.88, 0.52, 0.22)]
+            double size = 1
+            custom string texsys:layerRole = "flex-shunt"
+            double3 xformOp:scale = (0.36, 0.12, 0.06)
+            double3 xformOp:translate = (0.18, 0.08, 0.05)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Lap_Clamping_Plate_Bot"
+        {
+            color3f[] primvars:displayColor = [(0.4, 0.44, 0.48)]
+            double size = 1
+            custom string texsys:layerRole = "clamping"
+            double3 xformOp:scale = (0.16, 0.16, 0.02)
+            double3 xformOp:translate = (0.12, 0.08, 0.01)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+

@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Network-Switch"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "NVIDIA"
+    custom string aif:core:modelNumber = "SN5610"
+    custom float3 aif:core:overallGeometryDimensions = (438, 775, 88)
+    custom float aif:core:weight = 24.5
+    custom string aif:spec:airflowOptions = '["C2P", "P2C"]'
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom string aif:spec:libertyModel = "nvidia-sn5610-64x800g-osfp"
+    custom string aif:spec:ports = "64x 800GbE OSFP + 2x SFP28"
+    custom int aif:spec:rackUnits = 2
+    custom float aif:spec:switchingCapacityTbps = 51.2
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:84cd374872293ebf0fb586bbd6fc75d1d14a7abf51dc676eafb20c4e425c6ef9"
+}
+

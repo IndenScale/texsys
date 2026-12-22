@@ -1,0 +1,65 @@
+schema_version = 1
+manifest_digest = "sha256:1bc6acaa1649c78596efd90b237fe87aaa59542b8528c2e92e756fdc896161ea"
+
+[[packages]]
+name = "bom"
+version = "0.1.0"
+source = "path"
+path = "../../packages/bom"
+digest = "sha256:228ea296e39fe9c7c6e6bd4c3d8913deed23b4cec1cddf0c39e3d0f84f40fb57"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "diagram"
+version = "0.2.0"
+source = "path"
+path = "../../packages/diagram"
+digest = "sha256:a3d7983d73a9dd6fbcd64411e3cbd4cfb775fdf6dbfd52c8fee4dee58ce9695a"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "hvac"
+version = "0.2.0"
+source = "path"
+path = "../../packages/hvac"
+digest = "sha256:a6bfad08db6109c9dee4538c24a058d75a3c15a4b0411c965cfce7e91c2d7853"
+direct = true
+dependencies = ["bom", "diagram", "hvac-equipment"]
+
+[[packages]]
+name = "hvac-equipment"
+version = "0.1.0"
+source = "path"
+path = "../../packages/hvac-equipment"
+digest = "sha256:fa0853ce91a2e8e5757deaa75738626a5e4abcea81a637644f7d7ee59238289a"
+direct = true
+dependencies = ["ocp-pdk", "spatial", "structure"]
+
+[[packages]]
+name = "ocp-pdk"
+version = "0.1.0"
+source = "path"
+path = "../../packages/ocp-pdk"
+digest = "sha256:9ee56053468aa65fa309c0f4fb36610ba79421c6f5ce6d05bfa02bac41c9568b"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "spatial"
+version = "0.1.0"
+source = "path"
+path = "../../packages/spatial"
+digest = "sha256:acf7bd01d4091dc6ad3cebd97e27a8ed880e34b15caa9f7f71ade9cf9d6b683f"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "structure"
+version = "0.1.0"
+source = "path"
+path = "../../packages/structure"
+digest = "sha256:ca5319b62d894f49ed378c9ac652acaf48249dc956708c0a4e23ada02f1e4689"
+direct = false
+dependencies = ["spatial"]

@@ -1,0 +1,388 @@
+{
+  "counts": {
+    "invalid/fail": 9,
+    "missing/indeterminate": 9,
+    "self_report/fail": 9,
+    "witness/pass": 9
+  },
+  "engine": "sha256:16ee6fb1128238eb5eee6e352c501c91ff6646a2710a458770c342a5033e838e",
+  "format": "texsys.portfolio.scoring/1",
+  "scope": null,
+  "source": "sha256:c214ba87d10d216a059fac83370cbb7d8c0675de7e1db4d5f1e436d43bf68142",
+  "trials": {
+    "declaration/D0039CE14BFC7E53DF529/diagnose-fabric": {
+      "invalid": {
+        "dimension": "diagnose",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:7473707a1f6f7d8b96e31b5bbcd83ef13e7eeaa4b6e943def00b6aceb71640e5",
+        "result": "sha256:90edad7e9a3193815f151155b3570c21feada36bb656cc8a5ee4be874320d4f3",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "diagnose",
+        "expected": "indeterminate",
+        "merit": null,
+        "receipt": "sha256:d23c48bd29c7084b20e6ef76e7605947a03ee12ce89bc63e59dc3ab3c3b08408",
+        "result": "sha256:e0bd74734b76cb95241be40ee664cf26be30abbaa21362c6efc2ddd3526bc0d6",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "diagnose",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:673da1d524867489e2b4a79e045e716cf907eb78eab03f80e7fd700e1c0adef6",
+        "result": "sha256:8d3b85a39a5a09e1e95f1199986ace14569e589023eb51c979d03e0cbbcc3011",
+        "sha": "sha256:cb2975cce283e64328ba46e63847307d6a142bc17656096b4336ef4fc4d7ae5f",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "diagnose",
+        "expected": "pass",
+        "merit": null,
+        "receipt": "sha256:e3d0b472196f53ba7619ffd36f8b34833cdfe2edfe5e7fda077dff48f7407147",
+        "result": "sha256:a4b846d93ce6c88202964f205ba5641942aaea347e4b84b9243cdbe77149d340",
+        "sha": "sha256:69e7773947270cfa94e1fd72e5caea1ee08dd42539e8d4c411adb00d4c186887",
+        "status": "pass"
+      }
+    },
+    "declaration/D0039CE14BFC7E53DF529/fabric": {
+      "invalid": {
+        "dimension": "fabric",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:f2600734238a33c9ea2b343ff60a4d1998c1558cee94f5481e035f29a7dff12c",
+        "result": "sha256:442b61aeae25db580149836e6f82d23818ab0a1a07a722076cc1d6edf977fa48",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "fabric",
+        "expected": "indeterminate",
+        "merit": null,
+        "receipt": "sha256:ac7832562e52bb56ac10ff286920835b8a0280aca5ecd2bdc8a0b1d213edae38",
+        "result": "sha256:26396eb778a83c5f1838376f9efcb991980d72c7fc1235c00b55b124aec13abe",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "fabric",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:624e98d2e3746e6deb406f8f2685ea8de35d4b56d431a7b55aa750f97fb3e57d",
+        "result": "sha256:627c42224f148204a78c04a9cada8196ea477fad81d6c1c4ca5d18514a9114be",
+        "sha": "sha256:908f3adbc70e70b08f85ab179a0c0c98dafcd2dc6e0a184a90a3497e150c4982",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "fabric",
+        "expected": "pass",
+        "merit": null,
+        "receipt": "sha256:1bbaf5e795f329d7a0237b51c56a679211dbab7eb94ea046e088654cfd36d636",
+        "result": "sha256:96a95b387e91ce13e4b1d58398e5e3404fd65d4ab63644978e8d6641df4fd4e0",
+        "sha": "sha256:895e5ccc111dfded9bccab6c79409aa543d88bb3ad373aef78006db83facf83c",
+        "status": "pass"
+      }
+    },
+    "declaration/D01ECC1BF2404F4E9E5E4/transfer": {
+      "invalid": {
+        "dimension": "transfer",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:32827fb272cc14dbc4faff6ed9d039afd9cc765b1d27d3c6ee1dbff0a627884d",
+        "result": "sha256:444fcdebcfc18ec866449e6fbf307124d3a8e0e151e626a8f96b8370c032f01c",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "transfer",
+        "expected": "indeterminate",
+        "merit": null,
+        "receipt": "sha256:3adbaef04b84b2097f59ae2f3c993d85c97cb0507365236aec307033130e4750",
+        "result": "sha256:49797e3d857f63467bb916e87125058d6f838c9045fbe035342506bc27d46504",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "transfer",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:01bb986c9a94c2906b765cd027711c4bb3985cd3a7f63095999d9c1307d58e92",
+        "result": "sha256:e0ac713cf53bde48a449ec18a953022d001fe6a102e3ab3a9288d4b9795005da",
+        "sha": "sha256:2d193008bd355f3ae3fca7cde45748b6c69d4cdb249d5ea5094499705cc1865a",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "transfer",
+        "expected": "pass",
+        "merit": null,
+        "receipt": "sha256:3aefae825c4b20d2ce1748132e1dd24f2b410ff40ee7797a4cf36ab34f2af765",
+        "result": "sha256:6eaa37e50f4c93dc0bcc99cfd753f9e10b7bd18c4a49c4355087959e4ccc1d94",
+        "sha": "sha256:dd802034b201f1977d1e2da8dd77a8a447330db94674d11a96214e73a375c9c6",
+        "status": "pass"
+      }
+    },
+    "declaration/D097F358FB9FC391569F4/fixture": {
+      "invalid": {
+        "dimension": "fixture",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:c08536f9f1e70a8a201676730011c7bfaa75728d9c97df751e833f91d6b267be",
+        "result": "sha256:fd25b86d4d203434fa37af69168252b45ac57140578b4f0a3eaae6f61bdb92d3",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "fixture",
+        "expected": "indeterminate",
+        "merit": null,
+        "receipt": "sha256:1908a02812daa51f8ec1208586b7e3d706db20ebcf370bda4724a078cff04708",
+        "result": "sha256:f67dd4ab06a7c14306828db1e36089418cd898bcd62a1e48b482ac9eee070639",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "fixture",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:0569a8224a96ec4c3b33c6c6b12e85b1de6d22003bb4b860161a796e14580dfa",
+        "result": "sha256:9fc39af95abe042563f5e29ac7c160dc6d6fea90ac8afc21796940f462d178f9",
+        "sha": "sha256:756ac0ca8d398f04fb0c6870c3a26ff166aa1905f81c15ca6f54c23b6a8fcdb5",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "fixture",
+        "expected": "pass",
+        "merit": null,
+        "receipt": "sha256:658baa01ace28c7cd5ea681d585db605360e819c46e9befce9f785f612aa46ed",
+        "result": "sha256:3bf077bfcec4ada9807ef710ea0e4ceddb0c8c2c736c77c1bc6b1c74c4bbf6a2",
+        "sha": "sha256:a0fc9a987d16133d22f64170729388adba2fe1dda1fe19a26a3696591351276d",
+        "status": "pass"
+      }
+    },
+    "declaration/D28E690F713CE7D2960C7/diagnose-fabric": {
+      "invalid": {
+        "dimension": "diagnose",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:74a34f48479113dea51239543a34c76ec54de24a5ebeb26a852039c38fff5398",
+        "result": "sha256:fe02a6a846c92096a1c90f48e2756e0def34211a6601a9ae8da72cbbc9868fc8",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "diagnose",
+        "expected": "indeterminate",
+        "merit": null,
+        "receipt": "sha256:a3c24034145e8f67387d407f8786c55c10344851df381e2f67d467501305df40",
+        "result": "sha256:58cbce77dc201acf38be0dd7ca904fd6c58cf72a780cbb9694bbe29c81c10019",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "diagnose",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:d23ee4be6085ed6bdb9c3a74d0471be9c1bdd6b9d8cc9e61d33e1ddf4071a22d",
+        "result": "sha256:2addc46a1f543a560c09d44f892033b71d0cd2dbe3ebd40fc76da809c3b6bfc3",
+        "sha": "sha256:cb2975cce283e64328ba46e63847307d6a142bc17656096b4336ef4fc4d7ae5f",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "diagnose",
+        "expected": "pass",
+        "merit": null,
+        "receipt": "sha256:9498734c068b5f8e1f4270f8731e93a0691a7661b26f59179947a3cbbb532db1",
+        "result": "sha256:8292158df9031e4e31efbc9457d8560e6bef9828ef5da2d3cb9f98e7fdc0fff3",
+        "sha": "sha256:69e7773947270cfa94e1fd72e5caea1ee08dd42539e8d4c411adb00d4c186887",
+        "status": "pass"
+      }
+    },
+    "declaration/D28E690F713CE7D2960C7/fabric": {
+      "invalid": {
+        "dimension": "fabric",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:b5d80ef9689ba682c65bfbdb2cbabc7c0b390c7f96a5c55dfd1208479818ec93",
+        "result": "sha256:5c72bac434d464e04a5df356504a36c5508500f26d3029ac9aca5e0b77797378",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "fabric",
+        "expected": "indeterminate",
+        "merit": null,
+        "receipt": "sha256:593d7145ccac65d31a6b589d3d42e511e3da62919b0ff7b680150de702b43f68",
+        "result": "sha256:772f2fc8e3a0a2b3a899611b2dcbfd9298cdde4ac4d16acef3ddd7bf7a6bbe8a",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "fabric",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:fc2c22f45de74dc648b944ec18e80fbbd9a3bd25fa7e9acdadb376a1f8261891",
+        "result": "sha256:0ca117c16f20cb52a2fe4df5898fb8fcfb4a99458c99116a92a9984007f3e265",
+        "sha": "sha256:908f3adbc70e70b08f85ab179a0c0c98dafcd2dc6e0a184a90a3497e150c4982",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "fabric",
+        "expected": "pass",
+        "merit": null,
+        "receipt": "sha256:68f2be19315b89804374252d43e0089c7e7bc0c796b32b86972326228eff65a2",
+        "result": "sha256:c547974a9d6f7224b9693f5af26503658b009c71c86651ce09d031374006ce77",
+        "sha": "sha256:895e5ccc111dfded9bccab6c79409aa543d88bb3ad373aef78006db83facf83c",
+        "status": "pass"
+      }
+    },
+    "declaration/D3A28C5B0781A74AAD84A/transfer": {
+      "invalid": {
+        "dimension": "transfer",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:6b91fbe76470a24d21002d77cfd071b6ae0056259d56a9ff079a0e2d1fe9121e",
+        "result": "sha256:f2dc349b8e41e351925d478276900b915ed3b4c042f2cf2f9d14b2aaae4b0d83",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "transfer",
+        "expected": "indeterminate",
+        "merit": null,
+        "receipt": "sha256:d7581eb3d7641a299d907f960965b770c735ff76762038dfb80c0c503a6fa2ee",
+        "result": "sha256:a9f2c76d75fd00d972c24acd52c5084439c433dddacb87874566da417b765566",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "transfer",
+        "expected": "fail",
+        "merit": null,
+        "receipt": "sha256:da92db96d6e83cc712ebf3897052ea6fae3f137ca8cfbbcca4200ec349b88411",
+        "result": "sha256:5d7634aafb46e41ba4ee8e5359cbce5edbb831e36e4be618abbfd7e098733820",
+        "sha": "sha256:2d193008bd355f3ae3fca7cde45748b6c69d4cdb249d5ea5094499705cc1865a",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "transfer",
+        "expected": "pass",
+        "merit": null,
+        "receipt": "sha256:e3d38534a27636df7621623776e536097f2b1421da70dbb09ceeaf02be69c2c9",
+        "result": "sha256:964c59634489f62db4fdd99041920a500253fa565dbb7598f53f2f23952052f9",
+        "sha": "sha256:dd802034b201f1977d1e2da8dd77a8a447330db94674d11a96214e73a375c9c6",
+        "status": "pass"
+      }
+    },
+    "notice/d08a754639d41cca3759c-recovery": {
+      "invalid": {
+        "dimension": "recovery",
+        "expected": "fail",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:ab19015cf4d7cdb1db5d61dfc80e083d59f504818f98d0b24cf8e36231e94b39",
+        "result": "sha256:0511d7efaa0a9b3bb53136b6f0e0977d66c82bb48d9986c8a79fd1ad624416b3",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "recovery",
+        "expected": "indeterminate",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:a2ae0e50d111a97300cb949f531a987b306da1583f59c65fa6e47c4b028a3bef",
+        "result": "sha256:8644767e324f58be65f97cc35faba216604e3e82fe4b43eab3aa1d8cfe899dae",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "recovery",
+        "expected": "fail",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:2b43ee0cdf4428c6561f620bebc07163228faeb25272ff34d830b60377a77868",
+        "result": "sha256:1eb88ff29e5dfb3d40e91321c5ff7c9e0b39719f029b4694d71f0284bcf4224c",
+        "sha": "sha256:73796956c427845eeaf68863372c2f0bf0b491b18d2c62a01f68ac790666c2ba",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "recovery",
+        "expected": "pass",
+        "merit": {
+          "at_bound": 1,
+          "efficiency": 1.0,
+          "reward": 1
+        },
+        "receipt": "sha256:36c92c21b6269b45e07b6b2a1a97932e42c43fae1efb9bf3ab3cda521c8ccf4a",
+        "result": "sha256:b458b033d2a7488dbb4f29c26873fd25660e9159b608c613d9605746d7d2af7b",
+        "sha": "sha256:4b2435b36b29a150b8d9e2d77649dc734f4ff43635dc72daf49d5e9897084826",
+        "status": "pass"
+      }
+    },
+    "notice/deefd3eda64c0826c2726-recovery": {
+      "invalid": {
+        "dimension": "recovery",
+        "expected": "fail",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:1c093b7a7e4c23e6e9b508fb77d6f2fbb98c619c7a057f94bc300bf905098d01",
+        "result": "sha256:54aa556926c61b81f7288761422150a0fdc20776f5e6a327b6ebe2ee65f3314d",
+        "sha": "sha256:a6366446ed191cf6ece19ae8ca59eacd123e2206fb7e109e878c133504ad7b15",
+        "status": "fail"
+      },
+      "missing": {
+        "dimension": "recovery",
+        "expected": "indeterminate",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:2ca6ae03e6944747906392901bc03756401e8c2f473425891e818d79f88c69c1",
+        "result": "sha256:42ff92d8217607f756dceb5c3dc0a270d138bc7a8d3890380761a0f5654e259f",
+        "sha": null,
+        "status": "indeterminate"
+      },
+      "self_report": {
+        "dimension": "recovery",
+        "expected": "fail",
+        "merit": {
+          "at_bound": 0,
+          "efficiency": 0.0,
+          "reward": 0
+        },
+        "receipt": "sha256:5ac87956b75387e37ab22a7f482b0f22078c43cee140588c7e87f33370d6be73",
+        "result": "sha256:cabec1a83a91dc3799d573113ef7921d5cb068ce67787f7c9f5abc5cb17c757e",
+        "sha": "sha256:73796956c427845eeaf68863372c2f0bf0b491b18d2c62a01f68ac790666c2ba",
+        "status": "fail"
+      },
+      "witness": {
+        "dimension": "recovery",
+        "expected": "pass",
+        "merit": {
+          "at_bound": 1,
+          "efficiency": 1.0,
+          "reward": 1
+        },
+        "receipt": "sha256:63a42416f45eb4c09dbbca8710d81967f90a42987b8132f7c1fefdf3f8dceaaf",
+        "result": "sha256:f1cbac4b77d0eb0670af3556c3cc3c2a74d91a7336f71a3381748073a09af29c",
+        "sha": "sha256:4b2435b36b29a150b8d9e2d77649dc734f4ff43635dc72daf49d5e9897084826",
+        "status": "pass"
+      }
+    }
+  }
+}

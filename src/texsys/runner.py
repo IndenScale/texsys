@@ -1080,9 +1080,13 @@ def write_junit_xml(target: Path, results: tuple[Any, ...], *, suite_name: str =
           errors += 1
           el = ET.SubElement(tc, "error", message=f"Error evaluating {metric}: status={status}")
           el.text = f"status={status} actual={actual}"
-    else:
+    # Keep solver-level failure or missing evidence when no assertion carries that verdict.
+    overall = getattr(item, "status", "pass")
+    if not assertions or (overall != "pass" and not any(
+      getattr(assertion, "status", None) == overall for assertion in assertions
+    )):
       total += 1
-      status = getattr(item, "status", "pass")
+      status = overall
       tc = ET.SubElement(testsuite, "testcase", classname=suite_name, name=item_name)
       if status == "fail":
         failures += 1

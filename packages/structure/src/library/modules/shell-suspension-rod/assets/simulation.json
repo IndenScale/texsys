@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-suspension-rod-l0-quantity-fire",
+      "assumptions": ["用于总体规划阶段材料用量、自重与防火等级概算"],
+      "validity_bounds": {
+        "envelope_m": [0.036, 0.036, 1.5]
+      },
+      "error_bound_pct": 10.0,
+      "metrics": {
+        "unit_mass_kg": 4.2
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-suspension-rod-l1-code-check",
+      "assumptions": ["构件按标准截面与规范极限状态公式或参考 .lib 查表校核"],
+      "validity_bounds": {
+        "envelope_m": [0.036, 0.036, 1.5]
+      },
+      "error_bound_pct": 5.0
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "shell-suspension-rod-l2-coupled-shell",
+      "assumptions": ["直接接收支吊架荷载分配并向生根锚栓/钢梁传递守恒轴力"],
+      "validity_bounds": {
+        "envelope_m": [0.036, 0.036, 1.5]
+      },
+      "error_bound_pct": 6.0
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "shell-suspension-rod-l3-fem-handoff",
+      "executed_solver": null,
+      "assumptions": ["未执行外部连续体有限元或 FDS 火灾求解器，仅提供标准本构与边界契约"],
+      "validity_bounds": {
+        "envelope_m": [0.036, 0.036, 1.5]
+      },
+      "error_bound_pct": null,
+      "handoff_constitutive": {
+        "material": "8.8 steel tension + thread root SCF",
+        "mesh_size_mm": 5.0
+      }
+    }
+  },
+  "ancillaries": [
+    {
+      "name": "双螺母防松副+弹簧垫片+防屈曲套管",
+      "role": "lock-nut-and-sleeve",
+      "material": "8.8 级热镀锌螺母 + Q235B 套管",
+      "physical_params": {
+        "nut_thread": "M16",
+        "sleeve_od_mm": 36.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.0,
+    "combustible_class": "A",
+    "standard": "EN 1993-1-2 高温螺纹抗拉折减"
+  }
+}

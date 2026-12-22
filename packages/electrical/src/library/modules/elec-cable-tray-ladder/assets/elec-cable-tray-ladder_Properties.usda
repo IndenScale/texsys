@@ -1,0 +1,26 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-CABLE-TRAY"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "TexSys-Electrical-PDK"
+    custom string aif:core:modelNumber = "TRAY-LADDER-600X150-HDG"
+    custom float3 aif:core:overallGeometryDimensions = (3000, 600, 150)
+    custom float aif:core:weight = 29.5
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:category = "cable-tray"
+    custom string aif:spec:combustibleClass = "A-Steel-Ladder"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 1
+    custom float aif:spec:maxFillRatio = 0.4
+    custom float aif:spec:usableAreaMm2 = 84000
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:75ec0844665c9ee675507eda3b6c4c96e0eb3a91e5e3078b382b0d2e86024c48"
+}
+

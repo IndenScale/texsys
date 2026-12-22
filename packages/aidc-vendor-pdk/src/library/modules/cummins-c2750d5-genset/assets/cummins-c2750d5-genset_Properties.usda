@@ -1,0 +1,28 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-Power-Generator"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Cummins Power Generation"
+    custom string aif:core:modelNumber = "C2750-D5-50Hz"
+    custom float3 aif:core:overallGeometryDimensions = (5670, 2305, 2708)
+    custom float aif:core:weight = 18549
+    custom int aif:spec:ancillaryCount = 2
+    custom string aif:spec:combustibleClass = "A-Enclosure"
+    custom string aif:spec:engine = "Cummins QSK78-G9 (V18-cylinder, 4-stroke diesel)"
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom float aif:spec:fireRatingHours = 2
+    custom int aif:spec:frequencyHz = 50
+    custom string aif:spec:libertyModel = "cummins-c2750d5-50hz-standby"
+    custom string aif:spec:primeRating = "2,500 kVA / 2,000 kW"
+    custom string aif:spec:standbyRating = "2,750 kVA / 2,200 kW"
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:1d78da62ad8747ef4b3267c4ccefaa377596010235a8e1d9633369daf8fe7e35"
+}
+

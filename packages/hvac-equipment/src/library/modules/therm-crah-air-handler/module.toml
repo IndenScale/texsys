@@ -1,0 +1,86 @@
+schema_version = 1
+name = "机房末端精密空调 CRAH (350kW 显冷 / EC 下送风风机)"
+version = "0.1.0"
+entry = "therm-crah-air-handler.sdl.json"
+
+[assets.visual]
+kind = "visual"
+path = "assets/visual.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "4 visualPurpose variants (promo_mesh + engineeringValid=false) sublayering AIF metadata"
+
+[assets.engineering_geometry]
+kind = "engineering-geometry"
+path = "assets/geometry_engineering.json"
+source = "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格"
+fidelity = "Engineering B-rep parts, insulation/anti-condensation layers, and 1D tolerances"
+
+[assets.simulation]
+kind = "simulation"
+path = "assets/simulation.json"
+source = "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格"
+fidelity = "L0-L3 CoolProp/pandapipes/NGSolve/OpenFOAM thermal-hydraulic simulation contract"
+
+[assets.payload_external]
+kind = "payload"
+path = "assets/payloads/external.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady external visual shell payload (promo_mesh isolated)"
+
+[assets.payload_internal]
+kind = "payload"
+path = "assets/payloads/internal.usda"
+source = "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格"
+fidelity = "Engineering B-rep internal payload with part roles"
+
+[assets.properties_usd]
+kind = "properties"
+path = "assets/therm-crah-air-handler_Properties.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady aif:core:* and aif:spec:* sublayer deterministically derived from SSOT"
+
+[assets.connection_points_usd]
+kind = "connection-points"
+path = "assets/therm-crah-air-handler_ConnectionPoints.usda"
+source = "Derived from module SSOT (module.toml + SDL + specification.json)"
+fidelity = "SimReady /Module/ConnectionPoints/* guide prims with texsys:normal"
+
+[assets.geometry]
+kind = "geometry"
+path = "assets/geometry.usda"
+source = "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格"
+fidelity = "Engineering B-rep USDA + /Module/Ports/* anchors"
+
+[assets.symbol]
+kind = "symbol"
+path = "assets/symbol.svg"
+source = "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格"
+fidelity = "Thermal/hydraulic schematic symbol with port anchors"
+
+[assets.specification]
+kind = "specification"
+path = "assets/specification.json"
+source = "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格"
+fidelity = "Calibrated envelope, wetted material, interface coordinates, and ratings"
+
+[assets.behavior]
+kind = "behavior"
+path = "assets/behavior.json"
+source = "ASHRAE TC 9.9 风液混合机房末端 CRAH 精密空调参考规格"
+fidelity = "Steady-state thermal/hydraulic behavioral parameters"
+
+[port_bindings.air_return]
+geometry = "/Module/Ports/air_return"
+symbol = "port-air_return"
+
+[port_bindings.air_supply]
+geometry = "/Module/Ports/air_supply"
+symbol = "port-air_supply"
+
+[port_bindings.chw_in]
+geometry = "/Module/Ports/chw_in"
+symbol = "port-chw_in"
+
+[port_bindings.chw_out]
+geometry = "/Module/Ports/chw_out"
+symbol = "port-chw_out"

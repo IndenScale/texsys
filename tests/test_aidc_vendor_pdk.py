@@ -236,6 +236,10 @@ def test_dual_loop_synthesis_consumes_all_4_vendor_pdk_roles_and_enforces_envelo
   raw = json.loads(intent_path.read_text(encoding="utf-8"))
   raw["thermal"]["tcs_supply_setpoint_c"] = 48.0
   raw["thermal"]["max_tcs_supply_c"] = 52.0
+  from texsys.dependencies import lock_project
+  manifest = (intent_path.parent.parent / "texsys.toml").read_text()
+  (tmp_path / "texsys.toml").write_text(manifest.replace("../../packages/", f"{ROOT}/packages/"))
+  lock_project(tmp_path)
   bad_intent = tmp_path / "bad.intent.json"
   bad_intent.write_text(json.dumps(raw), encoding="utf-8")
   bad_out = tmp_path / "sysda-oor"

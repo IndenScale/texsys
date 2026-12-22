@@ -1,0 +1,71 @@
+{
+  "assets": {
+    "benchmarks/transfer/architecture/caption_view.mjs": "sha256:1c481693112f37c140c3caca2b8d9eaa9edbc7dfc37ddd70d9e390ec54743d53",
+    "benchmarks/transfer/architecture/joined_study.py": "sha256:f4efcdd4c485833cdcddb03666ce4705172eb7cccad297985961d3f6a543be72",
+    "benchmarks/transfer/architecture/model_books.py": "sha256:db2fc6f977b304634ced6a1153406bfdb48e0cc1b101ce9e06a4eaa25dc38d40",
+    "benchmarks/transfer/architecture/reconciliation.md": "sha256:41af57c8eaea0411b314cc1f77f2018f21450e7952164163a9633a85371254e4",
+    "benchmarks/transfer/architecture/replay_books.py": "sha256:d9b13844f7b525c20f6b9eda147ccb0ee213070c93d79f3e663ff2e777183f6c",
+    "tools/environment_factory/architecture/test_reconcile_counts.py": "sha256:6fd801f04cc0bd7e76e2a91e8fb1437cdd9bc52563f0d6d8f749c7dad2984253"
+  },
+  "common": {
+    "plan": [
+      [
+        4,
+        4,
+        0
+      ],
+      [
+        510,
+        510,
+        0
+      ],
+      [
+        512,
+        512,
+        0
+      ]
+    ]
+  },
+  "controls": {
+    "engine": {
+      "benchmarks/engineering/replay.py": "sha256:aa32938de046d06bf980bfe2ffebaa0633d0111f937a2ba1309b06ba2ffcdbe4",
+      "benchmarks/engineering/runtime/uv.lock": "sha256:6ec06d5fcefb1fe18cf20665a6874b0786943068bb477e4647b364305297ff58",
+      "benchmarks/transfer/audit.py": "sha256:06a7454747873eed04f644ad66d63e2ab8f07b9f1837fb610955fb72390e4f3a",
+      "benchmarks/transfer/campaign.py": "sha256:843db0c3546d60822da2ac26d4aef05c1256a7b25cb59d8601046f39577a7143",
+      "benchmarks/transfer/enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "benchmarks/transfer/publish.py": "sha256:c1f56560ce9093fc3e3a2362d40204e8a3986465717e9da8797e95082a888b3b",
+      "benchmarks/transfer/publishing/uv.lock": "sha256:1f5d895b0ad0491cc06cc7bd18bdcf6d5e4b6fa380484b1c381ef71d25dd6bbf"
+    },
+    "format": "texsys.quality.paired/1",
+    "image": "b9705b084f9c1e5e3c63114ac4f1cd235ea5ec549979a14bb8b0b47fea960d3c",
+    "max_tokens": 3072,
+    "max_turns": 3,
+    "methods": {
+      "enriched.py": "sha256:55b578586f31e51c388e95103d877113dbaa87118672d7a345299f654a47b252",
+      "review_metrics.py": "sha256:ee2316a4f13b4827c3dd34f4094d56a2801439ed1283c42825032c42588dcd07",
+      "scored_runs.py": "sha256:9c64afe500708739bd32f8a0d2a639c1dbca067b278e7c95670be9f13079b322"
+    },
+    "model": "Qwen4-35B-A3B-oQ8e",
+    "sampler": "sha256:41dee59077b81014b2205461cd75931783fa64874150e5cb58d536d75d3ae599",
+    "scripts": {
+      "Containerfile": "sha256:f71e84b74e30a805f9452d5998426ac7363378f958247223ad4b85abbf74826a",
+      "corridor_bound.py": "sha256:beb35309492b6137d9cf9e2cbb5cb108c35cc011a63a24a97f957b59022e0d04",
+      "evaluate_model.py": "sha256:1154b673c31c9bc0cc700ededb889be612a9db3008202acc2d7202fba7ff71ad",
+      "observation.py": "sha256:26ffd3cd49e60218ca72ef76fec6aa92c2a61f5b685f2b2e3d75eb18c49152cb",
+      "program.py": "sha256:17f809be17ec3ba4d9dc90fb32696849504570bf2ffac1311e9932bfc5c7b315",
+      "visible_model.py": "sha256:07bff8f0bc70ba9249452200b40095eb808c3f1c26bec6c8386be3f597e756b6"
+    },
+    "temperature": 0
+  },
+  "engine": "sha256:a662fbbcadf163e68020cf88f4710e937de4b1ab265813fd62e16f00b1880af0",
+  "format": "texsys.architecture.review/2",
+  "old": "sha256:c57e2061e6dbaf017a0a455fde4b3a75bf970f240b851d1f189fcad396023389",
+  "opened": {
+    "dev": "sha256:ac34d6b90f84aded92069dd4f2d81134c64ce30e7497a40334f649e5928490ac",
+    "first": "sha256:81d3d14b2bbd5dc9f9ad499d4373fcb1dd4d8b3402dabeb59c37a033634bceb0"
+  },
+  "previous": {
+    "dev": "sha256:d61dca74ead698cc0d263d5e313f9ef0157098d8e5edcb56be3a6bfea4cbe7dd",
+    "first": "sha256:347a347581eb8eb7b27013122d9f1aba09e847c0fae22b9aa72980bdfa8ce3f5"
+  }
+}

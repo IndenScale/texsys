@@ -1,0 +1,43 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom bool texsys:engineeringValid = 1
+    custom token texsys:representation = "engineering_brep"
+    custom string texsys:slug = "therm-micron-filter-25um"
+
+    def Scope "Geometry"
+    {
+        def Cube "SS316L_Filter_Housing"
+        {
+            color3f[] primvars:displayColor = [(0.68, 0.72, 0.76)]
+            double size = 1
+            double3 xformOp:scale = (0.28, 0.28, 0.72)
+            double3 xformOp:translate = (0.14, 0.14, 0.36)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Scope "Ports"
+    {
+        def Xform "fluid_in"
+        {
+            custom double3 texsys:normal = (-1, 0, 0)
+            double3 xformOp:translate = (0, 0.14, 0.48)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Xform "fluid_out"
+        {
+            custom double3 texsys:normal = (1, 0, 0)
+            double3 xformOp:translate = (0.28, 0.14, 0.24)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

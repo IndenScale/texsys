@@ -1,0 +1,49 @@
+--- sonic_tables.py
++++ sonic_tables.py
+@@ -180,7 +180,7 @@
+   return decimal(token[:-1], 1600) * 1000 if token.endswith("G") else decimal(token, 1600000)
+ 
+ 
+-def parts(text, n):
++def parts(text, n, *, active=True):
+   need(type(text) is str and 0 < len(text) <= 512, "mode_notation")
+   fields = []
+   for field in text.split("+"):
+@@ -196,7 +196,8 @@
+     alternatives = tuple(rate(v) for v in other.split(",")) if other else ()
+     need(len(set(alternatives)) == len(alternatives), "mode_alias")
+     fields.append((count, rate(speed), alternatives, total))
+-  need(sum(v[-1] for v in fields) == n, "partial_parent")
++  assigned = sum(v[-1] for v in fields)
++  need(assigned == n if active else assigned <= n, "partial_parent")
+   return tuple(fields)
+ 
+ 
+@@ -234,7 +235,7 @@
+     # Require a unique explicit mode with the same widths, speeds and options.
+     matches = []
+     for mode, names in modes.items():
+-      if parts(mode, len(lanes)) == chosen:
++      if parts(mode, len(lanes), active=False) == chosen:
+         matches.append(names)
+     need(
+       len(matches) == 1
+@@ -286,15 +287,14 @@
+   chosen = []
+   for name, p in ports.items():
+     need(p.rate is not None or p.role != "Ext", "missing_rate")
+-    if p.role != "Ext":
+-      continue
+     key = "index/" + str(p.index)
+     find(key)
+-    if bank:
++    if bank and (p.role == "Ext" or any(x in parent for x in p.lanes)):
+       need(all(x in parent for x in p.lanes) and len({parent[x] for x in p.lanes}) == 1, "unknown_parent_lanes")
+       left, right = sorted([find(key), find("parent/" + parent[p.lanes[0]])])
+       components[right] = left
+-    if p.rate < 10000:
++    # An ineligible row may still bridge a panel index to a lane parent.
++    if p.role != "Ext" or p.rate < 10000:
+       continue
+     need(p.rate % 1000 == 0 and p.rate // 1000 in RATES, "speed_domain")
+     chosen.append((name, key, p.rate // 1000))

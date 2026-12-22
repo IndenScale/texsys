@@ -1,0 +1,25 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    custom string aif:core:assetClass = "AIDC-IT-ComputeNode"
+    custom string aif:core:assetVersion = "0.1.0"
+    custom string aif:core:manufacturer = "Supermicro"
+    custom string aif:core:modelNumber = "SYS-421GE-NBRT-LCC"
+    custom float3 aif:core:overallGeometryDimensions = (449, 895, 174)
+    custom float aif:core:weight = 87
+    custom string aif:spec:evidenceState = "calibrated-reference"
+    custom int aif:spec:gpus = 8
+    custom string aif:spec:libertyModel = "supermicro-4u-hgx-b200-dlc"
+    custom string aif:spec:psuConfig = "4×6600W Titanium"
+    custom string aif:spec:qdcType = "Dripless UQD/BMQC"
+    custom int aif:spec:rackUnits = 4
+    custom string texsys:projectionSource = "ssot-derived"
+    custom string texsys:sourceDigest = "sha256:5342e085ccc397f6729284725ecdc61630a31a66452b45513d24646f74d859b5"
+}
+

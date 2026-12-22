@@ -1,0 +1,35 @@
+#usda 1.0
+(
+    defaultPrim = "Module"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Module"
+{
+    def Scope "Geometry"
+    {
+        def Cylinder "ThreadedRod"
+        {
+            uniform token axis = "Z"
+            double height = 1.5
+            color3f[] primvars:displayColor = [(0.64, 0.67, 0.7)]
+            double radius = 0.008
+            custom string texsys:layerRole = "suspension-rod"
+            double3 xformOp:translate = (0.018, 0.018, 0.75)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "StiffeningSleeve"
+        {
+            uniform token axis = "Z"
+            double height = 1.3
+            color3f[] primvars:displayColor = [(0.48, 0.52, 0.56)]
+            double radius = 0.018
+            custom string texsys:layerRole = "buckling-sleeve"
+            double3 xformOp:translate = (0.018, 0.018, 0.75)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+    }
+}
+

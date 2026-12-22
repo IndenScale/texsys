@@ -1,0 +1,140 @@
+{
+  "engine": "sha256:25bd3f80780384212f794b4e80456452c9e9602fd555effe444ca168de8f2406",
+  "format": "texsys.design.batch/1",
+  "subjects": {
+    "D0C6ACFDA429FF5C5BFD9": {
+      "admission": "pass",
+      "contract": "sha256:b8d6314fe5081e8c142894b42f87703bdf772dafc06ef3d5197163ac833f7082",
+      "controls": 16,
+      "digest": "sha256:bce2f58eb0750fe56ea5a9cb86b792c264ee1cab9b1c3f1e6659a204c58646c4",
+      "form": "sha256:c00edc8892eb3d5edc109f3d8ca423b16554630878521045b7cd4323312d3b67",
+      "metrics": {
+        "cp_sat": {
+          "index": 990,
+          "plan": [
+            9,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "feasible": 673,
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 2,
+        "single_false_positive": 1,
+        "single_optimum_lost": true,
+        "single_value": 982,
+        "value": 990
+      },
+      "observation": "sha256:215d56e8cbb4cd6e23031ed805029e10d437ba67000f052cbb98823fcbe309a8",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:ba66608fd9e6552d7375bd5273147bfda0e03cef1383d51b5750546088505d3b"
+      },
+      "stage": "verified",
+      "task": "d0c6acfda429ff5c5bfd9-power"
+    },
+    "DC5C4A2A981CC7DF70C06": {
+      "admission": "pass",
+      "contract": "sha256:6c993d2bfb25fb873d140e764af2cf572a912a6d75f050455ee8304de62a69fd",
+      "controls": 15,
+      "digest": "sha256:b314ceee36b74ee51ddb30c9d01666cc17275a5b64e39148fea69c55d25c8b38",
+      "form": "sha256:1d9a91ce7c806f40a05c2cb08eba9157c5075e08b00d36748360544001724a51",
+      "metrics": {
+        "cp_sat": {
+          "index": 670,
+          "plan": [
+            5,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "feasible": 2312,
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 1,
+        "single_false_positive": 0,
+        "single_optimum_lost": false,
+        "single_value": 670,
+        "value": 670
+      },
+      "observation": "sha256:64248de0b7fb11e8ff206d5c02f012d41deff6a99579b0dadf3e9578baafdbeb",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:aa866bdefb2d73e45dc4855f47029d37544d676ad708c14a307cb6ea226742ef"
+      },
+      "stage": "verified",
+      "task": "dc5c4a2a981cc7df70c06-power"
+    },
+    "DD381F3146E7D163C9738": {
+      "admission": "pass",
+      "contract": "sha256:c3ae5431b82457b5ccc0ccd31eba3225024f027087546c70560bbf34adcb2a10",
+      "controls": 15,
+      "digest": "sha256:11713350ccb5a1b349b400ace354e4f7ad046f44500a3dda6bc8d2cf0ea62ade",
+      "form": "sha256:dd6dc75dede26e94047fa7f50bc8ba2d71e28f08ddef412a9726999955ba5dd1",
+      "metrics": {
+        "cp_sat": {
+          "index": 800,
+          "plan": [
+            6,
+            3,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "feasible": 1672,
+        "optimal": 1,
+        "plans": 4032,
+        "scenarios": 1,
+        "single_false_positive": 0,
+        "single_optimum_lost": false,
+        "single_value": 800,
+        "value": 800
+      },
+      "observation": "sha256:d79c996555593cd714f61b40bb87ccd3f0a38b47511eae64637967d613032f4f",
+      "product_release": false,
+      "source": {
+        "observation": null,
+        "primary": "sha256:b495087dba0ae66b67d01b1e3947f901031b87187505e5d56852753524a01c05"
+      },
+      "stage": "verified",
+      "task": "dd381f3146e7d163c9738-power"
+    }
+  },
+  "tasks": {
+    "d0c6acfda429ff5c5bfd9-power": {
+      "contract": "sha256:b8d6314fe5081e8c142894b42f87703bdf772dafc06ef3d5197163ac833f7082",
+      "form": "sha256:c00edc8892eb3d5edc109f3d8ca423b16554630878521045b7cd4323312d3b67",
+      "representative": "d0c6acfda429ff5c5bfd9-power",
+      "source": "D0C6ACFDA429FF5C5BFD9"
+    },
+    "dc5c4a2a981cc7df70c06-power": {
+      "contract": "sha256:6c993d2bfb25fb873d140e764af2cf572a912a6d75f050455ee8304de62a69fd",
+      "form": "sha256:1d9a91ce7c806f40a05c2cb08eba9157c5075e08b00d36748360544001724a51",
+      "representative": "dc5c4a2a981cc7df70c06-power",
+      "source": "DC5C4A2A981CC7DF70C06"
+    },
+    "dd381f3146e7d163c9738-power": {
+      "contract": "sha256:c3ae5431b82457b5ccc0ccd31eba3225024f027087546c70560bbf34adcb2a10",
+      "form": "sha256:dd6dc75dede26e94047fa7f50bc8ba2d71e28f08ddef412a9726999955ba5dd1",
+      "representative": "dd381f3146e7d163c9738-power",
+      "source": "DD381F3146E7D163C9738"
+    }
+  }
+}

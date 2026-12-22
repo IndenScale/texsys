@@ -1,0 +1,46 @@
+{
+  "schema_version": 2,
+  "root": "ThermChillerCentrifugal",
+  "components": {
+    "ThermChillerCentrifugal": {
+      "instances": {},
+      "connections": [],
+      "nets": {},
+      "ports": {
+        "evap_in": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "evap_out": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "cond_in": {
+          "direction": "in",
+          "kind": "chilled-water",
+          "max_connections": 1
+        },
+        "cond_out": {
+          "direction": "out",
+          "kind": "chilled-water",
+          "max_connections": 1
+        }
+      },
+      "behavior": {
+        "reference": "assets/behavior.json",
+        "state": "known",
+        "source": "AHRI 550/590 磁悬浮变频冷水机组部分负荷 COP 标定规格",
+        "parameters": {
+          "dry_mass_kg": {
+            "value": 7200.0,
+            "unit": "kg",
+            "state": "known",
+            "source": "AHRI 550/590 磁悬浮变频冷水机组部分负荷 COP 标定规格"
+          }
+        }
+      }
+    }
+  }
+}

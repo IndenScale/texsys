@@ -1,0 +1,20 @@
+{
+  "components": {
+    "ShellWaterproofingCoating": {
+      "ports": {
+        "finished_surface": {
+          "direction": "out",
+          "kind": "waterproof-top",
+          "max_connections": 2
+        },
+        "substrate_bond": {
+          "direction": "in",
+          "kind": "slab-surface",
+          "max_connections": 1
+        }
+      }
+    }
+  },
+  "root": "ShellWaterproofingCoating",
+  "schema_version": 1
+}

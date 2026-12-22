@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "tiers": {
+    "L0_planning": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "orv3-bbu-shelf-15kw-l0-capacity-loss",
+      "assumptions": [
+        "Rated electrical capacity, loss curve & heat-rejection split at ambient reference.",
+        "Mass and footprint conservation bound to specification.json envelope."
+      ],
+      "validity_bounds": {
+        "thermal_derating": true,
+        "loss_coupling": true
+      },
+      "error_bound_pct": 5.0,
+      "metrics": {
+        "envelope_m": [0.538, 0.75, 0.096],
+        "mass_kg": 48.0,
+        "voltage_dc_v": 48.0,
+        "rated_kw": 15.0,
+        "holdup_s": 240.0,
+        "cutoff_v": 40.5
+      }
+    },
+    "L1_layout_code": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "orv3-bbu-shelf-15kw-l1-pandapower-sc-ampacity",
+      "assumptions": [
+        "Balanced AC/DC load flow, IEC 60909 short-circuit duty & IEC 60364/GB 50217 derating.",
+        "Enforces minimum electrical clearances, IP enclosure & cable bend radius."
+      ],
+      "validity_bounds": {
+        "short_circuit_checked": true,
+        "derating_checked": true,
+        "envelope_m": [0.538, 0.75, 0.096]
+      },
+      "error_bound_pct": 2.5
+    },
+    "L2_coupled_system": {
+      "status": "pass",
+      "evidence_state": "calibrated-reference",
+      "model": "orv3-bbu-shelf-15kw-l2-tcc-arc-pulse",
+      "assumptions": [
+        "Time-current selective coordination, IEEE 1584 / DC arc incident energy & GPU step pulse droop.",
+        "Electro-thermal loss rejection feeds HVAC cooling budget."
+      ],
+      "validity_bounds": {
+        "tcc_graded": true,
+        "arc_flash_modeled": true,
+        "pulse_droop_modeled": true
+      },
+      "error_bound_pct": 3.5
+    },
+    "L3_continuum_fem": {
+      "status": "indeterminate",
+      "evidence_state": "indeterminate",
+      "model": "orv3-bbu-shelf-15kw-l3-em-thermal-fem-handoff",
+      "assumptions": [
+        "Requires external 3D EM-thermal-structural FEM (eddy/skin current, arc plasma & Lorentz force).",
+        "Unexecuted external solver strictly reports status='indeterminate'."
+      ],
+      "validity_bounds": {
+        "solver_executed": false,
+        "handoff_ready": true
+      },
+      "error_bound_pct": null,
+      "reason": "external-em-fem-solver-not-executed",
+      "constitutive_params": {
+        "solver": "external-em-thermal-fem",
+        "skin_effect_mode": "3d-eddy"
+      }
+    }
+  },
+  "electrical": {
+    "voltage_dc_v": 48.0,
+    "rated_kw": 15.0,
+    "holdup_s": 240.0,
+    "cutoff_v": 40.5
+  },
+  "ancillaries": [
+    {
+      "name": "Blind-Mate-DC-Busbar-Clip",
+      "role": "rack-blind-mate",
+      "material": "Silvered-Cu-BeCu",
+      "physical_params": {
+        "rated_a": 400.0,
+        "float_mm": 2.0
+      }
+    },
+    {
+      "name": "Module-Pyrofuse",
+      "role": "fault-clear",
+      "material": "Ceramic-Cu",
+      "physical_params": {
+        "icu_ka": 20.0
+      }
+    }
+  ],
+  "fire_resistance": {
+    "rating_hours": 1.0,
+    "combustible_class": "B-UL9540A-CellIsolated",
+    "standard": "UL 9540A / OCP-ORv3-BBU"
+  }
+}

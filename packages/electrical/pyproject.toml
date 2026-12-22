@@ -5,8 +5,21 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "texsys-electrical"
 version = "0.1.0"
-description = "Power distribution topology and scenario budgets for texsys"
+description = "Power distribution topology, pandapower loadflow/short-circuit, ancillaries, and substation verification for texsys"
 requires-python = ">=3.11"
+dependencies = [
+  "texsys>=0.1,<0.2",
+  "pandapower>=3.1,<3.2",
+  "ifcopenshell==0.8.4.post1",
+  "ngsolve>=6.2,<7",
+]
+
+[project.entry-points."texsys.power"]
+default = "texsys_electrical.power_domain:get_power_provider"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["texsys_electrical*"]
+
+[tool.uv.sources]
+texsys = { workspace = true }

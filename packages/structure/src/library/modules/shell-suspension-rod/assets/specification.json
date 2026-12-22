@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "state": "calibrated-reference",
+  "basis": "GB 50981 / MSS SP-58 公开工程参数参考",
+  "envelope_m": [0.036, 0.036, 1.5],
+  "frame": {
+    "origin": "module-minimum-corner",
+    "units": "m",
+    "up_axis": "Z"
+  },
+  "interfaces": {
+    "top_anchor": {
+      "position_m": [0.018, 0.018, 1.5],
+      "normal": [0, 0, 1]
+    },
+    "bottom_clevis": {
+      "position_m": [0.018, 0.018, 0.0],
+      "normal": [0, 0, -1]
+    }
+  },
+  "properties": {
+    "diameter_mm": 16.0,
+    "net_area_mm2": 157.0,
+    "grade": "8.8",
+    "tensile_capacity_kn": 56.5
+  },
+  "limitations": "供方案、碰撞、公差链与分层仿真使用；正式施工图与第三方检测报告以项目签核为准。"
+}

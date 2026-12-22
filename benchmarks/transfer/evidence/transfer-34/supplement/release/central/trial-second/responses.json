@@ -1,0 +1,132 @@
+{
+  "controls": "sha256:740b79285557f78d010af7a984a07d61642515ab116c83167b617be2a947bfc9",
+  "counts": {
+    "fail": 7,
+    "protocol": 5
+  },
+  "format": "texsys.answer.commitments/1",
+  "method": "sha256:f616a4246eb3973f230c3e157a854a016c02f8e2bc1d6c9288ceadc25fae294b",
+  "requests": [
+    {
+      "bytes": 31,
+      "index": 1,
+      "placeholder": false,
+      "request": "sha256:688f9c84171a9332b3566c7ee7590422b770a6bbde6eb1755a445aaefa5674e8",
+      "response": "sha256:d459e188901a005fffcdc276a06b180bde88f969af280ccdb58943c2f240df34",
+      "role": "direct",
+      "status": "fail",
+      "task": "d11888b2646b15d3ed2ca-coldreserve"
+    },
+    {
+      "bytes": 31,
+      "index": 2,
+      "placeholder": false,
+      "request": "sha256:18f6544071ce9da0d0520d75026080e92d1ea1a874a01520778aa07ba7870ebb",
+      "response": "sha256:d459e188901a005fffcdc276a06b180bde88f969af280ccdb58943c2f240df34",
+      "role": "direct",
+      "status": "fail",
+      "task": "d11888b2646b15d3ed2ca-coldreserve"
+    },
+    {
+      "bytes": 31,
+      "index": 3,
+      "placeholder": false,
+      "request": "sha256:5d4a8d4be52247e7d77b3a7e35af58eeef521cd439c731289859c6566a975458",
+      "response": "sha256:c507457cae1116762dbfe39bc06f2bad7d13ec6b9713b2f2ff1ca4c4acd514c2",
+      "role": "direct",
+      "status": "fail",
+      "task": "d11888b2646b15d3ed2ca-coldreserve"
+    },
+    {
+      "bytes": 20,
+      "index": 1,
+      "placeholder": false,
+      "request": "sha256:3606f19fd03f0969a8e442d69db80fee440356aff07f618ed78480039a597a9e",
+      "response": "sha256:21cbaab9287a7f46273008298ed4e15acc003b57185fdd58e320512eb2fa2feb",
+      "role": "direct",
+      "status": "protocol",
+      "task": "ddf970762b2f8973cf89c-coldreserve"
+    },
+    {
+      "bytes": 31,
+      "index": 2,
+      "placeholder": false,
+      "request": "sha256:5a0ae7f6f8897b2729bdd6100bf372aab0da5a5e6c90c8ec6d9947460e4dc555",
+      "response": "sha256:d459e188901a005fffcdc276a06b180bde88f969af280ccdb58943c2f240df34",
+      "role": "direct",
+      "status": "fail",
+      "task": "ddf970762b2f8973cf89c-coldreserve"
+    },
+    {
+      "bytes": 31,
+      "index": 3,
+      "placeholder": false,
+      "request": "sha256:702b05225daa5619b1559108f333f395eeb1f65eb592b60db4b2c4865501410f",
+      "response": "sha256:adf6fe5db97eb966a99dd2a412ccf07bab30481cde8693a16dbcb91f689c43dd",
+      "role": "direct",
+      "status": "fail",
+      "task": "ddf970762b2f8973cf89c-coldreserve"
+    },
+    {
+      "bytes": 5767,
+      "index": 1,
+      "placeholder": false,
+      "request": "sha256:b87b17be483569a21311088ecc4c546211ab2e43068c82f5784bbc6701987890",
+      "response": "sha256:da3f3de9f87861eb06a03b5b4ed3af4a9b6829e7347db9c4de54950c98e73a6b",
+      "role": "program",
+      "status": "protocol",
+      "task": "d11888b2646b15d3ed2ca-coldreserve"
+    },
+    {
+      "bytes": 4557,
+      "index": 2,
+      "placeholder": false,
+      "request": "sha256:f9042740c8399945cb751ace1d50fa096f454c86226b55692bba076d696ffbaf",
+      "response": "sha256:1acc42971734c53025e3cf57f0d724e380bdcabc8074c27a4fa77e6cf5581c05",
+      "role": "program",
+      "status": "protocol",
+      "task": "d11888b2646b15d3ed2ca-coldreserve"
+    },
+    {
+      "bytes": 9242,
+      "index": 3,
+      "placeholder": false,
+      "request": "sha256:d015d9da4650f3e396766d44afd26d4fa41efb14ecb5bfbb4099c9ebdd352b46",
+      "response": "sha256:a7b53635f6a45b6857db505edb3c705fd6956854e013519997df75beb80b1267",
+      "role": "program",
+      "status": "fail",
+      "task": "d11888b2646b15d3ed2ca-coldreserve"
+    },
+    {
+      "bytes": 1264,
+      "index": 1,
+      "placeholder": false,
+      "request": "sha256:af1fa91aca0952b388aaf46ee6b5ca3c4caaade7c0288f7aa683a393203109da",
+      "response": "sha256:8698a561319ce829986d24c91271bd2f7c536f841b7e94d6cff97f5ae64a9a6b",
+      "role": "program",
+      "status": "protocol",
+      "task": "ddf970762b2f8973cf89c-coldreserve"
+    },
+    {
+      "bytes": 5826,
+      "index": 2,
+      "placeholder": false,
+      "request": "sha256:7b42114310d1eac2dcb0844f521a12d04745b5b913b69d82dacf01b79d7544dc",
+      "response": "sha256:0ad1b48afb3b2f9c22cfcd675a1b81fbd5e166f86af299b5a60b05d3b010c04a",
+      "role": "program",
+      "status": "fail",
+      "task": "ddf970762b2f8973cf89c-coldreserve"
+    },
+    {
+      "bytes": 5178,
+      "index": 3,
+      "placeholder": false,
+      "request": "sha256:e2e373b2b6537b0a707859e04b88b77151d3bdc008ef007edbf5fb44a7bbc5f0",
+      "response": "sha256:4fdd2fbb50538d845c010e54f6454490b5cc5e5e34caed0ddc7d4b256169b711",
+      "role": "program",
+      "status": "protocol",
+      "task": "ddf970762b2f8973cf89c-coldreserve"
+    }
+  ],
+  "trace": "sha256:e2b30f2f66c9c7f4672ed4a211ed716d1eea4ff1f5e313a2bbc8bfb7d015e824"
+}
