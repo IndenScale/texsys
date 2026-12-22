@@ -51,4 +51,4 @@ symbol = "port-front"
 
 ## 与发布包的关系
 
-跨项目分发使用一般 Package 契约：部件包声明 `kind="component"` 和 `exports.components`，复用 `texsys.toml` 的名称、发布版本和依赖锁。`module.toml` 属于导出部件的内部资产描述，其版本表示内部资源修订，不构成另一套安装、依赖解析或升级机制。包身份与包内入口共同确定导出身份。内部子部件和项目实例不要求独立发布。详见 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md)。
+跨项目分发使用一般 Package 契约：部件包声明 `kind="component"` 和 `exports.components`，复用 `texsys.toml` 的名称、发布版本和依赖锁。`module.toml` 属于导出部件的内部资产描述，其版本表示内部资源修订，不构成另一套安装、依赖解析或升级机制。包身份与包内入口共同确定导出身份。内部子部件和项目实例不要求独立发布。详见[包管理](../../docs/package-management.md)。

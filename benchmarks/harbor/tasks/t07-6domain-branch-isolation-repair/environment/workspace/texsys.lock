@@ -6,7 +6,7 @@ name = "domain-rc"
 version = "0.1.0"
 source = "path"
 path = "../opt/texsys/packages/domain-rc"
-digest = "sha256:8aade03297f70498b0f9ec786e4b81ca8c1ca29c0b983480d207dcc70212b1ec"
+digest = "sha256:f8794975bbdd2bf70a3f55039d171a73e156fcc80a1e7741592e9acb5a44b1f4"
 direct = true
 dependencies = []
 
@@ -15,7 +15,7 @@ name = "ocp-pdk"
 version = "0.1.0"
 source = "path"
 path = "../opt/texsys/packages/ocp-pdk"
-digest = "sha256:9ee56053468aa65fa309c0f4fb36610ba79421c6f5ce6d05bfa02bac41c9568b"
+digest = "sha256:11681fe7a606b7cf17cef9a15a78485448b9241fd21f49a543d489bc37837847"
 direct = false
 dependencies = []
 
@@ -24,6 +24,6 @@ name = "ocp-standards"
 version = "0.1.0"
 source = "path"
 path = "../opt/texsys/packages/ocp-standards"
-digest = "sha256:e2a727591fdb9086d60e30d7bc27247960bc244be9aa1f3023fa416cab5ebc0a"
+digest = "sha256:4cd8076628e7f7d46f269a2fbd3ae7bbead582fecc1b0aee5dd2d8c529fc69e4"
 direct = true
 dependencies = ["domain-rc", "ocp-pdk"]

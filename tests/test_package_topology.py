@@ -1,4 +1,4 @@
-"""Automated package topology and boundary guards (ADR-0025 & ADR-0044)."""
+"""Automated package topology and boundary guards."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def test_root_pyproject_and_packages_readme_cover_every_workspace_package() -> N
   assert dist_names == (dev_reqs - NON_CAPABILITY_WORKSPACE_DISTS)
 
 
-def test_ide_plugins_and_design_packages_preserve_adr0025_boundaries() -> None:
+def test_ide_plugins_and_design_packages_preserve_boundaries() -> None:
   for pkg_dir in _workspace_package_dirs():
     pkg_toml = tomllib.loads((pkg_dir / "pyproject.toml").read_text(encoding="utf-8"))
     entry_points = pkg_toml.get("project", {}).get("entry-points", {})

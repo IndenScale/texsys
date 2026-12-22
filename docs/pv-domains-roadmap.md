@@ -1,6 +1,6 @@
 # 六大基础验证域（GRC / EEO-RC / SRC / FRC / TRC / TSRC）架构与防误签红线
 
-> 本文定义 TexSys 六大基础检查域的正交分层架构、红队防误签边界与当前代码基线；后续跨阶段能力缺口统一维护在 [缺口清单](gaps.md)。长期内核领域中立与近期 AIDC 聚焦策略遵循 [ADR-0039](adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md)。
+> 本文定义 TexSys 六大基础检查域的正交分层架构、红队防误签边界与当前代码基线；后续跨阶段能力缺口统一维护在 [缺口清单](gaps.md)。
 
 ## 1. 六域正交分层架构
 
@@ -14,7 +14,7 @@
    - **TRC（热学规则检查）**：产热、传热、热惯性、器件热点热阻链与高海拔/热羽流降额；
    - **TSRC（时序规则检查）**：离散时间、因果依赖与状态机安全边界（冷/黑启动、故障穿越、LOTO 与在线割接）。
 2. **中层——验证原语与横向机制**：**LVS**（原理-物理网表一致）、**PEX**（三维路由寄生提取与反注）及**广义 DRC**（静态属性断言 + Rule-Based / Model-Based 双轴）。
-3. **顶层——专项签核卷宗（Sign-Off Deck）**：消防、防雷接地、GB 50174 分级、OCP 合规、投运 IST 等专题**不单设独立检查域**，而是通过 `.deck.json` 组合调用底层六域与静态断言，打包生成不可变 `.txdeck`（[ADR-0041](adr/0041-declarative-signoff-decks-and-immutable-attestation-bundles.md)）。
+3. **顶层——专项签核卷宗（Sign-Off Deck）**：消防、防雷接地、GB 50174 分级、OCP 合规、投运 IST 等专题**不单设独立检查域**，而是通过 `.deck.json` 组合调用底层六域与静态断言，打包生成不可变 `.txdeck`。
 
 ## 2. 红队审计：乐观建模陷阱与防误签红线
 

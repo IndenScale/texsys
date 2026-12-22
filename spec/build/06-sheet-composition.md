@@ -1,6 +1,6 @@
 # 图页组件、内容与编译组合
 
-> 状态：可执行子集。架构决策见 [ADR-0030](../../docs/adr/0030-independent-sheet-components-and-content.md) 与 [ADR-0033](../../docs/adr/0033-calibrated-sheet-views.md)。图页编排消费专业视图和项目文字。工程判断以相应专业证据及责任审查为准。
+> 状态：可执行子集。图页编排消费专业视图和项目文字。工程判断以相应专业证据及责任审查为准。
 
 ## 分别维护的源
 

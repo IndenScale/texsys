@@ -104,4 +104,4 @@ flowchart TB
 1. **严守 `promo_mesh` 与 `engineering_brep` 物理隔离**：为提升视觉信息密度而单向展开的细部装饰网格与镜头资产必须严格锁入 L1（`engineeringValid = false`），绝不混入 L2 OCCT/B-rep 碰撞与力学签核。
 2. **严守 SSOT 单向派生与证据同生**：无论是白底施工图框、`2D → 3D` 升维场景还是热流/水锤危机显影，每一帧几何与物理场数值必须 100% 由锁定源模型快照与真实求解器输出驱动，严禁脱离求解器硬编码虚假动画。
 3. **严守诚实四态/六态诊断语义**：未调用 L3 连续体求解器、超出标定包络或缺失厂商实测凭据时，必须诚实输出 `indeterminate` 或声明证据等级（如 `calibrated-reference`），严禁将局部简化通过包装成全工况 `0 Issues`。
-4. **严守 `Tex Studio` 冻结隔离纪律**：所有新增跨层索引、空间博弈 P&R、轨迹契约、图纸编译与物理场叠加优先在**无界面内核（`src/texsys/`）、领域包（`packages/`）、CLI/MCP 工具及无头渲染管线（`showcase/`、`tools/render_trace_headless.mjs`）**中落地；桌面工作台仅在 `spec/studio/` 层预留只读 `ViewBridge` 协议（[ADR-0038](adr/0038-protocol-decoupling-and-headless-interoperability.md)），不触碰已冻结的 `studio/` 代码。
+4. **严守 `Tex Studio` 冻结隔离纪律**：所有新增跨层索引、空间博弈 P&R、轨迹契约、图纸编译与物理场叠加优先在**无界面内核（`src/texsys/`）、领域包（`packages/`）、CLI/MCP 工具及无头渲染管线（`showcase/`、`tools/render_trace_headless.mjs`）**中落地；桌面工作台仅在 `spec/studio/` 层预留只读 `ViewBridge` 协议，不触碰已冻结的 `studio/` 代码。

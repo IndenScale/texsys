@@ -30,9 +30,11 @@
 
 ## 校验与检视
 
+在本包根目录执行以下命令。
+
 ```bash
-uv run --locked texsys check -p packages/ocp-pdk
-uv run --locked texsys sysda pdk-inspect packages/ocp-pdk/src/library/modules/ocp-orv3-liquid-rack-assembly --json
+texsys check -p .
+texsys sysda pdk-inspect src/library/modules/ocp-orv3-liquid-rack-assembly --json
 ```
 
 ## 适用边界

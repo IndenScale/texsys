@@ -1,6 +1,6 @@
 # HVAC 系统图与原理图构建契约
 
-> 状态：首个可执行子集。实现边界见 [ADR-0019](../../docs/adr/0019-first-executable-hvac-schematic-slice.md)，术语以 [SDL 核心模型](../sdl/01-core-model.md#交付物与视图) 为准。
+> 状态：首个可执行子集。术语以 [SDL 核心模型](../sdl/01-core-model.md#交付物与视图) 为准。
 
 ## 输入与入口
 

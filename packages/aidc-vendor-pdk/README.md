@@ -1,6 +1,6 @@
 # `aidc-vendor-pdk`：基于厂商公开资料标定的 AIDC 全链路多视图 PDK 标准单元库
 
-本能力包落实 [ADR-0039](../../docs/adr/0039-industrial-complex-sysda-paradigm-and-short-term-aidc-focus.md) 的近期聚焦策略，依据各厂商公开发布的参考架构、产品目录、工程指南与能源认证数据（严格遵守公开资料使用边界，不纳入受保密限制的闭源源码或私有选型软件逆向数据），建成覆盖 **“表后燃机 / 备用柴发 / 电网级 Megapack 储能 → 中压配电 / UPS / 母线槽 → NVIDIA GB200/GB300/Vera Rubin 与 Supermicro 4U H100/H200/B200 DLC 超节点及 800G 交换机 → 4U/列间 CDU / Carrier 30XV 500T 风冷冷机 / YORK 磁悬浮 / Liebert CW 精密空调 / 闭式冷却塔”** 全链路的 **26 个**多视图标准单元（`calibrated-reference`）。
+本能力包依据各厂商公开发布的参考架构、产品目录、工程指南与能源认证数据（严格遵守公开资料使用边界，不纳入受保密限制的闭源源码或私有选型软件逆向数据），建成覆盖 **“表后燃机 / 备用柴发 / 电网级 Megapack 储能 → 中压配电 / UPS / 母线槽 → NVIDIA GB200/GB300/Vera Rubin 与 Supermicro 4U H100/H200/B200 DLC 超节点及 800G 交换机 → 4U/列间 CDU / Carrier 30XV 500T 风冷冷机 / YORK 磁悬浮 / Liebert CW 精密空调 / 闭式冷却塔”** 全链路的 **26 个**多视图标准单元（`calibrated-reference`）。
 
 ## 厂商公开资料标准单元清单（26 个）
 
@@ -52,14 +52,16 @@
 
 ## 校验与检视入口
 
+在本包根目录执行以下命令。
+
 ```bash
-uv run --locked texsys check -p packages/aidc-vendor-pdk
-uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/modules/york-yz-600rt-chiller
-uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/modules/schneider-galaxy-vl-500kw-ups
-uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/modules/schneider-trihal-2500kva-transformer
-uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/modules/schneider-canalis-ktc1600-busway
-uv run --locked texsys sysda pdk-inspect packages/aidc-vendor-pdk/src/library/modules/cummins-c2750d5-genset
-uv run --locked python packages/aidc-vendor-pdk/tools/compile_scad_pdk.py
+texsys check -p .
+texsys sysda pdk-inspect src/library/modules/york-yz-600rt-chiller
+texsys sysda pdk-inspect src/library/modules/schneider-galaxy-vl-500kw-ups
+texsys sysda pdk-inspect src/library/modules/schneider-trihal-2500kva-transformer
+texsys sysda pdk-inspect src/library/modules/schneider-canalis-ktc1600-busway
+texsys sysda pdk-inspect src/library/modules/cummins-c2750d5-genset
+uv run --no-project tools/compile_scad_pdk.py
 ```
 
 ## 高精度 OpenSCAD 参数化 CAD 与 PBR 管线

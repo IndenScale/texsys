@@ -1,6 +1,6 @@
 # texsys 领域包与工作台扩展
 
-本目录是 uv 工作区，包含 **17 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**，包拓扑收敛边界见 [ADR-0025](../docs/adr/0025-package-component-ide-boundaries.md)。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境（[ADR-0025](../docs/adr/0025-package-component-ide-boundaries.md)）。
+本目录是 uv 工作区，包含 **17 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境。
 
 ## 工程设计与能力包（17 个）
 
@@ -26,7 +26,7 @@
 
 ## Tex Studio 界面插件（2 个）
 
-Tex Studio 界面插件通过 `texsys.studio` 入口发现，属于 IDE 宿主扩展，**不提供 `texsys.toml`，也不作为项目设计依赖包**（宿主与专业契约见 [工作台契约](../spec/studio/01-workbench.md)）：
+Tex Studio 界面插件通过 `texsys.studio` 入口发现，属于 IDE 宿主扩展，**不提供 `texsys.toml`，也不作为项目设计依赖包**：
 
 | 目录                                                  | Python 分发包                | 插件入口              | 主要职责                                                                                  |
 | ----------------------------------------------------- | ---------------------------- | --------------------- | ----------------------------------------------------------------------------------------- |
@@ -48,21 +48,21 @@ Tex Studio 界面插件通过 `texsys.studio` 入口发现，属于 IDE 宿主�
 
 ## 空间基础库与结构专业库
 
-`texsys-architecture` 提供五个可从锁定依赖导入的方案级模块包。房间和竖井使用楼层基准与空间范围，墙构造生成带洞口的实体，门洞记录宿主与净尺寸，折返楼梯从梯段参数生成踏步、平台和行走线。数据中心算例将同一批建筑对象用于三维开洞、消防贯穿和疏散。 [墙体模块](architecture/src/library/modules/wall-panel/module.toml) · [楼梯模块](architecture/src/library/modules/switchback-stair/module.toml) · [建筑协调算例](../examples/datacenter-hybrid-unit/README.md)
+`texsys-architecture` 提供五个可从锁定依赖导入的方案级模块包。房间和竖井使用楼层基准与空间范围，墙构造生成带洞口的实体，门洞记录宿主与净尺寸，折返楼梯从梯段参数生成踏步、平台和行走线。数据中心算例将同一批建筑对象用于三维开洞、消防贯穿和疏散。 [墙体模块](architecture/src/library/modules/wall-panel/module.toml) · [楼梯模块](architecture/src/library/modules/switchback-stair/module.toml)
 
-- `texsys-spatial` 用 `AxisGrid` 表达局部坐标系内的正交命名轴线，通过 `point(x_axis, y_axis, offset_m)` 求交点和偏移。用 `DatumPlane` 表达同一坐标系内的命名水平基准面。轴名、轴距、标高和放置绑定由项目的 `Layout` 提供。 [SDL 空间布置](../spec/sdl/01-core-model.md#layout)
+- `texsys-spatial` 用 `AxisGrid` 表达局部坐标系内的正交命名轴线，通过 `point(x_axis, y_axis, offset_m)` 求交点和偏移。用 `DatumPlane` 表达同一坐标系内的命名水平基准面。轴名、轴距、标高和放置绑定由项目的 `Layout` 提供。
 - `texsys-structure` 用 `ISection` 生成参数化梁柱几何，`grid_frame` 根据通用轴网、柱脚基准和梁顶基准生成方案级钢框架。结构包也是 Studio 可添加的库来源，构造目录通过 SDL、符号、适用接口和 USD 几何交付样件。 [钢结构支架清单](structure/src/library/modules/steel-support/module.toml)
-- `texsys_structure.beam` 和 `texsys_structure.strips` 计算简支梁与单向条带的弯矩、剪力、挠度和支承反力。材料有效刚度、承载限值和荷载组合由项目明确提供。 [数据中心结构跨示例](../examples/datacenter-hybrid-unit/README.md)
-- `texsys_structure.deck.DeckSlab` 生成 W 型永久钢模板和现浇板的分体几何及用量，结构库的模块包提供可替换的截面默认值与样件。`texsys_structure.contacts` 筛查设备支脚承压和完整冲切周边。项目通过设备模块的安装质量及支脚规格建立集中荷载，并声明有效深度与判据。 [W 型永久模板模块](structure/src/library/modules/w-form-concrete-slab/module.toml) · [设备传力算例](../examples/datacenter-hybrid-unit/README.md)
-- `texsys_structure.lateral` 根据刚性楼盖、连续交叉支撑及各层水平力和扭矩计算层间位移、支撑拉力及支撑跨的柱轴力增量。风震输入、基础筛查和门洞协调由数据中心算例组合。 [数据中心钢框架示例](../examples/datacenter-hybrid-unit/README.md)
-- `texsys_structure.diaphragm` 将混凝土面内板、钢梁轴向构件和连接组滑移组合求解，按矩形洞口扣除刚度积分区域，输出板内力、钢梁轴力和节点传力。数据中心算例负责提取实际梁网、机房洞口和支撑节点荷载。 [数据中心楼盖传力示例](../examples/datacenter-hybrid-unit/README.md)
-- `texsys_structure.openings` 提供矩形区域分割与套管净距。楼盖积分和 W 型钢模板开洞几何共用该分割。数据中心算例将实际管线贯穿、主楼板洞口和竖井封闭板登记到统一坐标系。 [数据中心洞口协调示例](../examples/datacenter-hybrid-unit/README.md)
-- `texsys_structure.foundation` 计算矩形独立基础的双向偏心、受压接触区和基础截面需求。土体参数、柱脚构造、反力和筛查限值由项目提供。 [数据中心基础示例](../examples/datacenter-hybrid-unit/README.md)
-- `texsys_structure.foundation_ties` 计算直线拉梁、刚性基础、单边受压和有摩擦上限的底面传力，输出基础接触与拉梁端部内力。数据中心算例用同一组荷载比较独立基础和拉梁方案。 [数据中心基础方案比较](../examples/datacenter-hybrid-unit/README.md)
+- `texsys_structure.beam` 和 `texsys_structure.strips` 计算简支梁与单向条带的弯矩、剪力、挠度和支承反力。材料有效刚度、承载限值和荷载组合由项目明确提供。
+- `texsys_structure.deck.DeckSlab` 生成 W 型永久钢模板和现浇板的分体几何及用量，结构库的模块包提供可替换的截面默认值与样件。`texsys_structure.contacts` 筛查设备支脚承压和完整冲切周边。项目通过设备模块的安装质量及支脚规格建立集中荷载，并声明有效深度与判据。 [W 型永久模板模块](structure/src/library/modules/w-form-concrete-slab/module.toml)
+- `texsys_structure.lateral` 根据刚性楼盖、连续交叉支撑及各层水平力和扭矩计算层间位移、支撑拉力及支撑跨的柱轴力增量。风震输入、基础筛查和门洞协调由数据中心算例组合。
+- `texsys_structure.diaphragm` 将混凝土面内板、钢梁轴向构件和连接组滑移组合求解，按矩形洞口扣除刚度积分区域，输出板内力、钢梁轴力和节点传力。数据中心算例负责提取实际梁网、机房洞口和支撑节点荷载。
+- `texsys_structure.openings` 提供矩形区域分割与套管净距。楼盖积分和 W 型钢模板开洞几何共用该分割。数据中心算例将实际管线贯穿、主楼板洞口和竖井封闭板登记到统一坐标系。
+- `texsys_structure.foundation` 计算矩形独立基础的双向偏心、受压接触区和基础截面需求。土体参数、柱脚构造、反力和筛查限值由项目提供。
+- `texsys_structure.foundation_ties` 计算直线拉梁、刚性基础、单边受压和有摩擦上限的底面传力，输出基础接触与拉梁端部内力。数据中心算例用同一组荷载比较独立基础和拉梁方案。
 
 结构库的钢筋混凝土梁模块发布纵筋轴线参考。电气库提供热浸镀锌扁钢和扁钢与钢筋的不可逆压接节点，分别交付 SDL、符号、几何及规格。数据中心项目将这些模块在基础处配接，并独立校核导通路径。 [压接节点清单](electrical/src/library/modules/flat-strip-rebar-compression/module.toml) · [钢筋混凝土梁清单](structure/src/library/modules/reinforced-concrete-beam/module.toml)
 
-结构库依赖空间库。暖通项目读取两者，设置本项目的定位、截面尺寸和空间校核条件。结构库的首版输出用于占位和协调，结构承载和连接验算需有独立的专业模型和设计依据。 [风冷机房示例](../examples/hvac-air-cooled-room/README.md)
+结构库依赖空间库。暖通项目读取两者，设置本项目的定位、截面尺寸和空间校核条件。结构库的首版输出用于占位和协调，结构承载和连接验算需有独立的专业模型和设计依据。
 
 ### 钢筋混凝土典型构造
 
@@ -77,25 +77,25 @@ Tex Studio 界面插件通过 `texsys.studio` 入口发现，属于 IDE 宿主�
 
 ```bash
 uv run --locked -m texsys_structure.concrete \
-  packages/structure/src/library/modules/reinforced-concrete-beam/assets/specification.json --check
+  structure/src/library/modules/reinforced-concrete-beam/assets/specification.json --check
 ```
 
 后续优先补墙板洞口与预留套管、预埋件和设备锚固接口。这些构造能让机电路由和设备安装直接引用结构边界。梁柱节点、基础连接和配筋详图则需要先确定连接和锚固的表达方式。
 
-绘图亦遵守相同方向：`hvac` 包定义暖通投影、TypeScript 参数化图元与介质样式，通用 `diagram` 包承载系统图投影契约、ELK 布局校验与 `sheet:compose` 工程图页编译，不反向依赖暖通专业。协议见 [系统原理图构建契约](../spec/build/03-system-schematic.md)。
+绘图亦遵守相同方向：`hvac` 包定义暖通投影、TypeScript 参数化图元与介质样式，通用 `diagram` 包承载系统图投影契约、ELK 布局校验与 `sheet:compose` 工程图页编译，不反向依赖暖通专业。
 
 `hvac`（`texsys-hvac`）统一维护静态规则、格式化、容量／露点校核、目标 BOM、TypeScript 暖通图元与离线网页渲染、不可变物理快照、工况、SciPy 动态求解，以及 OpenModelica 模型的导出与执行。
 
-`hvac` 的 `dynamics` 设施水模型复用管道压降计算，在成对径向供回水网中按共用设备阻力、并联泵曲线和终端需求校核可交付冷量。 [数据中心设施水示例](../examples/datacenter-hybrid-unit/README.md)
+`hvac` 的 `dynamics` 设施水模型复用管道压降计算，在成对径向供回水网中按共用设备阻力、并联泵曲线和终端需求校核可交付冷量。
 
-同一模块的 `RoomRideThrough` 根据 IT 热输入、风液冷恢复时序和等效热容，计算机柜固体、冷区空气及 TCS 水体的温度轨迹，并校验能量平衡。 [数据中心热响应示例](../examples/datacenter-hybrid-unit/README.md)
+同一模块的 `RoomRideThrough` 根据 IT 热输入、风液冷恢复时序和等效热容，计算机柜固体、冷区空气及 TCS 水体的温度轨迹，并校验能量平衡。
 
 `hvac-equipment` 库发布精密空调、冷却液分配单元（CDU）、双回路液冷机柜与水冷冷水机组的方案级模块包。模块 SDL 提供额定点及端口语义，模块清单绑定符号锚点、USD 接口坐标、工程规格和额定点求解约定。数据中心算例从锁定的库引用模块，并以同一端口定位设备和支管。 [精密空调模块](hvac-equipment/src/library/modules/precision-air-unit/module.toml) · [CDU 模块](hvac-equipment/src/library/modules/coolant-distribution-unit/module.toml) · [双回路液冷机柜模块](hvac-equipment/src/library/modules/liquid-cooled-rack/module.toml) · [水冷冷机模块](hvac-equipment/src/library/modules/water-cooled-chiller/module.toml)
 
-`hvac` 的 `TechnologyCooling` 复用成对径向网络和泵曲线，按 CDU 可移除的热量、机柜流量和温度范围、部件额定阻力及实际管长校核各机柜供液。两侧水网的压力与流量约束可以组合到同一组机柜冷量变量，供数据中心算例在局部故障后重算共用冷源到机柜的分配。 [技术冷却回路示例](../examples/datacenter-hybrid-unit/README.md)
+`hvac` 的 `TechnologyCooling` 复用成对径向网络和泵曲线，按 CDU 可移除的热量、机柜流量和温度范围、部件额定阻力及实际管长校核各机柜供液。两侧水网的压力与流量约束可以组合到同一组机柜冷量变量，供数据中心算例在局部故障后重算共用冷源到机柜的分配。
 
-`texsys-controls` 提供专业通用的二值传感器、二位执行器、反馈确认切换控制器，以及离散抗饱和闭环 PID（`pid-controller`）和群控加减载状态机（`staging-controller`）模块。控制器支持信号质量（`good`/`bad`/`stale`）、传感滞后、防短周期滞回死区与振荡定量检测，并可通过 `GreyBoxComponent` 接口接入异构联合仿真主控。[确认切换模块](controls/src/library/modules/confirmed-changeover/module.toml) · [闭环 PID 模块](controls/src/library/modules/pid-controller/module.toml) · [群控加减载模块](controls/src/library/modules/staging-controller/module.toml) · [动环算例](../examples/datacenter-hybrid-unit/README.md)
+`texsys-controls` 提供专业通用的二值传感器、二位执行器、反馈确认切换控制器，以及离散抗饱和闭环 PID（`pid-controller`）和群控加减载状态机（`staging-controller`）模块。控制器支持信号质量（`good`/`bad`/`stale`）、传感滞后、防短周期滞回死区与振荡定量检测，并可通过 `GreyBoxComponent` 接口接入异构联合仿真主控。[确认切换模块](controls/src/library/modules/confirmed-changeover/module.toml) · [闭环 PID 模块](controls/src/library/modules/pid-controller/module.toml) · [群控加减载模块](controls/src/library/modules/staging-controller/module.toml)
 
-`hvac-equipment` 的 `coolant-distribution-unit`、`water-cooled-chiller` 与 `electrical` 的 `ups-module` 已升级为多视图 PDK 标准单元，通过 `module.toml` 的 `[assets.liberty]` 绑定多维非线性稳态性能表（`.lib` 等价物，越界严格返回 `indeterminate` 且不静默外推）。`texsys-datacenter` 的 `cosim` 与 `synthesis` 模块在此基础上串联起“快循环帕累托 P&R 综合（铜/光互连超距 + 液冷/母排 PEX + `.lib` PPA）→ 慢循环多灰盒动态协同仿真（GPU 阶跃负载 + 10 s 市电闪断穿越 + 并联 CDU 共管网 PID 振荡检测 + 原生 FMI 2.0 `.fmu` 挂载）”双循环签核链路。[双循环综合示例](../examples/aidc-sysda-synthesis/README.md)
+`hvac-equipment` 的 `coolant-distribution-unit`、`water-cooled-chiller` 与 `electrical` 的 `ups-module` 已升级为多视图 PDK 标准单元，通过 `module.toml` 的 `[assets.liberty]` 绑定多维非线性稳态性能表（`.lib` 等价物，越界严格返回 `indeterminate` 且不静默外推）。`texsys-datacenter` 的 `cosim` 与 `synthesis` 模块在此基础上串联起“快循环帕累托 P&R 综合（铜/光互连超距 + 液冷/母排 PEX + `.lib` PPA）→ 慢循环多灰盒动态协同仿真（GPU 阶跃负载 + 10 s 市电闪断穿越 + 并联 CDU 共管网 PID 振荡检测 + 原生 FMI 2.0 `.fmu` 挂载）”双循环签核链路。
 
-旧有序 Modelica 解释器与 `hvac-modelica` 包已删除；早期拆分的 `diagram-elk`、`sheet` 与七个 `hvac-*` 子能力包已按 [ADR-0044](../docs/adr/0025-package-component-ide-boundaries.md) 分别收敛入 `diagram` 和 `hvac`，不提供旧包名兼容入口。
+旧有序 Modelica 解释器与 `hvac-modelica` 包已删除；早期拆分的 `diagram-elk`、`sheet` 与七个 `hvac-*` 子能力包已分别收敛入 `diagram` 和 `hvac`，不提供旧包名兼容入口。

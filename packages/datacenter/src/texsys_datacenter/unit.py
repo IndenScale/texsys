@@ -120,7 +120,7 @@ def _cdu_rating(identity, record: dict, models) -> CduRating:
 
 
 def _equipment_layout(root, source, models):
-  """Read cooling equipment origins from the explicit core layout source (ADR-0036)."""
+  """Read cooling equipment origins from the explicit core layout source."""
   path = source / "cooling-equipment.placement.json"
   if not path.is_file():
     return {}

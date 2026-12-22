@@ -12,8 +12,9 @@
 
 ## 使用入口
 
+在已锁定本包并声明合规报告目标的项目目录中执行以下命令。
+
 ```bash
-uv run --locked texsys check -p examples/nvidia-gb300-ai-factory
-uv run --locked texsys build --target ocp:compliance-report -p examples/nvidia-gb300-ai-factory
-uv run --locked texsys check -p examples/aidc-6domain-signoff
+texsys check -p .
+texsys build --target ocp:compliance-report -p .
 ```

@@ -1,6 +1,6 @@
 # Target BOM 交换契约
 
-> 状态：有效。当前 schema_version 为 `1`，通用内核为 `texsys-bom` 0.1.0，HVAC 适配包为 `texsys-hvac-bom` 0.1.0。架构依据见 ADR-0013、ADR-0014、ADR-0016。
+> 状态：有效。当前 schema_version 为 `1`，通用内核为 `texsys-bom` 0.1.0，HVAC 适配包为 `texsys-hvac-bom` 0.1.0。
 
 ## 通用内核与专业契约组合
 

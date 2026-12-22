@@ -1,6 +1,6 @@
 # 通用系统图投影与工程图页编译包（`diagram`）
 
-本包按 [ADR-0044](../../docs/adr/0025-package-component-ide-boundaries.md) 统一承载三部分领域中立的二维投影底座能力：
+本包统一承载三部分领域中立的二维投影底座能力：
 
 1. **通用系统图投影与完整性校验（`texsys_diagram`）**：提供专业无关的图元端口签名解析（`resolve_symbol`）、人工排版覆盖层合并（`apply_overlay`）、文档完整性检查（`check_document`）及 draw.io XML 导出（`render_drawio`）。
 2. **本地锁定 ELK 布局后端校验（`texsys_diagram.elk`）**：校验本地 `elkjs` 版本与 `backend-lock.json` 摘要，构建期间绝不联网下载。
@@ -20,7 +20,7 @@ scope = { source = "assets/sheets/system.sheet.json" }
 output = "build/drawings/sheets/system.svg"
 
 [dependencies]
-diagram = { path = "../../packages/diagram", version = "0.2.0" }
+diagram = { path = "vendor/diagram", version = "0.2.0" }
 ```
 
 ```json
@@ -44,9 +44,11 @@ diagram = { path = "../../packages/diagram", version = "0.2.0" }
 
 ## 编译与检查
 
+在声明了上述图页目标的项目目录中执行以下命令。
+
 ```bash
-uv run --locked texsys lock -p examples/hvac-dynamic-station
-uv run --locked texsys build -p examples/hvac-dynamic-station --target drawing-system --target drawing-notes
+texsys lock -p .
+texsys build -p . --target drawing-system
 ```
 
 输出为自包含 SVG 和同名 `-sheet.json` 来源报告。报告记录图框组件、模板、元数据、文字及上游视图的路径／摘要、纸张尺寸、内容区域与字高。上游视图只从本次构建的依赖快照读取；缺少依赖声明时，即使公开目录已有旧图也会失败。缺少文字、未解析字段、重叠内容区域、越界、文字溢出和无效 SVG 均不能覆盖上次图页。
@@ -55,4 +57,4 @@ uv run --locked texsys build -p examples/hvac-dynamic-station --target drawing-s
 
 纸面为毫米。视图可指定 `fit` 或统一的 `1:N`，在标题栏填相同的工程比例。工程比例要求上游 SVG 明示 `data-coordinate-unit="m"` 和正的 `data-units-per-meter`，用 `viewBox` 计算纸面宽高。排布越界会失败。工程比例按原纸幅 100% 打印。采用 `fit` 的视图在 `metadata.scale` 填 `示意，不按比例` 或 `NTS`，纯文字页还可填 `不适用`。视图字高随视图缩放，独立图页文字保持声明字高。
 
-文字使用固定字符进宽排版并以 SVG `textLength` 约束宽度；字体族为系统中文无衬线回退链，没有嵌入字体。字符外观和打印效果需人工核对，排版结果不证明跨主机字体一致。完整合同见仓库 `spec/build/03-system-schematic.md` 与 `spec/build/06-sheet-composition.md`。
+文字使用固定字符进宽排版并以 SVG `textLength` 约束宽度；字体族为系统中文无衬线回退链，没有嵌入字体。字符外观和打印效果需人工核对，排版结果不证明跨主机字体一致。

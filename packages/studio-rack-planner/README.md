@@ -16,12 +16,11 @@
 
 ## 命令行复算
 
-在主仓根目录，使用 Node.js 24 或更新版本运行：
+在插件根目录使用 Bun 运行以下命令。
 
 ```bash
-node packages/studio-rack-planner/check.mjs --example > /tmp/rack-plan.json
-node packages/studio-rack-planner/check.mjs /tmp/rack-plan.json > /tmp/rack-installation.json
-node --test packages/studio-rack-planner/tests/*.test.mjs
+bun check.mjs --example > /tmp/rack-plan.json
+bun check.mjs /tmp/rack-plan.json > /tmp/rack-installation.json
 ```
 
 校核命令从标准输出返回与界面导出相同的安装记录。退出码 0 表示所录条件满足，1 表示有安装约束未满足，2 表示文件、输入或调用错误。插件通过 `texsys.studio` 入口发现，前端和 Python 共用 `assets/manifest.json`。算法位于 `assets/planner.ts`，三维空间建模位于 `assets/scene.ts`，供界面、命令行和测试共用。

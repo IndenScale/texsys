@@ -1,6 +1,6 @@
 # Hook Runner 协议
 
-> 状态：有效。当前 protocol_version 为 `1`。架构依据见 ADR-0015。
+> 状态：有效。当前 protocol_version 为 `1`。
 
 ## 声明
 

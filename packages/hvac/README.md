@@ -1,6 +1,6 @@
 # 暖通工程能力包（`hvac`）
 
-本包按 [ADR-0044](../../docs/adr/0025-package-component-ide-boundaries.md) 将暖通专业的静态规则、格式化、设计校核、目标 BOM、TypeScript/React 工程图元、系统图／原理图投影以及准稳态水力与集总热动态求解收敛为单一能力包（`kind = "capability"`）。暖通标准器件族与三维几何保留在独立部件包 `hvac-equipment`（`kind = "component"`）中，遵守 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md) 的部件包与能力包分离边界。
+本包将暖通专业的静态规则、格式化、设计校核、目标 BOM、TypeScript/React 工程图元、系统图／原理图投影以及准稳态水力与集总热动态求解收敛为单一能力包（`kind = "capability"`）。暖通标准器件族与三维几何保留在独立部件包 `hvac-equipment`（`kind = "component"`）中。
 
 ## 子模块与构建目标
 
@@ -19,8 +19,10 @@ SciPy 为显式声明的 Python 运行依赖。原理图构建需要本机安装
 `tests/test_reference_checks.py` 与 `tests/test_reference_physics.py` 随发布归档一同分发，覆盖容量／通风／露点正反例、泵—阻力解析平衡、Poiseuille 极限、反向流动、全闭阀及集总冷却指数解析解。
 
 ```bash
-uv run --locked texsys package publish packages/hvac --registry build/package-registry
-uv run --locked texsys package test hvac -p examples/hvac-dynamic-station
+# 在本包根目录发布
+texsys package publish . --registry build/package-registry
+# 在已锁定本包的项目根目录运行测试
+texsys package test hvac -p .
 ```
 
 包测试通过仅验证能力实现本身，不替代消费项目的工况校核与工程责任签核。

@@ -4,11 +4,11 @@
 
 ## 定位
 
-这是 SDL 的第一个领域扩展。设备族、规则、输出投影和行为模型都在核心之外，通过 `TexsysPackage` 协议和 Python 入口接入；核心不包含冷机、水泵、露点或暖通容量判据。架构边界见 [ADR-0010](../../docs/adr/0025-package-component-ide-boundaries.md)。
+这是 SDL 的第一个领域扩展。设备族、规则、输出投影和行为模型都在核心之外，通过 `TexsysPackage` 协议和 Python 入口接入；核心不包含冷机、水泵、露点或暖通容量判据。
 
 ## 独立包
 
-按 [ADR-0025](../../docs/adr/0025-package-component-ide-boundaries.md) 与 [ADR-0044](../../docs/adr/0025-package-component-ide-boundaries.md)，暖通专业收敛为「部件包 + 统一能力包」的双包结构：
+暖通专业收敛为「部件包 + 统一能力包」的双包结构：
 
 | 包                         | 设计包名         | 职责                                                                                                  |
 | -------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------- |
@@ -47,6 +47,6 @@ USD 场景引用真实 `BrepArray` 单位资产，以平移和缩放表达设备
 - `sim(event)` 当前检查安装顺序中的静态包络与净距碰撞，不包含机械臂轨迹、资源调度或施工工期。
 - `sim(field)` 未实现；没有有限元、多物理场或韧性结论。
 - 当前示例参数是用于软件闭环的概念桩数据，不是实际项目选型或施工依据。
-- 不做运行期调度，见 [ADR-0002](../../docs/adr/0002-design-time-vs-operation-time.md)；客户原始资料仍不得入库。
+- 不做运行期调度；客户原始资料仍不得入库。
 
 行为与呈现统一收敛于 `packages/hvac/`：`texsys_hvac.dynamics` 负责 Python 管网／集总动态，`texsys_hvac/assets/` 负责 TypeScript 参数化工程图元与 React/SVG。统一输入、命令行与 Python 接口见 [同源调用示例](../../examples/build-deliverables/README.md)。

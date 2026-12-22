@@ -1,6 +1,6 @@
 # 需求即代码与性能预算追溯契约
 
-> 状态：当前实现。需求与性能预算作为版本化源输入声明在工程仓库中，通过确定性检查、构建、工程适配器、PEX 与仿真证据自动生成双向追踪矩阵；Git Hook、CI 流水线、分支保护与审批流保持在 `texsys` 内核边界之外，分工见 [ADR-0026](../../docs/adr/0026-git-build-workflow-and-devops-boundary.md) 与 [ADR-0038](../../docs/adr/0038-protocol-decoupling-and-headless-interoperability.md)。
+> 状态：当前实现。需求与性能预算作为版本化源输入声明在工程仓库中，通过确定性检查、构建、工程适配器、PEX 与仿真证据自动生成双向追踪矩阵；Git Hook、CI 流水线、分支保护与审批流保持在 `texsys` 内核边界之外。
 
 ## 声明文件与结构
 

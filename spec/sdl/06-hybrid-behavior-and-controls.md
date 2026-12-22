@@ -1,6 +1,6 @@
 # 混合行为、状态机与分层控制契约
 
-> 状态：草案。本规范定义与领域无关的声明式有限状态机（`fsm`）、控制网表（`control-graph`）与模型预测控制（`mpc-spec`）资产契约、静态检验规则及多速率联仿语义，落实 [ADR-0040](../../docs/adr/0040-declarative-fsm-and-hierarchical-control-contracts.md)。
+> 状态：草案。本规范定义与领域无关的声明式有限状态机（`fsm`）、控制网表（`control-graph`）与模型预测控制（`mpc-spec`）资产契约、静态检验规则及多速率联仿语义。
 
 ## 总体定位与分层原则
 

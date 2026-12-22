@@ -3,7 +3,7 @@
 `docs/ul/` 存放术语正文。本页提供词表索引。
 
 - [项目与产品](glossary.md#项目与产品)，包含设计自动化、系统描述语言、texsys、命令行工具和 Tex Studio
-- [专业设计流程](glossary.md#专业设计流程)，包含原理设计、工程验证、面向目标的设计（DfX）和跨专业设计协调；与六个承诺层级的映射见 [ADR-0023](../adr/0023-design-commitments-and-professional-activities.md)
+- [专业设计流程](glossary.md#专业设计流程)，包含原理设计、工程验证、面向目标的设计（DfX）和跨专业设计协调
 - [SDL 模型](glossary.md#sdl-模型)
 - [设计复用与引入](glossary.md#设计复用与引入)，包含器件、单元、模块、工艺角和工况角
 - [模块包组成](glossary.md#模块包组成)，包含模块定义、行为模型、图纸资源、工程几何、渲染资产与验证资料，以及视图、符号和图元的区别

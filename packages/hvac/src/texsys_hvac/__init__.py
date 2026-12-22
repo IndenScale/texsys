@@ -1,4 +1,4 @@
-"""Unified HVAC engineering capability package (ADR-0044)."""
+"""Unified HVAC engineering capability package."""
 
 from __future__ import annotations
 

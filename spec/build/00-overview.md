@@ -1,6 +1,6 @@
 # 构建 target 契约
 
-> 状态：有效。本文定义当前可执行的 target 选择、结果和证据子集。架构依据见 ADR-0011、ADR-0012、ADR-0013 和 [ADR-0027](../../docs/adr/0027-incremental-build-and-project-preview.md)。
+> 状态：有效。本文定义当前可执行的 target 选择、结果和证据子集。
 
 特定交付物契约见 [Target BOM](01-target-bom.md)、[Hook Runner](02-hooks.md)、[HVAC 系统图／原理图](03-system-schematic.md) 和 [IFC 协调模型](05-ifc-coordination.md)。
 
@@ -32,7 +32,7 @@ default_targets = ["hvac:equipment-bom"]
 "hvac:concept" = ["hvac:equipment-bom"]
 ```
 
-CLI 的 profile 和 scope 覆盖清单值。target 声明自己的 profile 集合、默认 profile、默认 scope 和直接依赖。解析器按依赖拓扑顺序执行，同一 target 每次构建只执行一次，未知 target、缺失 profile、非法 profile 和依赖环均显式失败。当前尚未执行 ADR-0012 的跨专业 `interface_bindings`，不得把直接 target 依赖当作跨专业接口契约。
+CLI 的 profile 和 scope 覆盖清单值。target 声明自己的 profile 集合、默认 profile、默认 scope 和直接依赖。解析器按依赖拓扑顺序执行，同一 target 每次构建只执行一次，未知 target、缺失 profile、非法 profile 和依赖环均显式失败。当前尚未执行跨专业 `interface_bindings`，不得把直接 target 依赖当作跨专业接口契约。
 
 ## 清单中的命名目标
 
@@ -101,10 +101,10 @@ uv run texsys build -p examples/hvac-dynamic-station --watch
 
 `build/` 可以从空目录或缺失状态重建。构建前后核对清单、锁文件、源文件、资产及锁定依赖的内容。若执行期间检测到输入变化，构建报告 `E_INPUT_CHANGED`，本次结果不作为当前输入的成功缓存。CLI 构建读取工作目录，需保持输入稳定。后台 Studio 任务使用固定输入副本。
 
-公开产物由暂存内容发布，文件替换使用原子操作。执行错误或输入漂移保留相应原路径上的上次发布内容。生成器正常返回的可读草稿可以首次发布，也可替换仍与历史摘要一致的已发布草稿。目标通过且生成器设置 `Artifact.publish_partial` 时，可用降级产物替换与历史摘要一致的完整产物，例如原理图因缺少行为数据降级为可审阅的系统图。产物仍标为不完整。`published` 记录当前运行的内容是否发布到公开路径，工程判定单独记录。详见 [ADR-0029](../../docs/adr/0029-named-build-targets-and-file-refresh.md)。
+公开产物由暂存内容发布，文件替换使用原子操作。执行错误或输入漂移保留相应原路径上的上次发布内容。生成器正常返回的可读草稿可以首次发布，也可替换仍与历史摘要一致的已发布草稿。目标通过且生成器设置 `Artifact.publish_partial` 时，可用降级产物替换与历史摘要一致的完整产物，例如原理图因缺少行为数据降级为可审阅的系统图。产物仍标为不完整。`published` 记录当前运行的内容是否发布到公开路径，工程判定单独记录。
 
 ## 文件预览
 
 产物可声明 `preview` 元数据，标明可用的渲染格式和源对象映射。执行状态、工程判定、完整性、输入适用性和历史来源继续保存在构建记录中；文件编辑器不为这些信息创建专用结果页面或状态栏。
 
-按 [ADR-0028](../../docs/adr/0028-file-based-artifact-preview.md)，产物使用实际文件路径打开独立文档，和普通文件共用编辑、保存、重命名与“预览 / 源代码”布局。Markdown、图纸和场景只替换预览内容的渲染实现；普通 JSON 使用通用代码编辑器。预览读取所选文件的实际内容，不能用另一产物或历史快照替代。生成文件手工修改不会反向写回设计声明，后续 build 可以依据源文件重建覆盖；不可变历史快照仍保留在内部运行目录。
+产物使用实际文件路径打开独立文档，和普通文件共用编辑、保存、重命名与“预览 / 源代码”布局。Markdown、图纸和场景只替换预览内容的渲染实现；普通 JSON 使用通用代码编辑器。预览读取所选文件的实际内容，不能用另一产物或历史快照替代。生成文件手工修改不会反向写回设计声明，后续 build 可以依据源文件重建覆盖；不可变历史快照仍保留在内部运行目录。

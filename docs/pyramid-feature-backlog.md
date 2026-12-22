@@ -217,7 +217,7 @@
 
 #### `PB-12` 跨宿主协议预留：五层检视与可能性空间 `ViewBridge` 只读规范
 
-- **优先级 / 波次**：`P2` · Wave 3（关联 [GAP-22](gaps.md)、[ADR-0038](adr/0038-protocol-decoupling-and-headless-interoperability.md)）
+- **优先级 / 波次**：`P2` · Wave 3（关联 [GAP-22](gaps.md)）
 - **工程问题与边界**：遵循 `Tex Studio` 冻结策略，**不改动任何 `studio/`、`desktop/` 或 `integrations/vscode/` 代码**；仅在 `spec/studio/03-host-adapters.md` 中定义无状态只读消息契约 `view.pyramidTrace`（`selectLayer: L1..L5`、`selectCandidate`、`scrubScenarioFrame`、`revealIdentityInSource`），确保未来工作台解冻或接入外部 Web/Omniverse 检视器时可直接消费 `PB-01`—`PB-08` 产物。
 - **建议落点**：`spec/studio/03-host-adapters.md`
 

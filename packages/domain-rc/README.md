@@ -4,7 +4,7 @@
 
 ## 构建入口
 
-在项目中锁定 domain-rc 后，用命名目标声明 scope、上游依赖和输出。源文件位于项目源或资产目录；消费构建结果时显式写入 dependencies。示例在[机柜液冷接管](../../examples/domain-rc/texsys.toml)。
+在项目中锁定 domain-rc 后，用命名目标声明 scope、上游依赖和输出。源文件位于项目源或资产目录；消费构建结果时显式写入 dependencies。
 
 | 目标                              | scope 输入                                                                                            | 结果                                                                                   |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
@@ -47,13 +47,13 @@
 | domain-rc:rack-heat-allocation    | power，逐设备运行功率表；rejection，逐设备散热分配表                                                  | 同一工况下各设备的功率、空气侧与液侧等散热量、残差和缺项                               |
 | domain-rc:rack-heat-coupling      | federation，项目物理网表；power，逐端口输入功率；calorimetry，逐回路量热及其他散热记录                | 逐设备热量分配、已核对的安装端口、热量差额与未决观测                                   |
 
-同一设备的 A、B 端口分别记录工况输入功率，备用端口以显式零值表示。每条单相液路以有向质量流量（kg/s）、定压比热（kJ/(kg·K)）及两端温度（°C）计算显热功率。房间和其他边界的散热量独立给出，因而可以发现未闭合的热量。按机柜标识及已安装端口核对各输入，未决观测保留原因。运行 `texsys build -p examples/domain-rc --target rack-heat` 可复算 40 kW 输入、32 kW 液冷、8 kW 入室的合成案例。[输入与输出契约](assets/rack-coupling.schema.json)
+同一设备的 A、B 端口分别记录工况输入功率，备用端口以显式零值表示。每条单相液路以有向质量流量（kg/s）、定压比热（kJ/(kg·K)）及两端温度（°C）计算显热功率。房间和其他边界的散热量独立给出，因而可以发现未闭合的热量。按机柜标识及已安装端口核对各输入，未决观测保留原因。例如，40 kW 输入中有 32 kW 由液冷带走，余下 8 kW 散入房间。[输入与输出契约](assets/rack-coupling.schema.json)
 
-项目可将不同出图修订纳入同一协调基线。对照清单为每个成员给出 domain、scope、baseline，可选 netlist_digest 固定具体内容；各设备给出对照表出处、在成员中的实例 ID、要核对的端口、接口类型及是否要求已接线。来源有冲突的成员会保留未决，其余成员仍可独立核对。同一名称在不同成员中不自动建立接续。运行示例的默认构建可得到两份独立的 LVS 和一份项目物理网表。[联邦交换格式](assets/federation.schema.json) · [机柜电、水接口对照](../../examples/domain-rc/src/federation.json)
+项目可将不同出图修订纳入同一协调基线。对照清单为每个成员给出 domain、scope、baseline，可选 netlist_digest 固定具体内容；各设备给出对照表出处、在成员中的实例 ID、要核对的端口、接口类型及是否要求已接线。来源有冲突的成员会保留未决，其余成员仍可独立核对。同一名称在不同成员中不自动建立接续。[联邦交换格式](assets/federation.schema.json)
 
 静态回水使用同一标高基准。施工资料提供各地漏位置、按排水方向排列的候选管段及排放段。提取器把上一段末端投影到下一段中心线，核对是否存在唯一接入里程。折线共享顶点对应同一里程，重叠折返导致的不同里程保留未决。先定位阀的两端并核对方向，只在该地漏实际经过的区间计入止回装置。地漏裕量为地漏标高减排放端回水标高。阀的静压水头以两个端口中较低者计算，下限为零。工况交付记录阀的可用性、额定依据和额定裕量。阀关闭后的流量、泵启动过程及集水池蓄量另行验算。交换文件使用米和同版场景摘要。[排水路径、工况与结果契约](assets/tailwater.schema.json)
 
-端口交换格式见[JSON Schema](assets/netlist-contract.json)。USD 适配器从默认 Prim 读取 schema_version、scope、domain、baseline、frame、complete。端口 Prim 使用 rcRole=port、identity、instance 和 interface；其局部原点经过世界变换后给出配接点。路由采用一条 linear BasisCurves，并标记 rcRole=route 和 identity。每端可使用 startPort / endPort 显式端接，或使用带 start / end 前缀的 Joint、Interface、ToleranceM 声明点配接。多个候选保留为未决。[输入场景](../../examples/domain-rc/assets/hydraulic.usda)
+端口交换格式见[JSON Schema](assets/netlist-contract.json)。USD 适配器从默认 Prim 读取 schema_version、scope、domain、baseline、frame、complete。端口 Prim 使用 rcRole=port、identity、instance 和 interface；其局部原点经过世界变换后给出配接点。路由采用一条 linear BasisCurves，并标记 rcRole=route 和 identity。每端可使用 startPort / endPort 显式端接，或使用带 start / end 前缀的 Joint、Interface、ToleranceM 声明点配接。多个候选保留为未决。
 
 电缆端接表采用 `cable-terminations` v1，与布置共享 domain、scope、baseline 和 frame。每条馈线的 cores 按全范围唯一芯号记录两个端子，次序与实施侧路由首末点一致。端子未知时填 null，未获得整条馈线的芯线清单时保留未决。馈线可选的 `feed_end` 为 0 或 1，供固定送电方向的工况研究使用。缺方向仍可比较无向安装接续。芯线级差异带有图元、馈线和端接表路径；并行同端接续有计数差异时列出全部候选记录。
 
@@ -95,12 +95,12 @@
 
 rc.qualifiers 可声明测量依据必须满足的条件。例如，粒径门槛及静态或动态测量工况必须匹配，累计粒子浓度才可与上限比较。工况不符或缺失时该读数无法判定。已经取得适用读数，仅有部分范围未覆盖时，rc.conditions 可以同时表达峰值约束与覆盖要求。扫描中已知超限优先于范围缺失。多变量区间评估保留每个量的结论。温度测序按相邻时刻求绝对温变率，并保留采样间隔及最小表面露点裕量所在时刻。
 
-从主仓根目录运行：
+在已锁定 `domain-rc` 并声明构建目标的项目目录中运行以下命令。
 
 ```bash
-uv run --locked texsys lock -p examples/domain-rc --check
-uv run --locked texsys build -p examples/domain-rc
-uv run --locked texsys package test domain-rc -p examples/domain-rc
+texsys lock -p . --check
+texsys build -p .
+texsys package test domain-rc -p .
 ```
 
 ### UPS 恒功率放电资料
@@ -155,7 +155,7 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 `first_flow_deficit` 按连续净入流的区间极值、流量误差和时基误差，给出从断水开始可确认的连续供水时长及首次缺流的最晚时刻。只有极值所在区间能完全落入核验窗口时，单个低谷才可用于举证；若可确认整段均低于需求，则采用与核验窗口相交的确定缺流区间。[时间界限验收](tests/test_first_flow_deficit.py)
 
-项目端口核对可运行 `texsys build -p examples/domain-rc --target project-lvs`。清单复用联邦的设备、专业编号、端口和修订选择。成员的 `lvs_basis` 记录独立的设计与实施接续资料，`schematic_digest` 与 `netlist_digest` 可分别固定交付版本。由项目声明 `lvs_inventory_complete` 并为每个选定成员列出端口后，报告才计算比例。同一专业、范围和修订下的同一端口只能列一次。独立性由项目根据实际资料确认，工具可识别同源声明及交付物中可见的相同接续源摘要。`conclusive_fraction` 计入一致和确认差异，`matched_fraction` 只计一致。部分网表中的已知错接仍可举证；端口全部接续尚无完整清单时，其余端口保持未决。未列入范围的端口差异可在成员的完整 LVS 结果中查阅。[清单样例](../../examples/domain-rc/src/federation.json) · [报告格式](assets/project-lvs.schema.json)
+项目将端口核对目标命名为 `project-lvs` 后，可运行 `texsys build -p . --target project-lvs`。清单复用联邦的设备、专业编号、端口和修订选择。成员的 `lvs_basis` 记录独立的设计与实施接续资料，`schematic_digest` 与 `netlist_digest` 可分别固定交付版本。由项目声明 `lvs_inventory_complete` 并为每个选定成员列出端口后，报告才计算比例。同一专业、范围和修订下的同一端口只能列一次。独立性由项目根据实际资料确认，工具可识别同源声明及交付物中可见的相同接续源摘要。`conclusive_fraction` 计入一致和确认差异，`matched_fraction` 只计一致。部分网表中的已知错接仍可举证；端口全部接续尚无完整清单时，其余端口保持未决。未列入范围的端口差异可在成员的完整 LVS 结果中查阅。[报告格式](assets/project-lvs.schema.json)
 
 管段露点观测的时刻以带时区的 `time_origin` 为原点，以秒计。项目为同一管段和工况指定有校准依据的表面温度与空气露点通道，固定该次记录摘要。每个读数给出整个时段内成立的温度区间。计算按通道各自的最大计时误差收缩时段，求共同覆盖，再按两个温度区间求温差上下界。离散读数之间的空档保留在 `gaps_s`。报告保留管段位置、测点、校准、工况选择、时间原点与资料摘要，供条款检查逐时段判断。[测点计划、观测及成果格式](assets/dew-history.schema.json) · [区间运算及回放](tests/test_dew_history.py)
 
@@ -165,13 +165,13 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 
 ### 高速与光互连（EEO-RC）
 
-`domain-rc:eeo-interconnect-study` 面向现代 AIDC 的 Scale-Up（无源铜 DAC、有源铜 ACC/AEC、背板、CPO）、Scale-Out（可插拔 SR/DR/FR/LR/LPO 光模块、光跳线与配线箱、光路交换 OCS、Rail 隔离）与 Scale-Across（相干 ZR/ZR+、DWDM 波道间隔、色散 CD/PMD、级联光放 OSNR、光速传播与 FEC 往返时延 RTT、以及进线室与管沟 SRLG 真双路由）执行确定性校核。[互连契约草案](../../docs/pv-domains-roadmap.md) · [互连交换格式](assets/eeo-interconnect.schema.json)
+`domain-rc:eeo-interconnect-study` 面向现代 AIDC 的 Scale-Up（无源铜 DAC、有源铜 ACC/AEC、背板、CPO）、Scale-Out（可插拔 SR/DR/FR/LR/LPO 光模块、光跳线与配线箱、光路交换 OCS、Rail 隔离）与 Scale-Across（相干 ZR/ZR+、DWDM 波道间隔、色散 CD/PMD、级联光放 OSNR、光速传播与 FEC 往返时延 RTT、以及进线室与管沟 SRLG 真双路由）执行确定性校核。[互连交换格式](assets/eeo-interconnect.schema.json)
 
 算子严格区分“确证违例（`fail`）”与“缺少标定/缺少路由调查（`indeterminate`）”，不外推未标定的高速铜缆规格或缺失长度的线路；同时通过 `cross_domain_exports` 按宿主设备汇总端口与有源线缆功耗（W）供 TRC 消费，并按桥架段汇总线束横截面积（mm²）及最大控制弯曲半径（m）供 GRC 消费。[三层互连正反例与构建回放](tests/test_eeo_interconnect.py)
 
 ### 时序规则检查（TSRC：冷启动、失效恢复与运维操作）
 
-`domain-rc:tsrc-sequence-study` 将冷启动（黑启动有向无环图、总启动时限、分批上电涌流阶跃）、失效恢复（缓冲支撑下界 vs 恢复链路时长、执行器失电/失信安全位 `FO/FC/FL`、应急联动因果偏序）与运维操作（LOTO 挂牌、旁路切换/双路全断禁止状态、在线热插拔步序与并发度）纳入统一确定性校核。[TSRC 领域契约](../../docs/pv-domains-roadmap.md) · [时序交换格式](assets/tsrc-sequence.schema.json) · [正反例与构建测试](tests/test_tsrc_sequence.py)
+`domain-rc:tsrc-sequence-study` 将冷启动（黑启动有向无环图、总启动时限、分批上电涌流阶跃）、失效恢复（缓冲支撑下界 vs 恢复链路时长、执行器失电/失信安全位 `FO/FC/FL`、应急联动因果偏序）与运维操作（LOTO 挂牌、旁路切换/双路全断禁止状态、在线热插拔步序与并发度）纳入统一确定性校核。[时序交换格式](assets/tsrc-sequence.schema.json) · [正反例与构建测试](tests/test_tsrc_sequence.py)
 
 ### AIDC 跨域安全与结构防线（红队盲区增补）
 
@@ -188,11 +188,11 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 5. **热包络、JEDEC 判据与能量闭合（`domain-rc:trc-thermal-envelope-study`）**：允许芯片结温采用 `r_theta_jc`/`r_theta_jb`，严格拒绝将 `psi_jt`/`psi_jb` 误作串联热阻；两相冷板 CHF 地图与出口干度边界；ASHRAE H1/A1–A4 分类高海拔降额与 SHI/RHI 进风不确定度（缺表面温度场 CFD 证据时判为 `indeterminate`）；以及消费 `frc_study` 支路缺冷输出 `trc_branch_heat_deficits` 的机柜级电-液-风能量闭合校验（例如 18→17 支路隔离导出 3.96 kW 缺冷违例）。[格式](assets/trc-thermal-envelope.schema.json) · [测试](tests/test_trc_thermal_envelope.py)
 6. **专项签核就绪度（`domain-rc:signoff-readiness-study`）**：VESDA 高风速稀释等效灵敏度与见证烟测、洁净气体灭火房间正/负压泄压口与结构耐压、投运 IST（OPR×工况×测点）覆盖充分性（含重复单元校验与强制瞬态存在性）、以及 Tier III/IV 拓扑在共享控制电源故障与全负荷并发最大流（Edmonds-Karp）下的可用性。[格式](assets/signoff-readiness.schema.json) · [测试](tests/test_signoff_readiness.py)
 
-完整六域端到端示例与跨领域守恒/单调变质测试见 `examples/aidc-6domain-signoff` 与 [跨领域守恒验收测试](tests/test_cross_domain_conservation_and_metamorphic.py)。
+跨领域守恒与单调性校验见[验收测试](tests/test_cross_domain_conservation_and_metamorphic.py)。
 
 ## 直流网络单故障试验
 
-命名构建目标使用 `using = "domain-rc:dc-contingencies"` 和 `scope = { network = "src/network.json" }`。在项目目录执行 `uv run --locked texsys build -p <项目路径> --target <目标名>`。输入示例见[双路算例](tests/test_dc_contingency.py)。输入给出共同标称电压、负载端最低电压、等电位电源的内阻、恒功率负载、各支路总回路电阻和载流量。支路双向可通，失去电源时隔离整个电源节点及其相邻支路。逐个工况独立评估，不叠加两项故障。
+命名构建目标使用 `using = "domain-rc:dc-contingencies"` 和 `scope = { network = "src/network.json" }`。在项目目录执行 `texsys build -p . --target <目标名>`。输入示例见[双路算例](tests/test_dc_contingency.py)。输入给出共同标称电压、负载端最低电压、等电位电源的内阻、恒功率负载、各支路总回路电阻和载流量。支路双向可通，失去电源时隔离整个电源节点及其相邻支路。逐个工况独立评估，不叠加两项故障。
 
 结果保留未舍入电压、电流、过载、欠压、失供节点和最大基尔霍夫电流残差。潮流未收敛或电流残差超过 0.0001 A 时保留未决项。额定上限比较容差为载流量比例 1e-9 和电压 1e-7 V。仅适用于给定负载和阻性直流稳态模型，不涵盖切换暂态、保护配合、敷设共因失效或现场验收。
 

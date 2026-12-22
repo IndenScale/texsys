@@ -1,6 +1,6 @@
 # HVAC 集总参数行为契约
 
-> 版本：`lumped-water-network/1`。决策见 [ADR-0020](../../docs/adr/0020-python-physics-and-typescript-engineering-graphics.md)。
+> 版本：`lumped-water-network/1`。
 
 ## 工程模型、工况与结果
 

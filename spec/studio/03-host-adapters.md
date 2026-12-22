@@ -1,6 +1,6 @@
 # Tex Studio 宿主适配
 
-专业工作台通过 v1 的 `WorkbenchProps.api(path, body?, signal?)` 使用项目能力。省略请求体表示读取，提供请求体表示执行操作。渲染器将已登记的路径和动词转换为具名操作，桌面主进程可以据此校验调用来源和工作区归属。专业的清单、编辑、任务与视图契约见[工作台契约 v1](01-workbench.md)及 [ADR-0021](../../docs/adr/0021-tex-studio-plugin-based-disciplinary-workbenches.md)。
+专业工作台通过 v1 的 `WorkbenchProps.api(path, body?, signal?)` 使用项目能力。省略请求体表示读取，提供请求体表示执行操作。渲染器将已登记的路径和动词转换为具名操作，桌面主进程可以据此校验调用来源和工作区归属。专业的清单、编辑、任务与视图契约见[工作台契约 v1](01-workbench.md)。
 
 ## 调用清单
 
@@ -63,7 +63,7 @@ flowchart LR
 
 ## 五层金字塔与可能性空间只读 ViewBridge（`view.pyramidTrace`）
 
-为响应 [ADR-0038](../../docs/adr/0038-protocol-decoupling-and-headless-interoperability.md) 的协议解耦边界并在 `Tex Studio` 冻结隔离期间预留无状态跨宿主检视能力（对应 `PB-12`），宿主与外部 Web / Omniverse 检视器统一通过只读通道 `view.pyramidTrace` 消费 `*.pyrtrace.json`、`CrossLayerIdentityIndex`、`*.fields.bin` 与 OpenUSD 多候选组合场景，严禁反向写回源模型或修改任何已冻结的 `studio/` 桌面实现。
+为在 `Tex Studio` 冻结隔离期间预留无状态跨宿主检视能力（对应 `PB-12`），宿主与外部 Web / Omniverse 检视器统一通过只读通道 `view.pyramidTrace` 消费 `*.pyrtrace.json`、`CrossLayerIdentityIndex`、`*.fields.bin` 与 OpenUSD 多候选组合场景，严禁反向写回源模型或修改任何已冻结的 `studio/` 桌面实现。
 
 | 操作名                                     | 方向        | 负载契约                                                              | 只读语义与约束                                                                                                                                           |
 | :----------------------------------------- | :---------- | :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
