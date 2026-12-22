@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 from typing import Any
 
+REPO_ROOT = Path(__file__).resolve().parents[3]
 TOOLS_DIR = Path(__file__).resolve().parent
 if str(TOOLS_DIR) not in sys.path:
   sys.path.insert(0, str(TOOLS_DIR))
@@ -22,8 +23,8 @@ from _pdk_tier_builder import (  # noqa: E402
 from texsys.asset_tiers import inspect_three_tier_module  # noqa: E402
 from texsys.simready_adapter import check_pdk_simready_projection, project_pdk_simready_surface  # noqa: E402
 
-from texsys_aidc_vendor_pdk import MODULES_ROOT as VENDOR_ROOT  # noqa: E402
-from texsys_ocp_pdk import MODULES_ROOT as OCP_ROOT  # noqa: E402
+VENDOR_ROOT = REPO_ROOT / "packages" / "aidc-vendor-pdk" / "src" / "library" / "modules"
+OCP_ROOT = REPO_ROOT / "packages" / "ocp-pdk" / "src" / "library" / "modules"
 
 EXISTING_POWER_SPECS: list[tuple[Path, str, dict[str, Any]]] = [
   # 7 aidc-vendor-pdk modules
@@ -327,7 +328,7 @@ def upgrade_all(*, check: bool = False) -> int:
     if check:
       for path, expected in targets.items():
         if not path.is_file() or path.read_text(encoding="utf-8") != expected:
-          mismatches.append(f"{slug}: {path.relative_to(root_dir)}")
+          mismatches.append(f"{slug}: {path.relative_to(REPO_ROOT)}")
       proj_chk = check_pdk_simready_projection(mod_dir, check_visual=True)
       if proj_chk["status"] != "pass":
         mismatches.extend(f"{slug}: {msg}" for msg in proj_chk["issues"])

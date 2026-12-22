@@ -212,9 +212,8 @@ def test_compliance_profiles_and_pdk_module_governance(tmp_path: Path):
   assert {"OCP-HPRV2-PWR-001", "OCP-MTDIABLO-001", "OCP-MTDIABLO-002"} <= ind_rules
 
   # 2. Standalone HPR V2 PDK module must not self-declare OCP-HPRV2-PWR-001 pass
-  from texsys_ocp_pdk import MODULES_ROOT
-
-  hpr_rep = evaluate_project_ocp_compliance(MODULES_ROOT / "orv3-hpr-v2-power-shelf-72kw")
+  repo = Path(__file__).resolve().parents[3]
+  hpr_rep = evaluate_project_ocp_compliance(repo / "packages/ocp-pdk/src/library/modules/orv3-hpr-v2-power-shelf-72kw")
   assert not any(
     f["rule_id"] == "OCP-HPRV2-PWR-001" and f["status"] == "pass"
     for f in hpr_rep["findings"]
@@ -228,10 +227,31 @@ def test_compliance_profiles_and_pdk_module_governance(tmp_path: Path):
   (uqd_proj / "src" / "ocp-basis.json").write_text(
     json.dumps({
       "schema_version": 1,
-      "pdk": {"coupler": str(MODULES_ROOT / "ocp-uqd04-v2-coupler")},
+      "pdk": {"coupler": "packages/ocp-pdk/src/library/modules/ocp-uqd04-v2-coupler"},
     }),
     encoding="utf-8",
   )
   uqd_rep = evaluate_project_ocp_compliance(uqd_proj)
   assert uqd_rep["status"] == "indeterminate"
   assert any(f["rule_id"] == "OCP-LC-HYD-002" and f["status"] == "indeterminate" for f in uqd_rep["findings"])
+
+  # 4. 6-domain example project passes and evaluates linked PDK modules + all declared profile rules
+  six_rep = evaluate_project_ocp_compliance(repo / "examples/aidc-6domain-signoff")
+  assert six_rep["status"] == "pass", six_rep
+  assert {
+    "nvidia-vera-rubin-nvl72-rack",
+    "orv3-hpr-v2-power-shelf-72kw",
+    "ocp-mt-diablo-power-rack-800vdc",
+  } <= set(six_rep["evaluated_modules"])
+  covered = {f["rule_id"] for f in six_rep["findings"] if f["status"] == "pass"}
+  assert {
+    "OCP-HPRV2-PWR-001",
+    "OCP-MTDIABLO-001",
+    "OCP-MTDIABLO-002",
+    "OCP-NV-EDPP-001",
+    "OCP-LC-COUPLER-001",
+    "OCP-LC-CHEM-001",
+    "OCP-LC-FLUSH-001",
+    "OCP-LC-TWOPHASE-001",
+    "OCP-DCF-004",
+  } <= covered

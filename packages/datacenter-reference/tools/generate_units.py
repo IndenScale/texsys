@@ -1,7 +1,7 @@
 """Authoring aid: generate container-unit and construction composite modules.
 
 Run from the repository root:
-  uv run tools/generate_units.py
+  uv run --locked python packages/datacenter-reference/tools/generate_units.py
 
 Outputs are committed source; re-run after editing the unit definitions.
 """

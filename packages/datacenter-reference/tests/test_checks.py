@@ -15,11 +15,13 @@ from texsys.targets import BuildContext
 from texsys_datacenter_reference import package
 from texsys_datacenter_reference.checks import evaluate_design_checks
 
-EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "datacenter-reference-design"
+EXAMPLE = Path(__file__).resolve().parents[3] / "examples" / "datacenter-reference-design"
 
 
 @pytest.fixture(scope="module")
 def example_source():
+  if not (EXAMPLE / "src" / "system.sdl.json").is_file():
+    pytest.skip("reference design example not present")
   return EXAMPLE / "src"
 
 

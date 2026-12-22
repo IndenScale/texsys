@@ -14,7 +14,8 @@ from pxr import Gf, Sdf, Usd, UsdGeom
 from texsys.asset_tiers import inspect_three_tier_module
 from texsys.simready_adapter import check_pdk_simready_projection, project_pdk_simready_surface
 
-from texsys_hvac_equipment import MODULES_ROOT
+REPO_ROOT = Path(__file__).resolve().parents[3]
+MODULES_ROOT = REPO_ROOT / "packages" / "hvac-equipment" / "src" / "library" / "modules"
 
 
 def _pascal_case(slug: str) -> str:
@@ -803,7 +804,7 @@ def generate_all(*, check: bool = False) -> int:
     if check:
       for target, content in ssot_files.items():
         if not target.is_file() or target.read_text(encoding="utf-8") != content:
-          mismatches.append(str(target.relative_to(MODULES_ROOT)))
+          mismatches.append(str(target.relative_to(REPO_ROOT)))
       proj_chk = check_pdk_simready_projection(mod_dir, check_visual=True)
       if proj_chk["status"] != "pass":
         mismatches.extend(f"{slug}: {issue}" for issue in proj_chk["issues"])
