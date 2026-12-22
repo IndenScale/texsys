@@ -39,3 +39,9 @@
   - `uv run --locked texsys power check examples/aidc-power-substation`：执行全链路电力域校核。
   - `uv run --locked texsys power build examples/aidc-power-substation --output build/power`：生成 `power.report.json`、`power.bom.json`、`power.ifc`（`IFC4X3` + EXPRESS 校验）、`power.simready.usda` 与 `em-thermal-handoff.json`。
 - **MCP**：`texsys_power_evaluate`（支持仅评估或设置 `write_artifacts=true` 构建交付物）。
+
+## 三相辐射线路投影
+
+锁定 electrical 包的项目可选择 `electrical:radial-schedule`，从 `src/system.sdl.json` 生成回路表、电缆表、材料量、各节点唯一路径与复算记录。目标完成代表投影有结果，`assessment` 单独记录越限、未知量或初筛状态。参数表由 `texsys_electrical.radial` 的 CIRCUIT_UNITS 与 LINE_UNITS 定义。每网由一柜、一出线保护器、一条首段和树状受电点组成。每段有网内唯一编号、两端、载流量、折减系数、截面、长度、电抗和管径。网内节点标签保留原编号，跨网不得用同一负荷实例。缺失的非必要计算量可用 unknown，误填角色、单位、重复受电端或未归网的线路阻断投影。
+
+该模型限于 20°C、四芯铜线、RV-K、穿管埋地、固定设计功率与平衡三相额定电压近似。汇总下游有功，再沿树累计各段压降。按截面和型号统计电缆延米。短路等值及热稳定时间使用报告中给定的假设，缺项不签核。模型摘要和计算依据共同构成输入摘要。案例、误差和证据范围见[梅诺卡 ME-1](../../examples/menorca-me1/README.md)。

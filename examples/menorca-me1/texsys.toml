@@ -9,3 +9,8 @@ build = "build"
 [dependencies.electrical]
 path = "../../packages/electrical"
 version = "0.1.0"
+[build]
+default_targets = ["schedule"]
+[build.targets.schedule]
+using = "electrical:radial-schedule"
+output = "build/radial.json"
