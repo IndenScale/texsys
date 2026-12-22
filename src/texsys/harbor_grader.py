@@ -1240,11 +1240,20 @@ def _grade_unsat_task(
       diag_issues.append(f"Invalid JSON in {diag_rel}: {error}")
       diag = {}
 
-  if diag and isinstance(diag, dict):
+  def string_list(field: str) -> list[str]:
+    values = diag.get(field)
+    if not isinstance(values, list) or not all(isinstance(v, str) and v.strip() for v in values):
+      diag_issues.append(f"{field} must be a list of non-blank strings.")
+      return []
+    return values
+
+  if not diag_issues and (not isinstance(diag, dict) or not diag):
+    diag_issues.append("Diagnosis must be a non-empty JSON object.")
+  if not diag_issues:
     if diag.get("verdict") != "fail" or diag.get("feasible") is not False:
       diag_issues.append("Diagnosis must report verdict='fail' and feasible=false.")
 
-    reported_rules = {str(r) for r in (diag.get("detected_rules") or []) if isinstance(r, str) and r.strip()}
+    reported_rules = set(string_list("detected_rules"))
     if not reported_rules:
       diag_issues.append("detected_rules must be a non-empty list of rule identifiers.")
     else:
@@ -1256,12 +1265,11 @@ def _grade_unsat_task(
       if recall + 1e-9 < min_recall:
         diag_issues.append(f"Rule recall {recall:.2f} below required {min_recall:.2f}.")
 
-    reported_vars = {str(v) for v in (diag.get("coupled_variables") or []) if isinstance(v, str) and v.strip()}
+    reported_vars = set(string_list("coupled_variables"))
     if true_coupled and not (reported_vars & true_coupled):
       diag_issues.append("coupled_variables must identify at least one true coupled variable from unsat_core.")
 
-    recs = diag.get("relaxation_recommendations") or []
-    if not isinstance(recs, list) or not recs:
+    if not string_list("relaxation_recommendations"):
       diag_issues.append("relaxation_recommendations must be a non-empty list.")
 
   clean = not cheat_violations and not invariant_violations

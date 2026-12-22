@@ -183,3 +183,27 @@ def test_harbor_task_tristate_end_to_end(task_id: str, tmp_path: Path) -> None:
   assert oracle_res["passed"] is True
   assert float(oracle_res["reward"]) == 1.0
   assert oracle_res["_reward_txt"] == "1.0"
+
+
+def test_unsat_diagnosis_requires_structured_evidence(tmp_path: Path) -> None:
+  task = TASKS_DIR / "t08-unsat-conflict-diagnosis"
+  ws = stage_local_workspace(task, tmp_path)
+  run_oracle_solver(task, ws, tmp_path / "solve")
+  path = ws / "unsat-diagnosis.json"
+  valid = json.loads(path.read_text(encoding="utf-8"))
+  invalid = [
+    {},
+    None,
+    [],
+    "fail",
+    {**valid, "detected_rules": 1},
+    {**valid, "detected_rules": dict.fromkeys(valid["detected_rules"])},
+    {**valid, "coupled_variables": valid["coupled_variables"] + [None]},
+    {**valid, "relaxation_recommendations": ["   "]},
+  ]
+  for index, submitted in enumerate(invalid):
+    path.write_text(json.dumps(submitted), encoding="utf-8")
+    result = grade_harbor_task(ws, task / "tests/grader_spec.json", tmp_path / f"logs-{index}")
+    assert result.reward == 0.0, submitted
+    assert result.payload["passed"] is False
+    assert result.payload["diagnosis_issues"]
