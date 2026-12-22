@@ -360,7 +360,7 @@ def solve_electrical_network(
     base_v = float(bus_meta[b_id]["base_kv"]) * 1000.0
     is_dc = str(bus_meta[b_id].get("kind", "ac-3ph")).lower() == "dc"
     v_ln = base_v * float(src.get("v_pu", 1.0)) * (1.0 if is_dc else (1.0 / math.sqrt(3.0)))
-    r_th = max(1e-6, float(src.get("r_thevenin_ohm", 0.002)))
+    r_th = max(1e-7 if is_dc else 1e-6, float(src.get("r_thevenin_ohm", 0.002)))
     x_th = 0.0 if is_dc else float(src.get("x_thevenin_ohm", 0.015))
     y_th = 1.0 / complex(r_th, x_th)
     Y_bus[idx, idx] += y_th
@@ -375,7 +375,12 @@ def solve_electrical_network(
   # Fixed-point constant-power + step-load current injection iteration
   V_node = Z_bus @ I_src
   converged = False
-  for _ in range(25):
+  # Weak DC networks can approach the high-voltage branch slowly.
+  # Retain the AC iteration contract and never iterate past voltage collapse.
+  dc_only = all(meta.get("kind") == "dc" for meta in bus_meta.values())
+  for _ in range(256 if dc_only else 25):
+    if dc_only and (not np.isfinite(V_node).all() or np.min(V_node.real) < 1.0):
+      break
     I_load = np.zeros(n_b, dtype=complex)
     for ld in loads:
       b_id = str(ld["bus_id"])

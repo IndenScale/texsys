@@ -65,3 +65,39 @@ def test_missing_or_unexpected_evidence():
   network["branches"][0]["waive"] = True
   with pytest.raises(ValueError):
     dc_contingency_study(network)
+
+
+def test_passive_tees_open_tie_and_isolated_stub():
+  net = grid()
+  net["junctions"] = ["J", "stub"]
+  a, b = net["branches"]
+  net["branches"] = [
+    dict(a, to_bus="J", r_ohm=0.005),
+    dict(a, id="JC", from_bus="J", r_ohm=0.005),
+    b,
+    dict(b, id="tail", to_bus="stub"),
+    dict(b, id="reserve", open=True),
+  ]
+  cases = dc_contingency_study(net)["cases"]
+  assert len(cases) == 7
+  assert cases[0]["voltage_v"]["C"] == pytest.approx(dc_contingency_study(grid())["cases"][0]["voltage_v"]["C"])
+  assert cases[0]["current_a"]["A"] == pytest.approx(cases[0]["current_a"]["JC"])
+  assert "reserve" not in cases[0]["current_a"]
+  assert next(c for c in cases if c["removed"] == "tail")["deenergized_junctions"] == ["stub"]
+  assert all(c["status"] == "pass" for c in cases)
+
+
+@pytest.mark.parametrize("junctions", [["C"], ["A"], ["J", "J"], [""], "J"])
+def test_invalid_passive_inventory(junctions):
+  with pytest.raises(ValueError):
+    dc_contingency_study(dict(grid(), junctions=junctions))
+
+
+def test_weak_network_finds_positive_high_voltage_solution():
+  net = grid()
+  net["loads_kw"]["C"] = 13000
+  case = dc_contingency_study(net)["cases"][1]
+  expected = (800 + math.sqrt(800**2 - 4 * 0.012 * 13e6)) / 2
+  assert case["voltage_v"]["C"] == pytest.approx(expected, abs=1e-5)
+  assert case["status"] == "fail"
+  assert case["max_kcl_residual_a"] < 1e-4

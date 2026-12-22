@@ -195,3 +195,5 @@ uv run --locked texsys package test domain-rc -p examples/domain-rc
 命名构建目标使用 `using = "domain-rc:dc-contingencies"` 和 `scope = { network = "src/network.json" }`。在项目目录执行 `uv run --locked texsys build -p <项目路径> --target <目标名>`。输入示例见[双路算例](tests/test_dc_contingency.py)。输入给出共同标称电压、负载端最低电压、等电位电源的内阻、恒功率负载、各支路总回路电阻和载流量。支路双向可通，失去电源时隔离整个电源节点及其相邻支路。逐个工况独立评估，不叠加两项故障。
 
 结果保留未舍入电压、电流、过载、欠压、失供节点和最大基尔霍夫电流残差。潮流未收敛或电流残差超过 0.0001 A 时保留未决项。额定上限比较容差为载流量比例 1e-9 和电压 1e-7 V。仅适用于给定负载和阻性直流稳态模型，不涵盖切换暂态、保护配合、敷设共因失效或现场验收。
+
+可选的 `junctions` 为无负荷节点名数组，独立于电源与负荷。并联支路使用不同 ID。支路可带布尔值 `open`，已断开支路不参加潮流及新增断线枚举。孤立无负荷段退出矩阵，失电的无负荷节点列于 `deenergized_junctions`。纯直流定点迭代上限为 256 步，低压崩溃、非有限解或最终残差不满足要求仍属未决。
