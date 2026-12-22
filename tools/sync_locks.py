@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -11,9 +12,7 @@ import shutil
 import sys
 import tempfile
 
-import tomlkit
-
-from texsys.dependencies import LOCK_NAME, lock_project
+from texsys.dependencies import LOCK_NAME, _dependency_specs, _lock_text, _read_manifest, lock_project
 from texsys.project import ProjectError
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -74,26 +73,27 @@ def _compute_harbor_digests(task_dir: Path) -> tuple[str, dict[str, str]]:
           encoding="utf-8",
         )
     locked = lock_project(ws_tmp)
-    parsed = tomlkit.parse(locked.text)
-    return str(parsed.get("manifest_digest", "")), {pkg.name: pkg.digest for pkg in locked.packages}
+    # Resolve contents locally, but serialize paths relative to the Harbor container.
+    root = Path("/workspace")
+    specs = _dependency_specs(_read_manifest(ws_src), root)
+    packages = tuple(
+      replace(pkg, root=Path("/opt/texsys/packages") / pkg.root.relative_to(local_pkgs))
+      for pkg in locked.packages
+    )
+    return _lock_text(specs, packages, root), {pkg.name: pkg.digest for pkg in packages}
 
 
 def _process_harbor_task(task_dir: Path, *, write: bool) -> tuple[Path, str | None]:
   try:
-    manifest_digest, digests = _compute_harbor_digests(task_dir)
+    lock_text, digests = _compute_harbor_digests(task_dir)
     lock_path = task_dir / "environment" / "workspace" / LOCK_NAME
     spec_path = task_dir / "tests" / "grader_spec.json"
 
-    lock_doc = tomlkit.parse(lock_path.read_text(encoding="utf-8"))
     spec_doc = json.loads(spec_path.read_text(encoding="utf-8"))
 
     if not write:
-      if str(lock_doc.get("manifest_digest", "")) != manifest_digest:
-        return task_dir, "Harbor texsys.lock manifest_digest is out of date."
-      for entry in lock_doc.get("packages", []):
-        name = str(entry.get("name", ""))
-        if name in digests and str(entry.get("digest", "")) != digests[name]:
-          return task_dir, f"Harbor texsys.lock digest mismatch for {name}."
+      if lock_path.read_text(encoding="utf-8") != lock_text:
+        return task_dir, "Harbor texsys.lock is out of date."
       expected_locked = (spec_doc.get("expected_manifest") or {}).get("locked_packages") or {}
       for name, expected in expected_locked.items():
         if name in digests and expected != "*" and expected != digests[name]:
@@ -103,12 +103,7 @@ def _process_harbor_task(task_dir: Path, *, write: bool) -> tuple[Path, str | No
         return task_dir, "Harbor grader_spec.json initial_file_hashes['texsys.lock'] is out of date."
       return task_dir, None
 
-    lock_doc["manifest_digest"] = manifest_digest
-    for entry in lock_doc.get("packages", []):
-      name = str(entry.get("name", ""))
-      if name in digests:
-        entry["digest"] = digests[name]
-    lock_path.write_text(tomlkit.dumps(lock_doc), encoding="utf-8")
+    lock_path.write_text(lock_text, encoding="utf-8")
 
     expected_manifest = spec_doc.setdefault("expected_manifest", {})
     expected_locked = expected_manifest.setdefault("locked_packages", {})

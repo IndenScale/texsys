@@ -77,6 +77,9 @@ jobs:
       - name: Synchronize locked Python environment
         run: uv sync --locked
 
+      - name: Install pinned diagram backend
+        run: uv run --locked tools/sync_node_tools.py
+
       - name: Run unit, package, and contract tests
         run: uv run --locked pytest -n auto --dist=worksteal -m "not e2e and not harbor and not visual and not studio"
 
@@ -97,6 +100,9 @@ jobs:
 
       - name: Synchronize locked Python environment
         run: uv sync --locked
+
+      - name: Install pinned diagram backend
+        run: uv run --locked tools/sync_node_tools.py
 
       - name: Verify public examples
         run: |
