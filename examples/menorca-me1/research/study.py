@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import argparse
-from collections import Counter, defaultdict
+from collections import Counter
 import csv
 import hashlib
 import json
@@ -16,6 +16,8 @@ from texsys.packages import project_packages
 from texsys.sdl_text import json_to_sdl_text, parse_sdl_text
 
 from extract import SOURCES
+from variants import variants
+from views import drawing_rows, round_trip
 from probe import HERE, probe, rows
 
 PROJECT = HERE.parent
@@ -65,20 +67,8 @@ def compare(expected, actual, keys):
   }
 
 
-def drawing_spans():
-  drawn = defaultdict(list)
-  for path in rows("drawings"):
-    start = path["origin"]
-    for n, item in enumerate(path["destinations_and_metres"].split(), int(path["first_line"])):
-      end, m = item.split(":")
-      drawn[path["net"]].append((start, end, float(m), str(n)))
-      start = end
-  return drawn
-
-
-def confront(result):
-  drawn = drawing_spans()
-  schedule = {s["net"]: s for s in rows("schedules")}
+def confront(result, schedule_rows, drawn):
+  schedule = {s["net"]: s for s in schedule_rows}
   panels = {c["net"]: c for c in result["circuits"]}
   if panels.keys() != schedule.keys() or panels.keys() != drawn.keys():
     raise ValueError("Unmatched circuit identities")
@@ -94,6 +84,8 @@ def confront(result):
     comparisons = {
       "panel_w": [round(total["design_w"] / float(s["multiplier"]), 4), int(s["panel_w"])],
       "breaker_a": [c["breaker_a"], int(s["breaker_a"])],
+      "drawing_breaking_ka": [c["breaking_ka"], int(s["drawing_breaking_ka"])],
+      "drawing_mm2": [sorted({b["mm2"] for b in group}), [int(s["drawing_mm2"])]],
       "breaking_ka": [c["breaking_ka"], int(s["breaking_ka"])],
       "rcd_a": [c["rcd_a"], int(s["rcd_a"])],
       "rcd_ma": [c["rcd_ma"], int(s["rcd_ma"])],
@@ -101,7 +93,16 @@ def confront(result):
       "tube_mm": [sorted({b["tube_mm"] for b in group}), [int(s["tube_mm"])]],
       "bill_lamps": [total["lamps"], int(s["bill_units"])],
       "bill_m": [total["metres"], int(s["bill_m"])],
-      "cable_type": [sorted({b["cable"] for b in group}), ["RZ1"]],
+      "cable_type": [sorted({b["cable"] for b in group}), [s["bill_cable"]]],
+      "bill_section": [sorted({b["mm2"] for b in group}), [s["bill_mm2"]]],
+      "bill_cores": [sorted({b["cores"] for b in group}), [s["bill_cores"]]],
+      "bill_rating": [s["nominal_w"], s["bill_w"]],
+      "drawing_last_line": [max(int(x[3]) for x in drawn[k]), s["drawing_limit"]],
+      "drawing_cores": [sorted({b["cores"] for b in group}), [s["drawing_cores"]]],
+      "drawing_curves": [c["curves"] or None, s["drawing_curves"] or None],
+      "panel_curves": [c["curves"] or None, s["panel_curves"]],
+      "drawing_a": [c["breaker_a"], s["drawing_a"]],
+      **{"drawing_" + attr: [c[attr], s["drawing_" + attr]] for attr in ("u_ll", "u_ln", "pf")},
       "unit_load_w": [
         sorted({b["load_w"] for b in group if b["load_w"]}),
         [round(float(s["nominal_w"]) * float(s["multiplier"]), 4)],
@@ -116,8 +117,8 @@ def confront(result):
         "only_annex": list((actual - other).elements()),
         "duplicate_drawing_lines": duplicates,
         "pairs": comparisons,
-        "mismatch": [f for f, (x, y) in comparisons.items() if x is not None and x != y],
-        "missing": [f for f, (x, _) in comparisons.items() if x is None],
+        "mismatch": [f for f, (x, y) in comparisons.items() if x is not None and y is not None and x != y],
+        "missing": [f for f, (x, y) in comparisons.items() if x is None or y is None],
       }
     )
   return checks
@@ -201,12 +202,21 @@ def study(doc):
   totals = {c["net"]: float(c["source_w"]) for c in rows("circuits")}
   residual = max(abs(r["design_w"] - totals[r["net"]]) for r in result["summary"])
   calibrated = project_radial(restored, basis=calibration())
-  checks = confront(result)
+  record, (panels, drawing, drawn) = round_trip()
+  comparisons["drawing"] = compare(drawing_rows(), drawing, ["net", "start", "end"])
+  comparisons["schedules"] = compare(rows("schedules"), panels, ["net"])
+  checks = confront(result, panels, drawn)
   issues = Counter(k for c in checks for k in c["mismatch"])
   unresolved = Counter(k for c in checks for k in c["missing"])
   receipt = {
     "schema_version": 1,
     "model_digest": canonical_digest(doc),
+    "input_digest": result["input_digest"],
+    "tool_sha256": {
+      p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in [*sorted(HERE.glob("*.py")), PROJECT / "texsys.lock"]
+    },
+    "variants": variants(restored, result, panels, drawing),
+    "record_digest": canonical_digest(record),
     "sources": {
       name: {"url": f"https://www.cime.es/documents/documents/{num}docpub.pdf", "sha256": digest}
       for name, (num, digest) in SOURCES.items()
@@ -233,6 +243,7 @@ def study(doc):
     if (
       issues
       or unresolved
+      or residual > 1e-6
       or provenance
       or result["assessment"] != "screened"
       or any(v["differences"] for v in comparisons.values())
@@ -240,7 +251,12 @@ def study(doc):
     )
     else "review",
   }
-  return receipt, result | {"calibrated": calibrated["results"]}
+  return receipt, result | {
+    "calibrated": calibrated["results"],
+    "record": record,
+    "drawing": drawing,
+    "schedules": panels,
+  }
 
 
 def main():
@@ -258,7 +274,8 @@ def main():
   report, result = study(doc)
   OUT.mkdir(exist_ok=True)
   (OUT / "evidence.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-  for key in ("spans", "circuits", "results", "bom", "summary", "calibrated"):
+  (OUT / "drawing.sdl.json").write_text(json.dumps(result["record"], ensure_ascii=False, indent=2) + "\n")
+  for key in ("spans", "circuits", "results", "bom", "summary", "calibrated", "drawing", "schedules"):
     with (OUT / f"{key}.csv").open("w", newline="", encoding="utf-8") as fh:
       writer = csv.DictWriter(fh, fieldnames=result[key][0], lineterminator="\n")
       writer.writeheader()
