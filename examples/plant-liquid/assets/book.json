@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "project": "液冷接口对照",
+  "stage": "端口投影  ·  工程研究",
+  "date": "2026-12-27",
+  "revision": "D01",
+  "notes": [
+    "仅选取设备模块的流体接口，电力和气流另行表达。",
+    "FWS 设施水与 TCS 技术冷却水通过换热面隔离。",
+    "回路数量为示例，未经热工或水力校核。"
+  ],
+  "sources": {
+    "MODULE": "设备库原型的湿侧端口定义，仅说明接口用途"
+  },
+  "objects": {
+    "RK1": {
+      "kind": "liquid-rack",
+      "name": "双回路机柜",
+      "basis": "MODULE"
+    },
+    "FS1A": {
+      "kind": "fws",
+      "name": "设施水接口",
+      "basis": "?"
+    },
+    "CDU1A": {
+      "kind": "cdu",
+      "name": "液冷分配单元",
+      "basis": "MODULE"
+    },
+    "FS1B": {
+      "kind": "fws",
+      "name": "设施水接口",
+      "basis": "?"
+    },
+    "CDU1B": {
+      "kind": "cdu",
+      "name": "液冷分配单元",
+      "basis": "MODULE"
+    },
+    "RK2": {
+      "kind": "liquid-rack",
+      "name": "双回路机柜",
+      "basis": "MODULE"
+    },
+    "FS2A": {
+      "kind": "fws",
+      "name": "设施水接口",
+      "basis": "?"
+    },
+    "CDU2A": {
+      "kind": "cdu",
+      "name": "液冷分配单元",
+      "basis": "MODULE"
+    },
+    "FS2B": {
+      "kind": "fws",
+      "name": "设施水接口",
+      "basis": "?"
+    },
+    "CDU2B": {
+      "kind": "cdu",
+      "name": "液冷分配单元",
+      "basis": "MODULE"
+    }
+  },
+  "sheets": [
+    {
+      "id": "LC-01",
+      "title": "设施水与技术冷却水双回路",
+      "profile": "LIQUID",
+      "project": {
+        "medium": "liquid"
+      },
+      "caption": "A、B 回路按机柜独立端口配对，箭头为流体方向。分配单元仅示换热隔离，内部元件不参与求解。",
+      "interface_notes": [
+        "FWS  设施供回水，止于换热面。",
+        "TCS  技术供回液，终接机柜端口。",
+        "S 表示供，R 表示回。A、B 为独立通道。"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "components": {
+    "Boundary": {
+      "ports": {
+        "return": {
+          "direction": "in",
+          "kind": "fws",
+          "max_connections": 1
+        },
+        "supply": {
+          "direction": "out",
+          "kind": "fws",
+          "max_connections": 1
+        }
+      }
+    },
+    "CoolantDistributionUnit": {
+      "ports": {
+        "facility_in": {
+          "direction": "in",
+          "kind": "fws",
+          "max_connections": 1
+        },
+        "facility_out": {
+          "direction": "out",
+          "kind": "fws",
+          "max_connections": 1
+        },
+        "tcs_return": {
+          "direction": "in",
+          "kind": "tcs",
+          "max_connections": 1
+        },
+        "tcs_supply": {
+          "direction": "out",
+          "kind": "tcs",
+          "max_connections": 1
+        }
+      }
+    },
+    "LiquidCooledRack": {
+      "ports": {
+        "tcs_in_a": {
+          "direction": "in",
+          "kind": "tcs",
+          "max_connections": 1
+        },
+        "tcs_in_b": {
+          "direction": "in",
+          "kind": "tcs",
+          "max_connections": 1
+        },
+        "tcs_out_a": {
+          "direction": "out",
+          "kind": "tcs",
+          "max_connections": 1
+        },
+        "tcs_out_b": {
+          "direction": "out",
+          "kind": "tcs",
+          "max_connections": 1
+        }
+      }
+    },
+    "LiquidPlant": {
+      "connections": [
+        {
+          "from": "FS1A.supply",
+          "id": "E1",
+          "to": "CDU1A.facility_in"
+        },
+        {
+          "from": "CDU1A.facility_out",
+          "id": "E2",
+          "to": "FS1A.return"
+        },
+        {
+          "from": "CDU1A.tcs_supply",
+          "id": "E3",
+          "to": "RK1.tcs_in_a"
+        },
+        {
+          "from": "RK1.tcs_out_a",
+          "id": "E4",
+          "to": "CDU1A.tcs_return"
+        },
+        {
+          "from": "FS1B.supply",
+          "id": "E5",
+          "to": "CDU1B.facility_in"
+        },
+        {
+          "from": "CDU1B.facility_out",
+          "id": "E6",
+          "to": "FS1B.return"
+        },
+        {
+          "from": "CDU1B.tcs_supply",
+          "id": "E7",
+          "to": "RK1.tcs_in_b"
+        },
+        {
+          "from": "RK1.tcs_out_b",
+          "id": "E8",
+          "to": "CDU1B.tcs_return"
+        },
+        {
+          "from": "FS2A.supply",
+          "id": "E9",
+          "to": "CDU2A.facility_in"
+        },
+        {
+          "from": "CDU2A.facility_out",
+          "id": "E10",
+          "to": "FS2A.return"
+        },
+        {
+          "from": "CDU2A.tcs_supply",
+          "id": "E11",
+          "to": "RK2.tcs_in_a"
+        },
+        {
+          "from": "RK2.tcs_out_a",
+          "id": "E12",
+          "to": "CDU2A.tcs_return"
+        },
+        {
+          "from": "FS2B.supply",
+          "id": "E13",
+          "to": "CDU2B.facility_in"
+        },
+        {
+          "from": "CDU2B.facility_out",
+          "id": "E14",
+          "to": "FS2B.return"
+        },
+        {
+          "from": "CDU2B.tcs_supply",
+          "id": "E15",
+          "to": "RK2.tcs_in_b"
+        },
+        {
+          "from": "RK2.tcs_out_b",
+          "id": "E16",
+          "to": "CDU2B.tcs_return"
+        }
+      ],
+      "instances": {
+        "CDU1A": {
+          "component": "CoolantDistributionUnit"
+        },
+        "CDU1B": {
+          "component": "CoolantDistributionUnit"
+        },
+        "CDU2A": {
+          "component": "CoolantDistributionUnit"
+        },
+        "CDU2B": {
+          "component": "CoolantDistributionUnit"
+        },
+        "FS1A": {
+          "component": "Boundary"
+        },
+        "FS1B": {
+          "component": "Boundary"
+        },
+        "FS2A": {
+          "component": "Boundary"
+        },
+        "FS2B": {
+          "component": "Boundary"
+        },
+        "RK1": {
+          "component": "LiquidCooledRack"
+        },
+        "RK2": {
+          "component": "LiquidCooledRack"
+        }
+      }
+    }
+  },
+  "root": "LiquidPlant",
+  "schema_version": 2
+}

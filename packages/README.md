@@ -1,13 +1,14 @@
 # texsys 领域包与工作台扩展
 
-本目录是 uv 工作区，包含 **19 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境。
+本目录是 uv 工作区，包含 **20 个工程设计／能力包**与 **2 个 Tex Studio 界面插件**。所有工程设计包均提供 `texsys.toml`，供消费项目通过 `texsys lock` 与 `texsys sync` 锁定精确源码摘要与依赖闭包；项目执行只消费声明的锁定依赖，不回退到宿主已安装环境。
 
-## 工程设计与能力包（19 个）
+## 工程设计与能力包（20 个）
 
 | 目录                                                    | Python 分发包                 | 设计包                 | 类型         | 主要职责                                                                                                            |
 | ------------------------------------------------------- | ----------------------------- | ---------------------- | ------------ | ------------------------------------------------------------------------------------------------------------------- |
 | `bom/`                                                  | `texsys-bom`                  | `bom`                  | `capability` | 通用 BOM 投影、外部快照、映射、比较与检查                                                                           |
 | [diagram/](diagram/README.md)                           | `texsys-diagram`              | `diagram`              | `capability` | 通用系统图投影契约、锁定 ELK 布局后端校验与 `sheet:compose` 工程图页编译                                            |
+| [plant-drafting/](plant-drafting/README.md)             | `texsys-plant-drafting`       | `plant-drafting`       | `capability` | 按设备、回路与端口排布多专业原理图，输出矢量图、带属性 CAD 块和专项预审记录                                         |
 | `spatial/`                                              | `texsys-spatial`              | `spatial`              | `capability` | 通用正交轴网、命名水平基准面与轴交点定位                                                                            |
 | `architecture/`                                         | `texsys-architecture`         | `architecture`         | `component`  | 房间空间、墙、门洞、竖井和折返楼梯模块                                                                              |
 | `structure/`                                            | `texsys-structure`            | `structure`            | `component`  | 钢框架、组合楼盖、独立基础、钢筋混凝土与 10 类三层化 Shell 构件、OCCT 真 B-rep/STEP 与抗震 NVH L3 FEM               |

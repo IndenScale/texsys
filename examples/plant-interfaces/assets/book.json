@@ -1,0 +1,482 @@
+{
+  "schema": 1,
+  "project": "公用工程专项试排",
+  "date": "2026-12-27",
+  "revision": "D01",
+  "stage": "接口示例   ·   未审签",
+  "sources": {},
+  "objects": {
+    "W-A": {
+      "kind": "header",
+      "name": "来水总管",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-B": {
+      "kind": "header",
+      "name": "分配总管",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-101": {
+      "kind": "gate",
+      "name": "隔离阀",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-102": {
+      "kind": "strainer",
+      "name": "入口过滤",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-103": {
+      "kind": "inline-pump",
+      "name": "增压泵",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-104": {
+      "kind": "check",
+      "name": "出口止回",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-105": {
+      "kind": "butterfly",
+      "name": "出口隔离",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-201": {
+      "kind": "gate",
+      "name": "隔离阀",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-202": {
+      "kind": "strainer",
+      "name": "入口过滤",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-203": {
+      "kind": "inline-pump",
+      "name": "增压泵",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-204": {
+      "kind": "check",
+      "name": "出口止回",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-205": {
+      "kind": "butterfly",
+      "name": "出口隔离",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-301": {
+      "kind": "gate",
+      "name": "隔离阀",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-302": {
+      "kind": "strainer",
+      "name": "入口过滤",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-303": {
+      "kind": "inline-pump",
+      "name": "增压泵",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-304": {
+      "kind": "check",
+      "name": "出口止回",
+      "basis": "?",
+      "detail": ""
+    },
+    "W-305": {
+      "kind": "butterfly",
+      "name": "出口隔离",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-A": {
+      "kind": "header",
+      "name": "环管始端",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-B": {
+      "kind": "header",
+      "name": "环管末端",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-101": {
+      "kind": "gate",
+      "name": "分段阀",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-102": {
+      "kind": "hydrant",
+      "name": "消火栓接口",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-103": {
+      "kind": "butterfly",
+      "name": "分段隔离",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-201": {
+      "kind": "gate",
+      "name": "分段阀",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-202": {
+      "kind": "hydrant",
+      "name": "消火栓接口",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-203": {
+      "kind": "butterfly",
+      "name": "分段隔离",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-301": {
+      "kind": "gate",
+      "name": "分段阀",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-302": {
+      "kind": "hydrant",
+      "name": "消火栓接口",
+      "basis": "?",
+      "detail": ""
+    },
+    "F-303": {
+      "kind": "butterfly",
+      "name": "分段隔离",
+      "basis": "?",
+      "detail": ""
+    },
+    "TT-01": {
+      "kind": "TT",
+      "name": "试验温度",
+      "basis": "?",
+      "detail": "温度输入"
+    },
+    "FB-01": {
+      "kind": "feedback",
+      "name": "运行状态",
+      "basis": "?",
+      "detail": "反馈输入"
+    },
+    "LC-01": {
+      "kind": "plc",
+      "name": "试验控制器",
+      "basis": "?",
+      "detail": "逻辑待核"
+    },
+    "D-01": {
+      "kind": "drive",
+      "name": "调速执行",
+      "basis": "?",
+      "detail": "速度指令"
+    },
+    "AL-01": {
+      "kind": "alarm",
+      "name": "状态提示",
+      "basis": "?",
+      "detail": "信号输出"
+    },
+    "U-A": {
+      "kind": "grid",
+      "name": "电源 A",
+      "basis": "?"
+    },
+    "G-B": {
+      "kind": "gen",
+      "name": "电源 B",
+      "basis": "?"
+    },
+    "IQ-A": {
+      "kind": "breaker",
+      "name": "进线开关",
+      "basis": "?"
+    },
+    "IQ-B": {
+      "kind": "breaker",
+      "name": "进线开关",
+      "basis": "?"
+    },
+    "AT-01": {
+      "kind": "ats",
+      "name": "电源转换",
+      "basis": "?"
+    },
+    "BUS": {
+      "kind": "bus",
+      "name": "演示低压母线",
+      "basis": "?",
+      "detail": "两路输入   /   单段母线   /   运行方式待核"
+    },
+    "Q1": {
+      "kind": "breaker",
+      "name": "出线断路器",
+      "basis": "?"
+    },
+    "Q2": {
+      "kind": "breaker",
+      "name": "出线断路器",
+      "basis": "?"
+    },
+    "L1": {
+      "kind": "load",
+      "name": "负载一",
+      "basis": "?"
+    },
+    "L2": {
+      "kind": "load",
+      "name": "负载二",
+      "basis": "?"
+    }
+  },
+  "sheets": [
+    {
+      "id": "W-01",
+      "title": "增压给水支路与隔离边界",
+      "profile": "WATER",
+      "refs": ["L-01"],
+      "caption": "仅示支路和隔离位置，未校核增压、防回流等级、流量和水头。",
+      "headers": ["W-A", "W-B"],
+      "links": [
+        ["W-A", "W-101", "W"],
+        ["W-101", "W-102", "W"],
+        ["W-102", "W-103", "W"],
+        ["W-103", "W-104", "W"],
+        ["W-104", "W-105", "W"],
+        ["W-105", "W-B", "W"],
+        ["W-A", "W-201", "W"],
+        ["W-201", "W-202", "W"],
+        ["W-202", "W-203", "W"],
+        ["W-203", "W-204", "W"],
+        ["W-204", "W-205", "W"],
+        ["W-205", "W-B", "W"],
+        ["W-A", "W-301", "W"],
+        ["W-301", "W-302", "W"],
+        ["W-302", "W-303", "W"],
+        ["W-303", "W-304", "W"],
+        ["W-304", "W-305", "W"],
+        ["W-305", "W-B", "W"]
+      ],
+      "streams": {
+        "W-101": {
+          "id": "W01",
+          "title": "支路 01",
+          "note": "试排   /   工况待核"
+        },
+        "W-201": {
+          "id": "W02",
+          "title": "支路 02",
+          "note": "试排   /   工况待核"
+        },
+        "W-301": {
+          "id": "W03",
+          "title": "支路 03",
+          "note": "试排   /   工况待核"
+        }
+      }
+    },
+    {
+      "id": "F-01",
+      "title": "消防给水环管与支路接口",
+      "profile": "FIRE",
+      "refs": ["L-01"],
+      "caption": "仅示消防分段接口。环网细节、消防泵、覆盖、水力及联动均待核。",
+      "headers": ["F-A", "F-B"],
+      "links": [
+        ["F-A", "F-101", "FH"],
+        ["F-101", "F-102", "FH"],
+        ["F-102", "F-103", "FH"],
+        ["F-103", "F-B", "FH"],
+        ["F-A", "F-201", "FH"],
+        ["F-201", "F-202", "FH"],
+        ["F-202", "F-203", "FH"],
+        ["F-203", "F-B", "FH"],
+        ["F-A", "F-301", "FH"],
+        ["F-301", "F-302", "FH"],
+        ["F-302", "F-303", "FH"],
+        ["F-303", "F-B", "FH"]
+      ],
+      "streams": {
+        "F-101": {
+          "id": "F01",
+          "title": "支路 01",
+          "note": "试排   /   工况待核"
+        },
+        "F-201": {
+          "id": "F02",
+          "title": "支路 02",
+          "note": "试排   /   工况待核"
+        },
+        "F-301": {
+          "id": "F03",
+          "title": "支路 03",
+          "note": "试排   /   工况待核"
+        }
+      }
+    },
+    {
+      "id": "I-01",
+      "title": "台架测量与输出端口",
+      "profile": "CTRL",
+      "refs": ["C-01", "L-01"],
+      "caption": "独立台架，仅作端口和矩阵联动试排。对应点号见 C-01。",
+      "headings": ["测量与反馈", "现场控制器", "执行与提示"],
+      "links": [
+        ["TT-01", "LC-01", "AI"],
+        ["FB-01", "LC-01", "DI"],
+        ["LC-01", "D-01", "AO"],
+        ["LC-01", "AL-01", "DO"]
+      ],
+      "points": {
+        "TT-01>LC-01": {
+          "id": "AI-01",
+          "name": "试验温度",
+          "unit": "°C"
+        },
+        "FB-01>LC-01": {
+          "id": "DI-01",
+          "name": "运行状态",
+          "unit": "开关量"
+        },
+        "LC-01>D-01": {
+          "id": "AO-01",
+          "name": "速度给定",
+          "unit": "百分比"
+        },
+        "LC-01>AL-01": {
+          "id": "DO-01",
+          "name": "提示输出",
+          "unit": "开关量"
+        }
+      }
+    },
+    {
+      "id": "C-01",
+      "title": "台架信号与提示因果矩阵",
+      "profile": "CEM",
+      "refs": ["I-01"],
+      "caption": "本表用于核对自控点号，未指定动作阈值、延时或复位条件，不构成控制方案。",
+      "causes": [
+        {
+          "input": "AI-01",
+          "condition": "试验输入上升",
+          "actions": {
+            "AO-01": "跟随调节"
+          }
+        },
+        {
+          "input": "AI-01",
+          "condition": "输入超出试验区间",
+          "actions": {
+            "DO-01": "越限提示"
+          }
+        },
+        {
+          "input": "AI-01",
+          "condition": "输入不可用",
+          "actions": {
+            "DO-01": "数据提示"
+          }
+        },
+        {
+          "input": "DI-01",
+          "condition": "状态与记录不一致",
+          "actions": {
+            "DO-01": "状态提示"
+          }
+        }
+      ],
+      "effects": ["AO-01", "DO-01"],
+      "control": "I-01"
+    },
+    {
+      "id": "E-01",
+      "profile": "SLD",
+      "title": "双电源转换与出线接口",
+      "refs": ["L-01"],
+      "caption": "两路输入经同一转换开关接入。触点仅示器件类型，未给出带电状态和控制逻辑。",
+      "transfer": {
+        "id": "AT-01",
+        "inputs": ["U-A", "G-B"]
+      },
+      "links": [
+        ["U-A", "IQ-A", "AC"],
+        ["IQ-A", "AT-01", "AC"],
+        ["G-B", "IQ-B", "AC"],
+        ["IQ-B", "AT-01", "AC"],
+        ["AT-01", "BUS", "AC"],
+        ["BUS", "Q1", "AC"],
+        ["BUS", "Q2", "AC"],
+        ["Q1", "L1", "AC"],
+        ["Q2", "L2", "AC"]
+      ],
+      "feeders": {
+        "Q1": {
+          "id": "F01",
+          "name": "负载一"
+        },
+        "Q2": {
+          "id": "F02",
+          "name": "负载二"
+        }
+      },
+      "notes": ["两电源不直接并接", "互锁条件未确认", "未给出设备容量", "未计算转换瞬态"]
+    },
+    {
+      "id": "L-01",
+      "title": "专项试排图例",
+      "profile": "LEGEND",
+      "refs": ["W-01", "F-01", "I-01", "E-01"],
+      "caption": "消防与工艺水不共用连接。图中 FH 表示消防水服务代码。",
+      "symbols": [
+        "TT",
+        "alarm",
+        "ats",
+        "breaker",
+        "butterfly",
+        "check",
+        "drive",
+        "feedback",
+        "gate",
+        "gen",
+        "hydrant",
+        "inline-pump",
+        "load",
+        "plc",
+        "strainer"
+      ]
+    }
+  ],
+  "notes": [
+    "给水、消防、自控、配电为独立专题，工况待核。",
+    "位号、图形、动作均为试排假设，不能推导现场状态。",
+    "不用于工程设计、联锁组态、采购、施工或运行。"
+  ]
+}

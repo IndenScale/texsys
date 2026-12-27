@@ -1,0 +1,20 @@
+schema_version = 1
+
+[project]
+name = "plant-interfaces"
+
+[layout]
+source = "src"
+assets = "assets"
+build = "build"
+
+[build]
+default_targets = ["plant-sheets"]
+
+[build.targets.plant-sheets]
+using = "plant:drawings"
+output = "build/plant/drawing.json"
+scope = { source="assets/book.json" }
+
+[dependencies]
+plant-drafting = { path="../../packages/plant-drafting",version="0.1.0" }

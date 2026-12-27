@@ -1,0 +1,20 @@
+schema_version = 1
+manifest_digest = "sha256:4a1b39c4c659ac14a414d3546cb49e5a431612ac8428eb7f95000eb80a410d97"
+
+[[packages]]
+name = "diagram"
+version = "0.2.0"
+source = "path"
+path = "../../packages/diagram"
+digest = "sha256:08e1a1ad9e4bde05e90a02eb8225b3c67e4b9cd7bbfcc770eb29a3bb0c982871"
+direct = false
+dependencies = []
+
+[[packages]]
+name = "plant-drafting"
+version = "0.1.0"
+source = "path"
+path = "../../packages/plant-drafting"
+digest = "sha256:5cce851e37b686c3a6eddf91bd76500e0f9347021ffcbb88c38fa46b672ff6c3"
+direct = true
+dependencies = ["diagram"]

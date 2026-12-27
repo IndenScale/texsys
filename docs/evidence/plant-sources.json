@@ -225,5 +225,109 @@
         "feature": "不同受电形式的单线图对照。"
       }
     ]
+  },
+  {
+    "id": "cement",
+    "title": "浙江水泥厂余热电站设计报告",
+    "sector": "工业厂房",
+    "partition": "external",
+    "path": "refs/drawings/plant/cement.pdf",
+    "url": "https://downloads.unido.org/ot/47/88/4788367/20001-_23188.PDF",
+    "sha256": "55d5cbf8a30795bac1c8511edc027ff99626424191377ead0fc006e142b8ad17",
+    "sheets": [
+      {
+        "page": 99,
+        "profile": "PID",
+        "feature": "设计院图纸。多组换热盘管分别接到来去管，管线从页边界引出，区分仪表和过程连接。"
+      }
+    ]
+  },
+  {
+    "id": "wrf",
+    "title": "Franklin 水厂改扩建招标图第三卷",
+    "sector": "工业水处理",
+    "partition": "external",
+    "path": "refs/drawings/plant/wrf.pdf",
+    "url": "https://d1jxr8mzr163g2.cloudfront.net/7360f728-036a-47df-8a09-175d610413fa/fb44e9ef-e0ea-431c-ad06-904f91fa58ce.pdf",
+    "sha256": "4f9a656cf376860581fc2c25a0c78357b04f526dbc2c34a78e0d6f9c53fe2442",
+    "sheets": [
+      {
+        "page": 69,
+        "profile": "PID",
+        "feature": "I-12 格栅区。现场四支并列，顶部设操作和控制信号区，检查跨页去向 I-13。"
+      },
+      {
+        "page": 70,
+        "profile": "PID",
+        "feature": "I-13 沉砂池。复用控制分区，检查来自 I-12 的多路连接和出站接口。"
+      }
+    ]
+  },
+  {
+    "id": "utx",
+    "title": "West University Place 水厂改造阶段设计图",
+    "sector": "工业水处理",
+    "partition": "reference",
+    "path": "refs/drawings/plant/utx.pdf",
+    "url": "https://westutx.gov/DocumentCenter/View/7909/West-University-Place-WWTP-Improvements---60-Design-Plans",
+    "sha256": "84457446dac00383df6c882510ef46000fd527d0be46d92e46239b6f6dcdae01",
+    "sheets": [
+      {
+        "page": 75,
+        "profile": "LEGEND",
+        "feature": "I-001 仪表功能码、位置、信号类型与图形放在同一页。"
+      },
+      {
+        "page": 76,
+        "profile": "LEGEND",
+        "feature": "I-002 设备、执行器与阀体分栏，端部画法和管线名称各自说明。"
+      },
+      {
+        "page": 77,
+        "profile": "PID",
+        "feature": "I-003 三组设备、信号与现场控制盘。动力和监视信息分离。"
+      },
+      {
+        "page": 86,
+        "profile": "PID",
+        "feature": "I-012 三台并联泵。入口与出口阀组对齐，测量点就近，高层信号集中。"
+      },
+      {
+        "page": 88,
+        "profile": "PID",
+        "feature": "I-014 风机成套设备包络，先画边界再组织测点、控制器和外部接线。"
+      }
+    ]
+  },
+  {
+    "id": "state",
+    "title": "State Tech 公用工程中心施工招标图",
+    "sector": "公用工程",
+    "partition": "external",
+    "path": "refs/drawings/plant/state.pdf",
+    "url": "https://statetechmo.edu/wp-content/uploads/2021/05/2021-05-24-State-Tech-UTC-Phase-B-Bid-Documents.pdf",
+    "sha256": "a20a1205526b8e13aed8dd22d8b87b210bde39b42d708833b7b7150e8e551917",
+    "sheets": [
+      {
+        "page": 46,
+        "profile": "SLD",
+        "feature": "E4-0 竖向母线与水平出线。具有原生文字的另一种布局，不能以横母线作通用准入条件。"
+      },
+      {
+        "page": 47,
+        "profile": "CEM",
+        "feature": "E5-0 报警输入与动作列组成因果矩阵，下接报警系统图，设备表分区。"
+      },
+      {
+        "page": 55,
+        "profile": "WATER",
+        "feature": "P3-0 引入管节点、配水和防回流设备详图，表明局部图不能作为全系统闭合证据。"
+      },
+      {
+        "page": 60,
+        "profile": "FIRE",
+        "feature": "FP4-0 消防给水立管与设备表。来水、消防专用泵和喷淋上下游分区。"
+      }
+    ]
   }
 ]

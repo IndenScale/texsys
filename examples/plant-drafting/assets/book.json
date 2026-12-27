@@ -1,0 +1,236 @@
+{
+  "schema": 1,
+  "project": "循环水站 · 并联机组",
+  "stage": "研究试排",
+  "revision": "D01",
+  "date": "2026-12-27",
+  "notes": [
+    "本例由设备实例展开，各阀组及保护接口为示意。",
+    "图形按拓扑排布，纸面间距与现场尺寸无关。",
+    "未审签。不得用于施工、选型或操作。"
+  ],
+  "sources": {},
+  "objects": {
+    "HDR1": {
+      "kind": "header",
+      "name": "吸入总管",
+      "detail": "",
+      "basis": "?",
+      "schedule": false
+    },
+    "HDR2": {
+      "kind": "header",
+      "name": "排出总管",
+      "detail": "",
+      "basis": "?",
+      "schedule": false
+    },
+    "LV": {
+      "kind": "bus",
+      "name": "泵站配电母线",
+      "detail": "400 V   /   3 AC    50 Hz",
+      "basis": "?",
+      "schedule": false
+    },
+    "GRID": {
+      "kind": "grid",
+      "name": "上游电源",
+      "detail": "",
+      "basis": "?",
+      "schedule": false
+    },
+    "Q0": {
+      "kind": "breaker",
+      "name": "进线断路器",
+      "detail": "",
+      "basis": "?",
+      "schedule": false
+    },
+    "TR": {
+      "kind": "transformer",
+      "name": "变压器",
+      "detail": "",
+      "basis": "?",
+      "schedule": false
+    }
+  },
+  "sheets": [
+    {
+      "id": "PFD-01",
+      "title": "循环泵站工艺流程图",
+      "short": "水流程",
+      "profile": "PFD",
+      "subtitle": "公用工程   /   供水干线与并联支路",
+      "project": {
+        "medium": "water",
+        "default": "W"
+      },
+      "headers": ["HDR1", "HDR2"],
+      "caption": "箭头为设计正方向。支路工况未核定，预留空值不按零流量计。",
+      "refs": ["PID-01", "E-01", "EQ-01"]
+    },
+    {
+      "id": "PID-01",
+      "title": "泵组阀门与压力测量",
+      "short": "管仪",
+      "profile": "PID",
+      "subtitle": "公用工程   /   泵前过滤与泵后止回",
+      "project": {
+        "medium": "water",
+        "default": "W"
+      },
+      "headers": ["HDR1", "HDR2"],
+      "caption": "泵前取压位于过滤器后，排出侧取压位于止回阀前。阀组为方案假设，非操作指令。",
+      "refs": ["PFD-01", "E-01", "EQ-01"]
+    },
+    {
+      "id": "E-01",
+      "title": "动力配电一次系统图",
+      "profile": "SLD",
+      "short": "配电",
+      "project": {
+        "medium": "ac-power",
+        "default": "AC",
+        "incoming": ["GRID", "TR", "Q0", "LV"]
+      },
+      "caption": "各支路按独立电动机等效。进线、保护和变频器均为假设。",
+      "refs": ["PFD-01", "PID-01", "EQ-01"]
+    },
+    {
+      "id": "EQ-01",
+      "title": "主设备一览表",
+      "profile": "LIST",
+      "short": "设备表",
+      "caption": "仅列等效主设备，参数待核。",
+      "refs": ["PFD-01", "PID-01", "E-01"]
+    }
+  ],
+  "instances": [
+    {
+      "component": "Pump",
+      "objects": {
+        "{id}": {
+          "kind": "pump",
+          "name": "循环泵",
+          "detail": "机组 {id}",
+          "basis": "?",
+          "schedule": true
+        },
+        "HV-{id}A": {
+          "kind": "gate",
+          "name": "入口隔离",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        },
+        "YS-{id}": {
+          "kind": "strainer",
+          "name": "过滤器",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        },
+        "NR-{id}": {
+          "kind": "check",
+          "name": "止回阀",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        },
+        "HV-{id}B": {
+          "kind": "butterfly",
+          "name": "出口蝶阀",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        },
+        "QF-{id}": {
+          "kind": "breaker",
+          "name": "断路器",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        },
+        "VFD-{id}": {
+          "kind": "vfd",
+          "name": "变频器",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        },
+        "PI-{id}A": {
+          "kind": "PI",
+          "name": "入口压力",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        },
+        "PI-{id}B": {
+          "kind": "PI",
+          "name": "出口压力",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        },
+        "M-{id}": {
+          "kind": "motor",
+          "name": "泵 {id}",
+          "detail": "",
+          "basis": "?",
+          "schedule": false
+        }
+      },
+      "sheets": {
+        "PFD-01": {
+          "streams": {
+            "{id}": {
+              "id": "L-{id}",
+              "title": "并联机组 {id}",
+              "note": "工况待核"
+            }
+          }
+        },
+        "PID-01": {
+          "streams": {
+            "HV-{id}A": {
+              "id": "L-{id}",
+              "title": "并联机组 {id}",
+              "note": "工况待核"
+            }
+          },
+          "project": {
+            "before": {
+              "{id}": ["HV-{id}A", "YS-{id}"]
+            },
+            "after": {
+              "{id}": ["NR-{id}", "HV-{id}B"]
+            }
+          },
+          "taps": [
+            ["YS-{id}", "{id}", "PI-{id}A"],
+            ["{id}", "NR-{id}", "PI-{id}B"]
+          ]
+        },
+        "E-01": {
+          "feeders": {
+            "QF-{id}": {
+              "id": "F-{id}",
+              "name": "循环泵 {id}"
+            }
+          },
+          "project": {
+            "before": {
+              "{id}": ["QF-{id}", "VFD-{id}"]
+            },
+            "alias": {
+              "{id}": "M-{id}"
+            }
+          }
+        },
+        "EQ-01": {
+          "tags": ["{id}"]
+        }
+      }
+    }
+  ]
+}

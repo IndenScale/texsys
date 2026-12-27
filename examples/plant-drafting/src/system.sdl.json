@@ -1,0 +1,112 @@
+{
+  "components": {
+    "Board": {
+      "ports": {
+        "bus": {
+          "direction": "inout",
+          "kind": "ac-power",
+          "max_connections": 8
+        }
+      }
+    },
+    "Header": {
+      "ports": {
+        "pipe": {
+          "direction": "inout",
+          "kind": "water",
+          "max_connections": 8
+        }
+      }
+    },
+    "Plant": {
+      "connections": [
+        {
+          "from": "HDR1.pipe",
+          "id": "IN1",
+          "to": "P1.inlet"
+        },
+        {
+          "from": "P1.outlet",
+          "id": "OUT1",
+          "to": "HDR2.pipe"
+        },
+        {
+          "from": "LV.bus",
+          "id": "F1",
+          "to": "P1.power"
+        },
+        {
+          "from": "HDR1.pipe",
+          "id": "IN2",
+          "to": "P2.inlet"
+        },
+        {
+          "from": "P2.outlet",
+          "id": "OUT2",
+          "to": "HDR2.pipe"
+        },
+        {
+          "from": "LV.bus",
+          "id": "F2",
+          "to": "P2.power"
+        },
+        {
+          "from": "HDR1.pipe",
+          "id": "IN3",
+          "to": "P3.inlet"
+        },
+        {
+          "from": "P3.outlet",
+          "id": "OUT3",
+          "to": "HDR2.pipe"
+        },
+        {
+          "from": "LV.bus",
+          "id": "F3",
+          "to": "P3.power"
+        }
+      ],
+      "instances": {
+        "HDR1": {
+          "component": "Header"
+        },
+        "HDR2": {
+          "component": "Header"
+        },
+        "LV": {
+          "component": "Board"
+        },
+        "P1": {
+          "component": "Pump"
+        },
+        "P2": {
+          "component": "Pump"
+        },
+        "P3": {
+          "component": "Pump"
+        }
+      }
+    },
+    "Pump": {
+      "ports": {
+        "inlet": {
+          "direction": "inout",
+          "kind": "water",
+          "max_connections": 8
+        },
+        "outlet": {
+          "direction": "inout",
+          "kind": "water",
+          "max_connections": 8
+        },
+        "power": {
+          "direction": "inout",
+          "kind": "ac-power",
+          "max_connections": 8
+        }
+      }
+    }
+  },
+  "root": "Plant",
+  "schema_version": 2
+}

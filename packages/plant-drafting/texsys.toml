@@ -1,0 +1,26 @@
+schema_version = 1
+
+[project]
+name = "plant-drafting"
+version = "0.1.0"
+
+[layout]
+source = "src"
+assets = "assets"
+build = "build"
+
+[dependencies]
+diagram = {path="../diagram",version="0.2.0"}
+
+[package]
+kind = "capability"
+description = "从设备端口网络生成跨专业原理图、原生图块与专项审查记录"
+capabilities = ["projection", "rules", "drawings"]
+scope = "工程研究。拓扑投影和纸面审查不确认工况、设备选型、现场真实性或法规符合性。"
+include = ["README.md"]
+
+[package.runtime]
+api_version = 1
+modules = ["texsys_plant_drafting"]
+requires = ["texsys>=0.1,<0.2", "ezdxf==1.4.5"]
+entry_point = "texsys_plant_drafting:package"

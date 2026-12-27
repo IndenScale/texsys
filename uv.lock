@@ -25,6 +25,7 @@ members = [
     "texsys-keyboard",
     "texsys-ocp-pdk",
     "texsys-ocp-standards",
+    "texsys-plant-drafting",
     "texsys-plumbing",
     "texsys-showcase",
     "texsys-spatial",
@@ -1755,6 +1756,7 @@ dev = [
     { name = "texsys-keyboard" },
     { name = "texsys-ocp-pdk" },
     { name = "texsys-ocp-standards" },
+    { name = "texsys-plant-drafting" },
     { name = "texsys-plumbing" },
     { name = "texsys-showcase" },
     { name = "texsys-spatial" },
@@ -1799,6 +1801,7 @@ dev = [
     { name = "texsys-keyboard", editable = "packages/keyboard" },
     { name = "texsys-ocp-pdk", editable = "packages/ocp-pdk" },
     { name = "texsys-ocp-standards", editable = "packages/ocp-standards" },
+    { name = "texsys-plant-drafting", editable = "packages/plant-drafting" },
     { name = "texsys-plumbing", editable = "packages/plumbing" },
     { name = "texsys-showcase", editable = "showcase" },
     { name = "texsys-spatial", editable = "packages/spatial" },
@@ -2049,6 +2052,23 @@ dependencies = [
 requires-dist = [
     { name = "texsys", editable = "." },
     { name = "texsys-ocp-pdk", editable = "packages/ocp-pdk" },
+]
+
+[[package]]
+name = "texsys-plant-drafting"
+version = "0.1.0"
+source = { editable = "packages/plant-drafting" }
+dependencies = [
+    { name = "ezdxf" },
+    { name = "texsys" },
+    { name = "texsys-diagram" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "ezdxf", specifier = "==1.4.5" },
+    { name = "texsys", editable = "." },
+    { name = "texsys-diagram", editable = "packages/diagram" },
 ]
 
 [[package]]

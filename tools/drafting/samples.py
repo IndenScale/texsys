@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 from statistics import median
+import re
 import pymupdf as pdf
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -80,7 +81,10 @@ def main():
   proof = pdf.open() if options.local_book else None
   result = collect(files, proof)
   if options.record:
-    METRICS.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    serialized = json.dumps(result, ensure_ascii=False, indent=2)
+    # Keep numeric paper dimensions on one line in the checked-in observations.
+    serialized = re.sub(r'("paper_mm": )\[\s+([\d.]+),\s+([\d.]+)\s+\]', r"\1[\2, \3]", serialized)
+    METRICS.write_text(serialized + "\n")
   elif result != json.loads(METRICS.read_text()):
     raise ValueError("Source measurements drifted. Inspect before recording.")
   if proof is not None:
