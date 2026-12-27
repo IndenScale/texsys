@@ -192,6 +192,10 @@ def cad(pages):
     doc.layouts.set_active_layout(pages[0]["id"])
     doc.header["$TILEMODE"] = 0
     doc.header["$LWDISPLAY"] = 1
+    # ezdxf discovers additional CLASS records by iterating a set at write time.
+    # Register them in a defined order so fresh interpreter processes agree.
+    for name in sorted(doc.entitydb.dxf_types_in_use()):
+      doc.classes.add_class(name)
     buf = io.StringIO()
     doc.write(buf)
     buf.seek(0)

@@ -3,6 +3,9 @@
 import csv
 import io
 import json
+import os
+import subprocess
+import sys
 from copy import deepcopy
 from pathlib import Path
 import shutil
@@ -184,6 +187,24 @@ def test_full_symbol_example_round_trips_all_block_types_and_ports(tmp_path):
       assert att.is_invisible
       assert tuple(att.dxf.insert - ref.dxf.insert)[:2] == pytest.approx((port["x"], -port["y"]))
   assert not doc.audit().has_errors
+
+
+def test_dxf_bytes_reproducible_across_interpreters():
+  pages = project(data())
+  rendered = cad(pages).encode()
+  code = (
+    "import json, sys\n"
+    "from texsys_plant_drafting.export import cad\n"
+    "sys.stdout.buffer.write(cad(json.load(sys.stdin)).encode())\n"
+  )
+  for seed in ("0", "1", "2", "42"):
+    output = subprocess.check_output(
+      [sys.executable, "-c", code],
+      input=json.dumps(pages).encode(),
+      env={**os.environ, "PYTHONHASHSEED": seed},
+      cwd=ROOT,
+    )
+    assert output == rendered, seed
 
 
 def test_deterministic_dxf_and_attribute_bearing_evidence_views():
