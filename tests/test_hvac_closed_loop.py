@@ -56,6 +56,7 @@ def test_builtin_design_packages_are_discoverable() -> None:
     "diagram": "0.2.0",
     "hvac": "0.2.0",
     "hvac-equipment": "0.1.0",
+    "plant-drafting": "0.1.0",
   }
 
 
