@@ -43,10 +43,12 @@ def process(p):
   headers = dict(zip(n.headers, (left, right), strict=True))
   for h, x in headers.items():
     obj = n.objects[h]
-    p.label(x, 39, h + "   " + obj["name"], 3.35, c=ACCENT, owner=h, limit=36)
+    p.group = h
+    p.label(x, 39, h + "   " + obj["name"], 3.35, c=ACCENT, owner=h, limit=36, field="name")
     p.segment(x, top - 5, x, base + 5, 0.8, DARK)
     for y in (top - 5, base + 5):
       p.segment(x - 2, y, x + 2, y, 0.45, DARK)
+  p.group = ""
   streams = s["streams"]
   table = [["流股", "介质", "正向起点", "正向终点", "支路及边界", "流量  m3/h", "扬程  m", "温度  °C", "依据与状态"]]
   if n.profile == "PID":
@@ -73,10 +75,19 @@ def process(p):
       label_y = max(cy + 10.4, item["box"][3] + 4.1)
       p.label_at(tag, cx, label_y, tag, 3.25, DARK, limit=width + gap - 1)
       title = n.objects[tag]["name"]
-      p.label_at(tag, cx, label_y + 4.8, title, 2.75, FINE, limit=width + gap - 2)
+      p.label_at(tag, cx, label_y + 4.8, title, 2.75, FINE, limit=width + gap - 2, field="name")
       if not detail and property_text(p, tag):
         value = n.objects[tag].get("process", property_text(p, tag))
-        p.label_at(tag, cx, item["box"][1] - 4, value, 3.1, MEDIA[m][1], limit=width + gap - 3)
+        p.label_at(
+          tag,
+          cx,
+          item["box"][1] - 4,
+          value,
+          3.1,
+          MEDIA[m][1],
+          limit=width + gap - 3,
+          field="process" if "process" in n.objects[tag] else "detail",
+        )
       if tag in s.get("cross", {}):
         p.reference(
           p.label_at(tag, cx, item["box"][1] - 2.8, "→ " + s["cross"][tag], 2.7, ACCENT), s["cross"][tag], tag
@@ -161,11 +172,13 @@ def switched_inlet(p, row):
   tag = net.incoming[0]
   x = 68
   p.add(tag, x, 82)
-  p.label_at(tag, x + 14, 83, tag + "   " + net.objects[tag]["name"], 2.95, INK, 58, "start")
-  p.label_at(tag, x + 14, 88, p.s["transfer"].get("interlock") or "切换条件待核", 2.65, FINE, 58, "start")
+  p.label_at(tag, x + 14, 83, tag + "   " + net.objects[tag]["name"], 2.95, INK, 58, "start", field="name")
+  p.label_at(
+    tag, x + 14, 88, p.s["transfer"].get("interlock") or "切换条件待核", 2.65, FINE, 58, "start", field="interlock"
+  )
   for path, cx, port in zip(net.transfer, [30, 106], ["in_a", "in_b"], strict=True):
     src = path[0]
-    p.label(cx - 9, 38, src + "   " + net.objects[src]["name"], 3.1, "start", INK, limit=50)
+    p.label(cx - 9, 38, src + "   " + net.objects[src]["name"], 3.1, "start", INK, owner=src, limit=50, field="name")
     if net.kinds[src] == "gen":
       p.add(src, cx, 48)
       start = p.endpoint(src, "out")
@@ -176,7 +189,7 @@ def switched_inlet(p, row):
     if len(path) == 3:
       q = path[1]
       p.add(q, cx, cy)
-      p.label_at(q, cx + 8, cy + 1, q + "   " + net.objects[q]["name"], 2.8, INK, 33, "start")
+      p.label_at(q, cx + 8, cy + 1, q + "   " + net.objects[q]["name"], 2.8, INK, 33, "start", field="name")
       p.connect(src, q, "AC", [start, p.endpoint(q, "in")], False)
       start = p.endpoint(q, "out")
     end = p.endpoint(tag, port)
@@ -200,11 +213,23 @@ def electrical(p):
   right = 409
   xs = distribute(left, right, k)
   pitch = (right - left) / k
+  p.group = bus
   p.segment(31, row, xs[-1] + 15, row, 1.22, DARK)
+  p.group = ""
   if not n.transfer:
-    p.label(21, 39, n.incoming[0] + "   " + objs[n.incoming[0]]["name"], 3.25, "start", INK, limit=75)
-  p.label(403, 42, objs[bus]["name"] + "    /    " + bus, 4.1, "end", DARK, limit=138)
-  p.label(403, 51, property_text(p, bus), 3.6, "end", FINE, limit=143)
+    p.label(
+      21,
+      39,
+      n.incoming[0] + "   " + objs[n.incoming[0]]["name"],
+      3.25,
+      "start",
+      INK,
+      owner=n.incoming[0],
+      limit=75,
+      field="name",
+    )
+  p.label(403, 42, objs[bus]["name"] + "    /    " + bus, 4.1, "end", DARK, owner=bus, limit=138, field="name")
+  p.label(403, 51, property_text(p, bus), 3.6, "end", FINE, owner=bus, limit=143, field="detail")
   p.label(403, 64, s["caption"], 3.05, "end", FINE, limit=253)
   p.label(403, 74, s.get("subnote", "母线分支按回路号排列，电流为本工况值。"), 2.8, "end", ACCENT, limit=254)
   if n.transfer:
@@ -221,7 +246,7 @@ def electrical(p):
       # Recompute along the original riser, independent of iteration order.
       cy = distribute(55 if n.kinds[inc[0]] == "gen" else 42, row, len(inc) - 2)[i]
       p.add(tag, x, cy)
-      p.label_at(tag, x + 11, cy + 1.1, tag + "   " + objs[tag]["name"], 3.1, align="start", limit=76)
+      p.label_at(tag, x + 11, cy + 1.1, tag + "   " + objs[tag]["name"], 3.1, align="start", limit=76, field="name")
       p.connect(inc[i], tag, "AC", [start, p.endpoint(tag, "in")], False)
       start = p.endpoint(tag, "out")
     p.connect(inc[-2], bus, "AC", [start, (x, row)], False)
@@ -257,14 +282,16 @@ def electrical(p):
         here = p.endpoint(tag, "out")
         offset = max(11, p.nodes[-1]["box"][2] - u + 3)
         p.label_at(tag, u + offset, v - 0.7, tag, 3.05, DARK, pitch / 2 - offset - 1, "start")
-        p.label_at(tag, u + offset, v + 4.1, objs[tag]["name"], 2.7, FINE, pitch / 2 - offset - 1, "start")
+        p.label_at(
+          tag, u + offset, v + 4.1, objs[tag]["name"], 2.7, FINE, pitch / 2 - offset - 1, "start", field="name"
+        )
         if tag in s.get("cross", {}):
           ref = s["cross"][tag]
           p.reference(
             p.label_at(tag, u + offset, v + 9, "→ " + ref, 2.7, ACCENT, pitch / 2 - offset - 1, "start"), ref, tag
           )
       else:
-        p.label_at(tag, u, v + 13, tag + "  " + objs[tag]["name"], 3.0, DARK, pitch - 2)
+        p.label_at(tag, u, v + 13, tag + "  " + objs[tag]["name"], 3.0, DARK, pitch - 2, field="name")
         ref = s.get("cross", {}).get(tag)
         if ref:
           p.reference(p.label_at(tag, u, v + 18, "→ " + ref, 2.7, ACCENT), ref, tag)
@@ -333,8 +360,8 @@ def functional(p):
     p.put(rect(x - w / 2, y - h / 2, w, h, w=0.39, c=INK))
     p.segment(x - w / 2, y - 4, x + w / 2, y - 4, 0.19, MID)
     p.label_at(t, x, y - 7, t, 3.45, ACCENT, w - 3)
-    p.label_at(t, x, y + 2.2, obj["name"], 3.45, INK, w - 4)
-    p.label_at(t, x, y + 8.8, property_text(p, t) or "参数待核", 2.9, FINE, w - 4)
+    p.label_at(t, x, y + 2.2, obj["name"], 3.45, INK, w - 4, field="name")
+    p.label_at(t, x, y + 8.8, property_text(p, t) or "参数待核", 2.9, FINE, w - 4, field="detail")
     if t in s.get("members", {}):
       ref, device = s["members"][t]
       p.reference(p.label_at(t, x, y + 18, device + "   →   " + ref, 2.85, ACCENT, w - 3), ref, device)
@@ -400,11 +427,18 @@ def control(p):
       obj = n.objects[tag]
       ref = s.get("cross", {}).get(tag)
       if k in {"control-valve", "motor-valve"}:
-        p.label_at(tag, cx + 7, cy - 4, tag + "  ·  " + obj["name"], 3.15, INK, 52, "start")
+        p.label_at(tag, cx + 7, cy - 4, tag + "  ·  " + obj["name"], 3.15, INK, 52, "start", field="name")
       else:
-        p.label_at(tag, cx, cy - 13.6, tag + "  ·  " + obj["name"], 3.25, INK, 62)
+        p.label_at(tag, cx, cy - 13.6, tag + "  ·  " + obj["name"], 3.25, INK, 62, field="name")
       info = p.label_at(
-        tag, cx, cy + 15.7, (obj.get("detail") or "待核") + ("    → " + ref if ref else ""), 2.8, FINE, 65
+        tag,
+        cx,
+        cy + 15.7,
+        (obj.get("detail") or "待核") + ("    → " + ref if ref else ""),
+        2.8,
+        FINE,
+        65,
+        field="detail",
       )
       if ref:
         p.reference(info, ref, tag)
@@ -471,13 +505,13 @@ def liquid(p):
     x0, y0 = p.pin(rack, 375, y)
     p.add(rack, x0, y0)
     p.label_at(rack, x0, y0 - 16, rack, 3.2, INK, 50)
-    p.label_at(rack, x0, y0 + 19, n.objects[rack]["name"], 2.95, FINE, 50)
+    p.label_at(rack, x0, y0 + 19, n.objects[rack]["name"], 2.95, FINE, 50, field="name")
     for i, (f, c) in enumerate(group):
       cy = y + (-1 if i == 0 else 1) * (31 if len(n.runs) == 1 else 18.5)
       for tag, cx in [(f, 55), (c, 191)]:
         u, v = p.pin(tag, cx, cy)
         p.add(tag, u, v)
-        p.label_at(tag, u, v - 13, tag + "    " + n.objects[tag]["name"], 2.85, INK, 86)
+        p.label_at(tag, u, v - 13, tag + "    " + n.objects[tag]["name"], 2.85, INK, 86, field="name")
       for j, (a, b) in enumerate([(f, c), (c, f), (c, rack), (rack, c)]):
         pa, pb = n.ports[a, b]
         start, end = p.endpoint(a, pa), p.endpoint(b, pb)
@@ -549,14 +583,24 @@ def matrix(p):
 
 
 def listing(p):
-  data = [["位号", "名称", "类型", "规格或工况", "功能依据", "关联图号"]]
+  data = [["位号", "名称", "类型", "规格或工况", "功能依据", "参数依据", "关联图号"]]
   for tag in p.s["tags"]:
     obj = p.book["objects"][tag]
     refs = [s["id"] for s in p.book["sheets"] if tag in related_tags(s)]
     title = CATALOG.get(obj["kind"], {}).get("title", obj["kind"])
-    data.append([tag, obj["name"], title, obj.get("detail") or "待核", obj["basis"], "   ".join(refs)])
+    data.append(
+      [
+        tag,
+        obj["name"],
+        title,
+        obj.get("detail") or "待核",
+        obj["basis"],
+        obj.get("detail_basis", "?"),
+        "   ".join(refs),
+      ]
+    )
   require(2 <= len(data) <= 30, "LIST.COVER", p.sid, "one to 29 items per schedule")
-  cells = p.table(39, [202 / len(data)] * len(data), [41, 68, 62, 86, 39, 99], data)
+  cells = p.table(39, [202 / len(data)] * len(data), [40, 65, 43, 91, 29, 29, 98], data)
   for row, tag in zip(cells[1:], p.s["tags"], strict=True):
     refs = [s["id"] for s in p.book["sheets"] if tag in tag_of(s) and s["id"] in p.s.get("refs", [])]
     if refs:

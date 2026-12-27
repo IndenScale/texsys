@@ -4,6 +4,7 @@ import hashlib
 import json
 import csv
 import io
+from itertools import pairwise
 from pathlib import Path, PurePosixPath
 from texsys.packages import TexsysPackage
 from texsys.project import inspect_project
@@ -42,13 +43,72 @@ def inputs(context):
 def equipment_csv(book):
   buffer = io.StringIO()
   writer = csv.writer(buffer, lineterminator="\n")
-  writer.writerow(["位号", "用途", "类型", "规格或工况", "依据"])
+  writer.writerow(["位号", "用途", "类型", "规格或工况", "功能依据", "参数依据"])
   for sheet in book["sheets"]:
     if sheet["profile"] != "LIST":
       continue
     for tag in sheet["tags"]:
       row = book["objects"][tag]
-      writer.writerow([tag, row["name"], row["kind"], row.get("detail") or "待核", row["basis"]])
+      writer.writerow(
+        [tag, row["name"], row["kind"], row.get("detail") or "待核", row["basis"], row.get("detail_basis", "?")]
+      )
+  return "\ufeff" + buffer.getvalue()
+
+
+def connection_csv(book, pages):
+  """Preserve the difference between model ancestry, sheet terminals and field evidence."""
+  buffer = io.StringIO()
+  writer = csv.writer(buffer, lineterminator="\n")
+  writer.writerow(
+    [
+      "图号",
+      "连接标识",
+      "起点",
+      "图上起端口",
+      "终点",
+      "图上末端口",
+      "介质或信号",
+      "反向",
+      "图面来源",
+      "SDL连接链",
+      "连接依据",
+    ]
+  )
+  for sheet, page in zip(book["sheets"], pages, strict=True):
+    ancestry = {}
+    for trace in sheet.get("trace", []):
+      path = trace["path"]
+      mode = (
+        "展开"
+        if len(path) > 2
+        else "映射"
+        if path != trace["endpoints"]
+        else "缩并"
+        if len(trace["source"]) > 1
+        else "直连"
+      )
+      for a, b in pairwise(path):
+        if (a, b) in ancestry:
+          raise Invalid("BOOK.SDL", sheet["id"], f"ambiguous source for {a}>{b}")
+        ancestry[a, b] = mode, " / ".join(trace["source"])
+    for edge in page["routes"]:
+      a, b = edge["src"], edge["dst"]
+      mode, chain = ancestry.get((a, b), ("取样" if edge["role"] == "tap" else "图页声明", ""))
+      writer.writerow(
+        [
+          page["id"],
+          edge["id"],
+          a,
+          edge["ports"][0],
+          b,
+          edge["ports"][1],
+          edge["medium"],
+          "是" if edge["reverse"] else "否",
+          mode,
+          chain,
+          page["link_basis"],
+        ]
+      )
   return "\ufeff" + buffer.getvalue()
 
 
@@ -116,6 +176,8 @@ def build(context):
     save("system-model", "system.sdl.json", model)
   if any(p["profile"] == "LIST" for p in pages):
     save("equipment-list", "equipment.csv", equipment_csv(book))
+  if any(p["routes"] for p in pages):
+    save("drawing-connections", "connections.csv", connection_csv(book, pages))
   for i, page in enumerate(pages):
     save(f"diagram-{i}", page["id"] + ".svg", svg(page))
     if page["routes"]:

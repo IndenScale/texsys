@@ -19,6 +19,7 @@ scope = {source="assets/book.json", model="src/system.sdl.json", overlay="assets
 
 - 图册至少有 `schema=1`、工程名 `project`、日期 `date`、阶段 `stage`、版次 `revision`、一至三条 `notes`、`objects` 与有序的 `sheets`。只有独立图例册可使用空对象表。
 - 位号是对象表的键。每一项给出 `kind`、`name`、`basis`，可附 `detail`、工艺摘要 `process` 和是否列项 `schedule`。问号表示候选，其他依据码必须在 `sources` 登记。功能依据与选型、数量、接法及数值分别核对。图页 `link_basis` 默认是问号。
+- 名称的 `name_basis` 默认继承功能依据。名称中含未核型号时单独指定问号。参数 `detail_basis` 与过程标注 `process_basis` 默认是问号，不继承设备用途。所有显式依据码都要有来源及对应字段。设备表与 CSV 分列功能和参数依据。
 - 页项有图号 `id`、图种 `profile`、标题 `title`、适用边界 `caption`，以及可选的 `refs`、`cross`。图号和位号均以英文字母起首，其余字符限定为字母、数字、点、横线和下划线。图号最多 31 字符，不能与布局名或依据图后缀冲突。
 - 连接由 `links` 中的三元组 `[源位号, 目标位号, 介质]` 声明，或由 `project` 从根组件的实名连接投影。不得同时给出两者。保留 SDL 连接标识与展开路径，拒绝同一有向端点对的重复边。需要分管时设置清晰的设备或接口节点。
 - `project.medium` 选择 SDL 的端口介质。`contract` 只允许缩并未出图、入度和出度均为一的串联节点。`alias` 表示同一模型对象在该视图的替代位号。`before`、`after` 可在对象两侧插入独立候选阀件，`incoming` 和 `tails` 用于候选上游与负荷延伸。新增对象必须明确标为问号。投影不会擅自将部件纳入求解。
@@ -70,6 +71,7 @@ scope = {source="assets/book.json", model="src/system.sdl.json", overlay="assets
 ## 交付与预审
 
 - `drawing.json` 保存源投影、媒介样式、图符原型、每页坐标与端点。使用模型时同步保存 `system.sdl.json`。输入与排版摘要、实际交付物摘要和分图待核项在 `review.json`。
+- `connections.csv` 以图号和连接标识为键，列出图块端口、介质、反向标志和来源。可从 CAD 的 TXSYS 标识查到对应行。直连、映射、缩并和展开行记录 SDL 上游连接链。图页声明与仪表取样无独立求解链。连接依据单列，模型来源不能证明现场接法。统计设备时不得累加跨图重复的连接。
 - 主图 SVG 保留介质色、线型和位号归属。`*.basis.svg` 另显有依据和候选对象。与真实资料的逐项比对由项目承担。独立图例册的 `symbols.json` 保留矢量与端口，`ports.csv` 给出接口位置和画法出处代号。
 - DXF 使用 R2013、毫米和 1∶1 纸空间。设备为可重插图块，反向水路镜像几何，保留文字方向。TAG、KIND、NAME、BASIS、SHEET 及 PORT 属性不打印，连线以 TXSYS 扩展数据保留端点关系。中文文字使用可替换的宋体字样。启动布局为图册首页，模型空间留空。
 - 原生预审核对图结构、端口、纸面几何和 DXF 无修复读回。PDF 印迹与实体文字仍需在实际排印后检测。生成成功只表示产物可用，专项未决项保留 `indeterminate`。不签发施工图，也不认证图形逐条符合标准。

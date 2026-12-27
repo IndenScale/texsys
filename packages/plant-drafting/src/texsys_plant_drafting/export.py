@@ -38,23 +38,24 @@ def svg(page, *, review=False):
   )
   ET.SubElement(root, "title").text = page["id"] + " " + page["title"]
   ET.SubElement(root, "rect", width=str(w), height=str(h), fill="white")
-  known = {t: code != "?" for t, code in page["basis"].items()}
-  if review:
-    known.update({e["id"]: page["link_basis"] != "?" for e in page["routes"]})
+  known = set(page["basis"]) | {e["id"] for e in page["routes"]}
   for op in explode(page):
     key = op["owner"]
     color = op["c"]
+    code = op.get("field_basis", page["basis"].get(key, page["link_basis"]))
     if review and key in known:
-      color = ACCENT if known[key] else RUST
+      color = ACCENT if code != "?" else RUST
     attrs = {"data-layer": op["layer"], "data-owner": key}
     if op.get("target"):
       attrs["data-sheet"] = op["target"]
     if review and key in known:
-      attrs["data-basis"] = page["basis"].get(key, page["link_basis"])
+      attrs["data-basis"] = code
+      if op.get("field"):
+        attrs["data-field"] = op["field"]
     if review and op["op"] == "text" and op["points"][0] == [403, 19]:
       ET.SubElement(
         root, "text", x="403", y="19", fill=INK, **{"font-size": "3.25", "text-anchor": "end"}
-      ).text = "依据审查    /    青色  有资料支持    ·    棕色  候选对象或连接    ·    数值另核"
+      ).text = "依据审查    /    青色  资料支持    ·    棕色  候选    ·    表内数据另核"
       continue
     points = op["points"]
     x, y = points[0]

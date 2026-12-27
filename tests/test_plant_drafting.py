@@ -16,7 +16,7 @@ import pytest
 
 from project_process import build_project
 from texsys.dependencies import lock_project
-from texsys_plant_drafting import CATALOG, equipment_csv
+from texsys_plant_drafting import CATALOG, equipment_csv, connection_csv
 from texsys_plant_drafting.export import cad, svg
 from texsys_plant_drafting.graph import Invalid, Network, chain
 from texsys_plant_drafting.layout import project
@@ -92,6 +92,7 @@ def test_native_target_tracks_model_and_placement_without_touching_the_kernel(tm
   assert build(root)["execution"] != "cached"
   scene = read(output / "drawing.json")
   assert len(scene["pages"][0]["nodes"]) == 4
+  assert (output / "connections.csv").read_text() == connection_csv(scene["source"], scene["pages"])
   assert scene["pages"][0]["nodes"][0]["x"] == 180
   assert read(output / "system.sdl.json") == station(4)
   assert len(list(csv.reader(io.StringIO((output / "equipment.csv").read_text())))) == 5
@@ -549,3 +550,53 @@ def test_broken_wet_families_do_not_silently_relabel_to_generic_water():
   model["components"]["LiquidPlant"]["connections"][0]["to"] = "CDU1A.tcs_return"
   with pytest.raises(Invalid, match="BOOK.SDL"):
     project_sdl(book, model)
+
+
+def test_field_evidence_does_not_inherit_function_for_spec_or_duty():
+  source = data()
+  source["sources"] = {"REF": "现场用途证据", "SPEC": "选型工况"}
+  pump = source["objects"]["P1"]
+  pump.update(basis="REF", name_basis="?", detail="Q 48 m3/h", process="Q 48 m3/h")
+  pages = project(source)
+  pump_view = ET.fromstring(svg(pages[0], review=True))
+  marks = [n for n in pump_view if n.get("data-owner") == "P1"]
+  assert {n.get("data-basis") for n in marks if not n.get("data-field")} == {"REF"}
+  assert {(n.get("data-field"), n.get("data-basis")) for n in marks if n.get("data-field")} == {
+    ("name", "?"),
+    ("process", "?"),
+  }
+  cells = list(csv.reader(io.StringIO(equipment_csv(source))))
+  assert cells[0][-2:] == ["功能依据", "参数依据"]
+  assert next(row for row in cells if row[0] == "P1")[-2:] == ["REF", "?"]
+  pump.update(detail_basis="SPEC", process_basis="SPEC")
+  marks = ET.fromstring(svg(project(source)[0], review=True))
+  assert any(
+    n.get("data-owner") == "P1" and n.get("data-field") == "process" and n.get("data-basis") == "SPEC" for n in marks
+  )
+  assert next(row for row in csv.reader(io.StringIO(equipment_csv(source))) if row[0] == "P1")[-2:] == ["REF", "SPEC"]
+  pump.update(process_basis="missing")
+  with pytest.raises(Invalid, match="BOOK.SOURCE"):
+    project(source)
+
+
+def test_every_single_line_boundary_has_evidence():
+  for p in project(data()):
+    if p["profile"] != "SLD":
+      continue
+    evidence = ET.fromstring(svg(p, review=True))
+    assert {n.get("data-owner") for n in evidence if n.get("data-basis")} == set(p["basis"]) | {
+      e["id"] for e in p["routes"]
+    }
+
+
+def test_connection_register_distinguishes_parent_edges_from_inserted_devices():
+  book = data()
+  pages = project(book)
+  rows = list(csv.DictReader(io.StringIO(connection_csv(book, pages).lstrip("\ufeff"))))
+  by_id = {(r["图号"], r["连接标识"]): r for r in rows}
+  assert len(rows) == len(by_id) == sum(len(p["routes"]) for p in pages)
+  assert by_id["PFD-01", "HDR1>P1"]["图面来源"] == "直连"
+  for edge in ["HDR1>HV-P1A", "HV-P1A>YS-P1", "YS-P1>P1"]:
+    r = by_id["PID-01", edge]
+    assert (r["SDL连接链"], r["图面来源"], r["连接依据"]) == ("IN1", "展开", "?")
+  assert any(r["图面来源"] == "取样" and not r["SDL连接链"] for r in rows)

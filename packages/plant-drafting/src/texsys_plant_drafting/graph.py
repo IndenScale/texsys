@@ -123,6 +123,14 @@ def check_book(book):
       tag,
       "missing evidence code, use ? for assumption",
     )
+    for field in ("name", "detail", "process"):
+      code = obj.get(field + "_basis", "?")
+      require(
+        code == "?" or (code in book.get("sources", {}) and bool(obj.get(field))),
+        "BOOK.SOURCE",
+        tag,
+        f"missing {field} or evidence for it",
+      )
   require(
     not book.get("instances") and all("project" not in s for s in pages),
     "BOOK.SDL",

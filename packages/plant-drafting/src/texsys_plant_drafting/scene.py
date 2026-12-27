@@ -90,7 +90,7 @@ class Page:
     self.items.append(obj)
     return obj
 
-  def label(self, x, y, t, h=3, align="middle", c=INK, layer=None, owner=None, limit=0):
+  def label(self, x, y, t, h=3, align="middle", c=INK, layer=None, owner=None, limit=0, field=None):
     if t is None or t == "":
       return
     require(
@@ -102,7 +102,15 @@ class Page:
     if limit:
       h = min(h, limit / max(0.1, advance(t)))
     require(h >= 2.45, "PAPER.TYPE", self.sid, f"overset label {t!r}")
-    return self.put(text(x, y, t, h, align, c), layer, owner)
+    label = self.put(text(x, y, t, h, align, c), layer, owner)
+    if field:
+      obj = self.book["objects"][label["owner"]]
+      label["field"] = field
+      # A functional reference alone never proves a numerical value or a specific operating point.
+      label["field_basis"] = (
+        "?" if field == "interlock" else obj.get(field + "_basis", obj["basis"] if field == "name" else "?")
+      )
+    return label
 
   def segment(self, x, y, u, v, w=0.25, c=INK, **kw):
     return self.put(line((x, y), (u, v), w=w, c=c, **kw))
@@ -210,10 +218,10 @@ class Page:
     self.locks.add(tag)
     return spec.get("x", x), spec.get("y", y)
 
-  def label_at(self, tag, x, y, t, h=3, c=INK, limit=0, align="middle"):
+  def label_at(self, tag, x, y, t, h=3, c=INK, limit=0, align="middle", field=None):
     edit = self.edits.get("labels", {}).get(tag, [0, 0])
     require(len(edit) == 2 and all(finite(a) for a in edit), "LAYOUT.PIN", tag, "offset")
-    return self.label(x + edit[0], y + edit[1], t, h, align, c, "TAG", tag, limit=limit)
+    return self.label(x + edit[0], y + edit[1], t, h, align, c, "TAG", tag, limit=limit, field=field)
 
   def add(self, tag, x, y, flip=1, kind=None):
     obj = self.book["objects"].get(tag, {})
