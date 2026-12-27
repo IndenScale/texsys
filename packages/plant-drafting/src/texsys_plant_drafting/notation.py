@@ -48,7 +48,7 @@ def handoff(p, tag):
   _, color, w, dash = MEDIA[medium]
   stub = p.put(line(*run, w=w, c=color, dash=dash), medium, tag)
   stub["handoff"] = dict(**meta, port=port)
-  text = meta["point"] + "   " + meta["to"]
+  text = meta["point"] + "   " + p.address(meta["to"], tag)
   length = max(26, advance(text) * 2.6 + 5)
   cx = x0 + dx * length / 2
   # The point is at the controller side for a measurement and at the field side for a command.
@@ -181,7 +181,7 @@ def motor_link(p, tag, x, y, span):
       if len(fids) != 1:
         continue
       ref = s["id"]
-      msg = f"{motor}   /   {fids[0]}   →   {ref}"
+      msg = f"{motor}   /   {fids[0]}   →   {p.address(ref, motor)}"
       if advance(msg) * 2.45 > span:
         continue
       printed = p.label_at(tag, x, y, msg, 2.7, ACCENT, span)

@@ -18,6 +18,7 @@ RULES = {
   "BOOK.ID": "图号、位号与端口标识唯一，必填字段可读",
   "BOOK.REF": "跨页引用存在并包含对应对象",
   "BOOK.SOURCE": "引用的依据必须登记，未核实对象不得冒充实装",
+  "BOOK.ZONE": "按最终图块或首个接点核实图号、目标位号与纸面分区",
   "BOOK.SERVICE": "布线实长、弯头与每相端子仅计一次，对齐参算模型和求解电流",
   "BOOK.SDL": "所选模型的连接和设备覆盖，图中新增候选不替换模型端口",
   "MAP.CUT": "开放边界、设备类型与假设路径分列，不据不完整拓扑签发施工图",
@@ -106,6 +107,7 @@ def related_tags(sheet):
 def check_book(book):
   """No inference from drawing coordinates. Check book references before projecting."""
   require(isinstance(book, dict) and book.get("schema") == 1, "BOOK.ID", "book", "expected schema 1")
+  require(type(book.get("grid_refs", False)) is bool, "BOOK.ZONE", "book", "grid_refs must be boolean")
   objects = book.get("objects", {})
   pages = book.get("sheets", [])
   require(

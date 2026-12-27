@@ -236,7 +236,7 @@ def _device_labels(p, boxes):
     heading = tag + "  [" + n["basis"] + "]"
     if tag in p.s.get("specimens", []):
       heading += "  型式"
-    ref = "   > " + cross[tag] if tag in cross else ""
+    ref = "   > " + p.address(cross[tag], tag) if tag in cross else ""
     return [(heading + ref, 3.05, ACCENT if ref else INK), (n["name"], 3.1, DARK)]
 
   fixed = p.edits.get("sides", {})

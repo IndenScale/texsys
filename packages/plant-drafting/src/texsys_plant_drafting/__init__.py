@@ -14,6 +14,7 @@ from texsys.evidence import canonical_digest
 from .catalog import CATALOG, MEDIA
 from .export import svg, cad, cadname
 from .layout import project
+from .locator import location_csv
 from .registers import duty, DUTY_COLUMNS
 from .pagination import paginate
 from .projection import project_sdl
@@ -194,6 +195,8 @@ def build(context):
     save("catalog", "symbols.json", CATALOG)
   if "model" in paths:
     save("system-model", "system.sdl.json", model)
+  if book.get("grid_refs"):
+    save("plot-locations", "locations.csv", location_csv(book, pages))
   if "service_trace" in book:
     save("service-routes", "service-routes.csv", route_csv(book))
   if any(p["profile"] == "LIST" for p in pages):

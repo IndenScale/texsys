@@ -7,6 +7,7 @@ from itertools import pairwise
 
 from .catalog import INK, FINE, DARK, ACCENT, MEDIA, CATALOG, line, rect
 from .interface_layout import interface
+from .locator import locate
 from .scene import Page, MID, advance, bounds, overlaps, spanbox
 from .pagination import _ordered_runs
 from .registers import listing, legend
@@ -128,7 +129,9 @@ def process(p):
         )
       if tag in s.get("cross", {}) and not handoff(p, tag):
         p.reference(
-          p.label_at(tag, cx, item["box"][1] - 2.8, "→ " + s["cross"][tag], 2.7, ACCENT), s["cross"][tag], tag
+          p.label_at(tag, cx, item["box"][1] - 2.8, "→ " + p.address(s["cross"][tag], tag), 2.7, ACCENT),
+          s["cross"][tag],
+          tag,
         )
     end_medium = n.links[r[-2], b]
     p.junction(headers[a], y, m)
@@ -176,7 +179,7 @@ def process(p):
         p.label_at(t, tx + 7.8, cy + 1, n.objects[t]["name"], 2.7, FINE, align="start", field="name", limit=27)
         if t in s.get("cross", {}):
           ref = s["cross"][t]
-          p.reference(p.label_at(t, tx + 7.8, cy - 3.4, "→ " + ref, 2.55, ACCENT, align="start"), ref, t)
+          p.reference(p.label_at(t, tx + 7.8, cy - 3.4, "→ " + p.address(ref, t), 2.55, ACCENT, align="start"), ref, t)
     p.label(23.8, y + 1, st["id"], 2.9, c=MEDIA[m][1], limit=14)
     end_label = end_medium if direction == 1 else m
     p.label(399.5, y + 1, end_label, 2.8, c=MEDIA[end_label][1], limit=16)
@@ -346,13 +349,17 @@ def electrical(p):
         if tag in s.get("cross", {}) and not (pitch >= 96 and handoff(p, tag)):
           ref = s["cross"][tag]
           p.reference(
-            p.label_at(tag, u + offset, v + 9, "→ " + ref, 2.7, ACCENT, pitch / 2 - offset - 1, "start"), ref, tag
+            p.label_at(
+              tag, u + offset, v + 9, "→ " + p.address(ref, tag), 2.7, ACCENT, pitch / 2 - offset - 1, "start"
+            ),
+            ref,
+            tag,
           )
       else:
         p.label_at(tag, u, v + 13, tag + "  " + objs[tag]["name"], 3.0, DARK, pitch - 2, field="name")
         ref = s.get("cross", {}).get(tag)
         if ref:
-          p.reference(p.label_at(tag, u, v + 18, "→ " + ref, 2.7, ACCENT), ref, tag)
+          p.reference(p.label_at(tag, u, v + 18, "→ " + p.address(ref, tag), 2.7, ACCENT), ref, tag)
     vals = [
       branch["id"],
       branch["name"],
@@ -438,7 +445,9 @@ def functional(p):
     p.label_at(t, x, y + 3, property_text(p, t) or "参数待核", 3.65, DARK, w - 4, field="detail")
     if t in s.get("members", {}):
       ref, device = s["members"][t]
-      p.reference(p.label_at(t, x, y + 9, device + "   →   " + ref, 2.85, ACCENT, w - 3), ref, device)
+      p.reference(
+        p.label_at(t, x, y + 9, device + "   →   " + p.address(ref, device), 2.85, ACCENT, w - 3), ref, device
+      )
   # Explicit scope notes use vacant cells beyond the service ports, and are not additional model blocks.
   boundary = s.get("boundaries", {})
   require(set(boundary) <= n.nodes, "BFD.FLOW", p.sid, "unknown boundary")
@@ -575,7 +584,7 @@ def control(p):
         tag,
         cx,
         cy + 15.7,
-        (obj.get("detail") or "待核") + ("    → " + ref if ref else ""),
+        (obj.get("detail") or "待核") + ("    → " + p.address(ref, tag) if ref else ""),
         2.8,
         FINE,
         65,
@@ -734,6 +743,16 @@ def project(book, overlay=None):
   index = check_book(book)
   overlay = overlay or {}
   require(isinstance(overlay, dict) and set(overlay) <= set(index), "LAYOUT.PIN", "book", "unknown sheet")
+  pages = _render(book, index, overlay, None)
+  if not book.get("grid_refs"):
+    return pages
+  directory = locate(book, pages)
+  final = _render(book, index, overlay, directory)
+  require(locate(book, final) == directory, "BOOK.ZONE", "book", "reference text moved a target anchor")
+  return final
+
+
+def _render(book, index, overlay, directory):
   pages = []
   for ix, s in enumerate(index.values(), 1):
     edits = overlay.get(s["id"], {})
@@ -747,7 +766,7 @@ def project(book, overlay=None):
       "not a placement field",
     )
     n = Network(book, s)
-    p = Page(book, n, edits, ix, len(index))
+    p = Page(book, n, edits, ix, len(index), directory)
     render = (
       process
       if n.profile in PROCESS
@@ -769,6 +788,9 @@ def project(book, overlay=None):
   for page in pages:
     for r in page["refs"]:
       node = index[r["to"]].get(r.get("tag"))
-      if node:
+      if "zone" in r:
+        _, x, y, _ = directory[r["to"], r["tag"]]
+        r["destination"] = [max(0, round(x - 65, 3)), max(0, round(y - 45, 3))]
+      elif node:
         r["destination"] = [max(0, round(node["x"] - 65, 3)), max(0, round(node["y"] - 45, 3))]
   return pages

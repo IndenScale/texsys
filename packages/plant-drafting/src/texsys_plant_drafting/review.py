@@ -4,6 +4,7 @@ from collections import Counter
 from itertools import combinations, pairwise
 from math import dist
 from texsys_diagram import check_document
+from .locator import address, verify_locations
 from .graph import PROCESS, require, Network, tag_of, check_book, RULES
 from .interfaces import expected_kind as interface_port
 from .catalog import CATALOG, MEDIA, inscription
@@ -57,7 +58,7 @@ def implicit_anchors(page, net):
   return locations
 
 
-def check_page(page, net):
+def check_page(page, net, directory=None):
   sid = net.sid
   nodes = {n["id"]: n for n in page["nodes"]}
   require(len(nodes) == len(page["nodes"]), "BOOK.ID", sid, "duplicate insert")
@@ -267,7 +268,7 @@ def check_page(page, net):
     (t, key): value
     for t, n in nodes.items()
     for key, value in inscription(
-      n["kind"], t, n if net.profile == "INTERFACE" else None, net.sheet.get("cross", {}).get(t)
+      n["kind"], t, n if net.profile == "INTERFACE" else None, address(directory, net.sheet.get("cross", {}).get(t), t)
     ).items()
   }
   for op, box in labels:
@@ -316,6 +317,7 @@ def review(book, pages):
   index = check_book(book)
   require(list(index) == [p["id"] for p in pages], "BOOK.ID", "book", "sheet mismatch")
   result = []
+  directory = verify_locations(book, pages) if book.get("grid_refs") else None
   for page in pages:
     if page["profile"] == "LEGEND":
       samples = [o for o in page["items"] if "sample" in o]
@@ -329,8 +331,8 @@ def review(book, pages):
         "missing or incorrect pen",
       )
     net = Network(book, index[page["id"]])
-    result.append(check_page(page, net))
+    result.append(check_page(page, net, directory))
   used = {t for s in book["sheets"] for t in tag_of(s) if book["objects"][t].get("schedule", False)}
   listed = [tag for s in book["sheets"] if s["profile"] == "LIST" for tag in s["tags"]]
   require(Counter(listed) == Counter(used), "LIST.COVER", "schedule", "object list missing or repeated")
-  return dict(version="plant-review-3", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")
+  return dict(version="plant-review-4", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")

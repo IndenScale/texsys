@@ -6,6 +6,7 @@ import unicodedata
 
 from .catalog import INK, FINE, ACCENT, DARK, MEDIA, CATALOG, glyph, inscription, line, text, circle, rect, transform
 from .graph import require, finite
+from .locator import address
 
 PAPER = (420, 297)
 BODY = (20, 35, 404, 206)
@@ -65,7 +66,8 @@ def symbol_box(item):
 
 
 class Page:
-  def __init__(self, book, net, overlay, ix, total):
+  def __init__(self, book, net, overlay, ix, total, directory=None):
+    self.directory = directory
     self.book, self.net, self.s = book, net, net.sheet
     self.sid = net.sid
     self.edits = overlay
@@ -147,7 +149,16 @@ class Page:
     for n, note in enumerate(b["notes"]):
       self.label(21, 266 + 7 * n, note, 2.85, "start", INK, limit=149)
     r = s.get("refs", [])
-    self.label(181, 259, "关联图纸    /    图号跳转" if r else "本页接口", 3.1, "start", ACCENT)
+    self.label(
+      181,
+      259,
+      ("关联图纸    /    图中引用附分区" if self.directory is not None else "关联图纸    /    图号跳转")
+      if r
+      else "本页接口",
+      3.1,
+      "start",
+      ACCENT,
+    )
     if not r:
       notes = s.get("interface_notes", ["独立图页，无其他图号引用。"])
       require(len(notes) <= 3, "BOOK.REF", self.sid, "up to three interface notes")
@@ -170,10 +181,26 @@ class Page:
     self.label(358, 275, b["date"], 3, "start", INK)
     self.label(358, 283, f"NTS     {self.ix:02d} / {self.total:02d}", 3.3, "start", ACCENT)
 
+  def address(self, target, tag):
+    return address(self.directory, target, tag)
+
+  def can_link(self, target):
+    refs = self.s.get("refs", [])
+    if target in refs:
+      return True
+    if self.directory is not None and self.net.profile in {"LIST", "LEGEND"}:
+      page = next((s for s in self.book["sheets"] if s["id"] == target), {})
+      return page.get("section", {}).get("id") in refs
+    return False
+
   def reference(self, item, target, tag):
-    require(item and target in self.s.get("refs", []), "BOOK.REF", self.sid, tag)
+    require(item and self.can_link(target), "BOOK.REF", self.sid, tag)
     item["target"] = target
-    self.refs.append(dict(to=target, box=bounds(item), tag=tag))
+    ref = dict(to=target, box=bounds(item), tag=tag)
+    if self.directory is not None:
+      ref["zone"] = self.directory[target, tag][0]
+      item.update(locator=ref["zone"], target_tag=tag)
+    self.refs.append(ref)
 
   def table(self, y, heights, widths, rows, start=15, formats=()):
     self.layer = "TABLE"
@@ -243,7 +270,7 @@ class Page:
     self.symbols.add(kind)
     self.items.append(dict(op="insert", layer="DEVICE", owner=tag, index=len(self.nodes) - 1))
     for key, (t, dy, h, limit) in inscription(
-      kind, tag, data if self.net.profile == "INTERFACE" else None, self.s.get("cross", {}).get(tag)
+      kind, tag, data if self.net.profile == "INTERFACE" else None, self.address(self.s.get("cross", {}).get(tag), tag)
     ).items():
       op = self.label(x, y + dy, t, h, c=INK, layer="DEVICE", owner=tag, limit=limit)
       op["attribute"] = key

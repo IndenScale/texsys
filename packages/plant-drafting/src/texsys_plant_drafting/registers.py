@@ -4,7 +4,7 @@ from collections import defaultdict
 
 from .catalog import ACCENT, CATALOG, DARK, FINE, MEDIA, rect, line
 from .graph import finite, require, related_tags, tag_of, Network
-from .scene import MID
+from .scene import MID, advance
 
 DUTY_COLUMNS = ["流股", "回路", "流量 m³/h", "扬程 m", "输入 kW", "电流 A", "线损 W"]
 
@@ -46,12 +46,53 @@ def duty(book, tag, query):
   ]
 
 
+def row_links(p, tag, cell, width):
+  """Each printed target is a separate PDF destination, including the electrical alias of a pump."""
+  targets = []
+  for s in p.book["sheets"]:
+    if tag not in related_tags(s):
+      continue
+    ref = s["id"]
+    actual = s.get("origin", {}).get("alias", {}).get(tag, tag)
+    label = p.address(ref, actual)
+    targets.append((ref, actual, label))
+  require(targets and cell, "BOOK.ZONE", p.sid, "unplotted row " + tag)
+  x, y = cell["points"][0]
+  room = width - 5
+  pitch = room / len(targets)
+  h = min(3, (pitch - 3) / max(advance(t) for _, _, t in targets))
+  require(h >= 2.45, "PAPER.TYPE", p.sid, tag + " requires a wider index column")
+  p.items.remove(cell)
+  for i, (ref, actual, label) in enumerate(targets):
+    op = p.label(x - room / 2 + (i + 0.5) * pitch, y, label, h, "middle", ACCENT, "TABLE", tag)
+    op["row_tag"] = tag
+    if p.can_link(ref):
+      p.reference(op, ref, actual)
+
+
+def legend_uses(p, k, tags, x, center, dx):
+  actual = []
+  for tag in sorted(tags):
+    sid = next((s["id"] for s in p.book["sheets"] if tag in tag_of(s) and p.can_link(s["id"])), None)
+    if sid:
+      actual.append((sid, tag))
+  for i, (sid, t) in enumerate(actual[:2]):
+    op = p.label(
+      x + 37, center + 1.3 + 6.1 * i, t + "    " + p.address(sid, t), 2.85, "start", ACCENT, "LEGEND", t, limit=dx - 40
+    )
+    op["example_kind"] = k
+    p.reference(op, sid, t)
+  return bool(actual)
+
+
 def listing(p):
   queries = p.s.get("duties", {})
   tags = p.s["tags"]
   require(set(queries) <= set(tags), "LIST.DUTY", p.sid, "unlisted equipment")
   pumps = [["位号", "名称 / 试算型号", *DUTY_COLUMNS, "功能依据", "参数依据", "关联图号"]]
   other = [["位号", "名称", "类型", "规格或工况", "功能依据", "参数依据", "关联图号"]]
+  if p.directory is not None:
+    pumps[0][-1] = other[0][-1] = "图号及分区"
   for tag in tags:
     obj = p.book["objects"][tag]
     refs = [s["id"] for s in p.book["sheets"] if tag in related_tags(s)]
@@ -86,6 +127,9 @@ def listing(p):
     cells = p.table(y, [pitch] * len(rows), widths, rows, formats=align)
     for row, rec in zip(cells[1:], rows[1:], strict=True):
       t = rec[0]
+      if p.directory is not None:
+        row_links(p, t, row[-1], widths[-1])
+        continue
       refs = [s["id"] for s in p.book["sheets"] if t in tag_of(s) and s["id"] in p.s.get("refs", [])]
       if refs:
         p.reference(row[0], refs[0], t)
@@ -168,6 +212,8 @@ def legend(p):
       p.add("K" + str(keys.index(k) + 1), x + 18, center + dy, 1, k)
       p.label(x + 37, center - 5.1, CATALOG[k]["title"], 3.35, "start", DARK, limit=dx - 40)
       tags = examples.get(k, [])
+      if p.directory is not None and tags and legend_uses(p, k, tags, x, center, dx):
+        continue
       value = "   ".join(tags[:2]) if tags else group(k)
       p.label(x + 37, center + 1.3, value, 2.85, "start", ACCENT, limit=dx - 40)
       refs = [s["id"] for s in p.book["sheets"] if set(tags) & tag_of(s)]
@@ -176,7 +222,14 @@ def legend(p):
   p.put(line((15, 208), (410, 208), w=0.33, c=DARK))
   p.label(20, 214, "管线、测量与信号" if examples else "全库线型", 3.15, "start", DARK)
   if examples:
-    p.label(404, 214, "图形    /    名称、示例位号及图号", 2.85, "end", FINE)
+    p.label(
+      404,
+      214,
+      "图形    /    名称、示例位号、图号和分区" if p.directory is not None else "图形    /    名称、示例位号及图号",
+      2.85,
+      "end",
+      FINE,
+    )
   ncol = 6 if len(media) <= 12 else 7
   col_width = 392 / ncol
   for i, m in enumerate(media):

@@ -282,3 +282,73 @@ def test_service_series_overrides_rejected(fault):
     r["engineering_acceptance"] = "pass"
   with pytest.raises(Invalid, match="BOOK.SERVICE"):
     bind_services(book, model, d, r)
+
+
+def test_paper_grid_border_and_tick_convention():
+  from texsys_plant_drafting.locator import zone
+
+  assert zone(15, 10) == "A1" and zone(410, 287) == "F8"
+  assert zone(15 + 395 / 8, 10 + 277 / 6) == "B2"
+  assert zone(15 + 395 / 8 - 1e-5, 10 + 277 / 6 - 1e-5) == "A1"
+  with pytest.raises(Invalid, match="BOOK.ZONE"):
+    zone(411, 250)
+
+
+def test_index_moves_with_an_insert_and_identifies_its_electrical_alias():
+  from texsys_plant_drafting.locator import location_csv
+  from texsys_plant_drafting.export import svg
+  import ezdxf
+
+  book = project_sdl(recipe() | {"grid_refs": True}, station(3))
+
+  def generate(x):
+    pages = project(book, {"PFD-01": {"pins": {"P1": {"x": x}}}})
+    review(book, pages)
+    rows = list(csv.DictReader(io.StringIO(location_csv(book, pages).lstrip("\ufeff"))))
+    entry = next(r for r in rows if r["图号"] == "PFD-01" and r["图上位号"] == "P1")
+    assert next(r for r in rows if r["图上位号"] == "M-P1")["对应对象"] == "P1"
+    tags = [o for o in pages[-1]["items"] if o.get("row_tag") == "P1"]
+    assert [t["target_tag"] for t in tags] == ["P1", "P1", "M-P1"]
+    assert tags[0]["text"] == "PFD-01 " + entry["分区"]
+    assert f'data-zone="{entry["分区"]}"' in svg(pages[-1])
+    dxf = ezdxf.read(io.StringIO(cad(pages)))
+    text = next(t for t in dxf.layouts.get("EQ-01").query("TEXT") if t.dxf.text == tags[0]["text"])
+    assert [t.value for t in text.get_xdata("TXSYS")][-3:] == ["SHEET=PFD-01", "TAG=P1", "ZONE=" + entry["分区"]]
+    return entry["分区"]
+
+  assert generate(130) != generate(180)
+
+
+@pytest.mark.parametrize("corruption", ["stale", "tag", "zone", "link", "missing", "false", "anchor"])
+def test_cannot_reassign_a_paper_destination(corruption):
+  b = project_sdl(recipe() | {"grid_refs": True}, station(3))
+  pages = project(b)
+  item = next(o for o in pages[-1]["items"] if o.get("row_tag") == "P1")
+  link = next(o for o in pages[-1]["refs"] if o.get("tag") == "P1")
+  if corruption == "stale":
+    item["text"] = "PFD-01 F8"
+  if corruption == "tag":
+    item["target_tag"] = "P2"
+  if corruption == "zone":
+    link["zone"] = "F8"
+  if corruption == "link":
+    link["destination"] = [0, 0]
+  if corruption == "missing":
+    pages[-1]["refs"].remove(link)
+  if corruption == "false":
+    b["grid_refs"] = "true"
+  if corruption == "anchor":
+    pages[0]["nodes"][0]["x"] += 50
+  with pytest.raises(Invalid, match="BOOK.ZONE"):
+    review(b, pages)
+
+
+def test_index_retains_all_row_links_across_pagination():
+  from texsys_plant_drafting.pagination import paginate
+
+  src = project_sdl(recipe() | {"grid_refs": True}, station(8))
+  book, placement = paginate(src, {"PFD-01": {"order": ["P3"]}})
+  pages = project(book, placement)
+  review(book, pages)
+  row = {o["target"]: o["target_tag"] for o in pages[-1]["items"] if o.get("row_tag") == "P8"}
+  assert row == {"PFD-01-2": "P8", "PID-01-2": "P8", "E-01-2": "M-P8"}

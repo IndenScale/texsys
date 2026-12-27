@@ -49,6 +49,8 @@ def svg(page, *, review=False):
     attrs = {"data-layer": op["layer"], "data-owner": key}
     if op.get("target"):
       attrs["data-sheet"] = op["target"]
+      if "locator" in op:
+        attrs.update({"data-zone": op["locator"], "data-target": op["target_tag"]})
     if review and key in known:
       attrs["data-basis"] = code
       if op.get("field"):
@@ -154,6 +156,10 @@ def cad(pages):
         data = [(1000, op["owner"])]
         if op["owner"] in evidence:
           data.append((1000, "BASIS=" + evidence[op["owner"]]))
+        if "locator" in op:
+          data.extend(
+            [(1000, "SHEET=" + op["target"]), (1000, "TAG=" + op["target_tag"]), (1000, "ZONE=" + op["locator"])]
+          )
         obj.set_xdata("TXSYS", data)
 
     made = set()
@@ -213,6 +219,16 @@ def cad(pages):
         for tag, face in faces.get(n["id"], {}).items():
           label = ref.get_attrib(tag)
           label.dxf.height = face["h"] * 0.81
+          if "locator" in face:
+            label.set_xdata(
+              "TXSYS",
+              [
+                (1000, face["owner"]),
+                (1000, "SHEET=" + face["target"]),
+                (1000, "TAG=" + face["target_tag"]),
+                (1000, "ZONE=" + face["locator"]),
+              ],
+            )
           x, y = face["points"][0]
           r = face["length"] / 2
           label.set_placement((x - r, 297 - y), (x + r, 297 - y), align=Align.FIT)
