@@ -1,0 +1,28 @@
+title = "TexSys    /    公用工程制图示例"
+subtitle = "循环水、液冷、公用工程与制图符号"
+note = "四个算例或图集各自独立。图号和位号的作用范围限于本册，各册没有共同的设备身份或贯通的介质。"
+external_audit = false
+
+[volumes.pumping]
+folder = "plant-drafting/build/plant"
+title = "循环水站"
+subtitle = "泵组    /    流程、管仪、配电及设备表"
+revision = "D01"
+
+[volumes.utilities]
+folder = "plant-interfaces/build/plant"
+title = "公用工程专项"
+subtitle = "给水、消防、自控及双电源"
+revision = "D01"
+
+[volumes.library]
+folder = "plant-symbols/build/plant"
+title = "符号库"
+subtitle = "原型    /    符号外形、语义及端口"
+revision = "D02"
+
+[volumes.cooling]
+folder = "plant-liquid/build/plant"
+title = "液冷接口"
+subtitle = "设施侧与冷板侧换热接口"
+revision = "D01"
