@@ -90,6 +90,8 @@ def load_volume(root, key, spec, check_audit=True):
   require(report["source_digest"] == canonical_digest(scene["source"]), f"{key}: stale design projection")
   profiles = {p["profile"] for p in scene["pages"]}
   required_assets = {s + ".svg" for s in pages}
+  if "CAD.MODEL" in report.get("rule_catalog", {}) or {"model.dxf", "windows.csv"} & assets.keys():
+    required_assets.update(["model.dxf", "windows.csv"])
   if profiles == {"LEGEND"}:
     required_assets.update(["symbols.json", "ports.csv"])
   if "LIST" in profiles:

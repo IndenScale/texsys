@@ -335,4 +335,4 @@ def review(book, pages):
   used = {t for s in book["sheets"] for t in tag_of(s) if book["objects"][t].get("schedule", False)}
   listed = [tag for s in book["sheets"] if s["profile"] == "LIST" for tag in s["tags"]]
   require(Counter(listed) == Counter(used), "LIST.COVER", "schedule", "object list missing or repeated")
-  return dict(version="plant-review-5", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")
+  return dict(version="plant-review-6", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")

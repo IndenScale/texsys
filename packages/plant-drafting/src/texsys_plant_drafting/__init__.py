@@ -15,6 +15,7 @@ from .catalog import CATALOG, MEDIA
 from .export import svg, cad, cadname
 from .layout import project
 from .locator import location_csv
+from .modelspace import modelspace
 from .registers import duty, DUTY_COLUMNS
 from .pagination import paginate
 from .projection import project_sdl
@@ -176,6 +177,7 @@ def build(context):
     pages = project(book, placement)
     report = review(book, pages)
     drawing = cad(pages)
+    editable, windows = modelspace(drawing, pages)
   except Invalid as e:
     raise ValueError(f"{paths['source']}:1 {e}") from e
   out = context.build_path / Path(context.output or "plant/drawing.json").parent
@@ -213,6 +215,8 @@ def build(context):
     if page["routes"]:
       save(f"evidence-{i}", page["id"] + ".basis.svg", svg(page, review=True), "diagnostic")
   save("cad", "plant.dxf", drawing)
+  save("cad-model", "model.dxf", editable)
+  save("cad-windows", "windows.csv", windows)
   save(
     "drawing-model", "drawing.json", dict(schema=1, source=book, medium=MEDIA, catalog=CATALOG, pages=pages, **proof)
   )
