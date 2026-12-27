@@ -86,6 +86,8 @@ def process(p):
     )
   p.layer = "DEVICE"
   table = [["流股", "介质", "正向起点", "正向终点", "支路及边界", "流量  m³/h", "扬程  m", "温度  °C", "依据与状态"]]
+  if n.profile == "PFD" and any("thermal_path" in row for row in streams.values()):
+    table[0][7] = "实际入 → 出  °C"
   if n.profile == "PID":
     table[0][7] = "仪表位号"
   for r, y in zip(runs, ticks, strict=True):

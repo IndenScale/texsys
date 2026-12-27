@@ -35,6 +35,7 @@ from .tcs_study import evaluate_tcs
 from .unit import evaluate_unit
 from .valuation_aidc import build_aidc_valuation_target
 from .water import evaluate_water
+from .water_balance import build_balance
 
 
 class DatacenterPackage(TexsysPackage):
@@ -134,6 +135,8 @@ class DatacenterPackage(TexsysPackage):
       TargetDefinition("datacenter:water-study", self.name, self.version, self.build_water,
                        profiles=("concept",), default_profile="concept",
                        dependencies=("datacenter:building-study",)),
+      TargetDefinition("datacenter:water-balance", self.name, self.version, build_balance,
+                       input_patterns=service_inputs, named_output=True),
       TargetDefinition("datacenter:service-study", self.name, self.version, build_service_study,
                        input_patterns=service_inputs, named_output=True),
       TargetDefinition("datacenter:aidc-valuation", self.name, self.version, build_aidc_valuation_target,

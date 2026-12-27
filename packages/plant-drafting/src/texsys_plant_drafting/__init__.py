@@ -20,6 +20,7 @@ from .pagination import paginate
 from .projection import project_sdl
 from .review import review
 from .graph import Invalid
+from .thermal_projection import balance_csv
 from .service_projection import bind_services, route_csv
 
 
@@ -156,6 +157,8 @@ def build(context):
   book = json.loads(paths["source"].read_text())
   overlay = json.loads(paths["overlay"].read_text()) if "overlay" in paths else {}
   try:
+    if "water_balance" in book and "model" not in paths:
+      raise Invalid("PFD.HEAT", "book", "water balance requires an SDL model")
     if "model" in paths:
       model = paths["model"].read_text()
       model = parse_sdl_text(model) if paths["model"].suffix == ".sdl" else json.loads(model)
@@ -197,6 +200,8 @@ def build(context):
     save("system-model", "system.sdl.json", model)
   if book.get("grid_refs"):
     save("plot-locations", "locations.csv", location_csv(book, pages))
+  if "water_balance" in book:
+    save("heat-balance", "water-balance.csv", balance_csv(book))
   if "service_trace" in book:
     save("service-routes", "service-routes.csv", route_csv(book))
   if any(p["profile"] == "LIST" for p in pages):

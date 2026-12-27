@@ -48,3 +48,22 @@ uv run --locked pytest tests/test_elbow_cfd.py -m e2e
 ## 覆盖边界
 
 新增的是串联支路的建模与回归能力。未引入新产品、未验证新架构，未形成独立留出集。新产品的自动化率、验证器复用率、专用代码占比和边际成本均无样本可算。测试次数、泵速和位置组合不计入产品覆盖。
+
+## 闭式水网温度与压功
+
+`datacenter:water-balance` 读取某个稳态水力工况的有符号流量、压力、标高、热边界及泵输入功率。它可以独立运行，也可以接在三维回填后的水力复算之后。[回归算例](../../tests/test_water_balance.py)含完整输入、反向流、无流、超载、基准压力变更和图纸追溯试验。
+
+```toml
+[build.targets.thermal]
+using = "datacenter:water-balance"
+scope = { source = "assets/water-input.json" }
+output = "build/network/water-balance.json"
+```
+
+- 输入版本为 1，单一不可压缩介质，`density_kg_m3` 与 `cp_kj_kg_k` 恒定。节点给出 `pressure_kpa_g`、`elevation_m`。支路列名义起终点、`kind`、带符号的 `flow_lpm` 与非负的 `dp_kpa`。重力项计入节点势差。取等效全压截面，忽略两端速度头差。各段照实际方向组装。倒流时互换被动段的入口、出口。停流段不报告出口温度。
+- 对上游求解器以 0.0001 L/min 输出的泵流量，先检查各节点原始质量残差，再对活动段做最小二乘守恒修正。每项修正与原始节点不平衡均限 0.000005 kg/s。出口方向改变、无定温锚点、无流量而强加热负荷、能量不闭合等均拒绝构建。
+- 水力功率为压升与体积流量之积。被动段压损转化的热按实际段加入。泵输入 `input_kw` 扣除水力功率后的余项，按给定 `loss_fraction_to_water` 分入水侧与环境。此系数合并泵和电机损失，需要实测或合理边界。如此可避免将水力功率在泵和管道各加一次。可对照 [EnergyPlus 的泵热量核算](https://bigladdersoftware.com/epx/docs/26-2/engineering-reference/pumps.html)，本实现将摩擦热分配到具体管段，损耗分摊定义也不同。
+- 对每个节点联立质量加权混合方程。负荷段 `heat_kw` 为外界入热，冷源段给定 `cooler_out_c` 并反算需移出的热量，不能同时指定两者。可给定 `capacity_kw`，超过则拒绝构建。未给容量时未知余量保持空值。冷源热负荷不能直接当作压缩机电功率。
+- 出图时把同一输入、结果、模型摘要与物理属性来源绑定到 `water_balance`，核对 SDL 端口和流量，按实际流向输出 `water-balance.csv`。温度计应按测点读取支路混合前的出口或节点混合后温度。变更定压位置、串联泵顺序或解耦支路方向后重新求解，不沿用原测点。
+
+本目标没有求解相变、制冷剂设备、实时控制或汽蚀。即使串联次序互换后闭式流量相同，泵吸入口绝压仍会变化。按 [KSB 对吸入条件的说明](https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/npsh-1116954)，判定汽蚀余量还需实际吸入几何、温度与汽化压力，以及相应工况下泵的必需汽蚀余量。未知的项目条件须保留待核。

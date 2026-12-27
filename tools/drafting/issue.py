@@ -96,6 +96,8 @@ def load_volume(root, key, spec, check_audit=True):
     required_assets.add("equipment.csv")
   if scene["source"].get("grid_refs"):
     required_assets.add("locations.csv")
+  if "water_balance" in scene["source"]:
+    required_assets.add("water-balance.csv")
   if "service_trace" in scene["source"]:
     required_assets.add("service-routes.csv")
   for sh in scene["pages"]:

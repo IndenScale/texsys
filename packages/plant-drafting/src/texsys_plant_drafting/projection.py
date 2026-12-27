@@ -170,5 +170,9 @@ def project_sdl(source, model):
       )
       sheet["links"] += chain(path, "AC")
     ok(set(cfg.get("media", {})) <= {a + ">" + b for a, b, _ in links}, "unused medium override")
+  if "water_balance" in book:
+    from .thermal_projection import bind_balance
+
+    bind_balance(book, model)
   check_book(book)
   return book
