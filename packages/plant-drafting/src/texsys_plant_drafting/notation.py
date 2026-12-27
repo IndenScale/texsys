@@ -116,7 +116,12 @@ def run_data(p, r, y, st):
     ("流速", f"{abs(eq['velocity_m_s']):.2f} m/s"),
   ]
   x = 51
-  for (key, val), width in zip(cols, (94, 52, 59, 59, 59), strict=True):
+  widths = (94, 52, 59, 59, 59)
+  if "route_data" in st:
+    r = st["route_data"]
+    widths = (70, 43, 53, 46, 47, 64)
+    cols.append(("转弯 / K", f"{r['bends']}   /   {r['k_minor']:.2f}   [?]"))
+  for (key, val), width in zip(cols, widths, strict=True):
     p.label(x + 2, y, key, 2.9, "start", ACCENT, "TAG", limit=20)
     p.label(x + 20, y, val, 3.0, "start", DARK, "TAG", limit=width - 24)
     if x > 51:
@@ -144,6 +149,8 @@ def electrical_fields(sheet):
   ]
   if any("voltage_v" in v or "r_ohm" in v or "x_ohm" in v for v in sheet["feeders"].values()):
     fields += [("每相 R / X   mΩ", "impedance"), ("受端线电压  V", "voltage_v"), ("相对标称压降  %", "drop_pct")]
+  if any("route_data" in v for v in sheet["feeders"].values()):
+    fields += [("单程 m / 端子 mΩ   试算", "routing")]
   return fields
 
 

@@ -19,11 +19,17 @@ from .pagination import paginate
 from .projection import project_sdl
 from .review import review
 from .graph import Invalid
+from .service_projection import bind_services, route_csv
 
 
 def read_inputs(context):
   info = inspect_project(context.root)
-  if set(context.scope) - {"source", "overlay", "model"} or "source" not in context.scope:
+  allowed = {"source", "overlay", "model", "services", "service_input"}
+  if {"services", "service_input"} & set(context.scope) and not {"services", "service_input", "model"} <= set(
+    context.scope
+  ):
+    raise ValueError("a service projection needs declared inputs, computed services and SDL")
+  if set(context.scope) - allowed or "source" not in context.scope:
     raise ValueError("unknown drawing scope")
   paths = {}
   for k, v in context.scope.items():
@@ -111,7 +117,7 @@ def connection_csv(book, pages):
           "是" if edge["reverse"] else "否",
           mode,
           chain,
-          page["link_basis"],
+          edge.get("basis", page["link_basis"]),
         ]
       )
   return "\ufeff" + buffer.getvalue()
@@ -153,6 +159,15 @@ def build(context):
       model = paths["model"].read_text()
       model = parse_sdl_text(model) if paths["model"].suffix == ".sdl" else json.loads(model)
       book = project_sdl(book, model)
+    if "service_trace" in book or any(
+      "route_data" in entry for s in book["sheets"] for k in ("streams", "feeders") for entry in s.get(k, {}).values()
+    ):
+      raise Invalid("BOOK.SERVICE", "book", "route data must come from the declared service report")
+    proof = {}
+    if "services" in paths:
+      services = {k: json.loads(paths[k].read_text()) for k in ("service_input", "services")}
+      bind_services(book, model, services["service_input"], services["services"])
+      proof = {"service_basis": services}
     book, placement = paginate(book, overlay)
     pages = project(book, placement)
     report = review(book, pages)
@@ -179,6 +194,8 @@ def build(context):
     save("catalog", "symbols.json", CATALOG)
   if "model" in paths:
     save("system-model", "system.sdl.json", model)
+  if "service_trace" in book:
+    save("service-routes", "service-routes.csv", route_csv(book))
   if any(p["profile"] == "LIST" for p in pages):
     save("equipment-list", "equipment.csv", equipment_csv(book))
   if any(p["routes"] for p in pages):
@@ -188,7 +205,9 @@ def build(context):
     if page["routes"]:
       save(f"evidence-{i}", page["id"] + ".basis.svg", svg(page, review=True), "diagnostic")
   save("cad", "plant.dxf", drawing)
-  save("drawing-model", "drawing.json", dict(schema=1, source=book, medium=MEDIA, catalog=CATALOG, pages=pages))
+  save(
+    "drawing-model", "drawing.json", dict(schema=1, source=book, medium=MEDIA, catalog=CATALOG, pages=pages, **proof)
+  )
   save(
     "discipline-review",
     "review.json",

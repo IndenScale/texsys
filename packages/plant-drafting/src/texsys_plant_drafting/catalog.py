@@ -6,7 +6,7 @@ from math import cos, sin, pi
 import re
 from texsys_diagram import resolve_symbol
 
-VERSION = "1.1"
+VERSION = "1.2"
 INK = "#182c3a"
 FINE = "#526270"
 ACCENT = "#006662"
@@ -35,6 +35,12 @@ MEDIA = {
   "ENERGY": ("能量流", "#174467", 0.6, ""),
   "HEAT": ("热流", RUST, 0.55, ""),
   "FLOW": ("功能流", ACCENT, 0.5, ""),
+  "CWR": ("冷却回水", "#864528", 0.45, ""),
+  "AIR": ("送风", "#17637c", 0.48, ""),
+  "SIG": ("控制信号", ACCENT, 0.35, "3,1.5"),
+  "STATE": ("状态反馈", "#304877", 0.35, "4,1,1,1"),
+  "ALM": ("报警信号", "#9b4535", 0.35, "5,1,1,1"),
+  "RES": ("备用路径", "#694224", 0.45, "3,1.5"),
 }
 WATER = {"W", "CHWS", "CHWR", "CW", "BP", "FH"}
 SIGNALS = {"AI", "AO", "DI", "DO", "NET"}
@@ -493,6 +499,9 @@ def make():
     for dy in (-2, 0, 2):
       rack.append(line((1.5, y + dy), (7.5, y + dy), w=0.2))
   add("liquid-rack", "双路液冷机柜", pins, rack, "liquid", "project")
+  from .interface_symbols import populate
+
+  populate(catalog, add)
   return catalog
 
 
@@ -504,8 +513,11 @@ def glyph(kind):
   return resolve_symbol(requested, {kind: CATALOG[kind]}, VERSION)["actual"]
 
 
-def inscription(kind, tag):
+def inscription(kind, tag, node=None, target=None):
   """Functional letters and loop identity, never an assumed algorithm or mounting class."""
+  if kind == "function" and node:
+    mark = tag + "  [" + node["basis"] + "]" + ("  > " + target if target else "")
+    return {"USE_NAME": (node["name"], -0.6, 3.75, 31), "TAG_REF": (mark, 4.85, 2.85, 31)}
   face = CATALOG[kind].get("face")
   if not face:
     return {}

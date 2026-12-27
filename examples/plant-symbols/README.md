@@ -1,6 +1,6 @@
 # 工程图符与端口样册
 
-[图例清单](assets/book.json) 将水路、液冷、电气、仪表和控制图形分成两页。在工作区根目录构建后，`build/plant/plant.dxf` 可作为图块源，`symbols.json` 记录矢量图元，`ports.csv` 列出局部坐标、方向、类别、可选性和参照页码。坐标原点为图块基点，纵坐标向下，写入 CAD 时变号。
+[图例清单](assets/book.json) 分成四页。前两页为工艺水路、阀组、电气和测控，后两页为供回水分界、服务关系、液冷、消防及备用电源接口。符号版本 1.2 共 96 项、217 个端口，线样 27 种。在工作区根目录构建后，`build/plant/plant.dxf` 可作为图块源，`symbols.json` 记录矢量图元，`ports.csv` 列出局部坐标、方向、类别、可选性和参照页码。坐标原点为图块基点，纵坐标向下，写入 CAD 时变号。
 
 ```sh
 uv run --locked texsys build -p examples/plant-symbols

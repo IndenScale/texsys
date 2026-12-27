@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "project": "工程制图符号库",
-  "revision": "D01",
+  "revision": "D02",
   "date": "2026-12-27",
   "stage": "矢量原型 · 研究约定",
   "notes": [
@@ -42,7 +42,7 @@
         "liquid-rack"
       ],
       "short": "水路",
-      "refs": ["L-02"],
+      "refs": ["L-02", "L-03", "L-04"],
       "caption": "图符名下列出本地接口。水路从左到右，电气从上到下。反向水路镜像几何且保留文字方向。"
     },
     {
@@ -80,8 +80,72 @@
         "alarm"
       ],
       "short": "电气与自控",
-      "refs": ["L-01"],
+      "refs": ["L-01", "L-03", "L-04"],
       "caption": "图符名下列出本地接口。水路从左到右，电气从上到下。反向水路镜像几何且保留文字方向。"
+    },
+    {
+      "id": "L-03",
+      "profile": "LEGEND",
+      "title": "水路分界、服务与测控接口",
+      "symbols": [
+        "function",
+        "condenser",
+        "heat-transfer",
+        "paired-header",
+        "supply-return",
+        "return-supply",
+        "service-hub",
+        "air-terminal",
+        "plenum",
+        "plate-load",
+        "air-source",
+        "area",
+        "air-area",
+        "speed-pump",
+        "status-pump",
+        "tap-high",
+        "tap-low",
+        "tap-water",
+        "fire-main",
+        "differential",
+        "PIC",
+        "TIC",
+        "speed-drive"
+      ],
+      "short": "功能接口",
+      "refs": ["L-01", "L-02", "L-04"],
+      "caption": "功能端口只表服务关系。高、低引压各占一个物理端口，调速与状态线不供电。"
+    },
+    {
+      "id": "L-04",
+      "profile": "LEGEND",
+      "title": "液冷、消防与备用电源接口",
+      "symbols": [
+        "facility-supply",
+        "facility-return",
+        "water-supply",
+        "facility-valve",
+        "facility-hx",
+        "coolant-hx",
+        "coolant-pump",
+        "coolant-filter",
+        "manifold-s",
+        "manifold-r",
+        "cold-plate",
+        "hydrant-end",
+        "status-contact",
+        "read-only",
+        "detector",
+        "fire-panel",
+        "alarm-limit",
+        "mains",
+        "bus-section",
+        "reserve-out",
+        "reserve-gen"
+      ],
+      "short": "专用接口",
+      "refs": ["L-01", "L-02", "L-03"],
+      "caption": "热端口不通液，报警接口不发出启泵命令。备用电源边界不表示已确认转换逻辑。"
     }
   ]
 }

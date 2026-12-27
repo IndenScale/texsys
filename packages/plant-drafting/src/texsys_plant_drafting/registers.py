@@ -106,6 +106,7 @@ def group(kind):
     return "阀门及附件"
   return {
     "water": "水系统设备",
+    "boundary": "服务及功能边界",
     "liquid": "液冷接口",
     "instrument": "测量与控制",
     "control": "测量与控制",
@@ -123,6 +124,12 @@ def connections(kind):
     "earth": "接地",
     "tcs": "技术侧",
     "fws": "设施侧",
+    "function": "功能",
+    "air": "风",
+    "status": "状态",
+    "heat": "热",
+    "alarm": "报警",
+    "reserve": "备用",
   }
   summary = defaultdict(int)
   for val in ports.values():
@@ -156,7 +163,9 @@ def legend(p):
     for row, k in enumerate(kinds):
       center = 43 + (row + 0.5) * h
       p.put(rect(x, center - h / 2, dx, h, w=0.18, c=MID))
-      p.add("K" + str(keys.index(k) + 1), x + 18, center, 1, k)
+      # Align an eccentric two-pipe symbol by its outline, preserving its supply insertion point.
+      dy = -6 if k in {"supply-return", "return-supply", "paired-header"} else 0
+      p.add("K" + str(keys.index(k) + 1), x + 18, center + dy, 1, k)
       p.label(x + 37, center - 5.1, CATALOG[k]["title"], 3.35, "start", DARK, limit=dx - 40)
       tags = examples.get(k, [])
       value = "   ".join(tags[:2]) if tags else group(k)
@@ -172,7 +181,7 @@ def legend(p):
   col_width = 392 / ncol
   for i, m in enumerate(media):
     x = 19 + (i % ncol) * col_width
-    y = 220 + (i // ncol) * (11 if len(media) <= 12 else 8.0)
+    y = (219 + (i // ncol) * 7.3) if len(media) > 21 else 220 + (i // ncol) * (11 if len(media) <= 12 else 8.0)
     name, c, w, dash = MEDIA[m]
     item = p.put(line((x, y), (x + 16, y), w=w, c=c, dash=dash), m)
     item["sample"] = m

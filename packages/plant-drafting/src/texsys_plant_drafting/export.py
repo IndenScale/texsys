@@ -38,11 +38,12 @@ def svg(page, *, review=False):
   )
   ET.SubElement(root, "title").text = page["id"] + " " + page["title"]
   ET.SubElement(root, "rect", width=str(w), height=str(h), fill="white")
-  known = set(page["basis"]) | {e["id"] for e in page["routes"]}
+  provenance = {e["id"]: e.get("basis", page["link_basis"]) for e in page["routes"]} | page["basis"]
+  known = set(provenance)
   for op in explode(page):
     key = op["owner"]
     color = op["c"]
-    code = op.get("field_basis", page["basis"].get(key, page["link_basis"]))
+    code = op.get("field_basis", provenance.get(key, page["link_basis"]))
     if review and key in known:
       color = ACCENT if code != "?" else RUST
     attrs = {"data-layer": op["layer"], "data-owner": key}
@@ -150,11 +151,15 @@ def cad(pages):
             hatch.dxf.true_color = rgb2int(tuple(bytes.fromhex(op["fill"][1:])))
           obj = space.add_lwpolyline(pts[:-1] if closed else pts, close=closed, dxfattribs=attrs)
       if op.get("owner"):
-        obj.set_xdata("TXSYS", [(1000, op["owner"])])
+        data = [(1000, op["owner"])]
+        if op["owner"] in evidence:
+          data.append((1000, "BASIS=" + evidence[op["owner"]]))
+        obj.set_xdata("TXSYS", data)
 
     made = set()
     doc.layouts.rename("Layout1", pages[0]["id"])
     for ix, page in enumerate(pages):
+      evidence = {e["id"]: e["basis"] for e in page["routes"] if "basis" in e}
       lay = doc.layouts.new(page["id"]) if ix else doc.layouts.get(page["id"])
       lay.page_setup(size=tuple(page["paper"]), margins=(0, 0, 0, 0), units="mm")
       faces = {}

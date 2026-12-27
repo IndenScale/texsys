@@ -6,6 +6,7 @@ from collections import defaultdict
 from itertools import pairwise
 
 from .catalog import INK, FINE, DARK, ACCENT, MEDIA, CATALOG, line, rect
+from .interface_layout import interface
 from .scene import Page, MID, advance, bounds, overlaps, spanbox
 from .pagination import _ordered_runs
 from .registers import listing, legend
@@ -358,6 +359,12 @@ def electrical(p):
       *[
         (f"{branch['r_ohm'] * 1000:.2f} / {branch['x_ohm'] * 1000:.2f}" if branch.get("r_ohm") is not None else "待核")
         if key == "impedance"
+        else (
+          f"{branch['route_data']['length_m']:.3f} / {branch['route_data']['terminal_r_ohm'] * 1000:.3f}"
+          if branch.get("route_data")
+          else "待核"
+        )
+        if key == "routing"
         else fmt(branch.get(key))
         for title, key in fields
       ],
@@ -730,8 +737,11 @@ def project(book, overlay=None):
   pages = []
   for ix, s in enumerate(index.values(), 1):
     edits = overlay.get(s["id"], {})
+    allowed = {"pins", "labels", "routes", "order"}
+    if s["profile"] == "INTERFACE":
+      allowed.update({"bands", "sides", "mirror", "facts"})
     require(
-      isinstance(edits, dict) and set(edits) <= {"pins", "labels", "routes", "order"},
+      isinstance(edits, dict) and set(edits) <= allowed,
       "LAYOUT.PIN",
       s["id"],
       "not a placement field",
@@ -749,6 +759,7 @@ def project(book, overlay=None):
         "LEGEND": legend,
         "CEM": matrix,
         "LIQUID": liquid,
+        "INTERFACE": interface,
       }[n.profile]
     )
     render(p)

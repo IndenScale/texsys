@@ -136,7 +136,7 @@ class Page:
     self.segment(15, 31, 410, 31, 0.42)
     self.segment(53, 10, 53, 31, 0.35)
     self.label(34, 20, self.sid, 4.35, c=ACCENT, limit=33)
-    self.label(34, 26, s["profile"], 2.65, c=FINE)
+    self.label(34, 26, s.get("discipline", s["profile"]), 2.65, c=FINE, limit=33)
     self.label(59, 23.5, s["title"], 6.3, "start", DARK, limit=156)
     self.label(403, 19, s.get("subtitle", b["project"]), 3.65, "end", INK, limit=175)
     self.label(403, 26, b["stage"] + "    /    " + b["revision"], 3.0, "end", FINE, limit=105)
@@ -242,9 +242,13 @@ class Page:
     self.nodes.append(data)
     self.symbols.add(kind)
     self.items.append(dict(op="insert", layer="DEVICE", owner=tag, index=len(self.nodes) - 1))
-    for key, (t, dy, h, limit) in inscription(kind, tag).items():
+    for key, (t, dy, h, limit) in inscription(
+      kind, tag, data if self.net.profile == "INTERFACE" else None, self.s.get("cross", {}).get(tag)
+    ).items():
       op = self.label(x, y + dy, t, h, c=INK, layer="DEVICE", owner=tag, limit=limit)
       op["attribute"] = key
+      if key == "USE_NAME":
+        op.update(field="name", field_basis=obj.get("name_basis", obj["basis"]))
     return data
 
   def endpoint(self, tag, name):
@@ -282,6 +286,9 @@ class Page:
         id=uid, src=a, dst=b, medium=medium, points=points, ports=list(ports), role=role, reverse=reverse, arrow=arrow
       )
     )
+
+    if "edge_basis" in self.s:
+      self.connections[-1]["basis"] = self.s["edge_basis"][uid]
 
   def arrow(self, start, end, medium, uid):
     c = MEDIA[medium][1]

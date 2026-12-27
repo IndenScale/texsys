@@ -5,6 +5,7 @@ from itertools import combinations, pairwise
 from math import dist
 from texsys_diagram import check_document
 from .graph import PROCESS, require, Network, tag_of, check_book, RULES
+from .interfaces import expected_kind as interface_port
 from .catalog import CATALOG, MEDIA, inscription
 from .registers import register_lines
 from .scene import advance, bounds, expand, spanbox, overlaps, symbol_box
@@ -70,6 +71,57 @@ def check_page(page, net):
     sid,
     "projection differs from graph",
   )
+  if "edge_basis" in net.sheet:
+    actual = {e["id"]: e.get("basis") for e in routes}
+    require(actual == net.sheet["edge_basis"], "BOOK.SOURCE", sid, "incorrect per-edge provenance")
+  if net.profile == "INTERFACE":
+    require({k: n["kind"] for k, n in nodes.items()} == net.kinds, "LINK.PORT", sid, "open interface symbols")
+    for k, n in nodes.items():
+      require(n["basis"] == net.objects[k]["basis"] and n["name"] == net.objects[k]["name"], "BOOK.SOURCE", sid, k)
+    cuts = set(net.sheet.get("open", {}))
+    for label in ("cut", "cut_label"):
+      markers = [v[label] for v in page["items"] if label in v]
+      require(Counter(markers) == Counter(cuts), "MAP.CUT", sid, "missing or duplicate open terminal")
+    for op in page["items"]:
+      if "cut" in op:
+        t, k = op["cut"].rsplit(".", 1)
+        pin = nodes[t]["ports"][k]
+        require(
+          op["op"] == "circle" and dist(op["points"][0], (pin["x"], pin["y"])) < 0.005, "PAPER.PORT", sid, op["cut"]
+        )
+    for tag in net.sheet.get("fact_tags", []):
+      obj = net.objects[tag]
+      values = [op for op in page["items"] if op.get("field") == "detail" and op["owner"] == tag]
+      require(
+        [v["text"] for v in values] == [tag + "  [" + obj["detail_basis"] + "]", obj["detail"]]
+        and all(v["field_basis"] == obj["detail_basis"] for v in values),
+        "BOOK.SOURCE",
+        sid,
+        tag + " scope note",
+      )
+    for edge in routes:
+      rel = net.sheet["contracts"][edge["id"]]
+      require(
+        edge["ports"] == rel["ports"]
+        and edge.get("section") == rel["group"]
+        and edge.get("flow") == rel["flow"]
+        and edge.get("arrow")
+        and not edge["reverse"],
+        "MAP.CUT",
+        sid,
+        edge["id"],
+      )
+      labels = [t["text"] for t in page["items"] if t.get("relation") and t["owner"] == edge["id"]]
+      require(
+        len(labels) == 1
+        and labels[0]
+        in {
+          x + "  [" + edge["basis"] + "]" for x in [edge["medium"], rel["flow"], edge["medium"] + "   " + rel["flow"]]
+        },
+        "BOOK.SOURCE",
+        sid,
+        edge["id"] + " missing relation caption",
+      )
   if net.profile in PROCESS | {"SLD", "CTRL", "LIQUID"}:
     expected_kinds = {i: k for i, k in net.kinds.items() if k not in {"bus", "header", "grid"}}
     require({i: n["kind"] for i, n in nodes.items()} == expected_kinds, "LINK.PORT", sid, "symbol mismatch")
@@ -119,6 +171,8 @@ def check_page(page, net):
       spec = CATALOG[node["kind"]]["ports"].get(port)
       require(spec, "LINK.PORT", sid, tag + "." + port)
       expected_kind = "water" if net.profile in PROCESS else "ac" if net.profile == "SLD" else "signal"
+      if net.profile == "INTERFACE":
+        expected_kind = interface_port(node["kind"], e["medium"])
       if net.profile == "LIQUID":
         expected_kind = e["medium"].split("-")[0].lower()
       require(
@@ -209,7 +263,13 @@ def check_page(page, net):
         require(not overlaps(r, box), "PAPER.CLASH", sid, f"{op['layer']} through {k}")
       for lab, r in labels:
         require(not overlaps(r, box), "PAPER.CLASH", sid, f"{op['layer']} through {lab['text']}")
-  faces = {(t, key): value for t, n in nodes.items() for key, value in inscription(n["kind"], t).items()}
+  faces = {
+    (t, key): value
+    for t, n in nodes.items()
+    for key, value in inscription(
+      n["kind"], t, n if net.profile == "INTERFACE" else None, net.sheet.get("cross", {}).get(t)
+    ).items()
+  }
   for op, box in labels:
     if "attribute" in op:
       own = op["owner"]
@@ -273,4 +333,4 @@ def review(book, pages):
   used = {t for s in book["sheets"] for t in tag_of(s) if book["objects"][t].get("schedule", False)}
   listed = [tag for s in book["sheets"] if s["profile"] == "LIST" for tag in s["tags"]]
   require(Counter(listed) == Counter(used), "LIST.COVER", "schedule", "object list missing or repeated")
-  return dict(version="plant-review-2", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")
+  return dict(version="plant-review-3", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")

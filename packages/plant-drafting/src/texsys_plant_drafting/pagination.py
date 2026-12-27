@@ -34,6 +34,9 @@ def _slice_sheet(net, runs, k, n):
   part["section"] = {"id": sid, "number": k, "count": n, "headers": [net.bus] if electric else net.headers}
   part["links"] = [r for r in sheet["links"] if tuple(r[:2]) in spans]
   part["taps"] = [r for r in sheet.get("taps", []) if tuple(r[:2]) in spans]
+  if "edge_basis" in sheet:
+    visible = {a + ">" + b for a, b in spans} | {a + ":" + b + ">" + t for a, b, t in part["taps"]}
+    part["edge_basis"] = {uid: sheet["edge_basis"][uid] for uid in visible}
   tags = tag_of(part)
   part["cross"] = {t: v for t, v in sheet.get("cross", {}).items() if t in tags}
   field = "feeders" if electric else "streams"

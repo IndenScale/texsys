@@ -10,7 +10,7 @@ import re
 from .catalog import CATALOG, MEDIA, SIGNALS, WATER
 
 PROCESS = {"PFD", "PID", "FIRE", "WATER"}
-PROFILES = PROCESS | {"SLD", "CTRL", "BFD", "LIST", "LEGEND", "CEM", "LIQUID"}
+PROFILES = PROCESS | {"SLD", "CTRL", "BFD", "LIST", "LEGEND", "CEM", "LIQUID", "INTERFACE"}
 ID = re.compile(r"[A-Za-z][A-Za-z0-9_.-]{0,39}\Z")
 IMPLICIT = {"bus", "header", "block", "grid", "boundary"}
 RULES = {
@@ -18,7 +18,13 @@ RULES = {
   "BOOK.ID": "图号、位号与端口标识唯一，必填字段可读",
   "BOOK.REF": "跨页引用存在并包含对应对象",
   "BOOK.SOURCE": "引用的依据必须登记，未核实对象不得冒充实装",
+  "BOOK.SERVICE": "布线实长、弯头与每相端子仅计一次，对齐参算模型和求解电流",
   "BOOK.SDL": "所选模型的连接和设备覆盖，图中新增候选不替换模型端口",
+  "MAP.CUT": "开放边界、设备类型与假设路径分列，不据不完整拓扑签发施工图",
+  "MAP.HEAT": "液冷双侧可传热，不能在跨侧连接中交换质量",
+  "MAP.SENSE": "两根引压管按高低压分别落点，控制与反馈方向一致",
+  "MAP.ALARM": "水路、监视和报警分区，不能从未知接口推导启泵",
+  "MAP.RESERVE": "备用转换标为备选路径，不推导并列或互锁",
   "LINK.END": "每个连接两端可解，禁止自环、重边与孤点",
   "LINK.MEDIA": "连接介质与专业相符，水、电与信号分开",
   "LINK.PORT": "符号用途与端口的方向和介质一致",
@@ -90,7 +96,7 @@ def family(kind):
 
 def tag_of(sheet):
   tags = {v for a, b, _ in sheet.get("links", []) for v in (a, b)}
-  return tags | {t[2] for t in sheet.get("taps", [])}
+  return tags | {t[2] for t in sheet.get("taps", [])} | set(sheet.get("specimens", []))
 
 
 def related_tags(sheet):
@@ -171,6 +177,23 @@ def check_book(book):
       sid,
       "unknown relationship evidence",
     )
+    if "edge_basis" in s:
+      codes = s["edge_basis"]
+      require(
+        isinstance(codes, dict)
+        and s.get("links")
+        and s.get("link_basis", "?") == "?"
+        and all(isinstance(v, str) and (v == "?" or v in book.get("sources", {})) for v in codes.values()),
+        "BOOK.SOURCE",
+        sid,
+        "invalid per-link evidence or contradictory blanket source",
+      )
+    require(
+      s["profile"] == "INTERFACE" or not any(k in s for k in ("specimens", "contracts", "discipline", "views")),
+      "MAP.CUT",
+      sid,
+      "interface fields on closed sheet",
+    )
     require(s.get("caption"), "BOOK.ID", sid, "missing scope")
     require(len(set(s.get("refs", []))) == len(s.get("refs", [])), "BOOK.REF", sid, "duplicate sheet link")
     if s["profile"] in ("LIST", "LEGEND", "CEM"):
@@ -211,6 +234,10 @@ def check_book(book):
       kind = objects[t]["kind"]
       require(family(kind) == "instrument" and t.startswith(kind + "-") and t not in ids, "PID.TAP", sid, t)
       ids.add(t)
+    if "edge_basis" in s:
+      required = {a + ">" + b for a, b in edges} | {a + ":" + b + ">" + t for a, b, t in s.get("taps", [])}
+      require(set(s["edge_basis"]) == required, "BOOK.SOURCE", sid, "coverage of relationship evidence")
+    require(set(s.get("specimens", [])) <= set(objects), "BOOK.ID", sid, "unknown type reference")
   for s in pages:
     for ref in s.get("refs", []):
       require(ref != s["id"] and ref in index, "BOOK.REF", s["id"], ref)
@@ -234,10 +261,11 @@ def check_book(book):
       )
   used = set().union(*(tag_of(s) for s in pages))
   require(used == set(objects), "LIST.COVER", "book", f"unprojected objects {sorted(set(objects) - used)}")
+  views = {k for s in pages for k in s.get("views", {}).values()}
   illustrated = [kind for s in pages if s["profile"] == "LEGEND" for kind in s["symbols"]]
   require(
     len(illustrated) == len(set(illustrated))
-    and (not illustrated or {o["kind"] for o in objects.values()} - IMPLICIT <= set(illustrated)),
+    and (not illustrated or ({o["kind"] for o in objects.values()} | views) - IMPLICIT <= set(illustrated)),
     "LEGEND.COVER",
     "book",
     "missing or repeated legend",
@@ -263,7 +291,17 @@ class Network:
       self.outs[a].append(b)
       self.ins[b].append(a)
       self.nodes.update([a, b])
-    if self.profile in PROCESS:
+    if self.profile != "INTERFACE":
+      self.ok(
+        not any(CATALOG.get(k, {}).get("interface_only") for k in self.kinds.values()),
+        "MAP.CUT",
+        "interface-only symbol in a closed profile",
+      )
+    if self.profile == "INTERFACE":
+      from .interfaces import validate_interfaces
+
+      validate_interfaces(self)
+    elif self.profile in PROCESS:
       self.process()
     elif self.profile == "SLD":
       self.electrical()
