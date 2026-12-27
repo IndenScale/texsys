@@ -2,9 +2,29 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+from threading import RLock
 import xml.etree.ElementTree as xml
 
 import numpy as np
+
+
+_solver_lock = RLock()
+
+
+@contextmanager
+def serial_fields():
+  """Use a repeatable reduction order for published fields, then release the worker setting."""
+  import ngsolve as ng
+
+  with _solver_lock:
+    previous = ng.GetNumThreads()
+    # GetNumThreads may report one outside of TaskManager even with a parallel factorisation.
+    ng.SetNumThreads(1)
+    try:
+      yield
+    finally:
+      ng.SetNumThreads(previous)
 
 
 def sample_fields(mesh, fields):

@@ -14,6 +14,7 @@ from texsys.formal import _load_json
 from texsys.project import inspect_project
 from texsys.targets import Artifact, TargetResult
 
+from .field_exchange import serial_fields
 from .series_branch import phase_series, thermal_pulse, water_series
 from .service_routes import Box, Link, Port, route_bundle
 
@@ -92,7 +93,8 @@ def _branch(row, legs, export):
       spec = Tube(inside_m=branch.inside_m, **wall["tube"])
       if any(spec.outer_m / 2 > link_radius for link_radius in row["envelopes"]):
         raise ValueError("pipe outside routing envelope")
-      result["tube"] = solve_tube(spec, wall["pressure_pa"], wall["mesh_m"], field_sink=export)
+      with serial_fields():
+        result["tube"] = solve_tube(spec, wall["pressure_pa"], wall["mesh_m"], field_sink=export)
     if "pulse" in case:
       spec = case["pulse"].copy()
       net = spec.pop("net")
@@ -111,7 +113,8 @@ def _branch(row, legs, export):
       if "terminal_r_ohm" in parameters:
         raise ValueError("provide one terminal model or one resistance, never both")
       spec = Terminal(**lug["terminal"])
-      result["terminal"] = solve_terminal(spec, lug["current_a"], lug["mesh_m"], field_sink=export)
+      with serial_fields():
+        result["terminal"] = solve_terminal(spec, lug["current_a"], lug["mesh_m"], field_sink=export)
       params["terminal_r_ohm"] = result["terminal"]["terminal_ohm"]
     branch = phase_series(legs, **params)
   else:

@@ -198,3 +198,27 @@ datacenter = {{path="{root}/packages/datacenter",version="0.1.0"}}
   data["geometry"]["links"].pop()
   source.write_text(json.dumps(data))
   assert cli("build").returncode != 0
+
+
+def test_identical_field_replay_including_vtu_and_thread_restoration():
+  import ngsolve as ng
+  from texsys_datacenter.field_exchange import vtu, serial_fields
+
+  before = ng.GetNumThreads()
+
+  def run():
+    fields = {}
+
+    def sink(tag):
+      def save(mesh, samples):
+        fields[tag] = vtu(mesh, samples)
+
+      return save
+
+    return evaluate_services(case(), sink), fields
+
+  first = run()
+  assert first == run() and set(first[1]) == {"W", "E"}
+  with pytest.raises(RuntimeError), serial_fields():
+    raise RuntimeError("abort")
+  assert ng.GetNumThreads() == before
