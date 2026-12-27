@@ -76,6 +76,8 @@ def paginate(book, overlay=None):
     net = Network(book, sheet)
     runs = _ordered_runs(net, cfg)
     limit = 7 if prof == "SLD" else 5
+    if any(port in {"high", "low"} for tag, port in net.takeoffs.values()):
+      limit = 3  # Keep both pressure legs and their instrument above the branch.
     size = sheet.get("per_page", limit)
     require(type(size) is int and 1 <= size <= limit, "BOOK.SECTION", sid, "invalid section capacity")
     count = ceil(len(runs) / size)

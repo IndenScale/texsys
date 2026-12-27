@@ -6,6 +6,10 @@
 
 [按实例排图](../examples/plant-drafting/README.md) · [图块与端口](../examples/plant-symbols/README.md) · [双回路液冷](../examples/plant-liquid/README.md) · [专项接口](../examples/plant-interfaces/README.md) · [制图规则](../packages/plant-drafting/README.md)
 
+## 图符对照
+
+[原图局部、方向与版本](evidence/symbol-windows.json)按校读方向定位。每个取景框使用对应来源登记的页宽作单位，范围取自实际 PDF。与 [图例出图](../examples/plant-symbols/README.md) 对照时，区分几何要素有据、仅功能可比、研究约定，并保留原图所属领域。例中 KGA I-012 提供离心泵的轮廓和接管参照，维谛的滤杯和止回只用于厂商示例，PDI 的双引压不证明 PDT 的变送功能或运行压差。设计文件、典型设计、厂商和环评附图各自标识。图符取景与既有样本共用原件，不能计为独立外测。
+
 ## 样本与用途
 
 页码从原 PDF 的第一页起算。原件和本机合册留在忽略目录。校验值锁定原件版本，发布页更新不能自动改变校准数据。无分发权的图形不嵌入符号库。

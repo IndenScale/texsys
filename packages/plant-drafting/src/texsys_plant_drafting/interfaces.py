@@ -6,7 +6,7 @@ A type specimen never participates in a network. An omitted port needs a reason,
 
 from collections import defaultdict
 from graphlib import TopologicalSorter, CycleError
-from .catalog import CATALOG
+from .catalog import ACTUATED, NON_RETURN, CATALOG
 from .graph import Invalid, tag_of
 
 MEDIA_KINDS = {
@@ -210,7 +210,7 @@ def validate_interfaces(net):
         uid,
       )
     if m == "SENSE":
-      if net.kinds[b] == "differential":
+      if net.kinds[b] in {"differential", "PDT"}:
         net.ok(
           net.kinds[a] == {"high": "tap-high", "low": "tap-low"}.get(spec["ports"][1]),
           "MAP.SENSE",
@@ -234,7 +234,7 @@ def validate_interfaces(net):
   for t in sorted(net.nodes):
     kind = net.kinds[t]
     connected = origins[t]
-    if kind == "differential":
+    if kind in {"differential", "PDT"}:
       net.ok(set(connected) == {"high", "low", "signal"} and connected["high"] != connected["low"], "MAP.SENSE", t)
     if kind in {"facility-hx", "coolant-hx"}:
       net.ok(set(connected) == {"q", "in", "out"}, "MAP.HEAT", t + " incomplete side")
@@ -247,9 +247,9 @@ def validate_interfaces(net):
       )
     if kind in {
       "gate",
-      "control-valve",
+      *ACTUATED,
       "strainer",
-      "check",
+      *NON_RETURN,
       "pump",
       "status-pump",
       "speed-pump",
@@ -259,7 +259,7 @@ def validate_interfaces(net):
       net.ok(
         len({occupied[t + "." + k] for k in ["in", "out"] if k in connected}) <= 1, "LINK.MEDIA", t + " changes circuit"
       )
-    if kind in {"control-valve", "motor-valve"} and "cmd" not in connected:
+    if kind in ACTUATED and "cmd" not in connected:
       net.pending("PID.ACT", t + "  调节与反馈未接入")
     if kind in {"bus-section", "reserve-out", "reserve-gen", "mains"}:
       net.ok(not any(key.startswith(t + ".") for key in open_pins), "MAP.RESERVE", t + " missing power connection")

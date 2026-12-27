@@ -76,7 +76,7 @@ def handoff(p, tag):
   return True
 
 
-def on_headers(p, runs, ticks, headers):
+def on_headers(p, runs, elevations, headers):
   if not p.s.get("closed"):
     return
   streams = p.s["streams"]
@@ -85,7 +85,7 @@ def on_headers(p, runs, ticks, headers):
   # Cumulative algebraic flow across each cut of a closed manifold. Keep the two signs independent.
   for tag, x in headers.items():
     q = 0.0
-    for (top, bot), r in zip(pairwise(ticks), runs):
+    for (top, bot), r in zip(pairwise(elevations[tag]), runs):
       q += (1 if r[-1] == tag else -1) * streams[r[1]]["flow"]
       if abs(q) < 0.005:
         continue

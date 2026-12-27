@@ -480,9 +480,13 @@ def test_switch_requires_two_separate_feeds_and_an_explicit_destination():
 
 def test_semantic_ports_touch_the_visible_body():
   from itertools import pairwise
-  from math import dist
+  from math import atan2, degrees, dist
 
   def gaps(point, op):
+    if op["op"] == "arc":
+      x, y = op["points"][0]
+      if (degrees(atan2(point[1] - y, point[0] - x)) - op["start"]) % 360 <= op["sweep"] + 1e-7:
+        yield abs(dist(point, (x, y)) - op["r"])
     if op["op"] == "circle":
       yield abs(dist(point, op["points"][0]) - op["r"])
     if op["op"] != "line":

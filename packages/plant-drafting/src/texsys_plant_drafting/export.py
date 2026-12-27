@@ -4,7 +4,7 @@ import io
 from collections import Counter
 from xml.etree import ElementTree as ET
 
-from .catalog import MEDIA, CATALOG, INK, RUST, ACCENT, transform
+from .catalog import MEDIA, CATALOG, INK, RUST, ACCENT, transform, arc_point
 from .scene import advance
 from .graph import require
 
@@ -81,7 +81,12 @@ def svg(page, *, review=False):
     style = {"stroke": color, "stroke-width": str(op["w"]), "fill": fill or "none", "stroke-linejoin": "round"}
     if op.get("dash"):
       style["stroke-dasharray"] = op["dash"]
-    if op["op"] == "circle":
+    if op["op"] == "arc":
+      a, d, r = op["start"], op["sweep"], op["r"]
+      (x0, y0), (x1, y1) = arc_point(op, a), arc_point(op, a + d)
+      path = f"M {x0:.6f} {y0:.6f} A {r} {r} 0 {int(abs(d) > 180)} {int(d > 0)} {x1:.6f} {y1:.6f}"
+      ET.SubElement(root, "path", d=path, **style, **attrs)
+    elif op["op"] == "circle":
       ET.SubElement(root, "circle", cx=str(x), cy=str(y), r=str(op["r"]), **style, **attrs)
     else:
       ET.SubElement(root, "polyline", points=" ".join(f"{a},{b}" for a, b in points), **style, **attrs)
@@ -138,7 +143,13 @@ def cad(pages):
         )
         if op.get("dash"):
           attrs["linetype"] = dash_map[op["dash"]]
-        if op["op"] == "circle":
+        if op["op"] == "arc":
+          first, delta = op["start"], op["sweep"]
+          start, end = -first, -first - delta
+          if delta > 0:
+            start, end = end, start
+          obj = space.add_arc(pts[0], op["r"], start % 360, end % 360, dxfattribs=attrs)
+        elif op["op"] == "circle":
           obj = space.add_circle(pts[0], op["r"], dxfattribs=attrs)
           if op.get("fill"):
             hatch = space.add_hatch(dxfattribs=attrs)

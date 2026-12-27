@@ -2,12 +2,14 @@
 
 三台泵共用进出总管和一段母线。改动 [SDL 实例与接线](src/system.sdl.json) 后，[投影规则](assets/book.json) 按实例展开泵组、阀件、取压点、电机和回路。[人工排版](assets/placement.json) 按位号保存，独立于求解和连线。所有参数均为结构试排，流量与载流量待核。
 
-在工作区根目录执行以下命令。前两行生成三泵站，最后一行仅更改 SDL 台数和连接，在隔离目录验证八泵站。目录分别为本例的 `build/plant` 和 `build/station-8`。
+在工作区根目录执行以下命令。前两行生成三泵站，第三行更改 SDL 台数和连接，在隔离目录验证八泵站。最后两行分别校核泵升压与过滤器压降。输出目录为 `build/plant`、`build/station-8`、`build/station-3-pump` 和 `build/station-3-filter`。
 
 ```sh
 uv run --locked texsys build -p examples/plant-drafting
 uv run --locked --no-sync --with pymupdf==1.26.5 python tools/drafting/print_book.py examples/plant-drafting/build/plant
 uv run --locked --no-sync --with pymupdf==1.26.5 python tools/drafting/parallel.py --pumps 8
+uv run --locked --no-sync --with pymupdf==1.26.5 python tools/drafting/parallel.py --pumps 3 --differential pump
+uv run --locked --no-sync --with pymupdf==1.26.5 python tools/drafting/parallel.py --pumps 3 --differential filter
 ```
 
 每册含可检索 PDF、SVG、DXF、源模型、设备表与预审记录。八台泵的水路、管仪和配电各两页，同一总管、母线与进线不重复统计。跨页复核应合并所有分段后再计算源连接覆盖。

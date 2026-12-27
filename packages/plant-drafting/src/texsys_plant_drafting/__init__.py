@@ -12,6 +12,7 @@ from texsys.targets import Artifact, TargetDefinition, TargetResult
 from texsys.sdl_text import parse_sdl_text
 from texsys.evidence import canonical_digest
 from .catalog import CATALOG, MEDIA
+from .symbol_basis import SCOPE
 from .export import svg, cad, cadname
 from .layout import project
 from .locator import location_csv
@@ -130,7 +131,22 @@ def catalog_csv():
   buffer = io.StringIO()
   writer = csv.writer(buffer, lineterminator="\n")
   writer.writerow(
-    ["符号", "名称", "族", "图块", "端口", "类别", "方向", "X 向右 mm", "Y 向下 mm", "可选", "画法参照", "版本"]
+    [
+      "符号",
+      "名称",
+      "族",
+      "图块",
+      "端口",
+      "类别",
+      "方向",
+      "X 向右 mm",
+      "Y 向下 mm",
+      "可选",
+      "画法参照",
+      "版本",
+      "参照范围",
+      "画法边界",
+    ]
   )
   for kind, item in sorted(CATALOG.items()):
     for pid, port in sorted(item["ports"].items()):
@@ -148,6 +164,8 @@ def catalog_csv():
           "是" if port["optional"] else "否",
           item["reference"],
           item["version"],
+          SCOPE[item["reference_scope"]],
+          item["reference_note"],
         ]
       )
   return "\ufeff" + buffer.getvalue()

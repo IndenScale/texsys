@@ -5,7 +5,7 @@ preferences enter placement. Renderers never choose a path, device, orientation 
 from collections import defaultdict
 from itertools import pairwise
 
-from .catalog import INK, FINE, DARK, ACCENT, MEDIA, CATALOG, line, rect
+from .catalog import ACTUATED, INK, FINE, DARK, ACCENT, MEDIA, CATALOG, line, rect
 from .interface_layout import interface
 from .locator import locate
 from .scene import Page, MID, advance, bounds, overlaps, spanbox
@@ -33,6 +33,34 @@ def property_text(p, tag):
   return p.net.objects[tag].get("detail", "")
 
 
+def instrument_note(p, t, tx, cy):
+  if handoff(p, t):
+    return
+  p.label_at(t, tx + 7.8, cy + 1, p.net.objects[t]["name"], 2.7, FINE, align="start", field="name", limit=27)
+  if t in p.s.get("cross", {}):
+    ref = p.s["cross"][t]
+    p.reference(p.label_at(t, tx + 7.8, cy - 3.4, "→ " + p.address(ref, t), 2.55, ACCENT, align="start"), ref, t)
+
+
+def differential_pair(p, tag, taps):
+  """One physical insert with independent, signed high/low impulse lines."""
+  require(taps.keys() == {"high", "low"}, "PID.DP", p.sid, tag + " spans different runs")
+  _, xh, yh = taps["high"]
+  _, xl, yl = taps["low"]
+  cx, cy = p.pin(tag, (xh + xl) / 2, min(yl, yh) - 18.75)
+  require(
+    min(xh, xl) + 6 < cx < max(xh, xl) - 6 and cy < min(yl, yh) - 17, "LAYOUT.PIN", tag, "pressure leads need clearance"
+  )
+  p.add(tag, cx, cy, 1 if xh < xl else -1)
+  for port, (src, x, y) in taps.items():
+    u, v = p.endpoint(tag, port)
+    elbow_y = cy + 10.4
+    p.connect(src, tag, "SENSE", [(x, y), (x, elbow_y), (u, elbow_y), (u, v)], False, "tap", ("tap", port))
+    mark = p.label(x + (-2.6 if x < cx else 2.6), y - 3, port[0].upper(), 2.8, c=INK, layer="TAG", owner=tag)
+    mark["takeoff"] = src + ">" + tag
+  instrument_note(p, tag, cx, cy)
+
+
 def process(p):
   n = p.net
   s = p.s
@@ -43,11 +71,24 @@ def process(p):
   strip = n.profile == "PFD" and any(x.get("equivalent") for x in s["streams"].values())
   require(not strip or k <= 3, "PAPER.CLASH", p.sid, "equivalent data requires up to three runs")
   ticks = distribute(49 if strip else 45, 201 if strip else 200, k)
+  if any(port in {"high", "low"} for tag, port in n.takeoffs.values()):
+    ticks = distribute(42, 201, k)
   left, right = 34, 390
-  top, base = ticks[0], ticks[-1]
   p.layer = "HEADER"
   headers = dict(zip(n.headers, (left, right), strict=True))
+  elevations = {h: [] for h in headers}
+  alignment = {}
+  for row, y in zip(runs, ticks, strict=True):
+    # Preserve the upstream header datum and follow every actual nozzle offset downstream.
+    pins = [CATALOG[n.kinds[t]]["ports"] for t in row[1:-1]]
+    level = y
+    elevations[row[0]].append(level)
+    for t, ports in zip(row[1:-1], pins, strict=True):
+      alignment[t] = level - ports["in"]["y"]
+      level = alignment[t] + ports["out"]["y"]
+    elevations[row[-1]].append(level)
   for h, x in headers.items():
+    top, base = elevations[h][0], elevations[h][-1]
     obj = n.objects[h]
     p.group = h
     p.label(x, 39, h + "   " + obj["name"], 3.35, c=ACCENT, owner=h, limit=36, field="name")
@@ -68,7 +109,7 @@ def process(p):
       p.segment(x - 2, y, x + 2, y, 0.45, DARK)
   p.group = ""
   streams = s["streams"]
-  on_headers(p, runs, ticks, headers)
+  on_headers(p, runs, elevations, headers)
   if "stations" in s:
     require(
       set(s.get("stations", {})) <= {a + ">" + b for a, b in n.links}, "PFD.VALUE", p.sid, "orphan pressure reading"
@@ -90,13 +131,12 @@ def process(p):
     table[0][7] = "实际入 → 出  °C"
   if n.profile == "PID":
     table[0][7] = "仪表位号"
-  for r, y in zip(runs, ticks, strict=True):
+  for ri, (r, y) in enumerate(zip(runs, ticks, strict=True)):
     a, b = r[0], r[-1]
+    y0, y1 = elevations[a][ri], elevations[b][ri]
     direction = 1 if headers[a] < headers[b] else -1
     m = n.links[a, r[1]]
     st = streams[r[1]]
-    if strip:
-      run_data(p, r, y - 22.1, st)
     pieces = r[1:-1]
     widths = []
     for t in pieces:
@@ -106,12 +146,20 @@ def process(p):
     gap = (right - left - 22 - sum(widths)) / len(pieces)
     require(gap >= -4, "PAPER.CLASH", p.sid, "too many devices for one run")
     x = headers[a] + 11 * direction
+    placed = []
     for tag, width in zip(pieces, widths, strict=True):
       cx = x + direction * (width + gap) / 2
       x += direction * (width + gap)
-      cx, cy = p.pin(tag, cx, y)
+      cx, cy = p.pin(tag, cx, alignment[tag])
       item = p.add(tag, cx, cy, direction)
-      label_y = max(cy + 10.4, item["box"][3] + 4.1)
+      placed.append((tag, width, cx, cy, item))
+    value_y = min(i["box"][1] for *_, i in placed) - 4
+    baseline = max(y + 10.4, max(i["box"][3] for *_, i in placed) + 4.1)
+    if strip:
+      run_data(p, r, min(y - 22.1, value_y - 7.2), st)
+    for tag, width, cx, cy, item in placed:
+      moved = "y" in p.edits.get("pins", {}).get(tag, {})
+      label_y = max(cy + 10.4, item["box"][3] + 4.1) if moved else baseline
       p.label_at(tag, cx, label_y, tag, 3.25, DARK, limit=width + gap - 1)
       title = n.objects[tag]["name"]
       p.label_at(tag, cx, label_y + 4.8, title, 2.75, FINE, limit=width + gap - 2, field="name")
@@ -122,7 +170,7 @@ def process(p):
         p.label_at(
           tag,
           cx,
-          item["box"][1] - 4,
+          value_y if strip else item["box"][1] - 4,
           value,
           3.1,
           MEDIA[m][1],
@@ -136,15 +184,16 @@ def process(p):
           tag,
         )
     end_medium = n.links[r[-2], b]
-    p.junction(headers[a], y, m)
-    p.junction(headers[b], y, end_medium)
+    p.junction(headers[a], y0, m)
+    p.junction(headers[b], y1, end_medium)
+    pairs = defaultdict(dict)
     for segment, (u, v) in enumerate(pairwise(r), 1):
-      start = (headers[u], y) if u == a else p.endpoint(u, "out")
-      end = (headers[v], y) if v == b else p.endpoint(v, "in")
+      start = (headers[u], y0) if u == a else p.endpoint(u, "out")
+      end = (headers[v], y1) if v == b else p.endpoint(v, "in")
       require(
         direction * (end[0] - start[0]) > 2, "LAYOUT.PIN", u + ">" + v, "pin inverts flow or leaves no inlet clearance"
       )
-      tap = [t for lhs, rhs, t in s.get("taps", []) if (u, v) == (lhs, rhs)]
+      tap = n.takeoffs.get((u, v))
       pts = elbow(start, end, True)
       medium = n.links[u, v]
       p.connect(
@@ -166,30 +215,29 @@ def process(p):
             (l0[0] + l1[0]) / 2, l0[1] + 6, label, 2.95, c=MEDIA[medium][1], layer="TAG", limit=abs(l1[0] - l0[0]) - 3
           )
       if tap:
-        require(len(tap) == 1, "PID.TAP", p.sid, "one takeoff per segment")
         pts = p.connections[-1]["points"]
         spans = [(lhs, h) for lhs, h in pairwise(pts) if lhs[1] == h[1]]
         lhs, h = max(spans, key=lambda pair: abs(pair[0][0] - pair[1][0]))
         tx = (lhs[0] + h[0]) / 2
-        t = tap[0]
+        t, port = tap
+        p.junction(tx, lhs[1], medium)
+        if port != "tap":
+          pairs[t][port] = (u + ":" + v, tx, lhs[1])
+          continue
         cy = lhs[1] - 15
         p.add(t, tx, cy)
-        p.junction(tx, lhs[1], medium)
         p.connect(u + ":" + v, t, "SENSE", [(tx, lhs[1]), p.endpoint(t, "tap")], False, "tap", ("tap", "tap"))
-        if handoff(p, t):
-          continue
-        p.label_at(t, tx + 7.8, cy + 1, n.objects[t]["name"], 2.7, FINE, align="start", field="name", limit=27)
-        if t in s.get("cross", {}):
-          ref = s["cross"][t]
-          p.reference(p.label_at(t, tx + 7.8, cy - 3.4, "→ " + p.address(ref, t), 2.55, ACCENT, align="start"), ref, t)
-    p.label(23.8, y + 1, st["id"], 2.9, c=MEDIA[m][1], limit=14)
+        instrument_note(p, t, tx, cy)
+    for t, taps in pairs.items():
+      differential_pair(p, t, taps)
+    p.label(23.8, elevations[n.headers[0]][ri] + 1, st["id"], 2.9, c=MEDIA[m][1], limit=14)
     end_label = end_medium if direction == 1 else m
-    p.label(399.5, y + 1, end_label, 2.8, c=MEDIA[end_label][1], limit=16)
+    p.label(399.5, elevations[n.headers[1]][ri] + 1, end_label, 2.8, c=MEDIA[end_label][1], limit=16)
     flow = st.get("flow")
     media_text = MEDIA[m][0] if m == end_medium else m + " / " + end_medium
     reading = st.get("temperature", "待核")
     if n.profile == "PID":
-      reading = "  ".join(t for x, z, t in s["taps"] if (x, z) in set(pairwise(r))) or "—"
+      reading = "  ".join(dict.fromkeys(t for x, z, t in s["taps"] if (x, z) in set(pairwise(r)))) or "—"
     table.append(
       [
         st["id"],
@@ -248,6 +296,19 @@ def switched_inlet(p, row):
   p.junction(x, row, "AC")
 
 
+def incomer_levels(net, devices, start, stop):
+  """Fit actual terminal-to-terminal heights and reserve a gap at each joint."""
+  pins = [CATALOG[net.kinds[tag]]["ports"] for tag in devices]
+  height = sum(q["out"]["y"] - q["in"]["y"] for q in pins)
+  gap = (stop - start - height) / (len(pins) + 1)
+  require(gap >= 1, "PAPER.CLASH", net.sid, "insufficient riser height for incoming devices")
+  y = start
+  for q in pins:
+    center = y + gap - q["in"]["y"]
+    yield center
+    y = center + q["out"]["y"]
+
+
 def electrical(p):
   n = p.net
   s = p.s
@@ -300,9 +361,8 @@ def electrical(p):
       start = p.endpoint(inc[0], "out")
     else:
       start = (x, 42)
-    for i, tag in enumerate(inc[1:-1]):
-      # Recompute along the original riser, independent of iteration order.
-      cy = distribute(55 if n.kinds[inc[0]] == "gen" else 42, row, len(inc) - 2)[i]
+    levels = incomer_levels(n, inc[1:-1], start[1], row)
+    for i, (tag, cy) in enumerate(zip(inc[1:-1], levels, strict=True)):
       p.add(tag, x, cy)
       p.label_at(tag, x + 11, cy + 1.1, tag + "   " + objs[tag]["name"], 3.1, align="start", limit=76, field="name")
       p.connect(inc[i], tag, "AC", [start, p.endpoint(tag, "in")], False)
@@ -578,7 +638,7 @@ def control(p):
       k = item["kind"]
       obj = n.objects[tag]
       ref = s.get("cross", {}).get(tag)
-      if k in {"control-valve", "motor-valve"}:
+      if k in ACTUATED:
         p.label_at(tag, cx + 7, cy - 4, tag + "  ·  " + obj["name"], 3.15, INK, 52, "start", field="name")
       else:
         p.label_at(tag, cx, cy - 13.6, tag + "  ·  " + obj["name"], 3.25, INK, 62, field="name")
@@ -594,7 +654,13 @@ def control(p):
       )
       if ref:
         p.reference(info, ref, tag)
-      if k in {"PT", "FT", "TT", "PDT", "LT", "PS", "FS"}:
+      if k == "PDT":
+        for name, dx in (("high", -1), ("low", 1)):
+          x0, y0 = p.endpoint(tag, name)
+          p.segment(x0, y0, x0, cy + 10, 0.25, INK, dash="1,1")
+          p.segment(x0 - 2.6, cy + 10, x0 + 2.6, cy + 10, 0.52, INK)
+          p.label(x0 + dx * 4.6, cy + 9.3, name[0].upper(), 2.65, c=INK, owner=tag)
+      elif k in {"PT", "FT", "TT", "LT", "PS", "FS"}:
         p.segment(cx, cy + 6, cx, cy + 10, 0.25, INK, dash="1,1")
         p.segment(cx - 7, cy + 10, cx + 7, cy + 10, 0.52, INK)
 
@@ -623,7 +689,7 @@ def control(p):
     u, v = end
     require(u - x >= 32, "LAYOUT.PIN", p.sid, "signal columns too close")
     mid = x + (u - x) * 0.56
-    if pb == "cmd" and n.kinds[b] in {"control-valve", "motor-valve"}:
+    if pb == "cmd" and n.kinds[b] in ACTUATED:
       route = [start, (mid, y), (mid, v - 12), (u, v - 12), end]
     else:
       route = [start, (mid, y), (mid, v), end] if v != y else [start, end]

@@ -7,7 +7,7 @@ from itertools import pairwise
 import math
 import re
 
-from .catalog import CATALOG, MEDIA, SIGNALS, WATER
+from .catalog import ACTUATED, NON_RETURN, CATALOG, MEDIA, SIGNALS, WATER
 
 PROCESS = {"PFD", "PID", "FIRE", "WATER"}
 PROFILES = PROCESS | {"SLD", "CTRL", "BFD", "LIST", "LEGEND", "CEM", "LIQUID", "INTERFACE"}
@@ -36,6 +36,7 @@ RULES = {
   "PFD.VALUE": "每支路有唯一工况编号、介质与流量或明确的未知值",
   "PID.TRAIN": "有隔离、过滤、泵出口止回与维护边界的典型泵组",
   "PID.TAP": "测点落在实际管段，测点位号与功能一致",
+  "PID.DP": "差压两端分开取样，泵按设计升压、过滤按设计压降核对高低侧",
   "PID.ACT": "执行机构可追到控制图，不能只画无驱动阀体",
   "SLD.RADIAL": "进线、母线、出线、末端唯一可达，无环及悬空回路",
   "SLD.TRANSFER": "双电源在指定转换装置汇合，双输入身份、互锁依据及单输出分别核对",
@@ -104,6 +105,51 @@ def tag_of(sheet):
 
 def related_tags(sheet):
   return tag_of(sheet) | {tag for t in sheet.get("trace", []) for tag in t["endpoints"]}
+
+
+def takeoffs(sheet, objects):
+  """Resolve two independent physical pressure connections from one instrument tag.
+
+  The positive differential follows the declared design duty. Do not guess polarity
+  across a header, two different machines, or an arbitrary pair of taps.
+  """
+  sid = sheet["id"]
+  edges = {(a, b) for a, b, _ in sheet.get("links", [])}
+  result = {}
+  groups = defaultdict(list)
+  for tap in sheet.get("taps", []):
+    require(
+      sheet["profile"] == "PID" and isinstance(tap, list) and len(tap) == 3 and all(isinstance(t, str) for t in tap),
+      "PID.TAP",
+      sid,
+      "invalid takeoff",
+    )
+    a, b, tag = tap
+    span = (a, b)
+    require(span in edges and span not in result and tag in objects, "PID.TAP", sid, str(tap))
+    kind = objects[tag]["kind"]
+    require(family(kind) == "instrument" and tag.startswith(kind + "-"), "PID.TAP", sid, tag)
+    result[span] = (tag, "tap")
+    groups[tag].append(span)
+  for tag, spans in groups.items():
+    if objects[tag]["kind"] != "PDT":
+      require(len(spans) == 1, "PID.TAP", sid, tag)
+      continue
+    require(len(spans) == 2, "PID.DP", sid, tag + " requires two distinct takeoffs")
+    upstream, downstream = spans
+    if upstream[1] != downstream[0]:
+      upstream, downstream = downstream, upstream
+    center = objects[upstream[1]]["kind"]
+    lift = center in {"pump", "inline-pump"}
+    require(
+      upstream[1] == downstream[0] and upstream[0] != downstream[1] and (lift or center in {"filter", "strainer"}),
+      "PID.DP",
+      sid,
+      tag + " must straddle one pump or filter on a single branch",
+    )
+    result[upstream] = (tag, "low" if lift else "high")
+    result[downstream] = (tag, "high" if lift else "low")
+  return result
 
 
 def check_book(book):
@@ -223,21 +269,7 @@ def check_book(book):
       edges.add((a, b))
       require(m in MEDIA, "LINK.MEDIA", sid, m)
     require(edges, "LINK.END", sid, "empty drawing")
-    ids = set()
-    hosts = set()
-    for tap in s.get("taps", []):
-      require(
-        s["profile"] == "PID" and len(tap) == 3 and tuple(tap[:2]) not in hosts,
-        "PID.TAP",
-        sid,
-        "duplicate or unsupported takeoff",
-      )
-      hosts.add(tuple(tap[:2]))
-      require(len(tap) == 3 and tuple(tap[:2]) in edges and tap[2] in objects, "PID.TAP", sid, str(tap))
-      t = tap[2]
-      kind = objects[t]["kind"]
-      require(family(kind) == "instrument" and t.startswith(kind + "-") and t not in ids, "PID.TAP", sid, t)
-      ids.add(t)
+    takeoffs(s, objects)
     if "edge_basis" in s:
       required = {a + ">" + b for a, b in edges} | {a + ":" + b + ">" + t for a, b, t in s.get("taps", [])}
       require(set(s["edge_basis"]) == required, "BOOK.SOURCE", sid, "coverage of relationship evidence")
@@ -289,6 +321,7 @@ class Network:
     self.ins = defaultdict(list)
     self.nodes = set()
     self.runs = []
+    self.takeoffs = takeoffs(sheet, self.objects) if self.profile == "PID" else {}
     self.alerts = []
     self.rank = {}
     for (a, b), m in sorted(self.links.items()):
@@ -473,8 +506,7 @@ class Network:
           before, after = kinds[:j], kinds[j + 1 :]
           self.ok(
             bool(set(before) & isol)
-            and "check" in after
-            and bool(set(after[after.index("check") + 1 :]) & isol)
+            and any(kind in NON_RETURN and set(after[i + 1 :]) & isol for i, kind in enumerate(after))
             and (
               self.profile == "FIRE" or "strainer" in before and bool(set(before[: before.index("strainer")]) & isol)
             ),
@@ -482,11 +514,11 @@ class Network:
             run[j + 1] + " pump train incomplete",
           )
         for tag in run:
-          if self.kinds[tag] in ("control-valve", "motor-valve"):
+          if self.kinds[tag] in ACTUATED:
             self.ok(tag in self.sheet.get("cross", {}), "PID.ACT", tag + " actuator reference missing")
       if self.profile == "WATER":
         self.ok(
-          media == {"W"} and "check" in kinds and bool({"gate", "ball", "butterfly"} & set(kinds)),
+          media == {"W"} and bool(set(kinds) & NON_RETURN) and bool({"gate", "ball", "butterfly"} & set(kinds)),
           "WATER.BRANCH",
           str(run),
         )
@@ -522,7 +554,7 @@ class Network:
     self.ok(len(self.ins[self.bus]) == 1 and self.outs[self.bus], "SLD.RADIAL", "bus ties require another projection")
     self.transfer = []
     switch = self.sheet.get("transfer")
-    incomer = {"breaker", "fuse", "isolator", "transformer", "ct"}
+    incomer = {"breaker", "fuse", "isolator", "transformer", "transformer-dy", "ct"}
     if switch:
       tag = switch["id"]
       roles = switch["inputs"]
@@ -649,7 +681,8 @@ class Network:
           or (
             m in ("AO", "DO")
             and A in controllers
-            and B in {"drive", "vfd", "control-valve", "motor-valve", "alarm", "io"}
+            and B in ACTUATED | {"drive", "vfd", "alarm", "io"}
+            and (B != "solenoid-valve" or m == "DO")
           )
           or (m == "NET" and A in controllers and B in controllers)
         )

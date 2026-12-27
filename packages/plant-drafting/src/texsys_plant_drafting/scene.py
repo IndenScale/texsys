@@ -4,7 +4,22 @@ from itertools import pairwise
 from math import hypot
 import unicodedata
 
-from .catalog import INK, FINE, ACCENT, DARK, MEDIA, CATALOG, glyph, inscription, line, text, circle, rect, transform
+from .catalog import (
+  INK,
+  FINE,
+  ACCENT,
+  DARK,
+  MEDIA,
+  CATALOG,
+  glyph,
+  inscription,
+  line,
+  text,
+  circle,
+  rect,
+  transform,
+  arc_extrema,
+)
 from .graph import require, finite
 from .locator import address
 
@@ -56,12 +71,15 @@ def symbol_box(item):
   pts = []
   for op in CATALOG[item["kind"]]["primitives"]:
     p = transform(op, item["x"], item["y"], item["flip"])
-    pts.extend(p["points"])
+    pts.extend(arc_extrema(p) if p["op"] == "arc" else p["points"])
     if p["op"] == "circle":
       ((x, y),) = p["points"]
       r = p["r"]
       pts.extend([(x - r, y - r), (x + r, y + r)])
   x, y = zip(*pts)
+  if min(y) == max(y):
+    half = max(op["w"] for op in CATALOG[item["kind"]]["primitives"]) / 2
+    return (min(x), min(y) - half, max(x), max(y) + half)
   return (min(x), min(y), max(x), max(y))
 
 

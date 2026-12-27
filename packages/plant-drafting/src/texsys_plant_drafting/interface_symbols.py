@@ -4,7 +4,7 @@ These are independent conventions. A material boundary is one-sided, a service p
 a pipe, and a directed heat path never supplies mass continuity.
 """
 
-from .catalog import INK, arc, circle, line, port, rect, terminals, text
+from .catalog import INK, actuator, circle, line, port, rect, terminals, text
 
 
 def populate(symbols, add):
@@ -162,16 +162,18 @@ def populate(symbols, add):
   symbol(
     "speed-pump",
     "泵与调速接口",
-    terminals(11) | {"cmd": inside(0, 10, "signal")},
+    terminals(11) | {"out": out(11, -4), "cmd": inside(0, 10, "signal")},
     [*source("pump"), line((0, 7.5), (0, 10)), stub(0, 9)],
     "water",
+    "utx/86",
   )
   symbol(
     "status-pump",
     "泵与运行反馈",
-    terminals(11) | {"run": out(0, -10, "status")},
+    terminals(11) | {"out": out(11, -4), "run": out(0, -10, "status")},
     [*source("pump"), line((0, -6), (0, -10)), stub(0, -9)],
     "water",
+    "utx/86",
   )
   for name, y, title in [
     ("tap-high", 1, "高压侧取样点"),
@@ -228,6 +230,7 @@ def populate(symbols, add):
     {"in": inside(10, 0, "signal"), "out": out(0, -7, "signal")},
     [rect(-10, -7, 20, 14), text(0, 1.4, "VFD", 3.6)],
     "control",
+    "west/23",
   )
   for key, title, kind, direction in [
     ("facility-supply", "设施供水边界", "fws", "out"),
@@ -248,8 +251,9 @@ def populate(symbols, add):
     "facility-valve",
     "设施调节阀",
     terminals(5, "fws") | {"cmd": inside(0, 9.8, "signal")},
-    [source("control-valve")[0], line((0, 0), (0, 6)), arc(0, 6, 3.8, 0, 180), line((-3.8, 6), (3.8, 6))],
+    [source("control-valve")[0], *actuator(1)],
     "liquid",
+    "sl-70618/41",
   )
   for key, title, kind, pin in [
     ("facility-hx", "换热器设施侧", "fws", inside(0, 7, "heat")),
@@ -289,7 +293,6 @@ def populate(symbols, add):
     {"in": inside(-9, 0)},
     [rect(-6, -6, 12, 12), line((-9, 0), (-6, 0)), circle(0, 0, 4), text(0, 1.4, "H", 3.8)],
     "water",
-    "state/60",
   )
   symbol(
     "status-contact",

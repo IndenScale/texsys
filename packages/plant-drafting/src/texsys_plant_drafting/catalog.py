@@ -5,8 +5,9 @@ Do not encode evidence in the process pen. Ports and geometry share the same tra
 from math import cos, sin, pi
 import re
 from texsys_diagram import resolve_symbol
+from .symbol_basis import annotate
 
-VERSION = "1.2"
+VERSION = "1.3"
 INK = "#182c3a"
 FINE = "#526270"
 ACCENT = "#006662"
@@ -44,6 +45,8 @@ MEDIA = {
 }
 WATER = {"W", "CHWS", "CHWR", "CW", "BP", "FH"}
 SIGNALS = {"AI", "AO", "DI", "DO", "NET"}
+ACTUATED = {"control-valve", "motor-valve", "diaphragm-valve", "solenoid-valve"}
+NON_RETURN = {"check", "swing-check"}
 
 
 def draw(kind, points=(), **kw):
@@ -66,10 +69,27 @@ def text(x, y, label, h=3, align="middle", c=INK):
   return draw("text", [(x, y)], text=str(label), h=h, align=align, c=c)
 
 
-def arc(x, y, r, a, b):
-  return line(
-    *[(x + r * cos(i * pi / 180), y + r * sin(i * pi / 180)) for i in [a + (b - a) * k / 18 for k in range(19)]], w=0.32
-  )
+def arc(x, y, r, a, b, w=0.32):
+  """Positive sweep is clockwise on paper. Never discretize editable arcs into chords."""
+  if not 0 < b - a < 360 or not r > 0:
+    raise ValueError("invalid circular arc")
+  return draw("arc", [(x, y)], r=r, start=a % 360, sweep=b - a, w=w, c=INK, fill="")
+
+
+def arc_point(op, angle):
+  ((x, y),) = op["points"]
+  rad = angle * pi / 180
+  return (x + op["r"] * cos(rad), y + op["r"] * sin(rad))
+
+
+def arc_extrema(op):
+  first, delta = op["start"], op["sweep"]
+  yield arc_point(op, first)
+  yield arc_point(op, first + delta)
+  sign = 1 if delta > 0 else -1
+  for angle in (0, 90, 180, 270):
+    if ((angle - first) * sign) % 360 < abs(delta):
+      yield arc_point(op, angle)
 
 
 def port(x, y, kind="water", direction="in", optional=False):
@@ -86,11 +106,18 @@ def vertical(r):
 
 def transform(op, x, y, flip=1):
   # Reflection around the insertion point never mirrors lettering.
+  if op["op"] == "arc" and flip < 0:
+    op = {**op, "start": (180 - op["start"]) % 360, "sweep": -op["sweep"]}
   return {**op, "points": [[round(x + flip * a, 4), round(y + b, 4)] for a, b in op["points"]]}
 
 
 def sine(x, y, length, cycles):
   return line(*[(x + length * (i / 28 - 0.5), y - sin(2 * pi * cycles * i / 28)) for i in range(29)], w=0.32)
+
+
+def actuator(side):
+  """An empty operator box carries no actuator type, medium or failure position."""
+  return [line((0, 0), (0, 4.6 * side)), rect(-2.6, 4.6 * side, 5.2, 5.2 * side)]
 
 
 def make():
@@ -101,24 +128,27 @@ def make():
       id=key, title=title, version=VERSION, ports=ports, primitives=prims, family=family, reference=ref
     )
 
-  def wet(key, title, r, shapes, ref="CHW06/1", extra=None):
+  def wet(key, title, r, shapes, ref="project", extra=None):
     add(key, title, terminals(r) | (extra or {}), shapes, "water", ref)
 
-  def power(key, title, r, shapes, ref="gx/80"):
+  def power(key, title, r, shapes, ref="project"):
     add(key, title, vertical(r), shapes, "power", ref)
 
-  # The two necks and discharge elbow distinguish a centrifugal pump from a flow arrow.
+  # Separate tangential discharge, suction throat and base, following the orientation on utx/86.
   pump = [
     # Axial suction, tangential discharge and a separate foundation. No implicit check valve.
     line((-11, 0), (0, 0), w=0.43),
-    circle(0, 0, 6, w=0.43),
+    arc(0, 0, 6, 190, 270, w=0.43),
+    arc(0, 0, 6, -19.47122, 170, w=0.43),
     arc(0, 0, 1.7, -145, 145),
     line((0, -6), (9, -6), (9, -2), (5.66, -2), w=0.43),
-    line((9, -4), (10, -4), (10, 0), (11, 0), w=0.43),
+    line((9, -4), (11, -4), w=0.43),
     line((-3.4, 4.9), (-5, 7.5), (5, 7.5), (3.4, 4.9)),
     line((-6.5, 7.5), (6.5, 7.5), w=0.50),
   ]
-  wet("pump", "离心泵", 11, pump, "utx/86", {"power": port(0, 7.5, "ac", "in", True)})
+  wet(
+    "pump", "离心泵", 11, pump, "utx/86", {"power": port(0, 7.5, "ac", "in", True), "out": port(11, -4, "water", "out")}
+  )
   wet(
     "inline-pump",
     "管道泵",
@@ -128,9 +158,24 @@ def make():
   )
   bow = [line((-5, -3.2), (5, 3.2), (5, -3.2), (-5, 3.2), (-5, -3.2))]
   wet("gate", "闸阀", 5, bow, "utx/76")
-  wet("butterfly", "蝶阀", 5, [line((-5, 0), (5, 0)), line((-3, 4), (3, -4)), circle(0, 0, 0.95, fill=INK)], "west/23")
-  wet("ball", "球阀", 5, [*bow, circle(0, 0, 2.05, fill="#ffffff")], "water/27")
-  wet("globe", "截止阀", 5, [*bow, circle(0, 0, 1.4, fill=INK)], "water/27")
+  wet(
+    "butterfly",
+    "蝶阀",
+    5,
+    [
+      line((-5, -2.75), (-5, 2.75)),
+      line((5, -2.75), (5, 2.75)),
+      line((-4, 1.9), (-0.905, 0.43)),
+      line((0.905, -0.43), (4, -1.9)),
+      circle(0, 0, 1),
+    ],
+    "utx/76",
+  )
+  # Clip the flanks to the ball, avoiding a paper-colour mask on dark CAD backgrounds.
+  dx = 2.05 / (1 + 0.64**2) ** 0.5
+  ball = [line((s * dx, -dx * 0.64), (s * 5, -3.2), (s * 5, 3.2), (s * dx, dx * 0.64)) for s in (-1, 1)]
+  wet("ball", "球阀", 5, [*ball, circle(0, 0, 2.05)], "utx/76")
+  wet("globe", "截止阀", 5, [*bow, circle(0, 0, 1.4, fill=INK)], "utx/76")
   wet(
     "check",
     "止回阀",
@@ -139,20 +184,41 @@ def make():
     "sl-70618/41",
   )
   wet(
-    "control-valve",
-    "调节阀",
+    "swing-check",
+    "旋启止回阀",
+    5,
+    [
+      line((-5, 0), (-4.5, 0)),
+      line((-4.5, 2.6), (-4.5, -2.6), (4.5, 2.6), (4.5, -2.6)),
+      line((4.5, 0), (5, 0)),
+      line((1.6, 2.2), (4.5, 2.6), (2.7, 0.4), w=0.45),
+    ],
+    "utx/76",
+  )
+  wet("control-valve", "调节阀", 5, [*bow, *actuator(-1)], "sl-70618/41", {"cmd": port(0, -9.8, "signal", "in", True)})
+  wet(
+    "diaphragm-valve",
+    "膜片执行阀",
     5,
     [*bow, line((0, 0), (0, -6)), arc(0, -6, 3.8, 180, 360), line((-3.8, -6), (3.8, -6))],
-    "west/23",
+    "utx/76",
     {"cmd": port(0, -9.8, "signal", "in", True)},
   )
   wet(
     "motor-valve",
     "电动阀",
     5,
-    [*bow, line((0, 0), (0, -5)), rect(-3, -11, 6, 6), text(0, -6.9, "M", 3.2)],
-    "west/23",
+    [*bow, line((0, 0), (0, -5)), circle(0, -8, 3), text(0, -6.9, "M", 3.2)],
+    "utx/76",
     {"cmd": port(0, -11, "signal", "in", True)},
+  )
+  wet(
+    "solenoid-valve",
+    "电磁开关阀",
+    5,
+    [*bow, line((0, 0), (0, -5)), rect(-3, -10, 6, 5), text(0, -6.38, "S", 3.1)],
+    "utx/76",
+    {"cmd": port(0, -10, "signal", "in", True)},
   )
   wet(
     "balance",
@@ -171,20 +237,24 @@ def make():
     "Y 型过滤器",
     7,
     [
-      line((-7, 0), (-2, 0), (3, 5)),
-      line((2, 0), (7, 0)),
-      line((2, 0), (5, 3)),
-      line((-2, 0), (2, 0), w=0.21),
-      line((2.5, 5.5), (5.5, 2.5)),
-      line((0, 0), (4, 4), w=0.23, dash="1,0.7"),
+      line((-7, 0), (7, 0)),
+      line((-5.5, -1.7), (-5.5, 1.7)),
+      line((5.5, -1.7), (5.5, 1.7)),
+      line((-2.8, 0), (4.6, 4.5)),
+      line((3.66, 6.04), (5.54, 2.96), w=0.46),
     ],
-    "sl-70618/41",
+    "utx/76",
   )
   wet(
     "filter",
     "过滤器",
     7,
-    [line((-7, 0), (0, -4), (7, 0), (0, 4), (-7, 0)), line((0, -4), (0, 4), dash="1,1")],
+    [
+      line((-7, 0), (-4.8, 0)),
+      line((4.8, 0), (7, 0)),
+      rect(-4.8, -1.85, 9.6, 3.7),
+      line((-4, 1.85), (-4, 7), (-3.2, 7.8), (3.2, 7.8), (4, 7), (4, 1.85)),
+    ],
     "sl-70618/41",
   )
   wet(
@@ -199,11 +269,8 @@ def make():
     "joint",
     "软接头",
     5,
-    [
-      line((-5, 0), (-4, 0), (-3, -2), (-1, 2), (1, -2), (3, 2), (4, 0), (5, 0)),
-      line((-5, -3), (-5, 3)),
-      line((5, -3), (5, 3)),
-    ],
+    [line((-5, 0), (-4, 0)), sine(0, 0, 8, 2.5), line((4, 0), (5, 0))],
+    "utx/76",
   )
   wet(
     "coil",
@@ -215,7 +282,7 @@ def make():
       line((-12, -9), (12, -9), w=0.22),
       line((9, -10.3), (12, -9), (9, -7.7), w=0.22),
     ],
-    "west/23",
+    "cement/99",
   )
   wet(
     "evaporator",
@@ -271,7 +338,7 @@ def make():
     ],
     "west/23",
   )
-  wet("bypass", "解耦管段", 7, [line((-7, 0), (7, 0), w=0.5), line((-2, -2), (-2, 2)), line((2, -2), (2, 2))])
+  wet("bypass", "解耦管段", 7, [line((-7, 0), (7, 0), w=0.4)], "project")
   wet(
     "hydrant",
     "消火栓支路接口",
@@ -300,6 +367,7 @@ def make():
       circle(0, 4, 0.55),
       line((0, 4), (0, 8)),
     ],
+    "gx/80",
   )
   power(
     "isolator",
@@ -315,6 +383,21 @@ def make():
     [circle(0, -3, 5.5), circle(0, 3, 5.5), line((0, -10), (0, -8.5)), line((0, 8.5), (0, 10))],
     "hn/48",
   )
+  power(
+    "transformer-dy",
+    "变压器 Δ / Y",
+    12,
+    [
+      circle(0, -4, 5.25),
+      circle(0, 4, 5.25),
+      line((0, -12), (0, -9.25)),
+      line((0, 9.25), (0, 12)),
+      line((0, -7.2), (-2.7, -2.6), (2.7, -2.6), (0, -7.2), w=0.30),
+      line((-2.55, 3), (0, 4.45), (2.55, 3), w=0.3),
+      line((0, 4.45), (0, 7.1), w=0.3),
+    ],
+    "hn/48",
+  )
   power("ct", "电流互感器", 5, [circle(0, 0, 3.7), line((0, -5), (0, 5)), line((3.7, 0), (6, 0))])
   power(
     "vfd",
@@ -328,7 +411,7 @@ def make():
       line((1.5, 5.7), (5.7, 0.7), (4.3, 1.35), w=0.30),
       line((5.7, 0.7), (5.3, 2.2), w=0.30),
     ],
-    "west/22",
+    "west/23",
   )
   catalog["vfd"]["ports"]["cmd"] = port(-8, 0, "signal", "in", True)
   power(
@@ -373,9 +456,9 @@ def make():
     {"in": port(0, -7, "ac")},
     [circle(0, 0, 7), text(0, 0.3, "M", 5), text(0, 4.2, "3~", 3)],
     "power",
-    "west/22",
+    "project",
   )
-  add("load", "负载", {"in": port(0, -5, "ac")}, [line((-5, -5), (5, -5), (0, 4), (-5, -5))], "power", "hn/48")
+  add("load", "负载", {"in": port(0, -5, "ac")}, [line((-5, -5), (5, -5), (0, 4), (-5, -5))], "power", "project")
   add("gen", "发电机", {"out": port(0, 7, "ac", "out")}, [circle(0, 0, 7), text(0, 1.5, "G", 5)], "power", "project")
   add(
     "earth",
@@ -383,7 +466,7 @@ def make():
     {"in": port(0, -4, "earth")},
     [line((0, -4), (0, 0)), line((-5, 0), (5, 0)), line((-3, 2), (3, 2)), line((-1, 4), (1, 4))],
     "power",
-    "gx/80",
+    "hn/48",
   )
   for code, title in [
     ("PI", "压力指示"),
@@ -397,11 +480,13 @@ def make():
     ("FS", "流量开关"),
   ]:
     ports = {"tap": port(0, 6, "sense")}
+    face = [circle(0, 0, 6, w=0.38)]
     if code == "PDT":
-      ports["low"] = port(-6, 0, "sense", "in", True)
+      ports = {"high": port(-3.6, 7.2, "sense"), "low": port(3.6, 7.2, "sense")}
+      face.extend(line((x, 4.8), (x, 7.2), w=0.28) for x in (-3.6, 3.6))
     if not code.endswith("I"):
       ports["signal"] = port(6, 0, "signal", "out", True)
-    add(code, title, ports, [circle(0, 0, 6, w=0.38)], "instrument", "utx/75")
+    add(code, title, ports, face, "instrument", "utx/75")
     catalog[code]["face"] = {"function": code, "radius": 6}
   for code, title, abbr in [
     ("sensor", "现场测量", "PV"),
@@ -438,7 +523,8 @@ def make():
         circle(0, 4.5, 1),
         line((6, 0), (10, 0)),
       ]
-    add(code, title, pins, prims, "control", "west/22")
+    ref = {"drive": "west/23", "feedback": "west/23", "controller": "utx/75"}.get(code, "project")
+    add(code, title, pins, prims, "control", ref)
     if code == "controller":
       catalog[code]["face"] = {"function": abbr, "radius": 8}
   # Both water domains terminate at separate plates. No implied mixed-water junction.
@@ -502,6 +588,7 @@ def make():
   from .interface_symbols import populate
 
   populate(catalog, add)
+  annotate(catalog)
   return catalog
 
 

@@ -72,6 +72,28 @@ def check_page(page, net, directory=None):
     sid,
     "projection differs from graph",
   )
+  if net.profile == "PID":
+    for e in routes:
+      if e["medium"] != "SENSE":
+        continue
+      tag, port = net.takeoffs[tuple(e["src"].split(":"))]
+      require(
+        e["ports"] == ["tap", port] and e["dst"] == tag and e["role"] == "tap",
+        "PID.DP" if port != "tap" else "PID.TAP",
+        sid,
+        e["id"],
+      )
+      if port != "tap":
+        marks = [m for m in page["items"] if m.get("takeoff") == e["id"]]
+        require(
+          len(marks) == 1
+          and marks[0].get("text") == {"high": "H", "low": "L"}[port]
+          and marks[0]["owner"] == tag
+          and dist(marks[0]["points"][0], e["points"][0]) <= 6.5,
+          "PID.DP",
+          sid,
+          tag + " missing polarity",
+        )
   if "edge_basis" in net.sheet:
     actual = {e["id"]: e.get("basis") for e in routes}
     require(actual == net.sheet["edge_basis"], "BOOK.SOURCE", sid, "incorrect per-edge provenance")
@@ -335,4 +357,4 @@ def review(book, pages):
   used = {t for s in book["sheets"] for t in tag_of(s) if book["objects"][t].get("schedule", False)}
   listed = [tag for s in book["sheets"] if s["profile"] == "LIST" for tag in s["tags"]]
   require(Counter(listed) == Counter(used), "LIST.COVER", "schedule", "object list missing or repeated")
-  return dict(version="plant-review-6", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")
+  return dict(version="plant-review-7", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")

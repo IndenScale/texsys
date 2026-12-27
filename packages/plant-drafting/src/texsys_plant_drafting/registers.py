@@ -2,9 +2,10 @@
 
 from collections import defaultdict
 
-from .catalog import ACCENT, CATALOG, DARK, FINE, MEDIA, rect, line
+from .catalog import ACTUATED, NON_RETURN, ACCENT, CATALOG, DARK, FINE, MEDIA, rect, line
 from .graph import finite, require, related_tags, tag_of, Network
 from .scene import MID, advance
+from .symbol_basis import SCOPE
 
 DUTY_COLUMNS = ["流股", "回路", "流量 m³/h", "扬程 m", "输入 kW", "电流 A", "线损 W"]
 
@@ -146,7 +147,7 @@ def register_lines(book):
 
 def group(kind):
   family = CATALOG[kind]["family"]
-  if kind in {"gate", "butterfly", "ball", "globe", "control-valve", "motor-valve", "check", "balance", "strainer"}:
+  if kind in ACTUATED | NON_RETURN | {"gate", "butterfly", "ball", "globe", "balance", "strainer"}:
     return "阀门及附件"
   return {
     "water": "水系统设备",
@@ -214,7 +215,10 @@ def legend(p):
       tags = examples.get(k, [])
       if p.directory is not None and tags and legend_uses(p, k, tags, x, center, dx):
         continue
-      value = "   ".join(tags[:2]) if tags else group(k)
+      symbol = CATALOG[k]
+      scope = SCOPE[symbol["reference_scope"]]
+      mark = scope if symbol["reference"] == "project" else scope + "  " + symbol["reference"]
+      value = "   ".join(tags[:2]) if tags else mark
       p.label(x + 37, center + 1.3, value, 2.85, "start", ACCENT, limit=dx - 40)
       refs = [s["id"] for s in p.book["sheets"] if set(tags) & tag_of(s)]
       p.label(x + 37, center + 7.4, "   ".join(refs[:3]) if refs else connections(k), 2.7, "start", FINE, limit=dx - 39)

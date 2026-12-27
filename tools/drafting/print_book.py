@@ -1,6 +1,8 @@
 """Headless A3 plotting from the locked scene output. No design, layout, or geometry imports."""
 
 import argparse
+from itertools import pairwise
+from math import ceil, cos, floor, radians, sin, tan
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -25,7 +27,28 @@ def flattened(scene, page):
       continue
     node = page["nodes"][op["index"]]
     for atom in scene["catalog"][node["kind"]]["primitives"]:
+      if atom["op"] == "arc" and node["flip"] == -1:
+        atom = {**atom, "start": (180 - atom["start"]) % 360, "sweep": -atom["sweep"]}
       yield {**atom, "points": [[node["x"] + node["flip"] * x, node["y"] + y] for x, y in atom["points"]]}
+
+
+def draw_arc(shape, center, item):
+  # PDF has Beziers, no circular primitive. Split on 45 degree rays so every
+  # cardinal extreme is an endpoint, with matching tangents at all joins.
+  a = item["start"]
+  b = a + item["sweep"]
+  lo, hi = sorted((a, b))
+  angles = [lo, *[45 * k for k in range(floor(lo / 45) + 1, ceil(hi / 45))], hi]
+  if a > b:
+    angles.reverse()
+  r = item["r"] * MM
+
+  def point(t, tangent=0):
+    return pdf.Point(center.x + r * (cos(t) - tangent * sin(t)), center.y + r * (sin(t) + tangent * cos(t)))
+
+  for t, u in pairwise(map(radians, angles)):
+    k = 4 * tan((u - t) / 4) / 3
+    shape.draw_bezier(point(t), point(t, k), point(u, -k), point(u))
 
 
 def plot_label(page, item, pt):
@@ -65,7 +88,9 @@ def plot(scene):
         plot_label(p, item, pts[0])
         continue
       shape = p.new_shape()
-      if item["op"] == "circle":
+      if item["op"] == "arc":
+        draw_arc(shape, pts[0], item)
+      elif item["op"] == "circle":
         shape.draw_circle(pts[0], item["r"] * MM)
       elif item["op"] == "line":
         shape.draw_polyline(pts)
