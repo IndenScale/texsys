@@ -45,6 +45,17 @@ def measure(page):
   }
 
 
+def orient(page, spec):
+  """Apply presentation corrections in memory only, after measuring the unmodified source."""
+  angle = spec.get("view_cw", 0)
+  if angle not in {0, 90, 180, 270}:
+    raise ValueError("view_cw must be a clockwise quarter turn")
+  # show_pdf_page embeds a form XObject. Bake in /Rotate or the visible image can be clipped.
+  page.set_rotation((page.rotation + angle) % 360)
+  if page.rotation:
+    page.remove_rotation()
+
+
 def collect(files, proof=None):
   observations = []
   for item in files:
@@ -61,6 +72,7 @@ def collect(files, proof=None):
         page = src[n - 1]
         observations.append({"id": item["id"], "page": n, "profile": spec["profile"], **measure(page)})
         if proof is not None:
+          orient(page, spec)
           target = proof.new_page(width=842, height=595)
           target.insert_text((24, 24), f"{item['id']}   /   p.{n}     {spec['profile']}     {item['partition']}")
           target.show_pdf_page(pdf.Rect(20, 36, 822, 575), src, n - 1)
