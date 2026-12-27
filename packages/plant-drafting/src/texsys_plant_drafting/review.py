@@ -5,8 +5,9 @@ from itertools import combinations, pairwise
 from math import dist
 from texsys_diagram import check_document
 from .graph import PROCESS, require, Network, tag_of, check_book, RULES
-from .catalog import CATALOG
-from .scene import bounds, expand, spanbox, overlaps, symbol_box
+from .catalog import CATALOG, MEDIA, inscription
+from .registers import register_lines
+from .scene import advance, bounds, expand, spanbox, overlaps, symbol_box
 
 
 def hit(a, b, c, d):
@@ -208,13 +209,34 @@ def check_page(page, net):
         require(not overlaps(r, box), "PAPER.CLASH", sid, f"{op['layer']} through {k}")
       for lab, r in labels:
         require(not overlaps(r, box), "PAPER.CLASH", sid, f"{op['layer']} through {lab['text']}")
+  faces = {(t, key): value for t, n in nodes.items() for key, value in inscription(n["kind"], t).items()}
   for op, box in labels:
+    if "attribute" in op:
+      own = op["owner"]
+      expected = faces.pop((own, op["attribute"]), None)
+      require(expected is not None, "PAPER.FACE", sid, own)
+      value, dy, height, limit = expected
+      node = nodes[own]
+      require(
+        op["text"] == value
+        and op["align"] == "middle"
+        and op["layer"] == "DEVICE"
+        and dist(op["points"][0], (node["x"], node["y"] + dy)) < 0.001
+        and abs(op["h"] - min(height, limit / advance(value))) < 0.001
+        and abs(op["length"] - advance(value) * op["h"]) < 0.001,
+        "PAPER.FACE",
+        sid,
+        own,
+      )
     t = op["text"]
     require(op["h"] >= 2.45 and box[0] >= 4 and box[1] >= 2 and box[2] <= 416 and box[3] <= 295, "PAPER.TYPE", sid, t)
     for k, r in rects.items():
+      if "attribute" in op and k == op["owner"]:
+        continue
       require(not overlaps(expand(0.25, box), r), "PAPER.CLASH", sid, f"text {t} against {k}")
     for a, b, tag in segs:
       require(not overlaps(expand(0.35, box), expand(0.17, spanbox(a, b))), "PAPER.CLASH", sid, f"text {t} over {tag}")
+  require(not faces, "PAPER.FACE", sid, f"missing markings {sorted(faces)}")
   for (a, r), (b, q) in combinations(labels, 2):
     require(not overlaps(expand(0.15, q), r), "PAPER.CLASH", sid, f"text {a['text']} and {b['text']}")
   return dict(
@@ -235,9 +257,20 @@ def review(book, pages):
   require(list(index) == [p["id"] for p in pages], "BOOK.ID", "book", "sheet mismatch")
   result = []
   for page in pages:
+    if page["profile"] == "LEGEND":
+      samples = [o for o in page["items"] if "sample" in o]
+      require(
+        [o["sample"] for o in samples] == register_lines(book)
+        and all(
+          (op["c"], op["w"], op["dash"]) == MEDIA[op["sample"]][1:] and op["layer"] == op["sample"] for op in samples
+        ),
+        "LEGEND.MEDIA",
+        page["id"],
+        "missing or incorrect pen",
+      )
     net = Network(book, index[page["id"]])
     result.append(check_page(page, net))
   used = {t for s in book["sheets"] for t in tag_of(s) if book["objects"][t].get("schedule", False)}
   listed = [tag for s in book["sheets"] if s["profile"] == "LIST" for tag in s["tags"]]
   require(Counter(listed) == Counter(used), "LIST.COVER", "schedule", "object list missing or repeated")
-  return dict(version="plant-review-1", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")
+  return dict(version="plant-review-2", checks=result, rule_catalog=RULES, engineering_acceptance="indeterminate")

@@ -610,3 +610,94 @@ def test_tabular_lines_have_a_separate_reproducible_paper_weight():
       if op["op"] == "line" and op["layer"] == "TABLE" and not op.get("fill") and len(op["points"]) == 2
     }
     assert min(weights) >= 0.25 and max(weights) > min(weights)
+
+
+def test_lettered_devices_use_instance_attributes_and_no_inferred_control_law():
+  kinds = {"TT-16A": "TT", "TIC-16A": "controller", "D": "drive"}
+  b = simple(
+    "CTRL",
+    kinds,
+    [["TT-16A", "TIC-16A", "AI"], ["TIC-16A", "D", "AO"]],
+    points={"TT-16A>TIC-16A": dict(id="TI01", name="温度"), "TIC-16A>D": dict(id="OUT2", name="调节")},
+  )
+  pages = project(b)
+  review(b, pages)
+  dxf = ezdxf.read(io.StringIO(cad(pages)))
+  ref = next(r for r in dxf.layouts.get("T01").query("INSERT") if r.get_attrib_text("TAG") == "TIC-16A")
+  assert (ref.get_attrib_text("FUNCTION"), ref.get_attrib_text("LOOP")) == ("TIC", "16A")
+  assert not ref.get_attrib("FUNCTION").is_invisible
+  before = ref.get_attrib("LOOP").dxf.insert
+  ref.translate(8, 3, 0)
+  assert ref.get_attrib("LOOP").dxf.insert.isclose(before + (8, 3, 0))
+  assert ">PID<" not in svg(pages[0])
+  next(t for t in pages[0]["items"] if t.get("attribute") == "LOOP")["text"] = "17"
+  with pytest.raises(Invalid, match="PAPER.FACE"):
+    review(b, pages)
+
+
+def test_legend_uses_only_emitted_lines_and_rejects_forged_sample():
+  b = data(1)
+  symbols = sorted(set(v["kind"] for v in b["objects"].values()) & CATALOG.keys())
+  b["sheets"].append(dict(id="LEG", profile="LEGEND", title="设备与测量", symbols=symbols, caption="本册线型"))
+  pages = project(b)
+  review(b, pages)
+  lines = [x for x in pages[-1]["items"] if "sample" in x]
+  assert {s["sample"] for s in lines} == {"W", "AC", "SENSE"}
+  lines[0]["w"] += 0.3
+  with pytest.raises(Invalid, match="LEGEND.MEDIA"):
+    review(b, pages)
+
+
+def test_schedule_joins_electrical_and_water_on_endpoint_not_description():
+  b = data(2)
+  pfd, _, sld, listing = b["sheets"]
+  pfd["streams"]["P1"].update(flow=45.9, head=20.0)
+  sld["feeders"]["QF-P1"].update(current=25.0, limit=52, kw=15)
+  listing["duties"] = {"P1": {"process": pfd["id"], "supply": sld["id"], "feeder": "F-P1"}}
+  review(b, project(b))
+  values = {r["位号"]: r for r in csv.DictReader(io.StringIO(equipment_csv(b).lstrip("\ufeff")))}
+  assert (values["P1"]["流量 m³/h"], values["P1"]["电流 A"]) == ("45.90", "25.00")
+  assert values["P2"]["电流 A"] == ""
+  listing["duties"]["P1"]["feeder"] = "F-P2"
+  with pytest.raises(Invalid, match="LIST.DUTY"):
+    project(b)
+
+
+@pytest.mark.parametrize("bad", [dict(r_ohm=0.002), dict(x_ohm=0.1), dict(voltage_v=380, nominal_v=400, drop_pct=0.5)])
+def test_missing_impedance_or_stale_voltage_rejected(bad):
+  b = data(2)
+  b["sheets"][2]["feeders"]["QF-P1"].update(bad)
+  with pytest.raises(Invalid, match="SLD.TABLE"):
+    project(b)
+
+
+def test_cut_flows_obey_connection_direction_and_exclude_zero_bypass():
+  b = simple(
+    "PFD",
+    dict(R="header", S="header", E="evaporator", L="coil", X="bypass"),
+    [
+      ["R", "E", "CHWR"],
+      ["E", "S", "CHWS"],
+      ["S", "L", "CHWS"],
+      ["L", "R", "CHWR"],
+      ["S", "X", "BP"],
+      ["X", "R", "BP"],
+    ],
+    headers=["R", "S"],
+    closed=True,
+    streams={
+      "E": dict(id="H1", flow=20, order=1),
+      "X": dict(id="H3", flow=0, order=2),
+      "L": dict(id="H2", flow=20, order=3),
+    },
+  )
+  p = project(b)[0]
+  assert not any(r["arrow"] for r in p["routes"] if "X" in r["id"])
+  st = b["sheets"][0]["streams"]
+  st["X"]["flow"] = -25
+  st["L"]["flow"] = 45
+  p = project(b)[0]
+  assert [v["header_flow"]["net_m3_h"] for v in p["items"] if "header_flow" in v] == [-20, -45, 20, 45]
+  st["E"]["equivalent"] = {"tag": "E", "length_m": 15, "inside_mm": 0, "velocity_m_s": 0.6}
+  with pytest.raises(Invalid, match="PFD.VALUE"):
+    project(b)

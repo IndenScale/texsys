@@ -3,9 +3,10 @@ Do not encode evidence in the process pen. Ports and geometry share the same tra
 """
 
 from math import cos, sin, pi
+import re
 from texsys_diagram import resolve_symbol
 
-VERSION = "1.0"
+VERSION = "1.1"
 INK = "#182c3a"
 FINE = "#526270"
 ACCENT = "#006662"
@@ -82,6 +83,10 @@ def transform(op, x, y, flip=1):
   return {**op, "points": [[round(x + flip * a, 4), round(y + b, 4)] for a, b in op["points"]]}
 
 
+def sine(x, y, length, cycles):
+  return line(*[(x + length * (i / 28 - 0.5), y - sin(2 * pi * cycles * i / 28)) for i in range(29)], w=0.32)
+
+
 def make():
   catalog = {}
 
@@ -98,13 +103,14 @@ def make():
 
   # The two necks and discharge elbow distinguish a centrifugal pump from a flow arrow.
   pump = [
-    line((-11, 0), (-6, 0)),
-    circle(0, 0, 6, w=0.50),
-    circle(0, 0, 1.6, w=0.27),
-    line((-2, -5.65), (8, -5.65), (8, 0), (11, 0)),
-    line((-3, 5.2), (-5, 7.5), (5, 7.5), (3, 5.2)),
-    line((-7, 7.5), (7, 7.5), w=0.55),
-    line((1, -4.4), (4, -2.6), (1, -1.6), w=0.37),
+    # Axial suction, tangential discharge and a separate foundation. No implicit check valve.
+    line((-11, 0), (0, 0), w=0.43),
+    circle(0, 0, 6, w=0.43),
+    arc(0, 0, 1.7, -145, 145),
+    line((0, -6), (9, -6), (9, -2), (5.66, -2), w=0.43),
+    line((9, -4), (10, -4), (10, 0), (11, 0), w=0.43),
+    line((-3.4, 4.9), (-5, 7.5), (5, 7.5), (3.4, 4.9)),
+    line((-6.5, 7.5), (6.5, 7.5), w=0.50),
   ]
   wet("pump", "离心泵", 11, pump, "utx/86", {"power": port(0, 7.5, "ac", "in", True)})
   wet(
@@ -308,7 +314,14 @@ def make():
     "vfd",
     "变频器",
     7,
-    [rect(-8, -7, 16, 14), line((-8, 7), (8, -7)), text(-3.7, -2, "~", 4), text(3.7, 4.8, "f", 4)],
+    [
+      rect(-8, -7, 16, 14),
+      line((-8, 7), (8, -7)),
+      sine(-3.8, -3.5, 5.2, 1),
+      sine(3.6, 3.2, 5.4, 1.6),
+      line((1.5, 5.7), (5.7, 0.7), (4.3, 1.35), w=0.30),
+      line((5.7, 0.7), (5.3, 2.2), w=0.30),
+    ],
     "west/22",
   )
   catalog["vfd"]["ports"]["cmd"] = port(-8, 0, "signal", "in", True)
@@ -319,12 +332,13 @@ def make():
     [
       rect(-10, -8, 20, 16),
       line((-10, 8), (10, -8)),
-      text(-5, -1.6, "~", 4),
-      text(5, 5, "~", 4),
-      line((-10, 0), (-13, 0), (-13, 2)),
-      line((-16, 2), (-10, 2)),
-      line((-14.6, 3.8), (-11.4, 3.8)),
-      line((-13, 3.8), (-13, 6)),
+      sine(-4.8, -3.8, 6, 1),
+      sine(4.8, 3.8, 6, 1),
+      # Both storage leads end at the converter, with no external bypass or battery count implied.
+      line((-10, -4.5), (-14, -4.5), (-14, -0.9)),
+      line((-16.6, -0.9), (-11.4, -0.9), w=0.42),
+      line((-15.5, 0.9), (-12.5, 0.9), w=0.50),
+      line((-14, 0.9), (-14, 4.5), (-10, 4.5)),
     ],
     "990-91399/12",
   )
@@ -381,10 +395,11 @@ def make():
       ports["low"] = port(-6, 0, "sense", "in", True)
     if not code.endswith("I"):
       ports["signal"] = port(6, 0, "signal", "out", True)
-    add(code, title, ports, [circle(0, 0, 6), text(0, 1.1, code, 3.25)], "instrument", "utx/75")
+    add(code, title, ports, [circle(0, 0, 6, w=0.38)], "instrument", "utx/75")
+    catalog[code]["face"] = {"function": code, "radius": 6}
   for code, title, abbr in [
     ("sensor", "现场测量", "PV"),
-    ("controller", "调节器", "PID"),
+    ("controller", "控制器", "C"),
     ("drive", "执行机构", "VFD"),
     ("feedback", "状态反馈", "FB"),
     ("io", "点位接口", "I/O"),
@@ -392,8 +407,6 @@ def make():
     ("alarm", "报警", "ALM"),
   ]:
     prims = [rect(-10, -7, 20, 14), text(0, 1.3, abbr, 3.5)]
-    if code == "controller":
-      prims.extend([line((-10, -3), (10, -3), w=0.2), line((-10, 3), (10, 3), w=0.2)])
     if code == "sensor":
       prims = [circle(0, 0, 7), line((-10, 0), (-7, 0)), line((7, 0), (10, 0)), text(0, 1.3, abbr, 3.5)]
     pins = terminals(10, "signal")
@@ -406,9 +419,7 @@ def make():
       prims = [
         rect(-14, -11, 28, 22),
         circle(0, 0, 8),
-        line((-7.3, -3.4), (7.3, -3.4), w=0.2),
-        line((-7.3, 3.4), (7.3, 3.4), w=0.2),
-        text(0, 1.3, abbr, 3.7),
+        *([text(0, 1.3, abbr, 3.7)] if code == "plc" else []),
       ]
       for sign in (-1, 1):
         for y in (-7, 0, 7):
@@ -422,6 +433,8 @@ def make():
         line((6, 0), (10, 0)),
       ]
     add(code, title, pins, prims, "control", "west/22")
+    if code == "controller":
+      catalog[code]["face"] = {"function": abbr, "radius": 8}
   # Both water domains terminate at separate plates. No implied mixed-water junction.
   add(
     "cdu",
@@ -489,3 +502,20 @@ CATALOG = make()
 def glyph(kind):
   requested = {"ports": CATALOG[kind]["ports"], "explicit": kind}
   return resolve_symbol(requested, {kind: CATALOG[kind]}, VERSION)["actual"]
+
+
+def inscription(kind, tag):
+  """Functional letters and loop identity, never an assumed algorithm or mounting class."""
+  face = CATALOG[kind].get("face")
+  if not face:
+    return {}
+  code = face["function"]
+  match = re.fullmatch(r"([A-Z]{1,4})-([A-Z]?[0-9]{1,4}[A-Z]?)", tag)
+  number = "×××"
+  if match and len(match[2]) <= 5 and (kind == "controller" or match[1] == code):
+    code, number = match.groups()
+  r = face["radius"]
+  return {
+    "FUNCTION": (code, -0.10 * r, 0.5 * r, 1.45 * r),
+    "LOOP": (number, 0.51 * r, 0.47 * r, 1.48 * r),
+  }

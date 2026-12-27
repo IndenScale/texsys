@@ -157,7 +157,13 @@ def cad(pages):
     for ix, page in enumerate(pages):
       lay = doc.layouts.new(page["id"]) if ix else doc.layouts.get(page["id"])
       lay.page_setup(size=tuple(page["paper"]), margins=(0, 0, 0, 0), units="mm")
+      faces = {}
       for op in page["items"]:
+        if "attribute" in op:
+          faces.setdefault(op["owner"], {})[op["attribute"]] = op
+      for op in page["items"]:
+        if "attribute" in op:
+          continue
         if op["op"] != "insert":
           entity(lay, op)
           continue
@@ -170,6 +176,14 @@ def cad(pages):
             entity(block, transform(prim, 0, 0, n["flip"]), 0)
           for field in ("TAG", "KIND", "NAME", "BASIS", "SHEET"):
             block.add_attdef(field, (0, 0), height=2.5, dxfattribs={"flags": 1, "style": "TX-CN"})
+          for tag, face in faces.get(n["id"], {}).items():
+            y = n["y"] - face["points"][0][1]
+            block.add_attdef(
+              tag,
+              (0, y),
+              height=face["h"] * 0.81,
+              dxfattribs={"style": "TX-CN", "true_color": rgb2int(tuple(bytes.fromhex(face["c"][1:])))},
+            )
           for pid, port in data["ports"].items():
             block.add_attdef(
               "PORT_" + pid.upper(),
@@ -186,9 +200,17 @@ def cad(pages):
             "NAME": n["name"],
             "BASIS": n["basis"],
             "SHEET": page["id"],
+            **{tag: face["text"] for tag, face in faces.get(n["id"], {}).items()},
             **{"PORT_" + pid.upper(): p["kind"] + "/" + p["direction"] for pid, p in n["ports"].items()},
           }
         )
+        # Inscribed letters travel with the INSERT when users move or copy the instrument.
+        for tag, face in faces.get(n["id"], {}).items():
+          label = ref.get_attrib(tag)
+          label.dxf.height = face["h"] * 0.81
+          x, y = face["points"][0]
+          r = face["length"] / 2
+          label.set_placement((x - r, 297 - y), (x + r, 297 - y), align=Align.FIT)
     # Geometry is in paper layouts. Open the first populated layout at its print view.
     doc.layouts.set_active_layout(pages[0]["id"])
     doc.header["$TILEMODE"] = 0
@@ -214,6 +236,14 @@ def cad(pages):
       saved = check.layouts.get(page["id"])
       actual = Counter((r.get_attrib_text("TAG"), r.get_attrib_text("KIND")) for r in saved.query("INSERT"))
       require(expected == actual, "CAD.REUSE", page["id"], "attribute loss")
+      faces = {(op["owner"], op["attribute"]): op["text"] for op in page["items"] if "attribute" in op}
+      visible = {
+        (r.get_attrib_text("TAG"), att.dxf.tag): att.dxf.text
+        for r in saved.query("INSERT")
+        for att in r.attribs
+        if not att.is_invisible
+      }
+      require(faces == visible, "CAD.REUSE", page["id"], "loop inscription loss")
     return buf.getvalue()
   finally:
     ezdxf.options.write_fixed_meta_data_for_testing = previous

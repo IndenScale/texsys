@@ -91,7 +91,7 @@ def plot(scene):
           kind=pdf.LINK_GOTO,
           **{"from": pdf.Rect(*[v * MM for v in item["box"]])},
           page=ids.index(item["to"]),
-          to=pdf.Point(0, 0),
+          to=pdf.Point(*(z * MM for z in item.get("destination", [0, 0]))),
         )
       )
   book.set_metadata(

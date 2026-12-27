@@ -4,7 +4,7 @@ from itertools import pairwise
 from math import hypot
 import unicodedata
 
-from .catalog import INK, FINE, ACCENT, DARK, MEDIA, CATALOG, glyph, line, text, circle, rect, transform
+from .catalog import INK, FINE, ACCENT, DARK, MEDIA, CATALOG, glyph, inscription, line, text, circle, rect, transform
 from .graph import require, finite
 
 PAPER = (420, 297)
@@ -242,6 +242,9 @@ class Page:
     self.nodes.append(data)
     self.symbols.add(kind)
     self.items.append(dict(op="insert", layer="DEVICE", owner=tag, index=len(self.nodes) - 1))
+    for key, (t, dy, h, limit) in inscription(kind, tag).items():
+      op = self.label(x, y + dy, t, h, c=INK, layer="DEVICE", owner=tag, limit=limit)
+      op["attribute"] = key
     return data
 
   def endpoint(self, tag, name):
@@ -273,32 +276,36 @@ class Page:
       start, end = max(pairwise(points), key=lambda pair: hypot(pair[0][0] - pair[1][0], pair[0][1] - pair[1][1]))
       if reverse:
         start, end = end, start
-      x, y = start
-      dx, dy = end[0] - x, end[1] - y
-      length = hypot(dx, dy)
-      dx, dy = dx / length, dy / length
-      x += 0.55 * length * dx
-      y += 0.55 * length * dy
-      size = min(3.2, 0.55 * length)
-      tip = (x + 0.5 * size * dx, y + 0.5 * size * dy)
-      tail = (x - 0.5 * size * dx, y - 0.5 * size * dy)
-      self.put(
-        line(
-          tip,
-          (tail[0] + 0.34 * size * dy, tail[1] - 0.34 * size * dx),
-          (tail[0] - 0.34 * size * dy, tail[1] + 0.34 * size * dx),
-          tip,
-          w=0.18,
-          c=c,
-          fill=c,
-        ),
-        medium,
-        uid,
-      )
+      self.arrow(start, end, medium, uid)
     self.connections.append(
       dict(
         id=uid, src=a, dst=b, medium=medium, points=points, ports=list(ports), role=role, reverse=reverse, arrow=arrow
       )
+    )
+
+  def arrow(self, start, end, medium, uid):
+    c = MEDIA[medium][1]
+    x, y = start
+    dx, dy = end[0] - x, end[1] - y
+    length = hypot(dx, dy)
+    dx, dy = dx / length, dy / length
+    x += 0.55 * length * dx
+    y += 0.55 * length * dy
+    size = min(3.2, 0.55 * length)
+    tip = (x + 0.5 * size * dx, y + 0.5 * size * dy)
+    tail = (x - 0.5 * size * dx, y - 0.5 * size * dy)
+    self.put(
+      line(
+        tip,
+        (tail[0] + 0.34 * size * dy, tail[1] - 0.34 * size * dx),
+        (tail[0] - 0.34 * size * dy, tail[1] + 0.34 * size * dx),
+        tip,
+        w=0.18,
+        c=c,
+        fill=c,
+      ),
+      medium,
+      uid,
     )
 
   def finish(self):

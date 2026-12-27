@@ -8,7 +8,9 @@ from itertools import pairwise
 from .catalog import INK, FINE, DARK, ACCENT, MEDIA, CATALOG, line, rect
 from .scene import Page, MID, advance, bounds, overlaps, spanbox
 from .pagination import _ordered_runs
-from .graph import check_book, Network, require, PROCESS, related_tags, tag_of
+from .registers import listing, legend
+from .notation import handoff, motor_link, on_headers, run_data, segment_name, bus_info, electrical_fields
+from .graph import check_book, Network, require, PROCESS
 
 
 def distribute(lo, hi, count):
@@ -36,7 +38,9 @@ def process(p):
   detail = n.profile in {"PID", "WATER", "FIRE"}
   k = len(runs)
   require(k <= 5, "PAPER.CLASH", p.sid, "split at the headers, maximum five rows per A3 sheet")
-  ticks = distribute(45, 200, k)
+  strip = n.profile == "PFD" and any(x.get("equivalent") for x in s["streams"].values())
+  require(not strip or k <= 3, "PAPER.CLASH", p.sid, "equivalent data requires up to three runs")
+  ticks = distribute(49 if strip else 45, 201 if strip else 200, k)
   left, right = 34, 390
   top, base = ticks[0], ticks[-1]
   p.layer = "HEADER"
@@ -45,12 +49,41 @@ def process(p):
     obj = n.objects[h]
     p.group = h
     p.label(x, 39, h + "   " + obj["name"], 3.35, c=ACCENT, owner=h, limit=36, field="name")
+    if obj.get("detail"):
+      p.label(
+        x + 22 if x == left else x - 22,
+        39,
+        obj["detail"],
+        3.15,
+        "start" if x == left else "end",
+        DARK,
+        owner=h,
+        field="detail",
+        limit=78,
+      )
     p.segment(x, top - 5, x, base + 5, 0.8, DARK)
     for y in (top - 5, base + 5):
       p.segment(x - 2, y, x + 2, y, 0.45, DARK)
   p.group = ""
   streams = s["streams"]
-  table = [["流股", "介质", "正向起点", "正向终点", "支路及边界", "流量  m3/h", "扬程  m", "温度  °C", "依据与状态"]]
+  on_headers(p, runs, ticks, headers)
+  if "stations" in s:
+    require(
+      set(s.get("stations", {})) <= {a + ">" + b for a, b in n.links}, "PFD.VALUE", p.sid, "orphan pressure reading"
+    )
+  if s.get("closed"):
+    p.label(
+      212,
+      39,
+      "回路正向按流股表定义    /    箭头随工况变化"
+      if all(st.get("flow") is not None for st in streams.values())
+      else "箭头为设计正向",
+      2.95,
+      c=FINE,
+      layer="NOTE",
+    )
+  p.layer = "DEVICE"
+  table = [["流股", "介质", "正向起点", "正向终点", "支路及边界", "流量  m³/h", "扬程  m", "温度  °C", "依据与状态"]]
   if n.profile == "PID":
     table[0][7] = "仪表位号"
   for r, y in zip(runs, ticks, strict=True):
@@ -58,6 +91,8 @@ def process(p):
     direction = 1 if headers[a] < headers[b] else -1
     m = n.links[a, r[1]]
     st = streams[r[1]]
+    if strip:
+      run_data(p, r, y - 22.1, st)
     pieces = r[1:-1]
     widths = []
     for t in pieces:
@@ -76,6 +111,8 @@ def process(p):
       p.label_at(tag, cx, label_y, tag, 3.25, DARK, limit=width + gap - 1)
       title = n.objects[tag]["name"]
       p.label_at(tag, cx, label_y + 4.8, title, 2.75, FINE, limit=width + gap - 2, field="name")
+      if n.profile == "PID" and k <= 3 and n.kinds[tag] in {"pump", "inline-pump"}:
+        motor_link(p, tag, cx, label_y + 9.5, width + gap - 2)
       if not detail and property_text(p, tag):
         value = n.objects[tag].get("process", property_text(p, tag))
         p.label_at(
@@ -88,14 +125,14 @@ def process(p):
           limit=width + gap - 3,
           field="process" if "process" in n.objects[tag] else "detail",
         )
-      if tag in s.get("cross", {}):
+      if tag in s.get("cross", {}) and not handoff(p, tag):
         p.reference(
           p.label_at(tag, cx, item["box"][1] - 2.8, "→ " + s["cross"][tag], 2.7, ACCENT), s["cross"][tag], tag
         )
     end_medium = n.links[r[-2], b]
     p.junction(headers[a], y, m)
     p.junction(headers[b], y, end_medium)
-    for u, v in pairwise(r):
+    for segment, (u, v) in enumerate(pairwise(r), 1):
       start = (headers[u], y) if u == a else p.endpoint(u, "out")
       end = (headers[v], y) if v == b else p.endpoint(v, "in")
       require(
@@ -109,15 +146,19 @@ def process(p):
         v,
         medium,
         pts,
-        arrow=not tap and (u == a or v == b or abs(start[0] - end[0]) >= 22),
+        arrow=not tap
+        and st.get("flow") != 0
+        and (u == a or v == b or abs(start[0] - end[0]) >= (55 if detail else 22)),
         reverse=(st.get("flow") or 0) < 0,
       )
       if not detail and s.get("line_marks") and not tap:
         spans = [(i, j) for i, j in pairwise(p.connections[-1]["points"]) if i[1] == j[1]]
         l0, l1 = max(spans, key=lambda pair: abs(pair[0][0] - pair[1][0]))
         if abs(l1[0] - l0[0]) > 42:
-          label = st["id"] + "   /   " + medium
-          p.label((l0[0] + l1[0]) / 2, l0[1] + 6, label, 2.85, c=MEDIA[medium][1], layer="TAG")
+          label = segment_name(p, u, v, st, medium, segment)
+          p.label(
+            (l0[0] + l1[0]) / 2, l0[1] + 6, label, 2.95, c=MEDIA[medium][1], layer="TAG", limit=abs(l1[0] - l0[0]) - 3
+          )
       if tap:
         require(len(tap) == 1, "PID.TAP", p.sid, "one takeoff per segment")
         pts = p.connections[-1]["points"]
@@ -129,7 +170,9 @@ def process(p):
         p.add(t, tx, cy)
         p.junction(tx, lhs[1], medium)
         p.connect(u + ":" + v, t, "SENSE", [(tx, lhs[1]), p.endpoint(t, "tap")], False, "tap", ("tap", "tap"))
-        p.label_at(t, tx + 7.8, cy + 1, t, 2.65, FINE, align="start")
+        if handoff(p, t):
+          continue
+        p.label_at(t, tx + 7.8, cy + 1, n.objects[t]["name"], 2.7, FINE, align="start", field="name", limit=27)
         if t in s.get("cross", {}):
           ref = s["cross"][t]
           p.reference(p.label_at(t, tx + 7.8, cy - 3.4, "→ " + ref, 2.55, ACCENT, align="start"), ref, t)
@@ -157,7 +200,7 @@ def process(p):
   # Optional separators are lower priority than a takeoff, value or symbol.
   occupied = [n["box"] for n in p.nodes] + [bounds(t) for t in p.items if t["op"] == "text"]
   occupied.extend(spanbox(a, b) for r in p.connections for a, b in pairwise(r["points"]))
-  for lhs, r in pairwise(ticks):
+  for lhs, r in pairwise([] if strip else ticks):
     y = (lhs + r) / 2
     if not any(overlaps((44, y - 1.2, 380, y + 1.2), box) for box in occupied):
       p.put(line((44, y), (380, y), w=0.13, c=MID, dash="1,1.5"), "ZONE")
@@ -210,7 +253,7 @@ def electrical(p):
   p.layer = "HEADER"
   row = 94 if n.transfer else 86
   left = 81
-  right = 409
+  right = 410
   xs = distribute(left, right, k)
   pitch = (right - left) / k
   p.group = bus
@@ -228,10 +271,19 @@ def electrical(p):
       limit=75,
       field="name",
     )
+  bus_info(p)
   p.label(403, 42, objs[bus]["name"] + "    /    " + bus, 4.1, "end", DARK, owner=bus, limit=138, field="name")
   p.label(403, 51, property_text(p, bus), 3.6, "end", FINE, owner=bus, limit=143, field="detail")
-  p.label(403, 64, s["caption"], 3.05, "end", FINE, limit=253)
-  p.label(403, 74, s.get("subnote", "母线分支按回路号排列，电流为本工况值。"), 2.8, "end", ACCENT, limit=254)
+  p.label(403, 64, s["caption"], 3.05, "end", FINE, limit=130 if s.get("inlet_notes") else 253)
+  p.label(
+    403,
+    74,
+    s.get("subnote", "母线分支按回路号排列，电流为本工况值。"),
+    2.8,
+    "end",
+    ACCENT,
+    limit=130 if s.get("inlet_notes") else 254,
+  )
   if n.transfer:
     switched_inlet(p, row)
   else:
@@ -253,17 +305,17 @@ def electrical(p):
     p.junction(x, row, "AC")
   p.layer = "DEVICE"
   # Keep the table and every outgoing circuit in the same column.
-  table = [
-    ["回路编号"],
-    ["用途 / 末端"],
-    ["有功  kW"],
-    ["电流  A"],
-    ["线路限值  A"],
-    ["载流率  %"],
-    ["线损  W"],
-    ["保护整定"],
-    ["导线规格"],
-  ]
+  fields = electrical_fields(s)
+  table = [["回路编号"], ["用途 / 末端"], *[[title] for title, key in fields], ["保护整定"], ["导线规格"]]
+  extended = len(fields) > 5
+  start_y = 183 if extended else 196
+  if extended:
+    for i in range(k):
+      x = left + i * pitch
+      p.put(line((x, row + 2), (x, start_y), w=0.2, c=MID), "ZONE")
+    for v in (row - 6, row + 30):
+      p.put(line((left, v), (407, v), w=0.2, c=MID, dash="5,1,1,1"), "ZONE")
+    p.label(160, row - 8, "出线保护段    /    功能分区，柜号待核", 2.85, "start", ACCENT, "NOTE", limit=100)
   for run, cx in zip(runs, xs, strict=True):
     branch = s["feeders"][run[1]]
     here = (cx, row)
@@ -271,7 +323,12 @@ def electrical(p):
     p.label(cx + 3.8, row + 6, branch["id"], 3, "start", ACCENT)
     devices = run[1:]
     require(len(devices) <= 4, "PAPER.CLASH", run[1], "split long feeder detail onto another drawing")
-    ys = [171] if len(devices) == 1 else [row + 17 + i * (154 - row) / (len(devices) - 1) for i in range(len(devices))]
+    tail = 160 if extended else 171
+    ys = (
+      [tail]
+      if len(devices) == 1
+      else [row + 17 + i * (tail - row - 17) / (len(devices) - 1) for i in range(len(devices))]
+    )
     for j, (tag, y) in enumerate(zip(devices, ys, strict=True)):
       u, v = p.pin(tag, cx, y)
       p.add(tag, u, v)
@@ -285,7 +342,7 @@ def electrical(p):
         p.label_at(
           tag, u + offset, v + 4.1, objs[tag]["name"], 2.7, FINE, pitch / 2 - offset - 1, "start", field="name"
         )
-        if tag in s.get("cross", {}):
+        if tag in s.get("cross", {}) and not (pitch >= 96 and handoff(p, tag)):
           ref = s["cross"][tag]
           p.reference(
             p.label_at(tag, u + offset, v + 9, "→ " + ref, 2.7, ACCENT, pitch / 2 - offset - 1, "start"), ref, tag
@@ -298,11 +355,12 @@ def electrical(p):
     vals = [
       branch["id"],
       branch["name"],
-      fmt(branch.get("kw")),
-      fmt(branch.get("current")),
-      fmt(branch.get("limit")),
-      fmt(branch.get("loading_pct")),
-      fmt(branch.get("loss_w")),
+      *[
+        (f"{branch['r_ohm'] * 1000:.2f} / {branch['x_ohm'] * 1000:.2f}" if branch.get("r_ohm") is not None else "待核")
+        if key == "impedance"
+        else fmt(branch.get(key))
+        for title, key in fields
+      ],
       branch.get("trip") or "待核",
       branch.get("cable") or "待核",
     ]
@@ -313,7 +371,7 @@ def electrical(p):
     p.label(21, 103, "接线说明", 3.65, "start", DARK)
   for i, t in enumerate(s.get("notes", [])):
     p.label(21, 114 + i * 8, t, 2.85, "start", FINE, limit=56)
-  p.table(196, [56 / len(table)] * len(table), [left - 15] + [(410 - left) / k] * k, table)
+  p.table(start_y, [(252 - start_y) / len(table)] * len(table), [left - 15] + [(410 - left) / k] * k, table)
 
 
 def fmt(v):
@@ -354,18 +412,49 @@ def functional(p):
       3.25,
       c=ACCENT,
     )
+  if count > 1 and len(levels[count - 1]) == 1:
+    tag = levels[count - 1][0]
+    if len(n.ins[tag]) == 1 and "y" not in p.edits.get("pins", {}).get(tag, {}):
+      xy[tag] = (xy[tag][0], xy[n.ins[tag][0]][1])
+  for mid in ((a + b) / 2 for a, b in pairwise(centers)):
+    p.put(line((mid, 35), (mid, 44), w=0.18, c=MID), "ZONE")
+  p.put(line((19, 45), (406, 45), w=0.22, c=MID), "ZONE")
   for t, (x, y) in xy.items():
     obj = n.objects[t]
     p.group = t
-    p.put(rect(x - w / 2, y - h / 2, w, h, w=0.39, c=INK))
-    p.segment(x - w / 2, y - 4, x + w / 2, y - 4, 0.19, MID)
-    p.label_at(t, x, y - 7, t, 3.45, ACCENT, w - 3)
-    p.label_at(t, x, y + 2.2, obj["name"], 3.45, INK, w - 4, field="name")
-    p.label_at(t, x, y + 8.8, property_text(p, t) or "参数待核", 2.9, FINE, w - 4, field="detail")
+    domain = next((n.links[t, u] for u in n.outs[t]), next((n.links[a, t] for a in n.ins[t]), "ENERGY"))
+    color = MEDIA[domain][1]
+    p.put(rect(x - w / 2, y - h / 2, w, h, w=0.43, c=color))
+    p.segment(x - w / 2, y - 3.1, x + w / 2, y - 3.1, 0.28, color)
+    p.label_at(t, x - w / 2 + 2.5, y - 6.5, t, 3.05, color, w / 3 - 3, "start")
+    p.label_at(t, x + w / 2 - 2.5, y - 6.5, obj["name"], 3.35, INK, w * 2 / 3 - 3, "end", field="name")
+    p.label_at(t, x, y + 3, property_text(p, t) or "参数待核", 3.65, DARK, w - 4, field="detail")
     if t in s.get("members", {}):
       ref, device = s["members"][t]
-      p.reference(p.label_at(t, x, y + 18, device + "   →   " + ref, 2.85, ACCENT, w - 3), ref, device)
+      p.reference(p.label_at(t, x, y + 9, device + "   →   " + ref, 2.85, ACCENT, w - 3), ref, device)
+  # Explicit scope notes use vacant cells beyond the service ports, and are not additional model blocks.
+  boundary = s.get("boundaries", {})
+  require(set(boundary) <= n.nodes, "BFD.FLOW", p.sid, "unknown boundary")
+  for t, (heading, first, second) in boundary.items():
+    x, y = xy[t]
+    target = x if not n.ins[t] or len(n.outs[t]) > 1 else x + 395 / count
+    cy = y if target != x else y + 48
+    require(target + w / 2 <= 410 and cy <= 185, "PAPER.CLASH", p.sid, "boundary needs a free column or row")
+    p.put(line((target - w / 2, cy - 11), (target + w / 2, cy - 11), w=0.24, c=MID, dash="5,1,1,1"), "ZONE", "")
+    for j, val in enumerate([heading, first, second]):
+      p.label(
+        target,
+        cy - 5 + 7 * j,
+        val,
+        3.15 if not j else 2.9,
+        c=ACCENT if not j else FINE,
+        layer="NOTE",
+        owner="",
+        limit=w - 3,
+      )
   p.group = ""
+  captions = s.get("transfer_labels", {})
+  require(set(captions) <= {u + ">" + v for u, v in n.links}, "BFD.FLOW", p.sid, "orphan transfer label")
   for (a, b), m in n.links.items():
 
     def offset(neighbors, t):
@@ -384,6 +473,21 @@ def functional(p):
     mid = aa[0] + frac * (bb[0] - aa[0])
     path = [aa, bb] if aa[1] == bb[1] else [aa, (mid, aa[1]), (mid, bb[1]), bb]
     p.connect(a, b, m, path)
+    key = a + ">" + b
+    if key in captions:
+      horizontal = [(a, b) for a, b in pairwise(p.connections[-1]["points"]) if a[1] == b[1]]
+      require(horizontal, "BFD.FLOW", p.sid, "no service label span")
+      start, end = max(reversed(horizontal), key=lambda pts: abs(pts[0][0] - pts[1][0]))
+      p.label(
+        (start[0] + end[0]) / 2,
+        start[1] - 2.1,
+        captions[key],
+        2.8,
+        c=MEDIA[m][1],
+        layer="TAG",
+        limit=abs(start[0] - end[0]) - 1.4,
+        owner=key,
+      )
   p.note(201, s["caption"])
   data = [["类别", "对象或边界", "量值及单位", "计算口径"]] + s["summary"]
   require(2 <= len(data) <= 6, "PAPER.CLASH", p.sid, "use 1–5 summary rows")
@@ -411,16 +515,46 @@ def control(p):
     key = tag if n.kinds[tag] in {"controller", "plc"} else min(peers)
     return (pref.index(tag) if tag in pref else len(pref), key, tag)
 
-  xs = distribute(15, 410, len(stages))
+  grouped = {}
+  if (
+    len(stages) == 3
+    and not pref
+    and not p.edits.get("pins")
+    and all(n.kinds[t] in {"controller", "plc"} for t in stages[1])
+    and all(len(n.outs[t]) == 1 for t in stages[0])
+    and all(len(n.ins[t]) == 1 for t in stages[2])
+  ):
+    # Each connected loop has its own lane. A command and its measurement stay together
+    # even when other controllers have different numbers of discrete inputs and outputs.
+    weight = {t: max(len(n.ins[t]), len(n.outs[t])) for t in stages[1]}
+    if sum(weight.values()) <= 4:
+      lo = 46
+      for i, t in enumerate(sorted(stages[1])):
+        hi = lo + 146 * weight[t] / sum(weight.values())
+        if i:
+          p.put(line((18, lo), (407, lo), w=0.2, c=MID), "ZONE")
+        y = (lo + hi) / 2
+        grouped[t] = y
+        for peers in (n.ins[t], n.outs[t]):
+          grouped.update(zip(sorted(peers), distribute(lo, hi, len(peers)), strict=True))
+        has_feedback = any(n.kinds[u] == "feedback" for u in n.ins[t])
+        for j, value in enumerate(
+          [t, f"{len(n.ins[t])} 入  /  {len(n.outs[t])} 出", "状态反馈" if has_feedback else "反馈待核"]
+        ):
+          p.label(34, y - 5 + 6 * j, value, 3.1 if not j else 2.7, c=ACCENT if not j else FINE, limit=31)
+        lo = hi
+      p.put(line((53, 43), (53, 193), w=0.24, c=MID), "ZONE")
+      p.label(34, 40, "回路索引", 3.1, c=ACCENT)
+  xs = distribute(53 if grouped else 15, 410, len(stages))
   centers = {}
   for i, x in enumerate(xs):
     row = sorted(stages[i], key=priority)
     if i < len(xs) - 1:
       col = (xs[i] + xs[i + 1]) / 2
-      p.put(line((col, 43), (col, 193), w=0.15, c=MID, dash="1,1.5"), "ZONE")
+      p.put(line((col, 35), (col, 44 if grouped else 193), w=0.18, c=MID, dash="" if grouped else "1,1.5"), "ZONE")
     p.label(x, 40, s["headings"][i] if i < len(s.get("headings", [])) else str(i + 1), 3.5, c=ACCENT)
     for tag, y in zip(row, distribute(46, 191, len(row)), strict=True):
-      cx, cy = p.pin(tag, x, y)
+      cx, cy = p.pin(tag, x, grouped.get(tag, y))
       centers[tag] = (cx, cy)
       item = p.add(tag, cx, cy)
       k = item["kind"]
@@ -445,6 +579,9 @@ def control(p):
       if k in {"PT", "FT", "TT", "PDT", "LT", "PS", "FS"}:
         p.segment(cx, cy + 6, cx, cy + 10, 0.25, INK, dash="1,1")
         p.segment(cx - 7, cy + 10, cx + 7, cy + 10, 0.52, INK)
+
+  if grouped:
+    p.put(line((18, 43), (407, 43), w=0.25, c=MID), "ZONE")
 
   def pin(tag, peer, output):
     kind = n.kinds[tag]
@@ -489,6 +626,9 @@ def control(p):
         pt.get("state", "候选"),
       ]
     )
+  if grouped:
+    order = {row[0]: i for i, t in enumerate(sorted(stages[1])) for row in data[1:] if t in row[2:4]}
+    data[1:] = sorted(data[1:], key=lambda row: (order[row[0]], row[2] in stages[1], row[0]))
   p.note(201, s["caption"])
   require(len(data) <= 7, "PAPER.CLASH", p.sid, "use another control page")
   p.table(206, [46 / len(data)] * len(data), [48, 32, 53, 53, 103, 62, 44], data)
@@ -582,58 +722,6 @@ def matrix(p):
   p.note(248, s["caption"])
 
 
-def listing(p):
-  data = [["位号", "名称", "类型", "规格或工况", "功能依据", "参数依据", "关联图号"]]
-  for tag in p.s["tags"]:
-    obj = p.book["objects"][tag]
-    refs = [s["id"] for s in p.book["sheets"] if tag in related_tags(s)]
-    title = CATALOG.get(obj["kind"], {}).get("title", obj["kind"])
-    data.append(
-      [
-        tag,
-        obj["name"],
-        title,
-        obj.get("detail") or "待核",
-        obj["basis"],
-        obj.get("detail_basis", "?"),
-        "   ".join(refs),
-      ]
-    )
-  require(2 <= len(data) <= 30, "LIST.COVER", p.sid, "one to 29 items per schedule")
-  cells = p.table(39, [202 / len(data)] * len(data), [40, 65, 43, 91, 29, 29, 98], data)
-  for row, tag in zip(cells[1:], p.s["tags"], strict=True):
-    refs = [s["id"] for s in p.book["sheets"] if tag in tag_of(s) and s["id"] in p.s.get("refs", [])]
-    if refs:
-      p.reference(row[0], refs[0], tag)
-  p.note(248, p.s["caption"])
-
-
-def legend(p):
-  keys = p.s["symbols"]
-  require(1 <= len(keys) <= 30, "LEGEND.COVER", p.sid, "one to 30 symbols")
-  for i, kind in enumerate(keys):
-    x = 15 + 395 / 5 * (i % 5)
-    y = 35 + (i // 5) * 32
-    p.layer = "LEGEND"
-    p.put(rect(x, y, 79, 32, w=0.16, c=MID))
-    p.add("K" + str(i + 1), x + 18, y + 16, 1, kind)
-    p.label(x + 36, y + 10, CATALOG[kind]["title"], 3.25, "start", DARK, limit=40)
-    p.label(x + 36, y + 16.8, kind, 2.9, "start", ACCENT, limit=40)
-    names = {
-      "cdu": "设施 2 / 技术 2 / 电 1",
-      "liquid-rack": "液 4 / 电 2",
-      "controller": "3 in / 3 out",
-      "plc": "3 in / 3 out",
-    }
-    p.label(x + 36, y + 23.4, names.get(kind, " / ".join(CATALOG[kind]["ports"])), 2.45, "start", FINE, limit=41)
-  for i, m in enumerate(["CHWS", "CHWR", "SENSE", "AI", "DI", "AC"]):
-    x = 21 + i * 64
-    name, c, w, dash = MEDIA[m]
-    p.segment(x, 236, x + 19, 236, w, c, dash=dash)
-    p.label(x + 22, 237, name, 2.85, "start", c)
-  p.note(248, p.s["caption"])
-
-
 def project(book, overlay=None):
   """Validate and lay out an entire book before publication."""
   index = check_book(book)
@@ -665,4 +753,11 @@ def project(book, overlay=None):
     )
     render(p)
     pages.append(p.finish())
+  # Add the destination index after layout, when manual locks and pagination have settled.
+  index = {page["id"]: {n["id"]: n for n in page["nodes"]} for page in pages}
+  for page in pages:
+    for r in page["refs"]:
+      node = index[r["to"]].get(r.get("tag"))
+      if node:
+        r["destination"] = [max(0, round(node["x"] - 65, 3)), max(0, round(node["y"] - 45, 3))]
   return pages

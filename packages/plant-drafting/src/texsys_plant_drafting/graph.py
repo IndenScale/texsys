@@ -42,10 +42,13 @@ RULES = {
   "CEM.TIMING": "检查延时和复位字段，未知不得显示为零",
   "FIRE.WATER": "消防水与工艺水不混接，消防专用末端有来水路径",
   "WATER.BRANCH": "给水支路含隔离和防倒流位置，介质区分",
+  "LIST.DUTY": "水泵、流股和馈线由同一实例连接，参数逐列可追溯",
+  "LEGEND.MEDIA": "本册实际使用的介质与信号均有线型、线宽和代号",
   "LIST.COVER": "设备编号唯一，表图双向核对，无遗漏",
   "LEGEND.COVER": "图例覆盖使用的符号，端口与图块一致",
   "LAYOUT.PIN": "锁位可解且未修改工程连接，失效锁位不得静默丢失",
   "PAPER.CLASH": "图形与标注不压线、不越界，无不明交叉或重叠",
+  "PAPER.FACE": "圈内功能代号、回路编号及其定位与设备实例对应",
   "PAPER.PORT": "端点落在符号端口或母线，正交且连续",
   "PAPER.DENSITY": "印迹密度与网格覆盖率在工程筛查范围内",
   "PAPER.TYPE": "按成图毫米控制字高及线宽分级",
@@ -554,6 +557,15 @@ class Network:
         )
       if f.get("loss_w") is not None:
         self.ok(finite(f["loss_w"]) and f["loss_w"] >= 0, "SLD.TABLE", key + " loss")
+      if f.get("r_ohm") is not None or f.get("x_ohm") is not None:
+        self.ok(finite(f.get("r_ohm")) and f["r_ohm"] >= 0 and finite(f.get("x_ohm")), "SLD.TABLE", key + " R/X")
+      if any(k in f for k in ("voltage_v", "drop_pct", "nominal_v")):
+        v, u, pct = (f.get(k) for k in ("voltage_v", "nominal_v", "drop_pct"))
+        self.ok(
+          finite(v) and v >= 0 and finite(u) and u > 0 and finite(pct) and abs(100 * (1 - v / u) - pct) < 0.005,
+          "SLD.TABLE",
+          key + " inconsistent voltage drop",
+        )
       if not f.get("cable"):
         self.pending("SLD.TABLE", key + " 导线规格待核")
       if amp is None or limit is None:

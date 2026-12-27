@@ -14,6 +14,7 @@ from texsys.evidence import canonical_digest
 from .catalog import CATALOG, MEDIA
 from .export import svg, cad, cadname
 from .layout import project
+from .registers import duty, DUTY_COLUMNS
 from .pagination import paginate
 from .projection import project_sdl
 from .review import review
@@ -43,14 +44,18 @@ def inputs(context):
 def equipment_csv(book):
   buffer = io.StringIO()
   writer = csv.writer(buffer, lineterminator="\n")
-  writer.writerow(["位号", "用途", "类型", "规格或工况", "功能依据", "参数依据"])
+  extended = any(s.get("duties") for s in book["sheets"] if s["profile"] == "LIST")
+  writer.writerow(["位号", "用途", "类型", "规格或工况", "功能依据", "参数依据"] + (DUTY_COLUMNS if extended else []))
   for sheet in book["sheets"]:
     if sheet["profile"] != "LIST":
       continue
     for tag in sheet["tags"]:
       row = book["objects"][tag]
+      extra = [""] * len(DUTY_COLUMNS) if extended else []
+      if tag in sheet.get("duties", {}):
+        extra = duty(book, tag, sheet["duties"][tag])
       writer.writerow(
-        [tag, row["name"], row["kind"], row.get("detail") or "待核", row["basis"], row.get("detail_basis", "?")]
+        [tag, row["name"], row["kind"], row.get("detail") or "待核", row["basis"], row.get("detail_basis", "?"), *extra]
       )
   return "\ufeff" + buffer.getvalue()
 
