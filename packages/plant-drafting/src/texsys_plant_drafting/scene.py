@@ -10,7 +10,8 @@ from .graph import require, finite
 PAPER = (420, 297)
 BODY = (20, 35, 404, 206)
 LIGHT = "#d7e0e5"
-MID = "#8998a4"
+MID = "#6a7888"
+GRID_WEIGHT = 0.25  # Stay distinct under subpixel alignment on a reduced A3 proof.
 PALE = "#edf2f4"
 
 
@@ -190,7 +191,7 @@ class Page:
       left = start
       for j, (w, t) in enumerate(zip(widths, row, strict=True)):
         if j:
-          self.segment(left, y, left, y + dy, 0.15, MID)
+          self.segment(left, y, left, y + dy, GRID_WEIGHT, MID)
         align = "middle" if not i or not formats else formats[j]
         px = left + w / 2 if align == "middle" else (left + 2 if align == "start" else left + w - 2)
         cells[-1].append(
@@ -198,7 +199,7 @@ class Page:
         )
         left += w
       y += dy
-      self.segment(start, y, right, y, 0.3 if i == 0 else 0.15, MID)
+      self.segment(start, y, right, y, 0.35 if i == 0 else GRID_WEIGHT, MID)
     self.layer = "DEVICE"
     return cells
 

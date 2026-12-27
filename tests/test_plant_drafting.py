@@ -600,3 +600,13 @@ def test_connection_register_distinguishes_parent_edges_from_inserted_devices():
     r = by_id["PID-01", edge]
     assert (r["SDL连接链"], r["图面来源"], r["连接依据"]) == ("IN1", "展开", "?")
   assert any(r["图面来源"] == "取样" and not r["SDL连接链"] for r in rows)
+
+
+def test_tabular_lines_have_a_separate_reproducible_paper_weight():
+  for page in project(data()):
+    weights = {
+      op["w"]
+      for op in page["items"]
+      if op["op"] == "line" and op["layer"] == "TABLE" and not op.get("fill") and len(op["points"]) == 2
+    }
+    assert min(weights) >= 0.25 and max(weights) > min(weights)
