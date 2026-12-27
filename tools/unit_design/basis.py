@@ -17,11 +17,11 @@ DEFAULT = ROOT / "examples/aidc-density-unit"
 DOCUMENTS = ROOT / "refs/aidc/2026-12-14"
 
 # These are review boundaries, independent of the submitted design and its report.
-PARENT = "sha256:a96eb370681273a4fbf04e810269c6ebfa68bea04b113455e6ff797bab5991bd"
+PARENT = "sha256:b41451e5ed317052efdb67cd93d54b1a56d61de1717a708a6573ef9ece65174e"
 CATALOG = "sha256:2bc78de05aeaaca04322dafb804b765ef49aedf6837003fa6f5c54f94b5ad058"
 PIN = {
   "mdr/unit.json": "sha256:cf07a2d1c905a71b7ff41caafccfb8fcef21fa94e691bec4ef66aa7d79efe2ca",
-  "texsys.lock": "sha256:97de6cea4893da70d4793ca753040e85f30c4ddaebc422ede5c3902a493c3a6a",
+  "texsys.lock": "sha256:781954333a2aad7609b6114f52a20fcb8ce8997ba5386f1b6b732271bd6a4933",
   "texsys.toml": "sha256:3f79abce0f687e6d02ab78bcda8c4e4cfcc84d5eccba54774a5d695fab251833",
 }
 

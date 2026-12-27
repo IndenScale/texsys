@@ -28,6 +28,7 @@ from .lateral import evaluate_lateral, write_lateral_usd
 from .protection import evaluate_protection
 from .ride_through import evaluate_ride_through
 from .seismic import evaluate_seismic_envelope
+from .service_study import build_service_study, inputs as service_inputs
 from .slab_openings import evaluate_slab_openings, write_slab_openings_usd
 from .standby import evaluate_standby
 from .tcs_study import evaluate_tcs
@@ -133,6 +134,8 @@ class DatacenterPackage(TexsysPackage):
       TargetDefinition("datacenter:water-study", self.name, self.version, self.build_water,
                        profiles=("concept",), default_profile="concept",
                        dependencies=("datacenter:building-study",)),
+      TargetDefinition("datacenter:service-study", self.name, self.version, build_service_study,
+                       input_patterns=service_inputs, named_output=True),
       TargetDefinition("datacenter:aidc-valuation", self.name, self.version, build_aidc_valuation_target,
                        named_output=True),
     )
